@@ -44,4 +44,30 @@ module.exports = {
   'B2.3.4_c1': {
     py: [['def report(name, marks):', 'def letter_grade(score):\n    if score >= 80:\n        return "A"\n    elif score >= 65:\n        return "B"\n    elif score >= 50:\n        return "C"\n    return "F"\n\ndef report(name, marks):'], ['print(f"{name:6} average {avg:5.1f}")', 'print(f"{name:6} average {avg:5.1f} {letter_grade(avg)}")']],
     java: [['    static void report(String name, int[] marks) {', '    static String letterGrade(double score) {\n        if (score >= 80) return "A";\n        if (score >= 65) return "B";\n        if (score >= 50) return "C";\n        return "F";\n    }\n\n    static void report(String name, int[] marks) {'], ['System.out.printf("%-6s average %5.1f%n", name, average(marks));', 'System.out.printf("%-6s average %5.1f %s%n", name, average(marks), letterGrade(average(marks)));']] },
+  'B2.4.1_c1': { py: [['for j in range(n):', 'for j in range(i + 1, n):']], java: [['for (int j = 0; j < n; j++)', 'for (int j = i + 1; j < n; j++)']] },
+  'B2.4.2_c0': {
+    py: [['    # Check each item in turn. Return its index as soon as you find it.', '    for i in range(len(items)):\n        if items[i] == target:\n            return i']],
+    java: [['        // Check each item in turn. Return its index as soon as you find it.', '        for (int i = 0; i < items.length; i++) {\n            if (items[i].equals(target)) return i;\n        }']] },
+  'B2.4.2_c1': {
+    py: [['        mid = (low + high) // 2', '        mid = (low + high) // 2\n        print("Checking", items[mid])']],
+    java: [['            int mid = (low + high) / 2;', '            int mid = (low + high) / 2;\n            System.out.println("Checking " + items[mid]);']] },
+  'B2.4.3_c1': {
+    py: [['        passes = passes + 1\n', '        passes = passes + 1\n        swapped = False\n'], ['                a[i], a[i + 1] = a[i + 1], a[i]\n', '                a[i], a[i + 1] = a[i + 1], a[i]\n                swapped = True\n        if not swapped:\n            break\n']],
+    java: [['            passes++;\n', '            passes++;\n            boolean swapped = false;\n'], ['a[i + 1] = t; }\n            }\n', 'a[i + 1] = t; swapped = true; }\n            }\n            if (!swapped) break;\n']] },
+  'B2.4.3_c2': {
+    py: [['# Count the dry days', 'dry = 0\nwettest = rain[0]\nfor r in rain:\n    if r == 0:\n        dry = dry + 1\n    if r > wettest:\n        wettest = r\nprint("Dry days:", dry)\nprint("Wettest:", wettest)\n# Count the dry days']],
+    java: [['        // Count the dry days', '        int dry = 0, wettest = rain[0];\n        for (int r : rain) {\n            if (r == 0) dry++;\n            if (r > wettest) wettest = r;\n        }\n        System.out.println("Dry days: " + dry);\n        System.out.println("Wettest: " + wettest);\n        // Count the dry days']] },
+  'B2.4.4_c1': {
+    py: [['print(factorial(5))', 'def sum_to(n):\n    if n <= 1:\n        return n\n    return n + sum_to(n - 1)\n\nprint("Sum to 7:", sum_to(7))\nprint(factorial(5))']],
+    java: [['    public static void main', '    static int sumTo(int n) {\n        if (n <= 1) return n;\n        return n + sumTo(n - 1);\n    }\n\n    public static void main'], ['        countdown(3);', '        countdown(3);\n        System.out.println("Sum to 7: " + sumTo(7));']] },
+  'B2.4.4_c2': { py: [['if a[i] < pivot:', 'if a[i] > pivot:']], java: [['if (a[i] < pivot)', 'if (a[i] > pivot)']] },
+  'B2.4.5_c1': {
+    py: [['    return s\n\nprint', '    return reverse(s[1:]) + s[0]\n\nprint']],
+    java: [['        return s;\n    }', '        return reverse(s.substring(1)) + s.charAt(0);\n    }']] },
+  'B2.4.5_c2': {
+    py: [['    return 0', '    return fib(n - 1) + fib(n - 2)']],
+    java: [['        return 0;', '        return fib(n - 1) + fib(n - 2);']] },
+  'B2.5.1_c1': {
+    py: [['best_name, best = "", -1', 'with open("scores.txt", "a") as f:\n    f.write("Dev,155\\n")\n\nbest_name, best = "", -1']],
+    java: [['        String bestName = ""; int best = -1;', '        try (FileWriter w = new FileWriter(path, true)) {\n            w.write("Dev,155\\n");\n        }\n        String bestName = ""; int best = -1;']] },
 };
