@@ -11,7 +11,7 @@
     const root = $('#app');
     root.innerHTML = `
     <section class="hero">
-      <img src="img/hero.jpg" alt="Mira, a young student with a backpack, walks along a glowing path toward a city of computer chips, with her floating robot friend Bit" fetchpriority="high">
+      <img src="${Q.charImg('hero.jpg')}" data-ch="hero.jpg" alt="Mira, a young student with a backpack, walks along a glowing path toward a city of computer chips, with her floating robot friend Bit" fetchpriority="high">
       <div class="copy"><div class="card">
         <h1>Mira’s <span class="grad">Code Quest</span></h1>
         <p class="lead">Join Mira and her pocket robot <b>Bit</b> on a two-year adventure through <b>IB Computer Science</b>. Crack cases, run real code, build tiny machines, and collect wisdom from every mistake.</p>
@@ -72,7 +72,7 @@
     const a = h('a', { class: 'mcard' + (m.hl ? ' hlonly hl-item' : ''), href: 'module.html?m=' + m.id, 'aria-label': `${m.id} ${m.title}, ${p.pct}% explored` });
     setModColors(a, m);
     a.innerHTML = `
-      <div class="pic"><img src="img/${m.id.toLowerCase()}.jpg" alt="" loading="lazy"><span class="mcode">${m.id}</span><span class="ring">${ring(p.pct, m.color)}</span></div>
+      <div class="pic"><img src="${Q.charImg(m.id.toLowerCase() + '.jpg')}" data-ch="${m.id.toLowerCase()}.jpg" alt="" loading="lazy"><span class="mcode">${m.id}</span><span class="ring">${ring(p.pct, m.color)}</span></div>
       <div class="body">
         <span class="land">${m.emoji} ${m.land}</span>
         <h3>${m.title} ${m.hl ? '<span class="hl big">HL only</span>' : ''}</h3>
@@ -105,7 +105,7 @@
           <div class="row"><a class="btn mod" id="mgo" href="lesson.html?q=${m.quests[0].id}">Begin 🚀</a>
           <button class="btn soft small" id="mreset">↺ Reset ${m.id} progress</button></div>
         </div>
-        <img src="img/${m.id.toLowerCase()}.jpg" alt="Illustration: Mira exploring ${esc(m.land)}">
+        <img src="${Q.charImg(m.id.toLowerCase() + '.jpg')}" data-ch="${m.id.toLowerCase()}.jpg" alt="Illustration: Mira exploring ${esc(m.land)}">
       </div></div></section>
       <div class="wrap"><div class="trail" id="trail"></div></div>`;
     $('#mreset').onclick = () => { if (confirm(`Reset all progress, reflections and wisdom gems for ${m.id}? This cannot be undone.`)) { Store.resetPrefix(m.id + '.'); toast(m.id + ' reset. A fresh adventure awaits!'); } };
@@ -143,7 +143,7 @@
     const qi = allQ.findIndex(x => x.q.id === q.id), prev = allQ[qi - 1], nxt = allQ[qi + 1];
     root.innerHTML = `<div class="wrap">
       <p class="crumbs"><a href="index.html">🗺️ Map</a> › <a href="module.html?m=${m.id}">${m.id} ${m.title}</a> › ${q.id}</p>
-      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><img src="img/${m.id.toLowerCase()}.jpg" alt="" style="width:110px;aspect-ratio:16/10;object-fit:cover;border-radius:14px;box-shadow:var(--shadow)"><div><small style="font-weight:800;color:${m.color}">${m.emoji} ${m.land.toUpperCase()} · QUEST ${q.id}</small><h1 style="margin:0">${q.title} ${q.hl ? '<span class="hl big">HL</span>' : ''}</h1></div></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><img src="${Q.charImg(m.id.toLowerCase() + '.jpg')}" data-ch="${m.id.toLowerCase()}.jpg" alt="" style="width:110px;aspect-ratio:16/10;object-fit:cover;border-radius:14px;box-shadow:var(--shadow)"><div><small style="font-weight:800;color:${m.color}">${m.emoji} ${m.land.toUpperCase()} · QUEST ${q.id}</small><h1 style="margin:0">${q.title} ${q.hl ? '<span class="hl big">HL</span>' : ''}</h1></div></div>
       <div class="lesson-layout"><aside class="toc" aria-label="Cases in this quest"><h4>Cases in this quest</h4><nav id="toc"></nav>
         <div style="margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px">
         <button class="btn soft small" id="qreset">↺ Reset this quest</button></div></aside>
@@ -196,7 +196,7 @@
         <div><p class="crumbs"><a href="index.html">🗺️ Map</a> › My journey</p><h1>My journey</h1>
         <p>Everything here lives only in this browser, so it’s yours alone. Look back, celebrate, and notice how much wisdom you’ve gathered.</p>
         <div class="row"><button class="btn soft small" id="export">⬇ Download my journal</button></div></div>
-        <img src="img/wisdom.jpg" alt="Mira writing in her glowing Wisdom Book" style="max-width:340px;justify-self:center;border-radius:50%">
+        <img src="${Q.charImg('wisdom.jpg')}" data-ch="wisdom.jpg" alt="Mira writing in her glowing Wisdom Book" style="max-width:340px;justify-self:center;border-radius:50%">
       </section>
       <h2 style="margin-top:30px">🧭 Progress by land</h2><div class="grid8" id="mods" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))"></div>
       <h2 style="margin-top:36px">🌟 My learner profile sky</h2><p>Each reflection lights up a star. Which attributes are shining? Which would you like to grow next?</p><div class="constellation" id="sky"></div>

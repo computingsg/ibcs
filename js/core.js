@@ -96,7 +96,7 @@
   function topbar() {
     const bar = h('header', { class: 'topbar' },
       h('div', { class: 'wrap' },
-        h('a', { class: 'brand', href: 'index.html' }, h('img', { src: 'img/mira.jpg', alt: '' }),
+        h('a', { class: 'brand', href: 'index.html' }, h('img', { src: charImg('mira.jpg'), 'data-ch': 'mira.jpg', alt: '' }),
           h('span', {}, "Mira's Code Quest", h('small', {}, 'IB Computer Science · 2027 syllabus'))),
         h('nav', { class: 'topnav', 'aria-label': 'Site' },
           pathSwitch(),
@@ -113,7 +113,8 @@
     }, p)));
     return wrap;
   }
-  function applyPath() { document.body.classList.toggle('sl-mode', Store.path === 'SL'); }
+  function charImg(n) { return (Store.path === 'HL' ? 'img/hl/' : 'img/') + n; }
+  function applyPath() { document.body.classList.toggle('sl-mode', Store.path === 'SL'); document.querySelectorAll('img[data-ch]').forEach(i => { const s = charImg(i.dataset.ch); if (i.getAttribute('src') !== s) i.src = s; }); }
   function footer() {
     const lp = window.LEARNER_PROFILE || {};
     document.body.append(h('footer', { class: 'footer' }, h('div', { class: 'wrap', html: `
@@ -148,7 +149,7 @@
     let m = $('#celebrate');
     if (!m) {
       m = h('div', { class: 'modal', id: 'celebrate', role: 'dialog', 'aria-modal': 'true', onclick: e => { if (e.target === m) m.classList.remove('on'); } },
-        h('div', { class: 'box' }, h('img', { src: 'img/celebrate.jpg', alt: 'Mira jumping for joy' }), h('h2', {}), h('p', {}),
+        h('div', { class: 'box' }, h('img', { src: charImg('celebrate.jpg'), 'data-ch': 'celebrate.jpg', alt: 'Mira jumping for joy' }), h('h2', {}), h('p', {}),
           h('button', { class: 'btn', onclick: () => m.classList.remove('on') }, 'Onwards! 🚀')));
       document.body.append(m);
     }
@@ -176,7 +177,7 @@
 
   function setModColors(el, mod) { el.style.setProperty('--c', mod.color); el.style.setProperty('--cs', mod.soft); el.style.setProperty('--mod', mod.color); }
 
-  window.Q = { Store, Progress, $, $$, h, esc, qs, modById, questById, shuffle, toast, celebrate, confetti, track, ring, pick, cheers, oops, setModColors };
+  window.Q = { Store, Progress, $, $$, h, esc, qs, modById, questById, shuffle, toast, celebrate, confetti, track, ring, pick, cheers, oops, setModColors, charImg };
 
   document.addEventListener('DOMContentLoaded', () => {
     topbar(); footer(); applyPath(); loadGoat();
