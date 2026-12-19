@@ -264,7 +264,7 @@ textarea.inp{width:100%;min-height:90px;resize:vertical}
 
 /* sims shared */
 .sim{display:flex;flex-direction:column;gap:12px}
-.sim canvas, .sim svg.canvas{width:100%;height:auto;border-radius:12px;background:#fbfaff;border:1.5px solid var(--line);touch-action:none}
+.abody canvas, .sim canvas, .sim svg.canvas{max-width:100%;width:100%;height:auto;border-radius:12px;background:#fbfaff;border:1.5px solid var(--line);touch-action:none}
 .controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .controls label{display:flex;gap:6px;align-items:center;font-size:.88rem;font-weight:700}
 .controls input[type=range]{accent-color:var(--cd,var(--c));width:140px}
@@ -368,3 +368,6 @@ canvas[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3p
 .mission.done{background:#12351f;color:#d9fbe5}
 .mission.retry{background:#3d2a12;color:#ffe9c7}
 .mission .btn{margin-top:8px}
+
+/* small screens: let diagrams keep a readable size and scroll sideways instead of shrinking to tiny text */
+@media (max-width:560px){figure.full{overflow-x:auto;-webkit-overflow-scrolling:touch}figure.full>svg{min-width:540px}}

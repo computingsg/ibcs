@@ -75,9 +75,9 @@
         if (q) { const votes = [0, 0]; near.forEach(([, p]) => votes[p[2]]++); const win = votes[0] > votes[1] ? 0 : votes[1] > votes[0] ? 1 : near[0][1][2];
           ctx.fillStyle = '#fff'; ctx.strokeStyle = COL[win]; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(q[0], q[1], 10, 0, 7); ctx.fill(); ctx.stroke(); ctx.lineWidth = 1;
           info.textContent = `k = ${k}. The ${k} nearest neighbours vote: ${labels[0]} ${votes[0]}, ${labels[1]} ${votes[1]}.\nPrediction: ${labels[win]}${votes[0] === votes[1] ? ' (a tie, so the single closest neighbour decides)' : ''}`; }
-        else info.textContent = 'Tap anywhere to drop a mystery fruit and let its neighbours vote.';
+        else info.textContent = 'Tap anywhere to drop a mystery point and let its neighbours vote.';
       }
-      cv.addEventListener('pointerdown', e => { q = pos(cv, e); draw(); if (++queries >= 3) api.done('Neighbours consulted, fruit classified! 🍊'); });
+      cv.addEventListener('pointerdown', e => { q = pos(cv, e); draw(); if (++queries >= 3) api.done('Neighbours consulted, mystery solved! 🎉'); });
       body.append(h('div', { class: 'controls' }, h('label', {}, 'k = ', h('input', { type: 'range', min: 1, max: 15, step: 2, value: 3, oninput: e => { k = +e.target.value; e.target.nextSibling.textContent = ' ' + k; draw(); } }), ' 3'), h('span', { style: 'font-weight:800' }, h('span', { style: `color:${COL[0]}`, 'aria-hidden': 'true' }, '● '), labels[0]), h('span', { style: 'font-weight:800' }, h('span', { style: `color:${COL[1]}`, 'aria-hidden': 'true' }, '● '), labels[1])), cv, info);
       draw();
     }

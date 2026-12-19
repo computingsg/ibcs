@@ -1,6 +1,12 @@
 /* Reference solutions for the code-lab missions, used only by tools/check-labs.js.
    Each entry is a whole program (string) or a list of [find, replace] edits applied to the lab's starter code. */
 module.exports = {
+  'A4.3.2_c1': {
+    py: [['# Mission: count the votes', 'votes = {"Chill": 0, "Workout": 0}\nfor s in nearest:\n    votes[s[2]] += 1\nwinner = "Chill" if votes["Chill"] > votes["Workout"] else "Workout"\nprint("K=" + str(k) + " says: " + winner)\n# Mission: count the votes']],
+    java: [['        // Mission: count the votes', '        int chill = 0, workout = 0;\n        for (int i = 0; i < k; i++) {\n            if (labels[order[i]].equals("Chill")) chill++; else workout++;\n        }\n        System.out.println("K=" + k + " says: " + (chill > workout ? "Chill" : "Workout"));\n        // Mission: count the votes']] },
+  'A4.3.3_c1': {
+    py: [['# Mission: add precision', 'precision = tp / (tp + fp)\nrecall = tp / (tp + fn)\nf1 = 2 * precision * recall / (precision + recall)\nprint("Precision:", round(precision, 2))\nprint("Recall:", round(recall, 2))\nprint("F1:", round(f1, 2))\n# Mission: add precision']],
+    java: [['        // Mission: add precision', '        double precision = tp / (tp + fp);\n        double recall = tp / (tp + fn);\n        double f1 = 2 * precision * recall / (precision + recall);\n        System.out.println("Precision: " + Math.round(precision * 100) / 100.0);\n        System.out.println("Recall: " + Math.round(recall * 100) / 100.0);\n        System.out.println("F1: " + Math.round(f1 * 100) / 100.0);\n        // Mission: add precision']] },
   'B1.1.2_c1': { py: [['start = 8', 'start = 5'], ['step = 6', 'step = 9']], java: [['start = 8', 'start = 5'], ['step = 6', 'step = 9']] },
   'B1.1.4_c1': { py: [['i % 2 == 0', 'i % 2 == 1']], java: [['i % 2 == 0', 'i % 2 == 1']] },
   'B2.1.1_c1': {
