@@ -12,7 +12,13 @@
       worker.addEventListener('message', f);
     });
   }
-  async function runPython(code, stdin, onOut, timeoutMs = 20000) {
+  let pyBusy = Promise.resolve();
+  function runPython(code, stdin, onOut, timeoutMs) {
+    const job = pyBusy.then(() => runPythonNow(code, stdin, onOut, timeoutMs));
+    pyBusy = job.catch(() => {});
+    return job;
+  }
+  async function runPythonNow(code, stdin, onOut, timeoutMs = 20000) {
     if (!worker) startWorker();
     await workerReady;
     return new Promise(resolve => {
