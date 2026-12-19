@@ -73,12 +73,12 @@
       const cons = document.getElementById('console');
       const n = ++runCount;
       const cls = javaMainClass(src);
-      const dir = `/files/run${n}/`;
+      const dir = '/files/';
       const tools = '/app' + new URL(base + 'java/tools.jar').pathname;
-      window.cheerpjAddStringFile(`/str/run${n}/${cls}.java`, new TextEncoder().encode(src));
+      window.cheerpjAddStringFile(`/str/${cls}.java`, new TextEncoder().encode(src));
       cons.textContent = '';
       onOut('muted', '🔨 Compiling…');
-      const code = await window.cheerpjRunMain('com.sun.tools.javac.Main', tools + ':' + dir, `/str/run${n}/${cls}.java`, '-d', dir, '-encoding', 'UTF-8');
+      const code = await window.cheerpjRunMain('com.sun.tools.javac.Main', tools + ':' + dir, `/str/${cls}.java`, '-d', dir, '-encoding', 'UTF-8');
       const compileText = cons.textContent; cons.textContent = '';
       if (code !== 0) { onOut('err', compileText || 'Compilation failed.'); return false; }
       if (compileText.trim()) onOut('muted', compileText);

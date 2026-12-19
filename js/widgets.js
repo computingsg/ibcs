@@ -287,18 +287,19 @@
     let ed;
     const stdin = c.stdin != null ? h('textarea', { class: 'inp', style: 'min-height:52px;font-family:var(--font-mono);font-size:.82rem;background:#2a2640;color:#fff;border-color:#4b4470;border-radius:0', placeholder: 'Input lines for input() — one per line' }) : null;
     if (stdin) stdin.value = c.stdin;
+    const stdinLabel = stdin ? h('div', { style: 'background:#2a2640;padding:4px 10px 0;font-size:.72rem;color:#bfb8e6;font-weight:800' }, 'INPUT') : null;
     const edHolder = h('div');
     const setLang = l => {
       lang = l; ed = editor(c[l], l, runnable && c.edit !== false);
       edHolder.innerHTML = ''; edHolder.append(ed.el);
       $$('button', tabs).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
       langBadge.textContent = l === 'py' ? 'Python' : l === 'java' ? 'Java' : l.toUpperCase(); langBadge.className = 'lang ' + l;
-      if (stdin) stdin.style.display = l === 'py' ? '' : 'none';
+      if (stdin) stdin.style.display = l === 'py' ? '' : 'none'; if (stdinLabel) stdinLabel.style.display = l === 'py' ? '' : 'none';
     };
     const langBadge = h('span', { class: 'lang' });
     bar.append(langBadge);
     if (langs.length > 1) langs.forEach(l => tabs.append(h('button', { 'data-l': l, onclick: () => { window.Q.Store.db.lang = l; setLang(l); } }, l === 'py' ? 'Python' : 'Java')));
-    bar.append(tabs, h('span', { class: 'sp' }), c.file ? h('span', { style: 'color:#bfb8e6' }, c.file) : null);
+    bar.append(tabs, h('span', { class: 'sp' })); if (c.file) bar.append(h('span', { style: 'color:#bfb8e6' }, c.file));
     if (runnable) {
       const runBtn = h('button', { class: 'run', onclick: async () => {
         runBtn.disabled = true; out.classList.add('show'); out.innerHTML = '';
@@ -320,7 +321,7 @@
       bar.append(h('button', { onclick: e => { navigator.clipboard && navigator.clipboard.writeText(ed.value); e.target.textContent = 'Copied!'; setTimeout(() => e.target.textContent = 'Copy', 1200); } }, 'Copy'));
     }
     box.append(bar, edHolder);
-    if (stdin && runnable) box.append(h('div', { style: 'background:#2a2640;padding:4px 10px 0;font-size:.72rem;color:#bfb8e6;font-weight:800' }, 'INPUT'), stdin);
+    if (stdin && runnable) box.append(stdinLabel, stdin);
     box.append(out);
     setLang(lang);
     return box;
