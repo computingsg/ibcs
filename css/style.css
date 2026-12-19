@@ -350,3 +350,9 @@ textarea.inp{width:100%;min-height:90px;resize:vertical}
 [data-node] rect,[data-node] path,[data-node] polygon,[data-node] ellipse{transition:fill .2s}
 [data-node].on rect,[data-node].on path,[data-node].on polygon,[data-node].on ellipse{fill:#fde68a!important;stroke:#f59e0b!important}
 svg.flow text{font-family:var(--font-body);font-size:13px}
+/* keep wide content (figures, tables, code) from stretching the lesson column */
+.lesson-layout{grid-template-columns:260px minmax(0,1fr)}
+.lesson-layout>*{min-width:0}
+@media (max-width:980px),(orientation:portrait) and (max-width:1100px){.lesson-layout{grid-template-columns:minmax(0,1fr)}}
+.case svg{max-width:100%;height:auto}
+.case{min-width:0;overflow-wrap:anywhere}
