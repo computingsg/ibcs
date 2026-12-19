@@ -287,7 +287,9 @@
     const bar = h('div', { class: 'bar' });
     const tabs = h('span', { class: 'tabs', style: 'display:flex;gap:6px' });
     const out = h('div', { class: 'out', 'aria-live': 'polite' });
-    let ed;
+    let ed, tries = 0, errs = 0;
+    const mission = (api && c.expect) ? h('div', { class: 'mission', 'aria-live': 'polite', html: (api.isDone() ? '✅ <b>Mission complete!</b> ' : '🎯 <b>Mission:</b> ') + (c.goal || ('make the output include ' + [].concat(c.expect).map(x => '<code>' + esc(x) + '</code>').join(' and '))) }) : null;
+    if (mission && api.isDone()) mission.className = 'mission done';
     const stdin = c.stdin != null ? h('textarea', { class: 'inp', style: 'min-height:52px;font-family:var(--font-mono);font-size:.82rem;background:#2a2640;color:#fff;border-color:#4b4470;border-radius:0', placeholder: 'Input lines for input() — one per line' }) : null;
     if (stdin) stdin.value = c.stdin;
     const stdinLabel = stdin ? h('div', { style: 'background:#2a2640;padding:4px 10px 0;font-size:.72rem;color:#bfb8e6;font-weight:800' }, 'INPUT') : null;
@@ -315,9 +317,22 @@
         runBtn.disabled = false;
         if (ok && api) {
           const text = out.textContent;
-          if (!c.expect || [].concat(c.expect).every(x => text.includes(x))) api.done(c.cheer || '🎉 Your code ran! ' + pick(cheers));
-          else toast('It ran, but the output isn’t what the challenge asks for yet. Keep tinkering! 🔧');
-        } else if (!ok && api) api.wisdom('Error messages are clues: read the last line first, it tells you what went wrong and the line number tells you where.');
+          const want = c.expect ? [].concat(c.expect) : [];
+          const missing = want.filter(x => !text.includes(x));
+          if (!missing.length) {
+            if (mission) { mission.className = 'mission done'; mission.innerHTML = '✅ <b>Mission complete!</b> ' + (c.learn || ''); }
+            if (tries && c.learn) api.wisdom('Cracked on run ' + (tries + 1) + '. ' + txt(c.learn));
+            api.done(c.cheer || (want.length ? '🎯 Mission complete! ' : '🎉 Your code ran! ') + pick(cheers));
+          } else if (ed.value.trim() === String(c[lang]).trim()) {
+            mission.className = 'mission';
+            mission.innerHTML = '👀 <b>That’s the starting point.</b> Now change the code. 🎯 <b>Mission:</b> ' + (c.goal || ('make the output include ' + want.map(x => '<code>' + esc(x) + '</code>').join(' and ')));
+          } else {
+            tries++;
+            mission.className = 'mission retry';
+            mission.innerHTML = '🔧 <b>It ran, but the mission isn’t done yet.</b> Still missing from the output: ' + missing.map(x => '<code>' + esc(x) + '</code>').join(', ') + (tries >= 2 && c.hint ? '<br>💡 <b>Hint:</b> ' + c.hint : '') + (tries === 1 && c.hint ? '<br><small>One more try and Bit will offer a hint.</small>' : '');
+            if (tries >= 4 && !api.isDone()) mission.append(h('div', {}, h('button', { class: 'btn small soft', onclick: () => { api.wisdom('I parked this mission to come back to later: ' + txt(c.goal || c.title || 'code mission') + '.'); api.done('Parked for now. Come back when you’re ready! 🅿️'); mission.innerHTML = '🅿️ Parked. You can still crack it any time.'; } }, 'Park this mission for now')));
+          }
+        } else if (!ok && api) { errs++; if (mission && errs >= 2 && c.hint) { mission.className = 'mission retry'; mission.innerHTML = '🐞 Errors are clues: read the <b>last line</b> of the message first.<br>💡 <b>Hint:</b> ' + c.hint; } }
       } }, '▶ Run');
       bar.append(runBtn, h('button', { onclick: () => { ed.value = c[lang]; out.classList.remove('show'); } }, 'Reset code'));
     } else {
@@ -326,6 +341,7 @@
     box.append(bar, edHolder);
     if (stdin && runnable) box.append(stdinLabel, stdin);
     box.append(out);
+    if (mission) box.append(mission);
     setLang(lang);
     return box;
   }
