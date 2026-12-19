@@ -101,6 +101,7 @@
         h('nav', { class: 'topnav', 'aria-label': 'Site' },
           pathSwitch(),
           h('a', { class: 'pill', href: 'index.html' }, '🗺️', h('span', { class: 'lbl' }, 'Map')),
+          h('a', { class: 'pill', href: 'glossary.html' }, '🔤', h('span', { class: 'lbl' }, 'Glossary')),
           h('a', { class: 'pill', href: 'journey.html' }, '💎', h('span', { class: 'lbl' }, 'My journey')))));
     document.body.prepend(bar);
   }
