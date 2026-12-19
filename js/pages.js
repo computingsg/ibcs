@@ -94,7 +94,7 @@
     document.title = `${m.id} ${m.title} · Mira's Code Quest`;
     const root = $('#app'); setModColors(document.body, m);
     root.innerHTML = `
-      <section class="mhero" style="--c:${m.color};--cs:${m.soft}"><div class="wrap"><div class="inner">
+      <section class="mhero" style="--c:${m.color};--cs:${m.soft};--cd:${m.dark}"><div class="wrap"><div class="inner">
         <div>
           <p class="crumbs"><a href="index.html">🗺️ Map</a> › ${m.id}</p>
           <span class="badge">${m.id}</span> ${m.hl ? '<span class="hl big">HL only</span>' : ''}
@@ -143,11 +143,11 @@
     const qi = allQ.findIndex(x => x.q.id === q.id), prev = allQ[qi - 1], nxt = allQ[qi + 1];
     root.innerHTML = `<div class="wrap">
       <p class="crumbs"><a href="index.html">🗺️ Map</a> › <a href="module.html?m=${m.id}">${m.id} ${m.title}</a> › ${q.id}</p>
-      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><img src="${Q.charImg(m.id.toLowerCase() + '.jpg')}" data-ch="${m.id.toLowerCase()}.jpg" alt="" style="width:110px;aspect-ratio:16/10;object-fit:cover;border-radius:14px;box-shadow:var(--shadow)"><div><small style="font-weight:800;color:${m.color}">${m.emoji} ${m.land.toUpperCase()} · QUEST ${q.id}</small><h1 style="margin:0">${q.title} ${q.hl ? '<span class="hl big">HL</span>' : ''}</h1></div></div>
-      <div class="lesson-layout"><aside class="toc" aria-label="Cases in this quest"><h4>Cases in this quest</h4><nav id="toc"></nav>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><img src="${Q.charImg(m.id.toLowerCase() + '.jpg')}" data-ch="${m.id.toLowerCase()}.jpg" alt="" style="width:110px;aspect-ratio:16/10;object-fit:cover;border-radius:14px;box-shadow:var(--shadow)"><div><small style="font-weight:800;color:${m.dark}">${m.emoji} ${m.land.toUpperCase()} · QUEST ${q.id}</small><h1 style="margin:0">${q.title} ${q.hl ? '<span class="hl big">HL</span>' : ''}</h1></div></div>
+      <div class="lesson-layout"><aside class="toc" aria-label="Cases in this quest"><h2 class="toc-h">Cases in this quest</h2><nav id="toc"></nav>
         <div style="margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px">
         <button class="btn soft small" id="qreset">↺ Reset this quest</button></div></aside>
-      <main id="cases"></main></div>
+      <div id="cases"></div></div>
       <div class="row" style="justify-content:space-between;margin-top:10px">${prev ? `<a class="btn soft" href="lesson.html?q=${prev.q.id}">← ${prev.q.id} ${prev.q.title}</a>` : '<span></span>'}${nxt ? `<a class="btn mod" href="lesson.html?q=${nxt.q.id}">${nxt.q.id} ${nxt.q.title} →</a>` : ''}</div>
     </div>`;
     $('#qreset').onclick = () => { if (confirm(`Reset everything in quest ${q.id}?`)) { q.cases.forEach(c => Store.resetPrefix(c[0] + '/')); location.reload(); } };
@@ -211,7 +211,7 @@
       MODS().forEach(m => {
         const p = Progress.sum(Progress.moduleCases(m, includeHL()));
         const d = h('a', { class: 'panel', href: 'module.html?m=' + m.id, style: `text-decoration:none;display:flex;gap:12px;align-items:center;border-color:${m.soft}` });
-        d.innerHTML = `<span class="ring" style="position:relative;width:58px;height:58px;display:grid;place-items:center;flex:none">${ring(p.pct, m.color).replace('<svg', '<svg style="position:absolute;inset:0;width:58px;height:58px;transform:rotate(-90deg)"')}</span><span><b style="color:${m.color}">${m.id}</b> ${m.title}<br><small style="color:var(--ink-3)">${p.done}/${p.total} activities</small></span>`;
+        d.innerHTML = `<span class="ring" style="position:relative;width:58px;height:58px;display:grid;place-items:center;flex:none">${ring(p.pct, m.color).replace('<svg', '<svg style="position:absolute;inset:0;width:58px;height:58px;transform:rotate(-90deg)"')}</span><span><b style="color:${m.dark}">${m.id}</b> ${m.title}<br><small style="color:var(--ink-3)">${p.done}/${p.total} activities</small></span>`;
         mods.append(d);
       });
       const counts = {}; Object.values(Store.db.journal).forEach(j => { counts[j.lp] = (counts[j.lp] || 0) + 1; });

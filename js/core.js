@@ -175,7 +175,7 @@
     return `<svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="${r}" fill="none" stroke="#eee" stroke-width="5"/><circle cx="25" cy="25" r="${r}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct / 100)}"/></svg><b>${pct}%</b>`;
   }
 
-  function setModColors(el, mod) { el.style.setProperty('--c', mod.color); el.style.setProperty('--cs', mod.soft); el.style.setProperty('--mod', mod.color); }
+  function setModColors(el, mod) { el.style.setProperty('--c', mod.color); el.style.setProperty('--cs', mod.soft); el.style.setProperty('--mod', mod.color); el.style.setProperty('--cd', mod.dark || mod.color); }
 
   window.Q = { Store, Progress, $, $$, h, esc, qs, modById, questById, shuffle, toast, celebrate, confetti, track, ring, pick, cheers, oops, setModColors, charImg };
 

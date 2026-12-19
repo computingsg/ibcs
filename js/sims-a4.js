@@ -5,7 +5,28 @@
   const R = window.W.register;
   const btn = (label, fn, cls) => h('button', { class: 'btn small ' + (cls || 'soft'), onclick: fn }, label);
   const COL = ['#FF6B6B', '#3A9BFF', '#22C55E', '#F59E0B', '#9B5DE5', '#EC4899'];
-  function canvas(w, hgt) { const c = h('canvas', { width: w, height: hgt }); return c; }
+  function canvas(w, hgt) {
+    const c = h('canvas', { width: w, height: hgt, tabindex: 0, role: 'application', 'aria-label': 'Interactive chart. Use the arrow keys to move the cursor and press Enter to place or select a point.' });
+    // keyboard access: arrows move a cursor, Enter/Space acts like a tap at that spot
+    let kx = w / 2, ky = hgt / 2, live = null, dot = null;
+    const show = () => {
+      if (!live) { live = h('div', { class: 'kbd-status', 'aria-live': 'polite' }); c.after(live); }
+      if (!dot) { dot = h('div', { class: 'kbd-cursor', 'aria-hidden': 'true' }); c.parentNode.style.position = 'relative'; c.parentNode.append(dot); }
+      const r = c.getBoundingClientRect(), pr = c.parentNode.getBoundingClientRect();
+      dot.style.left = (r.left - pr.left + kx * r.width / w) + 'px'; dot.style.top = (r.top - pr.top + ky * r.height / hgt) + 'px'; dot.style.display = 'block';
+      live.textContent = `Keyboard cursor at ${Math.round(kx / w * 100)}% across, ${Math.round((1 - ky / hgt) * 100)}% up. Press Enter to place a point here.`;
+    };
+    c.addEventListener('keydown', e => {
+      const step = e.shiftKey ? 40 : 12;
+      if (e.key === 'ArrowLeft') kx = Math.max(0, kx - step); else if (e.key === 'ArrowRight') kx = Math.min(w, kx + step);
+      else if (e.key === 'ArrowUp') ky = Math.max(0, ky - step); else if (e.key === 'ArrowDown') ky = Math.min(hgt, ky + step);
+      else if (e.key === 'Enter' || e.key === ' ') { const r = c.getBoundingClientRect(); c.dispatchEvent(new PointerEvent('pointerdown', { clientX: r.left + kx * r.width / w, clientY: r.top + ky * r.height / hgt, bubbles: true })); e.preventDefault(); show(); return; }
+      else return;
+      e.preventDefault(); show();
+    });
+    c.addEventListener('blur', () => { if (dot) dot.style.display = 'none'; });
+    return c;
+  }
   function pos(cv, e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; }
   function axes(ctx, W, H, xl, yl) { ctx.strokeStyle = '#ccc'; ctx.beginPath(); ctx.moveTo(30, 10); ctx.lineTo(30, H - 25); ctx.lineTo(W - 10, H - 25); ctx.stroke(); ctx.fillStyle = '#7a7697'; ctx.font = '12px Nunito'; ctx.fillText(xl, W - 10 - ctx.measureText(xl).width, H - 8); ctx.save(); ctx.translate(14, 10 + ctx.measureText(yl).width); ctx.rotate(-Math.PI / 2); ctx.fillText(yl, 0, 0); ctx.restore(); }
 
@@ -57,7 +78,7 @@
         else info.textContent = 'Tap anywhere to drop a mystery fruit and let its neighbours vote.';
       }
       cv.addEventListener('pointerdown', e => { q = pos(cv, e); draw(); if (++queries >= 3) api.done('Neighbours consulted, fruit classified! 🍊'); });
-      body.append(h('div', { class: 'controls' }, h('label', {}, 'k = ', h('input', { type: 'range', min: 1, max: 15, step: 2, value: 3, oninput: e => { k = +e.target.value; e.target.nextSibling.textContent = ' ' + k; draw(); } }), ' 3'), h('span', { style: `color:${COL[0]};font-weight:800` }, '● ' + labels[0]), h('span', { style: `color:${COL[1]};font-weight:800` }, '● ' + labels[1])), cv, info);
+      body.append(h('div', { class: 'controls' }, h('label', {}, 'k = ', h('input', { type: 'range', min: 1, max: 15, step: 2, value: 3, oninput: e => { k = +e.target.value; e.target.nextSibling.textContent = ' ' + k; draw(); } }), ' 3'), h('span', { style: 'font-weight:800' }, h('span', { style: `color:${COL[0]}`, 'aria-hidden': 'true' }, '● '), labels[0]), h('span', { style: 'font-weight:800' }, h('span', { style: `color:${COL[1]}`, 'aria-hidden': 'true' }, '● '), labels[1])), cv, info);
       draw();
     }
   });

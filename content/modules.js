@@ -1,7 +1,7 @@
 /* Syllabus map: IB DP Computer Science, first assessment 2027.
    hl:true marks Additional Higher Level (AHL) material. */
 window.MODULES = [
-  { id: 'A1', theme: 'A', title: 'Computer fundamentals', land: 'Silicon Workshop', color: '#FF6B6B', soft: '#FFE3E3', emoji: '🔧',
+  { id: 'A1', theme: 'A', title: 'Computer fundamentals', land: 'Silicon Workshop', color: '#FF6B6B', dark: '#aa4747', soft: '#FFE3E3', emoji: '🔧',
     question: 'What really happens inside a computer when you tap "Play"?',
     quests: [
       { id: 'A1.1', title: 'Computer hardware and operation', cases: [
@@ -31,7 +31,7 @@ window.MODULES = [
       { id: 'A1.4', title: 'Translation', hl: 1, cases: [
         ['A1.4.1', 'Interpreters, compilers, JIT and bytecode', 1] ] }
     ] },
-  { id: 'A2', theme: 'A', title: 'Networks', land: 'Packet Archipelago', color: '#3A9BFF', soft: '#DDEEFF', emoji: '🛰️',
+  { id: 'A2', theme: 'A', title: 'Networks', land: 'Packet Archipelago', color: '#3A9BFF', dark: '#286aaf', soft: '#DDEEFF', emoji: '🛰️',
     question: 'How does a message cross the planet in less than a blink?',
     quests: [
       { id: 'A2.1', title: 'Network fundamentals', cases: [
@@ -56,7 +56,7 @@ window.MODULES = [
         ['A2.4.3', 'Countermeasures', 1],
         ['A2.4.4', 'Encryption and digital certificates'] ] }
     ] },
-  { id: 'A3', theme: 'A', title: 'Databases', land: 'The Living Library', color: '#14B8A6', soft: '#D5F5F0', emoji: '📚',
+  { id: 'A3', theme: 'A', title: 'Databases', land: 'The Living Library', color: '#14B8A6', dark: '#0d776b', soft: '#D5F5F0', emoji: '📚',
     question: 'How can millions of records stay organized, correct and quick to find?',
     quests: [
       { id: 'A3.1', title: 'Database fundamentals', cases: [
@@ -82,7 +82,7 @@ window.MODULES = [
         ['A3.4.3', 'OLAP and data mining', 1],
         ['A3.4.4', 'Distributed databases', 1] ] }
     ] },
-  { id: 'A4', theme: 'A', title: 'Machine learning', land: 'The Learning Greenhouse', color: '#9B5DE5', soft: '#EEE3FB', emoji: '🌱',
+  { id: 'A4', theme: 'A', title: 'Machine learning', land: 'The Learning Greenhouse', color: '#9B5DE5', dark: '#7f4cbb', soft: '#EEE3FB', emoji: '🌱',
     question: 'How can a machine learn from examples, and how do we keep it fair?',
     quests: [
       { id: 'A4.1', title: 'Machine learning fundamentals', cases: [
@@ -107,7 +107,7 @@ window.MODULES = [
         ['A4.4.1', 'Ethics of machine learning'],
         ['A4.4.2', 'Living with everyday technology'] ] }
     ] },
-  { id: 'B1', theme: 'B', title: 'Computational thinking', land: "Thinker's Tower", color: '#F59E0B', soft: '#FEF0D2', emoji: '🧩',
+  { id: 'B1', theme: 'B', title: 'Computational thinking', land: "Thinker's Tower", color: '#F59E0B', dark: '#976106', soft: '#FEF0D2', emoji: '🧩',
     question: 'How do computer scientists turn a messy problem into a clear plan?',
     quests: [
       { id: 'B1.1', title: 'Approaches to computational thinking', cases: [
@@ -116,7 +116,7 @@ window.MODULES = [
         ['B1.1.3', 'Computational thinking in action'],
         ['B1.1.4', 'Tracing flowcharts'] ] }
     ] },
-  { id: 'B2', theme: 'B', title: 'Programming', land: 'The Code Studio', color: '#EC4899', soft: '#FCE1EF', emoji: '💻',
+  { id: 'B2', theme: 'B', title: 'Programming', land: 'The Code Studio', color: '#EC4899', dark: '#b33674', soft: '#FCE1EF', emoji: '💻',
     question: 'How do we write programs that are correct, clear and efficient?',
     quests: [
       { id: 'B2.1', title: 'Programming fundamentals', cases: [
@@ -143,7 +143,7 @@ window.MODULES = [
       { id: 'B2.5', title: 'File processing', cases: [
         ['B2.5.1', 'Reading and writing files'] ] }
     ] },
-  { id: 'B3', theme: 'B', title: 'Object-oriented programming', land: 'Blueprint Village', color: '#22C55E', soft: '#DCF7E6', emoji: '🧸',
+  { id: 'B3', theme: 'B', title: 'Object-oriented programming', land: 'Blueprint Village', color: '#22C55E', dark: '#157c3b', soft: '#DCF7E6', emoji: '🧸',
     question: 'Can we model the world as objects that work together?',
     quests: [
       { id: 'B3.1', title: 'Fundamentals of OOP for a single class', cases: [
@@ -159,7 +159,7 @@ window.MODULES = [
         ['B3.2.4', 'Composition and aggregation', 1],
         ['B3.2.5', 'Design patterns: singleton, factory, observer', 1] ] }
     ] },
-  { id: 'B4', theme: 'B', title: 'Abstract data types', land: 'Star Observatory', color: '#6366F1', soft: '#E3E4FD', emoji: '🔭', hl: 1,
+  { id: 'B4', theme: 'B', title: 'Abstract data types', land: 'Star Observatory', color: '#6366F1', dark: '#5456cc', soft: '#E3E4FD', emoji: '🔭', hl: 1,
     question: 'How do we design data structures that fit the problem perfectly?',
     quests: [
       { id: 'B4.1', title: 'Fundamentals of abstract data types', hl: 1, cases: [

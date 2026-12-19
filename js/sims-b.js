@@ -145,7 +145,7 @@
         out.textContent = F.map(([name, f]) => `${name.padEnd(10)} ${Math.round(f(n)).toLocaleString().padStart(16)} steps`).join('\n') + `\n(n = ${n})`;
         if (++moves > 5) api.done('You felt the difference between growth rates! 🚀');
       }
-      body.append(h('div', { class: 'controls' }, h('label', {}, 'n = ', h('input', { type: 'range', min: 2, max: 40, value: 16, oninput: e => { n = +e.target.value; e.target.nextSibling.textContent = ' ' + n; draw(); } }), ' 16'), ...F.map(([nm, , col]) => h('span', { style: `color:${col};font-weight:900;font-size:.85rem` }, '— ' + nm))), cv, out);
+      body.append(h('div', { class: 'controls' }, h('label', {}, 'n = ', h('input', { type: 'range', min: 2, max: 40, value: 16, oninput: e => { n = +e.target.value; e.target.nextSibling.textContent = ' ' + n; draw(); } }), ' 16'), ...F.map(([nm, , col]) => h('span', { style: 'font-weight:900;font-size:.85rem' }, h('span', { style: `color:${col}`, 'aria-hidden': 'true' }, '■ '), nm))), cv, out);
       draw();
     }
   });

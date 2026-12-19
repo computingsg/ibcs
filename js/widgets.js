@@ -80,18 +80,20 @@
   });
 
   /* ---------- multi (select all that apply) ---------- */
+  const txt = x => String(x).replace(/<[^>]+>/g, '');
+  const LATER = '<br><span class="gem">💎 Crack it and this slip becomes a wisdom gem</span>';
   register('multi', {
     render(body, c, api) {
       body.append(h('p', { class: 'prompt', html: c.q + ' <small>(choose all that apply)</small>' }));
       const chips = h('div', { class: 'chips' }); body.append(chips);
-      const sel = new Set();
+      const sel = new Set(); const slips = new Set();
       c.options.forEach((o, i) => chips.append(h('button', { class: 'chip', 'aria-pressed': 'false', onclick: e => { const b = e.currentTarget; sel.has(i) ? sel.delete(i) : sel.add(i); b.classList.toggle('sel'); b.setAttribute('aria-pressed', String(sel.has(i))); b.classList.remove('ok', 'no'); } , html: o })));
       const f = feedback(body);
       body.append(h('div', { class: 'row' }, h('button', { class: 'btn small mod', onclick: () => {
         const ans = new Set(c.answers); let right = 0, wrong = 0;
         $$('.chip', chips).forEach((b, i) => { b.classList.remove('ok', 'no'); if (sel.has(i)) { if (ans.has(i)) { b.classList.add('ok'); right++; } else { b.classList.add('no'); wrong++; } } });
-        if (right === ans.size && !wrong) { say(f, true, '✅ ' + c.why); api.done(); }
-        else { say(f, false, `🔍 You found ${right} of ${ans.size}${wrong ? `, and ${wrong} ${wrong > 1 ? 'are' : 'is'} a red herring` : ''}. ${c.hint || 'Keep investigating!'}<br><span class="gem">💎 Wisdom gem saved</span>`); api.wisdom(c.why); }
+        if (right === ans.size && !wrong) { say(f, true, '✅ ' + c.why); if (slips.size) api.wisdom('Red herrings I fell for: ' + [...slips].map(i => '“' + txt(c.options[i]) + '”').join(', ') + '. ' + txt(c.why)); api.done(); }
+        else { sel.forEach(i => { if (!ans.has(i)) slips.add(i); }); say(f, false, `🔍 You found ${right} of ${ans.size}${wrong ? `, and ${wrong} ${wrong > 1 ? 'are' : 'is'} a red herring (red)` : ''}. ${c.hint || 'Keep investigating!'}${LATER}`); }
       } }, 'Check my picks')));
       if (api.isDone()) { c.answers.forEach(i => $$('.chip', chips)[i].classList.add('ok')); say(f, true, '✅ ' + c.why); }
     }
@@ -100,6 +102,7 @@
   /* ---------- order ---------- */
   register('order', {
     render(body, c, api) {
+      let tries = 0;
       if (c.q) body.append(h('p', { class: 'prompt', html: c.q }));
       let items = api.isDone() ? c.items.slice() : shuffle(c.items);
       if (!api.isDone()) while (items.length > 1 && items.every((x, i) => x === c.items[i])) items = shuffle(c.items);
@@ -118,8 +121,8 @@
       body.append(h('div', { class: 'row' }, h('button', { class: 'btn small mod', onclick: () => {
         const lis = $$('li', ol); let ok = 0;
         items.forEach((t, i) => { const good = t === c.items[i]; lis[i].classList.toggle('ok', good); if (good) ok++; });
-        if (ok === items.length) { say(f, true, '✅ ' + (c.why || 'Perfect sequence!')); api.done(); }
-        else { say(f, false, `🧩 ${ok} of ${items.length} are in the right spot (they turned green). ${c.hint || ''}<br><span class="gem">💎 Wisdom gem saved</span>`); api.wisdom(c.why || ('Correct order: ' + c.items.join(' → ').replace(/<[^>]+>/g, ''))); }
+        if (ok === items.length) { say(f, true, '✅ ' + (c.why || 'Perfect sequence!')); if (tries) api.wisdom((c.why ? txt(c.why) + ' ' : '') + 'It took me ' + (tries + 1) + ' tries to find the order: ' + c.items.map(txt).join(' → ')); api.done(); }
+        else { tries++; say(f, false, `🧩 ${ok} of ${items.length} are in the right spot (they turned green). ${c.hint || 'Ask yourself: what must already be true before each step can happen?'}${LATER}`); }
       } }, 'Check order')));
       if (api.isDone()) say(f, true, '✅ ' + (c.why || 'Perfect sequence!'));
     }
@@ -133,14 +136,14 @@
       const grid = h('div', { class: 'matchgrid' }), lc = h('div', { class: 'col' }), rc = h('div', { class: 'col' });
       grid.append(lc, rc); body.append(grid);
       const f = feedback(body);
-      let selL = null, solved = new Set(), misses = 0;
-      const finish = () => { if (solved.size === c.pairs.length) { say(f, true, '✅ ' + (c.why || 'All matched. Great memory and reasoning!')); api.done(); } };
+      let selL = null, solved = new Set(), misses = 0; const slips = [];
+      const finish = () => { if (solved.size === c.pairs.length) { say(f, true, '✅ ' + (c.why || 'All matched. Great memory and reasoning!')); if (slips.length) api.wisdom(slips.slice(0, 3).map(([l, r]) => '“' + txt(c.pairs[l][0]) + '” is ' + txt(c.pairs[l][1]) + ', not ' + txt(c.pairs[r][1])).join('. ') + '.' + (c.why ? ' ' + txt(c.why) : '')); api.done(); } };
       L.forEach(o => lc.append(h('button', { class: 'mitem', 'data-i': o.i, html: o.t, onclick: e => { if (solved.has(o.i)) return; $$('.mitem', lc).forEach(x => x.classList.remove('sel')); e.currentTarget.classList.add('sel'); selL = o.i; } })));
       R.forEach(o => rc.append(h('button', { class: 'mitem', 'data-i': o.i, html: o.t, onclick: e => {
         if (selL == null || solved.has(o.i)) { if (selL == null) toast('First tap an item on the left 👈'); return; }
         const b = e.currentTarget, lb = $(`.mitem[data-i="${selL}"]`, lc);
         if (o.i === selL) { solved.add(o.i); b.classList.add('ok'); lb.classList.add('ok'); lb.classList.remove('sel'); selL = null; f.className = 'feedback'; finish(); }
-        else { misses++; b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 400); say(f, false, '🤔 Not a match. ' + (c.hint || 'Think about what each one is <em>for</em>.')); if (misses === 2) api.wisdom('Matches: ' + c.pairs.map(p => p[0] + ' → ' + p[1]).join('; ').replace(/<[^>]+>/g, '')); }
+        else { misses++; b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 400); if (!slips.some(x => x[0] === selL)) slips.push([selL, o.i]); say(f, false, '🤔 Not a match. ' + (c.hint || 'Think about what each one is <em>for</em>.') + LATER); }
       } })));
       if (api.isDone()) { $$('.mitem', grid).forEach(b => b.classList.add('ok')); c.pairs.forEach((_, i) => solved.add(i)); say(f, true, '✅ ' + (c.why || 'All matched.')); }
     }
@@ -153,18 +156,18 @@
       const pool = h('div', { class: 'chips' }); body.append(pool);
       const bins = h('div', { class: 'bins' }); body.append(bins);
       const f = feedback(body);
-      let sel = null; const place = {};
+      let sel = null; const place = {}; const slips = {};
       const items = shuffle(c.items.map((it, i) => ({ t: it[0], b: it[1], i })));
-      const chipFor = it => h('button', { class: 'chip', 'data-i': it.i, html: it.t, onclick: e => { $$('.chip', body).forEach(x => x.classList.remove('sel')); sel = it.i; e.currentTarget.classList.add('sel'); } });
+      const chipFor = it => h('button', { class: 'chip', 'data-i': it.i, html: it.t, onclick: e => { e.stopPropagation(); $$('.chip', body).forEach(x => x.classList.remove('sel')); sel = it.i; e.currentTarget.classList.add('sel'); } });
       items.forEach(it => pool.append(chipFor(it)));
       c.bins.forEach((name, bi) => bins.append(h('div', { class: 'bin', role: 'button', tabindex: '0', onclick: e => {
         if (sel == null) return; const chip = $(`.chip[data-i="${sel}"]`, body); chip.classList.remove('sel', 'ok', 'no'); e.currentTarget.append(chip); place[sel] = bi; sel = null;
       }, onkeydown: e => { if (e.key === 'Enter') e.currentTarget.click(); } }, h('b', { html: name }))));
       body.append(h('div', { class: 'row' }, h('button', { class: 'btn small mod', onclick: () => {
         let ok = 0, wrong = [];
-        c.items.forEach((it, i) => { const chip = $(`.chip[data-i="${i}"]`, body); chip.classList.remove('ok', 'no'); if (place[i] === undefined) return; if (place[i] === it[1]) { chip.classList.add('ok'); ok++; } else { chip.classList.add('no'); wrong.push(it[0]); } });
-        if (ok === c.items.length) { say(f, true, '✅ ' + (c.why || 'Everything is in the right place!')); api.done(); }
-        else { const left = c.items.length - ok - wrong.length; say(f, false, `🔎 ${ok} correct${wrong.length ? `, ${wrong.length} in the wrong bin (red)` : ''}${left ? `, ${left} still to place` : ''}. Tap a chip, then a bin, to move it.${wrong.length ? '<br><span class="gem">💎 Wisdom gem saved</span>' : ''}`); if (wrong.length) api.wisdom((c.why || '') + ' Sorted: ' + c.items.map(it => it[0].replace(/<[^>]+>/g, '') + ' → ' + c.bins[it[1]].replace(/<[^>]+>/g, '')).join('; ')); }
+        c.items.forEach((it, i) => { const chip = $(`.chip[data-i="${i}"]`, body); chip.classList.remove('ok', 'no'); if (place[i] === undefined) return; if (place[i] === it[1]) { chip.classList.add('ok'); ok++; } else { chip.classList.add('no'); wrong.push(it); if (slips[i] === undefined) slips[i] = place[i]; } });
+        if (ok === c.items.length) { say(f, true, '✅ ' + (c.why || 'Everything is in the right place!')); const ks = Object.keys(slips); if (ks.length) api.wisdom(ks.slice(0, 3).map(i => '“' + txt(c.items[i][0]) + '” belongs under ' + txt(c.bins[c.items[i][1]]) + ', not ' + txt(c.bins[slips[i]]) + (c.items[i][2] ? ' (' + txt(c.items[i][2]) + ')' : '')).join('. ') + '.' + (c.why ? ' ' + txt(c.why) : '')); api.done(); }
+        else { const left = c.items.length - ok - wrong.length; say(f, false, `🔎 ${ok} correct${wrong.length ? `, ${wrong.length} in the wrong bin (red)` : ''}${left ? `, ${left} still to place` : ''}. Tap a chip, then a bin, to move it.${wrong.length && wrong[0][2] ? '<br>💡 Clue for “' + wrong[0][0] + '”: ' + wrong[0][2] : ''}${wrong.length ? LATER : ''}`); }
       } }, 'Check bins')));
       if (api.isDone()) { c.items.forEach((it, i) => { const chip = $(`.chip[data-i="${i}"]`, body); chip.classList.add('ok'); bins.children[it[1]].append(chip); }); say(f, true, '✅ ' + (c.why || 'Sorted!')); }
     }
@@ -177,15 +180,15 @@
       if (c.q) body.append(h('p', { class: 'prompt', html: c.q }));
       const grid = h('div', { class: 'fillgrid' }); body.append(grid);
       const inputs = c.blanks.map((b, i) => { const inp = h('input', { class: 'inp', 'aria-label': b[0].replace(/<[^>]+>/g, ''), autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', inputmode: b[2] || 'text' }); grid.append(h('label', { html: b[0] }), inp); return inp; });
-      const f = feedback(body);
+      const f = feedback(body); const slips = new Set();
       const check = () => {
         let ok = 0;
-        c.blanks.forEach((b, i) => { const ans = [].concat(b[1]).map(a => norm(a, c)); const good = ans.includes(norm(inputs[i].value, c)); inputs[i].classList.toggle('ok', good); inputs[i].classList.toggle('no', !good && inputs[i].value !== ''); if (good) ok++; });
-        if (ok === c.blanks.length) { say(f, true, '✅ ' + (c.why || 'Cracked it!')); api.done(); }
-        else { say(f, false, `🔐 ${ok} of ${c.blanks.length} correct. ${c.hint || ''}<br><span class="gem">💎 Wisdom gem saved</span>`); api.wisdom((c.why || '') + ' Answers: ' + c.blanks.map(b => b[0].replace(/<[^>]+>/g, '') + ' = ' + [].concat(b[1])[0]).join('; ')); }
+        c.blanks.forEach((b, i) => { const ans = [].concat(b[1]).map(a => norm(a, c)); const good = ans.includes(norm(inputs[i].value, c)); inputs[i].classList.toggle('ok', good); inputs[i].classList.toggle('no', !good && inputs[i].value !== ''); if (good) ok++; else if (inputs[i].value !== '') slips.add(i); });
+        if (ok === c.blanks.length) { say(f, true, '✅ ' + (c.why || 'Cracked it!')); if (slips.size) api.wisdom('I slipped on: ' + [...slips].map(i => txt(c.blanks[i][0]) + ' = ' + [].concat(c.blanks[i][1])[0]).join('; ') + '.' + (c.why ? ' ' + txt(c.why) : '')); api.done(); }
+        else { say(f, false, `🔐 ${ok} of ${c.blanks.length} correct (the red ones need another look). ${c.hint || 'Work it out on paper, one step at a time.'}${LATER}`); }
       };
       inputs.forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') check(); }));
-      body.append(h('div', { class: 'row' }, h('button', { class: 'btn small mod', onclick: check }, 'Check'), c.reveal !== false ? h('button', { class: 'btn small soft', onclick: () => { c.blanks.forEach((b, i) => { inputs[i].value = [].concat(b[1])[0]; }); say(f, false, '👀 Answers revealed. Try re-doing it from scratch tomorrow to make it stick!'); } }, 'Show me') : null));
+      body.append(h('div', { class: 'row' }, h('button', { class: 'btn small mod', onclick: check }, 'Check'), c.reveal !== false ? h('button', { class: 'btn small soft', onclick: () => { c.blanks.forEach((b, i) => { inputs[i].value = [].concat(b[1])[0]; }); say(f, false, '👀 Answers revealed' + (c.why ? ': ' + c.why : '.') + ' Try re-doing it from scratch tomorrow to make it stick!'); api.wisdom('I asked to see these: ' + c.blanks.map(b => txt(b[0]) + ' = ' + [].concat(b[1])[0]).join('; ') + '.' + (c.why ? ' ' + txt(c.why) : '')); } }, 'Show me') : null));
       if (api.isDone()) { c.blanks.forEach((b, i) => { inputs[i].value = [].concat(b[1])[0]; inputs[i].classList.add('ok'); }); say(f, true, '✅ ' + (c.why || 'Cracked it!')); }
     }
   });
@@ -241,12 +244,12 @@
       const lines = c.code.split('\n');
       const box = h('div', { class: 'code' }, h('div', { class: 'bar' }, h('span', { class: 'lang ' + c.lang }, c.lang === 'py' ? 'Python' : c.lang), h('span', {}, 'Tap the line with the bug')));
       const pre = h('pre'); box.append(pre); body.append(box);
-      const f = feedback(body);
+      const f = feedback(body); const slips = [];
       lines.forEach((ln, i) => {
         const row = h('div', { style: 'cursor:pointer;border-radius:6px;padding:0 4px', html: `<span style="color:#7f78a8;user-select:none">${String(i + 1).padStart(2, ' ')}  </span>` + window.highlight(ln, c.lang) + '\n', onclick: () => {
           $$('div', pre).forEach(d => d.style.background = '');
-          if (i === c.line) { row.style.background = 'rgba(34,197,94,.3)'; say(f, true, '✅ ' + c.why); api.done('Bug squashed! 🐞'); }
-          else { row.style.background = 'rgba(224,71,91,.3)'; say(f, false, '🐛 That line looks innocent. ' + (c.hint || 'Trace the program with a small example.') + '<br><span class="gem">💎 Wisdom gem saved</span>'); api.wisdom(c.why); }
+          if (i === c.line) { row.style.background = 'rgba(34,197,94,.3)'; say(f, true, '✅ ' + c.why); if (slips.length) api.wisdom('I first suspected line ' + slips.join(' and line ') + ', but the bug was on line ' + (c.line + 1) + '. ' + txt(c.why)); api.done('Bug squashed! 🐞'); }
+          else { if (!slips.includes(i + 1)) slips.push(i + 1); row.style.background = 'rgba(224,71,91,.3)'; say(f, false, '🐛 That line looks innocent. ' + (c.hint || 'Trace the program with a small example.') + LATER); }
         } });
         pre.append(row);
       });
