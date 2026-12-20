@@ -5,6 +5,12 @@
   const MODS = () => window.MODULES;
   const LP = () => window.LEARNER_PROFILE;
   const includeHL = () => Store.path === 'HL';
+  const PLOT = id => (window.PLOT || {})[id];
+  const solved = id => !!(Store.getState(id + '.mystery') || {}).solved;
+  /* the cases of a land, flat, with what the mystery needs to know about each */
+  const landCases = m => { const out = []; m.quests.forEach(q => q.cases.forEach(c => out.push({ id: c[0], title: c[1], hl: !!c[2], q: q.id }))); return out; };
+  /* clues a learner must find before naming the culprit: the non-HL ones on the SL path (when the land has any), otherwise all */
+  const cluesNeeded = m => { const all = landCases(m); const core = all.some(c => !c.hl); return all.filter(c => includeHL() || !c.hl || !core); };
 
   /* ================= HOME ================= */
   function home() {
@@ -25,6 +31,7 @@
         <div class="panel" style="padding:20px">
           <h3>🕵️ How a case works</h3>
           <p>Every syllabus idea is a <b>case</b>. You meet a real-world mystery, investigate the clues, try something hands-on, and finish by reflecting. There are no exams here, just curiosity, experiments and lots of “aha!” moments.</p>
+          <p>Every land also hides a bigger <b>mystery</b>. Each case you crack uncovers one clue for the land’s case file, and when you have enough, you name the culprit.</p>
           <p>Got something wrong? Brilliant. Each slip becomes a <b>💎 wisdom gem</b> in your <a href="journey.html">Wisdom Book</a>, because great computer scientists learn the most from their bugs.</p>
         </div>
         <div class="panel" style="padding:20px">
@@ -46,6 +53,7 @@
     $('#stats').innerHTML = [
       ['🧭', s.pct + '%', 'of your ' + Store.path + ' journey'],
       ['🕵️', casesDone + '/' + all.length, 'cases cracked'],
+      ['🗂️', MODS().filter(m => solved(m.id)).length + '/' + MODS().length, 'land mysteries solved'],
       ['💎', gems, 'wisdom gems collected'],
       ['🪞', refl, 'reflections written'],
       ['🔥', Store.db.streak.days || 0, 'day learning streak']
@@ -77,6 +85,7 @@
         <span class="land">${m.emoji} ${m.land}</span>
         <h3>${m.title} ${m.hl ? '<span class="hl big">HL only</span>' : ''}</h3>
         <p class="q">${m.question}</p>
+        ${PLOT(m.id) ? `<p class="mys">${PLOT(m.id).icon} <b>Mystery:</b> ${PLOT(m.id).title}${solved(m.id) ? ' <span class="ok">solved ✓</span>' : ''}</p>` : ''}
         <ul>${m.quests.map(q => {
           const cs = q.cases.filter(c => includeHL() || !c[2]).map(c => c[0]);
           const done = cs.length && cs.every(Progress.caseComplete);
@@ -107,9 +116,46 @@
         </div>
         <img src="${Q.charImg(m.id.toLowerCase() + '.jpg')}" data-ch="${m.id.toLowerCase()}.jpg" alt="Illustration: Mira exploring ${esc(m.land)}">
       </div></div></section>
-      <div class="wrap"><div class="trail" id="trail"></div></div>`;
+      <div class="wrap"><section class="casefile" id="casefile" aria-label="The mystery of this land" hidden></section><div class="trail" id="trail"></div></div>`;
     $('#mreset').onclick = () => { if (confirm(`Reset all progress, reflections and wisdom gems for ${m.id}? This cannot be undone.`)) { Store.resetPrefix(m.id + '.'); toast(m.id + ' reset. A fresh adventure awaits!'); } };
+    const plot = PLOT(m.id), key = m.id + '.mystery';
+    let wrong = null;
+    const caseTime = id => Math.max(0, ...Progress.caseIds(id).map(a => Store.db.done[a] || 0));
+    const drawFile = () => {
+      const sec = $('#casefile'); if (!plot) return;
+      const all = landCases(m), need = cluesNeeded(m);
+      const found = all.filter(c => Progress.caseComplete(c.id) && plot.clues[c.id]);
+      const left = need.filter(c => !Progress.caseComplete(c.id));
+      const locked = all.filter(c => !Progress.caseComplete(c.id));
+      const voice = includeHL() ? 'hl' : 'sl', done = solved(m.id);
+      const old = $('.cf-board', sec), open = old ? old.open : location.hash === '#casefile';
+      const latest = found.slice().sort((a, b) => caseTime(b.id) - caseTime(a.id))[0];
+      const hlTag = c => c.hl ? ' <span class="hl">HL</span>' : '';
+      const link = c => `lesson.html?q=${c.q}#${c.id}`;
+      let end;
+      if (done) end = `<div class="cf-finale"><h3>🎉 Mystery solved</h3>${plot.finale.all}${plot.finale[voice]}</div>`;
+      else if (left.length) end = `<p class="cf-wait">🔍 <b>${left.length} more clue${left.length > 1 ? 's' : ''}</b> to find on your ${Store.path} path before you can name the culprit. Each case you crack uncovers one. <a class="btn mod small" href="${link(left[0])}">Hunt the next clue →</a></p>`;
+      else end = `<div class="cf-accuse"><h3>⚖️ Name the culprit</h3><p class="prompt">${plot.accuse.q}</p><div class="opts">${plot.accuse.options.map((o, i) => `<button class="opt${wrong && wrong.i === i ? ' wrong' : ''}" data-i="${i}"><span class="k">${'ABCD'[i]}</span><span>${o[0]}</span></button>`).join('')}</div>${wrong ? `<div class="feedback show bad" role="status"><b>Not quite, detective.</b> ${wrong.hint}<br><span class="gem">💎 Saved to your Wisdom Book. Check the evidence board and try again.</span></div>` : ''}</div>`;
+      sec.hidden = false;
+      sec.innerHTML = `
+        <header class="cf-head"><span class="ico" aria-hidden="true">${plot.icon}</span><div><small>The mystery of ${esc(m.land)}</small><h2>${plot.title}</h2></div><span class="cf-count">${done ? 'Solved ✓' : found.length + ' of ' + all.length + ' clues'}</span></header>
+        <div class="cf-premise">${plot.premise[voice]}</div>
+        ${latest && !done ? `<a class="cf-clue latest" href="${link(latest)}"><small>🧩 Latest clue · ${latest.id}${hlTag(latest)} · ${esc(latest.title)}</small><span>${plot.clues[latest.id]}</span></a>` : ''}
+        <details class="cf-board"${open ? ' open' : ''}><summary>🗂️ Evidence board <small>${found.length} found${locked.length ? ', ' + locked.length + ' still hidden' : ''}</small></summary>
+          ${found.length ? `<div class="cf-clues">${found.map(c => `<a class="cf-clue" href="${link(c)}"><small>🧩 ${c.id}${hlTag(c)} · ${esc(c.title)}</small><span>${plot.clues[c.id]}</span></a>`).join('')}</div>` : '<p class="empty">No clues yet. Crack your first case and the board starts to fill.</p>'}
+          ${locked.length ? `<p class="cf-locked"><b>Still hidden:</b> ${locked.map(c => `<a href="${link(c)}" class="${c.hl ? 'hl-item' : ''}" title="${esc(c.title)}">🔒 ${c.id}</a>`).join(' ')}</p>` : ''}
+          ${!includeHL() && all.some(c => c.hl) && need.length < all.length ? '<p class="cf-note">Clues from HL cases are a bonus on the SL path: nice to have, never needed to solve the mystery.</p>' : ''}
+        </details>${end}`;
+      $$('.cf-accuse .opt', sec).forEach(b => b.onclick = () => {
+        const i = +b.dataset.i, o = plot.accuse.options[i];
+        if (i === plot.accuse.answer) {
+          wrong = null; Store.setState(key, { solved: Date.now() }); Q.track('event/mystery-solved/' + m.id, plot.title);
+          draw(); celebrate('Mystery solved!', '', `You cracked <b>${plot.title}</b>. Every clue came from a case you worked through yourself. The ending is waiting in the case file.`);
+        } else { wrong = { i, hint: o[1] }; Store.addWisdom(key + '/' + i, plot.title, `<b>Not “${o[0]}”</b> ${o[1]}`); draw(); }
+      });
+    };
     const draw = () => {
+      drawFile();
       const p = Progress.sum(Progress.moduleCases(m, includeHL()));
       $('#pbar').style.width = p.pct + '%';
       $('#ptext').textContent = `${p.done} of ${p.total} activities done (${p.pct}%) on your ${Store.path} path.`;
@@ -130,6 +176,7 @@
       if (next) $('#mgo').href = next;
     };
     draw(); Store.onChange(draw);
+    if (location.hash === '#casefile' && plot) setTimeout(() => $('#casefile').scrollIntoView(), 60);
   }
 
   /* ================= QUEST / LESSON ================= */
@@ -155,6 +202,41 @@
     const content = (window.CONTENT || {});
     const arts = {}; let current = null;
     const N = q.cases.length;
+    const plot = PLOT(m.id), clueIds = plot ? landCases(m).map(c => c.id).filter(id => plot.clues[id]) : [];
+    const decorate = (id, body) => {
+      // the story: Mira's picture follows the SL/HL path, and some stories have an older voice on the HL path
+      const st = $('.story', body);
+      if (st) {
+        $$('.story img', body).forEach(i => { i.dataset.ch = 'mira.jpg'; i.src = Q.charImg('mira.jpg'); });
+        const alt = (window.HLSTORY || {})[id];
+        if (alt) {
+          const hv = st.cloneNode(true), box = hv.children[1], who = $('.who', box);
+          box.innerHTML = ''; if (who) box.append(who); box.insertAdjacentHTML('beforeend', alt);
+          st.classList.add('v-sl'); hv.classList.add('v-hl'); st.after(hv);
+        }
+      }
+      // a real, named event that shows the idea mattering outside the story
+      const ev = (window.EVIDENCE || {})[id];
+      if (ev) {
+        const box = h('div', { class: 'world real', html: `<b class="rt">${ev.t}</b><p>${ev.h}</p><p class="src">Source: <a href="${ev.src[1]}" target="_blank" rel="noopener">${esc(ev.src[0])}</a></p>` });
+        const slots = $$('.slot', body).filter(x => x.parentNode === body), last = slots[slots.length - 1];
+        if (last && $('.act.reflect', last)) last.before(box); else body.append(box);
+      }
+      // the land's running mystery: a strip on top, and the clue this case unlocks at the bottom
+      if (plot && plot.clues[id]) {
+        body.prepend(h('aside', { class: 'mystrip', html: `<span class="ico" aria-hidden="true">${plot.icon}</span><div><small>The mystery of ${esc(m.land)} · clue ${clueIds.indexOf(id) + 1} of ${clueIds.length}</small><b>${plot.title}</b></div><a href="module.html?m=${m.id}#casefile">Case file →</a>` }));
+        arts[id].clue = h('section', { class: 'cluecard', 'aria-live': 'polite' }); body.append(arts[id].clue);
+      }
+    };
+    const drawClue = (c, t, d, done) => {
+      const el = arts[c[0]].clue; if (!el) return;
+      const n = clueIds.indexOf(c[0]) + 1, bonus = c[2] && !includeHL() && cluesNeeded(m).every(x => x.id !== c[0]);
+      const state = done ? 'found' : 'locked'; if (el.dataset.state === state + t + d) return; el.dataset.state = state + t + d;
+      el.className = 'cluecard ' + state;
+      el.innerHTML = done
+        ? `<div class="ch"><span class="ico" aria-hidden="true">🧩</span><div><small>${bonus ? 'Bonus clue' : 'Clue'} ${n} of ${clueIds.length} · ${plot.title}</small><b>Clue uncovered!</b></div></div><p>${plot.clues[c[0]]}</p><a class="btn soft small" href="module.html?m=${m.id}#casefile">${plot.icon} Add it up in the case file</a>`
+        : `<div class="ch"><span class="ico" aria-hidden="true">🔒</span><div><small>${bonus ? 'Bonus clue' : 'Clue'} ${n} of ${clueIds.length} · ${plot.title}</small><b>A clue is hidden in this case</b></div></div><p>Finish the activities above (${t - d} to go) and it is yours.</p>`;
+    };
     q.cases.forEach((c, i) => {
       const art = h('article', { class: 'case' + (c[2] ? ' hl-item' : ''), id: c[0], tabindex: -1 });
       art.hidden = true;
@@ -182,6 +264,7 @@
         const art = arts[c[0]].art;
         const pct = t ? Math.round(100 * d / t) : 0; $('.progressbar i', art).style.width = pct + '%'; $('footer small', art).textContent = `${d} of ${t} activities complete${pct === 100 ? ' · Case cracked! 🎉' : ''}`;
         $('.casenav .next', art).classList.toggle('ready', done);
+        drawClue(c, t, d, done);
         $('.dots', art).innerHTML = q.cases.map(x => `<a href="#${x[0]}" class="${Progress.caseComplete(x[0]) ? 'done' : ''}${x[0] === c[0] ? ' here' : ''}" title="${x[0]} ${esc(x[1])}" aria-label="${x[0]} ${esc(x[1])}${Progress.caseComplete(x[0]) ? ' (cracked)' : ''}"></a>`).join('');
       });
       const act = $('#toc a.active'); if (act && act.scrollIntoView && getComputedStyle($('#toc')).display === 'flex') act.scrollIntoView({ block: 'nearest', inline: 'center' });
@@ -194,7 +277,7 @@
       const a = arts[id];
       if (!a.rendered) {
         a.rendered = true;
-        if (content[id]) window.W.renderBlocks(a.body, content[id], id);
+        if (content[id]) { window.W.renderBlocks(a.body, content[id], id); decorate(id, a.body); }
         else a.body.innerHTML = '<p class="empty">Mira is still mapping this case. Check back soon!</p>';
       }
       drawToc();
@@ -205,7 +288,9 @@
       const cid = e.detail.caseId;
       if (Progress.caseComplete(cid)) {
         const c = q.cases.find(x => x[0] === cid);
-        setTimeout(() => celebrate('Case ' + cid + ' cracked!', `“${c ? c[1] : cid}” solved. Mira and Bit are doing a victory dance. Ready for the next mystery?`), 500);
+        const clue = plot && plot.clues[cid];
+        const last = clue && !solved(m.id) && cluesNeeded(m).every(x => Progress.caseComplete(x.id));
+        setTimeout(() => celebrate('Case ' + cid + ' cracked!', '', `“${esc(c ? c[1] : cid)}” solved, and Mira and Bit are doing a victory dance.` + (clue ? `<span class="newclue"><b>🧩 New clue for ${plot.title}</b>${clue}</span>` : '') + (last ? `<a class="btn mod small" href="module.html?m=${m.id}#casefile">That was the last clue. Name the culprit ⚖️</a>` : '')), 500);
       }
     });
     window.addEventListener('hashchange', () => show(location.hash.slice(1), true));
@@ -237,7 +322,7 @@
       MODS().forEach(m => {
         const p = Progress.sum(Progress.moduleCases(m, includeHL()));
         const d = h('a', { class: 'panel', href: 'module.html?m=' + m.id, style: `text-decoration:none;display:flex;gap:12px;align-items:center;border-color:${m.soft}` });
-        d.innerHTML = `<span class="ring" style="position:relative;width:58px;height:58px;display:grid;place-items:center;flex:none">${ring(p.pct, m.color).replace('<svg', '<svg style="position:absolute;inset:0;width:58px;height:58px;transform:rotate(-90deg)"')}</span><span><b style="color:${m.dark}">${m.id}</b> ${m.title}<br><small style="color:var(--ink-3)">${p.done}/${p.total} activities</small></span>`;
+        d.innerHTML = `<span class="ring" style="position:relative;width:58px;height:58px;display:grid;place-items:center;flex:none">${ring(p.pct, m.color).replace('<svg', '<svg style="position:absolute;inset:0;width:58px;height:58px;transform:rotate(-90deg)"')}</span><span><b style="color:${m.dark}">${m.id}</b> ${m.title}<br><small style="color:var(--ink-3)">${p.done}/${p.total} activities${solved(m.id) ? ' · 🗂️ mystery solved' : ''}</small></span>`;
         mods.append(d);
       });
       const counts = {}; Object.values(Store.db.journal).forEach(j => { counts[j.lp] = (counts[j.lp] || 0) + 1; });
@@ -247,7 +332,7 @@
       const js = Object.entries(Store.db.journal).sort((a, b) => b[1].ts - a[1].ts);
       $('#journal').innerHTML = js.length ? js.map(([id, j]) => `<div class="gemcard" style="border-color:#f6e3c2"><small>${(LP()[j.lp] || {}).icon || '🪞'} ${esc(id.split('/')[0])} · ${esc(j.title || '')}</small><p style="white-space:pre-wrap">${esc(j.text)}</p><a href="${caseLink(id)}">Open case →</a></div>`).join('') : '<p class="empty">Your reflections will appear here.</p>';
     };
-    const caseLink = id => { const c = id.split('/')[0]; const q = c.split('.').slice(0, 2).join('.'); return `lesson.html?q=${q}#${c}`; };
+    const caseLink = id => { const c = id.split('/')[0]; if (c.endsWith('.mystery')) return `module.html?m=${c.split('.')[0]}#casefile`; const q = c.split('.').slice(0, 2).join('.'); return `lesson.html?q=${q}#${c}`; };
     const rs = $('#resets');
     MODS().forEach(m => rs.append(h('button', { class: 'btn soft small', onclick: () => { if (confirm(`Reset ${m.id} ${m.title}?`)) { Store.resetPrefix(m.id + '.'); toast(m.id + ' reset'); } } }, '↺ ' + m.id)));
     rs.append(h('button', { class: 'btn danger small', onclick: () => { if (confirm('Reset EVERYTHING: all progress, reflections and wisdom gems on this site? This cannot be undone.')) { Store.resetAll(); toast('Everything reset. A brand-new adventure begins! 🌅'); } } }, '⚠ Reset whole site'));

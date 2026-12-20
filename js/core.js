@@ -145,15 +145,15 @@
       if (++f < 110) requestAnimationFrame(step); else c.remove();
     })();
   }
-  function celebrate(title, text) {
+  function celebrate(title, text, html) {
     let m = $('#celebrate');
     if (!m) {
       m = h('div', { class: 'modal', id: 'celebrate', role: 'dialog', 'aria-modal': 'true', onclick: e => { if (e.target === m) m.classList.remove('on'); } },
-        h('div', { class: 'box' }, h('img', { src: charImg('celebrate.jpg'), 'data-ch': 'celebrate.jpg', alt: 'Mira jumping for joy' }), h('h2', {}), h('p', {}),
+        h('div', { class: 'box' }, h('img', { src: charImg('celebrate.jpg'), 'data-ch': 'celebrate.jpg', alt: 'Mira jumping for joy' }), h('h2', {}), h('p', { class: 'msg' }),
           h('button', { class: 'btn', onclick: () => m.classList.remove('on') }, 'Onwards! 🚀')));
       document.body.append(m);
     }
-    $('h2', m).textContent = title; $('p', m).textContent = text;
+    $('h2', m).textContent = title; if (html) $('p', m).innerHTML = html; else $('p', m).textContent = text;
     m.classList.add('on'); confetti(140); $('button', m).focus();
   }
 

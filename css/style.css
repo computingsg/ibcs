@@ -386,3 +386,64 @@ canvas[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3p
 .casenav .next.ready{animation:nudge 1.4s ease-in-out 3}
 @keyframes nudge{50%{transform:translateX(6px)}}
 .case:focus{outline:none}
+
+/* ---------- the land mystery: strip, clue card, real events, case file ---------- */
+body:not(.sl-mode) .v-sl{display:none}
+body.sl-mode .v-hl{display:none}
+.mystrip{display:flex;gap:12px;align-items:center;margin:0 0 6px;padding:8px 14px;border-radius:999px;background:#1f2540;color:#fff;font-size:.9rem;line-height:1.25}
+.mystrip .ico{font-size:1.3rem;flex:none}
+.mystrip div{flex:1;min-width:0}
+.mystrip small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#ffd75e}
+.mystrip b{font-family:var(--font-display);font-weight:800}
+.mystrip a{flex:none;color:#fff;font-weight:800;font-size:.82rem;text-decoration:none;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.mystrip a:hover{background:#fff;color:#1f2540}
+.cluecard{margin:30px 0 6px;border-radius:var(--r-md);padding:14px 16px;border:2px dashed #b9bdd6;background:#f6f7fc}
+.cluecard .ch{display:flex;gap:12px;align-items:center}
+.cluecard .ico{font-size:1.7rem;flex:none}
+.cluecard small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.cluecard b{font-family:var(--font-display);font-size:1.1rem}
+.cluecard p{margin:8px 0 0}
+.cluecard.locked p{color:var(--ink-3)}
+.cluecard.found{border:2px solid #1f2540;background:#fffbea;box-shadow:0 6px 0 #ffd75e;animation:pop .35s ease}
+.cluecard.found p{font-size:1.02rem;margin-bottom:12px}
+.world.real{background:linear-gradient(135deg,#fff7ed,#fef2f2);border-color:#f6d9c2}
+.world.real::before{content:'📰 It really happened';color:#b45309}
+.world.real .rt{display:block;font-family:var(--font-display);font-size:1.08rem;margin-top:2px}
+.world.real p{margin:.35em 0 0}
+.world.real .src{font-size:.8rem;color:var(--ink-3)}
+.modal .box .msg .newclue{display:block;text-align:left;margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:#fffbea;border:1.5px solid #f3d98a;font-size:.93rem}
+.modal .box .msg .newclue b{display:block;font-family:var(--font-display);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:#8f5400;margin-bottom:2px}
+.modal .box .msg .btn{margin:10px 0 2px}
+.modal .box{max-height:92vh;overflow:auto}
+.mcard .mys{font-size:.82rem;margin:6px 0 0;color:var(--ink-2)}
+.mcard .mys .ok{color:var(--good);font-weight:800;white-space:nowrap}
+.casefile{margin:34px 0 0;background:#1f2540;color:#fff;border-radius:var(--r-lg);padding:clamp(16px,2.6vw,28px);box-shadow:var(--shadow);scroll-margin-top:80px}
+.casefile .cf-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.casefile .cf-head .ico{font-size:2.2rem;flex:none}
+.casefile .cf-head div{flex:1;min-width:200px}
+.casefile .cf-head small{display:block;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ffd75e}
+.casefile .cf-head h2{margin:0;color:#fff;font-size:clamp(1.3rem,2.8vw,1.8rem)}
+.casefile .cf-count{flex:none;background:#ffd75e;color:#3a2a00;font-weight:900;font-size:.85rem;border-radius:999px;padding:5px 14px}
+.casefile .cf-premise{margin-top:12px;max-width:75ch;color:#e8eaf6}
+.casefile .cf-premise p{margin:.5em 0}
+.casefile .cf-clue{display:block;text-decoration:none;color:var(--ink);background:#fffbea;border-radius:12px;padding:10px 12px;border-left:5px solid #ffd75e;font-size:.93rem;line-height:1.45}
+.casefile .cf-clue small{display:block;font-weight:800;font-size:.72rem;color:#8f5400;margin-bottom:2px}
+.casefile .cf-clue.latest{margin-top:14px}
+.casefile .cf-clue:hover{transform:translateY(-2px)}
+.casefile .cf-board{margin-top:14px;background:rgba(255,255,255,.08);border-radius:14px;padding:4px 14px}
+.casefile .cf-board summary{cursor:pointer;font-weight:800;padding:10px 0;font-family:var(--font-display);font-size:1.05rem}
+.casefile .cf-board summary small{font-family:var(--font-body,inherit);font-weight:700;color:#c9cdea;margin-left:6px}
+.casefile .cf-clues{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px;margin:4px 0 12px}
+.casefile .cf-locked{font-size:.85rem;color:#c9cdea;line-height:2.1;margin:6px 0 10px}
+.casefile .cf-locked a{color:#fff;text-decoration:none;border:1.5px dashed rgba(255,255,255,.4);border-radius:999px;padding:2px 9px;white-space:nowrap;font-weight:700}
+.casefile .cf-locked a:hover{background:rgba(255,255,255,.15)}
+.casefile .cf-note,.casefile .empty{font-size:.85rem;color:#c9cdea}
+.casefile .cf-wait{margin:14px 0 0;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;color:#e8eaf6}
+.casefile .cf-wait .btn{background:#ffd75e;color:#3a2a00;margin-left:auto}
+.casefile .cf-accuse,.casefile .cf-finale{margin-top:16px;background:#fff;color:var(--ink);border-radius:14px;padding:14px 16px}
+.casefile .cf-accuse h3,.casefile .cf-finale h3{margin:0 0 6px}
+.casefile .cf-accuse .prompt{font-weight:800;margin:0 0 10px}
+.casefile .cf-finale{background:#fffbea;border:2px solid #ffd75e}
+.casefile .cf-finale p{max-width:78ch}
+.casefile .hl{font-size:.62rem}
+@media (max-width:560px){.mystrip{border-radius:16px;flex-wrap:wrap}.mystrip a{margin-left:auto}}
