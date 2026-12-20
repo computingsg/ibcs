@@ -27,6 +27,10 @@
     <div class="wrap">
       <div class="stats" id="stats"></div>
       <div id="map"></div>
+      <section class="ws-door"><img src="${Q.charImg('workshop.jpg')}" data-ch="workshop.jpg" alt="Mira holds up a small glowing globe in her workshop while Bit hovers beside her" loading="lazy">
+        <div><span class="tag">Bonus land</span><h2>🛠️ The Maker’s Workshop</h2>
+        <p>Ready to use what you know for someone else? Grow worlds from a single number, catch saboteurs with clever tests, boss around a very literal robot, then build an <b>impact portfolio</b> of things you made for real people.</p>
+        <div class="row"><a class="btn" href="workshop.html">Enter the workshop</a><a class="btn soft" href="portfolio.html">🌍 My impact portfolio</a></div></div></section>
       <section style="margin-top:46px" class="twocol">
         <div class="panel" style="padding:20px">
           <h3>🕵️ How a case works</h3>
@@ -316,6 +320,7 @@
         <img src="${Q.charImg('wisdom.jpg')}" data-ch="wisdom.jpg" alt="Mira writing in her glowing Wisdom Book" style="max-width:340px;justify-self:center;border-radius:50%">
       </section>
       <h2 style="margin-top:30px">🧭 Progress by land</h2><div class="grid8" id="mods" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))"></div>
+      <div class="panel ws-jrow" style="margin-top:18px;padding:16px 18px"><h3 style="margin:0 0 4px">🛠️ The Maker’s Workshop</h3><p style="margin:0 0 8px"><b>${Store.countDone('X1.')}</b> of 10 workshop missions done. Your impact portfolio is where the things you build for real people live.</p><div class="row" style="margin:0"><a class="btn soft small" href="workshop.html">Open the workshop</a><a class="btn soft small" href="portfolio.html">🌍 My impact portfolio</a></div></div>
       <h2 style="margin-top:36px">🌟 My learner profile sky</h2><p>Each reflection lights up a star. Which attributes are shining? Which would you like to grow next?</p><div class="constellation" id="sky"></div>
       <h2 style="margin-top:36px">💎 Wisdom Book</h2><p>Every mistake you made became one of these. Read them again, they are hard-won treasure.</p><div class="gems" id="gems"></div>
       <h2 style="margin-top:36px">🪞 Journal</h2><div class="gems" id="journal"></div>

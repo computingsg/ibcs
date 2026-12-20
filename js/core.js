@@ -100,9 +100,10 @@
           h('span', {}, "Mira's Code Quest", h('small', {}, 'IB Computer Science · 2027 syllabus'))),
         h('nav', { class: 'topnav', 'aria-label': 'Site' },
           pathSwitch(),
-          h('a', { class: 'pill', href: 'index.html' }, '🗺️', h('span', { class: 'lbl' }, 'Map')),
-          h('a', { class: 'pill', href: 'glossary.html' }, '🔤', h('span', { class: 'lbl' }, 'Glossary')),
-          h('a', { class: 'pill', href: 'journey.html' }, '💎', h('span', { class: 'lbl' }, 'My journey')))));
+          h('a', { class: 'pill', href: 'index.html', title: 'Map', 'aria-label': 'Map' }, '🗺️', h('span', { class: 'lbl' }, 'Map')),
+          h('a', { class: 'pill', href: 'glossary.html', title: 'Glossary', 'aria-label': 'Glossary' }, '🔤', h('span', { class: 'lbl' }, 'Glossary')),
+          h('a', { class: 'pill', href: 'workshop.html', title: 'Workshop', 'aria-label': 'Workshop' }, '🛠️', h('span', { class: 'lbl' }, 'Workshop')),
+          h('a', { class: 'pill', href: 'journey.html', title: 'My journey', 'aria-label': 'My journey' }, '💎', h('span', { class: 'lbl' }, 'My journey')))));
     document.body.prepend(bar);
   }
   function pathSwitch() {

@@ -44,7 +44,8 @@ button{font:inherit;cursor:pointer}
 .pathswitch{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
 .pathswitch button{border:0;background:none;padding:6px 12px;font-weight:800;font-size:.8rem;color:var(--ink-3)}
 .pathswitch button[aria-pressed=true]{background:var(--ink);color:#fff}
-@media (max-width:560px){.brand span{display:none}.pill .lbl{display:none}}
+@media (max-width:800px){.pill .lbl{display:none}}
+@media (max-width:560px){.brand span{display:none}}
 
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;border-radius:0 0 40px 40px;background:#fde7d8}
@@ -323,6 +324,7 @@ textarea.inp{width:100%;min-height:90px;resize:vertical}
 /* toast & celebration */
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-weight:800;z-index:200;transition:all .3s ease;box-shadow:var(--shadow-lg);max-width:92vw;text-align:center}
 .toast.on{transform:translateX(-50%);opacity:1}
+.toast{pointer-events:none}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:300}
 .modal{position:fixed;inset:0;z-index:250;background:rgba(36,33,58,.5);display:none;place-items:center;padding:16px}
 .modal.on{display:grid}
