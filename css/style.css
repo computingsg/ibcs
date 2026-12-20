@@ -532,3 +532,19 @@ a.gl:hover,a.gl:focus-visible{background:#ece7ff;text-decoration-style:solid}
 
 /* a short code sample inside a question or a paragraph: its own block, one statement per line */
 code.snip{display:block;white-space:pre;overflow-x:auto;margin:10px 0 4px;padding:10px 14px;border-radius:12px;background:#1e1b2e;color:#f3f0ff;font-size:.84rem;line-height:1.55;tab-size:4;-moz-tab-size:4;text-align:left;font-weight:400}
+/* home page glossary section */
+.gl-door{margin-top:34px;padding:clamp(16px,3vw,28px);border-radius:var(--r-lg);background:linear-gradient(135deg,#f4f1ff,#eef7ff);border:2px solid #ddd5ff;box-shadow:var(--shadow)}
+.gl-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.gl-head>div{flex:1 1 320px;min-width:0}
+.gl-head h2{margin:0 0 6px}
+.gl-head p{margin:0;max-width:70ch}
+.gl-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 12px}
+.gl-tools .inp{flex:1 1 220px;max-width:420px;padding:9px 12px}
+.gl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.gl-card{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 6px 10px;border-radius:16px;border:1.5px solid #e2dcff;background:#fff;color:var(--ink);text-decoration:none;font-size:.84rem;font-weight:700;line-height:1.2;text-align:center;transition:transform .15s,box-shadow .15s}
+.gl-card:hover,.gl-card:focus-visible{transform:translateY(-2px);box-shadow:0 6px 16px rgba(80,60,160,.18)}
+.gl-card img{width:96px;height:96px;max-width:100%;border-radius:12px;object-fit:cover;background:#f0edff}
+.gl-card span{overflow-wrap:anywhere}
+.gl-card small{font-weight:600;font-size:.72rem;color:var(--ink-3)}
+.gl-note{margin:10px 0 0;font-size:.86rem;color:var(--ink-3);min-height:1.2em}
+@media (prefers-reduced-motion:reduce){.gl-card{transition:none}}

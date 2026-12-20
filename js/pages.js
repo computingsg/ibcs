@@ -5,6 +5,7 @@
   const MODS = () => window.MODULES;
   const LP = () => window.LEARNER_PROFILE;
   const includeHL = () => Store.path === 'HL';
+  const VQ = ((document.currentScript && document.currentScript.src.match(/\?v=[\w.-]+/)) || [''])[0];
   const PLOT = id => (window.PLOT || {})[id];
   const solved = id => !!(Store.getState(id + '.mystery') || {}).solved;
   /* the cases of a land, flat, with what the mystery needs to know about each */
@@ -44,9 +45,56 @@
           <div class="lp-strip">${Object.values(LP()).map(a => `<span class="lp-chip" title="${esc(a.blurb)}">${a.icon} ${a.name}</span>`).join('')}</div>
         </div>
       </section>
+      <section class="gl-door" id="glossary" aria-labelledby="gl-h">
+        <div class="gl-head">
+          <div><h2 id="gl-h">📖 Glossary</h2>
+          <p>Met a word that sounds like robot-speak? Every key word of the course has a picture, a plain meaning and an example. Look one up, or pick a card and see if you can explain it before you peek.</p></div>
+          <a class="btn" href="glossary.html">Open the glossary</a>
+        </div>
+        <div class="gl-tools">
+          <input class="inp" type="search" id="gl-q" placeholder="Look up a word, such as recursion" aria-label="Look up a word in the glossary" autocomplete="off">
+          <button type="button" class="btn soft small" id="gl-more">🎲 Show other words</button>
+        </div>
+        <div class="gl-grid" id="gl-grid"></div>
+        <p class="gl-note" id="gl-note" role="status"></p>
+      </section>
     </div>`;
-    drawMap(); drawStats();
+    drawMap(); drawStats(); drawGlossary();
     Store.onChange(() => { drawMap(); drawStats(); });
+  }
+
+  /* Home page glossary section: a handful of picture cards, a look-up box, and a door to the full glossary. */
+  function drawGlossary() {
+    const grid = $('#gl-grid'), note = $('#gl-note'), box = $('#gl-q'), more = $('#gl-more');
+    if (!grid) return;
+    const start = () => {
+      const G = window.GLOSSARY || [];
+      if (!G.length) { more.hidden = true; box.hidden = true; return; }
+      const hlCases = new Set(); MODS().forEach(m => m.quests.forEach(q => q.cases.forEach(c => { if (c[2] || m.hl) hlCases.add(c[0]); })));
+      const count = () => (window.innerWidth < 560 ? 6 : 8);
+      const card = e => h('a', { class: 'gl-card', href: 'glossary.html#term-' + e.id },
+        h('img', { src: 'img/glossary/' + e.id + '.webp', alt: '', width: 96, height: 96, loading: 'lazy' }),
+        h('span', {}, e.t), h('small', {}, e.c + (hlCases.has(e.c) ? ' · HL' : '')));
+      const show = (list, text) => { grid.innerHTML = ''; list.forEach(e => grid.append(card(e))); note.textContent = text; };
+      const lucky = () => {
+        const pool = includeHL() ? G : G.filter(e => !hlCases.has(e.c));
+        show(Q.shuffle(pool.slice()).slice(0, count()), count() + ' of ' + G.length + ' words. Tap a card to open it.');
+      };
+      const find = () => {
+        const q = box.value.trim().toLowerCase();
+        if (!q) { lucky(); return; }
+        const hits = G.filter(e => e.t.toLowerCase().includes(q)).sort((a, b) => (b.t.toLowerCase().startsWith(q) - a.t.toLowerCase().startsWith(q)) || a.t.localeCompare(b.t));
+        if (!hits.length) show([], 'No word matches “' + box.value.trim() + '” yet. Try a shorter spelling, or browse the full glossary.');
+        else show(hits.slice(0, count()), hits.length > count() ? 'Showing ' + count() + ' of ' + hits.length + ' matches. The full glossary has them all.' : hits.length + (hits.length === 1 ? ' match.' : ' matches.'));
+      };
+      box.addEventListener('input', find);
+      more.addEventListener('click', () => { box.value = ''; lucky(); });
+      lucky();
+    };
+    if (window.GLOSSARY) { start(); return; }
+    const sc = document.createElement('script'); sc.src = 'content/glossary.js' + VQ; sc.onload = start;
+    sc.onerror = () => { more.hidden = true; box.hidden = true; };
+    document.head.append(sc);
   }
 
   function drawStats() {
