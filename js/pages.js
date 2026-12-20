@@ -222,6 +222,12 @@
         const slots = $$('.slot', body).filter(x => x.parentNode === body), last = slots[slots.length - 1];
         if (last && $('.act.reflect', last)) last.before(box); else body.append(box);
       }
+      // picture words: this case's glossary pictures after the story, and the first mention of each term becomes tappable
+      if (window.Lex) {
+        const pw = window.Lex.strip(id), sts = $$('.story', body).filter(x => x.parentNode === body);
+        if (pw) { if (sts.length) sts[sts.length - 1].after(pw); else body.prepend(pw); }
+        window.Lex.link(body, id);
+      }
       // the land's running mystery: a strip on top, and the clue this case unlocks at the bottom
       if (plot && plot.clues[id]) {
         body.prepend(h('aside', { class: 'mystrip', html: `<span class="ico" aria-hidden="true">${plot.icon}</span><div><small>The mystery of ${esc(m.land)} · clue ${clueIds.indexOf(id) + 1} of ${clueIds.length}</small><b>${plot.title}</b></div><a href="module.html?m=${m.id}#casefile">Case file →</a>` }));
