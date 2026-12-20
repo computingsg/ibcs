@@ -153,28 +153,54 @@
     $('#qreset').onclick = () => { if (confirm(`Reset everything in quest ${q.id}?`)) { q.cases.forEach(c => Store.resetPrefix(c[0] + '/')); location.reload(); } };
     const main = $('#cases');
     const content = (window.CONTENT || {});
-    q.cases.forEach(c => {
-      const data = content[c[0]];
-      const art = h('article', { class: 'case' + (c[2] ? ' hl-item' : ''), id: c[0] });
-      art.innerHTML = `<header><span class="tag">${c[0]}</span><h2>${c[1]}</h2>${c[2] ? '<span class="hl big">HL</span>' : ''}</header>`;
+    const arts = {}; let current = null;
+    const N = q.cases.length;
+    q.cases.forEach((c, i) => {
+      const art = h('article', { class: 'case' + (c[2] ? ' hl-item' : ''), id: c[0], tabindex: -1 });
+      art.hidden = true;
+      art.innerHTML = `<header><span class="tag">${c[0]}</span><h2>${c[1]}</h2>${c[2] ? '<span class="hl big">HL</span>' : ''}<div class="casetrail" role="navigation" aria-label="Your trail through this quest"><span class="where">Case ${i + 1} of ${N}</span><span class="dots"></span></div></header>`;
       const body = h('div', { class: 'content' });
-      if (data) window.W.renderBlocks(body, data, c[0]);
-      else body.innerHTML = '<p class="empty">Mira is still mapping this case. Check back soon!</p>';
       const foot = h('footer');
       foot.innerHTML = `<div class="meter"><div class="progressbar"><i style="width:0"></i></div><small></small></div><button class="btn soft small">↺ Reset case</button>`;
       $('button', foot).onclick = () => { if (confirm('Reset all activities in case ' + c[0] + '?')) { Store.resetPrefix(c[0] + '/'); location.hash = c[0]; location.reload(); } };
-      art.append(body, foot); main.append(art);
+      const p = q.cases[i - 1], n = q.cases[i + 1];
+      const nav = h('nav', { class: 'casenav', 'aria-label': 'Previous and next case' });
+      nav.innerHTML = (p ? `<a class="btn soft" href="#${p[0]}"><span aria-hidden="true">←</span> <span><small>Back to ${p[0]}</small>${p[1]}</span></a>` : '<span></span>')
+        + (n ? `<a class="btn mod next" href="#${n[0]}"><span><small>Next case · ${n[0]}</small>${n[1]}</span> <span aria-hidden="true">→</span></a>`
+          : nxt ? `<a class="btn mod next" href="lesson.html?q=${nxt.q.id}"><span><small>Quest complete? Next quest · ${nxt.q.id}</small>${nxt.q.title}</span> <span aria-hidden="true">→</span></a>`
+            : `<a class="btn mod next" href="journey.html"><span><small>The last case!</small>See my journey</span> <span aria-hidden="true">→</span></a>`);
+      art.append(body, foot, nav); main.append(art);
+      arts[c[0]] = { art, body, rendered: false };
     });
     const drawToc = () => {
       const toc = $('#toc'); toc.innerHTML = '';
       q.cases.forEach(c => {
-        const t = Progress.caseTotal(c[0]), d = Progress.caseDone(c[0]);
-        toc.append(h('a', { href: '#' + c[0], class: (Progress.caseComplete(c[0]) ? 'done' : '') + (c[2] ? ' hl-item' : ''), html: `<span class="st"></span><span><b>${c[0]}</b> ${c[1]} ${c[2] ? '<span class="hl">HL</span>' : ''}<br><small style="color:var(--ink-3)">${d}/${t} activities</small></span>` }));
-        const art = document.getElementById(c[0]);
-        if (art) { const pct = t ? Math.round(100 * d / t) : 0; $('.progressbar i', art).style.width = pct + '%'; $('footer small', art).textContent = `${d} of ${t} activities complete${pct === 100 ? ' · Case cracked! 🎉' : ''}`; }
+        const t = Progress.caseTotal(c[0]), d = Progress.caseDone(c[0]), done = Progress.caseComplete(c[0]);
+        const a = h('a', { href: '#' + c[0], class: (done ? 'done' : '') + (c[2] ? ' hl-item' : '') + (c[0] === current ? ' active' : ''), html: `<span class="st"></span><span><b>${c[0]}</b> ${c[1]} ${c[2] ? '<span class="hl">HL</span>' : ''}<br><small style="color:var(--ink-3)">${d}/${t} activities</small></span>` });
+        if (c[0] === current) a.setAttribute('aria-current', 'step');
+        toc.append(a);
+        const art = arts[c[0]].art;
+        const pct = t ? Math.round(100 * d / t) : 0; $('.progressbar i', art).style.width = pct + '%'; $('footer small', art).textContent = `${d} of ${t} activities complete${pct === 100 ? ' · Case cracked! 🎉' : ''}`;
+        $('.casenav .next', art).classList.toggle('ready', done);
+        $('.dots', art).innerHTML = q.cases.map(x => `<a href="#${x[0]}" class="${Progress.caseComplete(x[0]) ? 'done' : ''}${x[0] === c[0] ? ' here' : ''}" title="${x[0]} ${esc(x[1])}" aria-label="${x[0]} ${esc(x[1])}${Progress.caseComplete(x[0]) ? ' (cracked)' : ''}"></a>`).join('');
       });
+      const act = $('#toc a.active'); if (act && act.scrollIntoView && getComputedStyle($('#toc')).display === 'flex') act.scrollIntoView({ block: 'nearest', inline: 'center' });
     };
-    drawToc(); Store.onChange(drawToc);
+    // one case per screen: only the current case is shown, and a case is built the first time it is opened
+    const show = (id, moved) => {
+      if (!arts[id]) id = q.cases[0][0];
+      current = id;
+      q.cases.forEach(c => { arts[c[0]].art.hidden = c[0] !== id; });
+      const a = arts[id];
+      if (!a.rendered) {
+        a.rendered = true;
+        if (content[id]) window.W.renderBlocks(a.body, content[id], id);
+        else a.body.innerHTML = '<p class="empty">Mira is still mapping this case. Check back soon!</p>';
+      }
+      drawToc();
+      if (moved) { a.art.scrollIntoView(); a.art.focus({ preventScroll: true }); }
+    };
+    Store.onChange(drawToc);
     document.addEventListener('act:done', e => {
       const cid = e.detail.caseId;
       if (Progress.caseComplete(cid)) {
@@ -182,10 +208,10 @@
         setTimeout(() => celebrate('Case ' + cid + ' cracked!', `“${c ? c[1] : cid}” solved. Mira and Bit are doing a victory dance. Ready for the next mystery?`), 500);
       }
     });
-    // scroll spy
-    const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) $$('#toc a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
-    if (io) $$('.case').forEach(a => io.observe(a));
-    if (location.hash) setTimeout(() => { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }, 50);
+    window.addEventListener('hashchange', () => show(location.hash.slice(1), true));
+    const wanted = location.hash.slice(1);
+    const firstOpen = q.cases.find(c => (!c[2] || includeHL()) && !Progress.caseComplete(c[0]));
+    show(arts[wanted] ? wanted : (firstOpen || q.cases[0])[0], !!arts[wanted]);
   }
 
   /* ================= JOURNEY ================= */

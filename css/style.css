@@ -371,3 +371,18 @@ canvas[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3p
 
 /* small screens: let diagrams keep a readable size and scroll sideways instead of shrinking to tiny text */
 @media (max-width:560px){figure.full{overflow-x:auto;-webkit-overflow-scrolling:touch}figure.full>svg{min-width:540px}}
+
+/* one case per screen: trail in the case header, back / next at the foot */
+.case > header .casetrail{flex:1 1 100%;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.casetrail .where{font-size:.8rem;font-weight:800;color:var(--ink-2)}
+.casetrail .dots{display:flex;gap:6px;flex-wrap:wrap}
+.casetrail .dots a{display:block;width:28px;height:14px;border-radius:8px;background:#fff;border:2px solid var(--cd,var(--c))}
+.casetrail .dots a.done{background:var(--cd,var(--c))}
+.casetrail .dots a.here{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+.casenav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:16px clamp(16px,3vw,30px) 22px}
+.casenav .btn{display:flex;gap:10px;align-items:center;text-align:left;max-width:min(100%,380px);line-height:1.25}
+.casenav .btn small{display:block;font-size:.72rem;font-weight:800;opacity:.9}
+.casenav .next{margin-left:auto}
+.casenav .next.ready{animation:nudge 1.4s ease-in-out 3}
+@keyframes nudge{50%{transform:translateX(6px)}}
+.case:focus{outline:none}
