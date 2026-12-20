@@ -188,7 +188,10 @@ for i, name in enumerate(club):
     print(i, name)`,
     java: `import java.util.ArrayList;\n\n` + J(`    public static void main(String[] args) {
         ArrayList<String> club = new ArrayList<>();
-        club.add("Ali"); club.add("Bea"); club.add("Chen"); club.add("Dev");
+        club.add("Ali");
+        club.add("Bea");
+        club.add("Chen");
+        club.add("Dev");
 
         // --- your three changes go here ---
 
@@ -201,7 +204,7 @@ for i, name in enumerate(club):
   { w: 'code', id: 'c1', title: 'Class report', q: 'Now the grid. Run the report: the outer loop walks down the rows (students) and the inner loop walks across each row.',
     expect: ['Quiz 1 average: 7.33', 'Quiz 3 average: 8.67'], goal: 'The teacher wants the average for each <b>quiz</b>, not each student. Add a second pair of loops that goes column by column and prints lines like <code>Quiz 1 average: 7.33</code>, rounded to 2 decimal places.', hint: 'Swap the loops round: the <em>outer</em> loop picks a column, the <em>inner</em> loop runs down the rows collecting <code>scores[row][col]</code>. Divide by the number of students.', learn: 'Row-first or column-first: the same grid, read in two directions. Whichever index your outer loop holds still is the thing you are summarising.',
     py: `names = ["Mira", "Arjun", "Siti"]\nscores = [[7, 8, 9],\n          [6, 9, 7],\n          [9, 9, 10]]\n\nfor row in range(len(scores)):\n    total = 0\n    for col in range(len(scores[row])):\n        total += scores[row][col]\n    print(names[row], "average:", round(total / len(scores[row]), 2))\n\nbest = max(max(r) for r in scores)\nprint("Top score:", best)`,
-    java: J(`    public static void main(String[] args) {\n        String[] names = {"Mira", "Arjun", "Siti"};\n        int[][] scores = {{7, 8, 9}, {6, 9, 7}, {9, 9, 10}};\n        int best = 0;\n        for (int row = 0; row < scores.length; row++) {\n            int total = 0;\n            for (int col = 0; col < scores[row].length; col++) {\n                total += scores[row][col];\n                if (scores[row][col] > best) best = scores[row][col];\n            }\n            System.out.printf("%s average: %.2f%n", names[row], total / (double) scores[row].length);\n        }\n        System.out.println("Top score: " + best);\n    }`) },
+    java: J(`    public static void main(String[] args) {\n        String[] names = {"Mira", "Arjun", "Siti"};\n        int[][] scores = {{7, 8, 9}, {6, 9, 7}, {9, 9, 10}};\n        int best = 0;\n        for (int row = 0; row < scores.length; row++) {\n            int total = 0;\n            for (int col = 0; col < scores[row].length; col++) {\n                total += scores[row][col];\n                if (scores[row][col] > best) {\n                    best = scores[row][col];\n                }\n            }\n            System.out.printf("%s average: %.2f%n", names[row], total / (double) scores[row].length);\n        }\n        System.out.println("Top score: " + best);\n    }`) },
   { w: 'fill', id: 'f1', title: 'Index detective', q: 'Using the grid above (<code>scores</code>):', blanks: [['scores[0][1]', '8', 'numeric'], ['scores[2][2]', '10', 'numeric'], ['len(scores)', '3', 'numeric'], ['Index pair for Siti’s quiz 1 score (row,col)', ['2,0', '2, 0', '[2][0]']]], hint: 'Row first, then column, and both start counting at 0.', why: 'scores[row][column]: pick the student, then the quiz. len(scores) counts rows, because a 2D list is a list of rows.' },
   { w: 'fill', id: 'f2', title: 'After the dust settles', q: 'Start with <code>q = ["red", "blue", "green", "pink"]</code>. These run one after another. What is in the list at the end? (Python)<br><code>q.append("gold")</code><br><code>q.pop(0)</code><br><code>q.remove("green")</code>', blanks: [['q[0]', 'blue'], ['q[1]', 'pink'], ['len(q)', '3', 'numeric'], ['q[2]', 'gold']], hint: 'Rewrite the whole list after every line.', why: 'After append: red, blue, green, pink, gold. After pop(0): blue, green, pink, gold. After remove("green"): blue, pink, gold.' },
   { w: 'reflect', id: 'r', lp: 'inquirer', q: 'Where else is data naturally a grid (2D)? Think of at least three examples beyond school marks.' }
@@ -218,7 +221,7 @@ CASE('B2.2.3', [
   { w: 'code', id: 'c1', title: 'Bracket checker', q: 'Code editors use a stack to spot unclosed brackets. Each opener is pushed; each closer must match the opener popped off the top. Run it on three test strings.',
     expect: ['<[a]> ok', '<(a>) broken'], goal: 'This checker has never heard of angle brackets. Teach it about <code>&lt;</code> and <code>&gt;</code>, then add two new test strings so that it prints <code>&lt;[a]&gt; ok</code> and <code>&lt;(a&gt;) broken</code>.', hint: 'Three places know which brackets exist: the openers, the closers, and the matching between them. All three need the new pair. Then add the two strings to the test list.', learn: '<code>&lt;(a&gt;)</code> has the right number of each bracket and is still broken, because the <code>&gt;</code> arrives while <code>(</code> is on top of the stack. Counting is not enough; order matters, and a stack remembers order.',
     py: `def balanced(text):\n    stack = []\n    pairs = {")": "(", "]": "[", "}": "{"}\n    for ch in text:\n        if ch in "([{":\n            stack.append(ch)          # push\n        elif ch in ")]}":\n            if not stack or stack.pop() != pairs[ch]:   # pop\n                return False\n    return len(stack) == 0\n\nfor t in ["(a[b]{c})", "((x)", "{[}]"]:\n    print(t, "ok" if balanced(t) else "broken")`,
-    java: `import java.util.ArrayDeque;\n\n` + J(`    static boolean balanced(String text) {\n        ArrayDeque<Character> stack = new ArrayDeque<>();\n        for (char ch : text.toCharArray()) {\n            if ("([{".indexOf(ch) >= 0) stack.push(ch);\n            else if (")]}".indexOf(ch) >= 0) {\n                if (stack.isEmpty()) return false;\n                char open = stack.pop();\n                if ("([{".indexOf(open) != ")]}".indexOf(ch)) return false;\n            }\n        }\n        return stack.isEmpty();\n    }\n\n    public static void main(String[] args) {\n        for (String t : new String[]{"(a[b]{c})", "((x)", "{[}]"}) {\n            System.out.println(t + " " + (balanced(t) ? "ok" : "broken"));\n        }\n    }`) },
+    java: `import java.util.ArrayDeque;\n\n` + J(`    static boolean balanced(String text) {\n        ArrayDeque<Character> stack = new ArrayDeque<>();\n        for (char ch : text.toCharArray()) {\n            if ("([{".indexOf(ch) >= 0) {\n                stack.push(ch);\n            }\n            else if (")]}".indexOf(ch) >= 0) {\n                if (stack.isEmpty()) {\n                    return false;\n                }\n                char open = stack.pop();\n                if ("([{".indexOf(open) != ")]}".indexOf(ch)) {\n                    return false;\n                }\n            }\n        }\n        return stack.isEmpty();\n    }\n\n    public static void main(String[] args) {\n        for (String t : new String[]{"(a[b]{c})", "((x)", "{[}]"}) {\n            System.out.println(t + " " + (balanced(t) ? "ok" : "broken"));\n        }\n    }`) },
   { w: 'reflect', id: 'r', lp: 'knowledgeable', q: 'Explain in your own words why a stack is perfect for “undo”, but would be terrible for a queue at a ticket counter.' }
 ]);
 
@@ -300,7 +303,7 @@ CASE('B2.3.3', [
   { w: 'code', id: 'c1', title: 'Guess the number', q: 'A while loop keeps going for as long as it takes: nobody knows in advance how many guesses a player needs. Run it with the four guesses provided.', stdin: '50\n25\n37\n42',
     expect: 'Guesses: 4', goal: 'Keep score: count how many guesses it took and print <code>Guesses: 4</code> at the end.', hint: 'You need a counter that starts at 0 before the loop and goes up by one each time round. (Java detectives: something in the program is already counting…)', learn: 'A counter is three small moves: start it before the loop, bump it inside the loop, use it after the loop. You will write this pattern hundreds of times.',
     py: `secret = 42\nguess = None\nwhile guess != secret:\n    guess = int(input("Guess: "))\n    if guess < secret:\n        print(guess, "is too low")\n    elif guess > secret:\n        print(guess, "is too high")\nprint("Got it! 🎉")`,
-    java: J(`    public static void main(String[] args) {\n        int secret = 42;\n        int[] guesses = {50, 25, 37, 42};\n        int k = 0;\n        int guess;\n        do {\n            guess = guesses[k++];\n            if (guess < secret) System.out.println(guess + " is too low");\n            else if (guess > secret) System.out.println(guess + " is too high");\n        } while (guess != secret);\n        System.out.println("Got it!");\n    }`) },
+    java: J(`    public static void main(String[] args) {\n        int secret = 42;\n        int[] guesses = {50, 25, 37, 42};\n        int k = 0;\n        int guess;\n        do {\n            guess = guesses[k++];\n            if (guess < secret) {\n                System.out.println(guess + " is too low");\n            } else if (guess > secret) {\n                System.out.println(guess + " is too high");\n            }\n        } while (guess != secret);\n        System.out.println("Got it!");\n    }`) },
   { w: 'code', id: 'c2', title: 'Challenge: times-table grid', q: 'This prints one row of a times table. Run it.',
     py: `row = 1
 line = ""
@@ -327,7 +330,7 @@ CASE('B2.3.4', [
   { w: 'code', id: 'c1', title: 'Grade calculator, modular', q: 'Two small functions, each with one job: <code>average</code> works a number out and hands it back; <code>report</code> prints a line. Run it.',
     expect: ['85.0 A', '62.0 C', '91.3 A'], goal: 'Write a third function, <code>letter_grade(score)</code> (Java: <code>letterGrade</code>), that <b>returns</b> "A" for 80 and above, "B" for 65 and above, "C" for 50 and above, and "F" otherwise. Call it from <code>report</code> so each line ends with the grade, like <code>85.0 A</code>.', hint: 'Your function should <code>return</code> the letter, not print it. Then <code>report</code> can drop the result into its own line. Add one more slot to the print: <code>{letter_grade(avg)}</code> in Python, an extra <code>%s</code> in Java.', learn: 'You changed <code>report</code> in one place and all three students’ lines updated. Now imagine the grade boundaries change next year: one function to edit, nothing else to hunt down.',
     py: `def average(marks):\n    return sum(marks) / len(marks)\n\ndef report(name, marks):\n    avg = average(marks)\n    print(f"{name:6} average {avg:5.1f}")\n\nclass_marks = {"Mira": [78, 92, 85], "Arjun": [55, 61, 70], "Siti": [88, 95, 91]}\nfor name, marks in class_marks.items():\n    report(name, marks)`,
-    java: J(`    static double average(int[] marks) {\n        int sum = 0;\n        for (int m : marks) sum += m;\n        return sum / (double) marks.length;\n    }\n\n    static void report(String name, int[] marks) {\n        System.out.printf("%-6s average %5.1f%n", name, average(marks));\n    }\n\n    public static void main(String[] args) {\n        report("Mira", new int[]{78, 92, 85});\n        report("Arjun", new int[]{55, 61, 70});\n        report("Siti", new int[]{88, 95, 91});\n    }`) },
+    java: J(`    static double average(int[] marks) {\n        int sum = 0;\n        for (int m : marks) {\n            sum += m;\n        }\n        return sum / (double) marks.length;\n    }\n\n    static void report(String name, int[] marks) {\n        System.out.printf("%-6s average %5.1f%n", name, average(marks));\n    }\n\n    public static void main(String[] args) {\n        report("Mira", new int[]{78, 92, 85});\n        report("Arjun", new int[]{55, 61, 70});\n        report("Siti", new int[]{88, 95, 91});\n    }`) },
   { w: 'match', id: 'm1', title: 'Function vocabulary', pairs: [['def area(width, height): — width and height', 'Parameters'], ['area(3, 4) — 3 and 4', 'Arguments'], ['return width * height', 'Return value'], ['A method declared void', 'Procedure (returns nothing)']], hint: 'Parameters are the empty slots in the definition. Arguments are what you drop into the slots when you call.', why: 'The definition lists parameters (what the function expects). The call supplies arguments (the actual values). A function that hands nothing back is a procedure.' },
   clue('📦 Libraries: borrowing other people’s functions', `<p>A <b>library</b> is a collection of functions somebody else has already written and tested. You <code>import</code> it, then call what you need without knowing how it works inside. Handy ones: <code>random</code> (dice, shuffles), <code>math</code> (square roots, π) and <code>datetime</code> in Python; <code>Random</code>, <code>Math</code> and <code>Scanner</code> (keyboard and file input) in Java.</p><p>One warning from Bit: never name your own file <code>random.py</code>. Python will import <em>your</em> file instead of the library and nothing will work.</p>`),
   { w: 'reflect', id: 'r', lp: 'communicator', q: 'Good function names tell a story. Rename these: <code>f1()</code>, <code>doIt()</code>, <code>x()</code> for a quiz app. Why do names matter?' }
@@ -389,10 +392,10 @@ print("crown is at", find(bag, "crown"))`,
   { w: 'code', id: 'c1', title: 'Peek inside binary search', q: 'Here are both searches side by side. Run it: both find 52 at index 7, and the last line shows −1 for a number that is not there.',
     expect: ['Checking 25', 'Checking 52', 'Checking 3'], goal: 'Make binary search show its working: each time it picks a middle item, print <code>Checking</code> followed by that value. You should see it check 25 and then 52, and for the missing 5 it should finish with <code>Checking 3</code>.', hint: 'Add one print straight after <code>mid</code> is calculated. The value at the middle is <code>items[mid]</code>.', learn: 'Ten numbers, and never more than four checks. Each check halves what is left: 10 → 5 → 2 → 1. A million sorted items would need only about 20.',
     py: `def linear_search(items, target):\n    for i in range(len(items)):\n        if items[i] == target:\n            return i\n    return -1\n\ndef binary_search(items, target):\n    low, high = 0, len(items) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if items[mid] == target:\n            return mid\n        elif items[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1\n\nnums = [3, 8, 12, 19, 25, 31, 40, 52, 66, 71]\nprint(linear_search(nums, 52), binary_search(nums, 52))\nprint(binary_search(nums, 5))`,
-    java: J(`    static int linearSearch(int[] items, int target) {\n        for (int i = 0; i < items.length; i++) {\n            if (items[i] == target) return i;\n        }\n        return -1;\n    }\n\n    static int binarySearch(int[] items, int target) {\n        int low = 0, high = items.length - 1;\n        while (low <= high) {\n            int mid = (low + high) / 2;\n            if (items[mid] == target) return mid;\n            else if (items[mid] < target) low = mid + 1;\n            else high = mid - 1;\n        }\n        return -1;\n    }\n\n    public static void main(String[] args) {\n        int[] nums = {3, 8, 12, 19, 25, 31, 40, 52, 66, 71};\n        System.out.println(linearSearch(nums, 52) + " " + binarySearch(nums, 52));\n        System.out.println(binarySearch(nums, 5));\n    }`) },
+    java: J(`    static int linearSearch(int[] items, int target) {\n        for (int i = 0; i < items.length; i++) {\n            if (items[i] == target) {\n                return i;\n            }\n        }\n        return -1;\n    }\n\n    static int binarySearch(int[] items, int target) {\n        int low = 0, high = items.length - 1;\n        while (low <= high) {\n            int mid = (low + high) / 2;\n            if (items[mid] == target) {\n                return mid;\n            } else if (items[mid] < target) {\n                low = mid + 1;\n            } else {\n                high = mid - 1;\n            }\n        }\n        return -1;\n    }\n\n    public static void main(String[] args) {\n        int[] nums = {3, 8, 12, 19, 25, 31, 40, 52, 66, 71};\n        System.out.println(linearSearch(nums, 52) + " " + binarySearch(nums, 52));\n        System.out.println(binarySearch(nums, 5));\n    }`) },
   { w: 'trace', id: 't1', title: 'Trace binary search', q: 'Searching for 66 in [3, 8, 12, 19, 25, 31, 40, 52, 66, 71].', lang: 'py',
-    code: `low, high = 0, 9\nwhile low <= high:\n    mid = (low + high) // 2\n    if items[mid] == target: return mid\n    elif items[mid] < target: low = mid + 1\n    else: high = mid - 1`,
-    steps: [{ hl: 1, vars: { low: 0, high: 9 } }, { hl: 3, vars: { low: 0, high: 9, mid: 4, 'items[mid]': 25 } }, { hl: 5, vars: { low: 5, high: 9, mid: 4 }, note: '25 < 66, so search the right half.' }, { hl: 3, vars: { low: 5, high: 9, mid: 7, 'items[mid]': 52 } }, { hl: 5, vars: { low: 8, high: 9, mid: 7 } }, { hl: 3, vars: { low: 8, high: 9, mid: 8, 'items[mid]': 66 } }, { hl: 4, out: '8', note: 'Found at index 8 in just 3 comparisons.' }],
+    code: `low, high = 0, 9\nwhile low <= high:\n    mid = (low + high) // 2\n    if items[mid] == target:\n        return mid\n    elif items[mid] < target:\n        low = mid + 1\n    else:\n        high = mid - 1`,
+    steps: [{ hl: 1, vars: { low: 0, high: 9 } }, { hl: 3, vars: { low: 0, high: 9, mid: 4, 'items[mid]': 25 } }, { hl: 7, vars: { low: 5, high: 9, mid: 4 }, note: '25 < 66, so search the right half.' }, { hl: 3, vars: { low: 5, high: 9, mid: 7, 'items[mid]': 52 } }, { hl: 7, vars: { low: 8, high: 9, mid: 7 } }, { hl: 3, vars: { low: 8, high: 9, mid: 8, 'items[mid]': 66 } }, { hl: 5, out: '8', note: 'Found at index 8 in just 3 comparisons.' }],
     predict: { at: 3, var: 'mid', answer: '7', why: '(5 + 9) // 2 = 7.' } },
   { w: 'reflect', id: 'r', lp: 'inquirer', q: 'Binary search needs sorted data, and sorting costs time. When is it worth sorting first?' }
 ]);
@@ -432,7 +435,11 @@ print(bubble_sort([1, 2, 3, 4, 5]))      # already sorted!`,
         for (int p = 0; p < a.length - 1; p++) {
             passes++;
             for (int i = 0; i < a.length - 1 - p; i++) {
-                if (a[i] > a[i + 1]) { double t = a[i]; a[i] = a[i + 1]; a[i + 1] = t; }
+                if (a[i] > a[i + 1]) {
+                    double t = a[i];
+                    a[i] = a[i + 1];
+                    a[i + 1] = t;
+                }
             }
         }
         System.out.println("Passes used: " + passes);
@@ -442,9 +449,13 @@ print(bubble_sort([1, 2, 3, 4, 5]))      # already sorted!`,
         for (int i = 0; i < a.length - 1; i++) {
             int smallest = i;
             for (int j = i + 1; j < a.length; j++) {
-                if (a[j] < a[smallest]) smallest = j;
+                if (a[j] < a[smallest]) {
+                    smallest = j;
+                }
             }
-            double t = a[i]; a[i] = a[smallest]; a[smallest] = t;
+            double t = a[i];
+            a[i] = a[smallest];
+            a[smallest] = t;
         }
     }
 
@@ -452,9 +463,12 @@ print(bubble_sort([1, 2, 3, 4, 5]))      # already sorted!`,
         double[] t1 = {13.2, 12.8, 14.1, 12.5, 13.9};
         double[] t2 = t1.clone();
         double[] t3 = {1, 2, 3, 4, 5};          // already sorted!
-        bubbleSort(t1); System.out.println(java.util.Arrays.toString(t1));
-        selectionSort(t2); System.out.println(java.util.Arrays.toString(t2));
-        bubbleSort(t3); System.out.println(java.util.Arrays.toString(t3));
+        bubbleSort(t1);
+        System.out.println(java.util.Arrays.toString(t1));
+        selectionSort(t2);
+        System.out.println(java.util.Arrays.toString(t2));
+        bubbleSort(t3);
+        System.out.println(java.util.Arrays.toString(t3));
     }`), expect: 'Passes used: 1',
     goal: 'Give bubble sort some common sense. If a whole pass makes <b>no swaps</b>, the list must be sorted, so stop. The already-sorted list should then report <code>Passes used: 1</code>.', hint: 'Use a true/false flag called <code>swapped</code>. Set it to false at the start of each pass, set it to true whenever a swap happens, and after the inner loop, leave the outer loop (<code>break</code>) if it is still false.', learn: 'With this flag, bubble sort’s best case drops from O(n²) to O(n): one pass to confirm nothing is out of place. Selection sort cannot do this trick, because it never learns whether the rest is in order.' },
   `<h3>Four little workhorses</h3><p>Sorting and searching get the fame, but four humbler loops do most of the daily work in real programs: <b>summing</b> a list, <b>averaging</b> it, <b>counting</b> how often something occurs, and finding the <b>largest or smallest</b> value. Each one walks the list once (so each is O(n)) and carries a single running value along with it.</p>`,
@@ -493,7 +507,7 @@ CASE('B2.4.4', [
   { w: 'code', id: 'c1', title: 'Your first recursion', q: 'Two recursive functions. Each has a base case that stops it and a recursive case that hands a smaller job to itself. Run it.',
     expect: 'Sum to 7: 28', goal: 'Write your own recursive function <code>sum_to(n)</code> (Java: <code>sumTo</code>) that returns 1 + 2 + … + n, and print <code>Sum to 7: 28</code>. No loops allowed!', hint: 'Think like the Russian dolls: the sum up to n is just n plus the sum up to n − 1. And the smallest doll? The sum up to 1 is 1.', learn: 'You never added seven numbers. You told the computer how to shrink the problem by one and when to stop, and the call stack did the rest: 7 + (6 + (5 + (4 + (3 + (2 + 1))))).',
     py: `def factorial(n):\n    if n <= 1:            # base case\n        return 1\n    return n * factorial(n - 1)   # recursive case\n\ndef countdown(n):\n    if n == 0:\n        print("Lift off! 🚀")\n    else:\n        print(n)\n        countdown(n - 1)\n\nprint(factorial(5))\ncountdown(3)`,
-    java: J(`    static long factorial(int n) {\n        if (n <= 1) return 1;            // base case\n        return n * factorial(n - 1);     // recursive case\n    }\n\n    static void countdown(int n) {\n        if (n == 0) System.out.println("Lift off!");\n        else { System.out.println(n); countdown(n - 1); }\n    }\n\n    public static void main(String[] args) {\n        System.out.println(factorial(5));\n        countdown(3);\n    }`) },
+    java: J(`    static long factorial(int n) {\n        if (n <= 1) {  // base case\n            return 1;\n        }\n        return n * factorial(n - 1);     // recursive case\n    }\n\n    static void countdown(int n) {\n        if (n == 0) {\n            System.out.println("Lift off!");\n        } else {\n            System.out.println(n);\n            countdown(n - 1);\n        }\n    }\n\n    public static void main(String[] args) {\n        System.out.println(factorial(5));\n        countdown(3);\n    }`) },
   `<h3>Recursion at work: quicksort</h3><p>Bubble and selection sort are both O(n²). Recursion opens the door to something faster. <span class="keyterm">Quicksort</span> picks one item as the <b>pivot</b>, shuffles everything smaller to its left and everything bigger to its right, and drops the pivot in between. The pivot is now in its final place for good. Then quicksort does exactly the same thing to the left part and to the right part, by calling itself. A part with one item or none is the base case.</p><p>On average that is O(n log n), far better than O(n²) on big lists, and it needs very little extra memory. Its weakness: a run of unlucky pivots (always the largest or smallest item) drags it back to O(n²). Recursion also powers a tidy version of binary search (search the left half or the right half by calling yourself) and the famous Towers of Hanoi puzzle.</p>`,
   { w: 'code', id: 'c2', title: 'Watch quicksort divide and conquer', q: 'Run it and read the pivot lines. After each one, find the pivot in the list: everything to its left is smaller and everything to its right is bigger.',
     py: `def quicksort(a, low, high):
@@ -514,16 +528,23 @@ nums = [42, 7, 19, 73, 3, 28]
 quicksort(nums, 0, len(nums) - 1)
 print(nums)`,
     java: `import java.util.Arrays;\n\n` + J(`    static void quicksort(int[] a, int low, int high) {
-        if (low >= high) return;         // base case: one item or none
+        if (low >= high) {  // base case: one item or none
+            return;
+        }
         int pivot = a[high];             // use the last item as the pivot
         int wall = low;                  // items left of the wall belong before the pivot
         for (int i = low; i < high; i++) {
             if (a[i] < pivot) {
-                int t = a[i]; a[i] = a[wall]; a[wall] = t;
+                int t = a[i];
+                a[i] = a[wall];
+                a[wall] = t;
                 wall = wall + 1;
             }
         }
-        int t = a[wall]; a[wall] = a[high]; a[high] = t;     // drop the pivot at the wall
+        // drop the pivot at the wall
+        int t = a[wall];
+        a[wall] = a[high];
+        a[high] = t;
         System.out.println("pivot " + pivot + " -> " + Arrays.toString(a));
         quicksort(a, low, wall - 1);     // now sort the part before the pivot
         quicksort(a, wall + 1, high);    // and the part after it
@@ -536,7 +557,7 @@ print(nums)`,
     }`), expect: '[73, 42, 28, 19, 7, 3]',
     goal: 'The leaderboard wants the biggest score first. Change <b>one character</b> so quicksort sorts from largest to smallest and the final line reads <code>[73, 42, 28, 19, 7, 3]</code>.', hint: 'Which items get sent to the left of the wall? Right now it is the ones smaller than the pivot.', learn: 'One comparison decides the whole order. Everything else in the algorithm (pick a pivot, split, recurse on both sides) stays exactly the same.' },
   { w: 'quiz', id: 'q2', title: 'Quicksort’s bad day', q: 'This quicksort always takes the <b>last</b> item as its pivot. Which list makes it perform worst?', options: ['A list that is already sorted', 'A list in random order', 'A list with only two items', 'A list where the middle-sized value happens to be last'], answer: 0, hints: [null, 'Random order usually gives pivots somewhere in the middle, which split the list nicely.', 'Two items are sorted in a single step, whatever the pivot.', 'A middle-sized pivot is the dream: it splits the list into two equal halves.'], why: 'On a sorted list the last item is always the largest, so every split is as lopsided as possible: one part holds everything else and the other is empty. That takes about n rounds of about n comparisons: O(n²). Cleverer pivot choices avoid this.' },
-  { w: 'quiz', id: 'q1', title: 'Missing base case', q: 'What happens when this runs? <code>def f(n): return n + f(n - 1)</code>', options: ['Infinite recursion until a stack overflow (RecursionError)', 'It returns 0', 'It returns n', 'It sums 1 to n correctly'], answer: 0, hints: [null, 'To return 0 it would need to stop somewhere. Where is the line that stops it?', 'It never gets the chance to return anything, because each call waits on another call.', 'It would, if only it had a base case to stop at.'], why: 'With no base case, nothing stops it, so calls pile up until the call stack runs out of memory.' },
+  { w: 'quiz', id: 'q1', title: 'Missing base case', q: 'What happens when this runs? <code class="snip">def f(n):\n    return n + f(n - 1)</code>', options: ['Infinite recursion until a stack overflow (RecursionError)', 'It returns 0', 'It returns n', 'It sums 1 to n correctly'], answer: 0, hints: [null, 'To return 0 it would need to stop somewhere. Where is the line that stops it?', 'It never gets the chance to return anything, because each call waits on another call.', 'It would, if only it had a base case to stop at.'], why: 'With no base case, nothing stops it, so calls pile up until the call stack runs out of memory.' },
   { w: 'reflect', id: 'r', lp: 'thinker', q: 'Recursion asks you to trust that the smaller problem gets solved. Where else in life do you break a big task into a smaller copy of itself?' }
 ]);
 
@@ -546,7 +567,7 @@ CASE('B2.4.5', [
     code: `def mystery(n):\n    if n == 0:\n        return\n    mystery(n - 1)\n    print("*" * n)\n\nmystery(3)`,
     steps: [{ hl: 7, vars: { 'call stack': 'mystery(3)' } }, { hl: 4, vars: { 'call stack': 'mystery(3) → mystery(2)' } }, { hl: 4, vars: { 'call stack': 'mystery(3) → mystery(2) → mystery(1)' } }, { hl: 4, vars: { 'call stack': '… → mystery(1) → mystery(0)' } }, { hl: 3, vars: { 'call stack': 'mystery(0) returns' }, note: 'Base case reached: no more calls.' }, { hl: 5, vars: { 'call stack': 'back in mystery(1)' }, out: '*' }, { hl: 5, vars: { 'call stack': 'back in mystery(2)' }, out: '**' }, { hl: 5, vars: { 'call stack': 'back in mystery(3)' }, out: '***', note: 'The stars grow because each print runs after its smaller call has finished.' }],
     predict: { at: 6, var: 'output', answer: '**', why: 'mystery(2) prints "*" × 2 after mystery(1) has finished.' } },
-  { w: 'fill', id: 'f1', title: 'Trace by hand', q: 'Given <code>def g(n): return 1 if n == 1 else n + g(n - 1)</code> and <code>def p(b, e): return 1 if e == 0 else b * p(b, e - 1)</code>:', blanks: [['g(4)', '10', 'numeric'], ['p(2, 5)', '32', 'numeric'], ['How many calls does g(4) make in total?', '4', 'numeric']], hint: 'Write each call on its own line, indented one step further, until you hit the base case. Then fill in the answers from the bottom up.', why: 'g(4) = 4 + g(3) = 4 + 3 + g(2) = 4 + 3 + 2 + g(1) = 10, which is four calls. p multiplies 2 by itself five times: 32.' },
+  { w: 'fill', id: 'f1', title: 'Trace by hand', q: 'Here are two recursive functions. Work out what they return: <code class="snip">def g(n):\n    if n == 1:\n        return 1\n    return n + g(n - 1)\n\ndef p(b, e):\n    if e == 0:\n        return 1\n    return b * p(b, e - 1)</code>', blanks: [['g(4)', '10', 'numeric'], ['p(2, 5)', '32', 'numeric'], ['How many calls does g(4) make in total?', '4', 'numeric']], hint: 'Write each call on its own line, indented one step further, until you hit the base case. Then fill in the answers from the bottom up.', why: 'g(4) = 4 + g(3) = 4 + 3 + g(2) = 4 + 3 + 2 + g(1) = 10, which is four calls. p multiplies 2 by itself five times: 32.' },
   { w: 'code', id: 'c1', title: 'Recursive challenge: reverse a string', q: 'The base case is written: a string of one letter (or none) is its own reverse. The recursive case is missing, so for now the function just hands the word back. Run it.',
     py: `def reverse(s):
     if len(s) <= 1:          # base case: nothing left to flip
@@ -556,7 +577,9 @@ CASE('B2.4.5', [
 
 print(reverse("hello"))`,
     java: J(`    static String reverse(String s) {
-        if (s.length() <= 1) return s;   // base case: nothing left to flip
+        if (s.length() <= 1) {  // base case: nothing left to flip
+            return s;
+        }
         // recursive case: reverse the rest, then put the first letter at the end
         return s;
     }
@@ -577,7 +600,9 @@ for i in range(8):
 print()
 print("fib(10) =", fib(10))`,
     java: J(`    static int fib(int n) {
-        if (n <= 1) return n;    // base cases: fib(0) is 0 and fib(1) is 1
+        if (n <= 1) {  // base cases: fib(0) is 0 and fib(1) is 1
+            return n;
+        }
         // recursive case: add the two Fibonacci numbers before this one
         return 0;
     }
@@ -608,7 +633,7 @@ CASE('B2.5.1', [
   { w: 'code', id: 'c1', title: 'High-score keeper', q: 'This writes two scores to a file, appends a third, then reads everything back and finds the champion. Run it.',
     goal: 'Dev has just scored 155. Add his score to the file <em>before</em> the reading part, so the output includes <code>Dev scored 155</code> and <code>Champion: Dev 155</code>. Careful: Mira’s, Arjun’s and Siti’s scores must survive!', hint: 'Copy the three-line block that added Siti. The mode matters: <code>"a"</code> (Python) or the extra <code>true</code> (Java) means append. Open the file for plain writing and everything already in it is wiped.', learn: 'Write mode starts the file from empty; append mode adds to the end. Mixing them up is one of the classic ways to lose data, which is why your mission checked that the old scores were still there.',
     py: `with open("scores.txt", "w") as f:\n    f.write("Mira,120\\n")\n    f.write("Arjun,95\\n")\n\nwith open("scores.txt", "a") as f:\n    f.write("Siti,140\\n")\n\nbest_name, best = "", -1\nwith open("scores.txt", "r") as f:\n    for line in f:\n        name, score = line.strip().split(",")\n        print(name, "scored", score)\n        if int(score) > best:\n            best_name, best = name, int(score)\nprint("🏆 Champion:", best_name, best)`,
-    java: `import java.io.*;\n\n` + J(`    public static void main(String[] args) throws IOException {\n        String path = "/files/scores.txt";\n        try (FileWriter w = new FileWriter(path)) {\n            w.write("Mira,120\\n");\n            w.write("Arjun,95\\n");\n        }\n        try (FileWriter w = new FileWriter(path, true)) {   // append\n            w.write("Siti,140\\n");\n        }\n        String bestName = ""; int best = -1;\n        try (BufferedReader r = new BufferedReader(new FileReader(path))) {\n            String line;\n            while ((line = r.readLine()) != null) {\n                String[] parts = line.split(",");\n                System.out.println(parts[0] + " scored " + parts[1]);\n                int s = Integer.parseInt(parts[1]);\n                if (s > best) { best = s; bestName = parts[0]; }\n            }\n        }\n        System.out.println("Champion: " + bestName + " " + best);\n    }`), expect: ['Mira scored 120', 'Dev scored 155', 'Champion: Dev 155'] },
+    java: `import java.io.*;\n\n` + J(`    public static void main(String[] args) throws IOException {\n        String path = "/files/scores.txt";\n        try (FileWriter w = new FileWriter(path)) {\n            w.write("Mira,120\\n");\n            w.write("Arjun,95\\n");\n        }\n        try (FileWriter w = new FileWriter(path, true)) {   // append\n            w.write("Siti,140\\n");\n        }\n        String bestName = "";\n        int best = -1;\n        try (BufferedReader r = new BufferedReader(new FileReader(path))) {\n            String line;\n            while ((line = r.readLine()) != null) {\n                String[] parts = line.split(",");\n                System.out.println(parts[0] + " scored " + parts[1]);\n                int s = Integer.parseInt(parts[1]);\n                if (s > best) {\n                    best = s;\n                    bestName = parts[0];\n                }\n            }\n        }\n        System.out.println("Champion: " + bestName + " " + best);\n    }`), expect: ['Mira scored 120', 'Dev scored 155', 'Champion: Dev 155'] },
   { w: 'order', id: 'o1', title: 'The safe file routine', q: 'Every file job follows the same four beats. Put them in order.', items: ['Open the file in the correct mode', 'Check it opened (handle FileNotFound errors)', 'Read or write the data', 'Close the file (or let with / try-with-resources do it)'], why: 'Open, check, use, close. Closing matters: it makes sure everything you wrote is really saved and lets other programs use the file. Python’s <code>with</code> and Java’s try-with-resources close it for you even if something goes wrong.' },
   { w: 'quiz', id: 'q1', title: 'Oops moment', q: 'Mira opens <code>scores.txt</code> in <code>"w"</code> mode to add one new score. What happens to the old scores?', options: ['They are erased: "w" overwrites the file', 'They stay; the new score is added at the end', 'Python refuses to open the file', 'The new score is inserted at the top'], answer: 0, hints: [null, 'That is what append mode ("a") does. Write mode is less polite.', 'Python opens it without a murmur. That is the danger.', 'There is no “insert at the top” mode for a sequential file.'], why: 'Write mode starts with an empty file. Use append mode "a" to keep existing data.' },
   { w: 'reflect', id: 'r', lp: 'caring', q: 'Files can hold personal data. What should a responsible programmer do to protect a file of students’ scores?' }

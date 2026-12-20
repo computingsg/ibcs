@@ -1,5 +1,5 @@
 /* B4 Abstract data types: Star Observatory (all HL) */
-const JB = (classes, main) => `${classes}\n\npublic class Main {\n    public static void main(String[] args) {\n${main}\n    }\n}`;
+const JB = (classes, main) => `${classes ? classes + '\n\n' : ''}public class Main {\n    public static void main(String[] args) {\n${main}\n    }\n}`;
 
 CASE('B4.1.1', [
   story(`<p>At the Star Observatory, Mira meets the head astronomer, now a grown-up colleague. “We store millions of stars. Some questions need the brightest star fast, others need every star in order, others need ‘have we seen this one before?’ The trick is choosing the right <b>abstract data type</b> for each question.”</p>`),
@@ -49,7 +49,7 @@ CASE('B4.1.3', [
   { w: 'code', id: 'c1', title: 'Build a linked list from scratch', q: 'A complete singly linked list. Run it, and trace on paper how <code>delete</code> re-ties one pointer to cut Vega out of the chain.',
     goal: 'Add two methods. <code>length()</code> counts the nodes: print <code>Length: 2</code> after the delete. <code>insert_after(target, data)</code> (Java: <code>insertAfter</code>) links a new node in just behind the target: insert Deneb after Sirius and show the list, which should read <code>Sirius -&gt; Deneb -&gt; Rigel -&gt; null</code>.', hint: 'Both methods start the same way: walk from the head with a <code>cur</code> pointer. For the insert, the order of the two re-ties is everything: first point the <b>new</b> node at whatever follows the target, and only then point the target at the new node.', learn: 'Re-tie in the wrong order and the rest of the list floats away, unreachable. Drawing the boxes and arrows before touching the code is how professionals avoid that.',
     py: `class Node:\n    def __init__(self, data):\n        self.data = data\n        self.next = None\n\nclass LinkedList:\n    def __init__(self):\n        self.head = None\n\n    def add_front(self, data):\n        node = Node(data)\n        node.next = self.head\n        self.head = node\n\n    def append(self, data):\n        node = Node(data)\n        if not self.head:\n            self.head = node\n            return\n        cur = self.head\n        while cur.next:\n            cur = cur.next\n        cur.next = node\n\n    def delete(self, value):\n        prev, cur = None, self.head\n        while cur and cur.data != value:\n            prev, cur = cur, cur.next\n        if cur is None:\n            return\n        if prev is None:\n            self.head = cur.next\n        else:\n            prev.next = cur.next\n\n    def show(self):\n        cur, parts = self.head, []\n        while cur:\n            parts.append(cur.data)\n            cur = cur.next\n        print(" -> ".join(parts + ["null"]))\n\nstars = LinkedList()\nstars.append("Vega")\nstars.append("Rigel")\nstars.add_front("Sirius")\nstars.show()\nstars.delete("Vega")\nstars.show()`,
-    java: JB(`class Node {\n    String data; Node next;\n    Node(String data) { this.data = data; }\n}\nclass LinkedList {\n    Node head;\n    void addFront(String d) { Node n = new Node(d); n.next = head; head = n; }\n    void append(String d) {\n        Node n = new Node(d);\n        if (head == null) { head = n; return; }\n        Node cur = head;\n        while (cur.next != null) cur = cur.next;\n        cur.next = n;\n    }\n    void delete(String value) {\n        Node prev = null, cur = head;\n        while (cur != null && !cur.data.equals(value)) { prev = cur; cur = cur.next; }\n        if (cur == null) return;\n        if (prev == null) head = cur.next; else prev.next = cur.next;\n    }\n    void show() {\n        StringBuilder sb = new StringBuilder();\n        for (Node cur = head; cur != null; cur = cur.next) sb.append(cur.data).append(" -> ");\n        System.out.println(sb + "null");\n    }\n}`, `        LinkedList stars = new LinkedList();\n        stars.append("Vega");\n        stars.append("Rigel");\n        stars.addFront("Sirius");\n        stars.show();\n        stars.delete("Vega");\n        stars.show();`), expect: ['Length: 2', 'Sirius -> Deneb -> Rigel -> null'] },
+    java: JB(`class Node {\n    String data;\n    Node next;\n\n    Node(String data) {\n        this.data = data;\n    }\n}\n\nclass LinkedList {\n    Node head;\n\n    void addFront(String d) {\n        Node n = new Node(d);\n        n.next = head;\n        head = n;\n    }\n\n    void append(String d) {\n        Node n = new Node(d);\n        if (head == null) {\n            head = n;\n            return;\n        }\n        Node cur = head;\n        while (cur.next != null) {\n            cur = cur.next;\n        }\n        cur.next = n;\n    }\n\n    void delete(String value) {\n        Node prev = null, cur = head;\n        while (cur != null && !cur.data.equals(value)) {\n            prev = cur;\n            cur = cur.next;\n        }\n        if (cur == null) {\n            return;\n        }\n        if (prev == null) {\n            head = cur.next;\n        } else {\n            prev.next = cur.next;\n        }\n    }\n\n    void show() {\n        StringBuilder sb = new StringBuilder();\n        for (Node cur = head; cur != null; cur = cur.next) {\n            sb.append(cur.data).append(" -> ");\n        }\n        System.out.println(sb + "null");\n    }\n}`, `        LinkedList stars = new LinkedList();\n        stars.append("Vega");\n        stars.append("Rigel");\n        stars.addFront("Sirius");\n        stars.show();\n        stars.delete("Vega");\n        stars.show();`), expect: ['Length: 2', 'Sirius -> Deneb -> Rigel -> null'] },
   { w: 'code', id: 'c2', title: 'Doubly linked: the photo viewer', q: 'The image viewer needs a “previous” button, so every node carries a second pointer, <code>prev</code>. Run it: stepping forward works already.',
     py: `class Node:
     def __init__(self, data):
@@ -85,25 +85,40 @@ for name in ["Moon", "Mars", "Saturn"]:
     photos.append(name)
 photos.forward()`,
     java: JB(`class Node {
-    String data; Node prev, next;      // prev is the extra pointer
-    Node(String data) { this.data = data; }
+    // prev is the extra pointer
+    String data;
+    Node prev, next;
+
+    Node(String data) {
+        this.data = data;
+    }
 }
+
 class DoublyLinkedList {
     Node head, tail;
     void append(String d) {
         Node n = new Node(d);
-        if (tail == null) { head = n; }
-        else { tail.next = n; n.prev = tail; }
+        if (tail == null) {
+            head = n;
+        } else {
+            tail.next = n;
+            n.prev = tail;
+        }
         tail = n;
     }
+
     void forward() {
         StringBuilder sb = new StringBuilder();
-        for (Node cur = head; cur != null; cur = cur.next) sb.append(cur.data).append(cur.next != null ? " <-> " : "");
+        for (Node cur = head; cur != null; cur = cur.next) {
+            sb.append(cur.data).append(cur.next != null ? " <-> " : "");
+        }
         System.out.println(sb);
     }
     // Write backward(): start at the tail and follow prev
 }`, `        DoublyLinkedList photos = new DoublyLinkedList();
-        for (String name : new String[]{"Moon", "Mars", "Saturn"}) photos.append(name);
+        for (String name : new String[]{"Moon", "Mars", "Saturn"}) {
+            photos.append(name);
+        }
         photos.forward();`), expect: 'Saturn <-> Mars <-> Moon',
     goal: 'Write <code>backward()</code> and call it, so the program also prints <code>Saturn &lt;-&gt; Mars &lt;-&gt; Moon</code>.', hint: 'It is <code>forward()</code> in a mirror: begin at <code>tail</code> instead of <code>head</code>, and step with <code>prev</code> instead of <code>next</code>.', learn: 'In a singly linked list, going backwards means starting again from the head every time. The price of the convenience: one more pointer per node to store, and one more to keep correct on every insert and delete.' },
   { w: 'code', id: 'c3', title: 'Circular: whose turn at the telescope?', q: 'Three astronomers share one telescope, turn after turn, round and round. A circular list has no end: the last node points back to the first. Run it. Something is not quite circular yet.',
@@ -141,30 +156,44 @@ for name in ["Ana", "Ben", "Chi"]:
     rota.append(name)
 rota.take_turns(5)`,
     java: JB(`class Node {
-    String data; Node next;
-    Node(String data) { this.data = data; }
+    String data;
+    Node next;
+
+    Node(String data) {
+        this.data = data;
+    }
 }
+
 class CircularList {
     Node head, tail;
     void append(String d) {
         Node n = new Node(d);
-        if (head == null) { head = n; }
-        else { tail.next = n; }
+        if (head == null) {
+            head = n;
+        } else {
+            tail.next = n;
+        }
         tail = n;
         // The circle is not closed yet: the tail should point back to the head
     }
+
     void takeTurns(int turns) {
         StringBuilder sb = new StringBuilder();
         Node cur = head;
         for (int t = 0; t < turns; t++) {
-            if (cur == null) { sb.append("(fell off the end!)"); break; }
+            if (cur == null) {
+                sb.append("(fell off the end!)");
+                break;
+            }
             sb.append(cur.data).append(" ");
             cur = cur.next;
         }
         System.out.println(sb.toString().trim());
     }
 }`, `        CircularList rota = new CircularList();
-        for (String name : new String[]{"Ana", "Ben", "Chi"}) rota.append(name);
+        for (String name : new String[]{"Ana", "Ben", "Chi"}) {
+            rota.append(name);
+        }
         rota.takeTurns(5);`), expect: 'Ana Ben Chi Ana Ben',
     goal: 'Close the circle with <b>one line</b> in <code>append</code>, so five turns go <code>Ana Ben Chi Ana Ben</code>.', hint: 'After every append, the newest node is the tail. Where should the tail’s <code>next</code> point?', learn: 'One pointer turned a line into a ring. Notice the new danger too: a loop that waits for <code>null</code> would now run forever, so circular lists are walked by counting or by stopping when you are back at the head.' },
   { w: 'reflect', id: 'r', lp: 'reflective', q: 'Pointer bugs (losing the rest of the list!) are easy to make. What drawing or checking habit will you use to avoid them?' }
@@ -186,8 +215,8 @@ CASE('B4.1.4', [
     hint: 'The more children a node has, the more care is needed to keep everything in order.', why: 'With two children, the smallest value in the right subtree (the in-order successor) is bigger than everything on the left and smaller than everything else on the right, so it can sit in the gap without breaking the rule.' },
   { w: 'code', id: 'c1', title: 'Code a BST', q: 'A working BST of star magnitudes: insert, search and an in-order walk that reads them out sorted. Run it.',
     expect: 'Smallest: 0.9', goal: 'Add <code>find_min</code> (Java: <code>findMin</code>) that returns the smallest value <b>without</b> visiting every node, and print <code>Smallest: 0.9</code>.', hint: 'In a BST, smaller always means left. Start at the root and keep stepping left until there is no left child.', learn: 'You found the minimum by looking at just three nodes out of six. On a balanced tree of a million stars it would be about twenty. That is the ordering rule earning its keep.',
-    py: `class Node:\n    def __init__(self, v):\n        self.v, self.left, self.right = v, None, None\n\ndef insert(root, v):\n    if root is None:\n        return Node(v)\n    if v < root.v:\n        root.left = insert(root.left, v)\n    else:\n        root.right = insert(root.right, v)\n    return root\n\ndef contains(root, v):\n    while root:\n        if v == root.v: return True\n        root = root.left if v < root.v else root.right\n    return False\n\ndef in_order(root):\n    return in_order(root.left) + [root.v] + in_order(root.right) if root else []\n\nroot = None\nfor mag in [4.2, 1.5, 6.0, 0.9, 3.1, 5.5]:\n    root = insert(root, mag)\nprint("Sorted:", in_order(root))\nprint("Has 3.1?", contains(root, 3.1), "| Has 2.0?", contains(root, 2.0))`,
-    java: JB(`class BST {\n    static class Node { double v; Node left, right; Node(double v) { this.v = v; } }\n    Node root;\n    void insert(double v) { root = insert(root, v); }\n    private Node insert(Node n, double v) {\n        if (n == null) return new Node(v);\n        if (v < n.v) n.left = insert(n.left, v); else n.right = insert(n.right, v);\n        return n;\n    }\n    boolean contains(double v) {\n        Node n = root;\n        while (n != null) { if (v == n.v) return true; n = v < n.v ? n.left : n.right; }\n        return false;\n    }\n    void inOrder(Node n, StringBuilder sb) {\n        if (n == null) return;\n        inOrder(n.left, sb); sb.append(n.v).append(" "); inOrder(n.right, sb);\n    }\n}`, `        BST t = new BST();\n        for (double m : new double[]{4.2, 1.5, 6.0, 0.9, 3.1, 5.5}) t.insert(m);\n        StringBuilder sb = new StringBuilder();\n        t.inOrder(t.root, sb);\n        System.out.println("Sorted: " + sb.toString().trim());\n        System.out.println("Has 3.1? " + t.contains(3.1) + " | Has 2.0? " + t.contains(2.0));`) },
+    py: `class Node:\n    def __init__(self, v):\n        self.v, self.left, self.right = v, None, None\n\ndef insert(root, v):\n    if root is None:\n        return Node(v)\n    if v < root.v:\n        root.left = insert(root.left, v)\n    else:\n        root.right = insert(root.right, v)\n    return root\n\ndef contains(root, v):\n    while root:\n        if v == root.v:\n            return True\n        root = root.left if v < root.v else root.right\n    return False\n\ndef in_order(root):\n    return in_order(root.left) + [root.v] + in_order(root.right) if root else []\n\nroot = None\nfor mag in [4.2, 1.5, 6.0, 0.9, 3.1, 5.5]:\n    root = insert(root, mag)\nprint("Sorted:", in_order(root))\nprint("Has 3.1?", contains(root, 3.1), "| Has 2.0?", contains(root, 2.0))`,
+    java: JB(`class BST {\n    static class Node {\n        double v;\n        Node left, right;\n\n        Node(double v) {\n            this.v = v;\n        }\n    }\n    Node root;\n\n    void insert(double v) {\n        root = insert(root, v);\n    }\n\n    private Node insert(Node n, double v) {\n        if (n == null) {\n            return new Node(v);\n        }\n        if (v < n.v) {\n            n.left = insert(n.left, v);\n        } else {\n            n.right = insert(n.right, v);\n        }\n        return n;\n    }\n\n    boolean contains(double v) {\n        Node n = root;\n        while (n != null) {\n            if (v == n.v) {\n                return true;\n            }\n            n = v < n.v ? n.left : n.right;\n        }\n        return false;\n    }\n\n    void inOrder(Node n, StringBuilder sb) {\n        if (n == null) {\n            return;\n        }\n        inOrder(n.left, sb);\n        sb.append(n.v).append(" ");\n        inOrder(n.right, sb);\n    }\n}`, `        BST t = new BST();\n        for (double m : new double[]{4.2, 1.5, 6.0, 0.9, 3.1, 5.5}) {\n            t.insert(m);\n        }\n        StringBuilder sb = new StringBuilder();\n        t.inOrder(t.root, sb);\n        System.out.println("Sorted: " + sb.toString().trim());\n        System.out.println("Has 3.1? " + t.contains(3.1) + " | Has 2.0? " + t.contains(2.0));`) },
   { w: 'reflect', id: 'r', lp: 'inquirer', q: 'Inserting already-sorted data makes a BST lopsided. How might a tree “rebalance” itself? (Curious? Look up AVL or red-black trees.)' }
 ]);
 
@@ -201,7 +230,7 @@ CASE('B4.1.5', [
   { w: 'code', id: 'c1', title: 'Set operations in code', q: 'Two observatories, two sets of sightings. Run it. Notice that Vega was typed twice for the north and appears once.',
     expect: 'Only one: Betelgeuse Polaris Rigel Vega', goal: 'Find the stars seen by exactly <b>one</b> observatory, in either direction, and print them in alphabetical order on one line: <code>Only one: Betelgeuse Polaris Rigel Vega</code>.', hint: '“Exactly one” is everything in <em>either</em> set, minus what is in <em>both</em>. Python even has an operator for it: <code>north ^ south</code>. To print with spaces: <code>" ".join(sorted(...))</code> in Python, <code>String.join(" ", theSet)</code> in Java.', learn: 'This is called the symmetric difference. You built it from operations you already had (union minus intersection), which is how new set operations are usually made.',
     py: `north = {"Vega", "Sirius", "Rigel", "Altair", "Vega"}   # duplicate ignored\nsouth = {"Sirius", "Betelgeuse", "Altair", "Polaris"}\n\nprint("North:", sorted(north))\nprint("Both:", sorted(north & south))\nprint("Either:", sorted(north | south))\nprint("Only north:", sorted(north - south))\nprint("Is Polaris seen by north?", "Polaris" in north)`,
-    java: `import java.util.*;\n\n` + JB('', `        Set<String> north = new TreeSet<>(Arrays.asList("Vega", "Sirius", "Rigel", "Altair", "Vega"));\n        Set<String> south = new TreeSet<>(Arrays.asList("Sirius", "Betelgeuse", "Altair", "Polaris"));\n        Set<String> both = new TreeSet<>(north); both.retainAll(south);\n        Set<String> either = new TreeSet<>(north); either.addAll(south);\n        Set<String> onlyNorth = new TreeSet<>(north); onlyNorth.removeAll(south);\n        System.out.println("North: " + north);\n        System.out.println("Both: " + both);\n        System.out.println("Either: " + either);\n        System.out.println("Only north: " + onlyNorth);\n        System.out.println("Is Polaris seen by north? " + north.contains("Polaris"));`) },
+    java: `import java.util.*;\n\n` + JB('', `        Set<String> north = new TreeSet<>(Arrays.asList("Vega", "Sirius", "Rigel", "Altair", "Vega"));\n        Set<String> south = new TreeSet<>(Arrays.asList("Sirius", "Betelgeuse", "Altair", "Polaris"));\n        Set<String> both = new TreeSet<>(north);\n        both.retainAll(south);\n        Set<String> either = new TreeSet<>(north);\n        either.addAll(south);\n        Set<String> onlyNorth = new TreeSet<>(north);\n        onlyNorth.removeAll(south);\n        System.out.println("North: " + north);\n        System.out.println("Both: " + both);\n        System.out.println("Either: " + either);\n        System.out.println("Only north: " + onlyNorth);\n        System.out.println("Is Polaris seen by north? " + north.contains("Polaris"));`) },
   { w: 'bins', id: 'b1', title: 'Is a set the right tool?', bins: ['Use a set', 'Use something else'], items: [['Unique visitors to a website', 0, 'Someone who visits ten times should count once: a set drops the repeats for you.'], ['A playlist where order and repeats matter', 1, 'A set forgets order and refuses duplicates. This needs a list.'], ['Checking if a username is already taken', 0, 'A pure membership question, which is what sets answer fastest.'], ['The order customers arrived in', 1, 'Order is the whole point here: use a queue.'], ['Tags on a photo (no duplicates)', 0, 'Unique items where order does not matter.']], why: 'Reach for a set when the only questions are “is it in there?” and “what do these groups share?”. If order or repeats matter, a set throws away the very thing you need.' },
   { w: 'reflect', id: 'r', lp: 'openminded', q: 'Sets ignore order and duplicates. When is “throwing away” information like that helpful, and when is it dangerous?' }
 ]);
@@ -218,6 +247,6 @@ CASE('B4.1.6', [
   { w: 'code', id: 'c1', title: 'A tiny hash table with chaining', q: 'Five stars, five buckets. Run it and find the bucket where two stars have collided and are sharing a chain.',
     expect: 'Load factor: 0.625', goal: 'This table is full to the brim: 5 entries in 5 buckets is a load factor of 1.0. Work out and print the load factor (entries ÷ buckets), then pick the <b>smallest</b> table size that brings it to 0.7 or below. The line should read <code>Load factor: 0.625</code>.', hint: 'Count the entries by adding up the length of every bucket, and divide by <code>SIZE</code>. Then try sizes: 5 ÷ 6 is 0.83, 5 ÷ 7 is 0.71…', learn: 'Look at the buckets again at the new size: is there still a collision? A lower load factor makes collisions less likely, not impossible. That is why every hash table needs a collision strategy as well as room to breathe.',
     py: `SIZE = 5\ntable = [[] for _ in range(SIZE)]\n\ndef h(key):\n    return sum(ord(c) for c in key) % SIZE\n\ndef put(key, value):\n    bucket = table[h(key)]\n    for pair in bucket:\n        if pair[0] == key:\n            pair[1] = value\n            return\n    bucket.append([key, value])\n\ndef get(key):\n    for k, v in table[h(key)]:\n        if k == key:\n            return v\n    return None\n\nfor star, mag in [("Vega", 0.03), ("Sirius", -1.46), ("Rigel", 0.13), ("Deneb", 1.25), ("Spica", 0.97)]:\n    put(star, mag)\nfor i, bucket in enumerate(table):\n    print(i, bucket)\nprint("Rigel ->", get("Rigel"))`,
-    java: `import java.util.*;\n\n` + JB(`class HashTable {\n    static final int SIZE = 5;\n    List<List<String[]>> table = new ArrayList<>();\n    HashTable() { for (int i = 0; i < SIZE; i++) table.add(new ArrayList<>()); }\n    int h(String key) { int s = 0; for (char c : key.toCharArray()) s += c; return s % SIZE; }\n    void put(String k, String v) {\n        for (String[] p : table.get(h(k))) if (p[0].equals(k)) { p[1] = v; return; }\n        table.get(h(k)).add(new String[]{k, v});\n    }\n    String get(String k) {\n        for (String[] p : table.get(h(k))) if (p[0].equals(k)) return p[1];\n        return null;\n    }\n}`, `        HashTable t = new HashTable();\n        String[][] data = {{"Vega", "0.03"}, {"Sirius", "-1.46"}, {"Rigel", "0.13"}, {"Deneb", "1.25"}, {"Spica", "0.97"}};\n        for (String[] d : data) t.put(d[0], d[1]);\n        for (int i = 0; i < HashTable.SIZE; i++) {\n            StringBuilder sb = new StringBuilder(i + " ");\n            for (String[] p : t.table.get(i)) sb.append("[").append(p[0]).append(", ").append(p[1]).append("] ");\n            System.out.println(sb);\n        }\n        System.out.println("Rigel -> " + t.get("Rigel"));`) },
+    java: `import java.util.*;\n\n` + JB(`class HashTable {\n    static final int SIZE = 5;\n    List<List<String[]>> table = new ArrayList<>();\n\n    HashTable() {\n        for (int i = 0; i < SIZE; i++) {\n            table.add(new ArrayList<>());\n        }\n    }\n\n    int h(String key) {\n        int s = 0;\n        for (char c : key.toCharArray()) {\n            s += c;\n        }\n        return s % SIZE;\n    }\n\n    void put(String k, String v) {\n        for (String[] p : table.get(h(k))) {\n            if (p[0].equals(k)) {\n                p[1] = v;\n                return;\n            }\n        }\n        table.get(h(k)).add(new String[]{k, v});\n    }\n\n    String get(String k) {\n        for (String[] p : table.get(h(k))) {\n            if (p[0].equals(k)) {\n                return p[1];\n            }\n        }\n        return null;\n    }\n}`, `        HashTable t = new HashTable();\n        String[][] data = {{"Vega", "0.03"}, {"Sirius", "-1.46"}, {"Rigel", "0.13"}, {"Deneb", "1.25"}, {"Spica", "0.97"}};\n        for (String[] d : data) {\n            t.put(d[0], d[1]);\n        }\n        for (int i = 0; i < HashTable.SIZE; i++) {\n            StringBuilder sb = new StringBuilder(i + " ");\n            for (String[] p : t.table.get(i)) {\n                sb.append("[").append(p[0]).append(", ").append(p[1]).append("] ");\n            }\n            System.out.println(sb);\n        }\n        System.out.println("Rigel -> " + t.get("Rigel"));`) },
   { w: 'reflect', id: 'r', lp: 'reflective', q: 'You’ve now met lists, stacks, queues, linked lists, trees, sets and hash tables. Which one surprised you most, and which would you reach for first in your own project?' }
 ]);

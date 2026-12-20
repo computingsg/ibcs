@@ -44,12 +44,14 @@
       if (b.w === 'code' && !b.id) { container.append(codeBlock(b, null)); return; }
       if (!REG[b.w]) { console.warn('Unknown widget', b.w); return; }
       const slot = h('div', { class: 'slot' });
-      const draw = () => { slot.innerHTML = ''; slot.append(frame(b, caseId, draw)); };
+      const draw = () => { slot.innerHTML = ''; slot.append(frame(b, caseId, draw)); paintSnips(slot); };
       draw();
       container.append(slot);
     });
-    $$('.code-static', container).forEach(pre => { pre.innerHTML = window.highlight(pre.textContent, pre.dataset.lang || 'py'); });
+    paintSnips(container);
   }
+  // short code samples written into questions and prose: <code class="snip" data-lang="py">…</code>, one statement per line
+  function paintSnips(root) { $$('.code-static, code.snip', root).forEach(el => { if (el.dataset.done) return; el.dataset.done = '1'; el.innerHTML = window.highlight(el.textContent, el.dataset.lang || 'py'); }); }
 
   const feedback = (body) => { const f = h('div', { class: 'feedback', role: 'status', 'aria-live': 'polite' }); body.append(f); return f; };
   const say = (f, good, html) => { f.className = 'feedback show ' + (good ? 'good' : 'bad'); f.innerHTML = html; };
