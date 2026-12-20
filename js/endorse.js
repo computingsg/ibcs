@@ -135,8 +135,8 @@
       h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb', html: '<a href="index.html">🗺️ Map</a> › <a href="journey.html">💎 My journey</a> › The Endorsement Desk' }),
       h('header', { class: 'ed-head' },
         h('h1', {}, '🎓 The Endorsement Desk'),
-        h('p', { class: 'lead', html: 'Proud of what you have done? Pack up your evidence here and ComputingSG can look it over for a <b>certificate of attainment</b>.' }),
-        h('p', { class: 'ed-opt', html: '<b>This is completely optional.</b> Every land, lab and mission is yours to enjoy without ever visiting this desk. Nothing leaves your browser until you choose to download or send your pack.' })));
+        h('p', { class: 'lead', html: 'Proud of what you have done? Submit your evidence for a <b>certificate of attainment</b>.' }),
+        h('p', { class: 'ed-opt', html: '<b>Optional.</b> Every land, lab and mission is yours to enjoy without ever visiting this desk. Nothing leaves your browser until you choose to download or send your pack.' })));
     const tabs = h('div', { class: 'pfe-tabs', role: 'tablist', 'aria-label': 'Steps' });
     STEPS.forEach((s, i) => tabs.append(h('button', { type: 'button', role: 'tab', 'aria-selected': String(db.step === i), class: stepDone(i) ? 'told' : '', onclick: () => go(i) }, s[0] + ' ' + (i + 1) + '. ' + s[1])));
     body = h('section', { class: 'ed-body' });
@@ -286,7 +286,7 @@
   /* step 3: identity */
   function stepAbout() {
     body.append(h('h2', {}, 'About you'),
-      h('div', { class: 'ed-note', html: '<b>How these details are used.</b> People at ComputingSG review each submission by hand. They use your details only to review your work, to write to you about it, and to put your name on a certificate.<ul><li>Your details stay in this browser until you download or send a signed pack. They are never added to site statistics or share links.</li><li>ComputingSG keeps a submission with no end date, so that it can always stand behind a certificate it gave.</li><li>You can ask for your submission to be deleted at any time by writing to <a href="mailto:' + CONTACT + '">' + CONTACT + '</a>. A certificate can no longer be confirmed once its evidence is deleted.</li><li>Nothing of yours is made public unless you tick a box below. Your email, age, remarks and your witnesses’ contact details are never made public.</li></ul>' }));
+      h('div', { class: 'ed-note', html: '<b>How these details are used.</b> Humans at ComputingSG review each submission by hand. They use your details only to review your work, to write to you about it, and to put your name on a certificate.<ul><li>Your details stay in this browser until you download or send a signed pack. They are never added to site statistics or share links.</li><li>ComputingSG keeps a submission with no end date, so that it can always stand behind a certificate it gave.</li><li>You can ask for your submission to be deleted at any time by writing to <a href="mailto:' + CONTACT + '">' + CONTACT + '</a>. A certificate can no longer be confirmed once its evidence is deleted.</li><li>Nothing of yours is made public unless you tick a box below. Your email, age, remarks and your witnesses’ contact details are never made public.</li></ul>' }));
     const i = db.id, extra = h('div');
     const drawGuardian = () => {
       extra.innerHTML = '';
@@ -415,7 +415,7 @@
         if (SUBMIT.mode === 'form' && SUBMIT.url) card.append(h('p', { html: '<b>Last step:</b> upload this file to ComputingSG.' }), h('a', { class: 'btn', href: SUBMIT.url, target: '_blank', rel: 'noopener' }, 'Open the submission form ↗'));
         else if (SUBMIT.mode === 'email' && SUBMIT.email) card.append(h('p', { html: '<b>Last step:</b> email this file to <a href="mailto:' + esc(SUBMIT.email) + '?subject=' + encodeURIComponent('Evidence pack ' + p.id) + '">' + esc(SUBMIT.email) + '</a>.' }));
         else card.append(h('p', { html: '<b>Sending opens soon.</b> ComputingSG is setting up how packs are received. Keep this file: it is already stamped with today’s date and your pledge, and you will be able to send it as it is.' }));
-        card.append(h('p', { class: 'pfe-hint', html: 'Real people at ComputingSG review every pack, and they aim to reply within ' + REVIEW_DAYS + ' days of receiving it. Questions? Write to <a href="mailto:' + CONTACT + '">' + CONTACT + '</a>.' }));
+        card.append(h('p', { class: 'pfe-hint', html: 'Humans at ComputingSG review every pack, and they aim to reply within ' + REVIEW_DAYS + ' days of receiving it. Questions? Write to <a href="mailto:' + CONTACT + '">' + CONTACT + '</a>.' }));
       }
       out.append(card);
     };
