@@ -9,7 +9,7 @@
   const SITE_V = ((document.currentScript && document.currentScript.src.match(/[?&]v=([\w.-]+)/)) || [])[1] || '';
   /* How a finished pack reaches ComputingSG. 'none' until a route is opened. 'script' sends it to the receiving web app at url
      (tools/submissions/Code.gs, run from ComputingSG's Google account), which answers with a receipt. 'form' (url) and 'email' are manual routes. */
-  const SUBMIT = { mode: 'none', url: '', email: '' };
+  const SUBMIT = { mode: 'script', url: 'https://script.google.com/macros/s/AKfycbyO6LILLU542aubGdId8qV48_I1m9UgUpsnRsWt9-HfHp1gaBMg_tpIJestdvsjiMgw/exec', email: '' };
   const MAX_SEND = 18 * 1024 * 1024;
   const CONTACT = 'huatbigbig@computing.sg', REVIEW_DAYS = 8;
   const MAX_FILE = 10 * 1024 * 1024, MAX_ALL = 15 * 1024 * 1024, MAX_ITEMS = 12, REC_SECONDS = 90;
