@@ -300,7 +300,9 @@
         const c = q.cases.find(x => x[0] === cid);
         const clue = plot && plot.clues[cid];
         const last = clue && !solved(m.id) && cluesNeeded(m).every(x => Progress.caseComplete(x.id));
-        setTimeout(() => celebrate('Case ' + cid + ' cracked!', '', `“${esc(c ? c[1] : cid)}” solved, and Mira and Bit are doing a victory dance.` + (clue ? `<span class="newclue"><b>🧩 New clue for ${plot.title}</b>${clue}</span>` : '') + (last ? `<a class="btn mod small" href="module.html?m=${m.id}#casefile">That was the last clue. Name the culprit ⚖️</a>` : '')), 500);
+        const landDone = window.ENDORSE_OPEN && Progress.sum(Progress.moduleCases(m, Store.db.path !== 'SL')).pct === 100;
+        setTimeout(() => celebrate('Case ' + cid + ' cracked!', '', `“${esc(c ? c[1] : cid)}” solved, and Mira and Bit are doing a victory dance.` + (clue ? `<span class="newclue"><b>🧩 New clue for ${plot.title}</b>${clue}</span>` : '') + (last ? `<a class="btn mod small" href="module.html?m=${m.id}#casefile">That was the last clue. Name the culprit ⚖️</a>` : '')
+          + (landDone ? `<span class="newclue"><b>🎓 ${esc(m.land || m.title)} is complete!</b>Every case in this land is done. Want this endorsed? <a href="endorse.html">Visit the Endorsement Desk</a>. It is optional.</span>` : '')), 500);
       }
     });
     window.addEventListener('hashchange', () => show(location.hash.slice(1), true));

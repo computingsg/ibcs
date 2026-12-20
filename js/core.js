@@ -3,7 +3,7 @@
   'use strict';
   const KEY = 'ibcs.quest.v1';
   /* The Endorsement Desk (endorse.html) is linked from My journey and the Portfolio only when this is true. */
-  window.ENDORSE_OPEN = false;
+  window.ENDORSE_OPEN = true;
   const blank = () => ({ done: {}, journal: {}, wisdom: {}, state: {}, path: 'HL', visits: {}, streak: { last: '', days: 0 } });
   let db;
   try { db = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { db = blank(); }
@@ -124,6 +124,7 @@
     document.body.append(h('footer', { class: 'footer' }, h('div', { class: 'wrap', html: `
       <p><b>Mira's Code Quest</b> is a free discovery-learning companion for the IB Diploma Programme Computer Science course (first assessment 2027). It is an independent learning resource, not an official IB publication.</p>
       <p>Your progress, journal and Wisdom Book live only in this browser. Python runs with <a href="https://pyodide.org" rel="noopener">Pyodide</a>, Java with <a href="https://cheerpj.com" rel="noopener">CheerpJ</a>, SQL with <a href="https://sql.js.org" rel="noopener">sql.js</a>. Illustrations made with Canva.</p>
+      ${window.ENDORSE_OPEN ? '<p><a href="endorse.html">🎓 Certificate (optional)</a>: submit your evidence to ComputingSG for a certificate of attainment.</p>' : ''}
       <div class="lp-strip">${Object.values(lp).map(a => `<span class="lp-chip">${a.icon} ${a.name}</span>`).join('')}</div>` })));
   }
 
