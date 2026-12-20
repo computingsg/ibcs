@@ -10,7 +10,18 @@ CASE('A2.1.1', [
     ['<b>WAN</b> Wide area network', 'Cities, countries, the world', 'A bank linking all its branches; the internet itself', 'Uses leased lines, fibre and satellites from telecom providers; slower and costlier per link'],
     ['<b>VPN</b> Virtual private network', 'Any distance, over the internet', 'A teacher securely reaching school files from home', 'An encrypted “tunnel” over a public network that makes a remote device behave as if it were on the private LAN']
   ]),
-  { w: 'bins', id: 'b1', title: 'Name that network', bins: ['PAN', 'LAN', 'WAN', 'VPN'], items: [['Wireless earbuds paired to a phone', 0, 'A couple of metres around one person.'], ['Thirty PCs in a school lab sharing a printer', 1, 'One room or building.'], ['An airline connecting check-in desks in 40 countries', 2, 'Spread across countries.'], ['Working from a café, securely connected to the office network', 3, 'A private, encrypted tunnel through a public network.'], ['A fitness tracker syncing to a phone', 0, 'Devices worn or carried by one person.'], ['A home Wi-Fi router connecting laptops and a smart TV', 1, 'One home is a local area.']], why: 'PAN, LAN and WAN differ in reach: a person, a place, the planet. A VPN is about privacy, not size.' },
+  { w: 'design', id: 'd1', title: 'Connect the tuition centre', q: 'A tuition centre is opening two branches, one in Tampines and one in Jurong, on opposite sides of Singapore. It has <b>$900</b> for networking. Cover every need.', budget: 900,
+    needs: [['lan', 'Ten PCs and a printer in each branch share files'], ['wan', 'Both branches use the same timetable system'], ['vpn', 'Tutors working from home reach student records safely'], ['pan', 'The receptionist’s wireless headset talks to her PC']],
+    parts: [
+      ['A LAN in each branch: switch and cabling', 300, ['lan'], 'A local area network: one building, owned and run by the centre itself.'],
+      ['Internet line joining the two branches', 250, ['wan'], 'A wide area network link, rented from a provider, joins sites that are kilometres apart.'],
+      ['Dig your own cable across the island', 5000, ['wan'], 'It would work. It would also cost more than the tuition centre.'],
+      ['VPN service for staff', 150, ['vpn'], 'An encrypted tunnel through the public internet, so working from home feels like sitting inside the office network.'],
+      ['Let tutors log in from any café Wi-Fi', 0, [], 'Free. And anybody on the same Wi-Fi could be listening.'],
+      ['Bluetooth headset', 60, ['pan'], 'A personal area network: a few metres, one person’s own devices.'],
+      ['One giant Wi-Fi router for both branches', 200, [], 'Wi-Fi reaches tens of metres. The branches are many kilometres apart.']
+    ],
+    why: 'Four needs, four kinds of network, each defined by how far it reaches and who owns it: a PAN around one person, a LAN inside one building, a WAN between places, and a VPN as a private tunnel through somebody else’s network.' },
   { w: 'reflect', id: 'r', lp: 'inquirer', q: 'Count the networks you used today. Which one would you miss most if it disappeared for a week?' }
 ]);
 
@@ -55,6 +66,9 @@ CASE('A2.1.4', [
   { w: 'bins', id: 'b1', title: 'TCP or UDP?', bins: ['TCP (every byte must arrive)', 'UDP (speed beats perfection)'], items: [['Downloading an app update', 0, 'One missing byte would corrupt the whole app.'], ['A live esports stream', 1, 'A dropped frame is better than a stream that freezes to wait for it.'], ['Sending an email with an attachment', 0, 'The attachment must arrive complete and in order.'], ['Voice in an online game', 1, 'Late sound is useless, so skip what’s lost and keep going.'], ['Loading your school’s timetable web page', 0, 'A page with missing pieces would be broken.'], ['A video call with grandma', 1, 'A tiny glitch beats a long pause.']],
     why: 'TCP guarantees complete, ordered delivery (essential for files and pages). UDP skips the checks, so a lost packet is just a tiny glitch, much better than freezing a live call while waiting for a resend.' },
   { w: 'quiz', id: 'q1', title: 'Padlock mystery', q: 'Mira sees <code>http://</code> (no padlock) on a site asking for her password. What is the main risk?', options: ['Her password travels unencrypted and can be read by anyone intercepting the traffic', 'The page will load more slowly', 'Her computer will get a new IP address', 'The website cannot use images'], answer: 0, why: 'Without TLS encryption, data travels as readable text. HTTPS encrypts it and the certificate helps prove the site is genuine.', hints: [null, 'Encryption adds only a tiny delay, and speed isn’t the danger here.', 'IP addresses have nothing to do with the padlock.', 'Plain HTTP shows images perfectly well. Think about who else can read what she types.'] },
+  { w: 'predict', id: 'p1', title: 'The glitchy call', q: 'Mira’s video call crosses a busy network that loses 2% of its packets. Which gives the smoother call: sending the video with <b>TCP</b>, which resends every lost packet, or with <b>UDP</b>, which never looks back?', options: ['TCP: nothing is lost, so the picture is perfect', 'UDP: a lost packet is skipped and the call moves on', 'No difference: the same packets go missing either way'], answer: 1, test: 'Make the call',
+    result: '<p><b>With TCP</b> the missing packet is asked for again, and everything behind it waits in line. The picture freezes, then races to catch up, and by the time the resent data arrives that moment of the conversation is over.</p><p><b>With UDP</b> a lost packet is a tiny smudge in one frame, and the call carries on in real time.</p>',
+    why: 'Live sound and video care more about being on time than being perfect, so they usually travel by UDP. Files, web pages and messages must arrive complete, so they use TCP.' },
   { w: 'reflect', id: 'r', lp: 'principled', q: 'Why do you think browsers now warn people loudly about plain HTTP sites? Who benefits?' }
 ]);
 
@@ -119,7 +133,10 @@ CASE('A2.2.3', [
     ['🏢 Client–server', '<p>Central servers provide services; clients request them. <b>Pros:</b> central control, security, backups and updates; easier to manage. <b>Cons:</b> the server can become a bottleneck or single point of failure; costly to run and scale. <b>Examples:</b> web, email, online banking, school learning platforms, most online games.</p>'],
     ['🤝 Peer-to-peer (P2P)', '<p>Every device (peer) is both client and server, sharing directly. <b>Pros:</b> no costly central server; gets faster as more peers join; no single point of failure. <b>Cons:</b> harder to secure and control; data spread out; peers may go offline. <b>Examples:</b> BitTorrent, blockchain, some video calling, local file sharing (AirDrop).</p>']
   ]),
-  { w: 'bins', id: 'b1', title: 'Which model?', bins: ['Client–server', 'Peer-to-peer'], items: [['Netflix streaming a film', 0, 'Netflix’s servers hold the films, and your device asks for them.'], ['BitTorrent downloading a Linux ISO', 1, 'Everyone downloading also shares pieces with the others.'], ['Bitcoin transactions', 1, 'No central bank: every node keeps and checks the records.'], ['Your school’s Google Classroom', 0, 'Google’s servers store the work, and you log in as a client.'], ['AirDrop between two phones', 1, 'Two phones talk directly, with no server in between.'], ['Online banking', 0, 'The bank’s servers hold the accounts and control who gets in.']], why: 'Ask who holds the data: one central provider serving many clients, or equals sharing with each other?' },
+  { w: 'debate', id: 'd1', title: 'Server or swarm?', claim: 'To share a 4 GB game mod among 30 friends, peer-to-peer beats a central server.',
+    pro: [['No server to buy or run', 'Every laptop is both a client and a server, so nobody pays for, or looks after, a central machine.'], ['Faster as it gets popular', 'Each friend who holds pieces of the file passes them on, so more downloaders also means more uploaders.'], ['No single point of failure', 'If one laptop goes offline, the others carry on sharing.']],
+    con: [['Nobody is in charge', 'With no central control it is hard to be sure everyone gets the right, virus-free version.'], ['It depends on who is online', 'If the only friends holding the complete file close their laptops, the download stalls.'], ['Harder to secure and back up', 'One server can be locked down, logged and backed up in one place. Thirty laptops cannot.']],
+    verdict: 'For one big file among friends, peer-to-peer is a good fit: it is how BitTorrent moves enormous downloads, and how AirDrop passes a photo between two phones. Where control, security and accountability matter, as with online banking, Netflix or a school’s learning platform, client–server wins. Neither model is better everywhere. It depends on what you care about.' },
   { w: 'reflect', id: 'r', lp: 'openminded', q: 'P2P is used both for legal sharing and for piracy. Is the technology neutral? How should we judge it?' }
 ]);
 
@@ -152,6 +169,9 @@ CASE('A2.3.1', [
   clue('Special address: 127.0.0.1', `<p>The <b>loopback</b> address (<code>localhost</code>) always means “this very computer”. Developers use it to test servers on their own machine.</p>`),
   clue('NAT solves the mystery', `<p><b>Network address translation</b> lets many devices with private IPs share one public IP. The router swaps the private source address for its public one on the way out, remembers which device asked, and swaps back when the reply arrives. That’s why Mira sees two different addresses! NAT saves IPv4 addresses and hides internal devices from the outside.</p>`),
   { w: 'bins', id: 'b1', title: 'Public or private?', bins: ['Private', 'Public', 'Special'], items: [['192.168.1.10', 0, '192.168.x.x is reserved for private networks.'], ['8.8.8.8', 1, 'A real internet address: one of Google’s public DNS servers.'], ['10.0.0.254', 0, 'Everything starting with 10. is private.'], ['172.20.5.1', 0, '172.16 to 172.31 is a private range, and 20 sits inside it.'], ['127.0.0.1', 2, 'Loopback: it always means “this very computer”.'], ['1.1.1.1', 1, 'A real internet address too: a public DNS server.']], why: 'Three private ranges to remember: 10.x.x.x, 172.16–31.x.x and 192.168.x.x. Every home and school can reuse them, because routers never pass them on to the internet.' },
+  { w: 'predict', id: 'p1', title: 'Enough addresses to go round?', q: 'An IPv4 address is 32 bits long. There are about 8 billion people on Earth, and many of them own several connected devices. Are there enough IPv4 addresses to give every device its own?', options: ['Yes, with plenty to spare', 'Just about enough', 'No: there are only about 4.3 billion altogether'], answer: 2, test: 'Count them',
+    bars: [['IPv4 addresses (2<sup>32</sup>)', 4.3, '4.3 billion'], ['People on Earth', 8, 'about 8 billion']],
+    why: '2<sup>32</sup> is 4,294,967,296: fewer than one address per person, never mind one per device. Two fixes keep the internet running. Private addresses let a whole home or school hide behind one public address using NAT. And IPv6 uses 128 bits, which gives about 3.4 × 10<sup>38</sup> addresses.' },
   { w: 'reflect', id: 'r', lp: 'inquirer', q: 'Find your device’s IP address (Settings → Wi-Fi → details). Is it private or public? IPv4 or IPv6?' }
 ]);
 
@@ -163,7 +183,17 @@ CASE('A2.3.2', [
     ['<b>Wireless</b> (Wi-Fi, 4G/5G, Bluetooth, satellite)', 'Radio waves through the air', 'Speed drops with distance and obstacles', 'Interference from walls and other devices; can be intercepted, so encryption matters', 'No cables, mobile and flexible; shared bandwidth']
   ]),
   { w: 'quiz', id: 'q1', title: 'Pick the medium', q: 'A hospital MRI room has strong magnetic fields. Which medium should connect its scanner to the server room 300 m away?', options: ['Fibre-optic', 'Wi-Fi', 'Twisted pair copper', 'Bluetooth'], answer: 0, why: 'Fibre uses light, so it is immune to electromagnetic interference, and it easily covers 300 m (twisted pair is limited to about 100 m).', hints: [null, 'Radio signals struggle with strong interference and thick shielded walls.', 'Copper picks up electromagnetic interference, and 300 m is too far for a single run.', 'Bluetooth reaches about 10 metres.'] },
-  { w: 'bins', id: 'b1', title: 'Match the medium to the job', bins: ['Fibre-optic', 'Twisted pair', 'Wireless'], items: [['Linking Singapore to Europe under the sea', 0, 'Only light in glass carries that much data that far.'], ['Connecting 30 lab PCs to a switch cheaply', 1, 'Cheap, easy to install and fine up to 100 m.'], ['Phones in a crowded canteen', 2, 'People move around, and nobody wants a cable for every phone.'], ['A farm’s moisture sensors spread over fields', 2, 'Running cables across fields isn’t practical.'], ['A data centre backbone between buildings', 0, 'Huge capacity between buildings, with no interference.'], ['A wired desktop in a home office', 1, 'A short, cheap, reliable cable run.']], why: 'Fibre for distance and capacity, copper for cheap short runs, wireless for anything that moves or can’t be cabled.' },
+  { w: 'design', id: 'd1', title: 'Wire up the science block', q: 'A school is connecting its new science block. The budget is <b>$5,000</b>. Choose a medium for each link.', budget: 5000,
+    needs: [['back', 'Join the science block to the main building, 600 m away, at very high speed'], ['lab', 'Connect 30 lab PCs to the switch in the same room'], ['yard', 'Let tablets work anywhere in the courtyard']],
+    parts: [
+      ['Fibre-optic cable, 600 m run', 2500, ['back'], 'Light in glass: very fast, unbothered by electrical interference, and good over long distances.'],
+      ['Twisted-pair copper, 600 m run', 600, [], 'Copper signals fade. Twisted pair is meant for runs of about 100 m.'],
+      ['Twisted-pair cabling for 30 lab PCs', 900, ['lab'], 'Cheap, easy to fit, and plenty fast over a few metres.'],
+      ['Fibre to every lab PC', 4500, ['lab'], 'It works. It is also like hiring a jet to cross the road.'],
+      ['Outdoor wireless access points', 800, ['yard'], 'No cables to trip over. The speed is shared, and walls weaken the signal.'],
+      ['A network cable to every courtyard bench', 1500, [], 'Tablets have no network socket, and students do not sit still.']
+    ],
+    why: 'Fibre for distance and speed, copper for short cheap runs, wireless for anything that moves. Almost every building you walk into mixes all three.' },
   { w: 'reflect', id: 'r', lp: 'balanced', q: 'Wireless is convenient, wired is reliable. When do you prefer each one in your own life (gaming, exams, travel)?' }
 ]);
 
@@ -230,7 +260,18 @@ CASE('A2.4.3', [
   ]),
   clue('Security testing and training', `<p><b>Penetration testing:</b> authorized ethical hackers attack the system to find weaknesses. <b>Vulnerability scanning</b> checks for known issues automatically. <b>Employee (and student!) training</b> matters most of all: most breaches start with a human clicking something.</p>`),
   clue('Wireless security measures', `<p>Use <b>WPA3</b> (or WPA2) encryption with strong passphrases; change default router passwords; separate guest Wi-Fi from internal networks; disable WPS; and use MAC filtering only as a weak extra layer (MAC addresses can be spoofed).</p>`),
-  { w: 'bins', id: 'b1', title: 'Pair threats with defences', bins: ['MFA', 'Patching', 'Offline backups', 'Parameterized queries', 'User training'], items: [['A password leaked in a data breach', 0, 'With a second factor, a stolen password isn’t enough by itself.'], ['A worm exploiting a 2-year-old OS bug', 1, 'The fix has existed for two years. Installing updates closes the hole.'], ['Ransomware encrypting the file server', 2, 'A copy the ransomware can’t reach lets you restore without paying.'], ['A hacker typing SQL into the login form', 3, 'The input is treated strictly as data, never as part of the SQL command.'], ['A convincing fake email from “the principal”', 4, 'People who know the tricks spot the fake.']], why: 'No single defence stops everything. Good security stacks several layers, so when one fails another catches it.' },
+  { w: 'design', id: 'd1', title: 'Spend the defence budget', q: 'The cyber club has found five threats to the school network. You have <b>10 credits</b> of time and money. Leave none of them uncovered.', budget: 10, unit: 'credits', over: 'Spent',
+    needs: [['leak', 'A password leaked in a data breach'], ['worm', 'A worm exploiting a two-year-old operating system bug'], ['ransom', 'Ransomware encrypting the file server'], ['sqli', 'A stranger typing SQL into the login form'], ['phish', 'A convincing fake email from “the principal”']],
+    parts: [
+      ['Multi-factor authentication', 2, ['leak'], 'A stolen password on its own is no longer enough to get in.'],
+      ['Regular patching', 2, ['worm'], 'Closes known holes before a worm finds them.'],
+      ['Offline backups', 2, ['ransom'], 'A copy the ransomware cannot reach means you can restore instead of pay.'],
+      ['Parameterized queries', 1, ['sqli'], 'Whatever a user types is treated as data, never as part of the SQL command.'],
+      ['Training for staff and students', 2, ['phish'], 'People who can spot a fake are the last line of defence, and often the first.'],
+      ['A second, bigger firewall', 4, [], 'Worth having, but all five of these threats come in through doors that have to stay open.'],
+      ['Hide the Wi-Fi network’s name', 1, [], 'Hiding the name stops nobody who is actually looking.']
+    ],
+    why: 'No single defence covers everything. Each threat meets a different layer, some technical and some human. That is what defence in depth means.' },
   { w: 'reflect', id: 'r', lp: 'caring', q: 'Which one countermeasure would you persuade your family to adopt this week? How would you explain it kindly?' }
 ]);
 

@@ -59,6 +59,9 @@ CASE('A3.2.1', [
     ['Deciding that each loan has exactly one book', 0, 'A rule about how two entities relate, with no table details yet.'],
     ['name is VARCHAR(80) and grade is INT in MySQL', 2, 'Exact data types for one particular DBMS belong to the physical level.']],
     why: 'Think of three zoom levels. Conceptual: what exists and how it connects. Logical: attributes and keys. Physical: types, indexes and storage.' },
+  { w: 'predict', id: 'p1', title: 'What has to be redrawn?', q: 'The library’s database is moved from a spinning hard disk to SSDs, and an index is added so that overdue searches run faster. The list of tables stays exactly the same, and so does everyone’s idea of what the library stores. Which schemas have to be redrawn?', options: ['All three: conceptual, logical and physical', 'The logical and the physical', 'Only the physical schema', 'None of them'], answer: 2, test: 'Check each level',
+    result: table(['Level', 'What it describes', 'After the move'], [['Conceptual', 'The things the library cares about and how they relate', 'Unchanged'], ['Logical', 'Tables, columns and keys', 'Unchanged'], ['Physical', 'How and where the data is stored, and its indexes', '<b>Redrawn</b>']]),
+    why: 'This is what the three levels are for. Storage decisions live in the physical schema, so they can change without disturbing the table design or anyone’s picture of the data. The idea is called data independence.' },
   { w: 'reflect', id: 'r', lp: 'communicator', q: 'Why would showing the physical schema to the principal be a bad idea? How does each level help a different audience?' }
 ]);
 
@@ -111,6 +114,9 @@ CASE('A3.2.3', [
     ['Postal code (Singapore: 6 digits, may start with 0)', 2, 'Stored as a number, 018956 would lose its leading zero.'],
     ['Year group (9 to 13)', 0, 'A small whole number you can compare, like grade > 10.']],
     why: 'Rule of thumb: if you’ll calculate with it, use a number type. If it’s really a label that happens to be made of digits, use text.' },
+  { w: 'predict', id: 'p1', title: 'What comes back?', q: 'The old system stored the student code <code>007421</code> and the phone number <code>+65 9123 4567</code> in INTEGER columns. What do you get when you read them back?', options: ['Exactly what was typed in', '<code>7421</code> for the code, and a phone number that was either refused or stripped down to bare digits', 'An error for both, every time'], answer: 1, test: 'Read them back',
+    result: table(['Typed in', 'Kept as INTEGER', 'Kept as VARCHAR'], [['007421', '7421', '007421'], ['+65 9123 4567', 'refused, or 6591234567 (it depends on the database)', '+65 9123 4567']]),
+    why: 'An integer is a quantity, and quantities have no leading zeros, plus signs or spaces. Codes and phone numbers are labels that happen to be made of digits. A handy test: would you ever add two of them together? If not, store them as text.' },
   { w: 'reflect', id: 'r', lp: 'reflective', q: 'Have you ever seen data mangled because of a type mistake (e.g. Excel turning a code into a date)? What would have prevented it?' }
 ]);
 
@@ -142,6 +148,9 @@ CASE('A3.2.5', [
     ['Book(<u>book_id</u>, title, publisher, publisher_country)', 2, 'publisher_country depends on publisher, not directly on book_id.']],
     why: '1NF: one value per cell. 2NF: nothing leans on just part of a two-part key. 3NF: nothing leans on another non-key field.' },
   { w: 'match', id: 'm1', title: 'Name the anomaly', pairs: [['Renaming a house means changing hundreds of rows, and missing one leaves the data inconsistent', 'Update anomaly'], ['You can’t record a new book until someone borrows it', 'Insertion anomaly'], ['Deleting the only loan of a book also erases the book’s details', 'Deletion anomaly']], why: 'All three anomalies grow from the same root: a fact stored in the wrong table, or in too many places.' },
+  { w: 'predict', id: 'p1', title: 'How many edits?', q: 'Phoenix house is renamed Fenix. In the old mega-table every loan row repeats the borrower’s house, and Phoenix students have 40 loans on record. In a 3NF design the house name lives in one row of a House table. How many rows must be edited in each design?', options: ['1 in each', '40 in the mega-table, 1 in the 3NF design', '40 in each', '1 in the mega-table, 40 in the 3NF design'], answer: 1, test: 'Rename the house',
+    bars: [['Mega-table', 40, '40 rows'], ['3NF design', 1, '1 row']],
+    why: 'Store a fact once and you change it once. Store it 40 times and you must change it 40 times, and missing a single row leaves the database arguing with itself. That is the update anomaly, and removing it is the whole point of normalizing.' },
   { w: 'reflect', id: 'r', lp: 'reflective', q: 'Write the “key, whole key, nothing but the key” rule in your own words. Can you think of a pattern in your notes or files that has the same redundancy problem?' }
 ]);
 
@@ -167,13 +176,10 @@ CASE('A3.2.7', [
     ['👍 Advantages', '<ul><li>Faster queries: fewer joins</li><li>Simpler queries for reports</li><li>Good for read-heavy systems: dashboards, analytics, data warehouses</li></ul>'],
     ['👎 Disadvantages', '<ul><li>Redundant data takes more storage</li><li>Update anomalies return: copies can get out of sync</li><li>Slower, more complex writes (update every copy)</li><li>Integrity must be managed by code or triggers</li></ul>']
   ]),
-  { w: 'bins', id: 'b1', title: 'Normalize or denormalize?', bins: ['Keep it normalized', 'Denormalize'], items: [
-    ['A bank’s live account balances (many writes, must be exact)', 0, 'Lots of writes that must be exact. Duplicate copies would risk disagreeing.'],
-    ['A monthly sales report read by 500 managers', 1, 'Read by many and changed rarely, so pre-joined data saves time on every read.'],
-    ['An online shop’s product catalogue page that loads millions of times a day', 1, 'Millions of reads and few edits: speed matters more than a little redundancy.'],
-    ['A hospital’s patient medication records', 0, 'A stale copy of a dosage could hurt someone. Integrity comes first.'],
-    ['A data warehouse for trend analysis', 1, 'Historical data is only read, so redundancy can’t cause update anomalies.']],
-    why: 'The deciding question: is this data mostly written (keep it normalized) or mostly read (denormalizing may pay off)?' },
+  { w: 'debate', id: 'd1', title: 'Break the rule on purpose?', claim: 'The library should copy each borrower’s name into the Loan table so the dashboard needs one join fewer.',
+    pro: [['Faster reads', 'The busiest screen in the library gets its answer without joining to the Member table every time.'], ['Simpler queries', 'The dashboard’s SQL gets shorter, and easier for the next person to read.'], ['Reads far outnumber writes', 'Names are looked at thousands of times a day and changed almost never.']],
+    con: [['Two copies can disagree', 'If a member changes their name and only one copy is updated, the database now holds two truths.'], ['Every write does more work', 'Each new loan has to copy the name, and each change of name has to touch every loan.'], ['It takes more space', 'The same name is stored once per loan instead of once per member.'], ['An index might be enough', 'A join on an indexed key is often quick already. Measure before you break the rules.']],
+    verdict: 'Denormalizing is a real engineering choice for screens that are read far more than they are written: live bank balances and medication records stay normalized, while monthly reports, product catalogue pages and data warehouses often are not. The price is redundancy. So do it deliberately: keep the key beside the copy, decide how the copy stays up to date, and write the decision down.' },
   { w: 'reflect', id: 'r', lp: 'thinker', q: 'Denormalizing trades integrity for speed. Who should make this decision in a real organization, and what would you want to know first?' }
 ]);
 
