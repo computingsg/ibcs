@@ -7,10 +7,12 @@
   const EP = window.EvidencePack, LP = window.LEARNER_PROFILE || {};
   const KEY = 'ibcs.endorse.v1', PLEDGE_V = '2026-12-a';
   const SITE_V = ((document.currentScript && document.currentScript.src.match(/[?&]v=([\w.-]+)/)) || [])[1] || '';
-  /* How a finished pack reaches ComputingSG. 'none' until a route is opened; then 'form' (url) or 'email' (address). */
+  /* How a finished pack reaches ComputingSG. 'none' until a route is opened. 'script' sends it to the receiving web app at url
+     (tools/submissions/Code.gs, run from ComputingSG's Google account), which answers with a receipt. 'form' (url) and 'email' are manual routes. */
   const SUBMIT = { mode: 'none', url: '', email: '' };
+  const MAX_SEND = 18 * 1024 * 1024;
   const CONTACT = 'huatbigbig@computing.sg', REVIEW_DAYS = 8;
-  const MAX_FILE = 20 * 1024 * 1024, MAX_ALL = 80 * 1024 * 1024, MAX_ITEMS = 12, REC_SECONDS = 90;
+  const MAX_FILE = 10 * 1024 * 1024, MAX_ALL = 15 * 1024 * 1024, MAX_ITEMS = 12, REC_SECONDS = 90;
 
   const STATEMENTS = [
     'This is my own work. I did the activities, wrote the code and wrote the reflections myself.',
@@ -42,7 +44,7 @@
       ai: { used: ai.used === 'yes' || ai.used === 'no' ? ai.used : '', uses: arr(ai.uses, 12).map(u => ({ tool: S(u.tool, 80), work: S(u.work, 120), asked: S(u.asked, 400), used: S(u.used, 400), changed: S(u.changed, 400), share: SHARES.some(x => x[0] === u.share) ? u.share : '', excerpt: S(u.excerpt, 1500) })) },
       help: arr(d.help, 8).map(x => ({ who: S(x.who, 100), what: S(x.what, 300) })),
       pledge: { ticks: STATEMENTS.map((_, i) => B((Array.isArray(pl.ticks) ? pl.ticks : [])[i])), name: S(pl.name, 80) },
-      packs: arr(d.packs, 50).map(p => ({ id: S(p.id, 40), at: Number(p.at) || 0, sha: S(p.sha, 64), bytes: Number(p.bytes) || 0, signed: B(p.signed), claims: (Array.isArray(p.claims) ? p.claims : []).map(c => S(c, 10)).slice(0, 12) }))
+      packs: arr(d.packs, 50).map(p => ({ id: S(p.id, 40), at: Number(p.at) || 0, sha: S(p.sha, 64), bytes: Number(p.bytes) || 0, signed: B(p.signed), claims: (Array.isArray(p.claims) ? p.claims : []).map(c => S(c, 10)).slice(0, 12), receipt: S(p.receipt, 20), receivedText: S(p.receivedText, 60), replyBy: S(p.replyBy, 30) }))
     };
   }
   let db;
@@ -83,8 +85,8 @@
   });
   async function addMedia(blob, name, note) {
     if (media.length >= MAX_ITEMS) { toast(MAX_ITEMS + ' items is the limit. Remove one to add another.'); return false; }
-    if (blob.size > MAX_FILE) { toast('“' + name + '” is over 20 MB. A shorter clip or a link works better.'); return false; }
-    if (mediaBytes() + blob.size > MAX_ALL) { toast('That would take the pack over 80 MB. Remove something first.'); return false; }
+    if (blob.size > MAX_FILE) { toast('“' + name + '” is over ' + size(MAX_FILE) + '. A shorter clip or a link works better.'); return false; }
+    if (mediaBytes() + blob.size > MAX_ALL) { toast('That would take the pack over ' + size(MAX_ALL) + '. Remove something first, or use a link.'); return false; }
     try { await store.add({ name: S(name, 80), type: blob.type || 'application/octet-stream', blob, note: note || '', at: Date.now() }); media = await store.all(); return true; }
     catch (e) { toast('This browser would not store the file. Private windows often block this.'); return false; }
   }
@@ -198,7 +200,7 @@
     const mBox = h('div', { class: 'panel ed-sec' });
     const drawMedia = () => {
       mBox.innerHTML = '';
-      mBox.append(h('h3', {}, '📷 Photos, recordings and files'), h('p', { class: 'pfe-hint' }, 'A photo of your project in use, a screenshot, or 90 seconds of you explaining something you learned in your own voice. Up to ' + MAX_ITEMS + ' items, 20 MB each.'));
+      mBox.append(h('h3', {}, '📷 Photos, recordings and files'), h('p', { class: 'pfe-hint' }, 'A photo of your project in use, a screenshot, or 90 seconds of you explaining something you learned in your own voice. Up to ' + MAX_ITEMS + ' items, ' + size(MAX_FILE) + ' each and ' + size(MAX_ALL) + ' in all, so that your pack stays small enough to send. For anything longer, add a link.'));
       media.forEach(m => {
         const thumb = /^image\//.test(m.type) ? h('img', { src: URL.createObjectURL(m.blob), alt: '' }) : h('span', { class: 'ed-ci' }, /^audio\//.test(m.type) ? '🎙️' : /^video\//.test(m.type) ? '🎬' : '📎');
         const cap = h('input', { class: 'inp', type: 'text', maxlength: 160, placeholder: 'What does this show?', value: m.note || '', 'aria-label': 'Caption for ' + m.name });
@@ -286,7 +288,7 @@
   /* step 3: identity */
   function stepAbout() {
     body.append(h('h2', {}, 'About you'),
-      h('div', { class: 'ed-note', html: '<b>How these details are used.</b> Humans at ComputingSG review each submission by hand. They use your details only to review your work, to write to you about it, and to put your name on a certificate.<ul><li>Your details stay in this browser until you download or send a signed pack. They are never added to site statistics or share links.</li><li>ComputingSG keeps a submission with no end date, so that it can always stand behind a certificate it gave.</li><li>You can ask for your submission to be deleted at any time by writing to <a href="mailto:' + CONTACT + '">' + CONTACT + '</a>. A certificate can no longer be confirmed once its evidence is deleted.</li><li>Nothing of yours is made public unless you tick a box below. Your email, age, remarks and your witnesses’ contact details are never made public.</li></ul>' }));
+      h('div', { class: 'ed-note', html: '<b>How these details are used.</b> Humans at ComputingSG review each submission by hand. They use your details only to review your work, to write to you about it, and to put your name on a certificate.<ul><li>Your details stay in this browser until you download or send a signed pack. They are never added to site statistics or share links.</li>' + (SUBMIT.mode === 'script' ? '<li>A pack you send is stored in ComputingSG’s private Google Drive, which only its reviewers can open.</li>' : '') + '<li>ComputingSG keeps a submission with no end date, so that it can always stand behind a certificate it gave.</li><li>You can ask for your submission to be deleted at any time by writing to <a href="mailto:' + CONTACT + '">' + CONTACT + '</a>. A certificate can no longer be confirmed once its evidence is deleted.</li><li>Nothing of yours is made public unless you tick a box below. Your email, age, remarks and your witnesses’ contact details are never made public.</li></ul>' }));
     const i = db.id, extra = h('div');
     const drawGuardian = () => {
       extra.innerHTML = '';
@@ -385,6 +387,45 @@
     body.append(h('h3', {}, '👀 What a reviewer will see'), frame);
     if (db.claims.length) preview(); else frame.srcdoc = '<p style="font-family:system-ui;padding:20px;color:#625e80">Choose what to claim and your report will appear here.</p>';
 
+    const canSend = SUBMIT.mode === 'script' && /^https:\/\//.test(SUBMIT.url);
+    const b64 = blob => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => rej(r.error); r.readAsDataURL(blob); });
+    /* Upload one pack. The answer is always { ok, ... }: a receipt, or a sentence the learner can act on. */
+    const sendPack = async (blob, sha) => {
+      if (blob.size > MAX_SEND) return { ok: false, error: 'This pack is ' + size(blob.size) + ', and the most that can be sent is ' + size(MAX_SEND) + '. Swap a long recording for a link, build the pack again and send that one.' };
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 300000);
+      try {
+        const res = await fetch(SUBMIT.url + '?kind=ibcs-evidence-pack&sha256=' + encodeURIComponent(sha), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: await b64(blob), redirect: 'follow', signal: ctl.signal });
+        const j = await res.json();
+        if (j && j.ok === true && typeof j.receipt === 'string') return { ok: true, receipt: S(j.receipt, 20), receivedText: S(j.receivedText, 60), replyBy: S(j.replyBy, 30), packId: S(j.packId, 40), duplicate: j.duplicate === true };
+        return { ok: false, error: S(j && j.error, 300) || 'The desk could not take the pack just now. Please try again in a few minutes.' };
+      } catch (e) {
+        console.error(e);
+        return { ok: false, error: (navigator.onLine === false ? 'You seem to be offline. ' : 'The pack did not get through. ') + 'Check your connection and press Send again. Your pack is safe on this device, and sending the same pack twice never makes two submissions.' };
+      } finally { clearTimeout(timer); }
+    };
+    const keepReceipt = (sha, bytes, r) => {
+      let e = db.packs.find(x => x.sha === sha);
+      if (!e) { e = { id: r.packId || 'Sent pack', at: 0, sha, bytes, signed: true, claims: [] }; db.packs.push(e); }
+      e.receipt = r.receipt; e.receivedText = r.receivedText; e.replyBy = r.replyBy; saveNow();
+      Q.track('endorse-sent');
+      return e;
+    };
+    const receiptBox = e => h('div', { class: 'ed-receipt' },
+      h('b', {}, '📮 Received by ComputingSG'),
+      h('p', {}, 'Receipt number ', h('strong', { class: 'ed-rno' }, e.receipt), e.receivedText ? ' · received ' + e.receivedText : ''),
+      h('p', {}, 'Humans at ComputingSG will read your pack and reply to ' + (db.id.email || 'your email') + (e.replyBy ? ' by ' + e.replyBy : ' within ' + REVIEW_DAYS + ' days') + '. Keep the receipt number: it is how you ask about this submission.'));
+    const sendRow = (getBlob, sha, after) => {
+      const msg = h('p', { class: 'ed-sendmsg', role: 'status' });
+      const btn = h('button', { type: 'button', class: 'btn' }, '📮 Send to ComputingSG');
+      btn.onclick = async () => {
+        btn.disabled = true; btn.textContent = 'Sending… keep this page open'; msg.textContent = ''; msg.classList.remove('bad');
+        const blob = getBlob(), r = await sendPack(blob, sha);
+        if (r.ok) { keepReceipt(sha, blob.size, r); Q.confetti && Q.confetti(); after(r); return; }
+        btn.disabled = false; btn.textContent = '📮 Send to ComputingSG'; msg.textContent = r.error; msg.classList.add('bad');
+      };
+      return h('div', {}, h('div', { class: 'ed-row' }, btn), msg);
+    };
+
     const out = h('div', { 'aria-live': 'polite' });
     const make = async (signed, btn) => {
       const old = btn.textContent; btn.disabled = true; btn.textContent = 'Packing…';
@@ -412,7 +453,12 @@
         h('p', { class: 'pfe-hint' }, 'The fingerprint is like a wax seal: if a single letter in the file changes, the fingerprint changes too. Keep the file safe.'),
         h('button', { type: 'button', class: 'btn soft small', onclick: () => download(p) }, '⬇️ Download it again'));
       if (p.signed) {
-        if (SUBMIT.mode === 'form' && SUBMIT.url) card.append(h('p', { html: '<b>Last step:</b> upload this file to ComputingSG.' }), h('a', { class: 'btn', href: SUBMIT.url, target: '_blank', rel: 'noopener' }, 'Open the submission form ↗'));
+        const sent = db.packs.find(x => x.sha === p.sha256 && x.receipt);
+        if (canSend && sent) card.append(receiptBox(sent));
+        else if (canSend) card.append(
+          h('p', { html: '<b>Last step: send it.</b> Sending uploads this pack, with your name, email, age and school, to ComputingSG’s private storage, where only its reviewers can open it.' }),
+          sendRow(() => p.blob, p.sha256, () => { drawOut(); drawHistory(); }));
+        else if (SUBMIT.mode === 'form' && SUBMIT.url) card.append(h('p', { html: '<b>Last step:</b> upload this file to ComputingSG.' }), h('a', { class: 'btn', href: SUBMIT.url, target: '_blank', rel: 'noopener' }, 'Open the submission form ↗'));
         else if (SUBMIT.mode === 'email' && SUBMIT.email) card.append(h('p', { html: '<b>Last step:</b> email this file to <a href="mailto:' + esc(SUBMIT.email) + '?subject=' + encodeURIComponent('Evidence pack ' + p.id) + '">' + esc(SUBMIT.email) + '</a>.' }));
         else card.append(h('p', { html: '<b>Sending opens soon.</b> ComputingSG is setting up how packs are received. Keep this file: it is already stamped with today’s date and your pledge, and you will be able to send it as it is.' }));
         card.append(h('p', { class: 'pfe-hint', html: 'Humans at ComputingSG review every pack, and they aim to reply within ' + REVIEW_DAYS + ' days of receiving it. Questions? Write to <a href="mailto:' + CONTACT + '">' + CONTACT + '</a>.' }));
@@ -426,13 +472,34 @@
       hist.innerHTML = '';
       if (!db.packs.length) return;
       hist.append(h('h3', {}, '🗂️ Packs built in this browser'), h('p', { class: 'pfe-hint' }, 'You can build a new pack whenever you have grown. Each one lists the packs before it, so the series tells the story of your progress.'));
-      const t = h('table', { class: 'ed-table' }, h('thead', {}, h('tr', {}, h('th', {}, 'Pack'), h('th', {}, 'Built'), h('th', {}, 'Kind'), h('th', {}, 'Claims'), h('th', {}, 'Fingerprint'))));
+      const t = h('table', { class: 'ed-table' }, h('thead', {}, h('tr', {}, h('th', {}, 'Pack'), h('th', {}, 'Built'), h('th', {}, 'Kind'), h('th', {}, 'Claims'), h('th', {}, 'Fingerprint'), h('th', {}, 'Sent'))));
       const tb = h('tbody');
-      db.packs.slice().reverse().forEach(p => tb.append(h('tr', {}, h('td', {}, p.id), h('td', {}, EP.when(p.at)), h('td', {}, p.signed ? 'Signed' : 'Personal record'), h('td', {}, p.claims.join(', ')), h('td', {}, h('code', { title: p.sha }, p.sha.slice(0, 12) + '…')))));
+      db.packs.slice().reverse().forEach(p => tb.append(h('tr', {}, h('td', {}, p.id), h('td', {}, p.at ? EP.when(p.at) : 'On another device'), h('td', {}, p.signed ? 'Signed' : 'Personal record'), h('td', {}, p.claims.join(', ')), h('td', {}, h('code', { title: p.sha }, p.sha.slice(0, 12) + '…')), h('td', {}, p.receipt ? '📮 ' + p.receipt + (p.receivedText ? ', ' + p.receivedText.replace(/ \(.*$/, '') : '') : p.signed ? 'Not sent' : '–'))));
       t.append(tb); hist.append(h('div', { class: 'ed-scroll' }, t));
     };
+    /* A signed pack that was downloaded earlier can be sent from its file. */
+    const later = h('div');
+    if (canSend) {
+      const res = h('div', { 'aria-live': 'polite' });
+      const file = h('input', { type: 'file', accept: '.zip,application/zip', hidden: true });
+      const pick = h('button', { type: 'button', class: 'btn soft small', onclick: () => file.click() }, '📂 Choose a pack file…');
+      file.onchange = async () => {
+        const f = file.files[0]; file.value = ''; res.innerHTML = '';
+        if (!f) return;
+        const say = t => res.append(h('p', { class: 'ed-sendmsg bad' }, t));
+        if (!/\.zip$/i.test(f.name) || f.size < 200) { say('That does not look like an evidence pack. Choose the file named ibcs-evidence-….zip that you downloaded.'); return; }
+        if (f.size > MAX_SEND) { say('That pack is ' + size(f.size) + ', and the most that can be sent is ' + size(MAX_SEND) + '.'); return; }
+        const sha = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', await f.arrayBuffer())), b => b.toString(16).padStart(2, '0')).join('');
+        const known = db.packs.find(x => x.sha === sha);
+        if (known && !known.signed) { say('That file is a personal record. Only a signed pack can be sent.'); return; }
+        if (known && known.receipt) { res.append(receiptBox(known)); return; }
+        res.append(h('p', {}, 'Ready to send ', h('b', {}, f.name), ' (' + size(f.size) + '). It goes to ComputingSG’s private storage with the name, email, age and school inside it.'),
+          sendRow(() => f, sha, () => { res.innerHTML = ''; res.append(receiptBox(db.packs.find(x => x.sha === sha))); drawOut(); drawHistory(); }));
+      };
+      later.append(h('h3', {}, '📮 Send a pack you built earlier'), h('p', { class: 'pfe-hint' }, 'Built a signed pack on another day or another device? Choose the downloaded file and send it as it is.'), h('div', { class: 'ed-row' }, pick, file), res);
+    }
     drawHistory();
-    body.append(hist, h('div', { class: 'ed-row', style: 'margin-top:26px' }, h('button', { type: 'button', class: 'btn soft small', onclick: async () => {
+    body.append(hist, later, h('div', { class: 'ed-row', style: 'margin-top:26px' }, h('button', { type: 'button', class: 'btn soft small', onclick: async () => {
       if (!confirm('Clear the desk? This removes your draft details, pledge, uploaded files and the list of packs from this browser. Your learning progress and downloaded packs are not touched.')) return;
       await store.clear(); media = []; db = clean({}); saveNow(); lastPack = null; draw();
     } }, '🧹 Clear my desk')));
