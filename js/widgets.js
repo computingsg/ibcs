@@ -290,6 +290,19 @@
     const tabs = h('span', { class: 'tabs', style: 'display:flex;gap:6px' });
     const out = h('div', { class: 'out', 'aria-live': 'polite' });
     let ed, tries = 0, errs = 0;
+    /* lab record: the learner's own code and run history, kept so it survives a reload and can go in an evidence pack */
+    const rec = (api && c.edit !== false && api.state()) || {};
+    const mine = l => (runnable && c.edit !== false && rec.code && typeof rec.code[l] === 'string') ? rec.code[l] : c[l];
+    const keep = (ok, passed) => {
+      if (!api || c.edit === false) return;
+      const now = Date.now();
+      rec.code = Object.assign({}, rec.code, { [lang]: String(ed.value).slice(0, 20000) });
+      rec.runs = (rec.runs || 0) + 1; if (!ok) rec.errs = (rec.errs || 0) + 1;
+      rec.first = rec.first || now; rec.last = now;
+      if (!rec.title) rec.title = txt(c.title || c.goal || 'Code lab').slice(0, 120);
+      if (passed && !rec.passed) { rec.passed = now; rec.passLang = lang; rec.passRun = rec.runs; }
+      api.setState(rec);
+    };
     const mission = (api && c.expect) ? h('div', { class: 'mission', 'aria-live': 'polite', html: (api.isDone() ? '✅ <b>Mission complete!</b> ' : '🎯 <b>Mission:</b> ') + (c.goal || ('make the output include ' + [].concat(c.expect).map(x => '<code>' + esc(x) + '</code>').join(' and '))) }) : null;
     if (mission && api.isDone()) mission.className = 'mission done';
     const stdin = c.stdin != null ? h('textarea', { class: 'inp', style: 'min-height:52px;font-family:var(--font-mono);font-size:.82rem;background:#2a2640;color:#fff;border-color:#4b4470;border-radius:0', placeholder: 'Input lines for input() — one per line' }) : null;
@@ -297,7 +310,7 @@
     const stdinLabel = stdin ? h('div', { style: 'background:#2a2640;padding:4px 10px 0;font-size:.72rem;color:#bfb8e6;font-weight:800' }, 'INPUT') : null;
     const edHolder = h('div');
     const setLang = l => {
-      lang = l; ed = editor(c[l], l, runnable && c.edit !== false);
+      lang = l; ed = editor(mine(l), l, runnable && c.edit !== false);
       edHolder.innerHTML = ''; edHolder.append(ed.el);
       $$('button', tabs).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
       langBadge.textContent = l === 'py' ? 'Python' : l === 'java' ? 'Java' : l.toUpperCase(); langBadge.className = 'lang ' + l;
@@ -321,6 +334,7 @@
           const text = out.textContent;
           const want = c.expect ? [].concat(c.expect) : [];
           const missing = want.filter(x => !text.includes(x));
+          keep(true, !missing.length);
           if (!missing.length) {
             if (mission) { mission.className = 'mission done'; mission.innerHTML = '✅ <b>Mission complete!</b> ' + (c.learn || ''); }
             if (tries && c.learn) api.wisdom('Cracked on run ' + (tries + 1) + '. ' + txt(c.learn));
@@ -334,9 +348,9 @@
             mission.innerHTML = '🔧 <b>It ran, but the mission isn’t done yet.</b> Still missing from the output: ' + missing.map(x => '<code>' + esc(x) + '</code>').join(', ') + (tries >= 2 && c.hint ? '<br>💡 <b>Hint:</b> ' + c.hint : '') + (tries === 1 && c.hint ? '<br><small>One more try and Bit will offer a hint.</small>' : '');
             if (tries >= 4 && !api.isDone()) mission.append(h('div', {}, h('button', { class: 'btn small soft', onclick: () => { api.wisdom('I parked this mission to come back to later: ' + txt(c.goal || c.title || 'code mission') + '.'); api.done('Parked for now. Come back when you’re ready! 🅿️'); mission.innerHTML = '🅿️ Parked. You can still crack it any time.'; } }, 'Park this mission for now')));
           }
-        } else if (!ok && api) { errs++; if (mission && errs >= 2 && c.hint) { mission.className = 'mission retry'; mission.innerHTML = '🐞 Errors are clues: read the <b>last line</b> of the message first.<br>💡 <b>Hint:</b> ' + c.hint; } }
+        } else if (!ok && api) { keep(false, false); errs++; if (mission && errs >= 2 && c.hint) { mission.className = 'mission retry'; mission.innerHTML = '🐞 Errors are clues: read the <b>last line</b> of the message first.<br>💡 <b>Hint:</b> ' + c.hint; } }
       } }, '▶ Run');
-      bar.append(runBtn, h('button', { onclick: () => { ed.value = c[lang]; out.classList.remove('show'); } }, 'Reset code'));
+      bar.append(runBtn, h('button', { onclick: () => { ed.value = c[lang]; out.classList.remove('show'); if (rec.code) { delete rec.code[lang]; if (api && c.edit !== false) api.setState(rec); } } }, 'Reset code'));
     } else {
       bar.append(h('button', { onclick: e => { navigator.clipboard && navigator.clipboard.writeText(ed.value); e.target.textContent = 'Copied!'; setTimeout(() => e.target.textContent = 'Copy', 1200); } }, 'Copy'));
     }

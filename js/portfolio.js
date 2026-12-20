@@ -405,6 +405,7 @@
       <label class="pfe-check"><input type="checkbox" id="pfe-quest"> <span>Show my Code Quest progress (cases cracked, mysteries solved) on my showcase</span></label>
       <h2>🧰 Keep it safe</h2><p>Your portfolio lives in this browser only. Download a backup now and then, especially before changing device.</p>
       <div class="row"><button class="btn soft small" id="pf-backup">⬇ Download a backup</button><label class="btn soft small" style="cursor:pointer">⬆ Restore a backup<input type="file" id="pf-restore" accept="application/json,.json" hidden></label><button class="btn danger small" id="pf-wipe">Delete my portfolio</button></div>
+      ${window.ENDORSE_OPEN ? `<p class="pfe-hint" style="margin-top:14px">🎓 Would you like your work endorsed with a certificate? It is optional, and it starts at <a href="endorse.html">the Endorsement Desk</a>.</p>` : ''}
     </div>`;
     $('#pfe-img').addEventListener('error', e => e.target.remove());
     // about me

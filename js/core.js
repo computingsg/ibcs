@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   const KEY = 'ibcs.quest.v1';
+  /* The Endorsement Desk (endorse.html) is linked from My journey and the Portfolio only when this is true. */
+  window.ENDORSE_OPEN = false;
   const blank = () => ({ done: {}, journal: {}, wisdom: {}, state: {}, path: 'HL', visits: {}, streak: { last: '', days: 0 } });
   let db;
   try { db = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { db = blank(); }

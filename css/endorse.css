@@ -1,0 +1,53 @@
+/* The Endorsement Desk (endorse.html). Reuses the portfolio builder's .pfe-* form styles from workshop.css. */
+.ed-head h1{font-size:clamp(1.7rem,4.4vw,2.5rem);margin:.2em 0 .1em}
+.ed-head .lead{font-size:1.08rem;max-width:62ch;margin:.2em 0 .6em}
+.ed-opt{background:#eefbf3;border:1.5px solid #a9e0bd;border-radius:var(--r-md);padding:10px 14px;max-width:70ch;margin:0 0 6px;font-size:.95rem}
+.ed-body{margin-top:8px}
+.ed-body h2{font-size:1.35rem;margin:18px 0 4px}
+.ed-body h3{font-size:1.08rem;margin:0 0 4px}
+.ed-note{background:#fffbea;border:1.5px solid #f3d98a;border-radius:var(--r-md);padding:12px 16px;margin:10px 0 14px;max-width:78ch}
+.ed-note.good{background:#eefbf3;border-color:#a9e0bd}
+.ed-note ul{margin:6px 0;padding-left:20px}
+.ed-note p{margin:6px 0}
+.ed-jump{border:0;background:none;color:var(--accent);font:inherit;font-weight:800;text-decoration:underline;padding:0;cursor:pointer}
+.ed-sec{padding:16px 18px;margin:14px 0}
+.ed-claims{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin:12px 0}
+.ed-claim{display:grid;grid-template-columns:auto auto 1fr;gap:10px;align-items:start;background:#fff;border:2px solid var(--line);border-radius:var(--r-md);padding:12px 14px;cursor:pointer;min-width:0}
+.ed-claim.on{border-color:var(--accent);background:#f5f2ff;box-shadow:0 4px 0 #d9cfff}
+.ed-claim input{width:22px;height:22px;margin-top:8px}
+.ed-ci{width:40px;height:40px;border-radius:12px;background:#efeaff;display:grid;place-items:center;font-size:1.35rem;flex:none}
+.ed-cb{display:grid;gap:2px;min-width:0}
+.ed-cb b{overflow-wrap:anywhere}
+.ed-cb small,.ed-line small{color:var(--ink-3);font-size:.84rem;display:block}
+.ed-bar{display:block;height:8px;border-radius:8px;background:#ece6d8;overflow:hidden;margin:4px 0 2px}
+.ed-bar i{display:block;height:100%;background:linear-gradient(90deg,#7c5cff,#c05cff);border-radius:8px}
+.ed-auto{display:grid;gap:8px;margin:10px 0}
+.ed-line{display:grid;grid-template-columns:auto auto 1fr;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:var(--r-md);padding:10px 14px;cursor:pointer}
+.ed-line input{width:22px;height:22px}
+.ed-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ed-media{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px;margin:8px 0;background:#fff}
+.ed-media img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.ed-media .ed-ci{width:64px;height:64px;font-size:1.8rem}
+.ed-media>div{min-width:0;display:grid;gap:6px}
+.ed-media small{color:var(--ink-3);overflow-wrap:anywhere}
+.ed-media input.inp{width:100%}
+.ed-media audio{width:100%;height:36px}
+.ed-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.ed-chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-weight:700;font-size:.9rem;color:var(--ink)}
+.ed-chip.on{border-color:var(--gold);background:#fffbea;box-shadow:0 3px 0 #f3d98a}
+.ed-card{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:#fffdf8}
+.ed-two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.ed-linkrow{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;align-items:center;margin:8px 0}
+.ed-linkrow .inp{width:100%}
+.ed-body .pfe-f input.inp[type=email]{width:100%}
+.ed-body .pfe-f select.inp{width:100%;max-width:320px}
+.ed-body .pfe-f input.inp[maxlength="2"]{width:90px}
+.ed-pledge .pfe-check{font-weight:600;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.ed-frame{width:100%;height:min(70vh,640px);border:2px solid var(--line);border-radius:var(--r-md);background:#fff}
+.ed-sha{font-size:.74rem;overflow-wrap:anywhere;word-break:break-all}
+.ed-scroll{overflow-x:auto}
+.ed-table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+.ed-table th,.ed-table td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+.ed-table th{background:#f6f1e4}
+@media (max-width:640px){.ed-two{grid-template-columns:1fr}.ed-linkrow{grid-template-columns:1fr auto}.ed-linkrow .inp:first-child{grid-column:1/-1}.ed-media{grid-template-columns:48px 1fr auto}.ed-media img,.ed-media .ed-ci{width:48px;height:48px}}
+@media print{.ed{display:none}}
