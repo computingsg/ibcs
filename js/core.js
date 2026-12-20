@@ -103,6 +103,7 @@
           h('a', { class: 'pill', href: 'index.html', title: 'Map', 'aria-label': 'Map' }, '🗺️', h('span', { class: 'lbl' }, 'Map')),
           h('a', { class: 'pill', href: 'glossary.html', title: 'Glossary', 'aria-label': 'Glossary' }, '🔤', h('span', { class: 'lbl' }, 'Glossary')),
           h('a', { class: 'pill', href: 'workshop.html', title: 'Workshop', 'aria-label': 'Workshop' }, '🛠️', h('span', { class: 'lbl' }, 'Workshop')),
+          h('a', { class: 'pill', href: 'portfolio.html', title: 'Portfolio', 'aria-label': 'Portfolio' }, '🌍', h('span', { class: 'lbl' }, 'Portfolio')),
           h('a', { class: 'pill', href: 'journey.html', title: 'My journey', 'aria-label': 'My journey' }, '💎', h('span', { class: 'lbl' }, 'My journey')))));
     document.body.prepend(bar);
   }
