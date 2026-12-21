@@ -125,6 +125,7 @@
       <p><b>Mira's Code Quest</b> is a free discovery-learning companion for the IB Diploma Programme Computer Science course (first assessment 2027). It is an independent learning resource, not an official IB publication.</p>
       <p>Your progress, journal and Wisdom Book live only in this browser. Python runs with <a href="https://pyodide.org" rel="noopener">Pyodide</a>, Java with <a href="https://cheerpj.com" rel="noopener">CheerpJ</a>, SQL with <a href="https://sql.js.org" rel="noopener">sql.js</a>. Illustrations made with Canva.</p>
       ${window.ENDORSE_OPEN ? '<p><a href="endorse.html">🎓 Certificate (optional)</a>: submit your evidence to ComputingSG for a certificate of attainment.</p>' : ''}
+      <p class="rights">© 2026 ComputingSG. Free to use for your own study and for teaching your class. Please don’t republish it or use it to train AI models. <a href="terms.html">Terms of use</a></p>
       <div class="lp-strip">${Object.values(lp).map(a => `<span class="lp-chip">${a.icon} ${a.name}</span>`).join('')}</div>` })));
   }
 
@@ -169,7 +170,7 @@
   function loadGoat() {
     if (location.protocol === 'file:') return;
     const s = document.createElement('script');
-    s.async = true; s.src = 'https://gc.zgo.at/count.js';
+    s.async = true; s.src = 'lib/goatcounter/count.js';   /* our own copy (see lib/goatcounter/README.md), so no page loads a script from another company */
     s.setAttribute('data-goatcounter', 'https://ibcssg.goatcounter.com/count');
     document.head.append(s);
   }

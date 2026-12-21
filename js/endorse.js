@@ -1,11 +1,14 @@
 /* The Endorsement Desk: an optional place to gather evidence into one pack for ComputingSG.
    Draft answers live in localStorage 'ibcs.endorse.v1'; photos and recordings live in IndexedDB 'ibcs-endorse'.
+   Personal details (name, email, age, school, remarks, guardian, witness names and contacts, signature) are kept apart, in
+   sessionStorage 'ibcs.endorse.me.v1', so they last for the open tab only. They are copied to localStorage only when the learner
+   ticks "Remember my details on this device". Reason: every site under computing.sg shares one localStorage.
    Nothing leaves this browser until the learner downloads or sends a pack. Progress resets never touch the desk. */
 (function () {
   'use strict';
   const { Store, $, $$, h, esc, toast } = window.Q;
   const EP = window.EvidencePack, LP = window.LEARNER_PROFILE || {};
-  const KEY = 'ibcs.endorse.v1', PLEDGE_V = '2026-12-a';
+  const KEY = 'ibcs.endorse.v1', ME = 'ibcs.endorse.me.v1', PLEDGE_V = '2026-12-a';
   const SITE_V = ((document.currentScript && document.currentScript.src.match(/[?&]v=([\w.-]+)/)) || [])[1] || '';
   /* How a finished pack reaches ComputingSG. 'none' until a route is opened. 'script' sends it to the receiving web app at url
      (tools/submissions/Code.gs, run from ComputingSG's Google account), which answers with a receipt. 'form' (url) and 'email' are manual routes. */
@@ -34,7 +37,7 @@
     d = d && typeof d === 'object' ? d : {};
     const id = d.id || {}, ai = d.ai || {}, pl = d.pledge || {}, sk = d.skip || {};
     return {
-      v: 1, step: Math.max(0, Math.min(4, d.step | 0)),
+      v: 1, step: Math.max(0, Math.min(4, d.step | 0)), remember: B(d.remember),
       claims: (Array.isArray(d.claims) ? d.claims : []).filter(k => typeof k === 'string' && /^([AB]\d|X1|impact)$/.test(k)).slice(0, 12),
       skip: { code: B(sk.code), reflections: B(sk.reflections), wisdom: B(sk.wisdom), workshop: B(sk.workshop), portfolio: B(sk.portfolio) },
       strengths: arr(d.strengths, 3).map(s => ({ lp: S(s.lp, 20), why: S(s.why, 300) })).filter(s => LP[s.lp]),
@@ -47,10 +50,31 @@
       packs: arr(d.packs, 50).map(p => ({ id: S(p.id, 40), at: Number(p.at) || 0, sha: S(p.sha, 64), bytes: Number(p.bytes) || 0, signed: B(p.signed), claims: (Array.isArray(p.claims) ? p.claims : []).map(c => S(c, 10)).slice(0, 12), receipt: S(p.receipt, 20), receivedText: S(p.receivedText, 60), replyBy: S(p.replyBy, 30) }))
     };
   }
-  let db;
-  try { db = clean(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { db = clean({}); }
+  /* personal details travel apart from the rest of the draft */
+  const personalOf = d => ({ id: d.id, sig: d.pledge.name, wit: d.witness.map(w => [w.name, w.contact]) });
+  const hasPersonal = d => !!(d.id.name || d.id.email || d.id.age || d.id.school || d.id.remarks || d.id.guardian || d.pledge.name || d.witness.some(w => w.name || w.contact));
+  const withoutPersonal = d => Object.assign({}, d, { id: clean({}).id, pledge: { ticks: d.pledge.ticks, name: '' }, witness: d.witness.map(w => Object.assign({}, w, { name: '', contact: '' })) });
+  const withPersonal = (d, me) => {
+    me = me && typeof me === 'object' ? me : {};
+    const wit = Array.isArray(me.wit) ? me.wit : [];
+    return clean(Object.assign({}, d, { id: me.id, pledge: { ticks: d.pledge.ticks, name: me.sig }, witness: d.witness.map((w, i) => Object.assign({}, w, { name: (wit[i] || [])[0], contact: (wit[i] || [])[1] })) }));
+  };
+  const readJSON = (st, k) => { try { return JSON.parse(st.getItem(k) || 'null'); } catch (e) { return null; } };
+  let db, movedOld = false;
+  db = clean(readJSON(localStorage, KEY) || {});
+  {
+    const me = readJSON(sessionStorage, ME) || (db.remember ? readJSON(localStorage, ME) : null);
+    if (me) db = withPersonal(db, me);
+    else if (hasPersonal(db)) movedOld = true;   /* a draft saved before details were kept apart: move them out of shared storage now */
+  }
   let saveT;
-  const saveNow = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { toast('This browser’s storage is full, so the desk could not save.'); } };
+  const saveNow = () => {
+    try { localStorage.setItem(KEY, JSON.stringify(withoutPersonal(db))); } catch (e) { toast('This browser’s storage is full, so the desk could not save.'); }
+    const me = JSON.stringify(personalOf(db));
+    try { sessionStorage.setItem(ME, me); } catch (e) {}
+    try { if (db.remember) localStorage.setItem(ME, me); else localStorage.removeItem(ME); } catch (e) {}
+  };
+  if (movedOld) saveNow();
   const save = () => { clearTimeout(saveT); saveT = setTimeout(saveNow, 250); };
 
   /* ---------- photos, recordings and files (IndexedDB, because they are too big for localStorage) ---------- */
@@ -288,7 +312,7 @@
   /* step 3: identity */
   function stepAbout() {
     body.append(h('h2', {}, 'About you'),
-      h('div', { class: 'ed-note', html: '<b>How these details are used.</b> Humans at ComputingSG review each submission by hand. They use your details only to review your work, to write to you about it, and to put your name on a certificate.<ul><li>Your details stay in this browser until you download or send a signed pack. They are never added to site statistics or share links.</li>' + (SUBMIT.mode === 'script' ? '<li>A pack you send is stored in ComputingSG’s private Google Drive, which only its reviewers can open.</li>' : '') + '<li>ComputingSG keeps a submission with no end date, so that it can always stand behind a certificate it gave.</li><li>You can ask for your submission to be deleted at any time by writing to <a href="mailto:' + CONTACT + '">' + CONTACT + '</a>. A certificate can no longer be confirmed once its evidence is deleted.</li><li>Nothing of yours is made public unless you tick a box below. Your email, age, remarks and your witnesses’ contact details are never made public.</li></ul>' }));
+      h('div', { class: 'ed-note', html: '<b>How these details are used.</b> Humans at ComputingSG review each submission by hand. They use your details only to review your work, to write to you about it, and to put your name on a certificate.<ul><li>Your details stay in this browser until you download or send a signed pack. They are never added to site statistics or share links.</li><li>They are kept for this open tab only and are forgotten when you close it, unless you tick “Remember my details on this device” below. Your claim, evidence and AI declaration stay saved either way.</li>' + (SUBMIT.mode === 'script' ? '<li>A pack you send is stored in ComputingSG’s private Google Drive, which only its reviewers can open.</li>' : '') + '<li>ComputingSG keeps a submission with no end date, so that it can always stand behind a certificate it gave.</li><li>You can ask for your submission to be deleted at any time by writing to <a href="mailto:' + CONTACT + '">' + CONTACT + '</a>. A certificate can no longer be confirmed once its evidence is deleted.</li><li>Nothing of yours is made public unless you tick a box below. Your email, age, remarks and your witnesses’ contact details are never made public.</li></ul>' }));
     const i = db.id, extra = h('div');
     const drawGuardian = () => {
       extra.innerHTML = '';
@@ -308,7 +332,8 @@
       field('School', school),
       check(i, 'indie', 'I am learning on my own, without a school.', () => { school.disabled = i.indie; retab(); }),
       field('Remarks (optional)', area(i, 'remarks', 600, 'Anything you would like the reviewer to know, such as how you studied or support you need.')),
-      check(i, 'consent', 'I agree to ComputingSG using and keeping these details as described above.', retab)),
+      check(i, 'consent', 'I agree to ComputingSG using and keeping these details as described above.', retab),
+      check(db, 'remember', 'Remember my details on this device. <small class="ed-small">Leave this off on a shared or school computer.</small>', saveNow)),
       h('div', { class: 'panel ed-sec' }, h('h3', {}, '🌐 Going public (optional)'),
         h('p', { class: 'pfe-hint' }, 'Both boxes start empty and you can leave them that way. Endorsement does not depend on them, and you can change your mind later by writing to ComputingSG. If you are under 13, ask your parent or guardian to decide.'),
         check(i, 'showName', 'Show my name beside my certificate on ComputingSG’s public confirmation page. Without this, the page shows only the certificate number, what was endorsed and the date.'),
@@ -501,7 +526,7 @@
     drawHistory();
     body.append(hist, later, h('div', { class: 'ed-row', style: 'margin-top:26px' }, h('button', { type: 'button', class: 'btn soft small', onclick: async () => {
       if (!confirm('Clear the desk? This removes your draft details, pledge, uploaded files and the list of packs from this browser. Your learning progress and downloaded packs are not touched.')) return;
-      await store.clear(); media = []; db = clean({}); saveNow(); lastPack = null; draw();
+      await store.clear(); media = []; db = clean({}); saveNow(); try { sessionStorage.removeItem(ME); } catch (e) {} lastPack = null; draw();
     } }, '🧹 Clear my desk')));
   }
 
@@ -509,4 +534,6 @@
     async init() { root = $('#app'); media = await store.all(); draw(); window.addEventListener('pagehide', saveNow); },
     _clean: clean, get db() { return db; }
   };
+  /* started from here, not from a script written into the page, so the page's security policy can forbid inline scripts */
+  if (document.currentScript && document.currentScript.hasAttribute('data-init')) document.addEventListener('DOMContentLoaded', () => window.Endorse.init());
 })();

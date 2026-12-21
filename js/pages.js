@@ -367,7 +367,7 @@
         <div><p class="crumbs"><a href="index.html">🗺️ Map</a> › My journey</p><h1>My journey</h1>
         <p>Everything here lives only in this browser, so it’s yours alone. Look back, celebrate, and notice how much wisdom you’ve gathered.</p>
         <div class="row"><button class="btn soft small" id="export">⬇ Download my journal</button></div></div>
-        <img src="${Q.charImg('wisdom.jpg')}" data-ch="wisdom.jpg" alt="Mira writing in her glowing Wisdom Book" style="max-width:340px;justify-self:center;border-radius:50%">
+        <img src="${Q.charImg('wisdom.jpg')}" data-ch="wisdom.jpg" alt="Mira writing in her glowing Wisdom Book" style="width:min(100%,340px);justify-self:center;border-radius:50%">
       </section>
       <h2 style="margin-top:30px">🧭 Progress by land</h2><div class="grid8" id="mods" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))"></div>
       <div class="panel ws-jrow" style="margin-top:18px;padding:16px 18px"><h3 style="margin:0 0 4px">🛠️ The Maker’s Workshop</h3><p style="margin:0 0 8px"><b>${Store.countDone('X1.')}</b> of 10 workshop missions done. Your impact portfolio is where the things you build for real people live.</p><div class="row" style="margin:0"><a class="btn soft small" href="workshop.html">Open the workshop</a><a class="btn soft small" href="portfolio.html">🌍 My impact portfolio</a></div></div>

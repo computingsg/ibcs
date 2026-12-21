@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /* Checks every code lab that has a mission (an `expect` value):
      1. the starter code must run, and must NOT already complete the mission;
-     2. the reference solution in tools/solutions.js must complete it, in Python and in Java.
+     2. the reference solution must complete it, in Python and in Java.
+        The solutions file is kept OUT of this public repository, so the answers are not published with the site.
+        It is read from $IBCS_SOLUTIONS, or from /mnt/project-files/ibcs-private/solutions.js.
         A solution is either a whole program (a string) or a list of [find, replace] edits to the starter.
    Usage: node tools/check-labs.js [idPrefix]     e.g. node tools/check-labs.js B2
    Needs python3 and a JDK (javac --release 8, to match the Java 8 compiler used in the browser). */
@@ -13,7 +15,12 @@ const labs = [];
 global.CASE = (id, blocks) => blocks.forEach(b => { if (b && b.w === 'code' && (b.py || b.java)) labs.push(Object.assign({ key: id + '_' + b.id }, b)); });
 for (const m of ['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3', 'B4']) eval(fs.readFileSync(path.join(root, 'content', m + '.js'), 'utf8').replace(/^(const|let) /gm, 'var '));
 
-const SOL = require('./solutions.js');
+const SOL_PATH = process.env.IBCS_SOLUTIONS || '/mnt/project-files/ibcs-private/solutions.js';
+if (!fs.existsSync(SOL_PATH)) {
+  console.error('Solutions file not found at ' + SOL_PATH + '.\nIt is private on purpose. Set IBCS_SOLUTIONS to its path and run again.');
+  process.exit(2);
+}
+const SOL = require(SOL_PATH);
 function solve(key, lang, starter) {
   const sol = (SOL[key] || {})[lang];
   if (sol == null) return null;
