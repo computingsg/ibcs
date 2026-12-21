@@ -456,7 +456,7 @@
       ask('For any pack', 'What is one mistake from this journey that you are glad you made? What did it teach you?');
       prompts.slice(0, 2).forEach(q => { q.on = true; });
 
-      const first = safe(str(id.name).split(/\s+/)[0], 30), minor = hasId && Number(id.age) < 18;
+      const first = safe(str(id.name).replace(/\s+/g, ' ').trim(), 60), minor = hasId && Number(id.age) < 18;
       const ta = el('textarea', { class: 'rv-draft', rows: '16', readonly: true, 'aria-label': 'Draft email to the learner' });
       const draft = () => {
         const picked = prompts.filter(q => q.on);
