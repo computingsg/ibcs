@@ -287,7 +287,6 @@
   function codeBlock(c, api) {
     const langs = ['py', 'java'].filter(l => c[l] != null);
     if (c.src != null) { langs.push(c.lang || 'py'); c[c.lang || 'py'] = c.src; }
-    let lang = langs.includes(window.Q.Store.db.lang) ? window.Q.Store.db.lang : langs[0];
     const runnable = c.run !== false && (api || c.run);
     const box = h('div', { class: 'code full' });
     const bar = h('div', { class: 'bar' });
@@ -296,12 +295,15 @@
     let ed, tries = 0, errs = 0;
     /* lab record: the learner's own code and run history, kept so it survives a reload and can go in an evidence pack */
     const rec = (api && c.edit !== false && api.state()) || {};
+    /* Labs open in Python. A lab the learner last ran in Java reopens in Java, because their code is there. */
+    let lang = langs.includes(rec.lang) ? rec.lang : langs[0];
     const mine = l => (runnable && c.edit !== false && rec.code && typeof rec.code[l] === 'string') ? rec.code[l] : c[l];
     const keep = (ok, passed) => {
       if (!api || c.edit === false) return;
       const now = Date.now();
       rec.code = Object.assign({}, rec.code, { [lang]: String(ed.value).slice(0, 20000) });
       rec.runs = (rec.runs || 0) + 1; if (!ok) rec.errs = (rec.errs || 0) + 1;
+      rec.lang = lang;
       /* process trail: how big the code was at each run, and how big the starting code was */
       rec.sizes = (rec.sizes || []).concat(String(ed.value).length).slice(-40);
       rec.base = Object.assign({}, rec.base, { [lang]: String(c[lang]).length });
@@ -310,7 +312,7 @@
       if (passed && !rec.passed) { rec.passed = now; rec.passLang = lang; rec.passRun = rec.runs; }
       api.setState(rec);
     };
-    const mission = (api && c.expect) ? h('div', { class: 'mission', 'aria-live': 'polite', html: (api.isDone() ? '✅ <b>Mission complete!</b> ' : '🎯 <b>Mission:</b> ') + (c.goal || ('make the output include ' + [].concat(c.expect).map(x => '<code>' + esc(x) + '</code>').join(' and '))) }) : null;
+    const mission = (api && c.expect) ? h('div', { class: 'mission', 'aria-live': 'polite', html: api.isDone() && c.learn ? '✅ <b>Mission complete!</b> ' + c.learn : (api.isDone() ? '✅ <b>Mission complete!</b> ' : '🎯 <b>Mission:</b> ') + (c.goal || ('make the output include ' + [].concat(c.expect).map(x => '<code>' + esc(x) + '</code>').join(' and '))) }) : null;
     if (mission && api.isDone()) mission.className = 'mission done';
     const stdin = c.stdin != null ? h('textarea', { class: 'inp', style: 'min-height:52px;font-family:var(--font-mono);font-size:.82rem;background:#2a2640;color:#fff;border-color:#4b4470;border-radius:0', placeholder: 'Input lines for input() — one per line' }) : null;
     if (stdin) stdin.value = c.stdin;
@@ -333,7 +335,7 @@
     };
     const langBadge = h('span', { class: 'lang' });
     bar.append(langBadge);
-    if (langs.length > 1) langs.forEach(l => tabs.append(h('button', { 'data-l': l, onclick: () => { window.Q.Store.db.lang = l; setLang(l); } }, l === 'py' ? 'Python' : 'Java')));
+    if (langs.length > 1) langs.forEach(l => tabs.append(h('button', { 'data-l': l, onclick: () => setLang(l) }, l === 'py' ? 'Python' : 'Java')));
     bar.append(tabs, h('span', { class: 'sp' })); if (c.file) bar.append(h('span', { style: 'color:#bfb8e6' }, c.file));
     if (runnable) {
       const runBtn = h('button', { class: 'run', onclick: async () => {
