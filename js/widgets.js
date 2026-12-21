@@ -312,7 +312,14 @@
       if (passed && !rec.passed) { rec.passed = now; rec.passLang = lang; rec.passRun = rec.runs; }
       api.setState(rec);
     };
-    const mission = (api && c.expect) ? h('div', { class: 'mission', 'aria-live': 'polite', html: api.isDone() && c.learn ? '✅ <b>Mission complete!</b> ' + c.learn : (api.isDone() ? '✅ <b>Mission complete!</b> ' : '🎯 <b>Mission:</b> ') + (c.goal || ('make the output include ' + [].concat(c.expect).map(x => '<code>' + esc(x) + '</code>').join(' and '))) }) : null;
+    const goalText = c.goal || ('make the output include ' + [].concat(c.expect || []).map(x => '<code>' + esc(x) + '</code>').join(' and '));
+    const mission = (api && c.expect) ? h('div', { class: 'mission', 'aria-live': 'polite', html: '🎯 <b>Mission:</b> ' + goalText }) : null;
+    /* A lab finished on an earlier visit says so, with the date, so the banner is not mistaken for the result of a run that has not happened yet. */
+    if (mission && api.isDone()) {
+      const at = Number(window.Q.Store.db.done[api.id]) || 0;
+      const day = at ? new Date(at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+      mission.innerHTML = '✅ <b>Done' + (day ? ' on ' + day : ' on an earlier visit') + '.</b> ' + (c.learn || '') + '<span class="was">🎯 The mission was: ' + goalText + ' Press Run to try it again, or ↺ at the top to start fresh.</span>';
+    }
     if (mission && api.isDone()) mission.className = 'mission done';
     const stdin = c.stdin != null ? h('textarea', { class: 'inp', style: 'min-height:52px;font-family:var(--font-mono);font-size:.82rem;background:#2a2640;color:#fff;border-color:#4b4470;border-radius:0', placeholder: 'Input lines for input() — one per line' }) : null;
     if (stdin) stdin.value = c.stdin;
