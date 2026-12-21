@@ -14,6 +14,9 @@
      (tools/submissions/Code.gs, run from ComputingSG's Google account), which answers with a receipt. 'form' (url) and 'email' are manual routes. */
   const SUBMIT = { mode: 'script', url: 'https://script.google.com/macros/s/AKfycbyO6LILLU542aubGdId8qV48_I1m9UgUpsnRsWt9-HfHp1gaBMg_tpIJestdvsjiMgw/exec', email: '' };
   const MAX_SEND = 18 * 1024 * 1024;
+  /* Bot check at Send (Cloudflare Turnstile). The site key is public; the secret key lives only in the receiving script's own settings.
+     With no site key the check is skipped, and the receiver has a reviewer confirm the email address by hand. */
+  const BOTCHECK = { sitekey: '' };
   const CONTACT = 'huatbigbig@computing.sg', REVIEW_DAYS = 8;
   const MAX_FILE = 10 * 1024 * 1024, MAX_ALL = 15 * 1024 * 1024, MAX_ITEMS = 12, REC_SECONDS = 90;
 
@@ -47,7 +50,7 @@
       ai: { used: ai.used === 'yes' || ai.used === 'no' ? ai.used : '', uses: arr(ai.uses, 12).map(u => ({ tool: S(u.tool, 80), work: S(u.work, 120), asked: S(u.asked, 400), used: S(u.used, 400), changed: S(u.changed, 400), share: SHARES.some(x => x[0] === u.share) ? u.share : '', excerpt: S(u.excerpt, 1500) })) },
       help: arr(d.help, 8).map(x => ({ who: S(x.who, 100), what: S(x.what, 300) })),
       pledge: { ticks: STATEMENTS.map((_, i) => B((Array.isArray(pl.ticks) ? pl.ticks : [])[i])), name: S(pl.name, 80) },
-      packs: arr(d.packs, 50).map(p => ({ id: S(p.id, 40), at: Number(p.at) || 0, sha: S(p.sha, 64), bytes: Number(p.bytes) || 0, signed: B(p.signed), claims: (Array.isArray(p.claims) ? p.claims : []).map(c => S(c, 10)).slice(0, 12), receipt: S(p.receipt, 20), receivedText: S(p.receivedText, 60), replyBy: S(p.replyBy, 30) }))
+      packs: arr(d.packs, 50).map(p => ({ id: S(p.id, 40), at: Number(p.at) || 0, sha: S(p.sha, 64), bytes: Number(p.bytes) || 0, signed: B(p.signed), claims: (Array.isArray(p.claims) ? p.claims : []).map(c => S(c, 10)).slice(0, 12), receipt: S(p.receipt, 20), receivedText: S(p.receivedText, 60), replyBy: S(p.replyBy, 30), confirm: ['sent', 'already', 'hand', 'done'].indexOf(p.confirm) >= 0 ? p.confirm : '' }))
     };
   }
   /* personal details travel apart from the rest of the draft */
@@ -414,14 +417,34 @@
 
     const canSend = SUBMIT.mode === 'script' && /^https:\/\//.test(SUBMIT.url);
     const b64 = blob => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => rej(r.error); r.readAsDataURL(blob); });
+    /* Ask Cloudflare for a one-time token that says a person pressed Send. It never blocks a learner: if the check cannot load or
+       takes too long (a school network may block it), the pack is sent without a token and a reviewer confirms the address by hand. */
+    const botToken = (holder, onAsk) => new Promise(done => {
+      if (!BOTCHECK.sitekey) return done('');
+      let finished = false, wid;
+      const end = t => { if (finished) return; finished = true; clearTimeout(timer); try { if (wid !== undefined) window.turnstile.remove(wid); } catch (e) {} done(typeof t === 'string' ? t.slice(0, 2048) : ''); };
+      let timer = setTimeout(() => end(''), 25000);
+      const run = () => {
+        try {
+          holder.innerHTML = '';
+          const box = h('div'); holder.append(box);
+          wid = window.turnstile.render(box, { sitekey: BOTCHECK.sitekey, action: 'send-pack', appearance: 'interaction-only', callback: end, 'before-interactive-callback': () => { clearTimeout(timer); timer = setTimeout(() => end(''), 120000); if (onAsk) onAsk(); }, 'error-callback': () => end(''), 'timeout-callback': () => end(''), 'unsupported-callback': () => end('') });
+        } catch (e) { console.error(e); end(''); }
+      };
+      if (window.turnstile) return run();
+      const sc = document.createElement('script');
+      sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; sc.async = true;
+      sc.onload = () => (window.turnstile ? run() : end('')); sc.onerror = () => end('');
+      document.head.append(sc);
+    });
     /* Upload one pack. The answer is always { ok, ... }: a receipt, or a sentence the learner can act on. */
-    const sendPack = async (blob, sha) => {
+    const sendPack = async (blob, sha, token) => {
       if (blob.size > MAX_SEND) return { ok: false, error: 'This pack is ' + size(blob.size) + ', and the most that can be sent is ' + size(MAX_SEND) + '. Swap a long recording for a link, build the pack again and send that one.' };
       const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 300000);
       try {
-        const res = await fetch(SUBMIT.url + '?kind=ibcs-evidence-pack&sha256=' + encodeURIComponent(sha), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: await b64(blob), redirect: 'follow', signal: ctl.signal });
+        const res = await fetch(SUBMIT.url + '?kind=ibcs-evidence-pack&sha256=' + encodeURIComponent(sha) + (token ? '&ts=' + encodeURIComponent(token) : ''), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: await b64(blob), redirect: 'follow', signal: ctl.signal });
         const j = await res.json();
-        if (j && j.ok === true && typeof j.receipt === 'string') return { ok: true, receipt: S(j.receipt, 20), receivedText: S(j.receivedText, 60), replyBy: S(j.replyBy, 30), packId: S(j.packId, 40), duplicate: j.duplicate === true };
+        if (j && j.ok === true && typeof j.receipt === 'string') return { ok: true, receipt: S(j.receipt, 20), receivedText: S(j.receivedText, 60), replyBy: S(j.replyBy, 30), packId: S(j.packId, 40), duplicate: j.duplicate === true, confirm: ['sent', 'already', 'hand', 'done'].indexOf(j.confirm) >= 0 ? j.confirm : '' };
         return { ok: false, error: S(j && j.error, 300) || 'The desk could not take the pack just now. Please try again in a few minutes.' };
       } catch (e) {
         console.error(e);
@@ -431,24 +454,37 @@
     const keepReceipt = (sha, bytes, r) => {
       let e = db.packs.find(x => x.sha === sha);
       if (!e) { e = { id: r.packId || 'Sent pack', at: 0, sha, bytes, signed: true, claims: [] }; db.packs.push(e); }
-      e.receipt = r.receipt; e.receivedText = r.receivedText; e.replyBy = r.replyBy; saveNow();
+      e.receipt = r.receipt; e.receivedText = r.receivedText; e.replyBy = r.replyBy; e.confirm = r.confirm || ''; saveNow();
       Q.track('endorse-sent');
       return e;
     };
-    const receiptBox = e => h('div', { class: 'ed-receipt' },
-      h('b', {}, '📮 Received by ComputingSG'),
-      h('p', {}, 'Receipt number ', h('strong', { class: 'ed-rno' }, e.receipt), e.receivedText ? ' · received ' + e.receivedText : ''),
-      h('p', {}, 'Humans at ComputingSG will read your pack and reply to ' + (db.id.email || 'your email') + (e.replyBy ? ' by ' + e.replyBy : ' within ' + REVIEW_DAYS + ' days') + '. Keep the receipt number: it is how you ask about this submission.'));
+    const waitsForEmail = e => e && (e.confirm === 'sent' || e.confirm === 'already');
+    const receiptBox = e => {
+      const to = db.id.email || 'your email address', keep = ' Keep the receipt number: it is how you ask about this submission.';
+      const next = e.confirm === 'sent' ? h('p', { class: 'ed-next' }, h('b', {}, 'One more step: check your email. '), 'We sent a message to ' + to + '. Open it and press “Yes, this was me”. A reviewer starts when you confirm, and replies within ' + REVIEW_DAYS + ' days of that.')
+        : e.confirm === 'already' ? h('p', { class: 'ed-next' }, h('b', {}, 'One more step: confirm by email. '), 'Use the confirmation email we sent to ' + to + ' earlier today. Its page lists this pack too. A reviewer starts when you confirm, and replies within ' + REVIEW_DAYS + ' days of that.')
+        : e.confirm === 'hand' ? h('p', {}, 'A reviewer will first write to ' + to + ' to check that the address is yours. Then humans at ComputingSG will read your pack and reply' + (e.replyBy ? ' by ' + e.replyBy : ' within ' + REVIEW_DAYS + ' days') + '.')
+        : h('p', {}, 'Humans at ComputingSG will read your pack and reply to ' + to + (e.replyBy ? ' by ' + e.replyBy : ' within ' + REVIEW_DAYS + ' days') + '.');
+      return h('div', { class: 'ed-receipt' },
+        h('b', {}, '📮 Received by ComputingSG'),
+        h('p', {}, 'Receipt number ', h('strong', { class: 'ed-rno' }, e.receipt), e.receivedText ? ' · received ' + e.receivedText : ''),
+        next,
+        waitsForEmail(e) ? h('p', { class: 'ed-small' }, 'No email after a few minutes? Look in your spam folder. From tomorrow you can ask for a fresh one: choose this pack under “Send a pack you built earlier” and send it again. An unconfirmed pack is deleted after 14 days.' + keep) : h('p', { class: 'ed-small' }, keep.trim()));
+    };
     const sendRow = (getBlob, sha, after) => {
       const msg = h('p', { class: 'ed-sendmsg', role: 'status' });
       const btn = h('button', { type: 'button', class: 'btn' }, '📮 Send to ComputingSG');
+      const check = h('div', { class: 'ed-botcheck' });
       btn.onclick = async () => {
-        btn.disabled = true; btn.textContent = 'Sending… keep this page open'; msg.textContent = ''; msg.classList.remove('bad');
-        const blob = getBlob(), r = await sendPack(blob, sha);
+        btn.disabled = true; msg.textContent = ''; msg.classList.remove('bad');
+        if (BOTCHECK.sitekey) btn.textContent = 'Checking that a person is sending…';
+        const token = await botToken(check, () => { btn.textContent = 'One quick check: please answer it below'; }); check.innerHTML = '';
+        btn.textContent = 'Sending… keep this page open';
+        const blob = getBlob(), r = await sendPack(blob, sha, token);
         if (r.ok) { keepReceipt(sha, blob.size, r); Q.confetti && Q.confetti(); after(r); return; }
         btn.disabled = false; btn.textContent = '📮 Send to ComputingSG'; msg.textContent = r.error; msg.classList.add('bad');
       };
-      return h('div', {}, h('div', { class: 'ed-row' }, btn), msg);
+      return h('div', {}, h('div', { class: 'ed-row' }, btn), check, msg);
     };
 
     const out = h('div', { 'aria-live': 'polite' });
@@ -517,7 +553,8 @@
         const sha = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', await f.arrayBuffer())), b => b.toString(16).padStart(2, '0')).join('');
         const known = db.packs.find(x => x.sha === sha);
         if (known && !known.signed) { say('That file is a personal record. Only a signed pack can be sent.'); return; }
-        if (known && known.receipt) { res.append(receiptBox(known)); return; }
+        if (known && known.receipt && !waitsForEmail(known)) { res.append(receiptBox(known)); return; }
+        if (known && known.receipt) res.append(receiptBox(known));
         res.append(h('p', {}, 'Ready to send ', h('b', {}, f.name), ' (' + size(f.size) + '). It goes to ComputingSG’s private storage with the name, email, age and school inside it.'),
           sendRow(() => f, sha, () => { res.innerHTML = ''; res.append(receiptBox(db.packs.find(x => x.sha === sha))); drawOut(); drawHistory(); }));
       };
