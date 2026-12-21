@@ -16,7 +16,7 @@
   const MAX_SEND = 18 * 1024 * 1024;
   /* Bot check at Send (Cloudflare Turnstile). The site key is public; the secret key lives only in the receiving script's own settings.
      With no site key the check is skipped, and the receiver has a reviewer confirm the email address by hand. */
-  const BOTCHECK = { sitekey: '' };
+  const BOTCHECK = { sitekey: '0x4AAAAAAG66c4GxFUvEOKsR' };
   const CONTACT = 'huatbigbig@computing.sg', REVIEW_DAYS = 8;
   const MAX_FILE = 10 * 1024 * 1024, MAX_ALL = 15 * 1024 * 1024, MAX_ITEMS = 12, REC_SECONDS = 90;
 
