@@ -33,6 +33,7 @@
       setState: v => Store.setState(fid, v)
     };
     try { def.render(body, cfg, api); } catch (e) { console.error(e); body.textContent = 'Oops, this activity could not load.'; }
+    Store.trailOpen(fid);
     return box;
   }
 
@@ -54,7 +55,10 @@
   function paintSnips(root) { $$('.code-static, code.snip', root).forEach(el => { if (el.dataset.done) return; el.dataset.done = '1'; el.innerHTML = window.highlight(el.textContent, el.dataset.lang || 'py'); }); }
 
   const feedback = (body) => { const f = h('div', { class: 'feedback', role: 'status', 'aria-live': 'polite' }); body.append(f); return f; };
-  const say = (f, good, html) => { f.className = 'feedback show ' + (good ? 'good' : 'bad'); f.innerHTML = html; };
+  const say = (f, good, html) => {
+    f.className = 'feedback show ' + (good ? 'good' : 'bad'); f.innerHTML = html;
+    if (!good) { const a = f.closest('.act'); if (a && a.dataset.fid) Store.trailMiss(a.dataset.fid); }   // a try that was not right yet
+  };
 
   /* ---------- quiz (single answer) ---------- */
   register('quiz', {
@@ -298,6 +302,9 @@
       const now = Date.now();
       rec.code = Object.assign({}, rec.code, { [lang]: String(ed.value).slice(0, 20000) });
       rec.runs = (rec.runs || 0) + 1; if (!ok) rec.errs = (rec.errs || 0) + 1;
+      /* process trail: how big the code was at each run, and how big the starting code was */
+      rec.sizes = (rec.sizes || []).concat(String(ed.value).length).slice(-40);
+      rec.base = Object.assign({}, rec.base, { [lang]: String(c[lang]).length });
       rec.first = rec.first || now; rec.last = now;
       if (!rec.title) rec.title = txt(c.title || c.goal || 'Code lab').slice(0, 120);
       if (passed && !rec.passed) { rec.passed = now; rec.passLang = lang; rec.passRun = rec.runs; }
@@ -312,6 +319,14 @@
     const setLang = l => {
       lang = l; ed = editor(mine(l), l, runnable && c.edit !== false);
       edHolder.innerHTML = ''; edHolder.append(ed.el);
+      const ta = $('textarea', ed.el);
+      if (ta && api && c.edit !== false) ta.addEventListener('paste', e => {
+        /* process trail: a paste into the editor is noted by its size only; the pasted text itself is never kept */
+        let n = 0; try { n = ((e.clipboardData || window.clipboardData).getData('text') || '').length; } catch (x) {}
+        if (n < 20) return;
+        rec.pastes = (rec.pastes || []).concat({ n, r: (rec.runs || 0) + 1 }).slice(-20);
+        api.setState(rec);
+      });
       $$('button', tabs).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
       langBadge.textContent = l === 'py' ? 'Python' : l === 'java' ? 'Java' : l.toUpperCase(); langBadge.className = 'lang ' + l;
       if (stdin) stdin.style.display = l === 'py' ? '' : 'none'; if (stdinLabel) stdinLabel.style.display = l === 'py' ? '' : 'none';

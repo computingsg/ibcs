@@ -10,6 +10,9 @@
   'use strict';
   const MAX_ZIP = 30 * 1024 * 1024, MAX_ENTRIES = 400, MAX_TEXT = 60000, MAX_NODES = 1500;
   const SITE = 'https://computing.sg/ibcs/';
+  /* Process-trail thresholds. They only decide what a reviewer is asked to look at; none of them is proof of anything. */
+  const TRAIL = { burst: 12, fastMedian: 15, minTracked: 10, cleanRun: 25, bigPaste: 200, cleanLabs: 4 };
+  const LANDS = ['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3', 'B4'];
   const $ = s => document.querySelector(s);
 
   /* ---------- building the page without innerHTML ---------- */
@@ -220,6 +223,56 @@
       if (ai.used !== 'yes' && ai.used !== 'no') flag('warn', 'The learner did not say whether AI was used.');
       if (uses.some(u => u.share === 'most')) flag('warn', 'The learner declares that AI produced most of at least one piece of work. Ask them to explain that work in their own words.');
     }
+    /* ---------- the process trail: hints for the reviewer, never proof ---------- */
+    const num = v => (typeof v === 'number' && isFinite(v) && v >= 0 ? v : null);
+    const span = n => (n < 90 ? Math.round(n) + ' seconds' : n < 5400 ? Math.round(n / 60) + ' minutes' : (n / 3600).toFixed(1) + ' hours');
+    const tActs = arr(obj(data('record/progress.json')).activities).map(obj), tLabs = arr(data('record/labs.json')).map(obj);
+    const tracked = tActs.filter(a => num(a.secondsToFinish) !== null);
+    const secs = tracked.map(a => a.secondsToFinish).sort((a, b) => a - b);
+    const median = secs.length ? secs[Math.floor((secs.length - 1) / 2)] : null;
+    const wrongTotal = tracked.reduce((n, a) => n + (num(a.triesNotRightYet) || 0), 0);
+    const retried = tracked.filter(a => (num(a.triesNotRightYet) || 0) > 0).length;
+    const doneAt = tActs.map(a => new Date(str(a.completed)).getTime()).filter(t => !isNaN(t)).sort((a, b) => a - b);
+    let burst = 0;
+    for (let i = 0, j = 0; i < doneAt.length; i++) { while (doneAt[i] - doneAt[j] > 180000) j++; burst = Math.max(burst, i - j + 1); }
+    const autoN = tActs.filter(a => a.automatedBrowser === true).length;
+    const resetN = tActs.reduce((n, a) => n + (num(a.resets) || 0), 0);
+    const odd = tracked.filter(a => { const o = new Date(str(a.firstShown)).getTime(), c = new Date(str(a.completed)).getTime(); return isNaN(o) || isNaN(c) || c < o || Math.abs((c - o) / 1000 - a.secondsToFinish) > 5; }).length;
+    const labTrail = tLabs.map(l => {
+      const sizes = arr(l.codeSizeAtEachRun).map(num).filter(n => n !== null), base = obj(l.starterSize);
+      const pastes = arr(l.pastes).map(obj).map(x => ({ n: num(x.characters) || 0, r: num(x.beforeRun) || 0 }));
+      const start = [base[str(l.passedIn)], base.py, base.java].map(num).find(n => n !== null);
+      const passRun = num(l.passedOnRun), big = pastes.filter(x => x.n >= TRAIL.bigPaste);
+      return { l, sizes, pastes, start: start === undefined ? null : start, passRun, passed: !!str(l.missionComplete), pastePass: passRun ? big.filter(x => x.r === passRun).sort((a, b) => b.n - a.n)[0] || null : null, has: sizes.length > 0 || pastes.length > 0 };
+    });
+    const labName = l => str(l.title) || str(l.id);
+    const trailFlags = [];
+    const tflag = text => { trailFlags.push(text); flag('warn', text); };
+    const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+    if (autoN) tflag(plural(autoN, 'activity was', 'activities were') + ' finished in a browser that said software was driving it. Ordinary browsers and screen readers do not say this.');
+    if (odd) tflag('The timings in the process trail do not agree with each other for ' + plural(odd, 'activity', 'activities') + '. The record may have been edited by hand.');
+    if (burst >= TRAIL.burst) tflag('At the fastest point, ' + burst + ' activities were finished within three minutes.');
+    if (tracked.length >= TRAIL.minTracked && median < TRAIL.fastMedian) tflag('The typical time from an activity appearing to being finished was ' + span(median) + ', across ' + tracked.length + ' activities.');
+    if (tracked.length >= TRAIL.cleanRun && wrongTotal === 0) tflag('None of ' + tracked.length + ' tracked activities had a single try that was not right. A careful learner manages that for a few activities; across this many it is unusual.');
+    const pasted = labTrail.filter(x => x.pastePass);
+    if (pasted.length) tflag('In ' + plural(pasted.length, 'code lab', 'code labs') + ', a large block was pasted in just before the run that passed: ' + some(pasted.map(x => labName(x.l) + ' (about ' + x.pastePass.n + ' characters)')) + '.');
+    const passedLabs = labTrail.filter(x => x.passed);
+    if (passedLabs.length >= TRAIL.cleanLabs && passedLabs.every(x => x.passRun === 1 && !(num(x.l.runsWithError) > 0))) tflag('All ' + passedLabs.length + ' completed code labs passed on the very first run, with no error along the way.');
+
+    /* which certificate this pack can reach */
+    const claimKeys = arr(man.claims).map(str), okPack = files.has('manifest.json') && man.format === 'ibcs-evidence-pack';
+    const aiUses = arr(obj(decl.ai).uses).map(obj);
+    const liveWhy = [];
+    if (claimKeys.some(k => /impact/i.test(k))) liveWhy.push('The claim includes an impact project.');
+    if (LANDS.every(k => claimKeys.some(c => c === k || c.startsWith(k + ' ')))) liveWhy.push('The claim covers all eight lands.');
+    if (aiUses.some(u => u.share === 'most')) liveWhy.push('The learner declares that AI produced most of a piece of work.');
+    if (trailFlags.length) liveWhy.push('The process trail raised ' + plural(trailFlags.length, 'point', 'points') + ' to ask about.');
+    const hasBad = flags.some(f => f.level === 'bad');
+    const level = !okPack || hasBad ? 'None yet. Settle the points marked in red first.'
+      : !signed ? 'Record of learning only. Endorsement needs a signed pack.'
+      : liveWhy.length ? 'Endorsed with live check, once the email is confirmed, the explain-back is answered and a ten-minute call is done.'
+      : 'Endorsed, once the email is confirmed and the explain-back is answered.';
+
     const worst = flags.some(f => f.level === 'bad') ? 'bad' : flags.length ? 'warn' : 'ok';
 
     const picture = u => {
@@ -243,6 +296,7 @@
         ['Built', str(man.built) ? when(man.built) + ' by the learner’s device clock' + (str(man.timeZone) ? ' (device time zone ' + str(man.timeZone) + ')' : '') : ''],
         ['Path', str(man.path)],
         ['Claims', arr(man.claims).map(str).join(', ')],
+        ['Can reach', okPack ? level : ''],
         ['Earlier packs', arr(man.previousPacks).map(str).join(', ')],
         ['Site version', str(man.siteVersion)]
       ]));
@@ -350,6 +404,86 @@
         box.append(el('figcaption', {}, el('b', { text: p }), ' · ' + mb(b.length) + (str(c.added) ? ' · added ' + when(c.added) : ''), str(c.caption) ? quote(c.caption) : null));
         return box;
       })));
+    }
+
+    /* how the learner worked */
+    if (trusted('record/progress.json') || labTrail.some(x => x.has)) {
+      const most = tracked.filter(a => (num(a.triesNotRightYet) || 0) > 0).sort((a, b) => b.triesNotRightYet - a.triesNotRightYet).slice(0, 8);
+      const withTrail = labTrail.filter(x => x.has);
+      kids.push(section('How the learner worked',
+        trailFlags.length ? el('ul', { class: 'rv-flags' }, trailFlags.map(t => el('li', { class: 'rv-flag warn', text: t }))) : null,
+        tracked.length ? kv([
+          ['Activities with a trail', tracked.length + ' of ' + tActs.length],
+          ['Typical time to finish one', span(median) + ' (quickest ' + span(secs[0]) + ', slowest ' + span(secs[secs.length - 1]) + ')'],
+          ['Needed more than one try', retried + ' of ' + tracked.length],
+          ['Tries that were not right yet', String(wrongTotal)],
+          ['Most finished within three minutes', String(burst)],
+          ['Activities started again after a reset', resetN ? String(resetN) : ''],
+          ['Finished in a software-driven browser', autoN ? String(autoN) : '']
+        ]) : note(tActs.length ? 'This pack has no process trail for its activities. They were finished before the site began keeping one (22 December 2026), so there is nothing to read here and nothing to hold against the learner.' : 'No activities are recorded in this pack.', 'rv-muted'),
+        most.length ? el('div', {}, el('h3', { text: 'Where the learner had to try again' }), table(['Activity', 'Tries not right yet', 'Time to finish'], most.map(a => [str(a.id), str(a.triesNotRightYet), span(a.secondsToFinish)]))) : null,
+        withTrail.length ? el('div', {}, el('h3', { text: 'How the code grew' }), table(['Lab', 'Starter size', 'Code size at each run (characters)', 'Pastes'],
+          withTrail.map(x => [labName(x.l), x.start === null ? '' : String(x.start), x.sizes.join(' → '), x.pastes.length ? x.pastes.map(q => q.n + ' before run ' + q.r).join('; ') : 'None recorded']))) : null,
+        note('Read this as a set of hints, never as proof. The trail is written by the learner’s own browser, so it can be missing, wrong or altered, and a quick, tidy record can be honest work. Messy trails with wrong tries and reruns are what learning usually looks like. Anything that puzzles you belongs in the explain-back, as a friendly question.', 'rv-muted')));
+    }
+
+    /* the explain-back: prompts written from this pack */
+    if (okPack) {
+      const safe = (t, n) => { const c = str(t).replace(/https?:\/\/\S+|www\.\S+/gi, '[link removed]').replace(/\s+/g, ' ').trim(); return c.length > n ? c.slice(0, n).trimEnd() + '…' : c.replace(/[.。]+$/, ''); };
+      const prompts = [];
+      const ask = (from, text) => { if (prompts.length < 10 && !prompts.some(q => q.text === text)) prompts.push({ from, text, on: false }); };
+      const most = aiUses.filter(u => u.share === 'most')[0], other = aiUses.filter(u => u.share !== 'most' && u.share !== 'none')[0];
+      if (most) ask('AI declared: most of it', 'You told us that ' + (safe(most.tool, 40) || 'an AI tool') + ' produced most of ' + (safe(most.work, 80) ? '“' + safe(most.work, 80) + '”' : 'one piece of work') + '. Without the tool open, explain how that piece works, and tell us one thing you changed or would change in it.');
+      pasted.slice(0, 1).forEach(x => ask('Process trail: paste before a pass', 'In the lab “' + safe(labName(x.l), 80) + '”, a block of about ' + x.pastePass.n + ' characters was pasted in just before the run that passed. Pasting is fine when you say where it came from. Where did it come from, and what does each part of it do?'));
+      const bumpy = labTrail.filter(x => x.passed && num(x.l.runsWithError) > 0).sort((a, b) => b.l.runsWithError - a.l.runsWithError)[0];
+      if (bumpy) ask('Code lab with errors on the way', 'In the lab “' + safe(labName(bumpy.l), 80) + '” you pressed Run ' + plural(num(bumpy.l.runs) || 0, 'time', 'times') + ', and ' + plural(bumpy.l.runsWithError, 'run', 'runs') + ' ended in an error before the mission passed. Pick one of those errors. What was it telling you, and what did you change?');
+      const gem = arr(data('record/wisdom.json')).map(obj).filter(w => str(w.title)).sort((a, b) => str(b.text).length - str(a.text).length)[0];
+      if (gem) ask('Wisdom gem', 'You earned the wisdom gem “' + safe(gem.title, 80) + '”' + (safe(gem.text, 160) ? ' and wrote: “' + safe(gem.text, 160) + '”' : '') + '. Tell us the story of the mistake behind it. What do you do differently now?');
+      const proj = arr(obj(data('portfolio/portfolio.json')).projects).map(obj).filter(x => str(x.title))[0];
+      if (proj) ask('Impact project', 'About your project “' + safe(proj.title, 80) + '”: who used it, what did they say, and what would you build differently in version two?');
+      const ws = obj(data('record/workshop.json'));
+      if (Object.keys(obj(ws.sabotageTests)).length) ask('Sabotage arena', 'In the sabotage arena you wrote tests to catch a saboteur. Pick one of your tests. Which bug does it catch, and why would a simpler test miss it?');
+      if (Object.keys(obj(ws.bitInstructions)).length) ask('Literal Bit', 'You wrote instructions for Literal Bit. Where did Bit first misunderstand you, and how did you fix your instructions?');
+      const sticky = tracked.filter(a => (num(a.triesNotRightYet) || 0) >= 2).sort((a, b) => b.triesNotRightYet - a.triesNotRightYet)[0];
+      if (sticky) ask('Process trail: several tries', 'One activity in case ' + safe(str(sticky.id).split('/')[0], 20) + ' took you ' + (sticky.triesNotRightYet + 1) + ' tries. What was tricking you, and how would you explain the right idea to Bit now?');
+      if (other) ask('AI declared', 'You used ' + (safe(other.tool, 40) || 'an AI tool') + (safe(other.work, 80) ? ' for “' + safe(other.work, 80) + '”' : '') + '. What did it get wrong or leave out, and how did you check its answer?');
+      const refl = arr(data('record/reflections.json')).map(obj).filter(r => str(r.text).trim().length > 20).sort((a, b) => str(b.text).length - str(a.text).length)[0];
+      if (refl) ask('Reflection', 'In your reflection “' + safe(refl.title, 80) + '” you wrote: “' + safe(refl.text, 160) + '”. Give us one real example of that from your own learning.');
+      const clean = labTrail.filter(x => x.passed && x.passRun === 1)[0];
+      if (clean) ask('Code lab passed first time', 'Your code for “' + safe(labName(clean.l), 80) + '” passed on the first run. How did you plan it before pressing Run, and what input would break it?');
+      const land = safe(arr(obj(data('record/progress.json')).claims).map(obj).filter(c => Number(c.done) > 0).map(c => str(c.title))[0], 60);
+      ask('For any pack', 'Pick the idea you found hardest' + (land ? ' in ' + land : '') + '. Teach it to Bit in two minutes, with an example of your own.');
+      ask('For any pack', 'What is one mistake from this journey that you are glad you made? What did it teach you?');
+      prompts.slice(0, 2).forEach(q => { q.on = true; });
+
+      const first = safe(str(id.name).split(/\s+/)[0], 30), minor = hasId && Number(id.age) < 18;
+      const ta = el('textarea', { class: 'rv-draft', rows: '16', readonly: true, 'aria-label': 'Draft email to the learner' });
+      const draft = () => {
+        const picked = prompts.filter(q => q.on);
+        ta.value = ['Subject: [IBCS] ' + (picked.length === 2 ? 'Two short questions' : 'A few short questions') + ' about your evidence pack', '',
+          'Hello ' + (first || 'there') + ',', '',
+          'Thank you for sending your evidence pack' + (str(man.packId) ? ' (' + safe(man.packId, 40) + ')' : '') + '. We have read it.', '',
+          'There is one more friendly step, called the explain-back. Please answer the question' + (picked.length === 1 ? '' : 's') + ' below out loud, about two minutes each, as if you were teaching Bit. A voice recording from a phone is perfect. There is no script and there are no marks for polish: we would simply like to hear how you think. If you would rather write your answers, that is fine too.', '',
+          picked.map((q, i) => (i + 1) + '. ' + q.text).join('\n\n') || '(Tick at least one question above.)', '',
+          'When you are ready, reply to this email with your recordings, or with a link to them.',
+          liveWhy.length ? '\nFor this pack we would also like a friendly ten-minute video call, where you show us your work and change one small thing in it. Please reply with two times that suit you.' + (minor ? ' Please have a parent, guardian or teacher with you on the call.' : '') : null, '',
+          'Thank you, and well done for getting this far.', '', 'ComputingSG'].filter(x => x !== null).join('\n');
+      };
+      const said = el('span', { class: 'rv-muted', role: 'status' });
+      const copy = () => { ta.focus(); ta.select(); const done = () => { said.textContent = ' Copied. Paste it into a new email to the learner.'; }, byHand = () => { let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} if (ok) done(); else said.textContent = ' Press Ctrl+C to copy the selected text.'; }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, byHand); else byHand(); };
+      draft();
+      kids.push(section('Explain-back and certificate level',
+        kv([['This pack can reach', level]]),
+        liveWhy.length && signed && !hasBad ? el('div', {}, el('h3', { text: 'Why a live check is asked for' }), el('ul', { class: 'rv-list' }, liveWhy.map(t => el('li', { text: t })))) : null,
+        signed && !hasBad ? [
+          el('h3', { text: 'Questions written from this pack' }),
+          note('Two are ticked to start with. Change the ticks to suit what you read. The learner answers each one out loud in about two minutes, as if teaching Bit, or in writing if they ask.', 'rv-muted'),
+          el('div', { class: 'rv-prompts' }, prompts.map(q => { const cb = el('input', { type: 'checkbox', on: { change: () => { q.on = cb.checked; draft(); said.textContent = ''; } } }); cb.checked = q.on; return el('label', { class: 'rv-prompt' }, cb, el('span', {}, el('b', { text: q.from }), el('span', { text: q.text }))); })),
+          el('h3', { text: 'Draft email to the learner' }),
+          ta,
+          el('p', {}, el('button', { type: 'button', class: 'rv-btn', on: { click: copy } }, 'Copy the draft'), said),
+          note('Read the draft before you send it. Words inside quotation marks come from the learner’s pack, and links in them are removed. Send it from the ComputingSG mailbox to the address in “About the learner”, after the dashboard shows the email as confirmed.', 'rv-muted')
+        ] : note(hasBad ? 'No questions are offered while the pack has points marked in red.' : 'A personal record is the learner’s own copy. It is not reviewed, so there is no explain-back.', 'rv-muted')));
     }
 
     /* every file and its check */

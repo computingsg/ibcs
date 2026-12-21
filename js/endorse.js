@@ -180,6 +180,22 @@
   const go = i => { db.step = i; saveNow(); draw(); window.scrollTo({ top: 0 }); };
   const retab = () => $$('.pfe-tabs button', root).forEach((b, i) => { b.className = stepDone(i) ? 'told' : ''; });
 
+  /* the three kinds of record, and what happens after sending */
+  function levels() {
+    const card = (icon, name, what, how) => h('div', { class: 'ed-level' },
+      h('span', { class: 'ed-ci', 'aria-hidden': 'true' }, icon),
+      h('div', {}, h('b', {}, name), h('p', {}, what), h('small', {}, how)));
+    return h('details', { class: 'panel ed-levels' },
+      h('summary', {}, '🎓 What can I earn, and what happens after I send?'),
+      h('div', { class: 'ed-levelgrid' },
+        card('💾', 'Record of learning', 'Your own download: everything you did, stamped with the date.', 'Nothing is sent and nobody checks it. Yours to keep at any time.'),
+        card('🎓', 'Endorsed', 'ComputingSG has read your pack and heard you explain your own work.', 'Send a signed pack, confirm your email, then answer two short explain-back questions.'),
+        card('🌟', 'Endorsed with live check', 'The same, plus a friendly ten-minute call where you show and change your work.', 'Used for impact projects, whole-course claims and packs where AI did most of the work.')),
+      h('h3', {}, '🤖 The explain-back: teach Bit'),
+      h('p', {}, 'After reading your pack, a reviewer emails you two questions about your own work, such as “your third test caught the bug: why did the first two miss it?” You answer each one out loud in about two minutes, as if you were teaching Bit. No script, no trick questions and no marks for polish. If you would rather write your answers, just say so.'),
+      h('p', { class: 'pfe-hint' }, 'Why do we ask? A certificate says a person can do something. Hearing you explain your own work, in your own words, is the kindest way we know to be sure of that.'));
+  }
+
   /* step 1: what to claim */
   function stepClaim() {
     body.append(h('h2', {}, 'What would you like endorsed?'),
@@ -196,7 +212,7 @@
       cb.onchange = () => { db.claims = cb.checked ? db.claims.concat(c.key) : db.claims.filter(k => k !== c.key); card.classList.toggle('on', cb.checked); save(); retab(); };
       grid.append(card);
     });
-    body.append(grid, h('p', { class: 'pfe-hint', html: 'Your path is <b>' + (Store.db.path === 'SL' ? 'SL' : 'HL') + '</b>, so progress is counted against the ' + (Store.db.path === 'SL' ? 'SL' : 'HL') + ' cases. Reviewers see exactly how far you got; they never see a land you did not claim.' }));
+    body.append(grid, levels(), h('p', { class: 'pfe-hint', html: 'Your path is <b>' + (Store.db.path === 'SL' ? 'SL' : 'HL') + '</b>, so progress is counted against the ' + (Store.db.path === 'SL' ? 'SL' : 'HL') + ' cases. Reviewers see exactly how far you got; they never see a land you did not claim.' }));
   }
 
   /* step 2: the evidence */
@@ -212,6 +228,8 @@
       list.append(h('label', { class: 'ed-line' }, cb, h('span', { class: 'ed-ci', 'aria-hidden': 'true' }, icon), h('span', {}, h('b', {}, title), h('small', {}, detail))));
     };
     line('🗓️', 'Activity record', ev.counts.activities + ' activities completed over ' + ev.activeDays + ' day' + (ev.activeDays === 1 ? '' : 's') + ', each with the time you finished it. Always included.', null);
+    const tr = ev.trail || {};
+    line('🧭', 'How I worked', (tr.tracked ? 'For ' + tr.tracked + ' activit' + (tr.tracked === 1 ? 'y' : 'ies') + ': how long each took and how many tries you needed. ' : '') + 'For code labs: how your code grew from run to run, and the size of anything pasted in (never the pasted text itself). Messy is good here: wrong tries and reruns are what learning looks like. Always included, and you can read every line of it in the preview.', null);
     if (db.claims.some(k => /^[AB]\d$/.test(k))) {
       line('💻', 'Code I wrote', ev.counts.labs ? ev.counts.labs + ' lab' + (ev.counts.labs === 1 ? '' : 's') + ' with your own code and how many runs it took.' : 'No saved code yet. The site saves your code each time you press Run, so run a lab again and it will appear here.', 'code');
       line('🪞', 'Reflections', ev.counts.reflections + ' reflection' + (ev.counts.reflections === 1 ? '' : 's') + ' in your own words.', 'reflections');
@@ -469,6 +487,7 @@
         h('b', {}, '📮 Received by ComputingSG'),
         h('p', {}, 'Receipt number ', h('strong', { class: 'ed-rno' }, e.receipt), e.receivedText ? ' · received ' + e.receivedText : ''),
         next,
+        h('p', { class: 'ed-small' }, 'What comes next: the reviewer’s reply will carry two short explain-back questions about your own work. Answer each out loud in about two minutes, as if teaching Bit, or in writing if you prefer.'),
         waitsForEmail(e) ? h('p', { class: 'ed-small' }, 'No email after a few minutes? Look in your spam folder. From tomorrow you can ask for a fresh one: choose this pack under “Send a pack you built earlier” and send it again. An unconfirmed pack is deleted after 14 days.' + keep) : h('p', { class: 'ed-small' }, keep.trim()));
     };
     const sendRow = (getBlob, sha, after) => {

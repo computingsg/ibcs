@@ -50,18 +50,39 @@
     } catch (e) { return null; }
   }
 
+  /* ---------- how the work was done: a summary of the process trail ---------- */
+  function trailSummary(done, labs) {
+    const tracked = done.filter(d => d.o), secs = tracked.map(d => d.s).filter(x => x != null).sort((a, b) => a - b);
+    const times = done.map(d => d.at).sort((a, b) => a - b);
+    let burst = 0;
+    for (let i = 0, j = 0; i < times.length; i++) { while (times[i] - times[j] > 180000) j++; burst = Math.max(burst, i - j + 1); }
+    return {
+      activities: done.length, tracked: tracked.length,
+      medianSeconds: secs.length ? secs[Math.floor((secs.length - 1) / 2)] : null,
+      withWrongTries: tracked.filter(d => d.w > 0).length, wrongTries: tracked.reduce((n, d) => n + d.w, 0),
+      resets: done.reduce((n, d) => n + d.r, 0), automated: done.filter(d => d.a).length,
+      mostInThreeMinutes: burst,
+      labsWithSizes: labs.filter(l => l.sizes.length).length, pastes: labs.reduce((n, l) => n + l.pastes.length, 0)
+    };
+  }
+  const span = s => (s == null ? '' : s < 90 ? s + ' s' : s < 5400 ? Math.round(s / 60) + ' min' : Math.round(s / 360) / 10 + ' h');
+
   /* ---------- gather the evidence for the chosen claims ---------- */
   function collect(st) {
     const db = Store.db, claims = st.claims || [], skip = st.skip || {};
     const lands = claims.filter(c => /^[AB]\d$/.test(c));
     const inScope = id => lands.some(l => String(id).startsWith(l + '.')) || (claims.includes('X1') && String(id).startsWith('X1.'));
-    const done = Object.keys(db.done).filter(inScope).map(id => ({ id, at: db.done[id] })).sort((a, b) => a.at - b.at);
+    const tr = (db.trail && typeof db.trail === 'object') ? db.trail : {};
+    const num = v => (typeof v === 'number' && isFinite(v) && v >= 0 ? Math.round(v) : null);
+    const done = Object.keys(db.done).filter(inScope).map(id => { const t = tr[id] || {}; return { id, at: db.done[id], o: num(t.o), s: num(t.s), w: num(t.w) || 0, r: num(t.r) || 0, a: t.a === 1 }; }).sort((a, b) => a.at - b.at);
     const labs = [], workshop = { missions: [], terrain: null, sabotage: {}, bit: {} };
     Object.keys(db.state).forEach(id => {
       const v = db.state[id];
       if (!v || typeof v !== 'object') return;
       if (v.code && v.runs && lands.some(l => id.startsWith(l + '.'))) {
-        labs.push({ id, title: v.title || caseTitles[caseOf(id)] || id, code: v.code, runs: v.runs || 0, errs: v.errs || 0, first: v.first || null, last: v.last || null, passed: v.passed || null, passLang: v.passLang || null, passRun: v.passRun || null });
+        labs.push({ id, title: v.title || caseTitles[caseOf(id)] || id, code: v.code, runs: v.runs || 0, errs: v.errs || 0, first: v.first || null, last: v.last || null, passed: v.passed || null, passLang: v.passLang || null, passRun: v.passRun || null,
+          sizes: Array.isArray(v.sizes) ? v.sizes.map(num).filter(x => x != null).slice(-40) : [], base: (v.base && typeof v.base === 'object') ? { py: num(v.base.py), java: num(v.base.java) } : {},
+          pastes: Array.isArray(v.pastes) ? v.pastes.filter(x => x && num(x.n)).map(x => ({ n: num(x.n), r: num(x.r) || 1 })).slice(-20) : [] });
       }
     });
     labs.sort((a, b) => a.id.localeCompare(b.id));
@@ -82,6 +103,7 @@
     const perDay = {};
     done.forEach(d => { const k = day(d.at); perDay[k] = (perDay[k] || 0) + 1; });
     return {
+      trail: trailSummary(done, skip.code ? [] : labs),
       path: db.path === 'SL' ? 'SL' : 'HL', summary, done,
       labs: skip.code ? [] : labs, reflections: skip.reflections ? [] : reflections, wisdom: skip.wisdom ? [] : wisdom,
       workshop: skip.workshop ? { missions: workshop.missions, terrain: null, sabotage: {}, bit: {} } : workshop,
@@ -169,6 +191,19 @@ ul{margin:6px 0;padding-left:20px}blockquote{margin:8px 0;padding:8px 12px;borde
       ev.done.forEach(d => { const c = caseOf(d.id); (byCase[c] = byCase[c] || []).push(d); });
       o.push('<h2>Activity record</h2>');
       o.push(table(['Case', 'Title', 'Activities done', 'Last completed'], Object.keys(byCase).sort().map(c => { const t = Progress.caseTotal(c); return row([esc(c), esc(caseTitles[c] || (c.startsWith('X1.') ? 'Maker’s Workshop' : '')), byCase[c].length + (t ? ' of ' + t : ''), esc(when(byCase[c][byCase[c].length - 1].at))]); })));
+    }
+
+    const T = ev.trail;
+    if (T && T.activities) {
+      o.push('<h2>How I worked</h2><p class="q">The site noted this in the learner’s browser while they worked: when each activity was first shown, tries that were not right yet, how the code grew from run to run, and the size of anything pasted into a code editor. It is a set of hints, not proof. Messy is good: wrong tries and reruns are what learning looks like.</p>');
+      if (!T.tracked) o.push('<p class="meta">These activities were finished before the site began noting how they were done, so only the finish times above are known.</p>');
+      else {
+        o.push('<div class="grid">' + [[T.tracked + ' of ' + T.activities, 'activities with notes on how they were done'], [span(T.medianSeconds) || '–', 'typical time from first seeing an activity to finishing it'], [T.withWrongTries, 'activities that took more than one try'], [T.wrongTries, 'tries that were not right yet'], [T.mostInThreeMinutes, 'most activities finished within three minutes']].map(t => `<div class="tile"><b>${esc(String(t[0]))}</b>${esc(t[1])}</div>`).join('') + '</div>');
+        if (T.resets) o.push(`<p class="meta">Activities were reset ${T.resets} time${T.resets === 1 ? '' : 's'} to try again from the start.</p>`);
+      }
+      if (T.automated) o.push(`<p class="meta">For ${T.automated} activit${T.automated === 1 ? 'y' : 'ies'} the browser reported that software, not a person, was controlling it.</p>`);
+      const lt = ev.labs.filter(l => l.sizes.length || l.pastes.length);
+      if (lt.length) o.push(table(['Code lab', 'Starting code', 'Code size at each run (characters)', 'Pasted into the editor'], lt.map(l => row([esc(l.id), esc([l.base.py != null ? 'Python ' + l.base.py : '', l.base.java != null ? 'Java ' + l.base.java : ''].filter(Boolean).join(', ')), esc(l.sizes.join(' → ')), esc(l.pastes.length ? l.pastes.map(x => x.n + ' characters before run ' + x.r).join('; ') : 'Nothing')]))));
     }
 
     if (ev.labs.length) {
@@ -265,9 +300,10 @@ ul{margin:6px 0;padding-left:20px}blockquote{margin:8px 0;padding:8px 12px;borde
     const add = (path, data) => files.push({ path, bytes: typeof data === 'string' ? enc.encode(data) : data });
     const json = x => JSON.stringify(x, null, 2);
 
-    add('record/progress.json', json({ path: ev.path, claims: ev.summary.map(s => ({ key: s.key, title: s.title, done: s.done, total: s.total, first: iso(s.first), last: iso(s.last) })), activeDays: ev.activeDays, perDay: ev.perDay, activities: ev.done.map(d => ({ id: d.id, completed: iso(d.at) })) }));
+    add('record/progress.json', json({ path: ev.path, claims: ev.summary.map(s => ({ key: s.key, title: s.title, done: s.done, total: s.total, first: iso(s.first), last: iso(s.last) })), activeDays: ev.activeDays, perDay: ev.perDay, activities: ev.done.map(d => { const x = { id: d.id, completed: iso(d.at) }; if (d.o) { x.firstShown = iso(d.o); x.secondsToFinish = d.s; x.triesNotRightYet = d.w; } if (d.r) x.resets = d.r; if (d.a) x.automatedBrowser = true; return x; }),
+      trail: Object.assign({ note: 'Noted by the site in the learner’s browser. A set of hints for a reviewer, not proof.' }, ev.trail) }));
     if (ev.labs.length) {
-      add('record/labs.json', json(ev.labs.map(l => ({ id: l.id, title: l.title, runs: l.runs, runsWithError: l.errs, firstRun: iso(l.first), lastRun: iso(l.last), missionComplete: iso(l.passed), passedIn: l.passLang, passedOnRun: l.passRun }))));
+      add('record/labs.json', json(ev.labs.map(l => ({ id: l.id, title: l.title, runs: l.runs, runsWithError: l.errs, firstRun: iso(l.first), lastRun: iso(l.last), missionComplete: iso(l.passed), passedIn: l.passLang, passedOnRun: l.passRun, starterSize: l.base, codeSizeAtEachRun: l.sizes, pastes: l.pastes.map(x => ({ characters: x.n, beforeRun: x.r })) }))));
       ev.labs.forEach(l => Object.keys(l.code).forEach(k => { if ((k === 'py' || k === 'java') && typeof l.code[k] === 'string' && l.code[k].trim()) add('record/code/' + safeName(l.id) + (k === 'java' ? '/Main.java' : '.py'), l.code[k]); }));
     }
     if (ev.reflections.length) add('record/reflections.json', json(ev.reflections.map(r => ({ id: r.id, title: r.title, attribute: r.lp, text: r.text, written: iso(r.at) }))));

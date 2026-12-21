@@ -4,10 +4,16 @@
   const KEY = 'ibcs.quest.v1';
   /* The Endorsement Desk (endorse.html) is linked from My journey and the Portfolio only when this is true. */
   window.ENDORSE_OPEN = true;
-  const blank = () => ({ done: {}, journal: {}, wisdom: {}, state: {}, path: 'HL', visits: {}, streak: { last: '', days: 0 } });
+  const blank = () => ({ done: {}, journal: {}, wisdom: {}, state: {}, trail: {}, path: 'HL', visits: {}, streak: { last: '', days: 0 } });
   let db;
   try { db = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { db = blank(); }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} };
+  /* The process trail: how each activity was done (when it was first shown, tries before the right answer, resets).
+     It stays in this browser, goes into an evidence pack only when the learner builds one, and is a hint for a reviewer, never proof. */
+  let saveTimer = 0;
+  const saveSoon = () => { clearTimeout(saveTimer); saveTimer = setTimeout(save, 500); };
+  const trailOf = id => { if (!db.trail || typeof db.trail !== 'object') db.trail = {}; return db.trail[id] || (db.trail[id] = {}); };
+  const automated = () => { try { return navigator.webdriver === true; } catch (e) { return false; } };
   const listeners = [];
 
   const Store = {
@@ -15,10 +21,15 @@
     isDone: id => !!db.done[id],
     markDone(id, title) {
       if (db.done[id]) return false;
-      db.done[id] = Date.now(); touchStreak(); save(); emit();
+      const now = Date.now(), t = trailOf(id);
+      if (t.o) t.s = Math.max(0, Math.round((now - t.o) / 1000));
+      if (automated()) t.a = 1;
+      db.done[id] = now; touchStreak(); save(); emit();
       track('event/activity-done/' + id, title || id);
       return true;
     },
+    trailOpen(id) { if (db.done[id]) return; const t = trailOf(id); if (!t.o) { t.o = Date.now(); saveSoon(); } },
+    trailMiss(id) { if (db.done[id]) return; const t = trailOf(id); t.w = (t.w || 0) + 1; saveSoon(); },
     getState: id => db.state[id],
     setState(id, v) { db.state[id] = v; save(); },
     journal: id => db.journal[id],
@@ -36,6 +47,7 @@
       ['done', 'journal', 'wisdom', 'state'].forEach(k => {
         Object.keys(db[k]).forEach(id => { if (id === prefix || id.startsWith(prefix)) delete db[k][id]; });
       });
+      Object.keys(db.trail || {}).forEach(id => { if (id === prefix || id.startsWith(prefix)) db.trail[id] = { r: ((db.trail[id] || {}).r || 0) + 1 }; });
       save(); emit();
       track('event/reset/' + prefix, 'Reset ' + prefix);
     },
