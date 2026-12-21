@@ -480,7 +480,7 @@
     const receiptBox = e => {
       const to = db.id.email || 'your email address', keep = ' Keep the receipt number: it is how you ask about this submission.';
       const next = e.confirm === 'sent' ? h('p', { class: 'ed-next' }, h('b', {}, 'One more step: check your email. '), 'We sent a message to ' + to + '. Open it and press “Yes, this was me”. A reviewer starts when you confirm, and replies within ' + REVIEW_DAYS + ' days of that.')
-        : e.confirm === 'already' ? h('p', { class: 'ed-next' }, h('b', {}, 'One more step: confirm by email. '), 'Use the confirmation email we sent to ' + to + ' earlier today. Its page lists this pack too. A reviewer starts when you confirm, and replies within ' + REVIEW_DAYS + ' days of that.')
+        : e.confirm === 'already' ? h('p', { class: 'ed-next' }, h('b', {}, 'One more step: confirm with the email you already have. '), 'No new email was sent this time, because the desk sends one confirmation email to an address each day. Open the one we sent to ' + to + ' earlier today and press its link again: the page lists this pack too, even if you have already confirmed another. A reviewer starts when you confirm, and replies within ' + REVIEW_DAYS + ' days of that.')
         : e.confirm === 'hand' ? h('p', {}, 'A reviewer will first write to ' + to + ' to check that the address is yours. Then humans at ComputingSG will read your pack and reply' + (e.replyBy ? ' by ' + e.replyBy : ' within ' + REVIEW_DAYS + ' days') + '.')
         : h('p', {}, 'Humans at ComputingSG will read your pack and reply to ' + to + (e.replyBy ? ' by ' + e.replyBy : ' within ' + REVIEW_DAYS + ' days') + '.');
       return h('div', { class: 'ed-receipt' },
@@ -488,7 +488,7 @@
         h('p', {}, 'Receipt number ', h('strong', { class: 'ed-rno' }, e.receipt), e.receivedText ? ' · received ' + e.receivedText : ''),
         next,
         h('p', { class: 'ed-small' }, 'What comes next: the reviewer’s reply will carry two short explain-back questions about your own work. Answer each out loud in about two minutes, as if teaching Bit, or in writing if you prefer.'),
-        waitsForEmail(e) ? h('p', { class: 'ed-small' }, 'No email after a few minutes? Look in your spam folder. From tomorrow you can ask for a fresh one: choose this pack under “Send a pack you built earlier” and send it again. An unconfirmed pack is deleted after 14 days.' + keep) : h('p', { class: 'ed-small' }, keep.trim()));
+        waitsForEmail(e) ? h('p', { class: 'ed-small' }, (e.confirm === 'already' ? 'Cannot find that earlier email? Look in your spam folder. From tomorrow' : 'No email after a few minutes? Look in your spam folder. From tomorrow') + ' you can ask for a fresh one: choose this pack under “Send a pack you built earlier” and send it again. An unconfirmed pack is deleted after 14 days.' + keep) : h('p', { class: 'ed-small' }, keep.trim()));
     };
     const sendRow = (getBlob, sha, after) => {
       const msg = h('p', { class: 'ed-sendmsg', role: 'status' });
