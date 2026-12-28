@@ -46,7 +46,8 @@ button{font:inherit;cursor:pointer}
 .pathswitch button[aria-pressed=true]{background:var(--ink);color:#fff}
 @media (max-width:980px){.pill .lbl{display:none}}
 @media (max-width:430px){.topbar .wrap{gap:8px}.topnav{gap:4px;flex-wrap:nowrap}.pill{padding:6px 8px}.pathswitch button{padding:6px 9px}.brand img{width:34px;height:34px}}
-@media (max-width:560px){.brand span{display:none}}
+/* On phones the site's name is hidden from sight only, so that the home link still has a name for screen readers. */
+@media (max-width:560px){.brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;border-radius:0 0 40px 40px;background:#fde7d8}
@@ -300,7 +301,7 @@ textarea.inp{width:100%;min-height:90px;resize:vertical}
 .code{border-radius:14px;overflow:hidden;margin:14px 0;background:#1e1b2e;color:#e9e6ff;box-shadow:0 6px 18px -8px rgba(30,20,70,.5);max-width:100%}
 .code .bar{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#2a2640;font-size:.8rem;flex-wrap:wrap}
 .code .bar .lang{font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem;padding:2px 8px;border-radius:6px;background:#3b3560}
-.code .bar .lang.py{background:#27609b}.code .bar .lang.java{background:#c4512b}.code .bar .lang.sql{background:#0f8a7a}
+.code .bar .lang.py{background:#27609b}.code .bar .lang.java{background:#a8401c}.code .bar .lang.sql{background:#0c7366}
 .code .bar .sp{flex:1}
 .code .bar button{border:0;border-radius:8px;padding:4px 10px;font-weight:800;font-size:.78rem;background:#4b4470;color:#fff}
 .code .bar button.run{background:#22c55e;color:#06260f}
@@ -319,7 +320,7 @@ textarea.inp{width:100%;min-height:90px;resize:vertical}
 .out .muted{color:#8a83b5}
 .out input{background:#2a2640;border:1px solid #4b4470;color:#fff;font:inherit;border-radius:6px;padding:2px 6px}
 /* syntax colours */
-.tk-kw{color:#ff79c6;font-weight:600}.tk-str{color:#f1fa8c}.tk-com{color:#7f78a8;font-style:italic}
+.tk-kw{color:#ff79c6;font-weight:600}.tk-str{color:#f1fa8c}.tk-com{color:#9a93c2;font-style:italic}
 .tk-num{color:#bd93f9}.tk-fn{color:#50fa7b}.tk-ty{color:#8be9fd}.tk-bi{color:#ffb86c}.tk-op{color:#ff9e9e}.tk-dec{color:#ffb86c}
 
 /* toast & celebration */
@@ -379,10 +380,12 @@ canvas[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3p
 /* one case per screen: trail in the case header, back / next at the foot */
 .case > header .casetrail{flex:1 1 100%;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .casetrail .where{font-size:.8rem;font-weight:800;color:var(--ink-2)}
-.casetrail .dots{display:flex;gap:6px;flex-wrap:wrap}
-.casetrail .dots a{display:block;width:28px;height:14px;border-radius:8px;background:#fff;border:2px solid var(--cd,var(--c))}
-.casetrail .dots a.done{background:var(--cd,var(--c))}
-.casetrail .dots a.here{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+.casetrail .dots{display:flex;gap:0 6px;flex-wrap:wrap}
+/* The link is 24 px tall so that a finger can hit it; the pill drawn inside it stays 14 px. */
+.casetrail .dots a{position:relative;display:block;width:28px;height:24px}
+.casetrail .dots a::before{content:"";position:absolute;left:0;right:0;top:5px;height:14px;box-sizing:border-box;border-radius:8px;background:#fff;border:2px solid var(--cd,var(--c))}
+.casetrail .dots a.done::before{background:var(--cd,var(--c))}
+.casetrail .dots a.here::before{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
 .casenav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:16px clamp(16px,3vw,30px) 22px}
 .casenav .btn{display:flex;gap:10px;align-items:center;text-align:left;max-width:min(100%,380px);line-height:1.25}
 .casenav .btn small{display:block;font-size:.72rem;font-weight:800;opacity:.9}

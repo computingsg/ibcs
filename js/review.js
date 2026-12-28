@@ -32,12 +32,12 @@
   const str = v => (v == null ? '' : typeof v === 'string' ? v : typeof v === 'number' || typeof v === 'boolean' ? String(v) : '');
   const arr = v => (Array.isArray(v) ? v : []);
   const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
-  const yes = v => (v === true ? 'Yes' : v === false ? 'No' : '—');
+  const yes = v => (v === true ? 'Yes' : v === false ? 'No' : 'Not answered');
   const mb = n => (n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : n >= 1024 ? Math.round(n / 1024) + ' KB' : n + ' bytes');
   const norm = s => str(s).trim().replace(/\s+/g, ' ').toLowerCase();
   const sgt = new Intl.DateTimeFormat('en-SG', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Singapore' });
   function when(v) {
-    const s = str(v); if (!s) return '—';
+    const s = str(v); if (!s) return 'Not given';
     const d = new Date(s);
     return isNaN(d) ? s : sgt.format(d) + ' SGT';
   }
@@ -123,13 +123,13 @@
     const s = str(u).trim();
     let ok = false;
     try { ok = new URL(s).protocol === 'https:'; } catch (e) {}
-    return ok ? el('code', { class: 'rv-url', text: s, title: 'Shown as text on purpose. Copy it only if you choose to visit it.' }) : el('span', { class: 'rv-muted', text: s ? '(not an https link, so not shown)' : '—' });
+    return ok ? el('code', { class: 'rv-url', text: s, title: 'Shown as text on purpose. Copy it only if you choose to visit it.' }) : el('span', { class: 'rv-muted', text: s ? '(not an https link, so not shown)' : 'Not given' });
   }
   /* any JSON value, shown as plain text in nested lists */
   function tree(v, budget, depth) {
     budget = budget || { n: 0 }; depth = depth || 0;
     if (++budget.n > MAX_NODES) return el('span', { class: 'rv-muted', text: '… (more not shown)' });
-    if (v == null || v === '') return el('span', { class: 'rv-muted', text: '—' });
+    if (v == null || v === '') return el('span', { class: 'rv-muted', text: 'Not given' });
     if (typeof v === 'string') return el('span', { text: v.length > 600 ? v.slice(0, 600) + '… (' + (v.length - 600) + ' more characters)' : v });
     if (typeof v !== 'object') return el('span', { text: String(v) });
     if (depth > 7) return el('span', { class: 'rv-muted', text: '… (nested too deeply to show)' });

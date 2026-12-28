@@ -195,10 +195,27 @@
 
   function setModColors(el, mod) { el.style.setProperty('--c', mod.color); el.style.setProperty('--cs', mod.soft); el.style.setProperty('--mod', mod.color); el.style.setProperty('--cd', mod.dark || mod.color); }
 
+  /* A box that scrolls needs a tab stop when nothing inside it can take the focus,
+     or a keyboard user cannot reach the part that is cut off. Only a box that really scrolls gets one. */
+  const SCROLLERS = 'figure.full, .tablewrap, .readout, .gantt, .editor, .out, code.snip, [style*="overflow-x:auto"]';
+  function scrollStops() {
+    $$(SCROLLERS).forEach(el => {
+      if (!el.offsetParent) return;
+      const scrolls = el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1;
+      const ours = el.dataset.scrollStop === '1';
+      if (scrolls && !ours && !el.hasAttribute('tabindex') && !el.querySelector('a[href], button, input, textarea, select, [tabindex]:not([tabindex="-1"])')) { el.tabIndex = 0; el.dataset.scrollStop = '1'; }
+      else if (!scrolls && ours) { el.removeAttribute('tabindex'); delete el.dataset.scrollStop; }
+    });
+  }
+  let stopsTimer = 0;
+  const scrollStopsSoon = () => { clearTimeout(stopsTimer); stopsTimer = setTimeout(scrollStops, 300); };
+
   window.Q = { Store, Progress, $, $$, h, esc, qs, modById, questById, shuffle, toast, celebrate, confetti, track, ring, pick, cheers, oops, setModColors, charImg };
 
   document.addEventListener('DOMContentLoaded', () => {
     topbar(); footer(); applyPath(); loadGoat();
+    new MutationObserver(scrollStopsSoon).observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('resize', scrollStopsSoon); window.addEventListener('hashchange', scrollStopsSoon); scrollStopsSoon();
     const v = db.visits; const today = new Date().toISOString().slice(0, 10); v[today] = (v[today] || 0) + 1; save();
   });
 })();

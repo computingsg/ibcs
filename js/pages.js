@@ -161,7 +161,7 @@
           <span class="badge">${m.id}</span> ${m.hl ? '<span class="hl big">HL only</span>' : ''}
           <h1>${m.title}</h1>
           <p style="font-size:1.1em"><b>${m.emoji} ${m.land}.</b> ${m.question}</p>
-          <div class="progressbar" aria-label="Module progress"><i id="pbar" style="width:0"></i></div>
+          <div class="progressbar" aria-hidden="true"><i id="pbar" style="width:0"></i></div>
           <p id="ptext" style="font-size:.9rem;color:var(--ink-2)"></p>
           <div class="row"><a class="btn mod" id="mgo" href="lesson.html?q=${m.quests[0].id}">Begin 🚀</a>
           <button class="btn soft small" id="mreset">↺ Reset ${m.id} progress</button></div>

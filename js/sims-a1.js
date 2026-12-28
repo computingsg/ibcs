@@ -84,7 +84,7 @@
     let s = expr.toUpperCase().replace(/\s+/g, ' ');
     s = s.replace(/\bXNOR\b/g, ' ~^ ').replace(/\bNAND\b/g, ' !& ').replace(/\bNOR\b/g, ' !| ');
     s = s.replace(/\bAND\b|·|\./g, ' & ').replace(/\bOR\b|\+/g, ' | ').replace(/\bXOR\b|⊕/g, ' ^ ').replace(/\bNOT\b|¬/g, ' ! ');
-    // tokenise
+    // tokenize
     const toks = s.match(/~\^|!&|!\||[A-Z]+|[01]|[()&|^!']/g) || [];
     let i = 0;
     const peek = () => toks[i], eat = t => { if (toks[i] === t) { i++; return true; } return false; };
@@ -153,7 +153,7 @@
     render(body, c, api) {
       const prog = c.program || [['LOAD', 5], ['ADD', 6], ['STORE', 7], ['HALT', 0], null, 12, 30, 0];
       let mem, reg, steps, si, halted;
-      const fmt = x => x == null ? '—' : Array.isArray(x) ? x[0] + (x[0] === 'HALT' ? '' : ' ' + x[1]) : String(x);
+      const fmt = x => x == null ? 'empty' : Array.isArray(x) ? x[0] + (x[0] === 'HALT' ? '' : ' ' + x[1]) : String(x);
       const reset = () => { mem = prog.map(x => Array.isArray(x) ? x.slice() : x); reg = { PC: 0, MAR: null, MDR: null, IR: null, ACC: 0 }; halted = false; plan(); draw([]); log.innerHTML = '<span class="muted">Press “Next micro-step” to start the cycle.</span>'; };
       let queue = [];
       function plan() { queue = []; }
@@ -338,7 +338,7 @@
 
   /* ---------- Pipelining ---------- */
   R('pipeline', {
-    kind: 'Pipeline visualiser',
+    kind: 'Pipeline visualizer',
     render(body, c, api) {
       let on = false; const seen = new Set(); const n = 5;
       const stages = ['F', 'D', 'E', 'W'], cols = ['#FF6B6B', '#F59E0B', '#22C55E', '#3A9BFF'];

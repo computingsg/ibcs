@@ -77,7 +77,7 @@
     const mods = document.getElementById('gl-mods');
     const chip = (key, label, n, style) => `<button type="button" class="gl-chip" data-mod="${key}" aria-pressed="${key === 'all'}" style="${style || ''}">${label} <span>${n}</span></button>`;
     mods.innerHTML = chip('all', 'All modules', DATA.length) + MODS.map(m =>
-      chip(m.id, `<b>${m.id}</b> ${esc(m.title)}`, DATA.filter(e => e.mod.id === m.id).length, `--c:${m.color};--cs:${m.soft}`)).join('');
+      chip(m.id, `<b>${m.id}</b> ${esc(m.title)}`, DATA.filter(e => e.mod.id === m.id).length, `--c:${m.color};--cs:${m.soft};--cd:${m.dark || m.color}`)).join('');
     const letters = [...new Set(DATA.map(e => e.t[0].toUpperCase()))];
     document.getElementById('gl-letters').innerHTML = letters.map(l => `<button type="button" data-letter="${l}">${l}</button>`).join('');
 

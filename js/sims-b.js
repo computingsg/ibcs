@@ -105,7 +105,7 @@
     }
   });
 
-  /* ---------- Sorting visualiser ---------- */
+  /* ---------- Sorting visualizer ---------- */
   R('sorter', {
     kind: 'Sorting lab',
     render(body, c, api) {
@@ -170,7 +170,7 @@
     }
   });
 
-  /* ---------- Linked list visualiser ---------- */
+  /* ---------- Linked list visualizer ---------- */
   R('linked', {
     kind: 'Linked list lab',
     render(body, c, api) {

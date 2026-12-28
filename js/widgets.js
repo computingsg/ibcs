@@ -12,7 +12,7 @@
     const fid = caseId + '/' + cfg.id;
     const def = REG[cfg.w];
     const kind = cfg.kind || def.kind || KIND[cfg.w] || 'Activity';
-    const box = h('section', { class: 'act' + (cfg.w === 'reflect' ? ' reflect' : '') + (Store.isDone(fid) ? ' done' : ''), 'data-fid': fid, 'aria-label': kind });
+    const box = h('section', { class: 'act' + (cfg.w === 'reflect' ? ' reflect' : '') + (Store.isDone(fid) ? ' done' : ''), 'data-fid': fid, 'aria-label': cfg.title ? kind + ': ' + cfg.title : kind });
     const head = h('div', { class: 'ahead' },
       h('span', { class: 'check', 'aria-hidden': 'true' }, '✓'),
       h('span', { class: 'kind' }, kind),
@@ -321,7 +321,7 @@
       mission.innerHTML = '✅ <b>Done' + (day ? ' on ' + day : ' on an earlier visit') + '.</b> ' + (c.learn || '') + '<span class="was">🎯 The mission was: ' + goalText + ' Press Run to try it again, or ↺ at the top to start fresh.</span>';
     }
     if (mission && api.isDone()) mission.className = 'mission done';
-    const stdin = c.stdin != null ? h('textarea', { class: 'inp', style: 'min-height:52px;font-family:var(--font-mono);font-size:.82rem;background:#2a2640;color:#fff;border-color:#4b4470;border-radius:0', placeholder: 'Input lines for input() — one per line' }) : null;
+    const stdin = c.stdin != null ? h('textarea', { class: 'inp', style: 'min-height:52px;font-family:var(--font-mono);font-size:.82rem;background:#2a2640;color:#fff;border-color:#4b4470;border-radius:0', placeholder: 'Input lines for input(), one per line' }) : null;
     if (stdin) stdin.value = c.stdin;
     const stdinLabel = stdin ? h('div', { style: 'background:#2a2640;padding:4px 10px 0;font-size:.72rem;color:#bfb8e6;font-weight:800' }, 'INPUT') : null;
     const edHolder = h('div');
@@ -402,7 +402,7 @@
       const f = feedback(body);
       let db = null;
       const table = res => {
-        if (!res.length) return '<p style="color:var(--ink-3)">✔ Done. (No rows to show — statements like INSERT/UPDATE change data quietly. Run a SELECT to see the effect.)</p>';
+        if (!res.length) return '<p style="color:var(--ink-3)">✔ Done. There are no rows to show, because statements like INSERT and UPDATE change data quietly. Run a SELECT to see the effect.</p>';
         return res.map(r => `<div class="tablewrap"><table class="t"><tr>${r.columns.map(x => `<th>${esc(x)}</th>`).join('')}</tr>${r.values.map(v => `<tr>${v.map(x => `<td>${x === null ? '<i style="color:#aaa">NULL</i>' : esc(x)}</td>`).join('')}</tr>`).join('')}</table></div><small style="color:var(--ink-3)">${r.values.length} row${r.values.length === 1 ? '' : 's'}</small>`).join('');
       };
       async function getDb() { if (db) return db; const SQL = await window.Runners.sqlEngine(); db = new SQL.Database(); db.run('PRAGMA foreign_keys = ON;'); db.exec(c.setup || ''); return db; }
