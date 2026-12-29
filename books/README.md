@@ -5,16 +5,21 @@ Plans and sample pages for a workbook series that goes with this site. The worki
 estate, and a learner practises it by changing one thing at a time and by looking at it from other people's
 points of view.
 
-**What exists today:** a blueprint of all 112 flats, the design of the pages, and two typeset samples.
+**What exists today:** a blueprint of all 112 flats, the design of the pages, two typeset samples, and the
+first flats of the first booklet.
 
 - [Linear and binary search](sample/same-same-but-different-sample-pages.pdf) (B2.4.2): twelve pages. A flat of
   eight pages with code in Python and Java, the opener of its block, a guide to the estate and the teacher's key plan.
 - [Polling or interrupts?](sample/same-same-but-different-sample-flat-a1-0304.pdf) (A1.3.4): five pages. A flat of
   four pages with no code, and its key plan.
 
+The first booklet is Blk B2 floor 04, algorithms: five flats and a mixed review, 36 pages. Its flats are
+written one by one in `typeset/flats/`: B2.4.1 (Big O) and B2.4.2 (linear and binary search) are done. The
+booklet joins the samples when all five are.
+
 The QR code on a flat opens [computing.sg/ibcs/books/](https://computing.sg/ibcs/books/), which is `index.html`
 in this folder. It lists the samples. The answers and practice for each flat are added there floor by floor,
-and Blk B2 floor 04, algorithms, comes first.
+and Blk B2 floor 04 comes first.
 
 ## The estate
 
@@ -38,15 +43,15 @@ for an SL build. Run `node books/tools/check.js` to see the table for each block
 | `blueprint/hours.json` | The class hours of each topic, and the rule that turns them into a limit on pages |
 | `blueprint/floors.json` | A short name for each of the 25 floors, for running heads |
 | `blueprint/registers.json` | The fixed parts of every flat: 12 rooms, 3 sizes, 4 landings, 11 forms of question, 10 doors, 7 kinds of idea with their dials, and the estate words |
-| `blueprint/maps/` | The plan of a flat: what each question changes and what it keeps, the doors, the letters, the wrong ideas. Two files so far. The pages take every tag, mark and door from here |
+| `blueprint/maps/` | The plan of a flat: what each question changes and what it keeps, the doors, the letters, the wrong ideas. One file for each flat that is written. The pages take every tag, mark and door from here |
 | `blueprint/settings.json` | The register of settings, so that no case from another computing.sg course is used again |
-| `code/` | The listings that the pages print, in Python and Java, the model of the doorbell in flat A1.3.4, and the scripts that run them |
-| `typeset/` | The page design (`theme.typ`), the builder that makes a flat's fixed parts from its plan (`flat.typ`), one file for each flat that is written (`flats/`), the two samples (`sample.typ` and `sample-a1.typ`), the art, and the generated data in `gen/` |
-| `tools/` | `build.sh` builds the samples, `check.js` checks the blueprint, `check-pages.js` checks the made pages against the plans, `make-qr.py` writes the QR codes, `get-fonts.sh` downloads the fonts |
+| `code/` | The listings that the pages print, in Python and Java, the model of the doorbell in flat A1.3.4, and one script for each flat that runs them (`run_java.py` runs the Java beside the Python) |
+| `typeset/` | The page design (`theme.typ`), the builder that makes a flat's fixed parts from its plan (`flat.typ`), one file for each flat that is written (`flats/`), the two samples (`sample.typ` and `sample-a1.typ`), the booklet of a floor (`floor-b2-04.typ`), the art, and the generated data in `gen/` |
+| `tools/` | `build.sh` builds everything, `check.js` checks the blueprint, `check-pages.js` checks the made pages against the plans, `add-settings.py` copies a plan's settings into the register, `make-qr.py` writes the QR codes, `get-fonts.sh` downloads the fonts, `keep-unchanged.py` puts back a PDF whose pages did not change |
 | `sample/` | The built sample pages |
 | `index.html` | The page that the QR codes open |
 
-## Build the samples
+## Build
 
 ```sh
 sh books/tools/build.sh
@@ -60,19 +65,27 @@ This needs Node, Python 3, a JDK, [Typst](https://typst.app) 0.15, curl and sha2
 2. `python3 books/code/make_sample_data.py` runs the printed Python and Java, makes sure that they agree,
    and writes `typeset/gen/b2-0402.json`. `python3 books/code/make_a1_0304_data.py` checks the numbers of
    flat A1.3.4 against a small model of its doorbell, and writes `typeset/gen/a1-0304.json`.
+   `python3 books/code/make_b2_0401_data.py` counts the comparisons that the printed code of flat B2.4.1 makes.
 3. `sh books/tools/get-fonts.sh` downloads the open fonts and checks each file.
 4. Typst sets the pages. `typeset/flat.typ` reads a flat's plan and makes the opener, the tags and marks of
    every question, the doors, the letters and the whole key plan. The flat's own file in `typeset/flats/`
    holds only what was written for that flat.
 5. `node books/tools/check-pages.js` reads back what Typst made and compares it with the plan: the number of
    pages, the order of the questions, their landings, the marks of every part, the doors and the letters.
+   It also prints how many millimetres are left at the foot of each page.
+
+The booklet of a floor that is not complete goes to `books/build/`, which git ignores. Typst writes the time
+into every PDF, so run `python3 books/tools/keep-unchanged.py` after a build: it puts back each sample whose
+pages look the same as before.
 
 ## Add a flat
 
-1. Write its plan as `blueprint/maps/<door code>.json`, and add its settings to `blueprint/settings.json`.
+1. Search for each setting first (see the rules below). Then write the flat's plan as
+   `blueprint/maps/<door code>.json`, and run `python3 books/tools/add-settings.py` to record its settings.
 2. Put its code in `code/`, with a script that runs it and writes the numbers to `typeset/gen/`.
 3. Run `python3 books/tools/make-qr.py` for its QR code.
-4. Write its pages as `typeset/flats/<door code>.typ`. Start from a flat of the same size.
+4. Write its pages as `typeset/flats/<door code>.typ`. Start from a flat of the same size, end each page with
+   `#page-end()`, and add the flat to the booklet of its floor.
 5. Build. The build fails if the pages and the plan differ.
 
 ## Rules

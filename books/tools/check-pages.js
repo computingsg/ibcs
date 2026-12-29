@@ -29,13 +29,14 @@ for (const file of files) {
     if (r.t === 'flat') {
       if (flat) fail(`${flat.code}: the flat does not end before ${r.code} begins`);
       const f = flats.find((x) => x.code === r.code);
-      flat = { code: r.code, page: r.page, pages: f.pages, map: read('blueprint/maps/' + f.door.toLowerCase() + '.json'), q: 0, doors: [], letters: [] };
+      flat = { code: r.code, page: r.page, pages: f.pages, map: read('blueprint/maps/' + f.door.toLowerCase() + '.json'), q: 0, doors: [], letters: [], ends: [] };
       landing = 0;
       continue;
     }
     if (r.t === 'key') continue;
     if (!flat) fail(`${file}: a record of kind "${r.t}" stands outside a flat`);
     const at = flat.code + ': ';
+    if (r.t === 'page') { flat.ends.push([r.page - flat.page + 1, r.y]); continue; }
     if (r.t === 'land') { close(); if (r.n !== landing + 1) fail(at + `Landing ${r.n} follows Landing ${landing}`); landing = r.n; }
     else if (r.t === 'q') {
       close();
@@ -65,6 +66,10 @@ for (const file of files) {
       const marks = m.questions.reduce((n, q) => n + q.marks, 0);
       console.log(`${flat.code}: ${pages} pages, ${flat.q} questions with ${marks} marks, ${flat.doors.length} doors, ${flat.letters.length} letters, as planned.` +
         (unused.length ? ` Forms left to its neighbours: ${unused.join(', ')}.` : ' All eleven forms are used.'));
+      // how much of each page is left: the text area ends 277 mm down the page
+      flat.ends.push([pages, r.y]);
+      const left = flat.ends.map(([n, y]) => `${n}: ${Math.round(277 - y)}`).join('  ');
+      if (flat.ends.length > 1) console.log(`   millimetres left at the foot of each page  ${left}`);
       checked++;
       flat = null;
     } else fail(at + `unknown record "${r.t}"`);

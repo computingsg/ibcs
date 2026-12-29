@@ -71,6 +71,12 @@
   doc
 }
 
+// the end of a page of a flat: a record of how far down the page the content reaches, then the break
+#let page-end() = {
+  context plan((t: "page", page: here().page(), y: calc.round(here().position().y / 1mm, digits: 1)))
+  pagebreak(weak: true)
+}
+
 // ---------- parts that any flat may use ----------
 #let two(main, side) = grid(columns: (121mm, 1fr), column-gutter: 7mm, align: (left + top, left + top), main, side)
 #let thead(..cells) = cells.pos().map(x => table.cell(fill: pale, cond(x, weight: 700, size: 7.6pt, track: 0.03em)))
@@ -158,14 +164,14 @@
 )
 
 // ---------- the kit of one flat ----------
-#let kit(code) = {
+#let kit(code, compact: auto) = {
   let f = flat-of(code)
   let map = json("/blueprint/maps/" + lower(f.door) + ".json")
   let b = estate.find(x => x.id == f.block)
   let c = blocks.at(f.block)
   let floor-name = floor-names.at(f.block + "." + str(f.floor))
   let no = door-no(f)
-  let small = f.pages == 4
+  let small = if compact == auto { f.pages == 4 } else { compact }
   let here-head = (block: f.block, tile: "BLK " + f.block, left: (upper(b.title), "FLOOR " + two-digit(f.floor), upper(floor-name)), code: no, title: f.title, tab: true)
   // the address of another flat, as it is read from this one
   let address(other) = if other.block == f.block { door-no(other) } else { "BLK " + other.block + " " + door-no(other) }
@@ -184,7 +190,7 @@
           let room = text-width - 6mm - measure(pl).width
           let halves = f.title.split(": ")
           let set-title(s) = if halves.len() == 2 {
-            [#text(weight: 700, size: s, tracking: -0.01em, halves.at(0))#h(0.4em)#text(weight: 500, size: s * 0.6, fill: soft-ink, halves.at(1))]
+            text(weight: 700, size: s, tracking: -0.01em)[#halves.at(0)#h(0.35em)#text(weight: 500, size: 0.6em, fill: soft-ink, tracking: 0em, halves.at(1))]
           } else { text(weight: 700, size: s, tracking: -0.01em, f.title) }
           let s = 23pt
           while s > 15pt and measure(set-title(s)).width > room { s -= 0.5pt }
@@ -298,7 +304,7 @@
     blk.update(f.block)
     qn.update(0)
     body
-    plan-here((t: "end", code: code))
+    context plan((t: "end", code: code, page: here().page(), y: calc.round(here().position().y / 1mm, digits: 1)))
   }
 
   // ---------- the key plan: one page for the teacher, made from the plan ----------

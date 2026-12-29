@@ -1,0 +1,77 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. No answers are kept in this repository.",
+ "code": "B2.4.1",
+ "door": "B2-0401",
+ "title": "Big O: how algorithms scale",
+ "level": "SL and HL",
+ "kind": "concept",
+ "has_code": true,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": ["B2.2.2", "B2.3.3"],
+ "goals": [
+  "count the steps of an algorithm for a list of n items",
+  "give its Big O, and say which part of the code causes it",
+  "predict how the work grows when n doubles",
+  "choose between two algorithms for a small n and for a large n"
+ ],
+ "can": ["count the steps", "justify a Big O", "use the doubling test", "choose for a given n"],
+ "shown_as": ["picture", "table", "code", "graph", "words", "numbers"],
+ "questions": [
+  {"q": 1, "landing": 1, "form": "Compare", "dial": "one symbol of the loop: `+ 1` or `* 2`", "tag": "one symbol of the loop", "keeps": "the rest of the loop and the values of n", "marks": 3},
+  {"q": 2, "landing": 1, "form": "Sabo", "dial": "the list: lucky or unlucky", "tag": "the list itself", "keeps": "the code and the size of the list", "marks": 2},
+  {"q": 3, "landing": 1, "form": "Trace", "dial": "where the inner loop starts: at 0 or at `i + 1`", "tag": "where the inner loop starts", "keeps": "the outer loop and the list", "marks": 3},
+  {"q": 4, "landing": 2, "form": "Predict", "label": "Agak-agak, then count", "dial": "the size of the list: 10 up to 1,000,000", "keeps": "the code; always the worst case", "marks": 3},
+  {"q": 5, "landing": 2, "form": "Can or not?", "dial": "how the loops are joined: one after the other", "tag": "how two loops are joined", "keeps": "the list and what is counted", "marks": 2},
+  {"q": 6, "landing": 2, "form": "Can or not?", "dial": "the size of the inner loop: fixed at 12", "tag": "the size of the inner loop", "keeps": "a loop inside a loop", "marks": 2, "setting": "a block with n floors and 12 flats on every floor"},
+  {"q": 7, "landing": 2, "form": "Gostan", "dial": "the direction: from the counts back to the Big O", "tag": "the direction of the question", "keeps": "the doubling test", "marks": 3},
+  {"q": 8, "landing": 2, "form": "Translate", "dial": "the notation: a curve, a name, a job", "tag": "the notation", "keeps": "the four kinds of growth", "marks": 3},
+  {"q": 9, "landing": 3, "form": "Like that also can?", "dial": "the method: sort first, then look at neighbours", "tag": "the method", "keeps": "the task: is any dish repeated?", "marks": 3, "kiasu": true},
+  {"q": 10, "landing": 3, "form": "Why like that?", "dial": "the kind of growth: doubling at every step", "tag": "the kind of growth", "keeps": "the idea of counting steps", "marks": 2, "setting": "a chain message that asks for two forwards"},
+  {"q": 11, "landing": 4, "form": "Exam style", "dial": "setting, method, size and memory, all at once", "keeps": "nothing: this is the exam", "marks": 9, "setting": "a census that must find a household that was counted twice"}
+ ],
+ "doors": [
+  {"door": 2, "form": "Zhng it", "marks": 2},
+  {"door": 4, "form": "Predict", "marks": 2, "setting": "a sign-up app tested with 8 households and used by a town"},
+  {"door": 9, "form": "Why like that?", "marks": 2},
+  {"door": 10, "form": "Exam style", "marks": 2}
+ ],
+ "letters": [
+  {"from": "B2.2.2", "as": "Arrays and lists", "marks": 1},
+  {"from": "B2.3.3", "marks": 1},
+  {"from": "A1", "marks": 2},
+  {"from": "B4", "as": "HL only", "marks": 0, "hl": true}
+ ],
+ "wrong_ideas": [
+  {"believes": "Big O is the number of seconds.", "caught_at": ["Q4", "Q11(d)"]},
+  {"believes": "A loop inside a loop is always O(n²).", "caught_at": ["Q6"]},
+  {"believes": "Two loops always mean O(n²).", "caught_at": ["Q5"]},
+  {"believes": "Half the steps means a better Big O.", "caught_at": ["Q3"]},
+  {"believes": "Big O describes the usual case.", "caught_at": ["Q2"]},
+  {"believes": "The better Big O wins for every n.", "caught_at": ["Q9", "Q11(d)"]},
+  {"believes": "A faster computer fixes a slow algorithm.", "caught_at": ["letter A1"]},
+  {"believes": "An item far down a list takes longer to read.", "caught_at": ["letter B2.2.2"]}
+ ],
+ "settings": [
+  "a potluck list on the notice board at the lift lobby, with too much fried bee hoon",
+  "a block with n floors and 12 flats on every floor",
+  "a chain message that asks for two forwards",
+  "a census that must find a household that was counted twice",
+  "a sign-up app tested with 8 households and used by a town",
+  "a yong tau foo stall with 20 items to pick from"
+ ],
+ "built_on_the_site": "Lesson B2.4.1 on the site has the table of growth rates, the growth race and the handshake counter. The flat points to them and does not repeat them: it counts on a potluck list, and its contrasts, its numbers and its settings are its own.",
+ "facts": [
+  {
+   "claim": "Singapore's total population was 6.21 million in June 2026.",
+   "source": "Population, June 2026: National Population and Talent Division, Population in Brief 2026.",
+   "seen_at": "Mothership, 25 September 2026",
+   "url": "https://mothership.sg/2026/09/singapore-population-2026"
+  },
+  {
+   "claim": "Singapore had 1,487,100 resident households in 2025, which the page rounds to 1.5 million.",
+   "source": "Resident households, 2025: Singapore Department of Statistics.",
+   "url": "https://www.singstat.gov.sg/find-data/explore-data-themes/households/resident-households/latest-news-data"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+"""Runs printed Java methods beside the printed Python, for the scripts that make the page data.
+
+    lines = run_java([text of a method, ...], body of main)
+
+The methods go into one class, main prints one line for each case, and the lines come back as a list.
+With --no-java on the command line nothing is run and None comes back."""
+import pathlib
+import shutil
+import subprocess
+import sys
+import tempfile
+import textwrap
+
+
+def run_java(methods, main_body, imports=''):
+    if '--no-java' in sys.argv:
+        print('Java was not run.')
+        return None
+    if not shutil.which('javac'):
+        sys.exit('No JDK found. Install one, or pass --no-java to skip the Java run.')
+    program = imports + 'public class Main {\n' + ''.join(textwrap.indent(m.rstrip('\n') + '\n', '    ') for m in methods)
+    program += '    public static void main(String[] args) {\n' + textwrap.indent(textwrap.dedent(main_body).strip('\n') + '\n', '        ') + '    }\n}\n'
+    with tempfile.TemporaryDirectory() as folder:
+        source = pathlib.Path(folder) / 'Main.java'
+        source.write_text(program)
+        done = subprocess.run(['javac', '-d', folder, str(source)], capture_output=True, text=True)
+        if done.returncode:
+            sys.exit('The Java did not compile:\n' + done.stderr)
+        run = subprocess.run(['java', '-cp', folder, 'Main'], capture_output=True, text=True)
+        if run.returncode:
+            sys.exit('The Java stopped with an error:\n' + run.stderr)
+        return run.stdout.rstrip('\n').split('\n')
+
+
+def java_strings(items):
+    return '{' + ', '.join('"' + s + '"' for s in items) + '}'
+
+
+def listing(path):
+    """A file of code as the pages print it: a list of lines."""
+    return pathlib.Path(path).read_text().rstrip('\n').split('\n')

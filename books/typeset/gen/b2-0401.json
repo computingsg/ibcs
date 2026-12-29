@@ -1,0 +1,181 @@
+{
+ "sheet": [
+  "fried bee hoon",
+  "chicken curry",
+  "agar-agar",
+  "fried bee hoon",
+  "sambal eggs",
+  "fruit",
+  "fried bee hoon",
+  "ondeh-ondeh"
+ ],
+ "changed": [
+  "fried bee hoon",
+  "chicken curry",
+  "agar-agar",
+  "mee siam",
+  "sambal eggs",
+  "fruit",
+  "chicken wings",
+  "ondeh-ondeh"
+ ],
+ "worked": {
+  "n": 8,
+  "bee": 3,
+  "count": 8,
+  "repeat_sheet": 3,
+  "repeat_changed": 28
+ },
+ "table": [
+  {
+   "n": 8,
+   "first": 1,
+   "count": 8,
+   "repeat": 28
+  },
+  {
+   "n": 16,
+   "first": 1,
+   "count": 16,
+   "repeat": 120
+  },
+  {
+   "n": 32,
+   "first": 1,
+   "count": 32,
+   "repeat": 496
+  },
+  {
+   "n": 64,
+   "first": 1,
+   "count": 64,
+   "repeat": 2016
+  }
+ ],
+ "loops": [
+  {
+   "n": 16,
+   "add": 15,
+   "double": 4
+  },
+  {
+   "n": 32,
+   "add": 31,
+   "double": 5
+  },
+  {
+   "n": 64,
+   "add": 63,
+   "double": 6
+  },
+  {
+   "n": 1000000,
+   "add": 999999,
+   "double": 20
+  }
+ ],
+ "grid": {
+  "5": [
+   25,
+   10
+  ],
+  "100": [
+   10000,
+   4950
+  ],
+  "200": [
+   40000,
+   19900
+  ]
+ },
+ "mystery": [
+  {
+   "n": 100,
+   "w": 12,
+   "x": 700,
+   "y": 7,
+   "z": 4950
+  },
+  {
+   "n": 200,
+   "w": 12,
+   "x": 1400,
+   "y": 8,
+   "z": 19900
+  },
+  {
+   "n": 400,
+   "w": 12,
+   "x": 2800,
+   "y": 9,
+   "z": 79800
+  }
+ ],
+ "growth": [
+  45,
+  4950,
+  499500
+ ],
+ "py_count": [
+  "def count_dish(dishes, name):",
+  "    count = 0",
+  "    for dish in dishes:",
+  "        if dish == name:",
+  "            count = count + 1",
+  "    return count"
+ ],
+ "py_repeat": [
+  "def has_repeat(dishes):",
+  "    n = len(dishes)",
+  "    for i in range(n):",
+  "        for j in range(i + 1, n):",
+  "            if dishes[i] == dishes[j]:",
+  "                return True",
+  "    return False"
+ ],
+ "jv_count": [
+  "static int countDish(String[] dishes, String name) {",
+  "    int count = 0;",
+  "    for (String dish : dishes) {",
+  "        if (dish.equals(name)) {",
+  "            count = count + 1;",
+  "        }",
+  "    }",
+  "    return count;",
+  "}"
+ ],
+ "jv_repeat": [
+  "static boolean hasRepeat(String[] dishes) {",
+  "    int n = dishes.length;",
+  "    for (int i = 0; i < n; i++) {",
+  "        for (int j = i + 1; j < n; j++) {",
+  "            if (dishes[i].equals(dishes[j])) {",
+  "                return true;",
+  "            }",
+  "        }",
+  "    }",
+  "    return false;",
+  "}"
+ ],
+ "py_counted": [
+  "def counted_twice(forms, size):",
+  "    seen = [False] * size",
+  "    for number in forms:",
+  "        if seen[number]:",
+  "            return True",
+  "        seen[number] = True",
+  "    return False"
+ ],
+ "jv_counted": [
+  "static boolean countedTwice(int[] forms, int size) {",
+  "    boolean[] seen = new boolean[size];",
+  "    for (int number : forms) {",
+  "        if (seen[number]) {",
+  "            return true;",
+  "        }",
+  "        seen[number] = true;",
+  "    }",
+  "    return false;",
+  "}"
+ ]
+}

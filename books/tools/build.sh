@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the two samples from their sources.
+# Builds the two samples and the booklet of Blk B2, floor 04, from their sources.
 #   sh books/tools/build.sh
 # Needs: Node, Python 3, a JDK (for the Java run), Typst 0.15, curl and sha256sum.
 set -e
@@ -8,6 +8,7 @@ cd "$(dirname "$0")/.."
 node tools/check.js                     # the blueprint against the syllabus map and the rules of a flat
 python3 code/make_sample_data.py        # runs the printed Python and Java
 python3 code/make_a1_0304_data.py       # checks the numbers of flat A1.3.4 against its model
+python3 code/make_b2_0401_data.py       # flat B2.4.1: counts the comparisons of the printed code
 sh tools/get-fonts.sh                   # the open fonts, checked by checksum
 
 # The plans are read from blueprint/, so the root of every Typst run is the books folder.
@@ -18,4 +19,13 @@ build() {
 build sample same-same-but-different-sample-pages
 build sample-a1 same-same-but-different-sample-flat-a1-0304
 
-node tools/check-pages.js typeset/sample.typ   # the pages against the plan: pages, questions, marks, doors, letters
+# The floor is not complete yet, so its booklet goes to build/, which git ignores.
+mkdir -p build
+typst compile --root . --font-path typeset/fonts/ttf --ignore-system-fonts typeset/floor-b2-04.typ build/blk-b2-floor-04.pdf
+echo "Built books/build/blk-b2-floor-04.pdf"
+
+# the pages against the plan: pages, questions, marks, doors, letters
+node tools/check-pages.js typeset/sample.typ typeset/floor-b2-04.typ
+
+# Typst writes the time into each PDF. Put back the samples whose pages did not change.
+if command -v pdftoppm >/dev/null && python3 -c "import PIL" 2>/dev/null; then python3 tools/keep-unchanged.py; fi
