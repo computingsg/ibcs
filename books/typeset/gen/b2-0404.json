@@ -1,0 +1,211 @@
+{
+ "strip": [
+  {
+   "line": "take off tier 3",
+   "pile": [
+    3
+   ],
+   "left": 2
+  },
+  {
+   "line": "take off tier 2",
+   "pile": [
+    3,
+    2
+   ],
+   "left": 1
+  },
+  {
+   "line": "take off tier 1",
+   "pile": [
+    3,
+    2,
+    1
+   ],
+   "left": 0
+  },
+  {
+   "line": "makan!",
+   "pile": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "left": 0
+  },
+  {
+   "line": "put back tier 1",
+   "pile": [
+    3,
+    2,
+    1
+   ],
+   "left": 1
+  },
+  {
+   "line": "put back tier 2",
+   "pile": [
+    3,
+    2
+   ],
+   "left": 2
+  },
+  {
+   "line": "put back tier 3",
+   "pile": [
+    3
+   ],
+   "left": 3
+  }
+ ],
+ "counts": {
+  "n": 3,
+  "calls": 4,
+  "lines": 7,
+  "pile": 4
+ },
+ "first_row": {
+  "line": "take off tier 2",
+  "by": 2,
+  "below": []
+ },
+ "gostan": {
+  "x": [
+   "makan!",
+   "take off tier 1",
+   "put back tier 1",
+   "take off tier 2",
+   "put back tier 2"
+  ],
+  "y": [
+   "take off tier 2",
+   "put back tier 2",
+   "take off tier 1",
+   "put back tier 1",
+   "makan!"
+  ]
+ },
+ "pushed": [
+  "take off tier 2",
+  "  take off tier 1",
+  "    makan!",
+  "  put back tier 1",
+  "put back tier 2"
+ ],
+ "quick": {
+  "row": [
+   36,
+   41,
+   25,
+   44,
+   30,
+   38
+  ],
+  "pivot": 38,
+  "left": [
+   36,
+   25,
+   30
+  ],
+  "right": [
+   41,
+   44
+  ],
+  "looks": 5,
+  "selection": 15
+ },
+ "twice": {
+  "n": 3,
+  "calls": 15
+ },
+ "limit": 1000,
+ "py_lunch": [
+  "def lunch(n):",
+  "    if n == 0:",
+  "        print(\"makan!\")",
+  "        return",
+  "    print(\"take off tier\", n)",
+  "    lunch(n - 1)",
+  "    print(\"put back tier\", n)"
+ ],
+ "jv_lunch": [
+  "static void lunch(int n) {",
+  "    if (n == 0) {",
+  "        System.out.println(\"makan!\");",
+  "        return;",
+  "    }",
+  "    System.out.println(\"take off tier \" + n);",
+  "    lunch(n - 1);",
+  "    System.out.println(\"put back tier \" + n);",
+  "}"
+ ],
+ "py_off": [
+  "def off(n):",
+  "    if n == 0:",
+  "        return",
+  "    print(\"off\", n)",
+  "    off(n - 1)"
+ ],
+ "py_back": [
+  "def back(n):",
+  "    if n == 0:",
+  "        return",
+  "    back(n - 1)",
+  "    print(\"back\", n)"
+ ],
+ "py_loops": [
+  "def lunch_loops(n):",
+  "    for tier in range(n, 0, -1):",
+  "        print(\"take off tier\", tier)",
+  "    print(\"makan!\")",
+  "    for tier in range(______, ________):",
+  "        print(\"put back tier\", tier)"
+ ],
+ "py_depth": [
+  "def lunch(n, depth):",
+  "    pad = \"  \" * depth",
+  "    if n == 0:",
+  "        print(pad + \"makan!\")",
+  "        return",
+  "    print(pad + \"take off tier\", n)",
+  "    lunch(n - 1, _________)",
+  "    print(pad + \"put back tier\", n)"
+ ],
+ "py_echo": [
+  "def echo(word):",
+  "    if word == \"\":",
+  "        return",
+  "    print(word)",
+  "    echo(word[1:])"
+ ],
+ "jv_echo": [
+  "static void echo(String word) {",
+  "    if (______________) {",
+  "        return;",
+  "    }",
+  "    System.out.println(word);",
+  "    echo(______________);",
+  "}"
+ ],
+ "py_wash": [
+  "def wash(floor):",
+  "    if floor == 0:",
+  "        print(\"water off\")",
+  "        return",
+  "    print(\"wash floor\", floor)",
+  "    wash(floor - 1)",
+  "    print(\"take sign\", floor)"
+ ],
+ "jv_wash": [
+  "static void wash(int floor) {",
+  "    if (floor == 0) {",
+  "        System.out.println(\"water off\");",
+  "        return;",
+  "    }",
+  "    System.out.println(\"wash floor \" + floor);",
+  "    wash(floor - 1);",
+  "    System.out.println(\"take sign \" + floor);",
+  "}"
+ ]
+}

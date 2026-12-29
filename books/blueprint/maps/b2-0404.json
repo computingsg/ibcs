@@ -1,0 +1,289 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. No answers are kept in this repository.",
+ "code": "B2.4.4",
+ "door": "B2-0404",
+ "title": "Recursion: functions that call themselves",
+ "level": "HL only",
+ "kind": "procedure",
+ "has_code": true,
+ "pages": 6,
+ "time": "one lesson and one homework",
+ "before": [
+  "B2.2.3",
+  "B2.3.4",
+  "B2.4.3"
+ ],
+ "goals": [
+  "name the base case and the recursive case of a function that calls itself",
+  "follow the calls down and back up, with the pile of calls that wait",
+  "say where recursion fits a problem, and where a loop is the better tool",
+  "give the limits of recursion: memory for every waiting call, and a depth that is allowed"
+ ],
+ "can": [
+  "name the two cases",
+  "follow the pile of calls",
+  "say where it fits",
+  "give its limits"
+ ],
+ "shown_as": [
+  "picture",
+  "words",
+  "code",
+  "table",
+  "numbers"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "where the print sits: before or after the call",
+   "tag": "where the print sits",
+   "keeps": "the base case and the call",
+   "marks": 3
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Like that also can?",
+   "dial": "the tool: two loops, no call to itself",
+   "tag": "the tool",
+   "keeps": "what is printed",
+   "marks": 2
+  },
+  {
+   "q": 3,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "how the trace is kept: a table of the pile",
+   "tag": "how the trace is kept",
+   "keeps": "the code; 2 tiers",
+   "marks": 3
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "one word: `return` is deleted",
+   "tag": "one word",
+   "keeps": "every other line",
+   "marks": 3,
+   "bug": true
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Predict",
+   "label": "Agak-agak, then count",
+   "dial": "the size: 3 tiers up to 5,000",
+   "keeps": "the code",
+   "marks": 3
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Can or not?",
+   "dial": "the first call: `lunch(0)`, then `lunch(-1)`",
+   "tag": "the first call",
+   "keeps": "the code",
+   "marks": 2
+  },
+  {
+   "q": 7,
+   "landing": 2,
+   "form": "Gostan",
+   "dial": "the direction: from the output to the code",
+   "tag": "the direction of the question",
+   "keeps": "2 tiers; the same three lines",
+   "marks": 2
+  },
+  {
+   "q": 8,
+   "landing": 2,
+   "form": "Zhng it",
+   "dial": "a second input: how deep the call is",
+   "tag": "a second input",
+   "keeps": "the tingkat and its three lines",
+   "marks": 2
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Why like that?",
+   "dial": "the job: a row to sort, in two parts",
+   "tag": "the job",
+   "keeps": "base case and smaller problem",
+   "marks": 3
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Translate",
+   "dial": "the data: a word that gets shorter",
+   "tag": "the data",
+   "keeps": "base case and smaller problem",
+   "marks": 3,
+   "setting": "a toy echo in a stairwell that loses its first letter each time"
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "setting, names, task and judgement at once",
+   "keeps": "nothing: this is the exam",
+   "marks": 8,
+   "setting": "cleaners who wash a block from the top floor down and take their signs on the way up"
+  }
+ ],
+ "doors": [
+  {
+   "door": 4,
+   "form": "Why like that?",
+   "marks": 2,
+   "setting": "a class fund spreadsheet whose total adds up its own cell"
+  },
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 2
+  },
+  {
+   "door": 8,
+   "form": "Compare",
+   "marks": 2
+  },
+  {
+   "door": 9,
+   "form": "Can or not?",
+   "marks": 2
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.2.3",
+   "as": "Stacks",
+   "marks": 1
+  },
+  {
+   "from": "B2.4.1",
+   "as": "Big O",
+   "marks": 2
+  },
+  {
+   "from": "A1.1.4",
+   "as": "Primary memory",
+   "marks": 1
+  },
+  {
+   "from": "B4.1.4",
+   "as": "Binary search trees",
+   "marks": 1,
+   "hl": true
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "Lines after the call never run.",
+   "caught_at": [
+    "Q1",
+    "Q3",
+    "Q7"
+   ]
+  },
+  {
+   "believes": "It jumps back to the top, like a loop.",
+   "caught_at": [
+    "Q3",
+    "Q8"
+   ]
+  },
+  {
+   "believes": "A base case always stops it.",
+   "caught_at": [
+    "Q4",
+    "Q6"
+   ]
+  },
+  {
+   "believes": "The base case ends the whole run.",
+   "caught_at": [
+    "worked example",
+    "Q3"
+   ]
+  },
+  {
+   "believes": "All the calls share one n.",
+   "caught_at": [
+    "Q3",
+    "Q8"
+   ]
+  },
+  {
+   "believes": "Smaller always means n - 1.",
+   "caught_at": [
+    "Q9",
+    "Q10"
+   ]
+  },
+  {
+   "believes": "Many calls mean a tall pile.",
+   "caught_at": [
+    "letter B2.4.1"
+   ]
+  },
+  {
+   "believes": "Recursion is always the better way.",
+   "caught_at": [
+    "Q2",
+    "Q11(d)"
+   ]
+  }
+ ],
+ "settings": [
+  "lunch from a tingkat of n tiers, taken apart and put back",
+  "a toy echo in a stairwell that loses its first letter each time",
+  "cleaners who wash a block from the top floor down and take their signs on the way up",
+  "a class fund spreadsheet whose total adds up its own cell",
+  "a floor tile that holds a smaller copy of itself",
+  "the story of the mountain, the temple and the old monk, which never ends"
+ ],
+ "built_on_the_site": "Lesson B2.4.4 on the site has two mirrors and Russian dolls, a call stack explorer for factorial and Fibonacci, and quicksort in code. The flat points to the explorer and does not repeat the site's activities: it takes a tingkat apart, sorts the slippers of #04-03 by hand, and leaves functions that return a value to #04-05.",
+ "facts": [
+  {
+   "claim": "A tingkat is a tiffin carrier: metal tiers stacked in a frame with a handle, used to carry cooked food.",
+   "source": "Tingkat: National Heritage Board, Roots",
+   "url": "https://www.roots.gov.sg/Collection-Landing/listing/1242310"
+  },
+  {
+   "claim": "Python stops a recursion at a depth of 1,000 unless the limit is changed, and raises RecursionError.",
+   "source": "The limit of 1,000: Python documentation, sys.setrecursionlimit",
+   "url": "https://docs.python.org/3/library/sys.html#sys.setrecursionlimit"
+  },
+  {
+   "claim": "In 1960 Edsger Dijkstra described how a stack gives each call of a subroutine its own working space, so that a subroutine can call itself. Before that, each subroutine usually had one fixed block of memory.",
+   "source": "The stack: E. W. Dijkstra, Recursive programming, Numerische Mathematik 2 (1960), pages 312 to 318",
+   "url": "https://ir.cwi.nl/pub/9253/",
+   "seen_at": "https://blog.acolyer.org/2015/01/30/recursive-programming/"
+  },
+  {
+   "claim": "FORTRAN 77 gave each variable a fixed place in memory and did not allow a subprogram to call itself. Fortran 90 allows it for routines that are declared recursive.",
+   "source": "Fixed places: User Notes on Fortran Programming, chapter 1-12",
+   "url": "https://ibiblio.org/pub/languages/fortran/ch1-12.html"
+  },
+  {
+   "claim": "A spreadsheet formula that refers to its own cell, such as a SUM whose range includes the cell that holds it, is a circular reference. Excel warns about it and cannot finish the calculation.",
+   "source": "Circular reference: Microsoft Support, Remove or allow a circular reference in Excel",
+   "url": "https://support.microsoft.com/en-us/excel/remove-or-allow-a-circular-reference-in-excel"
+  },
+  {
+   "claim": "The story of the mountain, the temple and the monk who tells the same story is a bedtime story that is common in Chinese families. It loops without end.",
+   "source": "The endless story: USC Digital Folklore Archives, There once was a mountain",
+   "url": "https://folklore.usc.edu/there-once-was-a-mountain/"
+  },
+  {
+   "claim": "Studies of first-year students name the pictures of recursion that fail: a loop that jumps back to the top, and calls that go down and never come back. The picture that works is one copy of the function for each call.",
+   "source": "Pictures of recursion: T. Götschi, I. Sanders and V. Galpin, Mental models of recursion, SIGCSE 2003",
+   "url": "https://homepages.inf.ed.ac.uk/vgalpin1/pubs/GSG03.html"
+  }
+ ]
+}

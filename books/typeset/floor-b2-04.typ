@@ -3,6 +3,7 @@
 #import "flats/b2-0401.typ" as f1
 #import "flats/b2-0402.typ" as f2
 #import "flats/b2-0403.typ" as f3
+#import "flats/b2-0404.typ" as f4
 #show: pages-of.with(foot: [Blk B2, floor 04#sep;Python and Java], title: "Blk B2, floor 04: Algorithms")
 
 #f1.pages
@@ -11,8 +12,12 @@
 #pagebreak()
 #f3.pages
 #pagebreak()
+#f4.pages
+#pagebreak()
 #f1.key
 #pagebreak()
 #f2.key
 #pagebreak()
 #f3.key
+#pagebreak()
+#f4.key
