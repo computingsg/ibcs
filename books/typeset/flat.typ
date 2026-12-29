@@ -1,0 +1,381 @@
+// The flat builder. It makes the fixed parts of a flat from the flat's plan in ../blueprint/maps:
+// the opener, the tags of every question, the doors, the letters and the whole key plan.
+// A flat's own file then holds only what was written for that flat.
+// Compile with --root set to the books folder, because the plans are read from /blueprint.
+// Every part leaves a record with the label <plan>. tools/check-pages.js reads the records
+// after the pages are made, and compares the pages with the plan: pages, questions, marks.
+#import "theme.typ": *
+#import "theme.typ" as th
+
+#let estate = json("gen/estate.json")
+#let registers = json("/blueprint/registers.json")
+#let flat-list = json("/blueprint/flats.json").flats
+#let floor-names = json("/blueprint/floors.json").names
+#let book = "Same Same But Different"
+#let block-ids = estate.map(b => b.id)
+#let sep = [ #h(4pt)·#h(4pt) ]
+#let text-width = 178mm
+
+#let plan(v) = [#metadata(v)<plan>]
+#let plan-here(v) = context plan(v + (page: here().page()))
+#let head(v) = [#metadata(v)<head>]
+// the running head of a page: the head set on this page, or else the last one before it
+#let head-here() = {
+  let p = here().page()
+  let on = query(<head>).filter(m => m.location().page() == p)
+  if on.len() > 0 { on.first().value } else {
+    let before = query(selector(<head>).before(here()))
+    if before.len() > 0 { before.last().value } else { none }
+  }
+}
+
+// ---------- the page ----------
+#let pages-of(foot: none, title: none, doc) = {
+  set document(title: if title == none { book } else { book + ": " + title }, author: "computing.sg")
+  set text(font: "Fira Sans", size: 10.2pt, fill: ink, lang: "en", region: "SG", hyphenate: false)
+  set par(leading: 0.62em, spacing: 0.82em, justify: false)
+  set raw(theme: "estate.tmTheme")
+  show raw: set text(font: "Fira Mono", ligatures: false, size: 1.06em)
+  set list(marker: context text(fill: blocks.at(blk.get()).deep, weight: 700, "›"), indent: 0pt, body-indent: 5pt, spacing: 0.55em)
+  set enum(indent: 0pt, body-indent: 5pt, spacing: 0.55em)
+  set table(stroke: 0.6pt + ink, inset: (x: 5pt, y: 4pt))
+  set page(
+    paper: "a4",
+    margin: (top: 21mm, bottom: 20mm, x: 16mm),
+    header: context {
+      let h0 = head-here()
+      if h0 != none and not h0.at("bare", default: false) {
+        let c = blocks.at(h0.block)
+        grid(columns: (1fr, auto), align: (left + bottom, right + bottom),
+          [#box(fill: if h0.tab { c.deep } else { ink }, radius: 1.6pt, inset: (x: 4pt, y: 2pt), baseline: 18%, cond(h0.tile, weight: 700, size: 7.4pt, fill: white, track: 0.08em))#h(6pt)#cond(h0.left.join(sep), weight: 500, size: 7.4pt, fill: soft-ink, track: 0.09em)],
+          [#cond(h0.code, weight: 700, size: 7.8pt, track: 0.04em)#h(5pt)#cond(h0.title, weight: 500, size: 7.8pt, fill: soft-ink, track: 0.01em)])
+        v(-6.5pt)
+        line(length: 100%, stroke: 0.6pt + rule-grey)
+      }
+    },
+    footer: context {
+      grid(columns: (1fr, auto), align: (left + horizon, right + horizon),
+        cond([#book#if foot != none [#sep#foot]], weight: 500, size: 7.4pt, fill: soft-ink, track: 0.05em),
+        lift(counter(page).display()))
+    },
+    background: context {
+      let h0 = head-here()
+      if h0 != none and h0.tab {
+        // the thumb tab: one place on the page edge for each of the eight blocks
+        let i = block-ids.position(x => x == h0.block)
+        place(top + right, dy: 21mm + i * 27mm, rect(width: 4.6mm, height: 23mm, fill: blocks.at(h0.block).deep, radius: (left: 2pt),
+          align(center + horizon, rotate(-90deg, reflow: true, cond(h0.block, weight: 700, size: 7.6pt, fill: white, track: 0.06em)))))
+      }
+    },
+  )
+  doc
+}
+
+// ---------- parts that any flat may use ----------
+#let two(main, side) = grid(columns: (121mm, 1fr), column-gutter: 7mm, align: (left + top, left + top), main, side)
+#let thead(..cells) = cells.pos().map(x => table.cell(fill: pale, cond(x, weight: 700, size: 7.6pt, track: 0.03em)))
+#let step(n, name) = block(above: 0.75em, below: 0.5em, sticky: true)[#box(fill: ink, radius: 50%, width: 4.6mm, height: 4.6mm, baseline: 26%, align(center + horizon, text(weight: 700, size: 8pt, fill: white, str(n))))#h(5pt)#text(weight: 700, size: 10.8pt, name)]
+// an empty table for a trace: a header, then rows to fill in
+#let trace-table(heads, widths, rows: 4, w: 112mm, h: 7.4mm) = block(width: w, above: 0.6em, below: 0.7em, table(
+  columns: widths, rows: (auto,) + (h,) * rows, align: center + horizon,
+  ..thead(..heads),
+  ..([],) * (rows * heads.len())))
+#let ln(n) = lines(n, gap: 7mm)
+#let hl-tag = box(fill: ink, radius: 0.8pt, inset: (x: 1.8pt, y: 1pt), baseline: 10%, text(font: "Fira Sans", stretch: 75%, weight: 700, size: 5.6pt, fill: white, "HL"))
+#let tint-note(title, body) = context block(width: 100%, above: 0.9em, below: 0.7em, fill: blocks.at(blk.get()).tint, radius: 3pt, inset: (x: 8pt, y: 5pt), breakable: false, {
+  set text(size: 9.2pt)
+  set par(leading: 0.5em)
+  [#cond(upper(title), weight: 700, size: 7.6pt, fill: blocks.at(blk.get()).deep, track: 0.08em) #h(5pt) #body]
+})
+// marks that the build can count: the same parts as in the theme, with a record
+#let part(l, body, m: none) = th.part(l, [#if m != none { plan((t: "m", m: m)) }#body], m: m)
+#let with-marks(m, body) = th.with-marks(m, [#plan((t: "m", m: m))#body])
+
+// a door and a letter for a flat of four pages: the same parts as in the theme, a little smaller
+#let cdoor(number, who, asks, body) = context {
+  let c = blocks.at(blk.get())
+  block(width: 100%, breakable: false, above: 0.62em, below: 0.62em,
+    grid(columns: (11.5mm, 1fr), column-gutter: 4mm,
+      box(width: 11.5mm, height: 19mm, {
+        place(top + left, rect(width: 11.5mm, height: 19mm, fill: c.tint, stroke: 1pt + ink, radius: (top: 2pt)))
+        place(top + left, dx: 1.3mm, dy: 1.3mm, rect(width: 8.9mm, height: 16.4mm, stroke: 0.5pt + c.deep, radius: 1pt))
+        place(top + center, dy: 2.8mm, box(fill: white, stroke: 0.7pt + ink, radius: 1.2pt, inset: (x: 1.8pt, y: 1.1pt), text(font: "Fira Sans", stretch: 75%, weight: 700, size: 7pt, number)))
+        place(right + horizon, dx: -2.2mm, dy: 1.4mm, circle(radius: 0.7mm, fill: ink))
+      }),
+      {
+        block(below: 0.42em)[#text(weight: 700, size: 10.4pt, who)#h(6pt)#text(size: 9.2pt, fill: c.deep, weight: 600, asks)]
+        body
+      }))
+}
+#let cletter(from, body) = context {
+  let c = blocks.at(blk.get())
+  block(width: 100%, breakable: false, above: 0.6em, below: 0.6em,
+    grid(columns: (10.5mm, 1fr), column-gutter: 3.2mm,
+      box(width: 10.5mm, height: 7.4mm, {
+        place(top + left, rect(width: 10.5mm, height: 7.4mm, fill: white, stroke: 0.9pt + ink, radius: 1pt))
+        place(top + left, polygon(stroke: 0.7pt + ink, fill: c.tint, (0mm, 0mm), (10.5mm, 0mm), (5.25mm, 3.9mm)))
+      }),
+      {
+        block(below: 0.4em, cond(from, weight: 700, size: 8.2pt, fill: c.deep, track: 0.05em))
+        set text(size: 9.6pt)
+        body
+      }))
+}
+// wrong sentences to cross out, each with a line for the true one
+#let chute(..sentences, gap: 0.8em, after: 0.4em, col: 8mm, line-gap: 7.6mm) = for s in sentences.pos() {
+  block(above: gap, below: after, breakable: false, grid(columns: (col, 1fr), align: (left + top, left + top),
+    box(width: 5.2mm, height: 5.2mm, stroke: 0.8pt + ink, radius: 1pt, align(center + horizon, polygon(fill: ink, (0mm, 0mm), (3mm, 0mm), (2.2mm, 2.6mm), (0.8mm, 2.6mm)))),
+    [#v(0.6mm)#text(weight: 500, s) #lines(1, gap: line-gap)]))
+}
+// the box for "Jio a friend": a question of your own, and its answer
+#let jio-box(q-lines: 4, a-lines: 3) = block(width: 100%, above: 0.8em, stroke: 0.8pt + ink, radius: 3pt, clip: true,
+  grid(columns: (1.5fr, 1fr),
+    block(inset: (x: 8pt, top: 6pt, bottom: 8pt), width: 100%)[
+      #cond([MY QUESTION], weight: 700, size: 7.6pt, track: 0.1em) #h(1fr) #text(size: 8.6pt, fill: soft-ink)[the dial I turned:] #blank(w: 36mm)
+      #lines(q-lines)
+    ],
+    grid.cell(fill: pale, stroke: (left: 0.8pt + ink), inset: (x: 8pt, top: 6pt, bottom: 8pt))[
+      #cond([MY ANSWER], weight: 700, size: 7.6pt, track: 0.1em) #h(1fr) #text(size: 8.2pt, fill: soft-ink)[cover it before you swap]#box(width: 0pt, height: 6mm, baseline: 22%)
+      #lines(a-lines)
+      #v(-1mm)
+      #text(size: 8.6pt)[Marked by #blank(w: 24mm) #h(1fr) #blank(w: 7mm) out of #blank(w: 7mm)]
+    ]))
+
+#let two-digit(n) = if n < 10 { "0" + str(n) } else { str(n) }
+#let flat-of(code) = {
+  let f = flat-list.find(x => x.code == code)
+  assert(f != none, message: code + " is not a flat of the estate")
+  f
+}
+#let door-no(f) = "#" + two-digit(f.floor) + "-" + two-digit(f.flat)
+// text from a plan: what stands between backticks is code
+#let tx(s) = s.split("`").enumerate().map(((i, p)) => if calc.odd(i) { raw(p) } else { p }).join()
+#let landing-says = (
+  (page: [two cases, one difference], plan: [contrast: two cases with one difference]),
+  (page: [one dial moves, the rest stay], plan: [separation: one dial moves at a time]),
+  (page: [the same idea in a new place], plan: [generalization: a new setting for the same idea]),
+  (page: [several things change at once, as in an exam], plan: [fusion: several dials at once]),
+)
+
+// ---------- the kit of one flat ----------
+#let kit(code) = {
+  let f = flat-of(code)
+  let map = json("/blueprint/maps/" + lower(f.door) + ".json")
+  let b = estate.find(x => x.id == f.block)
+  let c = blocks.at(f.block)
+  let floor-name = floor-names.at(f.block + "." + str(f.floor))
+  let no = door-no(f)
+  let small = f.pages == 4
+  let here-head = (block: f.block, tile: "BLK " + f.block, left: (upper(b.title), "FLOOR " + two-digit(f.floor), upper(floor-name)), code: no, title: f.title, tab: true)
+  // the address of another flat, as it is read from this one
+  let address(other) = if other.block == f.block { door-no(other) } else { "BLK " + other.block + " " + door-no(other) }
+  let short(title) = title.split(":").first()
+  let sum(list) = list.fold(0, (n, x) => n + x.marks)
+
+  let title-block() = {
+    let pl = plate(no, size: 26pt)
+    grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + horizon, left + horizon),
+      [#head(here-head)#plan-here((t: "flat", code: code, pages: f.pages))#pl],
+      {
+        cond([BLK #f.block#sep;FLOOR #two-digit(f.floor)#sep#upper(floor-name)], weight: 600, size: 7.8pt, fill: c.deep, track: 0.1em)
+        v(-7pt)
+        context {
+          // a title that is too long for the line gets a smaller size; a title with a colon gets its second half in grey
+          let room = text-width - 6mm - measure(pl).width
+          let halves = f.title.split(": ")
+          let set-title(s) = if halves.len() == 2 {
+            [#text(weight: 700, size: s, tracking: -0.01em, halves.at(0))#h(0.4em)#text(weight: 500, size: s * 0.6, fill: soft-ink, halves.at(1))]
+          } else { text(weight: 700, size: s, tracking: -0.01em, f.title) }
+          let s = 23pt
+          while s > 15pt and measure(set-title(s)).width > room { s -= 0.5pt }
+          set-title(s)
+        }
+        v(-10pt)
+        [#miniplate(code) #h(3pt) #cond([#map.level#sep;about #map.time#sep#if map.has_code [Python and Java] else [no code]], weight: 500, size: 8.4pt, fill: soft-ink, track: 0.02em)]
+      })
+    v(-1.5mm)
+    line(length: 100%, stroke: 1.2pt + c.deep)
+    v(-2mm)
+  }
+  let goals() = {
+    sec([After this flat], [you can])
+    list(..map.goals.map(tx))
+  }
+  let qr-box() = block(width: 100%, stroke: 0.8pt + ink, radius: 3pt, inset: (x: 7pt, y: 6pt), {
+    cond([ANSWERS AND MORE PRACTICE], weight: 700, size: 7pt, track: 0.07em)
+    v(-4pt)
+    grid(columns: (auto, 1fr), column-gutter: 3.5mm, align: (left + horizon, left + horizon),
+      image("art/qr-" + lower(f.door) + ".svg", width: 13.5mm, alt: "QR code that opens the answers and more practice for this flat"),
+      {
+        set par(leading: 0.45em)
+        text(size: 8pt)[computing.sg/\ ibcs/books]
+        linebreak()
+        text(size: 8pt)[door code #text(font: "Fira Mono", weight: 700, size: 7.8pt, f.door)]
+      })
+  })
+  // "Before you knock": the flats that this one builds on, each with a short name
+  let knock(before, story) = {
+    assert(before.map(x => x.at(0)) == map.before, message: code + ": the flats in Before you knock differ from the plan")
+    notice([Before you knock], turn: 0.6deg, {
+      set par(leading: 0.5em)
+      before.map(((k, name)) => [#miniplate(address(flat-of(k))) #h(2pt) #name]).join(linebreak())
+      if story != none { v(1pt); story }
+    })
+  }
+  // the first page down to the worked example: title, goals, the guess, and the side column
+  let opener(agak: none, agak-note: [2 minutes. No marks, no working.], before: (), story: none, side: none) = {
+    title-block()
+    two({
+      goals()
+      sec([Agak-agak], [guess first], note: agak-note)
+      agak
+    }, {
+      v(4mm)
+      qr-box()
+      v(4.5mm)
+      knock(before, story)
+      side
+    })
+  }
+  let land(n) = {
+    let l = registers.landings.at(n - 1)
+    [#plan((t: "land", n: n))#landing(n, l.name, landing-says.at(n - 1).page)]
+  }
+  // a question of the stairs: its tags and marks come from the plan
+  let Q(n, body, parts: false) = {
+    let m = map.questions.at(n - 1)
+    let tag = if m.form == "Exam style" { none } else { tx(m.at("tag", default: m.dial.split(":").first())) }
+    qn.update(n - 1)
+    q(f: m.at("label", default: m.form), d: tag, m: if parts { none } else { m.marks }, hl: m.at("kiasu", default: false), bug: m.at("bug", default: false),
+      [#plan((t: "q", flat: code, q: n, marks: m.marks, own: not parts))#body])
+  }
+  // a door to knock on: who lives there and what they ask come from the register, the marks from the plan
+  let K(n, ..bodies, gap: 1mm, after: none) = {
+    let d = map.doors.find(x => x.door == n)
+    assert(d != none, message: code + ": door " + str(n) + " is not in the plan")
+    let r = registers.doors.at(n - 1)
+    let rec = plan((t: "door", flat: code, door: n, marks: d.marks))
+    let bs = bodies.pos()
+    if small {
+      cdoor("#" + two-digit(n), r.who, r.asks, [#rec#bs.at(0) #h(1fr) #marks(d.marks)#if bs.len() > 1 { bs.at(1) }#after])
+    } else {
+      door("#" + two-digit(n), r.who, r.asks, {
+        rec
+        if bs.len() > 1 { bs.at(0); if gap != none { v(gap) } }
+        grid(columns: (1fr, 9mm), align: (left + top, right + bottom), bs.last(), marks(d.marks))
+        after
+      })
+    }
+  }
+  // a letter: where it comes from is in the plan
+  let M(from, ..bodies) = {
+    let l = map.letters.find(x => x.from == from)
+    assert(l != none, message: code + ": no letter from " + from + " in the plan")
+    let label = if from.contains(".") {
+      let o = flat-of(from)
+      [FROM #address(o) #h(3pt)·#h(3pt) #upper(l.at("as", default: o.title))]
+    } else {
+      [FROM BLK #from #h(3pt)·#h(3pt) #upper(l.at("as", default: estate.find(x => x.id == from).title))]
+    }
+    let bs = bodies.pos()
+    let body = [#plan((t: "letter", flat: code, from: from, marks: l.marks))#bs.at(0)#if l.marks > 0 [ #h(1fr) #marks(l.marks)]#if bs.len() > 1 { bs.at(1) }]
+    if small { cletter(label, body) } else { letter(label, body) }
+  }
+  // "I can ...": one row for each goal, in a few words
+  let can-table(inset-y: 3.2pt, widths: (1fr, 12mm, 12mm, 19mm)) = table(columns: widths, align: (left + horizon, center + horizon, center + horizon, center + horizon), inset: (x: 3pt, y: inset-y),
+    ..thead([I can], [not yet], [almost], [can teach it]),
+    ..map.can.map(x => (text(size: 9.2pt, x), tick-box, tick-box, tick-box)).flatten())
+  // the flat that comes next on this floor, or the block party at the end of the floor
+  let next = flat-list.find(x => x.block == f.block and x.floor == f.floor and x.flat == f.flat + 1)
+  let next-label = if next == none { [#miniplate[BLOCK PARTY] #h(3pt) #text(weight: 700)[Floor #two-digit(f.floor), all together]] } else { [#miniplate(door-no(next)) #h(3pt) #text(weight: 700, next.title)#if next.hl [ #h(2pt) #hl-tag]] }
+  let next-door(body) = block(width: 100%, above: 1.3em, fill: pale, radius: 3pt, inset: (x: 9pt, y: 7pt),
+    grid(columns: (auto, 1fr), column-gutter: 7mm, align: (left + horizon, left + horizon),
+      [#cond([NEXT DOOR ALONG], weight: 700, size: 7.4pt, fill: soft-ink, track: 0.1em) \ #next-label],
+      text(size: 9.4pt, body)))
+  let next-door-line(body) = block(width: 100%, above: 0.8em, fill: pale, radius: 3pt, inset: (x: 9pt, y: 5pt))[#cond([NEXT DOOR ALONG], weight: 700, size: 7.4pt, fill: soft-ink, track: 0.1em) #h(5pt) #next-label #h(1fr) #text(size: 9pt, body)]
+  // the pages of the flat, with the records that the build checks
+  let flat-pages(body) = {
+    blk.update(f.block)
+    qn.update(0)
+    body
+    plan-here((t: "end", code: code))
+  }
+
+  // ---------- the key plan: one page for the teacher, made from the plan ----------
+  let keyplan(intro: [A key plan shows where every flat sits in a block. This one shows where every question sits: what it changes, what it keeps and what the learner must do.],
+      first: none, side: none, doors-note: none, coverage: true, foot: none) = {
+    let qs = map.questions
+    let caught(s) = if s.starts-with("letter ") {
+      let k = s.slice(7)
+      "letter " + if k.contains(".") { address(flat-of(k)) } else { "Blk " + k }
+    } else if s == "worked example" { "the worked example" } else { s }
+    let kp-land(n) = table.cell(colspan: 5, fill: c.tint, align: left + horizon, inset: (x: 5pt, y: 3.4pt))[#box(baseline: 6%, scale(62%, reflow: true, stairs(n)))#h(6pt)#cond([LANDING #n], weight: 700, size: 7.6pt, fill: c.deep, track: 0.08em)#h(6pt)#text(weight: 700, size: 9.4pt, registers.landings.at(n - 1).name)#h(7pt)#text(size: 8.4pt, fill: soft-ink, landing-says.at(n - 1).plan)]
+    let dot = box(width: 2.5mm, height: 2.5mm, radius: 50%, fill: c.deep)
+    let nodot = box(width: 2.5mm, height: 2.5mm, radius: 50%, stroke: 0.4pt + rule-grey)
+    blk.update(f.block)
+    grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + horizon, left + horizon),
+      [#head((block: f.block, tile: "BLK " + f.block, left: ("TEACHER'S GUIDE",), code: no, title: "Key plan", tab: true))#plan-here((t: "key", code: code))#plate([KEY PLAN], size: 26pt)],
+      {
+        cond([FOR TEACHERS#sep;BLK #f.block #no#sep#upper(f.title)], weight: 600, size: 7.8pt, fill: c.deep, track: 0.1em)
+        v(-7pt)
+        text(weight: 700, size: 23pt, tracking: -0.01em)[What changes in each question]
+        v(-10pt)
+        text(size: 9.4pt, fill: soft-ink, intro)
+      })
+    v(-1.5mm)
+    line(length: 100%, stroke: 1.2pt + c.deep)
+    v(-1mm)
+    {
+      set text(size: 8.8pt)
+      set par(leading: 0.45em)
+      table(columns: (8mm, 38mm, 1fr, 0.74fr, 11mm), align: (center + horizon, left + horizon, left + horizon, left + horizon, center + horizon), inset: (x: 4pt, y: 3.2pt),
+        stroke: (x, y) => (bottom: 0.5pt + rule-grey, top: if y == 0 { 0.8pt + ink }),
+        ..thead([Q], [the learner must], [the one thing that changes], [what stays the same], [marks]),
+        ..range(1, 5).map(n => (kp-land(n), ..qs.filter(x => x.landing == n).map(x => (
+          [*#x.q*], [#form(x.at("label", default: x.form))#if x.at("kiasu", default: false) [ #text(size: 7.4pt, fill: soft-ink)[kiasu]]], tx(x.dial), tx(x.keeps), [#x.marks])).flatten())).flatten())
+    }
+    v(-1.5mm)
+    align(right, text(size: 8.8pt)[The stairs *#sum(qs)* #h(5pt)·#h(5pt) the doors *#sum(map.doors)* #h(5pt)·#h(5pt) the letterbox *#sum(map.letters)* #h(5pt)·#h(5pt) the whole flat *#(sum(qs) + sum(map.doors) + sum(map.letters)) marks*])
+    grid(columns: (1.12fr, 1fr), column-gutter: 8mm, align: (left + top, left + top),
+      {
+        first
+        sec([Down the chute], [wrong ideas and their traps])
+        {
+          set text(size: 8.6pt)
+          set par(leading: 0.45em)
+          table(columns: (1fr, 33mm), align: (left + horizon, left + horizon), inset: (x: 4pt, y: if coverage { 3pt } else { 2.7pt }),
+            stroke: (x, y) => (bottom: 0.5pt + rule-grey, top: if y == 0 { 0.8pt + ink }),
+            ..thead([the learner believes], [caught at]),
+            ..map.wrong_ideas.map(w => (tx(w.believes), w.caught_at.map(caught).join(", "))).flatten())
+        }
+        if coverage {
+          sec([Coverage], [where each kind is asked])
+          table(columns: (1fr, 9mm, 9mm, 9mm, 9mm, 11mm), align: (left + horizon, center + horizon, center + horizon, center + horizon, center + horizon, center + horizon), inset: (x: 4pt, y: 2.2pt),
+            stroke: (x, y) => (bottom: 0.5pt + rule-grey, top: if y == 0 { 0.8pt + ink }),
+            ..thead([landing], [1], [2], [3], [4], [doors]),
+            ..registers.forms.map(fm => (form(fm.name),
+              ..range(1, 5).map(n => if qs.any(x => x.landing == n and x.form == fm.name) { dot } else { nodot }),
+              if map.doors.any(x => x.form == fm.name) { dot } else { nodot })).flatten())
+          v(-1.2mm)
+          text(size: 8.2pt, fill: soft-ink)[An empty row is a form that this flat leaves to its neighbours. The build lists them for every flat.]
+        }
+      },
+      {
+        sec([Knock next door], [doors opened here])
+        text(size: 8.7pt)[#map.doors.map(d => miniplate("#" + two-digit(d.door))).join([ ]) #h(3pt) #doors-note]
+        side
+      })
+    if foot != none { v(1fr); foot }
+  }
+  // a section of the key plan's right column
+  let kp(local, plain, body) = {
+    sec(local, plain)
+    set text(size: 8.7pt)
+    set enum(numbering: n => text(weight: 700, fill: c.deep, str(n)), spacing: 0.5em)
+    body
+  }
+
+  (F: f + (no: no, map: map, small: small, colour: c), opener: opener, title-block: title-block, goals: goals, qr-box: qr-box, knock: knock,
+    land: land, Q: Q, K: K, M: M, can-table: can-table, next-door: next-door, next-door-line: next-door-line,
+    flat-pages: flat-pages, keyplan: keyplan, kp: kp)
+}

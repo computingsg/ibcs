@@ -77,6 +77,9 @@ must(registers.doors.length === 10, 'there are 10 doors');
 must(registers.kinds.length === 7, 'there are 7 kinds of idea');
 must(registers.sizes.map((s) => s.pages).join() === '4,6,8', 'a flat has 4, 6 or 8 pages');
 const forms = registers.forms.map((f) => f.name);
+const floorNames = read('blueprint/floors.json').names;
+for (const m of modules) for (const q of m.quests) must(typeof floorNames[q.id] === 'string' && floorNames[q.id].length > 0, `floors.json has no short name for floor ${q.id}`);
+must(Object.keys(floorNames).length === 25, 'floors.json names 25 floors');
 
 /* 5. Every flat that has a map follows the rules of a flat. Bigger flats use more forms and open more doors. */
 const mapDir = path.join(books, 'blueprint', 'maps');
@@ -107,13 +110,16 @@ for (const file of maps) {
   must(used.size >= rule.forms_at_least, at + `only ${used.size} forms are used, and a flat of ${flat.pages} pages needs ${rule.forms_at_least}`);
   if (map.has_code) for (const f of ['Trace', 'Predict', 'Sabo', 'Translate']) must(used.has(f), at + `a flat with code needs a ${f} question`);
   must(map.shown_as.length >= 3, at + 'the idea must be shown in at least three ways');
+  must(Array.isArray(map.can) && map.can.length >= 3 && map.can.length <= 4 && map.can.length <= map.goals.length, at + 'the flat needs three or four short "I can" lines, no more than its goals');
+  for (const b of map.before) must(flats.some((x) => x.code === b), at + `"${b}" in before is not a flat`);
+  for (const l of map.letters) must(flats.some((x) => x.code === l.from) || modules.some((m) => m.id === l.from), at + `a letter comes from "${l.from}", which is not a flat or a block`);
   must(new Set(map.doors.map((d) => d.door)).size === map.doors.length, at + 'a flat opens each door once');
   must(map.doors.length >= rule.doors[0] && map.doors.length <= rule.doors[1], at + `a flat of ${flat.pages} pages opens ${rule.doors[0]} or ${rule.doors[1]} doors`);
   must(map.letters.some((l) => !l.from.startsWith(flat.block)), at + 'a flat needs mail from another block');
   for (const w of map.wrong_ideas) {
     must(w.caught_at.length > 0, at + `nothing catches the wrong idea "${w.believes}"`);
     for (const c of w.caught_at) {
-      const q = /^Q(\d+)$/.exec(c), l = /^letter (.+)$/.exec(c);
+      const q = /^Q(\d+)(\([a-f]\))?$/.exec(c), l = /^letter (.+)$/.exec(c);
       must(c === 'worked example' || (q && +q[1] <= qs.length) || (l && map.letters.some((x) => x.from === l[1])), at + `"${c}" is not a question or a letter of this flat`);
     }
   }

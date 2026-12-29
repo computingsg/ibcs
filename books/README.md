@@ -36,12 +36,13 @@ for an SL build. Run `node books/tools/check.js` to see the table for each block
 | --- | --- |
 | `blueprint/flats.json` | One entry for each flat: code, title, level, kind of idea, class minutes, pages |
 | `blueprint/hours.json` | The class hours of each topic, and the rule that turns them into a limit on pages |
+| `blueprint/floors.json` | A short name for each of the 25 floors, for running heads |
 | `blueprint/registers.json` | The fixed parts of every flat: 12 rooms, 3 sizes, 4 landings, 11 forms of question, 10 doors, 7 kinds of idea with their dials, and the estate words |
-| `blueprint/maps/` | The plan of a flat: what each question changes and what it keeps, the doors, the letters, the wrong ideas. Two files so far |
+| `blueprint/maps/` | The plan of a flat: what each question changes and what it keeps, the doors, the letters, the wrong ideas. Two files so far. The pages take every tag, mark and door from here |
 | `blueprint/settings.json` | The register of settings, so that no case from another computing.sg course is used again |
 | `code/` | The listings that the pages print, in Python and Java, the model of the doorbell in flat A1.3.4, and the scripts that run them |
-| `typeset/` | The page design (`theme.typ`), the two samples (`sample.typ` and `sample-a1.typ`), the art, and the generated data in `gen/` |
-| `tools/` | `build.sh` builds the samples, `check.js` checks the blueprint, `get-fonts.sh` downloads the fonts |
+| `typeset/` | The page design (`theme.typ`), the builder that makes a flat's fixed parts from its plan (`flat.typ`), one file for each flat that is written (`flats/`), the two samples (`sample.typ` and `sample-a1.typ`), the art, and the generated data in `gen/` |
+| `tools/` | `build.sh` builds the samples, `check.js` checks the blueprint, `check-pages.js` checks the made pages against the plans, `make-qr.py` writes the QR codes, `get-fonts.sh` downloads the fonts |
 | `sample/` | The built sample pages |
 | `index.html` | The page that the QR codes open |
 
@@ -51,7 +52,7 @@ for an SL build. Run `node books/tools/check.js` to see the table for each block
 sh books/tools/build.sh
 ```
 
-This needs Node, Python 3, a JDK, [Typst](https://typst.app) 0.15, curl and sha256sum. It does four things:
+This needs Node, Python 3, a JDK, [Typst](https://typst.app) 0.15, curl and sha256sum. It does five things:
 
 1. `node books/tools/check.js` compares `flats.json` with the site's own syllabus map in `content/modules.js`,
    works out each flat's class time and page limit, checks every flat map against the rules of a flat, and
@@ -60,7 +61,19 @@ This needs Node, Python 3, a JDK, [Typst](https://typst.app) 0.15, curl and sha2
    and writes `typeset/gen/b2-0402.json`. `python3 books/code/make_a1_0304_data.py` checks the numbers of
    flat A1.3.4 against a small model of its doorbell, and writes `typeset/gen/a1-0304.json`.
 3. `sh books/tools/get-fonts.sh` downloads the open fonts and checks each file.
-4. Typst sets the pages.
+4. Typst sets the pages. `typeset/flat.typ` reads a flat's plan and makes the opener, the tags and marks of
+   every question, the doors, the letters and the whole key plan. The flat's own file in `typeset/flats/`
+   holds only what was written for that flat.
+5. `node books/tools/check-pages.js` reads back what Typst made and compares it with the plan: the number of
+   pages, the order of the questions, their landings, the marks of every part, the doors and the letters.
+
+## Add a flat
+
+1. Write its plan as `blueprint/maps/<door code>.json`, and add its settings to `blueprint/settings.json`.
+2. Put its code in `code/`, with a script that runs it and writes the numbers to `typeset/gen/`.
+3. Run `python3 books/tools/make-qr.py` for its QR code.
+4. Write its pages as `typeset/flats/<door code>.typ`. Start from a flat of the same size.
+5. Build. The build fails if the pages and the plan differ.
 
 ## Rules
 

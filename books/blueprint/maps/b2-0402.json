@@ -1,5 +1,5 @@
 {
- "note": "The plan of one flat: what each question changes and what it keeps. No answers are kept in this repository.",
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. No answers are kept in this repository.",
  "code": "B2.4.2",
  "door": "B2-0402",
  "title": "Linear and binary search",
@@ -15,21 +15,22 @@
   "say when binary search cannot be used, and why",
   "compare the two by counting reads as the list grows"
  ],
+ "can": ["write both searches", "trace them by hand", "say when binary search fails", "compare the two"],
  "shown_as": ["picture", "table", "code", "words", "numbers"],
  "questions": [
   {"q": 1, "landing": 1, "form": "Compare", "dial": "the search: linear or binary", "keeps": "the 16 doors and the targets", "marks": 4},
   {"q": 2, "landing": 1, "form": "Trace", "dial": "the order of the doors: sorted or jumbled", "keeps": "the values, the target, the code", "marks": 4},
-  {"q": 3, "landing": 1, "form": "Sabo", "dial": "one character: <= becomes <", "keeps": "the rest of the code", "marks": 2, "bug": true},
+  {"q": 3, "landing": 1, "form": "Sabo", "dial": "one character: `<=` becomes `<`", "tag": "one character of the code", "keeps": "the rest of the code", "marks": 2, "bug": true},
   {"q": 4, "landing": 2, "form": "Trace", "dial": "where the target is: middle, first, last, missing", "keeps": "the 16 doors and the code", "marks": 4},
   {"q": 5, "landing": 2, "form": "Predict", "label": "Agak-agak, then count", "dial": "the size of the list: 16 up to 1,000,000", "keeps": "the code; always the worst case", "marks": 3},
   {"q": 6, "landing": 2, "form": "Zhng it", "dial": "the direction of the order: up or down", "keeps": "the algorithm", "marks": 2},
-  {"q": 7, "landing": 2, "form": "Predict", "dial": "repeated values in the list", "keeps": "the code", "marks": 2},
-  {"q": 8, "landing": 2, "form": "Translate", "dial": "the language, so the size of a number", "keeps": "line 5 of the code", "marks": 4, "kiasu": true, "bug": true},
-  {"q": 9, "landing": 2, "form": "Gostan", "dial": "the direction: from the reads back to the target", "keeps": "the algorithm", "marks": 3},
+  {"q": 7, "landing": 2, "form": "Predict", "dial": "repeated values in the list", "tag": "repeated values", "keeps": "the code", "marks": 2},
+  {"q": 8, "landing": 2, "form": "Translate", "dial": "the language, so the size of a number", "tag": "the language", "keeps": "line 5 of the code", "marks": 4, "kiasu": true, "bug": true},
+  {"q": 9, "landing": 2, "form": "Gostan", "dial": "the direction: from the reads back to the target", "tag": "the direction of the question", "keeps": "the algorithm", "marks": 3},
   {"q": 10, "landing": 3, "form": "Why like that?", "dial": "the kind of data: text, not numbers", "keeps": "the algorithm", "marks": 3, "setting": "photo file names in a folder"},
   {"q": 11, "landing": 3, "form": "Can or not?", "dial": "the layout: two lists woven into one aisle", "keeps": "the idea of order", "marks": 2, "setting": "a wet market with odd and even stall numbers"},
-  {"q": 12, "landing": 3, "form": "Can or not?", "dial": "the order itself: there is none", "keeps": "the task", "marks": 2, "setting": "a road of blocks numbered as they were built, and the directory board"},
-  {"q": 13, "landing": 3, "form": "Like that also can?", "dial": "what is searched: a level, not a list", "keeps": "the halving", "marks": 2, "setting": "a mala stall with 64 spice levels"},
+  {"q": 12, "landing": 3, "form": "Can or not?", "dial": "the order itself: there is none", "tag": "no order at all", "keeps": "the task", "marks": 2, "setting": "a road of blocks numbered as they were built, and the directory board"},
+  {"q": 13, "landing": 3, "form": "Like that also can?", "dial": "what is searched: a level, not a list", "tag": "what is being searched", "keeps": "the halving", "marks": 2, "setting": "a mala stall with 64 spice levels"},
   {"q": 14, "landing": 4, "form": "Exam style", "dial": "setting, data and task, all at once", "keeps": "nothing: this is the exam", "marks": 10, "setting": "an exam hall listed by candidate number"}
  ],
  "doors": [
@@ -40,17 +41,17 @@
   {"door": 7, "form": "Why like that?", "marks": 1}
  ],
  "letters": [
-  {"from": "B2.4.1", "marks": 2},
-  {"from": "B2.4.3", "marks": 2},
+  {"from": "B2.4.1", "as": "Big O", "marks": 2},
+  {"from": "B2.4.3", "as": "Bubble sort", "marks": 2},
   {"from": "A3", "marks": 1},
-  {"from": "B4", "marks": 0, "hl": true}
+  {"from": "B4", "as": "HL only", "marks": 0, "hl": true}
  ],
  "wrong_ideas": [
-  {"believes": "Binary search is always better.", "caught_at": ["Q1", "Q14", "letter B2.4.3"]},
+  {"believes": "Binary search is always better.", "caught_at": ["Q1", "Q14(d)", "letter B2.4.3"]},
   {"believes": "It works on any list.", "caught_at": ["Q2", "Q12"]},
   {"believes": "The numbers must have no gaps.", "caught_at": ["worked example"]},
-  {"believes": "< or <=: near enough.", "caught_at": ["Q3"]},
-  {"believes": "A missing target returns the nearest.", "caught_at": ["Q4", "Q14"]},
+  {"believes": "`<` or `<=`: near enough.", "caught_at": ["Q3"]},
+  {"believes": "A missing target returns the nearest.", "caught_at": ["Q4", "Q14(c)"]},
   {"believes": "A line means the same in any language.", "caught_at": ["Q8"]},
   {"believes": "Twice the data means twice the work.", "caught_at": ["Q5", "letter B2.4.1"]}
  ],
