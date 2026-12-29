@@ -313,6 +313,10 @@ textarea.inp{width:100%;min-height:90px;resize:vertical}
 .editor pre,.editor textarea{margin:0;padding:12px 14px;font:inherit;white-space:pre;tab-size:4;-moz-tab-size:4;min-height:60px;border:0;letter-spacing:normal;word-spacing:normal}
 .editor pre{pointer-events:none;overflow:visible}
 .editor textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;color:transparent;background:transparent;caret-color:#fff;outline:none;overflow:hidden}
+.editor.numbered{display:grid;grid-template-columns:auto minmax(max-content,1fr)}
+.editor.numbered pre{grid-area:1/2;padding-left:12px}
+.editor.numbered textarea{grid-area:1/2;position:relative;inset:auto;min-width:0;padding-left:12px}
+.editor .nums{grid-area:1/1;position:sticky;left:0;z-index:1;padding:12px 8px 12px 12px;min-width:calc(2ch + 20px);text-align:right;white-space:pre;color:#a39cc9;background:#1e1b2e;border-right:1px solid #37315a;user-select:none;-webkit-user-select:none;pointer-events:none}
 .editor textarea::selection{background:rgba(160,140,255,.35);color:transparent}
 .out{background:#110f1c;color:#d7ffe4;font-family:var(--font-mono);font-size:.82rem;padding:10px 14px;white-space:pre-wrap;max-height:300px;overflow:auto;border-top:1px solid #2a2640;display:none}
 .out.show{display:block}

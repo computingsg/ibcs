@@ -267,9 +267,17 @@
   function editor(src, lang, editable) {
     const wrap = h('div', { class: 'editor' });
     const pre = h('pre', { 'aria-hidden': editable ? 'true' : 'false' });
+    /* line numbers for Python and Java, so a learner can find the line an error message names */
+    const nums = (lang === 'py' || lang === 'java') && (editable || /\n/.test(src.trimEnd())) ? h('div', { class: 'nums', 'aria-hidden': 'true' }) : null;
+    if (nums) { wrap.classList.add('numbered'); wrap.append(nums); }
     wrap.append(pre);
-    let ta = null;
-    const paint = v => { pre.innerHTML = window.highlight(v, lang) + '\n'; };
+    let ta = null, count = 0;
+    const paint = v => {
+      pre.innerHTML = window.highlight(v, lang) + '\n';
+      if (!nums) return;
+      const n = (editable ? v : v.trimEnd()).split('\n').length;
+      if (n !== count) { count = n; nums.textContent = Array.from({ length: n }, (_, i) => i + 1).join('\n'); }
+    };
     paint(src);
     if (editable) {
       ta = h('textarea', { spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', 'aria-label': 'Code editor' });
@@ -277,7 +285,7 @@
       ta.addEventListener('input', () => paint(ta.value));
       ta.addEventListener('keydown', e => {
         if (e.key === 'Tab') { e.preventDefault(); const s = ta.selectionStart; ta.setRangeText('    ', s, ta.selectionEnd, 'end'); paint(ta.value); }
-        if (e.key === 'Enter') { const s = ta.selectionStart; const line = ta.value.slice(0, s).split('\n').pop(); let ind = line.match(/^\s*/)[0]; if (/[:{]\s*$/.test(line)) ind += '    '; e.preventDefault(); ta.setRangeText('\n' + ind, s, ta.selectionEnd, 'end'); paint(ta.value); }
+        if (e.key === 'Enter') { const s = ta.selectionStart; const line = ta.value.slice(0, s).split('\n').pop(); let ind = line.match(/^\s*/)[0]; if (/[:{]\s*$/.test(line)) ind += '    '; e.preventDefault(); ta.setRangeText('\n' + ind, s, ta.selectionEnd, 'end'); paint(ta.value); wrap.scrollLeft = 0; }
       });
       wrap.append(ta);
     }
