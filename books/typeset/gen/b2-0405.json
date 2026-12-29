@@ -1,0 +1,279 @@
+{
+ "stairs": [
+  {
+   "empties": 365,
+   "base": false,
+   "cans": 36,
+   "left": 5,
+   "asks": 41,
+   "got": 4,
+   "back": 40
+  },
+  {
+   "empties": 41,
+   "base": false,
+   "cans": 4,
+   "left": 1,
+   "asks": 5,
+   "got": 0,
+   "back": 4
+  },
+  {
+   "empties": 5,
+   "base": true,
+   "back": 0
+  }
+ ],
+ "turn": {
+  "empties": 128,
+  "rows": 3
+ },
+ "compare": {
+  "empties": 730,
+  "calls": [
+   730,
+   73,
+   10,
+   1
+  ],
+  "last": "return 1 + trips(cans + empties % 10)"
+ },
+ "sums": {
+  "empties": 365,
+  "parts": [
+   36,
+   4,
+   0
+  ],
+  "total": 40
+ },
+ "slash": {
+  "empties": 365,
+  "back": "40.65"
+ },
+ "sabo": {
+  "last": "cans + more(cans + empties % 10)",
+  "python": "TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'",
+  "java": "not a statement"
+ },
+ "predict": {
+  "given": {
+   "empties": 365,
+   "more": 40,
+   "calls": 3
+  },
+  "asked": [
+   "5,000",
+   "1,000,000"
+  ]
+ },
+ "need": {
+  "head": "def more(empties, need):",
+  "call": "more(cans + empties % need, ______)",
+  "java": "static int more(int empties, int need) {",
+  "first": [
+   30,
+   5
+  ]
+ },
+ "gostan": [
+  0,
+  1,
+  12
+ ],
+ "tray": {
+  "a": 21,
+  "b": 15,
+  "second": [
+   15,
+   6
+  ],
+  "calls": 4,
+  "squares": [
+   {
+    "x": 0,
+    "y": 0,
+    "size": 15
+   },
+   {
+    "x": 15,
+    "y": 0,
+    "size": 6
+   },
+   {
+    "x": 15,
+    "y": 6,
+    "size": 6
+   },
+   {
+    "x": 15,
+    "y": 12,
+    "size": 3
+   },
+   {
+    "x": 18,
+    "y": 12,
+    "size": 3
+   }
+  ]
+ },
+ "tree": {
+  "first": [
+   4,
+   2
+  ],
+  "calls": 11,
+  "nodes": [
+   {
+    "args": [
+     4,
+     2
+    ],
+    "x": 2.5,
+    "level": 0,
+    "base": false,
+    "made_by": -1
+   },
+   {
+    "args": [
+     3,
+     1
+    ],
+    "x": 0.75,
+    "level": 1,
+    "base": false,
+    "made_by": 0
+   },
+   {
+    "args": [
+     3,
+     2
+    ],
+    "x": 4.25,
+    "level": 1,
+    "base": false,
+    "made_by": 0
+   },
+   {
+    "args": [
+     2,
+     0
+    ],
+    "x": 0,
+    "level": 2,
+    "base": true,
+    "made_by": 1
+   },
+   {
+    "args": [
+     2,
+     1
+    ],
+    "x": 1.5,
+    "level": 2,
+    "base": false,
+    "made_by": 1
+   },
+   {
+    "args": [
+     2,
+     1
+    ],
+    "x": 3.5,
+    "level": 2,
+    "base": false,
+    "made_by": 2
+   },
+   {
+    "args": [
+     2,
+     2
+    ],
+    "x": 5,
+    "level": 2,
+    "base": true,
+    "made_by": 2
+   },
+   {
+    "args": [
+     1,
+     0
+    ],
+    "x": 1,
+    "level": 3,
+    "base": true,
+    "made_by": 4
+   },
+   {
+    "args": [
+     1,
+     1
+    ],
+    "x": 2,
+    "level": 3,
+    "base": true,
+    "made_by": 4
+   },
+   {
+    "args": [
+     1,
+     0
+    ],
+    "x": 3,
+    "level": 3,
+    "base": true,
+    "made_by": 5
+   },
+   {
+    "args": [
+     1,
+     1
+    ],
+    "x": 4,
+    "level": 3,
+    "base": true,
+    "made_by": 5
+   }
+  ]
+ },
+ "big": {
+  "dishes": 20,
+  "take": 10,
+  "back": "184,756",
+  "calls": "369,511"
+ },
+ "spell": {
+  "word": "AMK",
+  "out": "A-M-K"
+ },
+ "py_more": [
+  "def more(empties):",
+  "    if empties < 10:",
+  "        return 0",
+  "    cans = empties // 10",
+  "    return cans + more(cans + empties % 10)"
+ ],
+ "jv_more": [
+  "static int more(int empties) {",
+  "    if (empties < 10) {",
+  "        return 0;",
+  "    }",
+  "    int cans = empties / 10;",
+  "    return cans + more(cans + empties % 10);",
+  "}"
+ ],
+ "py_side": [
+  "def side(a, b):",
+  "    if b == 0:",
+  "        return a",
+  "    return side(b, a % b)"
+ ],
+ "py_plates": [
+  "def plates(dishes, take):",
+  "    if take == 0 or take == dishes:",
+  "        return 1",
+  "    with_it = plates(dishes - 1, take - 1)",
+  "    without = plates(dishes - 1, take)",
+  "    return with_it + without"
+ ]
+}

@@ -3,7 +3,11 @@
     lines = run_java([text of a method, ...], body of main)
 
 The methods go into one class, main prints one line for each case, and the lines come back as a list.
-With --no-java on the command line nothing is run and None comes back."""
+With --no-java on the command line nothing is run and None comes back.
+
+    messages = java_refuses([text of a method, ...])
+
+gives what the compiler says about methods that must not compile."""
 import pathlib
 import shutil
 import subprocess
@@ -30,6 +34,21 @@ def run_java(methods, main_body, imports=''):
         if run.returncode:
             sys.exit('The Java stopped with an error:\n' + run.stderr)
         return run.stdout.rstrip('\n').split('\n')
+
+
+def java_refuses(methods):
+    """What javac says about a class with these methods that does not compile: its error messages.
+    An empty list means that the class compiled. With --no-java nothing is run and None comes back."""
+    if '--no-java' in sys.argv:
+        return None
+    if not shutil.which('javac'):
+        sys.exit('No JDK found. Install one, or pass --no-java to skip the Java run.')
+    program = 'public class Main {\n' + ''.join(textwrap.indent(m.rstrip('\n') + '\n', '    ') for m in methods) + '}\n'
+    with tempfile.TemporaryDirectory() as folder:
+        source = pathlib.Path(folder) / 'Main.java'
+        source.write_text(program)
+        done = subprocess.run(['javac', '-d', folder, str(source)], capture_output=True, text=True)
+    return [line.split('error: ', 1)[1] for line in done.stderr.split('\n') if 'error: ' in line]
 
 
 def java_strings(items):
