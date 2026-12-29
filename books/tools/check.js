@@ -1,4 +1,4 @@
-/* Checks the blueprint of the books against the site's syllabus map, the class hours and the rules of a flat.
+/* Checks the blueprint of the books against the site's syllabus map, the class hours and the rules of a flat and of a block party.
    Run from anywhere:  node books/tools/check.js
    It also writes books/typeset/gen/estate.json, the list of blocks, floors and flats that the pages draw.
    It stops with an error at the first rule that is broken. */
@@ -132,6 +132,83 @@ for (const file of maps) {
   console.log(`${map.code} ${map.title}: ${qs.length} questions, ${used.size} forms, ${map.doors.length} doors, marks ${stairs} + ${doors} + ${letters} = ${stairs + doors + letters}`);
 }
 
+/* 5b. Every block party that has a plan follows the rules of a party: the mixed review at the end of a floor.
+       It has two pages, its questions draw on every flat of the floor and most of them on two flats or more,
+       no form is asked twice, and the questions for SL come first and draw on no flat that is HL only.
+       Answers are not kept in this repository, so the totals of the boxes are checked elsewhere. */
+const partyDir = path.join(books, 'blueprint', 'parties');
+const partyFiles = fs.existsSync(partyDir) ? fs.readdirSync(partyDir).filter((f) => f.endsWith('.json')).sort() : [];
+const partied = new Set();
+for (const file of partyFiles) {
+  const p = read('blueprint/parties/' + file);
+  const at = 'party ' + p.code + ': ';
+  const [block, floorNo] = String(p.code).split('.');
+  const floor = flats.filter((f) => f.block === block && f.floor === +floorNo);
+  must(floor.length > 0, at + 'not a floor of the estate');
+  const door = `${block}-${String(floorNo).padStart(2, '0')}`;
+  must(p.door === door && file === door.toLowerCase() + '.json', at + `the door code should be ${door} and the file ${door.toLowerCase()}.json`);
+  must(p.pages === 2, at + 'a block party has two pages');
+  const floorMaps = new Map();
+  for (const f of floor) {
+    const name = 'blueprint/maps/' + f.door.toLowerCase() + '.json';
+    must(fs.existsSync(path.join(books, name)), at + `flat ${f.code} has no map yet, and a party needs every flat of its floor`);
+    floorMaps.set(f.code, read(name));
+  }
+  const qs = p.questions;
+  must(Array.isArray(qs) && qs.length >= 4, at + 'a party has at least four questions');
+  must(qs.every((q, i) => q.q === i + 1), at + 'questions are numbered 1, 2, 3 and so on');
+  for (const q of qs) {
+    must(forms.includes(q.form), at + `question ${q.q} has the unknown form "${q.form}"`);
+    must(Number.isInteger(q.sl) && Number.isInteger(q.hl) && q.sl >= 0 && q.hl >= 0 && q.sl + q.hl > 0, at + `question ${q.q} needs marks for SL or for HL`);
+    must(Array.isArray(q.from) && q.from.length > 0 && q.from.every((c) => floorMaps.has(c)), at + `question ${q.q} must draw on flats of this floor`);
+    must(new Set(q.from).size === q.from.length, at + `question ${q.q} names a flat twice`);
+    if (q.sl > 0) must(q.from.every((c) => !floor.find((f) => f.code === c).hl), at + `question ${q.q} has marks for SL and draws on a flat that is HL only`);
+    must(typeof q.mixes === 'string' && q.mixes.length > 0 && q.mixes.length <= 56, at + `question ${q.q}: "mixes" has at most 56 characters, so that the key plan stays one page`);
+    must(typeof q.checks === 'string' && q.checks.length > 0 && q.checks.length <= 58, at + `question ${q.q}: "checks" has at most 58 characters, so that the key plan stays one page`);
+    must(q.boxes && Number.isInteger(q.boxes.sl) && Number.isInteger(q.boxes.hl) && (q.sl > 0 || q.boxes.sl === 0), at + `question ${q.q} must count its boxes with a thick edge`);
+  }
+  const firstHl = qs.findIndex((q) => q.sl === 0);
+  must(firstHl === -1 || qs.slice(firstHl).every((q) => q.sl === 0), at + 'the questions for SL come first');
+  must(qs.some((q) => q.sl > 0), at + 'a party has questions for SL');
+  if (floor.some((f) => f.hl)) must(qs.some((q) => q.hl > 0), at + 'a floor with HL flats needs a question for HL');
+  for (const f of floor) must(qs.some((q) => q.from.includes(f.code)), at + `no question draws on flat ${f.code}`);
+  must(qs.filter((q) => q.from.length >= 2).length * 2 > qs.length, at + 'most questions of a party draw on two flats or more');
+  must(new Set(qs.map((q) => q.form)).size === qs.length, at + 'no form is asked twice at a party');
+  must(qs.some((q) => q.form === 'Exam style'), at + 'a party needs an exam-style question');
+  // the time printed on the title: 1.5 minutes a mark, to the nearest 5 minutes
+  const slMarks = qs.reduce((n, q) => n + q.sl, 0), hlMarks = qs.reduce((n, q) => n + q.hl, 0);
+  const minutes = (marks) => Math.round(marks * 1.5 / 5) * 5 + ' minutes';
+  must(p.time.sl === minutes(slMarks), at + `${slMarks} marks for SL take ${minutes(slMarks)}`);
+  must(p.time.hl === minutes(slMarks + hlMarks), at + `${slMarks + hlMarks} marks for HL take ${minutes(slMarks + hlMarks)}`);
+  // the self-check: enough boxes that their total gives no answer away
+  const boxes = (key) => qs.reduce((n, q) => n + q.boxes[key], 0);
+  must(boxes('sl') >= 4, at + 'SL needs at least four boxes with a thick edge');
+  must(Number.isInteger(p.box_totals.sl) && Number.isInteger(p.box_totals.all) && p.box_totals.sl > 0 && (boxes('hl') === 0 ? p.box_totals.all === p.box_totals.sl : p.box_totals.all > p.box_totals.sl),
+    at + 'the totals of the boxes are missing');
+  // wrong ideas that come back are wrong ideas of that flat, word for word
+  const here = (c) => { const q = /^Q(\d+)$/.exec(c); return q && +q[1] >= 1 && +q[1] <= qs.length; };
+  for (const w of p.met_again) {
+    must(floorMaps.has(w.flat) && floorMaps.get(w.flat).wrong_ideas.some((x) => x.believes === w.believes), at + `"${w.believes}" is not a wrong idea of flat ${w.flat}`);
+    must(w.at.length > 0 && w.at.every(here), at + `"${w.believes}" must be caught at a question of the party`);
+    must(w.at.every((c) => qs[+c.slice(1) - 1].from.includes(w.flat)), at + `"${w.believes}" is caught at a question that does not draw on flat ${w.flat}`);
+  }
+  must(p.met_again.length >= floor.length, at + 'a party brings back at least one wrong idea for each flat of its floor, on average');
+  for (const w of p.new_here) {
+    must(typeof w.believes === 'string' && w.believes.length <= 38 && w.at.length > 0 && w.at.every(here), at + 'a new wrong idea has at most 38 characters and a question that catches it');
+    for (const m of floorMaps.values()) must(!m.wrong_ideas.some((x) => x.believes === w.believes), at + `"${w.believes}" is already a wrong idea of flat ${m.code}`);
+  }
+  for (const f of floor) must(typeof p.short[f.code] === 'string' && p.short[f.code].length <= 18, at + `flat ${f.code} needs a short name of at most 18 characters`);
+  for (const x of p.facts) must(x.claim && x.source && /^https:\/\//.test(x.url), at + 'a fact needs its claim, its source and an address');
+  for (const s of p.settings) {
+    must(!seenSetting.has(s), at + `the setting "${s}" is already used in ${seenSetting.get(s)}`);
+    seenSetting.set(s, 'party ' + p.code);
+    must(settings.used_here.some((u) => u.flat === 'party ' + p.code && s.startsWith(u.setting)), at + `the setting "${s}" is missing from settings.json`);
+  }
+  partied.add(p.code);
+  console.log(`party ${p.code} ${p.title}: ${qs.length} questions in ${new Set(qs.map((q) => q.form)).size} forms, ${qs.filter((q) => q.from.length >= 2).length} of them mix flats, ` +
+    `marks ${slMarks} for SL and ${hlMarks} more for HL, ${boxes('sl')} + ${boxes('hl')} boxes with a thick edge`);
+}
+
 /* 6. A floor of four flats or more opens all ten doors, and so does every block.
       Both are checked once every flat of the floor or of the block has a map. */
 const byFloor = new Map(), byBlock = new Map();
@@ -146,7 +223,10 @@ for (const file of maps) {
 for (const [key, v] of byFloor) {
   const total = flats.filter((f) => f.block + '.' + f.floor === key).length;
   if (v.n < total) console.log(`Floor ${key}: ${v.n} of ${total} flats have a map, and they open ${v.doors.size} of the ten doors so far.`);
-  else if (total >= 4) must(v.doors.size === 10, `floor ${key} opens ${v.doors.size} of the ten doors`);
+  else {
+    if (total >= 4) must(v.doors.size === 10, `floor ${key} opens ${v.doors.size} of the ten doors`);
+    console.log(`Floor ${key}: all ${total} flats have a map` + (partied.has(key) ? ', and its block party is planned.' : '. Its block party is not planned yet.'));
+  }
 }
 for (const [block, v] of byBlock) {
   const total = flats.filter((f) => f.block === block).length;

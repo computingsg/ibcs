@@ -1,7 +1,8 @@
-"""Writes the QR code of every flat that has a plan: typeset/art/qr-<door code>.svg.
-Run it after adding a plan to blueprint/maps:  python3 books/tools/make-qr.py
+"""Writes the QR code of every flat and every block party that has a plan: typeset/art/qr-<door code>.svg.
+Run it after adding a plan to blueprint/maps or blueprint/parties:  python3 books/tools/make-qr.py
 It needs the segno package. A code that already exists and is unchanged is left alone.
-The address in a code is computing.sg/ibcs/books/?u=<syllabus code>, and it must never change once a book is printed."""
+The address in a code is computing.sg/ibcs/books/?u=<syllabus code>, and it must never change once a book is printed.
+The code of a block party is the code of its floor, such as B2.4."""
 import io
 import json
 import pathlib
@@ -9,7 +10,7 @@ import pathlib
 import segno
 
 books = pathlib.Path(__file__).resolve().parent.parent
-for plan in sorted((books / "blueprint" / "maps").glob("*.json")):
+for plan in sorted((books / "blueprint" / "maps").glob("*.json")) + sorted((books / "blueprint" / "parties").glob("*.json")):
     flat = json.loads(plan.read_text())
     out = books / "typeset" / "art" / f"qr-{flat['door'].lower()}.svg"
     buffer = io.BytesIO()

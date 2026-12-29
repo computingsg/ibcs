@@ -385,3 +385,154 @@
     land: land, Q: Q, K: K, M: M, can-table: can-table, next-door: next-door, next-door-line: next-door-line,
     flat-pages: flat-pages, keyplan: keyplan, kp: kp)
 }
+
+// ---------- the block party: the mixed review at the end of a floor ----------
+// The plan of a party is in /blueprint/parties. Its questions come from all the flats of the floor and
+// do not say which. The pages leave the same records as a flat: "party", then one for every question
+// and every part with marks, then "end". tools/check-pages.js compares them with the plan.
+// a box with a thick edge: the numbers in these boxes are added up at the end, as a check
+#let count-box(w: 13mm, h: 6mm) = box(width: w, height: h, baseline: 24%, stroke: 1.5pt + ink, radius: 1.4pt)
+#let party(code) = {
+  let (block-id, floor-no) = code.split(".")
+  let floor = int(floor-no)
+  let file = lower(block-id) + "-" + two-digit(floor)
+  let p = json("/blueprint/parties/" + file + ".json")
+  let b = estate.find(x => x.id == block-id)
+  let c = blocks.at(block-id)
+  let floor-name = floor-names.at(code)
+  let flats = flat-list.filter(x => x.block == block-id and x.floor == floor)
+  let maps = flats.map(f => json("/blueprint/maps/" + lower(f.door) + ".json"))
+  let qs = p.questions
+  let sum(key) = qs.fold(0, (n, x) => n + x.at(key))
+  let sl-last = qs.filter(x => x.sl > 0).last().q
+  let hl-only = box(fill: ink, radius: 1.6pt, inset: (x: 3.6pt, y: 1.5pt), baseline: 16%, cond([HL ONLY], weight: 700, size: 6.9pt, fill: white, track: 0.07em))
+  let here-head = (block: block-id, tile: "BLK " + block-id, left: (upper(b.title), "FLOOR " + two-digit(floor), upper(floor-name)), code: "PARTY", title: p.title, tab: true)
+  // a string of flags in place of the rule under the title
+  let bunting = {
+    let n = 32
+    let w = text-width / n
+    box(width: 100%, height: 4.4mm, {
+      place(top + left, line(length: 100%, stroke: 1.2pt + c.deep))
+      for i in range(n) {
+        place(top + left, dx: i * w + 0.45mm, dy: 0.5pt, polygon(fill: (c.main, white, c.tint, white).at(calc.rem(i, 4)), stroke: 0.55pt + ink,
+          (0mm, 0mm), (w - 0.9mm, 0mm), ((w - 0.9mm) / 2, 3.8mm)))
+      }
+    })
+  }
+  let title-block() = {
+    grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + horizon, left + horizon),
+      [#head(here-head)#plan-here((t: "party", code: code, pages: p.pages))#plate([PARTY], size: 26pt)],
+      {
+        cond([BLK #block-id#sep;FLOOR #two-digit(floor)#sep#upper(floor-name)#sep;THE MIXED REVIEW], weight: 600, size: 7.8pt, fill: c.deep, track: 0.1em)
+        v(-7pt)
+        text(weight: 700, size: 23pt, tracking: -0.01em, p.title)
+        v(-10pt)
+        [#miniplate(p.door) #h(3pt) #cond([SL: questions 1 to #sl-last, about #p.time.sl#sep;HL: all #qs.len(), about #p.time.hl#sep#if p.has_code [Python and Java] else [no code]], weight: 500, size: 8.4pt, fill: soft-ink, track: 0.02em)]
+      })
+    v(-1.5mm)
+    bunting
+    v(-2.4mm)
+  }
+  // a question of the party: its form and its marks come from the plan, and nothing says where it is from
+  let Q(n, body, parts: true) = {
+    let m = qs.at(n - 1)
+    qn.update(n - 1)
+    q(f: m.form, m: if parts { none } else { m.sl + m.hl }, tail: if m.sl == 0 { hl-only } else { none },
+      [#plan((t: "q", party: code, q: n, marks: m.sl + m.hl, own: not parts))#body])
+  }
+  let party-pages(body) = {
+    blk.update(block-id)
+    qn.update(0)
+    body
+    context plan((t: "end", code: code, page: here().page(), y: calc.round(here().position().y / 1mm, digits: 1)))
+  }
+  // one window for each flat of the floor, to colour in when its questions are right
+  let windows(w: 12mm, h: 10mm, gap: 3mm) = grid(columns: flats.len(), column-gutter: gap, align: center + top,
+    ..flats.map(f => {
+      window(door-no(f), w: w, h: h)
+      v(-2.4mm)
+      set par(leading: 0.4em)
+      text(font: "Fira Sans", stretch: 75%, size: 7.4pt, fill: soft-ink)[#p.short.at(f.code)#if f.hl [ #hl-tag]]
+    }))
+  let qr(width: 13.5mm) = image("art/qr-" + file + ".svg", width: width, alt: "QR code that opens the answers of this block party")
+  // the first flat of the next floor up
+  let up = flat-list.find(x => x.block == block-id and x.floor == floor + 1 and x.flat == 1)
+  let next-floor(body) = block(width: 100%, above: 0.8em, fill: pale, radius: 3pt, inset: (x: 9pt, y: 5pt))[#cond([NEXT FLOOR UP], weight: 700, size: 7.4pt, fill: soft-ink, track: 0.1em) #h(5pt) #if up != none [#miniplate(door-no(up)) #h(3pt) #text(weight: 700, up.title)#if up.hl [ #h(2pt) #hl-tag]]#if body != [] [ #h(1fr) #text(size: 9pt, body)]]
+
+  // ---------- the key plan of the party, with the whole floor on the same page ----------
+  let key(intro: none, notes: none, foot: none) = {
+    let plates(codes) = codes.map(k => miniplate(door-no(flat-of(k)))).join(h(2pt))
+    let dot = box(width: 2.5mm, height: 2.5mm, radius: 50%, fill: c.deep)
+    let nodot = box(width: 2.5mm, height: 2.5mm, radius: 50%, stroke: 0.4pt + rule-grey)
+    let marks-of(m) = m.questions.fold(0, (n, x) => n + x.marks) + m.doors.fold(0, (n, x) => n + x.marks) + m.letters.fold(0, (n, x) => n + x.marks)
+    let lines = (x, y) => (bottom: 0.5pt + rule-grey, top: if y == 0 { 0.8pt + ink })
+    blk.update(block-id)
+    grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + horizon, left + horizon),
+      [#head((block: block-id, tile: "BLK " + block-id, left: ("TEACHER'S GUIDE",), code: "PARTY", title: "Key plan", tab: true))#plan-here((t: "key", code: code))#plate([KEY PLAN], size: 26pt)],
+      {
+        cond([FOR TEACHERS#sep;BLK #block-id#sep;FLOOR #two-digit(floor)#sep#upper(floor-name)#sep;THE BLOCK PARTY], weight: 600, size: 7.8pt, fill: c.deep, track: 0.1em)
+        v(-7pt)
+        text(weight: 700, size: 23pt, tracking: -0.01em)[Which flats each question mixes]
+        v(-10pt)
+        text(size: 9.4pt, fill: soft-ink, intro)
+      })
+    v(-1.5mm)
+    line(length: 100%, stroke: 1.2pt + c.deep)
+    v(-1mm)
+    {
+      set text(size: 8.8pt)
+      set par(leading: 0.45em)
+      table(columns: (8mm, 33mm, 1fr, 1.08fr, 27mm, 9mm, 9mm), align: (center + horizon, left + horizon, left + horizon, left + horizon, left + horizon, center + horizon, center + horizon), inset: (x: 4pt, y: 3.4pt),
+        stroke: lines,
+        ..thead([Q], [the learner must], [what is mixed], [what it checks], [it draws on], [SL], [HL]),
+        ..qs.map(x => ([*#x.q*], form(x.form), tx(x.mixes), tx(x.checks), plates(x.from), if x.sl > 0 [#x.sl] else [], if x.hl > 0 [#x.hl] else [])).flatten())
+    }
+    v(-1.5mm)
+    align(right, text(size: 8.8pt)[SL *#sum("sl") marks*, about #p.time.sl #h(5pt)·#h(5pt) HL *#(sum("sl") + sum("hl")) marks*, about #p.time.hl #h(5pt)·#h(5pt) boxes with a thick edge: *#p.box_totals.sl* for SL, *#p.box_totals.all* for HL])
+    grid(columns: (1fr, 1fr), column-gutter: 8mm, align: (left + top, left + top),
+      {
+        sec([The floor], [what each flat holds])
+        set text(size: 8.6pt)
+        set par(leading: 0.45em)
+        table(columns: (13mm, 1fr, 10mm, 11mm), align: (left + horizon, left + horizon, center + horizon, center + horizon), inset: (x: 4pt, y: 2.8pt), stroke: lines,
+          ..thead([flat], [what it teaches], [pages], [marks]),
+          ..flats.zip(maps).map(((f, m)) => (miniplate(door-no(f)), [#f.title.split(":").first()#if f.hl [ #hl-tag]], [#f.pages], [#marks-of(m)])).flatten(),
+          miniplate[PARTY], [the mixed review], [#p.pages], [#(sum("sl") + sum("hl"))])
+        sec([Knock next door], [the ten doors on this floor])
+        table(columns: (1fr,) + (9mm,) * flats.len(), align: (left + horizon,) + (center + horizon,) * flats.len(), inset: (x: 4pt, y: 2.1pt), stroke: lines,
+          ..thead([who lives there], ..flats.map(f => [#two-digit(f.flat)])),
+          ..registers.doors.enumerate().map(((i, d)) => ([#miniplate("#" + two-digit(i + 1)) #h(2pt) #d.who],
+            ..maps.map(m => if m.doors.any(x => x.door == i + 1) { dot } else { nodot }))).flatten())
+      },
+      {
+        sec([The forms], [how often each kind is asked])
+        set text(size: 8.6pt)
+        set par(leading: 0.45em)
+        table(columns: (1fr,) + (8.4mm,) * flats.len() + (11mm,), align: (left + horizon,) + (center + horizon,) * (flats.len() + 1), inset: (x: 4pt, y: 2.1pt), stroke: lines,
+          ..thead([in flat], ..flats.map(f => [#two-digit(f.flat)]), [party]),
+          ..registers.forms.map(fm => {
+            let count(list) = list.filter(x => x.form == fm.name).len()
+            (form(fm.name), ..maps.map(m => { let n = count(m.questions) + count(m.doors); if n > 0 [#n] else [#text(fill: rule-grey)[·]] }),
+              { let n = count(qs); if n > 0 [*#n*] else [#text(fill: rule-grey)[·]] })
+          }).flatten())
+        sec([Down the chute], [wrong ideas that come back])
+        table(columns: (1fr, 13mm, 11mm), align: (left + horizon, center + horizon, center + horizon), inset: (x: 4pt, y: 2.6pt), stroke: lines,
+          ..thead([the learner believes], [from], [here]),
+          ..p.met_again.map(w => (tx(w.believes), miniplate(door-no(flat-of(w.flat))), w.at.join(", "))).flatten(),
+          ..p.new_here.map(w => (tx(w.believes), text(size: 7.6pt, fill: soft-ink)[new], w.at.join(", "))).flatten())
+      })
+    if notes != none { v(1.5mm); notes }
+    if foot != none { v(1fr); foot }
+  }
+  // a note at the foot of the key plan
+  let kp(local, plain, body) = {
+    sec(local, plain)
+    set text(size: 8.7pt)
+    set par(leading: 0.5em)
+    set enum(numbering: n => text(weight: 700, fill: c.deep, str(n)), spacing: 0.5em)
+    body
+  }
+
+  (P: p + (colour: c, flats: flats, maps: maps, sl: sum("sl"), hl: sum("hl")), kp: kp, title-block: title-block, Q: Q, party-pages: party-pages,
+    windows: windows, qr: qr, next-floor: next-floor, key: key, hl-only: hl-only)
+}

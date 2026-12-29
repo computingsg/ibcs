@@ -1,0 +1,190 @@
+{
+ "note": "The plan of one block party: the mixed review at the end of a floor. Its questions come from all the flats of the floor, in no order, and no question says which flat it comes from. typeset/flat.typ makes the title, the tags and the key from this plan. Text between backticks is set as code. No answers are kept in this repository.",
+ "code": "B2.4",
+ "door": "B2-04",
+ "title": "Floor 04, all together",
+ "pages": 2,
+ "has_code": true,
+ "time": {
+  "sl": "30 minutes",
+  "hl": "40 minutes"
+ },
+ "questions": [
+  {
+   "q": 1,
+   "form": "Compare",
+   "from": [
+    "B2.4.1",
+    "B2.4.2",
+    "B2.4.3"
+   ],
+   "sl": 6,
+   "hl": 0,
+   "boxes": {
+    "sl": 3,
+    "hl": 0
+   },
+   "mixes": "one mess, three jobs; then twice the mess",
+   "checks": "the worst case of each method, and what doubling does"
+  },
+  {
+   "q": 2,
+   "form": "Gostan",
+   "from": [
+    "B2.4.2"
+   ],
+   "sl": 4,
+   "hl": 0,
+   "boxes": {
+    "sl": 1,
+    "hl": 0
+   },
+   "mixes": "from the doors that were read back to the search",
+   "checks": "what each search reads; why binary search never goes back"
+  },
+  {
+   "q": 3,
+   "form": "Like that also can?",
+   "from": [
+    "B2.4.1",
+    "B2.4.3"
+   ],
+   "sl": 4,
+   "hl": 0,
+   "boxes": {
+    "sl": 1,
+    "hl": 0
+   },
+   "mixes": "a method that is new: two rows joined, not sorted",
+   "checks": "counting the steps of a new method, at best and at worst"
+  },
+  {
+   "q": 4,
+   "form": "Exam style",
+   "from": [
+    "B2.4.1",
+    "B2.4.2",
+    "B2.4.3"
+   ],
+   "sl": 6,
+   "hl": 0,
+   "boxes": {
+    "sl": 1,
+    "hl": 0
+   },
+   "mixes": "new code that keeps a row in order; a sort hidden in it",
+   "checks": "a trace, best and worst case, the step that sets the Big O"
+  },
+  {
+   "q": 5,
+   "form": "Trace",
+   "from": [
+    "B2.4.1",
+    "B2.4.2",
+    "B2.4.4",
+    "B2.4.5"
+   ],
+   "sl": 0,
+   "hl": 6,
+   "boxes": {
+    "sl": 0,
+    "hl": 2
+   },
+   "mixes": "a search by halving, as a function that calls itself",
+   "checks": "the calls down, the value up, the pile's height as a Big O"
+  }
+ ],
+ "box_totals": {
+  "sl": 70,
+  "all": 95
+ },
+ "met_again": [
+  {
+   "flat": "B2.4.2",
+   "believes": "Twice the data means twice the work.",
+   "at": [
+    "Q1"
+   ]
+  },
+  {
+   "flat": "B2.4.3",
+   "believes": "Sorts stop when the list is in order.",
+   "at": [
+    "Q1"
+   ]
+  },
+  {
+   "flat": "B2.4.2",
+   "believes": "The numbers must have no gaps.",
+   "at": [
+    "Q2"
+   ]
+  },
+  {
+   "flat": "B2.4.2",
+   "believes": "A missing target returns the nearest.",
+   "at": [
+    "Q5"
+   ]
+  },
+  {
+   "flat": "B2.4.4",
+   "believes": "Recursion is always the better way.",
+   "at": [
+    "Q5"
+   ]
+  },
+  {
+   "flat": "B2.4.5",
+   "believes": "A big input means a tall pile.",
+   "at": [
+    "Q5"
+   ]
+  }
+ ],
+ "new_here": [
+  {
+   "believes": "A faster search makes the job faster.",
+   "at": [
+    "Q4"
+   ]
+  },
+  {
+   "believes": "A linear search starts at the front.",
+   "at": [
+    "Q2"
+   ]
+  }
+ ],
+ "settings": [
+  "sixty-four pairs of slippers in a mess at the door of a party",
+  "footprints at the doors of a corridor that was washed an hour before",
+  "two rows of slippers, each in order, joined into one row",
+  "a late guest whose pair goes into a row that is in order"
+ ],
+ "facts": [
+  {
+   "claim": "In a study of 140 pupils in eight Grade 7 mathematics classes, each pupil practised some kinds of problem mixed with other kinds, and other kinds in one block. On a test two weeks later, which was not announced, the mean score was 72 per cent for the kinds practised mixed and 38 per cent for the kinds practised in a block.",
+   "source": "D. Rohrer, R. F. Dedrick and K. Burgess, The benefit of interleaved mathematics practice is not limited to superficially similar kinds of problems, Psychonomic Bulletin and Review 21 (2014), pages 1323 to 1330",
+   "url": "https://link.springer.com/article/10.3758/s13423-014-0588-3",
+   "seen_at": "https://ies.ed.gov/ncee/wwc/Study/80702"
+  },
+  {
+   "claim": "Joining two rows that are in order is one of the oldest programs that survive. John von Neumann wrote it in 1945 for the EDVAC, a computer that was not yet built.",
+   "source": "D. E. Knuth, Von Neumann's first computer program, Computing Surveys 2 (1970), pages 247 to 260",
+   "url": "https://fermatslibrary.com/s/von-neumanns-first-computer-program"
+  },
+  {
+   "claim": "Python stops a recursion at a depth of 1,000 unless the limit is changed, and raises RecursionError.",
+   "source": "Python documentation, sys.setrecursionlimit",
+   "url": "https://docs.python.org/3/library/sys.html#sys.setrecursionlimit"
+  }
+ ],
+ "short": {
+  "B2.4.1": "Big O",
+  "B2.4.2": "Searching",
+  "B2.4.3": "Sorting",
+  "B2.4.4": "Recursion",
+  "B2.4.5": "Tracing recursion"
+ }
+}

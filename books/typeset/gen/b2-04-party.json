@@ -1,0 +1,120 @@
+{
+ "doors": [
+  101,
+  102,
+  103,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  115,
+  116,
+  117,
+  118,
+  119
+ ],
+ "trails": [
+  {
+   "name": "A",
+   "places": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "name": "B",
+   "places": [
+    7,
+    11,
+    9,
+    10
+   ]
+  },
+  {
+   "name": "C",
+   "places": [
+    15,
+    14,
+    13
+   ]
+  },
+  {
+   "name": "D",
+   "places": [
+    7,
+    11,
+    5
+   ]
+  }
+ ],
+ "rows": [
+  [
+   25,
+   30,
+   33,
+   36
+  ],
+  [
+   28,
+   38,
+   41,
+   44
+  ]
+ ],
+ "eight": [
+  25,
+  28,
+  30,
+  33,
+  36,
+  38,
+  41,
+  44
+ ],
+ "selection_eight": 28,
+ "late": 34,
+ "py_add": [
+  "def add(a, x):",
+  "    a.append(x)",
+  "    i = len(a) - 1",
+  "    while i > 0 and a[i - 1] > x:",
+  "        a[i] = a[i - 1]",
+  "        i = i - 1",
+  "    a[i] = x"
+ ],
+ "jv_add": [
+  "static void add(int[] a, int n, int x) {",
+  "    int i = n;",
+  "    while (i > 0 && a[i - 1] > x) {",
+  "        a[i] = a[i - 1];",
+  "        i = i - 1;",
+  "    }",
+  "    a[i] = x;",
+  "}"
+ ],
+ "py_find": [
+  "def find(a, x, low, high):",
+  "    if low > high:",
+  "        return -1",
+  "    mid = (low + high) // 2",
+  "    if a[mid] == x:",
+  "        return mid",
+  "    if a[mid] < x:",
+  "        return find(a, x, mid + 1, high)",
+  "    return find(a, x, low, mid - 1)"
+ ],
+ "jv_find_head": "static int find(int[] a, int x, int low, int high)",
+ "first_call": [
+  0,
+  7
+ ],
+ "million": "1,000,000"
+}

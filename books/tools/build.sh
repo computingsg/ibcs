@@ -12,6 +12,7 @@ python3 code/make_b2_0401_data.py       # flat B2.4.1: counts the comparisons of
 python3 code/make_b2_0403_data.py       # flat B2.4.3: runs the printed sorts and counts their looks and swaps
 python3 code/make_b2_0404_data.py       # flat B2.4.4: runs the printed recursion and watches its pile of calls
 python3 code/make_b2_0405_data.py       # flat B2.4.5: runs the printed functions and keeps every call and its return
+python3 code/make_b2_04_party_data.py   # the block party of B2.4: the trails, the rows and the listings of the mixed review
 sh tools/get-fonts.sh                   # the open fonts, checked by checksum
 
 # The plans are read from blueprint/, so the root of every Typst run is the books folder.
@@ -27,7 +28,7 @@ mkdir -p build
 typst compile --root . --font-path typeset/fonts/ttf --ignore-system-fonts typeset/floor-b2-04.typ build/blk-b2-floor-04.pdf
 echo "Built books/build/blk-b2-floor-04.pdf"
 
-# the pages against the plan: pages, questions, marks, doors, letters
+# the pages against the plan: pages, questions, marks, doors, letters, and the block party
 node tools/check-pages.js typeset/sample.typ typeset/floor-b2-04.typ
 
 # Typst writes the time into each PDF. Put back the samples whose pages did not change.

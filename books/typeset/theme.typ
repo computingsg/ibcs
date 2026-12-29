@@ -88,17 +88,18 @@
 
 // a question: number plate, tags, text, marks
 #let qn = counter("q")
-#let q(body, f: none, d: none, m: none, hl: false, bug: false) = {
+#let q(body, f: none, d: none, m: none, hl: false, bug: false, tail: none) = {
   qn.step()
   block(above: 1.15em, below: 0.75em, width: 100%,
     grid(columns: (8.8mm, 1fr, 9mm), column-gutter: 0pt, align: (left + top, left + top, right + bottom),
       context box(width: 6.4mm, height: 5.6mm, fill: blocks.at(blk.get()).tint, stroke: 0.8pt + blocks.at(blk.get()).deep, radius: 1.6pt,
         align(center + horizon, cond(qn.display(), weight: 700, size: 9.4pt, track: 0em))),
       {
-        if f != none or d != none or hl {
+        if f != none or d != none or hl or tail != none {
           block(below: 0.5em, {
             if f != none { form(f); h(5pt) }
             if hl { box(fill: ink, radius: 1.6pt, inset: (x: 3.6pt, y: 1.5pt), baseline: 16%, cond([KIASU ROUND], weight: 700, size: 6.9pt, fill: white, track: 0.07em)); h(5pt) }
+            if tail != none { tail; h(5pt) }
             if d != none { dial(d) }
             if bug { h(6pt); context box(height: 2.6mm, baseline: 0%, clip: false, move(dy: -1.9mm, cicak(h: 6.4mm, turn: 62deg, fill: blocks.at(blk.get()).deep))) }
           })
