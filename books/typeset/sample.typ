@@ -172,7 +172,7 @@
     room(6, [Jio a friend], [set your own question], [Swap books and mark.]),
     table.cell(colspan: 2, room(7, [Knock next door], [other points of view], [The same idea, as an engineer, a tester or a boss sees it.])),
     room(8, [Down the chute], [ideas to throw away], [Wrong, but they sound right.]),
-    room(9, [Letterbox], [mail from other flats], [Where the idea turns up next.]),
+    room(9, [Letterbox], [mail from other flats], [Where it turns up next.]),
     table.cell(colspan: 2, room(10, [Double confirm], [check yourself], [Mark your work on the site, then colour your window.])),
     room(11, [Lobang], [exam tips], [What earns the marks.]),
     room(12, [Relak one corner], [a game or a joke], [You have earned it.]),
@@ -243,7 +243,7 @@
         ("10", [The examiner], [What earns the marks?]),
       ).map(((n, who, asks)) => (miniplate[\##n], text(weight: 600, size: 8.8pt, who), text(size: 8.6pt, fill: c.deep, asks))).flatten())
     v(0.6mm)
-    text(size: 8.5pt, fill: soft-ink)[A flat opens four or five of these doors. Over a floor you meet all ten.]
+    text(size: 8.5pt, fill: soft-ink)[A flat opens two to five of these doors, by its size. Over a block you meet all ten.]
     v(1.4mm)
     block(width: 100%, stroke: 0.8pt + ink, radius: 3pt, inset: (x: 7pt, y: 6pt), {
       set par(leading: 0.5em)
@@ -711,7 +711,7 @@ When all four ticks are in the last column, the flat is yours.
   },
   {
     sec([Knock next door], [doors opened here])
-    text(size: 8.7pt)[#miniplate[\#01] #miniplate[\#03] #miniplate[\#05] #miniplate[\#06] #miniplate[\#07] #h(3pt) The other five open in \#04-01 and \#04-03, so each floor shows all ten.]
+    text(size: 8.7pt)[#miniplate[\#01] #miniplate[\#03] #miniplate[\#05] #miniplate[\#06] #miniplate[\#07] #h(3pt) The other five open in \#04-01 and \#04-03, so this floor shows all ten.]
     sec([Time], [two lessons and one homework])
     {
       set text(size: 8.7pt)

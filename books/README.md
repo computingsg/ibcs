@@ -20,15 +20,19 @@ Sample pages: [sample/same-same-but-different-sample-pages.pdf](sample/same-same
 | Floor | Sub-topic, such as B2.4 | 25 |
 | Flat | Understanding, such as B2.4.2 | 112, of which 44 are HL only |
 
-Blk B2 #04-02 is B2.4.2, and its door code is `B2-0402`. A flat has 4, 6 or 8 pages, which gives 754 pages
-in eight booklets, or 466 pages for an SL build.
+Blk B2 #04-02 is B2.4.2, and its door code is `B2-0402`.
+
+A flat has 4, 6 or 8 pages. The size comes from the idea, and is then cut to what the flat's share of class
+time allows, using the hours that the IB gives each topic. That gives 712 pages in eight booklets, or 434 pages
+for an SL build. Run `node books/tools/check.js` to see the table for each block.
 
 ## What is in this folder
 
 | Path | What it holds |
 | --- | --- |
-| `blueprint/flats.json` | One entry for each flat: code, title, level, kind of idea, pages |
-| `blueprint/registers.json` | The fixed parts of every flat: 12 rooms, 4 landings, 11 forms of question, 10 doors, 7 kinds of idea with their dials, and the estate words |
+| `blueprint/flats.json` | One entry for each flat: code, title, level, kind of idea, class minutes, pages |
+| `blueprint/hours.json` | The class hours of each topic, and the rule that turns them into a limit on pages |
+| `blueprint/registers.json` | The fixed parts of every flat: 12 rooms, 3 sizes, 4 landings, 11 forms of question, 10 doors, 7 kinds of idea with their dials, and the estate words |
 | `blueprint/maps/` | The plan of a flat: what each question changes and what it keeps, the doors, the letters, the wrong ideas. One file so far |
 | `blueprint/settings.json` | The register of settings, so that no case from another computing.sg course is used again |
 | `code/` | The listings that the pages print, in Python and Java, and the script that runs them |
@@ -45,7 +49,8 @@ sh books/tools/build.sh
 This needs Node, Python 3, a JDK, [Typst](https://typst.app) 0.15, curl and sha256sum. It does four things:
 
 1. `node books/tools/check.js` compares `flats.json` with the site's own syllabus map in `content/modules.js`,
-   checks every flat map against the rules of a flat, and writes `typeset/gen/estate.json`.
+   works out each flat's class time and page limit, checks every flat map against the rules of a flat, and
+   writes `typeset/gen/estate.json`.
 2. `python3 books/code/make_sample_data.py` runs the printed Python and Java, makes sure that they agree,
    and writes `typeset/gen/b2-0402.json`.
 3. `sh books/tools/get-fonts.sh` downloads the open fonts and checks each file.
