@@ -1,0 +1,81 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. No answers are kept in this repository.",
+ "code": "B2.4.3",
+ "door": "B2-0403",
+ "title": "Bubble sort and selection sort",
+ "level": "SL and HL",
+ "kind": "procedure",
+ "has_code": true,
+ "pages": 8,
+ "time": "two lessons and one homework",
+ "before": ["B2.2.2", "B2.3.3", "B2.4.1"],
+ "goals": [
+  "write a bubble sort and a selection sort",
+  "trace either one, with the list after every pass",
+  "give their time and space complexity, from counts",
+  "choose between them for a given list, with a reason"
+ ],
+ "can": ["write both sorts", "trace them pass by pass", "count looks and swaps", "choose one, with a reason"],
+ "shown_as": ["picture", "table", "code", "words", "numbers"],
+ "questions": [
+  {"q": 1, "landing": 1, "form": "Compare", "dial": "the sort: bubble or selection", "keeps": "the row of six pairs; pass 1 only", "marks": 4},
+  {"q": 2, "landing": 1, "form": "Trace", "dial": "the pass: from the second to the last", "tag": "the pass", "keeps": "the row; bubble sort", "marks": 3},
+  {"q": 3, "landing": 1, "form": "Trace", "dial": "how the trace is kept: by `i` and `small`", "tag": "how the trace is kept", "keeps": "the row; selection sort", "marks": 3},
+  {"q": 4, "landing": 1, "form": "Translate", "dial": "the language, so the swap: one line or three", "tag": "the language", "keeps": "what a swap must do", "marks": 3, "bug": true},
+  {"q": 5, "landing": 2, "form": "Predict", "label": "Agak-agak, then count", "dial": "the starting order of the six sizes", "tag": "the starting order", "keeps": "the sizes and both sorts", "marks": 4},
+  {"q": 6, "landing": 2, "form": "Can or not?", "dial": "where each walk ends: `- p` is deleted", "tag": "where each walk ends", "keeps": "the rest of bubble sort", "marks": 2},
+  {"q": 7, "landing": 2, "form": "Sabo", "dial": "one number: `- 1` is deleted", "tag": "one number in line 4", "keeps": "the rest of bubble sort", "marks": 2, "bug": true},
+  {"q": 8, "landing": 2, "form": "Like that also can?", "dial": "one flag: stop after a pass with no swap", "tag": "one flag", "keeps": "the rows of question 5", "marks": 4},
+  {"q": 9, "landing": 2, "form": "Why like that?", "dial": "the question: from how many to why", "tag": "from how many to why", "keeps": "the counts of question 5", "marks": 3, "kiasu": true},
+  {"q": 10, "landing": 2, "form": "Gostan", "dial": "the direction: from the row back to the sort", "tag": "the direction of the question", "keeps": "two passes of each sort", "marks": 3},
+  {"q": 11, "landing": 3, "form": "Zhng it", "dial": "the kind of data: text with capital letters", "tag": "the kind of data", "keeps": "bubble sort", "marks": 3, "setting": "the names of the Wi-Fi networks along a corridor"},
+  {"q": 12, "landing": 3, "form": "Can or not?", "dial": "where the sorted row is built: in a second list", "tag": "where the row is built", "keeps": "the idea of selection sort", "marks": 3},
+  {"q": 13, "landing": 3, "form": "Predict", "dial": "how much must be in order: the top three only", "tag": "how much must be in order", "keeps": "selection sort", "marks": 3, "setting": "an arcade machine that shows the three best scores of the day"},
+  {"q": 14, "landing": 4, "form": "Exam style", "dial": "setting, data, direction and task, all at once", "keeps": "nothing: this is the exam", "marks": 10, "setting": "a paper drive in which each floor's old newspapers are weighed"}
+ ],
+ "doors": [
+  {"door": 3, "form": "Sabo", "marks": 2},
+  {"door": 5, "form": "Compare", "marks": 2, "setting": "a bus depot that parks its buses in order of service number"},
+  {"door": 8, "form": "Translate", "marks": 2, "setting": "a fruit stall auntie who picks the best mango, then the best of the rest"},
+  {"door": 9, "form": "Why like that?", "marks": 2}
+ ],
+ "letters": [
+  {"from": "B2.4.2", "as": "Binary search", "marks": 2},
+  {"from": "B2.4.1", "as": "Big O", "marks": 2},
+  {"from": "B3", "marks": 1},
+  {"from": "B4", "as": "HL only", "marks": 0, "hl": true}
+ ],
+ "wrong_ideas": [
+  {"believes": "A bubble pass puts the smallest first.", "caught_at": ["Q1", "Q10"]},
+  {"believes": "Sorts stop when the list is in order.", "caught_at": ["worked example", "Q2", "Q8"]},
+  {"believes": "Fewer swaps, fewer comparisons.", "caught_at": ["Q5", "Q14(d)"]},
+  {"believes": "Backwards is always the worst start.", "caught_at": ["Q5", "Q9"]},
+  {"believes": "A nearly sorted list is always quick.", "caught_at": ["Q8", "Q14(d)"]},
+  {"believes": "A swap is two assignments.", "caught_at": ["Q4"]},
+  {"believes": "A list in order was sorted correctly.", "caught_at": ["Q4"]},
+  {"believes": "One line of code is one step.", "caught_at": ["Q12"]}
+ ],
+ "settings": [
+  "five pairs of slippers in a mess outside a flat door",
+  "the names of the Wi-Fi networks along a corridor",
+  "an arcade machine that shows the three best scores of the day",
+  "a paper drive in which each floor's old newspapers are weighed",
+  "a bus depot that parks its buses in order of service number",
+  "a fruit stall auntie who picks the best mango, then the best of the rest",
+  "a stack of prata that is put in order with a flipper (Prata flip)"
+ ],
+ "built_on_the_site": "Lesson B2.4.3 on the site ranks the runners of a sports day and has a sorting dance floor to step through. The flat points to both and does not repeat the site's activities.",
+ "facts": [
+  {
+   "claim": "The earliest analysis of this sort that has been found is from 1956, and it called the method sorting by exchange. The name bubble sort seems to appear in print first in 1962. Donald Knuth found little to recommend the method.",
+   "source": "Owen Astrachan, Bubble Sort: An Archaeological Algorithmic Analysis, SIGCSE 2003",
+   "url": "https://users.cs.duke.edu/~ola/bubble/bubble.html"
+  },
+  {
+   "claim": "Bill Gates was one of the two authors of a research paper on putting a stack in order by flips, published in 1979. The fewest flips that are always enough for a tall stack are still not known.",
+   "source": "W. H. Gates and C. H. Papadimitriou, Bounds for sorting by prefix reversal, Discrete Mathematics 27 (1979), pages 47 to 57",
+   "url": "https://doi.org/10.1016/0012-365X(79)90068-2",
+   "seen_at": "https://en.wikipedia.org/wiki/Pancake_sorting"
+  }
+ ]
+}

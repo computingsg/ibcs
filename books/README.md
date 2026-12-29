@@ -14,8 +14,8 @@ first flats of the first booklet.
   four pages with no code, and its key plan.
 
 The first booklet is Blk B2 floor 04, algorithms: five flats and a mixed review, 36 pages. Its flats are
-written one by one in `typeset/flats/`: B2.4.1 (Big O) and B2.4.2 (linear and binary search) are done. The
-booklet joins the samples when all five are.
+written one by one in `typeset/flats/`: B2.4.1 (Big O), B2.4.2 (linear and binary search) and B2.4.3 (bubble
+sort and selection sort) are done. The booklet joins the samples when all five are.
 
 The QR code on a flat opens [computing.sg/ibcs/books/](https://computing.sg/ibcs/books/), which is `index.html`
 in this folder. It lists the samples. The answers and practice for each flat are added there floor by floor,
@@ -66,6 +66,8 @@ This needs Node, Python 3, a JDK, [Typst](https://typst.app) 0.15, curl and sha2
    and writes `typeset/gen/b2-0402.json`. `python3 books/code/make_a1_0304_data.py` checks the numbers of
    flat A1.3.4 against a small model of its doorbell, and writes `typeset/gen/a1-0304.json`.
    `python3 books/code/make_b2_0401_data.py` counts the comparisons that the printed code of flat B2.4.1 makes.
+   `python3 books/code/make_b2_0403_data.py` runs the two printed sorts of flat B2.4.3 on rows that count
+   every comparison and every swap.
 3. `sh books/tools/get-fonts.sh` downloads the open fonts and checks each file.
 4. Typst sets the pages. `typeset/flat.typ` reads a flat's plan and makes the opener, the tags and marks of
    every question, the doors, the letters and the whole key plan. The flat's own file in `typeset/flats/`

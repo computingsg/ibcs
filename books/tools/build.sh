@@ -9,6 +9,7 @@ node tools/check.js                     # the blueprint against the syllabus map
 python3 code/make_sample_data.py        # runs the printed Python and Java
 python3 code/make_a1_0304_data.py       # checks the numbers of flat A1.3.4 against its model
 python3 code/make_b2_0401_data.py       # flat B2.4.1: counts the comparisons of the printed code
+python3 code/make_b2_0403_data.py       # flat B2.4.3: runs the printed sorts and counts their looks and swaps
 sh tools/get-fonts.sh                   # the open fonts, checked by checksum
 
 # The plans are read from blueprint/, so the root of every Typst run is the books folder.

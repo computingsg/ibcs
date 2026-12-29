@@ -1,0 +1,329 @@
+{
+ "door": [
+  40,
+  28,
+  43,
+  34,
+  37
+ ],
+ "bubble": {
+  "steps": [
+   {
+    "row": [
+     40,
+     28,
+     43,
+     34,
+     37
+    ],
+    "at": 0,
+    "swap": true
+   },
+   {
+    "row": [
+     28,
+     40,
+     43,
+     34,
+     37
+    ],
+    "at": 1,
+    "swap": false
+   },
+   {
+    "row": [
+     28,
+     40,
+     43,
+     34,
+     37
+    ],
+    "at": 2,
+    "swap": true
+   },
+   {
+    "row": [
+     28,
+     40,
+     34,
+     43,
+     37
+    ],
+    "at": 3,
+    "swap": true
+   }
+  ],
+  "passes": [
+   {
+    "row": [
+     28,
+     40,
+     34,
+     37,
+     43
+    ],
+    "looks": 4,
+    "swaps": 3
+   },
+   {
+    "row": [
+     28,
+     34,
+     37,
+     40,
+     43
+    ],
+    "looks": 3,
+    "swaps": 2
+   },
+   {
+    "row": [
+     28,
+     34,
+     37,
+     40,
+     43
+    ],
+    "looks": 2,
+    "swaps": 0
+   },
+   {
+    "row": [
+     28,
+     34,
+     37,
+     40,
+     43
+    ],
+    "looks": 1,
+    "swaps": 0
+   }
+  ],
+  "looks": 10,
+  "swaps": 5
+ },
+ "selection": {
+  "picks": [
+   {
+    "row": [
+     40,
+     28,
+     43,
+     34,
+     37
+    ],
+    "fill": 0,
+    "small": 1,
+    "swaps": 1,
+    "looks": 4
+   },
+   {
+    "row": [
+     28,
+     40,
+     43,
+     34,
+     37
+    ],
+    "fill": 1,
+    "small": 3,
+    "swaps": 1,
+    "looks": 3
+   },
+   {
+    "row": [
+     28,
+     34,
+     43,
+     40,
+     37
+    ],
+    "fill": 2,
+    "small": 4,
+    "swaps": 1,
+    "looks": 2
+   },
+   {
+    "row": [
+     28,
+     34,
+     37,
+     40,
+     43
+    ],
+    "fill": 3,
+    "small": 3,
+    "swaps": 0,
+    "looks": 1
+   }
+  ],
+  "end": [
+   28,
+   34,
+   37,
+   40,
+   43
+  ],
+  "looks": 10,
+  "swaps": 3
+ },
+ "turn": [
+  38,
+  26,
+  31
+ ],
+ "rack": [
+  36,
+  41,
+  25,
+  44,
+  30,
+  38
+ ],
+ "orders": {
+  "A": [
+   25,
+   30,
+   36,
+   38,
+   41,
+   44
+  ],
+  "B": [
+   44,
+   41,
+   38,
+   36,
+   30,
+   25
+  ],
+  "C": [
+   30,
+   36,
+   38,
+   41,
+   44,
+   25
+  ],
+  "D": [
+   44,
+   25,
+   30,
+   36,
+   38,
+   41
+  ]
+ },
+ "after_two": {
+  "bubble": [
+   27,
+   31,
+   33,
+   24,
+   39,
+   45
+  ],
+  "selection": [
+   24,
+   27,
+   45,
+   31,
+   39,
+   33
+  ]
+ },
+ "prata": {
+  "stack": [
+   4,
+   1,
+   5,
+   2,
+   3
+  ],
+  "best": 4,
+  "plain": 7,
+  "hardest": 5
+ },
+ "py_bubble": [
+  "def bubble_sort(a):",
+  "    n = len(a)",
+  "    for p in range(n - 1):",
+  "        for i in range(n - 1 - p):",
+  "            if a[i] > a[i + 1]:",
+  "                a[i], a[i + 1] = a[i + 1], a[i]"
+ ],
+ "py_selection": [
+  "def selection_sort(a):",
+  "    n = len(a)",
+  "    for i in range(n - 1):",
+  "        small = i",
+  "        for j in range(i + 1, n):",
+  "            if a[j] < a[small]:",
+  "                small = j",
+  "        if small != i:",
+  "            a[i], a[small] = a[small], a[i]"
+ ],
+ "jv_bubble": [
+  "static void bubbleSort(int[] a) {",
+  "    int n = a.length;",
+  "    for (int p = 0; p < n - 1; p++) {",
+  "        for (int i = 0; i < n - 1 - p; i++) {",
+  "            if (a[i] > a[i + 1]) {",
+  "                int spare = a[i];",
+  "                a[i] = a[i + 1];",
+  "                a[i + 1] = spare;",
+  "            }",
+  "        }",
+  "    }",
+  "}"
+ ],
+ "jv_selection": [
+  "static void selectionSort(int[] a) {",
+  "    int n = a.length;",
+  "    for (int i = 0; i < n - 1; i++) {",
+  "        int small = i;",
+  "        for (int j = i + 1; j < n; j++) {",
+  "            if (a[j] < a[small]) {",
+  "                small = j;",
+  "            }",
+  "        }",
+  "        if (small != i) {",
+  "            int spare = a[i];",
+  "            a[i] = a[small];",
+  "            a[small] = spare;",
+  "        }",
+  "    }",
+  "}"
+ ],
+ "py_stop": [
+  "def bubble_sort_stop(a):",
+  "    n = len(a)",
+  "    for p in range(n - 1):",
+  "        swapped = False",
+  "        for i in range(n - 1 - p):",
+  "            if a[i] > a[i + 1]:",
+  "                a[i], a[i + 1] = a[i + 1], a[i]",
+  "                swapped = True",
+  "        if not swapped:",
+  "            return"
+ ],
+ "jv_stop": [
+  "static void bubbleSortStop(int[] a) {",
+  "    int n = a.length;",
+  "    for (int p = 0; p < n - 1; p++) {",
+  "        boolean swapped = false;",
+  "        for (int i = 0; i < n - 1 - p; i++) {",
+  "            if (a[i] > a[i + 1]) {",
+  "                int spare = a[i];",
+  "                a[i] = a[i + 1];",
+  "                a[i + 1] = spare;",
+  "                swapped = true;",
+  "            }",
+  "        }",
+  "        if (!swapped) {",
+  "            return;",
+  "        }",
+  "    }",
+  "}"
+ ]
+}
