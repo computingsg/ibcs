@@ -1,0 +1,77 @@
+# Books
+
+Plans and sample pages for a workbook series that goes with this site. The working title is
+**Same Same But Different**. The idea: each of the 112 understandings of the course is a flat in a housing
+estate, and a learner practises it by changing one thing at a time and by looking at it from other people's
+points of view.
+
+**What exists today:** a blueprint of all 112 flats, the design of the pages, and twelve typeset sample pages
+for one flat, linear and binary search (B2.4.2). No other flat is written. The companion web activities are
+planned and not built, so the QR code and the address `computing.sg/ibcs/books/?u=B2.4.2` on the sample pages
+do not open an activity yet.
+
+Sample pages: [sample/same-same-but-different-sample-pages.pdf](sample/same-same-but-different-sample-pages.pdf)
+
+## The estate
+
+| Book word | Course word | How many |
+| --- | --- | --- |
+| Block | Topic, A1 to B4 | 8 |
+| Floor | Sub-topic, such as B2.4 | 25 |
+| Flat | Understanding, such as B2.4.2 | 112, of which 44 are HL only |
+
+Blk B2 #04-02 is B2.4.2, and its door code is `B2-0402`.
+
+A flat has 4, 6 or 8 pages. The size comes from the idea, and is then cut to what the flat's share of class
+time allows, using the hours that the IB gives each topic. That gives 712 pages in eight booklets, or 434 pages
+for an SL build. Run `node books/tools/check.js` to see the table for each block.
+
+## What is in this folder
+
+| Path | What it holds |
+| --- | --- |
+| `blueprint/flats.json` | One entry for each flat: code, title, level, kind of idea, class minutes, pages |
+| `blueprint/hours.json` | The class hours of each topic, and the rule that turns them into a limit on pages |
+| `blueprint/registers.json` | The fixed parts of every flat: 12 rooms, 3 sizes, 4 landings, 11 forms of question, 10 doors, 7 kinds of idea with their dials, and the estate words |
+| `blueprint/maps/` | The plan of a flat: what each question changes and what it keeps, the doors, the letters, the wrong ideas. One file so far |
+| `blueprint/settings.json` | The register of settings, so that no case from another computing.sg course is used again |
+| `code/` | The listings that the pages print, in Python and Java, and the script that runs them |
+| `typeset/` | The page design (`theme.typ`), the sample pages (`sample.typ`), the art, and the generated data in `gen/` |
+| `tools/` | `build.sh` builds the sample, `check.js` checks the blueprint, `get-fonts.sh` downloads the fonts |
+| `sample/` | The built sample pages |
+
+## Build the sample
+
+```sh
+sh books/tools/build.sh
+```
+
+This needs Node, Python 3, a JDK, [Typst](https://typst.app) 0.15, curl and sha256sum. It does four things:
+
+1. `node books/tools/check.js` compares `flats.json` with the site's own syllabus map in `content/modules.js`,
+   works out each flat's class time and page limit, checks every flat map against the rules of a flat, and
+   writes `typeset/gen/estate.json`.
+2. `python3 books/code/make_sample_data.py` runs the printed Python and Java, makes sure that they agree,
+   and writes `typeset/gen/b2-0402.json`.
+3. `sh books/tools/get-fonts.sh` downloads the open fonts and checks each file.
+4. Typst sets the pages.
+
+## Rules
+
+- **Our own words.** Goals, questions and mark schemes are written from scratch. Syllabus codes are used as
+  references only. Nothing is copied from the IB's guide, specimen papers or case study.
+- **Not an IB publication.** This work has been developed independently from and is not endorsed by the
+  International Baccalaureate (IB). The title of a book does not use the IB's name.
+- **No answers here.** Answers, mark schemes and the scripts that check them are kept out of this repository.
+  Teachers can ask for them.
+- **Code that runs.** Every listing on a page is a file in `code/`, and every number on a page comes from running it.
+- **New settings only.** Before a setting goes into a flat, search `blueprint/settings.json`, the other
+  computing.sg sites and the H2, G3 and G0 books. A flat may build on its own lesson on this site, and says so.
+- **Estate words are labels.** Questions are in standard English, and a plain label sits beside every estate word.
+- **Addresses do not change.** Once a book is printed, the address of a flat on the site stays as it is.
+- **Spelling.** As on the site: organize and recognize, with analyse, colour and centre.
+
+## Licence
+
+The text, pictures and code in this folder are under CC BY-NC-SA 4.0, like the rest of this repository.
+See [LICENSE.md](../LICENSE.md). The fonts keep their own licence, the SIL Open Font License 1.1.

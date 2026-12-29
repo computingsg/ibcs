@@ -1,0 +1,130 @@
+{
+ "doors": [
+  101,
+  102,
+  103,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  115,
+  116,
+  117,
+  118,
+  119
+ ],
+ "worked": {
+  "target": 116,
+  "rows": [
+   {
+    "low": 0,
+    "high": 15,
+    "mid": 7,
+    "value": 109,
+    "act": "right"
+   },
+   {
+    "low": 8,
+    "high": 15,
+    "mid": 11,
+    "value": 115,
+    "act": "right"
+   },
+   {
+    "low": 12,
+    "high": 15,
+    "mid": 13,
+    "value": 117,
+    "act": "left"
+   },
+   {
+    "low": 12,
+    "high": 12,
+    "mid": 12,
+    "value": 116,
+    "act": "found"
+   }
+  ],
+  "index": 12,
+  "reads": 4
+ },
+ "turn": {
+  "target": 102
+ },
+ "l1": {
+  "A": [
+   101,
+   102,
+   103,
+   105,
+   106,
+   107,
+   108,
+   109
+  ],
+  "B": [
+   106,
+   101,
+   109,
+   103,
+   108,
+   102,
+   107,
+   105
+  ],
+  "target": 108
+ },
+ "linear_reads": 13,
+ "py": [
+  "def binary_search(items, target):",
+  "    low = 0",
+  "    high = len(items) - 1",
+  "    while low <= high:",
+  "        mid = (low + high) // 2",
+  "        if items[mid] == target:",
+  "            return mid",
+  "        elif items[mid] < target:",
+  "            low = mid + 1",
+  "        else:",
+  "            high = mid - 1",
+  "    return -1"
+ ],
+ "jv": [
+  "static int binarySearch(int[] items, int target) {",
+  "    int low = 0;",
+  "    int high = items.length - 1;",
+  "    while (low <= high) {",
+  "        int mid = (low + high) / 2;",
+  "        if (items[mid] == target) {",
+  "            return mid;",
+  "        } else if (items[mid] < target) {",
+  "            low = mid + 1;",
+  "        } else {",
+  "            high = mid - 1;",
+  "        }",
+  "    }",
+  "    return -1;",
+  "}"
+ ],
+ "lin": [
+  "def linear_search(items, target):",
+  "    for i in range(len(items)):",
+  "        if items[i] == target:",
+  "            return i",
+  "    return -1"
+ ],
+ "jlin": [
+  "static int linearSearch(int[] items, int target) {",
+  "    for (int i = 0; i < items.length; i++) {",
+  "        if (items[i] == target) {",
+  "            return i;",
+  "        }",
+  "    }",
+  "    return -1;",
+  "}"
+ ]
+}
