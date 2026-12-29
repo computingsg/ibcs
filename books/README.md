@@ -5,12 +5,16 @@ Plans and sample pages for a workbook series that goes with this site. The worki
 estate, and a learner practises it by changing one thing at a time and by looking at it from other people's
 points of view.
 
-**What exists today:** a blueprint of all 112 flats, the design of the pages, and twelve typeset sample pages
-for one flat, linear and binary search (B2.4.2). No other flat is written. The companion web activities are
-planned and not built, so the QR code and the address `computing.sg/ibcs/books/?u=B2.4.2` on the sample pages
-do not open an activity yet.
+**What exists today:** a blueprint of all 112 flats, the design of the pages, and two typeset samples.
 
-Sample pages: [sample/same-same-but-different-sample-pages.pdf](sample/same-same-but-different-sample-pages.pdf)
+- [Linear and binary search](sample/same-same-but-different-sample-pages.pdf) (B2.4.2): twelve pages. A flat of
+  eight pages with code in Python and Java, the opener of its block, a guide to the estate and the teacher's key plan.
+- [Polling or interrupts?](sample/same-same-but-different-sample-flat-a1-0304.pdf) (A1.3.4): five pages. A flat of
+  four pages with no code, and its key plan.
+
+The QR code on a flat opens [computing.sg/ibcs/books/](https://computing.sg/ibcs/books/), which is `index.html`
+in this folder. It lists the samples. The answers and practice for each flat are added there floor by floor,
+and Blk B2 floor 04, algorithms, comes first.
 
 ## The estate
 
@@ -33,14 +37,15 @@ for an SL build. Run `node books/tools/check.js` to see the table for each block
 | `blueprint/flats.json` | One entry for each flat: code, title, level, kind of idea, class minutes, pages |
 | `blueprint/hours.json` | The class hours of each topic, and the rule that turns them into a limit on pages |
 | `blueprint/registers.json` | The fixed parts of every flat: 12 rooms, 3 sizes, 4 landings, 11 forms of question, 10 doors, 7 kinds of idea with their dials, and the estate words |
-| `blueprint/maps/` | The plan of a flat: what each question changes and what it keeps, the doors, the letters, the wrong ideas. One file so far |
+| `blueprint/maps/` | The plan of a flat: what each question changes and what it keeps, the doors, the letters, the wrong ideas. Two files so far |
 | `blueprint/settings.json` | The register of settings, so that no case from another computing.sg course is used again |
-| `code/` | The listings that the pages print, in Python and Java, and the script that runs them |
-| `typeset/` | The page design (`theme.typ`), the sample pages (`sample.typ`), the art, and the generated data in `gen/` |
-| `tools/` | `build.sh` builds the sample, `check.js` checks the blueprint, `get-fonts.sh` downloads the fonts |
+| `code/` | The listings that the pages print, in Python and Java, the model of the doorbell in flat A1.3.4, and the scripts that run them |
+| `typeset/` | The page design (`theme.typ`), the two samples (`sample.typ` and `sample-a1.typ`), the art, and the generated data in `gen/` |
+| `tools/` | `build.sh` builds the samples, `check.js` checks the blueprint, `get-fonts.sh` downloads the fonts |
 | `sample/` | The built sample pages |
+| `index.html` | The page that the QR codes open |
 
-## Build the sample
+## Build the samples
 
 ```sh
 sh books/tools/build.sh
@@ -52,7 +57,8 @@ This needs Node, Python 3, a JDK, [Typst](https://typst.app) 0.15, curl and sha2
    works out each flat's class time and page limit, checks every flat map against the rules of a flat, and
    writes `typeset/gen/estate.json`.
 2. `python3 books/code/make_sample_data.py` runs the printed Python and Java, makes sure that they agree,
-   and writes `typeset/gen/b2-0402.json`.
+   and writes `typeset/gen/b2-0402.json`. `python3 books/code/make_a1_0304_data.py` checks the numbers of
+   flat A1.3.4 against a small model of its doorbell, and writes `typeset/gen/a1-0304.json`.
 3. `sh books/tools/get-fonts.sh` downloads the open fonts and checks each file.
 4. Typst sets the pages.
 

@@ -1,0 +1,275 @@
+{
+  "note": "The plan of one flat: what each question changes and what it keeps. No answers are kept in this repository.",
+  "code": "A1.3.4",
+  "door": "A1-0304",
+  "title": "Polling or interrupts?",
+  "level": "SL and HL",
+  "kind": "design decision",
+  "has_code": false,
+  "pages": 4,
+  "time": "about half a lesson and one homework",
+  "before": [
+    "A1.1.1",
+    "A1.3.1"
+  ],
+  "goals": [
+    "describe how a CPU polls a device, and how a device interrupts a CPU",
+    "count what each method costs in checks, in waiting and in battery",
+    "say which way each of six factors pushes the choice",
+    "evaluate the choice for a device that you have not seen before"
+  ],
+  "shown_as": [
+    "picture",
+    "table",
+    "words",
+    "numbers"
+  ],
+  "questions": [
+    {
+      "q": 1,
+      "landing": 1,
+      "form": "Compare",
+      "dial": "the method: polling or interrupt",
+      "keeps": "the doorbell, the day and the six visitors",
+      "marks": 3
+    },
+    {
+      "q": 2,
+      "landing": 1,
+      "form": "Sabo",
+      "dial": "the press: too short, or far too many",
+      "keeps": "the doorbell and both versions",
+      "marks": 3,
+      "bug": true
+    },
+    {
+      "q": 3,
+      "landing": 2,
+      "form": "Predict",
+      "label": "Agak-agak, then count",
+      "dial": "the gap between checks: 0.01 s up to 10 s",
+      "keeps": "the doorbell and the day",
+      "marks": 3
+    },
+    {
+      "q": 4,
+      "landing": 2,
+      "form": "Can or not?",
+      "dial": "the power source: wall plug or coin cell",
+      "keeps": "the doorbell and the six visitors",
+      "marks": 3
+    },
+    {
+      "q": 5,
+      "landing": 2,
+      "form": "Gostan",
+      "dial": "how often the button is pressed",
+      "keeps": "the coin cell and both versions",
+      "marks": 2,
+      "setting": "a housewarming with 150 guests"
+    },
+    {
+      "q": 6,
+      "landing": 3,
+      "form": "Why like that?",
+      "dial": "how predictable the events are",
+      "keeps": "the choice between the two methods",
+      "marks": 2,
+      "setting": "a game that reads its controller once a frame"
+    },
+    {
+      "q": 7,
+      "landing": 3,
+      "form": "Can or not?",
+      "dial": "who sends the events",
+      "keeps": "one interrupt for every event",
+      "marks": 3,
+      "setting": "a web server and a flood of packets"
+    },
+    {
+      "q": 8,
+      "landing": 4,
+      "form": "Exam style",
+      "dial": "device, power, events and task, all at once",
+      "keeps": "nothing: this is the exam",
+      "marks": 6,
+      "setting": "the digital lock on the gate of a flat"
+    }
+  ],
+  "doors": [
+    {
+      "door": 5,
+      "form": "Compare",
+      "marks": 2,
+      "setting": "a company that sells 20,000 doorbells"
+    },
+    {
+      "door": 8,
+      "form": "Translate",
+      "marks": 2,
+      "setting": "the karung guni man and his horn"
+    },
+    {
+      "door": 9,
+      "form": "Why like that?",
+      "marks": 2,
+      "setting": "a USB mouse that is asked for news"
+    }
+  ],
+  "letters": [
+    {
+      "from": "A1.3.2",
+      "marks": 2
+    },
+    {
+      "from": "B2.3.3",
+      "marks": 1
+    }
+  ],
+  "wrong_ideas": [
+    {
+      "believes": "Interrupts are always better than polling.",
+      "caught_at": [
+        "Q2",
+        "Q5",
+        "Q7"
+      ]
+    },
+    {
+      "believes": "With polling, no event is ever missed.",
+      "caught_at": [
+        "Q2",
+        "Q3"
+      ]
+    },
+    {
+      "believes": "An interrupt costs nothing.",
+      "caught_at": [
+        "Q2",
+        "Q4",
+        "Q7"
+      ]
+    },
+    {
+      "believes": "After an interrupt, the program starts again from the top.",
+      "caught_at": [
+        "worked example",
+        "Q8"
+      ]
+    },
+    {
+      "believes": "Polling is out of date.",
+      "caught_at": [
+        "Q6",
+        "letter B2.3.3"
+      ]
+    },
+    {
+      "believes": "The more often you check, the better.",
+      "caught_at": [
+        "Q3",
+        "Q4"
+      ]
+    }
+  ],
+  "factors": [
+    {
+      "factor": "how often events come",
+      "asked_at": [
+        "Q1",
+        "Q5",
+        "Q7"
+      ]
+    },
+    {
+      "factor": "the work for the CPU",
+      "asked_at": [
+        "Q1",
+        "Q2",
+        "Q7"
+      ]
+    },
+    {
+      "factor": "battery or mains",
+      "asked_at": [
+        "Q4",
+        "Q8",
+        "door 5"
+      ]
+    },
+    {
+      "factor": "how predictable events are",
+      "asked_at": [
+        "Q6",
+        "Q8"
+      ]
+    },
+    {
+      "factor": "how long an event may wait",
+      "asked_at": [
+        "Q3",
+        "Q6",
+        "Q8"
+      ]
+    },
+    {
+      "factor": "security",
+      "asked_at": [
+        "Q2",
+        "Q7"
+      ]
+    }
+  ],
+  "settings": [
+    "a broken doorbell and trips to the door during homework",
+    "a doorbell as a small computer, polled or interrupted, on a wall plug and on a coin cell",
+    "a housewarming with 150 guests",
+    "a game that reads its controller once a frame",
+    "a web server and a flood of packets",
+    "the digital lock on the gate of a flat",
+    "a company that sells 20,000 doorbells",
+    "the karung guni man and his horn",
+    "a USB mouse that is asked for news",
+    "a child in the back seat who asks \"Reach already?\"",
+    "copying a paragraph while a partner taps the desk"
+  ],
+  "found_when_typeset": "The first plan of this flat ran to six pages. To fit four, each question keeps one dial but has two short parts at most, the doors take three lines each, and Jio a friend moves to the teacher's page. The stairs carry 25 marks, not the 30 first planned.",
+  "built_on_the_site": "Lesson A1.3.4 on the site tells the story of a parcel and a doorbell, has a lab that polls the keyboard, a table of factors and six scenarios to sort. The flat carries on from the doorbell and repeats none of the site's activities.",
+  "facts": [
+    {
+      "claim": "A USB device never starts a transfer. The host asks it at a set interval, from 1 to 255 thousandths of a second for low and full speed devices.",
+      "source": "Arm Keil, USB concepts: interrupt transfers",
+      "url": "https://www.keil.com/pack/doc/mw/USB/html/_u_s_b__interrupt__transfers.html"
+    },
+    {
+      "claim": "An ordinary USB mouse is asked for news 125 times a second.",
+      "source": "Jeff Atwood, Mouse DPI and USB polling rate, Coding Horror, 2007",
+      "url": "https://blog.codinghorror.com/mouse-dpi-and-usb-polling-rate/"
+    },
+    {
+      "claim": "Linux begins with interrupts for a network card and switches to polling when packets pour in, so that it does not take one interrupt for every packet.",
+      "source": "The Linux kernel documentation: NAPI",
+      "url": "https://docs.kernel.org/networking/napi.html"
+    },
+    {
+      "claim": "A game loop reads the player's input once on each turn, without waiting for it, then updates the game and draws it.",
+      "source": "Robert Nystrom, Game Programming Patterns: Game Loop",
+      "url": "https://www.gameprogrammingpatterns.com/game-loop.html"
+    },
+    {
+      "claim": "Karung guni men honk and call out as they go between the blocks, and buy newspapers, metal, clothes and other unwanted things.",
+      "source": "National Heritage Board, Roots: Karung Guni and Singapore's Sustainability",
+      "url": "https://www.roots.gov.sg/muse/articles/karung-guni-and-singapores-sustainability"
+    },
+    {
+      "claim": "A lithium coin cell keeps its charge on a shelf for about ten years.",
+      "source": "Panasonic, coin type lithium batteries",
+      "url": "https://www.panasonic.com/global/consumer/battery/coin_lithium_technologies.html"
+    },
+    {
+      "claim": "The doorbell, the lock and the server are invented. Their times and counts are round numbers chosen for clean sums, and code/doorbell_model.py checks every one that the pages print.",
+      "source": "this repository",
+      "url": "https://github.com/computingsg/ibcs/tree/main/books/code"
+    }
+  ]
+}
