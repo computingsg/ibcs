@@ -1,4 +1,4 @@
-/* Code runners: Python (Pyodide in a worker), Java (CheerpJ + javac), SQL (sql.js). */
+/* Code runners: Python (Pyodide in a worker), Java (TeaVM, or CheerpJ + javac on older browsers), SQL (sql.js). */
 (function () {
   'use strict';
   const base = new URL('.', document.currentScript ? document.currentScript.src.replace(/js\/runners\.js.*$/, '') : location.href).href;
@@ -40,7 +40,7 @@
   }
   function stopPython() { if (worker) { worker.terminate(); worker = null; } }
 
-  /* ---------------- Java (CheerpJ) ---------------- */
+  /* ---------------- Java (CheerpJ), for browsers that cannot run TeaVM ---------------- */
   let cjInit = null, runCount = 0, javaBusy = Promise.resolve();
   function loadScript(src) {
     return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load ' + src)); document.head.append(s); });
@@ -66,9 +66,8 @@
     const any = src.match(/class\s+(\w+)/);
     return any ? any[1] : 'Main';
   }
-  function runJava(src, onOut) {
-    if (useTeaVM()) return runJavaTeaVM(src, onOut);
-    const job = javaBusy.then(async () => {
+  async function cheerpjNow(src, onOut) {
+    try {
       onOut('muted', '☕ Warming up the Java engine (the first run takes a little while)…');
       await ensureJava();
       const cons = document.getElementById('console');
@@ -89,14 +88,15 @@
       onOut('out', cons.textContent.replace(/\n$/, ''));
       cons.textContent = '';
       return true;
-    }).catch(e => { onOut('err', 'Java could not start: ' + e.message + '\nCheck your internet connection and try again.'); return false; });
-    javaBusy = job.catch(() => {});
-    return job;
+    } catch (e) { onOut('err', 'Java could not start: ' + e.message + '\nCheck your internet connection and try again.'); return false; }
   }
 
-  /* ---------------- Java (TeaVM), on trial ----------------
-     Opt in with ?java=teavm in the address (?java=cheerpj goes back). The choice lasts for the open tab. */
-  let compiler = null, compilerReady = null, compileId = 0;
+  /* ---------------- Java (TeaVM) ----------------
+     The usual engine. CheerpJ takes over when the browser is too old for it or it cannot start.
+     For testing, ?java=cheerpj or ?java=teavm in the address picks one for the open tab. */
+  let compiler = null, compilerReady = null, compileId = 0, teavmFailed = false;
+  /* a tiny module with a struct type: valid only where WebAssembly has garbage collection */
+  const hasWasmGC = () => { try { return WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 95, 1, 120, 0])); } catch (e) { return false; } };
   function useTeaVM() {
     let want = null;
     try {
@@ -104,7 +104,8 @@
       if (q === 'teavm' || q === 'cheerpj') sessionStorage.setItem('java-engine', q);
       want = q || sessionStorage.getItem('java-engine');
     } catch (e) {}
-    return want === 'teavm';
+    if (want === 'teavm' || want === 'cheerpj') return want === 'teavm';
+    return !teavmFailed && hasWasmGC();
   }
   function startCompiler() {
     compiler = new Worker(base + 'js/java-compile.js');
@@ -125,39 +126,43 @@
     }).join('\n');
     return text + '\n' + n + (n === 1 ? ' error' : ' errors');
   }
-  function runJavaTeaVM(src, onOut, timeoutMs = 20000) {
-    const job = javaBusy.then(async () => {
-      if (!compiler) { onOut('muted', '☕ Warming up the Java engine (the first run takes a little while)…'); startCompiler(); }
-      await compilerReady;
-      const cls = javaMainClass(src), id = ++compileId;
-      onOut('muted', '🔨 Compiling…');
-      const c = await new Promise(res => {
-        const f = e => { if (e.data.t === 'compiled' && e.data.id === id) { compiler.removeEventListener('message', f); res(e.data); } };
-        compiler.addEventListener('message', f); compiler.postMessage({ id, src, cls });
-      });
-      if (!c.ok) { if (c.crash) { compiler.terminate(); compiler = null; } onOut('err', c.crash ? 'The Java compiler stopped: ' + c.crash : javacText(c.diags, src)); return false; }
-      onOut('muted', '▶ Running ' + cls + '…');
-      return new Promise(res => {
-        const w = new Worker(base + 'js/java-run.js'); let out = '', err = '', cut = false;
-        const end = (ok, note) => {
-          clearTimeout(timer); w.terminate();
-          onOut('out', out.replace(/\n$/, '') + (cut ? '\n… (the rest is not shown)' : ''));
-          /* leave out the engine's own lines from a crash report */
-          err = err.split('\n').filter(l => !/^\s+at (Boot__|org\.teavm)\b/.test(l)).join('\n').replace(/\n$/, '');
-          if (/Maximum call stack|too much recursion/.test(note || '')) { note = ''; err += 'Exception in thread "main" java.lang.StackOverflowError'; }
-          onOut('err', err); if (note) onOut('err', note);
-          res(ok);
-        };
-        const timer = setTimeout(() => end(false, `⏱️ Stopped after ${timeoutMs / 1000} seconds. Is there a loop that never ends? (Bit hit the emergency brake.)`), timeoutMs);
-        w.onerror = e => end(false, 'Java could not run: ' + e.message);
-        w.onmessage = e => {
-          const d = e.data;
-          if (d.t === 'done') return end(true, /Maximum call stack|too much recursion/.test(d.err) ? d.err : '');
-          for (const [k, s] of d.parts) { if (k === 'err') err = (err + s).slice(0, 20000); else if (out.length < 200000) out += s; else cut = true; }
-        };
-        w.postMessage({ wasm: c.wasm });
-      });
-    }).catch(e => { onOut('err', 'Java could not start: ' + e.message + '\nCheck your internet connection and try again.'); return false; });
+  async function teavmNow(src, onOut, timeoutMs = 20000) {
+    if (!compiler) { onOut('muted', '☕ Warming up the Java engine (the first run takes a little while)…'); startCompiler(); }
+    try { await compilerReady; } catch (e) { teavmFailed = true; return cheerpjNow(src, onOut); }
+    const cls = javaMainClass(src), id = ++compileId;
+    onOut('muted', '🔨 Compiling…');
+    const c = await new Promise(res => {
+      const f = e => { if (e.data.t === 'compiled' && e.data.id === id) { compiler.removeEventListener('message', f); res(e.data); } };
+      compiler.addEventListener('message', f); compiler.postMessage({ id, src, cls });
+    });
+    if (!c.ok) { if (c.crash) { compiler.terminate(); compiler = null; } onOut('err', c.crash ? 'The Java compiler stopped: ' + c.crash : javacText(c.diags, src)); return false; }
+    onOut('muted', '▶ Running ' + cls + '…');
+    const ok = await new Promise(res => {
+      const w = new Worker(base + 'js/java-run.js'); let out = '', err = '', cut = false;
+      const end = (ok, note) => {
+        clearTimeout(timer); w.terminate();
+        onOut('out', out.replace(/\n$/, '') + (cut ? '\n… (the rest is not shown)' : ''));
+        /* leave out the engine's own lines from a crash report */
+        err = err.split('\n').filter(l => !/^\s+at (Boot__|org\.teavm)\b/.test(l)).join('\n').replace(/\n$/, '');
+        if (/Maximum call stack|too much recursion/.test(note || '')) { note = ''; err += 'Exception in thread "main" java.lang.StackOverflowError'; }
+        onOut('err', err); if (note) onOut('err', note);
+        res(ok);
+      };
+      const timer = setTimeout(() => end(false, `⏱️ Stopped after ${timeoutMs / 1000} seconds. Is there a loop that never ends? (Bit hit the emergency brake.)`), timeoutMs);
+      w.onerror = e => end(false, 'Java could not run: ' + e.message);
+      w.onmessage = e => {
+        const d = e.data;
+        if (d.t === 'done' && /\[(CompileError|LinkError)\]$/.test(d.err)) { clearTimeout(timer); w.terminate(); return res(null); }
+        if (d.t === 'done') return end(true, /Maximum call stack|too much recursion/.test(d.err) ? d.err : '');
+        for (const [k, s] of d.parts) { if (k === 'err') err = (err + s).slice(0, 20000); else if (out.length < 200000) out += s; else cut = true; }
+      };
+      w.postMessage({ wasm: c.wasm });
+    });
+    if (ok === null) { teavmFailed = true; return cheerpjNow(src, onOut); }
+    return ok;
+  }
+  function runJava(src, onOut) {
+    const job = javaBusy.then(() => useTeaVM() ? teavmNow(src, onOut) : cheerpjNow(src, onOut));
     javaBusy = job.catch(() => {});
     return job;
   }

@@ -1,6 +1,7 @@
-# TeaVM Java engine (on trial)
+# TeaVM Java engine
 
-Compiles and runs Java in the browser, with every file on this site. Turned on by adding `?java=teavm` to a page address.
+Compiles and runs Java in the browser, with every file on this site. CheerpJ takes over on browsers without WebAssembly garbage collection
+(before Chrome 119, Firefox 120 and Safari 18.2). `?java=cheerpj` in a page address picks CheerpJ for testing.
 
 - `compiler.wasm`, `compiler.wasm-runtime.js`, `runtime-classlib-teavm.bin`: built from
   https://github.com/konsoletyper/teavm-javac at commit b89345ad7448692ca06fc5e77dfef96eccdbea88 (TeaVM 0.17.0, Apache License 2.0).

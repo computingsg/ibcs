@@ -50,7 +50,7 @@ css/style.css         Design system (responsive, portrait/landscape, light theme
 js/core.js            Progress store (localStorage), path switch, resets, celebrations, analytics events
 js/widgets.js         Generic activities (quiz, order, match, sort-into-bins, fill-in, predict-reveal, reflect)
 js/sims-*.js          Topic simulators (binary, logic gates, FDE cycle, scheduler, packets, routing, SQL, k-NN, k-means…)
-js/runners.js         Python (Pyodide) and Java (CheerpJ + javac) code runners
+js/runners.js         Python (Pyodide) and Java (TeaVM, CheerpJ as fallback) code runners
 content/*.js          Module content as data (cases → blocks)
 img/                  Canva illustrations
 java/tools.jar        javac for in-browser Java compilation (OpenJDK, from Leaning Technologies' JavaFiddle)
@@ -65,7 +65,7 @@ java/tools.jar        javac for in-browser Java compilation (OpenJDK, from Leani
 ## 6. Code runners
 
 * **Python**: Pyodide (WebAssembly CPython) loaded on demand the first time a learner presses Run.
-* **Java**: CheerpJ 5 JVM; source is compiled with `javac` from `tools.jar` and then run, all in the browser.
+* **Java**: TeaVM (`lib/teavm`, see its README), all on this site. On older browsers, CheerpJ 5 JVM; source is compiled with `javac` from `tools.jar` and then run, all in the browser.
 * Every program example is offered in both languages where the syllabus requires construction or tracing.
 
 ## 7. Analytics
