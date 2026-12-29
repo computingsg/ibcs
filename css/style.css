@@ -278,6 +278,8 @@ textarea.inp{width:100%;min-height:90px;resize:vertical}
 .bitbtn{width:46px;height:56px;border-radius:12px;border:2px solid var(--line);background:#fff;font-family:var(--font-mono);font-size:1.4rem;font-weight:800;color:var(--ink-3);transition:all .15s}
 .bitbtn.on{background:var(--c);border-color:var(--cd,var(--c));color:#fff;transform:translateY(-3px);box-shadow:0 5px 0 color-mix(in srgb,var(--c) 40%,#000)}
 @media (max-width:520px){.bitbtn{width:34px;height:46px;font-size:1.1rem}}
+.cmgrid{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+@media(max-width:560px){.cmgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cmgrid .corner{display:none}.cmgrid .row-h{grid-column:1/-1;margin-top:4px}}
 .big-readout{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .big-readout div{background:var(--cs);border-radius:12px;padding:8px 14px;text-align:center;min-width:90px}
 .big-readout b{display:block;font-family:var(--font-display);font-size:1.5rem;color:var(--cd,var(--c));line-height:1.1}

@@ -188,10 +188,12 @@
       const inputs = c.blanks.map((b, i) => { const inp = h('input', { class: 'inp', 'aria-label': b[0].replace(/<[^>]+>/g, ''), autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', inputmode: b[2] || 'text' }); grid.append(h('label', { html: b[0] }), inp); return inp; });
       const f = feedback(body); const slips = new Set();
       const check = () => {
-        let ok = 0;
+        let ok = 0; const near = [];
+        /* a blank can carry hints for likely slips: [label, answers, input mode, { 'slip': 'hint' }] */
+        c.blanks.forEach((b, i) => { const k = Object.keys(b[3] || {}).find(x => norm(x, c) === norm(inputs[i].value, c)); if (k) near.push(b[3][k]); });
         c.blanks.forEach((b, i) => { const ans = [].concat(b[1]).map(a => norm(a, c)); const good = ans.includes(norm(inputs[i].value, c)); inputs[i].classList.toggle('ok', good); inputs[i].classList.toggle('no', !good && inputs[i].value !== ''); if (good) ok++; else if (inputs[i].value !== '') slips.add(i); });
         if (ok === c.blanks.length) { say(f, true, '✅ ' + (c.why || 'Cracked it!')); if (slips.size) api.wisdom('I slipped on: ' + [...slips].map(i => txt(c.blanks[i][0]) + ' = ' + [].concat(c.blanks[i][1])[0]).join('; ') + '.' + (c.why ? ' ' + txt(c.why) : '')); api.done(); }
-        else { say(f, false, `🔐 ${ok} of ${c.blanks.length} correct (the red ones need another look). ${c.hint || 'Work it out on paper, one step at a time.'}${LATER}`); }
+        else { say(f, false, `🔐 ${ok} of ${c.blanks.length} correct (the red ones need another look). ${near.join(' ') || c.hint || 'Work it out on paper, one step at a time.'}${LATER}`); }
       };
       inputs.forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') check(); }));
       body.append(h('div', { class: 'row' }, h('button', { class: 'btn small mod', onclick: check }, 'Check'), c.reveal !== false ? h('button', { class: 'btn small soft', onclick: () => { c.blanks.forEach((b, i) => { inputs[i].value = [].concat(b[1])[0]; }); say(f, false, '👀 Answers revealed' + (c.why ? ': ' + c.why : '.') + ' Try re-doing it from scratch tomorrow to make it stick!'); api.wisdom('I asked to see these: ' + c.blanks.map(b => txt(b[0]) + ' = ' + [].concat(b[1])[0]).join('; ') + '.' + (c.why ? ' ' + txt(c.why) : '')); } }, 'Show me') : null));
@@ -305,20 +307,42 @@
     const rec = (api && c.edit !== false && api.state()) || {};
     /* Labs open in Python. A lab the learner last ran in Java reopens in Java, because their code is there. */
     let lang = langs.includes(rec.lang) ? rec.lang : langs[0];
-    const mine = l => (runnable && c.edit !== false && rec.code && typeof rec.code[l] === 'string') ? rec.code[l] : c[l];
-    const keep = (ok, passed) => {
+    /* Three copies are kept for each language: `code` is the last run, `passCode` the last run that completed the mission (this is what an
+       evidence pack shows), and `drafts` what is in the editor when it differs from the last run. A draft never counts as evidence. */
+    const edits = runnable && c.edit !== false, CAP = 20000;
+    const drafts = edits && rec.drafts && typeof rec.drafts === 'object' ? Object.assign({}, rec.drafts) : {};
+    const lastRun = l => (edits && rec.code && typeof rec.code[l] === 'string') ? rec.code[l] : c[l];
+    const mine = l => typeof drafts[l] === 'string' ? drafts[l] : lastRun(l);
+    let draftTimer = 0;
+    const storeDrafts = () => { if (!api) return; if (Object.keys(drafts).length) rec.drafts = Object.assign({}, drafts); else delete rec.drafts; api.setState(rec); };
+    const saveDraft = () => {
+      clearTimeout(draftTimer); draftTimer = 0;
+      if (!edits || !ed || !box.isConnected) return;   /* a lab that was reset is no longer on the page, and must not write its old code back */
+      const v = String(ed.value).slice(0, CAP), was = drafts[lang];
+      if (v === lastRun(lang)) delete drafts[lang]; else drafts[lang] = v;
+      if (drafts[lang] !== was) storeDrafts();
+    };
+    const draftSoon = () => { clearTimeout(draftTimer); draftTimer = setTimeout(saveDraft, 400); };
+    if (edits) window.addEventListener('pagehide', () => { if (draftTimer) saveDraft(); });
+    /* `lang` and `src` are what was run: the learner may have switched language or typed on while it was running */
+    const keep = (ok, passed, lang, src) => {
       if (!api || c.edit === false) return;
       const now = Date.now();
-      rec.code = Object.assign({}, rec.code, { [lang]: String(ed.value).slice(0, 20000) });
+      /* labs passed before passCode existed: save the passing code before this run replaces it */
+      if (rec.passed && !rec.passCode && rec.runs === rec.passRun && rec.code && typeof rec.code[rec.passLang] === 'string') rec.passCode = { [rec.passLang]: rec.code[rec.passLang] };
+      src = String(src).slice(0, CAP);
+      rec.code = Object.assign({}, rec.code, { [lang]: src });
+      if (passed) rec.passCode = Object.assign({}, rec.passCode, { [lang]: src });
       rec.runs = (rec.runs || 0) + 1; if (!ok) rec.errs = (rec.errs || 0) + 1;
       rec.lang = lang;
       /* process trail: how big the code was at each run, and how big the starting code was */
-      rec.sizes = (rec.sizes || []).concat(String(ed.value).length).slice(-40);
+      rec.sizes = (rec.sizes || []).concat(src.length).slice(-40);
       rec.base = Object.assign({}, rec.base, { [lang]: String(c[lang]).length });
       rec.first = rec.first || now; rec.last = now;
       if (!rec.title) rec.title = txt(c.title || c.goal || 'Code lab').slice(0, 120);
       if (passed && !rec.passed) { rec.passed = now; rec.passLang = lang; rec.passRun = rec.runs; }
-      api.setState(rec);
+      if (drafts[lang] === src) delete drafts[lang];
+      storeDrafts(); saveDraft();
     };
     const goalText = c.goal || ('make the output include ' + [].concat(c.expect || []).map(x => '<code>' + esc(x) + '</code>').join(' and '));
     const mission = (api && c.expect) ? h('div', { class: 'mission', 'aria-live': 'polite', html: '🎯 <b>Mission:</b> ' + goalText }) : null;
@@ -334,9 +358,11 @@
     const stdinLabel = stdin ? h('div', { style: 'background:#2a2640;padding:4px 10px 0;font-size:.72rem;color:#bfb8e6;font-weight:800' }, 'INPUT') : null;
     const edHolder = h('div');
     const setLang = l => {
+      saveDraft();
       lang = l; ed = editor(mine(l), l, runnable && c.edit !== false);
       edHolder.innerHTML = ''; edHolder.append(ed.el);
       const ta = $('textarea', ed.el);
+      if (ta && edits) { ta.addEventListener('input', draftSoon); ta.addEventListener('keyup', draftSoon); ta.addEventListener('change', saveDraft); }
       if (ta && api && c.edit !== false) ta.addEventListener('paste', e => {
         /* process trail: a paste into the editor is noted by its size only; the pasted text itself is never kept */
         let n = 0; try { n = ((e.clipboardData || window.clipboardData).getData('text') || '').length; } catch (x) {}
@@ -354,11 +380,13 @@
     bar.append(tabs, h('span', { class: 'sp' })); if (c.file) bar.append(h('span', { style: 'color:#bfb8e6' }, c.file));
     if (runnable) {
       const runBtn = h('button', { class: 'run', onclick: async () => {
+        saveDraft();
+        const ran = lang, src = ed.value;
         runBtn.disabled = true; out.classList.add('show'); out.innerHTML = '';
         const print = (t, s) => { if (s == null || s === '') return; out.append(h('span', { class: t === 'err' ? 'err' : t === 'muted' ? 'muted' : '' }, s + '\n')); out.scrollTop = out.scrollHeight; };
         let ok;
-        if (lang === 'py') { print('muted', window.__pyWarm ? '' : '🐍 Waking up Python (first run downloads ~10 MB, then it’s instant)…'); window.__pyWarm = 1; ok = await window.Runners.runPython(ed.value, stdin ? stdin.value : '', print); }
-        else ok = await window.Runners.runJava(ed.value, print);
+        if (ran === 'py') { print('muted', window.__pyWarm ? '' : '🐍 Waking up Python (first run downloads ~10 MB, then it’s instant)…'); window.__pyWarm = 1; ok = await window.Runners.runPython(src, stdin ? stdin.value : '', print); }
+        else ok = await window.Runners.runJava(src, print);
         $$('.muted', out).forEach(m => { if (/Waking|Warming|Compiling|Running/.test(m.textContent)) m.remove(); });
         if (!out.textContent.trim()) print('muted', '(no output)');
         runBtn.disabled = false;
@@ -366,12 +394,12 @@
           const text = out.textContent;
           const want = c.expect ? [].concat(c.expect) : [];
           const missing = want.filter(x => !text.includes(x));
-          keep(true, !missing.length);
+          keep(true, !missing.length, ran, src);
           if (!missing.length) {
             if (mission) { mission.className = 'mission done'; mission.innerHTML = '✅ <b>Mission complete!</b> ' + (c.learn || ''); }
             if (tries && c.learn) api.wisdom('Cracked on run ' + (tries + 1) + '. ' + txt(c.learn));
             api.done(c.cheer || (want.length ? '🎯 Mission complete! ' : '🎉 Your code ran! ') + pick(cheers));
-          } else if (ed.value.trim() === String(c[lang]).trim()) {
+          } else if (src.trim() === String(c[ran]).trim()) {
             mission.className = 'mission';
             mission.innerHTML = '👀 <b>That’s the starting point.</b> Now change the code. 🎯 <b>Mission:</b> ' + (c.goal || ('make the output include ' + want.map(x => '<code>' + esc(x) + '</code>').join(' and ')));
           } else {
@@ -380,9 +408,9 @@
             mission.innerHTML = '🔧 <b>It ran, but the mission isn’t done yet.</b> Still missing from the output: ' + missing.map(x => '<code>' + esc(x) + '</code>').join(', ') + (tries >= 2 && c.hint ? '<br>💡 <b>Hint:</b> ' + c.hint : '') + (tries === 1 && c.hint ? '<br><small>One more try and Bit will offer a hint.</small>' : '');
             if (tries >= 4 && !api.isDone()) mission.append(h('div', {}, h('button', { class: 'btn small soft', onclick: () => { api.wisdom('I parked this mission to come back to later: ' + txt(c.goal || c.title || 'code mission') + '.'); api.done('Parked for now. Come back when you’re ready! 🅿️'); mission.innerHTML = '🅿️ Parked. You can still crack it any time.'; } }, 'Park this mission for now')));
           }
-        } else if (!ok && api) { keep(false, false); errs++; if (mission && errs >= 2 && c.hint) { mission.className = 'mission retry'; mission.innerHTML = '🐞 Errors are clues: read the <b>last line</b> of the message first.<br>💡 <b>Hint:</b> ' + c.hint; } }
+        } else if (!ok && api) { keep(false, false, ran, src); errs++; if (mission && errs >= 2 && c.hint) { mission.className = 'mission retry'; mission.innerHTML = '🐞 Errors are clues: read the <b>last line</b> of the message first.<br>💡 <b>Hint:</b> ' + c.hint; } }
       } }, '▶ Run');
-      bar.append(runBtn, h('button', { onclick: () => { ed.value = c[lang]; out.classList.remove('show'); if (rec.code) { delete rec.code[lang]; if (api && c.edit !== false) api.setState(rec); } } }, 'Reset code'));
+      bar.append(runBtn, h('button', { onclick: () => { clearTimeout(draftTimer); draftTimer = 0; ed.value = c[lang]; out.classList.remove('show'); delete drafts[lang]; if (rec.code) delete rec.code[lang]; if (edits) storeDrafts(); } }, 'Reset code'));
     } else {
       bar.append(h('button', { onclick: e => { navigator.clipboard && navigator.clipboard.writeText(ed.value); e.target.textContent = 'Copied!'; setTimeout(() => e.target.textContent = 'Copy', 1200); } }, 'Copy'));
     }
@@ -405,34 +433,82 @@
       const out = h('div', { class: 'out show', style: 'background:#fff;color:var(--ink);font-family:var(--font-body)' });
       const tablesBtn = h('button', { onclick: () => run('SELECT name AS "table", sql AS "definition" FROM sqlite_master WHERE type IN (\'table\',\'view\')', true) }, 'Show tables');
       const runBtn = h('button', { class: 'run', onclick: () => run(ed.value) }, '▶ Run SQL');
-      box.append(h('div', { class: 'bar' }, h('span', { class: 'lang sql' }, 'SQL'), h('span', { class: 'sp' }), runBtn, tablesBtn, h('button', { onclick: () => { db = null; ed.value = c.start || ''; out.innerHTML = '<span style="color:var(--ink-3)">Database restored to its original state.</span>'; } }, 'Reset DB')), ed.el, out);
+      box.append(h('div', { class: 'bar' }, h('span', { class: 'lang sql' }, 'SQL'), h('span', { class: 'sp' }), runBtn, tablesBtn, h('button', { onclick: () => { db = null; f.className = 'feedback'; f.innerHTML = ''; out.innerHTML = '<span style="color:var(--ink-3)">Database restored to its original state. Your SQL is still in the editor.</span>'; } }, 'Reset DB')), ed.el, out);
       body.append(box);
       const f = feedback(body);
       let db = null;
       const table = res => {
-        if (!res.length) return '<p style="color:var(--ink-3)">✔ Done. There are no rows to show, because statements like INSERT and UPDATE change data quietly. Run a SELECT to see the effect.</p>';
-        return res.map(r => `<div class="tablewrap"><table class="t"><tr>${r.columns.map(x => `<th>${esc(x)}</th>`).join('')}</tr>${r.values.map(v => `<tr>${v.map(x => `<td>${x === null ? '<i style="color:#aaa">NULL</i>' : esc(x)}</td>`).join('')}</tr>`).join('')}</table></div><small style="color:var(--ink-3)">${r.values.length} row${r.values.length === 1 ? '' : 's'}</small>`).join('');
+        if (!res.length) return '<p style="color:var(--ink-3)">✔ Done. Statements like INSERT, UPDATE and CREATE change the database quietly, so there is no table to show. Run a SELECT to see the effect.</p>';
+        return res.map(r => `<div class="tablewrap"><table class="t"><tr>${r.columns.map(x => `<th>${esc(x)}</th>`).join('')}</tr>${r.values.map(v => `<tr>${v.map(x => `<td>${x === null ? '<i style="color:#aaa">NULL</i>' : esc(x)}</td>`).join('')}</tr>`).join('')}</table></div><small style="color:var(--ink-3)">${r.values.length ? r.values.length + ' row' + (r.values.length === 1 ? '' : 's') : '0 rows. The query ran, but nothing in the tables matched it.'}</small>`).join('');
       };
       async function getDb() { if (db) return db; const SQL = await window.Runners.sqlEngine(); db = new SQL.Database(); db.run('PRAGMA foreign_keys = ON;'); db.exec(c.setup || ''); return db; }
+      const fresh = async sql => { const SQL = await window.Runners.sqlEngine(), d = new SQL.Database(); d.exec(sql); return d; };
+      /* Like exec(), but a SELECT that matches nothing still gives its columns back, so "no rows matched" is not mistaken for "nothing to show". */
+      function runAll(d, sql) {
+        const all = [];
+        for (const st of d.iterateStatements(sql)) {
+          try { const columns = st.getColumnNames(), values = []; while (st.step()) values.push(st.get()); if (columns.length) all.push({ columns, values }); } catch (e) { st.free(); throw e; }
+        }
+        return all;
+      }
       async function run(sql, peek) {
         out.innerHTML = '<span style="color:var(--ink-3)">Running…</span>';
         try {
-          const d = await getDb();
-          const res = d.exec(sql);
+          const res = runAll(await getDb(), sql);
           out.innerHTML = table(res);
-          if (peek || !c.check) { if (!peek && !c.check && res.length) api.done(); return; }
-          const SQL = await window.Runners.sqlEngine();
-          const ref = new SQL.Database(); ref.exec(c.setup || '');
-          let refRes;
-          if (c.checkAfter) { ref.exec(c.check); refRes = ref.exec(c.checkAfter); const mine = d.exec(c.checkAfter); return compare(mine, refRes); }
-          refRes = ref.exec(c.check);
-          compare(res, refRes);
-        } catch (e) { out.innerHTML = `<span style="color:var(--bad)">⚠️ ${esc(e.message)}</span><br><small>SQL errors are clues: check spelling of table/column names, commas, and quotes around text.</small>`; api.wisdom('Common SQL slips: missing commas between columns, text values need single quotes, and table/column names must match exactly.'); }
+          if (peek) return;
+          if (!c.check) { if (res.some(r => r.values.length)) api.done(); return; }
+          const wrong = c.checkDb ? await dbSlip() : await querySlip(sql, res);
+          if (wrong) say(f, false, wrong);
+          else { say(f, true, '✅ ' + (c.why || 'Your query returns exactly the right rows!')); api.done('Query cracked! 🗝️'); }
+        } catch (e) {
+          const twice = /UNIQUE constraint failed/.test(e.message);
+          out.innerHTML = `<span style="color:var(--bad)">⚠️ ${esc(e.message)}</span><br><small>${twice ? 'A row with that key is already in the table, perhaps from an earlier run. Press <b>Reset DB</b> to put the original data back (your SQL stays), then run again.' : 'SQL errors are clues: check spelling of table/column names, commas, and quotes around text.'}</small>`;
+          api.wisdom('Common SQL slips: missing commas between columns, text values need single quotes, and table/column names must match exactly.');
+        }
       }
-      function compare(mine, ref) {
-        const flat = r => JSON.stringify((r[0] ? r[0].values : []).map(v => v.map(x => typeof x === 'number' ? Math.round(x * 100) / 100 : x)).sort());
-        if (flat(mine) === flat(ref)) { say(f, true, '✅ ' + (c.why || 'Your query returns exactly the right rows!')); api.done('Query cracked! 🗝️'); }
-        else { say(f, false, '🔍 Close! Your result has different rows from the one Mira needs. ' + (c.hint || 'Check your WHERE condition and which columns you SELECT.')); }
+      /* ---- checking a query: the same rows, in the order the task asks for (`order` is the column it sorts by; ties may come in any order) ---- */
+      const rowsOf = r => { const x = r.find(y => y.values.length); return (x ? x.values : []).map(v => v.map(y => typeof y === 'number' ? Math.round(y * 100) / 100 : y)); };
+      const sameRows = (a, b) => { const flat = r => JSON.stringify(r.map(v => JSON.stringify(v)).sort()); return flat(a) === flat(b); };
+      const sameOrder = (a, b) => c.order == null || a.every((v, i) => v[c.order] === b[i][c.order]);
+      async function querySlip(sql, res) {
+        const tip = c.hint || 'Check your WHERE condition and which columns you SELECT.';
+        const mine = rowsOf(res), want = rowsOf((await fresh(c.setup || '')).exec(c.check));
+        if (!res.length) return '🔍 That ran, but it did not ask for any rows. This job needs a SELECT. ' + tip;
+        if (!mine.length) return '🔍 Your query ran, but no rows matched. ' + tip;
+        if (!sameRows(mine, want)) return '🔍 Close! Your result has different rows from the one Mira needs. ' + tip;
+        if (!sameOrder(mine, want)) return '🔃 So close! These are the right rows in the wrong order. ' + (c.orderHint || 'Check your ORDER BY.');
+        if (!c.more) return '';
+        /* the same query on a bigger library: catches answers typed in by hand and conditions that made no difference the first time */
+        let again;
+        try { again = rowsOf(runAll(await fresh((c.setup || '') + c.more), sql)); } catch (e) { return ''; }   /* it leans on something the learner made earlier, such as a view */
+        const wantAgain = rowsOf((await fresh((c.setup || '') + c.more)).exec(c.check));
+        return sameRows(again, wantAgain) && sameOrder(again, wantAgain) ? '' : '📚 Right for this library! Then Bit tried your query on a bigger library, and it gave the wrong rows. Is a condition missing, or an answer typed in by hand? ' + tip;
+      }
+      /* ---- checking a change: every row and column of every table. Returns the first difference in words, or '' ---- */
+      async function dbSlip() {
+        const mine = await getDb(), before = await fresh(c.setup || ''), want = await fresh((c.setup || '') + c.check);
+        const show = v => v === null ? 'NULL' : typeof v === 'string' ? '“' + esc(v) + '”' : esc(v);
+        const undone = [], harm = [];
+        for (const [t] of want.exec("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY rowid")[0].values) {
+          const grab = d => { try { const r = d.exec(`SELECT * FROM "${t}"`)[0]; return new Map((r ? r.values : []).map(v => [v[0], v])); } catch (e) { return null; } };
+          const names = d => { try { return d.exec(`SELECT name FROM pragma_table_info('${t}')`)[0].values.map(v => v[0]); } catch (e) { return []; } };
+          const cols = names(want), m = grab(mine), b = grab(before) || new Map(), w = grab(want);
+          if (!m || names(mine).join() !== cols.join()) { harm.push(`The <b>${t}</b> table no longer has its original columns.`); continue; }
+          for (const [k, row] of w) {
+            const have = m.get(k), old = b.get(k), name = `<b>${t} ${esc(k)}</b>`;
+            if (!have) { if (old) harm.push(name + ' should still be there, but it has been deleted.'); else undone.push(name + ' is not in the table yet.'); continue; }
+            row.forEach((v, i) => {
+              if (have[i] === v) return;
+              if (old && old[i] === v) harm.push(`${name} has changed: its <code>${cols[i]}</code> is now ${show(have[i])}, and the task did not ask for that.`);
+              else if (old) undone.push(`${name} still needs a change: its <code>${cols[i]}</code> is ${show(have[i])}.`);
+              else harm.push(`${name} is there, but its <code>${cols[i]}</code> is ${show(have[i])}. Check that against the task.`);
+            });
+          }
+          for (const k of m.keys()) if (!w.has(k)) { if (b.has(k)) undone.push(`<b>${t} ${esc(k)}</b> is still there, and the task asks you to delete it.`); else harm.push(`<b>${t} ${esc(k)}</b> is an extra row that the task did not ask for.`); }
+        }
+        if (harm.length) return '🔍 Not quite. ' + harm[0] + ' Press <b>Reset DB</b> to put the original data back (your SQL stays), fix it and run it again.';
+        return undone.length ? '🔍 Not finished yet. ' + undone[0] : '';
       }
       if (api.isDone()) say(f, true, '✅ ' + (c.why || 'Solved earlier. Feel free to experiment!'));
     }

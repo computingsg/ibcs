@@ -113,20 +113,49 @@
   R('metrics', {
     kind: 'Metrics workbench',
     render(body, c, api) {
-      let v = Object.assign({ TP: 40, FP: 10, FN: 5, TN: 45 }, c.start || {}); let moves = 0;
+      const start = Object.assign({ TP: 40, FP: 10, FN: 5, TN: 45 }, c.start || {}), v = Object.assign({}, start); let moves = 0, fixed = true;
+      const pos = c.pos || 'positive', neg = c.neg || 'negative', noun = c.noun || 'cases';
+      const PAIR = { TP: 'FN', FN: 'TP', FP: 'TN', TN: 'FP' }, KEYS = ['TP', 'FP', 'FN', 'TN'], ui = {};
+      const FREE = Math.max(100, ...KEYS.map(k => start[k])) > 100 ? 1000 : 100;
+      const max = k => fixed ? v[k] + v[PAIR[k]] : FREE;   /* fixed group: a patient can only move to the other box of the same column */
       if (c.q) body.append(h('p', { class: 'prompt', html: c.q }));
-      const grid = h('div'); const out = h('div', { class: 'big-readout' });
+      const out = h('div', { class: 'big-readout', role: 'status' }), total = h('p', { style: 'text-align:center;font-weight:700;margin:10px 0' });
+      const num = n => n.toLocaleString('en-GB');
       const draw = () => {
         const { TP, FP, FN, TN } = v, tot = TP + FP + FN + TN;
-        const acc = (TP + TN) / tot, pre = TP / (TP + FP || 1), rec = TP / (TP + FN || 1), f1 = 2 * pre * rec / (pre + rec || 1);
-        out.innerHTML = [['Accuracy', acc], ['Precision', pre], ['Recall', rec], ['F1 score', f1]].map(([n, x]) => `<div><b>${(x * 100).toFixed(1)}%</b><small>${n}</small></div>`).join('');
+        KEYS.forEach(k => { const m = max(k); ui[k].forEach(i => { i.max = m; if (i.value !== String(v[k])) i.value = v[k]; }); });
+        total.textContent = `${num(tot)} ${noun} in all: ${num(TP + FN)} actually ${pos}, ${num(FP + TN)} actually ${neg}`;
+        /* nothing to divide by is not the same as a score of zero */
+        const pre = TP + FP ? TP / (TP + FP) : null, rec = TP + FN ? TP / (TP + FN) : null;
+        const f1 = pre === null || rec === null ? null : pre + rec ? 2 * pre * rec / (pre + rec) : 0;
+        out.innerHTML = [['Accuracy', tot ? (TP + TN) / tot : null, `there are no ${noun}`], ['Precision', pre, `nobody was predicted ${pos}, so TP + FP = 0`], ['Recall', rec, `nobody is actually ${pos}, so TP + FN = 0`], ['F1 score', f1, 'it needs both precision and recall']]
+          .map(([n, x, why]) => `<div${x === null ? ' style="max-width:190px"' : ''}><b${x === null ? ' style="font-size:1.05rem"' : ''}>${x === null ? 'undefined' : (x * 100).toFixed(1) + '%'}</b><small>${n}</small>${x === null ? `<span style="display:block;font-size:.75rem;line-height:1.25">${why}</span>` : ''}</div>`).join('');
       };
-      const cell = (k, label, bg) => { const inp = h('input', { type: 'range', min: 0, max: 100, value: v[k], oninput: e => { v[k] = +e.target.value; lab.textContent = v[k]; draw(); if (++moves > 6) api.done('You can now read a confusion matrix like a pro! 🧮'); } }); const lab = h('b', { style: 'font-size:1.3rem' }, String(v[k])); return h('div', { style: `background:${bg};border-radius:12px;padding:10px;text-align:center` }, h('small', { style: 'font-weight:800;display:block' }, label), lab, inp); };
-      grid.append(h('div', { style: 'display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center' },
-        h('span'), h('b', { style: 'text-align:center' }, `Actually ${c.pos || 'positive'}`), h('b', { style: 'text-align:center' }, `Actually ${c.neg || 'negative'}`),
-        h('b', {}, 'Predicted ' + (c.pos || 'positive')), cell('TP', 'True positive', '#dcfce7'), cell('FP', 'False positive', '#fee2e2'),
-        h('b', {}, 'Predicted ' + (c.neg || 'negative')), cell('FN', 'False negative', '#fee2e2'), cell('TN', 'True negative', '#dcfce7')));
-      body.append(grid, out, h('p', { style: 'font-size:.85rem;color:var(--ink-3)' }, 'Accuracy = (TP+TN)/all · Precision = TP/(TP+FP) · Recall = TP/(TP+FN) · F1 = 2·P·R/(P+R)'));
+      const set = (k, raw) => {
+        const n = Math.max(0, Math.min(max(k), Math.round(Number(raw)) || 0));
+        if (fixed) v[PAIR[k]] += v[k] - n;
+        v[k] = n; draw();
+        if (++moves > 6) api.done('You can now read a confusion matrix like a pro! 🧮');
+      };
+      const cell = (k, label, bg) => {
+        const n = h('input', { type: 'number', class: 'inp', min: 0, max: max(k), step: 1, value: v[k], inputmode: 'numeric', 'aria-label': label + ', number of ' + noun, style: 'width:100%;max-width:96px;text-align:center;font-weight:800;font-size:1.1rem' });
+        const r = h('input', { type: 'range', min: 0, max: max(k), step: 1, value: v[k], 'aria-label': label + ', slider', style: 'width:100%;min-width:0' });
+        ui[k] = [n, r];
+        r.addEventListener('input', () => set(k, r.value));
+        n.addEventListener('input', () => { if (n.value !== '') set(k, n.value); });
+        n.addEventListener('change', () => { if (n.value === '') set(k, 0); });
+        return h('div', { style: `background:${bg};border-radius:12px;padding:10px;text-align:center;min-width:0` }, h('small', { style: 'font-weight:800;display:block' }, label), n, r);
+      };
+      const head = t => h('b', { style: 'text-align:center' }, t);
+      const grid = h('div', { class: 'cmgrid' },
+        h('span', { class: 'corner' }), head(`Actually ${pos}`), head(`Actually ${neg}`),
+        h('b', { class: 'row-h' }, 'Predicted ' + pos), cell('TP', 'True positive', '#dcfce7'), cell('FP', 'False positive', '#fee2e2'),
+        h('b', { class: 'row-h' }, 'Predicted ' + neg), cell('FN', 'False negative', '#fee2e2'), cell('TN', 'True negative', '#dcfce7'));
+      const lock = h('input', { type: 'checkbox' }); lock.checked = true;
+      lock.addEventListener('change', () => { fixed = lock.checked; draw(); });
+      body.append(grid, total, h('div', { class: 'controls' }, h('label', {}, lock, ` Keep the same ${noun}`), h('button', { class: 'btn small soft', onclick: () => { Object.assign(v, start); draw(); } }, '↺ Starting numbers')),
+        h('p', { style: 'font-size:.85rem;color:var(--ink-3)' }, `Ticked: the model changes its mind about the same ${noun}, so each column keeps its total. Unticked: type any numbers you like.`),
+        out, h('p', { style: 'font-size:.85rem;color:var(--ink-3)' }, 'Accuracy = (TP+TN)/all · Precision = TP/(TP+FP) · Recall = TP/(TP+FN) · F1 = 2·P·R/(P+R)'));
       draw();
     }
   });

@@ -365,7 +365,7 @@
     root.innerHTML = `<div class="wrap">
       <section class="twocol" style="align-items:center;margin-top:24px">
         <div><p class="crumbs"><a href="index.html">🗺️ Map</a> › My journey</p><h1>My journey</h1>
-        <p>Everything here lives only in this browser, so it’s yours alone. Look back, celebrate, and notice how much wisdom you’ve gathered.</p>
+        <p>Everything you wrote here is saved only in this browser. Look back, celebrate, and notice how much wisdom you’ve gathered.</p>
         <div class="row"><button class="btn soft small" id="export">⬇ Download my journal</button></div></div>
         <img src="${Q.charImg('wisdom.jpg')}" data-ch="wisdom.jpg" alt="Mira writing in her glowing Wisdom Book" style="width:min(100%,340px);justify-self:center;border-radius:50%">
       </section>

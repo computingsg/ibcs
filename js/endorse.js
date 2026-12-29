@@ -165,7 +165,7 @@
       h('header', { class: 'ed-head' },
         h('h1', {}, '🎓 The Endorsement Desk'),
         h('p', { class: 'lead', html: 'Proud of what you have done? Submit your evidence for a <b>certificate of attainment</b>.' }),
-        h('p', { class: 'ed-opt', html: '<b>Optional.</b> Every land, lab and mission is yours to enjoy without ever visiting this desk. Nothing leaves your browser until you choose to download or send your pack.' })));
+        h('p', { class: 'ed-opt', html: '<b>Optional.</b> Every land, lab and mission is yours to enjoy without ever visiting this desk. None of your work or details leave your browser until you choose to download or send your pack.' })));
     const tabs = h('div', { class: 'pfe-tabs', role: 'tablist', 'aria-label': 'Steps' });
     STEPS.forEach((s, i) => tabs.append(h('button', { type: 'button', role: 'tab', 'aria-selected': String(db.step === i), class: stepDone(i) ? 'told' : '', onclick: () => go(i) }, s[0] + ' ' + (i + 1) + '. ' + s[1])));
     body = h('section', { class: 'ed-body' });

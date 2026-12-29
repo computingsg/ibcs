@@ -140,12 +140,17 @@
       function draw() {
         const ctx = cv.getContext('2d'), W = cv.width, H = cv.height; ctx.clearRect(0, 0, W, H);
         const ymax = n * n; ctx.strokeStyle = '#ddd'; ctx.strokeRect(30, 10, W - 40, H - 35);
-        F.forEach(([name, f, col]) => { ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); for (let x = 1; x <= n; x += n / 100) { const px = 30 + (x / n) * (W - 40), py = H - 25 - Math.min(1.05, f(x) / ymax) * (H - 40); x === 1 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); } ctx.stroke(); });
+        F.forEach(([name, f, col]) => { ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); let off = null;
+          for (let x = 1; x <= n; x += n / 200) { const px = 30 + (x / n) * (W - 40), y = f(x) / ymax; if (y > 1.001) { off = px; break; } const py = H - 25 - y * (H - 40); x === 1 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); }
+          ctx.stroke();
+          /* a curve that leaves the top of the chart says so, instead of running along the edge like a plateau */
+          if (off != null) { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(off - 6, 24); ctx.lineTo(off + 6, 24); ctx.lineTo(off, 12); ctx.fill(); ctx.font = '700 12px Nunito'; ctx.fillText(name + ' goes off the chart', off + 12, 26); } });
         ctx.lineWidth = 1; ctx.fillStyle = '#7a7697'; ctx.font = '12px Nunito'; ctx.fillText('input size n →', W - 100, H - 8); ctx.fillText('steps', 34, 24);
         out.textContent = F.map(([name, f]) => `${name.padEnd(10)} ${Math.round(f(n)).toLocaleString().padStart(16)} steps`).join('\n') + `\n(n = ${n})`;
         if (++moves > 5) api.done('You felt the difference between growth rates! 🚀');
       }
       body.append(h('div', { class: 'controls' }, h('label', {}, 'n = ', h('input', { type: 'range', min: 2, max: 40, value: 16, oninput: e => { n = +e.target.value; e.target.nextSibling.textContent = ' ' + n; draw(); } }), ' 16'), ...F.map(([nm, , col]) => h('span', { style: 'font-weight:900;font-size:.85rem' }, h('span', { style: `color:${col}`, 'aria-hidden': 'true' }, '■ '), nm))), cv, out);
+      if (c.check) body.append(h('details', { class: 'clue' }, h('summary', { style: 'cursor:pointer;font-weight:800' }, 'Check my prediction'), h('div', { html: c.check })));
       draw();
     }
   });

@@ -80,7 +80,7 @@
       const v = db.state[id];
       if (!v || typeof v !== 'object') return;
       if (v.code && v.runs && lands.some(l => id.startsWith(l + '.'))) {
-        labs.push({ id, title: v.title || caseTitles[caseOf(id)] || id, code: v.code, runs: v.runs || 0, errs: v.errs || 0, first: v.first || null, last: v.last || null, passed: v.passed || null, passLang: v.passLang || null, passRun: v.passRun || null,
+        labs.push({ id, title: v.title || caseTitles[caseOf(id)] || id, code: Object.assign({}, v.code, v.passCode), runs: v.runs || 0, errs: v.errs || 0, first: v.first || null, last: v.last || null, passed: v.passed || null, passLang: v.passLang || null, passRun: v.passRun || null,
           sizes: Array.isArray(v.sizes) ? v.sizes.map(num).filter(x => x != null).slice(-40) : [], base: (v.base && typeof v.base === 'object') ? { py: num(v.base.py), java: num(v.base.java) } : {},
           pastes: Array.isArray(v.pastes) ? v.pastes.filter(x => x && num(x.n)).map(x => ({ n: num(x.n), r: num(x.r) || 1 })).slice(-20) : [] });
       }
@@ -207,7 +207,7 @@ ul{margin:6px 0;padding-left:20px}blockquote{margin:8px 0;padding:8px 12px;borde
     }
 
     if (ev.labs.length) {
-      o.push('<h2>Code I wrote</h2><p class="q">The learner’s own code as last run, with the run history the site recorded. The same code is in record/code/ as files that can be run.</p>');
+      o.push('<h2>Code I wrote</h2><p class="q">The learner’s own code: the version that completed the mission, or the last run if it is not complete yet, with the run history the site recorded. The same code is in record/code/ as files that can be run.</p>');
       ev.labs.forEach(l => {
         const langs = Object.keys(l.code).filter(k => typeof l.code[k] === 'string' && l.code[k].trim());
         o.push(`<div class="card"><h3>${esc(l.id)} · ${esc(l.title)}</h3><p class="meta">${l.runs} run${l.runs === 1 ? '' : 's'}, ${l.errs} with an error · first run ${esc(when(l.first))}${l.passed ? ' · mission complete ' + esc(when(l.passed)) + ' on run ' + (l.passRun || '?') + ' (' + (l.passLang === 'java' ? 'Java' : 'Python') + ')' : ' · mission not complete yet'}</p>` + langs.map(k => `<p class="meta"><b>${k === 'java' ? 'Java' : 'Python'}</b></p><pre>${esc(l.code[k])}</pre>`).join('') + '</div>');
