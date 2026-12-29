@@ -5,22 +5,23 @@ Plans and sample pages for a workbook series that goes with this site. The worki
 estate, and a learner practises it by changing one thing at a time and by looking at it from other people's
 points of view.
 
-**What exists today:** a blueprint of all 112 flats, the design of the pages, two typeset samples, and the
-first flats of the first booklet.
+**What exists today:** a blueprint of all 112 flats, the design of the pages, the booklet of the first floor,
+and two typeset samples.
 
+- [Blk B2, floor 04: Algorithms](booklets/same-same-but-different-blk-b2-floor-04.pdf): the first booklet, 46
+  pages. A cover with the directory of the floor, the opener of the block, a guide to the estate, five flats
+  (B2.4.1 Big O, B2.4.2 linear and binary search, B2.4.3 bubble sort and selection sort, B2.4.4 recursion and
+  B2.4.5 tracing recursive algorithms, the last two HL only), the block party that mixes them, a key plan for
+  the teacher for each of the six, and a page on how the booklet was made. The flats and the party are 36
+  pages of practice. It is set for printing on both sides: every flat starts on a left-hand page.
 - [Linear and binary search](sample/same-same-but-different-sample-pages.pdf) (B2.4.2): twelve pages. A flat of
   eight pages with code in Python and Java, the opener of its block, a guide to the estate and the teacher's key plan.
 - [Polling or interrupts?](sample/same-same-but-different-sample-flat-a1-0304.pdf) (A1.3.4): five pages. A flat of
   four pages with no code, and its key plan.
 
-The first booklet is Blk B2 floor 04, algorithms: five flats and a mixed review, 36 pages. Its flats are
-written one by one in `typeset/flats/`: B2.4.1 (Big O), B2.4.2 (linear and binary search), B2.4.3 (bubble
-sort and selection sort), B2.4.4 (recursion, HL) and B2.4.5 (tracing recursive algorithms, HL) are done, and
-so is the block party in `typeset/parties/`: the mixed review of the floor. The booklet joins the samples next.
-
 The QR code on a flat opens [computing.sg/ibcs/books/](https://computing.sg/ibcs/books/), which is `index.html`
-in this folder. It lists the samples. The answers and practice for each flat are added there floor by floor,
-and Blk B2 floor 04 comes first.
+in this folder. It lists the booklet and the samples. The answers and practice for each flat are added there
+floor by floor, and Blk B2 floor 04 comes first.
 
 ## The estate
 
@@ -48,8 +49,9 @@ for an SL build. Run `node books/tools/check.js` to see the table for each block
 | `blueprint/parties/` | The plan of a block party, the mixed review at the end of a floor: which flats each question draws on, its form, its marks for SL and for HL, and the wrong ideas that come back |
 | `blueprint/settings.json` | The register of settings, so that no case from another computing.sg course is used again |
 | `code/` | The listings that the pages print, in Python and Java, the model of the doorbell in flat A1.3.4, and one script for each flat that runs them (`run_java.py` runs the Java beside the Python) |
-| `typeset/` | The page design (`theme.typ`), the builder that makes a flat's fixed parts from its plan (`flat.typ`), one file for each flat that is written (`flats/`) and for each block party (`parties/`), the two samples (`sample.typ` and `sample-a1.typ`), the booklet of a floor (`floor-b2-04.typ`), the art, and the generated data in `gen/` |
+| `typeset/` | The page design (`theme.typ`), the builder that makes a flat's fixed parts from its plan (`flat.typ`), the pages that a booklet and a sample share (`front.typ`: the cover of a floor, the opener of a block, the guide to the estate, the page on how it was made), one file for each flat that is written (`flats/`) and for each block party (`parties/`), the two samples (`sample.typ` and `sample-a1.typ`), the booklet of a floor (`floor-b2-04.typ`), the art, and the generated data in `gen/` |
 | `tools/` | `build.sh` builds everything, `check.js` checks the blueprint, `check-pages.js` checks the made pages against the plans, `add-settings.py` copies a plan's settings into the register, `make-qr.py` writes the QR codes, `get-fonts.sh` downloads the fonts, `keep-unchanged.py` puts back a PDF whose pages did not change |
+| `booklets/` | The built booklets, one for each floor that is complete |
 | `sample/` | The built sample pages |
 | `index.html` | The page that the QR codes open |
 
@@ -83,9 +85,23 @@ This needs Node, Python 3, a JDK, [Typst](https://typst.app) 0.15, curl and sha2
    pages, the order of the questions, their landings, the marks of every part, the doors and the letters,
    and the same for a block party. It also prints how many millimetres are left at the foot of each page.
 
-The booklet of a floor that is not complete goes to `books/build/`, which git ignores. Typst writes the time
-into every PDF, so run `python3 books/tools/keep-unchanged.py` after a build: it puts back each sample whose
-pages look the same as before.
+Typst writes the time into every PDF, so the build ends with `python3 books/tools/keep-unchanged.py`: it puts
+back each sample and each booklet whose pages look the same as before.
+
+## The booklet of a floor
+
+`typeset/floor-b2-04.typ` puts a floor together, and it is the model for the next one.
+
+- **The cover** (`floor-cover` in `front.typ`) draws one door for each flat of the floor, with a small thing
+  from that flat beside it. Its directory reads the page numbers from the pages themselves, so it cannot go
+  out of date.
+- **Both sides of the paper.** `pages-of` is called with `bound: true`. A left-hand page then has its page
+  number and its thumb tab at the left edge. Give the front of a booklet an odd number of pages (here the
+  cover, the block and the guide), so that every flat starts on a left-hand page and its pages 1 and 2 face
+  each other.
+- **The words of the floor.** The guide page takes `floor-words`: the local words that the flats of this floor
+  use and the estate's own list does not have. Add each one to `blueprint/registers.json` too.
+- **The key plans** come after the block party, for the teacher. They hold no answers.
 
 ## Add a flat
 

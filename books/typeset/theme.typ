@@ -283,7 +283,7 @@
       place(top + left, dx: band + 2mm, dy: y + 7.3mm, cond(names.at(f.id, default: f.title), weight: 500, size: 5.9pt, fill: soft-ink, track: 0em))
       for (j, u) in f.units.enumerate() {
         let x = band + 22mm + j * uw
-        let is-here = here == u.code
+        let is-here = if type(here) == array { here.contains(u.code) } else { here == u.code }
         let is-done = done.contains(u.code)
         let ww = uw - 2.4mm
         let wy = y + 2.4mm

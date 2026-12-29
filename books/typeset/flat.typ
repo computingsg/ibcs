@@ -30,7 +30,9 @@
 }
 
 // ---------- the page ----------
-#let pages-of(foot: none, title: none, doc) = {
+// bound: the pages are printed on both sides and bound at the left, so a left-hand page (an even one)
+// has its page number and its thumb tab at its outer edge, the left one.
+#let pages-of(foot: none, title: none, bound: false, doc) = {
   set document(title: if title == none { book } else { book + ": " + title }, author: "computing.sg")
   set text(font: "Fira Sans", size: 10.2pt, fill: ink, lang: "en", region: "SG", hyphenate: false)
   set par(leading: 0.62em, spacing: 0.82em, justify: false)
@@ -54,16 +56,26 @@
       }
     },
     footer: context {
-      grid(columns: (1fr, auto), align: (left + horizon, right + horizon),
-        cond([#book#if foot != none [#sep#foot]], weight: 500, size: 7.4pt, fill: soft-ink, track: 0.05em),
-        lift(counter(page).display()))
+      // a cover has no foot
+      let h0 = head-here()
+      if h0 == none or not h0.at("cover", default: false) {
+        let words = cond([#book#if foot != none [#sep#foot]], weight: 500, size: 7.4pt, fill: soft-ink, track: 0.05em)
+        let number = lift(counter(page).display())
+        if bound and calc.even(here().page()) {
+          grid(columns: (auto, 1fr), align: (left + horizon, right + horizon), number, words)
+        } else {
+          grid(columns: (1fr, auto), align: (left + horizon, right + horizon), words, number)
+        }
+      }
     },
     background: context {
       let h0 = head-here()
       if h0 != none and h0.tab {
         // the thumb tab: one place on the page edge for each of the eight blocks
         let i = block-ids.position(x => x == h0.block)
-        place(top + right, dy: 21mm + i * 27mm, rect(width: 4.6mm, height: 23mm, fill: blocks.at(h0.block).deep, radius: (left: 2pt),
+        let outer-left = bound and calc.even(here().page())
+        place(top + (if outer-left { left } else { right }), dy: 21mm + i * 27mm, rect(width: 4.6mm, height: 23mm, fill: blocks.at(h0.block).deep,
+          radius: if outer-left { (right: 2pt) } else { (left: 2pt) },
           align(center + horizon, rotate(-90deg, reflow: true, cond(h0.block, weight: 700, size: 7.6pt, fill: white, track: 0.06em)))))
       }
     },

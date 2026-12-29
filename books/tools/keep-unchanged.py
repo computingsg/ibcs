@@ -1,4 +1,5 @@
-"""After a build, puts back every PDF in books/sample whose pages look the same as the committed ones.
+"""After a build, puts back every PDF in books/sample and books/booklets whose pages look the same as the
+committed ones.
 Typst writes the time into each PDF, so a rebuild changes the file even when no page has changed.
     python3 books/tools/keep-unchanged.py
 Needs pdftoppm (poppler) and Pillow. A PDF that is new, or has a changed page, is left alone and named."""
@@ -30,7 +31,7 @@ def differ(a, b):
     return out
 
 
-changed = subprocess.run(['git', 'status', '--porcelain', '--', 'books/sample'], cwd=repo, capture_output=True, text=True).stdout.splitlines()
+changed = subprocess.run(['git', 'status', '--porcelain', '--', 'books/sample', 'books/booklets'], cwd=repo, capture_output=True, text=True).stdout.splitlines()
 for line in changed:
     state, path = line[:2], line[3:]
     if not path.endswith('.pdf'):

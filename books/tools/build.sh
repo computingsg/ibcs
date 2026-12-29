@@ -17,19 +17,18 @@ sh tools/get-fonts.sh                   # the open fonts, checked by checksum
 
 # The plans are read from blueprint/, so the root of every Typst run is the books folder.
 build() {
-  typst compile --root . --font-path typeset/fonts/ttf --ignore-system-fonts "typeset/$1.typ" "sample/$2.pdf"
-  echo "Built books/sample/$2.pdf"
+  typst compile --root . --font-path typeset/fonts/ttf --ignore-system-fonts "typeset/$1.typ" "$2.pdf"
+  echo "Built books/$2.pdf"
 }
-build sample same-same-but-different-sample-pages
-build sample-a1 same-same-but-different-sample-flat-a1-0304
+build sample sample/same-same-but-different-sample-pages
+build sample-a1 sample/same-same-but-different-sample-flat-a1-0304
 
-# The floor is not complete yet, so its booklet goes to build/, which git ignores.
-mkdir -p build
-typst compile --root . --font-path typeset/fonts/ttf --ignore-system-fonts typeset/floor-b2-04.typ build/blk-b2-floor-04.pdf
-echo "Built books/build/blk-b2-floor-04.pdf"
+# The booklet of a floor: cover, block page, guide, every flat, the block party, the key plans.
+mkdir -p booklets
+build floor-b2-04 booklets/same-same-but-different-blk-b2-floor-04
 
 # the pages against the plan: pages, questions, marks, doors, letters, and the block party
 node tools/check-pages.js typeset/sample.typ typeset/floor-b2-04.typ
 
-# Typst writes the time into each PDF. Put back the samples whose pages did not change.
+# Typst writes the time into each PDF. Put back the samples and booklets whose pages did not change.
 if command -v pdftoppm >/dev/null && python3 -c "import PIL" 2>/dev/null; then python3 tools/keep-unchanged.py; fi
