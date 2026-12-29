@@ -12,11 +12,12 @@
     const fid = caseId + '/' + cfg.id;
     const def = REG[cfg.w];
     const kind = cfg.kind || def.kind || KIND[cfg.w] || 'Activity';
-    const box = h('section', { class: 'act' + (cfg.w === 'reflect' ? ' reflect' : '') + (Store.isDone(fid) ? ' done' : ''), 'data-fid': fid, 'aria-label': cfg.title ? kind + ': ' + cfg.title : kind });
+    const box = h('section', { class: 'act' + (cfg.w === 'reflect' ? ' reflect' : '') + (Store.isDone(fid) ? ' done' : Store.isParked(fid) ? ' parked' : ''), 'data-fid': fid, 'aria-label': cfg.title ? kind + ': ' + cfg.title : kind });
     const head = h('div', { class: 'ahead' },
       h('span', { class: 'check', 'aria-hidden': 'true' }, '✓'),
       h('span', { class: 'kind' }, kind),
       h('span', { class: 'title' }, cfg.title || ''),
+      h('span', { class: 'ptag' }, 'Parked'),
       h('button', { class: 'reset', title: 'Reset this activity', 'aria-label': 'Reset this activity', onclick: () => { Store.resetPrefix(fid); rerender(); toast('Activity reset. Fresh start! ↺'); } }, '↺'));
     const body = h('div', { class: 'abody' });
     box.append(head, body);
@@ -24,10 +25,12 @@
       id: fid, cfg,
       done(msg) {
         const first = Store.markDone(fid, cfg.title || kind);
-        box.classList.add('done');
+        box.classList.add('done'); box.classList.remove('parked');
         if (first) { toast(msg || pick(cheers)); window.Q.confetti(50); document.dispatchEvent(new CustomEvent('act:done', { detail: { fid, caseId } })); }
       },
       isDone: () => Store.isDone(fid),
+      park(msg) { Store.park(fid); box.classList.add('parked'); toast(msg); },
+      isParked: () => Store.isParked(fid),
       wisdom(text) { if (text && Store.addWisdom(fid, cfg.title || kind, text)) toast(pick(oops)); },
       state: () => Store.getState(fid),
       setState: v => Store.setState(fid, v)
@@ -54,6 +57,9 @@
   // short code samples written into questions and prose: <code class="snip" data-lang="py">…</code>, one statement per line
   function paintSnips(root) { $$('.code-static, code.snip', root).forEach(el => { if (el.dataset.done) return; el.dataset.done = '1'; el.innerHTML = window.highlight(el.textContent, el.dataset.lang || 'py'); }); }
 
+  /* the little “saved” note: it shows only what really happened, and a failure stays on screen */
+  const NOT_SAVED = 'Good thinking, but this browser could not save it. See the note at the bottom.';
+  const flashSaved = (el, ok) => { el.textContent = ok ? '✓ saved' : '⚠ not saved'; el.classList.toggle('bad', !ok); el.classList.add('on'); clearTimeout(el._t); if (ok) el._t = setTimeout(() => el.classList.remove('on'), 1200); };
   const feedback = (body) => { const f = h('div', { class: 'feedback', role: 'status', 'aria-live': 'polite' }); body.append(f); return f; };
   const say = (f, good, html) => {
     f.className = 'feedback show ' + (good ? 'good' : 'bad'); f.innerHTML = html;
@@ -222,10 +228,10 @@
     render(body, c, api) {
       const lp = (window.LEARNER_PROFILE || {})[c.lp] || { icon: '🪞', name: 'Reflective' };
       body.append(h('p', {}, h('span', { class: 'lp' }, lp.icon + ' ' + lp.name)), h('p', { class: 'prompt', html: c.q }));
-      const ta = h('textarea', { class: 'inp', placeholder: 'Your private journal: only you can see this (it stays in this browser).' });
+      const ta = h('textarea', { class: 'inp', placeholder: 'Your journal. It is saved in this browser and is not sent anywhere.' });
       const j = Store.journal(api.id); ta.value = j ? j.text : '';
       const saved = h('span', { class: 'saved' }, '✓ saved');
-      let t; ta.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { Store.setJournal(api.id, ta.value, c.lp, c.title || c.q.replace(/<[^>]+>/g, '').slice(0, 80)); saved.classList.add('on'); setTimeout(() => saved.classList.remove('on'), 1200); if (ta.value.trim().length >= 15) api.done(lp.icon + ' Reflection saved. Your ' + lp.name + ' star grows!'); }, 600); });
+      let t; ta.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { const ok = Store.setJournal(api.id, ta.value, c.lp, c.title || c.q.replace(/<[^>]+>/g, '').slice(0, 80)); flashSaved(saved, ok); if (ta.value.trim().length >= 15) api.done(ok ? lp.icon + ' Reflection saved. Your ' + lp.name + ' star grows!' : NOT_SAVED); }, 600); });
       body.append(ta, h('div', { class: 'row' }, saved));
     }
   });
@@ -325,7 +331,7 @@
     const draftSoon = () => { clearTimeout(draftTimer); draftTimer = setTimeout(saveDraft, 400); };
     if (edits) window.addEventListener('pagehide', () => { if (draftTimer) saveDraft(); });
     /* `lang` and `src` are what was run: the learner may have switched language or typed on while it was running */
-    const keep = (ok, passed, lang, src) => {
+    const keep = (ok, passed, lang, src, retried) => {
       if (!api || c.edit === false) return;
       const now = Date.now();
       /* labs passed before passCode existed: save the passing code before this run replaces it */
@@ -341,6 +347,7 @@
       rec.first = rec.first || now; rec.last = now;
       if (!rec.title) rec.title = txt(c.title || c.goal || 'Code lab').slice(0, 120);
       if (passed && !rec.passed) { rec.passed = now; rec.passLang = lang; rec.passRun = rec.runs; }
+      if (passed && retried && !rec.checked) rec.checked = now;   /* it also worked on data the learner had not seen */
       if (drafts[lang] === src) delete drafts[lang];
       storeDrafts(); saveDraft();
     };
@@ -353,6 +360,26 @@
       mission.innerHTML = '✅ <b>Done' + (day ? ' on ' + day : ' on an earlier visit') + '.</b> ' + (c.learn || '') + '<span class="was">🎯 The mission was: ' + goalText + ' Press Run to try it again, or ↺ at the top to start fresh.</span>';
     }
     if (mission && api.isDone()) mission.className = 'mission done';
+    else if (mission && api.isParked()) mission.innerHTML = '🅿️ <b>Parked on ' + new Date(window.Q.Store.db.parked[api.id]).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + '.</b> It is waiting for you, and does not count as done yet. 🎯 <b>Mission:</b> ' + goalText;
+    /* The second check: the same program again with other data (see labtests.js). Gives '' when it works, or what to tell the learner. */
+    const tests = (api && window.LabTests && window.LabTests.tests[api.id]) || [];
+    const secondCheck = async (l, src) => {
+      const head = '🧪 <b>Right output, but not solved yet.</b> ';
+      for (const t of tests) {
+        const b = window.LabTests.build(t, l, src, l === 'java' ? window.Runners.mainClass(src) : '');
+        if (b.missing) return head + 'Bit wanted to run your program with ' + esc(t.with) + ', but could not find <code>' + esc(b.missing) + '</code> in it. Put that back, so Bit can swap in other data.';
+        mission.className = 'mission'; mission.innerHTML = '🧪 <b>Right output!</b> Now Bit is running your program again with ' + esc(t.with) + '…';
+        let text = '', errs = '';
+        const quiet = (kind, s) => { if (kind === 'muted' || s == null) return; text += s + '\n'; if (kind === 'err') errs += s + '\n'; };
+        const ok = l === 'py' ? await window.Runners.runPython(b.src, b.stdin != null ? b.stdin : stdin ? stdin.value : '', quiet) : await window.Runners.runJava(b.src, quiet, b.entry);
+        const slip = window.LabTests.judge(t, text);
+        if (ok && !slip) continue;
+        const lines = errs.split('\n').map(x => x.trim()).filter(Boolean), why = l === 'py' ? lines.pop() : (lines.find(x => /error:|Exception|Error/.test(x)) || lines[0]);
+        return head + 'Bit ran your program again with ' + esc(t.with) + '. '
+          + (why ? 'It stopped with <code>' + esc(why.slice(0, 200)) + '</code>. Check that the names match the mission.' : 'It should print <code>' + esc(slip ? slip.want : '') + '</code>' + (slip && slip.got ? ', but it printed <code>' + esc(slip.got.slice(0, 200)) + '</code>. ' : ', and that line never came. ') + (t.tip ? esc(t.tip) : 'Is the answer worked out by the code, or typed in?'));
+      }
+      return '';
+    };
     const stdin = c.stdin != null ? h('textarea', { class: 'inp', style: 'min-height:52px;font-family:var(--font-mono);font-size:.82rem;background:#2a2640;color:#fff;border-color:#4b4470;border-radius:0', placeholder: 'Input lines for input(), one per line' }) : null;
     if (stdin) stdin.value = c.stdin;
     const stdinLabel = stdin ? h('div', { style: 'background:#2a2640;padding:4px 10px 0;font-size:.72rem;color:#bfb8e6;font-weight:800' }, 'INPUT') : null;
@@ -389,14 +416,14 @@
         else ok = await window.Runners.runJava(src, print);
         $$('.muted', out).forEach(m => { if (/Waking|Warming|Compiling|Running/.test(m.textContent)) m.remove(); });
         if (!out.textContent.trim()) print('muted', '(no output)');
-        runBtn.disabled = false;
         if (ok && api) {
           const text = out.textContent;
           const want = c.expect ? [].concat(c.expect) : [];
           const missing = want.filter(x => !text.includes(x));
-          keep(true, !missing.length, ran, src);
-          if (!missing.length) {
-            if (mission) { mission.className = 'mission done'; mission.innerHTML = '✅ <b>Mission complete!</b> ' + (c.learn || ''); }
+          const slip = missing.length ? '' : await secondCheck(ran, src);
+          keep(true, !missing.length && !slip, ran, src, tests.length > 0);
+          if (!missing.length && !slip) {
+            if (mission) { mission.className = 'mission done'; mission.innerHTML = '✅ <b>Mission complete!</b> ' + (tests.length ? 'It also worked with ' + tests.map(t => esc(t.with)).join(', and with ') + '. ' : '') + (c.learn || ''); }
             if (tries && c.learn) api.wisdom('Cracked on run ' + (tries + 1) + '. ' + txt(c.learn));
             api.done(c.cheer || (want.length ? '🎯 Mission complete! ' : '🎉 Your code ran! ') + pick(cheers));
           } else if (src.trim() === String(c[ran]).trim()) {
@@ -405,10 +432,11 @@
           } else {
             tries++;
             mission.className = 'mission retry';
-            mission.innerHTML = '🔧 <b>It ran, but the mission isn’t done yet.</b> Still missing from the output: ' + missing.map(x => '<code>' + esc(x) + '</code>').join(', ') + (tries >= 2 && c.hint ? '<br>💡 <b>Hint:</b> ' + c.hint : '') + (tries === 1 && c.hint ? '<br><small>One more try and Bit will offer a hint.</small>' : '');
-            if (tries >= 4 && !api.isDone()) mission.append(h('div', {}, h('button', { class: 'btn small soft', onclick: () => { api.wisdom('I parked this mission to come back to later: ' + txt(c.goal || c.title || 'code mission') + '.'); api.done('Parked for now. Come back when you’re ready! 🅿️'); mission.innerHTML = '🅿️ Parked. You can still crack it any time.'; } }, 'Park this mission for now')));
+            mission.innerHTML = (slip || '🔧 <b>It ran, but the mission isn’t done yet.</b> Still missing from the output: ' + missing.map(x => '<code>' + esc(x) + '</code>').join(', ')) + (tries >= 2 && c.hint ? '<br>💡 <b>Hint:</b> ' + c.hint : '') + (tries === 1 && c.hint ? '<br><small>One more try and Bit will offer a hint.</small>' : '');
+            if (tries >= 4 && !api.isDone() && !api.isParked()) mission.append(h('div', {}, h('button', { class: 'btn small soft', onclick: () => { api.park('Parked for now. Come back when you’re ready! 🅿️'); mission.className = 'mission'; mission.innerHTML = '🅿️ <b>Parked.</b> It is on the “Parked for later” list in <a href="journey.html#parked">My journey</a>. It does not count as done, and you can crack it any time. 🎯 <b>Mission:</b> ' + goalText; } }, 'Park this mission for now')));
           }
         } else if (!ok && api) { keep(false, false, ran, src); errs++; if (mission && errs >= 2 && c.hint) { mission.className = 'mission retry'; mission.innerHTML = '🐞 Errors are clues: read the <b>last line</b> of the message first.<br>💡 <b>Hint:</b> ' + c.hint; } }
+        runBtn.disabled = false;
       } }, '▶ Run');
       bar.append(runBtn, h('button', { onclick: () => { clearTimeout(draftTimer); draftTimer = 0; ed.value = c[lang]; out.classList.remove('show'); delete drafts[lang]; if (rec.code) delete rec.code[lang]; if (edits) storeDrafts(); } }, 'Reset code'));
     } else {
@@ -514,5 +542,5 @@
     }
   });
 
-  window.W = { register, renderBlocks, codeBlock, frame, feedback, say, REG };
+  window.W = { register, renderBlocks, codeBlock, frame, feedback, say, flashSaved, NOT_SAVED, REG };
 })();

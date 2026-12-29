@@ -202,13 +202,13 @@
       h('p', { class: 'pfe-hint' }, 'Pick one land or several. Small claims are welcome, and you can come back for more: every pack is a new chapter, not a final exam.'));
     const grid = h('div', { class: 'ed-claims' });
     EP.claimList().forEach(c => {
-      const on = db.claims.includes(c.key), pct = c.total ? Math.round(100 * Math.min(1, c.done / c.total)) : 0;
+      const on = db.claims.includes(c.key), pct = !c.total ? 0 : c.done >= c.total ? 100 : Math.min(99, Math.round(100 * c.done / c.total));
       const cb = h('input', { type: 'checkbox', 'aria-label': 'Claim ' + c.title }); cb.checked = on;
       const card = h('label', { class: 'ed-claim' + (on ? ' on' : '') }, cb,
         h('span', { class: 'ed-ci', 'aria-hidden': 'true' }, c.icon),
         h('span', { class: 'ed-cb' }, h('b', {}, c.title), h('small', {}, c.sub),
           h('span', { class: 'ed-bar' }, h('i', { style: 'width:' + pct + '%' })),
-          h('small', {}, c.done + ' of ' + c.total + ' ' + (c.unit || 'activities done') + (c.done === 0 ? ' · nothing here yet, and that is fine' : pct === 100 ? ' · complete 🎉' : ''))));
+          h('small', {}, c.done + ' of ' + c.total + ' ' + (c.unit || 'activities done') + (c.parked ? ' · ' + c.parked + ' parked' : '') + (c.done === 0 ? ' · nothing here yet, and that is fine' : pct === 100 ? ' · complete 🎉' : ''))));
       cb.onchange = () => { db.claims = cb.checked ? db.claims.concat(c.key) : db.claims.filter(k => k !== c.key); card.classList.toggle('on', cb.checked); save(); retab(); };
       grid.append(card);
     });
@@ -227,7 +227,7 @@
       cb.onchange = () => { db.skip[key] = !cb.checked; save(); };
       list.append(h('label', { class: 'ed-line' }, cb, h('span', { class: 'ed-ci', 'aria-hidden': 'true' }, icon), h('span', {}, h('b', {}, title), h('small', {}, detail))));
     };
-    line('🗓️', 'Activity record', ev.counts.activities + ' activities completed over ' + ev.activeDays + ' day' + (ev.activeDays === 1 ? '' : 's') + ', each with the time you finished it. Always included.', null);
+    line('🗓️', 'Activity record', ev.counts.activities + ' activities completed over ' + ev.activeDays + ' day' + (ev.activeDays === 1 ? '' : 's') + ', each with the time you finished it' + (ev.done.length ? ': ' + EP.kindLine(ev.byKind) : '') + '.' + (ev.parked.length ? ' ' + ev.parked.length + (ev.parked.length === 1 ? ' parked lab is' : ' parked labs are') + ' listed as parked, not as done.' : '') + ' Always included.', null);
     const tr = ev.trail || {};
     line('🧭', 'How I worked', (tr.tracked ? 'For ' + tr.tracked + ' activit' + (tr.tracked === 1 ? 'y' : 'ies') + ': how long each took and how many tries you needed. ' : '') + 'For code labs: how your code grew from run to run, and the size of anything pasted in (never the pasted text itself). Messy is good here: wrong tries and reruns are what learning looks like. Always included, and you can read every line of it in the preview.', null);
     if (db.claims.some(k => /^[AB]\d$/.test(k))) {

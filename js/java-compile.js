@@ -15,14 +15,14 @@ const boot = cls => `public class Boot__ { public static void main(String[] a) t
  new java.io.File("/files").mkdirs();
  try { ${cls}.main(a); System.out.flush(); } catch (Throwable e) { System.out.flush(); System.err.print("Exception in thread \\"main\\" "); if (e instanceof ArithmeticException && e.getMessage() == null) System.err.println("java.lang.ArithmeticException: / by zero"); else System.err.println(e); for (StackTraceElement f : e.getStackTrace()) System.err.println("\\tat " + f); System.err.flush(); throw e; } } }`;
 onmessage = async e => {
-  const { id, src, cls } = e.data;
+  const { id, src, cls, entry } = e.data;
   try {
     await ready;
     const diags = [];
     const reg = compiler.onDiagnostic(d => diags.push({ type: d.type, sev: d.severity, file: d.fileName, line: d.lineNumber, col: d.type === 'javac' ? d.columnNumber : -1, msg: d.message }));
     compiler.clearSourceFiles(); compiler.clearOutputFiles();
     compiler.addSourceFile(cls + '.java', src);
-    compiler.addSourceFile('Boot__.java', boot(cls));
+    compiler.addSourceFile('Boot__.java', boot(entry || cls));
     let ok = compiler.compile();
     if (ok) for (const k of SHIMS) compiler.addOutputClassFile(k + '.class', shims[k]);
     if (ok) ok = await compiler.generateWebAssembly({ outputName: 'app', mainClass: 'Boot__' });

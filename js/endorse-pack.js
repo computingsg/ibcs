@@ -26,13 +26,24 @@
   })();
   const caseOf = id => String(id).split('/')[0];
 
+  /* ---------- how strong each finished activity is as evidence ---------- */
+  const KINDS = { checked: 'marked by the site', output: 'passed on printed output alone', explored: 'explored', self: 'in the learner’s own words' };
+  const CHECKED = new Set((window.HOW || {}).checked || []), OWN = new Set((window.HOW || {}).self || []);
+  const LABS = new Set((window.HOW || {}).labs || []);
+  function howDone(id) {
+    if (id.startsWith('X1.')) return /^X1\.(sabotage|bit)\//.test(id) ? 'checked' : id.startsWith('X1.portfolio') ? 'self' : 'explored';
+    if (LABS.has(id)) { const s = Store.db.state[id] || {}; return s.checked ? 'checked' : s.passed ? 'output' : 'explored'; }
+    return CHECKED.has(id) ? 'checked' : OWN.has(id) ? 'self' : 'explored';
+  }
+  const kindLine = by => Object.keys(KINDS).filter(k => by[k]).map(k => by[k] + ' ' + KINDS[k]).join(', ');
+
   /* ---------- what can be claimed ---------- */
   const WS_TOTAL = 9;
   function claimList() {
     const hl = Store.db.path !== 'SL';
     const out = (window.MODULES || []).map(mod => {
       const cases = Progress.moduleCases(mod, hl), s = Progress.sum(cases);
-      return { key: mod.id, kind: 'land', icon: mod.emoji || '📘', title: mod.id + ' ' + mod.title, sub: mod.land || '', total: s.total, done: s.done };
+      return { key: mod.id, kind: 'land', icon: mod.emoji || '📘', title: mod.id + ' ' + mod.title, sub: mod.land || '', total: s.total, done: s.done, parked: s.parked };
     });
     const wsDone = Object.keys(Store.db.done).filter(k => k.startsWith('X1.') && !k.startsWith('X1.portfolio')).length;
     out.push({ key: 'X1', kind: 'workshop', icon: '🛠️', title: 'The Maker’s Workshop', sub: 'Testing and precise instructions', total: WS_TOTAL, done: Math.min(wsDone, WS_TOTAL), unit: 'missions done' });
@@ -74,13 +85,15 @@
     const inScope = id => lands.some(l => String(id).startsWith(l + '.')) || (claims.includes('X1') && String(id).startsWith('X1.'));
     const tr = (db.trail && typeof db.trail === 'object') ? db.trail : {};
     const num = v => (typeof v === 'number' && isFinite(v) && v >= 0 ? Math.round(v) : null);
-    const done = Object.keys(db.done).filter(inScope).map(id => { const t = tr[id] || {}; return { id, at: db.done[id], o: num(t.o), s: num(t.s), w: num(t.w) || 0, r: num(t.r) || 0, a: t.a === 1 }; }).sort((a, b) => a.at - b.at);
+    const done = Object.keys(db.done).filter(inScope).map(id => { const t = tr[id] || {}; return { id, at: db.done[id], o: num(t.o), s: num(t.s), w: num(t.w) || 0, r: num(t.r) || 0, a: t.a === 1, how: howDone(id) }; }).sort((a, b) => a.at - b.at);
+    const parked = Object.keys(db.parked || {}).filter(id => inScope(id) && Store.isParked(id)).map(id => ({ id, at: db.parked[id] })).sort((a, b) => a.at - b.at);
+    const byKind = {}; done.forEach(d => { byKind[d.how] = (byKind[d.how] || 0) + 1; });
     const labs = [], workshop = { missions: [], terrain: null, sabotage: {}, bit: {} };
     Object.keys(db.state).forEach(id => {
       const v = db.state[id];
       if (!v || typeof v !== 'object') return;
       if (v.code && v.runs && lands.some(l => id.startsWith(l + '.'))) {
-        labs.push({ id, title: v.title || caseTitles[caseOf(id)] || id, code: Object.assign({}, v.code, v.passCode), runs: v.runs || 0, errs: v.errs || 0, first: v.first || null, last: v.last || null, passed: v.passed || null, passLang: v.passLang || null, passRun: v.passRun || null,
+        labs.push({ id, title: v.title || caseTitles[caseOf(id)] || id, code: Object.assign({}, v.code, v.passCode), runs: v.runs || 0, errs: v.errs || 0, first: v.first || null, last: v.last || null, passed: v.passed || null, passLang: v.passLang || null, passRun: v.passRun || null, checked: v.checked || null, parked: Store.isParked(id),
           sizes: Array.isArray(v.sizes) ? v.sizes.map(num).filter(x => x != null).slice(-40) : [], base: (v.base && typeof v.base === 'object') ? { py: num(v.base.py), java: num(v.base.java) } : {},
           pastes: Array.isArray(v.pastes) ? v.pastes.filter(x => x && num(x.n)).map(x => ({ n: num(x.n), r: num(x.r) || 1 })).slice(-20) : [] });
       }
@@ -97,14 +110,14 @@
     const all = claimList();
     const summary = claims.map(k => all.find(c => c.key === k)).filter(Boolean).map(c => {
       const mine = c.kind === 'land' ? done.filter(d => d.id.startsWith(c.key + '.')) : c.kind === 'workshop' ? workshop.missions : [];
-      return { key: c.key, kind: c.kind, title: c.title, done: c.done, total: c.total, unit: c.unit || 'activities done', first: mine.length ? mine[0].at : null, last: mine.length ? mine[mine.length - 1].at : null };
+      return { key: c.key, kind: c.kind, title: c.title, done: c.done, total: c.total, parked: c.parked || 0, unit: c.unit || 'activities done', first: mine.length ? mine[0].at : null, last: mine.length ? mine[mine.length - 1].at : null };
     });
     const pf = claims.includes('impact') && !skip.portfolio ? portfolio() : null;
     const perDay = {};
     done.forEach(d => { const k = day(d.at); perDay[k] = (perDay[k] || 0) + 1; });
     return {
       trail: trailSummary(done, skip.code ? [] : labs),
-      path: db.path === 'SL' ? 'SL' : 'HL', summary, done,
+      path: db.path === 'SL' ? 'SL' : 'HL', summary, done, parked, byKind,
       labs: skip.code ? [] : labs, reflections: skip.reflections ? [] : reflections, wisdom: skip.wisdom ? [] : wisdom,
       workshop: skip.workshop ? { missions: workshop.missions, terrain: null, sabotage: {}, bit: {} } : workshop,
       portfolio: pf, perDay, activeDays: Object.keys(perDay).length,
@@ -173,7 +186,10 @@ ul{margin:6px 0;padding-left:20px}blockquote{margin:8px 0;padding:8px 12px;borde
     o.push('<h2>At a glance</h2>');
     o.push(`<p><b>Claiming:</b> ${esc(claimsTxt)}</p>`);
     o.push('<div class="grid">' + [[ev.counts.activities, 'activities completed'], [ev.activeDays, 'days active'], [ev.labs.length, 'code labs with saved code'], [ev.reflections.length, 'reflections'], [ev.wisdom.length, 'wisdom gems'], [media.length, 'photos, recordings and files']].map(t => `<div class="tile"><b>${t[0]}</b>${esc(t[1])}</div>`).join('') + '</div>');
-    o.push(table(['Claim', 'Progress', 'First activity', 'Latest activity'], ev.summary.map(s => row([esc(s.title), `${s.done} of ${s.total} ${esc(s.unit)}<div class="bar"><i style="width:${Math.round(100 * Math.min(1, s.total ? s.done / s.total : 0))}%"></i></div>`, esc(when(s.first)), esc(when(s.last))]))));
+    o.push(table(['Claim', 'Progress', 'First activity', 'Latest activity'], ev.summary.map(s => row([esc(s.title), `${s.done} of ${s.total} ${esc(s.unit)}${s.parked ? ', ' + s.parked + ' parked' : ''}<div class="bar"><i style="width:${Math.round(100 * Math.min(1, s.total ? s.done / s.total : 0))}%"></i></div>`, esc(when(s.first)), esc(when(s.last))]))));
+
+    if (ev.done.length) o.push(`<p class="meta"><b>How the activities were finished:</b> ${esc(kindLine(ev.byKind))}. Only work marked by the site shows that an answer was right.</p>`);
+    if (ev.parked.length) o.push(`<p class="meta"><b>Parked for later, and not counted as done:</b> ${ev.parked.map(p => esc(p.id)).join(', ')}</p>`);
 
     if (st.strengths && st.strengths.length) {
       o.push('<h2>Strengths I want noticed</h2><p class="q">The learner picked these learner profile attributes and pointed to their own evidence.</p>');
@@ -210,7 +226,7 @@ ul{margin:6px 0;padding-left:20px}blockquote{margin:8px 0;padding:8px 12px;borde
       o.push('<h2>Code I wrote</h2><p class="q">The learner’s own code: the version that completed the mission, or the last run if it is not complete yet, with the run history the site recorded. The same code is in record/code/ as files that can be run.</p>');
       ev.labs.forEach(l => {
         const langs = Object.keys(l.code).filter(k => typeof l.code[k] === 'string' && l.code[k].trim());
-        o.push(`<div class="card"><h3>${esc(l.id)} · ${esc(l.title)}</h3><p class="meta">${l.runs} run${l.runs === 1 ? '' : 's'}, ${l.errs} with an error · first run ${esc(when(l.first))}${l.passed ? ' · mission complete ' + esc(when(l.passed)) + ' on run ' + (l.passRun || '?') + ' (' + (l.passLang === 'java' ? 'Java' : 'Python') + ')' : ' · mission not complete yet'}</p>` + langs.map(k => `<p class="meta"><b>${k === 'java' ? 'Java' : 'Python'}</b></p><pre>${esc(l.code[k])}</pre>`).join('') + '</div>');
+        o.push(`<div class="card"><h3>${esc(l.id)} · ${esc(l.title)}</h3><p class="meta">${l.runs} run${l.runs === 1 ? '' : 's'}, ${l.errs} with an error · first run ${esc(when(l.first))}${l.passed ? ' · mission complete ' + esc(when(l.passed)) + ' on run ' + (l.passRun || '?') + ' (' + (l.passLang === 'java' ? 'Java' : 'Python') + ')' + (l.checked ? ' · also worked when the site ran it with other data' : ' · output matched, not tried with other data') : l.parked ? ' · parked for later, mission not complete' : ' · mission not complete yet'}</p>` + langs.map(k => `<p class="meta"><b>${k === 'java' ? 'Java' : 'Python'}</b></p><pre>${esc(l.code[k])}</pre>`).join('') + '</div>');
       });
     }
 
@@ -300,10 +316,10 @@ ul{margin:6px 0;padding-left:20px}blockquote{margin:8px 0;padding:8px 12px;borde
     const add = (path, data) => files.push({ path, bytes: typeof data === 'string' ? enc.encode(data) : data });
     const json = x => JSON.stringify(x, null, 2);
 
-    add('record/progress.json', json({ path: ev.path, claims: ev.summary.map(s => ({ key: s.key, title: s.title, done: s.done, total: s.total, first: iso(s.first), last: iso(s.last) })), activeDays: ev.activeDays, perDay: ev.perDay, activities: ev.done.map(d => { const x = { id: d.id, completed: iso(d.at) }; if (d.o) { x.firstShown = iso(d.o); x.secondsToFinish = d.s; x.triesNotRightYet = d.w; } if (d.r) x.resets = d.r; if (d.a) x.automatedBrowser = true; return x; }),
+    add('record/progress.json', json({ path: ev.path, claims: ev.summary.map(s => ({ key: s.key, title: s.title, done: s.done, total: s.total, parked: s.parked, first: iso(s.first), last: iso(s.last) })), activeDays: ev.activeDays, perDay: ev.perDay, byKind: ev.byKind, parked: ev.parked.map(p => ({ id: p.id, parked: iso(p.at) })), activities: ev.done.map(d => { const x = { id: d.id, completed: iso(d.at), how: d.how }; if (d.o) { x.firstShown = iso(d.o); x.secondsToFinish = d.s; x.triesNotRightYet = d.w; } if (d.r) x.resets = d.r; if (d.a) x.automatedBrowser = true; return x; }),
       trail: Object.assign({ note: 'Noted by the site in the learner’s browser. A set of hints for a reviewer, not proof.' }, ev.trail) }));
     if (ev.labs.length) {
-      add('record/labs.json', json(ev.labs.map(l => ({ id: l.id, title: l.title, runs: l.runs, runsWithError: l.errs, firstRun: iso(l.first), lastRun: iso(l.last), missionComplete: iso(l.passed), passedIn: l.passLang, passedOnRun: l.passRun, starterSize: l.base, codeSizeAtEachRun: l.sizes, pastes: l.pastes.map(x => ({ characters: x.n, beforeRun: x.r })) }))));
+      add('record/labs.json', json(ev.labs.map(l => ({ id: l.id, title: l.title, runs: l.runs, runsWithError: l.errs, firstRun: iso(l.first), lastRun: iso(l.last), missionComplete: iso(l.passed), workedWithOtherData: iso(l.checked), parked: l.parked, passedIn: l.passLang, passedOnRun: l.passRun, starterSize: l.base, codeSizeAtEachRun: l.sizes, pastes: l.pastes.map(x => ({ characters: x.n, beforeRun: x.r })) }))));
       ev.labs.forEach(l => Object.keys(l.code).forEach(k => { if ((k === 'py' || k === 'java') && typeof l.code[k] === 'string' && l.code[k].trim()) add('record/code/' + safeName(l.id) + (k === 'java' ? '/Main.java' : '.py'), l.code[k]); }));
     }
     if (ev.reflections.length) add('record/reflections.json', json(ev.reflections.map(r => ({ id: r.id, title: r.title, attribute: r.lp, text: r.text, written: iso(r.at) }))));
@@ -359,5 +375,5 @@ ul{margin:6px 0;padding-left:20px}blockquote{margin:8px 0;padding:8px 12px;borde
     return { blob, id, at: now.getTime(), sha256: zsha, bytes: blob.size, signed, claims: ev.summary.map(s => s.key), files: files.map(f => ({ path: f.path, bytes: f.bytes.length })) };
   }
 
-  window.EvidencePack = { claimList, collect, build, reportHTML, when, httpsUrl, _zip: zip, _crc32: crc32 };
+  window.EvidencePack = { claimList, kindLine, collect, build, reportHTML, when, httpsUrl, _zip: zip, _crc32: crc32 };
 })();

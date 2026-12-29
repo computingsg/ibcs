@@ -2,11 +2,13 @@
 (function () {
   'use strict';
   const base = new URL('.', document.currentScript ? document.currentScript.src.replace(/js\/runners\.js.*$/, '') : location.href).href;
+  /* browsers keep these files for hours, so the workers carry the same ?v= as this script: page and worker must match */
+  const VQ = ((document.currentScript && document.currentScript.src.match(/\?v=[\w.-]+/)) || [''])[0];
 
   /* ---------------- Python ---------------- */
   let worker = null, workerReady = null;
   function startWorker() {
-    worker = new Worker(base + 'js/pyworker.js');
+    worker = new Worker(base + 'js/pyworker.js' + VQ);
     workerReady = new Promise(res => {
       const f = e => { if (e.data.t === 'boot') { worker.removeEventListener('message', f); res(); } };
       worker.addEventListener('message', f);
@@ -66,7 +68,8 @@
     const any = src.match(/class\s+(\w+)/);
     return any ? any[1] : 'Main';
   }
-  async function cheerpjNow(src, onOut) {
+  /* `entry` is the class whose main() starts the program, when that is not the learner's own (see labtests.js) */
+  async function cheerpjNow(src, onOut, entry) {
     try {
       onOut('muted', '☕ Warming up the Java engine (the first run takes a little while)…');
       await ensureJava();
@@ -83,7 +86,7 @@
       if (code !== 0) { onOut('err', compileText || 'Compilation failed.'); return false; }
       if (compileText.trim()) onOut('muted', compileText);
       onOut('muted', '▶ Running ' + cls + '…');
-      await window.cheerpjRunMain(cls, tools + ':' + dir);
+      await window.cheerpjRunMain(entry || cls, tools + ':' + dir);
       await new Promise(r => setTimeout(r, 60));
       onOut('out', cons.textContent.replace(/\n$/, ''));
       cons.textContent = '';
@@ -108,7 +111,7 @@
     return !teavmFailed && hasWasmGC();
   }
   function startCompiler() {
-    compiler = new Worker(base + 'js/java-compile.js');
+    compiler = new Worker(base + 'js/java-compile.js' + VQ);
     compilerReady = new Promise((res, rej) => {
       const fail = m => { if (compiler) compiler.terminate(); compiler = null; rej(new Error(m)); };
       compiler.onerror = () => fail('this browser could not start the Java engine');
@@ -126,19 +129,19 @@
     }).join('\n');
     return text + '\n' + n + (n === 1 ? ' error' : ' errors');
   }
-  async function teavmNow(src, onOut, timeoutMs = 20000) {
+  async function teavmNow(src, onOut, entry, timeoutMs = 20000) {
     if (!compiler) { onOut('muted', '☕ Warming up the Java engine (the first run takes a little while)…'); startCompiler(); }
-    try { await compilerReady; } catch (e) { teavmFailed = true; return cheerpjNow(src, onOut); }
+    try { await compilerReady; } catch (e) { teavmFailed = true; return cheerpjNow(src, onOut, entry); }
     const cls = javaMainClass(src), id = ++compileId;
     onOut('muted', '🔨 Compiling…');
     const c = await new Promise(res => {
       const f = e => { if (e.data.t === 'compiled' && e.data.id === id) { compiler.removeEventListener('message', f); res(e.data); } };
-      compiler.addEventListener('message', f); compiler.postMessage({ id, src, cls });
+      compiler.addEventListener('message', f); compiler.postMessage({ id, src, cls, entry });
     });
     if (!c.ok) { if (c.crash) { compiler.terminate(); compiler = null; } onOut('err', c.crash ? 'The Java compiler stopped: ' + c.crash : javacText(c.diags, src)); return false; }
     onOut('muted', '▶ Running ' + cls + '…');
     const ok = await new Promise(res => {
-      const w = new Worker(base + 'js/java-run.js'); let out = '', err = '', cut = false;
+      const w = new Worker(base + 'js/java-run.js' + VQ); let out = '', err = '', cut = false;
       const end = (ok, note) => {
         clearTimeout(timer); w.terminate();
         onOut('out', out.replace(/\n$/, '') + (cut ? '\n… (the rest is not shown)' : ''));
@@ -158,11 +161,11 @@
       };
       w.postMessage({ wasm: c.wasm });
     });
-    if (ok === null) { teavmFailed = true; return cheerpjNow(src, onOut); }
+    if (ok === null) { teavmFailed = true; return cheerpjNow(src, onOut, entry); }
     return ok;
   }
-  function runJava(src, onOut) {
-    const job = javaBusy.then(() => useTeaVM() ? teavmNow(src, onOut) : cheerpjNow(src, onOut));
+  function runJava(src, onOut, entry) {
+    const job = javaBusy.then(() => useTeaVM() ? teavmNow(src, onOut, entry) : cheerpjNow(src, onOut, entry));
     javaBusy = job.catch(() => {});
     return job;
   }
@@ -174,5 +177,5 @@
     return sqlP;
   }
 
-  window.Runners = { runPython, stopPython, runJava, sqlEngine, base };
+  window.Runners = { runPython, stopPython, runJava, mainClass: javaMainClass, sqlEngine, base };
 })();

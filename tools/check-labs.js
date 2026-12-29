@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* Checks every code lab that has a mission (an `expect` value):
      1. the starter code must run, and must NOT already complete the mission;
-     2. the reference solution must complete it, in Python and in Java.
+     2. the reference solution must complete it, in Python and in Java, and must also pass the lab's second check (js/labtests.js);
+     3. the answers alone, and the starter with the answers typed in, must fail that second check.
         The solutions file is kept OUT of this public repository, so the answers are not published with the site.
         It is read from $IBCS_SOLUTIONS, or from /mnt/project-files/ibcs-private/solutions.js.
         A solution is either a whole program (a string) or a list of [find, replace] edits to the starter.
@@ -35,13 +36,32 @@ function runPy(src, stdin) {
   const r = spawnSync('python3', ['-I', f], { input: stdin || '', encoding: 'utf8', timeout: 20000, cwd: tmp });
   return { ok: r.status === 0, out: r.status === 0 ? (r.stdout || '') : (r.stdout || '') + (r.stderr || '') };
 }
-function runJava(src) {
+function runJava(src, entry) {
   const cls = (src.match(/public\s+class\s+(\w+)/) || [0, 'Main'])[1];
   const d = fs.mkdtempSync(path.join(tmp, 'j-')); fs.writeFileSync(path.join(d, cls + '.java'), src.replace(/\/files\//g, d + '/'));
   const c = spawnSync('javac', ['--release', '8', '-nowarn', '-Xlint:-options', cls + '.java'], { cwd: d, encoding: 'utf8', timeout: 60000 });
   if (c.status !== 0) return { ok: false, out: 'COMPILE: ' + c.stderr };
-  const r = spawnSync('java', ['-cp', d, cls], { cwd: d, encoding: 'utf8', timeout: 20000 });
+  const r = spawnSync('java', ['-Dfile.encoding=UTF-8', '-cp', d, entry || cls], { cwd: d, encoding: 'utf8', timeout: 20000 });
   return { ok: r.status === 0, out: r.status === 0 ? (r.stdout || '') : (r.stdout || '') + (r.stderr || '') };
+}
+const LT = require(path.join(root, 'js/labtests.js'));
+const mainOf = src => (src.match(/public\s+class\s+(\w+)/) || [0, 'Main'])[1];
+/* the first test of a lab that this program fails, or null */
+function slip(key, lang, src, stdin) {
+  for (const t of LT.tests[key] || []) {
+    const b = LT.build(t, lang, src, mainOf(src));
+    if (b.missing) return { t, missing: b.missing };
+    const r = lang === 'py' ? runPy(b.src, b.stdin == null ? stdin : b.stdin) : runJava(b.src, b.entry), j = LT.judge(t, r.out);
+    if (j || !r.ok) return Object.assign({ t, out: r.out.replace(/^.*JAVA_TOOL_OPTIONS.*\n/m, '').slice(0, 600) }, j || {});
+  }
+  return null;
+}
+/* "cheats": only the expected text, and the starter with the expected text printed at the end */
+function cheats(lang, starter, expect) {
+  const e = [].concat(expect), q = JSON.stringify;
+  if (lang === 'py') { const p = e.map(x => 'print(' + q(x) + ')').join('\n'); return [p, starter + '\n' + p]; }
+  const p = e.map(x => 'System.out.println(' + q(x) + ');').join(' ');
+  return [`public class Main { public static void main(String[] args) { ${p} } }`, starter.replace(/(static\s+void\s+main\s*\([^)]*\)[^{]*\{)/, '$1 ' + p)];
 }
 const has = (out, want) => [].concat(want).every(x => out.includes(x));
 const prefix = process.argv[2] || '';
@@ -60,6 +80,11 @@ for (const lab of labs.filter(l => l.key.startsWith(prefix))) {
     if (sol == null) { fail(lab.key, 'no reference ' + lang + ' solution'); continue; }
     const r = run(sol);
     if (!r.ok || !has(r.out, lab.expect)) fail(lab.key, lang + ' solution misses ' + JSON.stringify(lab.expect) + ': ' + r.out.slice(0, 300));
+    const id = lab.key.replace('_', '/');
+    if (!LT.tests[id]) { fail(lab.key, 'no second check in js/labtests.js'); continue; }
+    const s2 = slip(id, lang, sol, lab.stdin);
+    if (s2) fail(lab.key, lang + ' solution fails the second check with ' + s2.t.with + ': ' + JSON.stringify(Object.assign({}, s2, { t: undefined })));
+    cheats(lang, lab[lang], lab.expect).forEach((src, i) => { if (!slip(id, lang, src, lab.stdin)) fail(lab.key, lang + (i ? ' starter with typed-in answers' : ' answers alone') + ' pass the second check'); });
   }
 }
 console.log(bad ? `${bad} problem(s) in ${n} labs` : `All ${n} labs pass`);

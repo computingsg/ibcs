@@ -145,8 +145,8 @@
       const lp = (window.LEARNER_PROFILE || {})[lpk] || { icon: '🪞', name: 'Reflective' };
       const title = c.title || cs.title, st = Object.assign({}, api.state() || {});
       const saved = h('span', { class: 'saved' }, '✓ saved');
-      const flash = () => { saved.classList.add('on'); setTimeout(() => saved.classList.remove('on'), 1200); };
-      const keep = (text, ok) => { Store.setJournal(api.id, text, lpk, FORM[form][1] + ': ' + title); flash(); if (ok) api.done(lp.icon + ' Reflection saved. Your ' + lp.name + ' star grows!'); };
+      const flash = ok => window.W.flashSaved(saved, ok);
+      const keep = (text, ok) => { const kept = Store.setJournal(api.id, text, lpk, FORM[form][1] + ': ' + title); flash(kept); if (ok) api.done(kept ? lp.icon + ' Reflection saved. Your ' + lp.name + ' star grows!' : window.W.NOT_SAVED); };
       let t; const later = fn => { clearTimeout(t); t = setTimeout(fn, 500); };
       body.append(h('p', {}, h('span', { class: 'lp' }, lp.icon + ' ' + lp.name), ' ', h('span', { class: 'lp form' }, FORM[form][0] + ' ' + FORM[form][1])));
       const hint = () => h('p', { class: 'rf-more', html: '<b>Something to chew on:</b> ' + c.q });
@@ -154,7 +154,7 @@
 
       if (form === 'write') {
         body.append(h('p', { class: 'prompt', html: c.q }));
-        const ta = h('textarea', { class: 'inp', placeholder: 'Your private journal: only you can see this (it stays in this browser).' });
+        const ta = h('textarea', { class: 'inp', placeholder: 'Your journal. It is saved in this browser and is not sent anywhere.' });
         const j = Store.journal(api.id); ta.value = j ? j.text : '';
         ta.addEventListener('input', () => later(() => keep(ta.value, ta.value.trim().length >= 15)));
         body.append(ta);

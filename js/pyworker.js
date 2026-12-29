@@ -1,12 +1,23 @@
 /* Runs learner Python in a Web Worker so a runaway loop never freezes the page. */
 importScripts('../lib/pyodide/pyodide.js');
 let pyReady = loadPyodide({ indexURL: new URL('../lib/pyodide/', self.location.href).href });
+/* Output is sent on a line at a time. Text still waiting when the program ends, because its last print() did not end the line, is sent then. */
+function byLine(t) {
+  const dec = new TextDecoder(); let wait = '';
+  return {
+    write(bytes) { const parts = (wait + dec.decode(bytes, { stream: true })).split('\n'); wait = parts.pop(); if (parts.length) self.postMessage({ t, s: parts.join('\n') }); return bytes.length; },
+    end() { wait += dec.decode(); if (wait) self.postMessage({ t, s: wait }); wait = ''; }
+  };
+}
 self.onmessage = async (e) => {
   const { code, stdin } = e.data;
+  const out = byLine('out'), errs = byLine('err');
+  let py;
+  const flush = () => { if (py) { try { py.runPython('import sys as __s\n__s.stdout.flush()\n__s.stderr.flush()'); } catch (x) {} } out.end(); errs.end(); };
   try {
-    const py = await pyReady;
-    py.setStdout({ batched: s => self.postMessage({ t: 'out', s }) });
-    py.setStderr({ batched: s => self.postMessage({ t: 'err', s }) });
+    py = await pyReady;
+    py.setStdout({ write: out.write });
+    py.setStderr({ write: errs.write });
     const lines = (stdin || '').split('\n');
     if (lines.length && lines[lines.length - 1] === '') lines.pop();
     py.globals.set('__stdin_lines', py.toPy(lines));
@@ -25,8 +36,10 @@ __b.input = __input
     g.set('__name__', '__main__');
     await py.runPythonAsync(code, { globals: g });
     g.destroy();
+    flush();
     self.postMessage({ t: 'done', ok: true });
   } catch (err) {
+    flush();
     let msg = String(err && err.message || err);
     // keep only the useful tail of a Python traceback
     const i = msg.lastIndexOf('File "<exec>"');

@@ -4,10 +4,28 @@
   const KEY = 'ibcs.quest.v1';
   /* The Endorsement Desk (endorse.html) is linked from My journey and the Portfolio only when this is true. */
   window.ENDORSE_OPEN = true;
-  const blank = () => ({ done: {}, journal: {}, wisdom: {}, state: {}, trail: {}, path: 'HL', visits: {}, streak: { last: '', days: 0 } });
+  const PARKED_GEM = 'I parked this mission to come back to later';   /* the gem that parking used to leave behind */
+  const blank = () => ({ done: {}, parked: {}, journal: {}, wisdom: {}, state: {}, trail: {}, path: 'HL', visits: {}, streak: { last: '', days: 0 } });
   let db;
-  try { db = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { db = blank(); }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} };
+  try { db = Object.assign(blank(), splitParked(JSON.parse(localStorage.getItem(KEY) || '{}'))); } catch (e) { db = blank(); }
+  /* Until 29 Dec 2026 parking a lab also marked it as done. Move those labs to `parked`, unless the learner went on to pass them. */
+  function splitParked(d) {
+    if (!d || typeof d !== 'object' || d.parked) return d || {};
+    d.parked = {};
+    Object.keys(d.wisdom || {}).forEach(id => {
+      if (!String((d.wisdom[id] || {}).text).startsWith(PARKED_GEM) || !(d.done || {})[id] || ((d.state || {})[id] || {}).passed) return;
+      d.parked[id] = d.done[id]; delete d.done[id];
+    });
+    return d;
+  }
+  /* Every change is saved at once. save() says whether that worked, and a bar on the page tells the learner when it did not. */
+  let saveOk = true;
+  const save = () => {
+    let ok = true;
+    try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { ok = false; }
+    if (ok !== saveOk) { saveOk = ok; saveBar(); }
+    return ok;
+  };
   /* The process trail: how each activity was done (when it was first shown, tries before the right answer, resets).
      It stays in this browser, goes into an evidence pack only when the learner builds one, and is a hint for a reviewer, never proof. */
   let saveTimer = 0;
@@ -24,19 +42,25 @@
       const now = Date.now(), t = trailOf(id);
       if (t.o) t.s = Math.max(0, Math.round((now - t.o) / 1000));
       if (automated()) t.a = 1;
-      db.done[id] = now; touchStreak(); save(); emit();
+      db.done[id] = now; delete db.parked[id];
+      if (db.wisdom[id] && String(db.wisdom[id].text).startsWith(PARKED_GEM)) delete db.wisdom[id];
+      touchStreak(); save(); emit();
       track('event/activity-done/' + id, title || id);
       return true;
     },
+    /* set aside for later: never counts as done, but does not hold up the clue of its case */
+    isParked: id => !!db.parked[id] && !db.done[id],
+    park(id) { if (db.done[id]) return; db.parked[id] = Date.now(); save(); emit(); },
+    get saved() { return saveOk; },
     trailOpen(id) { if (db.done[id]) return; const t = trailOf(id); if (!t.o) { t.o = Date.now(); saveSoon(); } },
     trailMiss(id) { if (db.done[id]) return; const t = trailOf(id); t.w = (t.w || 0) + 1; saveSoon(); },
     getState: id => db.state[id],
-    setState(id, v) { db.state[id] = v; save(); },
+    setState(id, v) { db.state[id] = v; return save(); },
     journal: id => db.journal[id],
     setJournal(id, text, lp, title) {
       if (text && text.trim()) db.journal[id] = { text, lp, title, ts: Date.now() };
       else delete db.journal[id];
-      save(); emit();
+      const ok = save(); emit(); return ok;
     },
     addWisdom(id, title, text) {
       if (db.wisdom[id]) return false;
@@ -44,7 +68,7 @@
       return true;
     },
     resetPrefix(prefix) {
-      ['done', 'journal', 'wisdom', 'state'].forEach(k => {
+      ['done', 'parked', 'journal', 'wisdom', 'state'].forEach(k => {
         Object.keys(db[k]).forEach(id => { if (id === prefix || id.startsWith(prefix)) delete db[k][id]; });
       });
       Object.keys(db.trail || {}).forEach(id => { if (id === prefix || id.startsWith(prefix)) db.trail[id] = { r: ((db.trail[id] || {}).r || 0) + 1 }; });
@@ -52,11 +76,62 @@
       track('event/reset/' + prefix, 'Reset ' + prefix);
     },
     resetAll() { const p = db.path; db = blank(); db.path = p; save(); emit(); track('event/reset/all', 'Reset everything'); },
+    /* a backup is the whole course record; it can be put back with readBackup() and then replaceAll() */
+    backup: () => JSON.stringify({ format: BACKUP, version: 1, saved: new Date().toISOString(), data: db }),
+    readBackup(text) {
+      let b; try { b = JSON.parse(text); } catch (e) { throw new Error('That file is not a course backup.'); }
+      if (!b || b.format !== BACKUP || !b.data || typeof b.data !== 'object') throw new Error('That file is not a course backup. Choose the one called ibcs-course-backup.');
+      if (b.version !== 1) throw new Error('That backup was made by a newer version of the site. Refresh this page and try again.');
+      return { data: cleanRecord(b.data), saved: Date.parse(b.saved) || null };
+    },
+    /* all or nothing: when the browser cannot store the backup, the record that was here stays */
+    replaceAll(d) { const old = db; db = Object.assign(blank(), d); if (save()) { applyPath(); emit(); return true; } db = old; save(); return false; },
     get path() { return db.path; },
     setPath(p) { db.path = p; save(); applyPath(); emit(); },
     onChange(fn) { listeners.push(fn); },
     countDone(prefix) { return Object.keys(db.done).filter(id => id.startsWith(prefix)).length; }
   };
+  const BACKUP = 'ibcs-course-backup';
+  /* A backup file can come from anywhere, so keep only what this site writes: known fields, plain values, and gems with nothing but simple formatting. */
+  function cleanRecord(d) {
+    const obj = x => (x && typeof x === 'object' && !Array.isArray(x) ? x : {}), num = v => (typeof v === 'number' && isFinite(v) && v >= 0 ? v : 0), str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+    const ID = /^[A-Z]\d[\w.\/-]{0,60}$/;
+    const each = (x, f) => { const out = {}; Object.keys(obj(x)).forEach(id => { if (!ID.test(id)) return; const v = f(x[id]); if (v != null) out[id] = v; }); return out; };
+    const plain = (v, deep) => {
+      if (typeof v === 'string') return v.slice(0, 20000);
+      if (typeof v === 'number') return isFinite(v) ? v : 0;
+      if (typeof v === 'boolean' || v === null) return v;
+      if (deep > 6 || typeof v !== 'object') return null;
+      if (Array.isArray(v)) return v.slice(0, 5000).map(x => plain(x, deep + 1));
+      const out = {}; Object.keys(v).slice(0, 200).forEach(k => { if (/^[\w-]{1,40}$/.test(k) && k !== '__proto__') out[k] = plain(v[k], deep + 1); }); return out;
+    };
+    const gem = t => esc(str(t, 4000)).replace(/&lt;(\/?(?:b|i|em|strong|code|sup|sub)|br)&gt;/g, '<$1>').replace(/&amp;(#\d{1,6}|[a-zA-Z]{2,8});/g, '&$1;');
+    const visits = {}; Object.keys(obj(d.visits)).forEach(k => { if (/^\d{4}-\d\d-\d\d$/.test(k)) visits[k] = num(d.visits[k]); });
+    d = splitParked(d);
+    return {
+      done: each(d.done, v => num(v) || null), parked: each(d.parked, v => num(v) || null),
+      journal: each(d.journal, v => ({ text: str(obj(v).text, 20000), lp: str(obj(v).lp, 20).replace(/\W/g, ''), title: str(obj(v).title, 200), ts: num(obj(v).ts) })),
+      wisdom: each(d.wisdom, v => ({ title: str(obj(v).title, 200), text: gem(obj(v).text), ts: num(obj(v).ts) })),
+      state: each(d.state, v => plain(v, 0)),
+      trail: each(d.trail, v => { const t = {}; ['o', 's', 'w', 'r', 'a'].forEach(k => { if (typeof obj(v)[k] === 'number') t[k] = num(v[k]); }); return t; }),
+      path: d.path === 'SL' ? 'SL' : 'HL', visits,
+      streak: { last: /^\d{4}-\d\d-\d\d$/.test(obj(d.streak).last) ? d.streak.last : '', days: num(obj(d.streak).days) }
+    };
+  }
+  function downloadBackup() {
+    const a = h('a', { href: URL.createObjectURL(new Blob([Store.backup()], { type: 'application/json' })), download: 'ibcs-course-backup-' + new Date().toISOString().slice(0, 10) + '.json' });
+    document.body.append(a); a.click(); a.remove();
+  }
+  function saveBar() {
+    if (!document.body) return;
+    const old = $('.savebar'); if (old) old.remove();
+    document.body.classList.toggle('unsaved', !saveOk);
+    if (saveOk) return;
+    document.body.append(h('div', { class: 'savebar', role: 'alert' },
+      h('p', { html: '<b>⚠️ Your latest work is not saved.</b> This browser refused to store it, perhaps because its storage is full or switched off. The work is still on this page, and will be lost if you leave it.' }),
+      h('div', { class: 'row' }, h('button', { class: 'btn small', onclick: downloadBackup }, '⬇ Download a backup'), h('button', { class: 'btn soft small', onclick: () => { if (save()) toast('Saved again. Phew!'); else toast('Still not saved. Download a backup to be safe.'); } }, 'Try again'))));
+  }
+  window.addEventListener('beforeunload', e => { if (!saveOk) { e.preventDefault(); e.returnValue = ''; } });
   function emit() { listeners.forEach(f => { try { f(); } catch (e) { console.error(e); } }); }
   function touchStreak() {
     const today = new Date().toISOString().slice(0, 10);
@@ -73,10 +148,13 @@
     caseTotal(caseId) { return (M()[caseId] || []).length; },
     caseDone(caseId) { return Progress.caseIds(caseId).filter(Store.isDone).length; },
     caseComplete(caseId) { const t = Progress.caseTotal(caseId); return t > 0 && Progress.caseDone(caseId) >= t; },
+    caseParked(caseId) { return Progress.caseIds(caseId).filter(Store.isParked).length; },
+    /* nothing left to try here: every activity is done or parked. Enough for the clue of the case, not for calling it cracked. */
+    caseClear(caseId) { const t = Progress.caseTotal(caseId); return t > 0 && Progress.caseDone(caseId) + Progress.caseParked(caseId) >= t; },
     sum(caseList) {
-      let t = 0, d = 0;
-      caseList.forEach(c => { t += Progress.caseTotal(c); d += Progress.caseDone(c); });
-      return { total: t, done: d, pct: t ? Math.round(100 * d / t) : 0 };
+      let t = 0, d = 0, p = 0;
+      caseList.forEach(c => { t += Progress.caseTotal(c); d += Progress.caseDone(c); p += Progress.caseParked(c); });
+      return { total: t, done: d, parked: p, pct: t ? (d < t ? Math.min(99, Math.round(100 * d / t)) : 100) : 0 };
     },
     moduleCases(mod, includeHL) {
       const out = [];
@@ -210,10 +288,10 @@
   let stopsTimer = 0;
   const scrollStopsSoon = () => { clearTimeout(stopsTimer); stopsTimer = setTimeout(scrollStops, 300); };
 
-  window.Q = { Store, Progress, $, $$, h, esc, qs, modById, questById, shuffle, toast, celebrate, confetti, track, ring, pick, cheers, oops, setModColors, charImg };
+  window.Q = { Store, Progress, downloadBackup, $, $$, h, esc, qs, modById, questById, shuffle, toast, celebrate, confetti, track, ring, pick, cheers, oops, setModColors, charImg };
 
   document.addEventListener('DOMContentLoaded', () => {
-    topbar(); footer(); applyPath(); loadGoat();
+    topbar(); footer(); applyPath(); loadGoat(); saveBar();
     new MutationObserver(scrollStopsSoon).observe(document.body, { childList: true, subtree: true });
     window.addEventListener('resize', scrollStopsSoon); window.addEventListener('hashchange', scrollStopsSoon); scrollStopsSoon();
     const v = db.visits; const today = new Date().toISOString().slice(0, 10); v[today] = (v[today] || 0) + 1; save();

@@ -336,9 +336,16 @@
     if (trusted('record/progress.json')) {
       const perDay = obj(prog.perDay), days = Object.keys(perDay).sort();
       const busiest = days.reduce((m, d) => Math.max(m, Number(perDay[d]) || 0), 0);
+      const by = obj(prog.byKind), KIND = { checked: 'marked by the site', output: 'passed on printed output alone', explored: 'explored', self: 'in the learner’s own words' };
+      const kinds = Object.keys(KIND).filter(k => num(by[k])).map(k => num(by[k]) + ' ' + KIND[k]).join(', ');
+      const doneIds = new Set(arr(prog.activities).map(obj).map(a => str(a.id)));
+      const loose = arr(data('record/labs.json')).map(obj).filter(l => !l.missionComplete && doneIds.has(str(l.id))).map(l => str(l.id));
       kids.push(section('Progress',
-        table(['Claim', 'Done', 'First activity', 'Last activity'], arr(prog.claims).map(obj).map(c => [str(c.key) + ' · ' + str(c.title), str(c.done) + ' of ' + str(c.total), when(c.first), when(c.last)])),
-        kv([['Activities recorded', String(arr(prog.activities).length)], ['Days active', str(prog.activeDays)], ['Busiest day', busiest ? busiest + ' activities' : '']]),
+        table(['Claim', 'Done', 'First activity', 'Last activity'], arr(prog.claims).map(obj).map(c => [str(c.key) + ' · ' + str(c.title), str(c.done) + ' of ' + str(c.total) + (num(c.parked) ? ', ' + num(c.parked) + ' parked' : ''), when(c.first), when(c.last)])),
+        kv([['Activities recorded', String(arr(prog.activities).length)], ['Days active', str(prog.activeDays)], ['Busiest day', busiest ? busiest + ' activities' : ''],
+          ['How they were finished', kinds], ['Parked, not counted', arr(prog.parked).map(obj).map(p => str(p.id)).join(', ')]]),
+        kinds ? note('Only “marked by the site” means that an answer was right. “Passed on printed output alone” is a code lab from before the site also tried the code with other data. “Explored” means that the learner tried things out, and the learner’s own words are for you to judge.', 'rv-muted') : null,
+        loose.length ? note((kinds ? 'These code labs were run but their mission was never completed: ' : 'This pack was built before parked labs were kept apart. These code labs are counted as done above, but their mission was never completed: ') + loose.join(', ') + '.') : null,
         days.length ? el('div', {}, el('h3', { text: 'Activities per day' }), table(['Day', 'Activities'], days.map(d => [d, str(perDay[d])]))) : null,
         note('Times come from the learner’s own device and can be wrong or altered. Treat them as hints.', 'rv-muted')));
     }
@@ -347,8 +354,8 @@
     const code = [...files.keys()].filter(p => p.startsWith('record/code/') && trusted(p)).sort();
     if (labs.length || code.length) {
       kids.push(section('Code labs',
-        table(['Lab', 'Runs', 'With an error', 'First run', 'Last run', 'Mission completed', 'Passed in', 'On run'],
-          labs.map(l => [str(l.id) + ' · ' + str(l.title), str(l.runs), str(l.runsWithError), when(l.firstRun), when(l.lastRun), l.missionComplete ? when(l.missionComplete) : 'Not yet', str(l.passedIn), str(l.passedOnRun)])),
+        table(['Lab', 'Runs', 'With an error', 'First run', 'Last run', 'Mission completed', 'Passed in', 'On run', 'Also worked with other data'],
+          labs.map(l => [str(l.id) + ' · ' + str(l.title), str(l.runs), str(l.runsWithError), when(l.firstRun), when(l.lastRun), l.missionComplete ? when(l.missionComplete) : l.parked === true ? 'Parked' : 'Not yet', str(l.passedIn), str(l.passedOnRun), !l.missionComplete ? '' : l.workedWithOtherData ? 'Yes' : 'Not tried'])),
         code.map(p => el('details', { class: 'rv-card' }, el('summary', { text: p + ' (' + mb(files.get(p).size) + ')' }), el('pre', { class: 'rv-pre', text: clip(textOf(bytesOf(p)), MAX_TEXT) }))),
         code.length ? note('Code is shown as text and is not run. To see it run, paste it into the same lab on the learning site.', 'rv-muted') : null));
     }

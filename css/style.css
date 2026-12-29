@@ -213,6 +213,9 @@ details.deeper > div{padding:4px 16px 12px}
 .act > .ahead .reset:hover{background:#fff;color:var(--ink)}
 .act > .ahead .check{width:26px;height:26px;border-radius:50%;border:2px solid color-mix(in srgb,var(--c) 40%,#fff);display:grid;place-items:center;font-size:.8rem;color:transparent;flex:none}
 .act.done > .ahead .check{background:var(--good);border-color:var(--good);color:#fff}
+.act > .ahead .ptag{display:none;font-size:.72rem;font-weight:800;color:#6b4a00;background:#ffe9b0;border-radius:999px;padding:2px 9px}
+.act > .ahead .ptag::before{content:'🅿️ '}
+.act.parked > .ahead .ptag{display:inline-block}
 .act > .abody{padding:14px 16px}
 .act .prompt{margin:0 0 10px;font-weight:700}
 .opts{display:grid;gap:8px}
@@ -264,6 +267,7 @@ textarea.inp{width:100%;min-height:90px;resize:vertical}
 .reflect .lp{display:inline-flex;gap:6px;align-items:center;font-weight:800;font-size:.85rem;background:#fff;border-radius:999px;padding:3px 10px;border:1.5px solid #e8dcff}
 .saved{font-size:.8rem;color:var(--good);font-weight:800;opacity:0;transition:opacity .3s}
 .saved.on{opacity:1}
+.saved.bad{color:var(--bad)}
 
 /* sims shared */
 .sim{display:flex;flex-direction:column;gap:12px}
@@ -396,6 +400,7 @@ canvas[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3p
 .casenav .btn{display:flex;gap:10px;align-items:center;text-align:left;max-width:min(100%,380px);line-height:1.25}
 .casenav .btn small{display:block;font-size:.72rem;font-weight:800;opacity:.9}
 .casenav .next{margin-left:auto}
+.casenav .ext{border-style:dashed}
 .casenav .next.ready{animation:nudge 1.4s ease-in-out 3}
 @keyframes nudge{50%{transform:translateX(6px)}}
 .case:focus{outline:none}
@@ -560,3 +565,13 @@ code.snip{display:block;white-space:pre;overflow-x:auto;margin:10px 0 4px;paddin
 @media (prefers-reduced-motion:reduce){.gl-card{transition:none}}
 .footer .rights{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
 .terms .panel{margin:16px 0;padding:16px 20px}.terms .panel h2{font-size:1.25rem}.terms ul{margin:.3em 0 .3em 1.2em}.terms li{margin:.35em 0}
+
+/* the bar that says a save failed, and the notes beside the backup buttons */
+.savebar{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:720px;margin:0 auto;background:#fff4f5;border:2px solid var(--bad);border-radius:var(--r-md);box-shadow:var(--shadow);padding:12px 16px;display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+.savebar p{margin:0;flex:1 1 300px;font-size:.92rem}
+.savebar .row{margin:0}
+.cluecard .pk{font-size:.85rem}
+.unsaved .toast{bottom:auto;top:80px}
+#safenote:empty{display:none}
+#safenote{font-weight:700}
+.stat a{font-size:inherit;color:inherit}
