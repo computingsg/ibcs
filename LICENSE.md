@@ -20,7 +20,7 @@ You need written permission from ComputingSG before you:
 ## Other people's work
 
 Some tools that run inside the site keep their own licences: Pyodide (`lib/pyodide`), sql.js (`lib/sqljs`),
-the Java compiler (`java/tools.jar`), CheerpJ (loaded from its maker's servers) and GoatCounter's counting script
+the Java compiler (`java/tools.jar`), TeaVM (`lib/teavm`, see its README), CheerpJ (loaded from its maker's servers) and GoatCounter's counting script
 (`lib/goatcounter`). These terms do not change those licences.
 
 Mira's Code Quest is an independent learning resource. It is not an official publication of the
