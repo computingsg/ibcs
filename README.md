@@ -8,3 +8,4 @@ Live site: https://computing.sg/ibcs/
 * Static site, no build step needed. `node tools/manifest.js` regenerates `content/manifest.js` after editing content.
 * See [docs/PLAN.md](docs/PLAN.md) for the design plan.
 * Independent learning resource, not an official IB publication.
+* Licence: CC BY-NC-SA 4.0, except other people's work. See [LICENSE.md](LICENSE.md).

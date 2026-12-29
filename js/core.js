@@ -215,7 +215,7 @@
       <p><b>Mira's Code Quest</b> is a free discovery-learning companion for the IB Diploma Programme Computer Science course (first assessment 2027). It is an independent learning resource, not an official IB publication.</p>
       <p>Your progress, journal and Wisdom Book are saved only in this browser. The site counts visits and finished activities, without names (<a href="terms.html#privacy">what is counted</a>). Python runs with <a href="https://pyodide.org" rel="noopener">Pyodide</a>, Java with <a href="https://github.com/konsoletyper/teavm-javac" rel="noopener">TeaVM</a>, or on older browsers with CheerpJ (<a href="https://cheerpj.com" rel="noopener">Built with CheerpJ</a>), SQL with <a href="https://sql.js.org" rel="noopener">sql.js</a>. Illustrations made with Canva.</p>
       ${window.ENDORSE_OPEN ? '<p><a href="endorse.html">🎓 Certificate (optional)</a>: submit your evidence to ComputingSG for a certificate of attainment.</p>' : ''}
-      <p class="rights">© 2026 ComputingSG. Free to use for your own study and for teaching your class. Please don’t republish it or use it to train AI models. <a href="terms.html">Terms of use</a></p>
+      <p class="rights">© 2026 ComputingSG. Free to share and adapt for non-commercial use, with credit, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>. <a href="terms.html">Terms of use</a></p>
       <div class="lp-strip">${Object.values(lp).map(a => `<span class="lp-chip">${a.icon} ${a.name}</span>`).join('')}</div>` })));
   }
 

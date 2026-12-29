@@ -1,27 +1,24 @@
-# Mira's Code Quest: terms of use
+# Mira's Code Quest: licence
 
-© 2026 ComputingSG. All rights reserved, apart from the uses welcomed below.
+© 2026 ComputingSG. Except for other people's work, listed below, everything in this repository is licensed under
+[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+That covers the lessons, stories, activities, code labs, glossary, pictures and the site's own code.
+The full text is in [LICENSE-CC-BY-NC-SA-4.0.txt](LICENSE-CC-BY-NC-SA-4.0.txt).
 
-## You are welcome to
+You may copy, share and adapt this work, but not for commercial use, if you:
 
-- use every lesson, lab, mission and the glossary for your own study, at no cost;
-- use it with your own students in class, and link to any page;
-- quote a short passage with a link back to the site.
+- give credit, for example "Mira's Code Quest, computing.sg/ibcs", with a link to the licence, and say if you changed anything; and
+- share what you make from it under the same licence.
 
-## Please ask first
-
-You need written permission from ComputingSG before you:
-
-- republish, mirror or redistribute the lessons, stories, activities, code labs or pictures, in whole or in large part;
-- sell the material, or put it behind a paywall or inside a paid product;
-- use the material to train, fine-tune or test an AI or machine-learning model, or to build a dataset for that purpose;
-- collect the material with automated tools, other than search engines that index pages so people can find them.
+For commercial use, ask first: hello@computing.sg
 
 ## Other people's work
 
 Some tools that run inside the site keep their own licences: Pyodide (`lib/pyodide`), sql.js (`lib/sqljs`),
 the Java compiler (`java/tools.jar`), TeaVM (`lib/teavm`, see its README), CheerpJ (loaded from its maker's servers) and GoatCounter's counting script
-(`lib/goatcounter`). These terms do not change those licences.
+(`lib/goatcounter`). The fonts in `css/fonts` are under the SIL Open Font License 1.1.
+This licence does not change theirs. Anything in a picture that came from Canva's own library stays under Canva's licence.
+The names, logos and syllabus wording of the International Baccalaureate Organization belong to it.
 
 Mira's Code Quest is an independent learning resource. It is not an official publication of the
 International Baccalaureate Organization.
