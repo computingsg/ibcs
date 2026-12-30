@@ -3,7 +3,8 @@
    typeset/flat.typ leaves a record for every flat, landing, question, part with marks, door and letter,
    and for every party and its questions. This script reads the records in the order of the pages and checks
    them against blueprint/maps and blueprint/parties: the number of pages, the order of the questions,
-   their landings, the marks, the doors and the letters. It stops with an error at the first difference. */
+   their landings, the marks, the doors and the letters, and that every key plan takes one page.
+   It stops with an error at the first difference. */
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
@@ -17,7 +18,7 @@ const files = process.argv.slice(2);
 if (!files.length) fail('name at least one Typst file, for example typeset/sample.typ');
 const partyPlan = (code) => { const [b, f] = code.split('.'); return read('blueprint/parties/' + b.toLowerCase() + '-' + f.padStart(2, '0') + '.json'); };
 const left = (ends) => ends.map(([n, y]) => `${n}: ${Math.round(277 - y)}`).join('  ');
-let checked = 0, parties = 0;
+let checked = 0, parties = 0, keys = 0;
 for (const file of files) {
   const out = execFileSync('typst', ['eval', 'query(<plan>).map(it => it.value)', '--in', path.join(books, file), '--root', books,
     '--font-path', path.join(books, 'typeset/fonts/ttf'), '--ignore-system-fonts'], { encoding: 'utf8', maxBuffer: 1 << 26 });
@@ -28,7 +29,18 @@ for (const file of files) {
     if (item && item.t === 'q' && !item.own && item.sum !== item.marks) fail(`${where}: the parts of question ${item.q} carry ${item.sum} marks, and the plan says ${item.marks}`);
     item = null;
   };
+  const keyPage = new Map();
   for (const r of records) {
+    // a key plan is one page: the record at its end must be on the page where it began
+    if (r.t === 'key') { keyPage.set(r.code, r.page); continue; }
+    if (r.t === 'key-end') {
+      if (!keyPage.has(r.code)) fail(`${file}: the key plan of ${r.code} ends and never began`);
+      const pages = r.page - keyPage.get(r.code) + 1;
+      if (pages !== 1) fail(`the key plan of ${r.code} takes ${pages} pages, and a key plan is one page`);
+      keyPage.delete(r.code);
+      keys++;
+      continue;
+    }
     if (r.t === 'party') {
       if (flat) fail(`${flat.code}: the flat does not end before the party of ${r.code} begins`);
       if (party) fail(`party ${party.code}: the party does not end before the party of ${r.code} begins`);
@@ -114,5 +126,7 @@ for (const file of files) {
   }
   if (flat) fail(`${flat.code}: the flat has no end`);
   if (party) fail(`party ${party.code}: the party has no end`);
+  if (keyPage.size) fail(`${file}: the key plan of ${[...keyPage.keys()].join(', ')} has no end`);
 }
-console.log(`${checked} flat${checked === 1 ? '' : 's'}${parties ? ` and ${parties} block part${parties === 1 ? 'y' : 'ies'}` : ''} checked against the plan.`);
+console.log(`${checked} flat${checked === 1 ? '' : 's'}${parties ? ` and ${parties} block part${parties === 1 ? 'y' : 'ies'}` : ''} checked against the plan.` +
+  (keys ? ` ${keys} key plan${keys === 1 ? '' : 's'}, each on one page.` : ''));

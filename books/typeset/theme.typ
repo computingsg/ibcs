@@ -298,7 +298,6 @@
         place(top + left, dx: x, dy: wy + 7.5mm, box(width: ww, align(center, text(font: "Fira Mono", size: 5.4pt, weight: if is-here { 700 } else { 400 }, fill: if is-here { c.deep } else { soft-ink }, "0" + str(j + 1)))))
       }
     }
-    if gecko != none { place(top + left, dx: gecko.at(0), dy: gecko.at(1), cicak(h: 8.4mm, turn: gecko.at(2))) }
     // void deck: columns, notice board, letterboxes, bench, lift doors
     let y0 = roof + nf * fh
     place(top + left, dx: band, dy: y0, rect(width: w - band - core, height: deck, fill: white, stroke: (bottom: 0.9pt + concrete)))
@@ -318,6 +317,8 @@
     place(top + left, dx: w - core + 5.9mm, dy: y0 + 2.6mm, rect(width: 3.8mm, height: 9.4mm, fill: white, stroke: 0.6pt + concrete))
     place(top + left, dx: w - core + 1.3mm, dy: y0 + 0.4mm, box(width: 3.8mm, align(center, text(font: "Fira Sans", weight: 700, size: 4.6pt, fill: soft-ink, "A"))))
     place(top + left, dx: w - core + 5.9mm, dy: y0 + 0.4mm, box(width: 3.8mm, align(center, text(font: "Fira Sans", weight: 700, size: 4.6pt, fill: soft-ink, "B"))))
+    // the gecko is drawn after the void deck, so that it can sit there too
+    if gecko != none { place(top + left, dx: gecko.at(0), dy: gecko.at(1), cicak(h: 8.4mm, turn: gecko.at(2))) }
     // ground
     place(top + left, dx: -3mm, dy: y0 + deck, line(length: w + 6mm, stroke: 1pt + ink))
   })

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the two samples and the booklet of Blk B2, floor 04, from their sources.
+# Builds the two samples and the booklets of Blk B2, floors 01 and 04, from their sources.
 #   sh books/tools/build.sh
 # Needs: Node, Python 3, a JDK (for the Java run), Typst 0.15, curl and sha256sum.
 set -e
@@ -30,10 +30,11 @@ build sample-a1 sample/same-same-but-different-sample-flat-a1-0304
 
 # The booklet of a floor: cover, block page, guide, every flat, the block party, the key plans.
 mkdir -p booklets
+build floor-b2-01 booklets/same-same-but-different-blk-b2-floor-01
 build floor-b2-04 booklets/same-same-but-different-blk-b2-floor-04
 
 # the pages against the plan: pages, questions, marks, doors, letters, and the block party
-node tools/check-pages.js typeset/sample.typ typeset/floor-b2-04.typ
+node tools/check-pages.js typeset/sample.typ typeset/floor-b2-01.typ typeset/floor-b2-04.typ
 
 # the site's marking data against the plans, and the sorts that the site runs against the printed Python
 node tools/check-site.js

@@ -376,7 +376,7 @@ Sabo one line of the mended function. Give your friend two logs, and what your v
       + Homework: Landing 2, marked on the site.
       + Lesson: Landing 3 in pairs, two doors, then Landing 4 in 14 minutes.
     ]
-    kp([Play it out], [before the first worked example])[Mark levels 0 to 5 on the board, or bring a rope of rubber bands. One pupil is `level` and one is `best`, each with a small board. A caller reads a log, one jump at a time, and the two pupils may do only what lines 1 to 7 say. At the first miss, nobody may tell `level` to change. The class objects: that objection is the bug. Then hand out lines 8 and 9.]
+    kp([Play it out], [before the examples])[Mark levels 0 to 5 on the board. One pupil is `level` and one is `best`, each with a small board. A caller reads a log, one jump at a time, and the two may do only what lines 1 to 7 say. At the first miss, nobody may tell `level` to change. The class objects: that objection is the bug. Then hand out lines 8 and 9.]
     kp([Two speeds], [same flat])[*More time:* fill in the first trace table aloud, one pupil for each column, before the class reads it. \ *Flying:* in the Java of question 6, a classmate leaves the spaces out: #k("System.out.println(jump + level + best);"). For the first jump of #k(E.log) the screen shows 91. Why?]
     kp([Sources], [for the facts])[#F.map.facts.map(x => x.source).join([ \ ])]
   })

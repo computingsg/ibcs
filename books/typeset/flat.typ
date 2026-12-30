@@ -384,6 +384,8 @@
         side
       })
     if foot != none { v(1fr); foot }
+    // where the key plan ends: tools/check-pages.js checks that it is still on its one page
+    plan-here((t: "key-end", code: code))
   }
   // a section of the key plan's right column
   let kp(local, plain, body) = {
@@ -537,6 +539,7 @@
       })
     if notes != none { v(1.5mm); notes }
     if foot != none { v(1fr); foot }
+    plan-here((t: "key-end", code: code))
   }
   // a note at the foot of the key plan
   let kp(local, plain, body) = {
