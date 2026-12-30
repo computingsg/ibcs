@@ -518,18 +518,21 @@ async function trapsAndWrongs(page, items, count) {
     }
     const two = page.locator('.code2:has(.langs)');
     if (await two.count()) {
-      const starts = async () => two.evaluateAll(list => list.map(c => c.querySelector('.listing li').textContent.slice(0, 6)));
+      const starts = async () => two.evaluateAll(list => list.map(c => c.querySelector('.listing li').textContent));   // the first line of each listing
       const press = async name => { // a button that is in view: one in a closed fold cannot be pressed
         if (await folds.count() && !(await folds.first().evaluate(d => d.open))) await folds.first().locator('summary').click();
         await page.locator('.code2 .lang', { hasText: name }).locator('visible=true').first().click();
       };
-      if ((await starts()).some(t => t === 'static')) throw new Error(code + ' fresh: a listing starts in Java');
+      const isJava = t => /^(static |public |int |String |boolean |double )/.test(t) || /;\s*$/.test(t);   // a method or a statement of Java, never a first line of Python
+      const python = await starts();
+      if (python.some(isJava)) throw new Error(code + ' fresh: a listing starts in Java: ' + python.join('|'));
       await press('Java');
-      if ((await starts()).some(t => t !== 'static')) throw new Error(code + ' fresh: not every listing changed to Java: ' + (await starts()).join('|'));
+      const java = await starts();
+      if (java.some((t, i) => !isJava(t) || t === python[i])) throw new Error(code + ' fresh: not every listing changed to Java: ' + java.join('|'));
       await page.reload({ waitUntil: 'networkidle' });
-      if ((await starts()).some(t => t !== 'static')) throw new Error(code + ' fresh: the choice of Java was lost on a reload');
+      if ((await starts()).join('|') !== java.join('|')) throw new Error(code + ' fresh: the choice of Java was lost on a reload');
       await press('Python');
-      if ((await starts()).some(t => t === 'static')) throw new Error(code + ' fresh: not every listing changed back to Python');
+      if ((await starts()).join('|') !== python.join('|')) throw new Error(code + ' fresh: not every listing changed back to Python');
     }
     await page.context().close();
 

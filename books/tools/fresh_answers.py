@@ -1,7 +1,7 @@
 """The answers to the fresh questions of site/fresh.js, worked out again from the printed code.
 
 site/fresh.js makes each question from its number. It takes its answers from site/sims.js (floor 04) or from a
-few lines of JavaScript beside each kind (floors 01 and 02). For each question it
+few lines of JavaScript beside each kind (floors 01, 02 and 03). For each question it
 also gives a "spec": the few facts that set the question, such as a corridor and a target. answers(spec) returns
 what each blank of that question should hold, in the order of the blanks, and tools/check-site.js compares the
 two. Nothing here reads fresh.js or sims.js. Every answer comes from running the lines that the pages print
@@ -25,7 +25,7 @@ import random
 import re
 
 import printed
-from printed import D1, D2, D3, D4, G1, G2, G3, G4, G5, H1, H2, H3, H4
+from printed import C1, C2, C3, C4, D1, D2, D3, D4, G1, G2, G3, G4, G5, H1, H2, H3, H4
 
 BIG_O = {'same': 'O(1)', 'add': 'O(log n)', 'double': 'O(n)', 'four': 'O(n²)'}
 GROW = {'same': 'stay the same', 'add': 'go up by a fixed amount', 'double': 'double', 'four': 'grow 4 times'}
@@ -1306,12 +1306,147 @@ def can_21(spec):
     return out + [len(names_after(done)['poles'])]
 
 
+# ----------------------------------------------------------------------------- B2.3.1
+JUICE_PY = C1['py_juice']        # the juice machine: eight lines
+STOPS_NAME = word('stops', 'stop', 'it stops', 'error', 'NameError')
+
+
+def juice_lines(spec, order=tuple(range(1, 9))):
+    """The eight lines that a question shows: the printed program with other numbers. order: the printed line
+    numbers in the order in which the question shows the lines."""
+    lines = list(spec['lines'])
+    assert sorted(order) == list(range(1, 9)), order
+    kin([lines[order.index(n)] for n in range(1, 9)], JUICE_PY)
+    return lines
+
+
+def juice_screen(run):
+    """What a learner types for the screen: the three numbers with spaces or with commas, or the word stops."""
+    if run['error']:
+        assert run['error'] == 'NameError' and not run['says'], run
+        return STOPS_NAME
+    assert len(run['says']) == 1, run
+    return word(run['says'][0], run['says'][0].replace(' ', ','))
+
+
+def move_line(lines, x, y):
+    """Line x stands just after line y. The other lines keep their order."""
+    rest = [line for i, line in enumerate(lines, 1) if i != x]
+    at = y if y < x else y - 1
+    return rest[:at] + [lines[x - 1]] + rest[at:]
+
+
+def cup_31(spec):
+    lines, n = juice_lines(spec), spec['cup']
+    assert n in (2, 3), spec
+    before = lines + lines[3:8] * (n - 2)       # the cups before this one, each to its line 8
+    rows = []
+    for last in (4, 5, 6, 7):
+        names = names_after(before + lines[3:last])
+        rows.append([names[name] for name in ('oranges', 'cups', 'sold', 'takings')])
+    assert rows[0] == spec['given'], (rows[0], spec)        # the row that the question gives
+    return rows[1] + rows[2] + rows[3]
+
+
+def swapped_31(spec):
+    lines, n = juice_lines(spec, (1, 2, 3, 4, 5, 7, 6, 8)), spec['cups']
+    right = [lines[i] for i in (0, 1, 2, 3, 4, 6, 5, 7)]
+    gecko, book = printed.script(lines + lines[3:8] * (n - 1)), printed.script(right + right[3:8] * (n - 1))
+    assert gecko['error'] is None and book['error'] is None and len(gecko['says']) == n >= 3, spec
+    assert book['names']['sold'] == n and book['names']['cups'] >= 0 and book['names']['oranges'] >= 0, book['names']      # the machine can make this many cups
+    third = [int(line.split()[2]) for line in gecko['says']]
+    return [third[0], third[1], third[n - 1], book['names']['takings']]      # the cash box holds what the right program counts
+
+
+def moved_31(spec):
+    lines, places = juice_lines(spec), spec['places']
+    assert len(set(places)) == 3 and set(places) <= {1, 2, 3, 4, 5, 8}, spec
+    runs = [printed.script(move_line(lines, 7, y)) for y in places]
+    assert 0 < sum(run['error'] is not None for run in runs) < 3, spec
+    return [juice_screen(run) for run in runs]
+
+
+def pairs_31(spec):
+    lines, out = juice_lines(spec), []
+    was = printed.script(lines)
+    assert was['error'] is None and len(was['says']) == 1, was
+    for a, b in spec['pairs']:
+        assert 1 <= a < b <= 8, spec
+        other = list(lines)
+        other[a - 1], other[b - 1] = lines[b - 1], lines[a - 1]
+        run = printed.script(other)
+        out.append('can' if run['error'] is None and run['says'] == was['says'] else 'cannot')
+    assert len({(a, b) for a, b in spec['pairs']}) == 6 and out.count('can') == 3, spec
+    return out
+
+
+def early_31(spec):
+    x, y = spec['moved']
+    lines = list(spec['lines'])
+    assert lines == move_line(JUICE_PY, x, y) and 1 <= y < x - 1 and (x, y) != (7, 2), spec      # the printed program itself, and not the printed question
+    run, was = printed.script(lines), printed.script(JUICE_PY)
+    if run['error']:
+        # Java's rule, written again here: a name must be declared above the line that uses it. In a program with no
+        # branch and no loop, that is the line where Python stops. So Java refuses the program and runs nothing.
+        assert run['error'] == 'NameError' and run['line'] == y + 1, run
+        return [run['line'] - 1, 0, 'Java']
+    assert run['says'] != was['says'] and run['ran'] == list(range(1, 9)), run
+    return [8, 8, 'neither']
+
+
+def turn_31(spec):
+    py, java, last = spec['py'], spec['java'], spec['last']
+    places = ('front', 'left', 'right')
+    assert len(py) == 2 and re.fullmatch(r'front, left, right = "[a-z ]+", "[a-z ]+", "[a-z ]+"', py[0]), py
+    assert sorted(re.fullmatch(r'front, left, right = (\w+), (\w+), (\w+)', py[1]).groups()) == sorted(places), py
+    start, want = names_after(py[:1]), names_after(py)
+    dishes = [start[n] for n in places]
+    assert len(set(dishes)) == 3 and not set(dishes) & set(C1['dishes'].values()) and all(want[n] != start[n] for n in places), spec
+    assert len(java) == 4 and re.fullmatch(r'String keep = (front|left|right);', java[0]) and all(re.fullmatch(r'(front|left|right) = ___;', line) for line in java[1:]), java
+
+    def run(lines):      # each Java line puts one value into one name, as the same line does in Python
+        return names_after(py[:1] + [line.replace('String ', '').rstrip(';') for line in lines])
+
+    fits = [fill for fill in itertools.product(places + ('keep',), repeat=3)
+            if all(run([java[0]] + [line.replace('___', name) for line, name in zip(java[1:], fill)])[n] == want[n] for n in places)]
+    assert len(fits) == 1, fits      # one way to fill the three gaps moves the dishes as the Python line does
+    saved = java[0][len('String keep = '):-1]
+    assert last == java[3].replace('___', saved), spec
+    broken = run([line.replace('___', name) for line, name in zip(java[1:3], fits[0])] + [last])
+    now = [broken[n] for n in places]
+    lost, twice = [d for d in dishes if d not in now], [d for d in dishes if now.count(d) == 2]
+    assert len(lost) == 1 and len(twice) == 1, now
+    return list(fits[0]) + lost + twice
+
+
+COUNT_JOBS = [re.sub(r'\d+', '#', line.strip()) for line in C1['py_count']]      # the five lines of the count, without their numbers
+
+
+def count_31(spec):
+    lines, fault = list(spec['lines']), spec['fault']
+    assert len(lines) == 5 and lines[2].startswith('while ') and lines[3].startswith('    ') and not lines[4].startswith(' '), lines
+    as_page = lines if fault == 'never' else lines[:3] + ['    ' + lines[4], lines[3].strip()]      # for the fault "one", the two last lines stand the other way round
+    kin(as_page, C1['py_count'])
+    n, k = int(re.search(r'\d+', lines[0]).group()), int(re.search(r'\d+', lines[2]).group())
+    assert as_page[4] == f'oranges = oranges - {k}' and n % k != 0 and n >= 2 * k, spec
+    run = printed.script(lines, limit=20000)
+    if fault == 'never':
+        assert run['error'] == 'TooLong', run
+    else:
+        assert fault == 'one' and run['error'] is None and run['names']['sold'] == 1, run
+    mended = names_after(lines[:4] + ['    ' + lines[4]])
+    assert mended['sold'] * k + mended['oranges'] == n and 0 < mended['oranges'] < k, mended      # every orange is in a cup or is left over
+    job = {COUNT_JOBS[3]: 'the line that counts a cup', COUNT_JOBS[4]: 'the line that takes the oranges'}[re.sub(r'\d+', '#', lines[4])]      # what the line outside the loop does
+    return [job, mended['sold'], mended['oranges']]
+
+
 KINDS = {
     'B2.1.1/ops': ops, 'B2.1.1/assign': assign, 'B2.1.1/shadow': shadow, 'B2.1.1/cents': cents, 'B2.1.1/battery': battery, 'B2.1.1/gostan': gostan_11,
     'B2.1.2/slice': slice_12, 'B2.1.2/find': find_12, 'B2.1.2/bot': bot, 'B2.1.2/nomark': nomark, 'B2.1.2/keep': keep, 'B2.1.2/gostan': gostan_12,
     'B2.1.3/int': int_13, 'B2.1.3/packets': packets, 'B2.1.3/outside': outside, 'B2.1.3/sweets': sweets, 'B2.1.3/ways': ways,
     'B2.1.4/score': score, 'B2.1.4/fault': fault, 'B2.1.4/prints': prints_14, 'B2.1.4/pauses': pauses, 'B2.1.4/screen': screen,
     'B2.2.1/record': record_21, 'B2.2.1/onemore': onemore_21, 'B2.2.1/mornings': mornings_21, 'B2.2.1/judge': judge_21, 'B2.2.1/can': can_21,
+    'B2.3.1/cup': cup_31, 'B2.3.1/swapped': swapped_31, 'B2.3.1/moved': moved_31, 'B2.3.1/pairs': pairs_31, 'B2.3.1/early': early_31, 'B2.3.1/turn': turn_31, 'B2.3.1/count': count_31,
     'B2.2.2/ask': ask_22, 'B2.2.2/rolls': rolls_22, 'B2.2.2/past': past_22, 'B2.2.2/trail': trail_22, 'B2.2.2/cells': cells_22, 'B2.2.2/walks': walks_22,
     'B2.2.2/inside': inside_22, 'B2.2.2/players': players_22, 'B2.2.2/remove': remove_22, 'B2.2.2/lamps': lamps_22, 'B2.2.2/run': run_22, 'B2.2.2/rows': rows_22,
     'B2.2.3/calls': calls_23, 'B2.2.3/look': look_23, 'B2.2.3/sabo': sabo_23, 'B2.2.3/two': two_23, 'B2.2.3/gostan': gostan_23, 'B2.2.3/orders': orders_23, 'B2.2.3/keys': keys_23,

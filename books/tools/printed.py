@@ -1,4 +1,4 @@
-"""The printed listings of Blk B2 floors 01, 02 and 04, run unchanged with counters around them.
+"""The printed listings of Blk B2 floors 01 to 04, run unchanged with counters around them.
 
 check-site.js sends work on standard input as JSON and reads the results as JSON:
 
@@ -24,6 +24,7 @@ def gen(door):
 G1, G2, G3, G4, G5 = (gen(f'b2-040{i}') for i in range(1, 6))
 H1, H2, H3, H4 = (gen(f'b2-010{i}') for i in range(1, 5))
 D1, D2, D3, D4 = (gen(f'b2-020{i}') for i in range(1, 5))
+C1, C2, C3, C4 = (gen(f'b2-030{i}') for i in range(1, 5))
 
 
 
@@ -159,11 +160,16 @@ def spy(lines, name, args, at, names, edits=()):
     return seen
 
 
-def script(lines, edits=()):
+class TooLong(Exception):
+    """A program that has run more lines than its limit: it is taken as one that never ends."""
+
+
+def script(lines, edits=(), limit=None):
     """Printed lines that are a whole program, run after the edits. It returns what the program prints (says), the
     error that stops it and the printed line where it stops, the line numbers in the order they ran, what every
     name of the program holds after each of its top lines (after) and at the end (names), and what the names of
-    a function hold each time a call of it ends (ends)."""
+    a function hold each time a call of it ends (ends). limit: the most lines that may run. Past it the
+    error is TooLong."""
     code = compile('\n'.join(change(lines, edits)), '<printed>', 'exec')
     out = dict(says=[], error=None, line=None, ran=[], after={}, ends=[], names={})
 
@@ -179,6 +185,8 @@ def script(lines, edits=()):
             return None
         if event == 'line':
             out['ran'].append(frame.f_lineno)
+            if limit is not None and len(out['ran']) > limit:
+                raise TooLong()
             if frame.f_code.co_name == '<module>':
                 if last[0] is not None:
                     out['after'][last[0]] = plain(space)
