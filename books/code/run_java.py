@@ -11,7 +11,12 @@ runs a listing that prints its own main.
 
     messages = java_refuses([text of a method, ...])
 
-gives what the compiler says about methods that must not compile."""
+gives what the compiler says about methods that must not compile.
+
+    lines, stop = java_until(body of main)        or        java_until(text of a class body, whole=True)
+
+runs Java that may stop with an exception, as a listing about exceptions is meant to. It gives back the lines printed
+before the stop, and the first line of what Java says then, or None when the program ran to its end."""
 import pathlib
 import shutil
 import subprocess
@@ -74,6 +79,31 @@ def java_refuses(methods):
         source.write_text(program)
         done = subprocess.run(['javac', '-d', folder, str(source)], capture_output=True, text=True)
     return [line.split('error: ', 1)[1] for line in done.stderr.split('\n') if 'error: ' in line]
+
+
+def java_until(body, whole=False):
+    """Runs the body of a main (or, with whole=True, a class body that has its own main) and lets it stop with an
+    exception. Gives back (the lines printed, the first line that Java says when it stops or None).
+    With --no-java nothing is run and None comes back."""
+    if '--no-java' in sys.argv:
+        print('Java was not run.')
+        return None
+    if not shutil.which('javac'):
+        sys.exit('No JDK found. Install one, or pass --no-java to skip the Java run.')
+    if whole:
+        program = 'public class Main {\n' + textwrap.indent(body.rstrip('\n') + '\n', '    ') + '}\n'
+    else:
+        program = 'public class Main {\n    public static void main(String[] args) {\n' + textwrap.indent(textwrap.dedent(body).strip('\n') + '\n', '        ') + '    }\n}\n'
+    with tempfile.TemporaryDirectory() as folder:
+        source = pathlib.Path(folder) / 'Main.java'
+        source.write_text(program)
+        done = subprocess.run(['javac', '-d', folder, str(source)], capture_output=True, text=True)
+        if done.returncode:
+            sys.exit('The Java did not compile:\n' + done.stderr)
+        run = subprocess.run(['java', '-cp', folder, 'Main'], capture_output=True, text=True)
+    printed = run.stdout.rstrip('\n').split('\n') if run.stdout.strip('\n') else []
+    said = [row for row in run.stderr.split('\n') if row.startswith('Exception in thread')]
+    return printed, (said[0] if said else None)
 
 
 def java_strings(items):

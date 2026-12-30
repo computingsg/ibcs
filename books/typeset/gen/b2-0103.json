@@ -1,0 +1,176 @@
+{
+ "file": [
+  "10",
+  "8",
+  "$20",
+  "",
+  "ten",
+  "6"
+ ],
+ "second_file": [
+  "50",
+  "5O",
+  "8",
+  "-8"
+ ],
+ "plain": {
+  "message": [
+   "Traceback (most recent call last):",
+   "  File \"packets.py\", line 4, in <module>",
+   "    amount = int(line)",
+   "ValueError: invalid literal for int() with base 10: '$20'"
+  ]
+ },
+ "careful": {
+  "prints": [
+   "10",
+   "18",
+   "18",
+   "18",
+   "18",
+   "24",
+   "skipped 3"
+  ]
+ },
+ "two_lines": {
+  "file": [
+   "10",
+   " 8 "
+  ],
+  "python_last": "skipped 0"
+ },
+ "example": "10",
+ "messages": [
+  {
+   "code": [
+    "podium = [\"#07-01\", \"#03-12\", \"#10-123\"]",
+    "print(podium[3])"
+   ],
+   "says": "IndexError: list index out of range"
+  },
+  {
+   "code": [
+    "file = open(\"packet.txt\")"
+   ],
+   "says": "FileNotFoundError: [Errno 2] No such file or directory: 'packet.txt'"
+  },
+  {
+   "code": [
+    "bill = 96",
+    "people = 0",
+    "print(bill / people)"
+   ],
+   "says": "ZeroDivisionError: division by zero"
+  }
+ ],
+ "java_says": "NumberFormatException: For input string: \"$20\"",
+ "py_plain": [
+  "lines = [\"10\", \"8\", \"$20\", \"\", \"ten\", \"6\"]",
+  "total = 0",
+  "for line in lines:",
+  "    amount = int(line)",
+  "    total = total + amount",
+  "print(total)"
+ ],
+ "py_careful": [
+  "lines = [\"10\", \"8\", \"$20\", \"\", \"ten\", \"6\"]",
+  "total = 0",
+  "skipped = 0",
+  "for line in lines:",
+  "    try:",
+  "        amount = int(line)",
+  "        total = total + amount",
+  "    except ValueError:",
+  "        skipped = skipped + 1",
+  "    finally:",
+  "        print(total)",
+  "print(\"skipped\", skipped)"
+ ],
+ "jv_careful": [
+  "String[] lines = {\"10\", \"8\", \"$20\", \"\", \"ten\", \"6\"};",
+  "int total = 0;",
+  "int skipped = 0;",
+  "for (String line : lines) {",
+  "    try {",
+  "        int amount = Integer.parseInt(line);",
+  "        total = total + amount;",
+  "    } catch (NumberFormatException e) {",
+  "        skipped = skipped + 1;",
+  "    } finally {",
+  "        System.out.println(total);",
+  "    }",
+  "}",
+  "System.out.println(\"skipped \" + skipped);"
+ ],
+ "py_outside": [
+  "lines = [\"10\", \"8\", \"$20\", \"\", \"ten\", \"6\"]",
+  "total = 0",
+  "skipped = 0",
+  "try:",
+  "    for line in lines:",
+  "        amount = int(line)",
+  "        total = total + amount",
+  "except ValueError:",
+  "    skipped = skipped + 1",
+  "print(total, skipped)"
+ ],
+ "py_sweets": [
+  "sweets = 24",
+  "children = 5",
+  "print(\"open the tin\")",
+  "try:",
+  "    each = sweets // children",
+  "    print(\"each child gets\", each)",
+  "except ZeroDivisionError:",
+  "    print(\"nobody came\")",
+  "finally:",
+  "    print(\"close the tin\")",
+  "print(\"lights off\")"
+ ],
+ "py_way_1": [
+  "def way_1(text):",
+  "    if text.isdigit():",
+  "        return int(text)",
+  "    return \"Type a number.\""
+ ],
+ "py_way_2": [
+  "def way_2(text):",
+  "    try:",
+  "        return int(text)",
+  "    except ValueError:",
+  "        return \"Type a number.\""
+ ],
+ "py_average": [
+  "def average(lines):",
+  "    total = 0",
+  "    count = 0",
+  "    for line in lines:",
+  "        try:",
+  "            total = total + int(line)",
+  "            count = count + 1",
+  "        except ValueError:",
+  "            print(\"skip\", line)",
+  "    return total // count",
+  "",
+  "a = [\"8\", \"eight\", \"12\"]",
+  "b = [\"red\", \"green\"]",
+  "print(average(a))",
+  "print(average(b))",
+  "print(\"end\")"
+ ],
+ "jv_average": [
+  "static int average(String[] lines) {",
+  "    int total = 0;",
+  "    int count = 0;",
+  "    for (String line : lines) {",
+  "        try {",
+  "            total = total + Integer.parseInt(line);",
+  "            count = count + 1;",
+  "        } catch (NumberFormatException e) {",
+  "            System.out.println(\"skip \" + line);",
+  "        }",
+  "    }",
+  "    return total / count;",
+  "}"
+ ]
+}

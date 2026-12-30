@@ -1,0 +1,250 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. This plan holds no answers.",
+ "code": "B2.1.3",
+ "door": "B2-0103",
+ "title": "Handling exceptions",
+ "level": "SL and HL",
+ "kind": "skill of practice",
+ "has_code": true,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": [
+  "B2.1.1",
+  "B2.3.3"
+ ],
+ "goals": [
+  "spot where a program can fail: its inputs, its resources, its logic",
+  "say which lines run when an exception is raised, handled or not",
+  "write try with except or catch, and finally, in Python and in Java",
+  "choose what a handler should do, so that nothing is lost in silence"
+ ],
+ "can": [
+  "say where a program can fail",
+  "trace try, except and finally",
+  "write a handler in Python and Java",
+  "choose what the handler should do"
+ ],
+ "shown_as": [
+  "picture",
+  "table",
+  "code",
+  "words",
+  "numbers"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Predict",
+   "dial": "the text that `int` must read",
+   "keeps": "the call `int(text)`",
+   "marks": 3,
+   "setting": "a file of festive packets typed by a boy of seven, one amount on each line"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "the kind of failure",
+   "keeps": "the program that adds the packets",
+   "marks": 3
+  },
+  {
+   "q": 3,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "the input: another file of four lines",
+   "keeps": "the twelve lines of the program",
+   "marks": 3
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "where the `try` stands: around the loop",
+   "keeps": "the six lines of the file",
+   "marks": 3
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "the type that line 8 names",
+   "keeps": "the six lines of the file",
+   "marks": 3,
+   "bug": true
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Translate",
+   "dial": "the language: Python or Java",
+   "keeps": "what each part does",
+   "marks": 3
+  },
+  {
+   "q": 7,
+   "landing": 2,
+   "form": "Why like that?",
+   "dial": "the handler: it catches everything",
+   "keeps": "the six lines of the file",
+   "marks": 3
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Trace",
+   "dial": "the setting: a tin of sweets",
+   "tag": "the setting",
+   "keeps": "try, except, finally",
+   "marks": 3,
+   "setting": "a tin of sweets shared among the children who visit, and closed whatever happens"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Like that also can?",
+   "dial": "the method: check first, or try",
+   "keeps": "what the user types",
+   "marks": 3,
+   "setting": "a booking form that asks how many people, and is told 10 pax"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Gostan",
+   "dial": "the direction: from the message back",
+   "keeps": "how a message is read",
+   "marks": 3,
+   "setting": "three error messages from other programs of the block: a sack race, a file name, a bill"
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "several dials at once: type, place, fix",
+   "keeps": "the packets",
+   "marks": 9
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 2
+  },
+  {
+   "door": 4,
+   "form": "Zhng it",
+   "marks": 2
+  },
+  {
+   "door": 5,
+   "form": "Can or not?",
+   "marks": 2,
+   "setting": "a bank's file of 5,000 bookings of festive notes, with one bad line in a hundred"
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.3.4",
+   "as": "Interrupts",
+   "marks": 1
+  },
+  {
+   "from": "B2.1.1",
+   "as": "Data types",
+   "marks": 1
+  },
+  {
+   "from": "B2.1.2",
+   "as": "Strings",
+   "marks": 1
+  },
+  {
+   "from": "B2.5.1",
+   "as": "Files",
+   "marks": 0
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "an exception always ends the program",
+   "caught_at": [
+    "worked example",
+    "Q3"
+   ]
+  },
+  {
+   "believes": "after `except`, the `try` carries on",
+   "caught_at": [
+    "Q3",
+    "Q8"
+   ]
+  },
+  {
+   "believes": "one `except` catches every exception",
+   "caught_at": [
+    "Q5",
+    "Q11"
+   ]
+  },
+  {
+   "believes": "`finally` runs only after an exception",
+   "caught_at": [
+    "worked example",
+    "Q8"
+   ]
+  },
+  {
+   "believes": "a handled exception means a right total",
+   "caught_at": [
+    "Q3(b)",
+    "Q7"
+   ]
+  },
+  {
+   "believes": "a `try` protects the lines after it too",
+   "caught_at": [
+    "Q4",
+    "Q11"
+   ]
+  },
+  {
+   "believes": "every wrong input raises an exception",
+   "caught_at": [
+    "Q2",
+    "Q9"
+   ]
+  },
+  {
+   "believes": "Java reads every text that Python reads",
+   "caught_at": [
+    "Q6"
+   ]
+  }
+ ],
+ "settings": [
+  "a file of festive packets typed by a boy of seven, one amount on each line",
+  "a tin of sweets shared among the children who visit, and closed whatever happens",
+  "a booking form that asks how many people, and is told 10 pax",
+  "three error messages from other programs of the block: a sack race, a file name, a bill",
+  "a bank's file of 5,000 bookings of festive notes, with one bad line in a hundred",
+  "green packets at Hari Raya, and the sweets and coins that came before them"
+ ],
+ "built_on_the_site": "Lesson B2.1.3 on the site crashes a calculator with a banana and a zero, sorts six incident reports of a game jam and matches four exceptions with their Java names. The flat points to them and does not repeat them: it adds up a file of festive packets, and its contrasts, its bugs and its settings are its own.",
+ "facts": [
+  {
+   "claim": "On Hari Raya, children are often given money in small green packets. The custom is believed to be a recent one, shaped by the red packets of Chinese New Year. Before it, children were given sweets and coins.",
+   "source": "National Heritage Board, Roots: Hari Raya Puasa",
+   "seen_at": "2026-12-30",
+   "url": "https://www.roots.gov.sg/en/ich-landing/ich/hari-raya-puasa"
+  },
+  {
+   "claim": "Customers of DBS, OCBC and UOB must book online before they exchange notes for the Lunar New Year at a branch. Customers aged 60 and above, and persons with disabilities, may walk in.",
+   "source": "Monetary Authority of Singapore, media release of 19 January 2026",
+   "seen_at": "2026-12-30",
+   "url": "https://www.mas.gov.sg/news/media-releases/2026/choose-fit-notes-or-e-hong-baos-for-a-greener-lunar-new-year"
+  }
+ ]
+}
