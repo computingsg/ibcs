@@ -1211,11 +1211,107 @@ def rows_22(spec):
     return [len(pages), len(pages[unread[0][0]]), len(pages[row]), strs(unread[0]), strs([row, col]), names['total']]
 
 
+# ----------------------------------------------------------------------------- B2.2.1
+POLES_PY = D1['py_poles']        # one morning, two records: ten lines
+SONGBIRDS = set(re.findall(r'"([a-z-]+)"', ' '.join(POLES_PY + D1['first_event'])))     # the birds that the pages name
+
+
+def other_text(line, text):
+    """A printed line with another piece of text in its quotes."""
+    return re.sub(r'"[^"]*"', json.dumps(text), line)
+
+
+def other_number(line, number):
+    """A printed line with another number in its brackets."""
+    return re.sub(r'\[\d+\]', f'[{number}]', line)
+
+
+def record_21(spec):
+    lines, bird, more = list(spec['lines']), spec['bird'], spec['more']
+    kin(lines, POLES_PY)
+    assert lines[:2] == POLES_PY[:2] and bird in SONGBIRDS and [sorted(event) for event in more] == [['come', 'pole'], ['go'], ['come', 'pole']], spec
+    rows = []
+    for event in more:
+        before = names_after(lines)
+        if 'come' in event:      # lines 3 and 4 of the book, with this bird and this pole. The pole must be free
+            assert event['come'] in SONGBIRDS and before['poles'][event['pole']] is None, (event, before)
+            lines += [other_number(other_text(POLES_PY[2], event['come']), event['pole']), other_text(POLES_PY[3], event['come'])]
+        else:                    # lines 7 and 8 of the book. One such bird is there, so the words name one cage
+            assert before['poles'].count(event['go']) == 1 and event['go'] != bird, (event, before)
+            lines += [other_number(POLES_PY[6], before['poles'].index(event['go'])), other_text(POLES_PY[7], event['go'])]
+        now = names_after(lines)
+        poles, tree = now['poles'], now['tree']
+        assert sorted(name for name in poles if name is not None) == sorted(tree) and tree.count(bird) == 1, now      # the two records hold the same birds
+        rows.append([len(poles), poles.count(None), len(tree), poles.index(bird), tree.index(bird)])
+    assert rows[0] == spec['first'], (rows[0], spec['first'])      # the numbers that the question gives for the first of the three
+    return rows[1] + rows[2]
+
+
+def onemore_21(spec):
+    make, add, put, sabo = spec['lines']
+    kin([make, put, add], [POLES_PY[0], POLES_PY[2], POLES_PY[3]])
+    bird = re.search(r'"([^"]*)"', add).group(1)
+    n = len(names_after([make])['poles'])
+    assert bird in SONGBIRDS and n != 6 and put == f'poles[{n}] = "{bird}"' and sabo == f'poles.append("{bird}")', spec
+    full = [make, f'tree = ["{bird}"] * {n}']       # every pole holds a cage, and the tree has as many names
+    stopped = printed.script(full + [add, put])
+    assert stopped['error'] == 'IndexError' and stopped['line'] == 4, stopped
+    asked = int(re.search(r'\[(\d+)\]', put).group(1))
+    # Java names the index that was asked for and the length of the array: "Index 6 out of bounds for length 6" for the book's row of six
+    grown = names_after(full + [add, sabo])
+    return [len(stopped['names']['tree']), n - 1, asked, n, len(grown['poles']), n]
+
+
+def mornings_21(spec):
+    field, out = spec['field'], []
+    assert field != 30 and sorted(name for name, cages in spec['days']) == ['a Sunday', 'a competition', 'a wet Tuesday'], spec
+    for name, cages in spec['days']:
+        names = names_after([re.sub(r'\d+', str(field), POLES_PY[0]), 'tree = []', 'left = 0',      # line 1 of the book, for a longer row
+                             f'for cage in range({cages}):', '    tree.append("cage")', '    if None in poles:', '        poles[poles.index(None)] = "cage"', '    else:', '        left = left + 1'])
+        assert len(names['poles']) == field, names
+        out += [names['poles'].count(None), names['left'], len(names['tree'])]
+    return out
+
+
+def judge_21(spec):
+    n, (first, second), asked, later = spec['n'], spec['leave'], spec['asked'], spec['later']
+    assert 8 <= n <= 12 and first != second and first not in asked and later in asked and second != later and min(asked) < first < max(asked), spec
+    head = [f'poles = list(range({n}))', f'tree = list(range({n}))']        # each bird is named by the pole where it sang at the start
+    goes = lambda pole: [f'poles[{pole}] = None', f'tree.remove({pole})']
+    one, two = names_after(head + goes(first)), names_after(head + goes(first) + goes(second))
+    out = []
+    for bird in asked:
+        out += [one['poles'].index(bird), one['tree'].index(bird)]
+    return out + [two['poles'].index(later), two['tree'].index(later), len(two['poles']), len(two['tree'])]
+
+
+ARRAY_ACTS = {      # what a program may want to do with the row, as Python on a list. A static structure allows what leaves its size alone
+    'change': ['poles[{p}] = "shama"'], 'empty': ['poles[{p}] = None'], 'read': ['bird = poles[{p}]'], 'swap': ['poles[{p}], poles[{q}] = poles[{q}], poles[{p}]'],
+    'count': ['empty = poles.count(None)'], 'fill': ['for i in range(len(poles)):', '    poles[i] = "dove"'],
+    'add': ['poles.append(None)'], 'take': ['del poles[{p}]'], 'between': ['poles.insert({p} + 1, None)'], 'last': ['poles.pop()'],
+}
+
+
+def can_21(spec):
+    n, done, out = spec['n'], [f'poles = [None] * {spec["n"]}'], []
+    assert n != 6 and len(spec['acts']) == 5, spec
+    for act in spec['acts']:
+        lines = [line.format(p=act.get('pole'), q=act.get('other')) for line in ARRAY_ACTS[act['do']]]
+        assert 'None]' not in ''.join(lines) and '[None' not in ''.join(lines), (act, lines)      # the act names the poles that it needs
+        if len(names_after(done + lines)['poles']) == n:
+            done, tick = done + lines, 'can'
+        else:
+            tick = 'cannot'
+        out.append(tick)
+    return out + [len(names_after(done)['poles'])]
+
+
 KINDS = {
     'B2.1.1/ops': ops, 'B2.1.1/assign': assign, 'B2.1.1/shadow': shadow, 'B2.1.1/cents': cents, 'B2.1.1/battery': battery, 'B2.1.1/gostan': gostan_11,
     'B2.1.2/slice': slice_12, 'B2.1.2/find': find_12, 'B2.1.2/bot': bot, 'B2.1.2/nomark': nomark, 'B2.1.2/keep': keep, 'B2.1.2/gostan': gostan_12,
     'B2.1.3/int': int_13, 'B2.1.3/packets': packets, 'B2.1.3/outside': outside, 'B2.1.3/sweets': sweets, 'B2.1.3/ways': ways,
     'B2.1.4/score': score, 'B2.1.4/fault': fault, 'B2.1.4/prints': prints_14, 'B2.1.4/pauses': pauses, 'B2.1.4/screen': screen,
+    'B2.2.1/record': record_21, 'B2.2.1/onemore': onemore_21, 'B2.2.1/mornings': mornings_21, 'B2.2.1/judge': judge_21, 'B2.2.1/can': can_21,
     'B2.2.2/ask': ask_22, 'B2.2.2/rolls': rolls_22, 'B2.2.2/past': past_22, 'B2.2.2/trail': trail_22, 'B2.2.2/cells': cells_22, 'B2.2.2/walks': walks_22,
     'B2.2.2/inside': inside_22, 'B2.2.2/players': players_22, 'B2.2.2/remove': remove_22, 'B2.2.2/lamps': lamps_22, 'B2.2.2/run': run_22, 'B2.2.2/rows': rows_22,
     'B2.2.3/calls': calls_23, 'B2.2.3/look': look_23, 'B2.2.3/sabo': sabo_23, 'B2.2.3/two': two_23, 'B2.2.3/gostan': gostan_23, 'B2.2.3/orders': orders_23, 'B2.2.3/keys': keys_23,
