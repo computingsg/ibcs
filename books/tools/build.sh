@@ -20,6 +20,7 @@ python3 code/make_b2_0204_data.py       # flat B2.2.4: the line call by call in 
 python3 code/make_b2_02_party_data.py   # the block party of B2.2: the fridge and its program in both languages, and what the five questions give
 python3 code/make_b2_0301_data.py       # flat B2.3.1: the juice machine in both languages, the first cup line by line, the listings of the questions
 python3 code/make_b2_0302_data.py       # flat B2.3.2: the chain of tests in both languages, the gates of the worked count, the listings of the questions
+python3 code/make_b2_0303_data.py       # flat B2.3.3: four pairs of loops in both languages, the worked bowl test by test, the listings of the questions
 python3 code/make_b2_0401_data.py       # flat B2.4.1: counts the comparisons of the printed code
 python3 code/make_b2_0403_data.py       # flat B2.4.3: runs the printed sorts and counts their looks and swaps
 python3 code/make_b2_0404_data.py       # flat B2.4.4: runs the printed recursion and watches its pile of calls
