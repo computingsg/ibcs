@@ -1,8 +1,8 @@
-/* Fresh questions for the flats of Blk B2 floors 01 and 04.
+/* Fresh questions for the flats of Blk B2 floors 01, 02 and 04.
    Each kind follows one question of a flat's stairs: the same form and the same dial, with new values.
    A question is made from its number alone, so "No. 7" of a kind is the same question for everyone, and
    tools/check-site.js can check every one of them before the page is published. The answers of floor 04 come
-   from site/sims.js, and those of floor 01 from the few lines of JavaScript beside each kind. For both floors
+   from site/sims.js, and those of floors 01 and 02 from the few lines of JavaScript beside each kind. For every floor
    tools/fresh_answers.py works every answer out again by running the printed Python.
    A question is { n, of, spec, stem: [BLOCK], parts: [PART] }: the same parts and blanks as in site/data, so
    the page marks it the same way. "spec" is what fresh_answers.py needs to answer it without this file. */
@@ -41,7 +41,16 @@
     way_1: ['def way_1(text):', '    if text.isdigit():', '        return int(text)', '    return "Type a number."'],
     way_2: ['def way_2(text):', '    try:', '        return int(text)', '    except ValueError:', '        return "Type a number."'],
     highest: ['def highest(jumps):', '    level = 0', '    best = 0', '    for jump in jumps:', '        if jump == "Y":', '            level = level + 1', '            best = max(best, level)', '        else:', '            level = 0', '    return best'],
-    prints: ['def highest(jumps):', '    level = 0', '    best = 0', '    for jump in jumps:', '        if jump == "Y":', '            level = level + 1', '            best = max(best, level)', '            print("A", jump, level, best)', '        print("B", jump, level, best)', '    print("C", jump, level, best)', '    return best']
+    prints: ['def highest(jumps):', '    level = 0', '    best = 0', '    for jump in jumps:', '        if jump == "Y":', '            level = level + 1', '            best = max(best, level)', '            print("A", jump, level, best)', '        print("B", jump, level, best)', '    print("C", jump, level, best)', '    return best'],
+    // floor 02: the programs of its flats
+    stools: ['leaving = ["07", "02", "11", "05"]', 'pile = []', 'for door in leaving:', '    pile.append(door)', 'print(pile[-1], len(pile))', 'while len(pile) > 0:', '    door = pile.pop()', '    print("return to", door)'],
+    pile_trace: ['pile = []', 'pile.append("07")', 'pile.append("02")', 'print(pile.pop())', 'pile.append("11")', 'pile.append("05")', 'print(pile.pop())', 'print(pile.pop())', 'print(pile[-1])'],
+    two: ['a = ["07", "02", "11", "05"]', 'b = []', 'while len(a) > 0:', '    b.append(a.pop())', 'print(b)'],
+    typed: ['keys = "stoo<<ack"', 'text = []', 'for key in keys:', '    if key == "<":', '        text.pop()', '    else:', '        text.append(key)', 'print("".join(text))'],
+    court: ['from collections import deque', 'teams = ["Red", "Blue", "Green", "White"]', 'queue = deque()', 'for team in teams:', '    queue.append(team)', 'print(queue[0], len(queue))', 'while len(queue) > 0:', '    team = queue.popleft()', '    print("on court:", team)'],
+    queue_trace: ['from collections import deque', 'queue = deque()', 'queue.append("Red")', 'queue.append("Blue")', 'print(queue.popleft())', 'queue.append("Green")', 'queue.append("White")', 'print(queue.popleft())', 'print(queue.popleft())', 'print(queue[0])'],
+    round: ['from collections import deque', 'queue = deque(["Green", "White", "Gold"])', 'stays = "Red"', 'comes = "Blue"', 'print(stays, "v", comes)', 'for winner in ["Blue", "Blue", "White"]:', '    if winner == stays:', '        queue.append(comes)', '    else:', '        queue.append(stays)', '        stays = winner', '    comes = queue.popleft()', '    print(stays, "v", comes)'],
+    buffer: ['from collections import deque', 'frames = deque()', 'arrive = [2, 0, 0, 3, 0, 0]', 'for n in arrive:', '    for i in range(n):', '        frames.append("frame")', '    if len(frames) > 0:', '        frames.popleft()', '        print("show")', '    else:', '        print("wait")']
   };
   var JV = { // the Java that the book prints beside the Python
     has_repeat: ['static boolean hasRepeat(String[] dishes) {', '    int n = dishes.length;', '    for (int i = 0; i < n; i++) {', '        for (int j = i + 1; j < n; j++) {', '            if (dishes[i].equals(dishes[j])) {', '                return true;', '            }', '        }', '    }', '    return false;', '}'],
@@ -2261,6 +2270,529 @@
           ]]),
           part('The line that the helper changed', [[num('line', line, lineWrong), pick('it now says', options, h[1], [[was, 'That is the line as it was. It gives the rows that the rules say.']])]],
             { why: 'The first wrong row shows which kind of jump the changed line acts on, and which variable it spoils. Each other choice gives another screen for this log.' })
+        ]
+      };
+    }
+  });
+
+  // ===================== B2.2.3 Stacks: last in, first out =====================
+  function QS(t) { return '"' + t + '"'; }
+  function pyList(a) { return '[' + a.map(function (x) { return typeof x === 'number' ? String(x) : QS(x); }).join(', ') + ']'; }
+  function andAll(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+  function longBoxes(blanks) { blanks.forEach(function (f) { if (f.k === 'text') f.w = 'long'; }); return blanks; }   // one width for every box, so that no box says how long its answer is
+  // every order of adds (A) and takes (T) in which each take leaves `least` items or more
+  function callOrders(adds, takes, least) {
+    var out = [];
+    (function grow(s, a, t) {
+      if (a === adds && t === takes) { out.push(s); return; }
+      if (a < adds) grow(s + 'A', a + 1, t);
+      if (t < takes && a - t - 1 >= least) grow(s + 'T', a, t + 1);
+    })('', 0, 0);
+    return out;
+  }
+  // a line of items: what each take gives, and what is left after it. front: true takes from the front (a queue), false from the back (a stack)
+  function lineRun(order, names, front) {
+    var line = [], next = 0, takes = [];
+    order.split('').forEach(function (c, i) {
+      if (c === 'A') line.push(names[next++]);
+      else takes.push({ at: i, gives: front ? line.shift() : line.pop(), left: line.slice() });
+    });
+    return { takes: takes, left: line };
+  }
+  var DOORS = ['02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '14'];   // a stool is named by the door that lent it
+  var ZERO = 'A door number is text here. Write it as the program shows it, with its 0: ';
+  function noZero(d) { return String(Number(d)); }
+  function door(l, d, wrong) { return held(l, d, (wrong || []).concat(d.charAt(0) === '0' ? [[noZero(d), ZERO + d + '.']] : [])); }
+  function doorRow(l, row, wrong) {
+    var plain = row.map(noZero), first = row.filter(function (d) { return d.charAt(0) === '0'; })[0];
+    return seq(l, row, (wrong || []).concat(first ? [[plain, ZERO + first + '.']] : []));
+  }
+
+  kind('B2.2.3', {
+    id: 'calls', q: 1, land: 1, form: 'Trace', tag: 'the calls', keeps: 'the stools and the four calls', of: 60,
+    make: function (r) {
+      var order = r.pick(callOrders(4, 3, 1).concat(callOrders(5, 3, 1))), names = r.sample(DOORS, order.split('A').length - 1), T = PY.pile_trace, next = 0;
+      var lines = [T[0]].concat(order.split('').map(function (c) { return c === 'A' ? T[1].replace('07', names[next++]) : T[3]; }), [T[8]]);
+      var run = lineRun(order, names, false), last = lines.length, left = run.left, top = left[left.length - 1];
+      var rows = run.takes.map(function (t) {
+        var n = t.at + 2, before = t.left.concat([t.gives]), under = t.left[t.left.length - 1];
+        return [
+          doorRow('after line ' + n + ': the pile, bottom first', t.left, [
+            [before, 'Line ' + n + ' pops the top stool, ' + t.gives + '. It is no longer on the pile.'],
+            [t.left.slice().reverse(), 'Write the pile from the bottom up, as Python shows a list: the last stool on is at the right.'],
+            [before.slice(1), 'A pop takes the top stool, at the right end of the list.']]),
+          door('after line ' + n + ': printed', t.gives, [
+            [before[0], 'A pop takes the top stool: the one that went on last.'],
+            [under, 'The ' + under + ' is on top now. Line ' + n + ' printed the stool that came off.'],
+            ['nothing', 'Line ' + n + ' prints what the pop gives back.']])
+        ];
+      });
+      var end = [
+        door('line ' + last + ' prints', top, [[left[0], '`pile[-1]` is the top: the last item of the list.'], [run.takes[2].gives, 'The ' + run.takes[2].gives + ' has been popped. Which stool is on top now?']]),
+        num('`len(pile)` after it', left.length, [[left.length - 1, 'A peek takes nothing off. The stool of door ' + top + ' is still on the pile.'], [names.length, 'Three stools have gone home.']])
+      ];
+      longBoxes([].concat.apply([], rows).concat(end));
+      return {
+        spec: { lines: lines },
+        stem: [P('Another evening. The helper takes stools home while guests are still leaving. Trace the program.'), LINES(lines)],
+        parts: [part('The pile and the screen after each pop', rows), part('The last line, a peek', [end], { why: 'A peek gives the top item and leaves it on the pile.' })]
+      };
+    }
+  });
+
+  var PEEK = { L: 'pile[-1]', T: 'pile.pop()' };
+  kind('B2.2.3', {
+    id: 'look', q: 2, land: 1, form: 'Compare', tag: 'the call', keeps: 'one pile and two lines', of: 60,
+    make: function (r) {
+      var n = r.int(3, 4), pile = r.sample(DOORS, n), pairs = r.sample(['LL', 'LT', 'TL', 'TT'], 2), top = pile[n - 1], under = pile[n - 2];
+      var helper = function (name, pair) {
+        var takes = pair.split('T').length - 1, took = pair.charAt(0) === 'T', who = 'helper ' + name + ': ', only = 'Helper ' + name + ' only looks. Nothing leaves the pile.';
+        return {
+          lines: ['x = ' + PEEK[pair.charAt(0)], 'y = ' + PEEK[pair.charAt(1)]],
+          blanks: [
+            door(who + '`x`', top, [[pile[0], 'The top of the pile is the last item of the list.']]),
+            door(who + '`y`', took ? under : top, took
+              ? [[top, 'The first line took the ' + top + ' off. The second line finds ' + under + ' on top.'], [pile[0], 'Both lines work at the top of the pile: the right-hand end of the list.']]
+              : [[under, 'A look takes nothing off, so the top is still ' + top + '.'], [pile[0], 'Both lines work at the top of the pile: the right-hand end of the list.']]),
+            num(who + '`len(pile)` after', n - takes, takes === 0 ? [[n - 1, only], [n - 2, only]]
+              : takes === 1 ? [[n, 'One of the two lines is a pop, which takes a stool off.'], [n - 2, 'Only one of the two lines is a pop. The other one only looks.']]
+              : [[n, 'Each pop takes a stool off: ' + n + ' ' + MINUS + ' 2.'], [n - 1, 'Two pops, so two stools are gone.']])
+          ]
+        };
+      };
+      var A = helper('A', pairs[0]), B = helper('B', pairs[1]), code = function (h) { return ['`' + h.lines[0] + '`', '`' + h.lines[1] + '`']; };
+      longBoxes(A.blanks.concat(B.blanks));
+      return {
+        spec: { pile: 'pile = ' + pyList(pile), a: A.lines, b: B.lines },
+        stem: [P('Two helpers start with the same pile, `pile = ' + pyList(pile) + '`. Each runs two lines. `pile[-1]` looks at the top stool, and `pile.pop()` takes it off.'),
+          TABLE(['helper', 'first line', 'second line'], [['A'].concat(code(A)), ['B'].concat(code(B))])],
+        parts: [part('Helper A', [A.blanks]), part('Helper B', [B.blanks], { why: 'A peek gives the top item and leaves it there. A pop gives the top item and takes it off.' })]
+      };
+    }
+  });
+
+  var ENDS = ['ends with no error', 'stops with an IndexError'];
+  kind('B2.2.3', {
+    id: 'sabo', q: 3, land: 1, form: 'Sabo', tag: 'one pop too many', keeps: 'the worked program', bug: true, of: 60,
+    make: function (r) {
+      var n = r.int(3, 5), leaving = r.sample(DOORS, n), count = r.pick([n - 1, n + 1, n + 1, n + 2]), S = PY.stools, stops = count > n;
+      var edits = [[S[0], 'leaving = ' + pyList(leaving)], [S[5], 'for i in range(' + count + '):']], home = Math.min(count, n), bottom = leaving[0];
+      return {
+        spec: { lines: edited(S, edits).lines },
+        stem: [P('The gecko has changed line 6 of the worked program: the loop counts now. Tonight ' + n + ' stools went out.'), CODE('stools', { edits: edits, mark: [6] })],
+        parts: [
+          part('What the program prints after its first line', [[
+            num('lines of `return to`', home, stops
+              ? [[count, 'The pile holds ' + n + ' stools. Pop number ' + (n + 1) + ' finds it empty, so nothing is printed for it.'], [n - 1, n + ' stools were pushed, and each of them comes off.']]
+              : [[n, 'The loop runs ' + count + ' times, so it pops ' + count + ' stools, not all ' + n + '.']]),
+            pick('then the program', ENDS, ENDS[stops ? 1 : 0], stops
+              ? [[ENDS[0], 'The loop asks for ' + count + ' stools, and the pile holds ' + n + '. A pop from an empty list stops the program.']]
+              : [[ENDS[1], 'The loop pops ' + count + ' times and the pile holds ' + n + ' stools, so no pop finds it empty.']])
+          ]]),
+          part('The pile when the program ends or stops', [[
+            num('stools still on the pile', stops ? 0 : n - count, stops
+              ? [[n, 'Every stool was popped before the program stopped.']]
+              : [[0, 'The loop runs only ' + count + ' times. The stool of door ' + bottom + ', at the bottom, is never popped.']])
+          ]], { why: stops ? 'In Java the same call, `pile.pop()`, stops with a `NoSuchElementException`. The test of the worked program, `len(pile) > 0`, ends the loop in time.'
+            : 'There is no error message, and the stool of door ' + bottom + ' never goes home. The test of the worked program, `len(pile) > 0`, cannot count wrongly.' })
+        ]
+      };
+    }
+  });
+
+  kind('B2.2.3', {
+    id: 'two', q: 4, land: 2, form: 'Predict', tag: 'the piles', keeps: 'the four stools and the calls', of: 60,
+    make: function (r) {
+      var a = r.sample(DOORS, 4), keep = r.int(0, 2), W = PY.two, edits = [[W[0], 'a = ' + pyList(a)]].concat(keep ? [[W[2], 'while len(a) > ' + keep + ':']] : []);
+      var b = a.slice(keep).reverse(), back = a.slice(0, keep).concat(b);
+      return {
+        spec: { lines: edited(W, edits).lines },
+        stem: [P('Two piles. Line 4 takes the top stool of `a` and puts it on `b`.' + (keep ? ' Line 3 stops the loop early.' : '')), CODE('two', { edits: edits })],
+        parts: [
+          part('What line 5 prints', [[doorRow('line 5 prints', b, [
+            [a.slice(keep), 'Each stool comes off the top of `a` and goes on `b`, so the order turns round.'],
+            keep ? [a.slice().reverse(), 'The loop ends when `a` holds ' + many(keep, 'stool', 'stools') + '. Not every stool moves.'] : null])]]),
+          part('After the loop', [longBoxes([
+            door('on top of `b` is', a[keep], [[a[3], 'The ' + a[3] + ' went onto `b` first, so it is at the bottom of `b`.']]),
+            num('`len(a)`', keep, keep ? [[0, 'The loop ends as soon as `len(a) > ' + keep + '` is false: ' + many(keep, 'stool stays', 'stools stay') + ' in `a`.'], [4 - keep, 'That is how many stools moved. Count the stools left in `a`.']]
+              : [[4, 'Every stool has moved to `b`.'], [1, 'The loop goes on while `a` holds any stool at all.']])
+          ])]),
+          part('Then the stools of `b` go back onto `a` in the same way, until `b` is empty', [[doorRow('`a` is now', a, [
+            [back, 'Each stool comes off the top of `b`, so the order turns round again.'],
+            [a.slice().reverse(), 'That would be one move of every stool. Two moves put the order back.']])]],
+            { why: 'One move from pile to pile turns the order round, and two moves put it back.' })
+        ]
+      };
+    }
+  });
+
+  // the orders in which n stools can come home when the top one may go home at any time, each with its calls
+  function homeOrders(n) {
+    var out = {};
+    (function go(calls, pile, next, home) {
+      if (home.length === n) { out[home.join('')] = calls; return; }
+      if (next < n) go(calls.concat('push'), pile.concat(next), next + 1, home);
+      if (pile.length) go(calls.concat('pop'), pile.slice(0, -1), next, home.concat(pile[pile.length - 1]));
+    })([], [], 0, []);
+    return out;
+  }
+  var HOME4 = homeOrders(4);   // 14 of the 24 orders
+  function allOrders(n) { return n === 1 ? [[0]] : [].concat.apply([], allOrders(n - 1).map(function (p) { return range(0, n).map(function (i) { return p.slice(0, i).concat(n - 1, p.slice(i)); }); })); }
+  var TIMES = ['', '', ' twice', ' three times', ' four times'];
+  function tellCalls(calls, pushed) { // "push 02 and 05, pop, push 07, pop twice"
+    var out = [], next = 0, i = 0, j;
+    while (i < calls.length) {
+      for (j = i; j < calls.length && calls[j] === calls[i]; j++);
+      if (calls[i] === 'push') { out.push('push ' + andAll(pushed.slice(next, next + j - i))); next += j - i; } else out.push('pop' + TIMES[j - i]);
+      i = j;
+    }
+    return out.join(', ');
+  }
+  function capital(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+
+  kind('B2.2.3', {
+    id: 'gostan', q: 5, p: 'b', land: 2, form: 'Gostan', tag: 'the direction', keeps: 'the stools and their doors', of: 60,
+    make: function (r) {
+      var leaving = r.sample(DOORS, 4), key = r.pick(Object.keys(HOME4).filter(function (k) { return k !== '0123' && k !== '3210'; })), calls = HOME4[key];
+      var home = key.split('').map(function (i) { return leaving[Number(i)]; }), depth = 0, on = 0, early = calls.slice(0, 4).filter(function (c) { return c === 'push'; }).length;
+      calls.forEach(function (c) { on += c === 'push' ? 1 : -1; depth = Math.max(depth, on); });
+      var PUSH4 = ['push', 'push', 'push', 'push'], POP4 = ['pop', 'pop', 'pop', 'pop'];
+      return {
+        spec: { leaving: leaving, home: home },
+        stem: [P('Work back from the order in which the stools came home. One evening the guests left in the order ' + leaving.join(', ') + ', and each stool went on the pile when its guest left. The stools came home in the order ' + home.join(', ') + '. Write the eight calls: `push` or `pop`.')],
+        parts: [
+          part('The eight calls', [
+            [seq('calls 1 to 4', calls.slice(0, 4), [
+              [PUSH4, 'After four pushes the stools can only come home as ' + leaving.slice().reverse().join(', ') + '.'],
+              [['push', 'pop', 'push', 'pop'], 'That sends ' + leaving[0] + ' home first, and ' + leaving[1] + ' second.']])],
+            [seq('calls 5 to 8', calls.slice(4), [
+              [POP4, 'By call 5 only ' + many(early, 'stool has', 'stools have') + ' been pushed. The ' + leaving[early] + ' still has to go on.']])]
+          ], { why: capital(tellCalls(calls, leaving)) + '.' }),
+          part('The pile on that evening', [[num('the most stools on the pile at one time', depth, [
+            [4, 'A stool went home before the last one came, so the four were never on the pile together.'],
+            [depth - 1, 'Count the stools on the pile after each call. The highest count is asked for.'],
+            [depth + 1, 'Count the stools on the pile after each call. The highest count is asked for.']])]])
+        ]
+      };
+    }
+  });
+
+  var CAN = ['can', 'cannot'];
+  kind('B2.2.3', {
+    id: 'orders', q: 6, land: 2, form: 'Can or not?', tag: 'the order asked for', keeps: 'stools pushed in one order', of: 60,
+    make: function (r) {
+      var pushed = r.sample(DOORS, 4), all = allOrders(4).map(function (p) { return p.join(''); });
+      var yes = r.sample(all.filter(function (k) { return HOME4[k] && k !== '0123' && k !== '3210'; }), 2), no = r.sample(all.filter(function (k) { return !HOME4[k]; }), 2);
+      var D = function (i) { return pushed[Number(i)]; };
+      var blank = function (key) {
+        var h = key.split(''), label = h.map(D).join(', '), p, q, s;
+        if (HOME4[key]) return pick(label, CAN, 'can', [['cannot', 'It can: ' + tellCalls(HOME4[key], pushed) + '.']]);
+        for (p = 0; p < 4; p++) for (q = p + 1; q < 4; q++) for (s = q + 1; s < 4; s++) if (h[q] < h[s] && h[s] < h[p]) {
+          return pick(label, CAN, 'cannot', [['can', 'When ' + D(h[p]) + ' comes home, ' + D(h[q]) + ' and ' + D(h[s]) + ' must both be on the pile, and ' + D(h[s]) + ' lies above ' + D(h[q]) + '. So ' + D(h[q]) + ' cannot come home before ' + D(h[s]) + '.']]);
+        }
+        throw new Error('no stool is in the way in ' + key);
+      };
+      var four = r.shuffle(yes.concat(no)).map(blank);
+      return {
+        spec: { pushed: pushed, orders: four.map(function (f) { return f.l.split(', '); }) },
+        stem: [P('Four stools this time. They go on the pile in the order ' + pushed.join(', ') + '. The helper may take the top stool home at any time, also between two pushes. Can the stools come home in each of these orders?')],
+        parts: [part('Choose for each order', [four.slice(0, 2), four.slice(2)],
+          { why: 'An order cannot happen when a stool would have to come out from under another one. With four stools, 14 of the 24 orders can happen.' })]
+      };
+    }
+  });
+
+  var KEYED = ['stack', 'queue', 'array', 'index', 'trace', 'deque', 'python', 'string', 'output', 'record'], SLIPS = 'aeiou'.split('');
+  var RUDE = /nud|cok|cuk|die|poo|pee/;   // strings that a slip must not make
+  function typedRun(keys) { // the eight lines: what is printed, or the number of the key at which the program stops
+    var text = [], i;
+    for (i = 0; i < keys.length; i++) {
+      if (keys.charAt(i) !== '<') text.push(keys.charAt(i));
+      else if (text.length) text.pop();
+      else return { stops: i + 1 };
+    }
+    return { says: text.join('') };
+  }
+  kind('B2.2.3', {
+    id: 'keys', q: 8, land: 3, form: 'Zhng it', tag: 'the setting', keeps: 'push and pop', of: 60,
+    make: function (r) {
+      var word, at, k, wrong, back, keys, run, i;
+      var slip = function (c) { return c !== word.charAt(at) && c !== wrong.slice(-1); };
+      do {
+        word = r.pick(KEYED); at = r.int(2, word.length - 1); k = r.int(1, 2); wrong = '';
+        for (i = 0; i < k; i++) wrong += r.pick(SLIPS.filter(slip));
+        back = r.pick(k === 2 ? [2, 2, 3, 1] : [1, 1, 2]);               // as many backspaces as wrong letters, or one more, or one fewer
+        keys = word.slice(0, at) + wrong + new Array(back + 1).join('<') + word.slice(at);
+        run = typedRun(keys);
+      } while (RUDE.test(keys.replace(/</g, '')) || RUDE.test(run.says));
+      var once = keys.replace(/<+/g, '<'), one = typedRun(once).says;   // what a reader gets who takes a run of backspaces for one
+      var m1 = r.int(1, 2), j = r.int(0, m1), m2 = r.int(0, 1), deep = m1 - j + m2, letters = r.shuffle('ghkmqvxz'.split(''));
+      var second = letters.slice(0, m1).join('') + new Array(j + 1).join('<') + letters.slice(m1, m1 + m2).join('') + new Array(deep + 2).join('<') + letters[3], stop = typedRun(second).stops;
+      var T = PY.typed, edits = [[T[0], 'keys = ' + QS(keys)]];
+      return {
+        spec: { lines: edited(T, edits).lines, second: 'keys = ' + QS(second) },
+        stem: [P('A text box keeps the letters of one line in a stack. In `keys`, the sign `<` stands for the backspace key. Line 8 joins the letters of the list into one string.'), CODE('typed', { edits: edits })],
+        parts: [
+          part('What the program prints', [[said('it prints', run.says, [
+            [keys.replace(/</g, ''), 'A `<` is not a letter. It pops the last letter off the stack.'],
+            [keys, 'A `<` is not kept. It pops the last letter off the stack.'],
+            back > 1 ? [one, 'Each `<` takes one letter off, and there are ' + back + ' in a row.'] : null,
+            run.says !== word ? [word, 'That is the word that was meant. Count the `<` signs: there ' + (back === 1 ? 'is' : 'are') + ' ' + back + ', for ' + many(k, 'wrong letter', 'wrong letters') + '.'] : null])]]),
+          part('The same program with `keys = ' + QS(second) + '`. Count the keys from 1', [[num('it stops at key number', stop, [
+            [second.length, 'The loop does not reach the last key. It stops at the first `<` that finds the stack empty.'],
+            [stop - 1, 'Key ' + (stop - 1) + ' is a `<` that still finds a letter on the stack. The next one does not.'],
+            [second.indexOf('<') + 1, 'The first `<` finds a letter on the stack and pops it. Go on until a `<` finds the stack empty.']])]],
+            { why: 'Line 5 pops from an empty list, and Python stops with an `IndexError`. A test above line 5, `if len(text) > 0:`, lets a backspace in an empty box do nothing.' })
+        ]
+      };
+    }
+  });
+
+  // ===================== B2.2.4 Queues: first in, first out =====================
+  var BIBS = ['Red', 'Blue', 'Green', 'White', 'Gold', 'Pink', 'Black', 'Orange', 'Purple', 'Brown'];   // a team is named by the colour of its bibs
+
+  kind('B2.2.4', {
+    id: 'calls', q: 1, land: 1, form: 'Trace', tag: 'the calls', keeps: 'the teams and the four calls', of: 60,
+    make: function (r) {
+      var order = r.pick(callOrders(4, 3, 1).concat(callOrders(5, 3, 1))), names = r.sample(BIBS, order.split('A').length - 1), T = PY.queue_trace, next = 0;
+      var lines = T.slice(0, 2).concat(order.split('').map(function (c) { return c === 'A' ? T[2].replace('Red', names[next++]) : T[4]; }), [T[9]]);
+      var run = lineRun(order, names, true), last = lines.length, left = run.left;
+      var rows = run.takes.map(function (t) {
+        var n = t.at + 3, before = [t.gives].concat(t.left);
+        return [
+          seq('after line ' + n + ': the queue, front first', t.left, [
+            [before, 'Line ' + n + ' takes a team off the queue and prints it.'],
+            [t.left.slice().reverse(), 'Write the queue with its front on the left: the team that joined first.'],
+            [before.slice(0, -1), 'A dequeue takes the team at the front, ' + t.gives + '. The newest team stays.']]),
+          held('after line ' + n + ': printed', t.gives, [
+            [before[before.length - 1], 'A dequeue gives the team at the front: the one that joined first.'],
+            [t.left[0], t.left[0] + ' is at the front now. Line ' + n + ' printed the team that left.'],
+            ['nothing', 'Line ' + n + ' prints what the dequeue gives back.']])
+        ];
+      });
+      var end = [
+        held('line ' + last + ' prints', left[0], [[left[left.length - 1], '`queue[0]` is the front: the team that has waited longest.'], [run.takes[2].gives, run.takes[2].gives + ' has left the queue. Which team is at the front now?']]),
+        num('`len(queue)` after it', left.length, [[left.length - 1, '`queue[0]` looks at the front team and leaves it in the queue.'], [names.length, 'Three teams have left the queue.']])
+      ];
+      longBoxes([].concat.apply([], rows).concat(end));
+      return {
+        spec: { lines: lines },
+        stem: [P('Teams come to the court while matches go on. Trace the program.'), LINES(lines)],
+        parts: [part('The queue and the screen after each dequeue', rows), part('The last line, which looks at the front', [end], { why: '`queue[0]` gives the front item and leaves it in the queue.' })]
+      };
+    }
+  });
+
+  kind('B2.2.4', {
+    id: 'compare', q: 2, land: 1, form: 'Compare', tag: 'the structure', keeps: 'the same six calls', of: 60,
+    make: function (r) {
+      var orders = callOrders(3, 3, 0), order = r.pick(orders.concat(orders.filter(function (o) { return o !== 'ATATAT'; }))), names = r.sample(BIBS, 3), next = 0;
+      var calls = order.split('').map(function (c) { return c === 'A' ? 'add ' + QS(names[next++]) : 'take'; });
+      var gives = function (t) { return t.gives; }, a = lineRun(order, names, false).takes.map(gives), b = lineRun(order, names, true).takes.map(gives);
+      var agree = range(0, 3).filter(function (i) { return a[i] === b[i]; }), same = agree.length, nth = ['first', 'second', 'third'];
+      return {
+        spec: { calls: calls },
+        stem: [P('Two helpers run the same six calls: ' + calls.join(', ') + '. Both add at the back, with `append`.'),
+          TABLE(['helper', 'keeps the teams in', 'takes with'], [['A', 'a list', '`pop()`'], ['B', 'a deque', '`popleft()`']])],
+        parts: [
+          part('Helper A', [[seq('helper A: the three takes', a, [
+            [b, 'That is helper B. `pop()` takes the last item of the list: the team that came last.'],
+            [names.slice().reverse(), 'Go through the six calls in order. Not every team has been added when the first take comes.']])]]),
+          part('Helper B', [[seq('helper B: the three takes', b, [
+            [a, 'That is helper A. `popleft()` takes the item at the front: the team that came first.'],
+            [names.slice().reverse(), 'A queue serves the teams in the order in which they came.']])]]),
+          part('Takes at which the two helpers serve the same team', [[num('takes that give the same team', same, [
+            [3 - same, 'Count the takes where the two rows name the same team, not the takes where they differ.']])]],
+            { why: 'Helper A is a stack: each take gives the newest team that waits. Helper B is a queue: each take gives the team that has waited longest. '
+              + (same === 3 ? 'Here no more than one team waits at any take, so the two rules give the same team each time.'
+                : same ? 'Here they name the same team at the ' + nth[agree[0]] + ' take only.' : 'Here they never name the same team.') })
+        ]
+      };
+    }
+  });
+
+  kind('B2.2.4', {
+    id: 'sabo', q: 3, land: 1, form: 'Sabo', tag: 'one call', keeps: 'the worked program', bug: true, of: 60,
+    make: function (r) {
+      var n = r.int(4, 5), teams = r.sample(BIBS, n), back = teams.slice().reverse(), C = PY.court, edits = [[C[1], 'teams = ' + pyList(teams)], ['queue.popleft()', 'queue.pop()']];
+      return {
+        spec: { lines: edited(C, edits).lines },
+        stem: [P('The gecko has changed line 8 of the worked program: it takes with `pop()` now. Tonight ' + n + ' teams wait.'), CODE('court', { edits: edits, mark: [8] })],
+        parts: [
+          part('What the program prints', [[
+            said('the first line of the screen', teams[0] + ' ' + n, [
+              [back[0] + ' ' + n, 'Line 6 looks at `queue[0]`, the front of the queue. The changed call comes later.'],
+              [teams[0], 'Line 6 prints two things: the front team, then the number of teams.']]),
+            seq('then the order on court', back, [[teams, 'That is the order with `popleft()`. On a deque, `pop()` takes from the other end.']])
+          ]]),
+          part('No error message, and a wrong order', [longBoxes([
+            words('the queue has become a', ['stack', 'a stack', 'LIFO'], [
+              ['queue', 'A queue serves the team that came first. This one serves the newest team first.'],
+              ['list', 'It is a deque still. Which structure serves the newest item first?'],
+              ['deque', 'It is a deque still. Which structure serves the newest item first?']], 'stack'),
+            held('the team that should complain', teams[0], [[back[0], back[0] + ' came last and plays first. Which team came first and now plays last?']])
+          ])], { why: '`pop()` takes the newest team from the back. ' + teams[0] + ' came first and plays last. In Java, `queue.pop()` on a `Queue<String>` does not compile.' })
+        ]
+      };
+    }
+  });
+
+  // winner stays, and the loser joins the back. stays, comes: the first match. line: the teams that wait, front first
+  function roundRun(stays, comes, line, winners) {
+    var q = line.slice(), says = [stays + ' v ' + comes], losers = [];
+    winners.forEach(function (w) {
+      if (w !== stays && w !== comes) throw new Error(w + ' is not on court');
+      var loser = w === stays ? comes : stays;
+      q.push(loser);
+      losers.push(loser);
+      stays = w;
+      comes = q.shift();
+      says.push(stays + ' v ' + comes);
+    });
+    return { says: says, line: q, stays: stays, comes: comes, losers: losers };
+  }
+  function evening(r, names, matches) { // winners drawn by chance for that many matches
+    var winners = [], run, i;
+    for (i = 0; i < matches; i++) { run = roundRun(names[0], names[1], names.slice(2), winners); winners.push(r.bool() ? run.stays : run.comes); }
+    return winners;
+  }
+  kind('B2.2.4', {
+    id: 'round', q: 4, land: 2, form: 'Predict', tag: 'the rule', keeps: 'the queue and its calls', of: 60,
+    make: function (r) {
+      var waits = r.int(2, 4), names = r.sample(BIBS, waits + 2), line = names.slice(2), minutes = r.pick([4, 5, 6, 8, 10]), winners = evening(r, names, 3);
+      var run = roundRun(names[0], names[1], line, winners), R = PY.round, first = run.losers[0], nth = ['second line printed', 'third line', 'fourth line'];
+      var edits = [[R[1], 'queue = deque(' + pyList(line) + ')'], [R[2], 'stays = ' + QS(names[0])], [R[3], 'comes = ' + QS(names[1])], [R[5], 'for winner in ' + pyList(winners) + ':']];
+      var front = 'Count the teams in front of ' + first + ' when it joins the back: one comes on for each match.';
+      var predicted = sameWidth(winners.map(function (w, k) {
+        var m = run.says[k + 1].split(' v '), loser = run.losers[k];
+        return said('the ' + nth[k], run.says[k + 1], [
+          [m[1] + ' v ' + m[0], 'The match is right. Line 13 prints the team that stays on court first.'],
+          [loser + ' v ' + m[1], w + ' won match ' + (k + 1) + '. The winner stays on, and ' + loser + ' joins the back of the line.'],
+          [m[0] + ' v ' + loser, loser + ' lost, so it joins the back of the line. The team at the front comes on.']]);
+      }));
+      return {
+        spec: { lines: edited(R, edits).lines, minutes: minutes },
+        stem: [P('The winner stays, and the loser joins the back of the line. `stays` is the team that stays on court, and `comes` is the team that comes on. Line 6 holds the winners of three matches. A match lasts ' + minutes + ' minutes.'), CODE('round', { edits: edits })],
+        parts: [
+          part('Line 5 prints `' + run.says[0] + '`. The next three lines', [predicted], { why: 'The winners are ' + andAll(winners) + '. Each loser joins the back, and the team at the front comes on.' }),
+          part('The queue after the loop', [[seq('the queue, front first', run.line, [
+            [run.line.slice().reverse(), 'Write the queue with its front on the left: the team that has waited longest.'],
+            [[run.comes].concat(run.line), run.comes + ' came on for the last match that is printed. It is on court, not in the line.'],
+            [line, 'That is the queue at the start. Each match takes one team from the front and puts one at the back.']])]]),
+          part(first + ' loses match 1. How long it sits out', [[
+            num('matches that ' + first + ' sits out', waits, [
+              [waits + 1, waits + ' teams were in front of ' + first + ' when it joined the back, and one comes on for each match.'],
+              [waits + 2, (waits + 2) + ' teams take turns, and two of them are on court.'],
+              [waits - 1, front]]),
+            num('minutes that it waits', waits * minutes, [
+              [(waits + 1) * minutes, 'That would be ' + (waits + 1) + ' matches. ' + front],
+              [(waits - 1) * minutes, 'That would be ' + many(waits - 1, 'match', 'matches') + '. ' + front],
+              [waits, 'That is the number of matches. A match lasts ' + minutes + ' minutes.']])
+          ]], { why: andAll(line) + ' are in front of ' + first + ', and one of them comes on for each match. ' + first + ' is at the front again after match ' + (waits + 1) + ', so it plays in match ' + (waits + 2) + '.' })
+        ]
+      };
+    }
+  });
+
+  kind('B2.2.4', {
+    id: 'back', q: 5, land: 2, form: 'Gostan', tag: 'the direction', keeps: 'the rule of question 4', of: 60,
+    make: function (r) {
+      var waits = r.int(2, 3), shown = r.int(5, 6), names = r.sample(BIBS, waits + 2), line = names.slice(2), winners = evening(r, names, shown);
+      var run = roundRun(names[0], names[1], line, winners), matches = run.says.slice(0, shown), next = run.comes, lost = shown - waits, last = matches[shown - 1].split(' v ');
+      var known = winners.slice(0, shown - 1), stayed = matches.slice(0, shown - 1).map(function (m) { return m.split(' v ')[0]; }), came = matches.slice(1).map(function (m) { return m.split(' v ')[1]; });
+      if (run.losers.slice(0, shown - 1).lastIndexOf(next) !== lost - 1) throw new Error('the team that comes on did not lose match ' + lost);
+      return {
+        spec: { matches: matches, waits: waits },
+        stem: [P('Work back from the matches. Another evening, ' + (waits + 2) + ' teams played by the same rule: the winner stays, and the loser joins the back of the line. From match 2 on, the team that stayed on court is named first.'),
+          TABLE(['match', 'on court'], matches.map(function (m, i) { return [String(i + 1), m]; }))],
+        parts: [
+          part('The winners of matches 1 to ' + (shown - 1), [[seq('the winners', known, [
+            [stayed, 'Those teams stayed on for each match. The winner of a match is the team that stays on for the next one.'],
+            [came, 'Those teams came on from the line. The winner of a match is named first in the next match.']])]],
+            { why: 'The team named first in the next match is the winner.' }),
+          part('The line at the start', [[seq(waits + ' teams, front first', line, [
+            [line.slice().reverse(), 'Front first. The team that came on for match 2 was at the front.'],
+            [[names[1]].concat(line.slice(0, -1)), names[1] + ' played in match 1, so it was on court. ' + waits + ' other teams waited.']])]],
+            { why: 'The teams that come on in matches 2 to ' + (waits + 1) + ' are the line at the start, front first.' }),
+          part('The team that comes on for match ' + (shown + 1), [longBoxes([
+            held('the team', next, [
+              [last[0], last[0] + ' plays in match ' + shown + ', so it is on court. Which team has waited longest in the line?'],
+              [last[1], last[1] + ' plays in match ' + shown + ', so it is on court. Which team has waited longest in the line?'],
+              [run.losers[shown - 2], run.losers[shown - 2] + ' lost match ' + (shown - 1) + '. Another team has waited longer.']]),
+            num('it has waited since it lost match', lost, [
+              [shown, 'The loser of match ' + shown + ' joins the back of the line. The team that comes on is at the front.'],
+              [lost + 1, run.losers[lost] + ' lost match ' + (lost + 1) + '. The team at the front lost before that.'],
+              lost > 1 ? [lost - 1, run.losers[lost - 2] + ' lost match ' + (lost - 1) + ', and it has come on again already, in match ' + shown + '.'] : null])
+          ])], { why: 'A loser waits behind ' + waits + ' teams, so it sits out ' + waits + ' matches. The team that comes on for match ' + (shown + 1) + ' lost match ' + lost + '.' })
+        ]
+      };
+    }
+  });
+
+  function bufferRun(arrive, late) { // one frame is shown at each tick that has one. late: the frames of a tick count only from the next tick
+    var waiting = 0, says = [];
+    arrive.forEach(function (n) {
+      if (!late) waiting += n;
+      if (waiting > 0) { waiting--; says.push('show'); } else says.push('wait');
+      if (late) waiting += n;
+    });
+    return { says: says, left: waiting };
+  }
+  function showsNew(arrive) { return arrive.map(function (n) { return n > 0 ? 'show' : 'wait'; }); }   // the wrong reading: a frame is shown only at a tick that brings one
+  // every evening of six ticks that starts with a frame, brings 3 to 7 frames, freezes at least once and is not read rightly by the wrong reading
+  var BUFFERS = (function grow(head) {
+    if (head.length === 6) { var t = sum(head), says = bufferRun(head).says; return head[0] > 0 && t >= 3 && t <= 7 && says.indexOf('wait') >= 0 && !sameList(showsNew(head), says) ? [head] : []; }
+    return [].concat.apply([], [0, 1, 2, 3].map(function (n) { return grow(head.concat(n)); }));
+  })([]);
+  kind('B2.2.4', {
+    id: 'buffer', q: 8, land: 3, form: 'Zhng it', tag: 'the setting', keeps: 'enqueue and dequeue', list: BUFFERS,
+    make: function (r, arrive) {
+      var run = bufferRun(arrive), naive = showsNew(arrive), total = sum(arrive);
+      var freezes = run.says.filter(function (s) { return s === 'wait'; }).length, shows = 6 - freezes, zeros = arrive.filter(function (n) { return n === 0; }).length;
+      var B = PY.buffer, edits = [[B[2], 'arrive = ' + pyList(arrive)]];
+      return {
+        spec: { lines: edited(B, edits).lines },
+        stem: [P('A video arrives in frames, which wait in a queue. At each tick the player shows one frame, or the video freezes. `arrive` holds the number of frames that come in at each of six ticks.'), CODE('buffer', { edits: edits })],
+        parts: [
+          part('What the program prints', [[seq('the six lines of the screen', run.says, [
+            [naive, 'A frame that came earlier waits in the queue. A tick with no new frame can still show one.'],
+            [bufferRun(arrive, true).says, 'The frames of a tick arrive before the test of line 7, so one of them is shown in that same tick.']])]]),
+          part('Freezes, and frames that still wait', [[
+            num('times that the video freezes', freezes, [
+              [zeros, 'A tick with no new frame freezes only when the queue is empty too.'],
+              [shows, 'That is how often a frame is shown. Count the lines that say `wait`.']]),
+            num('frames in the queue at the end', run.left, [
+              [total, 'One frame leaves the queue at each tick that shows one.'],
+              total - 6 >= 0 ? [total - 6, 'A tick that freezes shows no frame. Only ' + many(shows, 'frame was', 'frames were') + ' shown.'] : null])
+          ]], { why: many(total, 'frame', 'frames') + ' came, and ' + many(shows, 'was', 'were') + ' shown: one at each tick that did not freeze.' })
+        ]
+      };
+    }
+  });
+
+  kind('B2.2.4', {
+    id: 'moves', q: 9, land: 3, form: 'Why like that?', tag: 'the tools', keeps: 'a plain list, and `pop(0)`', of: 60,
+    make: function (r) {
+      var n = r.int(4, 6), teams = r.sample(BIBS, n), at = r.int(1, n - 1), team = teams[at], big = r.pick([100, 200, 500, 2000, 5000]), small = r.int(5, 8), all = small * (small - 1) / 2;
+      return {
+        spec: { teams: teams, team: team, many: big, small: small },
+        stem: [P('A plain list can serve as a queue too. Take `teams = ' + pyList(teams) + '`, where `teams.pop(0)` takes out the front team.')],
+        parts: [
+          part('After one `teams.pop(0)`', [[
+            num(QS(team) + ' is at index', at - 1, [[at, team + ' was at index ' + at + '. The front team has gone, and a list keeps no empty place at its front.']]),
+            num('teams that have moved one place', n - 1, [
+              [n, teams[0] + ' has left the list. Count the teams behind it.'],
+              [1, 'Every team behind ' + teams[0] + ' moves up one place, not ' + teams[1] + ' alone.'],
+              [0, 'A list keeps no empty place at its front, so the teams behind ' + teams[0] + ' all move up.']])
+          ]]),
+          part('With ' + nf(big) + ' teams in the list', [[num('teams that one `pop(0)` moves', big - 1, [
+            [big, 'The team that leaves does not move up. The teams behind it do.'],
+            [1, 'Every team behind the front one moves up one place.']])]]),
+          part('To empty a list of ' + small + ' teams from the front, one `pop(0)` at a time', [[num('moves in all', all, [
+            [small * (small - 1), 'The list gets shorter. The first call moves ' + (small - 1) + ' teams, the next one ' + (small - 2) + ', and so on.'],
+            [small - 1, 'That is the first call alone. Add the moves of every call until the list is empty.'],
+            [all + small, 'The team that leaves does not move. The first call moves ' + (small - 1) + ' teams, not ' + small + '.']])]],
+            { why: range(0, small).reverse().join(' + ') + ' = ' + all + ' moves. A deque takes its front item off and moves none of the others.' })
         ]
       };
     }

@@ -7,7 +7,7 @@ points of view.
 
 **What exists today:** a blueprint of all 112 flats, the design of the pages, the booklets of three floors,
 two typeset samples, and the pages on the site that mark all three floors. Floors 01 and 04 have fresh questions
-there as well, and floor 04 has two labs.
+there as well, floor 02 has them for stacks and queues, and floor 04 has two labs.
 
 - [Blk B2, floor 01: Fundamentals](booklets/same-same-but-different-blk-b2-floor-01.pdf): 35 pages. Four flats of
   six pages (B2.1.1 variables, data types and scope, B2.1.2 strings, B2.1.3 exceptions and B2.1.4 debugging),
@@ -18,7 +18,7 @@ there as well, and floor 04 has two labs.
   (B2.2.1 static vs dynamic data structures in four pages, B2.2.2 arrays and lists in eight, B2.2.3 stacks and
   B2.2.4 queues in six each), the block party that mixes them, a key plan for each of the five, and the same
   front and last pages. The flats and the party are 26 pages of practice, on one paper for both levels. Its
-  pages on the site mark the book. They have no fresh questions yet.
+  pages on the site mark the book. Its flats on stacks and on queues have fresh questions as well.
 - [Blk B2, floor 04: Algorithms](booklets/same-same-but-different-blk-b2-floor-04.pdf): the first booklet, 46
   pages. A cover with the directory of the floor, the opener of the block, a guide to the estate, five flats
   (B2.4.1 Big O, B2.4.2 linear and binary search, B2.4.3 bubble sort and selection sort, B2.4.4 recursion and
@@ -34,7 +34,8 @@ The QR code on a flat opens that flat's page on the site, such as
 [computing.sg/ibcs/books/?u=B2.4.2](https://computing.sg/ibcs/books/?u=B2.4.2). The learner types what is
 written in the book, and the page marks it: see [The site](#the-site). Three floors of Blk B2 are open, each
 with its flats and its block party: floor 01 (four flats), floor 02 (four flats) and floor 04 (five flats).
-On floors 01 and 04 each flat's page also has fresh questions, and two flats of floor 04 have a lab.
+On floors 01 and 04 each flat's page also has fresh questions, as do the flats on stacks and queues of floor 02,
+and two flats of floor 04 have a lab.
 [computing.sg/ibcs/books/](https://computing.sg/ibcs/books/) takes a door code and lists the samples and each
 booklet whose pages on the site are live.
 
@@ -155,7 +156,8 @@ the door code, types what is in the book and presses Check.
   sign to move on. Floor 04 has 36 kinds and 1,934 questions, for 35 of the 61 questions on its five stairs.
   The other 26 stay in the book: most of them turn on an answer in words, and three would need a graph, a
   line of code or decimals. Floor 01 has 22 kinds and 1,128 questions, for 22 of the 44 questions on its four
-  stairs. Of the other 22, 16 turn on an answer in words, and six could get a kind later.
+  stairs. Of the other 22, 16 turn on an answer in words, and six could get a kind later. On floor 02 the
+  flats on stacks and on queues have 14 kinds and 1,057 questions, for 14 of the 22 questions on their two stairs.
 - **Labs.** A flat may have a lab, where a learner does what the printed code does, one step at a time.
   In "the corridor" (B2.4.2) the doors are closed: tap the door that the search reads, then say what the code
   does next, on doors in order and on the same doors jumbled. In "rows of four" (B2.4.3) there is one tap for
@@ -189,12 +191,12 @@ too wide scrolls inside its own box.
 
 No fresh question has a stored answer to compare with, so each is answered twice. `fresh.js` works its
 answer out in the browser: with `sims.js` on floor 04, and with a few lines of JavaScript beside each kind
-on floor 01. `check-site.js` then makes every question of every kind and hands each to
+on floors 01 and 02. `check-site.js` then makes every question of every kind and hands each to
 `tools/fresh_answers.py`, which knows nothing of the first way: it reads the printed listings from
 `typeset/gen/`, changes the lines that the question changes, and runs them in Python. For a trace it reads
 the variable from the listing as it runs, and for a question that works backwards from an output it runs the
-listing with its lines in every order and finds the one order that prints that output. The listings of floor
-01 are whole programs, so there it runs the program and reads what it prints, the line where it stops, and
+listing with its lines in every order and finds the one order that prints that output. The listings of floors
+01 and 02 are whole programs, so there it runs the program and reads what it prints, the line where it stops, and
 what each name holds after each line. Where a question hides a changed line and shows only the screen, it
 tries every change in a list of changes that a helper might make, and the changes that give that screen must
 all be on one line. The two must agree on every blank. The check also compares the listings that the page

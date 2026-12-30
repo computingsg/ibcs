@@ -1,7 +1,7 @@
 """The answers to the fresh questions of site/fresh.js, worked out again from the printed code.
 
 site/fresh.js makes each question from its number. It takes its answers from site/sims.js (floor 04) or from a
-few lines of JavaScript beside each kind (floor 01). For each question it
+few lines of JavaScript beside each kind (floors 01 and 02). For each question it
 also gives a "spec": the few facts that set the question, such as a corridor and a target. answers(spec) returns
 what each blank of that question should hold, in the order of the blanks, and tools/check-site.js compares the
 two. Nothing here reads fresh.js or sims.js. Every answer comes from running the lines that the pages print
@@ -16,14 +16,16 @@ A blank's answer is a number, the words of the right choice, a list of items, or
                                  and spaces count
     {"set": [...]}               a row of items in any order
 """
+import ast
 import functools
 import itertools
+import json
 import math
 import random
 import re
 
 import printed
-from printed import G1, G2, G3, G4, G5, H1, H2, H3, H4
+from printed import D1, D2, D3, D4, G1, G2, G3, G4, G5, H1, H2, H3, H4
 
 BIG_O = {'same': 'O(1)', 'add': 'O(log n)', 'double': 'O(n)', 'four': 'O(n²)'}
 GROW = {'same': 'stay the same', 'add': 'go up by a fixed amount', 'double': 'double', 'four': 'grow 4 times'}
@@ -824,11 +826,234 @@ def screen(spec):
     return [row + 1, rules[row].split(), line, right[0]]
 
 
+# ----------------------------------------------------------------------------- B2.2.3 and B2.2.4
+def bare(line):
+    """A line without its numbers and its text in quotes."""
+    return re.sub(r'"[^"]*"|\d+(\.\d+)?', '#', line)
+
+
+def calls_of(lines, listing, head, take, kept):
+    """A program of adds and takes in the shapes of a printed listing: what the structure holds after each line that
+    takes an item and what that line prints, then what the last line prints and the length at the end."""
+    assert lines[:head] == listing[:head] and lines[-1] == listing[-1], lines
+    assert {bare(line) for line in lines} <= {bare(line) for line in listing}, lines
+    run = printed.script(lines)
+    assert run['error'] is None, run
+    says, out = iter(run['says']), []
+    for number, line in enumerate(lines, 1):
+        if line == take:
+            out += [strs(run['after'][number][kept]), held(next(says))]
+    out += [held(next(says)), len(run['names'][kept])]
+    assert next(says, None) is None
+    return out
+
+
+def calls_23(spec):
+    return calls_of(spec['lines'], D3['py_trace'], 1, 'print(pile.pop())', 'pile')
+
+
+def look_23(spec):
+    out = []
+    assert re.fullmatch(r'pile = \[("\d\d"(, )?){3,4}\]', spec['pile']), spec
+    for two in (spec['a'], spec['b']):
+        assert len(two) == 2 and all(re.fullmatch(name + r' = (pile\[-1\]|pile\.pop\(\))', line) for name, line in zip('xy', two)), two
+        run = printed.script([spec['pile']] + two)
+        assert run['error'] is None
+        out += [held(run['names']['x']), held(run['names']['y']), len(run['names']['pile'])]
+    return out
+
+
+def sabo_23(spec):
+    lines = spec['lines']
+    kin(lines, D3['py_stools'], free=(1, 6))
+    assert re.fullmatch(r'leaving = \[("\d\d"(, )?){3,5}\]', lines[0]) and re.fullmatch(r'for i in range\(\d+\):', lines[5]), lines
+    run = printed.script(lines)
+    home = [said for said in run['says'] if said.startswith('return to ')]
+    assert len(run['says']) == len(home) + 1 and run['error'] in (None, 'IndexError') and (run['error'] is None or run['line'] == 7), run
+    return [len(home), 'stops with an IndexError' if run['error'] else 'ends with no error', len(run['names']['pile'])]
+
+
+def two_23(spec):
+    lines, listing = spec['lines'], D3['py_two']
+    kin(lines, listing)
+    run = printed.script(lines)
+    assert run['error'] is None and len(run['says']) == 1
+    b = ast.literal_eval(run['says'][0])
+    assert b == run['names']['b']
+
+    def swap(line):      # the same line for the way back: a and b change places
+        return re.sub(r'\b[ab]\b', lambda m: 'b' if m.group(0) == 'a' else 'a', line)
+    again = printed.script(lines[:4] + [swap(listing[2]), swap(lines[3])])
+    assert again['error'] is None and again['names']['b'] == []
+    return [strs(b), held(b[-1]), len(run['names']['a']), strs(again['names']['a'])]
+
+
+def homes(pushed):
+    """Every order in which the items can leave a stack when they are pushed in this order and the top one may be
+    popped at any time, each with its calls. Every way is run on a Python list."""
+    out = {}
+
+    def go(calls):
+        pushes, pops = calls.count('push'), calls.count('pop')
+        if pops == len(pushed):
+            pile, home, items = [], [], iter(pushed)
+            for call in calls:
+                if call == 'push':
+                    pile.append(next(items))
+                else:
+                    home.append(pile.pop())
+            assert tuple(home) not in out
+            out[tuple(home)] = calls
+            return
+        if pushes < len(pushed):
+            go(calls + ['push'])
+        if pops < pushes:
+            go(calls + ['pop'])
+    go([])
+    return out
+
+
+def gostan_23(spec):
+    calls = homes(spec['leaving'])[tuple(spec['home'])]
+    on, most = 0, 0
+    for call in calls:
+        on += 1 if call == 'push' else -1
+        most = max(most, on)
+    return [calls[:4], calls[4:], most]
+
+
+def orders_23(spec):
+    ways = homes(spec['pushed'])
+    assert len(spec['orders']) == 4 and all(sorted(order) == sorted(spec['pushed']) for order in spec['orders'])
+    return ['can' if tuple(order) in ways else 'cannot' for order in spec['orders']]
+
+
+def keys_23(spec):
+    lines = spec['lines']
+    kin(lines, D3['py_back'])
+    run = printed.script(lines)
+    assert run['error'] is None and len(run['says']) == 1
+    assert re.fullmatch(r'keys = "[a-z<]+"', spec['second']), spec
+    stop = printed.script([spec['second']] + lines[1:])
+    assert stop['error'] == 'IndexError' and stop['line'] == 5 and not stop['says'], stop
+    return [said(run['says'][0]), stop['ran'].count(4)]
+
+
+def calls_24(spec):
+    return calls_of(spec['lines'], D4['py_trace'], 2, 'print(queue.popleft())', 'queue')
+
+
+def compare_24(spec):
+    calls = spec['calls']
+    assert len(calls) == 6 and calls.count('take') == 3
+
+    def run(first, add, take):      # the six calls on one structure
+        lines = list(first)
+        for call in calls:
+            if call == 'take':
+                lines.append(take)
+            else:
+                team = re.fullmatch(r'add ("[A-Z][a-z]+")', call)
+                assert team, call
+                lines.append(add.replace('"Red"', team.group(1)))
+        got = printed.script(lines)
+        assert got['error'] is None and len(got['says']) == 3
+        return got['says']
+    trace = D4['py_trace']
+    a = run(['line = []'], 'line.append("Red")', 'print(line.pop())')
+    b = run(trace[:2], trace[2], trace[4])
+    return [a, b, sum(x == y for x, y in zip(a, b))]
+
+
+def sabo_24(spec):
+    lines, court = spec['lines'], D4['py_court']
+    kin(lines, court, free=(2, 8))
+    assert re.fullmatch(r'teams = \[("[A-Z][a-z]+"(, )?){4,5}\]', lines[1]) and lines[7] == court[7].replace('popleft()', 'pop()') != court[7], lines
+    run = printed.script(lines)
+    assert run['error'] is None and all(said.startswith('on court: ') for said in run['says'][1:])
+    teams, order = run['names']['teams'], [said[len('on court: '):] for said in run['says'][1:]]
+    assert order == teams[::-1]           # last in, first out: the deque is used as a stack
+    return [said(run['says'][0]), order, word('stack', 'a stack', 'LIFO'), held(teams[0])]
+
+
+def round_24(spec):
+    lines = spec['lines']
+    kin(lines, D4['py_round'], free=(2, 6))
+    assert re.fullmatch(r'queue = deque\(\[("[A-Z][a-z]+"(, )?){2,4}\]\)', lines[1]) and re.fullmatch(r'for winner in \[("[A-Z][a-z]+"(, )?){3}\]:', lines[5]), lines
+    run = printed.script(lines)
+    assert run['error'] is None and len(run['says']) == 4
+    winners = ast.literal_eval(lines[5][len('for winner in '):-1])
+
+    def play(some):      # the same evening with these winners: what the names hold at the end
+        got = printed.script(lines[:5] + ['for winner in ' + json.dumps(some) + ':'] + lines[6:])
+        assert got['error'] is None
+        return got['names']
+    loser = play(winners[:1])['queue'][-1]
+    sits, some = 0, winners[:1]
+    while True:          # the team that stays wins each later match, until the loser of match 1 comes on again
+        names = play(some)
+        if names['comes'] == loser:
+            break
+        sits, some = sits + 1, some + [names['stays']]
+        assert sits < 9
+    return [said(line) for line in run['says'][1:]] + [strs(run['names']['queue']), sits, sits * spec['minutes']]
+
+
+def back_24(spec):
+    matches, waits, listing = spec['matches'], spec['waits'], D4['py_round']
+    pairs = [match.split(' v ') for match in matches]
+    assert all(len(pair) == 2 for pair in pairs) and len(pairs) in (5, 6)
+    stays, comes = pairs[0]
+    rest = []
+    for pair in pairs:
+        rest += [team for team in pair if team not in pairs[0] and team not in rest]
+    assert len(rest) == waits
+
+    def play(line, winners):
+        run = printed.script(printed.change(listing, [(2, listing[1], 'queue = deque(' + json.dumps(list(line)) + ')'), (3, listing[2], 'stays = "' + stays + '"'),
+                                                      (4, listing[3], 'comes = "' + comes + '"'), (6, listing[5], 'for winner in ' + json.dumps(list(winners)) + ':')]))
+        assert run['error'] is None
+        return run['says']
+    fits = [(line, winners) for line in itertools.permutations(rest) for winners in itertools.product(*pairs[:-1]) if play(line, winners) == matches]
+    assert len(fits) == 1, fits          # one evening only gives these matches
+    line, winners = fits[0]
+    comers = {play(line, winners + (winner,))[-1].split(' v ')[1] for winner in pairs[-1]}
+    assert len(comers) == 1              # whoever wins the last match
+    comer = comers.pop()
+    losers = [a if winner == b else b for (a, b), winner in zip(pairs, winners)]
+    return [list(winners), list(line), held(comer), max(i + 1 for i, team in enumerate(losers) if team == comer)]
+
+
+def buffer_24(spec):
+    lines = spec['lines']
+    kin(lines, D4['py_buffer'])
+    run = printed.script(lines)
+    assert run['error'] is None and len(run['says']) == 6 and set(run['says']) <= {'show', 'wait'}
+    return [run['says'], run['says'].count('wait'), len(run['names']['frames'])]
+
+
+def moved(n):
+    """How many items of a list of n are at another index after pop(0)."""
+    items = list(range(n))
+    place = {item: i for i, item in enumerate(items)}
+    items.pop(0)
+    return sum(1 for i, item in enumerate(items) if place[item] != i)
+
+
+def moves_24(spec):
+    teams = list(spec['teams'])
+    assert len(set(teams)) == len(teams) and spec['team'] in teams[1:]
+    teams.pop(0)
+    return [teams.index(spec['team']), moved(len(spec['teams'])), moved(spec['many']), sum(moved(n) for n in range(spec['small'], 0, -1))]
+
+
 KINDS = {
     'B2.1.1/ops': ops, 'B2.1.1/assign': assign, 'B2.1.1/shadow': shadow, 'B2.1.1/cents': cents, 'B2.1.1/battery': battery, 'B2.1.1/gostan': gostan_11,
     'B2.1.2/slice': slice_12, 'B2.1.2/find': find_12, 'B2.1.2/bot': bot, 'B2.1.2/nomark': nomark, 'B2.1.2/keep': keep, 'B2.1.2/gostan': gostan_12,
     'B2.1.3/int': int_13, 'B2.1.3/packets': packets, 'B2.1.3/outside': outside, 'B2.1.3/sweets': sweets, 'B2.1.3/ways': ways,
     'B2.1.4/score': score, 'B2.1.4/fault': fault, 'B2.1.4/prints': prints_14, 'B2.1.4/pauses': pauses, 'B2.1.4/screen': screen,
+    'B2.2.3/calls': calls_23, 'B2.2.3/look': look_23, 'B2.2.3/sabo': sabo_23, 'B2.2.3/two': two_23, 'B2.2.3/gostan': gostan_23, 'B2.2.3/orders': orders_23, 'B2.2.3/keys': keys_23,
+    'B2.2.4/calls': calls_24, 'B2.2.4/compare': compare_24, 'B2.2.4/sabo': sabo_24, 'B2.2.4/round': round_24, 'B2.2.4/back': back_24, 'B2.2.4/buffer': buffer_24, 'B2.2.4/moves': moves_24,
     'B2.4.1/turns': turns, 'B2.4.1/lucky': lucky, 'B2.4.1/predict': predict, 'B2.4.1/gostan': gostan_1, 'B2.4.1/joined': joined,
     'B2.4.2/compare': compare, 'B2.4.2/jumbled': jumbled, 'B2.4.2/sabo': sabo, 'B2.4.2/where': where_2, 'B2.4.2/size': size_2,
     'B2.4.2/down': down, 'B2.4.2/repeats': repeats, 'B2.4.2/gostan': gostan_2,

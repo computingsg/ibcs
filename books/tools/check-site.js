@@ -361,9 +361,11 @@ const marking = Object.assign({}, count);   // what sections 2 to 4 counted, bef
 {
   const g3 = read('typeset/gen/b2-0403.json');
   const [h1, h2, h3, h4] = [1, 2, 3, 4].map(n => read('typeset/gen/b2-010' + n + '.json'));
+  const [d1, d2, d3, d4] = [1, 2, 3, 4].map(n => read('typeset/gen/b2-020' + n + '.json'));
   const pages = {
     py: { tally: h1.py_tally, early: h1.py_early, battery: h1.py_battery, mark: h2.py_mark, careful: h3.py_careful, outside: h3.py_outside, sweets: h3.py_sweets,
       way_1: h3.py_way_1, way_2: h3.py_way_2, highest: h4.py_zero, prints: h4.py_prints,
+      stools: d3.py_stools, pile_trace: d3.py_trace, two: d3.py_two, typed: d3.py_back, court: d4.py_court, queue_trace: d4.py_trace, round: d4.py_round, buffer: d4.py_buffer,
       count_dish: g1.py_count, has_repeat: g1.py_repeat, linear_search: g2.lin, binary_search: g2.py, bubble_sort: g3.py_bubble, selection_sort: g3.py_selection, bubble_sort_stop: g3.py_stop,
       lunch: g4.py_lunch, off: g4.py_off, back: g4.py_back, echo: g4.py_echo, wash: g4.py_wash, more: g5.py_more, side: g5.py_side, plates: g5.py_plates },
     jv: { has_repeat: g1.jv_repeat, linear_search: g2.jlin, binary_search: g2.jv, bubble_sort: g3.jv_bubble, selection_sort: g3.jv_selection, bubble_sort_stop: g3.jv_stop, lunch: g4.jv_lunch, wash: g4.jv_wash, more: g5.jv_more }

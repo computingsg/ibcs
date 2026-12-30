@@ -1,4 +1,4 @@
-"""The printed listings of Blk B2 floors 01 and 04, run unchanged with counters around them.
+"""The printed listings of Blk B2 floors 01, 02 and 04, run unchanged with counters around them.
 
 check-site.js sends work on standard input as JSON and reads the results as JSON:
 
@@ -8,6 +8,8 @@ check-site.js sends work on standard input as JSON and reads the results as JSON
 No algorithm is written again here. Every result comes from running the lines that the pages print, which are
 kept in typeset/gen/*.json. A change to a printed line is named as an edit: (line number, old text, new text).
 """
+import collections
+import copy
 import json
 import pathlib
 import sys
@@ -21,6 +23,7 @@ def gen(door):
 
 G1, G2, G3, G4, G5 = (gen(f'b2-040{i}') for i in range(1, 6))
 H1, H2, H3, H4 = (gen(f'b2-010{i}') for i in range(1, 5))
+D1, D2, D3, D4 = (gen(f'b2-020{i}') for i in range(1, 5))
 
 
 
@@ -164,8 +167,9 @@ def script(lines, edits=()):
     code = compile('\n'.join(change(lines, edits)), '<printed>', 'exec')
     out = dict(says=[], error=None, line=None, ran=[], after={}, ends=[], names={})
 
-    def plain(space):
-        return {k: v for k, v in space.items() if not k.startswith('__') and k != 'print' and not callable(v)}
+    def plain(space):   # a list is copied, so that a later line cannot change what was noted
+        return {k: copy.deepcopy(v) if isinstance(v, (list, dict, set, collections.deque)) else v
+                for k, v in space.items() if not k.startswith('__') and k != 'print' and not callable(v)}
 
     space = {'print': lambda *parts: out['says'].append(' '.join(str(p) for p in parts))}
     last = [None]
