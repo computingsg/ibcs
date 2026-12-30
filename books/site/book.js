@@ -475,7 +475,7 @@
   // "letters" is the same with no positions, for a learner who must count them.
   function strip(cells, what) {
     var text = what === 'chars' || what === 'letters';
-    var ol = el('ol', 'strip ' + (what || 'doors'));
+    var ol = el('ol', 'strip ' + (what || 'doors') + (what === 'items' && cells.length > 18 ? ' many' : ''));   // a long list gets narrow boxes, so that its last indexes are in view on a computer
     cells.forEach(function (c, i) {
       var v = el('span', c === ' ' ? 'v sp' : 'v', c === ' ' ? el('span', 'vh', 'space') : String(c));
       add(ol, el('li', '', what === 'letters' ? v : [v, el('span', 'i', [el('span', 'vh', text ? ', position ' : ', index '), String(i)])]));

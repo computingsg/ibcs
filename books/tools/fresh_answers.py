@@ -1047,11 +1047,177 @@ def moves_24(spec):
     return [teams.index(spec['team']), moved(len(spec['teams'])), moved(spec['many']), sum(moved(n) for n in range(spec['small'], 0, -1))]
 
 
+# ----------------------------------------------------------------------------- B2.2.2
+JUMP_LINE = D2['py_game'][0]
+BOARD_LINES = D2['py_floor'][:4]
+STOPS_PY = word('stops', 'stop', 'it stops', 'error', 'IndexError')
+STOPS_JV = word('stops', 'stop', 'it stops', 'error', 'exception')
+
+
+def names_after(lines):
+    """What each name holds when these lines have run to their end."""
+    run = printed.script(lines)
+    assert run['error'] is None, run
+    return run['names']
+
+
+def ask_22(spec):
+    jump = names_after([JUMP_LINE])['jump']
+    return [jump[i] for i in spec['index']] + [{'set': [i for i, value in enumerate(jump) if value == spec['twice']]}, jump.count(spec['other'])]
+
+
+def game_22(lines):
+    """The worked game with other rolls."""
+    kin(lines, D2['py_game'], free=(2,))
+    assert re.fullmatch(r'rolls = \[[1-6](, [1-6])*\]', lines[1]), lines
+    return printed.script(lines)
+
+
+def rolls_22(spec):
+    run = game_22(spec['lines'])
+    assert run['error'] is None, run
+    rolls, trail = run['names']['rolls'], run['names']['trail']
+    assert ast.literal_eval(run['says'][0]) == trail and len(trail) == len(rolls)
+    asked, place = [], 0
+    for roll, after in zip(rolls, trail):       # the index asked for: the place before the roll, and the roll
+        asked.append(place + roll)
+        place = after
+    return [strs(asked), strs(trail), trail[0], len(trail), len(trail) - 1]
+
+
+def past_22(spec):
+    run = game_22(spec['lines'])
+    assert run['error'] == 'IndexError' and run['line'] == 6 and not run['says'], run
+    names = run['names']
+    return [run['ran'].count(6), names['place'] + names['roll'], len(names['trail']), names['trail'][-1]]
+
+
+def trail_22(spec):
+    trail, jump, game = spec['trail'], names_after([JUMP_LINE])['jump'], D2['py_game']
+    asked, rolls, place = [], [], 0
+    for after in trail:
+        fits = [roll for roll in range(1, 7) if place + roll < len(jump) and jump[place + roll] == after]
+        assert len(fits) == 1, (trail, fits)    # no other roll makes this step
+        rolls.append(fits[0])
+        asked.append(place + fits[0])
+        place = after
+    run = printed.script(printed.change(game, [(2, game[1], 'rolls = ' + json.dumps(rolls))]))
+    assert run['error'] is None and run['names']['trail'] == trail
+    return [strs(asked), strs(rolls)]
+
+
+def cells_22(spec):
+    board, flat = names_after(BOARD_LINES)['board'], spec['flat']
+    where = [[r, row.index(flat)] for r, row in enumerate(board) if flat in row]
+    assert len(where) == 1
+    return [board[r][c] for r, c in spec['cells']] + [strs(board[spec['row']]), strs(where[0])]
+
+
+def walks_22(spec):
+    a = names_after(BOARD_LINES + D2['py_walk'])['seen']
+    b = names_after(BOARD_LINES + D2['py_walk_cols'])['seen']
+    first, second = spec['ks']
+    return [a[first], a[second], b[first], b[second], a.index(spec['flat']), b.index(spec['flat'])]
+
+
+def inside_22(spec):
+    board, out = names_after(BOARD_LINES)['board'], []
+    assert len(spec['items']) == 4 and len({tuple(item) for item in spec['items']}) == 4
+    for r, c in spec['items']:
+        run = printed.script(BOARD_LINES + [f'x = board[{r}][{c}]'])
+        assert run['error'] in (None, 'IndexError'), run
+        out.append(STOPS_PY if run['error'] else word(str(run['names']['x'])))
+        inside = 0 <= r < len(board) and 0 <= c < len(board[r])     # a Java array has the indexes 0 to length - 1 and no others
+        out.append(word(str(board[r][c])) if inside else STOPS_JV)
+    return out
+
+
+def players_22(spec):
+    players, places, who, roll, leaver = spec['players'], spec['places'], spec['who'], spec['roll'], spec['leaver']
+    assert sorted(players) == ['blue', 'green', 'red', 'yellow'] and len(places) == 4 and who in players and leaver in players[:-1] and 1 <= roll <= 6
+    i, j = players.index(who), players.index(leaver)
+    head = [JUMP_LINE, 'players = ' + json.dumps(players), 'places = ' + json.dumps(places)]
+    move = printed.script(head + [f'asked = places[{i}] + {roll}', f'places[{i}] = jump[places[{i}] + {roll}]'])     # the book's move, with the index and the roll
+    assert move['error'] is None, move
+    after = move['names']['places']
+    gone = printed.script([head[1], 'places = ' + json.dumps(after), f'players.remove("{leaver}")', f'wrong = places[{j}]', f'places.pop({j})'])
+    assert gone['error'] is None, gone
+    return [i, move['names']['asked'], strs(after), j, strs(gone['names']['places']), held(gone['names']['players'][j]), gone['names']['wrong']]
+
+
+def remove_22(spec):
+    wallet, value = spec['vouchers'], spec['value']
+    assert len(wallet) == 6 and set(wallet) <= {2, 5, 10} and value in (2, 5)
+    py = names_after(['vouchers = ' + json.dumps(wallet), f'vouchers.remove({value})'])['vouchers']
+
+    def java(items, index):     # remove(int) of an ArrayList<Integer> takes out the item at that index, which is pop in Python
+        items = list(items)
+        items.pop(index)
+        return items
+    assert str(java(D2['vouchers'], 5)) == D2['jv_vouchers']      # as the book's own run of the Java line printed it
+    jv = java(wallet, value)
+    assert py != jv
+    return [strs(py), sum(py), strs(jv), sum(jv)]
+
+
+LAMP_FONT = {0: ['111', '101', '101', '101', '111'], 2: ['111', '001', '111', '100', '111'], 3: ['111', '001', '111', '001', '111'],
+             4: ['101', '101', '111', '001', '001'], 5: ['111', '100', '111', '001', '111'], 6: ['111', '100', '111', '101', '111'],
+             7: ['111', '001', '001', '001', '001'], 8: ['111', '101', '111', '101', '111'], 9: ['111', '101', '111', '001', '111']}
+LAMP_ROWS, LAMP_COLS = ['top', 'second', 'middle', 'fourth', 'bottom'], ['left', 'middle', 'right']
+assert [[int(x) for x in row] for row in LAMP_FONT[2]] == D2['lamps']      # the font draws the book's own digit
+
+
+def digit_of(lamps):
+    rows = [''.join(str(x) for x in row) for row in lamps]
+    fits = [digit for digit, shape in LAMP_FONT.items() if shape == rows]
+    assert len(fits) == 1, lamps
+    return fits[0]
+
+
+def lamps_22(spec):
+    lines = spec['lines']
+    assert len(lines) == 5 and all(bare(mine) == bare(theirs) for mine, theirs in zip(lines, D2['py_lamps'])), lines
+    lamps = names_after(lines)['lamps']
+    a, b = digit_of(lamps), spec['to']
+    change = [(r, c, int(LAMP_FONT[b][r][c])) for r in range(5) for c in range(3) if int(LAMP_FONT[b][r][c]) != lamps[r][c]]
+    assert digit_of(names_after(lines + [f'lamps[{r}][{c}] = {to}' for r, c, to in change])['lamps']) == b
+    out = [a]
+    if len(change) == 1:
+        out += [strs(change[0][:2]), change[0][2]]
+    else:
+        assert sorted(to for _, _, to in change) == [0, 1], change
+        out += [strs(lamp[:2]) for lamp in sorted(change, key=lambda lamp: lamp[2])]     # the lamp that goes off, then the one that comes on
+    return out + [strs([LAMP_ROWS.index(spec['lamp'][0]), LAMP_COLS.index(spec['lamp'][1])])]
+
+
+def run_22(spec):
+    line, (r, c), index = spec['line'], spec['cell'], spec['index']
+    assert re.fullmatch(r'run = \[[01](, [01]){14}\]', line), line
+    names = names_after([line, f'r = {r}', f'c = {c}', 'at = r * 3 + c', 'lamp = run[r * 3 + c]'])      # the technician's own formula
+    row, col = divmod(index, 3)
+    assert names_after([f'r = {row}', f'c = {col}', 'at = r * 3 + c'])['at'] == index and 0 <= col < 3
+    return [names['at'], names['lamp'], row, col, digit_of([names['run'][k:k + 3] for k in range(0, 15, 3)])]
+
+
+def rows_22(spec):
+    lines = spec['lines']
+    assert lines[1:] == D2['py_gecko'] and re.fullmatch(r'pages = \[(\[[468](, [468])*\](, )?)+\]', lines[0]), lines
+    run = printed.script(lines)
+    assert run['error'] == 'IndexError' and run['line'] == 5, run
+    names = run['names']
+    pages, row, col = names['pages'], names['row'], names['col']
+    unread = [[r, c] for r in range(row) for c in range(len(pages[0]), len(pages[r]))]
+    assert len(unread) == 1 and len(pages[row]) == col, (pages, unread)
+    return [len(pages), len(pages[unread[0][0]]), len(pages[row]), strs(unread[0]), strs([row, col]), names['total']]
+
+
 KINDS = {
     'B2.1.1/ops': ops, 'B2.1.1/assign': assign, 'B2.1.1/shadow': shadow, 'B2.1.1/cents': cents, 'B2.1.1/battery': battery, 'B2.1.1/gostan': gostan_11,
     'B2.1.2/slice': slice_12, 'B2.1.2/find': find_12, 'B2.1.2/bot': bot, 'B2.1.2/nomark': nomark, 'B2.1.2/keep': keep, 'B2.1.2/gostan': gostan_12,
     'B2.1.3/int': int_13, 'B2.1.3/packets': packets, 'B2.1.3/outside': outside, 'B2.1.3/sweets': sweets, 'B2.1.3/ways': ways,
     'B2.1.4/score': score, 'B2.1.4/fault': fault, 'B2.1.4/prints': prints_14, 'B2.1.4/pauses': pauses, 'B2.1.4/screen': screen,
+    'B2.2.2/ask': ask_22, 'B2.2.2/rolls': rolls_22, 'B2.2.2/past': past_22, 'B2.2.2/trail': trail_22, 'B2.2.2/cells': cells_22, 'B2.2.2/walks': walks_22,
+    'B2.2.2/inside': inside_22, 'B2.2.2/players': players_22, 'B2.2.2/remove': remove_22, 'B2.2.2/lamps': lamps_22, 'B2.2.2/run': run_22, 'B2.2.2/rows': rows_22,
     'B2.2.3/calls': calls_23, 'B2.2.3/look': look_23, 'B2.2.3/sabo': sabo_23, 'B2.2.3/two': two_23, 'B2.2.3/gostan': gostan_23, 'B2.2.3/orders': orders_23, 'B2.2.3/keys': keys_23,
     'B2.2.4/calls': calls_24, 'B2.2.4/compare': compare_24, 'B2.2.4/sabo': sabo_24, 'B2.2.4/round': round_24, 'B2.2.4/back': back_24, 'B2.2.4/buffer': buffer_24, 'B2.2.4/moves': moves_24,
     'B2.4.1/turns': turns, 'B2.4.1/lucky': lucky, 'B2.4.1/predict': predict, 'B2.4.1/gostan': gostan_1, 'B2.4.1/joined': joined,

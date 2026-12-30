@@ -7,7 +7,7 @@ points of view.
 
 **What exists today:** a blueprint of all 112 flats, the design of the pages, the booklets of three floors,
 two typeset samples, and the pages on the site that mark all three floors. Floors 01 and 04 have fresh questions
-there as well, floor 02 has them for stacks and queues, and floor 04 has two labs.
+there as well, floor 02 has them for three of its four flats, and floor 04 has two labs.
 
 - [Blk B2, floor 01: Fundamentals](booklets/same-same-but-different-blk-b2-floor-01.pdf): 35 pages. Four flats of
   six pages (B2.1.1 variables, data types and scope, B2.1.2 strings, B2.1.3 exceptions and B2.1.4 debugging),
@@ -18,7 +18,7 @@ there as well, floor 02 has them for stacks and queues, and floor 04 has two lab
   (B2.2.1 static vs dynamic data structures in four pages, B2.2.2 arrays and lists in eight, B2.2.3 stacks and
   B2.2.4 queues in six each), the block party that mixes them, a key plan for each of the five, and the same
   front and last pages. The flats and the party are 26 pages of practice, on one paper for both levels. Its
-  pages on the site mark the book. Its flats on stacks and on queues have fresh questions as well.
+  pages on the site mark the book. Its flats on arrays and lists, on stacks and on queues have fresh questions as well.
 - [Blk B2, floor 04: Algorithms](booklets/same-same-but-different-blk-b2-floor-04.pdf): the first booklet, 46
   pages. A cover with the directory of the floor, the opener of the block, a guide to the estate, five flats
   (B2.4.1 Big O, B2.4.2 linear and binary search, B2.4.3 bubble sort and selection sort, B2.4.4 recursion and
@@ -34,7 +34,7 @@ The QR code on a flat opens that flat's page on the site, such as
 [computing.sg/ibcs/books/?u=B2.4.2](https://computing.sg/ibcs/books/?u=B2.4.2). The learner types what is
 written in the book, and the page marks it: see [The site](#the-site). Three floors of Blk B2 are open, each
 with its flats and its block party: floor 01 (four flats), floor 02 (four flats) and floor 04 (five flats).
-On floors 01 and 04 each flat's page also has fresh questions, as do the flats on stacks and queues of floor 02,
+On floors 01 and 04 each flat's page also has fresh questions, as do three of the four flats of floor 02,
 and two flats of floor 04 have a lab.
 [computing.sg/ibcs/books/](https://computing.sg/ibcs/books/) takes a door code and lists the samples and each
 booklet whose pages on the site are live.
@@ -157,7 +157,8 @@ the door code, types what is in the book and presses Check.
   The other 26 stay in the book: most of them turn on an answer in words, and three would need a graph, a
   line of code or decimals. Floor 01 has 22 kinds and 1,128 questions, for 22 of the 44 questions on its four
   stairs. Of the other 22, 16 turn on an answer in words, and six could get a kind later. On floor 02 the
-  flats on stacks and on queues have 14 kinds and 1,057 questions, for 14 of the 22 questions on their two stairs.
+  flats on arrays and lists, on stacks and on queues have 26 kinds and 1,833 questions, for 26 of the 36
+  questions on their three stairs.
 - **Labs.** A flat may have a lab, where a learner does what the printed code does, one step at a time.
   In "the corridor" (B2.4.2) the doors are closed: tap the door that the search reads, then say what the code
   does next, on doors in order and on the same doors jumbled. In "rows of four" (B2.4.3) there is one tap for
@@ -180,6 +181,7 @@ node books/tools/test-site.js B2.4.3    # the marking page of one flat or party
 node books/tools/test-site.js fresh     # the fresh questions of every flat ("fresh B2.4.3" for one)
 node books/tools/test-site.js labs      # both labs, walked to the end
 node books/tools/test-site.js phone     # every page at 320 and 390 px: nothing is wider than the screen
+SSBD_LIVE=https://computing.sg/ibcs/books/ node books/tools/test-site.js fresh B2.2.2   # the same test on the live pages
 ```
 
 The browser test types every stored answer into the real page and expects full marks, tries every trap and
@@ -201,7 +203,8 @@ what each name holds after each line. Where a question hides a changed line and 
 tries every change in a list of changes that a helper might make, and the changes that give that screen must
 all be on one line. The two must agree on every blank. The check also compares the listings that the page
 shows, in Python and in Java, with the printed ones, and each kind's landing, form and dial with the plan of
-its question. In the browser test, the answers of `fresh.js` must earn every mark, every trap must bring up
+its question. It refuses a part whose text boxes differ in width, because a wider box would say which answer is
+the long one: `sameWidth` in `fresh.js` gives them one width. In the browser test, the answers of `fresh.js` must earn every mark, every trap must bring up
 its hint, and each lab is walked to the end by a script that works out the steps for itself.
 
 After a change to `book.js`, `book.css`, `sims.js`, `fresh.js`, `labs.js` or the data, change the `?v=` stamp in

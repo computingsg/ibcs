@@ -19,7 +19,8 @@
       Each example answer to "a row of your own" does what its blank asks for.
    7. site/fresh.js, the fresh questions: every question of every kind is made here, one by one. Each must
       follow the plan of the question that it practises (landing, form and dial), keep to rules 4 and 5, and
-      show the listings as the pages print them. Then tools/fresh_answers.py answers each question again by
+      show the listings as the pages print them. The text boxes of one part have one width, so that a wider
+      box does not say which answer is the long one. Then tools/fresh_answers.py answers each question again by
       running the printed Python, and the two sets of answers must agree, blank by blank: numbers, choices,
       rows, and every way of typing a text that the page takes.
    It stops with an error at the first difference. */
@@ -242,7 +243,13 @@ for (const p of (index.parties || [])) {
 // tools/printed.py runs the lines that the pages print, with counters around them, on the inputs made up here.
 let seed = 20261230;
 const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 2147483648 * n); };
-const python = (mode, work) => JSON.parse(execFileSync('python3', [path.join(__dirname, 'printed.py'), mode], { input: JSON.stringify(work), encoding: 'utf8', maxBuffer: 1 << 28 }));
+// tools/printed.py answers in JSON. When it stops, the last line that it writes says why
+const python = (mode, work) => {
+  let out;
+  try { out = execFileSync('python3', [path.join(__dirname, 'printed.py'), mode], { input: JSON.stringify(work), encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'pipe'] }); }
+  catch (e) { fail('tools/printed.py ' + mode + ': ' + String(e.stderr || e.message).trim().split('\n').pop()); }
+  return JSON.parse(out);
+};
 const shuffled = list => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
 const work = { rows: [], searches: [], dishes: [], turns: [], loops: [], tiers: [], words: [], mores: [], sides: [], plates: [], chains: [] };
 for (let i = 0; i < 400; i++) { const len = 1 + rnd(8), row = []; for (let j = 0; j < len; j++) row.push(20 + rnd(i % 3 ? 30 : 5)); work.rows.push(row); }   // every third row has repeats
@@ -366,6 +373,7 @@ const marking = Object.assign({}, count);   // what sections 2 to 4 counted, bef
     py: { tally: h1.py_tally, early: h1.py_early, battery: h1.py_battery, mark: h2.py_mark, careful: h3.py_careful, outside: h3.py_outside, sweets: h3.py_sweets,
       way_1: h3.py_way_1, way_2: h3.py_way_2, highest: h4.py_zero, prints: h4.py_prints,
       stools: d3.py_stools, pile_trace: d3.py_trace, two: d3.py_two, typed: d3.py_back, court: d4.py_court, queue_trace: d4.py_trace, round: d4.py_round, buffer: d4.py_buffer,
+      game: d2.py_game, floor: d2.py_floor, walk: d2.py_walk, walk_cols: d2.py_walk_cols, gecko: d2.py_gecko,
       count_dish: g1.py_count, has_repeat: g1.py_repeat, linear_search: g2.lin, binary_search: g2.py, bubble_sort: g3.py_bubble, selection_sort: g3.py_selection, bubble_sort_stop: g3.py_stop,
       lunch: g4.py_lunch, off: g4.py_off, back: g4.py_back, echo: g4.py_echo, wash: g4.py_wash, more: g5.py_more, side: g5.py_side, plates: g5.py_plates },
     jv: { has_repeat: g1.jv_repeat, linear_search: g2.jlin, binary_search: g2.jv, bubble_sort: g3.jv_bubble, selection_sort: g3.jv_selection, bubble_sort_stop: g3.jv_stop, lunch: g4.jv_lunch, wash: g4.jv_wash, more: g5.jv_more }
@@ -398,6 +406,12 @@ function freshBlock(where, b) {
   }
   block(where, b);
 }
+// the width that site/book.js gives a text box: room for the longest answer that is expected, right or wrong
+function boxWidth(f) {
+  if (f.w) return f.w;
+  const most = Math.max(...f.a.concat(f.d ? [f.d] : [], (f.t || []).map(x => String(x.v))).map(a => a.length));
+  return most > 16 ? 'wide' : most > 9 ? 'long' : 'standard';
+}
 const freshCount = { flats: 0, kinds: 0, questions: 0, blanks: 0, own: 0 };
 const asked = [];   // { at, fields, spec }
 for (const code of FRESH.flats()) {
@@ -427,6 +441,9 @@ for (const code of FRESH.flats()) {
       q.stem.forEach((b, i) => freshBlock(at + ' stem ' + (i + 1), b));
       q.parts.forEach((p, pi) => {
         if (!(p.m >= 1) || p.m !== p.mk.length) fail(at + ', part ' + (pi + 1) + ': each thing to mark carries one mark');
+        const widths = new Set();   // a box that is wider than its neighbour says which of the two answers is the long one
+        p.mk.forEach(mk => (mk.f || []).forEach(f => { if (f.k === 'text') widths.add(boxWidth(f)); }));
+        if (widths.size > 1) fail(at + ', part ' + (pi + 1) + ': its text boxes differ in width (' + [...widths].join(', ') + '). Pass them through sameWidth');
         p.mk.forEach(mk => { if (mk.pt || !(mk.f && mk.f.length)) fail(at + ', part ' + (pi + 1) + ': a fresh question is marked by the page, so it has blanks only'); });
         (p.show || []).forEach(b => { if (b.t === 'row' || (b.t === 'code' && (b.fold || b.java))) fail(at + ', part ' + (pi + 1) + ': the working shows plain blocks only'); });
       });
@@ -444,7 +461,7 @@ for (const code of FRESH.flats()) {
   }
 }
 {
-  const mirror = JSON.parse(execFileSync('python3', [path.join(__dirname, 'printed.py'), 'fresh'], { input: JSON.stringify(asked.map(a => a.spec)), maxBuffer: 1 << 28 }).toString());
+  const mirror = python('fresh', asked.map(a => a.spec));
   asked.forEach((a, i) => {
     const want = mirror[i];
     if (want.length !== a.fields.length) fail(a.at + ': ' + a.fields.length + ' blanks, and tools/fresh_answers.py answers ' + want.length);

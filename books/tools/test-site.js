@@ -3,8 +3,10 @@
 //
 //   node tools/test-site.js               every open flat, every open block party and the landing page
 //   node tools/test-site.js B2.4.3 B2.4   only these (add "home" for the landing page)
+//   SSBD_LIVE=https://computing.sg/ibcs/books/ node tools/test-site.js fresh B2.2.2   the same tests on the live pages
 //
-// It serves the repository from a port of its own and types into the real pages.
+// It serves the repository from a port of its own and types into the real pages. With SSBD_LIVE it opens the
+// address given there, and passes over console messages about the visit counters, which a test machine may not reach.
 // For each flat and each party it checks that
 //   1. the answers in the data file, typed in, earn full marks, light the window and are still there after a reload
 //   2. every trap (a wrong answer that the data file expects) brings up its own hint
@@ -191,13 +193,17 @@ async function trapsAndWrongs(page, items, count) {
 
 (async () => {
   const server = await serve();
-  const base = 'http://127.0.0.1:' + server.address().port + '/books/';
-  const browser = await chromium.launch();
+  // SSBD_LIVE=https://computing.sg/ibcs/books/ runs the same tests on the pages that are live
+  const LIVE = process.env.SSBD_LIVE || '';
+  const base = LIVE || 'http://127.0.0.1:' + server.address().port + '/books/';
+  const proxy = LIVE && (process.env.HTTPS_PROXY || process.env.https_proxy);
+  const browser = await chromium.launch(proxy ? { proxy: { server: proxy } } : {});
+  const COUNTERS = /goatcounter|cloudflareinsights|Failed to load resource/;   // live only: the visit counters, which a test machine may not reach
   const errors = [];
   const open = async (query, opts) => {
     const ctx = await browser.newContext(Object.assign({ viewport: { width: 900, height: 1000 } }, opts || {}));
     const page = await ctx.newPage();
-    page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errors.push(query + ': ' + m.text()); });
+    page.on('console', m => { if ((m.type() === 'error' || m.type() === 'warning') && !(LIVE && COUNTERS.test(m.text() + ' ' + (m.location().url || '')))) errors.push(query + ': ' + m.text()); });
     page.on('pageerror', e => errors.push(query + ': pageerror: ' + e.message));
     await page.goto(base + query, { waitUntil: 'networkidle' });
     return page;

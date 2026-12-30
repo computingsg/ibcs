@@ -73,7 +73,8 @@ questions it has (`of`). `FRESH.make(code, id, n)` makes question `n` of a kind:
 
 - `stem` is a list of blocks, drawn before the parts. A code block may carry `fold` (the listing is folded
   away until it is asked for) and `java` (the same listing in Java, behind a switch). A `row` block draws its
-  `cells` in boxes: `what` is `doors`, `items`, `chars` (a string on a ruler: one character in each box, a grey
+  `cells` in boxes: `what` is `doors`, `items` (a list with the index under each item, in narrower boxes when it
+  has more than 18 items), `chars` (a string on a ruler: one character in each box, a grey
   box for a space, and the position under each box) or `letters` (the same with no positions).
 - `parts` are parts as above, with blanks only. A question that needs a point to be ticked stays in the book.
 - `spec` is the question as plain data: the row, the target, the changed line. It is all that
@@ -102,4 +103,5 @@ node books/tools/test-site.js               # every open page, the landing page 
 node books/tools/test-site.js B2.4 keys     # only the block party and the keyboard test
 node books/tools/test-site.js fresh labs    # only the fresh questions and the labs
 node books/tools/test-site.js phone         # every page at the width of a phone: nothing is wider than the screen
+SSBD_LIVE=https://computing.sg/ibcs/books/ node books/tools/test-site.js fresh B2.2.2   # the same test on the live pages
 ```

@@ -373,6 +373,15 @@ if __name__ == '__main__':
         print(json.dumps(sims(work)))
     elif mode == 'fresh':
         import fresh_answers
-        print(json.dumps([fresh_answers.answers(spec) for spec in work]))
+        import traceback
+        out = []
+        for number, spec in enumerate(work, 1):
+            try:
+                out.append(fresh_answers.answers(spec))
+            except Exception as error:   # the last line names the question, for tools/check-site.js. The lines above it are for whoever mends it
+                traceback.print_exc()
+                sys.exit('question %d of the list, of kind %s, could not be answered again (%s: %s). Its spec: %s'
+                         % (number, spec.get('k'), type(error).__name__, str(error)[:200], json.dumps(spec)[:400]))
+        print(json.dumps(out))
     else:
         sys.exit('say "sims" or "fresh"')
