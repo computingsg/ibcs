@@ -1,0 +1,412 @@
+#!/usr/bin/env node
+// Browser test of the workbook's pages on the site. It needs Playwright (https://playwright.dev) with Chromium.
+//
+//   node tools/test-site.js               every open flat, every open block party and the landing page
+//   node tools/test-site.js B2.4.3 B2.4   only these (add "home" for the landing page)
+//
+// It serves the repository from a port of its own and types into the real pages.
+// For each flat and each party it checks that
+//   1. the answers in the data file, typed in, earn full marks, light the window and are still there after a reload
+//   2. every trap (a wrong answer that the data file expects) brings up its own hint
+//   3. a row that the learner makes up is run by the page with the printed code
+//   4. wrong answers earn nothing, and no answer shows before the learner asks for it
+// A flat's window lights when its stairs are marked, whatever the marks: the book says "mark your work, then colour
+// your window". A party's window lights only when the marks from that flat are won.
+// For a party it also checks that
+//   5. a mark lost in one flat's part leaves that flat's window dark and the other windows lit
+//   6. a mark won on a second look lights the window but is not counted in the marks
+//   7. an SL learner, who leaves the HL question, can light the window of every flat that the SL questions draw on
+// For the landing page it checks the door-code box, and that marks can be saved to a file, cleared and loaded again.
+// With "keys" it marks one question with the keyboard alone: Tab to each blank, type or choose, Enter to check,
+// Space to tick each point, with a focus ring that can be seen at every step.
+'use strict';
+const http = require('http');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const ROOT = path.resolve(__dirname, '..', '..');           // the site's root: the workbook is served at /books/
+const DATA = path.join(ROOT, 'books', 'site', 'data');
+const SIMS = require(path.join(ROOT, 'books', 'site', 'sims.js'));
+const INDEX = JSON.parse(fs.readFileSync(path.join(DATA, 'index.json'), 'utf8'));
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8' };
+
+function serve() {
+  return new Promise(resolve => {
+    const server = http.createServer((req, res) => {
+      let p = decodeURIComponent(req.url.split('?')[0]);
+      if (p.endsWith('/')) p += 'index.html';
+      const file = path.join(ROOT, p);
+      if (!file.startsWith(ROOT + path.sep)) { res.writeHead(403); res.end(); return; }
+      fs.readFile(file, (err, buf) => {
+        if (err) { res.writeHead(404); res.end('not found'); return; }
+        res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+        res.end(buf);
+      });
+    });
+    server.listen(0, '127.0.0.1', () => resolve(server));
+  });
+}
+
+// ---------- what to type ----------
+const commas = n => { const s = String(n).split('.'); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return s.join('.'); };
+const right = f => f.k === 'num' ? commas(f.a) : f.k === 'pick' ? String(f.a[0]) : f.k === 'text' ? f.a[0] : f.a.join(', ');
+const wrong = f => f.k === 'pick' ? String(f.o.findIndex((o, i) => !f.a.includes(i))) : f.k === 'num' ? '987654321' : 'zzz';
+const trapText = (f, t) => Array.isArray(t.v) ? t.v.join(' ') : String(t.v);
+const plain = s => s.replace(/`/g, '').replace(/\*\*/g, '');
+const fieldsOf = item => { const out = []; item.parts.forEach((p, pi) => p.mk.forEach((mk, mi) => (mk.f || []).forEach((f, fi) => out.push({ fk: pi + '.' + mi + '.' + fi, key: pi + '.' + mi, f, mk })))); return out; };
+const sel = id => '[id="' + id + '"]';
+
+function itemsOf(data) {
+  if (data.kind === 'party') return data.questions.map(q => ['q' + q.q, q]);
+  const list = [];
+  if (data.agak.length) list.push(['agak', { parts: data.agak }]);
+  if (data.turn.length) list.push(['turn', { parts: data.turn }]);
+  data.stairs.forEach(q => list.push(['q' + q.q, q]));
+  data.doors.forEach(d => list.push(['d' + d.door, d]));
+  if (data.chute.length) list.push(['chute', { parts: data.chute }]);
+  data.letters.forEach(l => { if (l.parts.length) list.push(['l' + l.from, l]); });
+  if (data.relak && data.relak.length) list.push(['relak', { parts: data.relak }]);
+  if (data.bye && data.bye.length) list.push(['bye', { parts: data.bye }]);
+  return list;
+}
+
+async function type(page, id, x, value) {
+  const loc = page.locator(sel(id) + ' [data-fk="' + x.fk + '"]');
+  if (x.f.k === 'pick') await loc.selectOption(value); else await loc.fill(value);
+}
+async function tickAll(page, id, but) {
+  const boxes = page.locator(sel(id) + ' .pt input');
+  const keys = await boxes.evaluateAll(list => list.map(b => b.getAttribute('data-key')));
+  for (const key of keys) if (key !== but) await page.locator(sel(id) + ' .pt input[data-key="' + key + '"]').check();
+}
+// type the stored answers, mark, and tick every point. "spoil" names one thing to get wrong:
+//   { key, how: 'shown' }   one blank of that mark is wrong, and the learner asks for the answers
+//   { key, how: 'second' }  one blank of that mark is wrong at the first check and right at the second
+//   { key, how: 'unticked' } the point of that mark is left without a tick
+async function answer(page, id, item, spoil) {
+  const all = fieldsOf(item);
+  for (const x of all) await type(page, id, x, right(x.f));
+  const bad = spoil && spoil.how !== 'unticked' ? all.find(x => x.key === spoil.key && !x.f.guess) : null;
+  if (spoil && spoil.how !== 'unticked' && !bad) throw new Error(id + ': no blank to spoil in ' + spoil.key);
+  if (bad) await type(page, id, bad, wrong(bad.f));
+  if (all.length) {
+    if (await page.locator(sel(id) + ' .btn.show').count()) throw new Error(id + ': the answers were on offer before any check');
+    await page.locator(sel(id) + ' .btn.check').click();
+    if (bad && spoil.how === 'shown') await page.locator(sel(id) + ' .btn.show').click();
+    if (bad && spoil.how === 'second') { await type(page, id, bad, right(bad.f)); await page.locator(sel(id) + ' .btn.check').click(); }
+  } else await page.locator(sel(id) + ' .btn.compare').click();
+  await tickAll(page, id, spoil && spoil.how === 'unticked' ? spoil.key : null);
+  if (!(await page.locator(sel(id) + '.done').count())) throw new Error(id + ': not marked after its answers were typed');
+}
+
+// every trap in turn, then a row of the learner's own, then a wrong answer everywhere
+async function trapsAndWrongs(page, data, count) {
+  for (const [id, item] of itemsOf(data)) {
+    const all = fieldsOf(item).filter(x => !x.f.guess);
+    if (!all.length) continue;
+    const again = async () => { await page.locator(sel(id) + ' .btn.show').click(); await page.locator(sel(id) + ' .btn.link').click(); };
+    for (const x of all) for (const t of (x.f.t || [])) {
+      for (const y of all) await type(page, id, y, right(y.f));
+      await type(page, id, x, trapText(x.f, t));
+      await page.locator(sel(id) + ' .btn.check').click();
+      const hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
+      if (!hints.includes(plain(t.say))) throw new Error(id + ' ' + x.fk + ': the hint for ' + JSON.stringify(t.v) + ' did not show: ' + JSON.stringify(hints));
+      count.traps++;
+      await again();
+    }
+    for (const x of all) if (x.f.k === 'own') {
+      for (const y of all) await type(page, id, y, right(y.f));
+      const row = Array.from({ length: x.f.n }, (_, i) => i + 1);   // a row in order never does what these blanks ask for
+      const out = SIMS[x.f.sim](row);
+      if (Object.keys(x.f.want).every(k => out[k] === x.f.want[k])) throw new Error(id + ': the row in order was meant to be wrong');
+      const tell = x.f.tell.replace(/\{(\w+)\}/g, (m, k) => out[k]);
+      await type(page, id, x, row.join(' '));
+      await page.locator(sel(id) + ' .btn.check').click();
+      const hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
+      if (!hints.includes(tell)) throw new Error(id + ' ' + x.fk + ': the page did not say what the code did: ' + JSON.stringify(hints));
+      count.owns++;
+      await again();
+    }
+    for (const x of all) await type(page, id, x, wrong(x.f));
+    await page.locator(sel(id) + ' .btn.check').click();
+    if (await page.locator(sel(id) + ' .fld.ok').count()) throw new Error(id + ': a wrong answer was marked right');
+    if (await page.locator(sel(id) + ' .ans').count()) throw new Error(id + ': an answer showed before it was asked for');
+    await page.locator(sel(id) + ' .btn.show').click();
+    const shown = await page.locator(sel(id) + ' .ans').count();
+    if (shown !== all.length) throw new Error(id + ': ' + shown + ' answers shown for ' + all.length + ' blanks');
+    const res = await page.locator(sel(id) + ' .result').count() ? await page.locator(sel(id) + ' .result').innerText() : '';
+    if (res && !/^0 of /.test(res)) throw new Error(id + ': wrong answers earned marks: ' + res);
+    count.wrongs++;
+  }
+}
+
+(async () => {
+  const server = await serve();
+  const base = 'http://127.0.0.1:' + server.address().port + '/books/';
+  const browser = await chromium.launch();
+  const errors = [];
+  const open = async (query, opts) => {
+    const ctx = await browser.newContext(Object.assign({ viewport: { width: 900, height: 1000 } }, opts || {}));
+    const page = await ctx.newPage();
+    page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errors.push(query + ': ' + m.text()); });
+    page.on('pageerror', e => errors.push(query + ': pageerror: ' + e.message));
+    await page.goto(base + query, { waitUntil: 'networkidle' });
+    return page;
+  };
+  const cellOf = async (page, row, n) => (await page.locator('#confirm table.t').first().locator('tr', { hasText: row }).locator('td').nth(n).innerText()).trim();
+
+  // ---------- a flat ----------
+  async function flat(code, door) {
+    const data = JSON.parse(fs.readFileSync(path.join(DATA, door.toLowerCase() + '.json'), 'utf8'));
+    let page = await open('?u=' + code);
+    for (const [id, item] of itemsOf(data)) await answer(page, id, item);
+    const want = data.marks;
+    const rows = [['The stairs', want.stairs]];
+    if (data.doors.length) rows.push(['Knock next door', want.doors]);
+    if (data.letters.length) rows.push(['Letterbox', want.letters]);
+    for (const [row, m] of rows) { const got = await cellOf(page, row, 2); if (got !== m + ' of ' + m) throw new Error(code + ': ' + row + ' shows ' + got + ', not ' + m + ' of ' + m); }
+    if (!(await page.locator('#confirm .window.lit').count())) throw new Error(code + ': the window did not light');
+    if (!(await page.locator('#confirm .chop:not(.off)').count())) throw new Error(code + ': no stamp');
+    const cans = await page.locator('#confirm table.t').nth(1).locator('tbody tr td:last-child').allInnerTexts();
+    if (cans.length !== data.can.length || cans.some(c => c !== 'can teach it')) throw new Error(code + ': the "I can" rows say ' + cans.join(', '));
+    await page.reload({ waitUntil: 'networkidle' });
+    if ((await cellOf(page, 'The stairs', 2)) !== want.stairs + ' of ' + want.stairs || !(await page.locator('#confirm .window.lit').count())) throw new Error(code + ': the marks were lost on a reload');
+    await page.goto(base, { waitUntil: 'networkidle' });
+    if ((await page.locator('.ucard .window.lit').count()) !== 1) throw new Error(code + ': the landing page does not show one lit window');
+    await page.context().close();
+
+    page = await open('?u=' + code);
+    const count = { traps: 0, owns: 0, wrongs: 0 };
+    await trapsAndWrongs(page, data, count);
+    const after = await cellOf(page, 'The stairs', 2);   // a flat's window is for marking the flat, so only the marks are checked here
+    if (after !== '0 of ' + want.stairs) throw new Error(code + ': wrong answers show ' + after + ' on the stairs');
+    await page.context().close();
+    const blanks = itemsOf(data).reduce((n, x) => n + fieldsOf(x[1]).length, 0);
+    console.log(code + '  full marks ' + rows.map(r => r[1]).join(' + ') + ' · ' + blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' items wrong, then shown, no marks');
+  }
+
+  // ---------- a block party ----------
+  async function party(code, door) {
+    const data = JSON.parse(fs.readFileSync(path.join(DATA, door.toLowerCase() + '.json'), 'utf8'));
+    const sl = data.questions.filter(q => !q.hl), hl = data.questions.filter(q => q.hl);
+    const slRow = 'Questions ' + sl[0].q + ' to ' + sl[sl.length - 1].q, hlRow = 'for HL';
+    const wins = async page => page.locator('.wins .win').evaluateAll(list => list.map(w => ({ lit: w.classList.contains('lit'), again: w.classList.contains('again'), says: w.querySelector('.s').textContent })));
+    const all = async (page, spoil) => { for (const q of data.questions) await answer(page, 'q' + q.q, q, spoil && spoil.q === q.q ? spoil : null); };
+
+    // 1. all right
+    let page = await open('?u=' + code);
+    await all(page);
+    if ((await cellOf(page, slRow, 2)) !== data.marks.sl + ' of ' + data.marks.sl) throw new Error(code + ': SL marks show ' + await cellOf(page, slRow, 2));
+    if (hl.length && (await cellOf(page, hlRow, 2)) !== data.marks.hl + ' of ' + data.marks.hl) throw new Error(code + ': HL marks show ' + await cellOf(page, hlRow, 2));
+    let w = await wins(page);
+    if (w.length !== data.flats.length || w.some(x => !x.lit)) throw new Error(code + ': not every window lit: ' + JSON.stringify(w));
+    for (const q of data.questions) {
+      const from = await page.locator(sel('q' + q.q) + ' .camefrom .doorlink').evaluateAll(list => list.map(a => a.getAttribute('href')));
+      if (from.join() !== q.from.map(c => '?u=' + c).join()) throw new Error(code + ' q' + q.q + ': came from ' + from.join());
+      const marks = q.parts.reduce((n, p) => n + p.mk.length, 0);
+      if ((await page.locator(sel('q' + q.q) + ' .src').count()) !== marks) throw new Error(code + ' q' + q.q + ': not every mark says where it came from');
+    }
+    const thick = await page.locator('#unit input.thick').count();
+    const boxes = data.questions.reduce((n, q) => n + fieldsOf(q).filter(x => x.f.box).length, 0);
+    if (thick !== boxes) throw new Error(code + ': ' + thick + ' thick boxes drawn for ' + boxes);
+    await page.reload({ waitUntil: 'networkidle' });
+    if ((await cellOf(page, slRow, 2)) !== data.marks.sl + ' of ' + data.marks.sl || (await wins(page)).some(x => !x.lit)) throw new Error(code + ': the marks were lost on a reload');
+    await page.goto(base, { waitUntil: 'networkidle' });
+    if (!(await page.locator('.ucard.party .window.lit').count())) throw new Error(code + ': the landing page does not show the party as marked');
+    await page.context().close();
+
+    // 5. one flat at a time loses one mark: only that flat's window stays dark
+    let dark = 0;
+    for (const flatCode of data.flats) {
+      let spoil = null;
+      data.questions.forEach(q => q.parts.forEach((p, pi) => p.mk.forEach((mk, mi) => {
+        if (spoil || mk.src.length !== 1 || mk.src[0] !== flatCode) return;
+        if (mk.f && mk.f.some(f => !f.guess)) spoil = { q: q.q, key: pi + '.' + mi, how: 'shown' };
+        else if (mk.pt && !mk.f) spoil = { q: q.q, key: pi + '.' + mi, how: 'unticked' };
+      })));
+      if (!spoil) throw new Error(code + ': no mark comes from ' + flatCode + ' alone');
+      page = await open('?u=' + code);
+      await all(page, spoil);
+      w = await wins(page);
+      data.flats.forEach((c, i) => {
+        if (c === flatCode) { if (w[i].lit || !w[i].again || w[i].says.indexOf('question ' + spoil.q) < 0) throw new Error(code + ': ' + c + ' should ask for a visit after question ' + spoil.q + ': ' + JSON.stringify(w[i])); }
+        else if (!w[i].lit) throw new Error(code + ': ' + c + ' went dark when ' + flatCode + ' lost a mark');
+      });
+      dark++;
+      await page.context().close();
+    }
+
+    // 6. a mark on a second look: the window lights, the mark is not counted
+    const first = data.questions[0], firstKey = fieldsOf(first).find(x => !x.f.guess).key;
+    const part = first.parts[Number(firstKey.split('.')[0])];
+    page = await open('?u=' + code);
+    await all(page, { q: first.q, key: firstKey, how: 'second' });
+    const lost = part.mk.length > part.m ? 0 : 1;
+    const row = first.hl ? hlRow : slRow, max = first.hl ? data.marks.hl : data.marks.sl;
+    if ((await cellOf(page, row, 2)) !== (max - lost) + ' of ' + max) throw new Error(code + ': after a second look the marks show ' + await cellOf(page, row, 2));
+    if ((await wins(page)).some(x => !x.lit)) throw new Error(code + ': a second look should still light the window');
+    if (lost && !/second look/.test(await page.locator('#confirm').innerText())) throw new Error(code + ': no word about the second look');
+    await page.context().close();
+
+    // 7. an SL learner marks the SL questions only: every flat with SL marks lights, and the party counts as marked
+    let slOnly = '';
+    if (hl.length) {
+      page = await open('?u=' + code);
+      for (const q of sl) await answer(page, 'q' + q.q, q);
+      w = await wins(page);
+      data.flats.forEach((c, i) => {
+        const inSl = sl.some(q => q.parts.some(p => p.mk.some(mk => mk.src.includes(c))));
+        if (inSl && !w[i].lit) throw new Error(code + ': with the SL questions right, the window of ' + c + ' stays dark: ' + w[i].says);
+        if (!inSl && (w[i].lit || !/^For HL/.test(w[i].says))) throw new Error(code + ': ' + c + ' has no SL marks and says: ' + w[i].says);
+      });
+      slOnly = ' · SL alone lights ' + w.filter(x => x.lit).length + ' of ' + w.length + ' windows';
+      await page.goto(base, { waitUntil: 'networkidle' });
+      if (!(await page.locator('.ucard.party .window.lit').count())) throw new Error(code + ': with the SL questions marked, the landing page does not show the party as marked');
+      await page.context().close();
+    }
+
+    // 2 to 4. traps and wrong answers
+    page = await open('?u=' + code);
+    const count = { traps: 0, owns: 0, wrongs: 0 };
+    await trapsAndWrongs(page, data, count);
+    if ((await wins(page)).some(x => x.lit)) throw new Error(code + ': a window lit with wrong answers only');
+    if ((await cellOf(page, slRow, 2)) !== '0 of ' + data.marks.sl) throw new Error(code + ': wrong answers show ' + await cellOf(page, slRow, 2));
+    await page.context().close();
+    const blanks = data.questions.reduce((n, q) => n + fieldsOf(q).length, 0);
+    console.log(code + '    full marks ' + data.marks.sl + (hl.length ? ' + ' + data.marks.hl + ' for HL' : '') + ' · ' + blanks + ' blanks · ' + boxes + ' thick boxes · ' + dark + ' windows went dark one at a time' + slOnly + ' · ' + count.traps + ' traps · ' + count.wrongs + ' questions wrong, then shown, no marks');
+  }
+
+  // ---------- the landing page ----------
+  async function home() {
+    const page = await open('', { acceptDownloads: true });
+    const say = async text => { await page.locator('#code').fill(text); await page.locator('.codeform button').click(); };
+    const msg = () => page.locator('#doorcode .codemsg').innerText();
+    await say('');
+    if (!/Key in the code/.test(await msg())) throw new Error('home: no help for an empty code');
+    await say('zz-9999');
+    if (!/No flat has that code/.test(await msg())) throw new Error('home: an unknown code got: ' + await msg());
+    const closed = INDEX.flats.find(f => !INDEX.open.some(o => o.code === f[0]));
+    if (closed) { await say(closed[1]); if (!/no answers on the site yet/.test(await msg())) throw new Error('home: a closed flat got: ' + await msg()); }
+    const closedFloor = Object.keys(INDEX.floors).find(k => !(INDEX.parties || []).some(p => p.code === k));
+    if (closedFloor) { await say(closedFloor); if (!/no block party on the site yet/.test(await msg())) throw new Error('home: a floor with no party got: ' + await msg()); }
+    const cards = await page.locator('.ucard').count();
+    if (cards !== INDEX.open.length + (INDEX.parties || []).length) throw new Error('home: ' + cards + ' cards for ' + INDEX.open.length + ' flats and ' + (INDEX.parties || []).length + ' parties');
+    // a door code typed in small letters and with spaces opens its flat
+    const one = INDEX.open[0];
+    await say(' ' + one.door.toLowerCase().replace('-', ' ') + ' ');
+    await page.waitForURL('**/?u=' + one.code);
+    await page.locator('#unit .fhead h1').waitFor();
+    // mark one small thing there, then save, clear and load
+    const data = JSON.parse(fs.readFileSync(path.join(DATA, one.door.toLowerCase() + '.json'), 'utf8'));
+    const [id, item] = itemsOf(data).find(x => x[0].startsWith('q'));
+    await answer(page, id, item);
+    await page.goto(base, { waitUntil: 'networkidle' });
+    const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#keep button', { hasText: 'Save my marks' }).click()]);
+    const file = path.join(os.tmpdir(), 'ssbd-marks-' + process.pid + '.json');
+    await download.saveAs(file);
+    const saved = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!saved.data.flats[one.door].items[id]) throw new Error('home: the saved file does not hold the marks');
+    const clear = page.locator('#keep button.link');
+    await clear.click();
+    await clear.click();
+    await page.waitForLoadState('networkidle');
+    if ((await page.evaluate(() => localStorage.getItem('ssbd.v1'))).indexOf(id) >= 0) throw new Error('home: the marks were not cleared');
+    await page.locator('#marksfile').setInputFiles(file);
+    await page.waitForFunction(k => (localStorage.getItem('ssbd.v1') || '').indexOf(k) >= 0, id);
+    fs.writeFileSync(file, '{"what":"something else"}');
+    await page.waitForLoadState('networkidle');
+    await page.locator('#marksfile').setInputFiles(file);
+    await page.locator('#keep .codemsg', { hasText: 'does not hold marks' }).waitFor();
+    fs.unlinkSync(file);
+    // a party's door code and a syllabus code
+    if ((INDEX.parties || []).length) {
+      const p = INDEX.parties[0];
+      await say(p.door);
+      await page.waitForURL('**/?u=' + p.code);
+      await page.goto(base, { waitUntil: 'networkidle' });
+    }
+    await say(one.code);
+    await page.waitForURL('**/?u=' + one.code);
+    // a link to a flat that is not open says so, and shows what is open
+    if (closed) {
+      await page.goto(base + '?u=' + closed[0], { waitUntil: 'networkidle' });
+      if (!/no answers on the site yet/.test(await page.locator('.oops').innerText())) throw new Error('home: a link to a closed flat says nothing');
+      if (!(await page.locator('.ucard').count())) throw new Error('home: a link to a closed flat does not show the open flats');
+    }
+    await page.context().close();
+    console.log('home      door codes typed five ways · ' + cards + ' cards · marks saved to a file, cleared, loaded again · a file of another kind is refused');
+  }
+
+  // ---------- one question with the keyboard alone ----------
+  async function keys() {
+    let pick = null;
+    for (const o of INDEX.open) {
+      const data = JSON.parse(fs.readFileSync(path.join(DATA, o.door.toLowerCase() + '.json'), 'utf8'));
+      for (const q of data.stairs) {
+        const fl = fieldsOf(q), points = q.parts.reduce((n, p) => n + p.mk.filter(mk => mk.pt).length, 0);
+        if (!pick && fl.some(x => x.f.k === 'pick') && fl.some(x => x.f.k !== 'pick') && points && !fl.some(x => x.f.guess)) pick = { o, q, fl, points };
+      }
+    }
+    if (!pick) throw new Error('keys: no question has a choice, a typed blank and a point');
+    const id = 'q' + pick.q.q, page = await open('?u=' + pick.o.code);
+    const active = () => page.evaluate(() => { const a = document.activeElement; const cs = getComputedStyle(a); return { tag: a.tagName, fk: a.getAttribute('data-fk'), key: a.getAttribute('data-key'), cls: a.className, value: a.value, checked: a.checked, ring: cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2, item: (a.closest('article') || {}).id || '' }; });
+    // Tab from the top of the page until the first blank of the question has the focus
+    let a = null, tabs = 0;
+    for (; tabs < 400; tabs++) { await page.keyboard.press('Tab'); a = await active(); if (a.item === id && a.fk === pick.fl[0].fk) break; }
+    if (!a || a.fk !== pick.fl[0].fk) throw new Error('keys: Tab never reached the first blank of ' + id);
+    for (let i = 0; i < pick.fl.length; i++) {
+      const x = pick.fl[i];
+      a = await active();
+      if (a.item !== id || a.fk !== x.fk) throw new Error('keys: after Tab the focus is on ' + JSON.stringify(a) + ', not on blank ' + x.fk);
+      if (!a.ring) throw new Error('keys: no focus ring on blank ' + x.fk);
+      if (x.f.k === 'pick') for (let n = 0; n <= x.f.a[0]; n++) await page.keyboard.press('ArrowDown');
+      else await page.keyboard.type(right(x.f));
+      a = await active();
+      if (a.value !== right(x.f)) throw new Error('keys: blank ' + x.fk + ' holds ' + JSON.stringify(a.value) + ' after the keys for ' + JSON.stringify(right(x.f)));
+      await page.keyboard.press('Tab');
+    }
+    a = await active();
+    if (a.item !== id || !/\bcheck\b/.test(a.cls) || !a.ring) throw new Error('keys: after the last blank the focus is not on Check, with a ring: ' + JSON.stringify(a));
+    await page.keyboard.press('Enter');
+    for (let n = 0; n < pick.points; n++) {
+      a = await active();
+      if (a.item !== id || a.tag !== 'INPUT' || !a.key || a.checked) throw new Error('keys: the focus is not on the next point to tick: ' + JSON.stringify(a));
+      if (!a.ring) throw new Error('keys: no focus ring on the tick box ' + a.key);
+      await page.keyboard.press('Space');
+      const b = await active();
+      if (b.key !== a.key || !b.checked) throw new Error('keys: Space did not tick ' + a.key + ', or the focus moved: ' + JSON.stringify(b));
+      await page.keyboard.press('Tab');
+    }
+    if (!(await page.locator(sel(id) + '.done').count())) throw new Error('keys: ' + id + ' is not marked');
+    const res = await page.locator(sel(id) + ' .result').innerText();
+    if (res.indexOf(pick.q.marks + ' of ' + pick.q.marks) !== 0) throw new Error('keys: the keyboard earned ' + res + ', not all ' + pick.q.marks + ' marks');
+    // Enter in a typed blank also checks
+    const other = itemsOf(JSON.parse(fs.readFileSync(path.join(DATA, pick.o.door.toLowerCase() + '.json'), 'utf8'))).find(x => x[0] !== id && fieldsOf(x[1]).length && fieldsOf(x[1]).every(y => y.f.k !== 'pick' && !y.f.guess));
+    if (other) {
+      const fl = fieldsOf(other[1]);
+      for (const y of fl) { await page.locator(sel(other[0]) + ' [data-fk="' + y.fk + '"]').focus(); await page.keyboard.type(right(y.f)); }
+      await page.keyboard.press('Enter');
+      if ((await page.locator(sel(other[0]) + ' .fld.ok').count()) !== fl.length) throw new Error('keys: Enter in a blank did not check ' + other[0]);
+    }
+    await page.context().close();
+    console.log('keys      ' + pick.o.code + ' question ' + pick.q.q + ': ' + tabs + ' Tabs to its first blank · ' + pick.fl.length + ' blanks filled · ' + pick.points + (pick.points === 1 ? ' point' : ' points') + ' ticked · ' + res.replace(/\s+/g, ' ') + ' · a focus ring at every step');
+  }
+
+  const asked = process.argv.slice(2).map(a => a.toUpperCase());
+  const wanted = code => !asked.length || asked.includes(code);
+  try {
+    for (const o of INDEX.open) if (wanted(o.code)) await flat(o.code, o.door);
+    for (const p of (INDEX.parties || [])) if (wanted(p.code)) await party(p.code, p.door);
+    if (wanted('HOME')) await home();
+    if (wanted('KEYS')) await keys();
+  } catch (e) {
+    console.error('FAILED: ' + e.message);
+    process.exitCode = 1;
+  }
+  if (errors.length) { console.error('CONSOLE: ' + errors.join(' | ')); process.exitCode = 1; }
+  else if (!process.exitCode) console.log('no console errors');
+  await browser.close();
+  server.close();
+})();

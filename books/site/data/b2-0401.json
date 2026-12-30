@@ -1,0 +1,1426 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B2.4.1",
+ "door": "B2-0401",
+ "block": "B2",
+ "floor": 4,
+ "flat": 1,
+ "title": "Big O: how algorithms scale",
+ "level": "SL and HL",
+ "pages": 6,
+ "goals": [
+  "count the steps of an algorithm for a list of n items",
+  "give its Big O, and say which part of the code causes it",
+  "predict how the work grows when n doubles",
+  "choose between two algorithms for a small n and for a large n"
+ ],
+ "can": [
+  "count the steps",
+  "justify a Big O",
+  "use the doubling test",
+  "choose for a given n"
+ ],
+ "marks": {
+  "stairs": 35,
+  "doors": 8,
+  "letters": 4,
+  "flat": 47
+ },
+ "next": "B2.4.2",
+ "agak": [
+  {
+   "say": "Pairs that 8 dishes make",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 28,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "7 + 6 + 5 + 4 + 3 + 2 + 1 = 28. Dish 0 meets 7 others, dish 1 meets 6 more, and so on."
+  },
+  {
+   "say": "Ten times the dishes: how many times the pairs?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 113,
+       "d": "about 100",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "80 dishes make 3,160 pairs. That is 113 times as many as 28, so about 100 times and not 10 times."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Steps for 64 dishes",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "job A",
+       "a": 1,
+       "t": [
+        {
+         "v": 64,
+         "say": "Job A reads one dish, however long the list is."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "job B",
+       "a": 64
+      },
+      {
+       "k": "num",
+       "l": "job C, worst case",
+       "a": 2016,
+       "t": [
+        {
+         "v": 4096,
+         "say": "Job C does not compare a dish with itself or with the dishes before it: 64 × 63 ÷ 2."
+        },
+        {
+         "v": 4032,
+         "say": "Each pair is compared once, not twice: 64 × 63 ÷ 2."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Job C: 64 × 63 ÷ 2 = 2,016."
+  },
+  {
+   "say": "From 32 dishes to 64, job C grows",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "about",
+       "a": 4,
+       "lo": 4,
+       "hi": 4.1,
+       "u": "times",
+       "t": [
+        {
+         "v": 2,
+         "say": "Twice the dishes gives twice the rows and twice the columns of squares."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "2,016 ÷ 496 = 4.06."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Loop 1: turns",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "n = 32",
+         "a": 31,
+         "t": [
+          {
+           "v": 32,
+           "say": "`i` starts at 1, so the loop turns n − 1 times."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "n = 64",
+         "a": 63,
+         "t": [
+          {
+           "v": 64,
+           "say": "`i` starts at 1, so the loop turns n − 1 times."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "n = 1,000,000",
+         "a": 999999,
+         "t": [
+          {
+           "v": 1000000,
+           "say": "`i` starts at 1, so the loop turns n − 1 times."
+          }
+         ]
+        }
+       ],
+       "why": "Loop 1 adds 1 each turn, from 1 up to n. It turns n − 1 times."
+      }
+     ]
+    },
+    {
+     "say": "Loop 2: turns",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "n = 32",
+         "a": 5
+        },
+        {
+         "k": "num",
+         "l": "n = 64",
+         "a": 6
+        },
+        {
+         "k": "num",
+         "l": "n = 1,000,000",
+         "a": 20,
+         "t": [
+          {
+           "v": 19,
+           "say": "Nineteen doublings give 524,288. That is still below 1,000,000, so the loop turns once more."
+          }
+         ]
+        }
+       ],
+       "why": "Loop 2 doubles `i` each turn: 1, 2, 4, 8 and so on. Twenty doublings give 1,048,576, the first value that is not below 1,000,000."
+      }
+     ]
+    },
+    {
+     "say": "The Big O of each loop",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "loop 1",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          2
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "loop 2",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Each time n doubled, loop 2 turned only once more. That is the mark of O(log n)."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "tag": "one symbol of the loop",
+   "keeps": "the rest of the loop and the values of n"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 2,
+   "page": 2,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "A list of 6 dishes with only 1 comparison",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Any list whose first two dishes are the same, such as rojak, rojak, satay, popiah, laksa, kueh."
+      }
+     ]
+    },
+    {
+     "say": "A list of 6 dishes that needs all 15",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A list with no repeat at all, or one whose only repeat is its last two dishes."
+      }
+     ]
+    }
+   ],
+   "tag": "the list itself",
+   "keeps": "the code and the size of the list"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Turns for 5 dishes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "before",
+         "a": 25,
+         "t": [
+          {
+           "v": 20,
+           "say": "The turns where `i` and `j` are the same dish do nothing, but they still happen. Count 5 rows of 5."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "now",
+         "a": 10,
+         "t": [
+          {
+           "v": 15,
+           "say": "That is 5 + 4 + 3 + 2 + 1. Row 0 has only 4 squares, because dish 0 is compared with dishes 1 to 4."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "grid",
+       "rows": [
+        "#####",
+        "#####",
+        "#####",
+        "#####",
+        "#####"
+       ],
+       "cap": "before: from 0"
+      },
+      {
+       "t": "grid",
+       "rows": [
+        ".####",
+        "..###",
+        "...##",
+        "....#",
+        "....."
+       ],
+       "cap": "now: from i + 1"
+      }
+     ]
+    },
+    {
+     "say": "Turns for 200 dishes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "before",
+         "a": 40000,
+         "t": [
+          {
+           "v": 20000,
+           "say": "Twice the dishes does not mean twice the turns. The count is n × n."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "now",
+         "a": 19900,
+         "t": [
+          {
+           "v": 9900,
+           "say": "Twice the dishes does not mean twice the turns. The count is n(n − 1) ÷ 2."
+          }
+         ]
+        }
+       ],
+       "why": "200 × 200 = 40,000, and 200 × 199 ÷ 2 = 19,900. Each is about 4 times the count for 100 dishes."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Is its Big O better?",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "No. Both counts grow about 4 times when n doubles (10,000 to 40,000 and 4,950 to 19,900), so both are O(n²). Half the work is a constant factor, and Big O drops constants."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "where the inner loop starts",
+   "keeps": "the outer loop and the list"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Comparisons",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "100 dishes",
+         "a": 4950
+        },
+        {
+         "k": "num",
+         "l": "1,000 dishes",
+         "a": 499500
+        }
+       ],
+       "why": "100 × 99 ÷ 2 = 4,950, and 1,000 × 999 ÷ 2 = 499,500."
+      }
+     ]
+    },
+    {
+     "say": "Time by hand",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "100 dishes",
+         "a": 82.5,
+         "lo": 82,
+         "hi": 83,
+         "u": "minutes",
+         "d": "82.5, so about 83"
+        },
+        {
+         "k": "num",
+         "l": "1,000 dishes",
+         "a": 5.78,
+         "lo": 5.7,
+         "hi": 6,
+         "u": "days",
+         "d": "5.78, so about 6"
+        }
+       ],
+       "why": "4,950 seconds ÷ 60 = 82.5 minutes. 499,500 seconds ÷ 86,400 = 5.78 days."
+      }
+     ]
+    },
+    {
+     "say": "Each time the list grows 10 times, the work grows",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "about",
+         "a": 100,
+         "lo": 100,
+         "hi": 111,
+         "u": "times",
+         "t": [
+          {
+           "v": 10,
+           "say": "The list grew 10 times. The pairs grew about 10 × 10 times."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "label": "Agak-agak, then count",
+   "tag": "the size of the list",
+   "keeps": "the code; always the worst case"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 3,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Two loops, one after the other",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "comparisons for n dishes",
+         "a": [
+          "2n",
+          "2*n",
+          "n*2",
+          "n+n",
+          "2xn",
+          "nx2"
+         ],
+         "d": "2n"
+        },
+        {
+         "k": "pick",
+         "l": "its Big O",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "Two loops give O(n²) only when one is inside the other. These two run one after the other."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Can or not? Your reason",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Cannot. The loops run one after the other, so their steps are added: n + n = 2n. Doubling the list doubles the work."
+      }
+     ]
+    }
+   ],
+   "tag": "how two loops are joined",
+   "keeps": "the list and what is counted"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 3,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "A loop inside a loop, with 12 flats on a floor",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "knocks for n floors",
+         "a": [
+          "12n",
+          "12*n",
+          "n*12",
+          "12xn",
+          "nx12"
+         ],
+         "d": "12n"
+        },
+        {
+         "k": "pick",
+         "l": "its Big O",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "The inner loop always turns 12 times. It does not grow with n."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Can or not? Your reason",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Cannot. The inner loop always turns 12 times, however many floors there are. Twice the floors means twice the knocks."
+      }
+     ]
+    }
+   ],
+   "tag": "the size of the inner loop",
+   "keeps": "a loop inside a loop"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Program X",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "when n doubles, the steps",
+         "o": [
+          "stay the same",
+          "go up by a fixed amount",
+          "double",
+          "a little more than double",
+          "grow 4 times",
+          "are squared"
+         ],
+         "a": [
+          2
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Big O",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          2
+         ]
+        }
+       ],
+       "why": "700, 1,400, 2,800: each count is twice the one before."
+      }
+     ]
+    },
+    {
+     "say": "Program Y",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "when n doubles, the steps",
+         "o": [
+          "stay the same",
+          "go up by a fixed amount",
+          "double",
+          "a little more than double",
+          "grow 4 times",
+          "are squared"
+         ],
+         "a": [
+          1
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Big O",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          1
+         ]
+        }
+       ],
+       "why": "7, 8, 9: the count goes up by 1 each time n doubles."
+      }
+     ]
+    },
+    {
+     "say": "Program Z",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "when n doubles, the steps",
+         "o": [
+          "stay the same",
+          "go up by a fixed amount",
+          "double",
+          "a little more than double",
+          "grow 4 times",
+          "are squared"
+         ],
+         "a": [
+          4
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Big O",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          4
+         ]
+        }
+       ],
+       "why": "4,950, 19,900, 79,800: each count is about 4 times the one before."
+      }
+     ]
+    }
+   ],
+   "tag": "the direction of the question",
+   "keeps": "the doubling test"
+  },
+  {
+   "q": 8,
+   "land": 2,
+   "form": "Translate",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Graph 2",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Big O",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          1
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a job that grows like it",
+         "o": [
+          "job A: reading one dish",
+          "job B: count_dish",
+          "job C: has_repeat",
+          "loop 1 of question 1",
+          "loop 2 of question 1"
+         ],
+         "a": [
+          4
+         ]
+        }
+       ],
+       "why": "The curve climbs fast and then flattens."
+      }
+     ]
+    },
+    {
+     "say": "Graph 3",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Big O",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          4
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a job that grows like it",
+         "o": [
+          "job A: reading one dish",
+          "job B: count_dish",
+          "job C: has_repeat",
+          "loop 1 of question 1",
+          "loop 2 of question 1"
+         ],
+         "a": [
+          2
+         ]
+        }
+       ],
+       "why": "The curve gets steeper as n grows."
+      }
+     ]
+    },
+    {
+     "say": "Graph 4",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Big O",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          0
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a job that grows like it",
+         "o": [
+          "job A: reading one dish",
+          "job B: count_dish",
+          "job C: has_repeat",
+          "loop 1 of question 1",
+          "loop 2 of question 1"
+         ],
+         "a": [
+          0
+         ]
+        }
+       ],
+       "why": "The line is flat: the steps do not change with n."
+      }
+     ]
+    }
+   ],
+   "tag": "the notation",
+   "keeps": "the four kinds of growth"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Sort first, then walk: 1,024 dishes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "to sort",
+         "a": 10240
+        },
+        {
+         "k": "num",
+         "l": "more for the walk",
+         "a": 1023,
+         "t": [
+          {
+           "v": 1024,
+           "say": "A walk along 1,024 dishes compares each dish with the next one. That makes 1,023 pairs."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "in all",
+         "a": 11263
+        }
+       ],
+       "why": "1,024 × 10 = 10,240 comparisons to sort. The walk compares each dish with the next one: 1,023 pairs."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "`has_repeat` in the worst case",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "comparisons",
+         "a": 523776
+        },
+        {
+         "k": "num",
+         "l": "about",
+         "a": 47,
+         "lo": 46,
+         "hi": 47,
+         "u": "times as many"
+        }
+       ],
+       "why": "1,024 × 1,023 ÷ 2 = 523,776. Divide by 11,263 to get 46.5."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Which way for the notice board, and which for a town?",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Notice board: either will do, and `has_repeat` is simpler and even needs fewer comparisons (28 against 31). Town: sort first, because for a long list it needs far fewer comparisons."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the method",
+   "keeps": "the task: is any dish repeated?",
+   "kiasu": true
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 4,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "New people reached",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "round 10",
+         "a": 1024
+        },
+        {
+         "k": "num",
+         "l": "round 20",
+         "a": 1048576
+        }
+       ],
+       "why": "Round r reaches 2 × 2 × … × 2 people, with r twos."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The first round that needs more than 6.21 million, and why this beats n²",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Each round doubles the number, so one more round means twice as many people. n² only grows about 4 times when n itself doubles.",
+       "f": [
+        {
+         "k": "num",
+         "l": "round",
+         "a": 23,
+         "t": [
+          {
+           "v": 22,
+           "say": "Round 22 reaches 4,194,304 new people. That is still fewer than 6.21 million."
+          }
+         ]
+        }
+       ],
+       "why": "Round 23 needs 8,388,608 new people. 23² is only 529."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the kind of growth",
+   "keeps": "the idea of counting steps"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 9,
+   "page": 5,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Method A: its Big O, justified from the code",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Big O of method A",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Justified from the code.** The inner loop is inside the outer loop. Each of the n forms is compared with up to n − 1 later forms, so the worst case makes n(n − 1) ÷ 2 comparisons."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "From 300 forms to 3,000, the worst case of method A grows",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "about",
+         "a": 100,
+         "lo": 100,
+         "hi": 101,
+         "u": "times",
+         "t": [
+          {
+           "v": 10,
+           "say": "Ten times the forms means about 10 × 10 times the comparisons."
+          }
+         ]
+        }
+       ],
+       "why": "44,850 comparisons become 4,498,500."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Method B: its Big O for time, and what it needs",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Big O of method B, for time",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          2
+         ]
+        }
+       ],
+       "why": "One loop looks at each form once."
+      },
+      {
+       "pt": "**What it needs.** Memory for a second list, `seen`, with one place for every household number."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Evaluate the two methods for a block and for the country",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**Numbers for the block.** For 120 households, method A makes at most 7,140 comparisons. That takes no time, and it needs no second list."
+      },
+      {
+       "pt": "**Numbers for the country, method A.** For 1,500,000 households, method A may need 1,124,999,250,000 comparisons: about 31 hours at 10 million a second."
+      },
+      {
+       "pt": "**Numbers for the country, method B.** Method B needs 1,500,000 steps and a list of 1,500,000 true or false values, which is small for a computer."
+      },
+      {
+       "pt": "**A judgement for each size.** Either method will do for the block, and A is simpler. B for the country, because its time grows in step with n. Its extra memory is a fair price."
+      }
+     ],
+     "p": "d"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 5,
+   "parts": [
+    {
+     "say": "Make `has_repeat` count its own comparisons",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Count in the right place.** Start a count at 0 before line 3, and add 1 to it before line 5, so that every comparison is counted."
+      },
+      {
+       "pt": "**Print before each return.** In Python, print the count before line 6 and before line 7. In Java, before line 6 and before line 10."
+      }
+     ],
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "def has_repeat(dishes):",
+        "    n = len(dishes)",
+        "    count = 0",
+        "    for i in range(n):",
+        "        for j in range(i + 1, n):",
+        "            count = count + 1",
+        "            if dishes[i] == dishes[j]:",
+        "                print(count)",
+        "                return True",
+        "    print(count)",
+        "    return False"
+       ],
+       "cap": "has_repeat that counts, in Python",
+       "mark": [
+        3,
+        6,
+        8,
+        10
+       ]
+      },
+      {
+       "t": "p",
+       "x": "On the notice board list it prints 3. On a list of 8 dishes with no repeat it prints 28. In Java the new lines are `int count = 0;`, `count = count + 1;` and `System.out.println(count);`."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 4,
+   "form": "Predict",
+   "marks": 2,
+   "page": 5,
+   "parts": [
+    {
+     "say": "A town of 80,000 households",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The count and the time.** The worst case makes 3,199,960,000 comparisons. At 10 million a second that is 320 seconds: more than 5 minutes."
+      },
+      {
+       "pt": "**What the user sees.** A screen that seems to have hung."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "One timing of 0.04 seconds",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Why one timing cannot show it.** One timing is one point, and Big O is about how the work grows. The time also depends on the computer and on the list, which may be a lucky one."
+      },
+      {
+       "pt": "**What to measure.** Count the comparisons for n, 2n and 4n in the worst case, and see how the count grows."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Exam style",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "Justify the Big O of `has_repeat` for both marks",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**How the loops are joined.** One loop is inside the other."
+      },
+      {
+       "pt": "**How many times each runs.** For each of the n dishes, the inner loop compares it with up to n − 1 later dishes, so the worst case makes about n × n comparisons."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A loop inside a loop is always O(n²).",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A loop inside a loop is O(n²) only if both loops grow with n."
+    }
+   ]
+  },
+  {
+   "say": "An O(n) program always runs faster than an O(n²) program.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "For a large n the O(n) program is faster. For a small n the other one may win."
+    }
+   ]
+  },
+  {
+   "say": "Big O is the number of seconds that a program takes.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Big O says how the number of steps grows when n grows. It does not give a time."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.2.2",
+   "label": "#02-02 · Arrays and lists",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "Why is reading `dishes[5000]` one step?",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The items of a list sit side by side in memory, each in a place of the same size. The computer works out where item 5,000 is with one sum, so it does not walk."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.3.3",
+   "label": "#03-03 · Loops",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "A loop that halves n",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "turns from n = 64",
+         "a": 6
+        },
+        {
+         "k": "num",
+         "l": "turns from n = 128",
+         "a": 7
+        },
+        {
+         "k": "pick",
+         "l": "its Big O",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          1
+         ]
+        }
+       ],
+       "why": "64, 32, 16, 8, 4, 2, 1: six halvings. Twice the n needs one more."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A1",
+   "label": "Blk A1 · Computer fundamentals",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "A computer that is twice as fast",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "about how many dishes it can check",
+         "a": 14141,
+         "lo": 14000,
+         "hi": 14200,
+         "t": [
+          {
+           "v": 20000,
+           "say": "Twice the dishes needs about 4 times the comparisons. The new computer only makes twice as many."
+          }
+         ]
+        }
+       ],
+       "why": "Twice the comparisons allows a list about 1.4 times as long, because 1.4 × 1.4 is about 2."
+      },
+      {
+       "pt": "**Can it check 20,000?** No. Twice the speed gives twice the comparisons in the same time, and the comparisons grow with n²."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B4",
+   "label": "Blk B4 · HL only",
+   "marks": 0,
+   "page": 6,
+   "parts": [],
+   "hl": true
+  }
+ ]
+}

@@ -1,0 +1,1789 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B2.4.4",
+ "door": "B2-0404",
+ "block": "B2",
+ "floor": 4,
+ "flat": 4,
+ "title": "Recursion: functions that call themselves",
+ "level": "HL only",
+ "pages": 6,
+ "goals": [
+  "name the base case and the recursive case of a function that calls itself",
+  "follow the calls down and back up, with the pile of calls that wait",
+  "say where recursion fits a problem, and where a loop is the better tool",
+  "give the limits of recursion: memory for every waiting call, and a depth that is allowed"
+ ],
+ "can": [
+  "name the two cases",
+  "follow the pile of calls",
+  "say where it fits",
+  "give its limits"
+ ],
+ "marks": {
+  "stairs": 34,
+  "doors": 8,
+  "letters": 5,
+  "flat": 47
+ },
+ "next": "B2.4.5",
+ "agak": [
+  {
+   "say": "The tier that goes back first",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "tier",
+       "a": 1,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "The tier that was taken off last goes back first. The worked example shows it."
+  },
+  {
+   "say": "How deep the calls can go in Python",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "calls deep",
+       "a": 1000,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "About 1,000 calls. Python sets this limit itself, and a program can change it."
+  }
+ ],
+ "turn": [
+  {
+   "say": "A tingkat of 4 tiers: `lunch(4)`",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "lines printed",
+       "a": 9,
+       "t": [
+        {
+         "v": 8,
+         "say": "Four lines on the way down, four on the way back, and \"makan!\" in between."
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "l": "the fifth line",
+       "a": [
+        "makan!",
+        "makan"
+       ],
+       "d": "makan!",
+       "t": [
+        {
+         "v": "takeofftier1",
+         "say": "That is the fourth line. Four tiers come off before lunch."
+        },
+        {
+         "v": "putbacktier1",
+         "say": "That is the sixth line. Lunch comes first."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "the pile grows to",
+       "a": 5,
+       "u": "calls",
+       "t": [
+        {
+         "v": 4,
+         "say": "`lunch(0)` is on the pile too, on top of the four calls that wait."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "`lunch(4)`, `lunch(3)`, `lunch(2)`, `lunch(1)` and `lunch(0)` are all on the pile when \"makan!\" is printed."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "What `off(3)` prints",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the three numbers, in order",
+         "a": [
+          "3",
+          "2",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "2",
+            "3"
+           ],
+           "say": "In `off` the print stands before the call, so each call prints on its way down."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What `back(3)` prints",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the three numbers, in order",
+         "a": [
+          "1",
+          "2",
+          "3"
+         ],
+         "t": [
+          {
+           "v": [
+            "3",
+            "2",
+            "1"
+           ],
+           "say": "In `back` the print stands after the call. Nothing is printed until `back(0)` has returned, and then the calls come back, the last one first."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Before `back(3)` prints its first line",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "calls made",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "`back(0)` is a call too. It prints nothing, but it must return before `back(1)` can print."
+          },
+          {
+           "v": 1,
+           "say": "Each call calls again before it prints: `back(3)`, `back(2)`, `back(1)` and `back(0)`."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "`back(3)`, `back(2)`, `back(1)` and `back(0)`. The first line is printed only when `back(0)` has returned."
+    }
+   ],
+   "tag": "where the print sits",
+   "keeps": "the base case and the call"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Like that also can?",
+   "marks": 2,
+   "page": 2,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The two gaps in line 5",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the first gap",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "There is no tier 0. The first tier to go back is tier 1."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the second gap",
+         "a": [
+          "n+1",
+          "1+n"
+         ],
+         "d": "n + 1",
+         "t": [
+          {
+           "v": "n",
+           "say": "`range` stops before its second number. To reach tier n, the gap must be `n + 1`."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "`for tier in range(1, n + 1):` In Java: `for (int tier = 1; tier <= n; tier++)`"
+    },
+    {
+     "say": "The pile of `lunch` for 80 tiers",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "calls",
+         "a": 81,
+         "t": [
+          {
+           "v": 80,
+           "say": "`lunch(0)` is on the pile too: `lunch(80)` down to `lunch(0)`."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the tool",
+   "keeps": "what is printed"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The trace of `lunch(2)`, rows 2 to 5",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "row 2: the line printed",
+         "o": [
+          "take off tier 2",
+          "take off tier 1",
+          "makan!",
+          "put back tier 1",
+          "put back tier 2"
+         ],
+         "a": [
+          1
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 2: printed by",
+         "o": [
+          "lunch(2)",
+          "lunch(1)",
+          "lunch(0)"
+         ],
+         "a": [
+          1
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 3: the line printed",
+         "o": [
+          "take off tier 2",
+          "take off tier 1",
+          "makan!",
+          "put back tier 1",
+          "put back tier 2"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "Lunch comes first. `lunch(0)` must print before any call comes back."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 3: printed by",
+         "o": [
+          "lunch(2)",
+          "lunch(1)",
+          "lunch(0)"
+         ],
+         "a": [
+          2
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 4: the line printed",
+         "o": [
+          "take off tier 2",
+          "take off tier 1",
+          "makan!",
+          "put back tier 1",
+          "put back tier 2"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "The call that waited last goes on first. That is `lunch(1)`, so tier 1 goes back before tier 2."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 4: printed by",
+         "o": [
+          "lunch(2)",
+          "lunch(1)",
+          "lunch(0)"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The call that waited last goes on first. That is `lunch(1)`, so tier 1 goes back before tier 2."
+          },
+          {
+           "v": 2,
+           "say": "`lunch(0)` has finished. The call below it, `lunch(1)`, goes on from line 7."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 5: the line printed",
+         "o": [
+          "take off tier 2",
+          "take off tier 1",
+          "makan!",
+          "put back tier 1",
+          "put back tier 2"
+         ],
+         "a": [
+          4
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 5: printed by",
+         "o": [
+          "lunch(2)",
+          "lunch(1)",
+          "lunch(0)"
+         ],
+         "a": [
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "row 2: waiting below it",
+         "o": [
+          "none",
+          "lunch(2)",
+          "lunch(1)",
+          "lunch(2), lunch(1)",
+          "lunch(1), lunch(2)",
+          "lunch(2), lunch(1), lunch(0)"
+         ],
+         "a": [
+          1
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 3: waiting below it",
+         "o": [
+          "none",
+          "lunch(2)",
+          "lunch(1)",
+          "lunch(2), lunch(1)",
+          "lunch(1), lunch(2)",
+          "lunch(2), lunch(1), lunch(0)"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "When `lunch(0)` prints, two calls are still waiting below it. Each has a line left to run."
+          },
+          {
+           "v": 4,
+           "say": "Bottom first: `lunch(2)` was called first, so it is at the bottom of the pile."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 4: waiting below it",
+         "o": [
+          "none",
+          "lunch(2)",
+          "lunch(1)",
+          "lunch(2), lunch(1)",
+          "lunch(1), lunch(2)",
+          "lunch(2), lunch(1), lunch(0)"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "`lunch(1)` is the call that is running in this row. Only `lunch(2)` waits below it."
+          },
+          {
+           "v": 0,
+           "say": "The run is not over. `lunch(2)` still waits, with one line left to print."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 5: waiting below it",
+         "o": [
+          "none",
+          "lunch(2)",
+          "lunch(1)",
+          "lunch(2), lunch(1)",
+          "lunch(1), lunch(2)",
+          "lunch(2), lunch(1), lunch(0)"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "`lunch(2)` is the call that is running in this row. Nothing waits below it."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "row",
+        "the line printed",
+        "printed by",
+        "waiting below it, bottom first"
+       ],
+       "rows": [
+        [
+         "1",
+         "take off tier 2",
+         "lunch(2)",
+         "none"
+        ],
+        [
+         "2",
+         "take off tier 1",
+         "lunch(1)",
+         "lunch(2)"
+        ],
+        [
+         "3",
+         "makan!",
+         "lunch(0)",
+         "lunch(2), lunch(1)"
+        ],
+        [
+         "4",
+         "put back tier 1",
+         "lunch(1)",
+         "lunch(2)"
+        ],
+        [
+         "5",
+         "put back tier 2",
+         "lunch(2)",
+         "none"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The line at which every waiting call stopped",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "in Python, line",
+         "a": 6
+        },
+        {
+         "k": "num",
+         "l": "in Java, line",
+         "a": 7
+        }
+       ]
+      }
+     ],
+     "why": "Each waiting call stopped at its own call of `lunch(n - 1)`. It goes on from the line after it."
+    }
+   ],
+   "tag": "how the trace is kept",
+   "keeps": "the code; 2 tiers"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The first four lines of `lunch(1)`, with `return` deleted",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line 1",
+         "o": [
+          "take off tier 1",
+          "makan!",
+          "put back tier 1",
+          "take off tier 0",
+          "put back tier 0",
+          "take off tier -1",
+          "nothing: it has stopped"
+         ],
+         "a": [
+          0
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 2",
+         "o": [
+          "take off tier 1",
+          "makan!",
+          "put back tier 1",
+          "take off tier 0",
+          "put back tier 0",
+          "take off tier -1",
+          "nothing: it has stopped"
+         ],
+         "a": [
+          1
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line 3",
+         "o": [
+          "take off tier 1",
+          "makan!",
+          "put back tier 1",
+          "take off tier 0",
+          "put back tier 0",
+          "take off tier -1",
+          "nothing: it has stopped"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Without `return`, the call does not end after \"makan!\". It runs on to line 5."
+          },
+          {
+           "v": 6,
+           "say": "Without `return`, the call does not end after \"makan!\". It runs on to line 5."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 4",
+         "o": [
+          "take off tier 1",
+          "makan!",
+          "put back tier 1",
+          "take off tier 0",
+          "put back tier 0",
+          "take off tier -1",
+          "nothing: it has stopped"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "`lunch(0)` has now called `lunch(-1)`, which prints first."
+          },
+          {
+           "v": 2,
+           "say": "Without `return`, the call does not end after \"makan!\". It runs on to line 5."
+          },
+          {
+           "v": 6,
+           "say": "Without `return`, the call does not end after \"makan!\". It runs on to line 5."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Why the calls do not stop by themselves",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "After \"makan!\" the call does not end. It goes on to the lines below, so `lunch(0)` calls `lunch(-1)`, and n moves away from 0. Python ends it with `RecursionError`, and Java with `StackOverflowError`."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "one word",
+   "keeps": "every other line",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The table",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "10 tiers: calls made",
+         "a": 11,
+         "t": [
+          {
+           "v": 10,
+           "say": "`lunch(0)` is a call too."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "10 tiers: lines printed",
+         "a": 21,
+         "t": [
+          {
+           "v": 20,
+           "say": "Each tier gives two lines, and \"makan!\" is one more."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "10 tiers: tallest pile",
+         "a": 11,
+         "t": [
+          {
+           "v": 10,
+           "say": "`lunch(0)` is a call too."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "500 tiers: calls made",
+         "a": 501,
+         "t": [
+          {
+           "v": 500,
+           "say": "`lunch(0)` is a call too."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "500 tiers: lines printed",
+         "a": 1001,
+         "t": [
+          {
+           "v": 1000,
+           "say": "Each tier gives two lines, and \"makan!\" is one more."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "500 tiers: tallest pile",
+         "a": 501,
+         "t": [
+          {
+           "v": 500,
+           "say": "`lunch(0)` is a call too."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "n tiers: calls made",
+         "a": [
+          "n+1",
+          "1+n"
+         ],
+         "d": "n + 1",
+         "t": [
+          {
+           "v": "n",
+           "say": "`lunch(0)` is a call too."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "n tiers: lines printed",
+         "a": [
+          "2n+1",
+          "2*n+1",
+          "1+2n",
+          "n*2+1",
+          "2(n)+1",
+          "n+n+1"
+         ],
+         "d": "2n + 1",
+         "t": [
+          {
+           "v": "2n",
+           "say": "Each tier gives two lines, and \"makan!\" is one more."
+          },
+          {
+           "v": "2*n",
+           "say": "Each tier gives two lines, and \"makan!\" is one more."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "n tiers: tallest pile",
+         "a": [
+          "n+1",
+          "1+n"
+         ],
+         "d": "n + 1",
+         "t": [
+          {
+           "v": "n",
+           "say": "`lunch(0)` is a call too."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "tiers in the tingkat",
+        "3",
+        "10",
+        "500",
+        "n"
+       ],
+       "rows": [
+        [
+         "calls made",
+         "4",
+         "11",
+         "501",
+         "n + 1"
+        ],
+        [
+         "lines printed",
+         "7",
+         "21",
+         "1,001",
+         "2n + 1"
+        ],
+        [
+         "tallest pile, in calls",
+         "4",
+         "11",
+         "501",
+         "n + 1"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "What `lunch(5000)` prints in Python before it stops",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "About 1,000 lines, from \"take off tier 5000\" down. It never prints \"makan!\" or \"put back\", because the pile reaches the limit on the way down. Then it stops with `RecursionError`."
+      }
+     ]
+    }
+   ],
+   "label": "Agak-agak, then count",
+   "tag": "the size",
+   "keeps": "the code"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 3,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "No tiers, and −1 tiers",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**`lunch(-1)`: cannot.** −1 is not 0, and each call goes one further from 0: −2, −3 and so on. The base case is never reached, so the pile grows until the error.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "`lunch(0)` prints",
+         "o": [
+          "makan!",
+          "take off tier 0",
+          "nothing",
+          "an error"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "The base case does one thing before it returns: it prints \"makan!\"."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**One line changed.** `if n <= 0:` in Python, or `if (n <= 0) {` in Java. Line 2 now stops every n that is 0 or less."
+      }
+     ]
+    }
+   ],
+   "tag": "the first call",
+   "keeps": "the code"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 2,
+   "page": 3,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Where the call stood among the three lines",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "X: the call was the",
+         "o": [
+          "first",
+          "second",
+          "third"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "In X, \"makan!\" is the first line. So every call called again before it printed anything."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Y: the call was the",
+         "o": [
+          "first",
+          "second",
+          "third"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In Y, \"makan!\" is the last line. So every call finished its two prints before it called."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "In X nothing is printed before the calls reach the base case, so \"makan!\" comes first. In Y each call finishes its prints before it calls, so \"makan!\" comes last."
+    }
+   ],
+   "tag": "the direction of the question",
+   "keeps": "2 tiers; the same three lines"
+  },
+  {
+   "q": 8,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 3,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The gap in line 7",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the gap",
+         "a": [
+          "depth+1",
+          "1+depth"
+         ],
+         "d": "depth + 1",
+         "t": [
+          {
+           "v": "depth",
+           "say": "Then every line would be pushed by the same amount. Each call that is one deeper needs one more step."
+          },
+          {
+           "v": "depth-1",
+           "say": "The first call has depth 0. A deeper call has more calls waiting below it, not fewer."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Why \"put back tier 1\" stands exactly under \"take off tier 1\"",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The same call prints both lines: `lunch(1, 1)`. It kept its own `depth`, and so its own `pad`, while it waited for `lunch(0, 2)`."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "a second input",
+   "keeps": "the tingkat and its three lines"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Quicksort on the two sides",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "left side: its pivot",
+         "a": 30,
+         "t": [
+          {
+           "v": 36,
+           "say": "The pivot is the last pair of the side. The left side is 36, 25, 30."
+          },
+          {
+           "v": 25,
+           "say": "The pivot is the last pair of the side. The left side is 36, 25, 30."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "left side: looks",
+         "a": 2
+        },
+        {
+         "k": "num",
+         "l": "right side: its pivot",
+         "a": 44,
+         "t": [
+          {
+           "v": 41,
+           "say": "The pivot is the last pair of the side. The right side is 41, 44."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "right side: looks",
+         "a": 1
+        },
+        {
+         "k": "num",
+         "l": "looks in all",
+         "a": 8,
+         "t": [
+          {
+           "v": 3,
+           "say": "Count round 1 as well: 5 + 2 + 1."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Left side: pivot 30, then 25 on its left and 36 on its right, in 2 looks. Right side: pivot 44, then 41 on its left, in 1 look. In all 5 + 2 + 1 = 8 looks. Selection sort takes 15."
+    },
+    {
+     "say": "Why a side with one pair, or with none, needs no call",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "One pair, or no pair, is already in order. There is nothing left to sort."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "How you can be sure that the sorting ends",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Each side leaves out the pivot, so it is shorter than the row it came from. The sides get shorter with every call, until each has one pair or none: the base case."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the job",
+   "keeps": "base case and smaller problem"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Translate",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "What `echo(\"HELLO\")` prints",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the five lines, in order",
+         "a": [
+          "HELLO",
+          "ELLO",
+          "LLO",
+          "LO",
+          "O"
+         ],
+         "t": [
+          {
+           "v": [
+            "HELLO",
+            "HELL",
+            "HEL",
+            "HE",
+            "H"
+           ],
+           "say": "`word[1:]` drops the first letter, not the last."
+          },
+          {
+           "v": [
+            "O",
+            "LO",
+            "LLO",
+            "ELLO",
+            "HELLO"
+           ],
+           "say": "The print stands before the call, so the longest word is printed first."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The two gaps in the Java",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line 2",
+         "o": [
+          "word.length()",
+          "word.isEmpty()",
+          "word.charAt(0)",
+          "word.substring(1)"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "`word.length()` is a number, and `if` needs true or false. `word.length() == 0` would work, and `word.isEmpty()` says the same."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line 6",
+         "o": [
+          "word.length()",
+          "word.isEmpty()",
+          "word.charAt(0)",
+          "word.substring(1)"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "`word.charAt(0)` is the first letter alone. The call needs the rest of the word."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Also right in line 2: `word.length() == 0` or `word.equals(\"\")`. The two phrases too many are `word.length()` and `word.charAt(0)`."
+    }
+   ],
+   "tag": "the data",
+   "keeps": "base case and smaller problem"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 8,
+   "page": 5,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The base case and the recursive case of `wash`",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Base case.** `floor == 0`, in lines 2 to 4 of the Python. It prints \"water off\" and returns without a call."
+      },
+      {
+       "pt": "**Recursive case.** `wash(floor - 1)`: the call for the block that is one floor lower, between the two prints."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The output of `wash(2)`",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line 1",
+         "o": [
+          "wash floor 2",
+          "wash floor 1",
+          "wash floor 0",
+          "water off",
+          "take sign 2",
+          "take sign 1",
+          "take sign 0"
+         ],
+         "a": [
+          0
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 2",
+         "o": [
+          "wash floor 2",
+          "wash floor 1",
+          "wash floor 0",
+          "water off",
+          "take sign 2",
+          "take sign 1",
+          "take sign 0"
+         ],
+         "a": [
+          1
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 3",
+         "o": [
+          "wash floor 2",
+          "wash floor 1",
+          "wash floor 0",
+          "water off",
+          "take sign 2",
+          "take sign 1",
+          "take sign 0"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "`wash(0)` is the base case. It prints \"water off\" and returns before line 5."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line 4",
+         "o": [
+          "wash floor 2",
+          "wash floor 1",
+          "wash floor 0",
+          "water off",
+          "take sign 2",
+          "take sign 1",
+          "take sign 0"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "The call that waited last goes on first. That is `wash(1)`, so sign 1 is taken first."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 5",
+         "o": [
+          "wash floor 2",
+          "wash floor 1",
+          "wash floor 0",
+          "water off",
+          "take sign 2",
+          "take sign 1",
+          "take sign 0"
+         ],
+         "a": [
+          4
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "How the computer knows which sign to take first",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The stack keeps the calls.** Each call that waits is kept on the call stack, with its own value of `floor` and its own place in the code."
+      },
+      {
+       "pt": "**Last in, first out.** `wash(1)` was the last call to wait, so it goes on first and takes sign 1."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "One advantage and one limitation of recursion here",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Advantage**, one of these: the code follows the rule as it is said. No second loop is needed, because the stack remembers the floors on the way back up."
+      },
+      {
+       "pt": "**Limitation**, one of these: every waiting call takes memory, so a very tall block can overflow the stack. A call takes more time than one turn of a loop."
+      }
+     ],
+     "p": "d"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 4,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 5,
+   "parts": [
+    {
+     "say": "Why B6 can never be worked out",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "B6 is inside its own range. To work out B6 the spreadsheet must first know B6: the rule uses itself and has no base case."
+      }
+     ]
+    },
+    {
+     "say": "Why a warning is better than a spreadsheet that keeps trying",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A warning tells the treasurer what to fix: the range should end at B5. A spreadsheet that kept trying would never show a total, or it would show a wrong one."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 5,
+   "parts": [
+    {
+     "say": "Why `lunch(3)` cannot work with one fixed place in memory",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "`lunch(3)` is still waiting when `lunch(2)` starts. With one fixed place, `lunch(2)` would write its n and its place to go back to over those of `lunch(3)`, which are needed later for \"put back tier 3\"."
+      }
+     ]
+    },
+    {
+     "say": "What each call gets",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Its own frame on a stack: its own values and its own place to go back to."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Compare",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "One thing about `lunch` that the dolls do not show",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "One of these: the dolls only get smaller, and do nothing on the way back, so they have no \"put back\" lines. Nothing in the dolls waits. The dolls are all there at the start, and calls are made one at a time."
+      }
+     ]
+    },
+    {
+     "say": "A picture of your own",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Any fair picture earns the mark. Two examples: plates stacked for washing and put away from the top. A walk into a dead-end lane and back out."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "Why `lunch(n)` stops for every whole number n from 0 up",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Every call makes one call with n − 1, a whole number that is exactly one smaller. From any whole number that is 0 or more, n steps down reach 0 exactly, and `lunch(0)` makes no call."
+      }
+     ]
+    },
+    {
+     "say": "`lunch(2.5)` in Python",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "2.5 goes to 1.5, to 0.5 and then to −0.5. It steps over 0 and is never equal to it, so the calls end only in `RecursionError`.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "does your reason still hold?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The lines after the recursive call never run.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "They run when the call comes back. Each waiting call goes on from the line after its call."
+    }
+   ]
+  },
+  {
+   "say": "A function with a base case always stops.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It stops only when every call moves towards the base case and can reach it. `lunch(-1)` has a base case and never reaches it."
+    }
+   ]
+  },
+  {
+   "say": "When the base case is reached, the whole run is over.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The base case ends one call, the last one. Every waiting call still has lines to run, the last one first."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.2.3",
+   "label": "#02-03 · Stacks",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The pile of calls of `lunch(3)`, as a stack",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "pushed first",
+         "o": [
+          "lunch(3)",
+          "lunch(2)",
+          "lunch(1)",
+          "lunch(0)"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "`lunch(0)` is the last call to be made, so it is pushed last."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "popped first",
+         "o": [
+          "lunch(3)",
+          "lunch(2)",
+          "lunch(1)",
+          "lunch(0)"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A stack is last in, first out. `lunch(3)` went in first, so it comes out last."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.4.1",
+   "label": "#04-01 · Big O",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "`lunch` with two calls of `lunch(n - 1)`",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`lunch(10)` makes",
+         "a": 2047,
+         "u": "calls",
+         "t": [
+          {
+           "v": 1023,
+           "say": "Three tiers make 15 calls, which is 2⁴ − 1. Ten tiers make 2¹¹ − 1."
+          },
+          {
+           "v": 2048,
+           "say": "One less: 1 + 2 + 4 + … + 1,024."
+          },
+          {
+           "v": 50,
+           "say": "The calls about double with every tier. They do not grow in step with n."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the pile is never taller than",
+         "a": 11,
+         "u": "calls",
+         "t": [
+          {
+           "v": 2047,
+           "say": "Many calls do not mean a tall pile. A call leaves the pile when it returns."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The second call starts only when the first has returned and left the pile. So the pile holds one chain of waiting calls at a time, however many calls are made in all."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A1.1.4",
+   "label": "#01-04 · Primary memory",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "A stack overflow while most of the RAM is free",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The pile has its own share of memory. It is set when the program starts, and it is much smaller than the RAM. So it is full long before the RAM is."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B4.1.4",
+   "label": "#01-04 · Binary search trees",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "A binary tree printed in order: its base case",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "a tree that is",
+         "a": [
+          "empty",
+          "null",
+          "none",
+          "nothing"
+         ],
+         "d": "empty: it has no node",
+         "t": [
+          {
+           "v": "aleaf",
+           "say": "A leaf still has a node to print. The tree that needs no call is the one with no node."
+          },
+          {
+           "v": "leaf",
+           "say": "A leaf still has a node to print. The tree that needs no call is the one with no node."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "hl": true
+  }
+ ],
+ "hl": true,
+ "relak": [
+  {
+   "say": "Lift notice: the story has a recursive case and no base case. Give it one",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Any ending that stops the story. One example: \"... until the young monk fell asleep.\" A base case is a telling that makes no further telling."
+    }
+   ]
+  }
+ ]
+}

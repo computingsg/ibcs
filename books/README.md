@@ -6,7 +6,7 @@ estate, and a learner practises it by changing one thing at a time and by lookin
 points of view.
 
 **What exists today:** a blueprint of all 112 flats, the design of the pages, the booklet of the first floor,
-and two typeset samples.
+two typeset samples, and the pages on the site that mark the first floor.
 
 - [Blk B2, floor 04: Algorithms](booklets/same-same-but-different-blk-b2-floor-04.pdf): the first booklet, 46
   pages. A cover with the directory of the floor, the opener of the block, a guide to the estate, five flats
@@ -19,9 +19,11 @@ and two typeset samples.
 - [Polling or interrupts?](sample/same-same-but-different-sample-flat-a1-0304.pdf) (A1.3.4): five pages. A flat of
   four pages with no code, and its key plan.
 
-The QR code on a flat opens [computing.sg/ibcs/books/](https://computing.sg/ibcs/books/), which is `index.html`
-in this folder. It lists the booklet and the samples. The answers and practice for each flat are added there
-floor by floor, and Blk B2 floor 04 comes first.
+The QR code on a flat opens that flat's page on the site, such as
+[computing.sg/ibcs/books/?u=B2.4.2](https://computing.sg/ibcs/books/?u=B2.4.2). The learner types what is
+written in the book, and the page marks it: see [The site](#the-site). Blk B2 floor 04 is open, with its five
+flats and its block party. [computing.sg/ibcs/books/](https://computing.sg/ibcs/books/) takes a door code and
+lists the booklet and the samples. Practice with fresh questions and the two labs are still to come.
 
 ## The estate
 
@@ -50,10 +52,11 @@ for an SL build. Run `node books/tools/check.js` to see the table for each block
 | `blueprint/settings.json` | The register of settings, so that no case from another computing.sg course is used again |
 | `code/` | The listings that the pages print, in Python and Java, the model of the doorbell in flat A1.3.4, and one script for each flat that runs them (`run_java.py` runs the Java beside the Python) |
 | `typeset/` | The page design (`theme.typ`), the builder that makes a flat's fixed parts from its plan (`flat.typ`), the pages that a booklet and a sample share (`front.typ`: the cover of a floor, the opener of a block, the guide to the estate, the page on how it was made), one file for each flat that is written (`flats/`) and for each block party (`parties/`), the two samples (`sample.typ` and `sample-a1.typ`), the booklet of a floor (`floor-b2-04.typ`), the art, and the generated data in `gen/` |
-| `tools/` | `build.sh` builds everything, `check.js` checks the blueprint, `check-pages.js` checks the made pages against the plans, `add-settings.py` copies a plan's settings into the register, `make-qr.py` writes the QR codes, `get-fonts.sh` downloads the fonts, `keep-unchanged.py` puts back a PDF whose pages did not change |
+| `tools/` | `build.sh` builds everything, `check.js` checks the blueprint, `check-pages.js` checks the made pages against the plans, `check-site.js` checks the site's marking data against the plans, `test-site.js` tests the site's pages in a browser, `add-settings.py` copies a plan's settings into the register, `make-qr.py` writes the QR codes, `get-fonts.sh` downloads the fonts, `make-web-fonts.py` cuts the fonts down for the site, `keep-unchanged.py` puts back a PDF whose pages did not change |
+| `site/` | The pages on the site: `book.js` draws and marks a flat or a party, `book.css` is the look of the book on a screen, `sims.js` runs the printed sorts on a row that a learner makes up, `data/` has one file of marking data for each open flat and party, and `fonts/` has the web fonts. [site/README.md](site/README.md) describes the data |
 | `booklets/` | The built booklets, one for each floor that is complete |
 | `sample/` | The built sample pages |
-| `index.html` | The page that the QR codes open |
+| `index.html` | The one page of the site. With `?u=B2.4.2` it is the page of that flat, and with no code it is the landing page |
 
 ## Build
 
@@ -61,7 +64,7 @@ for an SL build. Run `node books/tools/check.js` to see the table for each block
 sh books/tools/build.sh
 ```
 
-This needs Node, Python 3, a JDK, [Typst](https://typst.app) 0.15, curl and sha256sum. It does five things:
+This needs Node, Python 3, a JDK, [Typst](https://typst.app) 0.15, curl and sha256sum. It does six things:
 
 1. `node books/tools/check.js` compares `flats.json` with the site's own syllabus map in `content/modules.js`,
    works out each flat's class time and page limit, checks every flat map against the rules of a flat and
@@ -84,6 +87,8 @@ This needs Node, Python 3, a JDK, [Typst](https://typst.app) 0.15, curl and sha2
 5. `node books/tools/check-pages.js` reads back what Typst made and compares it with the plan: the number of
    pages, the order of the questions, their landings, the marks of every part, the doors and the letters,
    and the same for a block party. It also prints how many millimetres are left at the foot of each page.
+6. `node books/tools/check-site.js` compares the site's marking data with the plans, and runs `site/sims.js`
+   against the printed Python.
 
 Typst writes the time into every PDF, so the build ends with `python3 books/tools/keep-unchanged.py`: it puts
 back each sample and each booklet whose pages look the same as before.
@@ -103,6 +108,44 @@ back each sample and each booklet whose pages look the same as before.
   use and the estate's own list does not have. Add each one to `blueprint/registers.json` too.
 - **The key plans** come after the block party, for the teacher. They hold no answers.
 
+## The site
+
+The site does not repeat the book. A learner works on paper, then opens the flat's page with the QR code or
+the door code, types what is in the book and presses Check.
+
+- **What the page marks.** A blank with one right answer (a number, a row of items, a choice, a short piece
+  of code) is marked by the page. An answer in words is not: the page shows a model answer as points, and the
+  learner ticks the points that the answer has. A wrong answer that we expected gets its own hint.
+- **Answers come after an attempt.** "Show the answers" appears after the first Check. A mark won after a
+  wrong first check is shown apart, as a mark "on a second look", and is not added to the total. This is a
+  nudge and not a lock: the data files are public, and anyone can read them.
+- **Double confirm.** The page adds up the marks by landing, and sets them against the flat's "I can" lines.
+  A flat's window lights when its stairs are marked. A block party says which flat each mark came from, and
+  the window of a flat lights there only when every mark from that flat is won.
+- **Nothing to sign in to.** Answers and marks are kept in the browser (`localStorage`, key `ssbd.v1`) and
+  are not sent anywhere. The landing page can save them to a file, load them on another device and clear them.
+- **The same rules as the rest of the site.** A Content Security Policy with no inline script and no script
+  from another site, the fonts of the book as web fonts from this folder, a light and a dark look, and pages
+  that work from a phone to a desktop and with the keyboard alone.
+
+`site/data/` is made by a step that is kept out of this repository, because it starts from the teacher's mark
+schemes. That step runs the printed code again for every number, takes each question's tag, form and marks
+from the plan and its page from the typeset pages, and refuses to write a file that disagrees with either.
+What it writes can be checked here:
+
+```sh
+node books/tools/check-site.js          # the data against the plans, and sims.js against the printed Python
+node books/tools/test-site.js           # every open page in a real browser (needs Playwright with Chromium)
+node books/tools/test-site.js B2.4.3    # one flat or party
+```
+
+The browser test types every stored answer into the real page and expects full marks, tries every trap and
+expects its hint, answers everything wrong and expects no marks and no answer before it is asked for. For a
+party it also loses one mark from each flat in turn and expects only that flat's window to stay dark.
+
+After a change to `book.js`, `book.css`, `sims.js` or the data, change the `?v=` stamp in `index.html`.
+`python3 books/tools/make-web-fonts.py` makes `site/fonts/` again from the fonts of the book.
+
 ## Add a flat
 
 1. Search for each setting first (see the rules below). Then write the flat's plan as
@@ -112,6 +155,8 @@ back each sample and each booklet whose pages look the same as before.
 4. Write its pages as `typeset/flats/<door code>.typ`. Start from a flat of the same size, end each page with
    `#page-end()`, and add the flat to the booklet of its floor.
 5. Build. The build fails if the pages and the plan differ.
+6. For the site, its marking data goes into `site/data/` and its line into `site/data/index.json` (see
+   [The site](#the-site)). Then run `check-site.js` and `test-site.js`, and change the `?v=` stamp.
 
 ## Add a block party
 
@@ -123,8 +168,8 @@ because choosing the method is part of the question.
    no form is asked twice, one question is exam style, the questions for SL come first and draw on no flat
    that is HL only, and the time is 1.5 minutes a mark.
 2. Give the key answers a box with a thick edge (`count-box`), and print the total of the boxes for SL and
-   for HL. A learner adds up the boxes and checks the work without seeing an answer. The totals are checked
-   outside this repository, with the answers.
+   for HL. A learner adds up the boxes and checks the work without seeing an answer. Put the totals in the
+   plan as `box_totals`: `check-site.js` adds up the boxes in the site's data and compares.
 3. Write the pages as `typeset/parties/<block>-<floor>.typ` with `party("B2.4")` from `flat.typ`, and add the
    party and its key plan to the booklet of the floor.
 
@@ -134,8 +179,10 @@ because choosing the method is part of the question.
   references only. Nothing is copied from the IB's guide, specimen papers or case study.
 - **Not an IB publication.** This work has been developed independently from and is not endorsed by the
   International Baccalaureate (IB). The title of a book does not use the IB's name.
-- **No answers here.** Answers, mark schemes and the scripts that check them are kept out of this repository.
-  Teachers can ask for them.
+- **Short answers only.** `site/data/` holds the short answer to each question and the points that earn its
+  marks, because the page marks in the browser. The teacher's mark schemes, with the other answers to accept
+  and the common errors, and the scripts that check them are kept out of this repository. Teachers can ask
+  for them. The plans, the listings and the sources of the pages hold no answers.
 - **Code that runs.** Every listing on a page is a file in `code/`, and every number on a page comes from running it.
 - **New settings only.** Before a setting goes into a flat, search `blueprint/settings.json`, the other
   computing.sg sites and the H2, G3 and G0 books. A flat may build on its own lesson on this site, and says so.

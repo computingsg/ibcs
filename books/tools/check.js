@@ -135,7 +135,8 @@ for (const file of maps) {
 /* 5b. Every block party that has a plan follows the rules of a party: the mixed review at the end of a floor.
        It has two pages, its questions draw on every flat of the floor and most of them on two flats or more,
        no form is asked twice, and the questions for SL come first and draw on no flat that is HL only.
-       Answers are not kept in this repository, so the totals of the boxes are checked elsewhere. */
+       A plan holds no answers. tools/check-site.js adds up the boxes with a thick edge in the site's data and
+       compares them with box_totals here. */
 const partyDir = path.join(books, 'blueprint', 'parties');
 const partyFiles = fs.existsSync(partyDir) ? fs.readdirSync(partyDir).filter((f) => f.endsWith('.json')).sort() : [];
 const partied = new Set();

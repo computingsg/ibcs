@@ -30,5 +30,8 @@ build floor-b2-04 booklets/same-same-but-different-blk-b2-floor-04
 # the pages against the plan: pages, questions, marks, doors, letters, and the block party
 node tools/check-pages.js typeset/sample.typ typeset/floor-b2-04.typ
 
+# the site's marking data against the plans, and the sorts that the site runs against the printed Python
+node tools/check-site.js
+
 # Typst writes the time into each PDF. Put back the samples and booklets whose pages did not change.
 if command -v pdftoppm >/dev/null && python3 -c "import PIL" 2>/dev/null; then python3 tools/keep-unchanged.py; fi

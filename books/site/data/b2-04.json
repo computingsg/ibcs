@@ -1,0 +1,989 @@
+{
+ "v": 1,
+ "kind": "party",
+ "code": "B2.4",
+ "door": "B2-04",
+ "block": "B2",
+ "floor": 4,
+ "title": "Floor 04, all together",
+ "pages": 2,
+ "time": {
+  "sl": "30 minutes",
+  "hl": "40 minutes"
+ },
+ "marks": {
+  "sl": 20,
+  "hl": 6
+ },
+ "boxes": {
+  "sl": 70,
+  "all": 95
+ },
+ "flats": [
+  "B2.4.1",
+  "B2.4.2",
+  "B2.4.3",
+  "B2.4.4",
+  "B2.4.5"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "form": "Compare",
+   "marks": 6,
+   "page": 1,
+   "from": [
+    "B2.4.1",
+    "B2.4.2",
+    "B2.4.3"
+   ],
+   "parts": [
+    {
+     "say": "64 pairs",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "looks, going pair by pair",
+         "a": 64,
+         "t": [
+          {
+           "v": 63,
+           "say": "In the worst case the pair you want is the last one you look at."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "looks, by halving",
+         "a": 7,
+         "t": [
+          {
+           "v": 6,
+           "say": "Halve 64 six times and one pair is left. That pair still needs a look."
+          },
+          {
+           "v": 32,
+           "say": "One look throws half away. Keep halving: 64, 32, 16, 8, 4, 2, 1."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B2.4.2"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "comparisons by selection sort",
+         "a": 2016,
+         "t": [
+          {
+           "v": 4096,
+           "say": "The walks get shorter each time: 63 + 62 + … + 1, which is 64 × 63 ÷ 2."
+          },
+          {
+           "v": 4032,
+           "say": "Each two pairs are compared once: 64 × 63 ÷ 2."
+          },
+          {
+           "v": 63,
+           "say": "That is the first pass only."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.4.3"
+       ]
+      }
+     ],
+     "why": "Going pair by pair: all 64. Selection sort: 64 × 63 ÷ 2 = 2,016. By halving: 64, 32, 16, 8, 4, 2, 1 is 7 looks."
+    },
+    {
+     "say": "128 pairs",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "looks, going pair by pair",
+         "a": 128
+        },
+        {
+         "k": "num",
+         "l": "comparisons by selection sort",
+         "a": 8128,
+         "t": [
+          {
+           "v": 4032,
+           "say": "Twice the pairs do not mean twice the work here. Selection sort is O(n²): about four times the comparisons."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "looks, by halving",
+         "a": 8,
+         "t": [
+          {
+           "v": 14,
+           "say": "Twice the pairs do not mean twice the work here. One more look halves the row again."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B2.4.1"
+       ]
+      }
+     ],
+     "why": "Twice the pairs: twice the looks pair by pair, about four times the comparisons of selection sort, and one more look by halving."
+    },
+    {
+     "say": "It grows as",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "going pair by pair",
+         "o": [
+          "n",
+          "n²",
+          "log n"
+         ],
+         "a": [
+          0
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "selection sort",
+         "o": [
+          "n",
+          "n²",
+          "log n"
+         ],
+         "a": [
+          1
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "by halving",
+         "o": [
+          "n",
+          "n²",
+          "log n"
+         ],
+         "a": [
+          2
+         ]
+        }
+       ],
+       "src": [
+        "B2.4.1"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "12 pairs that are already in order: the comparisons",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "selection sort",
+         "a": 66,
+         "t": [
+          {
+           "v": 11,
+           "say": "Selection sort does not check. It makes every pass: 11 + 10 + … + 1."
+          },
+          {
+           "v": 0,
+           "say": "A sort cannot know that the row is in order without comparing."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "bubble sort",
+         "a": 66,
+         "t": [
+          {
+           "v": 11,
+           "say": "The plain bubble sort does not check. It makes every pass: 11 + 10 + … + 1."
+          },
+          {
+           "v": 0,
+           "say": "A sort cannot know that the row is in order without comparing."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.4.3"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bubble sort that stops after a pass with no swap",
+         "a": 11,
+         "t": [
+          {
+           "v": 12,
+           "say": "Twelve pairs have eleven neighbours to compare."
+          },
+          {
+           "v": 0,
+           "say": "It must walk along the row once to learn that nothing needs a swap."
+          },
+          {
+           "v": 66,
+           "say": "The first walk makes no swap, so the function stops after it."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B2.4.3"
+       ]
+      }
+     ],
+     "why": "Selection sort and the plain bubble sort make the same 66 comparisons on a row that is already in order, because neither checks. With the flag, bubble sort stops after one walk of 11."
+    }
+   ]
+  },
+  {
+   "q": 2,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 1,
+   "from": [
+    "B2.4.2"
+   ],
+   "parts": [
+    {
+     "say": "The search that left each trail",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "trail A",
+         "o": [
+          "linear search",
+          "binary search",
+          "neither"
+         ],
+         "a": [
+          0
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "trail B",
+         "o": [
+          "linear search",
+          "binary search",
+          "neither"
+         ],
+         "a": [
+          1
+         ]
+        }
+       ],
+       "src": [
+        "B2.4.2"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "trail C",
+         "o": [
+          "linear search",
+          "binary search",
+          "neither"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "A linear search may start at either end. This one starts at the last door and reads door by door."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "trail D",
+         "o": [
+          "linear search",
+          "binary search",
+          "neither"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "It starts like one. Look at footprint 3: would a binary search go back into the half that it threw away?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.4.2"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Trail C is a linear search from the last door. Trail D is no search at all."
+    },
+    {
+     "say": "The footprint that no search could leave",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "After its first two doors, 109 and 115, a binary search has thrown away every door up to 109 for good, so it never goes back to 107. A linear search reads the doors one after another, so it cannot jump there either.",
+       "f": [
+        {
+         "k": "num",
+         "l": "on trail D, footprint",
+         "a": 3
+        }
+       ],
+       "src": [
+        "B2.4.2"
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The flat numbers that fit trail B",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "flat numbers",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "Flat 112 is found at the fourth door. A search for a flat that is not on the corridor can stop after the same four doors."
+          },
+          {
+           "v": 2,
+           "say": "There is one more. Which flat numbers are missing between 112 and 115?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B2.4.2"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Flat 112 is found at the fourth door. Flats 113 and 114 are not on the corridor, and a search for either of them stops after the same four doors."
+    }
+   ]
+  },
+  {
+   "q": 3,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 1,
+   "from": [
+    "B2.4.1",
+    "B2.4.3"
+   ],
+   "parts": [
+    {
+     "say": "Joining the two rows",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "looks",
+         "a": 5,
+         "t": [
+          {
+           "v": 8,
+           "say": "When one row is empty, the rest move across without a look."
+          },
+          {
+           "v": 7,
+           "say": "Join these two rows and count. Row 1 is empty after five looks."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B2.4.1"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "25 or 28, 30 or 28, 30 or 38, 33 or 38, 36 or 38. Then row 1 is empty, and 38, 41 and 44 move across without a look."
+    },
+    {
+     "say": "The same eight pairs in other rows of four",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the most looks",
+         "a": 7,
+         "t": [
+          {
+           "v": 8,
+           "say": "When one row is empty, the rest move across without a look. So the last pair never needs one."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.4.1"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the fewest looks",
+         "a": 4,
+         "t": [
+          {
+           "v": 1,
+           "say": "Each look moves one pair across. To empty a row of four takes four looks."
+          },
+          {
+           "v": 0,
+           "say": "Each look moves one pair across. To empty a row of four takes four looks."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.4.1"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The most: the two biggest pairs stand in different rows, so a look is needed until one pair is left. The fewest: every pair of one row is smaller than every pair of the other."
+    },
+    {
+     "say": "Why joining needs so few looks",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Each row is already in order, so the smallest pair that is left is always at the front of one of the two rows, and one look finds it. Selection sort must look at every pair that is left to find the smallest.",
+       "src": [
+        "B2.4.3"
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ]
+  },
+  {
+   "q": 4,
+   "form": "Exam style",
+   "marks": 6,
+   "page": 2,
+   "from": [
+    "B2.4.1",
+    "B2.4.2",
+    "B2.4.3"
+   ],
+   "parts": [
+    {
+     "say": "Trace `add` for the late pair, size 34",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "pairs that move",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "The pair of size 33 is not bigger than 34, so the loop stops there. It does not move."
+          },
+          {
+           "v": 3,
+           "say": "Trace again: 44, 41, 38 and 36 are all bigger than 34."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.4.3"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the index where 34 is put",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "Count from 0. The pairs 25, 28, 30 and 33 fill the indexes 0 to 3."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.4.3"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "44, 41, 38 and 36 each move one place to the right. Then 34 goes to index 4, after 33."
+    },
+    {
+     "say": "Every pair moves, and no pair moves",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a size that makes every pair move",
+         "a": 24,
+         "lo": 0,
+         "hi": 24.99,
+         "d": "any size below 25",
+         "t": [
+          {
+           "v": 25,
+           "say": "Line 4 asks for a pair that is bigger than x. The first pair, 25, is not bigger than 25, so it stays: 7 pairs move."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a size that makes no pair move",
+         "a": 44,
+         "lo": 44,
+         "hi": 1000,
+         "d": "44 or more",
+         "t": [
+          {
+           "v": 43,
+           "say": "The last pair, 44, is bigger than 43, so one pair moves."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.4.1"
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Nine pairs go back, one at a time, each with `add`",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the most moves in all",
+         "a": 36,
+         "t": [
+          {
+           "v": 72,
+           "say": "Each two pairs change places at most once: 9 × 8 ÷ 2."
+          },
+          {
+           "v": 81,
+           "say": "The first pair moves nothing, the next at most 1, and so on: 0 + 1 + … + 8."
+          },
+          {
+           "v": 45,
+           "say": "The first pair goes onto an empty rack and moves nothing: 0 + 1 + … + 8."
+          },
+          {
+           "v": 8,
+           "say": "That is the most for the last pair alone. Add the moves of all nine."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B2.4.3"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the Big O for n pairs",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "One call of `add` is O(n). Here it is called n times."
+          },
+          {
+           "v": 3,
+           "say": "In the worst order the pair that comes k-th moves k − 1 pairs. The sum is n(n − 1) ÷ 2."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.4.1"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The worst order is largest first. The pair that comes k-th then moves k − 1 pairs: 0 + 1 + … + 8 = 36. For n pairs that is n(n − 1) ÷ 2."
+    },
+    {
+     "say": "\"With a binary search first, `add` is O(log n)\"",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The claim is wrong. A binary search finds the place in about log n looks, but every pair after that place must still move along by one, and that can be all n of them. So one call of `add` stays O(n).",
+       "src": [
+        "B2.4.2"
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ]
+  },
+  {
+   "q": 5,
+   "form": "Trace",
+   "marks": 6,
+   "page": 2,
+   "from": [
+    "B2.4.1",
+    "B2.4.2",
+    "B2.4.4",
+    "B2.4.5"
+   ],
+   "parts": [
+    {
+     "say": "The table for `find(a, 34, 0, 7)`",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "call 1: `mid`",
+         "a": 3
+        },
+        {
+         "k": "seq",
+         "l": "call 2: `low`, `high`, `mid`",
+         "a": [
+          "4",
+          "7",
+          "5"
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "call 3: `low`, `high`, `mid`",
+         "a": [
+          "4",
+          "4",
+          "4"
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "call 4: `low`, `high`",
+         "a": [
+          "4",
+          "3"
+         ],
+         "t": [
+          {
+           "v": [
+            "4",
+            "3",
+            "3"
+           ],
+           "say": "In call 4, `low` is bigger than `high`. Line 2 returns before any `mid` is worked out."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.4.5"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "call 1: `a[mid]`",
+         "a": 33
+        },
+        {
+         "k": "num",
+         "l": "call 2: `a[mid]`",
+         "a": 38
+        },
+        {
+         "k": "num",
+         "l": "call 3: `a[mid]`",
+         "a": 36
+        },
+        {
+         "k": "num",
+         "l": "what every call returns",
+         "a": -1,
+         "t": [
+          {
+           "v": 4,
+           "say": "A search that fails returns −1. Part (c) changes that."
+          },
+          {
+           "v": 36,
+           "say": "A search that fails returns −1. It never returns the nearest size."
+          },
+          {
+           "v": 33,
+           "say": "A search that fails returns −1. It never returns the nearest size."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.4.2"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "call",
+        "low",
+        "high",
+        "mid",
+        "`a[mid]`",
+        "it returns"
+       ],
+       "rows": [
+        [
+         "1",
+         "0",
+         "7",
+         "3",
+         "33",
+         "−1"
+        ],
+        [
+         "2",
+         "4",
+         "7",
+         "5",
+         "38",
+         "−1"
+        ],
+        [
+         "3",
+         "4",
+         "4",
+         "4",
+         "36",
+         "−1"
+        ],
+        [
+         "4",
+         "4",
+         "3",
+         "",
+         "",
+         "−1"
+        ]
+       ]
+      }
+     ],
+     "why": "Call 4 has no `mid`: `low` is bigger than `high`, so it returns −1 at once. Each call below hands that −1 back up, unchanged."
+    },
+    {
+     "say": "The calls, and what comes back",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "calls in all",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "The call on the empty part, with `low` 4 and `high` 3, is a call too."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "call 1 returns",
+         "a": -1
+        }
+       ],
+       "src": [
+        "B2.4.5"
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "One line changed, so that `find` returns the index where x belongs",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "line",
+         "a": 3,
+         "t": [
+          {
+           "v": 9,
+           "say": "That line makes a call. The value to change is the one that the base case returns."
+          },
+          {
+           "v": 2,
+           "say": "Line 2 is the test. The line after it says what to return."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "becomes",
+         "a": [
+          "returnlow",
+          "returnlow;"
+         ],
+         "d": "return low",
+         "t": [
+          {
+           "v": "returnmid",
+           "say": "In the last call there is no `mid`. The place where x belongs is `low`."
+          },
+          {
+           "v": "returnhigh",
+           "say": "In the last call `high` is one less than `low`. The place where x belongs is `low`."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.4.4"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "For size 34 the last call has `low` 4, and index 4 is where 34 belongs."
+    },
+    {
+     "say": "A row of 1,000,000 numbers, and x is not there",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "how tall the pile can get",
+         "a": 21,
+         "u": "calls",
+         "t": [
+          {
+           "v": 20,
+           "say": "Nearly. The last call, on the empty part where `low` is bigger than `high`, is on the pile too."
+          },
+          {
+           "v": 1000000,
+           "say": "Each call halves the part that is left. The pile grows with the number of halvings, not with n."
+          },
+          {
+           "v": 1000001,
+           "say": "Each call halves the part that is left. The pile grows with the number of halvings, not with n."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B2.4.1"
+       ]
+      },
+      {
+       "pt": "**Only `find` can run.** Its pile is at most 21 calls tall. The other search needs a pile of 1,000,001 calls: Python stops at about 1,000 calls with `RecursionError`, and Java runs out of memory for the pile, with `StackOverflowError`.",
+       "src": [
+        "B2.4.4"
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "Twenty halvings bring 1,000,000 numbers down to none, and each one is a call that waits. The call on the empty part makes 21."
+    }
+   ],
+   "hl": true
+  }
+ ]
+}

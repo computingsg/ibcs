@@ -1,0 +1,1619 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B2.4.2",
+ "door": "B2-0402",
+ "block": "B2",
+ "floor": 4,
+ "flat": 2,
+ "title": "Linear and binary search",
+ "level": "SL and HL",
+ "pages": 8,
+ "goals": [
+  "write a linear search and a binary search",
+  "trace either one by hand, with a row for each read",
+  "say when binary search cannot be used, and why",
+  "compare the two by counting reads as the list grows"
+ ],
+ "can": [
+  "write both searches",
+  "trace them by hand",
+  "say when binary search fails",
+  "compare the two"
+ ],
+ "marks": {
+  "stairs": 47,
+  "doors": 9,
+  "letters": 5,
+  "flat": 61
+ },
+ "next": "B2.4.3",
+ "agak": [
+  {
+   "say": "The most doors you must read, of 16",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 5,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "Read the middle door and throw half away: 16, 8, 4, 2, 1 doors are left in play, and the last one must still be read. That is 5 reads."
+  },
+  {
+   "say": "The most on a corridor of 1,000 doors",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 10,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "Ten reads are enough for 1,000 doors. Question 5 shows why."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Looking for flat 102: the doors you read, in order",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "1st door",
+       "a": 109,
+       "t": [
+        {
+         "v": 7,
+         "say": "That is an index. The question asks for the number on the door."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "2nd door",
+       "a": 105,
+       "t": [
+        {
+         "v": 3,
+         "say": "That is an index. The question asks for the number on the door."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "3rd door",
+       "a": 102,
+       "t": [
+        {
+         "v": 1,
+         "say": "That is an index. The question asks for the number on the door."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "reads",
+       "a": 3
+      }
+     ]
+    }
+   ],
+   "show": [
+    {
+     "t": "table",
+     "head": [
+      "read",
+      "low",
+      "high",
+      "mid",
+      "items[mid]",
+      "then"
+     ],
+     "rows": [
+      [
+       "1",
+       "0",
+       "15",
+       "7",
+       "109",
+       "too big: go left"
+      ],
+      [
+       "2",
+       "0",
+       "6",
+       "3",
+       "105",
+       "too big: go left"
+      ],
+      [
+       "3",
+       "0",
+       "2",
+       "1",
+       "102",
+       "found: return 1"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 2,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The table",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "linear search, doors jumbled",
+         "o": [
+          "works",
+          "does not work"
+         ],
+         "a": [
+          0
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "binary search, doors jumbled",
+         "o": [
+          "works",
+          "does not work"
+         ],
+         "a": [
+          1
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "linear: reads to find 101",
+         "a": 1
+        },
+        {
+         "k": "num",
+         "l": "binary: reads to find 101",
+         "a": 4
+        },
+        {
+         "k": "num",
+         "l": "linear: reads to learn that 104 is missing",
+         "a": 16,
+         "t": [
+          {
+           "v": 4,
+           "say": "The printed linear search does not know that the doors are in order. It reads all 16 before it returns −1."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "binary: reads to learn that 104 is missing",
+         "a": 4
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "linear: value returned for a missing target",
+         "a": -1,
+         "t": [
+          {
+           "v": 103,
+           "say": "A search that fails returns −1. It never returns the nearest door."
+          },
+          {
+           "v": 105,
+           "say": "A search that fails returns −1. It never returns the nearest door."
+          },
+          {
+           "v": 2,
+           "say": "A search that fails returns −1. It never returns the nearest door."
+          },
+          {
+           "v": 3,
+           "say": "A search that fails returns −1. It never returns the nearest door."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "binary: value returned for a missing target",
+         "a": -1,
+         "t": [
+          {
+           "v": 103,
+           "say": "A search that fails returns −1. It never returns the nearest door."
+          },
+          {
+           "v": 105,
+           "say": "A search that fails returns −1. It never returns the nearest door."
+          },
+          {
+           "v": 2,
+           "say": "A search that fails returns −1. It never returns the nearest door."
+          },
+          {
+           "v": 3,
+           "say": "A search that fails returns −1. It never returns the nearest door."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The two searches differ in every row except the last one."
+    },
+    {
+     "say": "The row in which linear search is faster, and why",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The row for 101. It is the first door, so linear search reads 1 door and binary search reads 4."
+      }
+     ]
+    }
+   ],
+   "tag": "the search",
+   "keeps": "the 16 doors and the targets"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 3,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Binary search for 108 on corridor A",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the values of `mid`, in order",
+         "a": [
+          "3",
+          "5",
+          "6"
+         ],
+         "t": [
+          {
+           "v": [
+            "105",
+            "107",
+            "108"
+           ],
+           "say": "Those are the door numbers. `mid` is an index: 3, then 5, then 6."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "value returned",
+         "a": 6,
+         "t": [
+          {
+           "v": 108,
+           "say": "The function returns the index of the door, not its number."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "read",
+        "low",
+        "high",
+        "mid",
+        "items[mid]",
+        "then"
+       ],
+       "rows": [
+        [
+         "1",
+         "0",
+         "7",
+         "3",
+         "105",
+         "too small: go right"
+        ],
+        [
+         "2",
+         "4",
+         "7",
+         "5",
+         "107",
+         "too small: go right"
+        ],
+        [
+         "3",
+         "6",
+         "7",
+         "6",
+         "108",
+         "found: return 6"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The same code on corridor B",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "it returns",
+         "a": -1
+        },
+        {
+         "k": "num",
+         "l": "108 is really at index",
+         "a": 4
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "read",
+        "low",
+        "high",
+        "mid",
+        "items[mid]",
+        "then"
+       ],
+       "rows": [
+        [
+         "1",
+         "0",
+         "7",
+         "3",
+         "103",
+         "too small: go right"
+        ],
+        [
+         "2",
+         "4",
+         "7",
+         "5",
+         "102",
+         "too small: go right"
+        ],
+        [
+         "3",
+         "6",
+         "7",
+         "6",
+         "107",
+         "too small: go right"
+        ],
+        [
+         "4",
+         "7",
+         "7",
+         "7",
+         "105",
+         "too small: go right"
+        ]
+       ]
+      }
+     ],
+     "why": "At the second read the code saw 102, went right, and threw away the part that held 108."
+    },
+    {
+     "say": "Binary search may throw half the list away only if",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "the items are in order. Then everything on one side of the middle is too small, or everything on the other side is too big."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the order of the doors",
+   "keeps": "the values, the target, the code"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 2,
+   "page": 3,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The shortest list that breaks `while low < high`",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The list and the target.** A list of one item, with that item as the target, such as `[116]` and 116."
+      },
+      {
+       "pt": "**What it returns.** −1, because `low` and `high` are both 0 and the loop never starts. The right answer is 0."
+      }
+     ]
+    }
+   ],
+   "tag": "one character of the code",
+   "keeps": "the rest of the code",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Trace",
+   "marks": 4,
+   "page": 3,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Number of reads",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "109",
+         "a": 1
+        },
+        {
+         "k": "num",
+         "l": "101",
+         "a": 4
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "119",
+         "a": 5
+        },
+        {
+         "k": "num",
+         "l": "104",
+         "a": 4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Value returned",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "109",
+         "a": 7,
+         "t": [
+          {
+           "v": 109,
+           "say": "That is the number on the door. The function returns its index."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "101",
+         "a": 0
+        },
+        {
+         "k": "num",
+         "l": "119",
+         "a": 15
+        },
+        {
+         "k": "num",
+         "l": "104",
+         "a": -1,
+         "t": [
+          {
+           "v": 2,
+           "say": "A search that fails returns −1. It never returns the nearest door."
+          },
+          {
+           "v": 3,
+           "say": "A search that fails returns −1. It never returns the nearest door."
+          },
+          {
+           "v": 103,
+           "say": "A search that fails returns −1. It never returns the nearest door."
+          },
+          {
+           "v": 105,
+           "say": "A search that fails returns −1. It never returns the nearest door."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Where must the target be for the most reads?",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "At the right-hand end: the last door, 119, or a number bigger than every door. Only these take 5 reads."
+      }
+     ]
+    }
+   ],
+   "tag": "where the target is",
+   "keeps": "the 16 doors and the code"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Most reads",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "32 doors",
+         "a": 6,
+         "t": [
+          {
+           "v": 10,
+           "say": "Twice the doors does not mean twice the reads. One more read halves the corridor again."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "64 doors",
+         "a": 7
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "1,000 doors",
+         "a": 10
+        },
+        {
+         "k": "num",
+         "l": "1,000,000 doors",
+         "a": 20
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "When the corridor doubles, the worst case grows by",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "reads",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "The reads do not double. Look at 16, 32 and 64 doors: 5, 6 and 7 reads."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "label": "Agak-agak, then count",
+   "tag": "the size of the list",
+   "keeps": "the code; always the worst case"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 4,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The unchanged code looks for 118 on doors that go down",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "it reads door",
+         "a": 110,
+         "t": [
+          {
+           "v": 7,
+           "say": "That is an index. The question asks for the number on the door."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "then goes",
+         "o": [
+          "left",
+          "right"
+         ],
+         "a": [
+          1
+         ]
+        },
+        {
+         "k": "num",
+         "l": "and returns",
+         "a": -1
+        }
+       ],
+       "why": "110 is smaller than 118, so the code goes right. 118 is on the left, at index 1."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Zhng it with one character",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "line",
+         "a": 8
+        },
+        {
+         "k": "text",
+         "l": "change",
+         "a": [
+          "<"
+         ],
+         "d": "<"
+        },
+        {
+         "k": "text",
+         "l": "to",
+         "a": [
+          ">"
+         ],
+         "d": ">"
+        },
+        {
+         "k": "num",
+         "l": "the line in Java",
+         "a": 8
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "`elif items[mid] > target:` in Python, and `} else if (items[mid] > target) {` in Java. The search for 118 then returns 1."
+    }
+   ],
+   "tag": "the direction of the order",
+   "keeps": "the algorithm"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Predict",
+   "marks": 2,
+   "page": 4,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Three doors with the number 103",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "binary search returns index",
+         "a": 3
+        },
+        {
+         "k": "num",
+         "l": "linear search returns index",
+         "a": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Which search finds the first 103, and why?",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Linear search. It reads from the left, so the first 103 that it meets is the first in the list. Binary search stops at whichever 103 it lands on."
+      }
+     ]
+    }
+   ],
+   "tag": "repeated values",
+   "keeps": "the code"
+  },
+  {
+   "q": 8,
+   "land": 2,
+   "form": "Translate",
+   "marks": 4,
+   "page": 4,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Why Java gives `mid = -397483648`",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The sum is too big.** `low + high` is 3,500,000,000, which is more than the largest `int`, 2,147,483,647."
+      },
+      {
+       "pt": "**It wraps round.** The sum wraps round to −794,967,296, and half of that is −397,483,648."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Why Python is safe here",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A Python `int` has no fixed size. It grows to hold any whole number, so the sum cannot wrap round."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The Java line, rewritten",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "`int mid = low + (high - low) / 2;` The difference `high - low` is never bigger than `high`, so nothing overflows. `int mid = (low + high) >>> 1;` also works."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the language",
+   "keeps": "line 5 of the code",
+   "kiasu": true,
+   "bug": true
+  },
+  {
+   "q": 9,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The index of the target",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "index",
+         "a": 9
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Bigger or smaller?",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "than `items[7]`",
+         "o": [
+          "bigger",
+          "smaller"
+         ],
+         "a": [
+          0
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "than `items[11]`",
+         "o": [
+          "bigger",
+          "smaller"
+         ],
+         "a": [
+          1
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "After index 7 the search went right, so the target is bigger. After index 11 it went left, so the target is smaller."
+    },
+    {
+     "say": "The two indexes that can be read second",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the two indexes",
+         "a": [
+          "3",
+          "11"
+         ],
+         "set": true
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The first read is always index 7. Then the search takes the middle of the left part, 3, or the middle of the right part, 11."
+    }
+   ],
+   "tag": "the direction of the question",
+   "keeps": "the algorithm"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Why `\"pic10.jpg\"` comes before `\"pic2.jpg\"`",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Text is compared one character at a time from the left. Both names start with `pic`, and then `1` comes before `2`. The computer never sees the number 10."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Why binary search still works",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The list is in order by the same rule that the search compares with: the order of text. Binary search needs the items in order by the rule of its comparison, whatever that rule is."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "In place of `items[mid] < target` in Java",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "`items[mid].compareTo(target) < 0`"
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the kind of data",
+   "keeps": "the algorithm"
+  },
+  {
+   "q": 11,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 5,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "How the layout helps before any search starts",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "58 is even, so the stall is on the right. The 60 odd stalls on the left are thrown away before the search starts."
+      }
+     ]
+    },
+    {
+     "say": "The most stall numbers you must read",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "stall numbers",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "Seven reads is the most for all 120 stalls. Only the 60 even stalls are in play."
+          },
+          {
+           "v": 60,
+           "say": "The even stalls are in order, so you can halve them."
+          }
+         ]
+        }
+       ],
+       "why": "Binary search on 60 stalls in order needs at most 6 reads."
+      }
+     ]
+    }
+   ],
+   "tag": "the layout",
+   "keeps": "the idea of order"
+  },
+  {
+   "q": 12,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 5,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The search that works from the road",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Linear search only. The blocks are in no order, so the visitor must read them one by one."
+      }
+     ]
+    },
+    {
+     "say": "What the directory board does",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The board is an index: a list in order that can be searched fast, and each entry says where its block is."
+      }
+     ]
+    }
+   ],
+   "tag": "no order at all",
+   "keeps": "the task"
+  },
+  {
+   "q": 13,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 2,
+   "page": 5,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The most bowls",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bowls",
+         "a": 6,
+         "t": [
+          {
+           "v": 63,
+           "say": "Do not climb one level at a time. Test a level in the middle, such as 32, and throw half away."
+          },
+          {
+           "v": 64,
+           "say": "Do not climb one level at a time. Test a level in the middle, such as 32, and throw half away."
+          }
+         ]
+        }
+       ],
+       "why": "Levels 2 to 63 are unknown: 62 levels. Each bowl halves them, and 6 bowls are enough."
+      }
+     ]
+    },
+    {
+     "say": "What must be true about the levels",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The levels must be in order: if you can eat one level, you can eat every level below it, and if you cannot, you cannot eat any level above it."
+      }
+     ]
+    }
+   ],
+   "tag": "what is being searched",
+   "keeps": "the halving"
+  },
+  {
+   "q": 14,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 10,
+   "page": 6,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Construct `seat_of(numbers, target)`",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**The two ends.** `low` starts at 0 and `high` at the last index."
+      },
+      {
+       "pt": "**The loop and the middle.** The loop runs while `low <= high`, and `mid` is worked out inside it."
+      },
+      {
+       "pt": "**Half is thrown away.** After the comparison, `low` becomes `mid + 1` or `high` becomes `mid - 1`."
+      },
+      {
+       "pt": "**The two results.** `mid` is returned when the target is found, and −1 after the loop."
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "def seat_of(numbers, target):",
+        "    low = 0",
+        "    high = len(numbers) - 1",
+        "    while low <= high:",
+        "        mid = (low + high) // 2",
+        "        if numbers[mid] == target:",
+        "            return mid",
+        "        elif numbers[mid] < target:",
+        "            low = mid + 1",
+        "        else:",
+        "            high = mid - 1",
+        "    return -1"
+       ],
+       "cap": "A model answer in Python"
+      },
+      {
+       "t": "p",
+       "x": "In Java the head is `static int seatOf(int[] numbers, int target)`, and the rest follows the binary search on page 2."
+      }
+     ]
+    },
+    {
+     "say": "The trace for the target 2996",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the values of `mid`, in order",
+         "a": [
+          "3",
+          "5",
+          "4"
+         ],
+         "t": [
+          {
+           "v": [
+            "2907",
+            "3001",
+            "2996"
+           ],
+           "say": "Those are the numbers that were read. `mid` is an index: 3, then 5, then 4."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "value returned",
+         "a": 4,
+         "t": [
+          {
+           "v": 2996,
+           "say": "The function returns the position in the list, not the candidate number."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "read",
+        "low",
+        "high",
+        "mid",
+        "items[mid]",
+        "then"
+       ],
+       "rows": [
+        [
+         "1",
+         "0",
+         "7",
+         "3",
+         "2907",
+         "too small: go right"
+        ],
+        [
+         "2",
+         "4",
+         "7",
+         "5",
+         "3001",
+         "too big: go left"
+        ],
+        [
+         "3",
+         "4",
+         "4",
+         "4",
+         "2996",
+         "found: return 4"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "One change, to count the numbers below 3000",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The change.** When the loop ends, return `low` in place of −1."
+      },
+      {
+       "pt": "**Why it works.** When the loop ends, every number before index `low` is below the target, and no number from `low` on is. For 3000 on this list, `low` is 5."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Should the list of 240 be sorted first?",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The costs, with numbers.** Linear search reads at most 240 numbers. Binary search reads at most 8, but a good sort needs about 1,900 comparisons first."
+      },
+      {
+       "pt": "**The judgement.** Do not sort for one search. Sorting pays when the same list is searched many times."
+      }
+     ],
+     "p": "d"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Why like that?",
+   "marks": 1,
+   "page": 7,
+   "parts": [
+    {
+     "say": "A corridor of 1,000,000 doors",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "it can be halved",
+         "a": 19,
+         "u": "times"
+        },
+        {
+         "k": "num",
+         "l": "so the most reads is",
+         "a": 20
+        }
+       ]
+      }
+     ],
+     "why": "Halve 1,000,000 nineteen times and one door is left. That door must still be read."
+    }
+   ]
+  },
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 7,
+   "parts": [
+    {
+     "say": "Five tests for `seat_of`, each for a different reason",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**A target that is there.** At least two tests with the target in different places: the first item, the last item, the middle."
+      },
+      {
+       "pt": "**A target that is missing.** A test that expects −1."
+      },
+      {
+       "pt": "**The smallest lists.** An empty list, or a list of one item. The list of one item catches the bug of question 3."
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "list",
+        "target",
+        "expected",
+        "why this test"
+       ],
+       "rows": [
+        [
+         "[2804, 2811, 2850]",
+         "2811",
+         "1",
+         "the target is in the middle"
+        ],
+        [
+         "[2804, 2811, 2850]",
+         "2804",
+         "0",
+         "the target is the first item"
+        ],
+        [
+         "[2804, 2811, 2850]",
+         "2850",
+         "2",
+         "the target is the last item"
+        ],
+        [
+         "[2804, 2811, 2850]",
+         "2900",
+         "−1",
+         "the target is missing"
+        ],
+        [
+         "[]",
+         "2804",
+         "−1",
+         "the list is empty"
+        ],
+        [
+         "[2804]",
+         "2804",
+         "0",
+         "the list has one item"
+        ]
+       ],
+       "cap": "Six tests to pick from"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "How long can the log be before the promise breaks?",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "linear search",
+         "a": 20,
+         "u": "lines"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "binary search",
+         "a": 1048575,
+         "lo": 1000000,
+         "hi": 1048575,
+         "u": "lines",
+         "d": "1,048,575, about a million",
+         "t": [
+          {
+           "v": 1048576,
+           "say": "With 1,048,576 lines the worst case is 21 reads. The longest log that 20 reads can handle has one line fewer."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Twenty reads can halve a log of 1,048,575 lines down to one line: 2²⁰ is 1,048,576."
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Like that also can?",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "Keep the fast search and give everyone a turn at the top",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The search stays fast.** The register stays sorted by name, so binary search still works."
+      },
+      {
+       "pt": "**Everyone gets a turn.** Names are called in another order: start from a different name each day, or draw the order at random."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 1,
+   "page": 7,
+   "parts": [
+    {
+     "say": "Why nobody met the bug for nine years",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The sum `low + high` only passes 2,147,483,647 when the list has more than about a billion items (2³⁰ is 1,073,741,824). Lists that long were rare."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "Binary search is always the faster choice.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Binary search is faster on a long list that is already in order. On a short list, or for one search of a list that must be sorted first, linear search can win."
+    }
+   ]
+  },
+  {
+   "say": "Binary search needs numbers with no gaps.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Binary search needs the items in order. Gaps make no difference."
+    }
+   ]
+  },
+  {
+   "say": "When the target is missing, binary search returns the nearest item.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "When the target is missing, binary search returns −1."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.4.1",
+   "label": "#04-01 · Big O",
+   "marks": 2,
+   "page": 8,
+   "parts": [
+    {
+     "say": "What O(n) and O(log n) mean when n doubles",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**O(n).** When n doubles, the most reads of linear search double: up to 16 reads for 16 doors, and up to 32 for 32 doors."
+      },
+      {
+       "pt": "**O(log n).** When n doubles, the most reads of binary search go up by 1: 5 reads for 16 doors, 6 for 32 and 7 for 64."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.4.3",
+   "label": "#04-03 · Bubble sort",
+   "marks": 2,
+   "page": 8,
+   "parts": [
+    {
+     "say": "The price of sorting 1,000 requests with bubble sort",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "comparisons",
+         "a": 499500
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "time for the clerk",
+         "a": 138.75,
+         "lo": 138,
+         "hi": 139,
+         "u": "hours",
+         "d": "138.75, so about 139"
+        }
+       ],
+       "why": "499,500 seconds ÷ 3,600 = 138.75 hours. That is nearly six days without a break."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A3",
+   "label": "Blk A3 · Databases",
+   "marks": 1,
+   "page": 8,
+   "parts": [
+    {
+     "say": "Why an index makes a search fast",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The index is in order, so the database can use binary search on it: about 20 reads for a million rows. Without an index it must read every row."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B4",
+   "label": "Blk B4 · HL only",
+   "marks": 0,
+   "page": 8,
+   "parts": [],
+   "hl": true
+  }
+ ],
+ "relak": [
+  {
+   "say": "Ding dong, with 8 doors",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "halving needs at most",
+       "a": 4,
+       "u": "bells"
+      }
+     ]
+    },
+    {
+     "pt": "Can luck beat that? Yes. A lucky first bell can be the right door. Halving never needs more than 4, whatever the flat."
+    }
+   ]
+  }
+ ]
+}
