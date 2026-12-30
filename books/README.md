@@ -52,8 +52,8 @@ for an SL build. Run `node books/tools/check.js` to see the table for each block
 | `blueprint/settings.json` | The register of settings, so that no case from another computing.sg course is used again |
 | `code/` | The listings that the pages print, in Python and Java, the model of the doorbell in flat A1.3.4, and one script for each flat that runs them (`run_java.py` runs the Java beside the Python) |
 | `typeset/` | The page design (`theme.typ`), the builder that makes a flat's fixed parts from its plan (`flat.typ`), the pages that a booklet and a sample share (`front.typ`: the cover of a floor, the opener of a block, the guide to the estate, the page on how it was made), one file for each flat that is written (`flats/`) and for each block party (`parties/`), the two samples (`sample.typ` and `sample-a1.typ`), the booklet of a floor (`floor-b2-04.typ`), the art, and the generated data in `gen/` |
-| `tools/` | `build.sh` builds everything, `check.js` checks the blueprint, `check-pages.js` checks the made pages against the plans, `check-site.js` checks the site's marking data against the plans, `test-site.js` tests the site's pages in a browser, `add-settings.py` copies a plan's settings into the register, `make-qr.py` writes the QR codes, `get-fonts.sh` downloads the fonts, `make-web-fonts.py` cuts the fonts down for the site, `keep-unchanged.py` puts back a PDF whose pages did not change |
-| `site/` | The pages on the site: `book.js` draws and marks a flat or a party, `book.css` is the look of the book on a screen, `sims.js` runs the printed sorts on a row that a learner makes up, `data/` has one file of marking data for each open flat and party, and `fonts/` has the web fonts. [site/README.md](site/README.md) describes the data |
+| `tools/` | `build.sh` builds everything, `check.js` checks the blueprint, `check-pages.js` checks the made pages against the plans, `check-site.js` checks the site's marking data against the plans and its fresh questions against the printed code, `printed.py` and `fresh_answers.py` run the printed Python again for that check, `test-site.js` tests the site's pages in a browser, `add-settings.py` copies a plan's settings into the register, `make-qr.py` writes the QR codes, `get-fonts.sh` downloads the fonts, `make-web-fonts.py` cuts the fonts down for the site, `keep-unchanged.py` puts back a PDF whose pages did not change |
+| `site/` | The pages on the site: `book.js` draws and marks a flat or a party, `book.css` is the look of the book on a screen, `sims.js` follows the printed code step by step, `fresh.js` makes the fresh questions, `labs.js` holds the labs, `data/` has one file of marking data for each open flat and party, and `fonts/` has the web fonts. [site/README.md](site/README.md) describes the data |
 | `booklets/` | The built booklets, one for each floor that is complete |
 | `sample/` | The built sample pages |
 | `index.html` | The one page of the site. With `?u=B2.4.2` it is the page of that flat, and with no code it is the landing page |
@@ -122,6 +122,16 @@ the door code, types what is in the book and presses Check.
 - **Double confirm.** The page adds up the marks by landing, and sets them against the flat's "I can" lines.
   A flat's window lights when its stairs are marked. A block party says which flat each mark came from, and
   the window of a flat lights there only when every mark from that flat is won.
+- **Fresh questions.** A flat's page has a second tab, "Fresh questions". Each kind follows one question of
+  the stairs whose answer the page can mark: the same idea with new numbers, and the same landing, form and
+  dial as in the plan. The page makes a question from its number alone, so No. 7 of a kind is the same
+  question for everyone, and no answer is stored anywhere. Three right in a row at the first check is the
+  sign to move on. Floor 04 has 31 kinds and 1,743 questions. Questions that are answered in words stay in
+  the book.
+- **Labs.** A flat may have a lab, where a learner does what the printed code does, one step at a time.
+  In "the corridor" (B2.4.2) the doors are closed: tap the door that the search reads, then say what the code
+  does next, on doors in order and on the same doors jumbled. In "rows of four" (B2.4.3) there is one tap for
+  each look of a sort. A wrong tap is explained and the walk stays where it is. A lab keeps nothing.
 - **Nothing to sign in to.** Answers and marks are kept in the browser (`localStorage`, key `ssbd.v1`) and
   are not sent anywhere. The landing page can save them to a file, load them on another device and clear them.
 - **The same rules as the rest of the site.** A Content Security Policy with no inline script and no script
@@ -134,16 +144,28 @@ from the plan and its page from the typeset pages, and refuses to write a file t
 What it writes can be checked here:
 
 ```sh
-node books/tools/check-site.js          # the data against the plans, and sims.js against the printed Python
+node books/tools/check-site.js          # the data against the plans; sims.js and fresh.js against the printed Python
 node books/tools/test-site.js           # every open page in a real browser (needs Playwright with Chromium)
-node books/tools/test-site.js B2.4.3    # one flat or party
+node books/tools/test-site.js B2.4.3    # the marking page of one flat or party
+node books/tools/test-site.js fresh     # the fresh questions of every flat ("fresh B2.4.3" for one)
+node books/tools/test-site.js labs      # both labs, walked to the end
 ```
 
 The browser test types every stored answer into the real page and expects full marks, tries every trap and
 expects its hint, answers everything wrong and expects no marks and no answer before it is asked for. For a
 party it also loses one mark from each flat in turn and expects only that flat's window to stay dark.
 
-After a change to `book.js`, `book.css`, `sims.js` or the data, change the `?v=` stamp in `index.html`.
+No fresh question has a stored answer to compare with, so each is answered twice. `fresh.js` works its answer
+out in the browser with `sims.js`. `check-site.js` then makes every question of every kind and hands each to
+`tools/fresh_answers.py`, which knows nothing of the first way: it reads the printed listings from
+`typeset/gen/`, changes the lines that the question changes, and runs them in Python. The two must agree on
+every blank. The check also compares the listings that the page shows, in Python and in Java, with the printed
+ones, and each kind's landing, form and dial with the plan of its question. In the browser test, the answers
+of `fresh.js` must earn every mark, every trap must bring up its hint, and each lab is walked to the end by a
+script that works out the steps for itself.
+
+After a change to `book.js`, `book.css`, `sims.js`, `fresh.js`, `labs.js` or the data, change the `?v=` stamp in
+`index.html`.
 `python3 books/tools/make-web-fonts.py` makes `site/fonts/` again from the fonts of the book.
 
 ## Add a flat
@@ -156,7 +178,10 @@ After a change to `book.js`, `book.css`, `sims.js` or the data, change the `?v=`
    `#page-end()`, and add the flat to the booklet of its floor.
 5. Build. The build fails if the pages and the plan differ.
 6. For the site, its marking data goes into `site/data/` and its line into `site/data/index.json` (see
-   [The site](#the-site)). Then run `check-site.js` and `test-site.js`, and change the `?v=` stamp.
+   [The site](#the-site)). Its fresh questions are kinds in `site/fresh.js`, one for each question of the
+   stairs that the page can mark, each with a function of the same name in `tools/fresh_answers.py` that
+   answers it from the printed code alone. Then run `check-site.js` and `test-site.js`, and change the `?v=`
+   stamp.
 
 ## Add a block party
 

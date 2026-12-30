@@ -1,43 +1,174 @@
-// The printed sorts, for a row that a learner makes up. The marking pages call these when a question asks
-// for "a row of your own". tools/check-site.js runs each one against the printed Python.
+// The printed code of Blk B2 floor 04, written again for the browser. The marking pages use it for "a row of
+// your own", the fresh questions use it for their answers, and the labs walk through its steps.
+// tools/check-site.js runs every function here against the printed Python, on rows and numbers of its own.
 (function (root) {
   'use strict';
   function words(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
-  function bubble(row, passes) { // the printed bubble sort. passes: stop after that many walks
-    var a = row.slice(), n = a.length, swaps = 0, looks = 0, t;
-    for (var p = 0; p < (passes == null ? n - 1 : passes); p++) {
+
+  // ---------- B2.4.1: counting steps ----------
+  function countDish(dishes, name) { // count_dish: one comparison for each dish
+    var count = 0, looks = 0;
+    for (var i = 0; i < dishes.length; i++) { looks++; if (dishes[i] === name) count = count + 1; }
+    return { value: count, looks: looks };
+  }
+  function hasRepeat(dishes) { // has_repeat: it stops at the first pair that is the same
+    var n = dishes.length, looks = 0;
+    for (var i = 0; i < n; i++) {
+      for (var j = i + 1; j < n; j++) { looks++; if (dishes[i] === dishes[j]) return { value: true, looks: looks, i: i, j: j }; }
+    }
+    return { value: false, looks: looks };
+  }
+  function loop(n, op, k) { // i = 1, and while i < n the loop adds k to i or multiplies i by k: the turns
+    var i = 1, count = 0;
+    while (i < n) { i = op === '*' ? i * k : i + k; count++; }
+    return count;
+  }
+  function turns(n, twice) { return loop(n, twice ? '*' : '+', twice ? 2 : 1); } // the two loops of question 1
+
+  // ---------- B2.4.2: the two searches ----------
+  function linear(items, target) {
+    var reads = [];
+    for (var i = 0; i < items.length; i++) { reads.push(i); if (items[i] === target) return { index: i, reads: reads }; }
+    return { index: -1, reads: reads };
+  }
+  // strict: the sabotaged loop of question 3, "while low < high". down: line 8 changed for doors that go down, "items[mid] > target"
+  function binary(items, target, strict, down) {
+    var low = 0, high = items.length - 1, reads = [], steps = [], mid;
+    while (strict ? low < high : low <= high) {
+      mid = Math.floor((low + high) / 2);
+      reads.push(mid);
+      if (items[mid] === target) { steps.push({ low: low, high: high, mid: mid, act: 'found' }); return { index: mid, reads: reads, steps: steps, low: low, high: high }; }
+      if (down ? items[mid] > target : items[mid] < target) { steps.push({ low: low, high: high, mid: mid, act: 'right' }); low = mid + 1; }
+      else { steps.push({ low: low, high: high, mid: mid, act: 'left' }); high = mid - 1; }
+    }
+    return { index: -1, reads: reads, steps: steps, low: low, high: high };
+  }
+
+  // ---------- B2.4.3: the sorts ----------
+  // events: every look in order. For bubble sort a look compares places i and j = i + 1, and "yes" means swap.
+  // For selection sort a look compares place i with the smallest so far at j, and "yes" means a new smallest;
+  // an event of kind "end" closes the pass, and its "yes" means that places i and j swap.
+  function bubble(row, passes) { // passes: stop after that many walks
+    var a = row.slice(), n = a.length, swaps = 0, looks = 0, t, events = [], rows = [];
+    var last = passes == null ? n - 1 : Math.min(passes, n - 1);
+    for (var p = 0; p < last; p++) {
       for (var i = 0; i < n - 1 - p; i++) {
         looks++;
-        if (a[i] > a[i + 1]) { t = a[i]; a[i] = a[i + 1]; a[i + 1] = t; swaps++; }
+        var yes = a[i] > a[i + 1];
+        events.push({ t: 'look', pass: p + 1, i: i, j: i + 1, yes: yes });
+        if (yes) { t = a[i]; a[i] = a[i + 1]; a[i + 1] = t; swaps++; }
       }
+      rows.push(a.slice());
     }
-    return { row: a, swaps: swaps, looks: looks };
+    return { row: a, swaps: swaps, looks: looks, events: events, rows: rows };
   }
-  function selection(row) { // the printed selection sort
-    var a = row.slice(), n = a.length, swaps = 0, looks = 0, t;
-    for (var i = 0; i < n - 1; i++) {
+  function selection(row, passes) {
+    var a = row.slice(), n = a.length, swaps = 0, looks = 0, t, events = [], rows = [];
+    var last = passes == null ? n - 1 : Math.min(passes, n - 1);
+    for (var i = 0; i < last; i++) {
       var small = i;
-      for (var j = i + 1; j < n; j++) { looks++; if (a[j] < a[small]) small = j; }
+      for (var j = i + 1; j < n; j++) {
+        looks++;
+        var yes = a[j] < a[small];
+        events.push({ t: 'look', pass: i + 1, i: j, j: small, yes: yes });
+        if (yes) small = j;
+      }
+      events.push({ t: 'end', pass: i + 1, i: i, j: small, yes: small !== i });
       if (small !== i) { t = a[i]; a[i] = a[small]; a[small] = t; swaps++; }
+      rows.push(a.slice());
     }
-    return { row: a, swaps: swaps, looks: looks };
+    return { row: a, swaps: swaps, looks: looks, events: events, rows: rows };
+  }
+  function bubbleStop(row) { // bubble_sort_stop: it returns after a pass with no swap
+    var a = row.slice(), n = a.length, swaps = 0, looks = 0, passes = 0, t;
+    for (var p = 0; p < n - 1; p++) {
+      var swapped = false;
+      passes++;
+      for (var i = 0; i < n - 1 - p; i++) {
+        looks++;
+        if (a[i] > a[i + 1]) { t = a[i]; a[i] = a[i + 1]; a[i + 1] = t; swaps++; swapped = true; }
+      }
+      if (!swapped) break;
+    }
+    return { row: a, swaps: swaps, looks: looks, passes: passes };
   }
   function inOrder(a) {
     for (var i = 1; i < a.length; i++) if (a[i - 1] > a[i]) return false;
     return true;
   }
+
+  // ---------- B2.4.4: functions that call themselves ----------
+  // Each returns the lines printed. A line knows which call printed it and the pile of calls at that moment.
+  function sandwich(n, first, middle, last) { // the shape of lunch and wash: a line, the call, a line
+    var lines = [], calls = 0, pile = [], tallest = 0;
+    (function go(k) {
+      calls++;
+      pile.push(k);
+      if (pile.length > tallest) tallest = pile.length;
+      if (k === 0) { lines.push({ text: middle, by: k, pile: pile.slice() }); pile.pop(); return; }
+      lines.push({ text: first + ' ' + k, by: k, pile: pile.slice() });
+      go(k - 1);
+      lines.push({ text: last + ' ' + k, by: k, pile: pile.slice() });
+      pile.pop();
+    })(n);
+    return { lines: lines, calls: calls, pile: tallest };
+  }
+  function lunch(n) { return sandwich(n, 'take off tier', 'makan!', 'put back tier'); }
+  function wash(n) { return sandwich(n, 'wash floor', 'water off', 'take sign'); }
+  function off(n) { var out = []; (function go(k) { if (k === 0) return; out.push('off ' + k); go(k - 1); })(n); return out; }
+  function back(n) { var out = []; (function go(k) { if (k === 0) return; go(k - 1); out.push('back ' + k); })(n); return out; }
+  function echo(word) {
+    var out = [], calls = 0;
+    (function go(w) { calls++; if (w === '') return; out.push(w); go(w.slice(1)); })(word);
+    return { lines: out, calls: calls };
+  }
+
+  // ---------- B2.4.5: recursion that returns a value ----------
+  function more(empties, need) { // need: the second input of question 6. The printed code has 10
+    var d = need || 10, calls = [];
+    function go(e) {
+      calls.push(e);
+      if (e < d) return 0;
+      var cans = Math.floor(e / d);
+      return cans + go(cans + e % d);
+    }
+    var value = go(empties);
+    return { value: value, calls: calls };
+  }
+  function side(a, b) {
+    var calls = [];
+    function go(x, y) { calls.push([x, y]); return y === 0 ? x : go(y, x % y); }
+    var value = go(a, b);
+    return { value: value, calls: calls };
+  }
+  function plates(dishes, take) {
+    var calls = 0;
+    function go(d, t) { calls++; if (t === 0 || t === d) return 1; return go(d - 1, t - 1) + go(d - 1, t); }
+    var value = go(dishes, take);
+    return { value: value, calls: calls };
+  }
+
   var SIMS = {
-    // the swaps that each sort makes on the row
-    swaps: function (row) {
+    // for "a row of your own" on the marking pages
+    swaps: function (row) { // the swaps that each sort makes on the row
       var b = bubble(row).swaps, s = selection(row).swaps;
       return { bubble: b, selection: s, bubbleSays: words(b, 'swap', 'swaps'), selectionSays: words(s, 'swap', 'swaps') };
     },
-    // bubble sort with one pass too few
-    short: function (row) {
+    short: function (row) { // bubble sort with one pass too few
       var out = bubble(row, row.length - 2).row, ok = inOrder(out);
       return { wrong: !ok, out: out.join(', '), says: ok ? 'in order' : 'not in order' };
     }
   };
-  SIMS.sorts = { bubble: bubble, selection: selection };
+  SIMS.chain = function (row) { // for "a first call of your own": what the calls of more(x) send back on the way up
+    var x = row[0];
+    if (!isFinite(x) || x < 0 || x > 1e9 || Math.floor(x) !== x) return { x: String(x), says: 'nothing, because that is not a whole number of empties' };
+    var calls = more(x).calls, back = [0], i;
+    for (i = calls.length - 2; i >= 0; i--) back.push(Math.floor(calls[i] / 10) + back[back.length - 1]);
+    return { x: String(x), says: back.join(', ') };
+  };
+  SIMS.sorts = { bubble: bubble, selection: selection, bubbleStop: bubbleStop, inOrder: inOrder };
+  SIMS.count = { countDish: countDish, hasRepeat: hasRepeat, turns: turns, loop: loop };
+  SIMS.search = { linear: linear, binary: binary };
+  SIMS.calls = { lunch: lunch, wash: wash, off: off, back: back, echo: echo, more: more, side: side, plates: plates };
   if (typeof module !== 'undefined' && module.exports) module.exports = SIMS; else root.SSBD_SIMS = SIMS;
 })(typeof window !== 'undefined' ? window : this);

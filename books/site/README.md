@@ -2,8 +2,13 @@
 
 `../index.html` is the only page. `boot.js` runs first and hides the landing page when the address has `?u=`.
 `book.js` then draws either the landing page or the page of one flat or block party, from the files in `data/`.
-`book.css` is the look of the book on a screen, and `sims.js` holds the printed sorts for rows that a learner
-makes up. Nothing here is built: the files are served as they are.
+`book.css` is the look of the book on a screen. `sims.js` follows the printed sorts, searches and recursive
+functions step by step, `fresh.js` makes the fresh questions, and `labs.js` holds the labs. Nothing here is
+built: the files are served as they are.
+
+A flat's page has up to three views, as tabs under its title: `?u=B2.4.2` marks the book, `?u=B2.4.2&do=fresh`
+has the fresh questions, and `?u=B2.4.2&do=lab` has the flat's lab if it has one. The QR codes in the book open
+the first, and that address does not change.
 
 ## Files in `data/`
 
@@ -39,13 +44,14 @@ mark   { f: [blank, ...], pt: "a point of the model answer", why: "working", src
   (`pt`) it is won when the learner ticks it. With both, it needs both.
 - A part scores the marks that are won, up to `m`. A part may list more ways to win a mark than it has marks.
 - `src` is used in a block party only: the flat or flats that the mark came from.
-- `show` is drawn once the item is marked: `{t: "p"}`, `{t: "table"}`, `{t: "code"}`, `{t: "grid"}`, `{t: "ul"}`.
+- `show` is drawn once the item is marked: `{t: "p"}`, `{t: "table"}`, `{t: "code"}`, `{t: "grid"}`, `{t: "ul"}`,
+  and `{t: "row"}` for a row of doors, pairs or items with the index below each.
 
 A blank has a kind `k`, a label `l` and an answer `a`:
 
 | `k` | The answer `a` | Also |
 | --- | --- | --- |
-| `num` | A number | `lo` and `hi` for a range that is accepted, `u` for a unit, `d` for how to show it |
+| `num` | A number | `lo` and `hi` for a range that is accepted, `also` for more ranges, `u` for a unit, `d` for how to show it |
 | `pick` | The indexes of the right options | `o`, the options |
 | `text` | The spellings that are accepted | Spaces and capital letters are ignored |
 | `seq` | A row of items, in order | Typed with spaces or commas between them |
@@ -57,17 +63,38 @@ guess before counting, which earns nothing. `box: true` is a box with a thick ed
 Text may use `` `code` `` and `**bold**`, and bold may hold code. Nothing else is read as markup: the page
 builds every piece of text as a text node.
 
+## Fresh questions
+
+`fresh.js` has no data file. `FRESH.kinds(code)` lists a flat's kinds, each with the question of the stairs
+that it follows (`q`, and `p` when it follows one part), its landing, form, `tag` and `keeps`, and how many
+questions it has (`of`). `FRESH.make(code, id, n)` makes question `n` of a kind: `{ n, of, spec, stem, parts }`.
+
+- `stem` is a list of blocks, drawn before the parts. A code block may carry `fold` (the listing is folded
+  away until it is asked for) and `java` (the same listing in Java, behind a switch).
+- `parts` are parts as above, with blanks only. A question that needs a point to be ticked stays in the book.
+- `spec` is the question as plain data: the row, the target, the changed line. It is all that
+  `tools/fresh_answers.py` is given when it answers the question again.
+- A kind is either a list that is gone through in a fixed order, or 60 questions drawn with a seeded generator.
+  Either way the same number always makes the same question.
+
+A lab is an entry in `SSBD_LABS` in `labs.js`: `{ name, mount(box, ui) }`. It takes every step from `sims.js`
+and every listing from `fresh.js`, so a lab cannot do anything that the printed code does not.
+
 ## What the browser keeps
 
 `localStorage["ssbd.v1"]` holds `{ flats: { "<door code>": { items: { "<item>": { v, st, bad, last, checks, open, ticks, msg } }, done } } }`.
 `v` is what was typed, `st` the state of each mark (`r` right at the first check, `f` right on a second look,
-`s` shown, `g` a guess), `ticks` the points ticked and `done` the time when the stairs were all marked. The
+`s` shown, `g` a guess), `ticks` the points ticked and `done` the time when the stairs were all marked. A flat
+also has `fresh: { "<kind>": { n, item, row, counted, total, right } }`: the number of the question in play,
+what was typed, how many in a row were right at the first check, and how many were tried. `lang` at the top
+is the language of the listings, Python or Java. The labs keep nothing. The
 computing.sg sites share one origin, so the key has its own prefix and holds nothing that names a person.
 
 ## Tests
 
 ```sh
-node books/tools/check-site.js              # the data against the plans; sims.js against the printed Python
+node books/tools/check-site.js              # the data against the plans; sims.js and fresh.js against the printed Python
 node books/tools/test-site.js               # every open page, the landing page and the keyboard, in a browser
 node books/tools/test-site.js B2.4 keys     # only the block party and the keyboard test
+node books/tools/test-site.js fresh labs    # only the fresh questions and the labs
 ```

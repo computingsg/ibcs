@@ -13,8 +13,13 @@
       are wrong answers. In a choice, the right option does not stand out as the longest.
    5. The words follow the rules of the pages: no long dashes, no double spaces, only the two marks that
       the page can draw.
-   6. site/sims.js, which runs a learner's own row in the browser, counts the same looks and swaps as the
-      printed Python does, on 400 rows. Each example answer of that kind does what its blank asks for.
+   6. site/sims.js, the printed code written again for the browser, does what the printed Python does:
+      tools/printed.py runs the printed lines themselves on rows, corridors and numbers made up here.
+      Each example answer to "a row of your own" does what its blank asks for.
+   7. site/fresh.js, the fresh questions: every question of every kind is made here, one by one. Each must
+      follow the plan of the question that it practises (landing, form and dial), keep to rules 4 and 5, and
+      show the listings as the pages print them. Then tools/fresh_answers.py answers each question again by
+      running the printed Python, and the two sets of answers must agree, blank by blank.
    It stops with an error at the first difference. */
 'use strict';
 const fs = require('fs');
@@ -72,6 +77,7 @@ function field(where, f, guessOk) {
   if (f.k === 'num') {
     if (typeof f.a !== 'number') fail(where + ': the answer is not a number');
     if ((f.lo != null || f.hi != null) && !(f.lo <= f.a && f.a <= f.hi)) fail(where + ': the answer ' + f.a + ' is outside ' + f.lo + ' to ' + f.hi);
+    if (f.also && (f.lo == null || !f.d || !Array.isArray(f.also) || f.also.some(r => !(Array.isArray(r) && r.length === 2 && r[0] <= r[1] && (r[1] < f.lo || r[0] > f.hi))))) fail(where + ': the other runs of right answers need a first run, words for the answer, and no overlap');
   } else if (f.k === 'pick') {
     count.picks++;
     if (!Array.isArray(f.o) || f.o.length < 2) fail(where + ': a choice needs two options or more');
@@ -98,7 +104,7 @@ function field(where, f, guessOk) {
   (f.t || []).forEach((t, i) => {
     count.traps++;
     words(where + ' trap ' + i, t.say);
-    if (f.k === 'num' && (t.v === f.a || (f.lo != null && f.lo <= t.v && t.v <= f.hi))) fail(where + ': the trap ' + t.v + ' is a right answer');
+    if (f.k === 'num' && (t.v === f.a || (f.lo != null && f.lo <= t.v && t.v <= f.hi) || (f.also || []).some(r => r[0] <= t.v && t.v <= r[1]))) fail(where + ': the trap ' + t.v + ' is a right answer');
     if (f.k === 'pick' && (f.a.includes(t.v) || !(t.v >= 0 && t.v < f.o.length))) fail(where + ': the trap ' + t.v + ' is not a wrong option');
     if (f.k === 'text' && (f.a.includes(t.v) || pageText(t.v) !== t.v)) fail(where + ': the trap "' + t.v + '" is a right answer, or the page could never match it');
     if (f.k === 'seq' && (!Array.isArray(t.v) || t.v.some(x => !pageItem(x)) || same(t.v.map(norm), f.a.map(norm)))) fail(where + ': the trap ' + JSON.stringify(t.v) + ' is the right answer, or the page could never match it');
@@ -218,55 +224,230 @@ for (const p of (index.parties || [])) {
   console.log(`${at} ${d.title}: ${d.questions.length} questions, marks ${total.sl} and ${total.hl} more for HL, ${nboxes} thick boxes that add up to ${boxes.sl} and ${boxes.sl + boxes.hl}`);
 }
 
-// ---------- 6. the sorts that the page runs, against the printed Python ----------
-const gen = read('typeset/gen/b2-0403.json');
+// ---------- 6. site/sims.js against the printed Python ----------
+// tools/printed.py runs the lines that the pages print, with counters around them, on the inputs made up here.
 let seed = 20261230;
 const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 2147483648 * n); };
-const rows = [];
-for (let i = 0; i < 400; i++) { const len = 1 + rnd(8), row = []; for (let j = 0; j < len; j++) row.push(20 + rnd(i % 3 ? 30 : 5)); rows.push(row); }   // every third row has repeats
-const py = [
-  'import json, sys',
-  'gen = json.load(open(sys.argv[1]))',
-  'class N(int):',
-  '    looks = 0',
-  '    def __gt__(self, other):',
-  '        N.looks += 1',
-  '        return int(self) > int(other)',
-  '    def __lt__(self, other):',
-  '        N.looks += 1',
-  '        return int(self) < int(other)',
-  'class Row(list):',
-  '    writes = 0',
-  '    def __setitem__(self, i, v):',
-  '        Row.writes += 1',
-  '        list.__setitem__(self, i, v)',
-  'def run(lines, name, row):',
-  '    space = {}',
-  '    exec("\\n".join(lines), space)',
-  '    N.looks = 0; Row.writes = 0',
-  '    a = Row(N(x) for x in row)',
-  '    space[name](a)',
-  '    return {"row": [int(x) for x in a], "looks": N.looks, "swaps": Row.writes // 2}',
-  'short = [l.replace("range(n - 1)", "range(n - 2)") for l in gen["py_bubble"]]',
-  'assert short != gen["py_bubble"] and sum(a != b for a, b in zip(short, gen["py_bubble"])) == 1',
-  'out = []',
-  'for row in json.load(sys.stdin):',
-  '    out.append({"bubble": run(gen["py_bubble"], "bubble_sort", row), "selection": run(gen["py_selection"], "selection_sort", row), "short": run(short, "bubble_sort", row)["row"]})',
-  'print(json.dumps(out))'
-].join('\n');
-const printed = JSON.parse(execFileSync('python3', ['-c', py, path.join(books, 'typeset/gen/b2-0403.json')], { input: JSON.stringify(rows), encoding: 'utf8', maxBuffer: 1 << 26 }));
-rows.forEach((row, i) => {
-  const want = printed[i], at = 'site/sims.js on the row ' + row.join(', ') + ': ';
+const python = (mode, work) => JSON.parse(execFileSync('python3', [path.join(__dirname, 'printed.py'), mode], { input: JSON.stringify(work), encoding: 'utf8', maxBuffer: 1 << 28 }));
+const shuffled = list => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+const work = { rows: [], searches: [], dishes: [], turns: [], loops: [], tiers: [], words: [], mores: [], sides: [], plates: [], chains: [] };
+for (let i = 0; i < 400; i++) { const len = 1 + rnd(8), row = []; for (let j = 0; j < len; j++) row.push(20 + rnd(i % 3 ? 30 : 5)); work.rows.push(row); }   // every third row has repeats
+for (let i = 0; i < 400; i++) {   // corridors in order, and every fourth one jumbled; every fifth has a number twice
+  const len = 1 + rnd(i % 7 ? 20 : 40), items = [];
+  let door = 100 + rnd(5);
+  for (let j = 0; j < len; j++) { door += i % 5 ? 1 + rnd(3) : rnd(2); items.push(door); }
+  const target = rnd(3) ? items[rnd(len)] : 99 + rnd(door - 95);
+  work.searches.push({ items: i % 4 === 3 ? shuffled(items) : items, target: target });
+}
+const dishNames = read('typeset/gen/b2-0401.json').sheet.concat(read('typeset/gen/b2-0401.json').changed).filter((d, i, all) => all.indexOf(d) === i);
+for (let i = 0; i < 300; i++) {
+  const len = 1 + rnd(9), dishes = [];
+  for (let j = 0; j < len; j++) dishes.push(dishNames[rnd(i % 2 ? dishNames.length : 4)]);
+  work.dishes.push({ dishes: i % 3 ? dishes : shuffled(dishNames).slice(0, len), name: dishNames[rnd(dishNames.length)] });
+}
+for (let n = 0; n <= 130; n++) work.turns.push(n);
+work.turns.push(255, 256, 257, 1000, 1023, 1024, 1025, 4096, 65536, 1000000);
+for (const step of ['+1', '+2', '+3', '+5', '+10', '*2', '*3', '*10']) for (const n of [0, 1, 2, 3, 9, 10, 11, 26, 27, 28, 99, 100, 101, 243, 1000, 1001, 4096, 100000]) work.loops.push([n, 'i = i ' + step[0] + ' ' + step.slice(1)]);
+for (let n = 0; n <= 9; n++) work.tiers.push(n);
+work.words = ['', 'A', 'OK', 'AMK', 'KOPI', 'HELLO', 'TINGKAT', 'aa bb'];
+for (const need of [10, 2, 3, 4, 5, 6, 8, 12]) { for (let e = 0; e <= 130; e++) work.mores.push([e, need]); for (const e of [365, 730, 999, 1000, 1001, 5000, 9999, 123456, 1000000]) work.mores.push([e, need]); }
+for (let a = 0; a <= 40; a++) for (let b = 0; b <= 40; b++) work.sides.push([a, b]);
+work.sides.push([1071, 462], [462, 1071], [144, 89], [1000000, 1]);
+for (let d = 0; d <= 12; d++) for (let t = 0; t <= d; t++) work.plates.push([d, t]);
+for (let e = 0; e <= 1200; e++) work.chains.push(e);
+work.chains.push(5000, 9999, 123456, 1000000);
+const printed = python('sims', work);
+const differ = (what, got, want) => fail('site/sims.js, ' + what + ': the page gives ' + JSON.stringify(got) + ', and the printed code gives ' + JSON.stringify(want));
+const swapIn = (a, i, j) => { const t = a[i]; a[i] = a[j]; a[j] = t; };
+work.rows.forEach((row, i) => {
+  const want = printed.rows[i], at = 'the row ' + row.join(', ');
   for (const name of ['bubble', 'selection']) {
-    const got = SIMS.sorts[name](row);
-    if (!same(got.row, want[name].row) || got.swaps !== want[name].swaps || got.looks !== want[name].looks) fail(at + name + ' sort gives ' + JSON.stringify(got) + ', and the printed code gives ' + JSON.stringify(want[name]));
+    const got = SIMS.sorts[name](row), w = want.full[name];
+    if (!same(got.row, w.row) || got.swaps !== w.swaps || got.looks !== w.looks) differ(at + ', ' + name + ' sort', [got.row, got.looks, got.swaps], [w.row, w.looks, w.swaps]);
+    // the steps that the lab walks through: the same pairs in the same order, and the same row at the end
+    const a = row.slice(), pairs = [];
+    let swaps = 0;
+    for (const e of got.events) {
+      if (e.t === 'look') {
+        pairs.push([a[e.i], a[e.j]]);
+        if (e.yes !== (name === 'bubble' ? a[e.i] > a[e.j] : a[e.i] < a[e.j])) fail('site/sims.js, ' + at + ': a step of ' + name + ' sort says the wrong thing about ' + a[e.i] + ' and ' + a[e.j]);
+        if (name === 'bubble' && e.yes) { swapIn(a, e.i, e.j); swaps++; }
+      } else if (e.t === 'end') { if (e.yes) { swapIn(a, e.i, e.j); swaps++; } } else fail('site/sims.js: a step of a kind that is not known, ' + e.t);
+    }
+    if (!same(pairs, w.pairs)) differ(at + ', the pairs that ' + name + ' sort compares', pairs, w.pairs);
+    if (!same(a, w.row) || swaps !== w.swaps) differ(at + ', the steps of ' + name + ' sort played again', [a, swaps], [w.row, w.swaps]);
+    if (!same(got.rows, want.after[name])) differ(at + ', the row after each pass of ' + name + ' sort', got.rows, want.after[name]);
+    for (let k = 1; k < row.length; k++) if (!same(SIMS.sorts[name](row, k).row, want.after[name][k - 1])) differ(at + ', ' + name + ' sort stopped after pass ' + k, SIMS.sorts[name](row, k).row, want.after[name][k - 1]);
   }
+  const stop = SIMS.sorts.bubbleStop(row), ws = want.stop;
+  if (!same(stop.row, ws.row) || stop.looks !== ws.looks || stop.swaps !== ws.swaps || stop.passes !== ws.passes) differ(at + ', bubble sort with a flag', stop, ws);
   const s = SIMS.swaps(row);
-  if (s.bubble !== want.bubble.swaps || s.selection !== want.selection.swaps) fail(at + 'the swaps differ from the printed code');
+  if (s.bubble !== want.full.bubble.swaps || s.selection !== want.full.selection.swaps) fail('site/sims.js, ' + at + ': the swaps differ from the printed code');
   if (row.length >= 2) {
     const t = SIMS.short(row), inOrder = want.short.every((x, j) => j === 0 || want.short[j - 1] <= x);
-    if (t.out !== want.short.join(', ') || t.wrong !== !inOrder) fail(at + 'one pass too few gives ' + t.out + ', and the printed code with range(n - 2) gives ' + want.short.join(', '));
+    if (t.out !== want.short.join(', ') || t.wrong !== !inOrder) fail('site/sims.js, ' + at + ': one pass too few gives ' + t.out + ', and the printed code with range(n - 2) gives ' + want.short.join(', '));
   }
 });
-console.log(`site/sims.js: the same rows, looks and swaps as the printed Python on ${rows.length} rows`);
-console.log(`All the site's data agrees with the plans: ${index.open.length} flats, ${(index.parties || []).length} party, ${count.blanks} blanks (${count.picks} choices, ${count.owns} rows of the learner's own), ${count.points} points, ${count.traps} traps.`);
+work.searches.forEach((s, i) => {
+  const want = printed.searches[i], at = 'the target ' + s.target + ' in ' + s.items.join(', ');
+  const lin = SIMS.search.linear(s.items, s.target), bin = SIMS.search.binary(s.items, s.target), strict = SIMS.search.binary(s.items, s.target, true);
+  if (lin.index !== want.linear.index || !same(lin.reads, want.linear.reads)) differ(at + ', linear search', lin, want.linear);
+  if (bin.index !== want.binary.index || !same(bin.reads, want.binary.reads)) differ(at + ', binary search', [bin.index, bin.reads], want.binary);
+  if (strict.index !== want.strict.index || !same(strict.reads, want.strict.reads)) differ(at + ', binary search with "low < high"', [strict.index, strict.reads], want.strict);
+  const back = s.items.slice().reverse(), down = SIMS.search.binary(back, s.target, false, true);
+  if (down.index !== want.down.index || !same(down.reads, want.down.reads)) differ(at + ', read backwards with line 8 changed', [down.index, down.reads], want.down);
+  // the steps that the lab walks through agree with the reads
+  if (bin.steps.length !== bin.reads.length || bin.steps.some((st, k) => st.mid !== bin.reads[k] || st.mid !== Math.floor((st.low + st.high) / 2))) fail('site/sims.js, ' + at + ': the steps of binary search do not match its reads');
+  bin.steps.forEach((st, k) => {
+    const v = s.items[st.mid], act = v === s.target ? 'found' : v < s.target ? 'right' : 'left';
+    if (st.act !== act) fail('site/sims.js, ' + at + ': step ' + (k + 1) + ' of binary search goes ' + st.act + ', and the code goes ' + act);
+    const next = bin.steps[k + 1];
+    if (next && (next.low !== (act === 'right' ? st.mid + 1 : st.low) || next.high !== (act === 'left' ? st.mid - 1 : st.high))) fail('site/sims.js, ' + at + ': the ends after step ' + (k + 1) + ' of binary search are wrong');
+  });
+});
+work.dishes.forEach((d, i) => {
+  const want = printed.dishes[i], at = 'the dishes ' + d.dishes.join(', ');
+  const rep = SIMS.count.hasRepeat(d.dishes), cnt = SIMS.count.countDish(d.dishes, d.name);
+  if (rep.value !== want.repeat.value || rep.looks !== want.repeat.looks) differ(at + ', has_repeat', [rep.value, rep.looks], want.repeat);
+  if (rep.value && d.dishes[rep.i] !== d.dishes[rep.j]) fail('site/sims.js, ' + at + ': has_repeat names two dishes that differ');
+  if (cnt.value !== want.count.value || cnt.looks !== want.count.looks) differ(at + ', count_dish of ' + d.name, cnt, want.count);
+});
+work.turns.forEach((n, i) => {
+  const got = { add: SIMS.count.turns(n, false), double: SIMS.count.turns(n, true) };
+  if (!same(got, printed.turns[i])) differ('the two loops of B2.4.1 for n = ' + n, got, printed.turns[i]);
+});
+work.loops.forEach((l, i) => { const m = /^i = i ([+*]) (\d+)$/.exec(l[1]), got = SIMS.count.loop(l[0], m[1], +m[2]); if (got !== printed.loops[i]) differ('the loop with "' + l[1] + '" for n = ' + l[0], got, printed.loops[i]); });
+work.tiers.forEach((n, i) => {
+  const want = printed.tiers[i];
+  for (const name of ['lunch', 'wash']) {
+    const got = SIMS.calls[name](n);
+    if (!same(got, want[name])) differ(name + '(' + n + ')', got, want[name]);
+  }
+  for (const name of ['off', 'back']) if (!same(SIMS.calls[name](n), want[name])) differ(name + '(' + n + ')', SIMS.calls[name](n), want[name]);
+});
+work.words.forEach((word, i) => { if (!same(SIMS.calls.echo(word), printed.words[i])) differ('echo("' + word + '")', SIMS.calls.echo(word), printed.words[i]); });
+work.mores.forEach((m, i) => { const got = SIMS.calls.more(m[0], m[1]); if (!same(got, printed.mores[i])) differ('more(' + m.join(', ') + ')', got, printed.mores[i]); });
+work.sides.forEach((m, i) => { const got = SIMS.calls.side(m[0], m[1]); if (!same(got, printed.sides[i])) differ('side(' + m.join(', ') + ')', got, printed.sides[i]); });
+work.plates.forEach((m, i) => { const got = SIMS.calls.plates(m[0], m[1]); if (!same(got, printed.plates[i])) differ('plates(' + m.join(', ') + ')', got, printed.plates[i]); });
+work.chains.forEach((e, i) => { const got = SIMS.chain([e]).says; if (got !== printed.chains[i].join(', ')) differ('what the calls of more(' + e + ') send back', got, printed.chains[i]); });
+// the printed pages' own numbers come out of the same functions
+const g1 = read('typeset/gen/b2-0401.json'), g2 = read('typeset/gen/b2-0402.json'), g4 = read('typeset/gen/b2-0404.json'), g5 = read('typeset/gen/b2-0405.json');
+g1.loops.forEach(l => { if (SIMS.count.turns(l.n, false) !== l.add || SIMS.count.turns(l.n, true) !== l.double) fail('site/sims.js: the loops of B2.4.1 question 1 for n = ' + l.n + ' differ from the page'); });
+if (SIMS.count.hasRepeat(g1.sheet).looks !== g1.worked.repeat_sheet || SIMS.count.hasRepeat(g1.changed).looks !== g1.worked.repeat_changed) fail('site/sims.js: has_repeat on the printed sheets differs from the page');
+{ const b = SIMS.search.binary(g2.doors, g2.worked.target); if (b.index !== g2.worked.index || b.reads.length !== g2.worked.reads || !same(b.steps.map(st => [st.low, st.high, st.mid, st.act]), g2.worked.rows.map(r => [r.low, r.high, r.mid, r.act]))) fail('site/sims.js: the worked trace of B2.4.2 differs from the page'); }
+{ const l = SIMS.calls.lunch(g4.counts.n); if (l.calls !== g4.counts.calls || l.lines.length !== g4.counts.lines || l.pile !== g4.counts.pile || !same(l.lines.map(x => [x.text, x.pile]), g4.strip.map(x => [x.line, x.pile]))) fail('site/sims.js: lunch(3) differs from the strip on the page'); }
+{ const m = SIMS.calls.more(g5.sums.empties); if (m.value !== g5.sums.total || !same(m.calls, g5.stairs.map(x => x.empties))) fail('site/sims.js: more(365) differs from the page'); }
+{ const t = SIMS.calls.plates(g5.tree.first[0], g5.tree.first[1]); if (t.calls !== g5.tree.calls) fail('site/sims.js: the tree of plates differs from the page'); }
+{ const t = SIMS.calls.side(g5.tray.a, g5.tray.b); if (t.calls.length !== g5.tray.calls || !same(t.calls[1], g5.tray.second)) fail('site/sims.js: side(21, 15) differs from the page'); }
+console.log(`site/sims.js does what the printed Python does: ${work.rows.length} rows through three sorts, pass by pass and pair by pair; ${work.searches.length} searches by four listings; ${work.dishes.length} lists of dishes; ${work.turns.length + work.loops.length} runs of the loops; ${work.tiers.length + work.words.length} runs of the five functions that print; ${work.mores.length + work.sides.length + work.plates.length + work.chains.length} calls of the three that return a value`);
+
+// ---------- 7. the fresh questions ----------
+const FRESH = require(path.join(books, 'site', 'fresh.js'));
+const marking = Object.assign({}, count);   // what sections 2 to 4 counted, before the fresh questions add theirs
+{
+  const g3 = read('typeset/gen/b2-0403.json');
+  const pages = {
+    py: { count_dish: g1.py_count, has_repeat: g1.py_repeat, linear_search: g2.lin, binary_search: g2.py, bubble_sort: g3.py_bubble, selection_sort: g3.py_selection, bubble_sort_stop: g3.py_stop,
+      lunch: g4.py_lunch, off: g4.py_off, back: g4.py_back, echo: g4.py_echo, wash: g4.py_wash, more: g5.py_more, side: g5.py_side, plates: g5.py_plates },
+    jv: { has_repeat: g1.jv_repeat, linear_search: g2.jlin, binary_search: g2.jv, bubble_sort: g3.jv_bubble, selection_sort: g3.jv_selection, bubble_sort_stop: g3.jv_stop, lunch: g4.jv_lunch, wash: g4.jv_wash, more: g5.jv_more }
+  };
+  for (const lang of ['py', 'jv']) {
+    if (!same(Object.keys(FRESH.code[lang]).sort(), Object.keys(pages[lang]).sort())) fail('site/fresh.js: its ' + lang + ' listings are ' + Object.keys(FRESH.code[lang]).sort().join(', ') + ', and this script knows ' + Object.keys(pages[lang]).sort().join(', '));
+    for (const name of Object.keys(pages[lang])) if (!same(FRESH.code[lang][name], pages[lang][name])) fail('site/fresh.js: the listing ' + name + ' (' + lang + ') is not the one that the page prints');
+  }
+  FRESH.dishes.forEach(d => { if (!g1.sheet.includes(d) && !g1.changed.includes(d)) fail('site/fresh.js: the dish "' + d + '" is on no printed sheet of B2.4.1'); });
+}
+// an expression in n, as a learner may type it and as the page stores it: 2n, n*2, nx2, n+n, n^2
+const inN = (text, n) => Function('n', '"use strict"; return ' + text.replace(/x/g, '*').replace(/\^/g, '**').replace(/(\d)n/g, '$1*n') + ';')(n);
+const strings = (x, out) => { if (typeof x === 'string') out.push(x); else if (x && typeof x === 'object') Object.keys(x).forEach(k => strings(x[k], out)); return out; };
+function freshBlock(where, b) {
+  if (b.t === 'row') {
+    if (b.cap) words(where + ' caption', b.cap);
+    if (!['doors', 'pairs', 'items'].includes(b.what)) fail(where + ': a row of "' + b.what + '"');
+    if (!Array.isArray(b.cells) || b.cells.length < 2 || b.cells.some(c => !pageItem(c))) fail(where + ': a row needs two cells or more, each one item');
+    return;
+  }
+  if (b.t === 'code') {
+    if (b.fold != null) words(where + ' fold', b.fold);
+    if (b.java) {
+      if (b.lang !== 'python') fail(where + ': Java beside code that is not Python');
+      b.java.lines.forEach(l => words(where + ' Java', l, true));
+      (b.java.mark || []).forEach(n => { if (!(n >= 1 && n <= b.java.lines.length)) fail(where + ': a marked Java line that is not there'); });
+      if (!!(b.mark && b.mark.length) !== !!(b.java.mark && b.java.mark.length)) fail(where + ': lines are marked in one language only');
+    }
+  }
+  block(where, b);
+}
+const freshCount = { flats: 0, kinds: 0, questions: 0, blanks: 0, own: 0 };
+const asked = [];   // { at, fields, spec }
+for (const code of FRESH.flats()) {
+  const o = index.open.find(x => x.code === code);
+  if (!o) fail('site/fresh.js: flat ' + code + ' is not open');
+  const map = read('blueprint/maps/' + o.door.toLowerCase() + '.json'), ids = new Set();
+  freshCount.flats++;
+  for (const k of FRESH.kinds(code)) {
+    const kat = 'fresh ' + code + ' "' + k.id + '"', m = map.questions.find(x => x.q === k.q);
+    if (ids.has(k.id) || !/^[a-z][a-z0-9]*$/.test(k.id)) fail(kat + ': the name is taken, or it cannot stand in an address');
+    ids.add(k.id);
+    if (!m) fail(kat + ': the plan has no question ' + k.q);
+    const tag = m.tag || m.dial.split(':')[0];
+    if (k.land !== m.landing || k.form !== m.form || k.tag !== tag || !!k.bug !== !!m.bug) fail(kat + ': question ' + k.q + ' of the plan is on landing ' + m.landing + ', a "' + m.form + '" that turns "' + tag + '"' + (m.bug ? ', with a bug' : ''));
+    if (k.p && !/^[a-e]$/.test(k.p)) fail(kat + ': part "' + k.p + '"');
+    words(kat + ' keeps', k.keeps);
+    if (!(k.of >= 5)) fail(kat + ': only ' + k.of + ' questions');
+    freshCount.kinds++;
+    const specs = [];
+    for (let n = 1; n <= k.of; n++) {
+      const at = kat + ' No. ' + n;
+      let q;
+      try { q = FRESH.make(code, k.id, n); } catch (e) { fail(at + ': ' + e.message); }
+      if (q.n !== n || q.of !== k.of || q.spec.k !== code + '/' + k.id) fail(at + ': it does not say which question it is');
+      if (!same(q, FRESH.make(code, k.id, n))) fail(at + ': made twice, it is not the same question');
+      if (!Array.isArray(q.stem) || !q.stem.length) fail(at + ': nothing sets the question');
+      q.stem.forEach((b, i) => freshBlock(at + ' stem ' + (i + 1), b));
+      q.parts.forEach((p, pi) => {
+        if (!(p.m >= 1) || p.m !== p.mk.length) fail(at + ', part ' + (pi + 1) + ': each thing to mark carries one mark');
+        p.mk.forEach(mk => { if (mk.pt || !(mk.f && mk.f.length)) fail(at + ', part ' + (pi + 1) + ': a fresh question is marked by the page, so it has blanks only'); });
+        (p.show || []).forEach(b => { if (b.t === 'row' || (b.t === 'code' && (b.fold || b.java))) fail(at + ', part ' + (pi + 1) + ': the working shows plain blocks only'); });
+      });
+      item(at, q);
+      strings(q, []).forEach(t => { if (/undefined|NaN|\[object|null|Infinity/.test(t)) fail(at + ': the text "' + t + '" has a hole in it'); });
+      const fields = [];
+      q.parts.forEach(p => p.mk.forEach(mk => mk.f.forEach(f => fields.push(f))));
+      asked.push({ at, fields, spec: q.spec });
+      specs.push(JSON.stringify(q.spec));
+      freshCount.questions++;
+      freshCount.blanks += fields.length;
+    }
+    specs.forEach((sp, i) => { if (sp === specs[(i + 1) % specs.length]) fail(kat + ': No. ' + (i + 1) + ' and the one after it are the same question'); });
+    if (new Set(specs).size < 0.9 * specs.length) fail(kat + ': only ' + new Set(specs).size + ' of its ' + specs.length + ' questions differ');
+  }
+}
+{
+  const mirror = JSON.parse(execFileSync('python3', [path.join(__dirname, 'printed.py'), 'fresh'], { input: JSON.stringify(asked.map(a => a.spec)), maxBuffer: 1 << 28 }).toString());
+  asked.forEach((a, i) => {
+    const want = mirror[i];
+    if (want.length !== a.fields.length) fail(a.at + ': ' + a.fields.length + ' blanks, and tools/fresh_answers.py answers ' + want.length);
+    a.fields.forEach((f, j) => {
+      const w = want[j], at = a.at + ', blank ' + (j + 1) + ' (' + f.l + ')', no = () => fail(at + ': the page holds ' + JSON.stringify(f.a) + (f.lo != null ? ' (' + f.lo + ' to ' + f.hi + ')' : '') + ', and the printed code gives ' + JSON.stringify(w));
+      if (typeof w === 'number') { if (f.k !== 'num' || f.a !== w || f.lo != null || f.hi != null || f.also) no(); }
+      else if (typeof w === 'string') { if (f.k !== 'pick' || f.a.length !== 1 || f.o[f.a[0]] !== w) no(); }
+      else if (Array.isArray(w)) { if (f.k !== 'seq' || !same(f.a, w)) no(); }
+      else if (w.range) {
+        if (f.k !== 'num' || f.lo !== w.range[0] || f.hi !== w.range[1] || !f.d || f.also) no();
+      } else if (w.runs) {
+        const mine = f.k === 'num' && f.lo != null ? [[f.lo, f.hi]].concat(f.also || []).sort((x, y) => x[0] - y[0]).map(r => [r[0], r[1] >= 99999 ? null : r[1]]) : null;
+        if (!mine || !same(mine, w.runs) || !f.d) no();
+      } else if (w.counts) {
+        if (f.k !== 'text') no();
+        f.a.forEach(t => { if (!same([1, 2, 3, 4, 5, 6].map(n => inN(t, n)), w.counts)) fail(at + ': the answer "' + t + '" does not give the counts ' + w.counts.join(', ')); });
+        (f.t || []).forEach(t => { if (same([1, 2, 3, 4, 5, 6].map(n => inN(t.v, n)), w.counts)) fail(at + ': the trap "' + t.v + '" gives the right counts'); });
+      } else if (w.own) {
+        if (f.k !== 'own' || !same(Object.keys(f.want).sort(), Object.keys(w.own).sort()) || Object.keys(w.own).some(key => f.want[key] !== w.own[key])) no();
+        freshCount.own++;
+      } else fail(at + ': tools/fresh_answers.py gave ' + JSON.stringify(w));
+    });
+  });
+}
+console.log(`site/fresh.js agrees with the printed code: ${freshCount.questions} fresh questions of ${freshCount.kinds} kinds in ${freshCount.flats} flats, ${freshCount.blanks} blanks (${freshCount.own} rows of the learner's own), each answered again by tools/fresh_answers.py`);
+console.log(`All the site's data agrees with the plans: ${index.open.length} flats, ${(index.parties || []).length} party, ${marking.blanks} blanks (${marking.picks} choices, ${marking.owns} rows of the learner's own), ${marking.points} points, ${marking.traps} traps.`);

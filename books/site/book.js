@@ -2,7 +2,9 @@
    With no ?u= in the address this script adds the door-code box and the floors to the landing page.
    With ?u=B2.4.2 it draws the page of that flat from site/data/<door>.json: the learner marks the work
    in the book, and the answers and marks stay in this browser (localStorage, key ssbd.v1). They are not sent anywhere.
-   No answer is shown before an attempt. That is a nudge and not a lock: the data files are public. */
+   No answer is shown before an attempt. That is a nudge and not a lock: the data files are public.
+   With &do=fresh the page of a flat gives fresh questions of each kind (site/fresh.js makes them), and with
+   &do=lab it opens the flat's lab (site/labs.js). Both are marked by the same code as the book's questions. */
 (function () {
   'use strict';
   var me = document.currentScript;
@@ -157,7 +159,7 @@
     if (v === null) return { blank: true };
     if (f.k === 'num') {
       if (isNaN(v)) return { ok: false, hint: 'Type a number only, such as ' + (f.a > 999 ? '1,250' : '12') + '.' };
-      ok = f.lo != null ? (v >= f.lo && v <= f.hi) : v === f.a;
+      ok = f.lo != null ? (v >= f.lo && v <= f.hi) || (f.also || []).some(function (run) { return v >= run[0] && v <= run[1]; }) : v === f.a;
     } else if (f.k === 'pick') ok = f.a.indexOf(v) >= 0;
     else if (f.k === 'text') ok = f.a.indexOf(v) >= 0;
     else if (f.k === 'own') return judgeOwn(f, v);
@@ -169,7 +171,7 @@
   // a row that the learner made up: the page runs the printed code on it and says what happened
   function judgeOwn(f, v) {
     var row = v.map(Number);
-    if (row.length !== f.n || row.some(function (x) { return isNaN(x); })) return { ok: false, hint: 'Type ' + f.n + ' numbers, with a space after each.' };
+    if (row.length !== f.n || row.some(function (x) { return isNaN(x); })) return { ok: false, hint: f.n === 1 ? 'Type one whole number.' : 'Type ' + f.n + ' numbers, with a space after each.' };
     var sim = window.SSBD_SIMS && window.SSBD_SIMS[f.sim];
     if (!sim) return { ok: false, hint: 'This check did not load. Load the page again.' };
     var out = sim(row);
@@ -375,10 +377,55 @@
     return lab;
   }
 
-  function drawShow(b) {
+  var listings = [];   // every listing on the page that comes in Python and in Java: { node, set }
+  function setLanguage(lang) {
+    mem.lang = lang;
+    saveStore();
+    listings = listings.filter(function (x) { return document.documentElement.contains(x.node); });
+    listings.forEach(function (x) { x.set(lang); });
+  }
+  function listing(lines, mark, from) {
+    var ol = el('ol');
+    if (from) ol.style.counterReset = 'ln ' + (from - 1);
+    lines.forEach(function (line, i) { add(ol, el('li', mark && mark.indexOf(i + 1) >= 0 ? 'new' : '', line || ' ')); });
+    return el('div', 'listing', ol);
+  }
+  function codeBlock(b) {
+    var holder = el('div', 'code2');
+    if (!b.java) return add(holder, listing(b.lines, b.mark, b.from));
+    var bar = el('div', 'langs');
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'The language of the listing');
+    var body = el('div');
+    var buttons = [['py', 'Python'], ['jv', 'Java']].map(function (x) {
+      var bt = el('button', 'lang', x[1]);
+      bt.type = 'button';
+      bt.addEventListener('click', function () { setLanguage(x[0]); });
+      add(bar, bt);
+      return [x[0], bt];
+    });
+    function set(lang) {
+      var jv = lang === 'jv';
+      body.textContent = '';
+      add(body, jv ? listing(b.java.lines, b.java.mark) : listing(b.lines, b.mark, b.from));
+      buttons.forEach(function (x) { x[1].setAttribute('aria-pressed', x[0] === (jv ? 'jv' : 'py') ? 'true' : 'false'); });
+    }
+    set(mem.lang);
+    if (listings.length > 30) listings = listings.filter(function (x) { return document.documentElement.contains(x.node); });   // a lab draws its listing again at every step
+    listings.push({ node: holder, set: set });
+    return add(holder, [bar, body]);
+  }
+  // a block of the data. plain: a paragraph that sets a question, in print and not in pen
+  function drawShow(b, plain) {
     var box = el('div');
+    if (b.t === 'p') return el('p', plain ? 'stemp' : 'hand', rich(b.x));
+    if (b.t === 'code' && b.fold) {
+      var fold = el('details', 'fold');
+      add(fold, el('summary', '', rich(b.fold)));
+      if (b.cap) add(fold, el('p', 'cap', rich(b.cap)));
+      return add(fold, codeBlock(b));
+    }
     if (b.cap) add(box, el('p', 'cap', rich(b.cap)));
-    if (b.t === 'p') return el('p', 'hand', rich(b.x));
     if (b.t === 'grid') {
       var g = el('div', 'sq');
       g.style.gridTemplateColumns = 'repeat(' + b.rows[0].length + ', 1.15rem)';
@@ -388,10 +435,9 @@
       g.setAttribute('aria-label', (b.cap ? b.cap + ': ' : '') + on + ' squares shaded of ' + b.rows.length * b.rows[0].length);
       add(box, g);
     } else if (b.t === 'code') {
-      var ol = el('ol');
-      if (b.from) ol.style.counterReset = 'ln ' + (b.from - 1);
-      b.lines.forEach(function (line, i) { add(ol, el('li', b.mark && b.mark.indexOf(i + 1) >= 0 ? 'new' : '', line || ' ')); });
-      add(box, el('div', 'listing', ol));
+      add(box, codeBlock(b));
+    } else if (b.t === 'row') {
+      add(box, strip(b.cells, b.what));
     } else if (b.t === 'table') {
       var t = el('table', 't');
       add(t, el('thead', '', el('tr', '', b.head.map(function (h) { return el('th', '', rich(h)); }))));
@@ -401,6 +447,16 @@
       add(box, el('ul', 'hand', b.items.map(function (x) { return el('li', '', rich(x)); })));
     }
     return box;
+  }
+  // a row of doors, pairs or items, each with its index below it
+  function strip(cells, what) {
+    var ol = el('ol', 'strip ' + (what || 'doors'));
+    cells.forEach(function (c, i) { add(ol, el('li', '', [el('span', 'v', String(c)), el('span', 'i', [el('span', 'vh', ', index '), String(i)])])); });
+    var wrap = el('div', 'stripwrap', ol);
+    wrap.tabIndex = 0;   // it scrolls sideways on a narrow screen, so the keyboard must reach it
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', (what === 'pairs' ? 'The row' : what === 'items' ? 'The list' : 'The corridor') + ', from left to right');
+    return wrap;
   }
 
   function drawActions(u, st, done, score) {
@@ -421,10 +477,12 @@
         add(status, auto.length && auto.every(function (k) { return isGuess(k[1]); }) ? 'Guess kept.' : 'Done.');
         add(box, status);
       }
-      var again = el('button', 'btn link', 'Mark it again');
+      if (u.extra) add(box, u.extra());
+      var again = el('button', 'btn link', u.again || 'Mark it again');
       again.type = 'button';
       again.addEventListener('click', function () { u.reset(); u.changed(); drawItem(u, '.btn'); });
       add(box, again);
+      if (u.after) add(box, u.after());
       return box;
     }
     if (st.msg) { add(status, st.msg[1]); status.className = 'status ' + st.msg[0]; add(box, status); }
@@ -488,14 +546,17 @@
   }
 
   // ---------- the page of a flat ----------
-  function flatPage(root, d) {
+  function flatPage(root, d, view) {
     var fs = flatState(d.door);
     var p = parts(d.code);
     var units = [];      // every item on the page
     var tallies = [];    // functions that redraw a number when marks change
     var floorCode = d.block + '.' + d.floor;
+    var kinds = window.SSBD_FRESH ? window.SSBD_FRESH.kinds(d.code) : [];   // the kinds of fresh question for this flat
+    var lab = window.SSBD_LABS && window.SSBD_LABS[d.code];
+    if ((view === 'fresh' && !kinds.length) || (view === 'lab' && !lab)) view = '';
     root.className = 'wrap blk-' + d.block;
-    document.title = address(d.code) + ' ' + d.title + ' · Workbook';
+    document.title = address(d.code) + ' ' + d.title + (view === 'fresh' ? ' · Fresh questions' : view === 'lab' ? ' · ' + lab.name : '') + ' · Workbook';
 
     function unit(id, item, head) {
       var u = {
@@ -528,9 +589,22 @@
     add(root, el('p', 'crumbs', [link('./', 'Workbook'), ' › Blk ' + d.block + ' › Floor ' + two(d.floor) + ': ' + INDEX.floors[floorCode]]));
     add(root, el('div', 'fhead', [plate(address(d.code)), el('div', '', [
       el('p', 'over', 'Blk ' + d.block + ' · ' + INDEX.blocks[d.block] + ' · Floor ' + two(d.floor)),
-      el('h1', '', [title[0], title[1] ? el('span', '', title.slice(1).join(': ')) : null]),
+      el('h1', '', [title[0], title[1] ? [el('i', 'vh', ': '), el('span', '', title.slice(1).join(': '))] : null]),
       el('p', 'meta', [el('span', 'mini', d.code), d.level + ' · ' + d.pages + ' pages in the book · ', el('span', 'nb', 'door code ' + d.door)])
     ])]));
+    if (kinds.length || lab) {
+      var views = el('nav', 'views');
+      views.setAttribute('aria-label', 'What to do in this flat');
+      [['', 'Mark my book'], kinds.length ? ['fresh', 'Fresh questions'] : null, lab ? ['lab', lab.name] : null].forEach(function (v) {
+        if (!v) return;
+        var a = link(unitHref(d.code) + (v[0] ? '&do=' + v[0] : ''), v[1]);
+        if (v[0] === (view || '')) a.setAttribute('aria-current', 'page');
+        add(views, a);
+      });
+      add(root, views);
+    }
+    if (view === 'fresh') { freshView(root, d, fs, kinds); return; }
+    if (view === 'lab') { labView(root, d, lab); return; }
     add(root, el('div', 'how', [el('h2', '', 'Mark your work'), el('ol', '', [
       el('li', '', 'Do the question in your book first.'),
       el('li', '', ['Type what you wrote and press ', el('strong', '', 'Check'), '. After a check you may see the answers.']),
@@ -567,14 +641,21 @@
       tallies.push(function () { var t = total(qs, 'q', qId); got.textContent = t.got + ' of ' + t.max; });
       add(st, el('div', 'landing', [stairsSvg(n), el('span', 'n', 'Landing ' + n), el('span', 'nm', INDEX.landings[n - 1].name), el('span', 'sy', LANDING_SAYS[n - 1]), got]));
       qs.forEach(function (q) {
-        add(st, drawItem(unit('q' + q.q, q, function () {
+        var like = kinds.filter(function (k) { return k.q === q.q; });
+        var uq = unit('q' + q.q, q, function () {
           var h = el('div', 'qhead', [el('span', 'qn', String(q.q)), el('span', 'form', q.label || q.form)]);
           if (q.kiasu) add(h, el('span', 'form', 'Kiasu round'));
           if (q.bug) { var g = el('img'); g.src = 'typeset/art/cicak.svg'; g.alt = 'A gecko: this question hides a bug'; g.width = 14; g.height = 21; g.className = 'gecko'; add(h, g); }
           if (q.tag) add(h, el('span', 'dial', ['changes: ', el('b', '', rich(q.tag))]));
           add(h, el('span', 'end', [el('span', 'pg', 'page ' + q.page), el('span', 'marks', '[' + q.marks + ']')]));
           return [h, q.keeps ? el('p', 'keeps', ['keeps: ', rich(q.keeps)]) : null];
-        })));
+        });
+        if (like.length) uq.after = function () {
+          var href = function (k) { return unitHref(d.code) + '&do=fresh#k-' + k.id; };
+          if (like.length === 1) return el('p', 'more', link(href(like[0]), 'A fresh question of this kind'));
+          return el('p', 'more', ['Fresh questions of this kind: ', like.map(function (k, i) { return [i ? ', ' : '', link(href(k), k.p ? 'part (' + k.p + ')' : 'kind ' + (i + 1))]; })]);
+        };
+        add(st, drawItem(uq));
       });
     });
 
@@ -683,6 +764,103 @@
     return a;
   }
 
+  // ---------- fresh questions: the same kinds as the stairs, with new numbers ----------
+  function freshView(root, d, fs, kinds) {
+    var FRESH = window.SSBD_FRESH;
+    if (!fs.fresh || typeof fs.fresh !== 'object') fs.fresh = {};
+    add(root, el('div', 'how', [el('h2', '', 'Fresh questions'), el('ol', '', [
+      el('li', '', 'Each kind follows one question of the stairs: the same idea, with new numbers.'),
+      el('li', '', ['Work it out on paper, type your answers and press ', el('strong', '', 'Check'), '. Then take another one.']),
+      el('li', '', 'Three right in a row at the first check: that kind is yours. Go on to the next.')
+    ]), el('p', 'soft', 'Questions that are answered in words stay in the book. Your answers stay in this browser. They are not sent anywhere.')]));
+    var nav = el('nav', 'rooms');
+    nav.setAttribute('aria-label', 'The kinds of fresh question');
+    add(root, nav);
+    var name = function (k) { return String(k.q) + (k.p || ''); };
+    [1, 2, 3, 4].forEach(function (n) {
+      var ks = kinds.filter(function (k) { return k.land === n; });
+      if (!ks.length) return;
+      add(root, el('div', 'landing', [stairsSvg(n), el('span', 'n', 'Landing ' + n), el('span', 'nm', INDEX.landings[n - 1].name), el('span', 'sy', LANDING_SAYS[n - 1])]));
+      ks.forEach(function (k) {
+        var chip = link('#k-' + k.id, name(k) + ' ' + k.form), row = el('b');
+        chip.appendChild(row);
+        add(nav, chip);
+        add(root, freshKind(d, fs, k, FRESH, function (ks2) { row.textContent = ''; if (ks2.row >= 3) add(row, [tick(), el('span', 'vh', ' three in a row')]); }));
+      });
+    });
+    add(root, el('p', 'soft kindfoot', ['The numbers go round: after the last question of a kind comes No. 1 again. ', link(unitHref(d.code), 'Back to marking my book')]));
+    if (location.hash) { var at = document.getElementById(location.hash.slice(1)); if (at) at.scrollIntoView(); }
+  }
+  function freshKind(d, fs, k, FRESH, told) {
+    var ks = fs.fresh[k.id] && typeof fs.fresh[k.id] === 'object' ? fs.fresh[k.id] : (fs.fresh[k.id] = { n: 1 });
+    var sec = el('section', 'kind');
+    sec.id = 'k-' + k.id;
+    sec.setAttribute('aria-label', 'Fresh questions like question ' + k.q + (k.p ? '(' + k.p + ')' : '') + ': ' + k.form);
+    var from = d.stairs.filter(function (q) { return q.q === k.q; })[0];
+    var q, stem;
+    var u = {
+      id: 'kq-' + k.id, again: 'Try this one again',
+      state: function () { return ks.item || (ks.item = {}); },
+      reset: function () { delete ks.item; },
+      changed: function () {
+        var st = ks.item || {};
+        if (itemDone(u.item, st) && !ks.counted) {   // each question counts once, at its first marking
+          var sc = itemScore(u.item, st);
+          ks.counted = 1;
+          ks.total = (ks.total || 0) + 1;
+          if (sc.got === sc.max) { ks.right = (ks.right || 0) + 1; ks.row = (ks.row || 0) + 1; } else ks.row = 0;
+        }
+        saveStore();
+        told(ks);
+      },
+      head: function () {
+        var h = el('div', 'qhead', [el('span', 'qn', String(k.q) + (k.p || '')), el('span', 'form', k.form)]);
+        if (k.bug) { var g = el('img'); g.src = 'typeset/art/cicak.svg'; g.alt = 'A gecko: this question hides a bug'; g.width = 14; g.height = 21; g.className = 'gecko'; add(h, g); }
+        add(h, el('span', 'dial', ['changes: ', el('b', '', rich(k.tag))]));
+        add(h, el('span', 'end', el('span', 'pg', 'No. ' + q.n + ' of ' + q.of)));
+        var row = ks.row || 0;
+        var streak = el('p', 'streak', [el('span', 'boxes', [0, 1, 2].map(function (i) { return el('i', i < row ? 'on' : ''); })),
+          row >= 3 ? 'Three right in a row. This kind is yours: try another one.' : 'right in a row: ' + row + ' of 3']);
+        return [h, el('p', 'keeps', ['keeps: ', rich(k.keeps), from ? [' · like question ' + k.q + (k.p ? '(' + k.p + ')' : '') + ' on page ' + from.page + ' of the book'] : null]), streak, stem];
+      },
+      extra: function () {
+        var b = el('button', 'btn another', 'Another one');
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          ks.n = ks.n % q.of + 1;
+          delete ks.item;
+          delete ks.counted;
+          saveStore();
+          fresh();
+          var first = sec.querySelector('input, select');
+          if (first) first.focus({ preventScroll: true });
+          sec.scrollIntoView();
+        });
+        return b;
+      }
+    };
+    function fresh() { // the question with the kind's current number
+      q = FRESH.make(d.code, k.id, ks.n || 1);
+      ks.n = q.n;
+      stem = el('div', 'stem', q.stem.map(function (b) { return drawShow(b, true); }));
+      u.item = { parts: q.parts };
+      if (u.node && u.node.parentNode) u.node.parentNode.removeChild(u.node);
+      u.node = null;
+      add(sec, drawItem(u));
+    }
+    fresh();
+    told(ks);
+    return sec;
+  }
+
+  // ---------- the lab of a flat: site/labs.js draws it with these helpers ----------
+  function labView(root, d, lab) {
+    var box = el('div', 'labbox');
+    add(root, box);
+    lab.mount(box, { el: el, add: add, rich: rich, link: link, num: num, table: function (head, rows) { return drawShow({ t: 'table', head: head, rows: rows }); },
+      strip: strip, tick: tick, block: function (b) { return drawShow(b, true); }, back: unitHref(d.code), fresh: unitHref(d.code) + '&do=fresh' });
+  }
+
   // ---------- the page of a block party ----------
   function partyPage(root, d) {
     var fs = flatState(d.door);
@@ -744,7 +922,7 @@
     add(root, el('p', 'crumbs', [link('./', 'Workbook'), ' › Blk ' + d.block + ' › Floor ' + two(d.floor) + ': ' + INDEX.floors[floorCode]]));
     add(root, el('div', 'fhead', [plate('#' + two(d.floor), false), el('div', '', [
       el('p', 'over', 'Blk ' + d.block + ' · ' + INDEX.blocks[d.block] + ' · the block party'),
-      el('h1', '', ['Floor ' + two(d.floor), el('span', '', 'all together')]),
+      el('h1', '', ['Floor ' + two(d.floor), el('i', 'vh', ', '), el('span', '', 'all together')]),
       el('p', 'meta', [el('span', 'mini', d.code), 'SL ' + d.time.sl + ', HL ' + d.time.hl + ' · ' + d.pages + ' pages in the book · ', el('span', 'nb', 'door code ' + d.door)])
     ])]));
     add(root, el('div', 'how', [el('h2', '', 'Mark your party'), el('ol', '', [
@@ -960,7 +1138,7 @@ el('li', '', 'A marked question says which flat each mark came from. A window li
   function start() {
     loadStore();
     countVisit();
-    var u = new URLSearchParams(location.search).get('u');
+    var query = new URLSearchParams(location.search), u = query.get('u'), view = query.get('do') || '';
     var homeEl = document.getElementById('home'), unitEl = document.getElementById('unit');
     getJSON('site/data/index.json').then(function (ix) {
       INDEX = ix;
@@ -980,7 +1158,7 @@ el('li', '', 'A marked question says which flat each mark came from. A window li
       return getJSON('site/data/' + f.door.toLowerCase() + '.json').then(function (d) {
         homeEl.hidden = true;
         unitEl.hidden = false;
-        (d.kind === 'party' ? partyPage : flatPage)(unitEl, d);
+        if (d.kind === 'party') partyPage(unitEl, d); else flatPage(unitEl, d, view === 'fresh' || view === 'lab' ? view : '');
       });
     }).catch(function (e) {
       if (window.console) console.error(e);

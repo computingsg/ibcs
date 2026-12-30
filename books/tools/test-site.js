@@ -19,6 +19,13 @@
 // For the landing page it checks the door-code box, and that marks can be saved to a file, cleared and loaded again.
 // With "keys" it marks one question with the keyboard alone: Tab to each blank, type or choose, Enter to check,
 // Space to tick each point, with a focus ring that can be seen at every step.
+// With "fresh" it tries the fresh questions of every flat (or "fresh B2.4.2" for one flat). For each kind:
+//   8. question No. 1, answered from site/fresh.js, earns every mark; No. 2 shows each trap's hint and gives
+//      nothing for wrong answers; three right in a row are counted; the place is kept over a reload; the numbers
+//      go round; a listing opens and changes between Python and Java on the whole page
+//   9. a marked question of the stairs links to the fresh questions of its kind
+// With "labs" it walks both labs to the end, with wrong taps on the way, and compares what the page says with
+// what the searches and sorts do.
 'use strict';
 const http = require('http');
 const fs = require('fs');
@@ -29,6 +36,7 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');           // the site's root: the workbook is served at /books/
 const DATA = path.join(ROOT, 'books', 'site', 'data');
 const SIMS = require(path.join(ROOT, 'books', 'site', 'sims.js'));
+const FRESH = require(path.join(ROOT, 'books', 'site', 'fresh.js'));
 const INDEX = JSON.parse(fs.readFileSync(path.join(DATA, 'index.json'), 'utf8'));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8' };
 
@@ -102,8 +110,8 @@ async function answer(page, id, item, spoil) {
 }
 
 // every trap in turn, then a row of the learner's own, then a wrong answer everywhere
-async function trapsAndWrongs(page, data, count) {
-  for (const [id, item] of itemsOf(data)) {
+async function trapsAndWrongs(page, items, count) {
+  for (const [id, item] of items) {
     const all = fieldsOf(item).filter(x => !x.f.guess);
     if (!all.length) continue;
     const again = async () => { await page.locator(sel(id) + ' .btn.show').click(); await page.locator(sel(id) + ' .btn.link').click(); };
@@ -125,7 +133,7 @@ async function trapsAndWrongs(page, data, count) {
       await type(page, id, x, row.join(' '));
       await page.locator(sel(id) + ' .btn.check').click();
       const hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
-      if (!hints.includes(tell)) throw new Error(id + ' ' + x.fk + ': the page did not say what the code did: ' + JSON.stringify(hints));
+      if (!hints.includes(plain(tell))) throw new Error(id + ' ' + x.fk + ': the page did not say what the code did: ' + JSON.stringify(hints));
       count.owns++;
       await again();
     }
@@ -179,7 +187,7 @@ async function trapsAndWrongs(page, data, count) {
 
     page = await open('?u=' + code);
     const count = { traps: 0, owns: 0, wrongs: 0 };
-    await trapsAndWrongs(page, data, count);
+    await trapsAndWrongs(page, itemsOf(data), count);
     const after = await cellOf(page, 'The stairs', 2);   // a flat's window is for marking the flat, so only the marks are checked here
     if (after !== '0 of ' + want.stairs) throw new Error(code + ': wrong answers show ' + after + ' on the stairs');
     await page.context().close();
@@ -270,7 +278,7 @@ async function trapsAndWrongs(page, data, count) {
     // 2 to 4. traps and wrong answers
     page = await open('?u=' + code);
     const count = { traps: 0, owns: 0, wrongs: 0 };
-    await trapsAndWrongs(page, data, count);
+    await trapsAndWrongs(page, itemsOf(data), count);
     if ((await wins(page)).some(x => x.lit)) throw new Error(code + ': a window lit with wrong answers only');
     if ((await cellOf(page, slRow, 2)) !== '0 of ' + data.marks.sl) throw new Error(code + ': wrong answers show ' + await cellOf(page, slRow, 2));
     await page.context().close();
@@ -394,9 +402,248 @@ async function trapsAndWrongs(page, data, count) {
     console.log('keys      ' + pick.o.code + ' question ' + pick.q.q + ': ' + tabs + ' Tabs to its first blank · ' + pick.fl.length + ' blanks filled · ' + pick.points + (pick.points === 1 ? ' point' : ' points') + ' ticked · ' + res.replace(/\s+/g, ' ') + ' · a focus ring at every step');
   }
 
+  // ---------- the fresh questions of a flat ----------
+  async function fresh(code, door) {
+    const kinds = FRESH.kinds(code);
+    if (!kinds.length) return;
+    const data = JSON.parse(fs.readFileSync(path.join(DATA, door.toLowerCase() + '.json'), 'utf8'));
+    const count = { questions: 0, blanks: 0, traps: 0, owns: 0, wrongs: 0 };
+    let page = await open('?u=' + code + '&do=fresh');
+    const tabs = await page.locator('nav.views a').evaluateAll(list => list.map(a => [a.textContent, a.getAttribute('aria-current'), a.getAttribute('href')]));
+    if (tabs[0][0] !== 'Mark my book' || tabs[0][2] !== '?u=' + code || tabs[1][0] !== 'Fresh questions' || tabs[1][1] !== 'page') throw new Error(code + ' fresh: the tabs are ' + JSON.stringify(tabs));
+    if ((await page.locator('section.kind').count()) !== kinds.length) throw new Error(code + ' fresh: ' + (await page.locator('section.kind').count()) + ' kinds drawn for ' + kinds.length);
+    const marksOf = q => q.parts.reduce((n, p) => n + p.m, 0);
+    for (const k of kinds) {
+      const id = 'kq-' + k.id, box = '#k-' + k.id, at = code + ' fresh "' + k.id + '"';
+      const no = async () => (await page.locator(box + ' .pg').innerText()).trim();
+      const streak = async () => (await page.locator(box + ' .streak').innerText()).trim();
+      const another = async n => { await page.locator(sel(id) + ' .btn.another').click(); if ((await no()) !== 'No. ' + n + ' of ' + k.of) throw new Error(at + ': after "Another one" it shows ' + await no()); return FRESH.make(code, k.id, n); };
+      const full = async (q, n) => {
+        await answer(page, id, q);
+        const res = (await page.locator(sel(id) + ' .result').innerText()).trim(), m = marksOf(q);
+        if (!res.startsWith(m + ' of ' + m + ' mark')) throw new Error(at + ' No. ' + n + ': its own answers earn ' + res);
+        count.questions++;
+        count.blanks += fieldsOf(q).length;
+      };
+      // No. 1: the answers of site/fresh.js earn every mark
+      if ((await no()) !== 'No. 1 of ' + k.of) throw new Error(at + ': it starts at ' + await no());
+      let q = FRESH.make(code, k.id, 1);
+      const words = async () => (await page.locator(box + ' .stem, ' + box + ' .phead, ' + box + ' .fld > span:first-child').allInnerTexts()).join(' | ');
+      const first = await words();
+      await full(q, 1);
+      if (!(await streak()).includes('1 of 3')) throw new Error(at + ': after one right the count says ' + await streak());
+      // No. 2: every trap, a row of the learner's own, then wrong answers
+      q = await another(2);
+      if ((await words()) === first) throw new Error(at + ': No. 2 shows the words of No. 1');
+      if (await page.locator(sel(id) + '.done').count()) throw new Error(at + ': No. 2 came marked');
+      await trapsAndWrongs(page, [[id, q]], count);
+      if (!(await streak()).includes('0 of 3')) throw new Error(at + ': after answers were shown the count says ' + await streak());
+      // "Try this one again" does not count the question twice
+      await page.locator(sel(id) + ' .btn.link').click();
+      await full(q, 2);
+      if (!(await streak()).includes('0 of 3')) throw new Error(at + ': a second go at the same question was counted: ' + await streak());
+      if (k === kinds[0]) { // three in a row, kept over a reload
+        for (const n of [3, 4, 5]) { q = await another(n); await full(q, n); }
+        if (!/Three right in a row/.test(await streak())) throw new Error(at + ': three right in a row say ' + await streak());
+        if (!(await page.locator('nav.rooms a[href="#k-' + k.id + '"] .tick').count())) throw new Error(at + ': no tick in the row of kinds');
+        await page.reload({ waitUntil: 'networkidle' });
+        if ((await no()) !== 'No. 5 of ' + k.of || !/Three right in a row/.test(await streak()) || !(await page.locator(sel(id) + '.done').count())) throw new Error(at + ': the place was lost on a reload');
+      }
+      if (k === kinds[kinds.length - 1]) { // the numbers go round
+        await page.evaluate(([d, kid, of]) => { const m = JSON.parse(localStorage.getItem('ssbd.v1')); m.flats[d].fresh[kid] = { n: of }; localStorage.setItem('ssbd.v1', JSON.stringify(m)); }, [door, k.id, k.of]);
+        await page.reload({ waitUntil: 'networkidle' });
+        if ((await no()) !== 'No. ' + k.of + ' of ' + k.of) throw new Error(at + ': the last question shows ' + await no());
+        await full(FRESH.make(code, k.id, k.of), k.of);
+        await another(1);
+      }
+    }
+    // a listing opens, and it changes between Python and Java on the whole page, also after a reload
+    const folds = page.locator('details.fold');
+    if (await folds.count()) {
+      const first = folds.first();
+      if (await first.locator('.listing').isVisible()) throw new Error(code + ' fresh: a folded listing is open before it is asked for');
+      await first.locator('summary').click();
+      if (!(await first.locator('.listing').isVisible())) throw new Error(code + ' fresh: the listing did not open');
+    }
+    const two = page.locator('.code2:has(.langs)');
+    if (await two.count()) {
+      const starts = async () => two.evaluateAll(list => list.map(c => c.querySelector('.listing li').textContent.slice(0, 6)));
+      const press = async name => { // a button that is in view: one in a closed fold cannot be pressed
+        if (await folds.count() && !(await folds.first().evaluate(d => d.open))) await folds.first().locator('summary').click();
+        await page.locator('.code2 .lang', { hasText: name }).locator('visible=true').first().click();
+      };
+      if ((await starts()).some(t => t === 'static')) throw new Error(code + ' fresh: a listing starts in Java');
+      await press('Java');
+      if ((await starts()).some(t => t !== 'static')) throw new Error(code + ' fresh: not every listing changed to Java: ' + (await starts()).join('|'));
+      await page.reload({ waitUntil: 'networkidle' });
+      if ((await starts()).some(t => t !== 'static')) throw new Error(code + ' fresh: the choice of Java was lost on a reload');
+      await press('Python');
+      if ((await starts()).some(t => t === 'static')) throw new Error(code + ' fresh: not every listing changed back to Python');
+    }
+    await page.context().close();
+
+    // a marked question of the stairs links to its fresh questions
+    page = await open('?u=' + code);
+    const k = kinds[0], qd = data.stairs.find(x => x.q === k.q);
+    if (await page.locator(sel('q' + k.q) + ' .more a').count()) throw new Error(code + ': the link to fresh questions shows before the question is marked');
+    await answer(page, 'q' + k.q, qd);
+    const href = await page.locator(sel('q' + k.q) + ' .more a').first().getAttribute('href');
+    if (href !== '?u=' + code + '&do=fresh#k-' + k.id) throw new Error(code + ': question ' + k.q + ' links to ' + href);
+    await page.locator(sel('q' + k.q) + ' .more a').first().click();
+    await page.waitForSelector('#k-' + k.id);
+    if (!/do=fresh/.test(page.url()) || !(await page.locator('#k-' + k.id).isVisible())) throw new Error(code + ': the link did not open the fresh questions');
+    await page.context().close();
+    console.log(code + '  fresh: ' + kinds.length + ' kinds · ' + count.questions + ' questions answered in full, ' + count.blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' wrong, then shown, no marks');
+  }
+
+  // ---------- the labs ----------
+  async function labs() {
+    const inBox = async page => page.evaluate(() => { const b = document.querySelector('.labbox'); return !!b && b.contains(document.activeElement); });
+    const says = async page => (await page.locator('.labsay').innerText()).trim();
+    const cell = async (page, row, col) => (await page.locator('table.sofar tbody tr', { hasText: row }).locator('td').nth(col).innerText()).trim();
+
+    // the corridor: follow the page, and work out each step here from the doors that it has opened
+    let page = await open('?u=B2.4.2&do=lab');
+    if ((await page.locator('nav.views a[aria-current]').innerText()) !== 'Lab: the corridor') throw new Error('corridor: its tab is not the current one');
+    const walk = async (search, order, slips) => {
+      await page.locator('.seg[aria-label="Search"] .lang[data-pick="' + search + '"]').click();
+      if (order) await page.locator('.seg[aria-label="Doors"] .lang[data-pick="' + order + '"]').click();
+      const n = await page.locator('.door').count();
+      const target = +/flat (\d+)/.exec(await says(page))[1];
+      const door = i => page.locator('.door[data-door="' + i + '"]');
+      let reads = 0, result = null, low = 0, high = n - 1, tapped = 0;
+      const opened = {};
+      for (let guard = 0; guard < 40 && result === null; guard++) {
+        if (search === 'linear') {
+          if (reads >= n) { result = -1; break; }
+          if (slips && reads === 0 && n > 2) { await door(2).click(); if (!/in order from the left/.test(await says(page))) throw new Error('corridor: a door out of turn brought "' + await says(page) + '"'); tapped++; }
+          await door(reads).click();
+          opened[reads] = +(await door(reads).innerText());
+          if (opened[reads] === target) result = reads;
+          reads++;
+          continue;
+        }
+        if (low > high) { result = -1; break; }
+        const mid = Math.floor((low + high) / 2);
+        if (slips && guard === 0) { // a door that is in play and is not the middle one, twice: a nudge, then the sum
+          const off = mid === low ? high : low;
+          await door(off).click();
+          if (!/Work out/.test(await says(page))) throw new Error('corridor: a wrong door brought "' + await says(page) + '"');
+          await door(off).click();
+          if (!new RegExp('reads index ' + mid + '\\.').test(await says(page))) throw new Error('corridor: a second wrong door brought "' + await says(page) + '"');
+          tapped += 2;
+        }
+        if (slips && guard === 1 && (low > 0 || high < n - 1)) { const out = low > 0 ? 0 : n - 1; await door(out).click(); if (!/out of play/.test(await says(page))) throw new Error('corridor: a door out of play brought "' + await says(page) + '"'); tapped++; }
+        await door(mid).click();
+        if (!(await inBox(page))) throw new Error('corridor: the focus left the lab after a door');
+        const v = +(await door(mid).innerText());
+        opened[mid] = v;
+        reads++;
+        const act = v === target ? 'found' : v < target ? 'right' : 'left';
+        const lastRow = async () => (await page.locator('.labcol table.t tbody tr').last().locator('td').allInnerTexts()).map(t => t.trim());
+        // the door is open, so the read is in the trace already, with its last cell still to come
+        if (!(await page.locator('.labcol .cap').first().innerText()).startsWith('Your trace: ' + reads + ' read')) throw new Error('corridor: an open door is not counted as a read: ' + await page.locator('.labcol .cap').first().innerText());
+        if (JSON.stringify(await lastRow()) !== JSON.stringify([String(reads), String(low), String(high), String(mid), String(v), '?'])) throw new Error('corridor: the trace of the read in play is ' + JSON.stringify(await lastRow()));
+        if (slips && guard === 0) { // the wrong thing first: the page explains and stays where it is
+          const bad = act === 'found' ? 'left' : 'found';
+          await page.locator('[data-act="' + bad + '"]').click();
+          if (!(await page.locator('.labsay.notyet').count()) || !(await page.locator('[data-act]').count())) throw new Error('corridor: a wrong choice moved the walk on');
+          tapped++;
+        }
+        await page.locator('[data-act="' + act + '"]').click();
+        const then = (await page.locator('.labcol table.t tbody tr', { has: page.locator('td:first-child', { hasText: new RegExp('^' + reads + '$') }) }).locator('td').last().innerText()).trim();
+        if (then !== (act === 'found' ? 'found: return ' + mid : act === 'right' ? 'too small: go right' : 'too big: go left')) throw new Error('corridor: the trace says "' + then + '" for ' + act);
+        if (act === 'found') result = mid; else if (act === 'right') low = mid + 1; else high = mid - 1;
+        if (low > high && result === null) result = -1;
+      }
+      const end = await says(page);
+      if (!new RegExp('returns ' + (result < 0 ? '\u22121' : result) + ' after ' + reads + ' read').test(end)) throw new Error('corridor ' + search + ' ' + order + ': the page says "' + end + '", and this walk returns ' + result + ' after ' + reads + ' reads');
+      if (await page.locator('.door:not([disabled])').count()) throw new Error('corridor: a door can still be tapped after the end');
+      const real = page.locator('.door.real');
+      if (/But flat/.test(end)) { if ((await real.count()) !== 1 || +(await real.innerText()) !== target) throw new Error('corridor: the door that the code missed is not shown'); }
+      else if (await real.count()) throw new Error('corridor: a missed door is shown, and the page does not say so');
+      const got = await cell(page, search + ' search', order === 'jumbled' ? 1 : 0);
+      if (!got.startsWith('returns ' + (result < 0 ? '\u22121' : result) + ' after ' + reads + ' read')) throw new Error('corridor: the table says "' + got + '"');
+      const cap = await page.locator('.labcol .cap').first().innerText();
+      if (slips && !new RegExp(tapped + ' slip').test(cap)) throw new Error('corridor: ' + tapped + ' slips made, and the page says "' + cap + '"');
+      return { result, reads, target, opened };
+    };
+    const runs = {};
+    runs.bu = await walk('binary', 'up', true);
+    if (!/Walk all four/.test(await page.locator('.sofarbox').innerText())) throw new Error('corridor: the closing words came too soon');
+    runs.lu = await walk('linear', 'up', true);
+    runs.lj = await walk('linear', 'jumbled', false);
+    runs.bj = await walk('binary', 'jumbled', false);
+    if (runs.bu.result !== runs.lu.result) throw new Error('corridor: in order, the two searches returned ' + runs.bu.result + ' and ' + runs.lu.result);
+    if (runs.lu.result >= 0 !== runs.lj.result >= 0) throw new Error('corridor: linear search found the flat on one corridor only');
+    const closing = await page.locator('.sofarbox .hand').innerText();
+    if (!new RegExp('linear search read ' + runs.lu.reads + ' doors? and binary search read ' + runs.bu.reads + '\\.').test(closing)) throw new Error('corridor: the closing words are "' + closing + '"');
+    // sixteen doors, a fresh corridor, and the other language
+    await page.locator('.seg[aria-label="Corridor"] .lang[data-pick="16"]').click();
+    if ((await page.locator('.door').count()) !== 16 || (await page.locator('table.sofar .btn.link').count()) !== 3) throw new Error('corridor: sixteen doors did not start a fresh corridor');
+    const big = await walk('binary', 'up', false);
+    if (big.reads > 5) throw new Error('corridor: binary search read ' + big.reads + ' of 16 doors');
+    await page.locator('.labbox .lang', { hasText: 'Java' }).click();
+    if (!(await page.locator('.labbox .listing li').first().innerText()).startsWith('static int binarySearch')) throw new Error('corridor: the listing did not change to Java');
+    if ((await page.locator('.labbox .listing li.new').count()) < 1) throw new Error('corridor: no line of the Java listing is marked');
+    await page.context().close();
+    // on a phone: eight doors fit, sixteen slide, and the corridor keeps its place when the lab draws itself again
+    page = await open('?u=B2.4.2&do=lab', { viewport: { width: 390, height: 800 } });
+    const strip = () => page.locator('.labbox .stripwrap').evaluate(w => ({ left: w.scrollLeft, more: w.scrollWidth - w.clientWidth }));
+    if ((await strip()).more > 2 || await page.locator('.slide').count()) throw new Error('corridor: eight doors do not fit a phone');
+    await page.locator('.seg[aria-label="Corridor"] .lang[data-pick="16"]').click();
+    if ((await strip()).more < 50 || !(await page.locator('.slide').count())) throw new Error('corridor: sixteen doors on a phone neither slide nor say so');
+    await page.locator('.labbox .stripwrap').evaluate(w => { w.scrollLeft = w.scrollWidth; });
+    await page.locator('.door[data-door="15"]').click();   // not the door that the code reads first: the lab draws itself again
+    if ((await strip()).left < 50) throw new Error('corridor: the corridor slid back after a tap');
+    await page.locator('.ctrl .btn', { hasText: 'Fresh corridor' }).click();
+    if ((await strip()).left !== 0) throw new Error('corridor: a fresh corridor does not start at its first door');
+    await page.context().close();
+    console.log('labs      the corridor: 5 walks by the page\'s own doors (binary and linear, in order and jumbled, then 16 doors) · wrong doors and a wrong choice explained · returns, reads and the trace as this script works them out · on a phone 8 doors fit and 16 slide');
+
+    // rows of four: the row is in view, so the sorts of site/sims.js say what each tap must be
+    page = await open('?u=B2.4.3&do=lab');
+    const sortWalk = async (sort, slips) => {
+      await page.locator('.seg[aria-label="Sort"] .lang[data-pick="' + sort + '"]').click();
+      const row = (await page.locator('.pairs .v').allInnerTexts()).map(Number);
+      const want = SIMS.sorts[sort](row);
+      let made = 0;
+      for (const [i, e] of want.events.entries()) {
+        const lit = await page.locator('.pairs li.look .i').evaluateAll(list => list.map(x => +x.lastChild.textContent).sort((a, b) => a - b));
+        if (JSON.stringify(lit) !== JSON.stringify([...new Set([e.i, e.j])].sort((a, b) => a - b))) throw new Error('rows ' + sort + ': step ' + (i + 1) + ' lights places ' + lit.join(' and ') + ', and the sort looks at ' + e.i + ' and ' + e.j);
+        if (slips && i < 2) { await page.locator('[data-yes="' + (e.yes ? 0 : 1) + '"]').click(); made++; if (!(await page.locator('.labsay.notyet').count())) throw new Error('rows ' + sort + ': a wrong tap was taken'); }
+        await page.locator('[data-yes="' + (e.yes ? 1 : 0) + '"]').click();
+        if (!(await inBox(page))) throw new Error('rows: the focus left the lab after a tap');
+      }
+      const end = await says(page);
+      if (!end.includes('In order: ' + want.row.join(', ') + '.') || !end.includes(want.looks + ' look') || !end.includes(want.swaps + ' swap')) throw new Error('rows ' + sort + ': the page says "' + end + '", and the sort makes ' + want.looks + ' looks and ' + want.swaps + ' swaps');
+      const shown = (await page.locator('.pairs .v').allInnerTexts()).map(Number);
+      if (JSON.stringify(shown) !== JSON.stringify(want.row)) throw new Error('rows ' + sort + ': the row ends as ' + shown.join(' '));
+      const after = await page.locator('.labcol table.t tbody tr td:last-child').allInnerTexts();
+      if (JSON.stringify(after.slice(1)) !== JSON.stringify(want.rows.map(r => r.join(' ')))) throw new Error('rows ' + sort + ': the rows after each pass are ' + after.join(' | '));
+      if ((await cell(page, sort + ' sort', 0)) !== String(want.looks) || (await cell(page, sort + ' sort', 1)) !== String(want.swaps)) throw new Error('rows ' + sort + ': the table differs');
+      if (slips && !new RegExp(made + ' slips? of yours').test(await page.locator('.labcol .cap').first().innerText())) throw new Error('rows: the slips are not counted');
+      return { row, want };
+    };
+    const b4 = await sortWalk('bubble', true), s4 = await sortWalk('selection', true);
+    if (JSON.stringify(b4.row) !== JSON.stringify(s4.row)) throw new Error('rows: the second sort got another row');
+    const words = await page.locator('.sofarbox .hand').innerText();
+    if (!words.includes('Bubble sort made ' + b4.want.swaps + ' swap') || !words.includes('selection sort ' + s4.want.swaps + '.')) throw new Error('rows: the closing words are "' + words + '"');
+    await page.locator('.seg[aria-label="Row"] .lang[data-pick="6"]').click();
+    if ((await page.locator('.pairs .v').count()) !== 6) throw new Error('rows: six pairs did not come');
+    const s6 = await sortWalk('selection', false), b6 = await sortWalk('bubble', false);
+    if (b6.want.looks !== 15 || s6.want.looks !== 15) throw new Error('rows: six pairs need 15 looks');
+    await page.context().close();
+    console.log('labs      rows of four: 4 walks (both sorts on 4 pairs and on 6) · each look lights the places that the sort compares · wrong taps explained · looks, swaps and the row after each pass as site/sims.js gives them');
+  }
+
   const asked = process.argv.slice(2).map(a => a.toUpperCase());
-  const wanted = code => !asked.length || asked.includes(code);
+  const only = asked.includes('FRESH') || asked.includes('LABS');   // "fresh" and "labs" ask for those alone, for all flats or for the ones named
+  const named = asked.filter(a => a !== 'FRESH' && a !== 'LABS');
+  const wanted = code => only ? false : !asked.length || asked.includes(code);
   try {
+    for (const o of INDEX.open) if (asked.includes('FRESH') ? !named.length || named.includes(o.code) : !asked.length) await fresh(o.code, o.door);
+    if (asked.includes('LABS') || !asked.length) await labs();
     for (const o of INDEX.open) if (wanted(o.code)) await flat(o.code, o.door);
     for (const p of (INDEX.parties || [])) if (wanted(p.code)) await party(p.code, p.door);
     if (wanted('HOME')) await home();

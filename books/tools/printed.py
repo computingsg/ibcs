@@ -1,0 +1,272 @@
+"""The printed listings of Blk B2 floor 04, run unchanged with counters around them.
+
+check-site.js sends work on standard input as JSON and reads the results as JSON:
+
+    python3 books/tools/printed.py sims     what each printed function does on inputs that check-site.js makes up
+    python3 books/tools/printed.py fresh    the answers to the fresh questions of site/fresh.js (see fresh_answers.py)
+
+No algorithm is written again here. Every result comes from running the lines that the pages print, which are
+kept in typeset/gen/*.json. A change to a printed line is named as an edit: (line number, old text, new text).
+"""
+import json
+import pathlib
+import sys
+
+books = pathlib.Path(__file__).resolve().parent.parent
+
+
+def gen(door):
+    return json.loads((books / 'typeset' / 'gen' / f'{door}.json').read_text())
+
+
+G1, G2, G3, G4, G5 = (gen(f'b2-040{i}') for i in range(1, 6))
+
+
+
+def loop_lines(step):
+    """The loop of B2.4.1 question 1 with a counter: i starts at 1, and while i < n one line changes it."""
+    return ['def turns(n):', '    count = 0', '    i = 1', '    while i < n:', '        ' + step, '        count = count + 1', '    return count']
+
+
+# B2.4.5 question 6 gives the listing a second input: the head and the call change, and 10 becomes need
+MORE_NEED = [(1, 'def more(empties):', 'def more(empties, need):'), (2, '< 10', '< need'), (4, '// 10', '// need'),
+             (5, 'more(cans + empties % 10)', 'more(cans + empties % need, need)')]
+# B2.4.2 question 3 changes one character, and question 6 another
+STRICT = [(4, 'while low <= high:', 'while low < high:')]
+DOWN = [(8, 'items[mid] < target', 'items[mid] > target')]
+
+
+def change(lines, edits):
+    """Printed lines after the edits. An edit is (line number, old, new), or [old, new] for the one line that holds old."""
+    lines = list(lines)
+    for edit in edits:
+        if len(edit) == 3:
+            number, old, new = edit
+        else:
+            old, new = edit
+            holds = [i for i, line in enumerate(lines) if old in line]
+            assert len(holds) == 1, (old, holds)
+            number = holds[0] + 1
+        assert old in lines[number - 1], (lines[number - 1], old)
+        lines[number - 1] = lines[number - 1].replace(old, new)
+    return lines
+
+
+def load(lines, name, edits=()):
+    """The function called name, from printed lines, after the edits."""
+    space = {}
+    exec('\n'.join(change(lines, edits)), space)
+    return space, space[name]
+
+
+class Counted(int):
+    """A number that notes every comparison made with it."""
+    pairs = []
+
+    def __gt__(self, other):
+        Counted.pairs.append([int(self), int(other)])
+        return int(self) > int(other)
+
+    def __lt__(self, other):
+        Counted.pairs.append([int(self), int(other)])
+        return int(self) < int(other)
+
+
+class Dish(str):
+    """A name that counts every comparison made with it."""
+    looks = 0
+
+    def __eq__(self, other):
+        Dish.looks += 1
+        return str(self) == str(other)
+
+    __hash__ = str.__hash__
+
+
+class Row(list):
+    """A list that notes every place that is read and counts every write."""
+
+    def __init__(self, items=()):
+        super().__init__(items)
+        self.reads, self.writes = [], 0
+
+    def __getitem__(self, index):
+        self.reads.append(index)
+        return list.__getitem__(self, index)
+
+    def __setitem__(self, index, value):
+        self.writes += 1
+        list.__setitem__(self, index, value)
+
+    def doors(self):
+        """The places read, with a place that is read twice in a row counted once."""
+        return [i for k, i in enumerate(self.reads) if k == 0 or self.reads[k - 1] != i]
+
+
+def sort_run(lines, name, row, edits=()):
+    """A printed sort on a row: the row after it, the pairs compared in order, and the swaps."""
+    _, f = load(lines, name, edits)
+    Counted.pairs = []
+    a = Row(Counted(x) for x in row)
+    f(a)
+    return dict(row=[int(x) for x in a], pairs=list(Counted.pairs), looks=len(Counted.pairs), swaps=a.writes // 2)
+
+
+def passes_of(looks, n):
+    """How many walks the sort made, from its comparisons: walk p makes n - 1 - p of them."""
+    p, total = 0, 0
+    while total < looks:
+        total += n - 1 - p
+        p += 1
+    assert total == looks, (looks, n)
+    return p
+
+
+def search_run(lines, name, items, target, edits=()):
+    _, f = load(lines, name, edits)
+    a = Row(items)
+    return dict(index=f(a, target), reads=a.doors())
+
+
+def watch(lines, name, args, edits=(), limit=None):
+    """A printed function that calls itself: every call, every line with the pile at that moment, the value."""
+    space, f = load(lines, name, edits)
+    log = dict(calls=[], lines=[], tallest=0, value=None, stops=True, leaves=0)
+    pile = []
+
+    def wrapper(*a):
+        log['calls'].append(list(a))
+        made = len(log['calls'])
+        pile.append(a[0])
+        log['tallest'] = max(log['tallest'], len(pile))
+        try:
+            value = f(*a)
+            if len(log['calls']) == made:   # it made no call of its own: a base case
+                log['leaves'] += 1
+            return value
+        finally:
+            pile.pop()
+
+    def printer(*parts):
+        log['lines'].append(dict(text=' '.join(str(p) for p in parts), by=pile[-1], pile=list(pile), calls=len(log['calls'])))
+
+    space[name] = wrapper
+    space['print'] = printer
+    old = sys.getrecursionlimit()
+    if limit:
+        sys.setrecursionlimit(limit)
+    try:
+        log['value'] = wrapper(*args)
+    except RecursionError:
+        log['stops'] = False
+    finally:
+        sys.setrecursionlimit(old)
+    return log
+
+
+def has_repeat(dishes):
+    _, f = load(G1['py_repeat'], 'has_repeat')
+    Dish.looks = 0
+    value = f([Dish(d) for d in dishes])
+    return dict(value=value, looks=Dish.looks)
+
+
+def count_dish(dishes, name):
+    _, f = load(G1['py_count'], 'count_dish')
+    Dish.looks = 0
+    value = f([Dish(d) for d in dishes], name)
+    return dict(value=value, looks=Dish.looks)
+
+
+def turns(n, step):
+    """The turns of the loop whose line 3 is step, such as "i = i * 2"."""
+    return load(loop_lines(step), 'turns')[1](n)
+
+
+def finishes(lines, name, args):
+    """Whether a printed function ends by itself under Python's own limit on waiting calls. Nothing is wrapped
+    around it here, so the pile holds one frame for each call, as it does when a learner runs the listing."""
+    space, f = load(lines, name)
+    space['print'] = lambda *parts: None
+    assert sys.getrecursionlimit() == 1000
+    try:
+        f(*args)
+        return True
+    except RecursionError:
+        return False
+
+
+def returns_up(empties):
+    """What each call of the printed more sends back, from the base case up."""
+    space, f = load(G5['py_more'], 'more')
+    back = []
+
+    def wrapper(e):
+        value = f(e)
+        back.append(value)
+        return value
+
+    space['more'] = wrapper
+    wrapper(empties)
+    return back
+
+
+def sims(work):
+    """What the printed code does on the inputs that check-site.js made up."""
+    out = {}
+    out['rows'] = []
+    for row in work['rows']:
+        n = len(row)
+        full = dict(bubble=sort_run(G3['py_bubble'], 'bubble_sort', row), selection=sort_run(G3['py_selection'], 'selection_sort', row))
+        stop = sort_run(G3['py_stop'], 'bubble_sort_stop', row)
+        stop['passes'] = passes_of(stop['looks'], n) if n > 1 else 0
+        # the row after each pass: the outer loop is cut to k walks
+        after = dict(bubble=[sort_run(G3['py_bubble'], 'bubble_sort', row, [(3, 'range(n - 1)', f'range({k})')])['row'] for k in range(1, n)],
+                     selection=[sort_run(G3['py_selection'], 'selection_sort', row, [(3, 'range(n - 1)', f'range({k})')])['row'] for k in range(1, n)])
+        short = sort_run(G3['py_bubble'], 'bubble_sort', row, [(3, 'range(n - 1)', 'range(n - 2)')])['row'] if n >= 2 else row
+        out['rows'].append(dict(full=full, stop=stop, after=after, short=short))
+    out['searches'] = [dict(linear=search_run(G2['lin'], 'linear_search', s['items'], s['target']),
+                            binary=search_run(G2['py'], 'binary_search', s['items'], s['target']),
+                            strict=search_run(G2['py'], 'binary_search', s['items'], s['target'], STRICT),
+                            down=search_run(G2['py'], 'binary_search', s['items'][::-1], s['target'], DOWN)) for s in work['searches']]
+    out['chains'] = [returns_up(e) for e in work['chains']]
+    out['dishes'] = [dict(repeat=has_repeat(d['dishes']), count=count_dish(d['dishes'], d['name'])) for d in work['dishes']]
+    out['turns'] = [dict(add=turns(n, 'i = i + 1'), double=turns(n, 'i = i * 2')) for n in work['turns']]
+    out['loops'] = [turns(n, step) for n, step in work['loops']]
+    out['tiers'] = []
+    for n in work['tiers']:
+        lunch, wash = watch(G4['py_lunch'], 'lunch', [n]), watch(G4['py_wash'], 'wash', [n])
+        off, back = watch(G4['py_off'], 'off', [n]), watch(G4['py_back'], 'back', [n])
+        plain = lambda run: [dict(text=x['text'], by=x['by'], pile=x['pile']) for x in run['lines']]
+        out['tiers'].append(dict(lunch=dict(lines=plain(lunch), calls=len(lunch['calls']), pile=lunch['tallest']),
+                                 wash=dict(lines=plain(wash), calls=len(wash['calls']), pile=wash['tallest']),
+                                 off=[x['text'] for x in off['lines']], back=[x['text'] for x in back['lines']]))
+    out['words'] = []
+    for word in work['words']:
+        echo = watch(G4['py_echo'], 'echo', [word])
+        out['words'].append(dict(lines=[x['text'] for x in echo['lines']], calls=len(echo['calls'])))
+    out['mores'] = []
+    for empties, need in work['mores']:
+        run = watch(G5['py_more'], 'more', [empties]) if need == 10 else watch(G5['py_more'], 'more', [empties, need], MORE_NEED)
+        out['mores'].append(dict(value=run['value'], calls=[c[0] for c in run['calls']]))
+    out['sides'] = []
+    for a, b in work['sides']:
+        run = watch(G5['py_side'], 'side', [a, b])
+        out['sides'].append(dict(value=run['value'], calls=run['calls']))
+    out['plates'] = []
+    for dishes, take in work['plates']:
+        run = watch(G5['py_plates'], 'plates', [dishes, take])
+        out['plates'].append(dict(value=run['value'], calls=len(run['calls'])))
+    return out
+
+
+if __name__ == '__main__':
+    mode = sys.argv[1] if len(sys.argv) > 1 else ''
+    work = json.load(sys.stdin)
+    if mode == 'sims':
+        print(json.dumps(sims(work)))
+    elif mode == 'fresh':
+        import fresh_answers
+        print(json.dumps([fresh_answers.answers(spec) for spec in work]))
+    else:
+        sys.exit('say "sims" or "fresh"')
