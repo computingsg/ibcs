@@ -1,0 +1,106 @@
+{
+ "chat": {
+  "a": "07:05 #04-02: Slippers gone!",
+  "b": "07:06 #10-123: Not me.",
+  "c": "07:09 #02-06: Check the lift.",
+  "d": "07:10 #02-06 left the chat",
+  "turn": "19:40 #02-06: Lift B stuck.",
+  "later": "07:16 #04-02: Not mine. Mine are blue."
+ },
+ "place": {
+  "time": "07:05",
+  "unit": "#04-02",
+  "message": "Slippers gone!",
+  "first": "0",
+  "length": 28
+ },
+ "mark": {
+  "cut": 13,
+  "unit": "#10-123",
+  "message": "Not me.",
+  "floor": "10",
+  "label": "floor 10",
+  "prints": [
+   "07:06 floor 10: Not me.",
+   "NOT ME."
+  ],
+  "by_place": "#10-12"
+ },
+ "nomark": {
+  "prints": [
+   "07:10 floor 02t",
+   "7:10 #02-06 LEFT THE CHAT"
+  ]
+ },
+ "url": "https://computing.sg/ibcs/books/?u=B2.1.2",
+ "word": "mooncake",
+ "py_place": [
+  "line = \"07:05 #04-02: Slippers gone!\"",
+  "time = line[0:5]",
+  "unit = line[6:12]",
+  "message = line[14:]",
+  "first = line[0]",
+  "print(len(line))"
+ ],
+ "jv_place": [
+  "String line = \"07:05 #04-02: Slippers gone!\";",
+  "String time = line.substring(0, 5);",
+  "String unit = line.substring(6, 12);",
+  "String message = line.substring(14);",
+  "char first = line.charAt(0);",
+  "System.out.println(line.length());"
+ ],
+ "py_mark": [
+  "line = \"07:06 #10-123: Not me.\"",
+  "cut = line.find(\": \")",
+  "unit = line[6:cut]",
+  "message = line[cut + 2:]",
+  "floor = unit[1:3]",
+  "label = \"floor \" + floor",
+  "print(line.replace(unit, label))",
+  "print(message.upper())"
+ ],
+ "jv_mark": [
+  "String line = \"07:06 #10-123: Not me.\";",
+  "int cut = line.indexOf(\": \");",
+  "String unit = line.substring(6, cut);",
+  "String message = line.substring(cut + 2);",
+  "String floor = unit.substring(1, 3);",
+  "String label = \"floor \" + floor;",
+  "System.out.println(line.replace(unit, label));",
+  "System.out.println(message.toUpperCase());"
+ ],
+ "py_keep": [
+  "message = \"Not me.\"",
+  "message.upper()",
+  "message.replace(\"me\", \"us\")",
+  "print(message)"
+ ],
+ "py_tag": [
+  "def tag(line):",
+  "    cut = line.find(\": \")",
+  "    unit = line[6:cut]",
+  "    words = line[cut + 2:]",
+  "    return unit + \" x\" + str(len(words))",
+  "",
+  "a = \"07:05 #04-02: Slippers gone!\"",
+  "b = \"07:15 #10-123: Found them!\"",
+  "print(tag(a))",
+  "print(tag(b))"
+ ],
+ "jv_tag": [
+  "static String tag(String line) {",
+  "    int cut = line.indexOf(\": \");",
+  "    String unit = line.substring(6, cut);",
+  "    String words = line.substring(cut + 2);",
+  "    return unit + \" x\" + words.length();",
+  "}",
+  "",
+  "public static void main(String[] args) {",
+  "    String a = \"07:05 #04-02: Slippers gone!\";",
+  "    String b = \"07:15 #10-123: Found them!\";",
+  "    System.out.println(tag(a));",
+  "    System.out.println(tag(b));",
+  "}"
+ ]
+}
