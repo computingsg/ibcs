@@ -1,0 +1,1256 @@
+{
+ "v": 1,
+ "kind": "party",
+ "code": "B2.3",
+ "door": "B2-03",
+ "block": "B2",
+ "floor": 3,
+ "title": "Floor 03, all together",
+ "pages": 2,
+ "time": {
+  "sl": "30 minutes",
+  "hl": "30 minutes"
+ },
+ "marks": {
+  "sl": 20,
+  "hl": 0
+ },
+ "boxes": {
+  "sl": 25,
+  "all": 25
+ },
+ "flats": [
+  "B2.3.1",
+  "B2.3.2",
+  "B2.3.3",
+  "B2.3.4"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 1,
+   "from": [
+    "B2.3.3",
+    "B2.3.4"
+   ],
+   "parts": [
+    {
+     "say": "The table of the five rounds",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the column `count`, rounds 1 to 5",
+         "a": [
+          "6",
+          "5",
+          "4",
+          "3",
+          "2"
+         ],
+         "t": [
+          {
+           "v": [
+            "6",
+            "6",
+            "6",
+            "6",
+            "6"
+           ],
+           "say": "The last line of the body takes 1 off `count` in every pass."
+          },
+          {
+           "v": [
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+           ],
+           "say": "The line that takes 1 off `count` is the last one of the body. In round 1 the call still gets 6."
+          },
+          {
+           "v": [
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+           ],
+           "say": "Five rounds, so five values. `count` reaches 1 only after the last round."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.3.3"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`pick` hands back, round 1",
+         "a": 5,
+         "t": [
+          {
+           "v": 1,
+           "say": "In round 1, `%` gives the rest of the division, not the number of times that the count goes into the seconds."
+          },
+          {
+           "v": 6,
+           "say": "In round 1 the call hands back the rest when 11 is divided by 6."
+          },
+          {
+           "v": 11,
+           "say": "That is the argument `seconds` of round 1. The function hands back the rest of a division."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "round 2",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "In round 2, `count` is 5, and `%` gives the rest of the division."
+          },
+          {
+           "v": 5,
+           "say": "In round 2 the call hands back the rest when 7 is divided by 5."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "round 3",
+         "a": 0,
+         "t": [
+          {
+           "v": 2,
+           "say": "In round 3, `count` is 4, and `%` gives the rest of the division."
+          },
+          {
+           "v": 4,
+           "say": "In round 3 the call hands back the rest when 8 is divided by 4."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "round 4",
+         "a": 0,
+         "t": [
+          {
+           "v": 3,
+           "say": "In round 4, `count` is 3, and the call hands back the rest when 15 is divided by it."
+          },
+          {
+           "v": 5,
+           "say": "In round 4, `%` gives the rest of the division, not the number of times that the count goes into the seconds."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "round 5",
+         "a": 1,
+         "t": [
+          {
+           "v": 5,
+           "say": "In round 5, `count` is 2, not 6. A player goes out after every round."
+          },
+          {
+           "v": 2,
+           "say": "In round 5 the call hands back the rest when 5 is divided by 2."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B2.3.4"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "out in round 1",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "Positions start at 0, so position 5 is the sixth player."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the ring before round 2, from position 0",
+         "a": [
+          "abcde",
+          "a,b,c,d,e"
+         ],
+         "d": "ABCDE",
+         "t": [
+          {
+           "v": "abcdef",
+           "say": "The player who is out in round 1 leaves the ring, and the ring closes up."
+          },
+          {
+           "v": "abcdf",
+           "say": "Positions start at 0, so position 5 is the sixth player."
+          }
+         ],
+         "w": "wide"
+        },
+        {
+         "k": "pick",
+         "l": "out in round 2",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Positions start at 0, so position 2 is the third player of the ring."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the ring before round 3",
+         "a": [
+          "abde",
+          "a,b,d,e"
+         ],
+         "d": "ABDE",
+         "t": [
+          {
+           "v": "abcde",
+           "say": "The player who is out in round 2 leaves the ring, and the ring closes up."
+          },
+          {
+           "v": "acde",
+           "say": "Positions start at 0, so position 2 is the third player of the ring."
+          }
+         ],
+         "w": "wide"
+        },
+        {
+         "k": "pick",
+         "l": "out in round 3",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Position 0 is the first player of the ring, where the parcel starts."
+          },
+          {
+           "v": 4,
+           "say": "In round 3, `pick` hands back 0. That is the first position of the ring, not the last."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the ring before round 4",
+         "a": [
+          "bde",
+          "b,d,e"
+         ],
+         "d": "BDE",
+         "t": [
+          {
+           "v": "abde",
+           "say": "In round 3, `pick` hands back 0. That is a position: the first player of the ring is out."
+          },
+          {
+           "v": "abd",
+           "say": "In round 3, `pick` hands back 0. That is the first position of the ring, not the last."
+          }
+         ],
+         "w": "wide"
+        },
+        {
+         "k": "pick",
+         "l": "out in round 4",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A is out already. The ring is numbered from 0 again, so position 0 is now another player."
+          },
+          {
+           "v": 3,
+           "say": "In round 4 the ring is B, D, E, and position 0 is its first player."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the ring before round 5",
+         "a": [
+          "de",
+          "d,e"
+         ],
+         "d": "DE",
+         "t": [
+          {
+           "v": "bde",
+           "say": "In round 4, `pick` hands back 0. That is a position: the first player of the ring is out."
+          },
+          {
+           "v": "bd",
+           "say": "In round 4, `pick` hands back 0. That is the first position of the ring, not the last."
+          }
+         ],
+         "w": "wide"
+        },
+        {
+         "k": "pick",
+         "l": "out in round 5",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "In round 5, position 1 is the second player of the ring. Position 0 is the first."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.3.3"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "F, C, A, B and E go out, in this order. After each round the ring closes up and is numbered from 0 again."
+    },
+    {
+     "say": "After the five rounds",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the player who keeps the parcel",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "E is out in round 5. The player who is left keeps the parcel."
+          },
+          {
+           "v": 5,
+           "say": "F is the first player out."
+          },
+          {
+           "v": 0,
+           "say": "A is out in round 3."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the last line prints ... `left`",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "The player who keeps the parcel is still in the ring."
+          },
+          {
+           "v": 2,
+           "say": "`count` goes down once more at the end of round 5."
+          },
+          {
+           "v": 6,
+           "say": "The loop took 1 off `count` in each of its five passes."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.3.3"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Five rounds take five of the six players out."
+    }
+   ]
+  },
+  {
+   "q": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 1,
+   "from": [
+    "B2.3.1",
+    "B2.3.3"
+   ],
+   "parts": [
+    {
+     "say": "Try 1: `count = count - 1` is the first line of the body",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "now the program prints the positions",
+         "a": [
+          "1",
+          "3",
+          "2",
+          "1",
+          "0"
+         ],
+         "t": [
+          {
+           "v": [
+            "5",
+            "2",
+            "0",
+            "0",
+            "1"
+           ],
+           "say": "That is what the program prints as it stands on the first page. In try 1, 1 comes off `count` before the call in every pass."
+          },
+          {
+           "v": [
+            "1",
+            "3",
+            "2",
+            "1",
+            "1"
+           ],
+           "say": "In round 5, `count` is 1 at the call. A whole number divided by 1 leaves no rest."
+          },
+          {
+           "v": [
+            "1",
+            "3",
+            "2",
+            "1",
+            "5"
+           ],
+           "say": "In round 5, `count` is 1 at the call. A whole number divided by 1 leaves no rest."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.3.1"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "At each call `count` is 1 less than the number of players in the ring: 5, 4, 3, 2 and 1."
+    },
+    {
+     "say": "Try 1: a player who can never be out in round 1",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "`count` is 5 before `pick` is called, because the moved line now runs first. The rest of a division by 5 is 4 at most, so position 5 is never named.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the player",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Position 0 can be named: 10 seconds of music give 10 % 5, which is 0."
+          },
+          {
+           "v": 4,
+           "say": "Position 4 can be named: 9 seconds of music give 9 % 5, which is 4."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.3.1"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "It is the same in every round: the last player of the ring can never be out. So this player keeps the parcel, whatever the music is."
+    },
+    {
+     "say": "Try 2: `count = 6` is the first line of the body",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "now it prints the positions",
+         "a": [
+          "5",
+          "1",
+          "2",
+          "3",
+          "5"
+         ],
+         "t": [
+          {
+           "v": [
+            "5",
+            "2",
+            "0",
+            "0",
+            "1"
+           ],
+           "say": "That is what the program prints as it stands on the first page. In try 2, `count` is set to 6 again at the start of every pass."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "its last line prints ... `left`",
+         "a": 5,
+         "t": [
+          {
+           "v": 1,
+           "say": "`count` is set to 6 again at the start of every pass, so it never gets below 5."
+          },
+          {
+           "v": 0,
+           "say": "`count` is set to 6 again at the start of every pass, so it never gets below 5."
+          },
+          {
+           "v": 6,
+           "say": "After `count = 6`, the last line of the body still takes 1 off."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B2.3.3"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Every call gets 6, as if nobody had left: 11 % 6, 7 % 6, 8 % 6, 15 % 6 and 5 % 6."
+    },
+    {
+     "say": "Try 2: the first round that names a position where nobody stands",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the round",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "Round 5 does it too. Which round is the first?"
+          },
+          {
+           "v": 1,
+           "say": "In round 1 the ring has six players, at positions 0 to 5, so a player stands at position 5."
+          },
+          {
+           "v": 3,
+           "say": "In round 3 four players are in the ring, at positions 0 to 3. Position 2 is one of them."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "the position that it names",
+         "a": 3,
+         "t": [
+          {
+           "v": 5,
+           "say": "Round 5 names position 5. Which position does the first such round name?"
+          },
+          {
+           "v": 2,
+           "say": "Position 2 is named in round 3, and a player stands there."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "players in the ring then",
+         "a": 3,
+         "t": [
+          {
+           "v": 6,
+           "say": "The program counts 6 in every round. In the real ring, a player went out in each of the rounds before."
+          },
+          {
+           "v": 2,
+           "say": "Three rounds were played before this one, and each took one player out of six."
+          },
+          {
+           "v": 4,
+           "say": "Three rounds were played before this one, and each took one player out of six."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.3.3"
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "F, B and D are out after three rounds. The ring A, C, E has positions 0 to 2, and round 4 names position 3. In Java, try 2 does not compile."
+    }
+   ]
+  },
+  {
+   "q": 3,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 2,
+   "from": [
+    "B2.3.3",
+    "B2.3.4",
+    "B2.3.2"
+   ],
+   "parts": [
+    {
+     "say": "Two rounds too many: `music = [11, 7, 8, 15, 5, 9, 12]`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the program stops with `count` at",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "With `count` at 1 the call still works: a whole number divided by 1 leaves 0. The stop comes one pass later."
+          },
+          {
+           "v": 2,
+           "say": "That is `count` in pass 5, the last pass of the game. The list goes on."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "in pass",
+         "a": 7,
+         "t": [
+          {
+           "v": 6,
+           "say": "Pass 6 runs to its end with `count` at 1, and takes it down to 0. The stop comes in the next pass."
+          },
+          {
+           "v": 5,
+           "say": "Pass 5 is the last pass of the game, and it runs as before. The list has two more numbers."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B2.3.3"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Pass 7 divides by 0. Python stops with a `ZeroDivisionError` and Java with an `ArithmeticException`, both in line 2."
+    },
+    {
+     "say": "Line 2 is not at fault: when a pass should start",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Only if more than one player is left**: `count` is greater than 1. The `for` loop makes a pass for each number in the list, whoever is left.",
+       "src": [
+        "B2.3.4"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "\"At least two players are in the ring\" and \"the game is not over\" say the same. \"`count` is not 0\" earns no mark: with one player left the game is over."
+    },
+    {
+     "say": "The cousin's loop with `music = [11, 7, 8]`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "it stops at `music[n]` with `n` at",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Index 2 is the last one that the list has, and `music[2]` works. The stop is at the next index."
+          },
+          {
+           "v": 4,
+           "say": "The list has three numbers, at indexes 0, 1 and 2. The stop is at the first index that it does not have."
+          },
+          {
+           "v": 0,
+           "say": "The first three passes run: the list has a number at indexes 0, 1 and 2."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.3.3"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Three players are still in the ring, and the list has no fourth number. Python stops with an `IndexError`, Java with an `ArrayIndexOutOfBoundsException`."
+    },
+    {
+     "say": "The test for a list that runs out",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`while count > 1` ... `n <`",
+         "a": [
+          "and",
+          "&&"
+         ],
+         "d": "and",
+         "t": [
+          {
+           "v": "or",
+           "say": "With `or` the loop goes on while either test is true. Both lists then stop it with an error again."
+          },
+          {
+           "v": "||",
+           "say": "With `or` the loop goes on while either test is true. Both lists then stop it with an error again."
+          },
+          {
+           "v": "&",
+           "say": "Python writes the word `and`, and Java writes `&&`."
+          },
+          {
+           "v": ",",
+           "say": "Two tests are joined by a word. Both must be true for a pass to start."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "`n <` ... `:`",
+         "a": [
+          "len(music)",
+          "music.length"
+         ],
+         "d": "len(music)",
+         "t": [
+          {
+           "v": "5",
+           "say": "That fits one list only. The test must hold for a list of any length."
+          },
+          {
+           "v": "3",
+           "say": "That fits one list only. The test must hold for a list of any length."
+          },
+          {
+           "v": "len(music)-1",
+           "say": "With `n <`, that ends the loop one round early: the last number of the list is never played."
+          },
+          {
+           "v": "music",
+           "say": "A number cannot be compared with a whole list. How many numbers does the list hold?"
+          },
+          {
+           "v": "count",
+           "say": "The test with `count` is there already. This one asks whether the list has a number at index `n`."
+          },
+          {
+           "v": "len(music)+1",
+           "say": "The last index of a list is its length less 1. With this test, `music[n]` is still asked for an index that the list does not have."
+          }
+         ],
+         "w": "long"
+        }
+       ],
+       "src": [
+        "B2.3.2"
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "In Java: `while (count > 1 && n < music.length) {`. A number such as 3 in place of `len(music)` earns no mark."
+    }
+   ]
+  },
+  {
+   "q": 4,
+   "form": "Compare",
+   "marks": 3,
+   "page": 2,
+   "from": [
+    "B2.3.2",
+    "B2.3.4"
+   ],
+   "parts": [
+    {
+     "say": "What each call hands back",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "version 1: `prize(1)`",
+         "o": [
+          "rice",
+          "towel",
+          "drink"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The first test of version 1, `place == 1`, is true. Its `return` runs."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "version 1: `prize(3)`",
+         "o": [
+          "rice",
+          "towel",
+          "drink"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "3 is not 1, so the `elif` is asked next. Is 3 at most 3?"
+          },
+          {
+           "v": 0,
+           "say": "The first test of version 1 asks whether the place is 1."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "version 1: `prize(4)`",
+         "o": [
+          "rice",
+          "towel",
+          "drink"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "4 is not at most 3. Both tests are false, so the last line runs."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "version 2: `prize(1)`",
+         "o": [
+          "rice",
+          "towel",
+          "drink"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Python takes the first test that is true. Is the first test of version 2 true for place 1?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "version 2: `prize(3)`",
+         "o": [
+          "rice",
+          "towel",
+          "drink"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "The first test of version 2 asks whether the place is at most 3."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "version 2: `prize(4)`",
+         "o": [
+          "rice",
+          "towel",
+          "drink"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "4 is not at most 3 and it is not 1. Both tests are false, so the last line runs."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.3.2"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The two versions hold the same six lines. Only the places of the two tests differ, and the winner loses the rice."
+    },
+    {
+     "say": "Version 2: when its second test is asked",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`place == 1` is asked only when `place <= 3` is",
+         "o": [
+          "true",
+          "false"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "An `elif` is asked only when the test before it failed."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "so line 5 can ... run",
+         "o": [
+          "always",
+          "sometimes",
+          "never"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "When the second test is asked, the place is 4 or more. Can it be 1 then?"
+          },
+          {
+           "v": 0,
+           "say": "Line 5 stands under the second test, which is asked only for a place of 4 or more."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.3.2"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Whenever `place == 1` is asked, the place is 4 or more. So the bag of rice is never given."
+    },
+    {
+     "say": "Version 2 with `if` for `elif`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the winner still gets a",
+         "o": [
+          "rice",
+          "towel",
+          "drink"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The first test is true for place 1, and its `return` runs. Is the second `if` ever reached?"
+          },
+          {
+           "v": 2,
+           "say": "The first test, `place <= 3`, is true for place 1."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "as `return` ... the function",
+         "a": [
+          "ends",
+          "stops",
+          "leaves",
+          "finishes",
+          "exits",
+          "end",
+          "stop",
+          "quits"
+         ],
+         "d": "ends",
+         "t": [
+          {
+           "v": "calls",
+           "say": "A call starts a function. What does `return` do to it, besides handing the value back?"
+          },
+          {
+           "v": "starts",
+           "say": "A call starts a function. What does `return` do to it, besides handing the value back?"
+          },
+          {
+           "v": "runs",
+           "say": "After `return`, no later line of the function runs."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.3.4"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Each branch returns, so `if` for `elif` changes nothing in either version."
+    }
+   ]
+  },
+  {
+   "q": 5,
+   "form": "Exam style",
+   "marks": 5,
+   "page": 2,
+   "from": [
+    "B2.3.3",
+    "B2.3.2",
+    "B2.3.4"
+   ],
+   "parts": [
+    {
+     "say": "A test call",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`zeros(4, [9, 6, 5])` must return",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "A player goes out after every round, so the three calls of `pick` get 4, then 3, then 2."
+          },
+          {
+           "v": 3,
+           "say": "That is the number of rounds. Count only the rounds in which `pick` hands back 0."
+          },
+          {
+           "v": 2,
+           "say": "That is the answer for the game of the first page. This call plays three rounds, with `count` at 4, 3 and 2."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B2.3.3"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "`pick(4, 9)` is 1, `pick(3, 6)` is 0 and `pick(2, 5)` is 1."
+    },
+    {
+     "say": "The function `zeros(count, music)`",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**The header and the counter.** The header has two parameters, and a counter starts at 0 before the loop.",
+       "src": [
+        "B2.3.4"
+       ]
+      },
+      {
+       "pt": "**The loop.** It makes one pass for each number in `music`, and takes `count` down by 1 in each pass.",
+       "src": [
+        "B2.3.3"
+       ]
+      },
+      {
+       "pt": "**The test.** It calls `pick` with the count and the seconds, compares what comes back with 0, and adds 1 to the counter.",
+       "src": [
+        "B2.3.2",
+        "B2.3.4"
+       ]
+      },
+      {
+       "pt": "**The return.** The counter is returned after the loop.",
+       "src": [
+        "B2.3.4"
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "def zeros(count, music):",
+        "    times = 0",
+        "    for seconds in music:",
+        "        if pick(count, seconds) == 0:",
+        "            times = times + 1",
+        "        count = count - 1",
+        "    return times"
+       ],
+       "cap": "A model answer in Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "static int zeros(int count, int[] music) {",
+        "    int times = 0;",
+        "    for (int seconds : music) {",
+        "        if (pick(count, seconds) == 0) {",
+        "            times = times + 1;",
+        "        }",
+        "        count = count - 1;",
+        "    }",
+        "    return times;",
+        "}"
+       ],
+       "cap": "The same in Java"
+      },
+      {
+       "t": "p",
+       "x": "`times += 1` is right too, and so is a loop over the indexes of the list. `seconds % count == 0` in place of the call gives the right value and loses the mark for the call. For the game of the first page the function returns 2."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

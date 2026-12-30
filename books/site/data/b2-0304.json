@@ -1,0 +1,3338 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B2.3.4",
+ "door": "B2-0304",
+ "block": "B2",
+ "floor": 3,
+ "flat": 4,
+ "title": "Functions and modularization",
+ "level": "SL and HL",
+ "pages": 8,
+ "goals": [
+  "trace a call: arguments in, a return value out, and back",
+  "tell return from print, and a parameter from an argument",
+  "write and call functions with parameters, in two languages",
+  "split a job into functions, and say what that gains"
+ ],
+ "can": [
+  "trace a call",
+  "return or print",
+  "write a function",
+  "split a job"
+ ],
+ "marks": {
+  "stairs": 51,
+  "doors": 10,
+  "letters": 4,
+  "flat": 65
+ },
+ "next": "B2.3",
+ "agak": [
+  {
+   "say": "A cousin writes `print` for both `return` words. Lines that `print(plural(1, \"lift\"))` shows then",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 3,
+       "u": "lines",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "Nothing ends the function after its first `print`, so it prints twice. Then the main line prints what the call handed back. Question 2."
+  },
+  {
+   "say": "The block number goes in front of every notice. Lines of `plural` that must change",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 0,
+       "u": "lines",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "`plural` knows nothing of blocks. Only `notice` changes. Question 6."
+  },
+  {
+   "say": "A function prints a list of 3 notices and takes each one off the list as it goes. It is called twice. Lines printed in all",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 3,
+       "u": "lines",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "The first call leaves the list empty, so the second call prints nothing. Question 11."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The call `plural(5, \"day\")`",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "`n` gets",
+       "a": 5,
+       "t": [
+        {
+         "v": 1,
+         "say": "The first argument of this call is 5."
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "l": "`word` gets",
+       "a": [
+        "day",
+        "\"day\"",
+        "'day'"
+       ],
+       "d": "\"day\"",
+       "t": [
+        {
+         "v": "days",
+         "say": "The argument is the text \"day\". The function adds the \"s\" later."
+        },
+        {
+         "v": "\"days\"",
+         "say": "The argument is the text \"day\". The function adds the \"s\" later."
+        },
+        {
+         "v": "5",
+         "say": "Arguments go in by position: the second one goes to `word`."
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "the test `n == 1` is",
+       "o": [
+        "true",
+        "false"
+       ],
+       "a": [
+        1
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "`n` is 5, and 5 is not 1."
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "the `return` that runs",
+       "o": [
+        "the first",
+        "the second"
+       ],
+       "a": [
+        1
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "The first `return` stands under the `if`. Its test is false, so it is skipped."
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "l": "the call hands back",
+       "a": [
+        "5days",
+        "\"5days\"",
+        "'5days'"
+       ],
+       "d": "\"5 days\"",
+       "t": [
+        {
+         "v": "5day",
+         "say": "With `n` at 5 the second `return` runs, which adds an \"s\" to the word."
+        },
+        {
+         "v": "\"5day\"",
+         "say": "With `n` at 5 the second `return` runs, which adds an \"s\" to the word."
+        },
+        {
+         "v": "days",
+         "say": "The text starts with the number: `str(n)`."
+        },
+        {
+         "v": "5",
+         "say": "The second `return` joins the number, a space, the word and an \"s\"."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "5 is not 1, so the first `return` is skipped and the last line of the function hands back \"5 days\"."
+  },
+  {
+   "say": "The six frames of `print(notice(2, 1))`",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "text",
+       "l": "in frame 2, the call on top",
+       "a": [
+        "plural(2,\"lift\")",
+        "plural(2,'lift')",
+        "plural(lifts,\"lift\")",
+        "plural(lifts,'lift')"
+       ],
+       "d": "plural(2, \"lift\")",
+       "t": [
+        {
+         "v": "plural",
+         "say": "Yes, a call of `plural`. Write it with its two arguments."
+        },
+        {
+         "v": "notice(2,1)",
+         "say": "That call is in frame 1. In frame 2 it has called another function, which is on top of it."
+        },
+        {
+         "v": "plural(1,\"hour\")",
+         "say": "That call comes later, in frame 4. `notice` works out `what` first."
+        },
+        {
+         "v": "plural(1,\"lift\")",
+         "say": "In this call of `notice`, `lifts` is 2."
+        }
+       ],
+       "w": "wide"
+      },
+      {
+       "k": "text",
+       "l": "frame 3 adds `what` with the value",
+       "a": [
+        "2lifts",
+        "\"2lifts\"",
+        "'2lifts'"
+       ],
+       "d": "\"2 lifts\"",
+       "t": [
+        {
+         "v": "1lift",
+         "say": "That was the first notice. This call is `notice(2, 1)`."
+        },
+        {
+         "v": "\"1lift\"",
+         "say": "That was the first notice. This call is `notice(2, 1)`."
+        },
+        {
+         "v": "2lift",
+         "say": "With `n` at 2 the second `return` runs, which adds an \"s\"."
+        },
+        {
+         "v": "\"2lift\"",
+         "say": "With `n` at 2 the second `return` runs, which adds an \"s\"."
+        },
+        {
+         "v": "1hour",
+         "say": "That is `period`, which frame 5 adds. `what` comes from the first call of `plural`."
+        }
+       ],
+       "w": "wide"
+      }
+     ]
+    }
+   ],
+   "why": "The six frames: call `notice(2, 1)`, call `plural(2, \"lift\")`, it hands back \"2 lifts\", call `plural(1, \"hour\")`, it hands back \"1 hour\", and `notice` hands back the whole notice."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The three calls of `print(notice(3, 1))`",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`notice(3, 1)`: `lifts` =",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "Arguments go in by position: the first argument goes to the first parameter."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`hours` =",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "The second argument of the call goes to the second parameter."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`notice(3, 1)` hands back",
+         "a": [
+          "3liftsclosedfor1hour",
+          "\"3liftsclosedfor1hour\"",
+          "'3liftsclosedfor1hour'"
+         ],
+         "d": "3 lifts closed for 1 hour",
+         "t": [
+          {
+           "v": "3liftsclosedfor1hours",
+           "say": "With `n` at 1 the first `return` runs: no \"s\"."
+          },
+          {
+           "v": "3liftclosedfor1hour",
+           "say": "With `n` at 3 the second `return` runs, which adds an \"s\"."
+          },
+          {
+           "v": "1liftclosedfor3hours",
+           "say": "The first argument goes to `lifts`: 3 lifts, for 1 hour."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`plural(lifts, \"lift\")`: `n` =",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "This call passes the value of `lifts`, which is 3."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`word` =",
+         "a": [
+          "lift",
+          "\"lift\"",
+          "'lift'"
+         ],
+         "d": "\"lift\"",
+         "t": [
+          {
+           "v": "lifts",
+           "say": "The argument is the text \"lift\". The function adds the \"s\" later."
+          },
+          {
+           "v": "\"lifts\"",
+           "say": "The argument is the text \"lift\". The function adds the \"s\" later."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`plural(lifts, \"lift\")` hands back",
+         "a": [
+          "3lifts",
+          "\"3lifts\"",
+          "'3lifts'"
+         ],
+         "d": "\"3 lifts\"",
+         "t": [
+          {
+           "v": "3lift",
+           "say": "With `n` at 3 the second `return` runs, which adds an \"s\"."
+          },
+          {
+           "v": "\"3lift\"",
+           "say": "With `n` at 3 the second `return` runs, which adds an \"s\"."
+          },
+          {
+           "v": "lifts",
+           "say": "The text starts with the number."
+          }
+         ],
+         "w": "wide"
+        },
+        {
+         "k": "num",
+         "l": "`plural(hours, \"hour\")`: `n` =",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "This call passes the value of `hours`, which is 1."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`word` =",
+         "a": [
+          "hour",
+          "\"hour\"",
+          "'hour'"
+         ],
+         "d": "\"hour\"",
+         "t": [
+          {
+           "v": "hours",
+           "say": "The argument is the text \"hour\". `hours` without quotes is the name that holds the number."
+          },
+          {
+           "v": "\"hours\"",
+           "say": "The argument is the text \"hour\"."
+          },
+          {
+           "v": "1",
+           "say": "Arguments go in by position: the second one goes to `word`."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`plural(hours, \"hour\")` hands back",
+         "a": [
+          "1hour",
+          "\"1hour\"",
+          "'1hour'"
+         ],
+         "d": "\"1 hour\"",
+         "t": [
+          {
+           "v": "1hours",
+           "say": "With `n` at 1 the first `return` runs: no \"s\"."
+          },
+          {
+           "v": "\"1hours\"",
+           "say": "With `n` at 1 the first `return` runs: no \"s\"."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the call",
+        "its parameters get",
+        "it hands back"
+       ],
+       "rows": [
+        [
+         "`notice(3, 1)`",
+         "`lifts` = 3, `hours` = 1",
+         "3 lifts closed for 1 hour"
+        ],
+        [
+         "`plural(lifts, \"lift\")`",
+         "`n` = 3, `word` = \"lift\"",
+         "3 lifts"
+        ],
+        [
+         "`plural(hours, \"hour\")`",
+         "`n` = 1, `word` = \"hour\"",
+         "1 hour"
+        ]
+       ]
+      }
+     ],
+     "why": "Quotes round a text are not needed for the mark.",
+     "rule": "One mark for the row of `notice`, and one for the two rows of `plural`."
+    },
+    {
+     "say": "Line 3 runs in only one of the two calls of `plural`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the call that hands back",
+         "a": [
+          "1hour",
+          "\"1hour\"",
+          "'1hour'",
+          "plural(1,\"hour\")",
+          "plural(hours,\"hour\")",
+          "thesecondcall",
+          "thesecond"
+         ],
+         "d": "\"1 hour\"",
+         "t": [
+          {
+           "v": "3lifts",
+           "say": "Line 3 is the `return` under `if n == 1`. In that call `n` is 3."
+          },
+          {
+           "v": "\"3lifts\"",
+           "say": "Line 3 is the `return` under `if n == 1`. In that call `n` is 3."
+          },
+          {
+           "v": "3liftsclosedfor1hour",
+           "say": "`notice` hands that back. Which call of `plural` has `n` at 1?"
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Line 3 is the same line in Python and in Java."
+    }
+   ],
+   "tag": "the call",
+   "keeps": "the two functions"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The version with `print` for `return`",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines that it shows",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "Nothing ends the function after its first `print`, so the second one runs too. Then the main line prints what the call handed back."
+          },
+          {
+           "v": 2,
+           "say": "The main line prints too: it shows what the call handed back."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the second line",
+         "a": [
+          "1lifts",
+          "\"1lifts\"",
+          "'1lifts'"
+         ],
+         "d": "1 lifts",
+         "t": [
+          {
+           "v": "1lift",
+           "say": "That is the first line. Nothing ends the function there, so its next `print` runs as well."
+          },
+          {
+           "v": "none",
+           "say": "That is the last line. The function prints twice before the call ends."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the last line",
+         "a": [
+          "none"
+         ],
+         "d": "None",
+         "t": [
+          {
+           "v": "1lifts",
+           "say": "That is the second line. The main line then prints what the call handed back, and the function has no `return`."
+          },
+          {
+           "v": "1lift",
+           "say": "That is the first line. The main line prints what the call handed back, and the function has no `return`."
+          },
+          {
+           "v": "nothing",
+           "say": "Python has a word for \"nothing here\", and `print` shows that word."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The notice of the story is back: nothing ends the function after its first `print`."
+    },
+    {
+     "say": "What only `return` does",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "it hands the value to the place of the ...",
+         "a": [
+          "call",
+          "caller",
+          "functioncall"
+         ],
+         "d": "call",
+         "t": [
+          {
+           "v": "function",
+           "say": "The value goes back to the line that asked for it. What did that line make?"
+          },
+          {
+           "v": "print",
+           "say": "The value goes back to the line that asked for it. What did that line make?"
+          },
+          {
+           "v": "return",
+           "say": "The value goes back to the line that asked for it. What did that line make?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "and ... the function",
+         "a": [
+          "ends",
+          "stops",
+          "leaves",
+          "finishes",
+          "exits",
+          "end",
+          "stop",
+          "terminates",
+          "quits"
+         ],
+         "d": "ends",
+         "t": [
+          {
+           "v": "calls",
+           "say": "A call starts a function. What does `return` do to it?"
+          },
+          {
+           "v": "starts",
+           "say": "A call starts a function. What does `return` do to it?"
+          },
+          {
+           "v": "runs",
+           "say": "After `return`, no later line of the function runs."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "In Java this version has a `void` header, and its main line does not compile: there is no value to print."
+    }
+   ],
+   "tag": "one word, twice",
+   "keeps": "the header and the call"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "What `plural(0, \"lift\")` hands back",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the first page",
+         "a": [
+          "0lifts",
+          "\"0lifts\"",
+          "'0lifts'"
+         ],
+         "d": "\"0 lifts\"",
+         "t": [
+          {
+           "v": "0lift",
+           "say": "Only `n == 1` gets no \"s\". For 0 the second `return` runs."
+          },
+          {
+           "v": "\"0lift\"",
+           "say": "Only `n == 1` gets no \"s\". For 0 the second `return` runs."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "cousin 1",
+         "a": [
+          "0lifts",
+          "\"0lifts\"",
+          "'0lifts'"
+         ],
+         "d": "\"0 lifts\"",
+         "t": [
+          {
+           "v": "0lift",
+           "say": "0 is not 1, so `n != 1` is true and the \"s\" is added."
+          },
+          {
+           "v": "\"0lift\"",
+           "say": "0 is not 1, so `n != 1` is true and the \"s\" is added."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "cousin 2",
+         "a": [
+          "0lift",
+          "\"0lift\"",
+          "'0lift'"
+         ],
+         "d": "\"0 lift\"",
+         "t": [
+          {
+           "v": "0lifts",
+           "say": "0 is not more than 1, so the test `n > 1` is false: no \"s\"."
+          },
+          {
+           "v": "\"0lifts\"",
+           "say": "0 is not more than 1, so the test `n > 1` is false: no \"s\"."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The cousin whose body hands back the first page's text for every `n`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the cousin",
+         "o": [
+          "cousin 1",
+          "cousin 2"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Part (a) shows a call where cousin 2 hands back another text."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the other differs when `n` is",
+         "o": [
+          "exactly 1",
+          "0 or less",
+          "more than 1"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "For 1 all three bodies hand back \"1 lift\"."
+          },
+          {
+           "v": 2,
+           "say": "For 2 and above all three bodies add the \"s\"."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The first page asks whether `n` is 1. Cousin 2 asks whether it is more than 1, which treats 0 and −3 like 1."
+    },
+    {
+     "say": "Cousin 1's body goes into the program",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines of `notice` to change",
+         "a": 0,
+         "t": [
+          {
+           "v": 2,
+           "say": "The two calls in `notice` stay as they are: the name and the parameters of `plural` did not change."
+          },
+          {
+           "v": 1,
+           "say": "No call has to change: the name and the parameters of `plural` are as before."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "as the ... of `plural` is the same",
+         "a": [
+          "header",
+          "interface",
+          "name",
+          "firstline",
+          "signature",
+          "nameandparameters",
+          "heading",
+          "call"
+         ],
+         "d": "header",
+         "t": [
+          {
+           "v": "body",
+           "say": "The body is what changed. What stayed the same, so that the calls still fit?"
+          },
+          {
+           "v": "return",
+           "say": "What it hands back is the same too. But which part of `plural` do the callers write against?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The callers only know the header and what comes back."
+    }
+   ],
+   "tag": "the body",
+   "keeps": "the header of the function"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "What each call hands back. Here the spaces count",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`plural(len(\"lift\"), \"letter\")`",
+         "a": [
+          "4 letters",
+          "\"4 letters\"",
+          "'4 letters'"
+         ],
+         "d": "\"4 letters\"",
+         "exact": true,
+         "t": [
+          {
+           "v": "4 letter",
+           "say": "With `n` at 4 the second `return` runs, which adds an \"s\"."
+          },
+          {
+           "v": "lift letters",
+           "say": "`len(\"lift\")` is worked out first. It is the number 4."
+          },
+          {
+           "v": "1 letter",
+           "say": "`len(\"lift\")` counts the letters of the word: 4."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`plural(2, \"lift\") + plural(1, \"lift\")`",
+         "a": [
+          "2 lifts1 lift",
+          "\"2 lifts1 lift\"",
+          "'2 lifts1 lift'"
+         ],
+         "d": "\"2 lifts1 lift\"",
+         "exact": true,
+         "t": [
+          {
+           "v": "2 lifts 1 lift",
+           "say": "`+` joins the two texts as they are. Neither text has a space at that end."
+          },
+          {
+           "v": "3 lifts",
+           "say": "Each call hands back a text, and `+` joins two texts. It does not add the numbers."
+          },
+          {
+           "v": "2 lifts + 1 lift",
+           "say": "The `+` is worked out: it joins the two texts into one."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`plural(1, plural(2, \"lift\"))`",
+         "a": [
+          "1 2 lifts",
+          "\"1 2 lifts\"",
+          "'1 2 lifts'"
+         ],
+         "d": "\"1 2 lifts\"",
+         "exact": true,
+         "t": [
+          {
+           "v": "1 2 liftss",
+           "say": "The inner call hands back \"2 lifts\", and that text is the word. With `n` at 1, no \"s\" is added."
+          },
+          {
+           "v": "1 lift",
+           "say": "The inner call runs first. Its text, \"2 lifts\", becomes the argument `word`."
+          },
+          {
+           "v": "2 lifts",
+           "say": "That is what the inner call hands back. The outer call then puts \"1 \" in front of it."
+          },
+          {
+           "v": "1 2 lift",
+           "say": "The inner call hands back \"2 lifts\", with its \"s\". The outer call does not take it off."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "why": "The second answer has no space between its two texts: `+` joins them as they are. In the third, the inner call runs first and its text becomes the argument `word`."
+    }
+   ],
+   "tag": "the arguments",
+   "keeps": "the two functions"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 4,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Try 1: where Python stopped",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "it stopped in line",
+         "a": 4,
+         "t": [
+          {
+           "v": 7,
+           "say": "Line 7 made the call that was running. The stop is in the last line that the message names."
+          },
+          {
+           "v": 11,
+           "say": "Line 11 started it all. The stop is in the last line that the message names."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "inside the function",
+         "a": [
+          "plural",
+          "plural()"
+         ],
+         "d": "plural",
+         "t": [
+          {
+           "v": "notice",
+           "say": "`notice` was waiting at line 7. The function that stopped is the last one that the message names."
+          },
+          {
+           "v": "<module>",
+           "say": "That is the main program, which was waiting at line 11. The function that stopped is the last one that the message names."
+          },
+          {
+           "v": "module",
+           "say": "That is the main program, which was waiting at line 11. The function that stopped is the last one that the message names."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Try 1: the line to mend",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the line to mend",
+         "a": 7,
+         "t": [
+          {
+           "v": 4,
+           "say": "Line 4 is where the wrong value was used. The slip was made where the two arguments were passed."
+          },
+          {
+           "v": 11,
+           "say": "Line 11 passes its two numbers in the right order. Which line swapped two arguments?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "in line 4, the name that holds a number",
+         "a": [
+          "word"
+         ],
+         "d": "word",
+         "t": [
+          {
+           "v": "n",
+           "say": "`n` should hold a number. With the arguments swapped, it holds \"lift\". Which name got the number?"
+          },
+          {
+           "v": "lifts",
+           "say": "`lifts` is a name of `notice`. Line 4 is in `plural`: which of its two names got the number?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The stop is where the wrong value is used, not where it was passed."
+    },
+    {
+     "say": "Try 2: the word `return` is gone from line 9",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "each of the two `print` lines shows",
+         "a": [
+          "none"
+         ],
+         "d": "None",
+         "t": [
+          {
+           "v": "nothing",
+           "say": "Python has a word for \"nothing here\", and `print` shows that word."
+          },
+          {
+           "v": "1liftclosedfor2hours",
+           "say": "Without the word `return`, line 9 works the text out and then drops it."
+          },
+          {
+           "v": "error",
+           "say": "The program runs to its end. Line 9 is still a line that Python can run."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Without `return`, `notice` works the text out and then throws it away. So the call hands back nothing: Python gives `None`, and `print` shows it."
+      }
+     ],
+     "p": "c",
+     "why": "Java refuses both tries when it compiles."
+    }
+   ],
+   "tag": "one line of `notice`, in two tries",
+   "keeps": "the function `plural`",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The new header, with `block` in front",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the header, in Python or in Java",
+         "a": [
+          "defnotice(block,lifts,hours):",
+          "staticstringnotice(intblock,intlifts,inthours){",
+          "staticstringnotice(intblock,intlifts,inthours){",
+          "staticstringnotice(intblock,intlifts,inthours)",
+          "publicstaticstringnotice(intblock,intlifts,inthours){",
+          "publicstaticstringnotice(intblock,intlifts,inthours){",
+          "publicstaticstringnotice(intblock,intlifts,inthours)"
+         ],
+         "d": "def notice(block, lifts, hours):",
+         "t": [
+          {
+           "v": "defnotice(lifts,hours,block):",
+           "say": "The question puts `block` in front of the other two. Arguments go in by position, so the order in the header counts."
+          },
+          {
+           "v": "defnotice(lifts,hours):",
+           "say": "That is the old header. Add the third parameter, in front."
+          },
+          {
+           "v": "defnotice(block,lifts,hours)",
+           "say": "A Python header ends with a colon."
+          },
+          {
+           "v": "notice(block,lifts,hours)",
+           "say": "That is a call. A Python header starts with `def` and ends with a colon."
+          },
+          {
+           "v": "notice(block,lifts,hours):",
+           "say": "A Python header starts with `def`."
+          },
+          {
+           "v": "staticstringnotice(block,lifts,hours){",
+           "say": "Java needs the type of every parameter. Here each one is an `int`."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "In Java: `static String notice(int block, int lifts, int hours) {`"
+    },
+    {
+     "say": "The start of its last line. Here the spaces and the capital letter count",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`return` ... `+ what`",
+         "a": [
+          "\"Blk \" + str(block) + \": \"",
+          "\"Blk \"+str(block)+\": \"",
+          "'Blk ' + str(block) + ': '",
+          "'Blk '+str(block)+': '",
+          "f\"Blk {block}: \"",
+          "f'Blk {block}: '",
+          "\"Blk \" + block + \": \"",
+          "\"Blk \"+block+\": \""
+         ],
+         "d": "\"Blk \" + str(block) + \": \"",
+         "exact": true,
+         "t": [
+          {
+           "v": "\"Blk\" + str(block) + \":\"",
+           "say": "The notice has a space after `Blk` and after the colon. Each must stand inside its quotes."
+          },
+          {
+           "v": "\"Blk \" + str(block) + \":\"",
+           "say": "A space follows the colon in the notice. It must stand inside the quotes."
+          },
+          {
+           "v": "\"Blk\" + str(block) + \": \"",
+           "say": "A space follows `Blk` in the notice. It must stand inside the quotes."
+          },
+          {
+           "v": "\"Blk 14: \"",
+           "say": "That works for Blk 14 only. Use the parameter `block`."
+          },
+          {
+           "v": "\"Blk \" + str(block)",
+           "say": "The colon and the space after it are missing: `\": \"`."
+          },
+          {
+           "v": "\"Blk\" + block + \":\"",
+           "say": "The notice has a space after `Blk` and after the colon. Each must stand inside its quotes."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "In Java the number needs no `str( )`: `\"Blk \" + block + \": \"`. Any right way to join the three pieces earns the mark."
+    },
+    {
+     "say": "The call for the notice, and what it costs `plural`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the call",
+         "a": [
+          "notice(14,1,2)",
+          "print(notice(14,1,2))"
+         ],
+         "d": "notice(14, 1, 2)",
+         "t": [
+          {
+           "v": "notice(1,2,14)",
+           "say": "The new parameter stands in front, so the block is the first argument."
+          },
+          {
+           "v": "notice(1,2)",
+           "say": "The new header has three parameters, so the call needs three arguments."
+          },
+          {
+           "v": "notice(14,2,1)",
+           "say": "The notice is for 1 lift and 2 hours, in that order."
+          },
+          {
+           "v": "notice(blk14,1,2)",
+           "say": "The block is passed as a number: 14. The function adds the word."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "lines of `plural` that change",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "`plural` knows nothing of blocks. Its job, the rule for the \"s\", is as before."
+          },
+          {
+           "v": 2,
+           "say": "`plural` knows nothing of blocks. Its job, the rule for the \"s\", is as before."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "a third parameter",
+   "keeps": "the function `plural`"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Five other ends for the program: one lift, two hours",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "row 1: `x = 1`, then `notice(x, x + 1)`",
+         "o": [
+          "the right notice",
+          "a wrong notice",
+          "it stops"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The names outside do not matter. Only the values go in: 1 and 2."
+          },
+          {
+           "v": 2,
+           "say": "The names outside do not matter. Only the values go in: 1 and 2."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 2: `notice(hours, lifts)`",
+         "o": [
+          "the right notice",
+          "a wrong notice",
+          "it stops"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Arguments go in by position. The first argument is `hours`, which holds 2, so the parameter `lifts` gets 2."
+          },
+          {
+           "v": 2,
+           "say": "Both arguments are numbers, so nothing stops. But which parameter gets which?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 3: `notice(1)`",
+         "o": [
+          "the right notice",
+          "a wrong notice",
+          "it stops"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "One argument for two parameters: Python stops with a `TypeError` before `notice` runs a line."
+          },
+          {
+           "v": 0,
+           "say": "One argument for two parameters: Python stops with a `TypeError` before `notice` runs a line."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "row 4: `notice(\"1\", 2)`",
+         "o": [
+          "the right notice",
+          "a wrong notice",
+          "it stops"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "`\"1\"` is a text, and a text is never equal to the number 1. So the test `n == 1` is false."
+          },
+          {
+           "v": 2,
+           "say": "Python can join the text `\"1\"` to other texts, so nothing stops. But is `\"1\" == 1` true?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 5: `notice(int(\"1\"), 2)`",
+         "o": [
+          "the right notice",
+          "a wrong notice",
+          "it stops"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "`int(\"1\")` is the number 1, so this call is `notice(1, 2)`."
+          },
+          {
+           "v": 2,
+           "say": "`int(\"1\")` is the number 1, so this call is `notice(1, 2)`."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the row that is how the office's notice went wrong",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "In row 2 the numbers are numbers, in the wrong order. Which row passes a text where a number is expected?"
+          },
+          {
+           "v": 5,
+           "say": "Row 5 turns the text into a number first, so its notice is right."
+          },
+          {
+           "v": 3,
+           "say": "Row 3 stops, so it prints no notice at all. Which row passes a text where a number is expected?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "in it, the test `n == 1` is",
+         "o": [
+          "true",
+          "false"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A text is never equal to a number: `\"1\" == 1` is false."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Row 2 prints `2 lifts closed for 1 hour`. Row 4 prints `1 lifts closed for 2 hours`. In Java, rows 3 and 4 do not compile.",
+     "rule": "One mark for rows 1 to 3, one for rows 4 and 5, and one for the last line."
+    }
+   ],
+   "tag": "the call",
+   "keeps": "one lift and two hours"
+  },
+  {
+   "q": 8,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Three more lines: what line 14 prints",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 14 prints",
+         "a": [
+          "1liftclosedfor2hours",
+          "\"1liftclosedfor2hours\"",
+          "'1liftclosedfor2hours'"
+         ],
+         "d": "1 lift closed for 2 hours",
+         "t": [
+          {
+           "v": "1liftclosedfor5hours",
+           "say": "The call passes 2. Inside `notice`, `hours` is the parameter, and it gets the 2."
+          },
+          {
+           "v": "1liftsclosedfor2hours",
+           "say": "With `n` at 1 the first `return` runs: no \"s\"."
+          },
+          {
+           "v": "1liftclosedfor2hour",
+           "say": "With `n` at 2 the second `return` runs, which adds an \"s\"."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The two names `hours`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "inside `notice`, the name `hours` is a ...",
+         "a": [
+          "parameter",
+          "localvariable",
+          "localname",
+          "local",
+          "param"
+         ],
+         "d": "parameter",
+         "t": [
+          {
+           "v": "argument",
+           "say": "The argument is the value in the call: 2. The name in the header, which waits for it, is a ..."
+          },
+          {
+           "v": "variable",
+           "say": "Yes, and of which kind? It is made when the call starts, and it is gone when the call hands back."
+          },
+          {
+           "v": "globalvariable",
+           "say": "The `hours` outside is the global one. The one in the header belongs to the function."
+          },
+          {
+           "v": "global",
+           "say": "The `hours` outside is the global one. The one in the header belongs to the function."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "the call gives it the value",
+         "a": 2,
+         "t": [
+          {
+           "v": 5,
+           "say": "The 5 is in the `hours` of the main program. The call passes 2."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "A parameter is a local name. So the 5 stays outside."
+    },
+    {
+     "say": "Why line 15 stops the program",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "`period` is a local name of `notice`. It is made when a call of `notice` runs, and it is gone when the call hands back. So the main program has no such name."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "three lines after the program",
+   "keeps": "the two functions"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Translate",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Three Python headers, written in Java. Here the capital letters and the spaces count",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`def minutes(hours):`, number in, number back",
+         "a": [
+          "static int minutes(int hours) {",
+          "static int minutes(int hours){",
+          "static int minutes(int hours)",
+          "public static int minutes(int hours) {",
+          "public static int minutes(int hours){",
+          "public static int minutes(int hours)"
+         ],
+         "d": "static int minutes(int hours) {",
+         "exact": true,
+         "t": [
+          {
+           "v": "static void minutes(int hours) {",
+           "say": "A number comes back, so the type in front is `int`. `void` is for nothing."
+          },
+          {
+           "v": "static String minutes(int hours) {",
+           "say": "A number comes back, so the type in front is `int`."
+          },
+          {
+           "v": "static int minutes(hours) {",
+           "say": "Java needs the type of every parameter. Here: `int hours`."
+          },
+          {
+           "v": "static int minutes(String hours) {",
+           "say": "A number goes in, so the parameter is an `int`."
+          },
+          {
+           "v": "int minutes(int hours) {",
+           "say": "The functions of this flat start with `static`, as the header of `plural` does."
+          },
+          {
+           "v": "def minutes(hours):",
+           "say": "That is the Python. A Java header gives the type that comes back, and the type of every parameter."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`def label(block):`, number in, text back",
+         "a": [
+          "static String label(int block) {",
+          "static String label(int block){",
+          "static String label(int block)",
+          "public static String label(int block) {",
+          "public static String label(int block){",
+          "public static String label(int block)"
+         ],
+         "d": "static String label(int block) {",
+         "exact": true,
+         "t": [
+          {
+           "v": "static int label(int block) {",
+           "say": "A text comes back, so the type in front is `String`."
+          },
+          {
+           "v": "static void label(int block) {",
+           "say": "A text comes back, so the type in front is `String`. `void` is for nothing."
+          },
+          {
+           "v": "static String label(String block) {",
+           "say": "A number goes in, so the parameter is an `int`."
+          },
+          {
+           "v": "static String label(block) {",
+           "say": "Java needs the type of every parameter. Here: `int block`."
+          },
+          {
+           "v": "String label(int block) {",
+           "say": "The functions of this flat start with `static`, as the header of `plural` does."
+          },
+          {
+           "v": "def label(block):",
+           "say": "That is the Python. A Java header gives the type that comes back, and the type of every parameter."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`def warn(block):`, number in, nothing back",
+         "a": [
+          "static void warn(int block) {",
+          "static void warn(int block){",
+          "static void warn(int block)",
+          "public static void warn(int block) {",
+          "public static void warn(int block){",
+          "public static void warn(int block)"
+         ],
+         "d": "static void warn(int block) {",
+         "exact": true,
+         "t": [
+          {
+           "v": "static int warn(int block) {",
+           "say": "Nothing comes back, so the type in front is `void`."
+          },
+          {
+           "v": "static String warn(int block) {",
+           "say": "Nothing comes back, so the type in front is `void`."
+          },
+          {
+           "v": "static warn(int block) {",
+           "say": "Java needs a word in front even when nothing comes back: `void`."
+          },
+          {
+           "v": "static void warn(block) {",
+           "say": "Java needs the type of every parameter. Here: `int block`."
+          },
+          {
+           "v": "void warn(int block) {",
+           "say": "The functions of this flat start with `static`, as the header of `plural` does."
+          },
+          {
+           "v": "def warn(block):",
+           "say": "That is the Python. A Java header gives the type that comes back, and the type of every parameter."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "why": "The brace at the end is not needed for the mark, and `public` in front is right too. A parameter may have another name, but the site looks for the name in the Python header."
+    }
+   ],
+   "tag": "the language",
+   "keeps": "what goes in and comes back"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The two gaps of `dry`. In the second, the spaces count",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`if` ... `:`",
+         "a": [
+          "first==last",
+          "last==first"
+         ],
+         "d": "first == last",
+         "t": [
+          {
+           "v": "first=last",
+           "say": "One `=` stores a value. A test for equal needs two."
+          },
+          {
+           "v": "first!=last",
+           "say": "When the two differ, the text needs its \" to \" part. This `if` is for the short text."
+          },
+          {
+           "v": "first==12",
+           "say": "That works for Blk 12 only. Compare the two parameters."
+          },
+          {
+           "v": "firstislast",
+           "say": "Compare two numbers with `==`."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`return text +` ...",
+         "a": [
+          "\" to \" + str(last)",
+          "\" to \"+str(last)",
+          "' to ' + str(last)",
+          "' to '+str(last)",
+          "f\" to {last}\"",
+          "f' to {last}'"
+         ],
+         "d": "\" to \" + str(last)",
+         "exact": true,
+         "t": [
+          {
+           "v": "\" to \" + last",
+           "say": "In Python, `+` cannot join a text and a number. Turn the number into text first: `str(last)`."
+          },
+          {
+           "v": "\" to \"+last",
+           "say": "In Python, `+` cannot join a text and a number. Turn the number into text first: `str(last)`."
+          },
+          {
+           "v": "\"to\" + str(last)",
+           "say": "The text needs a space on each side of `to`, inside the quotes."
+          },
+          {
+           "v": "\" to\" + str(last)",
+           "say": "The text needs a space on each side of `to`, inside the quotes."
+          },
+          {
+           "v": "\"to \" + str(last)",
+           "say": "The text needs a space on each side of `to`, inside the quotes."
+          },
+          {
+           "v": "\" to \" + str(first)",
+           "say": "The first block is in `text` already. Which block ends the row?"
+          },
+          {
+           "v": "str(last)",
+           "say": "The word \" to \" is missing between the two numbers."
+          },
+          {
+           "v": "\" to 14\"",
+           "say": "That works for one call only. Use the parameter `last`."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "`last == first` is right too. In Java the second gap needs no `str( )`."
+    },
+    {
+     "say": "A call that handed back `No water at Blk 3 to 1`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the call",
+         "a": [
+          "dry(3,1)"
+         ],
+         "d": "dry(3, 1)",
+         "t": [
+          {
+           "v": "dry(1,3)",
+           "say": "That call hands back \"No water at Blk 1 to 3\". The function joins its arguments in the order of the call."
+          },
+          {
+           "v": "dry(3,3)",
+           "say": "With two equal arguments the short text comes back: \"No water at Blk 3\"."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "does `dry` check the order of its two arguments?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "It handed back \"3 to 1\", so nothing was checked. The function joins its two arguments in the order of the call."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "one function with two returns"
+  },
+  {
+   "q": 11,
+   "land": 3,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The program as printed",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines that it prints",
+         "a": 6,
+         "t": [
+          {
+           "v": 3,
+           "say": "The main program calls `post` twice, and each call prints the three notices."
+          },
+          {
+           "v": 2,
+           "say": "Each call of `post` prints every notice on the board: three lines a call."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "With the gecko's body",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines that it prints in all",
+         "a": 3,
+         "t": [
+          {
+           "v": 6,
+           "say": "The first call takes every notice off the list as it prints it. What is left for the second call?"
+          },
+          {
+           "v": 0,
+           "say": "The first call prints each notice as it takes it off."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`len(board)` at the end",
+         "a": 0,
+         "t": [
+          {
+           "v": 3,
+           "say": "`notices` and `board` are the same list. What `pop(0)` takes off `notices` is gone from `board` too."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Two names, and how many lists",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`notices` and `board` are two names for ... list",
+         "a": [
+          "thesame",
+          "same",
+          "one",
+          "asingle",
+          "single",
+          "justone",
+          "oneandthesame",
+          "onesingle"
+         ],
+         "d": "the same",
+         "t": [
+          {
+           "v": "two",
+           "say": "Two lists would mean that the call made a copy. Then `board` would still hold its three notices."
+          },
+          {
+           "v": "different",
+           "say": "A different list would leave `board` as it was. But `len(board)` is 0."
+          },
+          {
+           "v": "acopyofthe",
+           "say": "A copy would leave `board` as it was. But `len(board)` is 0."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "A call does not copy a list. The second call gets an empty list, so its loop makes no pass. It is the same in Java."
+    }
+   ],
+   "tag": "the body",
+   "keeps": "the board and the two calls",
+   "bug": true
+  },
+  {
+   "q": 12,
+   "land": 3,
+   "form": "Compare",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "\"Close windows.\" must become \"Close all windows.\"",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines to change in program A",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "Program A types the sentence out in each of its three lines."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "in program B",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "In program B the sentence stands once, inside `fog`. Every notice comes from that line."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "An estate of 14 blocks: lines that start with `print`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "in program A",
+         "a": 14,
+         "t": [
+          {
+           "v": 3,
+           "say": "Program A needs a line for every block: 14 of them."
+          },
+          {
+           "v": 1,
+           "say": "Program A has no loop. It needs a line for every block."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "in program B",
+         "a": 1,
+         "t": [
+          {
+           "v": 14,
+           "say": "Program B only gets a longer list. Its one `print` stands inside the loop."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Program B only gets a longer list."
+    },
+    {
+     "say": "The line that lets another Python program use `fog`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the line",
+         "a": [
+          "fromfoggingimportfog",
+          "importfogging",
+          "fromfoggingimport*"
+         ],
+         "d": "from fogging import fog",
+         "t": [
+          {
+           "v": "importfog",
+           "say": "The file is `fogging.py`, and the function in it is `fog`. `import` takes the name of the file."
+          },
+          {
+           "v": "fromfogimportfogging",
+           "say": "The file comes after `from`, and the function after `import`."
+          },
+          {
+           "v": "importfogging.py",
+           "say": "Leave out the `.py`: the line names the module."
+          },
+          {
+           "v": "fromfogging.pyimportfog",
+           "say": "Leave out the `.py`: the line names the module."
+          },
+          {
+           "v": "fromwordsimportplural",
+           "say": "That line is for the other module. This one is `fogging.py`, with the function `fog`."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "`import fogging` is right too. Then the call is written `fogging.fog(block)`."
+    }
+   ],
+   "tag": "the program",
+   "keeps": "three fogging notices"
+  },
+  {
+   "q": 13,
+   "land": 3,
+   "form": "Trace",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The pile of calls, when `fog` is about to hand back the notice for Blk 14",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "on top: the function",
+         "a": [
+          "fog",
+          "fog()",
+          "fog(14)",
+          "fog(block)"
+         ],
+         "d": "fog",
+         "t": [
+          {
+           "v": "print",
+           "say": "`print` has not started yet: it waits for what `fog` hands back."
+          },
+          {
+           "v": "main",
+           "say": "The main program is at the bottom. It called a function, which is on top."
+          }
+         ],
+         "w": "wide"
+        },
+        {
+         "k": "num",
+         "l": "at line",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Line 2 has run: `text` has its value. The call is about to hand back, at the line with `return`."
+          },
+          {
+           "v": 6,
+           "say": "Line 6 is where the main program waits. The function on top is at a line of its own."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "its `block` =",
+         "a": 14,
+         "t": [
+          {
+           "v": 12,
+           "say": "The notice for Blk 12 is done. This is the second pass of the loop."
+          },
+          {
+           "v": 16,
+           "say": "Blk 16 comes in the third pass. This is the second."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "its `text` =",
+         "a": [
+          "foggingatblk14",
+          "\"foggingatblk14\"",
+          "'foggingatblk14'"
+         ],
+         "d": "\"Fogging at Blk 14\"",
+         "t": [
+          {
+           "v": "foggingatblk14.closewindows.",
+           "say": "Line 3 is still working that out. `text` holds what line 2 gave it."
+          },
+          {
+           "v": "\"foggingatblk14.closewindows.\"",
+           "say": "Line 3 is still working that out. `text` holds what line 2 gave it."
+          },
+          {
+           "v": "foggingatblk12",
+           "say": "The notice for Blk 12 is done. This is the second pass of the loop."
+          },
+          {
+           "v": "\"foggingatblk12\"",
+           "say": "The notice for Blk 12 is done. This is the second pass of the loop."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "at the bottom: the main program waits at line",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "Line 5 has given `block` its value. The main program waits at the line that made the call."
+          },
+          {
+           "v": 3,
+           "say": "Line 3 belongs to `fog`. The main program waits at the line that made the call."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the main program's `block` =",
+         "a": 14,
+         "t": [
+          {
+           "v": 12,
+           "say": "The notice for Blk 12 is done. This is the second pass of the loop."
+          },
+          {
+           "v": 16,
+           "say": "Blk 16 comes in the third pass. This is the second."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The text has no \"Close windows.\" yet: line 3 is still working it out.",
+     "rule": "One mark for each card of the pile."
+    },
+    {
+     "say": "The gecko adds `block = block + 1` as the first line of `fog`",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the first notice is now for Blk",
+         "a": 13,
+         "t": [
+          {
+           "v": 12,
+           "say": "The new first line adds 1 before the text is made."
+          },
+          {
+           "v": 14,
+           "say": "The first call gets 12, and its new first line adds 1."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the `block` of `fog` is a ... name",
+         "a": [
+          "local",
+          "separate",
+          "parameter",
+          "different",
+          "own",
+          "second",
+          "new",
+          "localvariable"
+         ],
+         "d": "local",
+         "t": [
+          {
+           "v": "global",
+           "say": "The global `block` is the one of the loop, and it did not change. The one in `fog` is made for each call."
+          },
+          {
+           "v": "same",
+           "say": "If the two were one name, the loop would go on from 13. It still takes 12, 14 and 16."
+          },
+          {
+           "v": "thesame",
+           "say": "If the two were one name, the loop would go on from 13. It still takes 12, 14 and 16."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The two names are spelt the same, and they are two names. The `block` of `fog` gets a copy of the value. It is the same in Java."
+    }
+   ],
+   "tag": "the caller",
+   "keeps": "the pile of calls"
+  },
+  {
+   "q": 14,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 10,
+   "page": 6,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The output of the program",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the output",
+         "a": 60,
+         "t": [
+          {
+           "v": 50,
+           "say": "A flat with 2 items pays nothing: lines 3 and 4 set `extra` to 0, not to −1. The four fees are 0, 20, 0 and 40."
+          },
+          {
+           "v": 170,
+           "say": "Only the items above 3 cost $10 each."
+          },
+          {
+           "v": 6,
+           "say": "Each item above the limit costs $10."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The four fees are 0, 20, 0 and 40."
+    },
+    {
+     "say": "One parameter and one argument",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "a parameter",
+         "a": [
+          "items"
+         ],
+         "d": "items",
+         "t": [
+          {
+           "v": "n",
+           "say": "`n` stands in the call `fee(n)`, so it is an argument. A parameter is a name in a header."
+          },
+          {
+           "v": "extra",
+           "say": "`extra` is made inside the function. It is a local variable, but not a parameter."
+          },
+          {
+           "v": "month",
+           "say": "`month` is a list of the main program. A parameter is a name in a header."
+          },
+          {
+           "v": "fee",
+           "say": "`fee` is the name of the function. Its parameter stands in the brackets of the header."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "an argument",
+         "a": [
+          "n",
+          "total"
+         ],
+         "d": "n",
+         "t": [
+          {
+           "v": "items",
+           "say": "`items` is the name in the header: the parameter. An argument is what a call passes."
+          },
+          {
+           "v": "month",
+           "say": "`month` is never passed to a function. Which name stands in the brackets of a call?"
+          },
+          {
+           "v": "extra",
+           "say": "`extra` is never passed to a function. Which name stands in the brackets of a call?"
+          },
+          {
+           "v": "3",
+           "say": "The 3 is part of the rule. No call passes it."
+          },
+          {
+           "v": "fee(n)",
+           "say": "That is the call. The argument is what stands in its brackets."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "`n` is the argument in `fee(n)`. `total`, in `print(total)`, is right too."
+    },
+    {
+     "say": "The limit goes from 3 items to 4: one benefit of the rule in a function",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Only one line has to change: the 3 in the body of `fee`."
+      },
+      {
+       "pt": "Every part of the program that needs a fee calls the function, and none repeats the rule. So one change mends them all, and no call has to change."
+      }
+     ],
+     "p": "c",
+     "why": "With a limit of 4, this month costs $40. \"The rule cannot be changed in one place and forgotten in another\" says the same."
+    },
+    {
+     "say": "A function `free(items)`",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The header.** It has the name `free` and one parameter."
+      },
+      {
+       "pt": "**The test.** A selection compares the items with 3."
+      },
+      {
+       "pt": "**What comes back.** 3 above the limit, and the number of items otherwise, with `return` and not `print`."
+      }
+     ],
+     "p": "d",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "def free(items):",
+        "    if items > 3:",
+        "        return 3",
+        "    return items"
+       ],
+       "cap": "Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "static int free(int items) {",
+        "    if (items > 3) {",
+        "        return 3;",
+        "    }",
+        "    return items;",
+        "}"
+       ],
+       "cap": "Java"
+      }
+     ],
+     "why": "`return min(items, 3)` earns all three marks, and so does a function that reuses the rule: `return items - fee(items) // 10`. A function that prints earns at most 2."
+    },
+    {
+     "say": "Two calls of `fee` that test the edge of the rule",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the two values in the brackets",
+         "a": [
+          "3",
+          "4"
+         ],
+         "set": true,
+         "d": "3 and 4",
+         "t": [
+          {
+           "v": [
+            "2",
+            "3"
+           ],
+           "say": "2 and 3 are both free. Take one value on each side of the edge."
+          },
+          {
+           "v": [
+            "4",
+            "5"
+           ],
+           "say": "4 and 5 are both above the limit. Take one value on each side of the edge."
+          },
+          {
+           "v": [
+            "0",
+            "7"
+           ],
+           "say": "These are far from the edge. A fault at the edge shows only in the two values next to it."
+          },
+          {
+           "v": [
+            "2",
+            "5"
+           ],
+           "say": "These are in the list, but not next to the edge. Take the last free count and the first paid one."
+          },
+          {
+           "v": [
+            "3"
+           ],
+           "say": "Give two values: one on each side of the edge."
+          },
+          {
+           "v": [
+            "4"
+           ],
+           "say": "Give two values: one on each side of the edge."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the call with the lower value must return",
+         "a": 0,
+         "t": [
+          {
+           "v": 10,
+           "say": "The lower value is the last free count, so its fee is 0."
+          },
+          {
+           "v": 3,
+           "say": "The function returns a fee in dollars, not a number of items."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the call with the higher value must return",
+         "a": 10,
+         "t": [
+          {
+           "v": 0,
+           "say": "The higher value is the first paid count: one item above the limit."
+          },
+          {
+           "v": 40,
+           "say": "One item above the limit costs $10."
+          },
+          {
+           "v": 1,
+           "say": "The fee is in dollars: $10 for each item above the limit."
+          },
+          {
+           "v": 4,
+           "say": "The function returns a fee in dollars, not a number of items."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "e",
+     "why": "`fee(3)` must return 0 and `fee(4)` must return 10: the last free count and the first paid one.",
+     "rule": "One mark for the two values, and one for what the two calls must return."
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "A function of its own for \"Blk 12 to 14\"",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the header of the new function, in Python or Java",
+         "a": [
+          "defblocks(first,last):",
+          "staticstringblocks(intfirst,intlast){",
+          "staticstringblocks(intfirst,intlast){",
+          "staticstringblocks(intfirst,intlast)",
+          "publicstaticstringblocks(intfirst,intlast){",
+          "publicstaticstringblocks(intfirst,intlast){",
+          "publicstaticstringblocks(intfirst,intlast)"
+         ],
+         "d": "def blocks(first, last):",
+         "t": [
+          {
+           "v": "defblocks(first,last)",
+           "say": "A Python header ends with a colon."
+          },
+          {
+           "v": "blocks(first,last)",
+           "say": "That is a call. A Python header starts with `def` and ends with a colon."
+          },
+          {
+           "v": "defblocks():",
+           "say": "The function needs the two block numbers: two parameters."
+          },
+          {
+           "v": "defdry(first,last):",
+           "say": "That is the header of `dry`. The new function has a name of its own."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`blocks(7, 9)` hands back",
+         "a": [
+          "blk7to9",
+          "\"blk7to9\"",
+          "'blk7to9'"
+         ],
+         "d": "\"Blk 7 to 9\"",
+         "t": [
+          {
+           "v": "nowateratblk7to9",
+           "say": "The words \"No water at\" stay in `dry`. The new function hands back only what both notices share."
+          },
+          {
+           "v": "\"nowateratblk7to9\"",
+           "say": "The words \"No water at\" stay in `dry`. The new function hands back only what both notices share."
+          },
+          {
+           "v": "7to9",
+           "say": "The shared words start with \"Blk\"."
+          },
+          {
+           "v": "\"7to9\"",
+           "say": "The shared words start with \"Blk\"."
+          }
+         ],
+         "w": "wide"
+        },
+        {
+         "k": "num",
+         "l": "functions that now share one rule",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "`dry` and the painting function both call `blocks`."
+          },
+          {
+           "v": 3,
+           "say": "`blocks` holds the rule. The functions that share it are its two callers."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "In Java: `static String blocks(int first, int last) {`. Then `dry` is one line: `return \"No water at \" + blocks(first, last)`."
+    }
+   ]
+  },
+  {
+   "door": 3,
+   "form": "Predict",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "Three calls that the writer never thought of",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`plural(2, \"box\")`",
+         "a": [
+          "2boxs",
+          "\"2boxs\"",
+          "'2boxs'"
+         ],
+         "d": "\"2 boxs\"",
+         "t": [
+          {
+           "v": "2boxes",
+           "say": "That is good English, but the rule only adds an \"s\". Follow the code."
+          },
+          {
+           "v": "\"2boxes\"",
+           "say": "That is good English, but the rule only adds an \"s\". Follow the code."
+          },
+          {
+           "v": "2box",
+           "say": "With `n` at 2 the second `return` runs, which adds an \"s\"."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "`plural(0, \"lift\")`",
+         "a": [
+          "0lifts",
+          "\"0lifts\"",
+          "'0lifts'"
+         ],
+         "d": "\"0 lifts\"",
+         "t": [
+          {
+           "v": "0lift",
+           "say": "Only `n == 1` gets no \"s\". For 0 the second `return` runs."
+          },
+          {
+           "v": "\"0lift\"",
+           "say": "Only `n == 1` gets no \"s\". For 0 the second `return` runs."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "`plural(-1, \"lift\")`",
+         "a": [
+          "-1lifts",
+          "\"-1lifts\"",
+          "'-1lifts'"
+         ],
+         "d": "\"-1 lifts\"",
+         "t": [
+          {
+           "v": "-1lift",
+           "say": "−1 is not 1, so the second `return` runs and adds an \"s\"."
+          },
+          {
+           "v": "\"-1lift\"",
+           "say": "−1 is not 1, so the second `return` runs and adds an \"s\"."
+          },
+          {
+           "v": "error",
+           "say": "Nothing stops the function. To it, −1 is a number like any other."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a fault of the rule itself shows in",
+         "o": [
+          "the first call",
+          "the second call",
+          "the third call"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What the second call hands back is good English."
+          },
+          {
+           "v": 2,
+           "say": "No count of lifts is below 0. That is a fault of the caller, and the rule cannot mend it."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "to watch it happen, step ... the call",
+         "o": [
+          "into",
+          "over"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Stepping over runs the whole call in one go. To see each line of the function, step into it."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "\"0 lifts\" is good English. \"−1 lifts\" is a fault of the caller: no count of lifts is below 0, and the rule cannot mend that."
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Compare",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "14 blocks, 3 notices a month each, and one word to change",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines to change when every notice is typed by hand",
+         "a": 42,
+         "t": [
+          {
+           "v": 14,
+           "say": "Each of the 14 blocks gets 3 notices a month."
+          },
+          {
+           "v": 3,
+           "say": "There are 14 blocks, with 3 notices each."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "with `notice`",
+         "a": 1,
+         "t": [
+          {
+           "v": 42,
+           "say": "The word \"closed\" stands in one line of `notice`, and every notice comes from that line."
+          },
+          {
+           "v": 14,
+           "say": "The word \"closed\" stands in one line of `notice`, and every notice comes from that line."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**No reason to type them by hand again.** One fix in the function mends all 42 as well. By hand, the same slip can be made 42 times, in 42 ways.",
+       "f": [
+        {
+         "k": "num",
+         "l": "notices a month that one fault in `notice` now spoils",
+         "a": 42,
+         "t": [
+          {
+           "v": 1,
+           "say": "Every notice comes from the same function, so its fault is on all of them."
+          },
+          {
+           "v": 14,
+           "say": "Each of the 14 blocks gets 3 notices a month."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The cost of a function is that its faults travel as far as its fixes. So test it well."
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Like that also can?",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "The juice machine of #03-01, in the words of this flat",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the slot",
+         "o": [
+          "parameter",
+          "argument",
+          "return value",
+          "local variable"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The argument is what goes in: the coin. The slot is the place that waits for it."
+          },
+          {
+           "v": 3,
+           "say": "A parameter is local too, but one word says it better: the slot waits for a value from outside."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the coin",
+         "o": [
+          "parameter",
+          "argument",
+          "return value",
+          "local variable"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The parameter is the place that waits: the slot. The coin is the value that goes in."
+          },
+          {
+           "v": 2,
+           "say": "The return value comes out. The coin goes in."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the cup",
+         "o": [
+          "parameter",
+          "argument",
+          "return value",
+          "local variable"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "A local variable stays inside, and is gone after the call. The cup comes out."
+          },
+          {
+           "v": 1,
+           "say": "An argument goes in. The cup comes out."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "can `plural` hand back two different texts for the same two arguments?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "`plural` works only from its two arguments, so the same arguments always give the same text."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The machine also depends on what is inside it. A function that reads a name outside itself, or a list that another call has emptied (question 11), can behave like the machine."
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Exam style",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "One benefit of functions, with its reason",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A benefit**, such as: the code is written once and reused. Each function can be tested on its own. A function has a name that says what it does. Several people can each write a function."
+      },
+      {
+       "pt": "**Its reason**, in the same order: a change is made in one place only. A fault is found faster. The main program is shorter and easier to read. Each writer only needs the headers of the others."
+      }
+     ],
+     "why": "No mark for \"easier\", \"better\", \"faster\" or \"more efficient\" without what is easier, and why."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A function runs when the program reaches its header.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Reading the header and the body only gives the function its name. A function runs when it is called, and each time it is called."
+    }
+   ]
+  },
+  {
+   "say": "`print` and `return` do the same job.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "`print` shows a value on the screen. `return` hands the value back to the place of the call, and ends the function. A function that only prints hands back nothing (`None` in Python)."
+    }
+   ]
+  },
+  {
+   "say": "The arguments of a call go to the parameters that have the same names.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The arguments of a call go to the parameters by position: the first argument to the first parameter, whatever the names are."
+    }
+   ]
+  },
+  {
+   "say": "A name made inside a function can still be used after the call.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A name made inside a function is local: it is gone when the call hands back. Only the return value comes out."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.1.1",
+   "label": "Blk A1 #01-01 · The CPU crew",
+   "marks": 1,
+   "page": 8,
+   "parts": [
+    {
+     "say": "The register that holds the address of the next instruction",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the register",
+         "a": [
+          "programcounter",
+          "pc",
+          "theprogramcounter",
+          "programcounter(pc)"
+         ],
+         "d": "program counter",
+         "t": [
+          {
+           "v": "mar",
+           "say": "The MAR holds the address that is being read or written now. Which register holds the address of the next instruction?"
+          },
+          {
+           "v": "memoryaddressregister",
+           "say": "The MAR holds the address that is being read or written now. Which register holds the address of the next instruction?"
+          },
+          {
+           "v": "ir",
+           "say": "The instruction register holds the instruction itself. Which register holds the address of the next instruction?"
+          },
+          {
+           "v": "instructionregister",
+           "say": "The instruction register holds the instruction itself. Which register holds the address of the next instruction?"
+          },
+          {
+           "v": "accumulator",
+           "say": "The accumulator holds the results of sums. Which register holds the address of the next instruction?"
+          },
+          {
+           "v": "counter",
+           "say": "Give its full name: it counts through the program."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "why": "A call stores the address to come back to, and then puts the address of the function into the program counter."
+    }
+   ]
+  },
+  {
+   "from": "B1.1.2",
+   "label": "Blk B1 #01-02 · Computational thinking",
+   "marks": 1,
+   "page": 8,
+   "parts": [
+    {
+     "say": "Two of the four big ideas at work",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "cutting the job into `plural` and `notice`",
+         "o": [
+          "abstraction",
+          "algorithmic design",
+          "decomposition",
+          "pattern recognition"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Abstraction hides detail. Cutting a job into smaller jobs has another name."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "calling `plural` without reading its body",
+         "o": [
+          "abstraction",
+          "algorithmic design",
+          "decomposition",
+          "pattern recognition"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Decomposition cuts a job into parts. Using a part without looking inside it has another name."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.2.3",
+   "label": "#02-03 · Stacks",
+   "marks": 1,
+   "page": 8,
+   "parts": [
+    {
+     "say": "Last in, first out: the first of the three to finish",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the first to finish",
+         "o": [
+          "the main program",
+          "notice",
+          "plural"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The main program is at the bottom of the pile. It started first, and it finishes last."
+          },
+          {
+           "v": 1,
+           "say": "`notice` waits for `plural`, which went on the pile last."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "`plural` went on the pile last, above `notice` and the main program."
+    }
+   ]
+  },
+  {
+   "from": "B2.4.4",
+   "label": "#04-04 · Recursion",
+   "marks": 1,
+   "page": 8,
+   "parts": [
+    {
+     "say": "Calls on the pile at one time",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "calls of `lunch` at the deepest point",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "`lunch(2)`, `lunch(1)` and `lunch(0)` all wait on the pile at the deepest point."
+          },
+          {
+           "v": 1,
+           "say": "Each call of `lunch` waits for the call that it made, so they pile up."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "calls of `fog` on the pile at a time",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "Each call of `fog` has handed back before the loop makes the next one."
+          },
+          {
+           "v": 0,
+           "say": "While `fog` runs, its call is on the pile: one at a time."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Each call of `fog` has handed back before the next one starts."
+    }
+   ]
+  }
+ ],
+ "relak": [
+  {
+   "say": "The notice that would still get a red circle, and what the uncle would write beside it",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "An open question. Good finds: \"2 boxs\" (door 3), which wants \"boxes\". \"No water at Blk 3 to 1\" (question 10), which wants \"1 to 3\". \"0 lift\" from cousin 2 (question 3). \"2 lifts1 lift\" (question 4), which wants a space. The lift lobby notice itself is right: \"2 hours\"."
+    }
+   ]
+  }
+ ]
+}

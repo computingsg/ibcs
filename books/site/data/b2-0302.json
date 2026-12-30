@@ -1,0 +1,2411 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B2.3.2",
+ "door": "B2-0302",
+ "block": "B2",
+ "floor": 3,
+ "flat": 2,
+ "title": "Selection",
+ "level": "SL and HL",
+ "pages": 6,
+ "goals": [
+  "trace an if, elif, else chain, and name the first true test",
+  "choose > or >= at an edge, and put the tests in a safe order",
+  "join two tests with and, or and not, in Python and in Java",
+  "pick test values that would show a fault at an edge"
+ ],
+ "can": [
+  "trace a chain of tests",
+  "get the edges right",
+  "use and, or, not",
+  "choose test values"
+ ],
+ "marks": {
+  "stairs": 41,
+  "doors": 6,
+  "letters": 4,
+  "flat": 51
+ },
+ "next": "B2.3.3",
+ "agak": [
+  {
+   "say": "A boy does 31 sit-ups. Tests asked before the program knows his grade",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 5,
+       "u": "tests",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "All five tests are asked, and the last one is the first that is true. Question 1."
+  },
+  {
+   "say": "The gecko changes one word in four places. The grade of the best pupil in the school",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "none"
+       ],
+       "a": [
+        4
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "Every `if` is asked now, and the last true one writes over the others. Question 3."
+  },
+  {
+   "say": "Of a girl of 16, a boy of 14 and a boy of 15, how many go to the pull-up bar",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 1,
+       "u": "of the three",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "Only the boy of 15: he is a boy, and he is at least 15. Question 6."
+  }
+ ],
+ "turn": [
+  {
+   "say": "A boy who does 36 sit-ups",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "tests asked",
+       "a": 4,
+       "t": [
+        {
+         "v": 3,
+         "say": "Three tests are false for 36: `> 42`, `>= 40` and `>= 37`. The fourth is asked too, and it is true."
+        },
+        {
+         "v": 5,
+         "say": "The chain stops at the first true test. The tests below it are never asked."
+        },
+        {
+         "v": 1,
+         "say": "The first test is false for 36, so the count walks on to the next gate."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "it prints: the count",
+       "a": 36,
+       "t": [
+        {
+         "v": 38,
+         "say": "That is the boy of the worked example. This boy did 36."
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "and the grade",
+       "o": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "none"
+       ],
+       "a": [
+        3
+       ],
+       "t": [
+        {
+         "v": 2,
+         "say": "36 is not at least 37, so the test for C is false. The count walks on to the next gate."
+        },
+        {
+         "v": 4,
+         "say": "The count takes the first gate that opens: 36 is at least 34."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "`> 42`, `>= 40` and `>= 37` are false. `>= 34` is true, so the grade is D and the test for E is never asked."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The four empty rows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "43 sit-ups: tests asked",
+         "a": 1,
+         "t": [
+          {
+           "v": 5,
+           "say": "The chain stops at the first true test. The tests below it are never asked."
+          },
+          {
+           "v": 2,
+           "say": "43 is more than 42, so the first test is true and the chain stops."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "43 sit-ups: the first true test",
+         "o": [
+          "situps > 42",
+          "situps >= 40",
+          "situps >= 37",
+          "situps >= 34",
+          "situps >= 31",
+          "none"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "43 is at least 40, but a test above that one is true already. The first true test wins."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "43 sit-ups: it prints",
+         "a": [
+          "43a"
+         ],
+         "d": "43 A",
+         "t": [
+          {
+           "v": "43b",
+           "say": "43 is more than 42, so the first test is true."
+          },
+          {
+           "v": "a",
+           "say": "The program prints the count first, then the grade."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "42 sit-ups: tests asked",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "The first test is false for 42: it is not more than 42. So a second test is asked."
+          },
+          {
+           "v": 5,
+           "say": "The chain stops at the first true test. The tests below it are never asked."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "42 sit-ups: the first true test",
+         "o": [
+          "situps > 42",
+          "situps >= 40",
+          "situps >= 37",
+          "situps >= 34",
+          "situps >= 31",
+          "none"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "42 is not more than 42. The count walks on to the next gate."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "42 sit-ups: it prints",
+         "a": [
+          "42b"
+         ],
+         "d": "42 B",
+         "t": [
+          {
+           "v": "42a",
+           "say": "42 is not more than 42. The first test is false, and the count walks on."
+          },
+          {
+           "v": "b",
+           "say": "The program prints the count first, then the grade."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "31 sit-ups: tests asked",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "Four tests are false for 31. The fifth is asked too, and it is true."
+          },
+          {
+           "v": 6,
+           "say": "The chain has five tests. The `else` has none."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "31 sit-ups: the first true test",
+         "o": [
+          "situps > 42",
+          "situps >= 40",
+          "situps >= 37",
+          "situps >= 34",
+          "situps >= 31",
+          "none"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 5,
+           "say": "31 is at least 31: `>=` takes the edge."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "31 sit-ups: it prints",
+         "a": [
+          "31e"
+         ],
+         "d": "31 E",
+         "t": [
+          {
+           "v": "31none",
+           "say": "31 is at least 31, so the last test is true."
+          },
+          {
+           "v": "31d",
+           "say": "31 is not at least 34."
+          },
+          {
+           "v": "e",
+           "say": "The program prints the count first, then the grade."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "30 sit-ups: tests asked",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "The `else` is not a test. Five tests are asked, and all five are false."
+          },
+          {
+           "v": 0,
+           "say": "Every test is asked before the `else` can run: five of them."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "30 sit-ups: the first true test",
+         "o": [
+          "situps > 42",
+          "situps >= 40",
+          "situps >= 37",
+          "situps >= 34",
+          "situps >= 31",
+          "none"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "30 is not at least 31."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "30 sit-ups: it prints",
+         "a": [
+          "30none"
+         ],
+         "d": "30 none",
+         "t": [
+          {
+           "v": "30e",
+           "say": "30 is not at least 31. No test is true, so the `else` runs."
+          },
+          {
+           "v": "none",
+           "say": "The program prints the count first, then the grade."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "sit-ups",
+        "tests asked",
+        "the first true test",
+        "it prints"
+       ],
+       "rows": [
+        [
+         "43",
+         "1",
+         "situps > 42",
+         "43 A"
+        ],
+        [
+         "42",
+         "2",
+         "situps >= 40",
+         "42 B"
+        ],
+        [
+         "31",
+         "5",
+         "situps >= 31",
+         "31 E"
+        ],
+        [
+         "30",
+         "5",
+         "none",
+         "30 none"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for the rows of 43 and 42, and one for the rows of 31 and 30."
+    },
+    {
+     "say": "42 and 43 are one sit-up apart. The test that gives them different grades",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the test",
+         "o": [
+          "situps > 42",
+          "situps >= 40",
+          "situps >= 37",
+          "situps >= 34",
+          "situps >= 31"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Both 42 and 43 are at least 40. Which test is true for 43 and false for 42?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "43 passes it and 42 does not."
+    }
+   ],
+   "tag": "the count",
+   "keeps": "the chain of five tests"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Three other ways to write the first test",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`situps >= 43`",
+         "o": [
+          "same grades",
+          "not the same"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A count is a whole number. More than 42 and at least 43 are the same counts."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`situps >= 42`",
+         "o": [
+          "same grades",
+          "not the same"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Try a count of 42. Is it more than 42? Is it at least 42?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`situps >= 42`: a count that gets the wrong grade",
+         "a": 42,
+         "t": [
+          {
+           "v": 43,
+           "say": "43 gets an A from both tests. Try the count on the edge."
+          },
+          {
+           "v": 41,
+           "say": "41 fails both tests and gets a B both times. Try the count on the edge."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`situps > 43`",
+         "o": [
+          "same grades",
+          "not the same"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Try a count of 43. Is it more than 42? Is it more than 43?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`situps > 43`: a count that gets the wrong grade",
+         "a": 43,
+         "t": [
+          {
+           "v": 42,
+           "say": "42 fails both tests and gets a B both times. Try the count on the edge."
+          },
+          {
+           "v": 44,
+           "say": "44 passes both tests and gets an A both times. Try the count on the edge."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "`>= 42` gives 42 an A, and `> 43` gives 43 a B.",
+     "rule": "One mark for the first two tests, and one for the third."
+    },
+    {
+     "say": "A stopwatch that shows hundredths: `time > 10.2` and `time >= 10.3`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the same test for its times?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "This stopwatch can show 10.25. Put that time through both tests."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a time that shows it",
+         "a": 10.25,
+         "lo": 10.21,
+         "hi": 10.29,
+         "d": "any time from 10.21 to 10.29, such as 10.25",
+         "t": [
+          {
+           "v": 10.2,
+           "say": "10.2 fails both tests. Try a time between the two numbers."
+          },
+          {
+           "v": 10.3,
+           "say": "10.3 passes both tests. Try a time between the two numbers."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Such a time is more than 10.2, and it is not at least 10.3. For whole numbers no value lies between two neighbours, and here nine do."
+    }
+   ],
+   "tag": "the first test",
+   "keeps": "the table: A is more than 42"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 2,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "What the gecko's program prints",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "for 45, the best in the school",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "none"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Every `if` is asked now. The count is at least 31 too, and that branch runs last and writes `\"E\"` over the grade."
+          },
+          {
+           "v": 5,
+           "say": "The last `else` belongs to the last `if` alone. 45 is at least 31, so that `else` does not run."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "for 38",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "none"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Every `if` is asked now. The count is at least 31 too, and that branch runs last and writes `\"E\"` over the grade."
+          },
+          {
+           "v": 5,
+           "say": "The last `else` belongs to the last `if` alone. 38 is at least 31, so that `else` does not run."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "for 30",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "none"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "30 is not at least 31. The last `if` is false, so its `else` runs."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for 45, and one for 38 and 30."
+    },
+    {
+     "say": "Now every `if` is asked. The true test that decides the grade",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "which one",
+         "o": [
+          "the first",
+          "the last"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Each true test stores its grade over the one before. The grade that is left comes from the last true test."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Tests asked for a count of 45",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the gecko's program asks",
+         "a": 5,
+         "t": [
+          {
+           "v": 1,
+           "say": "With `if` in place of `elif`, no test is skipped."
+          },
+          {
+           "v": 4,
+           "say": "The first `if` is asked too: five in all."
+          },
+          {
+           "v": 6,
+           "say": "The `else` is not a test."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Each `if` is asked on its own, so a later true test writes over the grade of an earlier one. The last `else` belongs to the last `if` alone."
+    }
+   ],
+   "tag": "one word",
+   "keeps": "the tests and their order",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "What the program prints, with two tests the other way round",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "for 38",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "none"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "38 is at least 34, and that test now stands above the test for C. The first true test wins."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "for 35",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "none"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "35 is not at least 37. It gets the same grade as before."
+          },
+          {
+           "v": 4,
+           "say": "35 is at least 34, so the test for D is true."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "for 41",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "none"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "41 is at least 40, and the test for B still stands above the two that changed places."
+          },
+          {
+           "v": 0,
+           "say": "41 is not more than 42."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for 38, and one for 35 and 41."
+    },
+    {
+     "say": "The grade that no boy can ever get from this program",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the grade",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "D takes too many counts now: every count from 34 to 39. Which grade is left with none?"
+          },
+          {
+           "v": 4,
+           "say": "31, 32 and 33 still get an E."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Every count that would pass `>= 37` has already passed `>= 34`, so the branch for C can never run."
+    }
+   ],
+   "tag": "the order",
+   "keeps": "every test and every branch"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "In the test for B, the half that is always true by the time the test is asked",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the half",
+         "o": [
+          "situps >= 40",
+          "situps <= 42"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That half does the work: it is false for 39. Which half can never be false at that place in the chain?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "It is always true there, because one test was false",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the test that was false",
+         "o": [
+          "situps > 42",
+          "situps >= 40",
+          "situps >= 37"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "That is the other half of the same test. Which test, one step up the chain, must have been false?"
+          },
+          {
+           "v": 2,
+           "say": "That test stands below the test for B. Look one step up the chain."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Had `situps > 42` been true, the chain would have stopped there."
+    },
+    {
+     "say": "Next year B starts at 41",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "changes that this chain needs",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "B's 40 becomes 41, and the test for C must change too: its 39 becomes 40."
+          },
+          {
+           "v": 4,
+           "say": "Only two tests name a number that moves: B's 40 and C's 39."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "changes that the short chain needs",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "In the short chain, the test for C names only where C starts: 37. Only `>= 40` changes."
+          },
+          {
+           "v": 0,
+           "say": "The test `situps >= 40` names the number that moves."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "In the long chain, B's 40 becomes 41 and C's 39 becomes 40. Change only the first, and a count of 40 gets no grade."
+    }
+   ],
+   "tag": "the tests",
+   "keeps": "the grades that come out"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 3,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "One tick for each of the five pupils",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a girl of 16",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "She is 16, but `boy` is false. With `and`, both halves must be true."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a boy of 14",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "He is a boy, but 14 is not at least 15. With `and`, both halves must be true."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a boy of 15",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "15 is at least 15: `>=` takes the edge."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a boy of 17",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Both halves are true: he is a boy, and 17 is at least 15."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a girl of 14",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Both halves are false for her."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the three pupils on the left, and one for the two on the right."
+    },
+    {
+     "say": "With `or` in place of `and`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "of the five, how many go to the pull-up bar",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "That is the count with `and`. With `or`, one true half is enough."
+          },
+          {
+           "v": 5,
+           "say": "The girl of 14 fails both halves, so `or` is false for her."
+          },
+          {
+           "v": 3,
+           "say": "Count everyone who is a boy, or at least 15, or both. The girl of 16 goes too."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Everyone but the girl of 14."
+    },
+    {
+     "say": "`not (boy and age >= 15)` with no brackets",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`not boy` ... `age < 15`",
+         "o": [
+          "and",
+          "or"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Try the girl of 16, who goes to the other bar. Is `not boy and age < 15` true for her?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "A pupil is at the other bar when at least one half fails: not a boy, or under 15."
+    }
+   ],
+   "tag": "the pupil",
+   "keeps": "one rule with and"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "What each program prints",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a boy of 14, program 1",
+         "o": [
+          "pull-ups",
+          "inclined",
+          "nothing"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "He is a boy, so the inner test is asked. 14 is not at least 15, and in program 1 the `else` belongs to that test."
+          },
+          {
+           "v": 0,
+           "say": "14 is not at least 15."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a boy of 14, program 2",
+         "o": [
+          "pull-ups",
+          "inclined",
+          "nothing"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "In program 2 the `else` belongs to `if boy`. He is a boy, so that `else` is skipped. The inner `if` is false and has no `else`."
+          },
+          {
+           "v": 0,
+           "say": "14 is not at least 15."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a girl of 16, program 1",
+         "o": [
+          "pull-ups",
+          "inclined",
+          "nothing"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "In program 1 the inner `if` and its `else` both stand inside `if boy`. She is not a boy, so none of it runs."
+          },
+          {
+           "v": 0,
+           "say": "She is not a boy, so nothing inside `if boy` runs."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a girl of 16, program 2",
+         "o": [
+          "pull-ups",
+          "inclined",
+          "nothing"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "In program 2 the `else` belongs to `if boy`, which is false for her. So the `else` runs."
+          },
+          {
+           "v": 0,
+           "say": "She is not a boy, so nothing inside `if boy` runs."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for each pupil."
+    },
+    {
+     "say": "In Python, the `if` that an `else` belongs to",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The `if` that it **lines up with**: the one that is set in as far as the `else` is."
+      }
+     ],
+     "p": "b",
+     "why": "Neither program is right for everyone. One `if` with `and`, and one `else`, is: the test of question 6."
+    }
+   ],
+   "tag": "where the else stands",
+   "keeps": "the two tests and the two prints"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "A time of 10.4",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "chain 1 gives",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "none"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "10.4 is not at most 10.3, so the test for B is false."
+          },
+          {
+           "v": 3,
+           "say": "The first true test wins: 10.4 is at most 10.5."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "chain 2 gives",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "none"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "10.4 is at least 10.4: `>=` takes the edge, so the test for C is true."
+          },
+          {
+           "v": 3,
+           "say": "10.4 is not at least 10.6."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "A stopwatch that shows 10.35",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "chain 1 gives",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "none"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "10.35 is more than 10.3, so the test for B is false."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "chain 2 gives",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "none"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "10.35 is not at least 10.4, so the test for C is false. The next gate opens."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Each chain names one end of a band, and they name opposite ends. A time between two rows of the table falls to a different side in each."
+    },
+    {
+     "say": "What should be done with a time that has no row in the table",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A rule settles the time before it is graded. For example, the timekeeper records every time to one decimal place, by one stated rule. Or the program refuses a time with more decimal places."
+      }
+     ],
+     "p": "c",
+     "why": "A program should not be left to decide by accident."
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "a table of five bands"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The test as the pupil meant it",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the test",
+         "a": [
+          "day==\"saturday\"orday==\"sunday\"",
+          "day==\"sunday\"orday==\"saturday\"",
+          "day=='saturday'orday=='sunday'",
+          "day=='sunday'orday=='saturday'",
+          "dayin(\"saturday\",\"sunday\")",
+          "dayin[\"saturday\",\"sunday\"]",
+          "ifday==\"saturday\"orday==\"sunday\":",
+          "(day==\"saturday\")or(day==\"sunday\")"
+         ],
+         "d": "day == \"Saturday\" or day == \"Sunday\"",
+         "t": [
+          {
+           "v": "day==\"saturday\"or\"sunday\"",
+           "say": "That is the test as printed. The second half needs a `day ==` of its own."
+          },
+          {
+           "v": "ifday==\"saturday\"or\"sunday\":",
+           "say": "That is the test as printed. The second half needs a `day ==` of its own."
+          },
+          {
+           "v": "day==\"saturday\"andday==\"sunday\"",
+           "say": "No day is both. One true half is enough: `or`."
+          },
+          {
+           "v": "day==(\"saturday\"or\"sunday\")",
+           "say": "Python works out the brackets first, and `\"Saturday\" or \"Sunday\"` is `\"Saturday\"`. A Sunday would get nothing. Give each half a `day ==` of its own."
+          },
+          {
+           "v": "day==\"saturday\"||day==\"sunday\"",
+           "say": "That is how Java joins two tests. The listing is Python: `or`."
+          },
+          {
+           "v": "day=\"saturday\"orday=\"sunday\"",
+           "say": "One `=` stores a value. A test for equal needs two: `==`."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "`day in (\"Saturday\", \"Sunday\")` is right too."
+    },
+    {
+     "say": "Days of the seven that give a Monday off",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the pupil's program",
+         "a": 7,
+         "t": [
+          {
+           "v": 2,
+           "say": "That is the mended program. The printed test is true on every day: a string that is not empty counts as true."
+          },
+          {
+           "v": 1,
+           "say": "The right half, `\"Sunday\"`, counts as true by itself. So the whole test is true on every day."
+          },
+          {
+           "v": 6,
+           "say": "On a Saturday the left half is true. On the other six days the right half counts as true."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the mended one",
+         "a": 2,
+         "t": [
+          {
+           "v": 7,
+           "say": "With a `day ==` in each half, the test is true only on the two days that it names."
+          },
+          {
+           "v": 1,
+           "say": "Saturday and Sunday both give a Monday off."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The kind of test that was missing",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A day that should not give a Monday off, such as Wednesday."
+      }
+     ],
+     "p": "c",
+     "why": "Both of the pupil's tests expected a yes, and this program says yes to everything."
+    }
+   ],
+   "tag": "the fault",
+   "keeps": "a rule with two days"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Translate",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Three Python tests, written in Java",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`not boy or age < 15`",
+         "a": [
+          "!boy||age<15",
+          "(!boy)||(age<15)",
+          "(!boy)||age<15",
+          "!boy||(age<15)",
+          "age<15||!boy",
+          "!boy||age<=14",
+          "!boy||15>age"
+         ],
+         "d": "!boy || age < 15",
+         "t": [
+          {
+           "v": "notboyorage<15",
+           "say": "That is still Python. Java writes `!` for `not`, `||` for `or` and `&&` for `and`."
+          },
+          {
+           "v": "!boyorage<15",
+           "say": "Java writes `||` for `or`."
+          },
+          {
+           "v": "notboy||age<15",
+           "say": "Java writes `!` for `not`."
+          },
+          {
+           "v": "!boy&&age<15",
+           "say": "`or` becomes `||`. Two ampersands are `and`."
+          },
+          {
+           "v": "!boy|age<15",
+           "say": "Tests are joined with two bars: `||`."
+          },
+          {
+           "v": "boy||age<15",
+           "say": "The `not` is missing: Java writes it as `!`."
+          },
+          {
+           "v": "!(boy&&age>=15)",
+           "say": "That is true for the same pupils, but it is another test. Write this one word for word: `!` for `not`, and `||` for `or`."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`40 <= situps <= 42`",
+         "a": [
+          "situps>=40&&situps<=42",
+          "40<=situps&&situps<=42",
+          "situps<=42&&situps>=40",
+          "(situps>=40)&&(situps<=42)",
+          "(40<=situps)&&(situps<=42)",
+          "40<=situps&&42>=situps",
+          "situps>39&&situps<43",
+          "situps>=40&&situps<43",
+          "situps>39&&situps<=42"
+         ],
+         "d": "situps >= 40 && situps <= 42",
+         "t": [
+          {
+           "v": "40<=situps<=42",
+           "say": "Java refuses this. It works out `40 <= situps` first, and cannot compare true or false with 42. Write two tests and join them."
+          },
+          {
+           "v": "40<=situps<=42;",
+           "say": "Java refuses this. It works out `40 <= situps` first, and cannot compare true or false with 42. Write two tests and join them."
+          },
+          {
+           "v": "situps>=40andsitups<=42",
+           "say": "Java writes `&&` for `and`."
+          },
+          {
+           "v": "40<=situpsandsitups<=42",
+           "say": "Java writes `&&` for `and`."
+          },
+          {
+           "v": "situps>=40||situps<=42",
+           "say": "With `||`, one true half is enough, and every count passes one of the two. Both must be true: `&&`."
+          },
+          {
+           "v": "40<=situps||situps<=42",
+           "say": "With `||`, one true half is enough, and every count passes one of the two. Both must be true: `&&`."
+          },
+          {
+           "v": "situps>=40&situps<=42",
+           "say": "Tests are joined with two ampersands: `&&`."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`grade != \"none\"`",
+         "a": [
+          "!grade.equals(\"none\")",
+          "!(grade.equals(\"none\"))",
+          "!\"none\".equals(grade)",
+          "grade.equals(\"none\")==false",
+          "!grade.equals(\"none\");"
+         ],
+         "d": "!grade.equals(\"none\")",
+         "t": [
+          {
+           "v": "grade!=\"none\"",
+           "say": "Java compiles this, but `!=` asks whether the two are the same object, not whether they hold the same letters. Use `.equals()`, with `!` in front."
+          },
+          {
+           "v": "grade.equals(\"none\")",
+           "say": "That is true when the grade is \"none\". The Python test is true when it is not: put `!` in front."
+          },
+          {
+           "v": "!grade.equals(none)",
+           "say": "The word needs its quotes. Without them, Java looks for a variable called `none`."
+          },
+          {
+           "v": "!grade.equals('none')",
+           "say": "Java writes a string in double quotes. Single quotes hold one character."
+          },
+          {
+           "v": "notgrade.equals(\"none\")",
+           "say": "Java writes `!` for `not`."
+          },
+          {
+           "v": "grade.!equals(\"none\")",
+           "say": "The `!` goes in front of the whole test."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "why": "`40 <= situps && situps <= 42` is right too. Java refuses `40 <= situps <= 42`: it works out `40 <= situps` first, and cannot compare true or false with 42."
+    }
+   ],
+   "tag": "the language",
+   "keeps": "four tests from this flat"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 9,
+   "page": 5,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Six grades: A, A, B, B, C and D",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the total",
+         "a": 23,
+         "t": [
+          {
+           "v": 21,
+           "say": "That is the total of five grades. The D earns 2 points as well."
+          },
+          {
+           "v": 17,
+           "say": "An A earns 5 points, and an E earns 1. Read the table of points again."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the points of the lowest grade",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "The lowest of the six grades is the D, which earns 2 points. An E earns 1."
+          },
+          {
+           "v": 3,
+           "say": "The lowest of the six grades is the D, not the C."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the award",
+         "o": [
+          "Gold",
+          "Silver",
+          "Bronze",
+          "none"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The total is enough for Gold, but one grade is a D. Gold needs every grade to be at least C."
+          },
+          {
+           "v": 2,
+           "say": "Take the best award whose two conditions both hold. Every grade is at least D, and 23 is at least 15."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "5 + 5 + 4 + 4 + 3 + 2 = 23. A D is below the C that Gold needs."
+    },
+    {
+     "say": "Code that outputs the award",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**The tests.** Each test joins the lowest grade and the total with `and` (`&&` in Java)."
+      },
+      {
+       "pt": "**The numbers.** The right numbers, with `>=`, for all three awards: 3 and 21, 2 and 15, 1 and 6."
+      },
+      {
+       "pt": "**The chain.** One chain in the order Gold, Silver, Bronze, with `elif` (`else if` in Java)."
+      },
+      {
+       "pt": "**The end.** An `else` for none, and the award is output."
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "if lowest >= 3 and total >= 21:",
+        "    print(\"Gold\")",
+        "elif lowest >= 2 and total >= 15:",
+        "    print(\"Silver\")",
+        "elif lowest >= 1 and total >= 6:",
+        "    print(\"Bronze\")",
+        "else:",
+        "    print(\"none\")"
+       ],
+       "cap": "Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "if (lowest >= 3 && total >= 21) {",
+        "    System.out.println(\"Gold\");",
+        "} else if (lowest >= 2 && total >= 15) {",
+        "    System.out.println(\"Silver\");",
+        "} else if (lowest >= 1 && total >= 6) {",
+        "    System.out.println(\"Bronze\");",
+        "} else {",
+        "    System.out.println(\"none\");",
+        "}"
+       ],
+       "cap": "Java"
+      }
+     ],
+     "why": "A chain that stores the award in a variable and prints it after the chain is right too. With six stations, a lowest grade of E already gives at least 6 points, so `total >= 6` is never false there: a chain may leave it out if you say why."
+    },
+    {
+     "say": "Why the chain must test for Gold before Silver",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Every pupil who meets the test for Gold also meets the test for Silver. The first true test wins, so Silver first would give Silver to all of them."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "A lowest grade of C: two values of `total` that test the edge of Gold best",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the two values",
+         "a": [
+          "20",
+          "21"
+         ],
+         "set": true,
+         "d": "20 and 21",
+         "t": [
+          {
+           "v": [
+            "21",
+            "22"
+           ],
+           "say": "21 and 22 both give Gold. One value should stand on each side of the edge."
+          },
+          {
+           "v": [
+            "20",
+            "22"
+           ],
+           "say": "22 is not next to the edge. The two values on the sides of the edge test it best."
+          },
+          {
+           "v": [
+            "19",
+            "21"
+           ],
+           "say": "19 is not next to the edge. The two values on the sides of the edge test it best."
+          },
+          {
+           "v": [
+            "19",
+            "20"
+           ],
+           "say": "19 and 20 both give Silver. One value should stand on each side of the edge."
+          },
+          {
+           "v": [
+            "21"
+           ],
+           "say": "Give two values: one on each side of the edge."
+          },
+          {
+           "v": [
+            "15",
+            "21"
+           ],
+           "say": "15 is on the edge of Silver. For the edge of Gold, take the value just below 21."
+          },
+          {
+           "v": [
+            "14",
+            "15"
+           ],
+           "say": "That is the edge of Silver. Gold starts at a total of 21."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the award expected for the lower value",
+         "o": [
+          "Gold",
+          "Silver",
+          "Bronze",
+          "none"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A total of 20 is below the 21 that Gold needs."
+          },
+          {
+           "v": 2,
+           "say": "Every grade is at least C, which is above D, and 20 is at least 15."
+          },
+          {
+           "v": 3,
+           "say": "Every grade is at least C, which is above D, and 20 is at least 15."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "and for the higher value",
+         "o": [
+          "Gold",
+          "Silver",
+          "Bronze",
+          "none"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Every grade is at least C, and 21 is at least 21: `>=` takes the edge."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "They are the two values on the sides of the edge."
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 4,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 5,
+   "parts": [
+    {
+     "say": "The teacher types 400 for a boy who did 40",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the program prints",
+         "a": [
+          "400a"
+         ],
+         "d": "400 A",
+         "t": [
+          {
+           "v": "40b",
+           "say": "The program knows only what was typed: 400."
+          },
+          {
+           "v": "400none",
+           "say": "400 is more than 42, so the first test is true."
+          },
+          {
+           "v": "a",
+           "say": "The program prints the count first, then the grade."
+          },
+          {
+           "v": "error",
+           "say": "To the program, 400 is a whole number like any other, and it is more than 42."
+          },
+          {
+           "v": "400b",
+           "say": "400 is more than 42, so the first test is true."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**A first test** such as `if situps < 0 or situps > 100`. The screen says what is wrong and asks again, such as \"Check the count: 400 cannot be right.\""
+      }
+     ],
+     "why": "Any sensible upper limit earns the mark. The chain grades any number that it is given, so a mistyped count needs a test of its own, above the chain."
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Like that also can?",
+   "marks": 2,
+   "page": 5,
+   "parts": [
+    {
+     "say": "A table for each age, for girls and for boys",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Fairer, or not.** A reasoned answer either way. For: bodies differ by age and between girls and boys, so one table would be too hard for some and too easy for others. Against: any cut is rough, and pupils near a birthday meet a harder table overnight."
+      },
+      {
+       "pt": "**The boy with his arm in a cast.** Something that is neither a grade nor \"none\", such as \"excused\", which the award leaves out or handles by a rule of its own."
+      }
+     ],
+     "why": "A 0 would punish an injury."
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "Both sides of each cut",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the program should print `36`",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "none"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "36 is not at least 37. It stands just below that cut."
+          },
+          {
+           "v": 4,
+           "say": "36 is at least 34, so the test for D is true."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "and `37`",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "none"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "37 is at least 37: `>=` takes the edge."
+          },
+          {
+           "v": 1,
+           "say": "37 is not at least 40."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Between two cuts, every count gives the same answer to every test, so one count stands for all of them. A fault in a cut shows on one side of it."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "In a chain of `if` and `elif`, every true test runs its branch.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Only the first true test runs its branch. Every test below it is skipped."
+    }
+   ]
+  },
+  {
+   "say": "An `else` needs a test of its own.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "An `else` has no test. It takes whatever is left when every test above it was false."
+    }
+   ]
+  },
+  {
+   "say": "The tests of a chain can stand in any order.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The order matters: the first true test wins, so a weak test placed early catches values that a later test was meant for."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.2.3",
+   "label": "Blk A1 #02-03 · Logic gates",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "Two gates with the inputs 1 and 0",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the AND gate gives",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "An AND gate gives 1 only when both inputs are 1."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the OR gate gives",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "An OR gate gives 1 when at least one input is 1."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "`and` and `or` in a program work as the two gates do: he is a boy, and he is not yet 15."
+    }
+   ]
+  },
+  {
+   "from": "B1.1.4",
+   "label": "Blk B1 #01-04 · Flowcharts",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "Diamonds for the chain of the first page",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "diamonds",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "The `else` has no test, so it needs no diamond."
+          },
+          {
+           "v": 1,
+           "say": "Each test is a diamond of its own: one `if` and four `elif`."
+          },
+          {
+           "v": 4,
+           "say": "The first `if` is a test too."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "One diamond for each test. The `else` needs none."
+    }
+   ]
+  },
+  {
+   "from": "B2.1.4",
+   "label": "#01-04 · Debugging",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "A count that shows the fault in the program of question 4",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "one count",
+         "a": 38,
+         "lo": 37,
+         "hi": 39,
+         "d": "37, 38 or 39",
+         "t": [
+          {
+           "v": 36,
+           "say": "36 gets a D from both programs. Which counts should get a C?"
+          },
+          {
+           "v": 40,
+           "say": "40 gets a B from both programs. Which counts should get a C?"
+          },
+          {
+           "v": 35,
+           "say": "The tester tried 35 already, and its grade came out right."
+          },
+          {
+           "v": 45,
+           "say": "The tester tried 45 already, and its grade came out right."
+          },
+          {
+           "v": 12,
+           "say": "The tester tried 12 already, and its grade came out right."
+          },
+          {
+           "v": 34,
+           "say": "34 gets a D from both programs. Which counts should get a C?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Only the counts that should get a C are wrong. Three test values that miss that band cannot show the fault."
+    }
+   ]
+  },
+  {
+   "from": "B2.2.2",
+   "label": "#02-02 · Lists",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The five cuts in a list",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "edited when the table changes",
+         "o": [
+          "the code",
+          "the data"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The tests can read their cuts from the list. Then only the list changes."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The tests read their cuts from the list, so the code stays as it is."
+    }
+   ]
+  }
+ ]
+}

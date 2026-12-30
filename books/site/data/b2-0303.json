@@ -1,0 +1,3329 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B2.3.3",
+ "door": "B2-0303",
+ "block": "B2",
+ "floor": 3,
+ "flat": 3,
+ "title": "Loops",
+ "level": "SL and HL",
+ "pages": 8,
+ "goals": [
+  "trace a loop pass by pass, and count its tests and its passes",
+  "choose a loop: a count, or a test at the top or the bottom",
+  "write loops with a counter, a total, break and continue, in two languages",
+  "find a pass too many, a pass too few, and a loop that never ends"
+ ],
+ "can": [
+  "trace a loop",
+  "count the passes",
+  "choose the right loop",
+  "find loop bugs"
+ ],
+ "marks": {
+  "stairs": 51,
+  "doors": 10,
+  "letters": 4,
+  "flat": 65
+ },
+ "next": "B2.3.4",
+ "agak": [
+  {
+   "say": "A loop starts with `for wafer in range(1, 10):` How many wafers it makes",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 9,
+       "u": "wafers",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "`range(1, 10)` counts from 1 to 9. The stop value is left out. Question 4."
+  },
+  {
+   "say": "The gecko moves one line into the loop. The bowl makes 4 wafers. How many the program counts",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 1,
+       "u": "wafers",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "The count is set back to 0 at the start of every pass, so only the last wafer is counted. Question 5."
+  },
+  {
+   "say": "Half of the love letters in a tin of 60 are eaten every day. Days until one is left",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 5,
+       "u": "days",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "60, 30, 15, 7, 3, 1: five days. Question 11."
+  }
+ ],
+ "turn": [
+  {
+   "say": "A bowl of 50 ml",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "tests asked",
+       "a": 3,
+       "t": [
+        {
+         "v": 2,
+         "say": "The test is asked once more at the end: the time when it is false."
+        },
+        {
+         "v": 4,
+         "say": "After two passes 10 ml is left. The third test is false, and no test follows it."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "passes",
+       "a": 2,
+       "t": [
+        {
+         "v": 3,
+         "say": "The third test is false: 10 ml is not enough for a wafer. The body runs twice."
+        },
+        {
+         "v": 1,
+         "say": "After one pass 30 ml is left, and 30 is at least 20."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "it prints: the first number",
+       "a": 2,
+       "t": [
+        {
+         "v": 3,
+         "say": "The third test is false: 10 ml is not enough for a wafer."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "the second number",
+       "a": 10,
+       "t": [
+        {
+         "v": 50,
+         "say": "Each pass takes 20 ml out of the bowl."
+        },
+        {
+         "v": 0,
+         "say": "Two ladles of 20 ml come out of 50 ml, and 10 ml is left."
+        },
+        {
+         "v": -10,
+         "say": "With 10 ml left, the test is false and the body does not run again."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "50 and 30 pass the test, and 10 does not: three tests, two passes."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The three empty rows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a bowl of 130 ml: tests asked",
+         "a": 7,
+         "t": [
+          {
+           "v": 6,
+           "say": "The test is asked once more at the end: the time when it is false."
+          },
+          {
+           "v": 8,
+           "say": "After six passes 10 ml is left. The seventh test is false, and no test follows it."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a bowl of 130 ml: passes",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "The seventh test is false: 10 ml is not enough for a wafer."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "a bowl of 130 ml: it prints",
+         "a": [
+          "6",
+          "10"
+         ],
+         "d": "6 10",
+         "t": [
+          {
+           "v": [
+            "6",
+            "130"
+           ],
+           "say": "Each pass takes 20 ml out of the bowl."
+          },
+          {
+           "v": [
+            "7",
+            "-10"
+           ],
+           "say": "With 10 ml left, the test is false and the body does not run again."
+          },
+          {
+           "v": [
+            "7",
+            "10"
+           ],
+           "say": "The seventh test is false, so the body runs six times."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a bowl of 40 ml: tests asked",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "The test is asked once more at the end: the time when it is false."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a bowl of 40 ml: passes",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "After one pass 20 ml is left, and 20 is at least 20: the test is `>=`."
+          },
+          {
+           "v": 3,
+           "say": "The third test is false: the bowl is empty."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "a bowl of 40 ml: it prints",
+         "a": [
+          "2",
+          "0"
+         ],
+         "d": "2 0",
+         "t": [
+          {
+           "v": [
+            "1",
+            "20"
+           ],
+           "say": "With 20 ml left the test `batter >= 20` is still true, so one more wafer is made."
+          },
+          {
+           "v": [
+            "2",
+            "40"
+           ],
+           "say": "Each pass takes 20 ml out of the bowl."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a bowl of 15 ml: tests asked",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "The test is asked before the first pass, even when its answer is false."
+          },
+          {
+           "v": 2,
+           "say": "The first test is false, so the loop ends at once. No second test is asked."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a bowl of 15 ml: passes",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "The first test is false: 15 ml is not enough. The body never runs."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "a bowl of 15 ml: it prints",
+         "a": [
+          "0",
+          "15"
+         ],
+         "d": "0 15",
+         "t": [
+          {
+           "v": [
+            "0",
+            "0"
+           ],
+           "say": "No batter is taken out, so the 15 ml is still in the bowl."
+          },
+          {
+           "v": [
+            "1",
+            "-5"
+           ],
+           "say": "The test is asked first, and it is false. The body never runs."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "batter at the start",
+        "tests asked",
+        "passes",
+        "it prints"
+       ],
+       "rows": [
+        [
+         "130 ml",
+         "7",
+         "6",
+         "6 10"
+        ],
+        [
+         "40 ml",
+         "3",
+         "2",
+         "2 0"
+        ],
+        [
+         "15 ml",
+         "1",
+         "0",
+         "0 15"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for the bowl of 130 ml, and one for the bowls of 40 ml and 15 ml."
+    },
+    {
+     "say": "The bowl for which the body never runs",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the bowl, in ml",
+         "a": 15,
+         "t": [
+          {
+           "v": 40,
+           "say": "The bowl of 40 ml makes two wafers. Which bowl holds less than one ladle?"
+          },
+          {
+           "v": 130,
+           "say": "The bowl of 130 ml makes six wafers. Which bowl holds less than one ladle?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "tests asked for it",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "The loop must ask once to find out that the answer is false."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The first test is false, so the body never runs and the program prints `0 15`."
+    }
+   ],
+   "tag": "the bowl",
+   "keeps": "the six lines of the loop"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "What the cousin's program prints",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a bowl of 130 ml: the first number",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "After five passes 30 ml is left, and 30 is more than 20. A sixth pass runs."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a bowl of 130 ml: the second number",
+         "a": 10,
+         "t": [
+          {
+           "v": 30,
+           "say": "After five passes 30 ml is left, and 30 is more than 20. A sixth pass runs."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a bowl of 40 ml: the first number",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "After one pass 20 ml is left, and 20 is not more than 20. The loop ends."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a bowl of 40 ml: the second number",
+         "a": 20,
+         "t": [
+          {
+           "v": 0,
+           "say": "After one pass 20 ml is left, and 20 is not more than 20. The loop ends."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Where the two tests differ",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "ml left in the bowl when they differ",
+         "a": 20,
+         "t": [
+          {
+           "v": 0,
+           "say": "With an empty bowl both tests are false. Which amount passes `>=` and fails `>`?"
+          },
+          {
+           "v": 10,
+           "say": "With 10 ml both tests are false. Which amount passes `>=` and fails `>`?"
+          },
+          {
+           "v": 40,
+           "say": "With 40 ml both tests are true. Which amount passes `>=` and fails `>`?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the cousin's program stops with one ... of batter still in the bowl",
+         "a": [
+          "ladle",
+          "wafer",
+          "ladleful",
+          "scoop",
+          "spoon",
+          "spoonful"
+         ],
+         "d": "ladle",
+         "t": [
+          {
+           "v": "bowl",
+           "say": "Not a whole bowl: 20 ml is left. What holds 20 ml?"
+          },
+          {
+           "v": "ml",
+           "say": "More than one millilitre is left: 20 ml. What holds 20 ml?"
+          },
+          {
+           "v": "tin",
+           "say": "A tin holds wafers. What holds 20 ml of batter?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The two programs differ exactly when the bowl holds a whole number of ladles. Then the cousin leaves 20 ml, which is one wafer."
+    }
+   ],
+   "tag": "the test",
+   "keeps": "the bowls and the ladle"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The counting program with a bowl of 30 ml: its last line",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the first number",
+         "a": 4,
+         "t": [
+          {
+           "v": 1,
+           "say": "This loop counts to 4 whatever the bowl holds. It never looks at the batter."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the second number",
+         "a": -50,
+         "t": [
+          {
+           "v": 10,
+           "say": "The `for` loop never looks at the bowl. It takes 20 ml four times."
+          },
+          {
+           "v": 0,
+           "say": "The `for` loop never looks at the bowl. It takes 20 ml four times."
+          },
+          {
+           "v": -30,
+           "say": "Four passes take 80 ml: 30 − 80."
+          },
+          {
+           "v": 50,
+           "say": "The bowl goes below zero: 30 − 80."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The count goes on to 4 although the bowl is empty after one wafer. The program pours batter that is not there."
+    },
+    {
+     "say": "The `while` program with the same bowl",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "it prints: the first number",
+         "a": 1,
+         "t": [
+          {
+           "v": 4,
+           "say": "The `while` program asks its test before every pass. After one wafer 10 ml is left, and the test is false."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the second number",
+         "a": 10,
+         "t": [
+          {
+           "v": -50,
+           "say": "The `while` program asks its test before every pass. After one wafer 10 ml is left, and the test is false."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the loop that looked at the bowl",
+         "o": [
+          "for",
+          "while"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The `for` loop counted to 4 and poured batter that was not there. Which loop stopped in time?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The loop to choose",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the number of passes is known before the loop starts",
+         "o": [
+          "for",
+          "while"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A known number of passes is a count, and a count is what `for` does."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the number of passes depends on what happens inside the loop",
+         "o": [
+          "for",
+          "while"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A `for` loop fixes its count before the first pass. A test that is asked again before every pass can follow what happens."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the loop",
+   "keeps": "the bowl and the ladle"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "First value, last value and passes for five headers",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`range(5)`: first value",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "With one number in the brackets, the count starts at 0."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`range(5)`: last value",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "The stop value is left out. The count ends at 4."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`range(5)`: passes",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "0, 1, 2, 3, 4: five values."
+          },
+          {
+           "v": 6,
+           "say": "The stop value is left out. 0, 1, 2, 3, 4: five values."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`range(1, 61)`: first value",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "The first number in the brackets is the start: 1."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`range(1, 61)`: last value",
+         "a": 60,
+         "t": [
+          {
+           "v": 61,
+           "say": "The stop value is left out."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`range(1, 61)`: passes",
+         "a": 60,
+         "t": [
+          {
+           "v": 61,
+           "say": "The stop value is left out. The count runs from 1 to 60."
+          },
+          {
+           "v": 59,
+           "say": "From 1 to 60 there are 60 values."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`range(0, 60, 15)`: first value",
+         "a": 0,
+         "t": [
+          {
+           "v": 15,
+           "say": "The first number in the brackets is the start: 0. The third is the step."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`range(0, 60, 15)`: last value",
+         "a": 45,
+         "t": [
+          {
+           "v": 60,
+           "say": "The stop value is left out. The last value below 60 is 45."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`range(0, 60, 15)`: passes",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "0, 15, 30, 45: four values. 60 is left out."
+          },
+          {
+           "v": 3,
+           "say": "0 counts too: 0, 15, 30, 45."
+          },
+          {
+           "v": 60,
+           "say": "The step is 15, so the count jumps: 0, 15, 30, 45."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`tin = 1; tin <= 3; tin++`: first value",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "The header starts the count at 1."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`tin = 1; tin <= 3; tin++`: last value",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "The test is `<=`, so 3 is taken too."
+          },
+          {
+           "v": 4,
+           "say": "When `tin` is 4 the test is false, and the body does not run."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`tin = 1; tin <= 3; tin++`: passes",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "The test is `<=`, so 3 is taken too: 1, 2, 3."
+          },
+          {
+           "v": 4,
+           "say": "1, 2, 3: when `tin` is 4 the test is false."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`left = 3; left > 0; left--`: first value",
+         "a": 3,
+         "t": [
+          {
+           "v": 0,
+           "say": "This header counts down. It starts at 3."
+          },
+          {
+           "v": 1,
+           "say": "This header counts down. It starts at 3."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`left = 3; left > 0; left--`: last value",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "When `left` is 0 the test `left > 0` is false, and the body does not run."
+          },
+          {
+           "v": 3,
+           "say": "This header counts down: 3 is its first value."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`left = 3; left > 0; left--`: passes",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "3, 2, 1: when `left` is 0 the test is false."
+          },
+          {
+           "v": 2,
+           "say": "3, 2, 1: three values."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the header",
+        "first value",
+        "last value",
+        "passes"
+       ],
+       "rows": [
+        [
+         "for wafer in range(5)",
+         "0",
+         "4",
+         "5"
+        ],
+        [
+         "for wafer in range(1, 61)",
+         "1",
+         "60",
+         "60"
+        ],
+        [
+         "for second in range(0, 60, 15)",
+         "0",
+         "45",
+         "4"
+        ],
+        [
+         "for (int tin = 1; tin <= 3; tin++) {",
+         "1",
+         "3",
+         "3"
+        ],
+        [
+         "for (int left = 3; left > 0; left--) {",
+         "3",
+         "1",
+         "3"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for the first two headers, one for the third, and one for the two in Java."
+    }
+   ],
+   "tag": "the header",
+   "keeps": "a body that prints the variable"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 4,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Try 1: `made = 0` stands inside the loop",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "it prints: the first number",
+         "a": 1,
+         "t": [
+          {
+           "v": 4,
+           "say": "Four wafers are made, but `made` is set back to 0 at the start of every pass. Only the last one is counted."
+          },
+          {
+           "v": 0,
+           "say": "After `made = 0`, the same pass still adds 1."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the second number",
+         "a": 10,
+         "t": [
+          {
+           "v": 90,
+           "say": "Each pass takes 20 ml out of the bowl."
+          },
+          {
+           "v": 70,
+           "say": "The loop still makes four passes. Only the count is wrong."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Where a start value belongs",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "at the start of every pass, `made` is set to",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "The first line of the body is `made = 0`. The 1 comes later in the pass."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a start value belongs ... the loop",
+         "o": [
+          "before",
+          "inside",
+          "after"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Inside the loop, the line runs again in every pass. That is the fault here."
+          },
+          {
+           "v": 2,
+           "say": "After the loop is too late: the first pass already needs the value."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Try 2: `batter = batter + 20`",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`batter` after three passes",
+         "a": 150,
+         "t": [
+          {
+           "v": 30,
+           "say": "The sign changed: each pass now adds 20 ml."
+          },
+          {
+           "v": 110,
+           "say": "Three passes: 90 + 20 + 20 + 20."
+          },
+          {
+           "v": 130,
+           "say": "Three passes: 90 + 20 + 20 + 20."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The batter grows in every pass, so the test `batter >= 20` is true every time it is asked. Nothing in the body can make it false."
+      }
+     ],
+     "p": "c",
+     "why": "This is about the Python program. In Java, try 1 does not compile, and try 2 ends after about 107 million passes."
+    }
+   ],
+   "tag": "one line",
+   "keeps": "the bowl of 90 ml",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The new test of line 3",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`while batter >= 20` ... `made`",
+         "o": [
+          "and",
+          "or"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "With `or`, the loop goes on while either half is true. An empty bowl would not stop it until the tin is full."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`made` ... `60:`",
+         "o": [
+          "<",
+          "<=",
+          ">",
+          "==",
+          "!="
+         ],
+         "a": [
+          0,
+          4
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "With `<=`, one more pass runs when `made` is 60: 61 wafers for a tin of 60."
+          },
+          {
+           "v": 2,
+           "say": "`made` starts at 0, so the test is false at once and the loop never runs."
+          },
+          {
+           "v": 3,
+           "say": "`made` starts at 0, so the test is false at once and the loop never runs."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "In Java the word is `&&`."
+    },
+    {
+     "say": "A bowl of 2,000 ml",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "it prints: the first number",
+         "a": 60,
+         "t": [
+          {
+           "v": 100,
+           "say": "The tin is full at 60, and the new test stops the loop there."
+          },
+          {
+           "v": 61,
+           "say": "When `made` is 60, the test `made < 60` is false. No pass follows."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the second number",
+         "a": 800,
+         "t": [
+          {
+           "v": 0,
+           "say": "The loop stops when the tin is full. 60 wafers take 1,200 ml."
+          },
+          {
+           "v": 1200,
+           "say": "That is the batter used. The program prints what is left."
+          },
+          {
+           "v": 780,
+           "say": "When `made` is 60, the test is false. No pass follows."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "60 wafers take 1,200 ml, and 800 ml is left."
+    },
+    {
+     "say": "After the loop, the test that says that the tin is full",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the test",
+         "a": [
+          "made==60",
+          "made>=60",
+          "ifmade==60",
+          "ifmade==60:",
+          "made>59",
+          "60==made",
+          "notmade<60"
+         ],
+         "d": "made == 60",
+         "t": [
+          {
+           "v": "made=60",
+           "say": "One `=` stores a value. A test for equal needs two."
+          },
+          {
+           "v": "batter>=20",
+           "say": "With a bowl of 1,200 ml the tin is full and no batter is left. Ask about the tin."
+          },
+          {
+           "v": "batter<20",
+           "say": "That says that the bowl is empty. Ask about the tin."
+          },
+          {
+           "v": "made<60",
+           "say": "That is true while the tin is not yet full."
+          },
+          {
+           "v": "made>60",
+           "say": "`made` stops at 60. It never passes it."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "`batter >= 20` will not do: with a bowl of 1,200 ml the tin is full and no batter is left."
+    }
+   ],
+   "tag": "a second reason to stop",
+   "keeps": "the pour and the count"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Can the body run no times at all?",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`while batter >= 20:`",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "With a bowl of 15 ml the first test is false, and the body never runs. Question 1."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`for wafer in range(1, 5):`",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "This count is fixed: 1, 2, 3, 4. Four passes, whatever happens."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`for wafer in range(n):`",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "When `n` is 0, there is nothing to count and the body never runs."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`for name in orders:`",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The list may be empty. Then there is nothing to visit."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`do { ... } while (colour < 100);`",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The body runs before the first test is asked."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`orders =`",
+         "a": [
+          "[]",
+          "list()",
+          "()",
+          "\"\"",
+          "''"
+         ],
+         "d": "[]",
+         "t": [
+          {
+           "v": "none",
+           "say": "`None` is not a list. Python stops with an error when a loop tries to visit it."
+          },
+          {
+           "v": "0",
+           "say": "A number cannot be visited: Python stops with an error. Which list has nothing in it?"
+          },
+          {
+           "v": "[0]",
+           "say": "That list has one item, so the loop runs once."
+          },
+          {
+           "v": "empty",
+           "say": "Write it as Python does: a list with nothing between its brackets."
+          },
+          {
+           "v": "[\"\"]",
+           "say": "That list has one item, an empty string. So the loop runs once."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for the first three loops, one for the last two, and one for the value of `orders`."
+    }
+   ],
+   "tag": "the kind of loop",
+   "keeps": "one question: no pass at all?"
+  },
+  {
+   "q": 8,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The two empty rows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "colour 60 at the start, test at the bottom: passes",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "60 + 40 = 100, and 100 is golden. One pass is enough."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "test at the bottom: it prints",
+         "a": 100,
+         "t": [
+          {
+           "v": 140,
+           "say": "60 + 40 = 100, and 100 is golden. One pass is enough."
+          },
+          {
+           "v": 60,
+           "say": "The body runs once before any test: 60 + 40."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "colour 60, test at the top: passes",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "60 is less than 100, so the test at the top is true and a pass runs."
+          },
+          {
+           "v": 2,
+           "say": "After one pass the colour is 100, and 100 is not less than 100."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "test at the top: it prints",
+         "a": 100,
+         "t": [
+          {
+           "v": 60,
+           "say": "60 is less than 100, so the test at the top is true and a pass runs."
+          },
+          {
+           "v": 140,
+           "say": "After one pass the colour is 100, and 100 is not less than 100."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "colour 100 at the start, test at the bottom: passes",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "With the test at the bottom, the body runs once before any test."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "test at the bottom: it prints",
+         "a": 140,
+         "t": [
+          {
+           "v": 100,
+           "say": "With the test at the bottom, the body runs once before any test: 100 + 40."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "colour 100, test at the top: passes",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "The test at the top is asked first, and 100 is not less than 100."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "test at the top: it prints",
+         "a": 100,
+         "t": [
+          {
+           "v": 140,
+           "say": "The test at the top is false at once, so nothing is added."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "colour at the start",
+        "bottom: passes",
+        "bottom: it prints",
+        "top: passes",
+        "top: it prints"
+       ],
+       "rows": [
+        [
+         "60",
+         "1",
+         "100",
+         "1",
+         "100"
+        ],
+        [
+         "100",
+         "1",
+         "140",
+         "0",
+         "100"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for each row."
+    },
+    {
+     "say": "When the two loops differ",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the test at the top is already ... before the first pass",
+         "o": [
+          "true",
+          "false"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "When the test is true at the start, both loops make a first pass. Look at the row where they differ."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "A test at the bottom lets the body run once before it is asked."
+    }
+   ],
+   "tag": "the place of the test",
+   "keeps": "the toasting, 40 at a time"
+  },
+  {
+   "q": 9,
+   "land": 2,
+   "form": "Trace",
+   "marks": 4,
+   "page": 4,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Four moulds in every round",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a bowl of 130 ml: the first number",
+         "a": 8,
+         "t": [
+          {
+           "v": 6,
+           "say": "The test of line 3 is asked only between rounds. Once a round starts, all four moulds are filled, with batter or without."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a bowl of 130 ml: the second number",
+         "a": -30,
+         "t": [
+          {
+           "v": 10,
+           "say": "The test of line 3 is asked only between rounds. Once a round starts, all four moulds are filled, with batter or without."
+          },
+          {
+           "v": 50,
+           "say": "With 50 ml left, the test of line 3 is true, so a second round starts."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a bowl of 90 ml: the first number",
+         "a": 4,
+         "t": [
+          {
+           "v": 8,
+           "say": "After one round 10 ml is left, and the test of line 3 is false."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a bowl of 90 ml: the second number",
+         "a": 10,
+         "t": [
+          {
+           "v": -70,
+           "say": "After one round 10 ml is left, and the test of line 3 is false."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "With 130 ml the test is true before the second round, at 50 ml. The inner loop then fills all four moulds without asking again."
+    },
+    {
+     "say": "For 130 ml, how often the test of line 3 is asked",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "times",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "The test is asked once more at the end: the time when it is false."
+          },
+          {
+           "v": 7,
+           "say": "Line 3 is the outer test. It is asked once before each round of four, not before each mould."
+          },
+          {
+           "v": 9,
+           "say": "Line 3 is the outer test. It is asked once before each round of four, not before each mould."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "At 130 it is true, at 50 it is true, and at −30 it is false."
+    },
+    {
+     "say": "Two new lines: `if batter < 20:` and `break`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`break` leaves the ... loop only",
+         "o": [
+          "inner",
+          "outer"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "`break` leaves the loop that it stands in: the `for`. Then the `while` asks its test again."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "now the bowl of 130 ml prints: the first number",
+         "a": 6,
+         "t": [
+          {
+           "v": 8,
+           "say": "With the two new lines, no mould is filled when less than 20 ml is left."
+          },
+          {
+           "v": 4,
+           "say": "A second round starts with 50 ml, and two of its moulds are filled."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the second number",
+         "a": 10,
+         "t": [
+          {
+           "v": -30,
+           "say": "With the two new lines, no mould is filled when less than 20 ml is left."
+          },
+          {
+           "v": 50,
+           "say": "A second round starts with 50 ml, and two of its moulds are filled."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "In Java the two lines are `if (batter < 20) { break; }`."
+    }
+   ],
+   "tag": "the stove",
+   "keeps": "the bowl, the ladle and the test"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Translate",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Three Python headers, written in Java",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`for tin in range(3):`",
+         "a": [
+          "for(inttin=0;tin<3;tin++){",
+          "for(inttin=0;tin<3;tin++)",
+          "for(inttin=0;tin<3;++tin){",
+          "for(inttin=0;tin<3;++tin)",
+          "for(inttin=0;tin<3;tin+=1){",
+          "for(inttin=0;tin<3;tin+=1)",
+          "for(inttin=0;tin<3;tin=tin+1){",
+          "for(inttin=0;tin<3;tin=tin+1)",
+          "for(inttin=0;tin<=2;tin++){",
+          "for(inttin=0;tin<=2;tin++)",
+          "for(inttin=0;tin<=2;++tin){",
+          "for(inttin=0;tin<=2;++tin)",
+          "for(inttin=0;tin<=2;tin+=1){",
+          "for(inttin=0;tin<=2;tin+=1)",
+          "for(inttin=0;tin<=2;tin=tin+1){",
+          "for(inttin=0;tin<=2;tin=tin+1)"
+         ],
+         "d": "for (int tin = 0; tin < 3; tin++) {",
+         "t": [
+          {
+           "v": "for(inttin=1;tin<=3;tin++){",
+           "say": "That makes three passes, but `tin` takes 1, 2 and 3. `range(3)` gives 0, 1 and 2."
+          },
+          {
+           "v": "for(inttin=1;tin<=3;tin++)",
+           "say": "That makes three passes, but `tin` takes 1, 2 and 3. `range(3)` gives 0, 1 and 2."
+          },
+          {
+           "v": "for(inttin=1;tin<4;tin++){",
+           "say": "That makes three passes, but `tin` takes 1, 2 and 3. `range(3)` gives 0, 1 and 2."
+          },
+          {
+           "v": "for(inttin=1;tin<4;tin++)",
+           "say": "That makes three passes, but `tin` takes 1, 2 and 3. `range(3)` gives 0, 1 and 2."
+          },
+          {
+           "v": "for(inttin=0;tin<=3;tin++){",
+           "say": "That makes four passes: 0, 1, 2 and 3. `range(3)` stops before 3."
+          },
+          {
+           "v": "for(inttin=0;tin<=3;tin++)",
+           "say": "That makes four passes: 0, 1, 2 and 3. `range(3)` stops before 3."
+          },
+          {
+           "v": "for(inttin=1;tin<3;tin++){",
+           "say": "That makes two passes. `range(3)` starts at 0."
+          },
+          {
+           "v": "for(inttin=1;tin<3;tin++)",
+           "say": "That makes two passes. `range(3)` starts at 0."
+          },
+          {
+           "v": "for(tin=0;tin<3;tin++){",
+           "say": "Java needs the type when the variable is made: `int tin = 0`."
+          },
+          {
+           "v": "for(tin=0;tin<3;tin++)",
+           "say": "Java needs the type when the variable is made: `int tin = 0`."
+          },
+          {
+           "v": "for(inttin=0,tin<3,tin++){",
+           "say": "The three parts of the header are split by semicolons."
+          },
+          {
+           "v": "for(inttin=0,tin<3,tin++)",
+           "say": "The three parts of the header are split by semicolons."
+          },
+          {
+           "v": "fortininrange(3):",
+           "say": "That is the Python. Java puts the header in brackets: a start, a test and a step, with semicolons between them."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`for second in range(0, 60, 15):`",
+         "a": [
+          "for(intsecond=0;second<60;second+=15){",
+          "for(intsecond=0;second<60;second+=15)",
+          "for(intsecond=0;second<60;second=second+15){",
+          "for(intsecond=0;second<60;second=second+15)",
+          "for(intsecond=0;second<=45;second+=15){",
+          "for(intsecond=0;second<=45;second+=15)",
+          "for(intsecond=0;second<=45;second=second+15){",
+          "for(intsecond=0;second<=45;second=second+15)",
+          "for(intsecond=0;second<=59;second+=15){",
+          "for(intsecond=0;second<=59;second+=15)",
+          "for(intsecond=0;second<=59;second=second+15){",
+          "for(intsecond=0;second<=59;second=second+15)"
+         ],
+         "d": "for (int second = 0; second < 60; second += 15) {",
+         "t": [
+          {
+           "v": "for(intsecond=0;second<60;second++){",
+           "say": "The step is 15, not 1: `second += 15`."
+          },
+          {
+           "v": "for(intsecond=0;second<60;second++)",
+           "say": "The step is 15, not 1: `second += 15`."
+          },
+          {
+           "v": "for(intsecond=0;second<=60;second+=15){",
+           "say": "That makes five passes, because 60 is taken too. `range` stops before 60."
+          },
+          {
+           "v": "for(intsecond=0;second<=60;second+=15)",
+           "say": "That makes five passes, because 60 is taken too. `range` stops before 60."
+          },
+          {
+           "v": "for(intsecond=0;second<60;second+15){",
+           "say": "`second + 15` works a value out and stores nothing. The step must change the variable: `second += 15`."
+          },
+          {
+           "v": "for(intsecond=0;second<60;second+15)",
+           "say": "`second + 15` works a value out and stores nothing. The step must change the variable: `second += 15`."
+          },
+          {
+           "v": "for(intsecond=0;second<60;second=+15){",
+           "say": "`=+ 15` stores plus 15 in the variable every time. The step is `+= 15`."
+          },
+          {
+           "v": "for(intsecond=0;second<60;second=+15)",
+           "say": "`=+ 15` stores plus 15 in the variable every time. The step is `+= 15`."
+          },
+          {
+           "v": "for(intsecond=15;second<60;second+=15){",
+           "say": "The count starts at 0."
+          },
+          {
+           "v": "for(intsecond=15;second<60;second+=15)",
+           "say": "The count starts at 0."
+          },
+          {
+           "v": "for(second=0;second<60;second+=15){",
+           "say": "Java needs the type when the variable is made: `int second = 0`."
+          },
+          {
+           "v": "for(second=0;second<60;second+=15)",
+           "say": "Java needs the type when the variable is made: `int second = 0`."
+          },
+          {
+           "v": "forsecondinrange(0,60,15):",
+           "say": "That is the Python. Java puts the header in brackets: a start, a test and a step, with semicolons between them."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`for item in plate:`",
+         "a": [
+          "for (String item : plate) {",
+          "for (String item : plate){",
+          "for (String item : plate)",
+          "for (String item: plate) {",
+          "for (String item: plate){",
+          "for (String item: plate)",
+          "for (String item :plate) {",
+          "for (String item :plate){",
+          "for (String item :plate)",
+          "for (String item:plate) {",
+          "for (String item:plate){",
+          "for (String item:plate)",
+          "for(String item : plate) {",
+          "for(String item : plate){",
+          "for(String item : plate)",
+          "for(String item: plate) {",
+          "for(String item: plate){",
+          "for(String item: plate)",
+          "for(String item :plate) {",
+          "for(String item :plate){",
+          "for(String item :plate)",
+          "for(String item:plate) {",
+          "for(String item:plate){",
+          "for(String item:plate)"
+         ],
+         "d": "for (String item : plate) {",
+         "exact": true,
+         "t": [
+          {
+           "v": "for (item : plate) {",
+           "say": "Java needs the type of the loop variable: `String item`."
+          },
+          {
+           "v": "for (String item in plate) {",
+           "say": "Java writes a colon where Python writes `in`."
+          },
+          {
+           "v": "for item in plate:",
+           "say": "That is the Python. Java puts the header in brackets, with the type of the variable and a colon."
+          },
+          {
+           "v": "for (int item : plate) {",
+           "say": "`plate` is a list of strings, so each item is a `String`."
+          },
+          {
+           "v": "for (String item; plate) {",
+           "say": "One colon stands between the variable and the list, not a semicolon."
+          },
+          {
+           "v": "for (String item = plate) {",
+           "say": "A colon stands between the variable and the list."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "why": "`tin <= 2`, `second <= 45` and `second = second + 15` are right too. The brace at the end is not needed for the mark."
+    }
+   ],
+   "tag": "the language",
+   "keeps": "four headers from this flat"
+  },
+  {
+   "q": 11,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "A tin of 60, and half is eaten every day",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "in the tin after day 2",
+         "a": 15,
+         "t": [
+          {
+           "v": 30,
+           "say": "That is after day 1. Half of 30 is eaten on day 2."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after day 3",
+         "a": 7,
+         "t": [
+          {
+           "v": 8,
+           "say": "When the number is odd, the bigger half is eaten: of 15, 8 are eaten and 7 are left."
+          },
+          {
+           "v": 7.5,
+           "say": "Love letters are whole. `//` drops the remainder: 15 // 2 is 7."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after day 4",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "When the number is odd, the bigger half is eaten: of 7, 4 are eaten and 3 are left."
+          },
+          {
+           "v": 3.5,
+           "say": "Love letters are whole. `//` drops the remainder: 7 // 2 is 3."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after day 5",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "When the number is odd, the bigger half is eaten: of 3, 2 are eaten and 1 is left."
+          },
+          {
+           "v": 1.5,
+           "say": "Love letters are whole. `//` drops the remainder: 3 // 2 is 1."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the program prints: the first number",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "Count the passes: 30, 15, 7, 3 and 1 are five days."
+          },
+          {
+           "v": 6,
+           "say": "When 1 is left, the test `left > 1` is false. No sixth day follows."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the second number",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "The loop stops when 1 is left: its test is `left > 1`."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "A tin whose program printed `3 1`",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "at the start it held at least",
+         "a": 8,
+         "t": [
+          {
+           "v": 4,
+           "say": "4 halves to 2 and then to 1: two days."
+          },
+          {
+           "v": 7,
+           "say": "7 halves to 3 and then to 1: two days."
+          },
+          {
+           "v": 6,
+           "say": "6 halves to 3 and then to 1: two days."
+          },
+          {
+           "v": 2,
+           "say": "Work back three days from 1: each day doubles the tin, or doubles it and adds one."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "and at most",
+         "a": 15,
+         "t": [
+          {
+           "v": 16,
+           "say": "16 halves to 8, 4, 2 and 1: four days."
+          },
+          {
+           "v": 8,
+           "say": "Bigger tins last three days too. Try 12: it halves to 6, 3 and 1."
+          },
+          {
+           "v": 9,
+           "say": "Bigger tins last three days too. Try 12: it halves to 6, 3 and 1."
+          },
+          {
+           "v": 14,
+           "say": "One more fits: 15 halves to 7, 3 and 1."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Every start from 8 to 15 halves to 1 in exactly three days."
+    }
+   ],
+   "tag": "the step",
+   "keeps": "a test at the top and a counter"
+  },
+  {
+   "q": 12,
+   "land": 3,
+   "form": "Compare",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "What the two programs print",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "program 1 prints",
+         "a": [
+          "o-o-o-o-o-"
+         ],
+         "d": "o-o-o-o-o-",
+         "t": [
+          {
+           "v": "o-o-o-o-o",
+           "say": "Program 1 adds `\"o-\"` five times, so its line ends with a knot."
+          },
+          {
+           "v": "o-o-o-o-",
+           "say": "The loop makes five passes: `range(5)` gives 0 to 4."
+          },
+          {
+           "v": "-o-o-o-o-o",
+           "say": "In program 1 each pass adds a flower and then a knot: `\"o-\"`."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "program 2 prints",
+         "a": [
+          "o-o-o-o-o"
+         ],
+         "d": "o-o-o-o-o",
+         "t": [
+          {
+           "v": "o-o-o-o-o-",
+           "say": "Program 2 starts with a flower and adds `\"-o\"` four times, so its line ends with a flower."
+          },
+          {
+           "v": "o-o-o-o",
+           "say": "The line starts with one flower, and the loop adds four more."
+          },
+          {
+           "v": "-o-o-o-o",
+           "say": "The line starts as `\"o\"`, before the loop adds anything."
+          },
+          {
+           "v": "o-o-o-o-o-o",
+           "say": "The loop makes four passes: `range(4)` gives 0 to 3."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Knots for five flowers",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "in a row, between them",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "A knot stands between two flowers. The last flower of a row has none after it."
+          },
+          {
+           "v": 6,
+           "say": "A knot stands between two flowers, and a row has two ends without one."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "tied into a garland",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "Tying the ends adds one more knot, between the last flower and the first."
+          },
+          {
+           "v": 6,
+           "say": "A ring has one knot after every flower: as many knots as flowers."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "A ring has as many gaps as flowers. A row has one gap fewer."
+    },
+    {
+     "say": "The right program for each",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "for the string",
+         "o": [
+          "program 1",
+          "program 2"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Program 1 ends its line with a knot that joins nothing. A string of five needs four knots."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "for the garland",
+         "o": [
+          "program 1",
+          "program 2"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Program 2 prints four knots. A ring of five flowers needs five."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the knot",
+   "keeps": "five flowers on one string"
+  },
+  {
+   "q": 13,
+   "land": 3,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The program with `continue`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "it prints",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "The fish is skipped: `continue` jumps over the line that counts."
+          },
+          {
+           "v": 2,
+           "say": "After `continue` the loop goes on with the next item. That is what `break` would not do."
+          },
+          {
+           "v": 1,
+           "say": "Only the fish is skipped. The other five are counted."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "With `break` in place of `continue`",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Lost with the fish: pomelo, peanuts and crisps.",
+       "f": [
+        {
+         "k": "num",
+         "l": "now it prints",
+         "a": 2,
+         "t": [
+          {
+           "v": 5,
+           "say": "`break` leaves the loop. Nothing after the fish is visited."
+          },
+          {
+           "v": 3,
+           "say": "The fish is not counted: `break` comes before the line that adds 1."
+          },
+          {
+           "v": 0,
+           "say": "Carrot and radish are counted before the loop reaches the fish."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "What each word skips",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`continue` skips the rest of this ...",
+         "a": [
+          "pass",
+          "turn",
+          "round",
+          "time",
+          "iteration",
+          "cycle"
+         ],
+         "d": "pass",
+         "t": [
+          {
+           "v": "loop",
+           "say": "The loop goes on: the next item is still visited. What is cut short?"
+          },
+          {
+           "v": "item",
+           "say": "The item is visited. What is cut short is what the loop does with it."
+          },
+          {
+           "v": "program",
+           "say": "The loop goes on, and so does the program. What is cut short?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`break` skips the rest of the ...",
+         "a": [
+          "loop",
+          "wholeloop",
+          "forloop",
+          "list"
+         ],
+         "d": "loop",
+         "t": [
+          {
+           "v": "pass",
+           "say": "More than this pass is skipped: no later item is visited at all."
+          },
+          {
+           "v": "program",
+           "say": "The line after the loop still runs: the program prints its count."
+          },
+          {
+           "v": "round",
+           "say": "More than this round is skipped: no later item is visited at all."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "one word",
+   "keeps": "the plate and the test",
+   "bug": true
+  },
+  {
+   "q": 14,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 10,
+   "page": 6,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The output of the program",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the output",
+         "a": 160,
+         "t": [
+          {
+           "v": 47,
+           "say": "The total is set to 0 once, before the loop. Every pass adds to it: 52 + 0 + 61 + 47."
+          },
+          {
+           "v": 4,
+           "say": "That is the number of passes. The program adds up the items."
+          },
+          {
+           "v": 113,
+           "say": "The last evening counts too: 52 + 0 + 61 + 47."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "A loop that outputs the full tins and the love letters left over",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**The counter.** A counter for the tins starts at 0 before the loop."
+      },
+      {
+       "pt": "**The test.** A loop with the test `total >= 60`. `total > 59` is right too."
+      },
+      {
+       "pt": "**The body.** It takes 60 from the total and adds 1 to the counter."
+      },
+      {
+       "pt": "**The output.** Both numbers are output after the loop."
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "tins = 0",
+        "while total >= 60:",
+        "    total = total - 60",
+        "    tins = tins + 1",
+        "print(tins, total)"
+       ],
+       "cap": "Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "int tins = 0;",
+        "while (total >= 60) {",
+        "    total = total - 60;",
+        "    tins = tins + 1;",
+        "}",
+        "System.out.println(tins + \" \" + total);"
+       ],
+       "cap": "Java"
+      }
+     ],
+     "why": "It prints `2 40`. A loop that adds 60 to a running sum, until the next 60 would pass the total, earns the same marks. Division or `%` earns no mark for the loop."
+    },
+    {
+     "say": "A helper's loop starts with `while total > 0:`",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "its output: the first number",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "With 40 left, the test `total > 0` is still true. So a third pass runs."
+          },
+          {
+           "v": 4,
+           "say": "After the third pass the total is −20, and the test is false."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the second number",
+         "a": -20,
+         "t": [
+          {
+           "v": 40,
+           "say": "With 40 left, the test `total > 0` is still true. So a third pass runs."
+          },
+          {
+           "v": 0,
+           "say": "Each pass takes 60 away: 40 − 60."
+          },
+          {
+           "v": 20,
+           "say": "Each pass takes 60 away: 40 − 60 is below zero."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "With 40 left the test `total > 0` is still true, so the loop takes a third tin that is not full, and the total goes below 0."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Counting the evenings on which nothing was made",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "A second counter is set to 0 before the loop."
+      },
+      {
+       "pt": "Inside the loop, a selection adds 1 to it when `count` is 0."
+      }
+     ],
+     "p": "d",
+     "why": "For this list the counter ends at 1."
+    },
+    {
+     "say": "Why `for` suits the first program, and `while` suits part (b)",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The first program makes one pass for each item of the list, so the number of passes is known before it starts. In part (b) the number of passes depends on the total, which changes inside the loop."
+      }
+     ],
+     "p": "e"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Translate",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "The loop as a compare and a jump",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "step 4 jumps to step",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "The compare must be asked again before every pass. Which step holds it?"
+          },
+          {
+           "v": 5,
+           "say": "Step 5 is where the machine leaves the loop. Step 4 sends it round again."
+          },
+          {
+           "v": 3,
+           "say": "That would count a wafer without taking any batter. The machine must ask its compare first."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "for 90 ml, step 1 runs",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "The compare runs once more at the end, when it is true and the machine jumps out."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "and step 4 runs",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "The fifth time, step 1 jumps straight to step 5. Step 4 is not reached."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The machine tests for the opposite, `batter < 20`, and jumps out when it is true."
+    }
+   ]
+  },
+  {
+   "door": 2,
+   "form": "Translate",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "The count of the Java header, as a `while` in Python",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "start",
+         "a": [
+          "wafer=1"
+         ],
+         "d": "wafer = 1",
+         "t": [
+          {
+           "v": "wafer=0",
+           "say": "The Java header starts the count at 1."
+          },
+          {
+           "v": "intwafer=1",
+           "say": "That is Java. Python needs no type."
+          },
+          {
+           "v": "intwafer=1;",
+           "say": "That is Java. Python needs no type."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "test: `while` ... `:`",
+         "a": [
+          "wafer<5",
+          "wafer<=4",
+          "wafer!=5",
+          "wafer<5:",
+          "wafer<=4:"
+         ],
+         "d": "wafer < 5",
+         "t": [
+          {
+           "v": "wafer<=5",
+           "say": "That would make a fifth pass, with `wafer` at 5. The Java test is `wafer < 5`."
+          },
+          {
+           "v": "wafer<4",
+           "say": "That stops one pass early: 1, 2, 3. The Java test is `wafer < 5`."
+          },
+          {
+           "v": "wafer>5",
+           "say": "The loop goes on while its test is true. `wafer` starts at 1, so this test is false at once."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "step, as the last line of the body",
+         "a": [
+          "wafer=wafer+1",
+          "wafer+=1",
+          "wafer=1+wafer"
+         ],
+         "d": "wafer = wafer + 1",
+         "t": [
+          {
+           "v": "wafer++",
+           "say": "Python has no `++`. Write `wafer = wafer + 1`, or `wafer += 1`."
+          },
+          {
+           "v": "wafer+1",
+           "say": "`wafer + 1` works a value out and stores nothing. The step must change `wafer`."
+          },
+          {
+           "v": "wafer=+1",
+           "say": "`=+ 1` stores plus 1 in `wafer` every time, so the loop never ends."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "why": "`wafer <= 4` and `wafer += 1` are right too. Leave out the step, and the loop never ends.",
+     "rule": "One mark for the start and the test, and one for the step."
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Predict",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "Four moulds over the fire, and a program with one",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "minutes for a tin with four moulds",
+         "a": 30,
+         "t": [
+          {
+           "v": 120,
+           "say": "That is the time with one mould. Four wafers now cook in the same 2 minutes."
+          },
+          {
+           "v": 15,
+           "say": "That is the number of rounds. Each round takes 2 minutes."
+          },
+          {
+           "v": 60,
+           "say": "A tin needs 15 rounds of four wafers, at 2 minutes a round."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "times the line inside all three loops runs",
+         "a": 360,
+         "t": [
+          {
+           "v": 65,
+           "say": "Inside means times: 3 × 60 × 2."
+          },
+          {
+           "v": 180,
+           "say": "Each wafer is folded twice: 3 × 60 × 2."
+          },
+          {
+           "v": 120,
+           "say": "There are three tins: 3 × 60 × 2."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "15 rounds of 2 minutes make 30 minutes. 3 × 60 × 2 = 360."
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "A cycle of cycles, and a ring of tape",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the listing that is a cycle of cycles",
+         "o": [
+          "the stove with a count",
+          "the three tins",
+          "toast, then look"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That listing has one loop. A cycle of cycles is a loop inside a loop."
+          },
+          {
+           "v": 2,
+           "say": "That listing has one loop. A cycle of cycles is a loop inside a loop."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the part of a `while` loop that the ring of tape lacked",
+         "o": [
+          "a body",
+          "a test",
+          "a start value"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The tape was the body: the operations that are repeated. What could have told it to stop?"
+          },
+          {
+           "v": 2,
+           "say": "A start value sets a loop up. What could have told the tape to stop?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Nothing could tell the tape when to stop."
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Exam style",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "The candidate's code, marked against the four points",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "A, the total starts at 0 before the loop",
+         "o": [
+          "earned",
+          "not earned"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The 0 stands inside the loop, so the total is set back in every pass. Point A needs it before the loop."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "B, the loop visits every item",
+         "o": [
+          "earned",
+          "not earned"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The header is right: `for count in evenings:` visits every item."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "C, each item is added to the total inside the loop",
+         "o": [
+          "earned",
+          "not earned"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The line `total = total + count` stands inside the loop."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "D, the total is output after the loop",
+         "o": [
+          "earned",
+          "not earned"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The `print` is not set in, so it runs once, after the loop."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "it outputs",
+         "a": 47,
+         "t": [
+          {
+           "v": 160,
+           "say": "The total is set back to 0 in every pass, so only the last evening is left in it."
+          },
+          {
+           "v": 0,
+           "say": "After `total = 0`, the same pass still adds its item."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A wrong answer can still earn three of the four marks. Each point is marked on its own."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A `while` loop stops at the moment its test becomes false.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A `while` loop asks its test only before each pass. When the test becomes false in the middle of a pass, the pass still runs to its end."
+    }
+   ]
+  },
+  {
+   "say": "`range(1, 10)` counts from 1 to 10.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "`range(1, 10)` counts from 1 to 9. The stop value is left out."
+    }
+   ]
+  },
+  {
+   "say": "The body of a loop always runs at least once.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The body of a `while` or a `for` can run no times at all, when its test is false at the start or there is nothing to count. Only a loop with its test at the bottom always runs once."
+    }
+   ]
+  },
+  {
+   "say": "A loop of 4 inside a loop of 3 runs its body 7 times.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A loop of 4 inside a loop of 3 runs its body 12 times: 3 × 4."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.3.4",
+   "label": "Blk A1 #03-04 · Polling or interrupts?",
+   "marks": 1,
+   "page": 8,
+   "parts": [
+    {
+     "say": "A doorbell that asks its button ten times a second",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "passes in one minute",
+         "a": 600,
+         "t": [
+          {
+           "v": 10,
+           "say": "Ten in every second, for 60 seconds."
+          },
+          {
+           "v": 60,
+           "say": "Ten in every second, for 60 seconds."
+          },
+          {
+           "v": 6000,
+           "say": "A minute has 60 seconds: 10 × 60."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "is a loop that never ends always a bug?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A doorbell, a game or a server is meant to go on until it is switched off."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A doorbell, a game or a server is meant to go on until it is switched off."
+    }
+   ]
+  },
+  {
+   "from": "B2.1.2",
+   "label": "#01-02 · Strings",
+   "marks": 1,
+   "page": 8,
+   "parts": [
+    {
+     "say": "`for ch in \"wafer\":`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "passes",
+         "a": 5,
+         "t": [
+          {
+           "v": 1,
+           "say": "The loop visits each letter of the string, not the string as one item."
+          },
+          {
+           "v": 4,
+           "say": "Count the letters: w, a, f, e, r."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`ch` in the last pass",
+         "a": [
+          "r",
+          "\"r\"",
+          "'r'"
+         ],
+         "d": "\"r\"",
+         "t": [
+          {
+           "v": "w",
+           "say": "That is the first pass. The loop visits the letters from left to right."
+          },
+          {
+           "v": "\"w\"",
+           "say": "That is the first pass. The loop visits the letters from left to right."
+          },
+          {
+           "v": "wafer",
+           "say": "`ch` holds one letter in each pass."
+          },
+          {
+           "v": "\"wafer\"",
+           "say": "`ch` holds one letter in each pass."
+          },
+          {
+           "v": "e",
+           "say": "One more letter follows the e."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.2.4",
+   "label": "#02-04 · Queues",
+   "marks": 1,
+   "page": 8,
+   "parts": [
+    {
+     "say": "`while len(queue) > 0:` with 6 teams in the queue",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the body runs",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "One team is served in each pass, and there are six teams."
+          },
+          {
+           "v": 5,
+           "say": "The loop goes on until the queue is empty: all six teams are served."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the test is asked",
+         "a": 7,
+         "t": [
+          {
+           "v": 6,
+           "say": "The test is asked once more at the end: the time when it is false."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.3.2",
+   "label": "#03-02 · Selection",
+   "marks": 1,
+   "page": 8,
+   "parts": [
+    {
+     "say": "The chain of five tests, for each of 30 boys",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "tests asked in all, at most",
+         "a": 150,
+         "t": [
+          {
+           "v": 30,
+           "say": "Each boy may need all five tests."
+          },
+          {
+           "v": 35,
+           "say": "Up to five tests for each boy: 30 × 5."
+          },
+          {
+           "v": 5,
+           "say": "That is for one boy. The loop runs the chain 30 times."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "30 boys, and at most 5 tests each."
+    }
+   ]
+  }
+ ],
+ "relak": [
+  {
+   "say": "\"While stocks last\": the body of that loop, and the line that says \"broken ones are free\"",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The body: sell one. The test: is there stock left? \"Broken ones are free\" is the `continue` of question 13: a broken wafer is skipped and not counted."
+    }
+   ]
+  }
+ ]
+}

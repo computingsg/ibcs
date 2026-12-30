@@ -1,0 +1,1750 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B2.3.1",
+ "door": "B2-0301",
+ "block": "B2",
+ "floor": 3,
+ "flat": 1,
+ "title": "Sequence",
+ "level": "SL and HL",
+ "pages": 4,
+ "goals": [
+  "trace a program line by line, and say what each name holds",
+  "predict what changes when a line moves, and when nothing does",
+  "explain why a wrong order can run with no error message",
+  "put the lines of a short program in an order that works"
+ ],
+ "can": [
+  "trace line by line",
+  "predict a moved line",
+  "explain a silent fault",
+  "order the lines"
+ ],
+ "marks": {
+  "stairs": 26,
+  "doors": 6,
+  "letters": 3,
+  "flat": 35
+ },
+ "next": "B2.3.2",
+ "agak": [
+  {
+   "say": "40 oranges and 12 cups: how many cups of juice?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 10,
+       "u": "cups",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "The oranges run out first: 40 oranges at 4 a cup make 10 cups, and 2 of the 12 cups are left. Question 7(a) counts it."
+  },
+  {
+   "say": "Can any two lines change places with no harm?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "Some pairs can: lines 1 and 2, lines 4 and 5, lines 5 and 6. Other pairs cannot. Question 4 sorts them."
+  },
+  {
+   "say": "A name is used too early. Lines that Java runs",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 0,
+       "u": "lines",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "Java checks every line before it runs the first, and it refuses the whole program. Python runs the lines above the fault. Question 5 counts them."
+  }
+ ],
+ "turn": [
+  {
+   "say": "A machine filled with 10 oranges and 3 cups",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "line 8 shows: the first number",
+       "a": 6,
+       "t": [
+        {
+         "v": 36,
+         "say": "That is the machine of the worked example. This one starts with 10 oranges."
+        },
+        {
+         "v": 10,
+         "say": "Line 5 takes four oranges for the cup."
+        },
+        {
+         "v": 2,
+         "say": "Line 8 shows `oranges` first, then `cups`, then `takings`."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "the second number",
+       "a": 2,
+       "t": [
+        {
+         "v": 3,
+         "say": "Line 4 takes one cup away."
+        },
+        {
+         "v": 11,
+         "say": "That is the machine of the worked example. This one starts with 3 cups."
+        },
+        {
+         "v": 6,
+         "say": "Line 8 shows `oranges` first, then `cups`."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "the third number",
+       "a": 2,
+       "t": [
+        {
+         "v": 1,
+         "say": "That is `sold`. Line 8 shows `takings`, which line 7 sets to `sold * 2`."
+        },
+        {
+         "v": 0,
+         "say": "Line 6 counts the cup, and line 7 works out $2 for it."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "10 − 4 = 6 oranges, 3 − 1 = 2 cups, and one cup at $2."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The three empty rows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after line 5: `oranges`",
+         "a": 32,
+         "t": [
+          {
+           "v": 36,
+           "say": "Line 5 has run for this cup: it takes four oranges away."
+          },
+          {
+           "v": 28,
+           "say": "Line 5 runs once for each cup. This is the second cup: 36 − 4."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after line 5: `cups`",
+         "a": 10,
+         "t": [
+          {
+           "v": 9,
+           "say": "Line 4 has already run for this cup: the first row shows 10. Line 5 does not change `cups`."
+          },
+          {
+           "v": 11,
+           "say": "That was after the first cup. Line 4 has run again: see the first row."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after line 5: `sold`",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Line 6 has not run yet for this cup. A name keeps its value until a line changes it."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after line 5: `takings`",
+         "a": 2,
+         "t": [
+          {
+           "v": 4,
+           "say": "Line 7 has not run yet for this cup. A name keeps its value until a line changes it."
+          },
+          {
+           "v": 0,
+           "say": "The first cup left `takings` at 2, and no line sets it back."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after line 6: `oranges`",
+         "a": 32,
+         "t": [
+          {
+           "v": 28,
+           "say": "Line 6 changes `sold` only. The oranges stay at 32."
+          },
+          {
+           "v": 36,
+           "say": "Line 5 took four oranges away, and no line puts them back."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after line 6: `cups`",
+         "a": 10,
+         "t": [
+          {
+           "v": 9,
+           "say": "Line 6 changes `sold` only."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after line 6: `sold`",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Line 6 adds 1 to `sold`: this is the second cup."
+          },
+          {
+           "v": 3,
+           "say": "Line 6 adds 1, once for each cup."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after line 6: `takings`",
+         "a": 2,
+         "t": [
+          {
+           "v": 4,
+           "say": "Line 7 has not run yet for this cup. For one line, the takings are behind."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after line 7: `oranges`",
+         "a": 32,
+         "t": [
+          {
+           "v": 28,
+           "say": "Line 7 changes `takings` only."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after line 7: `cups`",
+         "a": 10,
+         "t": [
+          {
+           "v": 9,
+           "say": "Line 7 changes `takings` only."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after line 7: `sold`",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Line 7 reads `sold`. It does not change it."
+          },
+          {
+           "v": 1,
+           "say": "Line 6 made `sold` 2, and line 7 only reads it."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after line 7: `takings`",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "Line 7 runs again now: `sold * 2`, with `sold` at 2."
+          },
+          {
+           "v": 6,
+           "say": "Line 7 does not add to the old takings. It works out `sold * 2` afresh."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the second cup",
+        "`oranges`",
+        "`cups`",
+        "`sold`",
+        "`takings`"
+       ],
+       "rows": [
+        [
+         "after line 4",
+         "36",
+         "10",
+         "1",
+         "2"
+        ],
+        [
+         "after line 5",
+         "32",
+         "10",
+         "1",
+         "2"
+        ],
+        [
+         "after line 6",
+         "32",
+         "10",
+         "2",
+         "2"
+        ],
+        [
+         "after line 7",
+         "32",
+         "10",
+         "2",
+         "4"
+        ]
+       ]
+      }
+     ],
+     "why": "Each line changes one name. The other three keep their values."
+    },
+    {
+     "say": "Where the takings do not match the cups sold",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "they do not match after line",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "After line 5, one cup is counted and $2 is taken: they match. Which line counts the second cup?"
+          },
+          {
+           "v": 7,
+           "say": "After line 7 they match again: 2 cups and $4. Look one row up."
+          },
+          {
+           "v": 4,
+           "say": "After line 4, `sold` is 1 and `takings` is 2: they match."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the line that puts it right",
+         "a": 7,
+         "t": [
+          {
+           "v": 6,
+           "say": "Line 6 counts the cup. Which line works out the takings again?"
+          },
+          {
+           "v": 8,
+           "say": "Line 8 only shows the numbers. Which line changes `takings`?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "After line 6, `sold` is 2 and `takings` is still 2. Line 7 makes it 4."
+    }
+   ],
+   "tag": "the cup",
+   "keeps": "the eight lines"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The third number on the screen, with lines 6 and 7 the other way round",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after the first cup",
+         "a": 0,
+         "t": [
+          {
+           "v": 2,
+           "say": "Line 7 runs before line 6 now, so it works out `sold * 2` while `sold` is still 0."
+          },
+          {
+           "v": 1,
+           "say": "The third number is `takings`: `sold * 2`, worked out while `sold` was still 0."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after the second cup",
+         "a": 2,
+         "t": [
+          {
+           "v": 4,
+           "say": "Line 7 runs before the second cup is counted: `sold` is still 1."
+          },
+          {
+           "v": 0,
+           "say": "By the second cup, `sold` is 1 when line 7 runs. The first cup was counted after its takings were worked out."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The takings are worked out before the cup is counted."
+    },
+    {
+     "say": "After ten cups",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the screen says, in dollars",
+         "a": 18,
+         "t": [
+          {
+           "v": 20,
+           "say": "That is what the cash box holds. Line 7 runs before the tenth cup is counted."
+          },
+          {
+           "v": 9,
+           "say": "When line 7 runs for the tenth cup, `sold` is 9. Each cup is $2."
+          },
+          {
+           "v": 10,
+           "say": "Each cup is $2, and line 7 runs before the tenth cup is counted."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the cash box holds, in dollars",
+         "a": 20,
+         "t": [
+          {
+           "v": 18,
+           "say": "Ten customers paid $2 each. The cash box does not depend on the program."
+          },
+          {
+           "v": 10,
+           "say": "Each cup costs $2."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "9 × 2 = 18 on the screen, and 10 × 2 = 20 in the box. The screen is always one cup behind."
+    },
+    {
+     "say": "Why Python gives no error message",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Every line is still a statement that Python can run, and each name has a value by the time a line uses it. Python does the lines in the order given. It cannot know that the takings were meant to count the cup just sold."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "two lines change places",
+   "keeps": "every line, and the cups sold",
+   "bug": true
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "What the screen shows for the first cup. Type the three numbers, or the word stops",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 7 stands just after line 5",
+         "a": [
+          "36110",
+          "36,11,0"
+         ],
+         "d": "36 11 0",
+         "t": [
+          {
+           "v": "36112",
+           "say": "Line 7 runs before line 6 now, so it works out `sold * 2` while `sold` is still 0."
+          },
+          {
+           "v": "36,11,2",
+           "say": "Line 7 runs before line 6 now, so it works out `sold * 2` while `sold` is still 0."
+          },
+          {
+           "v": "stops",
+           "say": "Every name in line 7 has a value by then: line 3 gave `sold` the value 0. The program runs to its end."
+          },
+          {
+           "v": "stop",
+           "say": "Every name in line 7 has a value by then: line 3 gave `sold` the value 0. The program runs to its end."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 7 stands just after line 3",
+         "a": [
+          "36110",
+          "36,11,0"
+         ],
+         "d": "36 11 0",
+         "t": [
+          {
+           "v": "36112",
+           "say": "Line 7 runs before line 6 now, so it works out `sold * 2` while `sold` is still 0."
+          },
+          {
+           "v": "36,11,2",
+           "say": "Line 7 runs before line 6 now, so it works out `sold * 2` while `sold` is still 0."
+          },
+          {
+           "v": "stops",
+           "say": "Every name in line 7 has a value by then: line 3 gave `sold` the value 0. The program runs to its end."
+          },
+          {
+           "v": "stop",
+           "say": "Every name in line 7 has a value by then: line 3 gave `sold` the value 0. The program runs to its end."
+          },
+          {
+           "v": "40120",
+           "say": "Line 7 has moved, but lines 4 and 5 still run before line 8 shows the numbers."
+          },
+          {
+           "v": "40,12,0",
+           "say": "Line 7 has moved, but lines 4 and 5 still run before line 8 shows the numbers."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 7 stands just after line 2",
+         "a": [
+          "stops",
+          "stop",
+          "itstops",
+          "stopped"
+         ],
+         "d": "stops",
+         "t": [
+          {
+           "v": "36110",
+           "say": "Line 7 uses `sold`, and line 3 has not run yet. `sold` has no value, so the program cannot go on."
+          },
+          {
+           "v": "36,11,0",
+           "say": "Line 7 uses `sold`, and line 3 has not run yet. `sold` has no value, so the program cannot go on."
+          },
+          {
+           "v": "36112",
+           "say": "Line 7 uses `sold`, and line 3 has not run yet. `sold` has no value, so the program cannot go on."
+          },
+          {
+           "v": "36,11,2",
+           "say": "Line 7 uses `sold`, and line 3 has not run yet. `sold` has no value, so the program cannot go on."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "why": "Anywhere above line 6, line 7 works out the takings before the cup is counted. Above line 3 it uses a name that has no value yet: Python stops there with a `NameError`, and Java refuses to compile."
+    }
+   ],
+   "tag": "where line 7 goes",
+   "keeps": "the other seven lines, in order"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "One tick in each row",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "lines 1 and 2",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Line 1 sets `oranges` and line 2 sets `cups`. Neither line reads the other name."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "lines 4 and 5",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Line 4 changes `cups` and line 5 changes `oranges`. Neither line reads what the other changes."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "lines 6 and 7",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 7 reads `sold`, which line 6 changes. Question 2 showed `36 11 0`."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "lines 5 and 6",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Line 5 changes `oranges` and line 6 changes `sold`. Neither line reads what the other changes."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "lines 3 and 6",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 6 would run first, and it reads `sold` before any line has given it a value."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "lines 7 and 8",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 8 would show `takings` before line 7 has given it a value."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "With lines 3 and 6 the other way round, or lines 7 and 8, Python stops with a `NameError` and Java refuses to compile.",
+     "rule": "One mark for the three rows on the left, and one for the three on the right."
+    },
+    {
+     "say": "Why lines 6 and 7 cannot change places",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 7 ... the name",
+         "a": [
+          "uses",
+          "reads",
+          "needs",
+          "use",
+          "read",
+          "need",
+          "looksat",
+          "takes"
+         ],
+         "d": "uses",
+         "t": [
+          {
+           "v": "changes",
+           "say": "Line 7 changes `takings`. What does it do with `sold`?"
+          },
+          {
+           "v": "sets",
+           "say": "Line 7 sets `takings`. What does it do with `sold`?"
+          },
+          {
+           "v": "prints",
+           "say": "Line 8 prints. Line 7 works out `sold * 2`: what does that do with `sold`?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "that line 6 ...",
+         "a": [
+          "changes",
+          "sets",
+          "updates",
+          "change",
+          "set",
+          "update",
+          "increases",
+          "addsto",
+          "adds1to",
+          "writes",
+          "stores",
+          "assigns"
+         ],
+         "d": "changes",
+         "t": [
+          {
+           "v": "uses",
+           "say": "Line 6 does read `sold`, but that is not why the order counts. What else does it do to `sold`?"
+          },
+          {
+           "v": "reads",
+           "say": "Line 6 does read `sold`, but that is not why the order counts. What else does it do to `sold`?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Two lines can change places when the name that each one changes does not appear in the other line."
+    }
+   ],
+   "tag": "which two lines change places",
+   "keeps": "the first cup"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Compare",
+   "marks": 2,
+   "page": 2,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Line 7 stands just after line 2",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines that Python runs before it stops",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "The third line is the one that moved. Python stops at it, so that line does not finish."
+          },
+          {
+           "v": 0,
+           "say": "Python does not look ahead. It runs each line when it reaches it, and the first two are in order."
+          },
+          {
+           "v": 7,
+           "say": "Python stops at the fault. The lines below it never run."
+          },
+          {
+           "v": 8,
+           "say": "Python stops at the fault. The lines below it never run."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "lines that Java runs",
+         "a": 0,
+         "t": [
+          {
+           "v": 2,
+           "say": "Java checks the whole program before it runs any of it. It finds the name with no value and refuses to start."
+          },
+          {
+           "v": 8,
+           "say": "Java refuses the program, so not one line runs."
+          },
+          {
+           "v": 3,
+           "say": "Java checks the whole program before it runs any of it. It finds the name with no value and refuses to start."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "finds the mistake before a customer can meet it",
+         "o": [
+          "Python",
+          "Java"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Python meets the fault only when a run reaches that line. Java meets it before any run."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Java's check comes before the program is ever run, so no customer can meet this fault. Python finds it only when a run reaches the line."
+    }
+   ],
+   "tag": "the language",
+   "keeps": "one line in the wrong place"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Translate",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The three gaps",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`front =`",
+         "a": [
+          "left",
+          "left;"
+         ],
+         "d": "left",
+         "t": [
+          {
+           "v": "right",
+           "say": "The turntable brings the dish on your left to the front."
+          },
+          {
+           "v": "keep",
+           "say": "`keep` holds the dish that was in front. The front gets the dish from your left."
+          },
+          {
+           "v": "front",
+           "say": "That changes nothing. The front gets the dish from your left."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`left =`",
+         "a": [
+          "right",
+          "right;"
+         ],
+         "d": "right",
+         "t": [
+          {
+           "v": "front",
+           "say": "By this line, `front` holds the chicken. Your left gets the dish from your right."
+          },
+          {
+           "v": "keep",
+           "say": "The fish in `keep` goes to your right. Your left gets the dish from your right."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`right =`",
+         "a": [
+          "keep",
+          "keep;"
+         ],
+         "d": "keep",
+         "t": [
+          {
+           "v": "front",
+           "say": "By this line, `front` holds the chicken. The fish is only in `keep`."
+          },
+          {
+           "v": "left",
+           "say": "By this line, `left` holds the vegetables. The fish must go to your right."
+          },
+          {
+           "v": "\"fish\"",
+           "say": "That works for these three dishes only. Use the name that kept the copy."
+          },
+          {
+           "v": "fish",
+           "say": "That works for these three dishes only. Use the name that kept the copy."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "String keep = front;",
+        "front = left;",
+        "left = right;",
+        "right = keep;"
+       ],
+       "cap": "Java: one value at a time"
+      }
+     ],
+     "why": "Each line writes over one name. `keep` saves the fish before the first line writes the chicken over it.",
+     "rule": "One mark for the first two gaps, and one for the third."
+    },
+    {
+     "say": "Without the first line, and with `right = front;` at the end",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the dish that is lost",
+         "a": [
+          "fish",
+          "thefish"
+         ],
+         "d": "the fish",
+         "t": [
+          {
+           "v": "chicken",
+           "say": "The chicken ends in two places. Which dish is in none?"
+          },
+          {
+           "v": "thechicken",
+           "say": "The chicken ends in two places. Which dish is in none?"
+          },
+          {
+           "v": "vegetables",
+           "say": "The vegetables are copied to your left before anything is written over them."
+          },
+          {
+           "v": "thevegetables",
+           "say": "The vegetables are copied to your left before anything is written over them."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Its only copy was in front, and the first line that ran wrote the chicken over it."
+    }
+   ],
+   "tag": "the language",
+   "keeps": "three values that move round"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The count that passes 1,000,000",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**It belongs** inside the loop: set in under line 3, like line 4.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the line in the wrong place",
+         "a": 5,
+         "t": [
+          {
+           "v": 3,
+           "say": "Line 3 is the test, and it stands where it should. Which line should change `oranges` on every round?"
+          },
+          {
+           "v": 4,
+           "say": "Line 4 counts a cup on every round, as it should. Which line never gets its turn?"
+          },
+          {
+           "v": 1,
+           "say": "Line 1 fills the machine once, as it should. Which line should run on every round, and does not?"
+          },
+          {
+           "v": 2,
+           "say": "Line 2 starts the count once, as it should. Which line should run on every round, and does not?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "with the line there, `sold` ends at",
+         "a": 10,
+         "t": [
+          {
+           "v": 40,
+           "say": "Each cup takes four oranges."
+          },
+          {
+           "v": 9,
+           "say": "The loop goes round while `oranges` is 4 or more, so the last four oranges make a cup too."
+          },
+          {
+           "v": 11,
+           "say": "After ten rounds `oranges` is 0, and the test of line 3 is false."
+          },
+          {
+           "v": 12,
+           "say": "This count does not look at the cups. 40 oranges make 10 cups."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "As printed, line 5 can run only after the loop ends, and the loop never ends: `oranges` stays at 40. Inside the loop, before line 4 or after it, `sold` ends at 10."
+    },
+    {
+     "say": "One instruction changed, so that the machine works",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "One of these: the cup arm drops a cup without waiting for the squeezer. Or the squeezer gets ready without waiting for a cup."
+      }
+     ],
+     "p": "b",
+     "why": "Each part waits for something that only the other part can do, so one of the two waits has to go."
+    }
+   ],
+   "tag": "the fault",
+   "keeps": "one step in the wrong place"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 6,
+   "page": 3,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The output",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the output",
+         "a": 1000,
+         "t": [
+          {
+           "v": 1120,
+           "say": "Line 2 takes the 30 g of the tub off before line 3 works out the price."
+          },
+          {
+           "v": 250,
+           "say": "That is the weight of the sweets in grams. Line 3 turns it into cents."
+          },
+          {
+           "v": 10,
+           "say": "The program prints cents: 250 g at 4 cents a gram."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "280 − 30 = 250 g, and 250 × 4 = 1,000 cents."
+    },
+    {
+     "say": "With lines 2 and 3 the other way round",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the new output",
+         "a": 1120,
+         "t": [
+          {
+           "v": 1000,
+           "say": "The price is now worked out first, from the full 280 g. Taking the tub off afterwards does not change `cents`."
+          },
+          {
+           "v": 1090,
+           "say": "The 30 comes off `grams`, not off `cents`."
+          },
+          {
+           "v": 250,
+           "say": "That is `grams` at the end. The program prints `cents`, which was worked out from 280 g."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "280 × 4 = 1,120 cents. The customer pays for the tub."
+    },
+    {
+     "say": "Why it runs with no error message, although its answer is wrong",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Each line is still a valid statement, and every name has a value when a line uses it, so nothing stops the program."
+      },
+      {
+       "pt": "The computer runs the lines in the order given and cannot know what was meant: the price is worked out from 280 g, before the weight of the tub is taken off."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Nothing on the scale",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the output with a reading of 0",
+         "a": -120,
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 2 still takes 30 g off, so the weight becomes −30."
+          },
+          {
+           "v": 120,
+           "say": "The weight is below zero, so the price is too: −30 × 4."
+          },
+          {
+           "v": -30,
+           "say": "That is the weight. Line 3 multiplies it by 4."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the check goes after line",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Line 2 uses the reading. The check must come before the first line that uses it."
+          },
+          {
+           "v": 3,
+           "say": "By line 3 the reading has been used already, in line 2."
+          },
+          {
+           "v": 0,
+           "say": "Before line 1 there is no reading yet. It must be there to check."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "and before line",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Line 2 uses the reading. The check must come before the first line that uses it."
+          },
+          {
+           "v": 4,
+           "say": "Line 4 only shows the price. The reading is used much earlier."
+          },
+          {
+           "v": 1,
+           "say": "Before line 1 there is no reading yet. It must be there to check."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "The reading must be there to check, and it must be checked before any line uses it."
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 4,
+   "parts": [
+    {
+     "say": "The counter that holds the number of the next instruction",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "when line 5 is done, the counter holds",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "The counter holds the number of the next instruction, not of the one just done."
+          },
+          {
+           "v": 4,
+           "say": "The counter adds one after each instruction. After line 5 comes line 6."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "to run lines 4 to 8 again, it is set to",
+         "a": 4,
+         "t": [
+          {
+           "v": 1,
+           "say": "Lines 1 to 3 run once, when the machine is filled. A new cup starts further down."
+          },
+          {
+           "v": 8,
+           "say": "Line 8 is the last line of a cup. Which line is its first?"
+          },
+          {
+           "v": 9,
+           "say": "The program has no line 9. Which line starts a new cup?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "to repeat, the counter goes to a ... number",
+         "a": [
+          "smaller",
+          "lower",
+          "earlier",
+          "lesser",
+          "less"
+         ],
+         "d": "smaller",
+         "t": [
+          {
+           "v": "larger",
+           "say": "A larger number is further down the program. To repeat, the processor goes back up."
+          },
+          {
+           "v": "higher",
+           "say": "A larger number is further down the program. To repeat, the processor goes back up."
+          },
+          {
+           "v": "bigger",
+           "say": "A larger number is further down the program. To repeat, the processor goes back up."
+          },
+          {
+           "v": "later",
+           "say": "A larger number is further down the program. To repeat, the processor goes back up."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "to skip, it goes to a ... one",
+         "a": [
+          "larger",
+          "higher",
+          "later",
+          "bigger",
+          "greater"
+         ],
+         "d": "larger",
+         "t": [
+          {
+           "v": "smaller",
+           "say": "A smaller number is back up the program. To skip, the processor goes further down."
+          },
+          {
+           "v": "lower",
+           "say": "A smaller number is back up the program. To skip, the processor goes further down."
+          },
+          {
+           "v": "earlier",
+           "say": "A smaller number is back up the program. To skip, the processor goes further down."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "why": "A loop sets the counter back to a smaller number. A choice can set it forward, past the lines that it skips."
+    }
+   ]
+  },
+  {
+   "door": 3,
+   "form": "Predict",
+   "marks": 2,
+   "page": 4,
+   "parts": [
+    {
+     "say": "Lines 4 to 7 in all 24 orders",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "orders in which line 8 still shows `36 11 2`",
+         "a": 12,
+         "t": [
+          {
+           "v": 24,
+           "say": "Not every order works. When line 7 runs before line 6, the takings are 0."
+          },
+          {
+           "v": 6,
+           "say": "Lines 4 and 5 can stand anywhere. Only lines 6 and 7 must keep their order, and that holds in half of the 24."
+          },
+          {
+           "v": 1,
+           "say": "More than the printed order works: lines 4 and 5 can stand anywhere."
+          },
+          {
+           "v": 2,
+           "say": "Lines 4 and 5 can stand anywhere among the four, not only in each other's place."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "in all the others, the line that runs too early",
+         "a": 7,
+         "t": [
+          {
+           "v": 6,
+           "say": "In the printed order, line 6 runs before line 7, and that is right. The faulty orders turn the two round."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "it runs before line",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "In the printed order, line 6 runs before line 7, and that is right. The faulty orders turn the two round."
+          },
+          {
+           "v": 8,
+           "say": "Line 8 comes last in every order. The tester moves lines 4 to 7 only."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Lines 4 and 5 can go anywhere. Only the order of lines 6 and 7 counts, and half of the 24 orders have line 6 first."
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Like that also can?",
+   "marks": 2,
+   "page": 4,
+   "parts": [
+    {
+     "say": "Socks, shoes, a bag and a door",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Two steps that can change places.** Any two that do not depend on each other, such as packing the bag and putting on socks, or packing the bag and putting on shoes."
+      },
+      {
+       "pt": "**Two steps that cannot.** Socks and shoes. Or locking the door and any step that is done inside the flat."
+      }
+     ],
+     "why": "The shoes use what the socks changed, as line 7 uses what line 6 changed."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "When `sold` changes, line 7 changes `takings` again by itself.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "`takings` changes only when line 7 runs again. A name holds a value, not a formula."
+    }
+   ]
+  },
+  {
+   "say": "If the lines are in the wrong order, the program stops with an error.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Not always. The program may run to its end and give a wrong answer, with no message at all."
+    }
+   ]
+  },
+  {
+   "say": "A computer runs the most important line first.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It runs the first line first. The order on the page decides, not how much a line matters."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.1.5",
+   "label": "Blk A1 #01-05 · Fetch, decode, execute",
+   "marks": 1,
+   "page": 4,
+   "parts": [
+    {
+     "say": "The three small steps of `sold = sold + 1`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "their order, as three words: add, load, store",
+         "a": [
+          "load",
+          "add",
+          "store"
+         ],
+         "d": "load, add, store",
+         "t": [
+          {
+           "v": [
+            "add",
+            "load",
+            "store"
+           ],
+           "say": "The processor cannot add 1 to a value that it has not loaded yet."
+          },
+          {
+           "v": [
+            "add",
+            "store",
+            "load"
+           ],
+           "say": "The processor cannot add 1 to a value that it has not loaded yet."
+          },
+          {
+           "v": [
+            "load",
+            "store",
+            "add"
+           ],
+           "say": "The answer exists only after the adding, so the storing comes last."
+          },
+          {
+           "v": [
+            "store",
+            "load",
+            "add"
+           ],
+           "say": "There is nothing to store yet. The answer exists only after the adding."
+          },
+          {
+           "v": [
+            "store",
+            "add",
+            "load"
+           ],
+           "say": "There is nothing to store yet. The answer exists only after the adding."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The value must be in the processor before 1 can be added, and the answer exists only after the adding."
+    }
+   ]
+  },
+  {
+   "from": "B2.1.1",
+   "label": "#01-01 · Variables",
+   "marks": 2,
+   "page": 4,
+   "parts": [
+    {
+     "say": "`cups = cups - 1` names `cups` twice",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the side of the `=` that is worked out first",
+         "o": [
+          "left",
+          "right"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The left side says where the answer is stored. The answer must be worked out before it can be stored."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`cups` after the line, if it is 1 before",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "The line stores the new value: 1 − 1."
+          },
+          {
+           "v": -1,
+           "say": "The right side uses the value from before the line: 1 − 1."
+          },
+          {
+           "v": 2,
+           "say": "The line takes 1 away."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The right side is worked out with the old value, and only then is the answer stored in `cups`."
+    }
+   ]
+  }
+ ]
+}

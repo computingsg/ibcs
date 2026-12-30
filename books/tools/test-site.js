@@ -91,7 +91,7 @@ function itemsOf(data) {
 
 async function type(page, id, x, value) {
   const loc = page.locator(sel(id) + ' [data-fk="' + x.fk + '"]');
-  if (x.f.k === 'pick') await loc.selectOption(value); else await loc.fill(value);
+  if (x.f.k === 'pick') await loc.selectOption({ value: String(value) }); else await loc.fill(value);   // by value: an option's words can be another option's number
 }
 async function tickAll(page, id, but) {
   const boxes = page.locator(sel(id) + ' .pt input');

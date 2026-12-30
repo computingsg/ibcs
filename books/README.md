@@ -6,7 +6,7 @@ estate, and a learner practises it by changing one thing at a time and by lookin
 points of view.
 
 **What exists today:** a blueprint of all 112 flats, the design of the pages, the booklets of four floors,
-two typeset samples, and the pages on the site that mark three of the floors. Those three floors have fresh
+two typeset samples, and the pages on the site that mark all four. Floors 01, 02 and 04 have fresh
 questions there as well, and floor 04 has two labs.
 
 - [Blk B2, floor 01: Fundamentals](booklets/same-same-but-different-blk-b2-floor-01.pdf): 35 pages. Four flats of
@@ -23,7 +23,7 @@ questions there as well, and floor 04 has two labs.
   (B2.3.1 sequence in four pages, B2.3.2 selection in six, B2.3.3 loops and B2.3.4 functions and modularization
   in eight each), the block party that mixes them, a key plan for each of the five, and the same front and
   last pages. The flats and the party are 28 pages of practice, on one paper for both levels. Its pages on the
-  site are not built: a door code of this floor opens the front page, which says so.
+  site mark the book. Its fresh questions are not built yet.
 - [Blk B2, floor 04: Algorithms](booklets/same-same-but-different-blk-b2-floor-04.pdf): the first booklet, 46
   pages. A cover with the directory of the floor, the opener of the block, a guide to the estate, five flats
   (B2.4.1 Big O, B2.4.2 linear and binary search, B2.4.3 bubble sort and selection sort, B2.4.4 recursion and
@@ -37,9 +37,9 @@ questions there as well, and floor 04 has two labs.
 
 The QR code on a flat opens that flat's page on the site, such as
 [computing.sg/ibcs/books/?u=B2.4.2](https://computing.sg/ibcs/books/?u=B2.4.2). The learner types what is
-written in the book, and the page marks it: see [The site](#the-site). Three floors of Blk B2 are open, each
-with its flats and its block party: floor 01 (four flats), floor 02 (four flats) and floor 04 (five flats).
-Each flat's page also has fresh questions, and two flats of floor 04 have a lab.
+written in the book, and the page marks it: see [The site](#the-site). Four floors of Blk B2 are open, each
+with its flats and its block party: floors 01, 02 and 03 (four flats each) and floor 04 (five flats).
+The flats of floors 01, 02 and 04 also have fresh questions, and two flats of floor 04 have a lab.
 [computing.sg/ibcs/books/](https://computing.sg/ibcs/books/) takes a door code and lists the samples and each
 booklet whose pages on the site are live.
 
