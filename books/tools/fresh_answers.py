@@ -1440,6 +1440,224 @@ def count_31(spec):
     return [job, mended['sold'], mended['oranges']]
 
 
+# ----------------------------------------------------------------------------- B2.3.2
+SITUPS_PY = C2['py_situps']      # the chain of five tests: fourteen lines
+GRADE_LIST = ['A', 'B', 'C', 'D', 'E', 'none']
+
+
+def chain_run(lines, value, name='situps'):
+    """A chain of if and elif, run for one value: the tests that are asked, the one that is true (or None), the grade."""
+    lines = [f'{name} = {value}'] + list(lines[1:])
+    run = printed.script(lines)
+    assert run['error'] is None, run
+    asked = [n for n in run['ran'] if re.match(r'(if|elif) ', lines[n - 1])]
+    last = asked[-1]
+    true = lines[last - 1].split(' ', 1)[1].rstrip(':') if last + 1 in run['ran'] else None      # the branch under a true test runs
+    return asked, true, run['names']['grade']
+
+
+def tests_32(spec):
+    out = []
+    assert len(set(spec['counts'])) == 4 and not set(spec['counts']) & {38, 36, 43, 42, 31, 30}, spec      # not the counts of the printed pages
+    for n in spec['counts']:
+        asked, true, grade = chain_run(SITUPS_PY, n)
+        out += [len(asked), true or 'none', grade]
+    return out
+
+
+def first_32(spec):
+    out = []
+    book = {n: chain_run(SITUPS_PY, n)[2] for n in range(0, 61)}
+    assert len(set(spec['tests'])) == 3 and sorted(spec['tests']) != ['situps > 43', 'situps >= 42', 'situps >= 43'], spec
+    for test in spec['tests']:
+        lines = [SITUPS_PY[0], f'if {test}:'] + SITUPS_PY[2:]
+        differ = [n for n in range(0, 61) if chain_run(lines, n)[2] != book[n]]
+        assert len(differ) <= 1, (test, differ)
+        out += ['not the same' if differ else 'same grades', str(differ[0]) if differ else 'no count']
+    return out
+
+
+def ifs_32(spec):
+    lines = list(spec['lines'])
+    assert lines == [re.sub(r'^elif ', 'if ', line) for line in SITUPS_PY] and lines != SITUPS_PY, lines
+    out = [chain_run(lines, n)[2] for n in spec['counts']]
+    x = spec['asked']
+    assert len(set(spec['counts'])) == 3 and x in spec['counts'] and chain_run(lines, x)[2] != chain_run(SITUPS_PY, x)[2], spec
+    return out + [len(chain_run(SITUPS_PY, x)[0]), len(chain_run(lines, x)[0])]
+
+
+def chain_tests(lines):
+    """The tests of a chain, each with the line of its branch."""
+    return [(re.sub(r'^(if|elif) ', '', line), lines[i + 1]) for i, line in enumerate(lines) if re.match(r'(if|elif) ', line)]
+
+
+def order_32(spec):
+    lines = list(spec['lines'])
+    mine, book = chain_tests(lines), chain_tests(SITUPS_PY)
+    moved = [i for i in range(5) if mine[i] != book[i]]
+    shape = lambda line: re.sub(r'^(if|elif) .*', '?', re.sub(r'"\w+"', '"#"', line))      # a line without its test and without its grade
+    assert len(lines) == 14 and [shape(line) for line in lines] == [shape(line) for line in SITUPS_PY] and lines[11:] == SITUPS_PY[11:], lines
+    assert len(moved) == 2 and moved[1] == moved[0] + 1 and mine[moved[0]] == book[moved[1]] and mine[moved[1]] == book[moved[0]] and moved != [2, 3], moved      # two neighbours change places, each with its branch
+    assert lines[1].startswith('if ') and all(lines[i].startswith('elif ') for i in (3, 5, 7, 9)), lines
+    got = {chain_run(lines, n)[2] for n in range(0, 61)}
+    never = [g for g in GRADE_LIST if g not in got]
+    assert len(never) == 1 and len(set(spec['counts'])) == 3, never
+    return [chain_run(lines, n)[2] for n in spec['counts']] + never
+
+
+STATION_PY = C2['py_station']
+
+
+def station_run(lines, pupil):
+    sex, age = pupil
+    assert sex in ('boy', 'girl') and 10 <= age <= 19, pupil
+    run = printed.script([f'boy = {sex == "boy"}', f'age = {age}'] + list(lines))
+    assert run['error'] is None and len(run['says']) <= 1, run
+    return run['says'][0] if run['says'] else 'nothing'
+
+
+def pupil_32(spec):
+    pupils = [tuple(p) for p in spec['pupils']]
+    assert len(set(pupils)) == 5 and sorted(pupils) != sorted(tuple(p) for p in C2['pupils']), pupils
+    goes = [station_run(STATION_PY[2:], p) == 'pull-ups' for p in pupils]
+    other = [line.replace(' and ', ' or ') for line in STATION_PY[2:]]
+    assert other != STATION_PY[2:] and {(sex == 'boy', age >= 15) for sex, age in pupils} == {(True, True), (True, False), (False, True), (False, False)}, pupils
+    return ['can' if g else 'cannot' for g in goes] + [sum(station_run(other, p) == 'pull-ups' for p in pupils)]
+
+
+def nested_32(spec):
+    cases = [tuple(c) for c in spec['cases']]
+    assert len(cases) == 2 and cases != [tuple(c) for c in C2['cases']], cases
+    out = []
+    for case in cases:
+        out += [station_run(C2['py_nested_a'], case), station_run(C2['py_nested_b'], case)]
+    assert out[:2] != out[2:], out      # the two pupils fare differently
+    return out
+
+
+def table_grade(cuts, n):
+    """The grade of a count in a table of bands: cuts holds the lowest count of each grade from A to E."""
+    for grade, cut in zip(GRADE_LIST, cuts):
+        if n >= cut:
+            return grade
+    return 'none'
+
+
+def long_chain(cuts):
+    """The chain that names both ends of every band, as the page prints its first lines."""
+    lines = [SITUPS_PY[0], f'if situps > {cuts[0] - 1}:', '    grade = "A"']
+    for j in range(1, 5):
+        lines += [f'elif situps >= {cuts[j]} and situps <= {cuts[j - 1] - 1}:', f'    grade = "{GRADE_LIST[j]}"']
+    return lines + ['else:', '    grade = "none"', SITUPS_PY[13]]
+
+
+def short_chain(cuts):
+    """The chain of the page for a table: each cut is named once."""
+    lines = [SITUPS_PY[0], f'if situps > {cuts[0] - 1}:', '    grade = "A"']
+    for j in range(1, 5):
+        lines += [f'elif situps >= {cuts[j]}:', f'    grade = "{GRADE_LIST[j]}"']
+    return lines + ['else:', '    grade = "none"', SITUPS_PY[13]]
+
+
+def numbers_changed(a, b):
+    x, y = re.findall(r'\d+', '\n'.join(a)), re.findall(r'\d+', '\n'.join(b))
+    assert len(x) == len(y)
+    return sum(m != n for m, n in zip(x, y))
+
+
+def bands_32(spec):
+    lines, grade, start, n = list(spec['lines']), spec['grade'], spec['start'], spec['count']
+    cuts = [43, 40, 37, 34, 31]
+    assert short_chain(cuts) == SITUPS_PY and lines == long_chain(cuts) and lines[:7] == C2['py_long'], lines
+    counts = range(20, 56)
+    assert all(chain_run(lines, c)[2] == chain_run(SITUPS_PY, c)[2] == table_grade(cuts, c) for c in counts)      # the two chains give the grades of the table
+    j = GRADE_LIST.index(grade)
+    assert j < 5 and abs(start - cuts[j]) == 1, spec
+    new = list(cuts)
+    new[j] = start
+    long_new, short_new = long_chain(new), short_chain(new)
+    assert all(chain_run(long_new, c)[2] == chain_run(short_new, c)[2] == table_grade(new, c) for c in counts)
+    moved = [c for c in counts if table_grade(new, c) != table_grade(cuts, c)]
+    assert moved == [n], (moved, n)       # one count changes its grade
+    forgetful = list(lines)
+    forgetful[1 + 2 * j] = long_new[1 + 2 * j]      # only the test for this grade is changed
+    assert forgetful != lines
+    return [numbers_changed(lines, long_new), numbers_changed(SITUPS_PY, short_new), chain_run(forgetful, n)[2], table_grade(new, n)]
+
+
+def gates(chain, other):
+    """A chain of the shuttle run as lines of Python, from the data of the page."""
+    lines = []
+    for i, g in enumerate(chain):
+        lines += [('elif ' if i else 'if ') + f"time {g['op']} {g['n']}:", f'    grade = "{g["grade"]}"']
+    return lines + ['else:', f'    grade = "{other}"']
+
+
+def shuttle_32(spec):
+    one, two = [list(lines) for lines in spec['lines']]
+    assert one == gates(C2['chain_p'], C2['other_p']) and two == gates(C2['chain_q'], C2['other_q']), spec['lines']
+    times = spec['times']
+    assert len(set(times)) == 3 and all(re.fullmatch(r'\d+\.\d\d?', t) for t in times) and '10.4' not in times and '10.35' not in times, times
+    out, differ = [], 0
+    for t in times:
+        grades = [names_after([f'time = {t}'] + chain)['grade'] for chain in (one, two)]
+        differ += grades[0] != grades[1]
+        assert len(t.split('.')[1]) == 2 or grades[0] == grades[1], (t, grades)       # with one decimal place the chains agree
+        out += grades
+    assert differ == 1, (times, out)
+    return out
+
+
+WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+NTH_TEST = ['the first test', 'the second test', 'the third test']
+
+
+def days_32(spec):
+    monday = C2['py_monday']
+    out, keeps = [], []
+    assert len(set(spec['tests'])) == 3 and monday[1][3:-1] not in spec['tests'], spec      # not the test of the printed question
+    for i, test in enumerate(spec['tests']):
+        off = [day for day in WEEK if printed.script([f'day = "{day}"', f'if {test}:'] + monday[2:])['says'] == ['Monday off']]
+        out.append(len(off))
+        if off == ['Saturday', 'Sunday']:
+            keeps.append(NTH_TEST[i])
+    assert len(keeps) == 1, (spec, keeps)
+    return out + keeps
+
+
+# What Java makes of each thing that a gap may be filled with. None: it is not Java here, or it does not compare what is meant.
+# `==` between two strings compiles, but it asks whether they are the same object, so it is not the test.
+JAVA_MEANS = {'!': ' not ', '&&': ' and ', '||': ' or ', '.equals': ' == ', 'situps': 'situps', 'age': 'age',
+              'not': None, 'and': None, 'or': None, '~': None, '!=': None, '==': None, '.is': None, '=': None, 'grade': None, '37': '37'}
+JAVA_GRID = [dict(boy=boy, age=age, situps=situps, grade=grade, day=day)
+             for boy in (True, False) for age in (12, 14, 15, 16) for situps in (30, 31, 34, 36, 37, 39, 40, 42, 43) for grade in ('A', 'E', 'none') for day in ('Saturday', 'Sunday', 'Monday')]
+
+
+def java_32(spec):
+    out = []
+    assert len({row['py'] for row in spec['rows']}) == 3, spec
+    for row in spec['rows']:
+        want = [eval(row['py'], {}, dict(values)) for values in JAVA_GRID]
+        assert row['java'].count('___') == len(row['options']) and len(set(want)) == 2, row
+        fits = []
+        for fill in itertools.product(*row['options']):
+            if any(JAVA_MEANS[word] is None for word in fill):
+                continue
+            text = row['java']
+            for word in fill:
+                text = text.replace('___', JAVA_MEANS[word], 1)
+            text = text.replace('.equals', ' == ')      # the Java that the question itself prints
+            try:
+                got = [bool(eval(text, {}, dict(values))) for values in JAVA_GRID]
+            except Exception:
+                continue
+            if got == want:
+                fits.append(fill)
+        assert len(fits) == 1, (row, fits)      # one filling is Java and says the same as the Python
+        out += list(fits[0])
+    return out
+
+
 KINDS = {
     'B2.1.1/ops': ops, 'B2.1.1/assign': assign, 'B2.1.1/shadow': shadow, 'B2.1.1/cents': cents, 'B2.1.1/battery': battery, 'B2.1.1/gostan': gostan_11,
     'B2.1.2/slice': slice_12, 'B2.1.2/find': find_12, 'B2.1.2/bot': bot, 'B2.1.2/nomark': nomark, 'B2.1.2/keep': keep, 'B2.1.2/gostan': gostan_12,
@@ -1447,6 +1665,8 @@ KINDS = {
     'B2.1.4/score': score, 'B2.1.4/fault': fault, 'B2.1.4/prints': prints_14, 'B2.1.4/pauses': pauses, 'B2.1.4/screen': screen,
     'B2.2.1/record': record_21, 'B2.2.1/onemore': onemore_21, 'B2.2.1/mornings': mornings_21, 'B2.2.1/judge': judge_21, 'B2.2.1/can': can_21,
     'B2.3.1/cup': cup_31, 'B2.3.1/swapped': swapped_31, 'B2.3.1/moved': moved_31, 'B2.3.1/pairs': pairs_31, 'B2.3.1/early': early_31, 'B2.3.1/turn': turn_31, 'B2.3.1/count': count_31,
+    'B2.3.2/tests': tests_32, 'B2.3.2/first': first_32, 'B2.3.2/ifs': ifs_32, 'B2.3.2/order': order_32, 'B2.3.2/pupil': pupil_32, 'B2.3.2/nested': nested_32,
+    'B2.3.2/bands': bands_32, 'B2.3.2/shuttle': shuttle_32, 'B2.3.2/days': days_32, 'B2.3.2/java': java_32,
     'B2.2.2/ask': ask_22, 'B2.2.2/rolls': rolls_22, 'B2.2.2/past': past_22, 'B2.2.2/trail': trail_22, 'B2.2.2/cells': cells_22, 'B2.2.2/walks': walks_22,
     'B2.2.2/inside': inside_22, 'B2.2.2/players': players_22, 'B2.2.2/remove': remove_22, 'B2.2.2/lamps': lamps_22, 'B2.2.2/run': run_22, 'B2.2.2/rows': rows_22,
     'B2.2.3/calls': calls_23, 'B2.2.3/look': look_23, 'B2.2.3/sabo': sabo_23, 'B2.2.3/two': two_23, 'B2.2.3/gostan': gostan_23, 'B2.2.3/orders': orders_23, 'B2.2.3/keys': keys_23,

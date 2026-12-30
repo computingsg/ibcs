@@ -461,9 +461,13 @@
     } else if (b.t === 'row') {
       add(box, strip(b.cells, b.what));
     } else if (b.t === 'table') {
-      var t = el('table', 't');
+      var t = el('table', b.stack ? 't stack' : 't');   // "stack": on a narrow screen each row stands as a small card, cell under cell, so that long code is not cut inside a word
       add(t, el('thead', '', el('tr', '', b.head.map(function (h) { return el('th', '', rich(h)); }))));
-      add(t, el('tbody', '', b.rows.map(function (r) { return el('tr', '', r.map(function (c) { return el('td', (/^-?[\d,]+(\.\d+)?$/.test(c) ? 'num' : '') + (c.replace(/[`*]/g, '').length <= 9 ? ' nw' : ''), rich(c)); })); })));
+      add(t, el('tbody', '', b.rows.map(function (r) { return el('tr', '', r.map(function (c, i) {
+        var td = el('td', (/^-?[\d,]+(\.\d+)?$/.test(c) ? 'num' : '') + (c.replace(/[`*]/g, '').length <= 9 ? ' nw' : ''), rich(c));
+        if (b.stack) td.setAttribute('data-h', b.head[i].replace(/[`*]/g, ''));   // the column's head, shown above the cell when the rows stack
+        return td;
+      })); })));
       add(box, el('div', 'tbl', t));
     } else if (b.t === 'ul') {
       add(box, el('ul', 'hand', b.items.map(function (x) { return el('li', '', rich(x)); })));

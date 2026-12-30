@@ -697,6 +697,7 @@ async function trapsAndWrongs(page, items, count) {
     for (const o of INDEX.open) { first.push('?u=' + o.code); if (FRESH.flats().includes(o.code)) first.push('?u=' + o.code + '&do=fresh'); }
     for (const p of (INDEX.parties || [])) first.push('?u=' + p.code);
     let count = 0;
+    const cuts = [];
     for (const width of [320, 390]) {
       const list = first.slice();
       for (let i = 0; i < list.length; i++) {
@@ -716,11 +717,28 @@ async function trapsAndWrongs(page, items, count) {
           return out.slice(0, 5);
         });
         if (wide.length) throw new Error('phone: at ' + width + ' px, "' + (list[i] || 'the landing page') + '" is wider than the screen: ' + wide.join(' · '));
+        // code in a table is not cut inside a word: a table of long code stacks its rows (TABLE's "stack")
+        const cut = await page.evaluate(() => {
+          const out = [];
+          document.querySelectorAll('table.t td code').forEach(c => {
+            const node = c.firstChild;
+            if (!node || node.nodeType !== 3 || !c.getClientRects().length) return;
+            const re = /\S+/g;
+            for (let m; (m = re.exec(node.textContent));) {
+              const r = document.createRange();
+              r.setStart(node, m.index); r.setEnd(node, m.index + m[0].length);
+              if (new Set([...r.getClientRects()].map(q => Math.round(q.top))).size > 1) { out.push(m[0]); break; }
+            }
+          });
+          return out;
+        });
+        if (cut.length) cuts.push(width + ' px, "' + (list[i] || 'the landing page') + '": ' + cut.slice(0, 4).join(' · '));
         count++;
         await page.context().close();
       }
     }
-    console.log('phone     ' + count + ' page views at 320 and 390 px (flats, parties, fresh questions, labs, the landing page): nothing is wider than the screen');
+    if (cuts.length) throw new Error('phone: code in a table is cut inside a word on ' + cuts.length + ' page views:\n  ' + cuts.join('\n  '));
+    console.log('phone     ' + count + ' page views at 320 and 390 px (flats, parties, fresh questions, labs, the landing page): nothing is wider than the screen, and no code in a table is cut inside a word');
   }
 
   const asked = process.argv.slice(2).map(a => a.toUpperCase());
