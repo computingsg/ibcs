@@ -6,7 +6,8 @@ estate, and a learner practises it by changing one thing at a time and by lookin
 points of view.
 
 **What exists today:** a blueprint of all 112 flats, the design of the pages, the booklets of three floors,
-two typeset samples, and the pages on the site that mark two of the floors. Floor 04 has more practice there as well.
+two typeset samples, and the pages on the site that mark all three floors. Floors 01 and 04 have fresh questions
+there as well, and floor 04 has two labs.
 
 - [Blk B2, floor 01: Fundamentals](booklets/same-same-but-different-blk-b2-floor-01.pdf): 35 pages. Four flats of
   six pages (B2.1.1 variables, data types and scope, B2.1.2 strings, B2.1.3 exceptions and B2.1.4 debugging),
@@ -17,7 +18,7 @@ two typeset samples, and the pages on the site that mark two of the floors. Floo
   (B2.2.1 static vs dynamic data structures in four pages, B2.2.2 arrays and lists in eight, B2.2.3 stacks and
   B2.2.4 queues in six each), the block party that mixes them, a key plan for each of the five, and the same
   front and last pages. The flats and the party are 26 pages of practice, on one paper for both levels. Its
-  pages on the site are not built: a door code of this floor opens the front page, which says so.
+  pages on the site mark the book. They have no fresh questions yet.
 - [Blk B2, floor 04: Algorithms](booklets/same-same-but-different-blk-b2-floor-04.pdf): the first booklet, 46
   pages. A cover with the directory of the floor, the opener of the block, a guide to the estate, five flats
   (B2.4.1 Big O, B2.4.2 linear and binary search, B2.4.3 bubble sort and selection sort, B2.4.4 recursion and
@@ -31,9 +32,9 @@ two typeset samples, and the pages on the site that mark two of the floors. Floo
 
 The QR code on a flat opens that flat's page on the site, such as
 [computing.sg/ibcs/books/?u=B2.4.2](https://computing.sg/ibcs/books/?u=B2.4.2). The learner types what is
-written in the book, and the page marks it: see [The site](#the-site). Two floors of Blk B2 are open, each
-with its flats and its block party: floor 01 (four flats) and floor 04 (five flats). Each flat's page also
-has fresh questions, and two flats of floor 04 have a lab.
+written in the book, and the page marks it: see [The site](#the-site). Three floors of Blk B2 are open, each
+with its flats and its block party: floor 01 (four flats), floor 02 (four flats) and floor 04 (five flats).
+On floors 01 and 04 each flat's page also has fresh questions, and two flats of floor 04 have a lab.
 [computing.sg/ibcs/books/](https://computing.sg/ibcs/books/) takes a door code and lists the samples and each
 booklet whose pages on the site are live.
 
@@ -180,7 +181,8 @@ node books/tools/test-site.js phone     # every page at 320 and 390 px: nothing 
 ```
 
 The browser test types every stored answer into the real page and expects full marks, tries every trap and
-expects its hint, answers everything wrong and expects no marks and no answer before it is asked for. For a
+expects its hint, answers everything wrong and expects no marks and no answer before it is asked for. It
+types each row again as a program shows a list, with brackets and quotes, and expects it right. For a
 party it also loses one mark from each flat in turn and expects only that flat's window to stay dark. At the
 width of a phone (320 and 390 px), nothing may make a page wider than the screen: a row or a table that is
 too wide scrolls inside its own box.

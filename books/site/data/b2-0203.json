@@ -1,0 +1,2358 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B2.2.3",
+ "door": "B2-0203",
+ "block": "B2",
+ "floor": 2,
+ "flat": 3,
+ "title": "Stacks: last in, first out",
+ "level": "SL and HL",
+ "pages": 6,
+ "goals": [
+  "say what a stack is: one open end, and last in, first out",
+  "trace push, pop, peek and isEmpty, in Python and in Java",
+  "see an underflow or an overflow coming, and guard against it",
+  "decide whether a stack fits a job, with a reason from the job"
+ ],
+ "can": [
+  "trace push and pop",
+  "use peek and isEmpty",
+  "guard an empty stack",
+  "say when a stack fits"
+ ],
+ "marks": {
+  "stairs": 41,
+  "doors": 6,
+  "letters": 4,
+  "flat": 51
+ },
+ "next": "B2.2.4",
+ "agak": [
+  {
+   "say": "Three stools: the orders of return that can happen",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 5,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "Five of the six orders can happen. Question 6 settles it."
+  },
+  {
+   "say": "And with four stools",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 14,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "14 of the 24 orders. The last page gives it."
+  },
+  {
+   "say": "How many calls deep a Python program can go",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 1000,
+       "d": "about 1,000",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "Python stops a program whose stack of calls grows past about 1,000. The letter from Functions, in the Letterbox, gives it."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The guests leave in the order 11, 05, 02, 07",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "seq",
+       "l": "the first line printed",
+       "a": [
+        "07",
+        "4"
+       ],
+       "t": [
+        {
+         "v": [
+          "11",
+          "4"
+         ],
+         "say": "Line 5 prints the top of the pile: the stool that went on last."
+        },
+        {
+         "v": [
+          "7",
+          "4"
+         ],
+         "say": "A door number is text here. Write it as it is printed, with its 0: 07."
+        }
+       ]
+      },
+      {
+       "k": "seq",
+       "l": "the stools go home to doors",
+       "a": [
+        "07",
+        "02",
+        "05",
+        "11"
+       ],
+       "t": [
+        {
+         "v": [
+          "11",
+          "05",
+          "02",
+          "07"
+         ],
+         "say": "That is the order in which they went on. The last stool on the pile is the first to go home."
+        },
+        {
+         "v": [
+          "7",
+          "2",
+          "5",
+          "11"
+         ],
+         "say": "A door number is text here. Write it as it is printed, with its 0: 07."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The last stool on the pile, of door 07, is the first to go home. The first one on, of door 11, is the last."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The four empty rows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "after line 4: the pile, bottom first",
+         "a": [
+          "07"
+         ],
+         "t": [
+          {
+           "v": [
+            "07",
+            "02"
+           ],
+           "say": "Line 4 pops the top stool, 02. It is no longer on the pile."
+          },
+          {
+           "v": [
+            "7"
+           ],
+           "say": "A door number is text here. Write it as it is printed, with its 0: 07."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "after line 4: printed",
+         "a": [
+          "02"
+         ],
+         "d": "02",
+         "t": [
+          {
+           "v": "07",
+           "say": "A pop takes the top stool: the one that went on last."
+          },
+          {
+           "v": "nothing",
+           "say": "Line 4 prints what the pop gives back."
+          },
+          {
+           "v": "2",
+           "say": "A door number is text here. Write it as it is printed, with its 0: 07."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "seq",
+         "l": "after line 6: the pile, bottom first",
+         "a": [
+          "07",
+          "11",
+          "05"
+         ],
+         "t": [
+          {
+           "v": [
+            "05",
+            "11",
+            "07"
+           ],
+           "say": "Write the pile from the bottom up, as Python shows a list: the last stool on is at the right."
+          },
+          {
+           "v": [
+            "07",
+            "02",
+            "11",
+            "05"
+           ],
+           "say": "Line 4 popped the 02. It is no longer on the pile."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "after line 6: printed",
+         "a": [
+          "nothing",
+          "none",
+          "no",
+          "-"
+         ],
+         "d": "nothing",
+         "t": [
+          {
+           "v": "05",
+           "say": "Lines 5 and 6 only push. Nothing is printed until the pop of line 7."
+          },
+          {
+           "v": "02",
+           "say": "That was printed by line 4. Lines 5 and 6 print nothing."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "after line 7: the pile, bottom first",
+         "a": [
+          "07",
+          "11"
+         ],
+         "t": [
+          {
+           "v": [
+            "11",
+            "07"
+           ],
+           "say": "Write the pile from the bottom up, as Python shows a list: the last stool on is at the right."
+          },
+          {
+           "v": [
+            "07",
+            "11",
+            "05"
+           ],
+           "say": "Line 7 pops the top stool, 05."
+          },
+          {
+           "v": [
+            "11",
+            "05"
+           ],
+           "say": "A pop takes the top stool, at the right end of the list."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "after line 7: printed",
+         "a": [
+          "05"
+         ],
+         "d": "05",
+         "t": [
+          {
+           "v": "07",
+           "say": "A pop takes the top stool, at the right end of the list."
+          },
+          {
+           "v": "11",
+           "say": "The top stool is 05. The 11 lies under it."
+          },
+          {
+           "v": "5",
+           "say": "A door number is text here. Write it as it is printed, with its 0: 07."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "seq",
+         "l": "after line 8: the pile, bottom first",
+         "a": [
+          "07"
+         ],
+         "t": [
+          {
+           "v": [
+            "11"
+           ],
+           "say": "A pop takes the top stool, 11. The 07 at the bottom stays."
+          },
+          {
+           "v": [
+            "7"
+           ],
+           "say": "A door number is text here. Write it as it is printed, with its 0: 07."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "after line 8: printed",
+         "a": [
+          "11"
+         ],
+         "d": "11",
+         "t": [
+          {
+           "v": "07",
+           "say": "A pop takes the top stool, at the right end of the list."
+          },
+          {
+           "v": "05",
+           "say": "Line 7 popped the 05. The top is now 11."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "after line",
+        "the pile, bottom first",
+        "printed"
+       ],
+       "rows": [
+        [
+         "3",
+         "07, 02",
+         "nothing"
+        ],
+        [
+         "4",
+         "07",
+         "02"
+        ],
+        [
+         "6",
+         "07, 11, 05",
+         "nothing"
+        ],
+        [
+         "7",
+         "07, 11",
+         "05"
+        ],
+        [
+         "8",
+         "07",
+         "11"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Line 9, a peek",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 9 prints",
+         "a": [
+          "07"
+         ],
+         "d": "07",
+         "t": [
+          {
+           "v": "11",
+           "say": "Line 8 popped the 11. The top is now 07."
+          },
+          {
+           "v": "7",
+           "say": "A door number is text here. Write it as it is printed, with its 0: 07."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "`len(pile)` after line 9",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "A peek takes nothing off. The stool of door 07 is still on the pile."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "A peek gives the top item and leaves it on the pile."
+    }
+   ],
+   "tag": "the calls",
+   "keeps": "the stools and the four calls"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The two rows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "helper A: `x`",
+         "a": [
+          "11",
+          "\"11\"",
+          "'11'"
+         ],
+         "d": "\"11\"",
+         "t": [
+          {
+           "v": "07",
+           "say": "The top of the pile is the last item of the list."
+          },
+          {
+           "v": "\"07\"",
+           "say": "The top of the pile is the last item of the list."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "helper A: `y`",
+         "a": [
+          "11",
+          "\"11\"",
+          "'11'"
+         ],
+         "d": "\"11\"",
+         "t": [
+          {
+           "v": "02",
+           "say": "A look takes nothing off, so the top is still 11."
+          },
+          {
+           "v": "\"02\"",
+           "say": "A look takes nothing off, so the top is still 11."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "helper A: `len(pile)` after",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "Helper A only looks. Nothing leaves the pile."
+          },
+          {
+           "v": 2,
+           "say": "Helper A only looks. Nothing leaves the pile."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "helper B: `x`",
+         "a": [
+          "11",
+          "\"11\"",
+          "'11'"
+         ],
+         "d": "\"11\"",
+         "t": [
+          {
+           "v": "07",
+           "say": "A pop takes the top of the pile: the last item of the list."
+          },
+          {
+           "v": "\"07\"",
+           "say": "A pop takes the top of the pile: the last item of the list."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "helper B: `y`",
+         "a": [
+          "02",
+          "\"02\"",
+          "'02'"
+         ],
+         "d": "\"02\"",
+         "t": [
+          {
+           "v": "11",
+           "say": "The first pop took the 11 off. The second pop finds 02 on top."
+          },
+          {
+           "v": "\"11\"",
+           "say": "The first pop took the 11 off. The second pop finds 02 on top."
+          },
+          {
+           "v": "07",
+           "say": "The pops take from the top: 11, then 02."
+          },
+          {
+           "v": "\"07\"",
+           "say": "The pops take from the top: 11, then 02."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "helper B: `len(pile)` after",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "Each pop takes a stool off: 3 − 2."
+          },
+          {
+           "v": 2,
+           "say": "Two pops, so two stools are gone."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The helper who only looked",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "which helper",
+         "o": [
+          "A",
+          "B"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Helper B used `pop`, which takes the stool off."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the stack's word for that call",
+         "a": [
+          "peek",
+          "peek()",
+          "apeek"
+         ],
+         "d": "peek",
+         "t": [
+          {
+           "v": "pop",
+           "say": "A pop takes the item off. Which call only looks?"
+          },
+          {
+           "v": "look",
+           "say": "That is what it does. The table of the four calls has the stack's own word for it."
+          },
+          {
+           "v": "isempty",
+           "say": "`isEmpty` asks whether the stack is empty. Which call gives the top item and leaves it there?"
+          },
+          {
+           "v": "top",
+           "say": "The top is the place. The table of the four calls has the word for looking at it."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the call",
+   "keeps": "one pile of three stools"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "What the program prints before it stops",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines of `return to`",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "The pile holds four stools. The fifth pop finds it empty, so nothing is printed for it."
+          },
+          {
+           "v": 3,
+           "say": "Four stools were pushed, and each of them comes off."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "it stops at line",
+         "a": 7,
+         "t": [
+          {
+           "v": 6,
+           "say": "Line 6 only counts. The line under it asks the pile for a stool."
+          },
+          {
+           "v": 8,
+           "say": "Line 8 is not reached the fifth time: the pop before it fails."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "In Java the same call, `pile.pop()`, stops with a `NoSuchElementException`."
+    },
+    {
+     "say": "The name of this error for a stack, and why it happens here",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Underflow:** a pop from an empty stack. The loop asks for five pops and the pile holds four stools, so the fifth pop finds it empty."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The call that would have saved both programs",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the call",
+         "a": [
+          "isempty",
+          "isempty()",
+          "pile.isempty()",
+          "!pile.isempty()",
+          "len(pile)>0",
+          "len(pile)==0"
+         ],
+         "d": "isEmpty",
+         "t": [
+          {
+           "v": "peek",
+           "say": "A peek on an empty stack fails as well. Which call asks whether the stack is empty?"
+          },
+          {
+           "v": "pop",
+           "say": "The pop is what failed. Which call asks first whether there is anything to pop?"
+          },
+          {
+           "v": "push",
+           "say": "A push adds a stool. Which call asks whether the stack is empty?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "In Python: `len(pile) > 0`, as line 6 had it."
+    }
+   ],
+   "tag": "one pop too many",
+   "keeps": "the worked program",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "What line 5 prints",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "line 5 prints",
+         "a": [
+          "05",
+          "11",
+          "02",
+          "07"
+         ],
+         "d": "['05', '11', '02', '07']",
+         "t": [
+          {
+           "v": [
+            "07",
+            "02",
+            "11",
+            "05"
+           ],
+           "say": "Each stool comes off the top of `a` and goes on `b`, so the order turns round."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The top of `b`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "on top of `b` is",
+         "a": [
+          "07",
+          "\"07\"",
+          "'07'"
+         ],
+         "d": "\"07\"",
+         "t": [
+          {
+           "v": "05",
+           "say": "The 05 went onto `b` first, so it is at the bottom of `b`."
+          },
+          {
+           "v": "\"05\"",
+           "say": "The 05 went onto `b` first, so it is at the bottom of `b`."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "in `a` it was at the",
+         "a": [
+          "bottom",
+          "thebottom",
+          "front",
+          "start"
+         ],
+         "d": "bottom",
+         "t": [
+          {
+           "v": "top",
+           "say": "The top of `a` was 05. The 07 went on first, so it lay at the bottom."
+          },
+          {
+           "v": "end",
+           "say": "The end of the list is the top. The 07 was at the other end."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "After every stool has moved back",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "One move from pile to pile **reverses** the order, and two moves **restore** it: they put it back.",
+       "f": [
+        {
+         "k": "seq",
+         "l": "`a` is now",
+         "a": [
+          "07",
+          "02",
+          "11",
+          "05"
+         ],
+         "d": "[\"07\", \"02\", \"11\", \"05\"]",
+         "t": [
+          {
+           "v": [
+            "05",
+            "11",
+            "02",
+            "07"
+           ],
+           "say": "That is `b` after the first move. The second move turns the order round again."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the piles",
+   "keeps": "the four stools and the calls"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "One walk along the corridor: 02, 05, 07, 11",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "on the pile first: the stool of door",
+         "a": 11,
+         "t": [
+          {
+           "v": 2,
+           "say": "The stool that goes home first must be on top, so it goes on last."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "on the pile last: the stool of door",
+         "a": 2,
+         "d": "02",
+         "t": [
+          {
+           "v": 11,
+           "say": "The stool that goes home last lies at the bottom, so it goes on first."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The stool that goes home first must be on top."
+    },
+    {
+     "say": "The eight calls",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "calls 1 to 4",
+         "a": [
+          "push",
+          "push",
+          "pop",
+          "push"
+         ],
+         "t": [
+          {
+           "v": [
+            "push",
+            "push",
+            "push",
+            "push"
+           ],
+           "say": "After four pushes the stools can only come home as 05, 11, 02, 07. The 02 must come off before the 11 goes on."
+          },
+          {
+           "v": [
+            "push",
+            "pop",
+            "push",
+            "pop"
+           ],
+           "say": "That sends 07 home first. The 02 came home first, so two stools were on the pile by then."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "calls 5 to 8",
+         "a": [
+          "pop",
+          "push",
+          "pop",
+          "pop"
+         ],
+         "t": [
+          {
+           "v": [
+            "pop",
+            "pop",
+            "pop",
+            "pop"
+           ],
+           "say": "By call 5 only three stools have been pushed. The 05 still has to go on."
+          },
+          {
+           "v": [
+            "push",
+            "pop",
+            "pop",
+            "pop"
+           ],
+           "say": "After call 4 the 11 is on top, and it comes home next: call 5 is a pop."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "02 comes home first, so 07 and 02 are pushed and 02 is popped. Then 11 is pushed and popped, 05 is pushed and popped, and 07 is the last one left."
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "the stools and their doors"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "One tick in each row",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "02, 05, 07",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Push 02 and pop it. Push 05 and pop it. Push 07 and pop it."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "02, 07, 05",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Push 02 and pop it. Push 05 and 07, then pop twice."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "05, 02, 07",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Push 02 and 05, then pop twice. Push 07 and pop it."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "05, 07, 02",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Push 02 and 05, and pop the 05. Push 07 and pop it. Then pop the 02."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "07, 02, 05",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "For 07 to come home first, 02 and 05 must both be on the pile under it. Which of the two is on top?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "07, 05, 02",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Push all three, then pop three times."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The stool that is in the way",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "`07, 02, 05` cannot happen. For 07 to come home first, 02 and 05 must both be on the pile under it, and 05 lies on 02. So 05 is in the way of 02."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the order asked for",
+   "keeps": "three stools, pushed in one order"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Translate",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The three empty places",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "Java for `pile.append(\"09\")`",
+         "a": [
+          "pile.push(\"09\");",
+          "pile.push(\"09\")"
+         ],
+         "d": "pile.push(\"09\");",
+         "t": [
+          {
+           "v": "pile.append(\"09\");",
+           "say": "An `ArrayDeque` has no `append`. The table of the four calls has the word."
+          },
+          {
+           "v": "pile.add(\"09\");",
+           "say": "`add` puts the item at the other end of an `ArrayDeque`. For a stack the call is `push`."
+          },
+          {
+           "v": "pile.push(09);",
+           "say": "The door number is text: keep its quote marks."
+          },
+          {
+           "v": "pile.push('09');",
+           "say": "In Java a string takes double quote marks."
+          }
+         ],
+         "w": "wide"
+        }
+       ],
+       "why": "No mark is lost for a missing semicolon here."
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "Python for `String door = pile.peek();`",
+         "a": [
+          "door=pile[-1]",
+          "door=pile[len(pile)-1]"
+         ],
+         "d": "door = pile[-1]",
+         "t": [
+          {
+           "v": "door=pile.pop()",
+           "say": "A pop takes the stool off. A peek only looks."
+          },
+          {
+           "v": "door=pile.peek()",
+           "say": "A Python list has no `peek`. The table of the four calls shows what to write."
+          },
+          {
+           "v": "door=pile[0]",
+           "say": "Index 0 is the bottom of the pile. The top is the last item."
+          },
+          {
+           "v": "pile[-1]",
+           "say": "Give the value to `door`, as the Java line does."
+          }
+         ],
+         "w": "wide"
+        },
+        {
+         "k": "text",
+         "l": "Python for `while (!pile.isEmpty()) {`",
+         "a": [
+          "whilelen(pile)>0:",
+          "whilelen(pile)>0",
+          "whilelen(pile)!=0:",
+          "whilepile:",
+          "whilelen(pile)>=1:",
+          "whilenotlen(pile)==0:"
+         ],
+         "d": "while len(pile) > 0:",
+         "t": [
+          {
+           "v": "whilenotpile.isempty():",
+           "say": "A Python list has no `isEmpty`. Ask for its length."
+          },
+          {
+           "v": "whilelen(pile)==0:",
+           "say": "That goes on while the pile is empty. The `!` in the Java means \"not\"."
+          },
+          {
+           "v": "iflen(pile)>0:",
+           "say": "The Java line is a loop: `while`."
+          }
+         ],
+         "w": "wide"
+        }
+       ],
+       "why": "The third line stands in the worked example: the job is to find it."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What Java shows for the pile",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "Java shows",
+         "a": [
+          "05",
+          "11",
+          "02",
+          "07"
+         ],
+         "d": "[05, 11, 02, 07]",
+         "t": [
+          {
+           "v": [
+            "07",
+            "02",
+            "11",
+            "05"
+           ],
+           "say": "That is the order that Python shows. An `ArrayDeque` used as a stack lists its items from the top."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "An `ArrayDeque` used as a stack lists its items from the top."
+    }
+   ],
+   "tag": "the language",
+   "keeps": "the pile and the four calls"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 4,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "What the program prints",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "it prints",
+         "a": [
+          "stack"
+         ],
+         "d": "stack",
+         "t": [
+          {
+           "v": "stoack",
+           "say": "Each `<` takes one letter off, and there are two."
+          },
+          {
+           "v": "stooack",
+           "say": "A `<` is not a letter. It pops the last letter off the stack."
+          },
+          {
+           "v": "stoo<<ack",
+           "say": "A `<` is not kept. It pops the last letter off the stack."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "With `keys = \"a<<b\"`",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why.** The second `<` finds the stack empty, so the pop fails: underflow.",
+       "f": [
+        {
+         "k": "num",
+         "l": "it stops at line",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "Line 4 only compares. The line under it pops."
+          },
+          {
+           "v": 7,
+           "say": "Line 7 pushes a letter, which always works. Which line takes one off?"
+          },
+          {
+           "v": 8,
+           "say": "Line 8 is not reached. The loop stops at a pop."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "A backspace in an empty box must do nothing",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the line above line 5",
+         "a": [
+          "iflen(text)>0:",
+          "iftext:",
+          "iflen(text)!=0:",
+          "iflen(text)>=1:",
+          "iflen(text)>0",
+          "iftext!=[]:"
+         ],
+         "d": "if len(text) > 0:",
+         "t": [
+          {
+           "v": "iftext.isempty():",
+           "say": "A Python list has no `isEmpty`. Ask for its length."
+          },
+          {
+           "v": "iflen(text)==0:",
+           "say": "That pops only when the box is empty. Pop when it is not."
+          },
+          {
+           "v": "iflen(keys)>0:",
+           "say": "`keys` is the string of key presses. The stack is `text`."
+          },
+          {
+           "v": "whilelen(text)>0:",
+           "say": "A `while` would pop every letter. One backspace takes one letter: `if`."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Line 5 then moves in under it. `if text:` is right too."
+    },
+    {
+     "say": "A key that wipes the line",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the first new line",
+         "a": [
+          "elifkey==\"#\":",
+          "elifkey=='#':"
+         ],
+         "d": "elif key == \"#\":",
+         "t": [
+          {
+           "v": "ifkey==\"#\":",
+           "say": "An `if` here would cut the `else` off from line 4. The word is `elif`."
+          },
+          {
+           "v": "elifkey==\"<\":",
+           "say": "Line 4 tests for the backspace already. The new key is `#`."
+          },
+          {
+           "v": "elsekey==\"#\":",
+           "say": "An `else` takes no test. The word is `elif`."
+          }
+         ],
+         "w": "wide"
+        },
+        {
+         "k": "text",
+         "l": "the second new line",
+         "a": [
+          "text=[]",
+          "text.clear()"
+         ],
+         "d": "text = []",
+         "t": [
+          {
+           "v": "text=\"\"",
+           "say": "`text` is a list, the stack. An empty list is `[]`."
+          },
+          {
+           "v": "text.pop()",
+           "say": "That takes one letter off. The key wipes the whole line."
+          },
+          {
+           "v": "keys=[]",
+           "say": "`keys` is the string of key presses. The stack is `text`."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "`text.clear()` is right too."
+    }
+   ],
+   "tag": "the setting",
+   "keeps": "push and pop"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "What `pile.pop(0)` takes out",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the stool of door",
+         "a": 7,
+         "d": "07",
+         "t": [
+          {
+           "v": 5,
+           "say": "That is `pile.pop()`, with no number. Index 0 is the other end of the list."
+          },
+          {
+           "v": 2,
+           "say": "Index 0 is the first item of the list."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "in the real pile, that stool is at the",
+         "a": [
+          "bottom",
+          "thebottom"
+         ],
+         "d": "bottom",
+         "t": [
+          {
+           "v": "top",
+           "say": "The top is the end of the list. Index 0 is the stool that went on first."
+          },
+          {
+           "v": "middle",
+           "say": "Index 0 is the first stool that went on, so it lies under all the others."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Two reasons to be glad of a structure that can do less",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "No line of the program can take an item from the middle or the bottom by mistake, so a whole kind of bug cannot happen."
+      },
+      {
+       "pt": "The order in which items leave is certain: last in, first out, always."
+      },
+      {
+       "pt": "The name says what the structure is for, so the program is easier to read and to check."
+      },
+      {
+       "pt": "With only four calls there is less to learn, to test and to get wrong."
+      }
+     ],
+     "p": "b",
+     "rule": "Any two of these four reasons earn the two marks."
+    }
+   ],
+   "tag": "the tools",
+   "keeps": "the pile of four stools"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The top at the front of the list",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the list",
+         "a": [
+          "11",
+          "02",
+          "07"
+         ],
+         "d": "[\"11\", \"02\", \"07\"]",
+         "t": [
+          {
+           "v": [
+            "07",
+            "02",
+            "11"
+           ],
+           "say": "`insert(0, x)` puts each new stool at the front, so the last one in is at index 0."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "a pop gives",
+         "a": [
+          "11",
+          "\"11\"",
+          "'11'"
+         ],
+         "d": "\"11\"",
+         "t": [
+          {
+           "v": "07",
+           "say": "`pop(0)` takes the item at the front, which went in last."
+          },
+          {
+           "v": "\"07\"",
+           "say": "`pop(0)` takes the item at the front, which went in last."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Like that also can?",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "still last in, first out?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The last stool pushed, 11, is the first that a pop gives back. That is last in, first out."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "what makes a stack",
+         "o": [
+          "where its top sits",
+          "the order in which its items leave"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The top can sit at either end of the list. What stays the same is which item leaves first."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "What each kind of push costs, with 1,000 stools on the pile",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a push at the front moves",
+         "a": 1000,
+         "t": [
+          {
+           "v": 999,
+           "say": "Every stool that is on the pile moves up one place: all 1,000."
+          },
+          {
+           "v": 1,
+           "say": "The new stool goes to index 0, so every stool that was there moves up one place."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "a push at the end moves",
+         "a": [
+          "none",
+          "0",
+          "nothing",
+          "zero",
+          "noitems",
+          "noitem"
+         ],
+         "d": "none",
+         "t": [
+          {
+           "v": "1",
+           "say": "The new stool is added at the end. No stool that was there moves."
+          },
+          {
+           "v": "1000",
+           "say": "At the end there is nothing behind the new stool, so nothing moves."
+          },
+          {
+           "v": "1,000",
+           "say": "At the end there is nothing behind the new stool, so nothing moves."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "so the top should be its",
+         "a": [
+          "end",
+          "theend",
+          "back",
+          "rightend",
+          "last",
+          "lastitem"
+         ],
+         "d": "end",
+         "t": [
+          {
+           "v": "front",
+           "say": "A push at the front moves every item. Which end costs nothing?"
+          },
+          {
+           "v": "start",
+           "say": "A push at the start moves every item. Which end costs nothing?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the top",
+   "keeps": "last in, first out"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 10,
+   "page": 5,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "One pop",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`hold.pop()` returns",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "The list shows the hold from the bottom up, so the top is at the right."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`len(hold)` after that call",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "A pop takes the bag out, so one bag fewer is in the hold."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Why the bags for stop 3 were loaded first",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "A stack is last in, first out: the last bag loaded is the first that can be taken out."
+      },
+      {
+       "pt": "Stop 3 is reached last, so its bags must be at the bottom, under the bags that are needed sooner."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Code that removes the bags for a stop and outputs how many",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "A loop goes on while the top bag is for this stop."
+      },
+      {
+       "pt": "The top bag is read without being taken out, and compared with `stop`."
+      },
+      {
+       "pt": "A test that the hold is not empty is made before the top bag is read."
+      },
+      {
+       "pt": "Each bag is popped and counted, and the count is output after the loop."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "count = 0",
+        "while len(hold) > 0 and hold[-1] == stop:",
+        "    hold.pop()",
+        "    count = count + 1",
+        "print(count)"
+       ],
+       "cap": "A model answer in Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "int count = 0;",
+        "while (!hold.isEmpty() && hold.peek() == stop) {",
+        "    hold.pop();",
+        "    count = count + 1;",
+        "}",
+        "System.out.println(count);"
+       ],
+       "cap": "The same in Java"
+      },
+      {
+       "t": "p",
+       "x": "The two tests the other way round, `hold[-1] == stop and len(hold) > 0`, read the top of an empty hold and stop the program: no third mark. A test inside the loop with a `break` earns the marks too."
+      }
+     ]
+    },
+    {
+     "say": "A late bag for stop 2, loaded last of all",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What the code does at stop 1.** The top bag is for stop 2, so the loop ends at once. The code removes nothing and outputs 0, and the two bags for stop 1 stay under the late bag."
+      },
+      {
+       "pt": "**What the driver must do.** Lift the late bag off, take out the bags for stop 1 and put the late bag back. Or load a late bag only where it can go on top of bags for the same stop or a later one."
+      }
+     ],
+     "p": "d"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 4,
+   "form": "Like that also can?",
+   "marks": 2,
+   "page": 5,
+   "parts": [
+    {
+     "say": "A text box of two stacks",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "letters that must go, with backspace alone",
+         "a": 4,
+         "t": [
+          {
+           "v": 1,
+           "say": "Backspace takes off the last letter only. To reach the place after \"Deep\", the letters v, a, l and i must all go."
+          },
+          {
+           "v": 5,
+           "say": "The letters after \"Deep\" are v, a, l and i."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "`right`, bottom first",
+         "a": [
+          "i",
+          "l",
+          "a",
+          "v"
+         ],
+         "t": [
+          {
+           "v": [
+            "v",
+            "a",
+            "l",
+            "i"
+           ],
+           "say": "The first letter that the left arrow moves is the last one typed, i. It goes onto `right` first, so it is at the bottom."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Yes. The arrows only move letters from one stack to the other, so no letter is lost or typed again. Typing and backspace work on the top of `text`, and four right arrows bring v, a, l and i back in order."
+      }
+     ],
+     "why": "The cursor is the place between the two tops."
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 5,
+   "parts": [
+    {
+     "say": "The newest report on top",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**When.** Perhaps never. While new reports keep landing on top, the 8 am report stays at the bottom."
+      },
+      {
+       "pt": "**Is it fair?** No: the one who has waited longest waits longest still. First come, first served would be fair. That is a queue: first in, first out."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Trace",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "A formula on a stack: 2 3 4 × +",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the stack after the ×",
+         "a": [
+          "2",
+          "12"
+         ],
+         "t": [
+          {
+           "v": [
+            "6",
+            "4"
+           ],
+           "say": "The sign takes the two numbers on top: 3 and 4."
+          },
+          {
+           "v": [
+            "2",
+            "7"
+           ],
+           "say": "The sign is ×: 3 × 4 is 12."
+          },
+          {
+           "v": [
+            "2",
+            "3",
+            "4",
+            "12"
+           ],
+           "say": "The two numbers are popped before the answer is pushed."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "the stack after the +",
+         "a": [
+          "14"
+         ],
+         "t": [
+          {
+           "v": [
+            "24"
+           ],
+           "say": "The + adds the two numbers that are left: 2 and 12."
+          },
+          {
+           "v": [
+            "20"
+           ],
+           "say": "The × was worked out first, on 3 and 4. Then 2 + 12."
+          },
+          {
+           "v": [
+            "2",
+            "12",
+            "14"
+           ],
+           "say": "The two numbers are popped before the answer is pushed."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the formula, in the usual way of writing",
+         "a": [
+          "2+3*4",
+          "2+(3*4)",
+          "3*4+2",
+          "(3*4)+2",
+          "2+3x4",
+          "2+(3x4)"
+         ],
+         "d": "2 + 3 × 4",
+         "t": [
+          {
+           "v": "(2+3)*4",
+           "say": "That would be 2 3 + 4 ×, which is 20. Here the × takes 3 and 4 first."
+          },
+          {
+           "v": "2*3+4",
+           "say": "The × comes after the 4, so it takes 3 and 4. The + comes last and takes 2 and 12."
+          },
+          {
+           "v": "2+3+4",
+           "say": "The first sign is ×, and it takes 3 and 4."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Brackets as in 2 + (3 × 4) are right too."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A pop gives back the item that has waited longest.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A pop gives back the item that went on last: the one that has waited the shortest time."
+    }
+   ]
+  },
+  {
+   "say": "A peek takes the top item off the stack.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A peek gives the top item and leaves it on the stack. A pop takes it off."
+    }
+   ]
+  },
+  {
+   "say": "isEmpty empties the stack.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "isEmpty asks whether the stack has no items, and changes nothing."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.2.1",
+   "label": "#02-01 · Static or dynamic",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "A pile kept in an array of 6 places",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the call that can fail when the pile is full",
+         "o": [
+          "push",
+          "peek",
+          "pop",
+          "isEmpty"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "A pop fails on an empty stack. Which call fails on a full one?"
+          },
+          {
+           "v": 1,
+           "say": "A peek fails on an empty stack. Which call fails on a full one?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the name of that error",
+         "a": [
+          "overflow",
+          "stackoverflow",
+          "anoverflow"
+         ],
+         "d": "overflow",
+         "t": [
+          {
+           "v": "underflow",
+           "say": "Underflow is a pop from an empty stack. This stack is full."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "why": "The seventh push finds no place: overflow."
+    }
+   ]
+  },
+  {
+   "from": "B2.3.4",
+   "label": "#03-04 · Functions",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The stack of unfinished calls, while `count()` runs",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the call at the bottom of the stack",
+         "a": [
+          "main",
+          "main()"
+         ],
+         "d": "main",
+         "t": [
+          {
+           "v": "count",
+           "say": "`count()` was called last, so it is on top."
+          },
+          {
+           "v": "count()",
+           "say": "`count()` was called last, so it is on top."
+          },
+          {
+           "v": "party",
+           "say": "`party()` is in the middle: `main` called it."
+          },
+          {
+           "v": "party()",
+           "say": "`party()` is in the middle: `main` called it."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "why": "It was called first, so it is at the bottom and finishes last."
+    }
+   ]
+  },
+  {
+   "from": "A1.3.4",
+   "label": "Blk A1 #03-04 · Interrupts",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "Three unfinished jobs, in the order in which they are finished",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the order",
+         "o": [
+          "video, keyboard, network card",
+          "network card, keyboard, video",
+          "keyboard, network card, video"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That is the order in which they started. The job that was interrupted last is picked up first."
+          },
+          {
+           "v": 2,
+           "say": "The network card interrupted last, so it is served first. Then the CPU goes back to the keyboard."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The job that was interrupted last is picked up first."
+    }
+   ]
+  },
+  {
+   "from": "B2.4.1",
+   "label": "#04-01 · Big O",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "What a pop costs",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "steps from a pile of 4,000",
+         "a": 1,
+         "t": [
+          {
+           "v": 4000,
+           "say": "A pop touches only the top stool, whatever lies under it."
+          },
+          {
+           "v": 1000,
+           "say": "A pop touches only the top stool, whatever lies under it."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "so a pop is",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "The steps do not grow with the pile: 1 step for 4 stools, and 1 step for 4,000."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "relak": [
+  {
+   "say": "Haw flakes and bangles: which end is the top?",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Bangles: the end by the hand, because the last bangle put on is the first to come off. Haw flakes: the end where the paper is torn open. A roll that is opened at both ends is no longer a stack."
+    }
+   ]
+  },
+  {
+   "say": "Four stools: three orders that cannot happen",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Number the stools 1 to 4 in the order in which they go on. The ten orders are 1 4 2 3, 2 4 1 3, 3 1 2 4, 3 1 4 2, 3 4 1 2, 4 1 2 3, 4 1 3 2, 4 2 1 3, 4 2 3 1 and 4 3 1 2. In each of them a stool comes home, and later two stools with lower numbers come home with the lower one first."
+    }
+   ]
+  }
+ ],
+ "bye": [
+  {
+   "say": "At the canteen: who is served first, the first to come or the last?",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The first to come. A queue is first in, first out."
+    }
+   ]
+  }
+ ]
+}

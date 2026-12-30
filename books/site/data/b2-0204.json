@@ -1,0 +1,2306 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B2.2.4",
+ "door": "B2-0204",
+ "block": "B2",
+ "floor": 2,
+ "flat": 4,
+ "title": "Queues: first in, first out",
+ "level": "SL and HL",
+ "pages": 6,
+ "goals": [
+  "say what a queue is: two ends, and first in, first out",
+  "trace enqueue, dequeue, front and isEmpty, in Python and in Java",
+  "tell a queue from a stack on the same calls",
+  "decide whether a queue fits a job, with a reason from the job"
+ ],
+ "can": [
+  "trace enqueue and dequeue",
+  "use front and isEmpty",
+  "tell a queue from a stack",
+  "say when a queue fits"
+ ],
+ "marks": {
+  "stairs": 41,
+  "doors": 6,
+  "letters": 4,
+  "flat": 51
+ },
+ "next": "B2.2",
+ "agak": [
+  {
+   "say": "Six teams and matches of 5 minutes: the wait of a team that has just lost",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 20,
+       "u": "minutes",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "With six teams a loser sits out 4 matches. The table on the last page gives it."
+  },
+  {
+   "say": "Three teams in one line: the orders in which they can come on court",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 1,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "A queue gives the teams back in the order in which they joined, and in no other. Question 6 settles it."
+  },
+  {
+   "say": "A Python list of 1,000 teams: the teams that move when the front one is taken out",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 999,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "Every team behind the front one moves up one place. Question 9 settles it."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The teams come in the order White, Red, Green, Blue",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "seq",
+       "l": "line 6 prints",
+       "a": [
+        "White",
+        "4"
+       ],
+       "t": [
+        {
+         "v": [
+          "Blue",
+          "4"
+         ],
+         "say": "Line 6 prints the front of the queue: the team that joined first."
+        },
+        {
+         "v": [
+          "Red",
+          "4"
+         ],
+         "say": "That was the first evening. This evening White came first."
+        }
+       ]
+      },
+      {
+       "k": "seq",
+       "l": "the order on court",
+       "a": [
+        "White",
+        "Red",
+        "Green",
+        "Blue"
+       ],
+       "t": [
+        {
+         "v": [
+          "Blue",
+          "Green",
+          "Red",
+          "White"
+         ],
+         "say": "That is the order of a stack. A queue gives the teams back in the order in which they joined."
+        },
+        {
+         "v": [
+          "Red",
+          "Blue",
+          "Green",
+          "White"
+         ],
+         "say": "That was the first evening. This evening White came first."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The teams come on court in the order in which they joined the line: first in, first out."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The four empty rows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "after line 5: the queue, front first",
+         "a": [
+          "Blue"
+         ],
+         "t": [
+          {
+           "v": [
+            "Red"
+           ],
+           "say": "A dequeue takes the front team, Red, which joined first. Which team is left?"
+          },
+          {
+           "v": [
+            "Red",
+            "Blue"
+           ],
+           "say": "Line 5 takes a team off the queue and prints it."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "after line 5: printed",
+         "a": [
+          "red",
+          "\"red\"",
+          "'red'"
+         ],
+         "d": "Red",
+         "t": [
+          {
+           "v": "blue",
+           "say": "A dequeue gives the team at the front: the one that joined first."
+          },
+          {
+           "v": "nothing",
+           "say": "Line 5 prints what the dequeue gives back."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "seq",
+         "l": "after line 7: the queue, front first",
+         "a": [
+          "Blue",
+          "Green",
+          "White"
+         ],
+         "t": [
+          {
+           "v": [
+            "White",
+            "Green",
+            "Blue"
+           ],
+           "say": "Write the queue with its front on the left: the team that joined first."
+          },
+          {
+           "v": [
+            "Red",
+            "Blue",
+            "Green",
+            "White"
+           ],
+           "say": "Line 5 took Red off. It is no longer in the queue."
+          },
+          {
+           "v": [
+            "Red",
+            "Green",
+            "White"
+           ],
+           "say": "The dequeue of line 5 took the front team, Red. Blue stayed."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "after line 7: printed",
+         "a": [
+          "nothing",
+          "none",
+          "no",
+          "-"
+         ],
+         "d": "nothing",
+         "t": [
+          {
+           "v": "red",
+           "say": "That was printed by line 5. Lines 6 and 7 print nothing."
+          },
+          {
+           "v": "white",
+           "say": "Lines 6 and 7 only enqueue. Nothing is printed until line 8."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "after line 8: the queue, front first",
+         "a": [
+          "Green",
+          "White"
+         ],
+         "t": [
+          {
+           "v": [
+            "White",
+            "Green"
+           ],
+           "say": "Write the queue with its front on the left: the team that joined first."
+          },
+          {
+           "v": [
+            "Blue",
+            "Green"
+           ],
+           "say": "A dequeue takes the front team, Blue. White, at the back, stays."
+          },
+          {
+           "v": [
+            "Blue",
+            "Green",
+            "White"
+           ],
+           "say": "Line 8 takes the front team off the queue."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "after line 8: printed",
+         "a": [
+          "blue",
+          "\"blue\"",
+          "'blue'"
+         ],
+         "d": "Blue",
+         "t": [
+          {
+           "v": "white",
+           "say": "A dequeue gives the front team, not the newest one. That would be a stack."
+          },
+          {
+           "v": "red",
+           "say": "Line 5 took Red off. Which team is at the front now?"
+          },
+          {
+           "v": "green",
+           "say": "Blue joined before Green, so Blue is at the front."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "seq",
+         "l": "after line 9: the queue, front first",
+         "a": [
+          "White"
+         ],
+         "t": [
+          {
+           "v": [
+            "Green"
+           ],
+           "say": "A dequeue takes the front team, Green. Which team stays?"
+          },
+          {
+           "v": [
+            "Green",
+            "White"
+           ],
+           "say": "Line 9 takes the front team off the queue."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "after line 9: printed",
+         "a": [
+          "green",
+          "\"green\"",
+          "'green'"
+         ],
+         "d": "Green",
+         "t": [
+          {
+           "v": "white",
+           "say": "White joined after Green, so Green is at the front."
+          },
+          {
+           "v": "blue",
+           "say": "Line 8 took Blue off. Which team is at the front now?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "after line",
+        "the queue, front first",
+        "printed"
+       ],
+       "rows": [
+        [
+         "4",
+         "Red, Blue",
+         "nothing"
+        ],
+        [
+         "5",
+         "Blue",
+         "Red"
+        ],
+        [
+         "7",
+         "Blue, Green, White",
+         "nothing"
+        ],
+        [
+         "8",
+         "Green, White",
+         "Blue"
+        ],
+        [
+         "9",
+         "White",
+         "Green"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Line 10, the front",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 10 prints",
+         "a": [
+          "white",
+          "\"white\"",
+          "'white'"
+         ],
+         "d": "White",
+         "t": [
+          {
+           "v": "green",
+           "say": "Line 9 took Green off. Which team is at the front now?"
+          },
+          {
+           "v": "nothing",
+           "say": "Line 10 prints the team at the front of the queue."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "`len(queue)` after line 10",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "front takes nothing off. White is still in the queue."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "front gives the item at the front and leaves it in the queue."
+    }
+   ],
+   "tag": "the calls",
+   "keeps": "the teams and the four calls"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The two rows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "helper A: the three takes",
+         "a": [
+          "Blue",
+          "Green",
+          "Red"
+         ],
+         "t": [
+          {
+           "v": [
+            "Red",
+            "Blue",
+            "Green"
+           ],
+           "say": "That is helper B. `pop()` takes the last item of the list: the team that came last."
+          },
+          {
+           "v": [
+            "Green",
+            "Blue",
+            "Red"
+           ],
+           "say": "The first take comes before Green is added. Of Red and Blue, `pop()` takes the newer one."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "helper B: the three takes",
+         "a": [
+          "Red",
+          "Blue",
+          "Green"
+         ],
+         "t": [
+          {
+           "v": [
+            "Blue",
+            "Green",
+            "Red"
+           ],
+           "say": "That is helper A. `popleft()` takes the item at the front: the team that came first."
+          },
+          {
+           "v": [
+            "Red",
+            "Green",
+            "Blue"
+           ],
+           "say": "After the first take, Blue is at the front. Green joins behind it."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The helper who serves the team that has waited longest",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "which helper",
+         "o": [
+          "A",
+          "B"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Helper A takes the newest team each time. Red came first and is taken last."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "its rule, for short",
+         "a": [
+          "fifo",
+          "firstin,firstout",
+          "firstinfirstout",
+          "first-in,first-out",
+          "first-infirst-out",
+          "f.i.f.o."
+         ],
+         "d": "FIFO",
+         "t": [
+          {
+           "v": "lifo",
+           "say": "LIFO is last in, first out: a stack. Helper B takes the team that came first."
+          },
+          {
+           "v": "filo",
+           "say": "First in, last out is a stack. Helper B takes the team that came first."
+          },
+          {
+           "v": "queue",
+           "say": "That is the structure. Its rule has a short name of four letters."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Helper A is a stack: at each take it gives the team that came last."
+    }
+   ],
+   "tag": "the structure",
+   "keeps": "the same six calls"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The order on court, with `queue.pop()`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the order on court",
+         "a": [
+          "White",
+          "Green",
+          "Blue",
+          "Red"
+         ],
+         "t": [
+          {
+           "v": [
+            "Red",
+            "Blue",
+            "Green",
+            "White"
+           ],
+           "say": "That is the order with `popleft()`. On a deque, `pop()` takes from the other end."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "No error message, and a wrong order",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the queue has become a",
+         "a": [
+          "stack",
+          "astack",
+          "lifo"
+         ],
+         "d": "stack",
+         "t": [
+          {
+           "v": "queue",
+           "say": "A queue serves the team that came first. This one serves the newest team first."
+          },
+          {
+           "v": "list",
+           "say": "It is a deque still. Which structure serves the newest item first?"
+          },
+          {
+           "v": "deque",
+           "say": "It is a deque still. Which structure serves the newest item first?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "the team that should complain",
+         "a": [
+          "red",
+          "\"red\"",
+          "'red'"
+         ],
+         "d": "Red",
+         "t": [
+          {
+           "v": "white",
+           "say": "White came last and plays first. Which team came first and now plays last?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "`pop()` takes the newest team from the back. Red came first and plays last."
+    },
+    {
+     "say": "Python's silence or Java's refusal",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Java's refusal.** The mistake is found before the program runs, and at the line that has it. Python runs and gives a wrong order with no message, so the mistake is found only if someone checks the output."
+      }
+     ],
+     "p": "c",
+     "why": "For `queue.pop()` on a `Queue<String>`, the Java compiler says: cannot find symbol."
+    }
+   ],
+   "tag": "one call",
+   "keeps": "the worked program",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The next three lines",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the second line printed",
+         "a": [
+          "bluevgreen"
+         ],
+         "d": "Blue v Green",
+         "t": [
+          {
+           "v": "redvgreen",
+           "say": "Blue won match 1. The winner stays on, and Red joins the back of the line."
+          },
+          {
+           "v": "greenvblue",
+           "say": "The match is right. Line 13 prints the team that stays on court first."
+          },
+          {
+           "v": "bluevred",
+           "say": "Red lost, so it joins the back of the line. The team at the front comes on."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "the third line",
+         "a": [
+          "bluevwhite"
+         ],
+         "d": "Blue v White",
+         "t": [
+          {
+           "v": "bluevred",
+           "say": "Red joined the back, behind Gold. Which team is at the front of the line?"
+          },
+          {
+           "v": "greenvwhite",
+           "say": "Blue won again, so Blue stays on court."
+          },
+          {
+           "v": "whitevblue",
+           "say": "The match is right. Line 13 prints the team that stays on court first."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "the fourth line",
+         "a": [
+          "whitevgold"
+         ],
+         "d": "White v Gold",
+         "t": [
+          {
+           "v": "bluevgold",
+           "say": "White won match 3, so White stays and Blue joins the back."
+          },
+          {
+           "v": "whitevred",
+           "say": "Gold is in front of Red: it has waited since the start."
+          },
+          {
+           "v": "goldvwhite",
+           "say": "The match is right. Line 13 prints the team that stays on court first."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The winners are Blue, Blue and White. Each loser joins the back, and the team at the front comes on."
+    },
+    {
+     "say": "The queue after the loop",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the queue, front first",
+         "a": [
+          "Red",
+          "Green",
+          "Blue"
+         ],
+         "t": [
+          {
+           "v": [
+            "Blue",
+            "Green",
+            "Red"
+           ],
+           "say": "Write the queue with its front on the left: the team that has waited longest."
+          },
+          {
+           "v": [
+            "Gold",
+            "Red",
+            "Green",
+            "Blue"
+           ],
+           "say": "Gold came on for the last match that is printed. It is on court, not in the line."
+          },
+          {
+           "v": [
+            "Green",
+            "White",
+            "Gold"
+           ],
+           "say": "That is the queue at the start. Each match takes one team from the front and puts one at the back."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "How long Red sits out",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "matches that Red sits out",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Three teams were in front of Red when it joined the back, and one comes on for each match."
+          },
+          {
+           "v": 5,
+           "say": "Five teams take turns, and two of them are on court."
+          },
+          {
+           "v": 2,
+           "say": "Count the teams in front of Red when it joins the back: one comes on for each match."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "minutes that it waits",
+         "a": 15,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 20,
+           "say": "That would be 4 matches. Count the teams in front of Red when it joins the back."
+          },
+          {
+           "v": 10,
+           "say": "That would be 2 matches. Count the teams in front of Red when it joins the back."
+          },
+          {
+           "v": 3,
+           "say": "That is the number of matches. A match lasts 5 minutes."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Green, White and Gold are in front of Red, and one of them comes on for each match. Red is at the front again after match 4, so it plays in match 5."
+    }
+   ],
+   "tag": "the rule",
+   "keeps": "the queue and its calls"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The winners of matches 1 to 4",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the winners",
+         "a": [
+          "Red",
+          "Gold",
+          "Gold",
+          "White"
+         ],
+         "t": [
+          {
+           "v": [
+            "Red",
+            "Red",
+            "Gold",
+            "Gold"
+           ],
+           "say": "Those teams stayed on for each match. The winner of a match is the team that stays on for the next one."
+          },
+          {
+           "v": [
+            "Blue",
+            "Gold",
+            "Green",
+            "White"
+           ],
+           "say": "Those teams came on from the line. The winner of a match is named first in the next match."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The team named first in the next match is the winner."
+    },
+    {
+     "say": "The line at the start",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "three teams, front first",
+         "a": [
+          "Gold",
+          "Green",
+          "White"
+         ],
+         "t": [
+          {
+           "v": [
+            "White",
+            "Green",
+            "Gold"
+           ],
+           "say": "Front first. The team that came on for match 2 was at the front."
+          },
+          {
+           "v": [
+            "Blue",
+            "Gold",
+            "Green"
+           ],
+           "say": "Blue played in match 1, so it was on court. Three other teams waited."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The teams that come on in matches 2, 3 and 4 are the line at the start, front first."
+    },
+    {
+     "say": "The team that comes on after match 5",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the team",
+         "a": [
+          "red",
+          "\"red\"",
+          "'red'"
+         ],
+         "d": "Red",
+         "t": [
+          {
+           "v": "blue",
+           "say": "Blue plays in match 5, so it is on court. Which team has waited longest in the line?"
+          },
+          {
+           "v": "gold",
+           "say": "Gold lost match 4, so it is at the back of the line."
+          },
+          {
+           "v": "green",
+           "say": "Green lost match 3. A team that lost earlier is in front of it."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "it lost match",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Blue lost match 1, and it has come on again already, in match 5."
+          },
+          {
+           "v": 3,
+           "say": "Green lost match 3. The team at the front lost before that."
+          },
+          {
+           "v": 5,
+           "say": "The loser of match 5 joins the back of the line. The team that comes on is at the front."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Blue lost match 1 and came on again in match 5. The next loser in the line is the one of match 2."
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "the rule of question 4"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "One tick in each row",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Red, Blue, Green",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "It is the order in which they joined, and a queue gives exactly that order."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Red, Green, Blue",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Green would pass Blue, which joined before it. In one line no team passes another."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Blue, Red, Green",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Blue would pass Red, which stands in front of it."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Blue, Green, Red",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Red is at the front of the line, so no team comes on before it."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Green, Red, Blue",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Green joined last. On a stack it could leave first. In a queue two teams stand in front of it."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Green, Blue, Red",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That is the order of a stack: last in, first out."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Why a queue gives so few orders",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "In one line no team can pass a team that joined before it, so the teams leave in the order in which they joined: one order only. On a stack a late stool can go home before an early one."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "A second line at the other gate",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "orders that can happen now",
+         "a": 3,
+         "t": [
+          {
+           "v": 6,
+           "say": "Red and Blue are still in one line, so Blue cannot come on before Red."
+          },
+          {
+           "v": 2,
+           "say": "Green can come on first, between Red and Blue, or last."
+          },
+          {
+           "v": 1,
+           "say": "Green stands alone in its line, so it can come on before Red, between Red and Blue, or last."
+          },
+          {
+           "v": 5,
+           "say": "That is the count for three stools on a stack. Here, count the places that Green can take."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the order that you wrote",
+         "o": [
+          "Red, Blue, Green",
+          "Red, Green, Blue",
+          "Blue, Red, Green",
+          "Blue, Green, Red",
+          "Green, Red, Blue",
+          "Green, Blue, Red"
+         ],
+         "a": [
+          2,
+          3,
+          5
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That order could happen with one line, and it still can."
+          },
+          {
+           "v": 1,
+           "say": "Green waits alone at the other gate, so it may come on between Red and Blue."
+          },
+          {
+           "v": 4,
+           "say": "Green is at the front of its own line, so it may come on first."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Red and Blue are still in one line, so Red comes on before Blue. Any order with Blue before Red cannot happen."
+    }
+   ],
+   "tag": "the order asked for",
+   "keeps": "three teams, joined in one order"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Translate",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The three empty places",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "Java for `queue.append(\"Pink\")`",
+         "a": [
+          "queue.add(\"pink\");",
+          "queue.add(\"pink\")",
+          "queue.offer(\"pink\");",
+          "queue.offer(\"pink\")"
+         ],
+         "d": "queue.add(\"Pink\");",
+         "t": [
+          {
+           "v": "queue.append(\"pink\");",
+           "say": "A Java `Queue` has no `append`. The table of the four calls has the word."
+          },
+          {
+           "v": "queue.append(\"pink\")",
+           "say": "A Java `Queue` has no `append`. The table of the four calls has the word."
+          },
+          {
+           "v": "queue.push(\"pink\");",
+           "say": "A `Queue` has no `push`: that is the stack's word. The table of the four calls has the queue's."
+          },
+          {
+           "v": "queue.add(pink);",
+           "say": "The name of the team is text: keep its quote marks."
+          },
+          {
+           "v": "queue.add('pink');",
+           "say": "In Java a string takes double quote marks."
+          },
+          {
+           "v": "queue.enqueue(\"pink\");",
+           "say": "Enqueue is the name of the idea. The table of the four calls has Java's word for it."
+          }
+         ],
+         "w": "wide"
+        }
+       ],
+       "why": "No mark is lost for a missing semicolon here."
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "Python for `String team = queue.peek();`",
+         "a": [
+          "team=queue[0]"
+         ],
+         "d": "team = queue[0]",
+         "t": [
+          {
+           "v": "team=queue.popleft()",
+           "say": "A dequeue takes the team off. `peek` only looks."
+          },
+          {
+           "v": "team=queue.peek()",
+           "say": "A Python deque has no `peek`. The table of the four calls shows what to write."
+          },
+          {
+           "v": "team=queue[-1]",
+           "say": "Index −1 is the back of the queue. The front is the first item."
+          },
+          {
+           "v": "queue[0]",
+           "say": "Give the value to `team`, as the Java line does."
+          },
+          {
+           "v": "stringteam=queue[0]",
+           "say": "Python does not name the type. Leave out `String`."
+          }
+         ],
+         "w": "wide"
+        },
+        {
+         "k": "text",
+         "l": "Python for `String team = queue.poll();`",
+         "a": [
+          "team=queue.popleft()"
+         ],
+         "d": "team = queue.popleft()",
+         "t": [
+          {
+           "v": "team=queue.pop()",
+           "say": "On a deque, `pop()` takes from the back. The table of the four calls has the call for the front."
+          },
+          {
+           "v": "team=queue.poll()",
+           "say": "A Python deque has no `poll`. The table of the four calls shows what to write."
+          },
+          {
+           "v": "team=queue.pop(0)",
+           "say": "A deque takes no number in `pop`: that is a list's call. The table of the four calls has the deque's."
+          },
+          {
+           "v": "team=queue[0]",
+           "say": "That only looks. `poll` takes the team off the queue."
+          },
+          {
+           "v": "queue.popleft()",
+           "say": "Give the value to `team`, as the Java line does."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The closer translation of `popleft()`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the Java call",
+         "a": [
+          "remove()",
+          "remove",
+          "queue.remove()",
+          "queue.remove();",
+          "remove();"
+         ],
+         "d": "remove()",
+         "t": [
+          {
+           "v": "poll()",
+           "say": "`poll()` gives `null` and goes on. `popleft()` stops the program on an empty queue."
+          },
+          {
+           "v": "poll",
+           "say": "`poll()` gives `null` and goes on. `popleft()` stops the program on an empty queue."
+          },
+          {
+           "v": "peek()",
+           "say": "`peek()` only looks. Which call takes the front item off and stops on an empty queue?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Like `popleft()`, it stops the program when the queue is empty. `poll()` hides the empty queue behind a `null` that the program must test for."
+    }
+   ],
+   "tag": "the language",
+   "keeps": "the queue and the four calls"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 4,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "What the program prints after `show`, `show`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "then it prints",
+         "a": [
+          "wait",
+          "show",
+          "show",
+          "show"
+         ],
+         "t": [
+          {
+           "v": [
+            "wait",
+            "wait",
+            "show",
+            "show"
+           ],
+           "say": "The frames of tick 4 arrive before the test of line 7, so one of them is shown in that tick."
+          },
+          {
+           "v": [
+            "show",
+            "show",
+            "show",
+            "wait"
+           ],
+           "say": "Ticks 1 and 2 show the two frames of tick 1. Tick 3 finds the queue empty."
+          },
+          {
+           "v": [
+            "show",
+            "wait",
+            "show",
+            "show"
+           ],
+           "say": "The first two lines are given. Tick 3 finds the queue empty, and tick 4 brings three frames."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Two frames come at tick 1 and are shown at ticks 1 and 2. Tick 3 finds the queue empty. Three frames come at tick 4, enough for ticks 4, 5 and 6."
+    },
+    {
+     "say": "The line that keeps an empty queue from stopping the program",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "line",
+         "a": 7,
+         "t": [
+          {
+           "v": 8,
+           "say": "Line 8 is the dequeue, which would fail on an empty queue. Which line asks first?"
+          },
+          {
+           "v": 10,
+           "say": "The `else` says what to do when the queue is empty. Which line finds that out?"
+          },
+          {
+           "v": 4,
+           "say": "Line 4 goes through the ticks. Which line asks whether a frame is waiting?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "It is the isEmpty test: the dequeue of line 8 runs only when a frame waits."
+    },
+    {
+     "say": "A stack of frames",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**On a stack:** the third, then the second, then the first: newest first. **Why a queue:** a video must show its frames in the order in which they were made, which is the order in which they arrive. So the frame that has waited longest is shown next."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Count the freezes",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Above line 4 a counter starts at 0, such as `waits = 0`. Under line 11, inside the `else`, it goes up by 1: `waits = waits + 1`. Any name will do, if both lines use it."
+      }
+     ],
+     "p": "d",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "from collections import deque",
+        "frames = deque()",
+        "arrive = [2, 0, 0, 3, 0, 0]",
+        "waits = 0",
+        "for n in arrive:",
+        "    for i in range(n):",
+        "        frames.append(\"frame\")",
+        "    if len(frames) > 0:",
+        "        frames.popleft()",
+        "        print(\"show\")",
+        "    else:",
+        "        print(\"wait\")",
+        "        waits = waits + 1"
+       ],
+       "cap": "The program with its two new lines",
+       "mark": [
+        4,
+        13
+       ]
+      }
+     ],
+     "why": "With these lines the program counts 1 freeze."
+    }
+   ],
+   "tag": "the setting",
+   "keeps": "enqueue and dequeue"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "After `teams.pop(0)`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "\"Blue\" is at index",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Blue was at index 1. The front team has gone, and a list keeps no empty place at its front."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "teams that have moved one place",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Red has left the list. Count the teams behind it."
+          },
+          {
+           "v": 1,
+           "say": "Every team behind Red moves up one place, not Blue alone."
+          },
+          {
+           "v": 0,
+           "say": "A list keeps no empty place at its front, so the teams behind Red all move up."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "With 1,000 teams",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "one `pop(0)` moves",
+         "a": 999,
+         "u": "teams",
+         "t": [
+          {
+           "v": 1000,
+           "say": "The team that leaves does not move up. The teams behind it do."
+          },
+          {
+           "v": 1,
+           "say": "Every team behind the front one moves up one place."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "a deque's `popleft()` moves",
+         "a": [
+          "0",
+          "none",
+          "zero",
+          "nothing",
+          "no",
+          "noteams",
+          "noteam"
+         ],
+         "d": "0",
+         "t": [
+          {
+           "v": "1",
+           "say": "A deque takes its front item off and moves none of the others."
+          },
+          {
+           "v": "999",
+           "say": "That is the list. A deque takes its front item off and moves none of the others."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Why the cost of `pop(0)` matters more on a busy evening",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Each `pop(0)` moves every team that is left, so its cost grows with the length of the line. On a busy evening the line is long: each take is slow, and the takes together cost far more. Twice the teams means about four times the moves. A deque's `popleft()` costs the same however long the line is."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the tools",
+   "keeps": "the line of four teams"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "What line 7 prints",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "line 7 prints",
+         "a": [
+          "Blue",
+          "2",
+          "4"
+         ],
+         "d": "Blue 2 4",
+         "t": [
+          {
+           "v": [
+            "Blue",
+            "2",
+            "2"
+           ],
+           "say": "Nothing was taken out of the list, so its length is the same as at the start."
+          },
+          {
+           "v": [
+            "Green",
+            "2",
+            "4"
+           ],
+           "say": "`team` was read at line 5, when `front` was 1. Line 6 moved `front` on after that."
+          },
+          {
+           "v": [
+            "Blue",
+            "1",
+            "4"
+           ],
+           "say": "Line 6 adds 1 to `front` once more, after Blue is read."
+          },
+          {
+           "v": [
+            "Red",
+            "2",
+            "4"
+           ],
+           "say": "Line 5 reads the next team into `team`, in place of Red."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Still first in, first out?",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the teams leave in the order in which they came",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Red was read first and Blue second: the order in which they joined the list."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "What this way has cost after an evening of 500 teams",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The list still holds every team that has left: after 500 teams, 500 names that will never be used again. The memory is never given back, and the list only grows."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the front",
+   "keeps": "first in, first out"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 10,
+   "page": 5,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "One dequeue",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`needs.popleft()` returns",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "A dequeue takes from the front. The queue is written front first, so the front is on the left."
+          },
+          {
+           "v": 2,
+           "say": "The front is the first number. The 2 stands behind it."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`needs[0]` after that call",
+         "a": 2,
+         "t": [
+          {
+           "v": 4,
+           "say": "The 4 has been taken off. Which number is at the front now?"
+          },
+          {
+           "v": 7,
+           "say": "One student has left. The front is now the second number of the list."
+          },
+          {
+           "v": 3,
+           "say": "The front is at the left of the list as it is written, and one student has left from there."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Why a queue is the right structure for this line",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The students must be seen in the order in which they came: first come, first served."
+      },
+      {
+       "pt": "A queue is first in, first out: a dequeue gives the student who joined first, who has waited longest, and a new student joins at the back."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Code that sees students from the front while the minutes last",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "A loop goes on while the student at the front needs no more than the minutes left."
+      },
+      {
+       "pt": "The front is read without being taken off, and compared with `left`."
+      },
+      {
+       "pt": "A test that the queue is not empty is made before the front is read."
+      },
+      {
+       "pt": "Each student is dequeued, the minutes are taken from `left`, the student is counted, and the count is output after the loop."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "seen = 0",
+        "while len(needs) > 0 and needs[0] <= left:",
+        "    left = left - needs.popleft()",
+        "    seen = seen + 1",
+        "print(seen)"
+       ],
+       "cap": "A model answer in Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "int seen = 0;",
+        "while (!needs.isEmpty() && needs.peek() <= left) {",
+        "    left = left - needs.poll();",
+        "    seen = seen + 1;",
+        "}",
+        "System.out.println(seen);"
+       ],
+       "cap": "The same in Java"
+      },
+      {
+       "t": "p",
+       "x": "The two tests the other way round, `needs[0] <= left and len(needs) > 0`, read the front of an empty queue and stop the program once every student is seen: no third mark. A test inside the loop with a `break` earns the marks too. With 10 minutes the code outputs 2."
+      }
+     ]
+    },
+    {
+     "say": "A rule of \"shortest first\"",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What it changes.** The students who need 1, 2, 3 and 4 minutes are seen: four students in the 10 minutes, where first come, first served sees two."
+      },
+      {
+       "pt": "**One reason against it.** It is not fair to those who came early: the student who needs 7 minutes came third and is seen last or not at all, and never if short questions keep coming. Or: each student must say how long a question takes before asking it."
+      }
+     ],
+     "p": "d"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 4,
+   "form": "Compare",
+   "marks": 2,
+   "page": 5,
+   "parts": [
+    {
+     "say": "Five lines at the supermarket, one line at the bank",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "five lines: can a later shopper be served before you?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Each line is fair by itself. A shopper who joins a faster line after you can still reach a cashier first."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "and with one line?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "One line is one queue: whoever joined first is called first, whichever counter is free."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**A view with its cost.** One line is better for the shopper: nobody who came later is served first, and one slow customer delays everybody a little and not one line a lot. It costs the shop floor space for one long line, and a line that looks long may turn shoppers away."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Predict",
+   "marks": 2,
+   "page": 5,
+   "parts": [
+    {
+     "say": "Results day: 3,000 students and a server that answers 100 requests a second",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the last student waits",
+         "a": 30,
+         "u": "seconds",
+         "t": [
+          {
+           "v": 300,
+           "say": "The server answers 100 requests each second: 3,000 ÷ 100."
+          },
+          {
+           "v": 3000,
+           "say": "That is the number of students. The server answers 100 of them each second."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "with a second server",
+         "a": 15,
+         "u": "seconds",
+         "t": [
+          {
+           "v": 60,
+           "say": "Two servers answer 200 requests a second, so the wait gets shorter."
+          },
+          {
+           "v": 30,
+           "say": "Two servers answer 200 requests a second."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**A choice with a reason.** A fair answer weighs the cost against the wait. A wait of half a minute once a year may be fine if the page says \"you are in the queue\". Or a second server can be rented for that day only."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "A fair line, and a team that gets three minutes each time",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the rule that does it",
+         "o": [
+          "the queue",
+          "winner stays"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The queue only decides who comes on next, and it treats every team alike. Which rule lets one team play on and on?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**One change, and its cost.** Both teams leave after each match, or a team leaves after two wins in a row. The best team then waits in the line like the others and plays less."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A dequeue gives back the item that joined last.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A dequeue gives back the item that joined first: the one that has waited longest."
+    }
+   ]
+  },
+  {
+   "say": "front takes the first item out of the queue.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "front gives the first item and leaves it in the queue. A dequeue takes it out."
+    }
+   ]
+  },
+  {
+   "say": "A queue has one open end, like a stack.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A queue has two ends: items join at the back and leave from the front."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.3.3",
+   "label": "Blk A1 #03-03 · Scheduling",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "Round robin: three jobs, and a turn of 2 ms",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the jobs in the order in which they finish",
+         "a": [
+          "P2",
+          "P1",
+          "P3"
+         ],
+         "t": [
+          {
+           "v": [
+            "P1",
+            "P2",
+            "P3"
+           ],
+           "say": "P1 needs 3 ms and its turn is 2 ms, so it is not finished. It joins the back with 1 ms left."
+          },
+          {
+           "v": [
+            "P2",
+            "P3",
+            "P1"
+           ],
+           "say": "P3 needs 4 ms. After its first 2 ms it joins the back, behind P1."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "P1 runs 2 ms and joins the back with 1 ms left. P2 finishes. P3 runs 2 ms and joins the back. P1 finishes, then P3."
+    }
+   ]
+  },
+  {
+   "from": "B2.2.3",
+   "label": "#02-03 · Stacks",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "Two stacks as one queue",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the team that went onto A first comes off B",
+         "a": [
+          "first",
+          "1st"
+         ],
+         "d": "first",
+         "t": [
+          {
+           "v": "last",
+           "say": "From A it would come off last. The move to B turns the order round, so where is it now?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "why": "Moving every item from one stack to another reverses the order, so the oldest item is on top of B: first in, first out."
+    }
+   ]
+  },
+  {
+   "from": "B2.4.1",
+   "label": "#04-01 · Big O",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "What each way of taking the front costs",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a deque's `popleft()` is",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "The steps do not grow with the line: one step for 4 teams, and one step for 4,000."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a list's `pop(0)` is",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "It moves n − 1 teams, so its steps grow with the length of the list."
+          },
+          {
+           "v": 4,
+           "say": "One `pop(0)` moves n − 1 teams, so one call is O(n). It is emptying the whole list that way that grows like n²."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.3.3",
+   "label": "#03-03 · Loops",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "A loop that never ends",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Each pass takes one team out and puts one team in, so the length of the queue never changes and never reaches 0: the test stays true."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "relak": [
+  {
+   "say": "How long a loser sits out",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "With n teams a loser sits out n − 2 matches. When it joins the back, the n − 2 teams that were waiting are all in front of it, and one of them comes on for each match."
+    }
+   ]
+  },
+  {
+   "say": "With 12 teams, is it time for a second court?",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Open. With 12 teams a loser waits 50 minutes. Two courts of 6 teams each cut the wait to 20 minutes."
+    }
+   ]
+  }
+ ]
+}

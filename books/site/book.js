@@ -152,7 +152,10 @@
     if (f.k === 'pick') return parseInt(t, 10);
     if (f.k === 'text' && f.exact) return t.replace(/\s+/g, ' '); // capital letters and spaces count: a run of spaces is one space
     if (f.k === 'text') return loose(t);
-    return t.toLowerCase().replace(/\u2212/g, '-').split(/[\s,;]+/).filter(Boolean); // seq, own
+    // seq, own: a row may be typed as a program shows a list, with brackets round it and quotes round each item
+    t = t.toLowerCase().replace(/\u2212/g, '-');
+    if (/^[\[({].*[\])}]$/.test(t)) t = t.slice(1, -1);
+    return t.split(/[\s,;]+/).filter(Boolean).map(function (x) { var q = /^(["'])(.+)\1$/.exec(x); return q ? q[2] : x; });
   }
   function same(a, b) {
     if (Array.isArray(a)) return Array.isArray(b) && a.length === b.length && a.every(function (x, i) { return String(x).toLowerCase() === String(b[i]).toLowerCase(); });

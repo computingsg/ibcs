@@ -1,0 +1,1476 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B2.2.1",
+ "door": "B2-0201",
+ "block": "B2",
+ "floor": 2,
+ "flat": 1,
+ "title": "Static vs dynamic data structures",
+ "level": "SL and HL",
+ "pages": 4,
+ "goals": [
+  "say what is fixed in a static data structure, and what changes in a dynamic one",
+  "trace both kinds through the same events, in Python and in Java",
+  "compare what each kind costs in memory, in time and in risk",
+  "choose one for a job, and give a reason that comes from the job"
+ ],
+ "can": [
+  "say what is fixed",
+  "trace both kinds",
+  "compare the costs",
+  "choose, with a reason"
+ ],
+ "marks": {
+  "stairs": 25,
+  "doors": 6,
+  "letters": 3,
+  "flat": 34
+ },
+ "next": "B2.2.2",
+ "agak": [
+  {
+   "say": "Three friends, three cages",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "trees",
+        "poles"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "Three cages need no poles: each owner picks a branch, and nothing has to be built or counted first."
+  },
+  {
+   "say": "A judge must find bird 217",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "trees",
+        "poles"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "Bird 217 is on pole 217, so the judge walks straight to it. On trees the judge would have to look at every cage."
+  },
+  {
+   "say": "Six poles, six cages, and cage 7 comes",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "There is no pole for it. The row has six places and cannot make a seventh by itself: the cage goes to a tree, or home. Question 2 shows what a program does."
+    }
+   ],
+   "p": "c"
+  }
+ ],
+ "turn": [
+  {
+   "say": "Without lines 7 and 8",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "`len(poles)`",
+       "a": 6,
+       "t": [
+        {
+         "v": 3,
+         "say": "That is the number of birds. `len` counts the places, and an empty pole is a place too."
+        },
+        {
+         "v": 5,
+         "say": "Line 7 is left out, and no line takes a pole away. The row has the six places of line 1."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "`len(tree)`",
+       "a": 3,
+       "t": [
+        {
+         "v": 2,
+         "say": "Line 8 is left out, so the shama is still in the list."
+        },
+        {
+         "v": 6,
+         "say": "`tree` has a place only for each bird that is in it."
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "l": "`tree[1]`",
+       "a": [
+        "shama",
+        "\"shama\"",
+        "'shama'"
+       ],
+       "d": "\"shama\"",
+       "t": [
+        {
+         "v": "dove",
+         "say": "Count from 0: `tree[0]` is the dove."
+        },
+        {
+         "v": "white-eye",
+         "say": "The shama stays now, so the white-eye is at index 2."
+        },
+        {
+         "v": "none",
+         "say": "`tree` has no empty places. Line 8 is left out, so the shama is still at index 1."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The row keeps six places whatever the birds do. The tree has one place for each bird, so three."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The two empty rows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the dove goes home: `len(poles)`",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "The pole is emptied, not taken away. The row keeps its six places."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the dove goes home: empty poles",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Pole 0 is empty now as well: one more than in the first row."
+          },
+          {
+           "v": 2,
+           "say": "Count the poles that hold no bird: 0, 1, 3 and 5."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the dove goes home: `len(tree)`",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "The list closes up when the dove leaves, so it has one place fewer."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the dove goes home: white-eye in `poles`",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Nothing moves in `poles`. An emptied pole stays where it is, and so does the white-eye."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the dove goes home: white-eye in `tree`",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "The dove was at index 0. When it leaves, every bird behind it moves one place to the front."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a shama comes: `len(poles)`",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "The shama takes pole 0, which was empty. No pole is added."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a shama comes: empty poles",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "The shama takes pole 0, so one pole fewer is empty."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a shama comes: `len(tree)`",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "`append` adds a place at the end, for the shama."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a shama comes: white-eye in `poles`",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "Nothing moves in `poles`. The shama goes to pole 0, and the white-eye stays on pole 4."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a shama comes: white-eye in `tree`",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "`append` puts the shama at the end of the list. Nothing in front of it moves."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "what happens",
+        "`len(poles)`",
+        "empty poles",
+        "`len(tree)`",
+        "white-eye in `poles`",
+        "white-eye in `tree`"
+       ],
+       "rows": [
+        [
+         "A bulbul comes, to pole 2.",
+         "6",
+         "3",
+         "3",
+         "4",
+         "1"
+        ],
+        [
+         "The dove goes home.",
+         "6",
+         "4",
+         "2",
+         "4",
+         "0"
+        ],
+        [
+         "A shama comes, to pole 0.",
+         "6",
+         "3",
+         "3",
+         "4",
+         "0"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "What the dove's going did to the white-eye's place in each record",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "In `poles` nothing moved: the white-eye is still at index 4. In `tree` it moved from index 1 to index 0, because the list closed up when the dove left."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the record",
+   "keeps": "the morning and its three events"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The seventh cage, in the list and in the row",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`len(tree)` after the append",
+         "a": 7,
+         "t": [
+          {
+           "v": 6,
+           "say": "The list had six names, and `append` adds a place for one more."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the Java message: `Index`",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "The indexes start at 0, so a seventh place would have index 6. Java names the index that the program asked for."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the Java message: `for length`",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "The array still has six places. That is why index 6 is out of bounds."
+          },
+          {
+           "v": 5,
+           "say": "The length counts the places: six. The last index is 5."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Python stops too: `IndexError: list assignment index out of range`."
+    },
+    {
+     "say": "The gecko's `append`, and why it is worse than the message",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`len(poles)`",
+         "a": 7,
+         "t": [
+          {
+           "v": 6,
+           "say": "A Python list does not guard its size. `append` gives it a seventh place, and no message comes."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The message is loud: the program stops, and somebody finds out. The `append` is silent: the record now has seven places and the field has six poles, so the record is wrong and nobody is told."
+      }
+     ],
+     "p": "b",
+     "why": "A Java array has no `append`: `poles.append(\"dove\")` does not compile."
+    }
+   ],
+   "tag": "one cage too many",
+   "keeps": "six poles, all taken",
+   "bug": true
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The table for three mornings",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a wet Tuesday: empty places in `poles`",
+         "a": 26,
+         "t": [
+          {
+           "v": 4,
+           "say": "That is the number of cages. Of the 30 places, how many hold nothing?"
+          },
+          {
+           "v": 0,
+           "say": "Only 4 of the 30 places are taken. The others stand empty."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a wet Tuesday: cages `poles` cannot take",
+         "a": 0,
+         "t": [
+          {
+           "v": 26,
+           "say": "Those are the empty places. Every one of the 4 cages gets a place."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a wet Tuesday: places in `tree`",
+         "a": 4,
+         "t": [
+          {
+           "v": 30,
+           "say": "`tree` is dynamic: it has a place only for each cage that came."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a Sunday: empty places in `poles`",
+         "a": 0
+        },
+        {
+         "k": "num",
+         "l": "a Sunday: cages `poles` cannot take",
+         "a": 0
+        },
+        {
+         "k": "num",
+         "l": "a Sunday: places in `tree`",
+         "a": 30
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a competition: empty places in `poles`",
+         "a": 0,
+         "t": [
+          {
+           "v": -15,
+           "say": "A count of places cannot go below 0. The cages that do not fit go in the next column."
+          },
+          {
+           "v": 15,
+           "say": "All 30 places are taken. The 15 are the cages that do not fit."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a competition: cages `poles` cannot take",
+         "a": 15,
+         "t": [
+          {
+           "v": 45,
+           "say": "The first 30 cages get a place. How many are left?"
+          },
+          {
+           "v": 0,
+           "say": "A static record of 30 places cannot make a 31st."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a competition: places in `tree`",
+         "a": 45,
+         "t": [
+          {
+           "v": 30,
+           "say": "`tree` is not held to 30. It grows by one place for each cage."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the morning",
+        "cages that come",
+        "empty places in `poles`",
+        "cages `poles` cannot take",
+        "places in `tree`"
+       ],
+       "rows": [
+        [
+         "a wet Tuesday",
+         "4",
+         "26",
+         "0",
+         "4"
+        ],
+        [
+         "a Sunday",
+         "30",
+         "0",
+         "0",
+         "30"
+        ],
+        [
+         "a competition",
+         "45",
+         "0",
+         "15",
+         "45"
+        ]
+       ]
+      }
+     ],
+     "why": "The static record always has 30 places: 26 stand empty on the Tuesday, and 15 cages have no place at the competition. The list has as many places as cages, every time."
+    }
+   ],
+   "tag": "how many cages come",
+   "keeps": "a field of 30 poles, both records"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "After the owner at pole 1 goes home",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the bird that sang on pole 4 is now on pole",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "A pole does not move when another pole is emptied. The bird stays on pole 4."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "in a list, the bird of index 4 is now at index",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "A list closes up: every item behind the one that left moves one place to the front."
+          },
+          {
+           "v": 5,
+           "say": "The items move to the front, not to the back: one index lower."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Two reasons for numbered poles",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "A cage that leaves does not move the others. Each bird keeps its number all morning, so the marks go on the right line."
+      },
+      {
+       "pt": "The judge can walk straight to a number, without looking at every cage."
+      },
+      {
+       "pt": "The sheet can be printed before the day, because the number of poles is known."
+      }
+     ],
+     "p": "b",
+     "rule": "Any two of these three reasons earn the two marks."
+    }
+   ],
+   "tag": "who reads the record",
+   "keeps": "the poles and the list `tree`"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 3,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "One tick in each row",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "change the bird on pole 3",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The size is fixed, not the values. `poles[3] = \"shama\";` is allowed."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "add a seventh pole",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The array was made with six places, and a Java array has no way to add one."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "empty pole 3",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "`poles[3] = null;` changes a value. The place stays, with nothing in it."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "take pole 0 away, to leave five",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Emptying pole 0 leaves six places. The number of places cannot go down either."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "A program can make a new, longer array and copy the birds across. That is another array: the first one still has six places."
+    },
+    {
+     "say": "The rule",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "in a static structure, what can change",
+         "a": [
+          "values",
+          "value",
+          "contents",
+          "content",
+          "items",
+          "elements",
+          "data"
+         ],
+         "d": "the values",
+         "t": [
+          {
+           "v": "size",
+           "say": "The size is what is fixed. Think of line 7 of the worked example: what did it change?"
+          },
+          {
+           "v": "length",
+           "say": "The length is what is fixed. Think of line 7 of the worked example: what did it change?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "and what cannot",
+         "a": [
+          "size",
+          "length",
+          "numberofplaces",
+          "capacity"
+         ],
+         "d": "the size",
+         "t": [
+          {
+           "v": "values",
+           "say": "The values can change: line 7 of the worked example emptied a pole. What stayed the same?"
+          },
+          {
+           "v": "value",
+           "say": "The values can change: line 7 of the worked example emptied a pole. What stayed the same?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The values are what each place holds. The size is the number of places."
+    }
+   ],
+   "tag": "the action",
+   "keeps": "a Java array of six poles"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Translate",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The two gaps",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`String[] mould =`",
+         "a": [
+          "new String[12]",
+          "new String[12];"
+         ],
+         "d": "new String[12]",
+         "exact": true,
+         "t": [
+          {
+           "v": "new String[11]",
+           "say": "The number between the brackets is the number of places, not the last index."
+          },
+          {
+           "v": "String[12]",
+           "say": "The word `new` makes the array."
+          },
+          {
+           "v": "new String(12)",
+           "say": "An array takes square brackets around its size."
+          },
+          {
+           "v": "[None] * 12",
+           "say": "That is the Python. In Java, `new` makes the array."
+          },
+          {
+           "v": "new String[]",
+           "say": "A Java array needs its size when it is made: the mould has 12 hollows."
+          },
+          {
+           "v": "new ArrayList<>()",
+           "say": "That makes a list, which is dynamic. The mould has exactly 12 hollows, so it is an array."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`ArrayList<String> plate =`",
+         "a": [
+          "new ArrayList<>()",
+          "new ArrayList<String>()",
+          "new ArrayList<>();",
+          "new ArrayList<String>();"
+         ],
+         "d": "new ArrayList<>()",
+         "exact": true,
+         "t": [
+          {
+           "v": "new ArrayList<>",
+           "say": "A new object needs its round brackets at the end: `()`."
+          },
+          {
+           "v": "new ArrayList<String>",
+           "say": "A new object needs its round brackets at the end: `()`."
+          },
+          {
+           "v": "ArrayList<>()",
+           "say": "The word `new` makes the list."
+          },
+          {
+           "v": "[]",
+           "say": "That is the Python. In Java, `new` makes the list."
+          },
+          {
+           "v": "new String[0]",
+           "say": "That makes an array with no places, and it can never grow. Nobody counts the cakes first, so the plate needs a list."
+          },
+          {
+           "v": "new String[12]",
+           "say": "That is the mould. Nobody counts the cakes first, so the plate needs a list."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "`new ArrayList<String>()` is right too. The second gap is line 2 of the worked example, with a new name."
+    },
+    {
+     "say": "After four cakes are tipped out",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`len(mould)`",
+         "a": 12,
+         "t": [
+          {
+           "v": 8,
+           "say": "The hollows are still there when the cakes are out. `len` counts places, not cakes."
+          },
+          {
+           "v": 0,
+           "say": "An empty hollow is still a place. The mould keeps all 12."
+          },
+          {
+           "v": 4,
+           "say": "Four is the number of cakes on the plate. The mould keeps its 12 hollows."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`len(plate)`",
+         "a": 4,
+         "t": [
+          {
+           "v": 12,
+           "say": "The plate has a place only for each cake that is on it."
+          },
+          {
+           "v": 8,
+           "say": "Four cakes were tipped out, and the plate has a place for each of them."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The mould keeps its 12 hollows when the cakes are out. The plate has a place for each cake that is on it."
+    }
+   ],
+   "tag": "the language",
+   "keeps": "one static record, one dynamic"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 2,
+   "page": 3,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The fun walk: walker 301 gets an error",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Its size was decided** when the program was written, before anybody signed up. \"In advance, as 300\" is right too.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the structure was",
+         "o": [
+          "static",
+          "dynamic"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A dynamic structure would have made a place for walker 301. This one had a fixed number of places."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The chat photos: out of memory after three years",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**It grew until** the memory of the phone was used up.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the structure was",
+         "o": [
+          "static",
+          "dynamic"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A static structure asks for its memory once, and never for more. This one kept growing."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "the two kinds of structure"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 6,
+   "page": 3,
+   "can": [
+    0,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The record that should be static, with a reason",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the static record",
+         "o": [
+          "the desks",
+          "those who wait"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Nobody knows how many students will wait, so that record must be able to grow."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Justify.** There are always 8 desks, so the number of places is known before the program runs, and it does not change."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "A dynamic structure for those who wait",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**An advantage.** It takes any number of students, and uses a place only for each student who waits."
+      },
+      {
+       "pt": "**A disadvantage.** One of these: it can keep growing until the memory runs out. When the first student leaves, all the others move up one place, which takes time. It takes some room ahead that it may never use."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "What the static record holds at 11 pm",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Five places hold a student. Three hold an empty value: `None` in Python, `null` in Java.",
+       "f": [
+        {
+         "k": "num",
+         "l": "places in the record",
+         "a": 8,
+         "t": [
+          {
+           "v": 5,
+           "say": "A free desk is still a place in the record. It holds an empty value."
+          },
+          {
+           "v": 3,
+           "say": "Those are the free desks. The record has a place for every desk."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Two more desks",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The size of the static structure: 8 becomes 10 in the code, and the program is run again."
+      }
+     ],
+     "p": "d",
+     "why": "The record of those who wait needs no change."
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 5,
+   "form": "Compare",
+   "marks": 2,
+   "page": 4,
+   "parts": [
+    {
+     "say": "Nine cages, and a list that moves house when it is full",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "cages carried, plan A",
+         "a": 36,
+         "t": [
+          {
+           "v": 45,
+           "say": "The first cage needs no move. The list moves at cages 2 to 9: 1 + 2 + ... + 8."
+          },
+          {
+           "v": 8,
+           "say": "That is the number of moves. Each move carries every cage that is in the list."
+          },
+          {
+           "v": 9,
+           "say": "Each move carries every cage that is in the list, and plan A moves for each new cage."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "cages carried, plan B",
+         "a": 15,
+         "t": [
+          {
+           "v": 4,
+           "say": "That is the number of moves. Each move carries every cage that is in the list: 1 + 2 + 4 + 8."
+          },
+          {
+           "v": 36,
+           "say": "Plan B moves only when its room is full: at cages 2, 3, 5 and 9."
+          },
+          {
+           "v": 16,
+           "say": "That is the room at the end. The moves carry 1 + 2 + 4 + 8 cages."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "places empty at the end, plan A",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Plan A adds exactly one place for each cage that comes, so nothing stands empty."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "places empty at the end, plan B",
+         "a": 7,
+         "t": [
+          {
+           "v": 8,
+           "say": "After the last move the room is 16, and nine cages are in it."
+          },
+          {
+           "v": 0,
+           "say": "Doubling leaves room to spare: the room is 16 for nine cages."
+          },
+          {
+           "v": 16,
+           "say": "That is the room. Nine of its places hold a cage."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Plan A carries 1 + 2 + ... + 8 cages. Plan B carries 1 + 2 + 4 + 8. Plan B buys its speed with memory: 7 places stand empty."
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 4,
+   "parts": [
+    {
+     "say": "Who or what decides the size, and when",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Of a static structure.** The programmer decides, once, when the code is written, before any data comes."
+      },
+      {
+       "pt": "**Of a dynamic structure.** The data decides, again and again, while the program runs."
+      }
+     ],
+     "why": "For a static one, \"the program, when it makes the structure\" is right too: Java can read a size from the keyboard and then keep it."
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Gostan",
+   "marks": 2,
+   "page": 4,
+   "parts": [
+    {
+     "say": "The bytes of `tree`, as nine doves are appended",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the bytes went up at appends",
+         "a": [
+          "1",
+          "5",
+          "9"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "88",
+            "120",
+            "184"
+           ],
+           "say": "Those are the bytes. Which appends made them go up? Read the row `len(tree)`."
+          },
+          {
+           "v": [
+            "1",
+            "5"
+           ],
+           "say": "There is a third. Look at the last column."
+          },
+          {
+           "v": [
+            "0",
+            "4",
+            "8"
+           ],
+           "say": "Those are the lengths before the appends. Give the appends: the 1st, the 5th and one more."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after the 5th append: room for birds",
+         "a": 8,
+         "t": [
+          {
+           "v": 5,
+           "say": "That is what the list holds. Its room is (120 − 56) ÷ 8."
+          },
+          {
+           "v": 4,
+           "say": "That was the room before: (88 − 56) ÷ 8. After the 5th append the list takes 120 bytes."
+          },
+          {
+           "v": 15,
+           "say": "Take off the 56 bytes of an empty list first: (120 − 56) ÷ 8."
+          },
+          {
+           "v": 64,
+           "say": "Those are the bytes for the places. Each place takes 8."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after the 5th append: it holds",
+         "a": 5,
+         "t": [
+          {
+           "v": 8,
+           "say": "That is its room. Five doves have been appended."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "(120 − 56) ÷ 8 = 8. The list takes more room than it needs each time, so most appends carry nothing. Other versions of Python, and other computers, give other numbers."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "In a static data structure, the values cannot change.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "In a static data structure the size cannot change. The values can."
+    }
+   ]
+  },
+  {
+   "say": "A dynamic data structure can grow for ever.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A dynamic data structure can grow until the memory runs out."
+    }
+   ]
+  },
+  {
+   "say": "An empty place in a static structure takes no memory.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "An empty place in a static structure takes memory all the same: the place is there, with nothing in it."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.4.2",
+   "label": "#04-02 · Binary search",
+   "marks": 2,
+   "page": 4,
+   "parts": [
+    {
+     "say": "A new name at the front of 1,000 sorted names",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "names that move",
+         "a": 1000,
+         "t": [
+          {
+           "v": 999,
+           "say": "The new name goes in front of all 1,000 names, so every one of them moves."
+          },
+          {
+           "v": 10,
+           "say": "That is the number of looks for a search. How many names stand behind the new one?"
+          },
+          {
+           "v": 1,
+           "say": "The new name goes to the front. Every name behind it moves one place along."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "costs more",
+         "o": [
+          "search",
+          "insert"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The search needs at most 10 looks. The insert moves 1,000 names."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "1,000 moves against at most 10 looks."
+    }
+   ]
+  },
+  {
+   "from": "A1.1.4",
+   "label": "Blk A1 #01-04 · Primary memory",
+   "marks": 1,
+   "page": 4,
+   "parts": [
+    {
+     "say": "The kind of structure that can use up all the RAM while a program runs",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the kind",
+         "o": [
+          "static",
+          "dynamic"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A static structure asks for its memory once, and never for more."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A dynamic structure asks for more memory as it grows. A static one asks once."
+    }
+   ]
+  }
+ ]
+}

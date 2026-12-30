@@ -17,6 +17,7 @@
 //   6. a mark won on a second look lights the window but is not counted in the marks
 //   7. an SL learner, who leaves the HL question, can light the window of every flat that the SL questions draw on
 // For the landing page it checks the door-code box, and that marks can be saved to a file, cleared and loaded again.
+// A row may be typed as a program shows a list: with brackets round it and quotes round each word.
 // With "keys" it marks one question with the keyboard alone: Tab to each blank, type or choose, Enter to check,
 // Space to tick each point, with a focus ring that can be seen at every step.
 // With "fresh" it tries the fresh questions of every flat (or "fresh B2.4.2" for one flat). For each kind:
@@ -67,7 +68,7 @@ const wrong = f => f.k === 'pick' ? String(f.o.findIndex((o, i) => !f.a.includes
 const trapText = (f, t) => Array.isArray(t.v) ? t.v.join(' ') : String(t.v);
 // the words that the page shows for a text of the data: as rich() in site/book.js reads it, code first and then bold
 const plain = s => String(s).split(/(`[^`]+`|\*\*[^*]+\*\*)/).map(bit => /^`[^`]+`$/.test(bit) ? bit.slice(1, -1) : /^\*\*[^*]+\*\*$/.test(bit) ? bit.slice(2, -2).replace(/`/g, '') : bit).join('');
-const exactSays = c => (c.nearly ? ' · ' + c.nearly + (c.nearly === 1 ? ' answer' : ' answers') + ' without capitals and spaces: nearly' : '') + (c.curly ? ' · ' + c.curly + (c.curly === 1 ? ' answer' : ' answers') + ' in curly quotes: right' : '');
+const exactSays = c => (c.lists ? ' · ' + c.lists + (c.lists === 1 ? ' row' : ' rows') + ' typed as a list, with brackets and quotes: right' : '') + (c.nearly ? ' · ' + c.nearly + (c.nearly === 1 ? ' answer' : ' answers') + ' without capitals and spaces: nearly' : '') + (c.curly ? ' · ' + c.curly + (c.curly === 1 ? ' answer' : ' answers') + ' in curly quotes: right' : '');
 const NEARLY = 'Nearly. Here the capital letters and the spaces count. Check each one.';   // as in site/book.js
 const fieldsOf = item => { const out = []; item.parts.forEach((p, pi) => p.mk.forEach((mk, mi) => (mk.f || []).forEach((f, fi) => out.push({ fk: pi + '.' + mi + '.' + fi, key: pi + '.' + mi, f, mk })))); return out; };
 const sel = id => '[id="' + id + '"]';
@@ -152,6 +153,15 @@ async function trapsAndWrongs(page, items, count) {
         count.curly++;
         await page.locator(sel(id) + ' .btn.link').click();
       }
+    }
+    // a row typed as a program shows a list, with brackets round it and quotes round each word, is right
+    for (const x of all) if (x.f.k === 'seq') {
+      for (const y of all) await type(page, id, y, right(y.f));
+      await type(page, id, x, '[' + x.f.a.map(a => /^-?[\d.]+$/.test(a) || /["']/.test(a) ? a : '"' + a + '"').join(', ') + ']');
+      await page.locator(sel(id) + ' .btn.check').click();
+      if (await page.locator(sel(id) + ' .fld.no').count()) throw new Error(id + ' ' + x.fk + ': the row typed as a list was marked wrong');
+      count.lists = (count.lists || 0) + 1;
+      await page.locator(sel(id) + ' .btn.link').click();
     }
     for (const x of all) if (x.f.k === 'own') {
       for (const y of all) await type(page, id, y, right(y.f));

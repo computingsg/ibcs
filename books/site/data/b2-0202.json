@@ -1,0 +1,2766 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B2.2.2",
+ "door": "B2-0202",
+ "block": "B2",
+ "floor": 2,
+ "flat": 2,
+ "title": "Arrays and lists (1D and 2D)",
+ "level": "SL and HL",
+ "pages": 8,
+ "goals": [
+  "read and change the items of a list by index, in Python and in Java",
+  "add, remove and traverse, and say what each does to the indexes",
+  "read, change and traverse a 2D list by row and by column",
+  "choose a shape for the data, and find the bugs that indexes bring"
+ ],
+ "can": [
+  "use an index",
+  "add, remove, traverse",
+  "use rows and columns",
+  "find index bugs"
+ ],
+ "marks": {
+  "stairs": 50,
+  "doors": 11,
+  "letters": 5,
+  "flat": 66
+ },
+ "next": "B2.2.3",
+ "agak": [
+  {
+   "say": "The board, kept in one list: its places",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 21,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "Twenty flats and the void deck, which is place 0."
+  },
+  {
+   "say": "The fewest rolls that can take a counter home",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 2,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "A 6 and then a 5. Question 4(b) asks for it."
+  },
+  {
+   "say": "Two players: about how many turns each",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 8,
+       "d": "about 8",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "A program played 20,000 games for two, and half of them were over within 8 turns each. Any guess from 5 to 12 is a good one."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The rolls 1, 6 and 4",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "seq",
+       "l": "the counter stops on",
+       "a": [
+        "10",
+        "5",
+        "9"
+       ],
+       "t": [
+        {
+         "v": [
+          "1",
+          "7",
+          "11"
+         ],
+         "say": "Those are the flats that the counter walks to. A staircase or a chute may start there: read `jump` at each one."
+        },
+        {
+         "v": [
+          "10",
+          "16",
+          "20"
+         ],
+         "say": "Place 16 is the mouth of a chute: the counter slides down to 5."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "0 + 1 = 1, a staircase to 10. 10 + 6 = 16, a chute to 5. 5 + 4 = 9, and the counter stays."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "By index",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`jump[6]`",
+         "a": 15,
+         "t": [
+          {
+           "v": 6,
+           "say": "Place 6 is the foot of a staircase. The value at index 6 is where the counter ends."
+          },
+          {
+           "v": 5,
+           "say": "Count the indexes from 0: index 6 is the seventh item."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`jump[16]`",
+         "a": 5,
+         "t": [
+          {
+           "v": 16,
+           "say": "Place 16 is the mouth of a chute. The value at index 16 is where the counter ends."
+          },
+          {
+           "v": 15,
+           "say": "Count the indexes from 0: index 16 is the 17th item."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`jump[20]`",
+         "a": 20,
+         "t": [
+          {
+           "v": 2,
+           "say": "That is `jump[19]`. Index 20 is the last item."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "By value",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "7 sits at the indexes",
+         "a": [
+          "7",
+          "17"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "7"
+           ],
+           "say": "There is a second 7: the chute from place 17 ends on flat 7."
+          },
+          {
+           "v": [
+            "8",
+            "18"
+           ],
+           "say": "Count the indexes from 0: the first item has index 0."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "17 sits at",
+         "o": [
+          "index 17",
+          "index 7",
+          "no index"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "At index 17 sits the value 7, because place 17 is the mouth of a chute. No item has the value 17."
+          },
+          {
+           "v": 1,
+           "say": "At index 7 sits the value 7."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The kind that needs a search, and why",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "An index goes straight to one place. A value could be anywhere, more than once or not at all, so the program must look along the list.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the kind that needs a search",
+         "o": [
+          "by index",
+          "by value"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "An index is a place. The program goes straight there, with no search."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the question",
+   "keeps": "the list `jump`"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The two empty rows",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "`place + roll`, roll by roll",
+         "a": [
+          "6",
+          "17",
+          "12",
+          "18"
+         ],
+         "t": [
+          {
+           "v": [
+            "6",
+            "8",
+            "13",
+            "19"
+           ],
+           "say": "Line 6 changes `place` after every roll. After the first roll `place` is 15, so the next index is 15 + 2."
+          },
+          {
+           "v": [
+            "15",
+            "7",
+            "12",
+            "18"
+           ],
+           "say": "That is the row below. This row holds the index that line 6 asks for."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "`place`, roll by roll",
+         "a": [
+          "15",
+          "7",
+          "12",
+          "18"
+         ],
+         "t": [
+          {
+           "v": [
+            "6",
+            "17",
+            "12",
+            "18"
+           ],
+           "say": "That is the index that line 6 asks for. `place` gets the value at that index."
+          },
+          {
+           "v": [
+            "6",
+            "8",
+            "13",
+            "19"
+           ],
+           "say": "Read `jump` at each index: place 6 is the foot of a staircase."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "`roll`",
+        "6",
+        "2",
+        "5",
+        "6"
+       ],
+       "rows": [
+        [
+         "`place + roll`",
+         "6",
+         "17",
+         "12",
+         "18"
+        ],
+        [
+         "`place`",
+         "15",
+         "7",
+         "12",
+         "18"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "After the loop",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`trail[0]`",
+         "a": 15,
+         "t": [
+          {
+           "v": 6,
+           "say": "That is the index that line 6 asked for. `trail` holds the places, and the first is `jump[6]`."
+          },
+          {
+           "v": 18,
+           "say": "That is the last item. `trail[0]` is the first."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`len(trail)`",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Four rolls, so four places were appended. 3 is the last index."
+          },
+          {
+           "v": 5,
+           "say": "That was the worked game. This game has four rolls."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the last item is `trail[` ... `]`",
+         "a": 3,
+         "lo": 3,
+         "hi": 3,
+         "d": "3",
+         "t": [
+          {
+           "v": 4,
+           "say": "Four items have the indexes 0 to 3. The last index is one less than the length."
+          },
+          {
+           "v": 18,
+           "say": "That is the value of the last item. Its index is asked for."
+          }
+         ],
+         "also": [
+          [
+           -1,
+           -1
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "In Python `trail[-1]` is the last item too."
+    },
+    {
+     "say": "Line 6, when line 5 is `for i in range(len(rolls)):`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "in place of `roll`",
+         "a": [
+          "rolls[i]"
+         ],
+         "d": "rolls[i]",
+         "t": [
+          {
+           "v": "i",
+           "say": "`i` is an index: 0, 1, 2, 3. The roll is the value at that index."
+          },
+          {
+           "v": "roll[i]",
+           "say": "The list is called `rolls`."
+          },
+          {
+           "v": "rolls",
+           "say": "That is the whole list. Line 6 needs one item of it."
+          },
+          {
+           "v": "rolls(i)",
+           "say": "An index goes in square brackets."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "With `range(len(rolls))`, `i` is an index, and the roll is the value at that index."
+    }
+   ],
+   "tag": "the rolls",
+   "keeps": "the board and the nine lines"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Where the program stops, and what Java says",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the program stops at line",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "Line 5 only takes the next roll. The line after it asks `jump` for an item."
+          },
+          {
+           "v": 7,
+           "say": "Line 7 is not reached: the line before it cannot find its item."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the Java message: `Index`",
+         "a": 21,
+         "t": [
+          {
+           "v": 20,
+           "say": "The counter is on 20 and the roll is 1, so line 6 asks for index 21."
+          },
+          {
+           "v": 1,
+           "say": "That is the roll. Line 6 asks for index `place + roll`, and the counter is on 20."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the Java message: `for length`",
+         "a": 21,
+         "t": [
+          {
+           "v": 20,
+           "say": "The length counts the items: places 0 to 20 make 21."
+          },
+          {
+           "v": 22,
+           "say": "The length counts the items: places 0 to 20 make 21."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Python says: `IndexError: list index out of range`."
+    },
+    {
+     "say": "Why there is no item with that index",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The indexes start at 0, so 21 items have the indexes 0 to 20. The last index is one less than the length."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The new line, above line 6",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`if place + roll` ... `len(jump):`",
+         "a": [
+          "<"
+         ],
+         "d": "<",
+         "t": [
+          {
+           "v": "<=",
+           "say": "With `<=` the index 21 gets through, and `jump` has no item 21."
+          },
+          {
+           "v": ">",
+           "say": "The move is made only when the index is inside the list: it must be smaller than the length."
+          },
+          {
+           "v": "==",
+           "say": "That would make a move only when the index is just past the end, where there is no item."
+          },
+          {
+           "v": "!=",
+           "say": "That lets index 22 through. The index must be smaller than the length."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The move is made only when the index that it asks for is in the list. `place + roll <= len(jump) - 1` says the same."
+    }
+   ],
+   "tag": "one roll too many",
+   "keeps": "the worked game",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The rolls behind the trail",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the rolls",
+         "a": [
+          "1",
+          "4",
+          "5",
+          "4"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "4",
+            "5",
+            "13"
+           ],
+           "say": "A die has no 13. The value 15 sits at two indexes: which of them is within six places of 2?"
+          },
+          {
+           "v": [
+            "10",
+            "4",
+            "5",
+            "13"
+           ],
+           "say": "A roll is at most 6. Find the index that holds each value: 10 sits at index 1."
+          },
+          {
+           "v": [
+            "1",
+            "4",
+            "5",
+            "6"
+           ],
+           "say": "From place 2, which index within six places holds 15? It is the foot of a staircase."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "could any other rolls leave this trail?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "At each step, only one index within six places holds the next value. Try the last step: 15 sits at indexes 6 and 15, and only 6 is in reach of place 2."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Work back one item at a time: which index holds the value, and is it within six places? The value 10 is at indexes 1 and 10, 2 is at 2 and 19, and 15 is at 6 and 15."
+    },
+    {
+     "say": "The fewest rolls from place 0 to flat 20",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the fewest rolls",
+         "a": 2,
+         "t": [
+          {
+           "v": 4,
+           "say": "Without the stairs it takes four. One staircase saves two of them."
+          },
+          {
+           "v": 3,
+           "say": "One staircase goes most of the way. Which roll reaches its foot?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "the rolls, in order",
+         "a": [
+          "6",
+          "5"
+         ],
+         "t": [
+          {
+           "v": [
+            "5",
+            "6"
+           ],
+           "say": "A 5 first stops on place 5, which has no staircase. The 6 comes first: place 6 goes up to 15."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The 6 lands on place 6, and its staircase goes to 15. Then 15 + 5 = 20."
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "the board and its `jump`"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Four items of `board`",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`board[0][0]`",
+         "a": 20,
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 0 is the top floor, as on paper. Flat 1 is in row 3."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`board[3][0]`",
+         "a": 1,
+         "t": [
+          {
+           "v": 17,
+           "say": "That is `board[0][3]`. The row comes first: row 3, then column 0."
+          },
+          {
+           "v": 5,
+           "say": "Column 0 is the first item of the row, and row 3 starts with 1."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`board[1][4]`",
+         "a": 15,
+         "t": [
+          {
+           "v": 16,
+           "say": "That is `board[0][4]`. Row 1 is the second row: the indexes start at 0."
+          },
+          {
+           "v": 14,
+           "say": "Column 4 is the fifth item of the row: the indexes start at 0."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`board[2][1]`",
+         "a": 9,
+         "t": [
+          {
+           "v": 13,
+           "say": "That is `board[1][2]`. The row comes first: row 2, then column 1."
+          },
+          {
+           "v": 12,
+           "say": "That is `board[1][1]`. Row 2 is the third row: the indexes start at 0."
+          },
+          {
+           "v": 10,
+           "say": "Column 1 is the second item of the row: the indexes start at 0."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "A whole row",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "`board[2]`",
+         "a": [
+          "10",
+          "9",
+          "8",
+          "7",
+          "6"
+         ],
+         "t": [
+          {
+           "v": [
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+           ],
+           "say": "That is `board[1]`. The rows are counted from 0."
+          },
+          {
+           "v": [
+            "18",
+            "13",
+            "8",
+            "3"
+           ],
+           "say": "That is column 2. One index gives a whole row."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`len(board[2])`",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "That is `len(board)`, the number of rows. A row has five flats."
+          },
+          {
+           "v": 1,
+           "say": "`board[2]` is a whole row: a list of five flats."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "`board[2]` is a whole row, so it is a list. Row 2 is floor 2, and its flats run from right to left on the block."
+    }
+   ],
+   "tag": "the shape",
+   "keeps": "the same 20 flats"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Trace",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Walk A",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the first six items of `seen`",
+         "a": [
+          "20",
+          "19",
+          "18",
+          "17",
+          "16",
+          "11"
+         ],
+         "t": [
+          {
+           "v": [
+            "20",
+            "11",
+            "10",
+            "1",
+            "19",
+            "12"
+           ],
+           "say": "That is walk B. In walk A the inner loop changes `col`, so it goes along a row."
+          },
+          {
+           "v": [
+            "20",
+            "19",
+            "18",
+            "17",
+            "16",
+            "15"
+           ],
+           "say": "Every row is read from its index 0. Row 1 starts with 11."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Walk B",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the first six items of `seen`",
+         "a": [
+          "20",
+          "11",
+          "10",
+          "1",
+          "19",
+          "12"
+         ],
+         "t": [
+          {
+           "v": [
+            "20",
+            "19",
+            "18",
+            "17",
+            "16",
+            "11"
+           ],
+           "say": "That is walk A. In walk B the inner loop changes `row`, so it goes down a column."
+          },
+          {
+           "v": [
+            "20",
+            "11",
+            "10",
+            "1",
+            "2",
+            "9"
+           ],
+           "say": "Every column is read from row 0. Column 1 starts with 19."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "How often line 4 runs, and which walk goes along the corridors",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "line 4 runs, in walk A",
+         "a": 20,
+         "t": [
+          {
+           "v": 9,
+           "say": "A loop inside a loop multiplies: 4 rows of 5 flats."
+          },
+          {
+           "v": 4,
+           "say": "Line 4 is inside both loops: 4 rows of 5 flats."
+          },
+          {
+           "v": 5,
+           "say": "Line 4 is inside both loops: 4 rows of 5 flats."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "line 4 runs, in walk B",
+         "a": 20,
+         "t": [
+          {
+           "v": 9,
+           "say": "A loop inside a loop multiplies: 5 columns of 4 flats."
+          },
+          {
+           "v": 4,
+           "say": "Line 4 is inside both loops: 5 columns of 4 flats."
+          },
+          {
+           "v": 5,
+           "say": "Line 4 is inside both loops: 5 columns of 4 flats."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the walk along each corridor in turn",
+         "o": [
+          "A",
+          "B"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Walk B goes down each column of flats: its inner loop changes the row."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Both walks read every flat once. Only the order differs."
+    }
+   ],
+   "tag": "the outer loop",
+   "keeps": "the board and the inner line"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The value, or \"stops\"",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`board[0][4]` in Python",
+         "a": [
+          "16"
+         ],
+         "d": "16",
+         "t": [
+          {
+           "v": "stops",
+           "say": "Row 0 has the columns 0 to 4. Column 4 is its last flat."
+          },
+          {
+           "v": "17",
+           "say": "Column 4 is the fifth item of the row: the indexes start at 0."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "`board[0][4]` in Java",
+         "a": [
+          "16"
+         ],
+         "d": "16",
+         "t": [
+          {
+           "v": "stops",
+           "say": "Row 0 has the columns 0 to 4 in Java as well."
+          },
+          {
+           "v": "17",
+           "say": "Column 4 is the fifth item of the row: the indexes start at 0."
+          }
+         ],
+         "w": "long"
+        }
+       ],
+       "why": "Row 0, column 4: the last flat of the top row."
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`board[4][0]` in Python",
+         "a": [
+          "stops",
+          "stop",
+          "itstops",
+          "error",
+          "indexerror"
+         ],
+         "d": "stops",
+         "t": [
+          {
+           "v": "1",
+           "say": "The rows are 0 to 3. Flat 1 is `board[3][0]`."
+          },
+          {
+           "v": "16",
+           "say": "The row comes first. `board[4]` asks for a fifth row, and there are four."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "`board[4][0]` in Java",
+         "a": [
+          "stops",
+          "stop",
+          "itstops",
+          "error",
+          "exception"
+         ],
+         "d": "stops",
+         "t": [
+          {
+           "v": "1",
+           "say": "Java has the rows 0 to 3 as well, so `board[4]` asks for a fifth row."
+          },
+          {
+           "v": "16",
+           "say": "Java puts the row first as well. `board[4]` asks for a fifth row."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "`board[3][5]` in Python",
+         "a": [
+          "stops",
+          "stop",
+          "itstops",
+          "error",
+          "indexerror"
+         ],
+         "d": "stops",
+         "t": [
+          {
+           "v": "5",
+           "say": "Row 3 has the columns 0 to 4. Flat 5 is `board[3][4]`."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "`board[3][5]` in Java",
+         "a": [
+          "stops",
+          "stop",
+          "itstops",
+          "error",
+          "exception"
+         ],
+         "d": "stops",
+         "t": [
+          {
+           "v": "5",
+           "say": "Java has the columns 0 to 4 as well, so `board[3][5]` asks for a sixth flat."
+          }
+         ],
+         "w": "long"
+        }
+       ],
+       "why": "The board has rows 0 to 3 and columns 0 to 4. `board[4][0]` asks for a fifth row, and `board[3][5]` for a sixth flat."
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`board[-1][0]` in Python",
+         "a": [
+          "1"
+         ],
+         "d": "1",
+         "t": [
+          {
+           "v": "stops",
+           "say": "Python counts a negative index from the end: `board[-1]` is the last row."
+          },
+          {
+           "v": "20",
+           "say": "`board[-1]` is the last row, row 3. Its first flat is 1."
+          },
+          {
+           "v": "16",
+           "say": "`board[-1]` is the last row, row 3. Its first flat is 1."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "`board[-1][0]` in Java",
+         "a": [
+          "stops",
+          "stop",
+          "itstops",
+          "error",
+          "exception"
+         ],
+         "d": "stops",
+         "t": [
+          {
+           "v": "1",
+           "say": "That is Python. Java has no index below 0, so the program stops."
+          },
+          {
+           "v": "20",
+           "say": "Java has no index below 0, so the program stops."
+          }
+         ],
+         "w": "long"
+        }
+       ],
+       "why": "In Python `board[-1]` is the last row, so `board[-1][0]` is flat 1. Java has no index below 0."
+      }
+     ]
+    }
+   ],
+   "tag": "the index",
+   "keeps": "a board of 4 rows by 5 columns"
+  },
+  {
+   "q": 8,
+   "land": 2,
+   "form": "Translate",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The same six things in Java",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`len(jump)`",
+         "a": [
+          "jump.length"
+         ],
+         "d": "jump.length",
+         "t": [
+          {
+           "v": "jump.length()",
+           "say": "An array has `length` with no brackets."
+          },
+          {
+           "v": "jump.size()",
+           "say": "`size()` is for an `ArrayList`. `jump` is an array."
+          },
+          {
+           "v": "len(jump)",
+           "say": "That is the Python. A Java array keeps its length in `length`."
+          }
+         ],
+         "w": "wide"
+        },
+        {
+         "k": "text",
+         "l": "`len(board)`",
+         "a": [
+          "board.length"
+         ],
+         "d": "board.length",
+         "t": [
+          {
+           "v": "board.length()",
+           "say": "An array has `length` with no brackets."
+          },
+          {
+           "v": "board.size()",
+           "say": "`size()` is for an `ArrayList`. `board` is an array of arrays."
+          },
+          {
+           "v": "board[0].length",
+           "say": "That is the number of flats in row 0. The number of rows is asked for."
+          }
+         ],
+         "w": "wide"
+        },
+        {
+         "k": "text",
+         "l": "`len(board[2])`",
+         "a": [
+          "board[2].length"
+         ],
+         "d": "board[2].length",
+         "t": [
+          {
+           "v": "board.length",
+           "say": "That is the number of rows. `board[2]` is one row, and its length is asked for."
+          },
+          {
+           "v": "board[2].length()",
+           "say": "An array has `length` with no brackets."
+          },
+          {
+           "v": "board[2].size()",
+           "say": "`size()` is for an `ArrayList`. A row of `board` is an array."
+          }
+         ],
+         "w": "wide"
+        }
+       ],
+       "why": "An array has `length`, with no brackets."
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`len(trail)`",
+         "a": [
+          "trail.size()"
+         ],
+         "d": "trail.size()",
+         "t": [
+          {
+           "v": "trail.length",
+           "say": "`trail` is an `ArrayList`, which has `size()`. `length` is for an array."
+          },
+          {
+           "v": "trail.length()",
+           "say": "`trail` is an `ArrayList`, which has `size()`."
+          },
+          {
+           "v": "trail.size",
+           "say": "A method needs its brackets: `size()`."
+          }
+         ],
+         "w": "wide"
+        },
+        {
+         "k": "text",
+         "l": "`trail[0]`",
+         "a": [
+          "trail.get(0)"
+         ],
+         "d": "trail.get(0)",
+         "t": [
+          {
+           "v": "trail[0]",
+           "say": "Square brackets are for arrays. An `ArrayList` has `get`."
+          },
+          {
+           "v": "trail.get[0]",
+           "say": "`get` is a method, so its brackets are round."
+          },
+          {
+           "v": "trail.get(1)",
+           "say": "Java counts from 0 as well."
+          }
+         ],
+         "w": "wide"
+        }
+       ],
+       "why": "An `ArrayList` has `size()` and `get()`."
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`trail.append(place)`",
+         "a": [
+          "trail.add(place);",
+          "trail.add(place)"
+         ],
+         "d": "trail.add(place);",
+         "t": [
+          {
+           "v": "trail.append(place);",
+           "say": "An `ArrayList` has `add`, not `append`."
+          },
+          {
+           "v": "trail.append(place)",
+           "say": "An `ArrayList` has `add`, not `append`."
+          },
+          {
+           "v": "trail.push(place);",
+           "say": "An `ArrayList` has `add`. `push` belongs to a stack."
+          },
+          {
+           "v": "trail.push(place)",
+           "say": "An `ArrayList` has `add`. `push` belongs to a stack."
+          }
+         ],
+         "w": "wide"
+        }
+       ],
+       "why": "No mark is lost for a missing semicolon here."
+      }
+     ],
+     "why": "Five of the six stand in the two Java listings, in other lines: the job is to find each and carry it over."
+    }
+   ],
+   "tag": "the language",
+   "keeps": "the three lists of the game"
+  },
+  {
+   "q": 9,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 4,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Blue rolls a 3",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`places[` ... `] =`",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Blue is at index 1 of `players`: the indexes start at 0."
+          },
+          {
+           "v": 0,
+           "say": "Index 0 is red. Blue is at index 1."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`jump[places[` ... `] +`",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Blue is at index 1 of `players`: the indexes start at 0."
+          },
+          {
+           "v": 0,
+           "say": "Index 0 is red. Blue is at index 1."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the roll",
+         "a": 3,
+         "t": [
+          {
+           "v": 13,
+           "say": "That is where the counter ends. The roll is added to the place."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "`places` is now",
+         "a": [
+          "0",
+          "13",
+          "0",
+          "0"
+         ],
+         "t": [
+          {
+           "v": [
+            "0",
+            "3",
+            "0",
+            "0"
+           ],
+           "say": "Place 3 is the foot of a staircase: `jump[3]` is 13."
+          },
+          {
+           "v": [
+            "13",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "Blue is at index 1, not index 0."
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "13",
+            "0"
+           ],
+           "say": "Blue is at index 1: the indexes start at 0."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Green goes home",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`places.pop(` ... `)`",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Green is the third name, and the indexes start at 0."
+          },
+          {
+           "v": 1,
+           "say": "Index 1 is blue. Green is at index 2."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "yellow is then at index",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Every item after the one that was taken out moves down one index."
+          },
+          {
+           "v": 1,
+           "say": "Yellow was at index 3, and it moves down by one."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "without the `pop`, yellow gets the place of",
+         "o": [
+          "red",
+          "blue",
+          "green",
+          "yellow"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Yellow moves down to index 2 of `players`. Whose place is still at index 2 of `places`?"
+          },
+          {
+           "v": 3,
+           "say": "Yellow moves down to index 2 of `players`, and `places[2]` still holds the place of another player."
+          },
+          {
+           "v": 0,
+           "say": "Yellow moves down to index 2 of `players`. Whose place is still at index 2 of `places`?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Two lists that go together are kept in step by the program, not by Python: what is done to one must be done to the other."
+    }
+   ],
+   "tag": "the players",
+   "keeps": "the board and the move"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "In Python, after `vouchers.remove(5)`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the list that is left",
+         "a": [
+          "2",
+          "2",
+          "5",
+          "10",
+          "10"
+         ],
+         "t": [
+          {
+           "v": [
+            "2",
+            "2",
+            "5",
+            "5",
+            "10"
+           ],
+           "say": "That is what Java leaves. In Python `remove` takes a value: the first item that is 5."
+          },
+          {
+           "v": [
+            "2",
+            "2",
+            "10",
+            "10"
+           ],
+           "say": "`remove` takes out one item only: the first that matches."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Python takes out the first item whose value is 5."
+    },
+    {
+     "say": "In Java, the same call",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Java took the 5 to be",
+         "o": [
+          "a value",
+          "an index"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A value of 5 would take out a $5 voucher. Java took out the item at index 5: the last $10 voucher."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the wallet shows too little, by dollars",
+         "a": 5,
+         "t": [
+          {
+           "v": 10,
+           "say": "A $10 voucher went, and a $5 voucher should have gone. How much is the difference?"
+          },
+          {
+           "v": 24,
+           "say": "That is what the wallet shows. It should show $29."
+          },
+          {
+           "v": 29,
+           "say": "That is what the wallet should show. It shows $24."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The wallet shows $24 and should show $29. To take out the value in Java, write `vouchers.remove(Integer.valueOf(5))`."
+    }
+   ],
+   "tag": "the language",
+   "keeps": "six vouchers, one `remove(5)`"
+  },
+  {
+   "q": 11,
+   "land": 3,
+   "form": "Translate",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The digit that the lamps show",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the digit",
+         "a": 2,
+         "t": [
+          {
+           "v": 5,
+           "say": "A 5 has its upper lamp on the left and its lower lamp on the right. Here row 1 is lit on the right."
+          },
+          {
+           "v": 3,
+           "say": "A 3 has both single lamps on the right. Here row 3 is lit on the left."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "grid",
+       "rows": [
+        "###",
+        "..#",
+        "###",
+        "#..",
+        "###"
+       ],
+       "cap": "The lamps that are on"
+      }
+     ]
+    },
+    {
+     "say": "Two lines that turn it into a 3",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the lamp that goes off: row, column",
+         "a": [
+          "3",
+          "0"
+         ],
+         "t": [
+          {
+           "v": [
+            "0",
+            "3"
+           ],
+           "say": "The row comes first: row 3, column 0."
+          },
+          {
+           "v": [
+            "4",
+            "1"
+           ],
+           "say": "Count the rows and the columns from 0."
+          },
+          {
+           "v": [
+            "3",
+            "2"
+           ],
+           "say": "That lamp is off now. It is the one that comes on."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "the lamp that comes on: row, column",
+         "a": [
+          "3",
+          "2"
+         ],
+         "t": [
+          {
+           "v": [
+            "2",
+            "3"
+           ],
+           "say": "The row comes first: row 3, column 2."
+          },
+          {
+           "v": [
+            "4",
+            "3"
+           ],
+           "say": "Count the rows and the columns from 0."
+          },
+          {
+           "v": [
+            "3",
+            "0"
+           ],
+           "say": "That lamp is on now. It is the one that goes off."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "`lamps[3][0] = 0` and `lamps[3][2] = 1`. Only row 3 differs between a 2 and a 3."
+    },
+    {
+     "say": "The line that puts out the middle lamp of the top row",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the line",
+         "a": [
+          "lamps[0][1]=0",
+          "lamps[0][1]=0;"
+         ],
+         "d": "lamps[0][1] = 0",
+         "t": [
+          {
+           "v": "lamps[1][0]=0",
+           "say": "The row comes first: the top row is row 0, and its middle lamp is column 1."
+          },
+          {
+           "v": "lamps[0][1]=1",
+           "say": "0 is off. The line must put the lamp out."
+          },
+          {
+           "v": "lamps[1][2]=0",
+           "say": "Count from 0: the top row is row 0, and the middle column is column 1."
+          },
+          {
+           "v": "lamps[0][1]==0",
+           "say": "One `=` gives a value. `==` only compares."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the view",
+   "keeps": "the row first, then the column"
+  },
+  {
+   "q": 12,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "From two indexes to one, and back",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "row 3, column 2 is `run[` ... `]`",
+         "a": 11,
+         "t": [
+          {
+           "v": 9,
+           "say": "r × 3 + c is 3 × 3 + 2."
+          },
+          {
+           "v": 8,
+           "say": "The row is multiplied by 3, the number of lamps in a row: 3 × 3 + 2."
+          },
+          {
+           "v": 12,
+           "say": "The column is added as it is: 3 × 3 + 2."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`run[7]`: the row",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "7 ÷ 3 is 2, with 1 left over. The whole part is the row."
+          },
+          {
+           "v": 3,
+           "say": "Rows are counted from 0: 7 ÷ 3 is 2, with 1 left over."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`run[7]`: the column",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "7 ÷ 3 is 2, with 1 left over. What is left over is the column."
+          },
+          {
+           "v": 0,
+           "say": "7 = 2 × 3 + 1. What is left over is the column."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "3 × 3 + 2 = 11. And 7 = 2 × 3 + 1, so the row is `7 // 3` and the column is `7 % 3`."
+    },
+    {
+     "say": "One job that is easier with each",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Easier with `lamps`.** A job that needs a row or a column, such as putting out a whole row, or showing the digit as it looks."
+      },
+      {
+       "pt": "**Easier with `run`.** A job that treats every lamp alike, such as counting the lamps that are on with one loop, or sending the lamps down one wire in order."
+      }
+     ],
+     "p": "b",
+     "why": "Both hold the same fifteen values. The 2D list keeps the shape in the data. The 1D list keeps the shape in a sum, `r * 3 + c`."
+    }
+   ],
+   "tag": "the shape",
+   "keeps": "the lamps and what they show"
+  },
+  {
+   "q": 13,
+   "land": 3,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Three lengths",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`len(pages)`",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "Count the rows, which are the inner lists. There are five."
+          },
+          {
+           "v": 18,
+           "say": "`len(pages)` counts the rows. The flats are inside them."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`len(pages[3])`",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "Row 3 is the fourth row, and it has five flats."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`len(pages[4])`",
+         "a": 1,
+         "t": [
+          {
+           "v": 5,
+           "say": "Row 4 is the last row, `[6]`: one flat."
+          },
+          {
+           "v": 6,
+           "say": "That is the value of its only item. `len` counts the items."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The flat that is never read, and where the program stops",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "never read: row, column",
+         "a": [
+          "3",
+          "4"
+         ],
+         "t": [
+          {
+           "v": [
+            "4",
+            "3"
+           ],
+           "say": "The row comes first."
+          },
+          {
+           "v": [
+            "3",
+            "5"
+           ],
+           "say": "Row 3 has the columns 0 to 4. The loop stops at column 3, so column 4 is left out."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "the program stops at: row, column",
+         "a": [
+          "4",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "4"
+           ],
+           "say": "The row comes first."
+          },
+          {
+           "v": [
+            "4",
+            "0"
+           ],
+           "say": "`pages[4][0]` is there: it is 6. The next column is not."
+          },
+          {
+           "v": [
+            "4",
+            "4"
+           ],
+           "say": "The inner loop starts each row at column 0. Which is the first column that row 4 does not have?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Line 4 takes the length of row 0 for every row. Row 3 is longer, so its last flat is left out, and no error says so. Row 4 is shorter, so the program stops."
+    },
+    {
+     "say": "Line 4, written again",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 4",
+         "a": [
+          "forcolinrange(len(pages[row])):",
+          "forcolinrange(len(pages[row]))",
+          "forcolinrange(0,len(pages[row])):"
+         ],
+         "d": "for col in range(len(pages[row])):",
+         "t": [
+          {
+           "v": "forcolinrange(len(pages[0])):",
+           "say": "That is the gecko's line. Row 0 has four flats, and not every row does."
+          },
+          {
+           "v": "forcolinrange(len(pages)):",
+           "say": "`len(pages)` is the number of rows, 5. Each row needs its own length."
+          },
+          {
+           "v": "forcolinrange(5):",
+           "say": "Row 4 has one flat only, so `range(5)` stops the program there. Take the length from the row."
+          },
+          {
+           "v": "forcolinrange(len(pages[col])):",
+           "say": "The row is `pages[row]`. Its length says how many columns it has."
+          },
+          {
+           "v": "forcolinrange(len(row)):",
+           "say": "`row` is a number here, an index. The row itself is `pages[row]`."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "With the new line the total is 114 pages."
+    }
+   ],
+   "tag": "the rows",
+   "keeps": "a loop inside a loop",
+   "bug": true
+  },
+  {
+   "q": 14,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 10,
+   "page": 6,
+   "can": [
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Two values",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`kwh[2][3]`",
+         "a": 5,
+         "t": [
+          {
+           "v": 14,
+           "say": "That is `kwh[1][2]`. Count the rows and the groups from 0."
+          },
+          {
+           "v": 15,
+           "say": "That is `kwh[1][3]`. Row 2 is the third row."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`len(kwh[1])`",
+         "a": 6,
+         "t": [
+          {
+           "v": 3,
+           "say": "That is `len(kwh)`, the number of rows. `kwh[1]` is one row."
+          },
+          {
+           "v": 13,
+           "say": "That is the first value of row 1. `len` counts its items."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Code that outputs the total energy of each row",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "A loop goes over the rows."
+      },
+      {
+       "pt": "The total starts at 0 for each row, and every group of that row is added to it."
+      },
+      {
+       "pt": "The total is output once for each row, after its groups are added."
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "for r in range(len(kwh)):",
+        "    total = 0",
+        "    for g in range(len(kwh[r])):",
+        "        total = total + kwh[r][g]",
+        "    print(total)"
+       ],
+       "cap": "A model answer in Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "for (int r = 0; r < kwh.length; r++) {",
+        "    int total = 0;",
+        "    for (int g = 0; g < kwh[r].length; g++) {",
+        "        total = total + kwh[r][g];",
+        "    }",
+        "    System.out.println(total);",
+        "}"
+       ],
+       "cap": "The same in Java"
+      },
+      {
+       "t": "p",
+       "x": "It shows 85, 75 and 76. `range(3)` and `range(6)` earn the marks here too, because the data of the question has that shape. Part (d) is where the length matters."
+      }
+     ]
+    },
+    {
+     "say": "Code that outputs the row and the group of each weak group",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "A loop inside a loop reaches every group."
+      },
+      {
+       "pt": "The test is `kwh[r][g] < 10`."
+      },
+      {
+       "pt": "The row and the group are output, not the value."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "for r in range(len(kwh)):",
+        "    for g in range(len(kwh[r])):",
+        "        if kwh[r][g] < 10:",
+        "            print(r, g)"
+       ],
+       "cap": "A model answer in Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "for (int r = 0; r < kwh.length; r++) {",
+        "    for (int g = 0; g < kwh[r].length; g++) {",
+        "        if (kwh[r][g] < 10) {",
+        "            System.out.println(r + \" \" + g);",
+        "        }",
+        "    }",
+        "}"
+       ],
+       "cap": "The same in Java"
+      },
+      {
+       "t": "p",
+       "x": "It shows `1 1` and then `2 3`."
+      }
+     ]
+    },
+    {
+     "say": "Why `range(6)` no longer does the job, and what to write",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Why.** Row 0 now has seven groups, with the indexes 0 to 6. `range(6)` stops at index 5, so the new group is never read."
+      },
+      {
+       "pt": "**In its place.** `range(len(kwh[r]))`, which takes the length of each row from the row."
+      }
+     ],
+     "p": "d",
+     "why": "`range(7)` is wrong: rows 1 and 2 have no index 6."
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "Where `jump[20]` starts, and why the first index is 0",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`jump[20]` starts at address",
+         "a": 1080,
+         "t": [
+          {
+           "v": 1084,
+           "say": "The first item is 0 steps from the start: 1000 + 20 × 4."
+          },
+          {
+           "v": 1020,
+           "say": "Each `int` takes 4 bytes: 1000 + 20 × 4."
+          },
+          {
+           "v": 1076,
+           "say": "That is `jump[19]`."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The index says how many items to step over from the start. The first item is 0 steps away, so with a first index of 0 the sum needs no \"minus 1\"."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 2,
+   "form": "Sabo",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "The board that the gecko built in one line",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows that the short cut really made",
+         "a": 1,
+         "t": [
+          {
+           "v": 4,
+           "say": "Python shows four rows, but a change to one shows in all four. They are one list, in four places."
+          },
+          {
+           "v": 5,
+           "say": "Five is the number of zeros in the row. How many separate rows are there?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`grid.append(` ... `)`",
+         "a": [
+          "[0]*5",
+          "[0,0,0,0,0]"
+         ],
+         "d": "[0] * 5",
+         "t": [
+          {
+           "v": "0",
+           "say": "That appends one number. Each row is a list of five zeros."
+          },
+          {
+           "v": "[0]",
+           "say": "That is a row of one zero. A row has five."
+          },
+          {
+           "v": "[0]*4",
+           "say": "A row has five flats. The loop sees to the four rows."
+          },
+          {
+           "v": "row",
+           "say": "`row` is a number here: 0, 1, 2, 3. Append a new list of five zeros."
+          },
+          {
+           "v": "[[0]*5]",
+           "say": "That appends a list with a row inside it. Append the row itself."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The short cut makes one list of five zeros and puts the same list in four places. `grid.append([0] * 5)` makes a new row each time round."
+    }
+   ]
+  },
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 7,
+   "parts": [
+    {
+     "say": "Three lists of rolls, each for a reason of its own",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**A test that stops the program at its last line.** `rolls = []`. The trail is empty, so there is no `trail[0]`. The last line is line 9 of the Python and line 10 of the Java."
+      },
+      {
+       "pt": "**A second test, with a reason of its own.** Such as `[6, 5]`, the shortest game: a staircase, then home exactly. The trail is `[15, 20]`."
+      },
+      {
+       "pt": "**A third test, with another reason.** Such as `[3, 4, 6, 2, 5, 1]`, one roll too many, which stops at line 6. Or `[1, 6, 4]`, a staircase and a chute in one game, with the trail `[10, 5, 9]`."
+      }
+     ],
+     "why": "Reasons that count: no data, the edge (home exactly, or one past home), a staircase, a chute, the same place twice, a long game."
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Translate",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "An address as an index of two parts",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "#01-05 is `block[` ... `][` ... `]`",
+         "a": [
+          "0",
+          "4"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "5"
+           ],
+           "say": "People count from 1 and lists from 0: take one off the floor and one off the flat."
+          },
+          {
+           "v": [
+            "4",
+            "0"
+           ],
+           "say": "The floor comes first, as in the address."
+          },
+          {
+           "v": [
+            "0",
+            "5"
+           ],
+           "say": "Take one off the flat as well: flat 5 is at index 4."
+          },
+          {
+           "v": [
+            "1",
+            "4"
+           ],
+           "say": "Take one off the floor as well: floor 1 is at index 0."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "One more thing with two indexes, and which of the two comes first. Such as a seat in a hall (row, then seat), a cell of a spreadsheet (column letter, then row number), a class timetable (day, then period) or a square of a chessboard (file, then rank)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "An answer that runs, and still loses a mark",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the place that is never output",
+         "o": [
+          "trail[0]",
+          "trail[1]",
+          "the last one"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "`range(1, len(trail))` starts at 1, so `trail[1]` is the first place that is output."
+          },
+          {
+           "v": 2,
+           "say": "`range` stops one short of `len(trail)`, and that is the last index. The loss is at the start."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**A first line that earns the mark.** `for i in range(len(trail)):`. So does `for place in trail:`, with `print(place)` under it."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A list of 21 items has a last index of 21.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A list of 21 items has a last index of 20, because the first index is 0."
+    }
+   ]
+  },
+  {
+   "say": "`board[2][3]` is the item in column 2 of row 3.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "`board[2][3]` is the item in row 2, column 3 (flat 7). The row comes first."
+    }
+   ]
+  },
+  {
+   "say": "When an item is taken out of a list, its place stays empty.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "When an item is taken out, every item after it moves down one index, and the list is one item shorter."
+    }
+   ]
+  },
+  {
+   "say": "`for roll in rolls:` gives `roll` the indexes 0, 1, 2 and so on.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "`for roll in rolls:` gives `roll` each value of the list in turn. `range(len(rolls))` gives the indexes."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.2.1",
+   "label": "#02-01 · Static or dynamic",
+   "marks": 1,
+   "page": 8,
+   "parts": [
+    {
+     "say": "Why `jump` is an array and `trail` is an `ArrayList`",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "`jump` never changes size while the game runs: 21 places, fixed, so a static structure will do. `trail` gets one more item with every roll, and nobody knows how many rolls a game takes, so it must be dynamic."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.3.3",
+   "label": "#03-03 · Loops",
+   "marks": 1,
+   "page": 8,
+   "parts": [
+    {
+     "say": "A block of 50 floors with 40 flats on each",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "times",
+         "a": 2000,
+         "t": [
+          {
+           "v": 90,
+           "say": "A loop inside a loop multiplies: 50 × 40."
+          },
+          {
+           "v": 20,
+           "say": "That is the board of the listing. This block has 50 floors of 40 flats."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "50 × 40 = 2,000."
+    }
+   ]
+  },
+  {
+   "from": "A1.2.2",
+   "label": "Blk A1 #02-02 · Images in binary",
+   "marks": 2,
+   "page": 8,
+   "parts": [
+    {
+     "say": "A photo of 4,000 by 3,000 pixels",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "pixels",
+         "a": 12000000,
+         "t": [
+          {
+           "v": 7000,
+           "say": "Rows times columns: 4,000 × 3,000."
+          },
+          {
+           "v": 12000,
+           "say": "Count the zeros again: 4,000 × 3,000 is 12 million."
+          },
+          {
+           "v": 1200000,
+           "say": "Count the zeros again: 4,000 × 3,000 is 12 million."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "numbers",
+         "a": 36000000,
+         "t": [
+          {
+           "v": 12000000,
+           "say": "Each pixel is three numbers: red, green and blue."
+          },
+          {
+           "v": 24000000,
+           "say": "Each pixel is three numbers: red, green and blue."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "4,000 × 3,000 = 12,000,000 pixels, and three numbers for each."
+    }
+   ]
+  },
+  {
+   "from": "B2.1.2",
+   "label": "#01-02 · Strings",
+   "marks": 1,
+   "page": 8,
+   "parts": [
+    {
+     "say": "A line that makes `\"gift\"` from `word`",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "`word = \"g\" + word[1:]`. A Python string cannot be changed in place, so the program makes a new string. Any line that builds `\"gift\"` from `word` earns the mark, such as `word = word.replace(\"l\", \"g\")`."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bye": [
+  {
+   "say": "Five books in a stack: the one that you can take first without lifting another",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The book on top, which was put on last."
+    }
+   ]
+  }
+ ]
+}
