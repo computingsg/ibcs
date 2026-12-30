@@ -28,8 +28,9 @@ The QR code on a flat opens that flat's page on the site, such as
 [computing.sg/ibcs/books/?u=B2.4.2](https://computing.sg/ibcs/books/?u=B2.4.2). The learner types what is
 written in the book, and the page marks it: see [The site](#the-site). Blk B2 floor 04 is open, with its five
 flats and its block party: each flat's page also has fresh questions, and two flats have a lab.
-[computing.sg/ibcs/books/](https://computing.sg/ibcs/books/) takes a door code and lists the booklets and the
-samples. The pages for floor 01 are not made yet.
+[computing.sg/ibcs/books/](https://computing.sg/ibcs/books/) takes a door code and lists the samples and each
+booklet whose pages on the site are live. The pages for floor 01 are not made yet, so its booklet is not
+listed there yet.
 
 ## The estate
 
