@@ -1,0 +1,82 @@
+{
+ "py_fridge": [
+  "fridge = [[14, 12, 0, 15],",
+  "          [13, 0, 0, 12],",
+  "          [0, 16, 14, 0]]",
+  "free = 0",
+  "for shelf in fridge:",
+  "    for day in shelf:",
+  "        if day == 0:",
+  "            free = free + 1",
+  "print(free)"
+ ],
+ "jv_fridge": [
+  "int[][] fridge = {{14, 12, 0, 15},",
+  "                  {13, 0, 0, 12},",
+  "                  {0, 16, 14, 0}};",
+  "int free = 0;",
+  "for (int[] shelf : fridge) {",
+  "    for (int day : shelf) {",
+  "        if (day == 0) {",
+  "            free = free + 1;",
+  "        }",
+  "    }",
+  "}",
+  "System.out.println(free);"
+ ],
+ "grid": [
+  [
+   14,
+   12,
+   0,
+   15
+  ],
+  [
+   13,
+   0,
+   0,
+   12
+  ],
+  [
+   0,
+   16,
+   14,
+   0
+  ]
+ ],
+ "shelves": 3,
+ "places": 4,
+ "milk": {
+  "days": 6,
+  "first_take": 3,
+  "keeps": 3,
+  "left": [
+   1,
+   2
+  ]
+ },
+ "gecko": "fridge[0].append(17)",
+ "gecko_day": 17,
+ "check": "for p in range(4):",
+ "line": [
+  16,
+  14,
+  15,
+  13
+ ],
+ "by_day": [
+  13,
+  14,
+  15,
+  16
+ ],
+ "new_day": 14,
+ "today": 14,
+ "py_try": [
+  "for shelf in fridge:",
+  "    for day in shelf:",
+  "        if day != 0 and day < today:",
+  "            log.append(day)",
+  "            day = 0"
+ ]
+}
