@@ -28,6 +28,7 @@ python3 code/make_b2_0403_data.py       # flat B2.4.3: runs the printed sorts an
 python3 code/make_b2_0404_data.py       # flat B2.4.4: runs the printed recursion and watches its pile of calls
 python3 code/make_b2_0405_data.py       # flat B2.4.5: runs the printed functions and keeps every call and its return
 python3 code/make_b2_04_party_data.py   # the block party of B2.4: the trails, the rows and the listings of the mixed review
+python3 code/make_b2_0501_data.py       # flat B2.5.1: the count, the chat and the packets as files, each program in a folder of its own, in both languages
 sh tools/get-fonts.sh                   # the open fonts, checked by checksum
 
 # The plans are read from blueprint/, so the root of every Typst run is the books folder.

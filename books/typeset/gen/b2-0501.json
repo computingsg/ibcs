@@ -1,0 +1,232 @@
+{
+ "py_count": [
+  "reader = open(\"count.txt\", \"r\")",
+  "text = reader.readline()",
+  "reader.close()",
+  "count = int(text) + 1",
+  "writer = open(\"count.txt\", \"w\")",
+  "writer.write(str(count) + \"\\n\")",
+  "writer.close()",
+  "print(\"Good morning number\", count)"
+ ],
+ "jv_count": [
+  "BufferedReader reader = new BufferedReader(",
+  "        new FileReader(\"count.txt\"));",
+  "String text = reader.readLine();",
+  "reader.close();",
+  "int count = Integer.parseInt(text) + 1;",
+  "FileWriter writer = new FileWriter(\"count.txt\");",
+  "writer.write(count + \"\\n\");",
+  "writer.close();",
+  "System.out.println(\"Good morning number \" + count);"
+ ],
+ "tags_py": {
+  "1": 1,
+  "2": 2,
+  "5": 3,
+  "6": 4
+ },
+ "tags_jv": {
+  "1": 1,
+  "3": 2,
+  "6": 3,
+  "7": 4
+ },
+ "count": {
+  "before": "1402\n",
+  "after": "1403\n",
+  "says": "Good morning number 1403",
+  "your_turn": "99\n",
+  "start": "9\n"
+ },
+ "film": [
+  {
+   "step": 1,
+   "does": "open to read",
+   "file": "1402\n",
+   "mark": 0
+  },
+  {
+   "step": 2,
+   "does": "read a line",
+   "file": "1402\n",
+   "mark": 5
+  },
+  {
+   "step": 3,
+   "does": "open to write",
+   "file": "",
+   "mark": 0
+  },
+  {
+   "step": 4,
+   "does": "write and close",
+   "file": "1403\n",
+   "mark": 5
+  }
+ ],
+ "note": {
+  "before": "ok\n",
+  "writes": "hi\n"
+ },
+ "py_mornings": [
+  "reader = open(\"chat.txt\", \"r\")",
+  "count = 0",
+  "line = reader.readline()",
+  "while line != \"\":",
+  "    if \"Good morning\" in line:",
+  "        count = count + 1",
+  "    line = reader.readline()",
+  "reader.close()",
+  "print(count)"
+ ],
+ "jv_mornings": [
+  "BufferedReader reader = new BufferedReader(",
+  "        new FileReader(\"chat.txt\"));",
+  "int count = 0;",
+  "String line = reader.readLine();",
+  "while (line != null) {",
+  "    if (line.contains(\"Good morning\")) {",
+  "        count = count + 1;",
+  "    }",
+  "    line = reader.readLine();",
+  "}",
+  "reader.close();",
+  "System.out.println(count);"
+ ],
+ "chat": [
+  "06:00 #09-04: Good morning neighbours!",
+  "",
+  "06:05 #04-03: Good morning! Good morning!",
+  "06:07 #03-01: Juice machine has no cups"
+ ],
+ "first_row": {
+  "call": 1,
+  "holds": "06:00",
+  "test": "true",
+  "count": 1
+ },
+ "no_close": {
+  "python": "1403\n",
+  "java": ""
+ },
+ "py_for": [
+  "reader = open(\"chat.txt\", \"r\")",
+  "lines = 0",
+  "for line in reader:",
+  "    lines = lines + 1",
+  "reader.close()",
+  "print(lines)"
+ ],
+ "jv_scanner": [
+  "Scanner reader = new Scanner(new File(\"chat.txt\"));",
+  "int lines = 0;",
+  "while (reader.hasNextLine()) {",
+  "    String line = reader.nextLine();",
+  "    lines = lines + 1;",
+  "}",
+  "reader.close();",
+  "System.out.println(lines);"
+ ],
+ "for_top": {
+  "python": [
+   "reader = open(\"chat.txt\", \"r\")",
+   "lines = 0",
+   "for line in reader:",
+   "    lines = lines + 1"
+  ],
+  "java": [
+   "Scanner reader = new Scanner(new File(\"chat.txt\"));",
+   "int lines = 0;",
+   "while (reader.hasNextLine()) {",
+   "    String line = reader.nextLine();",
+   "    lines = lines + 1;",
+   "}"
+  ]
+ },
+ "py_packets": [
+  "reader = open(\"packet.txt\", \"r\")",
+  "total = 0",
+  "skipped = 0",
+  "line = reader.readline()",
+  "while __A__:",
+  "    try:",
+  "        total = total + __B__",
+  "    except ValueError:",
+  "        skipped = skipped + 1",
+  "    line = __C__",
+  "reader.close()",
+  "print(total, skipped)"
+ ],
+ "jv_packets": [
+  "BufferedReader reader = new BufferedReader(",
+  "        new FileReader(\"packet.txt\"));",
+  "int total = 0;",
+  "int skipped = 0;",
+  "String line = reader.readLine();",
+  "while (__A__) {",
+  "    try {",
+  "        total = total + __B__;",
+  "    } catch (NumberFormatException e) {",
+  "        skipped = skipped + 1;",
+  "    }",
+  "    line = __C__;",
+  "}",
+  "reader.close();",
+  "System.out.println(total + \" \" + skipped);"
+ ],
+ "packets": {
+  "lines": [
+   "10",
+   "8",
+   "$20",
+   "",
+   "ten",
+   "6"
+  ],
+  "total": 24,
+  "skipped": 3
+ },
+ "packets_loop": {
+  "python": [
+   "line = reader.readline()",
+   "while __A__:",
+   "    try:",
+   "        total = total + __B__",
+   "    except ValueError:",
+   "        skipped = skipped + 1",
+   "    line = __C__"
+  ],
+  "python_from": 4,
+  "java": [
+   "String line = reader.readLine();",
+   "while (__A__) {",
+   "    try {",
+   "        total = total + __B__;",
+   "    } catch (NumberFormatException e) {",
+   "        skipped = skipped + 1;",
+   "    }",
+   "    line = __C__;",
+   "}"
+  ],
+  "java_from": 5
+ },
+ "grow": {
+  "chars": 5,
+  "more": 6
+ },
+ "late": {
+  "file": [
+   "4A 12",
+   "2C 30",
+   "4A 10",
+   "1B 7",
+   "4A 25"
+  ],
+  "class": "4A",
+  "limit": 10,
+  "count": 2
+ },
+ "seek": 4000,
+ "python": "3.13"
+}
