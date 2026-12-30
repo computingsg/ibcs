@@ -127,7 +127,7 @@ function block(where, b) {
   if (b.cap) words(where + ' caption', b.cap);
   if (b.t === 'p') words(where, b.x);
   else if (b.t === 'grid') { if (!b.rows.length || b.rows.some(r => r.length !== b.rows[0].length || /[^#.]/.test(r))) fail(where + ': a grid that is not a rectangle of # and .'); }
-  else if (b.t === 'table') { b.head.forEach(h => h && words(where + ' head', h)); b.rows.forEach(r => { if (r.length !== b.head.length) fail(where + ': a row of ' + r.length + ' cells under ' + b.head.length + ' heads'); r.forEach(c => c && words(where + ' cell', c)); }); }
+  else if (b.t === 'table') { b.head.forEach(h => h && words(where + ' head', h)); b.rows.forEach(r => { if (r.length !== b.head.length) fail(where + ': a row of ' + r.length + ' cells under ' + b.head.length + ' heads'); r.forEach(c => c && c.split('\n').forEach(line => words(where + ' cell', line))); }); }
   else if (b.t === 'code') { if (!['python', 'java', 'text'].includes(b.lang)) fail(where + ': code in "' + b.lang + '"'); b.lines.forEach(l => words(where + ' code', l, true)); (b.mark || []).forEach(n => { if (!(n >= 1 && n <= b.lines.length)) fail(where + ': a marked line that is not there'); }); }
   else if (b.t === 'ul') b.items.forEach(x => words(where + ' item', x));
   else fail(where + ': a block of kind "' + b.t + '"');
@@ -378,9 +378,10 @@ const marking = Object.assign({}, count);   // what sections 2 to 4 counted, bef
       juice: c1.py_juice, juice_count: c1.py_count,
       situps: c2.py_situps, situps_long: c2.py_long, station: c2.py_station, nested_a: c2.py_nested_a, nested_b: c2.py_nested_b, monday: c2.py_monday,
       letters: c3.py_letters, wafers: c3.py_count, toast: c3.py_toast, moulds: c3.py_moulds, half: c3.py_half, garland_a: c3.py_garland_a, garland_b: c3.py_garland_b, yusheng: c3.py_yusheng,
+      notices: c4.py_notices, says: c4.py_says, cousin_1: c4.py_cousin_1, cousin_2: c4.py_cousin_2, fog_typed: c4.py_fog_typed, fog_once: c4.py_fog_once, post: c4.py_post,
       count_dish: g1.py_count, has_repeat: g1.py_repeat, linear_search: g2.lin, binary_search: g2.py, bubble_sort: g3.py_bubble, selection_sort: g3.py_selection, bubble_sort_stop: g3.py_stop,
       lunch: g4.py_lunch, off: g4.py_off, back: g4.py_back, echo: g4.py_echo, wash: g4.py_wash, more: g5.py_more, side: g5.py_side, plates: g5.py_plates },
-    jv: { juice: c1.jv_juice, situps: c2.jv_situps, station: c2.jv_station, letters: c3.jv_letters, wafers: c3.jv_count, toast: c3.jv_toast, has_repeat: g1.jv_repeat, linear_search: g2.jlin, binary_search: g2.jv, bubble_sort: g3.jv_bubble, selection_sort: g3.jv_selection, bubble_sort_stop: g3.jv_stop, lunch: g4.jv_lunch, wash: g4.jv_wash, more: g5.jv_more }
+    jv: { juice: c1.jv_juice, situps: c2.jv_situps, station: c2.jv_station, letters: c3.jv_letters, wafers: c3.jv_count, toast: c3.jv_toast, notices: c4.jv_notices, has_repeat: g1.jv_repeat, linear_search: g2.jlin, binary_search: g2.jv, bubble_sort: g3.jv_bubble, selection_sort: g3.jv_selection, bubble_sort_stop: g3.jv_stop, lunch: g4.jv_lunch, wash: g4.jv_wash, more: g5.jv_more }
   };
   for (const lang of ['py', 'jv']) {
     if (!same(Object.keys(FRESH.code[lang]).sort(), Object.keys(pages[lang]).sort())) fail('site/fresh.js: its ' + lang + ' listings are ' + Object.keys(FRESH.code[lang]).sort().join(', ') + ', and this script knows ' + Object.keys(pages[lang]).sort().join(', '));

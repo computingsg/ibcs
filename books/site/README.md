@@ -72,7 +72,10 @@ that it follows (`q`, and `p` when it follows one part), its landing, form, `tag
 questions it has (`of`). `FRESH.make(code, id, n)` makes question `n` of a kind: `{ n, of, spec, stem, parts }`.
 
 - `stem` is a list of blocks, drawn before the parts. A code block may carry `fold` (the listing is folded
-  away until it is asked for) and `java` (the same listing in Java, behind a switch). A `row` block draws its
+  away until it is asked for), `java` (the same listing in Java, behind a switch) and `from` (the number of
+  its first line, for a piece of a longer listing). A code block with `lang: "text"` is what a screen shows,
+  such as an error message: it has no line numbers. A table cell may hold lines of code one under the other,
+  with a line break between them. A `row` block draws its
   `cells` in boxes: `what` is `doors`, `items` (a list with the index under each item, in narrower boxes when it
   has more than 18 items), `chars` (a string on a ruler: one character in each box, a grey
   box for a space, and the position under each box) or `letters` (the same with no positions).

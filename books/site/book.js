@@ -49,6 +49,12 @@
     });
     return f;
   }
+  // a table cell that holds lines of code, one under the other: its text has a line break between the lines
+  function cellText(s) {
+    var f = document.createDocumentFragment();
+    String(s).split('\n').forEach(function (line, i) { if (i) f.appendChild(el('br')); f.appendChild(rich(line)); });
+    return f;
+  }
   function num(n) {
     var s = String(n).split('.');
     s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -421,6 +427,7 @@
   }
   function codeBlock(b) {
     var holder = el('div', 'code2');
+    if (b.lang === 'text') return add(holder, el('div', 'listing screen', b.lines.map(function (line) { return el('div', '', line || ' '); })));   // what a screen shows: no line numbers
     if (!b.java) return add(holder, listing(b.lines, b.mark, b.from));
     var bar = el('div', 'langs');
     bar.setAttribute('role', 'group');
@@ -471,7 +478,7 @@
       var t = el('table', b.stack ? 't stack' : 't');   // "stack": on a narrow screen each row stands as a small card, cell under cell, so that long code is not cut inside a word
       add(t, el('thead', '', el('tr', '', b.head.map(function (h) { return el('th', '', rich(h)); }))));
       add(t, el('tbody', '', b.rows.map(function (r) { return el('tr', '', r.map(function (c, i) {
-        var td = el('td', (/^-?[\d,]+(\.\d+)?$/.test(c) ? 'num' : '') + (c.replace(/[`*]/g, '').length <= 9 ? ' nw' : ''), rich(c));
+        var td = el('td', (/^-?[\d,]+(\.\d+)?$/.test(c) ? 'num' : '') + (c.replace(/[`*]/g, '').length <= 9 ? ' nw' : ''), cellText(c));
         if (b.stack) td.setAttribute('data-h', b.head[i].replace(/[`*]/g, ''));   // the column's head, shown above the cell when the rows stack
         return td;
       })); })));

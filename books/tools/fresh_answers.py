@@ -23,6 +23,9 @@ import json
 import math
 import random
 import re
+import sys
+import traceback
+import types
 
 import printed
 from printed import C1, C2, C3, C4, D1, D2, D3, D4, G1, G2, G3, G4, G5, H1, H2, H3, H4
@@ -2008,6 +2011,333 @@ def word_33(spec):
     return [int(as_printed['says'][0]), int(gecko['says'][0]), len(plate) - gecko['ran'].count(4), word_leads('continue'), word_leads('break')]
 
 
+# ----------------------------------------------------------------------------- B2.3.4
+FUNCS_34 = list(C4['py_notices'][:9])           # the two functions of the page
+assert FUNCS_34[0].startswith('def plural(') and FUNCS_34[5].startswith('def notice(') and FUNCS_34[4] == '', FUNCS_34
+THINGS_34 = ('bin', 'lamp', 'gate', 'pump', 'door', 'tap', 'sign', 'pipe', 'ramp', 'cart')
+PAGE_WORDS_34 = ('lift', 'hour', 'block', 'letter', 'box', 'day')       # the words that the page itself passes to plural
+assert not set(THINGS_34) & set(PAGE_WORDS_34)
+
+
+def after_34(tail, funcs=None, limit=None):
+    """A run of the page's two functions with these lines after them. The first of these lines is line 11, as on the page."""
+    return printed.script(list(funcs or FUNCS_34) + [''] + list(tail), limit=limit)
+
+
+def call_34(spec):
+    lifts, hours = spec['call']
+    assert type(lifts) is int and type(hours) is int and (lifts, hours) not in ((1, 2), (2, 1), (3, 1)), spec     # not a call of the page
+    run = after_34([f'print(notice({lifts}, {hours}))'])
+    assert run['error'] is None and len(run['says']) == 1, run
+    first, second, whole = run['ends']          # the calls in the order in which they end
+    assert [e['name'] for e in run['ends']] == ['plural', 'plural', 'notice'] and whole['value'] == run['says'][0], run['ends']
+    starts = [i for i, line in enumerate(run['ran']) if line == 2]          # line 2 is the first line that runs in each call of plural
+    assert len(starts) == 2, run['ran']
+    in3 = [run['ran'][i + 1] == 3 for i in starts]
+    where = {(True, False): 'the first call of `plural` only', (False, True): 'the second call of `plural` only', (True, True): 'both calls of `plural`', (False, False): 'neither call of `plural`'}[tuple(in3)]
+    return [whole['names']['lifts'], whole['names']['hours'], said(whole['value']),
+            first['names']['n'], '"%s"' % first['names']['word'], said(first['value']),
+            second['names']['n'], '"%s"' % second['names']['word'], said(second['value']), where]
+
+
+def print_34(spec):
+    lines = spec['lines']
+    kin(lines, C4['py_says'])
+    word = re.fullmatch(r'print\(plural\(\d+, "(\w+)"\)\)', lines[5]).group(1)
+    assert word in THINGS_34, word
+    run = printed.script(lines)
+    assert run['error'] is None and run['says'][-1] == 'None' and len(run['says']) in (2, 3), run
+    probe = printed.script(C4['py_says'])       # the page's own call: line 3 prints, and line 4 runs after it
+    at = probe['ran'].index(3)
+    assert probe['ran'][at + 1] == 4 and probe['ends'][0]['value'] is None, probe
+    return [len(run['says']), said(run['says'][0], True), said(run['says'][-2], True), said(run['says'][-1], True), 'goes on to its next line', str(probe['ends'][0]['value'])]
+
+
+def body_34(spec):
+    word, header, page = spec['word'], FUNCS_34[0], FUNCS_34[1:4]
+    assert word in THINGS_34 and len(spec['cousins']) == 2, spec
+
+    def hands(body, n):
+        assert all(line.startswith('    ') for line in body), body
+        run = printed.script([header] + list(body) + [f'print(plural({n}, "{word}"))'])
+        assert run['error'] is None and len(run['says']) == 1, (body, run)
+        return run['says'][0]
+
+    differs = [[n for n in range(-3, 13) if hands(body, n) != hands(page, n)] for body in spec['cousins']]
+    same = [i for i, d in enumerate(differs) if not d]
+    assert len(same) == 1, differs                          # one cousin never differs
+    other = differs[1 - same[0]]
+    assert 0 in other and max(other) == 0, other            # the other differs at 0, and at no number above it
+    assert {tuple(b) for b in spec['cousins']} != {tuple(C4['py_cousin_1'][1:]), tuple(C4['py_cousin_2'][1:])}     # not the pair that the page prints
+    for body in spec['cousins']:                            # with either body, notice needs no change: its lines run as they stand
+        run = printed.script([header] + list(body) + FUNCS_34[4:] + ['', 'print(notice(3, 1))'])
+        assert run['error'] is None, run
+    return [said(hands(page, 0), True), said(hands(spec['cousins'][0], 0), True), said(hands(spec['cousins'][1], 0), True),
+            'cousin %d' % (same[0] + 1), '0', 0, 'its header']
+
+
+def args_34(spec):
+    out = []
+    assert len(spec['calls']) == 4
+    for text in spec['calls']:
+        assert text.startswith('plural(') and not re.search(r'"(%s)"' % '|'.join(w for w in PAGE_WORDS_34 if w != 'letter'), text), text
+        run = after_34([f'print({text})'])
+        assert run['error'] is None and len(run['says']) == 1, (text, run)
+        out.append(said(run['says'][0], True))
+    return out
+
+
+def stops_34(lines):
+    """Printed lines run as the file notices.py. Returns what they print, the lines that Python names when it stops, as
+    (line, function), from the outside in, and the last line of what Python says."""
+    says = []
+    space = {'print': lambda *parts: says.append(' '.join(str(p) for p in parts))}
+    try:
+        exec(compile('\n'.join(lines), 'notices.py', 'exec'), space)
+    except Exception as error:
+        frames = [(f.lineno, f.name) for f in traceback.extract_tb(error.__traceback__) if f.filename == 'notices.py']
+        return says, frames, traceback.format_exception_only(type(error), error)[-1].strip()
+    return says, [], None
+
+
+def gecko_did_34(old, new):
+    """What a change to one line of notice is, read from the two lines themselves."""
+    was, now = ast.parse(old.strip()).body[0], ast.parse(new.strip()).body[0]
+    call = lambda node: node.value if isinstance(node.value, ast.Call) else None
+    if isinstance(was, ast.Assign) and isinstance(now, ast.Expr) and ast.dump(was.value) == ast.dump(now.value):
+        return 'did not keep a result'
+    if isinstance(was, ast.Assign) and isinstance(now, ast.Assign) and call(was) and call(now):
+        a, b = [ast.dump(x) for x in call(was).args], [ast.dump(x) for x in call(now).args]
+        if sorted(a) == sorted(b) and a != b:
+            return 'swapped two arguments'
+        if len(b) < len(a) and b == a[:len(b)]:
+            return 'left out an argument'
+        if len(b) > len(a) and b[:len(a)] == a:
+            return 'added an argument'
+    if isinstance(was, ast.Return) and isinstance(now, ast.Return):
+        names = lambda node: [n.id for n in ast.walk(node) if isinstance(n, ast.Name)]
+        if set(names(now)) - set(names(was)) <= {'lifts', 'hours'} and set(names(now)) != set(names(was)):      # a name that holds a number stands where a text stood
+            return 'joined a number to text'
+    raise AssertionError((old, new))
+
+
+def tries_34(spec):
+    lines, page = spec['lines'], list(C4['py_notices'])
+    assert len(lines) == len(page) == 12
+    kin(lines[9:], page[9:])                                # the two calls at the end, with other numbers
+    calls = [tuple(int(x) for x in re.fullmatch(r'print\(notice\((\d+), (\d+)\)\)', line).groups()) for line in lines[10:]]
+    assert not set(calls) & {(1, 2), (2, 1), (3, 1)}, calls
+    changed = [i + 1 for i in range(9) if lines[i] != page[i]]
+    assert len(changed) == 1 and changed[0] in (7, 8, 9), changed          # one line of notice
+    at = changed[0]
+    says, frames, last = stops_34(lines)
+    assert frames and not says, (says, frames)              # the first try prints nothing and stops
+    trace = ['Traceback (most recent call last):'] + [f'  File "notices.py", line {n}, in {name}' for n, name in frames] + [last]
+    assert spec['trace'] == trace, (spec['trace'], trace)   # the screen that the question shows is what Python says
+    assert 'Did you mean' not in last
+    inside = {'plural': 'the function plural', 'notice': 'the function notice', '<module>': 'the main program'}[frames[-1][1]]
+    mended = lines[:at - 1] + [page[at - 1]] + lines[at:]
+    line9 = page[8]
+    assert line9.startswith('    return ') and spec['second'] in ('    ' + line9[11:], '    print(' + line9[11:] + ')'), spec['second']
+    second = mended[:8] + [spec['second']] + mended[9:]
+    says2, frames2, _ = stops_34(second)
+    assert not frames2 and says2[-1] == 'None', says2
+    return [frames[-1][0], inside, at, gecko_did_34(page[at - 1], lines[at - 1]), len(says2), said(says2[0], True), said(says2[-1], True)]
+
+
+def third_34(spec):
+    name, front = spec['name'], spec['front']
+    assert name in ('block', 'day') and spec['last'].count('___') == 1 and len(spec['heads']) == len(spec['gaps']) == len(spec['calls']) == 4
+    head = f'def notice({name}, lifts, hours):' if front else f'def notice(lifts, hours, {name}):'    # where the question says the parameter goes
+    assert head in spec['heads'], spec['heads']
+    page9 = FUNCS_34[8]
+    assert spec['last'] == (page9.replace('return ', 'return ___ + ') if front else page9 + ' + ___'), spec['last']
+
+    def shows(gap, call):
+        funcs = FUNCS_34[:5] + [head] + FUNCS_34[6:8] + [spec['last'].replace('___', gap)]
+        try:
+            says, frames, _ = stops_34(funcs + ['', f'print({call})'])
+        except SyntaxError:
+            return None
+        return says[0] if says and not frames else None
+
+    fits = [(g, c) for g in spec['gaps'] for c in spec['calls'] if shows(g, c) == spec['want']]
+    assert len(fits) == 1, fits                             # one gap and one call give the notice that is wanted
+    whole = after_34(['print(notice(3, 1))'])               # plural as the page prints it serves the new notice: none of its lines change
+    assert whole['error'] is None
+    return [head, fits[0][0], fits[0][1], 0]
+
+
+def ends_34(spec):
+    lifts, hours = spec['target']
+    assert (lifts, hours) not in ((1, 2), (2, 1), (3, 1)) and len(spec['rows']) == 5, spec
+    want = after_34([f'print(notice({lifts}, {hours}))'])['says'][0]
+    out, texts = [], []
+    for i, rows in enumerate(spec['rows'], 1):
+        assert rows[-1].startswith('print(notice(') and all(not line.startswith(' ') for line in rows), rows
+        run = after_34(rows)
+        out.append('it stops' if run['error'] else 'the right notice' if run['says'] == [want] else 'a wrong notice')
+        if any(isinstance(v, str) for e in run['ends'] if e['name'] == 'notice' for v in (e['names']['lifts'], e['names']['hours'])):
+            texts.append(i)                                 # a parameter of notice got a text
+    assert len(texts) == 1, texts
+    probe = printed.script(['print("1" == 1)'])
+    assert probe['error'] is None
+    return out + ['row %d' % texts[0], {'True': 'is true', 'False': 'is false'}[probe['says'][0]]]
+
+
+def scope_34(spec):
+    three = spec['lines']
+    assert len(three) == 3 and re.fullmatch(r'(hours|lifts|n|what|period|word) = (\d+|"[a-z0-9 ]+")', three[0]) and re.fullmatch(r'print\(notice\(\d+, \d+\)\)', three[1]) and re.fullmatch(r'print\(\w+\)', three[2]), three
+    run = printed.script(list(C4['py_notices']) + three)
+    assert len(run['says']) >= 3 and run['says'][:2] == list(C4['shown']), run
+    if run['error']:
+        assert run['error'] == 'NameError' and run['line'] == 15 and len(run['says']) == 3, run
+        end = 'stops'
+    else:
+        assert len(run['says']) == 4
+        end = 'prints ' + run['says'][3]
+    return [said(run['says'][2]), end, 'is local to that function']
+
+
+TYPES_34 = {'number': 'int', 'text': 'String', 'true or false': 'boolean', 'nothing': 'void'}
+
+
+def java_34(spec):
+    out = []
+    assert len(spec['rows']) == 3
+    for row in spec['rows']:
+        name, params = re.fullmatch(r'def (\w+)\(([\w, ]+)\):', row['py']).groups()
+        params = params.split(', ')
+        goes_in, back = re.fullmatch(r'(.+) in, (.+) back', row['says']).groups()
+        ins = {'number': ['number'], 'text': ['text'], 'two numbers': ['number', 'number'], 'text and number': ['text', 'number']}[goes_in]
+        assert len(ins) == len(params), row
+        assert row['java'] == 'static ___ %s(%s) {' % (name, ', '.join('___ ' + p for p in params)), row       # the same name and the same parameters, in the same order
+        out += [TYPES_34[back]] + [TYPES_34[x] for x in ins]
+    return out
+
+
+def dry_34():
+    """The function dry as the page prints it, with ___ for each of its two gaps: read from the page's own source."""
+    source = (printed.books / 'typeset' / 'flats' / 'b2-0304.typ').read_text().split('\n')
+    at = next(i for i, line in enumerate(source) if 'cl("def dry(first, last):")' in line)
+    lines = []
+    for line in source[at:at + 5]:
+        indent = re.search(r'#indent\((\d)\)', line)
+        pieces = re.findall(r'cl\("((?:[^"\\]|\\.)*)"\)|(#gap\([^)]*\))', line)
+        lines.append('    ' * (int(indent.group(1)) if indent else 0) + ''.join('___' if gap else text.replace('\\"', '"') for text, gap in pieces))
+    return lines
+
+
+DRY_34 = dry_34()
+assert DRY_34[0] == 'def dry(first, last):' and sum(line.count('___') for line in DRY_34) == 2 and DRY_34[3].strip() == 'return text', DRY_34
+
+
+def back_34(spec):
+    assert spec['lines'] == DRY_34, (spec['lines'], DRY_34)             # the function is the page's, gaps and all
+    gaps = spec['gaps']
+    assert len(gaps) == 2 and all(len(g) == 4 for g in gaps)
+
+    def made(first_gap, second_gap):
+        lines = [line.replace('___', first_gap) if i == 2 else line.replace('___', second_gap) for i, line in enumerate(DRY_34)]
+        space = {}
+        try:
+            exec(compile('\n'.join(lines), 'dry.py', 'exec'), space)
+        except SyntaxError:
+            return None
+        return space['dry']
+
+    def hands(f, a, b):
+        try:
+            return f(a, b)
+        except Exception:
+            return None
+
+    rows = [(tuple(int(x) for x in re.fullmatch(r'dry\((\d+), (\d+)\)', call).groups()), text) for call, text in spec['rows']]
+    assert len(rows) == 2 and rows[0][0][0] == rows[0][0][1] and rows[1][0][0] != rows[1][0][1], rows      # one call with the same block twice, and one with two blocks
+    assert not {n for call, _ in rows for n in call} & {12, 14, 3, 1}, rows                               # not the blocks of the page
+    fits = [(a, b) for a in gaps[0] for b in gaps[1] if made(a, b) and all(hands(made(a, b), *call) == text for call, text in rows)]
+    assert len(fits) == 1, fits
+    dry = made(*fits[0])
+    span = range(0, 130)
+    came = [(a, b) for a in span for b in span if dry(a, b) == spec['back']]
+    assert len(came) == 1, came
+    first, last = came[0]
+    checks = 'no' if first > last else None                 # the function handed back a text from the higher block to the lower
+    assert checks, came
+    wide = range(0, 3100)
+    never = [(a, b) for a in wide for b in (a, a * 11, a * 101, a // 11 if a % 11 == 0 else a, a // 101 if a % 101 == 0 else a) if dry(a, b) == spec['never']]
+    assert not never and not [1 for a in span for b in span if dry(a, b) == spec['never']], never
+    calls = spec['calls']
+    assert calls[3] == 'no such call' and len(calls) == 4
+    for call in calls[:3]:
+        a, b = (int(x) for x in re.fullmatch(r'dry\((\d+), (\d+)\)', call).groups())
+        assert dry(a, b) != spec['never'], call
+    return [fits[0][0], fits[0][1], first, last, checks, 'no such call']
+
+
+def alias_34(spec):
+    lines, gecko, page = spec['lines'], spec['gecko'], list(C4['py_post'])
+    calls = len(lines) - 5
+    assert calls in (2, 3) and lines[:4] == page[:4] and lines[5:] == ['post(board)'] * calls, lines
+    board = ast.literal_eval(lines[4].split(' = ', 1)[1])
+    assert lines[4].startswith('board = [') and len(set(board)) == len(board) >= 3 and not set(board) & set(C4['board']), board   # not the notices of the page
+    assert gecko[0] == page[0] and gecko[-(calls + 2):] == lines[3:] and all(line.startswith('    ') for line in gecko[1:-(calls + 2)]), gecko   # only the body is new
+    first, second = printed.script(lines), printed.script(gecko)
+    assert first['error'] is None and second['error'] is None, (first, second)
+    assert first['names']['board'] == board
+    probe = printed.script(['def post(notices):', '    print(notices is board)', '', lines[4], 'post(board)'])     # is the parameter the caller's own list?
+    one = {'True': 'another name for the same list', 'False': 'a new list with the same items'}[probe['says'][0]]
+    return [len(first['says']), len(second['says']), len(second['names']['board']), one, 'yes' if second['names']['board'] != board else 'no']
+
+
+def once_34(spec):
+    blocks, estate, name = spec['blocks'], spec['estate'], spec['file']
+    typed, once, page = spec['a'], spec['b'], list(C4['py_fog_once'])
+    assert not set(blocks) & set(C4['fog_blocks']) and estate != C4['estate_blocks'] and estate > len(blocks) >= 3, spec
+    assert once[:4] == page[:4] and once[5:] == page[5:] and once[4] == 'for block in [%s]:' % ', '.join(str(b) for b in blocks), once
+    a, b = printed.script(typed), printed.script(once)
+    assert a['error'] is None and a['says'] == b['says'] and len(a['says']) == len(blocks), (a['says'], b['says'])     # the two programs print the same notices
+    words = 'Close windows.'
+    starts = lambda lines: sum(1 for line in lines if line.strip().startswith('print'))
+    assert starts(typed) == len(typed) == len(blocks)       # A has one print line for each block, and nothing else
+    module = types.ModuleType(name)
+    exec('\n'.join(page[:3]), module.__dict__)              # the file that holds fog
+    want = module.fog(blocks[0])
+    assert want == a['says'][0]
+
+    def works(first, call):
+        sys.modules[name] = module
+        try:
+            space = {}
+            exec(first + '\nresult = ' + call, space)
+            return space['result'] == want
+        except Exception:
+            return False
+        finally:
+            del sys.modules[name]
+
+    firsts = [f for f in spec['firsts'] if works(f, 'fog(%d)' % blocks[0])]
+    calls = [c for c in spec['calls'] if works('import ' + name, c)]
+    assert len(firsts) == 1 and len(calls) == 1 and len(spec['firsts']) == len(spec['calls']) == 4, (firsts, calls)
+    return [sum(1 for line in typed if words in line), sum(1 for line in once if words in line), estate, starts(once), estate, firsts[0], calls[0]]
+
+
+def caller_34(spec):
+    lines, time, page = spec['lines'], spec['time'], list(C4['py_fog_once'])
+    assert lines[0] == page[0] and lines[2:5] == page[1:4] and lines[6] == page[5] and re.fullmatch(r'    block = block [-+*] \d', lines[1]), lines
+    blocks = ast.literal_eval(re.fullmatch(r'for block in (\[[\d, ]+\]):', lines[5]).group(1))
+    assert not set(blocks) & set(C4['fog_blocks']) and 2 <= time <= len(blocks), spec
+    run = printed.script(lines)
+    assert run['error'] is None and len(run['ends']) == len(blocks), run
+    end = run['ends'][time - 1]                             # the names of fog when it hands back for this time
+    returns = [i for i, n in enumerate(run['ran']) if n == 4]
+    printed_so_far = sum(1 for n in run['ran'][:returns[time - 1]] if n == 7) - 1      # each line 7 prints only after its call has handed back
+    assert run['names']['block'] == blocks[-1]              # the loop's own block was never changed by fog
+    told = [int(re.fullmatch(r'Fogging at Blk (\d+)\. Close windows\.', line).group(1)) for line in run['says']]
+    two = 'two names with two values' if end['names']['block'] != blocks[time - 1] else 'one name with one value'
+    return [end['names']['block'], blocks[time - 1], said(end['names']['text'], True), printed_so_far, [str(n) for n in told], run['names']['block'], two]
+
+
 KINDS = {
     'B2.1.1/ops': ops, 'B2.1.1/assign': assign, 'B2.1.1/shadow': shadow, 'B2.1.1/cents': cents, 'B2.1.1/battery': battery, 'B2.1.1/gostan': gostan_11,
     'B2.1.2/slice': slice_12, 'B2.1.2/find': find_12, 'B2.1.2/bot': bot, 'B2.1.2/nomark': nomark, 'B2.1.2/keep': keep, 'B2.1.2/gostan': gostan_12,
@@ -2018,6 +2348,9 @@ KINDS = {
     'B2.3.2/tests': tests_32, 'B2.3.2/first': first_32, 'B2.3.2/ifs': ifs_32, 'B2.3.2/order': order_32, 'B2.3.2/pupil': pupil_32, 'B2.3.2/nested': nested_32,
     'B2.3.2/bands': bands_32, 'B2.3.2/shuttle': shuttle_32, 'B2.3.2/days': days_32, 'B2.3.2/java': java_32,
     'B2.3.3/bowl': bowl_33, 'B2.3.3/test': test_33, 'B2.3.3/loop': loop_33, 'B2.3.3/header': header_33, 'B2.3.3/line': line_33, 'B2.3.3/second': second_33, 'B2.3.3/runs': runs_33,
+    'B2.3.4/call': call_34, 'B2.3.4/print': print_34, 'B2.3.4/body': body_34, 'B2.3.4/args': args_34,
+    'B2.3.4/tries': tries_34, 'B2.3.4/third': third_34, 'B2.3.4/ends': ends_34, 'B2.3.4/scope': scope_34, 'B2.3.4/java': java_34,
+    'B2.3.4/back': back_34, 'B2.3.4/alias': alias_34, 'B2.3.4/once': once_34, 'B2.3.4/caller': caller_34,
     'B2.3.3/place': place_33, 'B2.3.3/stove': stove_33, 'B2.3.3/java': java_33, 'B2.3.3/half': half_33, 'B2.3.3/knot': knot_33, 'B2.3.3/word': word_33,
     'B2.2.2/ask': ask_22, 'B2.2.2/rolls': rolls_22, 'B2.2.2/past': past_22, 'B2.2.2/trail': trail_22, 'B2.2.2/cells': cells_22, 'B2.2.2/walks': walks_22,
     'B2.2.2/inside': inside_22, 'B2.2.2/players': players_22, 'B2.2.2/remove': remove_22, 'B2.2.2/lamps': lamps_22, 'B2.2.2/run': run_22, 'B2.2.2/rows': rows_22,
