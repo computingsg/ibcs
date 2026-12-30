@@ -56,7 +56,7 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--main); outline-offset: 2px; border-radius: 3px; }
 h1, h2, h3, p, ul, ol { margin: 0; }
 code, .mono { font-family: var(--mono); font-size: 0.9em; font-variant-ligatures: none; }
-code { background: var(--pale); border-radius: 3px; padding: 0.05em 0.3em; white-space: pre-wrap; }
+code { background: var(--pale); border-radius: 3px; padding: 0.05em 0.3em; white-space: pre-wrap; overflow-wrap: anywhere; } /* a long line of code with no space breaks where it must, on a phone */
 strong { font-weight: 700; }
 [hidden] { display: none !important; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -177,7 +177,10 @@ html.on-flat #home { display: none; }
 .fld .verdict { margin-left: 0.45rem; font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
 .fld.ok .verdict { color: var(--good); }
 .fld.no .verdict { color: var(--notyet); }
-.fld .ans { margin-left: 0.5rem; white-space: nowrap; font-size: 1.12rem; }
+.fld .ans { margin-left: 0.5rem; font-size: 1.12rem; overflow-wrap: anywhere; } /* a long answer goes to its own line and wraps there */
+/* a page where the letter O and the zero meet: a zero has a stroke, in code, in the boxes and in the answers */
+.zero code, .zero .listing, .zero .fld input, .zero .fld .ans { font-family: var(--mono); font-feature-settings: "zero"; }
+.zero .fld .ans { font-size: 1rem; }
 .fld .told { flex-basis: 100%; margin-top: 0.15rem; font-size: 1.05rem; }
 .hints { margin: 0 0 0.4rem; padding: 0; list-style: none; }
 .hints li { background: var(--notyet-bg); color: var(--ink); border-left: 3px solid var(--notyet); border-radius: 3px; padding: 0.3rem 0.55rem; margin: 0.25rem 0; font-size: 0.95rem; }

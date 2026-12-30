@@ -1,0 +1,2006 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B2.1.3",
+ "door": "B2-0103",
+ "block": "B2",
+ "floor": 1,
+ "flat": 3,
+ "title": "Handling exceptions",
+ "level": "SL and HL",
+ "pages": 6,
+ "goals": [
+  "spot where a program can fail: its inputs, its resources, its logic",
+  "say which lines run when an exception is raised, handled or not",
+  "write try with except or catch, and finally, in Python and in Java",
+  "choose what a handler should do, so that nothing is lost in silence"
+ ],
+ "can": [
+  "say where a program can fail",
+  "trace try, except and finally",
+  "write a handler in Python and Java",
+  "choose what the handler should do"
+ ],
+ "marks": {
+  "stairs": 39,
+  "doors": 6,
+  "letters": 3,
+  "flat": 48
+ },
+ "next": "B2.1.4",
+ "agak": [
+  {
+   "say": "How much the boy got",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess, in dollars",
+       "a": 54,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "A person reads `$20` as 20 and `ten` as 10: 10 + 8 + 20 + 10 + 6 = 54."
+  },
+  {
+   "say": "The line that stops the program",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: file line",
+       "a": 3,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "`int` cannot read `$20`."
+  },
+  {
+   "say": "Its total at that moment",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess, in dollars",
+       "a": 18,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "10 + 8 = 18. The program stops before it adds anything more."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Line 3 of the file is now 20",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "the first program stops at file line",
+       "a": 4,
+       "t": [
+        {
+         "v": 5,
+         "say": "The empty line comes first. `int` cannot read text with no digits in it."
+        },
+        {
+         "v": 3,
+         "say": "Line 3 is `20` now, and `int` reads it."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "by then, its `total` is",
+       "a": 38,
+       "t": [
+        {
+         "v": 18,
+         "say": "Line 3 of the file is read now: 10 + 8 + 20."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "the second program ends with a total of",
+       "a": 44,
+       "t": [
+        {
+         "v": 38,
+         "say": "It goes on after the bad lines, and adds the 6."
+        },
+        {
+         "v": 54,
+         "say": "It still cannot read `ten`, so that line is skipped."
+        },
+        {
+         "v": 24,
+         "say": "Line 3 of the file is read now, so 20 more is added."
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "l": "its last line says",
+       "a": [
+        "skipped2"
+       ],
+       "d": "skipped 2",
+       "t": [
+        {
+         "v": "skipped3",
+         "say": "Line 3 of the file is good now. Only the empty line and `ten` are skipped."
+        },
+        {
+         "v": "2",
+         "say": "Write the whole line. Line 12 prints a word before the number."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The empty line is the next one that `int` cannot read. 10 + 8 + 20 = 38, and with the 6 the careful program reaches 44."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Predict",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Spaces",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`int(\" 20 \")`",
+         "a": [
+          "20"
+         ],
+         "d": "20",
+         "t": [
+          {
+           "v": "ve",
+           "say": "Spaces around the digits are fine: `int` takes them off first."
+          },
+          {
+           "v": "valueerror",
+           "say": "Spaces around the digits are fine: `int` takes them off first."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`int(\"2 0\")`",
+         "a": [
+          "ve",
+          "valueerror"
+         ],
+         "d": "VE",
+         "t": [
+          {
+           "v": "20",
+           "say": "A space inside the number is not taken off, and `int` cannot read it."
+          },
+          {
+           "v": "2",
+           "say": "`int` reads the whole text, or nothing. It does not stop part of the way and keep what it has."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "A zero in front, and a point",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`int(\"020\")`",
+         "a": [
+          "20"
+         ],
+         "d": "20",
+         "t": [
+          {
+           "v": "ve",
+           "say": "A zero in front is fine for `int`."
+          },
+          {
+           "v": "valueerror",
+           "say": "A zero in front is fine for `int`."
+          },
+          {
+           "v": "020",
+           "say": "An integer has no zero in front. `int` gives 20."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`int(\"20.50\")`",
+         "a": [
+          "ve",
+          "valueerror"
+         ],
+         "d": "VE",
+         "t": [
+          {
+           "v": "20",
+           "say": "`int` does not cut the text at the point. It cannot read a point at all."
+          },
+          {
+           "v": "21",
+           "say": "`int` does not round text. It cannot read a point at all."
+          },
+          {
+           "v": "20.5",
+           "say": "That is a decimal, and `int` cannot read a point. `float` could."
+          },
+          {
+           "v": "20.50",
+           "say": "That is a decimal, and `int` cannot read a point. `float` could."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "A minus sign, and a comma",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`int(\"-5\")`",
+         "a": [
+          "-5"
+         ],
+         "d": "−5",
+         "t": [
+          {
+           "v": "ve",
+           "say": "−5 is a whole number, and `int` reads the minus sign."
+          },
+          {
+           "v": "valueerror",
+           "say": "−5 is a whole number, and `int` reads the minus sign."
+          },
+          {
+           "v": "5",
+           "say": "The minus sign is read too."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`int(\"1,000\")`",
+         "a": [
+          "ve",
+          "valueerror"
+         ],
+         "d": "VE",
+         "t": [
+          {
+           "v": "1000",
+           "say": "`int` cannot read a comma."
+          },
+          {
+           "v": "1",
+           "say": "`int` reads the whole text, or nothing. It does not stop part of the way and keep what it has."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "tag": "the text that `int` must read",
+   "keeps": "the call `int(text)`"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The three rows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the file is not in the folder: its kind",
+         "o": [
+          "input",
+          "resource",
+          "logic"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "No line of the file is reached. The file itself cannot be had."
+          },
+          {
+           "v": 2,
+           "say": "The program is written as it should be. What it needs is not there."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a line says -5: its kind",
+         "o": [
+          "input",
+          "resource",
+          "logic"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "The program does what it was written to do. The trouble comes in with the file."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the loop starts at the second line: its kind",
+         "o": [
+          "input",
+          "resource",
+          "logic"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The file is fine. The mistake is in how the program was written."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the file is not in the folder: an exception?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A file that is not there cannot be opened. Python raises a `FileNotFoundError`."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a line says -5: an exception?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "`int` reads −5 without complaint, so nothing is raised."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the loop starts at the second line: an exception?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Python runs the loop as it is written. No line fails: the first packet is just never added."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Why the rows with no exception are harder to find",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Nothing stops and no message appears. The program gives a total, and the total is wrong. Somebody must notice it."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the kind of failure",
+   "keeps": "the program that adds the packets"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The table and the last line",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "file line 2: does line 7 run?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 6 fails for `5O`, so the rest of the `try` is skipped."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "file line 2: does line 9 run?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Line 6 raises a `ValueError`, and line 8 catches it."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "file line 2: line 11 prints",
+         "a": 50,
+         "t": [
+          {
+           "v": 100,
+           "say": "Line 2 ends with the letter O, so `int` cannot read it. Nothing is added."
+          },
+          {
+           "v": 55,
+           "say": "Line 2 ends with the letter O, so `int` cannot read it. Nothing is added."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "file line 3: does line 7 run?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "file line 3: does line 9 run?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "No exception is raised for `8`, so the `except` part does not run."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "file line 3: line 11 prints",
+         "a": 58
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "file line 4: does line 7 run?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "`int` reads −8 without complaint, so line 7 runs."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "file line 4: does line 9 run?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "`int` reads −8 without complaint, so nothing is raised."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "file line 4: line 11 prints",
+         "a": 50,
+         "t": [
+          {
+           "v": 58,
+           "say": "`int` reads −8, and line 7 adds it: 58 − 8."
+          },
+          {
+           "v": 66,
+           "say": "The amount is −8, so the total goes down."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the last line prints",
+         "a": [
+          "skipped1"
+         ],
+         "d": "skipped 1",
+         "t": [
+          {
+           "v": "skipped2",
+           "say": "Only the line with the letter O is skipped. `int` reads −8."
+          },
+          {
+           "v": "skipped0",
+           "say": "Line 2 of the file ends with the letter O, not a zero."
+          },
+          {
+           "v": "1",
+           "say": "Write the whole line. Line 12 prints a word before the number."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "line of the file",
+        "does line 7 run?",
+        "does line 9 run?",
+        "line 11 prints"
+       ],
+       "rows": [
+        [
+         "1",
+         "yes",
+         "no",
+         "50"
+        ],
+        [
+         "2",
+         "no",
+         "yes",
+         "50"
+        ],
+        [
+         "3",
+         "yes",
+         "no",
+         "58"
+        ],
+        [
+         "4",
+         "yes",
+         "no",
+         "50"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "A line that raises no exception and is surely wrong",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A packet cannot hold less than nothing, and `int` reads −8 without complaint. The program should test that the amount is more than 0.",
+       "f": [
+        {
+         "k": "num",
+         "l": "line of the file",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "Line 2 does raise an exception: `int` cannot read the letter O."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the input",
+   "keeps": "the twelve lines of the program"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "What the program prints",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "it prints",
+         "a": [
+          "181",
+          "18,1"
+         ],
+         "d": "18 1",
+         "t": [
+          {
+           "v": "243",
+           "say": "The `try` is around the whole loop now. The first bad line ends the loop."
+          },
+          {
+           "v": "183",
+           "say": "The loop ends at the first bad line, so only one line is counted."
+          },
+          {
+           "v": "18",
+           "say": "Line 10 prints two values: the total, then `skipped`."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Lines of the file that are never read",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Line 3 of the file was read. It is the one that raised the exception."
+          },
+          {
+           "v": 0,
+           "say": "After the `except` part, the program does not go back into the loop."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The empty line, `ten` and `6` are never reached."
+    },
+    {
+     "say": "When this place for the `try` is the better one",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "When one bad line means that the whole file cannot be trusted: all or nothing. Then no total at all is better than a total with holes in it. It also fits when the later lines depend on the bad one."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "where the `try` stands",
+   "keeps": "the six lines of the file"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The line that the helper changed",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "line",
+         "a": 8,
+         "t": [
+          {
+           "v": 6,
+           "say": "Line 6 raises the exception, as before. Which line was meant to catch it?"
+          },
+          {
+           "v": 9,
+           "say": "Line 9 runs only when line 8 has caught the exception. Here nothing caught it."
+          },
+          {
+           "v": 4,
+           "say": "Line 4 starts the loop, and the loop runs as before. Which line was meant to catch the `ValueError`?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Line 8 now names another type, such as `TypeError`, so the `ValueError` is not caught."
+    },
+    {
+     "say": "The third number, and what it shows about `finally`",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "`finally` runs even when the exception is not caught: the total is printed, and only then does the program stop.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the third number came from line",
+         "a": 11,
+         "t": [
+          {
+           "v": 10,
+           "say": "Line 10 says `finally:`. The line that prints is the one inside it."
+          },
+          {
+           "v": 12,
+           "say": "Line 12 prints the word `skipped` first, and the program stops before it gets there."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Without lines 10 and 11",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "numbers before the message",
+         "a": 0,
+         "t": [
+          {
+           "v": 2,
+           "say": "The only `print` inside the loop is line 11. Without it, nothing is shown for any line of the file."
+          },
+          {
+           "v": 3,
+           "say": "The only `print` inside the loop is line 11. Without it, nothing is shown for any line of the file."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the type that line 8 names",
+   "keeps": "the six lines of the file",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Translate",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The four gaps",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`int(line)` is `Integer.___(line)`",
+         "o": [
+          "catch",
+          "finally",
+          "NumberFormatException",
+          "parseInt"
+         ],
+         "a": [
+          3
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`except` is",
+         "o": [
+          "catch",
+          "finally",
+          "NumberFormatException",
+          "parseInt"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "`finally` is the part that always runs. Which word starts the part that handles the exception?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`ValueError` is",
+         "a": [
+          "numberformatexception"
+         ],
+         "d": "NumberFormatException",
+         "t": [
+          {
+           "v": "valueerror",
+           "say": "That is the Python name. Java names it for what went wrong: the format of a number."
+          },
+          {
+           "v": "exception",
+           "say": "That would catch every exception, as `except:` does in Python. Name the type that `parseInt` raises."
+          },
+          {
+           "v": "parseint",
+           "say": "`parseInt` is the method that reads the text. Which word names the exception?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`finally:` is `} ___ {`",
+         "o": [
+          "catch",
+          "finally",
+          "NumberFormatException",
+          "parseInt"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "`catch` handles the exception. Which part runs every time?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "A file with the lines `\"10\"` and `\" 8 \"`, in Java",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the Java ends with",
+         "a": [
+          "skipped1"
+         ],
+         "d": "skipped 1",
+         "t": [
+          {
+           "v": "skipped0",
+           "say": "Python takes the spaces off `\" 8 \"`. Java does not, so `parseInt` raises a `NumberFormatException` for that line."
+          },
+          {
+           "v": "skipped2",
+           "say": "The first line, `10`, has no spaces. Only the second line is refused."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The Java prints 10, 10 and `skipped 1`."
+    }
+   ],
+   "tag": "the language",
+   "keeps": "what each part does"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "`except:` and `pass` in place of lines 8 and 9",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the last line of the screen",
+         "a": [
+          "skipped0"
+         ],
+         "d": "skipped 0",
+         "t": [
+          {
+           "v": "skipped3",
+           "say": "`pass` does nothing, so `skipped` is never changed. Three lines are still skipped, and now nothing counts them."
+          },
+          {
+           "v": "24",
+           "say": "The last line comes from line 12. It prints `skipped` and its value."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "With line 7 mistyped as well",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "all six numbers on the screen are",
+         "a": 0,
+         "t": [
+          {
+           "v": 24,
+           "say": "Line 7 never adds anything now: the name `amout` does not exist."
+          },
+          {
+           "v": 18,
+           "say": "Line 7 never adds anything now: the name `amout` does not exist."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Line 7 raises a `NameError` every time, the `except` catches it, and `total` stays at 0."
+    },
+    {
+     "say": "Why no message appears, and what line 8 should name",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The `except` with no type catches the `NameError` of the misspelt name as well, and `pass` throws it away, so line 7 never adds anything. Line 8 should name `ValueError`. Then the `NameError` stops the program and shows the mistake."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the handler",
+   "keeps": "the six lines of the file"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Trace",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Run 1: as it is printed",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines on the screen",
+         "a": 4
+        },
+        {
+         "k": "text",
+         "l": "its second line",
+         "a": [
+          "eachchildgets4"
+         ],
+         "d": "each child gets 4",
+         "t": [
+          {
+           "v": "eachchildgets4.8",
+           "say": "`//` drops the part after the point: 24 // 5 is 4."
+          },
+          {
+           "v": "eachchildgets5",
+           "say": "`//` does not round up: 24 // 5 is 4."
+          },
+          {
+           "v": "4",
+           "say": "Write the whole line. Line 6 prints three words before the number."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "its last line",
+         "a": [
+          "lightsoff"
+         ],
+         "d": "lights off",
+         "t": [
+          {
+           "v": "closethetin",
+           "say": "No exception was raised, so the program goes on after the `try` statement, to line 11."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Run 2: `children = 0`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines on the screen",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "The exception is handled, so the program goes on to line 11."
+          },
+          {
+           "v": 5,
+           "say": "Line 5 fails, so line 6 is skipped: no line says what each child gets."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "its second line",
+         "a": [
+          "nobodycame"
+         ],
+         "d": "nobody came",
+         "t": [
+          {
+           "v": "eachchildgets0",
+           "say": "Dividing by 0 raises a `ZeroDivisionError`. Line 6 is skipped, and the `except` part runs."
+          },
+          {
+           "v": "closethetin",
+           "say": "The `except` part runs first, and then `finally`."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "its last line",
+         "a": [
+          "lightsoff"
+         ],
+         "d": "lights off",
+         "t": [
+          {
+           "v": "closethetin",
+           "say": "The exception was handled, so the program goes on after the `try` statement, to line 11."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Run 3: `children = \"five\"`, and a `TypeError`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines on the screen before the error message",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Nothing handles the `TypeError`, so the program stops after the `finally` part. Line 11 never runs."
+          },
+          {
+           "v": 1,
+           "say": "`finally` runs even when the program is about to stop."
+          },
+          {
+           "v": 4,
+           "say": "Line 7 names `ZeroDivisionError` only, so the `TypeError` is not caught, and the program stops after `finally`."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the last of them",
+         "a": [
+          "closethetin"
+         ],
+         "d": "close the tin",
+         "t": [
+          {
+           "v": "lightsoff",
+           "say": "Nothing handles the `TypeError`, so the program stops after the `finally` part. Line 11 never runs."
+          },
+          {
+           "v": "nobodycame",
+           "say": "Line 7 names `ZeroDivisionError` only. A `TypeError` is not caught."
+          },
+          {
+           "v": "openthetin",
+           "say": "`finally` runs even when the program is about to stop."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The tin is closed in all three runs. That is what `finally` is for."
+    }
+   ],
+   "tag": "the setting",
+   "keeps": "try, except, finally"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The table. Type T where the way answers \"Type a number.\"",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`\" 10\"`: way 1 gives",
+         "a": [
+          "t"
+         ],
+         "d": "T",
+         "t": [
+          {
+           "v": "10",
+           "say": "`isdigit` says no when any character is not a digit, and a space is not a digit."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`\"10 pax\"`: way 1 gives",
+         "a": [
+          "t"
+         ],
+         "d": "T",
+         "t": [
+          {
+           "v": "10",
+           "say": "`isdigit` looks at every character. The space and the letters are not digits."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`\"-2\"`: way 1 gives",
+         "a": [
+          "t"
+         ],
+         "d": "T",
+         "t": [
+          {
+           "v": "-2",
+           "say": "A minus sign is not a digit, so `isdigit` says no."
+          },
+          {
+           "v": "2",
+           "say": "A minus sign is not a digit, so `isdigit` says no."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`\" 10\"`: way 2 gives",
+         "a": [
+          "10"
+         ],
+         "d": "10",
+         "t": [
+          {
+           "v": "t",
+           "say": "`int` takes off the spaces around the digits."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`\"10 pax\"`: way 2 gives",
+         "a": [
+          "t"
+         ],
+         "d": "T",
+         "t": [
+          {
+           "v": "10",
+           "say": "`int` reads the whole text, or nothing. It does not stop part of the way and keep what it has. It raises a `ValueError`, and the handler answers."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`\"-2\"`: way 2 gives",
+         "a": [
+          "-2"
+         ],
+         "d": "−2",
+         "t": [
+          {
+           "v": "t",
+           "say": "`int` reads a minus sign: −2 is a whole number."
+          },
+          {
+           "v": "2",
+           "say": "The minus sign is read too."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Way 1 is stricter: `isdigit` says no to a space and to a minus sign. Way 2 lets `int` decide."
+    },
+    {
+     "say": "The way that lets a booking for −2 people through",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "`int` reads −2 without complaint. The way must also test that the number is 1 or more.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "which way",
+         "o": [
+          "way 1",
+          "way 2"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A minus sign is not a digit, so way 1 answers \"Type a number.\""
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the method",
+   "keeps": "what the user types"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The three winners of the sack race",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the last position of the list",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Three winners sit at positions 0, 1 and 2. Position 3 is past the end, and that is what the message says."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The file that is not found",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the name in the program has no",
+         "a": [
+          "s",
+          "\"s\"",
+          "'s'",
+          "letters"
+         ],
+         "d": "s",
+         "t": [
+          {
+           "v": ".txt",
+           "say": "Both names end with `.txt`. Compare them letter by letter."
+          },
+          {
+           "v": "e",
+           "say": "Compare `packet.txt` with `packets.txt`, letter by letter."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The program asks for `packet.txt`, and the folder has `packets.txt`."
+    },
+    {
+     "say": "The dinner bill",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`people` was",
+         "a": 0,
+         "t": [
+          {
+           "v": 96,
+           "say": "That is `bill`. The message is about the number that it was divided by."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "how a message is read"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 9,
+   "page": 5,
+   "can": [
+    0,
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The two lines that can raise an exception, in order, and when",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**When the first one does.** When the text of a line is not a whole number: `int` raises a `ValueError`.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the first of the two lines",
+         "a": 6,
+         "t": [
+          {
+           "v": 4,
+           "say": "A loop over a list raises nothing here. Look for the call that reads text."
+          },
+          {
+           "v": 10,
+           "say": "Give the two lines in order. Which line of the function comes first?"
+          },
+          {
+           "v": 5,
+           "say": "Line 5 says `try:`. The line that can fail is inside it."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**When the second one does.** When `count` is 0, so no line could be read: a `ZeroDivisionError`.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the second of the two lines",
+         "a": 10,
+         "t": [
+          {
+           "v": 7,
+           "say": "Adding 1 to a number cannot fail."
+          },
+          {
+           "v": 9,
+           "say": "`print` cannot fail here. Look for a line that divides."
+          },
+          {
+           "v": 15,
+           "say": "Line 15 is the call. The question asks for lines of the function."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What the program prints before it stops, in order",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 1",
+         "a": [
+          "skipeight"
+         ],
+         "d": "skip eight",
+         "t": [
+          {
+           "v": "8",
+           "say": "The first thing printed comes from line 9, when `int` cannot read `eight`."
+          },
+          {
+           "v": "10",
+           "say": "Line 9 prints first, when `int` cannot read `eight`."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "line 2",
+         "a": 10,
+         "t": [
+          {
+           "v": 6,
+           "say": "Only the lines that `int` could read are counted, so `count` is 2: 20 // 2."
+          },
+          {
+           "v": 20,
+           "say": "That is the total. Line 10 divides it by `count`."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 3",
+         "a": [
+          "skipred"
+         ],
+         "d": "skip red"
+        },
+        {
+         "k": "text",
+         "l": "line 4",
+         "a": [
+          "skipgreen"
+         ],
+         "d": "skip green",
+         "t": [
+          {
+           "v": "end",
+           "say": "The program stops during the call on line 15, so line 16 never runs."
+          },
+          {
+           "v": "0",
+           "say": "`count` is 0, and dividing by 0 raises an exception. Nothing is returned."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The first call skips `eight` and returns 20 // 2 = 10. The second call skips both lines, and then divides by a `count` of 0."
+    },
+    {
+     "say": "The exception of the call on line 15",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "its type in Python",
+         "a": [
+          "zerodivisionerror"
+         ],
+         "d": "ZeroDivisionError",
+         "t": [
+          {
+           "v": "valueerror",
+           "say": "The two `ValueError`s were caught on line 8. What goes wrong after the loop?"
+          },
+          {
+           "v": "arithmeticexception",
+           "say": "That is its name in Java. Give the Python name."
+          },
+          {
+           "v": "zerodivision",
+           "say": "Nearly. The names of Python exceptions end with `Error`."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Where the handler stands.** Line 10 is after the loop, outside the `try`, so no handler is watching it."
+      },
+      {
+       "pt": "**What the handler names.** Line 8 names `ValueError` only, so it would not catch this type in any case."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "A change to `average`",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A test.** Test whether `count` is 0. A `try` around line 10 with `except ZeroDivisionError` also earns the mark."
+      },
+      {
+       "pt": "**Where, and what then.** Before line 10, and the function returns 0."
+      }
+     ],
+     "p": "d"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 2,
+   "page": 5,
+   "parts": [
+    {
+     "say": "An empty file: `lines = []`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the screen shows only",
+         "a": [
+          "skipped0"
+         ],
+         "d": "skipped 0",
+         "t": [
+          {
+           "v": "0",
+           "say": "Line 12 prints a word before the number. And no total is printed: line 11 is inside the loop."
+          },
+          {
+           "v": "0skipped0",
+           "say": "The loop never runs, so line 11 never prints a total."
+          },
+          {
+           "v": "nothing",
+           "say": "Line 12 is outside the loop, so it still runs."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The loop never runs, so no total is printed. No exception is raised."
+    },
+    {
+     "say": "A file of three lines that ends with a total of 0 and `skipped 3`",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Any three lines that `int` cannot read, such as `ten`, an empty line and `$5`."
+      }
+     ],
+     "p": "b"
+    }
+   ]
+  },
+  {
+   "door": 4,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 5,
+   "parts": [
+    {
+     "say": "Does the program work for the boy?",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Not yet.** He knows that three lines were skipped, and not which ones."
+      },
+      {
+       "pt": "**The zhng.** The `except` part should print the line that it skipped, and better still its number in the file, such as: cannot read line 3 of the file: $20."
+      }
+     ],
+     "why": "The text alone shows nothing for the empty line, so the number helps."
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "5,000 bookings, and about 1 line in 100 cannot be read",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "times that somebody must fix and run, about",
+         "a": 50,
+         "lo": 45,
+         "hi": 55,
+         "t": [
+          {
+           "v": 5000,
+           "say": "Only about 1 line in 100 is bad: 5,000 ÷ 100."
+          },
+          {
+           "v": 100,
+           "say": "About 1 line in 100 is bad. How many is that, of 5,000?"
+          },
+          {
+           "v": 1,
+           "say": "Each bad line stops the program once, and there are about 50 of them."
+          }
+         ]
+        }
+       ],
+       "why": "5,000 ÷ 100 = 50 bad lines, and each one stops the program."
+      },
+      {
+       "pt": "**Cannot.** With a handler, one run reads every good line and lists the 50 bad ones, to fix together."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "After the `except` part runs, the program goes back and finishes the `try`.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "After the `except` part runs, the program goes on after the whole `try` statement. The rest of the `try` is skipped."
+    }
+   ]
+  },
+  {
+   "say": "`except ValueError:` catches every exception.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "`except ValueError:` catches a `ValueError` only. Another type of exception still stops the program."
+    }
+   ]
+  },
+  {
+   "say": "The `finally` part runs only when an exception was raised.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The `finally` part runs every time: when no exception was raised, when one was handled, and when one is about to stop the program."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.3.4",
+   "label": "Blk A1 #03-04 · Interrupts",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "One way in which an interrupt and an exception differ",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "One of these. After the doorbell you go back to where you stopped, and after an exception the rest of the `try` is skipped. Or: an interrupt comes from outside the program, at any moment, and an exception comes from one of its own lines."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.1.1",
+   "label": "#01-01 · Data types",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The function that reads `\"20.50\"`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "function",
+         "a": [
+          "float",
+          "float()"
+         ],
+         "d": "float",
+         "t": [
+          {
+           "v": "int",
+           "say": "`int` is the one that fails: it cannot read a point."
+          },
+          {
+           "v": "str",
+           "say": "`str` makes text. This is text already, and a number is wanted."
+          },
+          {
+           "v": "round",
+           "say": "`round` needs a number, and this is still text."
+          },
+          {
+           "v": "double",
+           "say": "That is the Java word for the type. The Python function is `float`."
+          }
+         ]
+        }
+       ],
+       "why": "`float(\"20.50\")` is 20.5."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.1.2",
+   "label": "#01-02 · Strings",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "One line that takes the `$` off",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the line",
+         "a": [
+          "line=line.replace(\"$\",\"\")",
+          "line=line.replace('$','')",
+          "line=line[1:]",
+          "line=line.strip(\"$\")",
+          "line=line.strip('$')",
+          "line=line.lstrip(\"$\")",
+          "line=line.lstrip('$')"
+         ],
+         "d": "line = line.replace(\"$\", \"\")",
+         "t": [
+          {
+           "v": "line.replace(\"$\",\"\")",
+           "say": "That makes a new string and throws it away. Keep it: give it to `line`."
+          },
+          {
+           "v": "line.replace('$','')",
+           "say": "That makes a new string and throws it away. Keep it: give it to `line`."
+          },
+          {
+           "v": "line[1:]",
+           "say": "That makes a new string and throws it away. Keep it: give it to `line`."
+          },
+          {
+           "v": "line=line-\"$\"",
+           "say": "Text cannot be taken away with a minus sign. Which method swaps one piece of text for another?"
+          }
+         ]
+        }
+       ],
+       "why": "`line = line[1:]` also works when the `$` is known to be first."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.5.1",
+   "label": "#05-01 · Files",
+   "marks": 0,
+   "page": 6,
+   "parts": []
+  }
+ ]
+}

@@ -1,0 +1,1950 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B2.1.2",
+ "door": "B2-0102",
+ "block": "B2",
+ "floor": 1,
+ "flat": 2,
+ "title": "Slicing and dicing strings",
+ "level": "SL and HL",
+ "pages": 6,
+ "goals": [
+  "say which character sits at each position of a string, counting from 0",
+  "cut a piece out of a string, by position and by searching for a marker",
+  "join, replace and alter strings, and keep the new string that comes back",
+  "read and write the same steps in Python and in Java"
+ ],
+ "can": [
+  "say what is at each position",
+  "cut out a piece, by position or by marker",
+  "join, replace and alter strings",
+  "read the steps in Python and Java"
+ ],
+ "marks": {
+  "stairs": 39,
+  "doors": 6,
+  "letters": 3,
+  "flat": 48
+ },
+ "next": "B2.1.3",
+ "agak": [
+  {
+   "say": "The character at position 6",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "text",
+       "l": "your guess",
+       "a": [
+        "#"
+       ],
+       "d": "#",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "Count from 0. The time and its space take positions 0 to 5, so the `#` is at position 6."
+  },
+  {
+   "say": "Characters in the whole line, with the spaces",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 28,
+       "u": "characters",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b"
+  },
+  {
+   "say": "What the bot takes as the unit of #10-123",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "text",
+       "l": "your guess",
+       "a": [
+        "#10-12"
+       ],
+       "d": "#10-12",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "The bot takes six characters, and this unit has seven, so the 3 is lost."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The line of 19:40",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "text",
+       "l": "the unit is `line[ ]`: what goes inside",
+       "a": [
+        "6:12"
+       ],
+       "d": "6:12",
+       "t": [
+        {
+         "v": "6:11",
+         "say": "A slice stops before its end. To take position 11 too, the end is 12."
+        },
+        {
+         "v": "7:12",
+         "say": "The `#` belongs to the unit. It is at position 6."
+        },
+        {
+         "v": "6,12",
+         "say": "Python puts a colon between the two numbers of a slice."
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "l": "`line[14:18]` is",
+       "a": [
+        "lift",
+        "\"lift\"",
+        "'lift'"
+       ],
+       "d": "Lift",
+       "t": [
+        {
+         "v": "liftb",
+         "say": "The slice has an end, 18. It takes 18 − 14 = 4 characters."
+        },
+        {
+         "v": "lif",
+         "say": "The slice takes positions 14 to 17. Position 14 is the L."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "`len(line)` is",
+       "a": 27,
+       "t": [
+        {
+         "v": 26,
+         "say": "That is the last position. The length is one more, because positions start at 0."
+        },
+        {
+         "v": 28,
+         "say": "This line is one character shorter than the line of 07:05."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The unit is at the same positions as before, 6 to 11. The line has 27 characters, so its last position is 26."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Predict",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The two slices beside the example",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`line[6:11]` gives",
+         "a": [
+          "#04-0"
+         ],
+         "d": "#04-0",
+         "t": [
+          {
+           "v": "#04-02",
+           "say": "A slice stops before its end. Position 11, the last 2, is not taken."
+          },
+          {
+           "v": "04-02",
+           "say": "This slice starts at position 6, where the `#` is."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "characters",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "Count them: 11 − 6."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`line[7:12]` gives",
+         "a": [
+          "04-02"
+         ],
+         "d": "04-02",
+         "t": [
+          {
+           "v": "#04-02",
+           "say": "This slice starts at position 7, after the `#`."
+          },
+          {
+           "v": "04-0",
+           "say": "The end is 12 now, so position 11 is taken."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "characters",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "Count them: 12 − 7."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Both take 5 characters. Moving the end loses the last character, and moving the start loses the first."
+    },
+    {
+     "say": "Two words of the message",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`line[14:22]` gives",
+         "a": [
+          "slippers"
+         ],
+         "d": "Slippers",
+         "t": [
+          {
+           "v": "slippersgone!",
+           "say": "The slice has an end, 22. Only `line[14:]` runs to the end of the line."
+          },
+          {
+           "v": "slipper",
+           "say": "The slice takes positions 14 to 21, and the last s is at position 21."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "characters",
+         "a": 8,
+         "t": [
+          {
+           "v": 9,
+           "say": "Count them: 22 − 14."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`line[23:]` gives",
+         "a": [
+          "gone!"
+         ],
+         "d": "gone!",
+         "t": [
+          {
+           "v": "gone",
+           "say": "The `!` is a character too, and a slice with no end runs to the end of the line."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "characters",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "The `!` is a character too."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Two characters that are easy to miss",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`line[12:14]` gives",
+         "o": [
+          "a colon only",
+          "a colon, then a space",
+          "a space, then a colon",
+          "two spaces"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The slice takes two positions, 12 and 13. At position 13 there is a space."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "characters",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "A space is a character too."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "tag": "one number of the slice",
+   "keeps": "the line and its ruler"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The six positions",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`line.find(\"#\")`",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "Count from 0. The `#` is at position 6."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`line.find(\":\")`",
+         "a": 2,
+         "t": [
+          {
+           "v": 12,
+           "say": "`find` gives the first match from the left. The first colon is inside the time."
+          },
+          {
+           "v": 3,
+           "say": "Count from 0. The first colon is at position 2."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`line.find(\": \")`",
+         "a": 12,
+         "t": [
+          {
+           "v": 2,
+           "say": "At position 2 the colon has a 0 after it, not a space."
+          },
+          {
+           "v": 13,
+           "say": "`find` gives the position where the match starts. The colon is at 12, and its space is at 13."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`line.find(\"S\")`",
+         "a": 14,
+         "t": [
+          {
+           "v": 21,
+           "say": "A capital S and a small s are different characters. The capital S starts the message."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`line.find(\"s\")`",
+         "a": 21,
+         "t": [
+          {
+           "v": 14,
+           "say": "A capital S and a small s are different characters. The first small s ends the word Slippers."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`line.find(\"?\")`",
+         "a": -1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Position 0 is the first character. When there is no match, `find` gives −1."
+          },
+          {
+           "v": 28,
+           "say": "When there is no match, `find` gives −1."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Which one finds where the unit ends, and why the other fails",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "`find(\": \")` does the job. It gives 12, where the unit ends. `find(\":\")` gives 2, the colon inside the time, because `find` gives the first match from the left."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the text that `find` looks for",
+   "keeps": "the line and its ruler"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "`cut` and `unit`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after line 2: `cut`",
+         "a": 12,
+         "t": [
+          {
+           "v": 13,
+           "say": "This unit has six characters, so the colon is at position 12."
+          },
+          {
+           "v": 2,
+           "say": "Line 2 looks for a colon with a space after it. The colon at position 2 has a 0 after it."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "after line 3: `unit`",
+         "a": [
+          "#02-06",
+          "\"#02-06\"",
+          "'#02-06'"
+         ],
+         "d": "#02-06",
+         "t": [
+          {
+           "v": "02-06",
+           "say": "The slice starts at position 6, where the `#` is."
+          },
+          {
+           "v": "#02-06:",
+           "say": "A slice stops before its end. The colon at position 12 is not taken."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "`message`, `floor` and `label`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "after line 4: `message`",
+         "a": [
+          "Check the lift.",
+          "\"Check the lift.\"",
+          "'Check the lift.'"
+         ],
+         "d": "Check the lift.",
+         "exact": true,
+         "t": [
+          {
+           "v": "Check the lift",
+           "say": "The full stop is a character of the message too."
+          },
+          {
+           "v": ": Check the lift.",
+           "say": "Line 4 starts at `cut + 2`, after the colon and the space."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "after line 5: `floor`",
+         "a": [
+          "02",
+          "\"02\"",
+          "'02'"
+         ],
+         "d": "02",
+         "t": [
+          {
+           "v": "2",
+           "say": "A slice gives text: the two characters at positions 1 and 2 of the unit."
+          },
+          {
+           "v": "#0",
+           "say": "`unit[1:3]` starts at position 1 of the unit, after the `#`."
+          },
+          {
+           "v": "02-",
+           "say": "A slice stops before its end. `unit[1:3]` takes positions 1 and 2."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "after line 6: `label`",
+         "a": [
+          "floor 02",
+          "\"floor 02\"",
+          "'floor 02'"
+         ],
+         "d": "floor 02",
+         "exact": true,
+         "t": [
+          {
+           "v": "floor02",
+           "say": "The text in line 6 ends with a space: `\"floor \"`."
+          },
+          {
+           "v": "floor 2",
+           "say": "`floor` is the text `02`, with its 0."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The two lines that are printed",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 7 prints",
+         "a": [
+          "07:09 floor 02: Check the lift."
+         ],
+         "d": "07:09 floor 02: Check the lift.",
+         "exact": true,
+         "t": [
+          {
+           "v": "07:09 #02-06: Check the lift.",
+           "say": "`replace` gives back a new string, and line 7 prints that new string: the unit is now the label."
+          },
+          {
+           "v": "floor 02: Check the lift.",
+           "say": "`replace` changes only the piece that matches the unit. The time stays."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "line 8 prints",
+         "a": [
+          "CHECK THE LIFT."
+         ],
+         "d": "CHECK THE LIFT.",
+         "exact": true,
+         "t": [
+          {
+           "v": "Check the lift.",
+           "say": "`upper` gives back the message in capital letters, and line 8 prints that."
+          },
+          {
+           "v": "07:09 FLOOR 02: CHECK THE LIFT.",
+           "say": "Line 8 uses `message` only, not the whole line."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "tag": "the input",
+   "keeps": "the eight lines of the method"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "With no marker",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`cut` is",
+         "a": -1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Position 0 is the first character. When there is no match, `find` gives −1."
+          },
+          {
+           "v": 12,
+           "say": "This line has no colon after the unit, so there is no match."
+          },
+          {
+           "v": 2,
+           "say": "Line 2 looks for a colon with a space after it. The colon at position 2 has a 1 after it."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The slice `line[6:-1]`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`unit` is",
+         "a": [
+          "#02-06 left the cha",
+          "\"#02-06 left the cha\"",
+          "'#02-06 left the cha'"
+         ],
+         "d": "#02-06 left the cha",
+         "exact": true,
+         "t": [
+          {
+           "v": "#02-06",
+           "say": "There is no marker, so `cut` is −1 and the slice is `line[6:-1]`. It runs to just before the last character."
+          },
+          {
+           "v": "#02-06 left the chat",
+           "say": "A slice stops before its end. With −1 as the end, the last character is left out."
+          },
+          {
+           "v": "t",
+           "say": "`line[6:-1]` is a slice, not one position. It runs from position 6 to just before the last character."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "A wrong line with no error, or an error: which would you rather have?",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Either, with a reason. The Java: an error is seen at once and names the line, and a wrong line that looks like an answer may not be noticed. Python: the bot keeps running for the other lines, but then the code must test for −1 itself."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "edge case",
+   "keeps": "the eight lines of the method"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The line that the helper changed",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "line",
+         "a": 5,
+         "t": [
+          {
+           "v": 3,
+           "say": "Line 3 still cuts the whole unit: the printed line shows the time and the message in their places."
+          },
+          {
+           "v": 6,
+           "say": "Line 6 has no number in it. Which line cuts the floor out of the unit?"
+          },
+          {
+           "v": 7,
+           "say": "Line 7 has no number in it. Which line cuts the floor out of the unit?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What the line says now",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the line",
+         "a": [
+          "floor=unit[0:3]",
+          "floor=unit[:3]"
+         ],
+         "d": "floor = unit[0:3]",
+         "t": [
+          {
+           "v": "floor=unit[1:3]",
+           "say": "That is the line as it was. It gives 10, and the bot printed `#10`."
+          },
+          {
+           "v": "floor=unit[1:4]",
+           "say": "That would print floor 10-, with the dash."
+          },
+          {
+           "v": "floor=unit[0:2]",
+           "say": "That would print floor #1."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The slice now starts at position 0 of the unit, so the `#` comes too."
+    },
+    {
+     "say": "The same fault, on the line of 07:05",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the first line printed",
+         "a": [
+          "07:05 floor #04: Slippers gone!"
+         ],
+         "d": "07:05 floor #04: Slippers gone!",
+         "exact": true,
+         "t": [
+          {
+           "v": "07:05 floor 04: Slippers gone!",
+           "say": "That is what the right program prints. The faulty line takes the `#` too."
+          },
+          {
+           "v": "07:05 floor #0: Slippers gone!",
+           "say": "The faulty slice still takes three characters: positions 0, 1 and 2 of the unit."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "one line of the method",
+   "keeps": "the line from #10-123",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Translate",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The five gaps",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`line[0]` is `line.___(0)`",
+         "o": [
+          "charAt",
+          "contains",
+          "indexOf",
+          "substring"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "`substring` gives a string and needs a start and an end. One position gives one `char`."
+          },
+          {
+           "v": 2,
+           "say": "`indexOf` looks for a piece of text and gives its position. Here the position is known."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`line[6:12]` is `line.___(6, 12)`",
+         "o": [
+          "charAt",
+          "contains",
+          "indexOf",
+          "substring"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "`charAt` takes one position and gives one character."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`line.find(\"#\")` is `line.___(\"#\")`",
+         "o": [
+          "charAt",
+          "contains",
+          "indexOf",
+          "substring"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "`contains` answers true or false. `find` gives a position."
+          },
+          {
+           "v": 0,
+           "say": "`charAt` takes a position and gives a character. This goes the other way."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`\"lift\" in line` is `line.___(\"lift\")`",
+         "o": [
+          "charAt",
+          "contains",
+          "indexOf",
+          "substring"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "`indexOf` gives a position. `in` answers true or false."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`line[-1]` is `line.charAt(___)`",
+         "a": [
+          "line.length()-1"
+         ],
+         "d": "line.length() - 1",
+         "t": [
+          {
+           "v": "-1",
+           "say": "Java has no negative positions: `charAt(-1)` stops with an error. Work the last position out from the length."
+          },
+          {
+           "v": "line.length()",
+           "say": "The last position is one less than the length, because positions start at 0."
+          },
+          {
+           "v": "len(line)-1",
+           "say": "That is Python. In Java the length is `line.length()`."
+          },
+          {
+           "v": "line.length-1",
+           "say": "For a string, `length` is a method in Java, so it needs its brackets."
+          },
+          {
+           "v": "27",
+           "say": "That works for this line only. Write it so that it works for a line of any length."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "`line.substring(6, 99)` in Java",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It stops with an error, a `StringIndexOutOfBoundsException`: 99 is past the end of the string. Java does not cut the end to fit, as Python does."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the language",
+   "keeps": "what each step does"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "What the program prints",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "it prints",
+         "a": [
+          "Not me."
+         ],
+         "d": "Not me.",
+         "exact": true,
+         "t": [
+          {
+           "v": "NOT ME.",
+           "say": "Line 2 makes a new string in capital letters, but no variable keeps it. `message` still holds the first string."
+          },
+          {
+           "v": "NOT US.",
+           "say": "Lines 2 and 3 each make a new string, and neither is kept."
+          },
+          {
+           "v": "Not us.",
+           "say": "Line 3 makes a new string, but no variable keeps it."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What happened to the two new strings",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Lines 2 and 3 each made a new string, and no variable kept it, so it was lost. `message` still holds the first string."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Line 2 again, so that `message` becomes NOT ME.",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 2",
+         "a": [
+          "message=message.upper()"
+         ],
+         "d": "message = message.upper()",
+         "t": [
+          {
+           "v": "message.upper()",
+           "say": "That is line 2 as it stands. The new string must be kept: give it to `message`."
+          },
+          {
+           "v": "message=upper(message)",
+           "say": "`upper` is a method of the string, so it comes after a dot: `message.upper()`."
+          },
+          {
+           "v": "message=\"notme.\"",
+           "say": "That works for this one message. Use `upper`, so that it works for any message."
+          },
+          {
+           "v": "message=message.touppercase()",
+           "say": "That is the Java word. In Python it is `upper`."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the result",
+   "keeps": "`upper` and `replace`"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Trace",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Two searches",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`url.find(\"u\")`",
+         "a": 12,
+         "t": [
+          {
+           "v": 33,
+           "say": "`find` gives the first match from the left. The first u is in the word computing."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`url.find(\"u=\")`",
+         "a": 33,
+         "t": [
+          {
+           "v": 12,
+           "say": "At position 12 the u has a t after it, not `=`."
+          },
+          {
+           "v": 34,
+           "say": "`find` gives the position where the match starts, which is the u."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The slice after the marker",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`url[mark + 2:]` is",
+         "a": [
+          "b2.1.2",
+          "\"b2.1.2\"",
+          "'b2.1.2'"
+         ],
+         "d": "B2.1.2",
+         "t": [
+          {
+           "v": "u=b2.1.2",
+           "say": "The slice starts at `mark + 2`, after the u and the `=`."
+          },
+          {
+           "v": "=b2.1.2",
+           "say": "The marker has two characters, so the slice starts two places after `mark`."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "A slice by position",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`url[8:20]` is",
+         "a": [
+          "computing.sg",
+          "\"computing.sg\"",
+          "'computing.sg'"
+         ],
+         "d": "computing.sg",
+         "t": [
+          {
+           "v": "computing.sg/",
+           "say": "A slice stops before its end. Position 20, the `/`, is not taken."
+          },
+          {
+           "v": "/computing.sg",
+           "say": "Position 8 is the c. The two slashes are at positions 6 and 7."
+          },
+          {
+           "v": "computing",
+           "say": "The slice takes 20 − 8 = 12 characters."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the setting",
+   "keeps": "find a marker, then cut"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Way 2, after its first line",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`r` is",
+         "a": [
+          "b20102",
+          "\"b20102\"",
+          "'b20102'"
+         ],
+         "d": "B20102",
+         "t": [
+          {
+           "v": "b2-0102",
+           "say": "That is the door code, after the second line. `r` is the code with a 0 in place of each dot."
+          },
+          {
+           "v": "b2.1.2",
+           "say": "`replace` gives back a new string, and the first line keeps it in `r`."
+          },
+          {
+           "v": "b2012",
+           "say": "`replace` puts a 0 where each dot was. It takes nothing away."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Both ways, for the code A1.3.4",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "way 1 gives",
+         "a": [
+          "a1-0304",
+          "\"a1-0304\"",
+          "'a1-0304'"
+         ],
+         "d": "A1-0304",
+         "t": [
+          {
+           "v": "a1-034",
+           "say": "Way 1 joins five pieces: `A1`, `-0`, `3`, `0` and `4`."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "way 2 gives",
+         "a": [
+          "a1-0304",
+          "\"a1-0304\"",
+          "'a1-0304'"
+         ],
+         "d": "A1-0304",
+         "t": [
+          {
+           "v": "a10304",
+           "say": "The second line of way 2 puts the dash back, after the first two characters."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Like that also can: both ways give the door code."
+    },
+    {
+     "say": "Why both go wrong for B2.10.2",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Both take the floor to be one character. In way 1, `code[3]` is only the 1 of 10, and `code[5]` is now the dot, so it gives B2-010. with a dot at the end. Way 2 still puts a 0 where each dot was, so the floor gets three digits: B2-01002. The door code should be B2-1002."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the method",
+   "keeps": "the code B2.1.2"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "`moon` and `cake`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`moon`: the start",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Count from 0. The m is at position 0."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`moon`: the end",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "A slice stops before its end. To take positions 0 to 3, the end is 4."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`cake`: the start",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "Count from 0. The c is at position 4."
+          },
+          {
+           "v": 3,
+           "say": "Position 3 is the n."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "`on` and `k`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`on`: the start",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Position 1 is the first o. The word `on` starts at the second o."
+          },
+          {
+           "v": 3,
+           "say": "Position 3 is the n."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`on`: the end",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "A slice stops before its end. To take position 3, the end is 4."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`k`: the position",
+         "a": 6,
+         "lo": 6,
+         "hi": 6,
+         "d": "6 (−2 is right too)",
+         "t": [
+          {
+           "v": 7,
+           "say": "Count from 0: m, o, o, n, c, a, k. Position 7 is the e."
+          },
+          {
+           "v": 5,
+           "say": "Position 5 is the a."
+          }
+         ],
+         "also": [
+          [
+           -2,
+           -2
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "`make` and `cook`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`make`: the gap",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "`word[6:]` is `ke`. The a is at position 5."
+          },
+          {
+           "v": 4,
+           "say": "`word[4:]` is `cake`, so that would give `mcake`."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`cook`: the first gap",
+         "a": 4,
+         "lo": 4,
+         "hi": 4,
+         "d": "4 (−4 is right too)",
+         "t": [
+          {
+           "v": 5,
+           "say": "Position 5 is the a. The c is at position 4."
+          }
+         ],
+         "also": [
+          [
+           -4,
+           -4
+          ]
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`cook`: the last gap",
+         "a": 6,
+         "lo": 6,
+         "hi": 6,
+         "d": "6 (−2 is right too)",
+         "t": [
+          {
+           "v": 7,
+           "say": "Position 7 is the e. The k is at position 6."
+          }
+         ],
+         "also": [
+          [
+           -2,
+           -2
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "`word[0] + word[5:]` is m and `ake`. `word[4] + word[1:3] + word[6]` is c, `oo` and k."
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "the rule of the slice"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 9,
+   "page": 5,
+   "can": [
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "During `tag(a)`",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`cut`",
+         "a": 12,
+         "t": [
+          {
+           "v": 2,
+           "say": "Line 2 looks for a colon with a space after it. The colon at position 2 has a 0 after it."
+          },
+          {
+           "v": 13,
+           "say": "`find` gives the position where the marker starts."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`len(words)`",
+         "a": 14,
+         "t": [
+          {
+           "v": 16,
+           "say": "`words` starts at `cut + 2`, after the colon and the space."
+          },
+          {
+           "v": 13,
+           "say": "Count the space and the `!` too: Slippers gone! has 14 characters."
+          },
+          {
+           "v": 2,
+           "say": "That counts words. `len` counts characters."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The two lines that the program prints",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 1",
+         "a": [
+          "#04-02 x14"
+         ],
+         "d": "#04-02 x14",
+         "exact": true,
+         "t": [
+          {
+           "v": "#04-02 x 14",
+           "say": "Line 5 joins `\" x\"` and the number with nothing between them."
+          },
+          {
+           "v": "#04-02x14",
+           "say": "The text in line 5 starts with a space: `\" x\"`."
+          },
+          {
+           "v": "#04-02: x14",
+           "say": "The slice of line 3 stops before the colon."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 2",
+         "a": [
+          "#10-123 x11"
+         ],
+         "d": "#10-123 x11",
+         "exact": true,
+         "t": [
+          {
+           "v": "#10-12 x11",
+           "say": "Line 3 cuts by the marker, so all seven characters of the unit are taken."
+          },
+          {
+           "v": "#10-123 x12",
+           "say": "Found them! has 11 characters, with its space and its `!`."
+          },
+          {
+           "v": "#10-123x11",
+           "say": "The text in line 5 starts with a space: `\" x\"`."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "`tag(c)`, for a line with no marker",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`cut`",
+         "a": -1,
+         "t": [
+          {
+           "v": 0,
+           "say": "When there is no match, `find` gives −1, not 0."
+          },
+          {
+           "v": 12,
+           "say": "This line has no colon after the unit, so there is no match."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The unit.** `line[6:cut]` is then `line[6:-1]`. It runs from position 6 to just before the last character, so the unit is `\"#02-06 left the cha\"` and not `\"#02-06\"`."
+      },
+      {
+       "pt": "**The count.** `line[cut + 2:]` is `line[1:]`, nearly the whole line, so the count is 25. The tag is `\"#02-06 left the cha x25\"`, and no error warns anyone."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "A change to `tag`",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Where.** Test `cut` straight after line 2: after `find`, and before the slices."
+      },
+      {
+       "pt": "**What.** If `cut` is −1, return `\"not a message\"`. In Java it is the same test, before `substring`."
+      }
+     ],
+     "p": "d"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 5,
+   "parts": [
+    {
+     "say": "`Uncle` comes before `auntie`",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Why like that.** The bot compares the numbers of the first characters: `U` is 85 and `a` is 97, and 85 is less than 97. Every capital letter has a smaller number than every small letter."
+      },
+      {
+       "pt": "**What to do first.** Turn each word into small letters, or each into capitals, before it compares: `word.lower()`. Keep the first spelling for printing."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 2,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 5,
+   "parts": [
+    {
+     "say": "A greeting by floor",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The floor.** Cut it out of any line: the unit by the marker, then two characters of it. `line[7:9]` also earns the mark, as every unit starts at position 6."
+      },
+      {
+       "pt": "**The greeting.** Join the pieces with `+` and print them."
+      }
+     ],
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "cut = line.find(\": \")",
+        "unit = line[6:cut]",
+        "print(\"Good morning, floor \" + unit[1:3] + \"!\")"
+       ],
+       "cap": "One way, in Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "int cut = line.indexOf(\": \");",
+        "String unit = line.substring(6, cut);",
+        "System.out.println(\"Good morning, floor \" + unit.substring(1, 3) + \"!\");"
+       ],
+       "cap": "The same in Java"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "160 characters of 173",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "characters that are lost",
+         "a": 13,
+         "t": [
+          {
+           "v": 12,
+           "say": "`message[0:160]` keeps positions 0 to 159. That is 160 characters, so 173 − 160 are lost."
+          },
+          {
+           "v": 14,
+           "say": "`message[0:160]` keeps positions 0 to 159. That is 160 characters, so 173 − 160 are lost."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "they are lost from",
+         "o": [
+          "the start",
+          "the end"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The slice starts at position 0, so the start is kept."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Can.** `message[0:160]` takes positions 0 to 159. That is 160 characters, exactly what one SMS held."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The first character of a string is at position 1.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The first character of a string is at position 0."
+    }
+   ]
+  },
+  {
+   "say": "`line[6:12]` gives the characters at positions 6 to 12.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "`line[6:12]` gives the characters at positions 6 to 11. The end is not taken."
+    }
+   ]
+  },
+  {
+   "say": "`message.upper()` changes `message` into capital letters.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "`message.upper()` gives back a new string in capital letters. `message` itself stays as it was, unless the new string is kept: `message = message.upper()`."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.2.2",
+   "label": "Blk A1 #02-02 · Text in binary",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "160 characters in 140 bytes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bits for each character",
+         "a": 7,
+         "t": [
+          {
+           "v": 8,
+           "say": "Eight bits each would need 160 bytes. Only 140 were there."
+          },
+          {
+           "v": 0.875,
+           "say": "That is bytes for each character. In bits: 1,120 ÷ 160."
+          },
+          {
+           "v": 1120,
+           "say": "That is the bits in one SMS. Share them among 160 characters."
+          }
+         ]
+        }
+       ],
+       "why": "140 bytes × 8 = 1,120 bits. 1,120 ÷ 160 = 7 bits for each character."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.1.1",
+   "label": "#01-01 · Data types",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "What Python must do to the 9 first",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the function, or the whole call",
+         "a": [
+          "str(9)",
+          "str",
+          "str()"
+         ],
+         "d": "str(9)",
+         "t": [
+          {
+           "v": "int",
+           "say": "9 is an integer already. To be joined to text, it must become text."
+          },
+          {
+           "v": "int(9)",
+           "say": "9 is an integer already. To be joined to text, it must become text."
+          },
+          {
+           "v": "\"9\"",
+           "say": "That works for a 9 that you type. For `len(words)`, use the function that makes text from a number."
+          }
+         ]
+        }
+       ],
+       "why": "`\"x\" + str(9)` is `\"x9\"`. Java turns the number into text by itself."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.4.2",
+   "label": "#04-02 · Linear search",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The characters that `line.find(\"#\")` looks at",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "characters",
+         "a": 7,
+         "t": [
+          {
+           "v": 6,
+           "say": "Position 6 is the seventh character: it looks at positions 0 to 6."
+          },
+          {
+           "v": 28,
+           "say": "It stops at the first match."
+          }
+         ]
+        }
+       ],
+       "why": "It looks at positions 0 to 6, and stops at the first match."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.2.2",
+   "label": "#02-02 · Lists",
+   "marks": 0,
+   "page": 6,
+   "parts": []
+  }
+ ]
+}

@@ -1,0 +1,1881 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B2.1.1",
+ "door": "B2-0101",
+ "block": "B2",
+ "floor": 1,
+ "flat": 1,
+ "title": "Variables, data types and scope",
+ "level": "SL and HL",
+ "pages": 6,
+ "goals": [
+  "choose a data type for a value, and say why: Boolean, char, decimal, integer or string",
+  "say what `+`, `*` and `/` do to numbers and what they do to text",
+  "trace a program whose variables change, in Python and in Java",
+  "tell a local variable from a global one, and say where each can be read and changed"
+ ],
+ "can": [
+  "choose a data type and give a reason",
+  "say what an operator does to each type",
+  "trace variables as they change",
+  "tell a local variable from a global one"
+ ],
+ "marks": {
+  "stairs": 38,
+  "doors": 6,
+  "letters": 3,
+  "flat": 47
+ },
+ "next": "B2.1.2",
+ "agak": [
+  {
+   "say": "Boxes that the two neighbours want",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 5,
+       "u": "boxes",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "2 + 3 = 5."
+  },
+  {
+   "say": "What the program did with the 2 and the 3",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It joined them as text: `\"2\" + \"3\"` is `\"23\"`. What a user types arrives as text."
+    }
+   ],
+   "p": "b"
+  },
+  {
+   "say": "What the host pays for 23 boxes",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess, in dollars",
+       "a": 1582.4,
+       "d": "about 1,580",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "23 × $68.80 = $1,582.40. Five boxes cost $344.00."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The tags after line 8, with the two lines changed",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "`boxes` is",
+       "a": 5,
+       "t": [
+        {
+         "v": 6,
+         "say": "Line 6 is now `boxes = boxes * 5`, and `boxes` starts at 1."
+        },
+        {
+         "v": 10,
+         "say": "Line 2 changed too: `boxes` starts at 1, not 2."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "`cost` is",
+       "a": 344,
+       "d": "344.0",
+       "t": [
+        {
+         "v": 68.8,
+         "say": "Line 7 uses the new value of `boxes`, which is 5."
+        },
+        {
+         "v": 275.2,
+         "say": "That is the cost of 4 boxes. `boxes` is now 5."
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "the data type of `cost`",
+       "o": [
+        "Boolean",
+        "char",
+        "decimal",
+        "integer",
+        "string"
+       ],
+       "a": [
+        2
+       ],
+       "t": [
+        {
+         "v": 3,
+         "say": "An integer times a decimal gives a decimal, even when the result is a whole number. Python shows 344.0."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "`boxes` is 1 × 5 = 5, and `cost` is 5 × 68.80 = 344.0."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Predict",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Numbers and text",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`print(2 + 3)`",
+         "a": 5
+        },
+        {
+         "k": "text",
+         "l": "`print(\"2\" + \"3\")`",
+         "a": [
+          "23",
+          "\"23\"",
+          "'23'"
+         ],
+         "d": "23",
+         "t": [
+          {
+           "v": "5",
+           "say": "Both pieces are text. For text, `+` joins: it does not add."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`print(2 * 3)`",
+         "a": 6
+        },
+        {
+         "k": "text",
+         "l": "`print(\"2\" * 3)`",
+         "a": [
+          "222",
+          "\"222\"",
+          "'222'"
+         ],
+         "d": "222",
+         "t": [
+          {
+           "v": "6",
+           "say": "The `\"2\"` is text. For text, `*` repeats: three copies of `\"2\"`."
+          },
+          {
+           "v": "23",
+           "say": "That would be `\"2\" + \"3\"`. Here `*` repeats the text three times."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "With numbers, `+` adds and `*` multiplies. With text, `+` joins and `*` repeats."
+    },
+    {
+     "say": "Packing 23 mooncakes in fours",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`print(23 / 4)`",
+         "a": 5.75,
+         "t": [
+          {
+           "v": 5,
+           "say": "`/` keeps the part after the point. `//` is the one that drops it."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`print(23 // 4)`",
+         "a": 5,
+         "t": [
+          {
+           "v": 5.75,
+           "say": "`//` gives the full boxes only, so it drops the part after the point."
+          },
+          {
+           "v": 6,
+           "say": "`//` does not round up. The sixth box is not full."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`print(23 % 4)`",
+         "a": 3,
+         "t": [
+          {
+           "v": 5,
+           "say": "That is `23 // 4`. `%` gives what is left over: 23 − 5 × 4."
+          },
+          {
+           "v": 0.75,
+           "say": "`%` gives the mooncakes that are left over, as a whole number: 23 − 20."
+          },
+          {
+           "v": 75,
+           "say": "`%` is not a percentage here. It gives what is left over: 23 − 20."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "23 ÷ 4 = 5.75. Five full boxes hold 20 mooncakes, and 3 are left."
+    },
+    {
+     "say": "The function that would have saved the host",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "function",
+         "a": [
+          "int",
+          "int()"
+         ],
+         "d": "`int( )`",
+         "t": [
+          {
+           "v": "float",
+           "say": "That adds them too, but it gives 5.0. Boxes are whole, so `int( )` fits better."
+          },
+          {
+           "v": "str",
+           "say": "`str( )` makes text. The orders are text already, and that is the trouble."
+          },
+          {
+           "v": "print",
+           "say": "`print` only shows a value. Which function makes a number from text?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "`int(\"2\") + int(\"3\")` is 5."
+    }
+   ],
+   "tag": "the type of the operands",
+   "keeps": "the symbols `+`, `*` and `/`"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 2,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The five empty boxes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "price of one box: 68.80",
+         "o": [
+          "Boolean",
+          "char",
+          "decimal",
+          "integer",
+          "string"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "The price has cents after the point."
+          },
+          {
+           "v": 4,
+           "say": "The program multiplies the price, so it must be a number."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "block of the neighbour: 123A",
+         "o": [
+          "Boolean",
+          "char",
+          "decimal",
+          "integer",
+          "string"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "123A has a letter in it, so it cannot be a number."
+          },
+          {
+           "v": 1,
+           "say": "A char holds one character. 123A has four."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "kind of mooncake: B or S",
+         "o": [
+          "Boolean",
+          "char",
+          "decimal",
+          "integer",
+          "string"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "A string would hold it. But the code is always one letter, and one letter needs only a char."
+          },
+          {
+           "v": 0,
+           "say": "It works for two kinds. But B and S are letters, and a third kind may come."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "yolks in each mooncake: 0, 1 or 2",
+         "o": [
+          "Boolean",
+          "char",
+          "decimal",
+          "integer",
+          "string"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "It is a count, and a count is a whole number."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "paid already? not yet",
+         "o": [
+          "Boolean",
+          "char",
+          "decimal",
+          "integer",
+          "string"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "There are only two answers, yes or no. That is a Boolean."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "A third kind with the code LS: can `kind` stay a char?",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Cannot. A char holds exactly one character, and `\"LS\"` has two. The type of `kind` must become string, or the new code must be one letter."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the data",
+   "keeps": "the five data types"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The table",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after line 2: `price`",
+         "a": 68.8
+        },
+        {
+         "k": "num",
+         "l": "after line 2: `early`",
+         "a": 68.8,
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 2 gives `early` the value that `price` has at that moment."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after line 3: `price`",
+         "a": 72.8,
+         "t": [
+          {
+           "v": 68.8,
+           "say": "Line 3 adds 4 to `price`."
+          },
+          {
+           "v": 4,
+           "say": "The right side is worked out first: 68.8 + 4."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after line 3: `early`",
+         "a": 68.8,
+         "t": [
+          {
+           "v": 72.8,
+           "say": "Line 2 copied the value 68.8 into `early`. Line 3 changes `price` only."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after line 4: `boxes`",
+         "a": 2
+        },
+        {
+         "k": "num",
+         "l": "after line 5: `boxes`",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "Line 5 works out `boxes + boxes`, which is 2 + 2, and gives that to `boxes`."
+          },
+          {
+           "v": 22,
+           "say": "These are numbers, so `+` adds: 2 + 2."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after line 5: `price`",
+         "a": 72.8,
+         "t": [
+          {
+           "v": 68.8,
+           "say": "Nothing changes `price` after line 3, so it is still 72.8."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after line 5: `early`",
+         "a": 68.8,
+         "t": [
+          {
+           "v": 72.8,
+           "say": "No line gives `early` a new value after line 2."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "after line",
+        "`price`",
+        "`early`",
+        "`boxes`"
+       ],
+       "rows": [
+        [
+         "1",
+         "68.8",
+         "no value yet",
+         "no value yet"
+        ],
+        [
+         "2",
+         "68.8",
+         "68.8",
+         "no value yet"
+        ],
+        [
+         "3",
+         "72.8",
+         "68.8",
+         "no value yet"
+        ],
+        [
+         "4",
+         "72.8",
+         "68.8",
+         "2"
+        ],
+        [
+         "5",
+         "72.8",
+         "68.8",
+         "4"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "What line 2 really does",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Line 2 copies the value that `price` has at that moment, 68.8, into `early`. After that the two names are separate, so line 3 changes `price` only."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "what `=` does",
+   "keeps": "three names and five lines"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Inside `add`, the name `total` is now",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "tick one",
+         "o": [
+          "local",
+          "global"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Line 4 is gone, and line 6 gives `total` a value. So Python makes `total` a local name of `add`."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Where the program stops",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "line",
+         "a": 6,
+         "t": [
+          {
+           "v": 9,
+           "say": "Line 9 makes the call. The line that cannot do its job is inside `add`."
+          },
+          {
+           "v": 5,
+           "say": "Line 5 uses `boxes` only, and it works."
+          },
+          {
+           "v": 4,
+           "say": "Line 4 is gone. Which line needs a value that is not there?"
+          },
+          {
+           "v": 1,
+           "say": "Line 1 works: it makes the global `total`. The trouble is inside `add`."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Why that line cannot do its job",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "To work out `total + boxes`, line 6 must first read `total`. Inside `add`, `total` is now a local name, and it has no value yet."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "line 4 of the tally",
+   "keeps": "the tally and its two orders"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "What the program prints now",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "it prints",
+         "a": [
+          "0275.2",
+          "0,275.2"
+         ],
+         "d": "0 275.2",
+         "t": [
+          {
+           "v": "6275.2",
+           "say": "Line 6 now changes the local `total`. The global one is never changed, and line 11 prints the global one."
+          },
+          {
+           "v": "4275.2",
+           "say": "That 4 is the local `total` at the end of `add(4)`. Line 11 prints the global one."
+          },
+          {
+           "v": "2275.2",
+           "say": "Line 11 prints the global `total`, and no line changes it now."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "While `add(4)` runs",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "variables called `total`",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "The new line 4 makes a second one, inside `add`. The first is still in the corridor."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 6 changes the",
+         "o": [
+          "local",
+          "global"
+         ],
+         "a": [
+          0
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the other one stays at",
+         "a": 0,
+         "t": [
+          {
+           "v": 6,
+           "say": "No line changes the global `total` now."
+          },
+          {
+           "v": 2,
+           "say": "Each call of `add` starts a new local `total` at 0. The global one is never changed."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Which is worse for the host?",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "This program is worse. It gives a wrong total, 0, with no message, so the host may send a wrong order. The error of question 4 stops the program and names the line."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "line 4 of the tally",
+   "keeps": "the tally and its two orders",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Translate",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The Java, with `int total = 0;` inside `add`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "it prints",
+         "a": [
+          "0275.2",
+          "0,275.2"
+         ],
+         "d": "0 275.2",
+         "t": [
+          {
+           "v": "6275.2",
+           "say": "The new line makes a local `total` inside `add`. The line `total = total + boxes;` now changes that one, and the `static` one stays at 0."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "It is the bug of question 5, in Java."
+    },
+    {
+     "say": "Dividing whole numbers",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Java: `half`",
+         "a": 3,
+         "t": [
+          {
+           "v": 3.5,
+           "say": "Both numbers are `int`, so Java drops the part after the point. An `int` cannot hold 3.5."
+          },
+          {
+           "v": 4,
+           "say": "Java does not round. It drops the part after the point."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Python: `7 / 2`",
+         "a": 3.5,
+         "t": [
+          {
+           "v": 3,
+           "say": "In Python, `/` always gives a decimal. `//` is the one that gives 3."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Python: `7 // 2`",
+         "a": 3,
+         "t": [
+          {
+           "v": 3.5,
+           "say": "`//` drops the part after the point."
+          },
+          {
+           "v": 4,
+           "say": "`//` does not round. It drops the part after the point."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Which rule is better for the group buy?",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Either rule, with a reason. Java: nobody orders half a box, and the mistake is found before the program runs. Python: the program is quicker to write, but 2.5 boxes would go through to the bakery."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the language",
+   "keeps": "the tally and its two orders"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The price in cents",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the data type of `price`",
+         "o": [
+          "Boolean",
+          "char",
+          "decimal",
+          "integer",
+          "string"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "6880 has no point. It is a whole number of cents."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`3 * price`",
+         "a": 20640,
+         "t": [
+          {
+           "v": 206.4,
+           "say": "The price is in cents now: 3 × 6,880."
+          },
+          {
+           "v": 2064,
+           "say": "One box is 6,880 cents: 3 × 6,880."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "To show the money",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`cost // 100`: dollars",
+         "a": 206,
+         "t": [
+          {
+           "v": 206.4,
+           "say": "`//` gives whole dollars only."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`cost % 100`: cents",
+         "a": 40,
+         "t": [
+          {
+           "v": 4,
+           "say": "`%` gives what is left of 20,640 after 206 hundreds are taken away."
+          },
+          {
+           "v": 0.4,
+           "say": "The rest is a whole number of cents: 20,640 − 20,600."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "20,640 cents is 206 dollars and 40 cents."
+    },
+    {
+     "say": "Why a bank keeps money as a whole number of cents",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A whole number is stored exactly, so sums of money have no rounding error. Most decimals are stored as a near value in binary, and the small errors add up over many sums."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the type of the price",
+   "keeps": "three boxes at $68.80"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 4,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "After the three lines",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "heights that it can still print",
+         "a": [
+          "131.5",
+          "131.50",
+          "only131.5",
+          "131.5only",
+          "just131.5"
+         ],
+         "d": "131.5 only",
+         "t": [
+          {
+           "v": "121.5,127.0,131.5",
+           "say": "One name holds one value. Each new line replaced the height before it."
+          },
+          {
+           "v": "121.5,127,131.5",
+           "say": "One name holds one value. Each new line replaced the height before it."
+          },
+          {
+           "v": "121.5127.0131.5",
+           "say": "One name holds one value. Each new line replaced the height before it."
+          },
+          {
+           "v": "121.5127131.5",
+           "say": "One name holds one value. Each new line replaced the height before it."
+          },
+          {
+           "v": "allthree",
+           "say": "One name holds one value. Each new line replaced the height before it."
+          },
+          {
+           "v": "all",
+           "say": "One name holds one value. Each new line replaced the height before it."
+          },
+          {
+           "v": "127.0",
+           "say": "Line 3 runs last, so its value is the one that stays."
+          },
+          {
+           "v": "121.5",
+           "say": "Line 1 runs first. Its value is replaced twice."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What the program would need, to keep all three",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A name for each height, so three variables, or one list that holds all three."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the setting",
+   "keeps": "one name holds one value"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Trace",
+   "marks": 4,
+   "page": 4,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "During `play(32)`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`drain`",
+         "a": 6,
+         "t": [
+          {
+           "v": 6.4,
+           "say": "`//` drops the part after the point: 32 // 5 is 6."
+          },
+          {
+           "v": 7,
+           "say": "`//` does not round up."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`left`",
+         "a": 74,
+         "t": [
+          {
+           "v": 73.6,
+           "say": "`drain` is 6, a whole number: 80 − 6."
+          },
+          {
+           "v": 80,
+           "say": "Line 5 takes `drain` away from `battery`."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What the program prints",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "it prints",
+         "a": [
+          "8074",
+          "80,74"
+         ],
+         "d": "80 74",
+         "t": [
+          {
+           "v": "7474",
+           "say": "`play` only reads `battery`. No line gives it a new value, so it is still 80."
+          },
+          {
+           "v": "74",
+           "say": "Line 9 prints two values: `battery` first, then `after`."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Why line 5 works with no `global` line",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Line 5 only reads `battery`. A function may read a global without a `global` line. The line is needed only to give the global a new value."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "`print(drain)` as line 10",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The program prints 80 74 and then stops with a `NameError` at line 10. `drain` is local to `play`: it was made during the call and is gone when the call returns."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "the setting",
+   "keeps": "a global that a function reads"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The two pieces of text",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`print(___ + \"3\")` printed `23`",
+         "a": [
+          "\"2\"",
+          "'2'"
+         ],
+         "d": "\"2\"",
+         "t": [
+          {
+           "v": "2",
+           "say": "A number cannot be joined to text: `2 + \"3\"` stops with a `TypeError`. The piece is text, so it needs its quotes."
+          },
+          {
+           "v": "\"20\"",
+           "say": "That would print 203."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`print(___ * 2)` printed `haha`",
+         "a": [
+          "\"ha\"",
+          "'ha'"
+         ],
+         "d": "\"ha\"",
+         "t": [
+          {
+           "v": "ha",
+           "say": "Without quotes, `ha` is a name, and no variable has that name. Text needs its quotes."
+          },
+          {
+           "v": "\"haha\"",
+           "say": "That would print hahahaha. The text is repeated twice."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The function",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`print(___(\"2\") + 3)` printed `5`",
+         "a": [
+          "int",
+          "eval"
+         ],
+         "d": "int",
+         "t": [
+          {
+           "v": "float",
+           "say": "That prints 5.0. The line printed 5."
+          },
+          {
+           "v": "str",
+           "say": "`str(\"2\") + 3` stops with a `TypeError`: text and a number cannot be added."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The two operators",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`print(16 ___ 2)` printed `8.0`",
+         "a": [
+          "/"
+         ],
+         "d": "/",
+         "t": [
+          {
+           "v": "//",
+           "say": "`16 // 2` prints 8, with no point."
+          },
+          {
+           "v": "*",
+           "say": "`16 * 2` prints 32."
+          },
+          {
+           "v": "-",
+           "say": "`16 - 2` prints 14."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`print(16 ___ 2)` printed `8`",
+         "a": [
+          "//"
+         ],
+         "d": "//",
+         "t": [
+          {
+           "v": "/",
+           "say": "`16 / 2` prints 8.0. In Python, `/` always gives a decimal."
+          },
+          {
+           "v": "%",
+           "say": "`16 % 2` prints 0: nothing is left over."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "In Python, `/` always gives a decimal, even when the division is exact. `//` gives a whole number."
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "the operators of question 1"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 9,
+   "page": 5,
+   "can": [
+    0,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Two data types",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`PRICE`",
+         "o": [
+          "Boolean",
+          "char",
+          "decimal",
+          "integer",
+          "string"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "6880 has no point. The price is kept in cents."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`money`",
+         "o": [
+          "Boolean",
+          "char",
+          "decimal",
+          "integer",
+          "string"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Line 10 joins text with `+`, and `str( )` makes text. So `money` is a string, even though it reads like a number."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "A global variable and a local variable, with the lines that can use each",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Its lines.** Any line after the one that makes it can use it, inside `order` or outside: `PRICE` from line 1, `left` from line 2. To change `left`, `order` needs line 5.",
+       "f": [
+        {
+         "k": "text",
+         "l": "a global variable",
+         "a": [
+          "price",
+          "left"
+         ],
+         "d": "`PRICE` or `left`",
+         "t": [
+          {
+           "v": "unit",
+           "say": "That name is made inside `order`, so it is local."
+          },
+          {
+           "v": "boxes",
+           "say": "That name is made inside `order`, so it is local."
+          },
+          {
+           "v": "cost",
+           "say": "That name is made inside `order`, so it is local."
+          },
+          {
+           "v": "dollars",
+           "say": "That name is made inside `order`, so it is local."
+          },
+          {
+           "v": "cents",
+           "say": "That name is made inside `order`, so it is local."
+          },
+          {
+           "v": "money",
+           "say": "That name is made inside `order`, so it is local."
+          },
+          {
+           "v": "order",
+           "say": "`order` is the name of the function. Look for a variable that is made outside it."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Its lines.** Only the lines inside `order` can use it, lines 5 to 11, and only while a call runs.",
+       "f": [
+        {
+         "k": "text",
+         "l": "a local variable",
+         "a": [
+          "unit",
+          "boxes",
+          "cost",
+          "dollars",
+          "cents",
+          "money"
+         ],
+         "d": "`unit`, `boxes`, `cost`, `dollars`, `cents` or `money`",
+         "t": [
+          {
+           "v": "price",
+           "say": "`PRICE` is made at line 1, outside every function, so it is global."
+          },
+          {
+           "v": "left",
+           "say": "`left` is made at line 2, outside every function, so it is global."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The three lines that the program prints",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 1",
+         "a": [
+          "#04-02:$137.60"
+         ],
+         "d": "#04-02: $137.60",
+         "t": [
+          {
+           "v": "#04-02:$137.6",
+           "say": "Here `cents` is 60, and `str(60)` has two characters."
+          },
+          {
+           "v": "$137.60",
+           "say": "Line 11 puts the unit and a colon in front. Write the whole line."
+          },
+          {
+           "v": "137.60",
+           "say": "Line 11 puts the unit, a colon and a dollar sign in front. Write the whole line."
+          },
+          {
+           "v": "#04-02:137.60",
+           "say": "Line 11 joins `\": $\"` between the unit and the money."
+          },
+          {
+           "v": "#04-02:$13760",
+           "say": "Lines 8 and 9 split the cents into dollars and cents, and line 10 puts a point between them."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 2",
+         "a": [
+          "#11-08:$825.60"
+         ],
+         "d": "#11-08: $825.60",
+         "t": [
+          {
+           "v": "$825.60",
+           "say": "Line 11 puts the unit and a colon in front. Write the whole line."
+          },
+          {
+           "v": "825.60",
+           "say": "Line 11 puts the unit, a colon and a dollar sign in front. Write the whole line."
+          },
+          {
+           "v": "#11-08:$82560",
+           "say": "Lines 8 and 9 split the cents into dollars and cents, and line 10 puts a point between them."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "line 3",
+         "a": 26,
+         "t": [
+          {
+           "v": 40,
+           "say": "Line 5 says `global left`, so line 7 changes the global: 40 − 2 − 12."
+          },
+          {
+           "v": 38,
+           "say": "Both orders are taken off: 40 − 2 − 12."
+          },
+          {
+           "v": 28,
+           "say": "Both orders are taken off: 40 − 2 − 12."
+          },
+          {
+           "v": 14,
+           "say": "That is the number of boxes ordered. `left` is what remains of 40."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "2 × 6,880 = 13,760 cents and 12 × 6,880 = 82,560 cents. Of the 40 boxes, 40 − 2 − 12 = 26 are left."
+    },
+    {
+     "say": "What went wrong for 5 boxes, and a change that puts it right",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What went wrong.** 5 boxes cost 34,400 cents, so `cents` is 0. `str(0)` is `\"0\"`, one character, and the program prints $344.0."
+      },
+      {
+       "pt": "**A change.** When `cents` is less than 10, put a `\"0\"` in front of it. A format with two digits also earns the mark."
+      }
+     ],
+     "p": "d"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 6,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 5,
+   "parts": [
+    {
+     "say": "A year of two digits, and a neighbour born in 1925",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the age that the program gives",
+         "a": 1,
+         "lo": 0,
+         "hi": 1,
+         "t": [
+          {
+           "v": 101,
+           "say": "That is the true age. The program puts 20 in front of 25."
+          },
+          {
+           "v": 100,
+           "say": "That is the true age before the birthday. The program puts 20 in front of 25."
+          }
+         ]
+        }
+       ],
+       "why": "The program reads 25 as 2025, so the oldest neighbour, who is 100 or 101, gets no free box."
+      },
+      {
+       "pt": "**What the form should keep.** The whole year in four digits, or the date of birth."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Translate",
+   "marks": 2,
+   "page": 5,
+   "parts": [
+    {
+     "say": "`boxes = boxes + 2`, for a classmate who reads `=` as \"is equal to\"",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The line, in two sentences.** The right side is worked out first, with the value that `boxes` has now. Then that result becomes the new value of `boxes`. The line is an order to the computer, not a statement that two things are equal."
+      },
+      {
+       "pt": "**A comparison, and where it breaks down.** Any fair one, such as a name tag that is moved to a new value, or a line on a whiteboard that is wiped and written again. It breaks down because a copy leaves the first variable as it was, and because a variable holds one value at a time."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "An answer that earns both marks",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Identify.** `cost`, as the candidate wrote. `boxes` is local too."
+      },
+      {
+       "pt": "**State its scope.** It can be used only inside `add`, from the line that gives it a value to the end of the function, and only while a call of `add` runs."
+      }
+     ],
+     "why": "\"It is the price\" says what the variable holds. Scope is where the name can be used."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "After `early = price`, the two names stay equal, whatever happens later.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Line 2 copies a value once. After that, a change to one name leaves the other as it was."
+    }
+   ]
+  },
+  {
+   "say": "Python can see that `\"2\"` and `\"3\"` are numbers, so `\"2\" + \"3\"` is 5.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "`\"2\"` and `\"3\"` are text, so `+` joins them into `\"23\"`. Python does not guess: `int(\"2\") + int(\"3\")` is 5."
+    }
+   ]
+  },
+  {
+   "say": "A function can change any global variable by giving it a new value.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A function can read any global. To give one a new value, Python needs a `global` line first, or it makes a new local variable of the same name."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.2.1",
+   "label": "Blk A1 #02-01 · Binary",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The prices that fit exactly in binary",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "$0.50",
+         "o": [
+          "fits exactly",
+          "does not fit"
+         ],
+         "a": [
+          0
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "$0.25",
+         "o": [
+          "fits exactly",
+          "does not fit"
+         ],
+         "a": [
+          0
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "$0.10",
+         "o": [
+          "fits exactly",
+          "does not fit"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "It is not a sum of halves, quarters, eighths and so on. In binary it goes on for ever, as one third does in decimal."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "$0.75",
+         "o": [
+          "fits exactly",
+          "does not fit"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "It is a half and a quarter: 0.11 in binary."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "$0.80",
+         "o": [
+          "fits exactly",
+          "does not fit"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "It is not a sum of halves, quarters, eighths and so on. In binary it goes on for ever, as one third does in decimal."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "$0.50, $0.25 and $0.75 are 0.1, 0.01 and 0.11 in binary."
+    }
+   ]
+  },
+  {
+   "from": "A3.2.3",
+   "label": "Blk A3 #02-03 · Data types in a database",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "Why `DECIMAL(8, 2)` is a better home for a price",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It keeps the decimal digits themselves, exactly two after the point, so prices and their sums are exact. A floating-point type keeps a near value in binary."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.3.4",
+   "label": "#03-04 · Functions",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "A parameter is a local variable",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It is gone when `add` returns, which is when the call ends.",
+       "f": [
+        {
+         "k": "text",
+         "l": "in `add(4)`, the name that gets the 4",
+         "a": [
+          "boxes"
+         ],
+         "d": "boxes",
+         "t": [
+          {
+           "v": "cost",
+           "say": "`cost` is local too, but it gets its value from line 5. The parameter is the name between the brackets of `def add( )`."
+          },
+          {
+           "v": "total",
+           "say": "`total` is global. The parameter is the name between the brackets of `def add( )`."
+          },
+          {
+           "v": "add",
+           "say": "`add` is the function. Its parameter is the name between its brackets."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B3.1.3",
+   "label": "Blk B3 #01-03 · Static members",
+   "marks": 0,
+   "page": 6,
+   "parts": []
+  }
+ ]
+}

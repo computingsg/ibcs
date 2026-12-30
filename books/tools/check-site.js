@@ -66,7 +66,10 @@ function words(where, text, code) {
 }
 const norm = s => String(s).toLowerCase().replace(/[\s,]+/g, ' ').trim();
 // the form in which the page compares typed text: see norm() in site/book.js
-const pageText = s => String(s).trim().toLowerCase().replace(/\s+/g, '').replace(/[×·]/g, '*').replace(/²/g, '^2').replace(/\u2212/g, '-').replace(/÷/g, '/');
+const straight = s => String(s).trim().replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'");
+const pageText = s => straight(s).toLowerCase().replace(/\s+/g, '').replace(/[×·]/g, '*').replace(/²/g, '^2').replace(/\u2212/g, '-').replace(/÷/g, '/');
+// a blank with exact: true keeps capital letters and single spaces
+const pageExact = s => straight(s).replace(/\s+/g, ' ');
 const pageItem = s => typeof s === 'string' && s !== '' && !/[\s,;\u2212]/.test(s);
 function field(where, f, guessOk) {
   count.blanks++;
@@ -89,9 +92,13 @@ function field(where, f, guessOk) {
     if (f.o.length >= 3 && others.length && Math.min(...f.a.map(i => len[i])) >= 12 && Math.min(...f.a.map(i => len[i])) > 1.3 * Math.max(...others)) fail(where + ': the right option stands out as the longest: ' + JSON.stringify(f.o));
   } else if (f.k === 'text') {
     if (!Array.isArray(f.a) || !f.a.length) fail(where + ': no answer');
-    f.a.forEach(a => { words(where + ' answer', a, true); if (pageText(a) !== a) fail(where + ': the page could never match the answer "' + a + '". Store it as "' + pageText(a) + '"'); });
+    const form = f.exact ? pageExact : pageText;
+    if (f.exact != null && f.exact !== true) fail(where + ': exact is true or left out');
+    f.a.forEach(a => { words(where + ' answer', a, true); if (form(a) !== a) fail(where + ': the page could never match the answer "' + a + '". Store it as "' + form(a) + '"'); });
+    if (f.exact && !f.a.some(a => pageText(a) !== a)) fail(where + ': exact is set, but no answer has a capital letter or a space');
   } else if (f.k === 'seq') {
     if (!Array.isArray(f.a) || !f.a.length || f.a.some(a => !pageItem(a))) fail(where + ': the answer is not a row of items that the page can match');
+    if (f.set != null && f.set !== true) fail(where + ': set is true or left out');
   } else if (f.k === 'own') {
     count.owns++;
     if (typeof SIMS[f.sim] !== 'function') fail(where + ': site/sims.js has no "' + f.sim + '"');
@@ -106,8 +113,8 @@ function field(where, f, guessOk) {
     words(where + ' trap ' + i, t.say);
     if (f.k === 'num' && (t.v === f.a || (f.lo != null && f.lo <= t.v && t.v <= f.hi) || (f.also || []).some(r => r[0] <= t.v && t.v <= r[1]))) fail(where + ': the trap ' + t.v + ' is a right answer');
     if (f.k === 'pick' && (f.a.includes(t.v) || !(t.v >= 0 && t.v < f.o.length))) fail(where + ': the trap ' + t.v + ' is not a wrong option');
-    if (f.k === 'text' && (f.a.includes(t.v) || pageText(t.v) !== t.v)) fail(where + ': the trap "' + t.v + '" is a right answer, or the page could never match it');
-    if (f.k === 'seq' && (!Array.isArray(t.v) || t.v.some(x => !pageItem(x)) || same(t.v.map(norm), f.a.map(norm)))) fail(where + ': the trap ' + JSON.stringify(t.v) + ' is the right answer, or the page could never match it');
+    if (f.k === 'text' && (f.a.includes(t.v) || (f.exact ? pageExact : pageText)(t.v) !== t.v)) fail(where + ': the trap "' + t.v + '" is a right answer, or the page could never match it');
+    if (f.k === 'seq' && (!Array.isArray(t.v) || t.v.some(x => !pageItem(x)) || same(t.v.map(norm), f.a.map(norm)) || (f.set && same(t.v.map(norm).sort(), f.a.map(norm).sort())))) fail(where + ': the trap ' + JSON.stringify(t.v) + ' is the right answer, or the page could never match it');
     if (f.k === 'num' && typeof t.v !== 'number') fail(where + ': the trap ' + JSON.stringify(t.v) + ' is not a number');
     if (f.k === 'own') fail(where + ': a row of the learner\'s own takes no traps');
   });
@@ -203,6 +210,8 @@ for (const p of (index.parties || [])) {
   onFloor.forEach(c => { if (!index.open.some(o => o.code === c)) fail(at + ': flat ' + c + ' is not open, so its window could never be visited'); });
   for (const [k, v] of [['code', plan.code], ['door', plan.door], ['title', plan.title], ['pages', plan.pages], ['time', plan.time], ['boxes', plan.box_totals]]) if (!same(d[k], v)) fail(at + ': ' + k + ' is ' + JSON.stringify(d[k]) + ', and the plan says ' + JSON.stringify(v));
   if (d.questions.length !== plan.questions.length) fail(at + ': ' + d.questions.length + ' questions, and the plan has ' + plan.questions.length);
+  // a zero with a stroke, where the letter O and the zero meet: the plan says so, for the print and for the site
+  if (d.zero !== (plan.slashed_zero ? true : undefined)) fail(at + ': zero is ' + JSON.stringify(d.zero) + ', and the plan says slashed_zero ' + JSON.stringify(plan.slashed_zero));
   const total = { sl: 0, hl: 0 }, boxes = { sl: 0, hl: 0 };
   let nboxes = 0;
   d.questions.forEach((q, i) => {
@@ -221,7 +230,9 @@ for (const p of (index.parties || [])) {
   });
   if (!same(d.marks, total) || !same(p.marks, total)) fail(at + ': the marks ' + JSON.stringify(d.marks) + ' are not ' + JSON.stringify(total));
   if (boxes.sl !== plan.box_totals.sl || boxes.sl + boxes.hl !== plan.box_totals.all) fail(at + ': the thick boxes add up to ' + boxes.sl + ' and ' + (boxes.sl + boxes.hl) + ', and the page prints ' + plan.box_totals.sl + ' and ' + plan.box_totals.all);
-  console.log(`${at} ${d.title}: ${d.questions.length} questions, marks ${total.sl} and ${total.hl} more for HL, ${nboxes} thick boxes that add up to ${boxes.sl} and ${boxes.sl + boxes.hl}`);
+  console.log(total.hl
+    ? `${at} ${d.title}: ${d.questions.length} questions, marks ${total.sl} and ${total.hl} more for HL, ${nboxes} thick boxes that add up to ${boxes.sl} and ${boxes.sl + boxes.hl}`
+    : `${at} ${d.title}: ${d.questions.length} questions, ${total.sl} marks on one paper for SL and HL, ${nboxes} thick boxes that add up to ${boxes.sl}`);
 }
 
 // ---------- 6. site/sims.js against the printed Python ----------
@@ -450,4 +461,4 @@ for (const code of FRESH.flats()) {
   });
 }
 console.log(`site/fresh.js agrees with the printed code: ${freshCount.questions} fresh questions of ${freshCount.kinds} kinds in ${freshCount.flats} flats, ${freshCount.blanks} blanks (${freshCount.own} rows of the learner's own), each answered again by tools/fresh_answers.py`);
-console.log(`All the site's data agrees with the plans: ${index.open.length} flats, ${(index.parties || []).length} party, ${marking.blanks} blanks (${marking.picks} choices, ${marking.owns} rows of the learner's own), ${marking.points} points, ${marking.traps} traps.`);
+console.log(`All the site's data agrees with the plans: ${index.open.length} flats, ${(index.parties || []).length} ${(index.parties || []).length === 1 ? 'party' : 'parties'}, ${marking.blanks} blanks (${marking.picks} choices, ${marking.owns} rows of the learner's own), ${marking.points} points, ${marking.traps} traps.`);

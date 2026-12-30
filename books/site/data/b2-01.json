@@ -1,0 +1,931 @@
+{
+ "v": 1,
+ "kind": "party",
+ "code": "B2.1",
+ "door": "B2-01",
+ "block": "B2",
+ "floor": 1,
+ "title": "Floor 01, all together",
+ "pages": 2,
+ "time": {
+  "sl": "30 minutes",
+  "hl": "30 minutes"
+ },
+ "marks": {
+  "sl": 20,
+  "hl": 0
+ },
+ "boxes": {
+  "sl": 118,
+  "all": 118
+ },
+ "flats": [
+  "B2.1.1",
+  "B2.1.2",
+  "B2.1.3",
+  "B2.1.4"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 1,
+   "from": [
+    "B2.1.2",
+    "B2.1.3"
+   ],
+   "parts": [
+    {
+     "say": "What `check` gives for the call on the right",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`check(\"n34\")`",
+         "o": [
+          "True",
+          "False",
+          "stops"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The ball is right. But a small `n` is not the same character as a capital `N`."
+          },
+          {
+           "v": 2,
+           "say": "Nothing stops here. Line 5 makes ball 34, and line 6 compares two characters, which differ."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`check(\"B16\")`",
+         "o": [
+          "True",
+          "False",
+          "stops"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Ball 16 is the first ball of column I, so the letter B does not fit."
+          },
+          {
+           "v": 2,
+           "say": "A wrong call is not an exception. Line 6 compares the two letters and gives `False`."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`check(\"I30\")`",
+         "o": [
+          "True",
+          "False",
+          "stops"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Ball 30 is the last ball of column I: `(30 - 1) // 15` is 1."
+          },
+          {
+           "v": 2,
+           "say": "Nothing stops here: 30 is a number, and `\"BINGO\"` has a position 1."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.1.2",
+        "B2.1.3"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`check(\"G5O\")`, with the letter O at its end",
+         "o": [
+          "True",
+          "False",
+          "stops"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The program never gets as far as comparing. Line 5 cannot make a number from `5O`, which ends with the letter O."
+          },
+          {
+           "v": 0,
+           "say": "The typist meant a zero, but the program gets the letter O. Line 5 cannot make a number from `5O`."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`check(\"O76\")`",
+         "o": [
+          "True",
+          "False",
+          "stops"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The program never gets as far as comparing. For ball 76, line 2 asks for position 5, and `\"BINGO\"` has positions 0 to 4 only."
+          },
+          {
+           "v": 0,
+           "say": "The balls stop at 75. For ball 76, line 2 asks for position 5, and `\"BINGO\"` has positions 0 to 4 only."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.1.3"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "A wrong call gives `False`. Only a call that a line cannot work on stops the program."
+    },
+    {
+     "say": "Where each of the two stops, and what that line cannot do",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What line 5 cannot do.** Make a number from text that holds a letter: `5O` ends with the letter O.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the first stops on line",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "Line 6 never runs for this call. The line before it cannot finish."
+          },
+          {
+           "v": 2,
+           "say": "Line 2 never runs for this call. The program stops before `letter` is called."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B2.1.3"
+       ]
+      },
+      {
+       "pt": "**What line 2 cannot do.** Take the character at position 5: `\"BINGO\"` has positions 0 to 4 only.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the second stops on line",
+         "a": 2,
+         "t": [
+          {
+           "v": 6,
+           "say": "Line 6 makes the call, and the program stops inside `letter`. Read Python's message from its last line up."
+          },
+          {
+           "v": 5,
+           "say": "Line 5 makes ball 76 with no trouble: 76 is a number."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B2.1.2",
+        "B2.1.3"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The program stops on line 2, inside `letter`, and not on line 6 that called it. Python names a ValueError and then an IndexError. Java names a NumberFormatException and then a StringIndexOutOfBoundsException."
+    }
+   ]
+  },
+  {
+   "q": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 1,
+   "from": [
+    "B2.1.2",
+    "B2.1.4"
+   ],
+   "parts": [
+    {
+     "say": "The first ball that gets a wrong letter",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the ball",
+         "a": 15,
+         "t": [
+          {
+           "v": 1,
+           "say": "For ball 1, `1 // 15` is 0, and position 0 holds B. That is right."
+          },
+          {
+           "v": 16,
+           "say": "For ball 16, `16 // 15` is 1, and position 1 holds I. That is right. Look one ball lower."
+          },
+          {
+           "v": 14,
+           "say": "For ball 14, `14 // 15` is 0, and position 0 holds B. That is right. Look one ball higher."
+          },
+          {
+           "v": 75,
+           "say": "Ball 75 stops the program. An earlier ball gets a wrong letter with no message."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "pick",
+         "l": "the program says",
+         "o": [
+          "B",
+          "I",
+          "N",
+          "G",
+          "O"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That is what the rules say. `15 // 15` is 1: which letter is at position 1?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the rules say",
+         "o": [
+          "B",
+          "I",
+          "N",
+          "G",
+          "O"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "That is what the gecko's line says. By the rules, ball 15 is the last ball of column B."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.1.4"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "`15 // 15` is 1, the position of I. The line as it was gives `(15 - 1) // 15`, which is 0, the position of B."
+    },
+    {
+     "say": "Wrong letters with no error message",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "balls",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "Ball 75 does not get a wrong letter. It stops the program, so there is a message."
+          },
+          {
+           "v": 15,
+           "say": "Not a whole column. Only the last ball of a column moves on to the next letter."
+          },
+          {
+           "v": 75,
+           "say": "Most balls keep their letter. Only the last ball of a column moves on to the next letter."
+          },
+          {
+           "v": 1,
+           "say": "Ball 15 is the first. The last balls of three more columns go wrong in the same way."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B2.1.4"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Balls 15, 30, 45 and 60. Each is the last ball of its column, and each gets the letter of the next column."
+    },
+    {
+     "say": "The ball that stops the program",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the ball",
+         "a": 75,
+         "t": [
+          {
+           "v": 76,
+           "say": "The balls stop at 75."
+          },
+          {
+           "v": 15,
+           "say": "Ball 15 gets a wrong letter, and no message. Which ball asks for a position that is not there?"
+          },
+          {
+           "v": 60,
+           "say": "For ball 60, `60 // 15` is 4. Position 4 holds the letter O: wrong, but it is there."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "`\"BINGO\"` has no character at position",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "Position 4 is there. It holds the last letter, O. `75 // 15` is one more."
+          },
+          {
+           "v": 6,
+           "say": "Count from 0: `75 // 15` is 5."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.1.2"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "`75 // 15` is 5, and `\"BINGO\"` has positions 0 to 4 only."
+    },
+    {
+     "say": "Why the test did not catch the gecko's line",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The gecko's line is wrong only for the last ball of each column. Balls 7, 22 and 40 stand in the middle of their columns, where both lines give the same position.",
+       "f": [
+        {
+         "k": "num",
+         "l": "a ball that would have caught it",
+         "a": 15,
+         "lo": 15,
+         "hi": 15,
+         "d": "15, 30, 45, 60 or 75",
+         "t": [
+          {
+           "v": 16,
+           "say": "For ball 16 both lines give position 1. Take the last ball of a column."
+          },
+          {
+           "v": 1,
+           "say": "For ball 1 both lines give position 0. Take the last ball of a column."
+          },
+          {
+           "v": 14,
+           "say": "For ball 14 both lines give position 0. Take the last ball of a column."
+          },
+          {
+           "v": 7,
+           "say": "Ball 7 was in the test, and it passed."
+          },
+          {
+           "v": 22,
+           "say": "Ball 22 was in the test, and it passed."
+          },
+          {
+           "v": 40,
+           "say": "Ball 40 was in the test, and it passed."
+          }
+         ],
+         "also": [
+          [
+           30,
+           30
+          ],
+          [
+           45,
+           45
+          ],
+          [
+           60,
+           60
+          ],
+          [
+           75,
+           75
+          ]
+         ]
+        }
+       ],
+       "src": [
+        "B2.1.4"
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "No error message does not mean no bug. A test needs a ball at the edge of a column."
+    }
+   ]
+  },
+  {
+   "q": 3,
+   "form": "Translate",
+   "marks": 3,
+   "page": 1,
+   "from": [
+    "B2.1.1",
+    "B2.1.3"
+   ],
+   "parts": [
+    {
+     "say": "One slash, in Java and in Python",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`(31 - 1) / 15` in Java",
+         "a": [
+          "2"
+         ],
+         "d": "2",
+         "t": [
+          {
+           "v": "2.0",
+           "say": "In Java a slash between two whole numbers gives a whole number."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`(31 - 1) / 15` in Python",
+         "a": [
+          "2.0"
+         ],
+         "d": "2.0",
+         "t": [
+          {
+           "v": "2",
+           "say": "In Python one slash always gives a decimal. Write it as Python shows it, with a point."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.1.1"
+       ]
+      },
+      {
+       "pt": "**Why.** In Python one slash always gives a decimal, here 2.0. A position in a string must be a whole number, so line 2 stops with a TypeError.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "with one slash, Python's line 2 stops for",
+         "o": [
+          "ball 31 only",
+          "every ball",
+          "balls past 15"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "One slash gives a decimal for every ball, also when nothing is left over: `30 / 15` is 2.0."
+          },
+          {
+           "v": 2,
+           "say": "One slash gives a decimal for every ball: `(1 - 1) / 15` is 0.0, and 0.0 is not a position."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.1.1"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The same sign, `/`, does two jobs in Java and one job in Python."
+    },
+    {
+     "say": "A space after the letter",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`check(\"I 22\")` in Python",
+         "o": [
+          "True",
+          "False",
+          "stops"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Python's `int` takes spaces around the digits: `int(\" 22\")` is 22."
+          },
+          {
+           "v": 1,
+           "say": "Python's `int` takes spaces around the digits. The ball is 22, and 22 is in column I."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`check(\"I 22\")` in Java",
+         "o": [
+          "True",
+          "False",
+          "stops"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Java's `parseInt` takes no space. It stops with a NumberFormatException."
+          },
+          {
+           "v": 1,
+           "say": "Java does not get as far as comparing. Its `parseInt` takes no space."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.1.3"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Python's `int` takes spaces around the digits, so `\" 22\"` is 22. Java's `parseInt` takes no space, and stops with a NumberFormatException."
+    }
+   ]
+  },
+  {
+   "q": 4,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 2,
+   "from": [
+    "B2.1.2",
+    "B2.1.4"
+   ],
+   "parts": [
+    {
+     "say": "Why the first try still stops",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "`replace` does not change the string that `text` names. It gives back a new string, and the new line does not keep it. So line 5 still reads `5O`.",
+       "src": [
+        "B2.1.2"
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The second try",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Which balls, and why.** The 15 balls of column O, from 61 to 75. The new line changes every letter O, and the O at the start of the call is one of them. So no letter fits.",
+       "f": [
+        {
+         "k": "num",
+         "l": "balls that now get `False` when they are typed right",
+         "a": 15,
+         "t": [
+          {
+           "v": 1,
+           "say": "More than one. Which calls have a letter O in them every time?"
+          },
+          {
+           "v": 75,
+           "say": "A call with no letter O is left alone. Which column has a letter O in every call?"
+          },
+          {
+           "v": 5,
+           "say": "Not one ball for each column. Which column has a letter O in every call?"
+          },
+          {
+           "v": 14,
+           "say": "Count both ends: 61 to 75 is 15 balls."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B2.1.4"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "a call that her test needed as well",
+         "a": [
+          "O61",
+          "O62",
+          "O63",
+          "O64",
+          "O65",
+          "O66",
+          "O67",
+          "O68",
+          "O69",
+          "O70",
+          "O71",
+          "O72",
+          "O73",
+          "O74",
+          "O75",
+          "\"O61\"",
+          "\"O62\"",
+          "\"O63\"",
+          "\"O64\"",
+          "\"O65\"",
+          "\"O66\"",
+          "\"O67\"",
+          "\"O68\"",
+          "\"O69\"",
+          "\"O70\"",
+          "\"O71\"",
+          "\"O72\"",
+          "\"O73\"",
+          "\"O74\"",
+          "\"O75\"",
+          "'O61'",
+          "'O62'",
+          "'O63'",
+          "'O64'",
+          "'O65'",
+          "'O66'",
+          "'O67'",
+          "'O68'",
+          "'O69'",
+          "'O70'",
+          "'O71'",
+          "'O72'",
+          "'O73'",
+          "'O74'",
+          "'O75'",
+          "check(\"O61\")",
+          "check(\"O62\")",
+          "check(\"O63\")",
+          "check(\"O64\")",
+          "check(\"O65\")",
+          "check(\"O66\")",
+          "check(\"O67\")",
+          "check(\"O68\")",
+          "check(\"O69\")",
+          "check(\"O70\")",
+          "check(\"O71\")",
+          "check(\"O72\")",
+          "check(\"O73\")",
+          "check(\"O74\")",
+          "check(\"O75\")"
+         ],
+         "d": "O61, or any right call of column O",
+         "exact": true,
+         "t": [
+          {
+           "v": "G5O",
+           "say": "She did test that one. Which calls worked before, and have a letter O that must stay?"
+          },
+          {
+           "v": "G50",
+           "say": "This call has no letter O, so the new line leaves it alone."
+          },
+          {
+           "v": "061",
+           "say": "That starts with a zero. A call starts with its letter: here, the letter O."
+          },
+          {
+           "v": "O76",
+           "say": "Ball 76 is not in the game. Take a right call of column O, from 61 to 75."
+          },
+          {
+           "v": "O60",
+           "say": "Ball 60 belongs to column G, so this call gave `False` before as well."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.1.4"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "She tested only what was new. An upgrade is also tested with what worked before."
+    },
+    {
+     "say": "Line 5, written again",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Line 5.** `ball = int(text[1:].replace(\"O\", \"0\"))`, or `ball = int(text.replace(\"O\", \"0\")[1:])`. The first character is never changed, and `int` is the last step.",
+       "src": [
+        "B2.1.2"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "In Java: `int ball = Integer.parseInt(text.substring(1).replace(\"O\", \"0\"));`"
+    }
+   ]
+  },
+  {
+   "q": 5,
+   "form": "Exam style",
+   "marks": 5,
+   "page": 2,
+   "from": [
+    "B2.1.1",
+    "B2.1.3"
+   ],
+   "parts": [
+    {
+     "say": "The trace of the call",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the screen shows, during the call",
+         "a": [
+          "skip G5O"
+         ],
+         "d": "skip G5O",
+         "exact": true,
+         "t": [
+          {
+           "v": "skip G50",
+           "say": "The call was typed with the letter O, and the screen shows it as it was typed."
+          },
+          {
+           "v": "G5O",
+           "say": "Line 10 prints the word `skip` first, then the call."
+          },
+          {
+           "v": "skip B16",
+           "say": "`B16` is a wrong call, not an exception. `check` gives `False`, and nothing is printed for it."
+          },
+          {
+           "v": "skip",
+           "say": "Line 10 prints the call as well, after the word `skip`."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.1.3"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`count` returns",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "`B16` is a wrong call: `check` gives `False`, so line 8 does not run for it."
+          },
+          {
+           "v": 1,
+           "say": "`N34` and `O61` are both right calls."
+          },
+          {
+           "v": 0,
+           "say": "That is what the last line prints. `count` returns its own `good`."
+          },
+          {
+           "v": 4,
+           "say": "Only a call for which `check` gives `True` is counted."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B2.1.3"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "`N34` and `O61` are right. `G5O` raises a ValueError, which the handler takes. `B16` gives `False`."
+    },
+    {
+     "say": "What the last line prints, and why",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the last line prints",
+         "a": 0,
+         "t": [
+          {
+           "v": 2,
+           "say": "That is what `count` returns. Nothing keeps that value, and the last line prints the `good` of line 1."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.1.1"
+       ]
+      },
+      {
+       "pt": "Line 4 makes a new variable `good` inside `count`: a local one, and line 8 adds to that one. The `good` of line 1 is a global with the same name, and nothing changes it.",
+       "src": [
+        "B2.1.1"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "To mend it, keep what `count` returns: `good = count([...])`."
+    },
+    {
+     "say": "Why the program stops, although it has a handler",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "`O76` gets past line 5 of `check` as ball 76, and `letter` raises an IndexError (in Java, a StringIndexOutOfBoundsException). The handler names ValueError (in Java, NumberFormatException) only, so this exception is not handled.",
+       "src": [
+        "B2.1.3"
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ]
+  }
+ ],
+ "zero": true
+}

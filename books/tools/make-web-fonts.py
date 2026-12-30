@@ -23,7 +23,7 @@ FILES = [  # (source, web file, layout features to keep)
     ('FiraSans-Bold.ttf', 'fira-sans-700.woff2', 'kern,liga,tnum'),
     ('FiraSansCondensed-Bold.ttf', 'fira-sans-condensed-700.woff2', 'kern,tnum'),
     ('FiraSansExtraCondensed-ExtraBold.ttf', 'fira-sans-extra-condensed-800.woff2', 'kern,tnum'),
-    ('FiraMono-Regular.ttf', 'fira-mono-400.woff2', ''),
+    ('FiraMono-Regular.ttf', 'fira-mono-400.woff2', 'zero'),  # zero: a zero with a stroke, for a page where the letter O and the zero meet
     ('ShantellSans-Variable.ttf', 'shantell-sans-500.woff2', 'kern'),
 ]
 

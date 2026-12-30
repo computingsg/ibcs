@@ -32,6 +32,8 @@ A flat, such as `b2-0402.json`:
 
 A block party, such as `b2-04.json`, has `questions` in place of the rooms. Each has `from` (the flats it draws
 on) and `hl` when it is for HL only. `boxes` gives what the boxes with a thick edge add up to, as printed.
+`zero: true` sets a zero with a stroke in code, in the boxes and in the answers, for pages where the letter O
+and the zero meet. It comes from `slashed_zero` in the party's plan, which the printed pages read as well.
 
 ## A part and how it is marked
 
@@ -53,8 +55,8 @@ A blank has a kind `k`, a label `l` and an answer `a`:
 | --- | --- | --- |
 | `num` | A number | `lo` and `hi` for a range that is accepted, `also` for more ranges, `u` for a unit, `d` for how to show it |
 | `pick` | The indexes of the right options | `o`, the options |
-| `text` | The spellings that are accepted | Spaces and capital letters are ignored |
-| `seq` | A row of items, in order | Typed with spaces or commas between them |
+| `text` | The spellings that are accepted | Spaces and capital letters are ignored, unless `exact: true`: then both count, and an answer that differs only in them brings up a hint |
+| `seq` | A row of items, in order | Typed with spaces or commas between them. Capital letters are ignored. With `set: true` the order does not count |
 | `own` | An example of a right row | The learner makes up a row. `sim` names a function in `sims.js`, which runs the printed code on it. `want` is what must come out, and `tell` is the sentence that reports it |
 
 `t` lists traps: wrong answers that we expect, each with the hint that it brings up. `guess: true` marks a

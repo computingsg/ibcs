@@ -37,8 +37,9 @@
   soft[the #which:], [line], count-box(w: 10mm), box(width: 100%, height: 6.6mm, stroke: (bottom: 0.7pt + ink)))
 
 // On these two pages the letter O and the zero must not be taken for each other: a zero in code has a stroke.
+// The plan says so (slashed_zero), and the page on the site reads the same line of the plan.
 #let pages = party-pages[
-#show raw: set text(features: ("zero",))
+#show raw: set text(features: if P.at("slashed_zero", default: false) { ("zero",) } else { () })
 #title-block()
 #grid(columns: (1fr, 71mm), column-gutter: 7mm, align: (left + horizon, left + top),
   [*Bingo night at the void deck. Uncle calls each ball, the typist at the block's laptop types what she hears, and auntie plays six cards at once.* The questions come from all the flats of this floor, in no order, and none of them says which flat it is from. Working that out is part of the question.],

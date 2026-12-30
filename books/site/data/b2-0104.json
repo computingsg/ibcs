@@ -1,0 +1,1976 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B2.1.4",
+ "door": "B2-0104",
+ "block": "B2",
+ "floor": 1,
+ "flat": 4,
+ "title": "Debugging like a detective",
+ "level": "SL and HL",
+ "pages": 6,
+ "goals": [
+  "say what a program should give before looking at what it gives",
+  "fill in a trace table, and find the first row that breaks the rules",
+  "say what a print, a breakpoint and a step will show, and where",
+  "choose a test that tells one bug from another"
+ ],
+ "can": [
+  "find the first wrong row of a trace",
+  "place a print or a breakpoint",
+  "say which lines run, in order",
+  "choose a test that catches a bug"
+ ],
+ "marks": {
+  "stairs": 39,
+  "doors": 6,
+  "letters": 3,
+  "flat": 48
+ },
+ "next": "B2.1",
+ "agak": [
+  {
+   "say": "What the score should be",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 3,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "The levels are 1, 2, 0, 1, 2, 3, 0. The highest is 3."
+  },
+  {
+   "say": "What the program counted",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "text",
+       "l": "your guess",
+       "a": [
+        "cleanjumps"
+       ],
+       "d": "the clean jumps: every Y, and there are 5",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b"
+  },
+  {
+   "say": "The shortest log that shows the fault",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 3,
+       "u": "jumps",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "Only `YNY`. The rules say 1, and the program says 2."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The mended function, for the log `YNY`",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "seq",
+       "l": "row 1, the Y: `level` and `best`",
+       "a": [
+        "1",
+        "1"
+       ]
+      },
+      {
+       "k": "seq",
+       "l": "row 2, the N: `level` and `best`",
+       "a": [
+        "0",
+        "1"
+       ],
+       "t": [
+        {
+         "v": [
+          "1",
+          "1"
+         ],
+         "say": "Lines 8 and 9 run for the miss now, so `level` goes back to 0."
+        },
+        {
+         "v": [
+          "0",
+          "0"
+         ],
+         "say": "A miss sets `level` back, not `best`. `best` keeps the highest level so far."
+        }
+       ]
+      },
+      {
+       "k": "seq",
+       "l": "row 3, the Y: `level` and `best`",
+       "a": [
+        "1",
+        "1"
+       ],
+       "t": [
+        {
+         "v": [
+          "2",
+          "2"
+         ],
+         "say": "The miss sent the rope back to 0, so this jump takes it to level 1."
+        },
+        {
+         "v": [
+          "1",
+          "2"
+         ],
+         "say": "`best` was 1 after the miss, and this jump reaches level 1 again. It never reached 2."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "it returns",
+       "a": 1,
+       "t": [
+        {
+         "v": 2,
+         "say": "That is what the first version gave. Now the miss sets `level` back."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "the rules say",
+       "a": 1
+      },
+      {
+       "k": "num",
+       "l": "for `YYNYYYN` it returns",
+       "a": 3,
+       "t": [
+        {
+         "v": 5,
+         "say": "That is what the first version said. The mended function sets `level` back at each miss."
+        },
+        {
+         "v": 0,
+         "say": "That is the level at the end. The function returns `best`."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Predict",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "A miss in the middle",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`\"YYNY\"`",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "That counts the clean jumps. A miss sends the rope back to level 0, and the score is the highest level that it reached."
+          },
+          {
+           "v": 1,
+           "say": "That is the level at the end of the turn. The score is the highest level that the rope reached."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`\"NYYNY\"`",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "That counts the clean jumps. A miss sends the rope back to level 0, and the score is the highest level that it reached."
+          },
+          {
+           "v": 1,
+           "say": "That is the level at the end of the turn. The score is the highest level that the rope reached."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "All clean, and all misses",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`\"YYY\"`",
+         "a": 3
+        },
+        {
+         "k": "num",
+         "l": "`\"NNN\"`",
+         "a": 0,
+         "t": [
+          {
+           "v": 3,
+           "say": "Every jump is a miss, so the rope never leaves level 0."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Miss after miss, and the empty log",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`\"YNYNY\"`",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "That counts the clean jumps. A miss sends the rope back to level 0, and the score is the highest level that it reached."
+          },
+          {
+           "v": 2,
+           "say": "Each miss sends the rope back to 0, so it never gets past level 1."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`\"\"`",
+         "a": 0
+        }
+       ]
+      }
+     ],
+     "why": "For the empty log the loop never runs, and the function returns the 0 that `best` started with."
+    }
+   ],
+   "tag": "the log of jumps",
+   "keeps": "the mended function"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The two lines that each screen shows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "helper A: line 1",
+         "a": [
+          "Y",
+          "0",
+          "0"
+         ],
+         "d": "Y 0 0",
+         "t": [
+          {
+           "v": [
+            "Y",
+            "1",
+            "1"
+           ],
+           "say": "The log holds a capital `Y`, and helper A tests for a small `y`. The test on line 5 is false, so the jump goes to the `else`."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "helper A: line 2",
+         "a": [
+          "Y",
+          "0",
+          "0"
+         ],
+         "d": "Y 0 0",
+         "t": [
+          {
+           "v": [
+            "Y",
+            "2",
+            "2"
+           ],
+           "say": "The log holds a capital `Y`, and helper A tests for a small `y`. The test on line 5 is false, so the jump goes to the `else`."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "helper B: line 1",
+         "a": [
+          "Y",
+          "1",
+          "0"
+         ],
+         "d": "Y 1 0",
+         "t": [
+          {
+           "v": [
+            "Y",
+            "1",
+            "1"
+           ],
+           "say": "`min` keeps the smaller of the two. `best` starts at 0, so it stays at 0."
+          },
+          {
+           "v": [
+            "Y",
+            "0",
+            "0"
+           ],
+           "say": "Helper B changed line 7 only. Line 6 still takes `level` up."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "helper B: line 2",
+         "a": [
+          "Y",
+          "2",
+          "0"
+         ],
+         "d": "Y 2 0",
+         "t": [
+          {
+           "v": [
+            "Y",
+            "2",
+            "2"
+           ],
+           "say": "`min` keeps the smaller of the two. `best` starts at 0, so it stays at 0."
+          },
+          {
+           "v": [
+            "Y",
+            "2",
+            "1"
+           ],
+           "say": "`min` keeps the smaller of the two. `best` starts at 0, so it stays at 0."
+          },
+          {
+           "v": [
+            "Y",
+            "0",
+            "0"
+           ],
+           "say": "Helper B changed line 7 only. Line 6 still takes `level` up."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The column that tells the two bugs apart",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the column",
+         "o": [
+          "jump",
+          "level",
+          "best"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "`best` is 0 in every row of both screens, so it cannot tell them apart."
+          },
+          {
+           "v": 0,
+           "say": "Both screens show Y and Y."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "With helper A the level never rises, so the fault acts before `best`. With helper B the level is right and `best` is wrong."
+    }
+   ],
+   "tag": "the suspect",
+   "keeps": "the wrong answer, 0 for both"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The table, for the log `YYN`",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "`level`, row by row",
+         "a": [
+          "1",
+          "2",
+          "0"
+         ],
+         "t": [
+          {
+           "v": [
+            "0",
+            "1",
+            "0"
+           ],
+           "say": "Line 7 still takes `level` up in the same pass. Only `best` is taken too early."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "`best`, row by row",
+         "a": [
+          "0",
+          "1",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "2",
+            "2"
+           ],
+           "say": "That is what the rules say. In this version `best` is taken before `level` goes up, so it is one jump behind."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "this version returns",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "That is what the rules say. This version hands back a `best` that is one jump behind."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "`best` by the rules, row by row",
+         "a": [
+          "1",
+          "2",
+          "2"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "2",
+            "0"
+           ],
+           "say": "A miss sets the level back. `best` keeps the highest level so far."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The first wrong row",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "row",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "The wrong return shows last. Go down the rows from the top: where does a value first differ from the rules?"
+          },
+          {
+           "v": 2,
+           "say": "Look one row higher. After the first jump, the rules say that `best` is 1."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "in the column",
+         "o": [
+          "jump",
+          "level",
+          "best"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "`level` is 1, 2, 0, as the rules say."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The wrong return shows last, but the fault acts in the first row."
+    }
+   ],
+   "tag": "the bug",
+   "keeps": "the trace table and its columns"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The six lines that the screen shows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "line 1",
+         "a": [
+          "A",
+          "Y",
+          "1",
+          "1"
+         ],
+         "d": "A Y 1 1"
+        },
+        {
+         "k": "seq",
+         "l": "line 2",
+         "a": [
+          "B",
+          "Y",
+          "1",
+          "1"
+         ],
+         "d": "B Y 1 1",
+         "t": [
+          {
+           "v": [
+            "B",
+            "N",
+            "1",
+            "1"
+           ],
+           "say": "Print B runs in every pass, so it also runs for the first jump, straight after print A."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "line 3",
+         "a": [
+          "B",
+          "N",
+          "1",
+          "1"
+         ],
+         "d": "B N 1 1",
+         "t": [
+          {
+           "v": [
+            "A",
+            "N",
+            "1",
+            "1"
+           ],
+           "say": "Print A stands inside the `if`, so it runs only for a clean jump."
+          },
+          {
+           "v": [
+            "B",
+            "N",
+            "0",
+            "1"
+           ],
+           "say": "This is the first version. Nothing sets `level` back at a miss."
+          },
+          {
+           "v": [
+            "A",
+            "Y",
+            "2",
+            "2"
+           ],
+           "say": "The second jump is the miss. Print B runs for it, and print A does not."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "line 4",
+         "a": [
+          "A",
+          "Y",
+          "2",
+          "2"
+         ],
+         "d": "A Y 2 2",
+         "t": [
+          {
+           "v": [
+            "A",
+            "Y",
+            "1",
+            "1"
+           ],
+           "say": "In the first version the miss leaves `level` at 1, so this jump takes it to 2."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "line 5",
+         "a": [
+          "B",
+          "Y",
+          "2",
+          "2"
+         ],
+         "d": "B Y 2 2"
+        },
+        {
+         "k": "seq",
+         "l": "line 6",
+         "a": [
+          "C",
+          "Y",
+          "2",
+          "2"
+         ],
+         "d": "C Y 2 2",
+         "t": [
+          {
+           "v": [
+            "C",
+            "Y",
+            "1",
+            "1"
+           ],
+           "say": "Print C runs after the loop, with the values that the last pass left."
+          },
+          {
+           "v": [
+            "C",
+            "2"
+           ],
+           "say": "Print C shows the same three variables: `jump` still holds the last jump."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The print that shows the row of the miss",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It runs in every pass, also for a miss. A stands inside the `if`, so it runs only for clean jumps. C runs once, after the loop.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the print",
+         "o": [
+          "A",
+          "B",
+          "C"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Print A stands inside the `if`. For a miss, the `if` is false."
+          },
+          {
+           "v": 2,
+           "say": "Print C runs once, after the loop. It shows the last pass only."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "where the print stands",
+   "keeps": "the first version and its log"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The line that the gecko changed, and what it says now",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "line",
+         "a": 7,
+         "t": [
+          {
+           "v": 6,
+           "say": "Line 6 takes the level up. If it were wrong, `YYN` would not give 2."
+          },
+          {
+           "v": 9,
+           "say": "Line 9 still sets the level back: after the miss, the last Y takes the level to 1. Which line lets `best` drop to that 1?"
+          },
+          {
+           "v": 10,
+           "say": "With `return level`, the test `YYN` would give 0. It gives 2."
+          },
+          {
+           "v": 5,
+           "say": "With line 5 wrong, the test `YYN` would not give 2."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "it now says",
+         "a": [
+          "best=level",
+          "best=max(level,0)",
+          "best=max(level,1)",
+          "best=max(0,level)",
+          "best=max(1,level)"
+         ],
+         "d": "best = level",
+         "t": [
+          {
+           "v": "best=max(best,level)",
+           "say": "That is line 7 as it was. With it, `YYNY` gives 2."
+          },
+          {
+           "v": "best=min(best,level)",
+           "say": "That is helper B's bug of question 2. It gives 0 for every log, and here `YYN` gives 2."
+          },
+          {
+           "v": "best=best+1",
+           "say": "That counts the clean jumps, so `YYNY` would give 3."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "With `best = level`, every clean jump writes over `best`, even with a lower level."
+    },
+    {
+     "say": "Why the log `YYN` does not catch it",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "In `YYN` no clean jump comes after the miss, so `best` is never set to a lower level. The log must have a lower run after its best one, as `YYNY` has."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "one line of the mended function",
+   "keeps": "the two logs of the test",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Translate",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The three gaps",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`jumps.___()`",
+         "o": [
+          "length",
+          "\"Y\"",
+          "toCharArray",
+          "\" \"",
+          "'Y'"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "`length()` gives a number. The loop needs the characters, one at a time."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`if (jump == ___)`",
+         "o": [
+          "length",
+          "\"Y\"",
+          "toCharArray",
+          "\" \"",
+          "'Y'"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "`jump` is a `char`. In Java a `char` stands between single quote marks, and `\"Y\"` is a `String`."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`jump + ___ + level`",
+         "o": [
+          "length",
+          "\"Y\"",
+          "toCharArray",
+          "\" \"",
+          "'Y'"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "The gap must put a space between the jump and the level."
+          },
+          {
+           "v": 1,
+           "say": "The gap must put a space between the jump and the level."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The two types that Java was asked to compare",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the two types",
+         "a": [
+          "char",
+          "String"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "char",
+            "char"
+           ],
+           "say": "One side is `\"Y\"`, between double quote marks. What type is that in Java?"
+          },
+          {
+           "v": [
+            "String",
+            "String"
+           ],
+           "say": "`jump` comes from `toCharArray()`. What type is one item of that?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "In Java `'Y'` is one `char` and `\"Y\"` is a `String`, and `==` does not compare the two."
+    }
+   ],
+   "tag": "the language",
+   "keeps": "what each line does"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Why the log `YYNYYY` gives the right answer",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The turn ends on its best run. So at the end `level` and `best` are the same number, 3."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "A log of two jumps that catches the bug",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the log",
+         "a": [
+          "yn",
+          "\"yn\"",
+          "'yn'"
+         ],
+         "d": "YN",
+         "t": [
+          {
+           "v": "ny",
+           "say": "For `NY` the turn ends on its best run, so `return level` gives 1, as the rules do."
+          },
+          {
+           "v": "yy",
+           "say": "For `YY` the turn ends on its best run, so `return level` gives 2, as the rules do."
+          },
+          {
+           "v": "nn",
+           "say": "For `NN` both the level and the score are 0."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "it returns",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "The last jump is a miss, so `level` is 0 at the end."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the rules say",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "The first jump is clean, so the rope reached level 1."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The log must end lower than its best run. `YN` is the only log of two jumps that does."
+    }
+   ],
+   "tag": "the test",
+   "keeps": "the line `return level`"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Trace",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The end of the run",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`square` is 8: line 3 says",
+         "o": [
+          "True",
+          "False"
+         ],
+         "a": [
+          0
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`square` is 8: printed next",
+         "a": [
+          "hop8"
+         ],
+         "d": "hop 8"
+        },
+        {
+         "k": "pick",
+         "l": "`square` is 9: line 3 says",
+         "o": [
+          "True",
+          "False"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "9 is not less than 9."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`square` is 9: printed next",
+         "a": [
+          "turnround"
+         ],
+         "d": "turn round",
+         "t": [
+          {
+           "v": "hop9",
+           "say": "Line 3 is false for 9, so the loop ends before the hop."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What is missing, and the line that puts it right",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the screen should also show",
+         "a": [
+          "hop9"
+         ],
+         "d": "hop 9",
+         "t": [
+          {
+           "v": "hop4",
+           "say": "The stone is on square 4, so the player does not hop there."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "correct line",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Line 4 keeps the player off the stone, as it should. Which line ends the loop one square too early?"
+          },
+          {
+           "v": 6,
+           "say": "Line 6 moves to the next square, as it should. Which line ends the loop one square too early?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the line as it should be",
+         "a": [
+          "whilesquare<=9:",
+          "whilesquare<10:",
+          "whilesquare<=9",
+          "whilesquare<10"
+         ],
+         "d": "while square <= 9:",
+         "t": [
+          {
+           "v": "whilesquare<9:",
+           "say": "That is the line as it stands. It stops before square 9."
+          },
+          {
+           "v": "whilesquare==9:",
+           "say": "Then the loop would not run at all: `square` starts at 1."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Line 6 inside the `if`",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Line 6 now runs only when line 4 is true, which is when the square is not the stone's. At square 4 nothing changes, so line 3 is true for ever.",
+       "f": [
+        {
+         "k": "num",
+         "l": "`square` stays at",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Square 3 is hopped, and then `square` becomes 4. What happens there?"
+          },
+          {
+           "v": 5,
+           "say": "To reach 5, line 6 must run at square 4. Does it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "No line of the program is wrong here. One line stands in the wrong place."
+    }
+   ],
+   "tag": "the setting",
+   "keeps": "the hunt for the first difference"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "One breakpoint on line 9, for the log `YYNYYYN`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "pauses",
+         "a": 2,
+         "t": [
+          {
+           "v": 7,
+           "say": "Line 9 runs only for a miss, and the log has two."
+          },
+          {
+           "v": 5,
+           "say": "Line 9 runs only for a miss, and the log has two."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`level` at the first pause",
+         "a": 2,
+         "t": [
+          {
+           "v": 0,
+           "say": "The program pauses before line 9 runs, so `level` is not yet set back."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`level` at the second pause",
+         "a": 3,
+         "t": [
+          {
+           "v": 0,
+           "say": "The program pauses before line 9 runs, so `level` is not yet set back."
+          },
+          {
+           "v": 2,
+           "say": "The second run has three clean jumps."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The pauses show the level that each run reached, just before the miss sets it back."
+    },
+    {
+     "say": "From the first pause, step on",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "line 9 runs, and then lines",
+         "a": [
+          "4",
+          "5",
+          "6"
+         ],
+         "t": [
+          {
+           "v": [
+            "4",
+            "5",
+            "8"
+           ],
+           "say": "The next jump is a Y, so the test on line 5 is true and line 6 runs."
+          },
+          {
+           "v": [
+            "10"
+           ],
+           "say": "The log is not over: four more jumps follow the first miss."
+          },
+          {
+           "v": [
+            "5",
+            "6",
+            "7"
+           ],
+           "say": "After line 9 the loop takes the next jump first: that is line 4."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The loop takes the next jump, the test is true, and the level goes up."
+    },
+    {
+     "say": "With helper A's bug",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Every jump goes to the `else`, because the test on line 5 is never true.",
+       "f": [
+        {
+         "k": "num",
+         "l": "pauses for this log",
+         "a": 7,
+         "t": [
+          {
+           "v": 2,
+           "say": "With a small `y` on line 5, the test is false for every jump. Where does each jump go then?"
+          },
+          {
+           "v": 0,
+           "say": "With a small `y` on line 5, the test is false for every jump, so every jump reaches line 9."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Two pauses in place of 30 steps. With helper A, the number of pauses alone gives the bug away."
+    }
+   ],
+   "tag": "the tool",
+   "keeps": "the mended function"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The first wrong row",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "row",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Row 4 is wrong too. Go down the rows from the top, and stop at the first one that breaks the rules."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "by the rules it says",
+         "a": [
+          "N",
+          "0",
+          "2"
+         ],
+         "d": "N 0 2",
+         "t": [
+          {
+           "v": [
+            "N",
+            "0",
+            "0"
+           ],
+           "say": "A miss sets the level back to 0. `best` keeps the highest level so far, which is 2."
+          },
+          {
+           "v": [
+            "N",
+            "2",
+            "2"
+           ],
+           "say": "A miss sends the rope back to level 0."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The line that the helper changed",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "line",
+         "a": 9,
+         "t": [
+          {
+           "v": 7,
+           "say": "Row 3 is the miss, and line 7 does not run for a miss."
+          },
+          {
+           "v": 10,
+           "say": "Line 10 runs once, after the loop. The screen is wrong long before that."
+          },
+          {
+           "v": 8,
+           "say": "Line 8 says `else:`. The line under it is the one that acts for a miss."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "it now says",
+         "a": [
+          "best=0"
+         ],
+         "d": "best = 0",
+         "t": [
+          {
+           "v": "level=0",
+           "say": "That is line 9 as it was. On the screen, the miss leaves `level` at 2 and sends `best` to 0."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "At the miss the level stays, where it should go to 0, and `best` is lost, where it should stay at 2."
+    },
+    {
+     "say": "Is line 10 at fault?",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "No. Line 10 only hands back `best`, and `best` was already wrong after row 3. The fault acts at the miss."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "the print at the end of the loop"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 9,
+   "page": 5,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The trace for the log `YNNY`",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "`level`, row by row",
+         "a": [
+          "1",
+          "0",
+          "0",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "The last jump is clean, so the level goes up to 1."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "`count`, row by row",
+         "a": [
+          "0",
+          "1",
+          "2",
+          "2"
+         ],
+         "t": [
+          {
+           "v": [
+            "0",
+            "1",
+            "1",
+            "1"
+           ],
+           "say": "That is what the rules say. Trace the function as it is written: line 8 runs for every miss."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the function returns",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "That is the answer by the rules. The function, as it is written, counts every miss."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "jump",
+        "level",
+        "count"
+       ],
+       "rows": [
+        [
+         "Y",
+         "1",
+         "0"
+        ],
+        [
+         "N",
+         "0",
+         "1"
+        ],
+        [
+         "N",
+         "0",
+         "2"
+        ],
+        [
+         "Y",
+         "1",
+         "2"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The first row that differs from the rules",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "row",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Row 2 is a real fall: the rope was at level 1. Which miss came when the rope was already at level 0?"
+          },
+          {
+           "v": 4,
+           "say": "Go down the rows from the top. The count is already too high before row 4."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The difference.** The rope was already at level 0, so by the rules this miss is not a fall. The function still adds 1 to `count`, from 1 to 2."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "How a breakpoint on line 8 shows the error",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What the breakpoint does.** The program pauses each time that it reaches line 8, before the line runs, and shows the variables."
+      },
+      {
+       "pt": "**What is read, and compared.** At the second pause `level` is already 0. The rope cannot fall from level 0, and line 8 is about to count a fall all the same."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The shortest log that goes wrong, and line 7 as it should be",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the log",
+         "a": [
+          "n",
+          "\"n\"",
+          "'n'"
+         ],
+         "d": "N",
+         "t": [
+          {
+           "v": "nn",
+           "say": "A shorter log goes wrong too."
+          },
+          {
+           "v": "ynn",
+           "say": "A log of one jump goes wrong too."
+          },
+          {
+           "v": "y",
+           "say": "For `Y` the function gives 0, and the rules say 0."
+          },
+          {
+           "v": "yn",
+           "say": "For `YN` the rope falls from level 1. The function gives 1, and the rules say 1."
+          }
+         ]
+        }
+       ],
+       "why": "For `N` the function returns 1, and the rules say 0."
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 7",
+         "a": [
+          "eliflevel>0:",
+          "eliflevel>0",
+          "eliflevel>=1:",
+          "eliflevel>=1",
+          "eliflevel!=0:",
+          "eliflevel!=0",
+          "}elseif(level>0){",
+          "}elseif(level>=1){",
+          "}elseif(level!=0){"
+         ],
+         "d": "elif level > 0:",
+         "t": [
+          {
+           "v": "else:",
+           "say": "That is the line as it stands. It lets every miss through to line 8."
+          },
+          {
+           "v": "eliflevel==0:",
+           "say": "That would count only the misses at level 0. A fall needs a level of 1 or more."
+          },
+          {
+           "v": "eliflevel>1:",
+           "say": "A fall from level 1 counts too."
+          },
+          {
+           "v": "iflevel>0:",
+           "say": "An `if` here would no longer belong to the test on line 5. The word is `elif`."
+          }
+         ]
+        }
+       ],
+       "why": "In Java the line is `} else if (level > 0) {`."
+      }
+     ],
+     "p": "d"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 5,
+   "parts": [
+    {
+     "say": "Two more logs for the test",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A lower run after the best run.** A log such as `YYNY`, which should return 2. It catches the gecko's bug and `return level`."
+      },
+      {
+       "pt": "**No clean jump at all.** A log such as `N`, `NNN` or the empty log, which should return 0. Only such a log catches `best = 1`."
+      }
+     ],
+     "why": "No single log of up to six jumps catches all three bugs."
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 5,
+   "parts": [
+    {
+     "say": "Correct for every log?",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Cannot, by testing alone.** A test can show a bug, and no number of passing tests shows that there is none. The block cannot run every log, because a turn can have any length."
+      },
+      {
+       "pt": "**How to be sure.** Reason about every pass of the loop: after each jump, `level` is the level of the rope and `best` is the highest level so far."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Compare",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The answer that earns both marks",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "answer",
+         "o": [
+          "A",
+          "B"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Answer A says what a breakpoint is for, and not how it helps. \"See what is wrong\" earns nothing."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The words that earn the marks.** One mark: it pauses at a chosen line. The other: the programmer reads the variables there, and compares them with the values that the rules give."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The bug is on the line where the wrong value shows.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The wrong value shows where it is printed or returned. The fault acts at the first wrong row, or before it."
+    }
+   ]
+  },
+  {
+   "say": "A breakpoint ends the program.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A breakpoint pauses the program. It shows the variables, and the program can go on or be stepped."
+    }
+   ]
+  },
+  {
+   "say": "When a test passes, the function is correct.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A test that passes shows that the function is right for that log only. A bug can hide from it, as `return level` hides from `YYNYYY`."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B1.1.4",
+   "label": "Blk B1 #01-04 · Flowcharts",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "What one row of a trace table holds",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The values of the variables at one moment: after one pass of a loop, or after one box of the flowchart."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.1.3",
+   "label": "#01-03 · Exceptions",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "Why the fault is not always on the line that a traceback names",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The traceback names the line where a wrong value could no longer be used. The value may have been made wrong on an earlier line, or in the data."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.4.2",
+   "label": "#04-02 · Binary search",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "A wrong value in a program of 64 lines",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "prints, at most",
+         "a": 6,
+         "t": [
+          {
+           "v": 64,
+           "say": "One print for each line is a linear search. Each print in the middle halves the lines that are left."
+          },
+          {
+           "v": 32,
+           "say": "The first print leaves 32 lines. Go on halving."
+          },
+          {
+           "v": 7,
+           "say": "Six halvings leave one line: 32, 16, 8, 4, 2, 1."
+          }
+         ]
+        }
+       ],
+       "why": "Each print halves the lines that are left: 64, 32, 16, 8, 4, 2, 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.3.4",
+   "label": "#03-04 · Functions",
+   "marks": 0,
+   "page": 6,
+   "parts": []
+  }
+ ]
+}

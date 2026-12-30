@@ -137,22 +137,28 @@
   }
 
   // ---------- marking ----------
+  var NEARLY = 'Nearly. Here the capital letters and the spaces count. Check each one.';
   var LANDING_SAYS = ['two cases, one difference', 'one dial moves, the rest stay', 'the same idea in a new place', 'several things change at once, as in an exam'];
 
+  function loose(t) { return t.toLowerCase().replace(/\s+/g, '').replace(/[×·]/g, '*').replace(/²/g, '^2').replace(/\u2212/g, '-').replace(/÷/g, '/'); }
   function norm(f, raw) { // what the learner typed, in the form that the answers are kept in
-    var t = String(raw == null ? '' : raw).trim();
+    var t = String(raw == null ? '' : raw).trim().replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'"); // a phone types curly quotes
     if (t === '') return null;
     if (f.k === 'num') {
       t = t.replace(/[\s,]/g, '').replace(/\u2212/g, '-');
       return /^-?\d+(\.\d+)?$/.test(t) ? parseFloat(t) : NaN;
     }
     if (f.k === 'pick') return parseInt(t, 10);
-    if (f.k === 'text') return t.toLowerCase().replace(/\s+/g, '').replace(/[×·]/g, '*').replace(/²/g, '^2').replace(/\u2212/g, '-').replace(/÷/g, '/');
+    if (f.k === 'text' && f.exact) return t.replace(/\s+/g, ' '); // capital letters and spaces count: a run of spaces is one space
+    if (f.k === 'text') return loose(t);
     return t.toLowerCase().replace(/\u2212/g, '-').split(/[\s,;]+/).filter(Boolean); // seq, own
   }
   function same(a, b) {
     if (Array.isArray(a)) return Array.isArray(b) && a.length === b.length && a.every(function (x, i) { return String(x).toLowerCase() === String(b[i]).toLowerCase(); });
     return a === b;
+  }
+  function sorted(row) { // a row whose order does not count: capital letters must not change the order
+    return row.map(function (x) { return String(x).toLowerCase(); }).sort();
   }
   function judge(f, raw) { // { ok, hint }
     var v = norm(f, raw), ok = false;
@@ -163,9 +169,10 @@
     } else if (f.k === 'pick') ok = f.a.indexOf(v) >= 0;
     else if (f.k === 'text') ok = f.a.indexOf(v) >= 0;
     else if (f.k === 'own') return judgeOwn(f, v);
-    else ok = f.set ? same(v.slice().sort(), f.a.slice().sort()) : same(v, f.a);
+    else ok = f.set ? same(sorted(v), sorted(f.a)) : same(v, f.a);
     var hint = null;
-    if (!ok) (f.t || []).forEach(function (t) { if (same(t.v, v)) hint = t.say; });
+    if (!ok) (f.t || []).forEach(function (t) { if (f.set ? same(sorted(t.v), sorted(v)) : same(t.v, v)) hint = t.say; });
+    if (!ok && !hint && f.exact && f.a.some(function (a) { return loose(a) === loose(v); })) hint = NEARLY;
     return { ok: ok, hint: hint };
   }
   // a row that the learner made up: the page runs the printed code on it and says what happened
@@ -185,6 +192,12 @@
     if (f.k === 'pick') return f.o[f.a[0]];
     if (f.k === 'text') return f.a[0];
     return f.a.join(', ');
+  }
+  // what a guess is checked against: a count when every guess is a number, otherwise an answer
+  function guessWord(mks) {
+    var fs = [];
+    mks.forEach(function (mk) { (mk.f || []).forEach(function (f) { if (f.guess) fs.push(f); }); });
+    return fs.length && fs.every(function (f) { return f.k === 'num'; }) ? 'count' : 'answer';
   }
   function isGuess(mk) { return !!(mk.f && mk.f.length && mk.f.every(function (f) { return f.guess; })); }
 
@@ -274,7 +287,7 @@
         add(wrap, row);
         if (hints.length) add(wrap, el('ul', 'hints', hints.map(function (h) { return el('li', '', rich(h)); })));
       }
-      if (fs && mk.why) add(wrap, el('p', 'why', [el('span', 'tag', fs === 'g' ? 'the count' : 'working'), rich(mk.why)]));
+      if (fs && mk.why) add(wrap, el('p', 'why', [el('span', 'tag', fs === 'g' ? 'the ' + guessWord([mk]) : 'working'), rich(mk.why)]));
       if (mk.pt && st.open) {
         if (part.m > 0) {
           if (!askedTick) { add(wrap, el('p', 'tickask', 'Tick what your answer has')); askedTick = true; }
@@ -329,6 +342,10 @@
       input.spellcheck = false;
       if (f.k === 'num') { input.inputMode = 'decimal'; if (String(f.a).length > 5) input.className = 'long'; }
       if (f.k === 'seq' || f.k === 'own') input.className = 'wide';
+      if (f.k === 'text') { // room for the longest answer that is accepted
+        var most = Math.max.apply(null, f.a.concat(f.d ? [f.d] : []).map(function (a) { return a.length; }));
+        if (most > 16) input.className = 'wide'; else if (most > 9) input.className = 'long';
+      }
       input.value = raw;
     }
     if (f.box) input.className = (input.className ? input.className + ' ' : '') + 'thick';
@@ -358,7 +375,7 @@
       input.disabled = true;
       var j = judge(f, raw);
       if (fs === 'g') {
-        add(row, el('span', 'ans hand', 'the count: ' + answerOf(f)));
+        add(row, el('span', 'ans hand', (f.k === 'num' ? 'the count: ' : 'the answer: ') + answerOf(f)));
       } else if (j.ok) {
         lab.className = 'fld ok';
         add(verdict, [tick(), ' right']);
@@ -487,7 +504,7 @@
     }
     if (st.msg) { add(status, st.msg[1]); status.className = 'status ' + st.msg[0]; add(box, status); }
     if (auto.length && !settled(item, st)) {
-      var check = el('button', 'btn check', st.checks ? 'Check again' : (auto.every(function (k) { return isGuess(k[1]); }) ? 'See the count' : 'Check'));
+      var check = el('button', 'btn check', st.checks ? 'Check again' : (auto.every(function (k) { return isGuess(k[1]); }) ? 'See the ' + guessWord(auto.map(function (k) { return k[1]; })) : 'Check'));
       check.type = 'button';
       check.addEventListener('click', function () { checkItem(u); });
       add(box, check);
@@ -629,7 +646,7 @@
     function simpleHead(text) { return function () { return text ? el('div', 'qhead', el('span', 'dial', text)) : null; }; }
 
     // Agak-agak and Your turn
-    if (d.agak.length) add(room('agak', 'Agak-agak', 'guess first', 'No marks. Type your guess, then see the count.'), drawItem(unit('agak', { parts: d.agak }, simpleHead(''))));
+    if (d.agak.length) add(room('agak', 'Agak-agak', 'guess first', 'No marks. Type your guess, then see the ' + guessWord(d.agak.reduce(function (all, part) { return all.concat(part.mk); }, [])) + '.'), drawItem(unit('agak', { parts: d.agak }, simpleHead(''))));
     if (d.turn.length) add(room('turn', 'Your turn', 'after the worked example', 'No marks.'), drawItem(unit('turn', { parts: d.turn }, simpleHead(''))));
 
     // the stairs
@@ -923,13 +940,15 @@
     add(root, el('div', 'fhead', [plate('#' + two(d.floor), false), el('div', '', [
       el('p', 'over', 'Blk ' + d.block + ' · ' + INDEX.blocks[d.block] + ' · the block party'),
       el('h1', '', ['Floor ' + two(d.floor), el('i', 'vh', ', '), el('span', '', 'all together')]),
-      el('p', 'meta', [el('span', 'mini', d.code), 'SL ' + d.time.sl + ', HL ' + d.time.hl + ' · ' + d.pages + ' pages in the book · ', el('span', 'nb', 'door code ' + d.door)])
+      el('p', 'meta', [el('span', 'mini', d.code), (d.time.sl === d.time.hl ? d.time.sl : 'SL ' + d.time.sl + ', HL ' + d.time.hl) + ' · ' + d.pages + ' pages in the book · ', el('span', 'nb', 'door code ' + d.door)])
     ])]));
     add(root, el('div', 'how', [el('h2', '', 'Mark your party'), el('ol', '', [
       el('li', '', 'First add up your boxes with a thick edge. The page in your book says what they should make.'),
       el('li', '', ['Then type what you wrote and press ', el('strong', '', 'Check'), '. After a check you may see the answers.']),
 el('li', '', 'A marked question says which flat each mark came from. A window lights when every mark from that flat is yours.' + (hl.length ? ' The HL question counts once you have marked it.' : ''))
-    ]), el('p', 'soft', 'Your answers and marks stay in this browser. They are not sent anywhere.')]));
+    ]), d.zero ? el('p', '', ['As in your book, a zero has a stroke on this page: ', el('code', '', '0'), ' The letter O has none: ', el('code', '', 'O')]) : null,
+    el('p', 'soft', 'Your answers and marks stay in this browser. They are not sent anywhere.')]));
+    if (d.zero) root.classList.add('zero');
 
     var nav = el('nav', 'rooms');
     nav.setAttribute('aria-label', 'The parts of this page');

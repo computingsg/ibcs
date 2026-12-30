@@ -63,6 +63,8 @@ const right = f => f.k === 'num' ? commas(f.a) : f.k === 'pick' ? String(f.a[0])
 const wrong = f => f.k === 'pick' ? String(f.o.findIndex((o, i) => !f.a.includes(i))) : f.k === 'num' ? '987654321' : 'zzz';
 const trapText = (f, t) => Array.isArray(t.v) ? t.v.join(' ') : String(t.v);
 const plain = s => s.replace(/`/g, '').replace(/\*\*/g, '');
+const exactSays = c => (c.nearly ? ' · ' + c.nearly + (c.nearly === 1 ? ' answer' : ' answers') + ' without capitals and spaces: nearly' : '') + (c.curly ? ' · ' + c.curly + (c.curly === 1 ? ' answer' : ' answers') + ' in curly quotes: right' : '');
+const NEARLY = 'Nearly. Here the capital letters and the spaces count. Check each one.';   // as in site/book.js
 const fieldsOf = item => { const out = []; item.parts.forEach((p, pi) => p.mk.forEach((mk, mi) => (mk.f || []).forEach((f, fi) => out.push({ fk: pi + '.' + mi + '.' + fi, key: pi + '.' + mi, f, mk })))); return out; };
 const sel = id => '[id="' + id + '"]';
 
@@ -123,6 +125,29 @@ async function trapsAndWrongs(page, items, count) {
       if (!hints.includes(plain(t.say))) throw new Error(id + ' ' + x.fk + ': the hint for ' + JSON.stringify(t.v) + ' did not show: ' + JSON.stringify(hints));
       count.traps++;
       await again();
+    }
+    // a blank where capital letters and spaces count: the right answer in small letters with no spaces is "nearly",
+    // and the right answer in curly quotes, as a phone types them, is right
+    for (const x of all) if (x.f.k === 'text') {
+      const near = x.f.a[0].toLowerCase().replace(/\s+/g, '');
+      if (x.f.exact && near !== x.f.a[0] && !x.f.a.includes(near) && !(x.f.t || []).some(t => t.v === near)) {
+        for (const y of all) await type(page, id, y, right(y.f));
+        await type(page, id, x, near);
+        await page.locator(sel(id) + ' .btn.check').click();
+        const hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
+        if (!hints.includes(NEARLY)) throw new Error(id + ' ' + x.fk + ': "' + near + '" did not bring up the hint for capital letters and spaces: ' + JSON.stringify(hints));
+        count.nearly++;
+        await again();
+      }
+      const quoted = x.f.a.find(a => /["']/.test(a));
+      if (quoted) {
+        for (const y of all) await type(page, id, y, right(y.f));
+        await type(page, id, x, quoted.replace(/"([^"]*)"/g, '\u201c$1\u201d').replace(/'([^']*)'/g, '\u2018$1\u2019'));
+        await page.locator(sel(id) + ' .btn.check').click();
+        if (await page.locator(sel(id) + ' .fld.no').count()) throw new Error(id + ' ' + x.fk + ': the answer in curly quotes was marked wrong');
+        count.curly++;
+        await page.locator(sel(id) + ' .btn.link').click();
+      }
     }
     for (const x of all) if (x.f.k === 'own') {
       for (const y of all) await type(page, id, y, right(y.f));
@@ -186,13 +211,13 @@ async function trapsAndWrongs(page, items, count) {
     await page.context().close();
 
     page = await open('?u=' + code);
-    const count = { traps: 0, owns: 0, wrongs: 0 };
+    const count = { traps: 0, owns: 0, wrongs: 0, nearly: 0, curly: 0 };
     await trapsAndWrongs(page, itemsOf(data), count);
     const after = await cellOf(page, 'The stairs', 2);   // a flat's window is for marking the flat, so only the marks are checked here
     if (after !== '0 of ' + want.stairs) throw new Error(code + ': wrong answers show ' + after + ' on the stairs');
     await page.context().close();
     const blanks = itemsOf(data).reduce((n, x) => n + fieldsOf(x[1]).length, 0);
-    console.log(code + '  full marks ' + rows.map(r => r[1]).join(' + ') + ' · ' + blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' items wrong, then shown, no marks');
+    console.log(code + '  full marks ' + rows.map(r => r[1]).join(' + ') + ' · ' + blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' items wrong, then shown, no marks' + exactSays(count));
   }
 
   // ---------- a block party ----------
@@ -219,6 +244,12 @@ async function trapsAndWrongs(page, items, count) {
     const thick = await page.locator('#unit input.thick').count();
     const boxes = data.questions.reduce((n, q) => n + fieldsOf(q).filter(x => x.f.box).length, 0);
     if (thick !== boxes) throw new Error(code + ': ' + thick + ' thick boxes drawn for ' + boxes);
+    // a zero with a stroke, only where the plan asks for it: the note is shown, and code and the boxes are set with it
+    const zero = await page.evaluate(() => {
+      const feat = s => { const e = document.querySelector(s); return !!e && /zero/.test(getComputedStyle(e).fontFeatureSettings); };
+      return { note: Array.from(document.querySelectorAll('.how p')).some(p => /a zero has a stroke/.test(p.textContent)), code: feat('#unit code'), box: feat('#unit .fld input') };
+    });
+    if (zero.note !== !!data.zero || zero.code !== !!data.zero || zero.box !== !!data.zero) throw new Error(code + ': the zero with a stroke is ' + JSON.stringify(zero) + ', and the data says ' + !!data.zero);
     await page.reload({ waitUntil: 'networkidle' });
     if ((await cellOf(page, slRow, 2)) !== data.marks.sl + ' of ' + data.marks.sl || (await wins(page)).some(x => !x.lit)) throw new Error(code + ': the marks were lost on a reload');
     await page.goto(base, { waitUntil: 'networkidle' });
@@ -277,13 +308,13 @@ async function trapsAndWrongs(page, items, count) {
 
     // 2 to 4. traps and wrong answers
     page = await open('?u=' + code);
-    const count = { traps: 0, owns: 0, wrongs: 0 };
+    const count = { traps: 0, owns: 0, wrongs: 0, nearly: 0, curly: 0 };
     await trapsAndWrongs(page, itemsOf(data), count);
     if ((await wins(page)).some(x => x.lit)) throw new Error(code + ': a window lit with wrong answers only');
     if ((await cellOf(page, slRow, 2)) !== '0 of ' + data.marks.sl) throw new Error(code + ': wrong answers show ' + await cellOf(page, slRow, 2));
     await page.context().close();
     const blanks = data.questions.reduce((n, q) => n + fieldsOf(q).length, 0);
-    console.log(code + '    full marks ' + data.marks.sl + (hl.length ? ' + ' + data.marks.hl + ' for HL' : '') + ' · ' + blanks + ' blanks · ' + boxes + ' thick boxes · ' + dark + ' windows went dark one at a time' + slOnly + ' · ' + count.traps + ' traps · ' + count.wrongs + ' questions wrong, then shown, no marks');
+    console.log(code + '    full marks ' + data.marks.sl + (hl.length ? ' + ' + data.marks.hl + ' for HL' : '') + ' · ' + blanks + ' blanks · ' + boxes + ' thick boxes · ' + dark + ' windows went dark one at a time' + slOnly + ' · ' + count.traps + ' traps · ' + count.wrongs + ' questions wrong, then shown, no marks' + exactSays(count));
   }
 
   // ---------- the landing page ----------

@@ -6,7 +6,7 @@ estate, and a learner practises it by changing one thing at a time and by lookin
 points of view.
 
 **What exists today:** a blueprint of all 112 flats, the design of the pages, the booklets of two floors,
-two typeset samples, and the pages on the site that mark the first of those floors and give more practice.
+two typeset samples, and the pages on the site that mark both floors. Floor 04 has more practice there as well.
 
 - [Blk B2, floor 01: Fundamentals](booklets/same-same-but-different-blk-b2-floor-01.pdf): 35 pages. Four flats of
   six pages (B2.1.1 variables, data types and scope, B2.1.2 strings, B2.1.3 exceptions and B2.1.4 debugging),
@@ -26,11 +26,11 @@ two typeset samples, and the pages on the site that mark the first of those floo
 
 The QR code on a flat opens that flat's page on the site, such as
 [computing.sg/ibcs/books/?u=B2.4.2](https://computing.sg/ibcs/books/?u=B2.4.2). The learner types what is
-written in the book, and the page marks it: see [The site](#the-site). Blk B2 floor 04 is open, with its five
-flats and its block party: each flat's page also has fresh questions, and two flats have a lab.
+written in the book, and the page marks it: see [The site](#the-site). Two floors of Blk B2 are open, each
+with its flats and its block party: floor 01 (four flats) and floor 04 (five flats). On floor 04 each flat's
+page also has fresh questions, and two flats have a lab. Floor 01 has no fresh questions yet.
 [computing.sg/ibcs/books/](https://computing.sg/ibcs/books/) takes a door code and lists the samples and each
-booklet whose pages on the site are live. The pages for floor 01 are not made yet, so its booklet is not
-listed there yet.
+booklet whose pages on the site are live.
 
 ## The estate
 
@@ -131,6 +131,10 @@ the door code, types what is in the book and presses Check.
 - **What the page marks.** A blank with one right answer (a number, a row of items, a choice, a short piece
   of code) is marked by the page. An answer in words is not: the page shows a model answer as points, and the
   learner ticks the points that the answer has. A wrong answer that we expected gets its own hint.
+- **Capital letters, spaces, the letter O.** Where a question is about them, as in the flat on strings, they
+  count in the answer, and an answer that differs only in them gets a hint that says so. Curly quote marks
+  from a phone are read as straight ones. On the pages of a block party where the letter O and the zero meet,
+  a zero has a stroke, on the site as in print: one line of the party's plan (`slashed_zero`) sets both.
 - **Answers come after an attempt.** "Show the answers" appears after the first Check. A mark won after a
   wrong first check is shown apart, as a mark "on a second look", and is not added to the total. This is a
   nudge and not a lock: the data files are public, and anyone can read them.
