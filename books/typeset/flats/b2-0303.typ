@@ -211,7 +211,7 @@ A wafer goes over the fire first, and then Grandma looks at it. So the test stan
       ruled((1fr, 14mm, 15mm), ([the loop], [can], [cannot]),
         ("while batter >= 20:", "for wafer in range(1, 5):", "for wafer in range(n):", "for name in orders:", "do { ... } while (colour < 100);").map(x => (k(x), tick-box, tick-box)).flatten(), row-h: 5.5mm)
     },
-    [Tick one box in each row. \ Then write a value of `orders` for which its loop runs no times. \ #k("orders =") #blank(w: 22mm)]))
+    [Tick one box in each row. \ Then write a value of `orders` for which its loop runs no times. If there is no such value, write a cross. \ #k("orders =") #blank(w: 22mm)]))
 ]
 #Q(8, parts: true)[
   Some wafers come back for a second toasting, so `colour` can start above 0. A cousin puts the test at the top: #k("while colour < " + str(D.golden) + ":") with the body #k("colour = colour + " + str(D.toast_step)).
@@ -255,7 +255,7 @@ A wafer goes over the fire first, and then Grandma looks at it. So the test stan
   #grid(columns: (60mm, 1fr), column-gutter: 5mm, align: (left + top, left + top),
     listing(D.py_half, lang: "python", title: "Python", size: 7.6pt),
     [After the New Year, one tin of #D.half_start is left. Every day the family eats half of what is in the tin. When the number is odd, the bigger half is eaten. \
-     #small-note[In Java, line 4 is #k("left = left / 2;"). Between two whole numbers, Java's #k("/") drops the remainder, as Python's #k("//") does.]])
+     #small-note[In Java, line 4 is #k("left = left / 2;"). Between two whole numbers that are not negative, Java's #k("/") drops the remainder, as Python's #k("//") does.]])
   #part("a", m: 1)[In the tin after each day: 30, #blank(w: 9mm), #blank(w: 9mm), #blank(w: 9mm), #blank(w: 9mm). #h(2mm) The program prints #blank(w: 9mm) #blank(w: 9mm).]
   #part("b", m: 2)[Gostan. Another tin lasted exactly 3 days: its program printed #k("3 1"). At the start it held at least #blank(w: 9mm) and at most #blank(w: 9mm) love letters.]
 ]
