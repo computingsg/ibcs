@@ -1,0 +1,301 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. This plan holds no answers.",
+ "code": "B2.2.2",
+ "door": "B2-0202",
+ "title": "Arrays and lists (1D and 2D)",
+ "level": "SL and HL",
+ "kind": "representation",
+ "has_code": true,
+ "pages": 8,
+ "time": "two lessons and one homework",
+ "before": [
+  "B2.2.1",
+  "B2.3.3"
+ ],
+ "goals": [
+  "read and change the items of a list by index, in Python and in Java",
+  "add, remove and traverse, and say what each does to the indexes",
+  "read, change and traverse a 2D list by row and by column",
+  "choose a shape for the data, and find the bugs that indexes bring"
+ ],
+ "can": [
+  "use an index",
+  "add, remove, traverse",
+  "use rows and columns",
+  "find index bugs"
+ ],
+ "shown_as": [
+  "picture",
+  "table",
+  "code",
+  "words",
+  "numbers"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "the question: by index or by value",
+   "keeps": "the list `jump`",
+   "marks": 3,
+   "setting": "Stairs and chutes: snakes and ladders drawn on a block of flats while the lift is down"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "the rolls: a new game",
+   "keeps": "the board and the nine lines",
+   "marks": 3
+  },
+  {
+   "q": 3,
+   "landing": 1,
+   "form": "Sabo",
+   "dial": "one roll too many: past the last index",
+   "keeps": "the worked game",
+   "marks": 3,
+   "bug": true
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Gostan",
+   "dial": "the direction: from the trail to the rolls",
+   "keeps": "the board and its `jump`",
+   "marks": 3
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "the shape: one row becomes four",
+   "keeps": "the same 20 flats",
+   "marks": 3
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Trace",
+   "dial": "the outer loop: rows or columns",
+   "keeps": "the board and the inner line",
+   "marks": 3
+  },
+  {
+   "q": 7,
+   "landing": 2,
+   "form": "Can or not?",
+   "dial": "the index: inside the board or outside",
+   "keeps": "a board of 4 rows by 5 columns",
+   "marks": 3
+  },
+  {
+   "q": 8,
+   "landing": 2,
+   "form": "Translate",
+   "dial": "the language: Python to Java",
+   "keeps": "the three lists of the game",
+   "marks": 3
+  },
+  {
+   "q": 9,
+   "landing": 2,
+   "form": "Zhng it",
+   "dial": "the players: one counter becomes four",
+   "keeps": "the board and the move",
+   "marks": 4,
+   "setting": "a game for four counters, and a player called home for dinner"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Why like that?",
+   "dial": "the language: one call, two meanings",
+   "keeps": "six vouchers, one `remove(5)`",
+   "marks": 3,
+   "setting": "a wallet of CDC vouchers worth $2, $5 and $10"
+  },
+  {
+   "q": 11,
+   "landing": 3,
+   "form": "Translate",
+   "dial": "the view: from a list to lamps",
+   "keeps": "the row first, then the column",
+   "marks": 3,
+   "setting": "the number on the front of a bus, drawn in lamps"
+  },
+  {
+   "q": 12,
+   "landing": 3,
+   "form": "Like that also can?",
+   "dial": "the shape: fifteen lamps in one list",
+   "keeps": "the lamps and what they show",
+   "marks": 3
+  },
+  {
+   "q": 13,
+   "landing": 3,
+   "form": "Sabo",
+   "dial": "the rows: not all of one length",
+   "keeps": "a loop inside a loop",
+   "marks": 3,
+   "bug": true,
+   "setting": "this book's own Blk B2 as a list: the pages of each flat, floor by floor"
+  },
+  {
+   "q": 14,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "place, data and task, all at once",
+   "keeps": "nothing: this is the exam",
+   "marks": 10,
+   "setting": "solar panels on the roof of a block, wired in groups"
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Why like that?",
+   "marks": 2
+  },
+  {
+   "door": 2,
+   "form": "Sabo",
+   "marks": 2,
+   "setting": "an empty board built by a short cut that makes one row and shows it four times"
+  },
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 3
+  },
+  {
+   "door": 8,
+   "form": "Translate",
+   "marks": 2,
+   "setting": "a flat's address as two indexes: the floor, then the flat"
+  },
+  {
+   "door": 10,
+   "form": "Why like that?",
+   "marks": 2
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.2.1",
+   "as": "Static or dynamic",
+   "marks": 1
+  },
+  {
+   "from": "B2.3.3",
+   "as": "Loops",
+   "marks": 1
+  },
+  {
+   "from": "A1.2.2",
+   "as": "Images in binary",
+   "marks": 2
+  },
+  {
+   "from": "B2.1.2",
+   "as": "Strings",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "the last index is the length",
+   "caught_at": [
+    "Q3",
+    "Q7"
+   ]
+  },
+  {
+   "believes": "an index and its value are the same",
+   "caught_at": [
+    "Q1",
+    "Q10"
+   ]
+  },
+  {
+   "believes": "a loop variable is always an index",
+   "caught_at": [
+    "Q2(c)"
+   ]
+  },
+  {
+   "believes": "the column comes before the row",
+   "caught_at": [
+    "Q5",
+    "Q7",
+    "Q11"
+   ]
+  },
+  {
+   "believes": "a removed item leaves an empty place",
+   "caught_at": [
+    "Q9(b)",
+    "Q10"
+   ]
+  },
+  {
+   "believes": "two lists stay in step by themselves",
+   "caught_at": [
+    "Q9(b)"
+   ]
+  },
+  {
+   "believes": "`remove(5)` always takes the value 5",
+   "caught_at": [
+    "Q10"
+   ]
+  },
+  {
+   "believes": "every row has the same length",
+   "caught_at": [
+    "Q13",
+    "Q14(d)"
+   ]
+  }
+ ],
+ "settings": [
+  "Stairs and chutes: snakes and ladders drawn on a block of flats while the lift is down",
+  "a game for four counters, and a player called home for dinner",
+  "a wallet of CDC vouchers worth $2, $5 and $10",
+  "the number on the front of a bus, drawn in lamps",
+  "this book's own Blk B2 as a list: the pages of each flat, floor by floor",
+  "solar panels on the roof of a block, wired in groups",
+  "an empty board built by a short cut that makes one row and shows it four times",
+  "a flat's address as two indexes: the floor, then the flat",
+  "a notice in the lift lobby: use the stairs, the chute is for rubbish only"
+ ],
+ "built_on_the_site": "Lesson B2.2.2 on the site keeps quiz scores in one and two dimensions, a Robotics Club sign-up sheet and a class report read by row or by column. The flat takes indexes, traversal and removal to a board game on a block of flats, and repeats none of the site's activities.",
+ "facts": [
+  {
+   "claim": "Snakes and ladders came from India. On the old boards the ladders stood for virtues and the snakes for vices.",
+   "source": "Victoria and Albert Museum, record O26347: Snakes and ladders",
+   "seen_at": "2026-12-30",
+   "url": "https://collections.vam.ac.uk/item/O26347/snakes-and-ladders-board-game-unknown/"
+  },
+  {
+   "claim": "CDC vouchers come in values of $2, $5 and $10.",
+   "source": "MCCY: Denomination of CDC Vouchers, reply of 25 September 2025",
+   "seen_at": "2026-12-30",
+   "url": "https://www.mccy.gov.sg/about-us/news-and-resources/denomination-of-cdc-vouchers/"
+  },
+  {
+   "claim": "An int in Java is a 32-bit value, which is 4 bytes.",
+   "source": "Oracle, The Java Tutorials: Primitive Data Types",
+   "seen_at": "2026-12-30",
+   "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html"
+  },
+  {
+   "claim": "HDB blocks with solar panels can meet the energy needs of their common areas during the day.",
+   "source": "HDB, Annual Report 2021/2022",
+   "seen_at": "2026-12-30",
+   "url": "https://assets.hdb.gov.sg/about-us/news-and-publications/annual-report/2022/developing-liveable.html"
+  }
+ ]
+}

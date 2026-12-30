@@ -1,0 +1,380 @@
+{
+ "py_game": [
+  "jump = [0, 10, 2, 13, 4, 5, 15, 7, 8, 9, 10, 11, 12, 13, 14, 15, 5, 7, 18, 2, 20]",
+  "rolls = [3, 4, 6, 2, 5]",
+  "trail = []",
+  "place = 0",
+  "for roll in rolls:",
+  "    place = jump[place + roll]",
+  "    trail.append(place)",
+  "print(trail)",
+  "print(trail[0], len(trail))"
+ ],
+ "jv_game": [
+  "int[] jump = {0, 10, 2, 13, 4, 5, 15, 7, 8, 9, 10, 11, 12, 13, 14, 15, 5, 7, 18, 2, 20};",
+  "int[] rolls = {3, 4, 6, 2, 5};",
+  "ArrayList<Integer> trail = new ArrayList<>();",
+  "int place = 0;",
+  "for (int roll : rolls) {",
+  "    place = jump[place + roll];",
+  "    trail.add(place);",
+  "}",
+  "System.out.println(trail);",
+  "System.out.println(trail.get(0) + \" \" + trail.size());"
+ ],
+ "out_game": [
+  "[13, 7, 13, 15, 20]",
+  "13 5"
+ ],
+ "py_floor": [
+  "board = [[20, 19, 18, 17, 16],",
+  "         [11, 12, 13, 14, 15],",
+  "         [10,  9,  8,  7,  6],",
+  "         [ 1,  2,  3,  4,  5]]",
+  "place = 13",
+  "floor = 0",
+  "for row in range(len(board)):",
+  "    for col in range(len(board[row])):",
+  "        if board[row][col] == place:",
+  "            floor = len(board) - row",
+  "print(floor)"
+ ],
+ "jv_floor": [
+  "int[][] board = {{20, 19, 18, 17, 16},",
+  "                 {11, 12, 13, 14, 15},",
+  "                 {10,  9,  8,  7,  6},",
+  "                 { 1,  2,  3,  4,  5}};",
+  "int place = 13;",
+  "int floor = 0;",
+  "for (int row = 0; row < board.length; row++) {",
+  "    for (int col = 0; col < board[row].length; col++) {",
+  "        if (board[row][col] == place) {",
+  "            floor = board.length - row;",
+  "        }",
+  "    }",
+  "}",
+  "System.out.println(floor);"
+ ],
+ "out_floor": [
+  "3"
+ ],
+ "jump": [
+  0,
+  10,
+  2,
+  13,
+  4,
+  5,
+  15,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  5,
+  7,
+  18,
+  2,
+  20
+ ],
+ "board": [
+  [
+   20,
+   19,
+   18,
+   17,
+   16
+  ],
+  [
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  [
+   10,
+   9,
+   8,
+   7,
+   6
+  ],
+  [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ ],
+ "home": 20,
+ "rows": 4,
+ "cols": 5,
+ "stairs": [
+  [
+   1,
+   10
+  ],
+  [
+   3,
+   13
+  ],
+  [
+   6,
+   15
+  ]
+ ],
+ "chutes": [
+  [
+   16,
+   5
+  ],
+  [
+   17,
+   7
+  ],
+  [
+   19,
+   2
+  ]
+ ],
+ "rolls": [
+  3,
+  4,
+  6,
+  2,
+  5
+ ],
+ "worked": [
+  {
+   "roll": 3,
+   "asked": 3,
+   "place": 13,
+   "how": "stairs"
+  },
+  {
+   "roll": 4,
+   "asked": 17,
+   "place": 7,
+   "how": "chute"
+  },
+  {
+   "roll": 6,
+   "asked": 13,
+   "place": 13,
+   "how": "stay"
+  },
+  {
+   "roll": 2,
+   "asked": 15,
+   "place": 15,
+   "how": "stay"
+  },
+  {
+   "roll": 5,
+   "asked": 20,
+   "place": 20,
+   "how": "home"
+  }
+ ],
+ "turn": [
+  1,
+  6,
+  4
+ ],
+ "q2_rolls": [
+  6,
+  2,
+  5,
+  6
+ ],
+ "q3_extra": 1,
+ "q9_trail": [
+  10,
+  14,
+  2,
+  15
+ ],
+ "players": [
+  "red",
+  "blue",
+  "green",
+  "yellow"
+ ],
+ "vouchers": [
+  2,
+  2,
+  5,
+  5,
+  10,
+  10
+ ],
+ "lamps": [
+  [
+   1,
+   1,
+   1
+  ],
+  [
+   0,
+   0,
+   1
+  ],
+  [
+   1,
+   1,
+   1
+  ],
+  [
+   1,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1
+  ]
+ ],
+ "py_lamps": [
+  "lamps = [[1, 1, 1],",
+  "         [0, 0, 1],",
+  "         [1, 1, 1],",
+  "         [1, 0, 0],",
+  "         [1, 1, 1]]"
+ ],
+ "py_walk": [
+  "seen = []",
+  "for row in range(len(board)):",
+  "    for col in range(len(board[row])):",
+  "        seen.append(board[row][col])"
+ ],
+ "py_walk_cols": [
+  "seen = []",
+  "for col in range(len(board[0])):",
+  "    for row in range(len(board)):",
+  "        seen.append(board[row][col])"
+ ],
+ "py_roof": [
+  "kwh = [[14, 15, 13, 14, 15, 14],",
+  "       [13,  6, 14, 15, 14, 13],",
+  "       [15, 14, 14,  5, 13, 15]]"
+ ],
+ "jv_roof": [
+  "int[][] kwh = {{14, 15, 13, 14, 15, 14},",
+  "               {13,  6, 14, 15, 14, 13},",
+  "               {15, 14, 14,  5, 13, 15}};"
+ ],
+ "kwh": [
+  [
+   14,
+   15,
+   13,
+   14,
+   15,
+   14
+  ],
+  [
+   13,
+   6,
+   14,
+   15,
+   14,
+   13
+  ],
+  [
+   15,
+   14,
+   14,
+   5,
+   13,
+   15
+  ]
+ ],
+ "pages": [
+  [
+   6,
+   6,
+   6,
+   6
+  ],
+  [
+   4,
+   8,
+   6,
+   6
+  ],
+  [
+   4,
+   6,
+   8,
+   8
+  ],
+  [
+   6,
+   8,
+   8,
+   6,
+   6
+  ],
+  [
+   6
+  ]
+ ],
+ "py_gecko": [
+  "total = 0",
+  "for row in range(len(pages)):",
+  "    for col in range(len(pages[0])):",
+  "        total = total + pages[row][col]"
+ ],
+ "out_alias": "[[9, 0, 0, 0, 0], [9, 0, 0, 0, 0], [9, 0, 0, 0, 0], [9, 0, 0, 0, 0]]",
+ "strip": [
+  4,
+  4,
+  4,
+  2,
+  2,
+  3,
+  2,
+  5,
+  6,
+  1,
+  3,
+  6,
+  5,
+  1,
+  1,
+  6,
+  4,
+  5,
+  1,
+  1,
+  5,
+  1,
+  5,
+  4,
+  4,
+  4,
+  5,
+  5,
+  2,
+  6,
+  3,
+  4,
+  4,
+  5,
+  3,
+  6
+ ],
+ "model": {
+  "games": 20000,
+  "games_text": "20,000",
+  "players": 2,
+  "half": 8
+ },
+ "jv_vouchers": "[2, 2, 5, 5, 10]"
+}
