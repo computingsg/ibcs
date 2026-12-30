@@ -5,6 +5,10 @@
 The methods go into one class, main prints one line for each case, and the lines come back as a list.
 With --no-java on the command line nothing is run and None comes back.
 
+    lines = run_class(text of a class body with its own main)
+
+runs a listing that prints its own main.
+
     messages = java_refuses([text of a method, ...])
 
 gives what the compiler says about methods that must not compile."""
@@ -24,6 +28,27 @@ def run_java(methods, main_body, imports=''):
         sys.exit('No JDK found. Install one, or pass --no-java to skip the Java run.')
     program = imports + 'public class Main {\n' + ''.join(textwrap.indent(m.rstrip('\n') + '\n', '    ') for m in methods)
     program += '    public static void main(String[] args) {\n' + textwrap.indent(textwrap.dedent(main_body).strip('\n') + '\n', '        ') + '    }\n}\n'
+    with tempfile.TemporaryDirectory() as folder:
+        source = pathlib.Path(folder) / 'Main.java'
+        source.write_text(program)
+        done = subprocess.run(['javac', '-d', folder, str(source)], capture_output=True, text=True)
+        if done.returncode:
+            sys.exit('The Java did not compile:\n' + done.stderr)
+        run = subprocess.run(['java', '-cp', folder, 'Main'], capture_output=True, text=True)
+        if run.returncode:
+            sys.exit('The Java stopped with an error:\n' + run.stderr)
+        return run.stdout.rstrip('\n').split('\n')
+
+
+def run_class(body):
+    """Runs a whole class body that has its own main, as some listings print it, and gives back its lines.
+    With --no-java nothing is run and None comes back."""
+    if '--no-java' in sys.argv:
+        print('Java was not run.')
+        return None
+    if not shutil.which('javac'):
+        sys.exit('No JDK found. Install one, or pass --no-java to skip the Java run.')
+    program = 'public class Main {\n' + textwrap.indent(body.rstrip('\n') + '\n', '    ') + '}\n'
     with tempfile.TemporaryDirectory() as folder:
         source = pathlib.Path(folder) / 'Main.java'
         source.write_text(program)

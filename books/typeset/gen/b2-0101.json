@@ -1,0 +1,115 @@
+{
+ "worked": {
+  "boxes": 4,
+  "cost": "275.2"
+ },
+ "tally_prints": "6 275.2",
+ "agak": {
+  "printed": "23"
+ },
+ "three_boxes": "206.39999999999998",
+ "five_boxes": "#02-06: $344.0",
+ "java_refuses": "possible lossy conversion from double to int",
+ "py_order": [
+  "unit = \"#04-02\"",
+  "boxes = 2",
+  "price = 68.80",
+  "kind = \"S\"",
+  "paid = False",
+  "boxes = boxes + 2",
+  "cost = boxes * price",
+  "paid = True"
+ ],
+ "jv_order": [
+  "String unit = \"#04-02\";",
+  "int boxes = 2;",
+  "double price = 68.80;",
+  "char kind = 'S';",
+  "boolean paid = false;",
+  "boxes = boxes + 2;",
+  "double cost = boxes * price;",
+  "paid = true;"
+ ],
+ "py_tally": [
+  "total = 0",
+  "",
+  "def add(boxes):",
+  "    global total",
+  "    cost = boxes * 68.80",
+  "    total = total + boxes",
+  "    return cost",
+  "",
+  "first = add(2)",
+  "second = add(4)",
+  "print(total, second)"
+ ],
+ "jv_tally": [
+  "static int total = 0;",
+  "",
+  "static double add(int boxes) {",
+  "    double cost = boxes * 68.80;",
+  "    total = total + boxes;",
+  "    return cost;",
+  "}",
+  "",
+  "public static void main(String[] args) {",
+  "    double first = add(2);",
+  "    double second = add(4);",
+  "    System.out.println(total + \" \" + second);",
+  "}"
+ ],
+ "py_early": [
+  "price = 68.80",
+  "early = price",
+  "price = price + 4",
+  "boxes = 2",
+  "boxes = boxes + boxes"
+ ],
+ "py_battery": [
+  "battery = 80",
+  "",
+  "def play(minutes):",
+  "    drain = minutes // 5",
+  "    left = battery - drain",
+  "    return left",
+  "",
+  "after = play(32)",
+  "print(battery, after)"
+ ],
+ "py_orders": [
+  "PRICE = 6880",
+  "left = 40",
+  "",
+  "def order(unit, boxes):",
+  "    global left",
+  "    cost = boxes * PRICE",
+  "    left = left - boxes",
+  "    dollars = cost // 100",
+  "    cents = cost % 100",
+  "    money = str(dollars) + \".\" + str(cents)",
+  "    return unit + \": $\" + money",
+  "",
+  "print(order(\"#04-02\", 2))",
+  "print(order(\"#11-08\", 12))",
+  "print(left)"
+ ],
+ "jv_orders": [
+  "static final int PRICE = 6880;",
+  "static int left = 40;",
+  "",
+  "static String order(String unit, int boxes) {",
+  "    int cost = boxes * PRICE;",
+  "    left = left - boxes;",
+  "    int dollars = cost / 100;",
+  "    int cents = cost % 100;",
+  "    String money = dollars + \".\" + cents;",
+  "    return unit + \": $\" + money;",
+  "}",
+  "",
+  "public static void main(String[] args) {",
+  "    System.out.println(order(\"#04-02\", 2));",
+  "    System.out.println(order(\"#11-08\", 12));",
+  "    System.out.println(left);",
+  "}"
+ ]
+}
