@@ -238,7 +238,7 @@ Write six calls for a pile that starts empty: four pushes and two pops, mixed as
 ]
 
 #sec([Knock next door], [other points of view], note: [The same stack looks different from each flat. Knock on at least two doors.])
-#K(4)[Here is one way to build Back and Forward in a browser: two stacks. To open a new page, push the page you are on onto `back`, and empty `forward`. To go back, push the page you are on onto `forward`, then pop `back` and show that page. You open A, then B, then C. You press Back twice. Then you open D. Bottom first, `back` is now #blank(w: 20mm) and `forward` is #blank(w: 20mm). You want C again. Does this design work for you?][#ln(1)]
+#K(4)[The text box of question 8 has one way back: backspace. You typed #k("Deepvali") and you want #k("Deepavali"). With backspace alone, #blank(w: 9mm) letters must go before you can type the #k("a"). A second stack, `right`, saves them: the left arrow pops a letter from `text` and pushes it onto `right`, and the right arrow moves one back. After four left arrows, `right` is, bottom first, #blank(w: 30mm). Does this box work for you now? Say why.][#ln(1)]
 #K(6)[The town council's app lists residents' reports with the newest on top, and the officer always opens the top one. At 8 am someone reports a corridor light. All day, new reports come in faster than the officer can clear them. When is the 8 am report opened? Is last in, first out fair to everyone here, and which order would be?][#ln(2)]
 
 #page-end()
