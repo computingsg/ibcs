@@ -1,0 +1,10 @@
+String[] poles = new String[6];
+ArrayList<String> tree = new ArrayList<>();
+poles[0] = "dove";
+tree.add("dove");
+poles[1] = "shama";
+tree.add("shama");
+poles[1] = null;
+tree.remove("shama");
+poles[4] = "white-eye";
+tree.add("white-eye");

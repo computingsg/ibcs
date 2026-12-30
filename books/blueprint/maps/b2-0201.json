@@ -1,0 +1,223 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. This plan holds no answers.",
+ "code": "B2.2.1",
+ "door": "B2-0201",
+ "title": "Static vs dynamic data structures",
+ "level": "SL and HL",
+ "kind": "design decision",
+ "has_code": true,
+ "pages": 4,
+ "time": "one lesson and one homework",
+ "before": [
+  "B2.1.1"
+ ],
+ "goals": [
+  "say what is fixed in a static data structure, and what changes in a dynamic one",
+  "trace both kinds through the same events, in Python and in Java",
+  "compare what each kind costs in memory, in time and in risk",
+  "choose one for a job, and give a reason that comes from the job"
+ ],
+ "can": [
+  "say what is fixed",
+  "trace both kinds",
+  "compare the costs",
+  "choose, with a reason"
+ ],
+ "shown_as": [
+  "picture",
+  "table",
+  "code",
+  "words",
+  "numbers"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "the record: `poles` or `tree`",
+   "keeps": "the morning and its three events",
+   "marks": 3,
+   "setting": "the bird-singing corner at Kebun Baru: cages on trees, then on numbered poles"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Sabo",
+   "dial": "one cage too many: the seventh",
+   "keeps": "six poles, all taken",
+   "marks": 3,
+   "bug": true
+  },
+  {
+   "q": 3,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "how many cages come: 4, 30 or 45",
+   "keeps": "a field of 30 poles, both records",
+   "marks": 3
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Why like that?",
+   "dial": "who reads the record: a judge",
+   "keeps": "the poles and the list `tree`",
+   "marks": 3,
+   "setting": "a competition judge with a sheet that has one line for each pole"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Can or not?",
+   "dial": "the action: on a value or on the size",
+   "keeps": "a Java array of six poles",
+   "marks": 2
+  },
+  {
+   "q": 6,
+   "landing": 3,
+   "form": "Translate",
+   "dial": "the language: Python to Java",
+   "keeps": "one static record, one dynamic",
+   "marks": 3,
+   "setting": "a metal mould for kueh bahulu with 12 hollows, and a plate"
+  },
+  {
+   "q": 7,
+   "landing": 3,
+   "form": "Gostan",
+   "dial": "the direction: from the fault to the choice",
+   "keeps": "the two kinds of structure",
+   "marks": 2,
+   "setting": "a fun walk with 300 places, and a phone app that keeps every photo"
+  },
+  {
+   "q": 8,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "place, records and task, all at once",
+   "keeps": "nothing: this is the exam",
+   "marks": 6,
+   "setting": "the study corner at a void deck, with 8 desks"
+  }
+ ],
+ "doors": [
+  {
+   "door": 5,
+   "form": "Compare",
+   "marks": 2,
+   "setting": "a list that moves house when it is full: one more place, or twice the room"
+  },
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 2
+  },
+  {
+   "door": 9,
+   "form": "Gostan",
+   "marks": 2
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.4.2",
+   "as": "Binary search",
+   "marks": 2
+  },
+  {
+   "from": "A1.1.4",
+   "as": "Primary memory",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "static means that values cannot change",
+   "caught_at": [
+    "worked example",
+    "Q5"
+   ]
+  },
+  {
+   "believes": "an empty place does not count",
+   "caught_at": [
+    "Q1",
+    "Q3",
+    "Q8(c)"
+   ]
+  },
+  {
+   "believes": "a full array makes room by itself",
+   "caught_at": [
+    "Q2",
+    "Q7(a)"
+   ]
+  },
+  {
+   "believes": "Python guards a list of fixed size",
+   "caught_at": [
+    "Q2(b)"
+   ]
+  },
+  {
+   "believes": "an item keeps its position in a list",
+   "caught_at": [
+    "Q1(b)",
+    "Q4"
+   ]
+  },
+  {
+   "believes": "dynamic is always the better choice",
+   "caught_at": [
+    "Q4",
+    "Q8(b)"
+   ]
+  },
+  {
+   "believes": "a dynamic list can grow for ever",
+   "caught_at": [
+    "Q7(b)",
+    "letter A1.1.4"
+   ]
+  },
+  {
+   "believes": "growing a list costs nothing",
+   "caught_at": [
+    "Q8(b)",
+    "letter B2.4.2"
+   ]
+  }
+ ],
+ "settings": [
+  "the bird-singing corner at Kebun Baru: cages on trees, then on numbered poles",
+  "a competition judge with a sheet that has one line for each pole",
+  "a metal mould for kueh bahulu with 12 hollows, and a plate",
+  "a fun walk with 300 places, and a phone app that keeps every photo",
+  "the study corner at a void deck, with 8 desks",
+  "a list that moves house when it is full: one more place, or twice the room",
+  "a notice at the field for bird number 7, which must sing from the tree"
+ ],
+ "built_on_the_site": "Lesson B2.2.1 on the site has a cinema with 120 fixed seats and a waiting list, a table of five rows and six cases to sort. The flat takes the same pair of ideas to a field of poles and an old tree, and repeats none of the site's activities.",
+ "facts": [
+  {
+   "claim": "The Kebun Baru Birdsinging Club began in the 1970s, when three men who kept zebra doves hung their cages on trees in Ang Mo Kio. In 1987 its founders applied to put up poles. The field has room for more than 1,000 cages, and owners come from 5.30 am.",
+   "source": "National Heritage Board, Roots: Kebun Baru Birdsinging Club",
+   "seen_at": "2026-12-30",
+   "url": "https://www.roots.gov.sg/places/places-landing/Places/landmarks/ang-mo-kio-heritage-trail/kebun-baru-birdsinging-club"
+  },
+  {
+   "claim": "sys.getsizeof gives the size of an object in bytes. For a list it counts the list itself and not the items that the list refers to.",
+   "source": "Python documentation: sys.getsizeof",
+   "seen_at": "2026-12-30",
+   "url": "https://docs.python.org/3/library/sys.html#sys.getsizeof"
+  },
+  {
+   "claim": "When a Python list is full it takes room for more items than it needs at once. Its source code gives the pattern of its room as 0, 4, 8, 16, 24, 32, 40, 52, 64, 76 places.",
+   "source": "CPython 3.13 source code, Objects/listobject.c",
+   "seen_at": "2026-12-30",
+   "url": "https://github.com/python/cpython/blob/3.13/Objects/listobject.c"
+  }
+ ]
+}

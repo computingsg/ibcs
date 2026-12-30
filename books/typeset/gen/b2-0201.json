@@ -1,0 +1,107 @@
+{
+ "py_poles": [
+  "poles = [None] * 6",
+  "tree = []",
+  "poles[0] = \"dove\"",
+  "tree.append(\"dove\")",
+  "poles[1] = \"shama\"",
+  "tree.append(\"shama\")",
+  "poles[1] = None",
+  "tree.remove(\"shama\")",
+  "poles[4] = \"white-eye\"",
+  "tree.append(\"white-eye\")"
+ ],
+ "jv_poles": [
+  "String[] poles = new String[6];",
+  "ArrayList<String> tree = new ArrayList<>();",
+  "poles[0] = \"dove\";",
+  "tree.add(\"dove\");",
+  "poles[1] = \"shama\";",
+  "tree.add(\"shama\");",
+  "poles[1] = null;",
+  "tree.remove(\"shama\");",
+  "poles[4] = \"white-eye\";",
+  "tree.add(\"white-eye\");"
+ ],
+ "after": {
+  "poles": [
+   "dove",
+   null,
+   null,
+   null,
+   "white-eye",
+   null
+  ],
+  "tree": [
+   "dove",
+   "white-eye"
+  ]
+ },
+ "bird": "white-eye",
+ "first_event": [
+  "poles[2] = \"bulbul\"",
+  "tree.append(\"bulbul\")"
+ ],
+ "row_a": {
+  "len_poles": 6,
+  "empty": 3,
+  "len_tree": 3,
+  "at_poles": 4,
+  "at_tree": 1
+ },
+ "py_room": [
+  "import sys",
+  "",
+  "tree = []",
+  "print(len(tree), sys.getsizeof(tree))",
+  "for cage in range(9):",
+  "    tree.append(\"dove\")",
+  "    print(len(tree), sys.getsizeof(tree))"
+ ],
+ "sizes": [
+  [
+   0,
+   56
+  ],
+  [
+   1,
+   88
+  ],
+  [
+   2,
+   88
+  ],
+  [
+   3,
+   88
+  ],
+  [
+   4,
+   88
+  ],
+  [
+   5,
+   120
+  ],
+  [
+   6,
+   120
+  ],
+  [
+   7,
+   120
+  ],
+  [
+   8,
+   120
+  ],
+  [
+   9,
+   184
+  ]
+ ],
+ "empty_list": 56,
+ "names": 1000,
+ "looks": 10,
+ "python": "3.13"
+}
