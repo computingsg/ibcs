@@ -1,0 +1,124 @@
+{
+ "balls": 75,
+ "columns": [
+  {
+   "letter": "B",
+   "low": 1,
+   "high": 15
+  },
+  {
+   "letter": "I",
+   "low": 16,
+   "high": 30
+  },
+  {
+   "letter": "N",
+   "low": 31,
+   "high": 45
+  },
+  {
+   "letter": "G",
+   "low": 46,
+   "high": 60
+  },
+  {
+   "letter": "O",
+   "low": 61,
+   "high": 75
+  }
+ ],
+ "py_bingo": [
+  "def letter(ball):",
+  "    return \"BINGO\"[(ball - 1) // 15]",
+  "",
+  "def check(text):",
+  "    ball = int(text[1:])",
+  "    return text[0] == letter(ball)"
+ ],
+ "jv_bingo": [
+  "static char letter(int ball) {",
+  "    return \"BINGO\".charAt((ball - 1) / 15);",
+  "}",
+  "static boolean check(String text) {",
+  "    int ball = Integer.parseInt(text.substring(1));",
+  "    return text.charAt(0) == letter(ball);",
+  "}"
+ ],
+ "pairs": [
+  [
+   "N34",
+   "n34"
+  ],
+  [
+   "B15",
+   "B16"
+  ],
+  [
+   "I20",
+   "I30"
+  ],
+  [
+   "G50",
+   "G5O"
+  ],
+  [
+   "O75",
+   "O76"
+  ]
+ ],
+ "gecko_py": "return \"BINGO\"[ball // 15]",
+ "gecko_jv": "return \"BINGO\".charAt(ball / 15);",
+ "tests": [
+  7,
+  22,
+  40
+ ],
+ "slash_ball": 31,
+ "space_call": "I 22",
+ "slip": "G5O",
+ "slip_meant": "G50",
+ "tries_py": [
+  "text.replace(\"O\", \"0\")",
+  "text = text.replace(\"O\", \"0\")"
+ ],
+ "py_night": [
+  "good = 0",
+  "",
+  "def count(calls):",
+  "    good = 0",
+  "    for text in calls:",
+  "        try:",
+  "            if check(text):",
+  "                good = good + 1",
+  "        except ValueError:",
+  "            print(\"skip\", text)",
+  "    return good",
+  "",
+  "count([\"N34\", \"G5O\", \"B16\", \"O61\"])",
+  "print(good)"
+ ],
+ "jv_night": [
+  "static int good = 0;",
+  "",
+  "static int count(String[] calls) {",
+  "    int good = 0;",
+  "    for (String text : calls) {",
+  "        try {",
+  "            if (check(text)) {",
+  "                good = good + 1;",
+  "            }",
+  "        } catch (NumberFormatException e) {",
+  "            System.out.println(\"skip \" + text);",
+  "        }",
+  "    }",
+  "    return good;",
+  "}"
+ ],
+ "calls": [
+  "N34",
+  "G5O",
+  "B16",
+  "O61"
+ ],
+ "late_call": "O76"
+}

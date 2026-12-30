@@ -12,6 +12,7 @@ python3 code/make_b2_0101_data.py       # flat B2.1.1: runs the printed listings
 python3 code/make_b2_0102_data.py       # flat B2.1.2: runs the printed listings and cuts the lines of the chat
 python3 code/make_b2_0103_data.py       # flat B2.1.3: runs the printed listings to their end, or to the message that stops them
 python3 code/make_b2_0104_data.py       # flat B2.1.4: runs the printed function, its first version and what a debugger shows of it
+python3 code/make_b2_01_party_data.py   # the block party of B2.1: the bingo listings, the changed calls and the two tries, in Python and in Java
 python3 code/make_b2_0401_data.py       # flat B2.4.1: counts the comparisons of the printed code
 python3 code/make_b2_0403_data.py       # flat B2.4.3: runs the printed sorts and counts their looks and swaps
 python3 code/make_b2_0404_data.py       # flat B2.4.4: runs the printed recursion and watches its pile of calls

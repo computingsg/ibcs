@@ -1,0 +1,201 @@
+{
+ "note": "The plan of one block party: the mixed review at the end of a floor. Its questions come from all the flats of the floor, in no order, and no question says which flat it comes from. typeset/flat.typ makes the title, the tags and the key from this plan. Text between backticks is set as code. This plan holds no answers.",
+ "code": "B2.1",
+ "door": "B2-01",
+ "title": "Floor 01, all together",
+ "pages": 2,
+ "has_code": true,
+ "time": {
+  "sl": "30 minutes",
+  "hl": "30 minutes"
+ },
+ "questions": [
+  {
+   "q": 1,
+   "form": "Compare",
+   "from": [
+    "B2.1.2",
+    "B2.1.3"
+   ],
+   "sl": 4,
+   "hl": 0,
+   "boxes": {
+    "sl": 2,
+    "hl": 0
+   },
+   "mixes": "five calls, each with one character changed",
+   "checks": "case, the edge of a column, and where a call stops"
+  },
+  {
+   "q": 2,
+   "form": "Sabo",
+   "bug": true,
+   "from": [
+    "B2.1.2",
+    "B2.1.4"
+   ],
+   "sl": 4,
+   "hl": 0,
+   "boxes": {
+    "sl": 3,
+    "hl": 0
+   },
+   "mixes": "the gecko's line 2 and a test of three balls",
+   "checks": "the first wrong ball, silent faults, a test at the edge"
+  },
+  {
+   "q": 3,
+   "form": "Translate",
+   "from": [
+    "B2.1.1",
+    "B2.1.3"
+   ],
+   "sl": 3,
+   "hl": 0,
+   "boxes": {
+    "sl": 0,
+    "hl": 0
+   },
+   "mixes": "the same lines in Python and in Java",
+   "checks": "what `/` gives in each, and how each reads a space"
+  },
+  {
+   "q": 4,
+   "form": "Zhng it",
+   "from": [
+    "B2.1.2",
+    "B2.1.4"
+   ],
+   "sl": 4,
+   "hl": 0,
+   "boxes": {
+    "sl": 1,
+    "hl": 0
+   },
+   "mixes": "a reader that forgives a letter O typed for a zero",
+   "checks": "keeping a new string, and testing what worked before"
+  },
+  {
+   "q": 5,
+   "form": "Exam style",
+   "from": [
+    "B2.1.1",
+    "B2.1.3"
+   ],
+   "sl": 5,
+   "hl": 0,
+   "boxes": {
+    "sl": 1,
+    "hl": 0
+   },
+   "mixes": "a count of good calls, with a handler and two `good`",
+   "checks": "a trace, local and global, the reach of one handler"
+  }
+ ],
+ "box_totals": {
+  "sl": 118,
+  "all": 118
+ },
+ "met_again": [
+  {
+   "flat": "B2.1.2",
+   "believes": "S and s are the same character",
+   "at": [
+    "Q1"
+   ]
+  },
+  {
+   "flat": "B2.1.3",
+   "believes": "every wrong input raises an exception",
+   "at": [
+    "Q1"
+   ]
+  },
+  {
+   "flat": "B2.1.4",
+   "believes": "no error message means no bug",
+   "at": [
+    "Q2"
+   ]
+  },
+  {
+   "flat": "B2.1.1",
+   "believes": "Python and Java treat types alike",
+   "at": [
+    "Q3"
+   ]
+  },
+  {
+   "flat": "B2.1.2",
+   "believes": "a method changes its own string",
+   "at": [
+    "Q4"
+   ]
+  },
+  {
+   "flat": "B2.1.4",
+   "believes": "one test that passes proves the code",
+   "at": [
+    "Q4"
+   ]
+  },
+  {
+   "flat": "B2.1.1",
+   "believes": "a function can change any global",
+   "at": [
+    "Q5"
+   ]
+  },
+  {
+   "flat": "B2.1.3",
+   "believes": "one `except` catches every exception",
+   "at": [
+    "Q5"
+   ]
+  }
+ ],
+ "new_here": [
+  {
+   "believes": "the program stops on the line I called",
+   "at": [
+    "Q1"
+   ]
+  },
+  {
+   "believes": "an upgrade cannot break what worked",
+   "at": [
+    "Q4"
+   ]
+  }
+ ],
+ "settings": [
+  "a bingo night at the void deck, where a typist checks each call on the block's laptop",
+  "the gecko's line that is wrong only for the last ball of each column",
+  "a call typed with the letter O for a zero, and an upgrade that refuses the whole column O",
+  "a count of good calls at the end of the night, kept in two variables with one name"
+ ],
+ "facts": [
+  {
+   "claim": "In a trial with 54 Grade 7 mathematics classes, each class was assigned at random to practise four kinds of problem mixed with other kinds, or in blocks. All the pupils met the same problems, over about four months. On a test one month later, which was not announced, the 787 pupils who took it scored 61 per cent on average in the mixed classes and 38 per cent in the others.",
+   "source": "D. Rohrer, R. F. Dedrick, M. K. Hartwig and C.-N. Cheung, A randomized controlled trial of interleaved mathematics practice, Journal of Educational Psychology 112 (2020), pages 40 to 52",
+   "url": "https://ies.ed.gov/ncee/wwc/Study/88770",
+   "seen_at": "https://gwern.net/doc/psychology/spaced-repetition/2019-rohrer.pdf"
+  },
+  {
+   "claim": "Base 32, a way of writing numbers with digits and letters, leaves out the letters I, L, O and U. A program that reads it takes a typed O as a zero, and a typed I or L as a one.",
+   "source": "D. Crockford, Base 32",
+   "url": "https://www.crockford.com/base32.html"
+  },
+  {
+   "claim": "Bingo with 75 balls is played on a card of five columns headed B, I, N, G and O. Column B holds numbers from 1 to 15, I from 16 to 30, N from 31 to 45, G from 46 to 60 and O from 61 to 75.",
+   "source": "Wikipedia, Bingo card",
+   "url": "https://en.wikipedia.org/wiki/Bingo_card"
+  }
+ ],
+ "short": {
+  "B2.1.1": "Types and scope",
+  "B2.1.2": "Strings",
+  "B2.1.3": "Exceptions",
+  "B2.1.4": "Debugging"
+ }
+}
