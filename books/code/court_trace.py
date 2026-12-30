@@ -1,0 +1,10 @@
+from collections import deque
+queue = deque()
+queue.append("Red")
+queue.append("Blue")
+print(queue.popleft())
+queue.append("Green")
+queue.append("White")
+print(queue.popleft())
+print(queue.popleft())
+print(queue[0])

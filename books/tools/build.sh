@@ -16,6 +16,7 @@ python3 code/make_b2_01_party_data.py   # the block party of B2.1: the bingo lis
 python3 code/make_b2_0201_data.py       # flat B2.2.1: runs the two records of the worked example in Python and in Java, and measures a list as it grows
 python3 code/make_b2_0202_data.py       # flat B2.2.2: the game in both languages, the board, the walks, the lamps, the roof, the model
 python3 code/make_b2_0203_data.py       # flat B2.2.3: the pile call by call in both languages, the listings of the questions, the model of return orders
+python3 code/make_b2_0204_data.py       # flat B2.2.4: the line call by call in both languages, the listings of the questions, the model of the court
 python3 code/make_b2_0401_data.py       # flat B2.4.1: counts the comparisons of the printed code
 python3 code/make_b2_0403_data.py       # flat B2.4.3: runs the printed sorts and counts their looks and swaps
 python3 code/make_b2_0404_data.py       # flat B2.4.4: runs the printed recursion and watches its pile of calls

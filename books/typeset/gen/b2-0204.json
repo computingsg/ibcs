@@ -1,0 +1,272 @@
+{
+ "py_court": [
+  "from collections import deque",
+  "teams = [\"Red\", \"Blue\", \"Green\", \"White\"]",
+  "queue = deque()",
+  "for team in teams:",
+  "    queue.append(team)",
+  "print(queue[0], len(queue))",
+  "while len(queue) > 0:",
+  "    team = queue.popleft()",
+  "    print(\"on court:\", team)"
+ ],
+ "jv_court": [
+  "String[] teams = {\"Red\", \"Blue\", \"Green\", \"White\"};",
+  "Queue<String> queue = new LinkedList<>();",
+  "for (String team : teams) {",
+  "    queue.add(team);",
+  "}",
+  "System.out.println(queue.peek() + \" \" + queue.size());",
+  "while (!queue.isEmpty()) {",
+  "    String team = queue.poll();",
+  "    System.out.println(\"on court: \" + team);",
+  "}"
+ ],
+ "out_court": [
+  "Red 4",
+  "on court: Red",
+  "on court: Blue",
+  "on court: Green",
+  "on court: White"
+ ],
+ "teams": [
+  "Red",
+  "Blue",
+  "Green",
+  "White"
+ ],
+ "film": [
+  {
+   "call": "enqueue",
+   "item": "Red",
+   "queue": [
+    "Red"
+   ]
+  },
+  {
+   "call": "enqueue",
+   "item": "Blue",
+   "queue": [
+    "Red",
+    "Blue"
+   ]
+  },
+  {
+   "call": "enqueue",
+   "item": "Green",
+   "queue": [
+    "Red",
+    "Blue",
+    "Green"
+   ]
+  },
+  {
+   "call": "enqueue",
+   "item": "White",
+   "queue": [
+    "Red",
+    "Blue",
+    "Green",
+    "White"
+   ]
+  },
+  {
+   "call": "front",
+   "item": "Red",
+   "queue": [
+    "Red",
+    "Blue",
+    "Green",
+    "White"
+   ]
+  },
+  {
+   "call": "dequeue",
+   "item": "Red",
+   "queue": [
+    "Blue",
+    "Green",
+    "White"
+   ]
+  },
+  {
+   "call": "dequeue",
+   "item": "Blue",
+   "queue": [
+    "Green",
+    "White"
+   ]
+  },
+  {
+   "call": "dequeue",
+   "item": "Green",
+   "queue": [
+    "White"
+   ]
+  },
+  {
+   "call": "dequeue",
+   "item": "White",
+   "queue": []
+  }
+ ],
+ "turn": [
+  "White",
+  "Red",
+  "Green",
+  "Blue"
+ ],
+ "py_trace": [
+  "from collections import deque",
+  "queue = deque()",
+  "queue.append(\"Red\")",
+  "queue.append(\"Blue\")",
+  "print(queue.popleft())",
+  "queue.append(\"Green\")",
+  "queue.append(\"White\")",
+  "print(queue.popleft())",
+  "print(queue.popleft())",
+  "print(queue[0])"
+ ],
+ "py_round": [
+  "from collections import deque",
+  "queue = deque([\"Green\", \"White\", \"Gold\"])",
+  "stays = \"Red\"",
+  "comes = \"Blue\"",
+  "print(stays, \"v\", comes)",
+  "for winner in [\"Blue\", \"Blue\", \"White\"]:",
+  "    if winner == stays:",
+  "        queue.append(comes)",
+  "    else:",
+  "        queue.append(stays)",
+  "        stays = winner",
+  "    comes = queue.popleft()",
+  "    print(stays, \"v\", comes)"
+ ],
+ "round_first": "Red v Blue",
+ "py_buffer": [
+  "from collections import deque",
+  "frames = deque()",
+  "arrive = [2, 0, 0, 3, 0, 0]",
+  "for n in arrive:",
+  "    for i in range(n):",
+  "        frames.append(\"frame\")",
+  "    if len(frames) > 0:",
+  "        frames.popleft()",
+  "        print(\"show\")",
+  "    else:",
+  "        print(\"wait\")"
+ ],
+ "py_front": [
+  "teams = [\"Red\", \"Blue\", \"Green\", \"White\"]",
+  "front = 0",
+  "team = teams[front]",
+  "front = front + 1",
+  "team = teams[front]",
+  "front = front + 1",
+  "print(team, front, len(teams))"
+ ],
+ "matches": [
+  [
+   "Red",
+   "Blue"
+  ],
+  [
+   "Red",
+   "Gold"
+  ],
+  [
+   "Gold",
+   "Green"
+  ],
+  [
+   "Gold",
+   "White"
+  ],
+  [
+   "White",
+   "Blue"
+  ]
+ ],
+ "three": [
+  "Red",
+  "Blue",
+  "Green"
+ ],
+ "six": [
+  [
+   "Red",
+   "Blue",
+   "Green"
+  ],
+  [
+   "Red",
+   "Green",
+   "Blue"
+  ],
+  [
+   "Blue",
+   "Red",
+   "Green"
+  ],
+  [
+   "Blue",
+   "Green",
+   "Red"
+  ],
+  [
+   "Green",
+   "Red",
+   "Blue"
+  ],
+  [
+   "Green",
+   "Blue",
+   "Red"
+  ]
+ ],
+ "two_lines": [
+  [
+   "Red",
+   "Blue"
+  ],
+  [
+   "Green"
+  ]
+ ],
+ "many": "1,000",
+ "all_moves": "499,500",
+ "needs": [
+  4,
+  2,
+  7,
+  1,
+  3
+ ],
+ "short": 10,
+ "minutes": 5,
+ "relak": [
+  {
+   "teams": 4,
+   "sits_out": 2,
+   "minutes": 10
+  },
+  {
+   "teams": 6,
+   "sits_out": 4,
+   "minutes": 20
+  },
+  {
+   "teams": 8,
+   "sits_out": 6,
+   "minutes": 30
+  },
+  {
+   "teams": 12,
+   "sits_out": 10,
+   "minutes": 50
+  }
+ ],
+ "students": "3,000",
+ "rate": 100
+}

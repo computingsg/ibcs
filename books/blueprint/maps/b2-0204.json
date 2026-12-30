@@ -1,0 +1,260 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. This plan holds no answers.",
+ "code": "B2.2.4",
+ "door": "B2-0204",
+ "title": "Queues: first in, first out",
+ "level": "SL and HL",
+ "kind": "procedure",
+ "has_code": true,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": [
+  "B2.2.3",
+  "B2.3.3"
+ ],
+ "goals": [
+  "say what a queue is: two ends, and first in, first out",
+  "trace enqueue, dequeue, front and isEmpty, in Python and in Java",
+  "tell a queue from a stack on the same calls",
+  "decide whether a queue fits a job, with a reason from the job"
+ ],
+ "can": [
+  "trace enqueue and dequeue",
+  "use front and isEmpty",
+  "tell a queue from a stack",
+  "say when a queue fits"
+ ],
+ "shown_as": [
+  "picture",
+  "table",
+  "code",
+  "words",
+  "numbers"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "the calls: joins and leaves mixed",
+   "keeps": "the teams and the four calls",
+   "marks": 3,
+   "setting": "teams that come to the court while matches go on"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "the structure: a stack or a queue",
+   "keeps": "the same six calls",
+   "marks": 3
+  },
+  {
+   "q": 3,
+   "landing": 1,
+   "form": "Sabo",
+   "dial": "one call: pop in place of popleft",
+   "keeps": "the worked program",
+   "marks": 3,
+   "bug": true,
+   "setting": "a gecko that serves the newest team first, with no error message"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "the rule: the loser joins the back",
+   "keeps": "the queue and its calls",
+   "marks": 3,
+   "setting": "a loser that joins the back of the line, so that the line goes round"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Gostan",
+   "dial": "the direction: from the matches back",
+   "keeps": "the rule of question 4",
+   "marks": 3
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Can or not?",
+   "dial": "the order asked for: six of them",
+   "keeps": "three teams, joined in one order",
+   "marks": 3,
+   "setting": "a second line at the other gate of the court"
+  },
+  {
+   "q": 7,
+   "landing": 2,
+   "form": "Translate",
+   "dial": "the language: Python and Java",
+   "keeps": "the queue and the four calls",
+   "marks": 3
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Zhng it",
+   "dial": "the setting: frames of a video",
+   "keeps": "enqueue and dequeue",
+   "marks": 4,
+   "setting": "frames of a video that wait in a queue, and a player that waits when none has come"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Why like that?",
+   "dial": "the tools: a list as a queue",
+   "keeps": "the line of four teams",
+   "marks": 3,
+   "setting": "a plain list as a queue, taken from the front with pop(0) or with an index that moves"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Like that also can?",
+   "dial": "the front: an index that moves",
+   "keeps": "first in, first out",
+   "marks": 3
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "place, data and task, all at once",
+   "keeps": "nothing: this is the exam",
+   "marks": 10,
+   "setting": "students who wait outside the staff room to ask a teacher their questions before the exams"
+  }
+ ],
+ "doors": [
+  {
+   "door": 4,
+   "form": "Compare",
+   "marks": 2,
+   "setting": "five lines at a supermarket, and one line at a bank that feeds every counter"
+  },
+  {
+   "door": 5,
+   "form": "Predict",
+   "marks": 2,
+   "setting": "a school's results page on results day, with one server and a queue of requests"
+  },
+  {
+   "door": 6,
+   "form": "Why like that?",
+   "marks": 2,
+   "setting": "the house rule that the winner stays, and a team of Primary 4 pupils that gets three minutes each time"
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.3.3",
+   "as": "Scheduling",
+   "marks": 1
+  },
+  {
+   "from": "B2.2.3",
+   "as": "Stacks",
+   "marks": 1
+  },
+  {
+   "from": "B2.4.1",
+   "as": "Big O",
+   "marks": 1
+  },
+  {
+   "from": "B2.3.3",
+   "as": "Loops",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "the last item in is the first out",
+   "caught_at": [
+    "Q1",
+    "Q2"
+   ]
+  },
+  {
+   "believes": "front takes the item out",
+   "caught_at": [
+    "Q1(b)",
+    "Q7"
+   ]
+  },
+  {
+   "believes": "a wrong order always gives an error",
+   "caught_at": [
+    "Q3"
+   ]
+  },
+  {
+   "believes": "a team that rejoins gets its old place",
+   "caught_at": [
+    "Q4",
+    "Q5"
+   ]
+  },
+  {
+   "believes": "a queue can give several orders",
+   "caught_at": [
+    "Q6"
+   ]
+  },
+  {
+   "believes": "an empty queue still has a front",
+   "caught_at": [
+    "Q8(b)",
+    "Q11(c)"
+   ]
+  },
+  {
+   "believes": "the front of a list is cheap to take",
+   "caught_at": [
+    "Q9"
+   ]
+  },
+  {
+   "believes": "a queue is always the fair choice",
+   "caught_at": [
+    "Q11(d)"
+   ]
+  }
+ ],
+ "settings": [
+  "street soccer at the court beside the block, where the winner stays on and the other teams wait in a line",
+  "teams that come to the court while matches go on",
+  "a gecko that serves the newest team first, with no error message",
+  "a loser that joins the back of the line, so that the line goes round",
+  "a second line at the other gate of the court",
+  "frames of a video that wait in a queue, and a player that waits when none has come",
+  "a plain list as a queue, taken from the front with pop(0) or with an index that moves",
+  "students who wait outside the staff room to ask a teacher their questions before the exams",
+  "five lines at a supermarket, and one line at a bank that feeds every counter",
+  "a school's results page on results day, with one server and a queue of requests",
+  "the house rule that the winner stays, and a team of Primary 4 pupils that gets three minutes each time",
+  "three jobs that share a processor by round robin",
+  "two stacks that serve as one queue",
+  "a notice at the court about the team that shouts loudest",
+  "an evening of winner stays played in class with a coin"
+ ],
+ "built_on_the_site": "Lesson B2.2.4 on the site has a print queue to fill and to empty, six uses to sort into stack or queue, a print queue in code that gets a rule for teachers, and a question on fairness. The flat takes the four calls to a line of teams at a street soccer court, and repeats none of the site's activities.",
+ "facts": [
+  {
+   "claim": "Python's manual says that a deque appends and pops at either end at about the same O(1) cost, that pop(0) and insert(0, v) on a list cost O(n) because the other items must move, and that popleft() on an empty deque raises IndexError.",
+   "source": "Python Software Foundation, The Python Standard Library: collections, deque objects",
+   "seen_at": "2026-12-30",
+   "url": "https://docs.python.org/3/library/collections.html"
+  },
+  {
+   "claim": "In Java, poll() and peek() give null when a Queue is empty, and remove() and element() throw NoSuchElementException.",
+   "source": "Oracle, Java SE 21 API: Interface Queue",
+   "seen_at": "2026-12-30",
+   "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Queue.html"
+  }
+ ]
+}
