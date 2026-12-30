@@ -772,7 +772,7 @@
       el('li', '', 'Each kind follows one question of the stairs: the same idea, with new numbers.'),
       el('li', '', ['Work it out on paper, type your answers and press ', el('strong', '', 'Check'), '. Then take another one.']),
       el('li', '', 'Three right in a row at the first check: that kind is yours. Go on to the next.')
-    ]), el('p', 'soft', 'Questions that are answered in words stay in the book. Your answers stay in this browser. They are not sent anywhere.')]));
+    ]), el('p', 'soft', 'Questions with no kind here stay in the book: most of them are answered in words. Your answers stay in this browser. They are not sent anywhere.')]));
     var nav = el('nav', 'rooms');
     nav.setAttribute('aria-label', 'The kinds of fresh question');
     add(root, nav);

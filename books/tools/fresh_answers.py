@@ -13,7 +13,9 @@ A blank's answer is a number, the words of the right choice, a list of items, or
     {"own": {...}}               what the example row of the blank must give
 """
 import functools
+import itertools
 import math
+import random
 
 import printed
 from printed import G1, G2, G3, G4, G5
@@ -260,10 +262,64 @@ def passk(spec):
     return [strs(now['row']), now['swaps'] - before['swaps']]
 
 
+def small(spec):
+    """The trace of selection sort by its variables: small is read from the running code each time it reaches line 8."""
+    row = spec['row']
+    n = len(row)
+    seen = printed.spy(G3['py_selection'], 'selection_sort', [list(row)], 8, ('i', 'small'))
+    assert [s['i'] for s in seen] == list(range(n - 1)), seen
+    runs = [passes('selection', row, k) for k in range(n)]              # the row and the swaps after 0, 1, 2, ... passes
+    swapped = [runs[k]['swaps'] - runs[k - 1]['swaps'] for k in range(1, n)]
+    assert all((s['small'] != s['i']) == (d == 1) for s, d in zip(seen, swapped)), (seen, swapped)
+    return [s['small'] for s in seen] + ['a swap' if d else 'no swap' for d in swapped] + [strs(runs[2]['row']), strs(runs[3]['row'])]
+
+
 def start(spec):
     b, s = whole('bubble', spec['row']), whole('selection', spec['row'])
     assert b['looks'] == s['looks']
     return [b['swaps'], s['swaps'], b['looks']]
+
+
+def walkend(spec):
+    """Bubble sort with line 4 changed as the question shows it: whether the row comes out in order, and the comparisons."""
+    row = spec['row']
+    run = printed.sort_run(G3['py_bubble'], 'bubble_sort', row, spec['edits'])
+    return ['yes' if run['row'] == sorted(row) else 'no', run['looks']]
+
+
+def toofar(spec):
+    """Bubble sort with line 4 changed so that it reads past the end: where Python stops it."""
+    n = spec['n']
+    _, f = printed.load(G3['py_bubble'], 'bubble_sort', spec['edits'])
+    a = printed.Row(range(n, 0, -1))
+    try:
+        f(a)
+    except IndexError as error:
+        frame = error.__traceback__.tb_next.tb_frame                    # the printed function, at the line where it stopped
+        assert frame.f_code.co_name == 'bubble_sort' and frame.f_lineno == 5, (frame.f_code.co_name, frame.f_lineno)
+        return [frame.f_locals['p'] + 1, frame.f_locals['i'], a.reads[-1]]
+    raise AssertionError('the changed code did not stop')
+
+
+def scores(n):
+    """n different scores in no order, the same ones each time."""
+    return random.Random(n).sample(range(1000, 100000), n)
+
+
+@functools.lru_cache(maxsize=None)
+def full_sort(n):
+    """The comparisons of the printed selection sort on n scores."""
+    run = printed.count_run(G3['py_selection'], 'selection_sort', scores(n))
+    assert run['row'] == sorted(scores(n))
+    return run['looks']
+
+
+def topk(spec):
+    """Selection sort changed to put only the best scores in front: its comparisons, and those of the full sort."""
+    n, k = spec['n'], spec['top']
+    run = printed.count_run(G3['py_selection'], 'selection_sort', scores(n), spec['edits'])
+    assert run['row'][:k] == sorted(scores(n), reverse=True)[:k]        # the changed code does put the k best scores in front
+    return [run['looks'], full_sort(n)]
 
 
 def flag(spec):
@@ -322,6 +378,24 @@ def first(spec):
     return [strs(calls[:4]), 'it stops by itself' if run['stops'] else 'it never reaches the base case']
 
 
+def order(spec):
+    """Two outputs, read backwards: the printed function is run with its three lines in every order, and one order prints each."""
+    lines, name = RECURSIVE[spec['fn']]
+    words = [lines[i].split('"')[1] for i in (4, 6)]                    # what the two prints say, from the printed lines
+    assert lines[5].strip().startswith(name + '('), lines[5]
+    made = {}
+    for perm in itertools.permutations((4, 5, 6)):
+        run = printed.watch(lines[:4] + [lines[i] for i in perm] + lines[7:], name, [spec['n']])
+        made[tuple(x['text'] for x in run['lines'])] = perm
+    assert len(made) == 6
+    out = []
+    for shown in (spec['x'], spec['y']):
+        perm = made[tuple(shown)]
+        assert perm != (4, 5, 6), 'that is the order of the book'
+        out += [('first', 'second', 'third')[perm.index(5)], words[0] if perm.index(4) < perm.index(6) else words[1]]
+    return out
+
+
 def echo(spec):
     run = printed.watch(G4['py_echo'], 'echo', [spec['word']])
     return [[x['text'] for x in run['lines']], len(run['calls'])]
@@ -377,8 +451,9 @@ KINDS = {
     'B2.4.1/turns': turns, 'B2.4.1/lucky': lucky, 'B2.4.1/predict': predict, 'B2.4.1/gostan': gostan_1, 'B2.4.1/joined': joined,
     'B2.4.2/compare': compare, 'B2.4.2/jumbled': jumbled, 'B2.4.2/sabo': sabo, 'B2.4.2/where': where_2, 'B2.4.2/size': size_2,
     'B2.4.2/down': down, 'B2.4.2/repeats': repeats, 'B2.4.2/gostan': gostan_2,
-    'B2.4.3/pass1': pass1, 'B2.4.3/passk': passk, 'B2.4.3/start': start, 'B2.4.3/flag': flag, 'B2.4.3/gostan': gostan_3, 'B2.4.3/own': own_3,
-    'B2.4.4/where': where_4, 'B2.4.4/pile': pile, 'B2.4.4/size': size_4, 'B2.4.4/first': first, 'B2.4.4/echo': echo,
+    'B2.4.3/pass1': pass1, 'B2.4.3/passk': passk, 'B2.4.3/small': small, 'B2.4.3/start': start, 'B2.4.3/walkend': walkend, 'B2.4.3/toofar': toofar,
+    'B2.4.3/flag': flag, 'B2.4.3/gostan': gostan_3, 'B2.4.3/own': own_3, 'B2.4.3/topk': topk,
+    'B2.4.4/where': where_4, 'B2.4.4/pile': pile, 'B2.4.4/size': size_4, 'B2.4.4/first': first, 'B2.4.4/order': order, 'B2.4.4/echo': echo,
     'B2.4.5/trips': trips, 'B2.4.5/sums': sums, 'B2.4.5/size': size_5, 'B2.4.5/need': need, 'B2.4.5/gostan': gostan_5,
     'B2.4.5/side': side, 'B2.4.5/tree': tree,
 }

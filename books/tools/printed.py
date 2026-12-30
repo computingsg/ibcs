@@ -112,6 +112,49 @@ def sort_run(lines, name, row, edits=()):
     return dict(row=[int(x) for x in a], pairs=list(Counted.pairs), looks=len(Counted.pairs), swaps=a.writes // 2)
 
 
+class Tally(int):
+    """A number that only counts the comparisons made with it: for rows too long to keep every pair."""
+    looks = 0
+
+    def __gt__(self, other):
+        Tally.looks += 1
+        return int(self) > int(other)
+
+    def __lt__(self, other):
+        Tally.looks += 1
+        return int(self) < int(other)
+
+
+def count_run(lines, name, row, edits=()):
+    """A printed sort on a long row: the row after it and the number of comparisons."""
+    _, f = load(lines, name, edits)
+    Tally.looks = 0
+    a = [Tally(x) for x in row]
+    f(a)
+    return dict(row=[int(x) for x in a], looks=Tally.looks)
+
+
+def spy(lines, name, args, at, names, edits=()):
+    """A printed function, watched as it runs: the values of some of its variables each time it reaches line at."""
+    _, f = load(lines, name, edits)
+    seen = []
+
+    def tracer(frame, event, arg):
+        if frame.f_code.co_name != name:
+            return None
+        if event == 'line' and frame.f_lineno == at:
+            seen.append({k: frame.f_locals.get(k) for k in names})
+        return tracer
+
+    old = sys.gettrace()
+    sys.settrace(tracer)
+    try:
+        f(*args)
+    finally:
+        sys.settrace(old)
+    return seen
+
+
 def passes_of(looks, n):
     """How many walks the sort made, from its comparisons: walk p makes n - 1 - p of them."""
     p, total = 0, 0

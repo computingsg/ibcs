@@ -126,8 +126,9 @@ the door code, types what is in the book and presses Check.
   the stairs whose answer the page can mark: the same idea with new numbers, and the same landing, form and
   dial as in the plan. The page makes a question from its number alone, so No. 7 of a kind is the same
   question for everyone, and no answer is stored anywhere. Three right in a row at the first check is the
-  sign to move on. Floor 04 has 31 kinds and 1,743 questions. Questions that are answered in words stay in
-  the book.
+  sign to move on. Floor 04 has 36 kinds and 1,934 questions, for 35 of the 61 questions on its five stairs.
+  The other 26 stay in the book: most of them turn on an answer in words, and three would need a graph, a
+  line of code or decimals.
 - **Labs.** A flat may have a lab, where a learner does what the printed code does, one step at a time.
   In "the corridor" (B2.4.2) the doors are closed: tap the door that the search reads, then say what the code
   does next, on doors in order and on the same doors jumbled. In "rows of four" (B2.4.3) there is one tap for
@@ -158,7 +159,9 @@ party it also loses one mark from each flat in turn and expects only that flat's
 No fresh question has a stored answer to compare with, so each is answered twice. `fresh.js` works its answer
 out in the browser with `sims.js`. `check-site.js` then makes every question of every kind and hands each to
 `tools/fresh_answers.py`, which knows nothing of the first way: it reads the printed listings from
-`typeset/gen/`, changes the lines that the question changes, and runs them in Python. The two must agree on
+`typeset/gen/`, changes the lines that the question changes, and runs them in Python. For a trace it reads the
+variable from the listing as it runs, and for a question that works backwards from an output it runs the
+listing with its lines in every order and finds the one order that prints that output. The two must agree on
 every blank. The check also compares the listings that the page shows, in Python and in Java, with the printed
 ones, and each kind's landing, form and dial with the plan of its question. In the browser test, the answers
 of `fresh.js` must earn every mark, every trap must bring up its hint, and each lab is walked to the end by a
@@ -179,8 +182,8 @@ After a change to `book.js`, `book.css`, `sims.js`, `fresh.js`, `labs.js` or the
 5. Build. The build fails if the pages and the plan differ.
 6. For the site, its marking data goes into `site/data/` and its line into `site/data/index.json` (see
    [The site](#the-site)). Its fresh questions are kinds in `site/fresh.js`, one for each question of the
-   stairs that the page can mark, each with a function of the same name in `tools/fresh_answers.py` that
-   answers it from the printed code alone. Then run `check-site.js` and `test-site.js`, and change the `?v=`
+   stairs that can be set again with new numbers, each with a function of the same name in
+   `tools/fresh_answers.py` that answers it from the printed code alone. Then run `check-site.js` and `test-site.js`, and change the `?v=`
    stamp.
 
 ## Add a block party

@@ -747,6 +747,46 @@
   });
 
   kind('B2.4.3', {
+    id: 'small', q: 3, land: 1, form: 'Trace', tag: 'how the trace is kept', keeps: 'the row; selection sort', of: 60,
+    make: function (r) {
+      var n = 5, row, res, ends, quiet, tries = 0;
+      do { // one pass or two that swap nothing, and a row that is not yet in order after pass 2
+        row = startRow(r, n, 'mess');
+        res = SIMS.sorts.selection(row);
+        ends = res.events.filter(function (e) { return e.t === 'end'; });
+        quiet = ends.filter(function (e) { return !e.yes; }).length;
+        tries++;
+      } while ((quiet < 1 || quiet > 2 || sameList(res.rows[1], sorted(row))) && tries < 400);
+      var alt = SIMS.sorts.bubble(row), up = sorted(row), passes = range(1, n);
+      function before(k) { return k === 1 ? row : res.rows[k - 2]; }
+      var smalls = passes.map(function (k) {
+        var e = ends[k - 1], v = before(k)[e.j], rest = row.slice(e.i), stale = e.i + rest.indexOf(Math.min.apply(null, rest));   // stale: the answer of someone who still reads the row at the start
+        return num('`small` in pass ' + k, e.j, [[v, '`small` holds an index, not a size. ' + v + ' stands at index ' + e.j + '.'],
+          k > 1 && stale !== e.j ? [stale, 'That fits the row as it stood at the start. Earlier passes have changed it: use the row after pass ' + (k - 1) + '.'] : null]);
+      });
+      var swaps = passes.map(function (k) {
+        var e = ends[k - 1], was = before(k), says = 'In pass ' + k + ', `small` is ' + e.j + ' and `i` is ' + e.i;
+        return pick('pass ' + k + ' ends with', ['a swap', 'no swap'], e.yes ? 'a swap' : 'no swap', [e.yes
+          ? ['no swap', says + '. They differ, so line 9 swaps ' + was[e.i] + ' and ' + was[e.j] + '.']
+          : ['a swap', says + ', so line 8 skips the swap. ' + was[e.i] + ' is already in its place.']]);
+      });
+      function after(k) {
+        return seq('the row after pass ' + k, res.rows[k - 1], [[res.rows[k - 2], 'That is the row after pass ' + (k - 1) + '. Walk once more.'], [res.rows[k], 'That is the row after pass ' + (k + 1) + '. Stop one pass earlier.'],
+          [alt.rows[k - 1], 'That is the row after pass ' + k + ' of bubble sort.'], [up, AT_END + ' Stop after pass ' + k + '.']]);
+      }
+      return {
+        spec: { row: row },
+        stem: [P('Trace the printed `selection_sort` on this row of slippers by its variables. For `small`, write the value that it holds when the walk of the pass has ended, at line 8.'), pairsRow(row, 'The row at the start'), CODE('selection_sort', { fold: true })],
+        parts: [part('Selection sort on this row, passes 1 to ' + (n - 1), [smalls, swaps, [after(2), after(3)]],
+          { show: [TABLE(['pass', '`i`', '`small`', 'swap', 'the row after the pass'], passes.map(function (k) {
+            var e = ends[k - 1], was = before(k);
+            return [String(k), String(e.i), String(e.j), e.yes ? was[e.i] + ' and ' + was[e.j] : 'no swap', res.rows[k - 1].join(' ')];
+          }))] })]
+      };
+    }
+  });
+
+  kind('B2.4.3', {
     id: 'start', q: 5, land: 2, form: 'Predict', tag: 'the starting order', keeps: 'both sorts, and the number of pairs', of: 60,
     make: function (r) {
       var n = r.pick([5, 6, 7]), how = r.pick(['inorder', 'backwards', 'bigfirst', 'smalllast', 'oneswap', 'mess', 'mess', 'backwards', 'bigfirst', 'smalllast']), row = startRow(r, n, how);
@@ -762,6 +802,69 @@
         ]), part('Comparisons, whatever the start', [[num('by each sort, for ' + n + ' pairs', most, [[stop.looks, noFlag], [0, noFlag], [n - 1, 'That is pass 1 only. Add the passes: ' + terms + '.'],
           [n * n, 'Pass 1 makes ' + (n - 1) + ' comparisons, and each later pass makes one fewer.'], [b.swaps, 'Count the looks, not the swaps.']])]],
         { why: 'Count the times that a bigger size stands somewhere to the left of a smaller one: ' + b.swaps + '. Bubble sort repairs one of those with each swap. Selection sort swaps at most once in a pass: ' + s.swaps + ' here. Both make ' + terms + ' = ' + most + ' comparisons, because neither looks at how the row starts.' })]
+      };
+    }
+  });
+
+  // bubble sort with line 4 changed: the walk of pass p (counted from 0) makes looks(n, p) looks
+  var WALKS = {
+    far: { py: 'range(n - 1)', jv: 'i < n - 1', looks: function (n) { return n - 1; }, says: 'Every walk now goes to the end of the row.' },
+    short: { py: 'range(n - 2 - p)', jv: 'i < n - 2 - p', looks: function (n, p) { return n - 2 - p; }, says: 'Every walk now stops one look earlier.' },
+    past: { py: 'range(n - p)', jv: 'i < n - p', looks: function (n, p) { return n - p; } }
+  };
+  function bubbleWalks(row, looks) {
+    var a = row.slice(), n = a.length, made = 0, t;
+    for (var p = 0; p < n - 1; p++) {
+      for (var i = 0; i < looks(n, p); i++) {
+        if (i + 1 > n - 1) return { row: a, looks: made, stops: { pass: p + 1, i: i, index: i + 1 } };   // line 5 reads past the end of the row
+        made++;
+        if (a[i] > a[i + 1]) { t = a[i]; a[i] = a[i + 1]; a[i + 1] = t; }
+      }
+    }
+    return { row: a, looks: made };
+  }
+
+  kind('B2.4.3', {
+    id: 'walkend', q: 6, land: 2, form: 'Can or not?', tag: 'where each walk ends', keeps: 'the rest of bubble sort', of: 60,
+    make: function (r) {
+      var how = r.pick(['far', 'short']), w = WALKS[how], n = r.pick(how === 'far' ? [4, 5, 7, 8] : [4, 5, 6, 7]), row, up, tries = 0;
+      do { row = startRow(r, n, 'mess'); up = sorted(row); tries++; } while (row[n - 1] === up[n - 1] && tries < 50);   // the biggest pair does not start in the last place
+      var res = bubbleWalks(row, w.looks), most = n * (n - 1) / 2, ok = sameList(res.row, up), last = row[n - 1], edits = [['range(n - 1 - p)', w.py]];
+      var walks = 'There are still n ' + MINUS + ' 1 = ' + (n - 1) + ' walks, and each one now makes ' + (n - 1) + ' looks.';
+      var terms = range(0, n - 1).map(function (p) { return w.looks(n, p); }).filter(function (x) { return x > 0; }).join(' + ');
+      return {
+        spec: { row: row, edits: edits },
+        stem: [P('A classmate changes line 4 of `bubble_sort`. ' + w.says + ' The changed code runs on this row of slippers.'), pairsRow(row, 'The row at the start'),
+          CODE('bubble_sort', { edits: edits, java: [['i < n - 1 - p', w.jv]], cap: 'The changed line is marked' })],
+        parts: [part('The changed code on this row', [
+          [pick('does the row come out in order?', ['yes', 'no'], ok ? 'yes' : 'no', [ok
+            ? ['no', 'The extra looks compare pairs that are already in place. Nothing is swapped wrongly.']
+            : ['yes', 'No walk reaches the last place now, so ' + last + ' stays there. The biggest size, ' + up[n - 1] + ', belongs in that place.']])],
+          [num('comparisons made on these ' + n + ' pairs', res.looks, how === 'far'
+            ? [[most, 'That is the count of the printed code. Without `- p`, a later walk is no shorter than the first one.'], [n * (n - 1), walks], [n * n, walks]]
+            : [[most, 'That is the count of the printed code. Each walk is now one look shorter.'], [most - 1, 'Every walk loses a look, not only the first one.']])]
+        ], { why: how === 'far'
+          ? 'Each of the ' + (n - 1) + ' walks now makes ' + (n - 1) + ' looks: ' + (n - 1) + ' × ' + (n - 1) + ' = ' + res.looks + '. The ' + (res.looks - most) + ' extra looks compare pairs that are already in place, so they never swap.'
+          : 'The walks now make ' + terms + (n > 3 ? ' = ' + res.looks : '') + ' looks. None of them reaches the last place, so ' + last + ' never moves. The row comes out as ' + res.row.join(', ') + '.' })]
+      };
+    }
+  });
+
+  kind('B2.4.3', {
+    id: 'toofar', q: 7, land: 2, form: 'Sabo', tag: 'one number in line 4', keeps: 'the rest of bubble sort', bug: true,
+    list: [4, 5, 7, 8, 10, 12, 20, 50, 100],
+    make: function (r, n) {
+      var w = WALKS.past, s = bubbleWalks(range(0, n), w.looks).stops, edits = [['range(n - 1 - p)', w.py]], early = 'The very first walk already goes one look too far.';
+      return {
+        spec: { n: n, edits: edits },
+        stem: [P('Another classmate decides that the `- 1` in line 4 of `bubble_sort` is a typing slip, and deletes it. Sabo this version: follow it on any row of **' + n + ' pairs**. It stops with an error.'),
+          CODE('bubble_sort', { edits: edits, java: [['i < n - 1 - p', w.jv]], cap: 'The changed line is marked' })],
+        parts: [part('Where the changed code stops, on a row of ' + n + ' pairs', [
+          [num('it stops in pass', s.pass, [[2, early], [n - 1, early], [n, early]]),
+            num('when `i` is', s.i, [[n, 'The walk stops when `i` is ' + (n - 1) + '. That is when line 5 reads `a[i + 1]`, which is `a[' + n + ']`.'],
+              [n - 2, 'When `i` is ' + (n - 2) + ', line 5 reads `a[' + (n - 1) + ']`. That is the last pair, and it is still in the row.']])],
+          [num('the index that line 5 cannot read', s.index, [[n - 1, 'Index ' + (n - 1) + ' is the last one in a row of ' + n + ' pairs, and line 5 can read it. Line 5 also reads `a[i + 1]`.']])]
+        ], { why: 'A row of ' + n + ' pairs has the indexes 0 to ' + (n - 1) + '. In pass 1 the walk now goes on until `i` is ' + (n - 1) + ', and line 5 reads `a[i + 1]`, which is `a[' + n + ']`. No pair stands there. Python stops with an IndexError, and Java with an ArrayIndexOutOfBoundsException.' })]
       };
     }
   });
@@ -840,8 +943,35 @@
     }
   });
 
+  var COUNT = { 2: 'two', 3: 'three', 5: 'five', 10: 'ten' };
+  kind('B2.4.3', {
+    id: 'topk', q: 13, p: 'b', land: 3, form: 'Predict', tag: 'how much must be in order', keeps: 'selection sort',
+    list: (function () {
+      var out = [];
+      [100, 200, 400, 500, 800, 1000].forEach(function (n) { [2, 3, 5, 10].forEach(function (k) { if (!(n === 1000 && k === 3)) out.push([n, k]); }); });   // not the book's own
+      return out;
+    })(),
+    make: function (r, c) {
+      var n = c[0], k = c[1], some = k * (n - 1) - k * (k - 1) / 2, full = n * (n - 1) / 2;
+      var terms = k <= 3 ? range(1, k + 1).map(function (p) { return nf(n - p); }).join(' + ') : nf(n - 1) + ' + ' + nf(n - 2) + ' + … + ' + nf(n - k);
+      var edits = [['range(n - 1)', 'range(' + k + ')'], ['a[j] < a[small]', 'a[j] > a[small]']];
+      return {
+        spec: { n: n, top: k, edits: edits },
+        stem: [P('An arcade machine keeps the score of every game of the day, in no order. At closing time it shows only the **' + COUNT[k] + ' best scores**. Today there were **' + nf(n) + ' games**.'),
+          P('The machine uses `selection_sort` with two lines changed. Each pass now finds the biggest score that is left, and the sort stops after ' + COUNT[k] + ' passes.'),
+          CODE('selection_sort', { edits: edits, java: [['i < n - 1', 'i < ' + k], ['a[j] < a[small]', 'a[j] > a[small]']], cap: 'The two changed lines are marked' })],
+        parts: [part('Comparisons for ' + nf(n) + ' games', [
+          [num('the ' + COUNT[k] + ' passes', some, [[k * (n - 1), 'Each pass is one look shorter than the last: ' + terms + '.'],
+            [k * n, 'A pass over ' + nf(n) + ' scores makes ' + nf(n - 1) + ' comparisons, and each pass is one look shorter than the last.']])],
+          [num('the full sort', full, [[n * n, 'The passes get shorter: ' + nf(n - 1) + ' + ' + nf(n - 2) + ' + … + 1, which is ' + nf(n) + ' × ' + nf(n - 1) + ' ÷ 2.'],
+            [n * (n - 1), 'Each two scores are compared once: ' + nf(n) + ' × ' + nf(n - 1) + ' ÷ 2.']])]
+        ], { why: terms + ' = ' + nf(some) + '. The full sort makes ' + nf(full) + ' comparisons, about ' + nf(Math.round(full / some)) + ' times as many, and the machine shows the same ' + COUNT[k] + ' scores.' })]
+      };
+    }
+  });
+
   // ===================== B2.4.4 Recursion: functions that call themselves =====================
-  var PRINTS = { lunch: { base: 'makan!' }, wash: { base: 'water off' } };
+  var PRINTS = { lunch: { base: 'makan!', first: 'take off tier', last: 'put back tier' }, wash: { base: 'water off', first: 'wash floor', last: 'take sign' } };
   function lastWord(s) { return s.split(' ').pop(); }
   kind('B2.4.4', {
     id: 'where', q: 1, land: 1, form: 'Compare', tag: 'where the print sits', keeps: 'the base case and the call',
@@ -929,6 +1059,52 @@
             !stops && above.length && above.length < 4 ? [above, 'The test `n == 0` is not true for ' + above[above.length - 1] + ', so that call goes on and makes another.'] : null, [four.slice(1), 'Start with the first call: `n` is ' + nf(v) + '.']])],
           [pick('then', options, options[stops ? 0 : 1], [[options[stops ? 1 : 0], stops ? 'Write the values of `n` until the test in line 2 is true.' : 'Write the values of `n`: ' + list(four) + ' and so on. Is one of them exactly 0?']])]
         ], { why: why })]
+      };
+    }
+  });
+
+  // The three lines of the recursive case in every order but the printed one, which is ACB: A and B print, and C is the call
+  var ORDERS = ['ABC', 'BAC', 'BCA', 'CAB', 'CBA'];
+  function reordered(fn, n, order) { // what fn(n) prints with its three lines in that order
+    var w = PRINTS[fn], out = [];
+    (function go(k) {
+      if (k === 0) { out.push(w.base); return; }
+      order.split('').forEach(function (line) { if (line === 'C') go(k - 1); else out.push((line === 'A' ? w.first : w.last) + ' ' + k); });
+    })(n);
+    return out;
+  }
+  kind('B2.4.4', {
+    id: 'order', q: 7, land: 2, form: 'Gostan', tag: 'the direction of the question', keeps: 'the same three lines',
+    list: (function () {
+      var out = [];
+      [['lunch', 2], ['wash', 2], ['lunch', 3], ['wash', 3]].forEach(function (f) {
+        ORDERS.forEach(function (x, i) {
+          ORDERS.slice(i + 1).forEach(function (y) { if (!(f[0] === 'lunch' && f[1] === 2 && x === 'ABC' && y === 'CAB')) out.push([f[0], f[1], x, y]); });   // not the book's own pair
+        });
+      });
+      return out;
+    })(),
+    make: function (r, c) {
+      var fn = c[0], n = c[1], flip = r.bool(), orders = flip ? [c[3], c[2]] : [c[2], c[3]], w = PRINTS[fn], places = ['first', 'second', 'third'];
+      var outs = orders.map(function (o) { return reordered(fn, n, o); });
+      function read(name, order, lines) { // one output, read backwards: where the call stood, and which print stood before the other
+        var at = order.indexOf('C'), base = lines.indexOf(w.base), front = order.replace('C', '').charAt(0) === 'A' ? w.first : w.last, other = front === w.first ? w.last : w.first;
+        var where = base === 0 ? 'is the first line' : base === lines.length - 1 ? 'is the last line' : 'stands in the middle';
+        var so = at === 0 ? 'So every call called again before it printed anything.' : at === 2 ? 'So every call finished its two prints before it called.' : 'So every call printed one line, called, and printed its other line after that call came back.';
+        var hint = 'In ' + name + ', "' + w.base + '" ' + where + '. ' + so;
+        return {
+          f: [pick(name + ': the call was the', places, places[at], places.filter(function (p) { return p !== places[at]; }).map(function (p) { return [p, hint]; })),
+            pick(name + ': of the two prints, the first in the code was', [w.first, w.last], front, [[other, 'Find the two lines of one call, such as the two that end in ' + n + '. The one that is printed first stands first in the code.']])],
+          why: name + ': "' + w.base + '" ' + where + ', so the call was the ' + places[at] + ' of the three lines. "' + front + ' ' + n + '" is printed before "' + other + ' ' + n + '", so that print stood before the other.'
+        };
+      }
+      var X = read('X', orders[0], outs[0]), Y = read('Y', orders[1], outs[1]);
+      return {
+        spec: { fn: fn, n: n, x: outs[0], y: outs[1] },
+        stem: [P('Gostan means reverse. The three marked lines of `' + fn + '` were put in another order, and `' + fn + '(' + n + ')` printed X. A third order printed Y. Work back to the code.'),
+          CODE(fn, { mark: [5, 6, 7], jmark: [6, 7, 8], cap: 'The three lines of the recursive case, in the order of the book' }),
+          TABLE(['X', 'Y'], outs[0].map(function (line, i) { return [line, outs[1][i]]; }), 'What `' + fn + '(' + n + ')` printed')],
+        parts: [part('The order of the three lines', [{ f: X.f }, { f: Y.f }], { why: X.why + ' ' + Y.why })]
       };
     }
   });
