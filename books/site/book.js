@@ -146,7 +146,7 @@
     var t = String(raw == null ? '' : raw).trim().replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'"); // a phone types curly quotes
     if (t === '') return null;
     if (f.k === 'num') {
-      t = t.replace(/[\s,]/g, '').replace(/\u2212/g, '-');
+      t = t.replace(/[\s,]/g, '').replace(/[\u2212\u2013\u2014]/g, '-');   // a minus sign, or the dash that a phone's keyboard may put for it
       return /^-?\d+(\.\d+)?$/.test(t) ? parseFloat(t) : NaN;
     }
     if (f.k === 'pick') return parseInt(t, 10);
@@ -323,6 +323,13 @@
     return box;
   }
 
+  // The number pad of a phone may have no minus sign. Where a negative number is an answer of a question, or a slip
+  // that the page knows, every number box of that question gets the full keyboard, so that the keyboard does not say which box.
+  function signed(item) {
+    return (item.parts || []).some(function (p) { return (p.mk || []).some(function (mk) { return (mk.f || []).some(function (f) {
+      return f.k === 'num' && ((typeof f.a === 'number' && f.a < 0) || (f.lo != null && f.lo < 0) || (f.t || []).some(function (t) { return typeof t.v === 'number' && t.v < 0; }));
+    }); }); });
+  }
   function drawField(u, f, fk, raw, fs, last) {
     var lab = el('label', 'fld');
     add(lab, el('span', '', rich(f.l)));
@@ -344,7 +351,7 @@
       input.autocomplete = 'off';
       input.setAttribute('autocapitalize', 'off');
       input.spellcheck = false;
-      if (f.k === 'num') { input.inputMode = 'decimal'; if (String(f.a).length > 5) input.className = 'long'; }
+      if (f.k === 'num') { input.inputMode = signed(u.item) ? 'text' : 'decimal'; if (String(f.a).length > 5) input.className = 'long'; }
       if (f.k === 'seq' || f.k === 'own') input.className = 'wide';
       if (f.k === 'text') { // room for the longest answer that is expected, right or wrong, so that the width does not give the answer away
         var most = Math.max.apply(null, f.a.concat(f.d ? [f.d] : [], (f.t || []).map(function (t) { return String(t.v); })).map(function (a) { return a.length; }));

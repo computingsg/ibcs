@@ -1658,6 +1658,356 @@ def java_32(spec):
     return out
 
 
+# ----------------------------------------------------------------------------- B2.3.3
+LETTERS_PY = C3['py_letters']
+assert LETTERS_PY[0] == 'batter = 90' and LETTERS_PY[2] == 'while batter >= 20:', LETTERS_PY
+
+
+@functools.lru_cache(maxsize=None)
+def letters_run(bowl, test=None):
+    """The program of the first page with another bowl, and with another test in line 3 if one is given: the tests
+    asked, the passes, and the two numbers that it prints."""
+    lines = [f'batter = {bowl}'] + list(LETTERS_PY[1:])
+    if test is not None:
+        lines[2] = f'while {test}:'
+    run = printed.script(lines, limit=5000)
+    assert run['error'] is None and len(run['says']) == 1, (bowl, test, run['error'])
+    made, batter = (int(x) for x in run['says'][0].split())
+    asked, passes = run['ran'].count(3), run['ran'].count(4)
+    assert asked == passes + 1 and passes == made, (bowl, test, asked, passes, made)
+    return dict(asked=asked, passes=passes, made=made, batter=batter)
+
+
+def bowl_33(spec):
+    out, low = [], []
+    for bowl in spec['bowls']:
+        run = letters_run(bowl)
+        out += [run['asked'], run['passes'], run['made'], run['batter']]
+        if not run['passes']:
+            low.append(bowl)
+    assert len(low) == 1, spec
+    return out + [f'{low[0]} ml']
+
+
+DIFFERS_33 = {'even': 'for a bowl that is a multiple of 20 ml', 'rest': 'for a bowl that is not a multiple of 20 ml', 'none': 'for no bowl'}
+
+
+@functools.lru_cache(maxsize=None)
+def test_differs(test):
+    """The bowls of 20 ml or more for which a program with this test prints other numbers than the page's program."""
+    bowls = range(20, 241)
+    prints = lambda bowl, t: (letters_run(bowl, t)['made'], letters_run(bowl, t)['batter'])
+    apart = {b for b in bowls if prints(b, test) != prints(b, None)}
+    even = {b for b in bowls if b % 20 == 0}
+    kind = 'none' if not apart else 'even' if apart == even else 'rest' if apart == set(bowls) - even else None
+    assert kind, (test, sorted(apart)[:8])
+    return kind
+
+
+def test_33(spec):
+    out = []
+    for test in spec['tests']:
+        run = letters_run(spec['bowl'], test)
+        out += [run['made'], run['batter'], DIFFERS_33[test_differs(test)]]
+    return out
+
+
+JOBS_33 = {       # which loop suits a job, typed again here
+    'fold each of the 60 love letters in a tin': 'for', 'stick a label on each of 3 tins': 'for',
+    'add up the counts of four evenings': 'for', 'write a tag for each of 12 orders': 'for',
+    'toast a wafer until it is golden': 'while', 'scoop while the bowl holds a ladle or more': 'while',
+    'fan the charcoal until it glows': 'while', 'take orders until the batter runs out': 'while'}
+
+
+def loop_33(spec):
+    bowl, lines = spec['bowl'], list(C3['py_count'])
+    assert lines[0] == 'batter = 90', lines
+    run = printed.script([f'batter = {bowl}'] + lines[1:])
+    assert run['error'] is None and run['says'], run
+    wafer, left = (int(x) for x in run['says'][-1].split())
+    assert wafer == len(run['says'])                # the last value of the loop variable is also the number made
+    w = letters_run(bowl)
+    if left < 0:
+        fault = 'takes batter that the bowl does not hold'
+    elif w['made'] > wafer:
+        fault = 'stops with a ladle or more still in the bowl'
+    else:
+        assert (w['made'], w['batter']) == (wafer, left), (w, wafer, left)
+        fault = 'makes as many as the other program'
+    return [wafer, left, w['made'], w['batter'], fault] + [JOBS_33[job] for job in spec['jobs']]
+
+
+def py_values(header):
+    """The values that the variable of a Python counting loop takes, by running the header."""
+    m = re.fullmatch(r'for (\w+) in range\(\d+(, \d+){0,2}\):', header)
+    assert m, header
+    run = printed.script([header, f'    print({m.group(1)})'], limit=2000)
+    assert run['error'] is None, (header, run['error'])
+    return [int(x) for x in run['says']]
+
+
+def java_values(header, limit=200):
+    """Java's rule for a counting loop, written again in Python: the values that the variable takes. None when the
+    step is not a statement, so that Java does not compile the header. 'never' when the loop goes past the limit."""
+    m = re.fullmatch(r'for \(int (\w+) = (-?\d+); (\w+) (<=|>=|<|>) (-?\d+); (.+)\) \{', header)
+    assert m and m.group(1) == m.group(3), header
+    name, start, bound, step = m.group(1), int(m.group(2)), int(m.group(5)), m.group(6)
+    test = {'<': lambda v: v < bound, '<=': lambda v: v <= bound, '>': lambda v: v > bound, '>=': lambda v: v >= bound}[m.group(4)]
+    if step == name + '++':
+        move = lambda v: v + 1
+    elif step == name + '--':
+        move = lambda v: v - 1
+    elif re.fullmatch(name + r' \+= \d+', step):
+        move = lambda v: v + int(step.split()[-1])
+    elif re.fullmatch(name + r' = \d+', step):
+        move = lambda v: int(step.split()[-1])
+    else:
+        assert re.fullmatch(name + r' \+ \d+', step), header
+        return None
+    values, v = [], start
+    while test(v):
+        values.append(v)
+        if len(values) > limit:
+            return 'never'
+        v = move(v)
+    return values
+
+
+def header_33(spec):
+    out = []
+    for h in spec['headers']:
+        values = py_values(h['text']) if h['lang'] == 'Python' else java_values(h['text'])
+        assert isinstance(values, list) and values, h
+        out += [values[0], values[-1], len(values)]
+    return out
+
+
+def loop_pieces(lines):
+    """A program with one while loop at its left edge: the lines before it, its test, its body, the lines after it."""
+    at = [i for i, line in enumerate(lines) if line.startswith('while ')]
+    assert len(at) == 1 and lines[at[0]].endswith(':'), lines
+    end = at[0] + 1
+    while end < len(lines) and lines[end].startswith('    '):
+        end += 1
+    assert end > at[0] + 1, lines
+    return lines[:at[0]], lines[at[0]][6:-1], [line[4:] for line in lines[at[0] + 1:end]], lines[end:]
+
+
+def after_passes(lines, passes):
+    """What the names hold after this many passes of the loop. The test must be true before each of them."""
+    before, test, body, _ = loop_pieces(lines)
+    space = {}
+    exec('\n'.join(before), space)
+    for _ in range(passes):
+        assert eval(test, space), (lines, passes)
+        exec('\n'.join(body), space)
+    return space
+
+
+def line_33(spec):
+    lines, bowl = spec['lines'], spec['bowl']
+    page = [f'batter = {bowl}'] + list(LETTERS_PY[1:])
+    assert len(lines) == len(page) and lines != page and len([line for line in lines if line not in page]) <= 1, lines   # one change
+    two = after_passes(lines, 2)
+    out = [two['made'], two['batter']]
+    run = printed.script(lines, limit=4000)
+    if run['error'] == 'TooLong':
+        return out + ['never ends', after_passes(lines, 10)['batter']]
+    assert run['error'] is None and len(run['says']) == 1, run['error']
+    made, batter = (int(x) for x in run['says'][0].split())
+    same = (made, batter) == (letters_run(bowl)['made'], letters_run(bowl)['batter'])
+    return out + ['prints the same numbers' if same else 'prints other numbers', made, batter]
+
+
+def second_33(spec):
+    tin, lines = spec['tin'], spec['lines']
+    assert lines[2] == f'while batter >= 20 ___ made ___ {tin}:' and lines[:2] + lines[3:] == LETTERS_PY[:2] + LETTERS_PY[3:], lines
+
+    @functools.lru_cache(maxsize=None)
+    def run(bowl, join, sign):
+        r = printed.script([f'batter = {bowl}', lines[1], f'while batter >= 20 {join} made {sign} {tin}:'] + lines[3:], limit=20000)
+        if r['error'] == 'TooLong':         # a test that stays true: the loop never ends
+            return None
+        assert r['error'] is None and len(r['says']) == 1, (bowl, join, sign, r['error'])
+        return tuple(int(x) for x in r['says'][0].split())
+
+    def wanted(bowl):       # what Grandma asks for: a ladle at a time, never more than a tin, never from too little batter
+        made = min(tin, bowl // 20)
+        return made, bowl - 20 * made
+
+    trial = (20 * tin + 300, 20 * tin + 10, 20 * tin, 20 * (tin - 3) + 10, 15)
+    fits = [(join, sign) for join in ('and', 'or') for sign in ('<', '<=', '==', '>') if all(run(b, join, sign) == wanted(b) for b in trial)]
+    assert len(fits) == 1, fits
+    out = list(fits[0])
+    for bowl in spec['bowls']:
+        made, batter = run(bowl, *fits[0])
+        out += [made, batter, 'both at once' if made == tin and batter < 20 else 'the tin was full' if made == tin else 'the batter ran low']
+    cases = ((20 * tin + 300, True), (20 * tin + 10, True), (20 * (tin - 3) + 10, False))      # a bowl, and whether the tin is full at the end
+    options = [f'made == {tin}', 'batter < 20', f'made < {tin}', 'batter >= 20']
+    tells = [o for o in options if all(eval(o, dict(zip(('made', 'batter'), run(bowl, *fits[0])))) == full for bowl, full in cases)]
+    assert len(tells) == 1, tells
+    return out + tells
+
+
+RUN_ENVS = [dict(batter=b, made=m, n=n, plate=p, tins=t) for b in (0, 19, 20, 90) for m in (0, 59, 60) for n in (0, 1, 5) for p in ((), ('fish',)) for t in (0, 1, 3)]
+
+
+def body_runs(lang, text, env):
+    """Whether the body of a loop runs at least once when the names hold the values of env."""
+    if lang == 'Python':
+        run = printed.script([f'{k} = {list(v) if isinstance(v, tuple) else v!r}' for k, v in env.items()] + ['passes = 0', text, '    passes = passes + 1', '    break'])
+        assert run['error'] is None, (text, run['error'])
+        return run['names']['passes'] == 1
+    assert lang == 'Java', lang             # Java's rules, written again in Python
+    if text.startswith('do {'):
+        return True
+    ops = {'<': lambda a, b: a < b, '<=': lambda a, b: a <= b, '>': lambda a, b: a > b, '>=': lambda a, b: a >= b}
+    value = lambda word: env[word] if word in env else int(word)
+    m = re.fullmatch(r'while \((\w+) (<=|>=|<|>) (\w+)\) \{', text)
+    if m:
+        return ops[m.group(2)](value(m.group(1)), value(m.group(3)))
+    m = re.fullmatch(r'for \(int (\w+) = (\w+); \1 (<=|>=|<|>) (\w+); \1(\+\+|--)\) \{', text)
+    assert m, text
+    return ops[m.group(3)](value(m.group(2)), value(m.group(4)))
+
+
+@functools.lru_cache(maxsize=None)
+def can_skip(lang, text):
+    return not all(body_runs(lang, text, env) for env in RUN_ENVS)
+
+
+def runs_33(spec):
+    out = ['can' if can_skip(loop['lang'], loop['text']) else 'cannot' for loop in spec['loops']]
+    ask = spec['ask']
+    loop = spec['loops'][ask['loop'] - 1]
+    base = dict(batter=90, made=0, n=5, plate=('fish',), tins=3, colour=0)
+    assert body_runs(loop['lang'], loop['text'], base)
+    assert ask['o'][-1] == 'no value' and re.search(r'\b%s\b' % ask['name'], loop['text']), ask
+    value = lambda o: tuple(ast.literal_eval(o)) if o.startswith('[') else ast.literal_eval(o)
+    fits = [o for o in ask['o'][:-1] if not body_runs(loop['lang'], loop['text'], dict(base, **{ask['name']: value(o)}))]
+    assert len(fits) == (1 if out[ask['loop'] - 1] == 'can' else 0), (ask, fits)     # a loop that always runs has no such value
+    return out + (fits or ['no value'])
+
+
+TOP_33 = ['colour = 0', 'while colour < 100:', '    colour = colour + 40', 'print(colour)']     # the cousin's loop, as the page describes it
+
+
+def place_33(spec):
+    toast = list(C3['py_toast'])
+    assert spec['top'] == TOP_33 and toast[0] == 'colour = 0' and toast[2] == TOP_33[2], (spec['top'], toast)
+    out, apart = [], []
+    for start in spec['starts']:
+        row = []
+        for lines in (toast, TOP_33):
+            run = printed.script([f'colour = {start}'] + lines[1:], limit=2000)
+            assert run['error'] is None and len(run['says']) == 1, run['error']
+            row += [run['ran'].count(3), int(run['says'][0])]
+        out += row
+        apart.append((row[:2] != row[2:], start < 100))
+    assert all(differs == (not first_true) for differs, first_true in apart) and any(differs for differs, _ in apart), apart
+    return out + ['already false']
+
+
+def stove_33(spec):
+    lines, mended = spec['lines'], spec['mended']
+    kin(lines, C3['py_moulds'])
+    assert mended == lines[:4] + ['        if batter < 20:', '            break'] + lines[4:], mended
+    out = []
+    for program in (lines, mended):
+        run = printed.script(program, limit=5000)
+        assert run['error'] is None and len(run['says']) == 1, run['error']
+        out += [int(x) for x in run['says'][0].split()]
+        if program is lines:
+            out.append(run['ran'].count(3))
+    moulds = int(re.fullmatch(r'    for mould in range\((\d+)\):', lines[3]).group(1))
+    probe = printed.script([f'batter = {20 * (moulds + 1)}'] + mended[1:], limit=5000)       # a bowl that meets the break in its second round
+    assert probe['error'] is None and 6 in probe['ran'], probe
+    after = probe['ran'][probe['ran'].index(6) + 1]
+    return out + [{3: 'the inner loop only', 9: 'both loops'}[after]]
+
+
+def java_33(spec):
+    out = []
+    for row in spec['rows']:
+        m = re.fullmatch(r'for (\w+) in (range\([\d, ]+\)|plate|evenings):', row['py'])
+        assert m and row['java'].count('___') == len(row['options']), row
+        name, what = m.groups()
+        fits = []
+        for choice in itertools.product(*row['options']):
+            java = row['java']
+            for c in choice:
+                java = java.replace('___', c, 1)
+            if what.startswith('range'):
+                same = java_values(java) == py_values(row['py'])
+            else:       # a loop over a list: the type of an item, the item, a colon, the list
+                same = java == 'for (%s %s : %s) {' % ({'plate': 'String', 'evenings': 'int'}[what], name, what)
+            if same:
+                fits.append(choice)
+        assert len(fits) == 1, (row, fits)
+        out += list(fits[0])
+    return out
+
+
+HALF_PY = C3['py_half']
+assert HALF_PY[0] == 'left = 60' and HALF_PY[2] == 'while left > 1:', HALF_PY
+
+
+@functools.lru_cache(maxsize=None)
+def half_run(start):
+    run = printed.script([f'left = {start}'] + list(HALF_PY[1:]), limit=2000)
+    assert run['error'] is None and len(run['says']) == 1, (start, run['error'])
+    return tuple(int(x) for x in run['says'][0].split())
+
+
+def half_33(spec):
+    start, days = spec['start'], spec['days']
+    lasted, left = half_run(start)
+    tin = []
+    for day in range(1, lasted + 1):        # the same body, run for a fixed number of days
+        run = printed.script([f'left = {start}', HALF_PY[1], f'for day in range({day}):'] + list(HALF_PY[3:]))
+        assert run['error'] is None, run['error']
+        tin.append(run['names']['left'])
+    assert tin[-1] == left, (tin, left)
+    fits = [s for s in range(1, 400) if half_run(s) == (days, 1)]
+    assert fits and fits == list(range(fits[0], fits[-1] + 1)), fits
+    return [strs(tin), lasted, left, fits[0], fits[-1]]
+
+
+def knot_33(spec):
+    n, flower, knot = spec['n'], spec['flower'], spec['knot']
+    says = []
+    for program in spec['programs']:
+        kin(program, C3['py_garland_a'])
+        run = printed.script(program)
+        assert run['error'] is None and len(run['says']) == 1, run['error']
+        says.append(run['says'][0])
+    string, ring = flower + (knot + flower) * (n - 1), (flower + knot) * n
+    assert len(says) == 3 and says.count(string) == 1 and says.count(ring) == 1, (says, string, ring)
+    return [said(s) for s in says] + [string.count(knot), ring.count(knot), f'program {says.index(string) + 1}', f'program {says.index(ring) + 1}']
+
+
+def word_leads(word):
+    """Where the printed loop goes on after `continue` or `break`: with the next item, or below the loop."""
+    lines = list(C3['py_yusheng'])
+    assert lines[4].strip() == 'continue' and lines[2].startswith('for ') and lines[6].startswith('print'), lines
+    lines[4] = lines[4].replace('continue', word)
+    run = printed.script(lines)
+    assert run['error'] is None and 5 in run['ran'], run
+    return {3: 'this pass', 7: 'the whole loop'}[run['ran'][run['ran'].index(5) + 1]]
+
+
+def word_33(spec):
+    lines = spec['lines']
+    kin(lines, C3['py_yusheng'], free=(1,))
+    assert lines[0].startswith('plate = [') and lines[4].strip() == 'continue', lines
+    plate = ast.literal_eval(lines[0].split(' = ', 1)[1])
+    assert set(plate) <= set(C3['plate']) and len(set(plate)) == len(plate) >= 4, plate
+    as_printed = printed.script(lines)
+    gecko = printed.script(lines[:4] + [lines[4].replace('continue', 'break')] + lines[5:])
+    assert as_printed['error'] is None and gecko['error'] is None
+    return [int(as_printed['says'][0]), int(gecko['says'][0]), len(plate) - gecko['ran'].count(4), word_leads('continue'), word_leads('break')]
+
+
 KINDS = {
     'B2.1.1/ops': ops, 'B2.1.1/assign': assign, 'B2.1.1/shadow': shadow, 'B2.1.1/cents': cents, 'B2.1.1/battery': battery, 'B2.1.1/gostan': gostan_11,
     'B2.1.2/slice': slice_12, 'B2.1.2/find': find_12, 'B2.1.2/bot': bot, 'B2.1.2/nomark': nomark, 'B2.1.2/keep': keep, 'B2.1.2/gostan': gostan_12,
@@ -1667,6 +2017,8 @@ KINDS = {
     'B2.3.1/cup': cup_31, 'B2.3.1/swapped': swapped_31, 'B2.3.1/moved': moved_31, 'B2.3.1/pairs': pairs_31, 'B2.3.1/early': early_31, 'B2.3.1/turn': turn_31, 'B2.3.1/count': count_31,
     'B2.3.2/tests': tests_32, 'B2.3.2/first': first_32, 'B2.3.2/ifs': ifs_32, 'B2.3.2/order': order_32, 'B2.3.2/pupil': pupil_32, 'B2.3.2/nested': nested_32,
     'B2.3.2/bands': bands_32, 'B2.3.2/shuttle': shuttle_32, 'B2.3.2/days': days_32, 'B2.3.2/java': java_32,
+    'B2.3.3/bowl': bowl_33, 'B2.3.3/test': test_33, 'B2.3.3/loop': loop_33, 'B2.3.3/header': header_33, 'B2.3.3/line': line_33, 'B2.3.3/second': second_33, 'B2.3.3/runs': runs_33,
+    'B2.3.3/place': place_33, 'B2.3.3/stove': stove_33, 'B2.3.3/java': java_33, 'B2.3.3/half': half_33, 'B2.3.3/knot': knot_33, 'B2.3.3/word': word_33,
     'B2.2.2/ask': ask_22, 'B2.2.2/rolls': rolls_22, 'B2.2.2/past': past_22, 'B2.2.2/trail': trail_22, 'B2.2.2/cells': cells_22, 'B2.2.2/walks': walks_22,
     'B2.2.2/inside': inside_22, 'B2.2.2/players': players_22, 'B2.2.2/remove': remove_22, 'B2.2.2/lamps': lamps_22, 'B2.2.2/run': run_22, 'B2.2.2/rows': rows_22,
     'B2.2.3/calls': calls_23, 'B2.2.3/look': look_23, 'B2.2.3/sabo': sabo_23, 'B2.2.3/two': two_23, 'B2.2.3/gostan': gostan_23, 'B2.2.3/orders': orders_23, 'B2.2.3/keys': keys_23,

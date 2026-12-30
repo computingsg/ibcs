@@ -23,7 +23,7 @@ questions there as well, and floor 04 has two labs.
   (B2.3.1 sequence in four pages, B2.3.2 selection in six, B2.3.3 loops and B2.3.4 functions and modularization
   in eight each), the block party that mixes them, a key plan for each of the five, and the same front and
   last pages. The flats and the party are 28 pages of practice, on one paper for both levels. Its pages on the
-  site mark the book. Flats B2.3.1 and B2.3.2 have fresh questions as well. The other two flats do not have
+  site mark the book. Flats B2.3.1, B2.3.2 and B2.3.3 have fresh questions as well. Flat B2.3.4 does not have
   them yet.
 - [Blk B2, floor 04: Algorithms](booklets/same-same-but-different-blk-b2-floor-04.pdf): the first booklet, 46
   pages. A cover with the directory of the floor, the opener of the block, a guide to the estate, five flats
@@ -40,7 +40,7 @@ The QR code on a flat opens that flat's page on the site, such as
 [computing.sg/ibcs/books/?u=B2.4.2](https://computing.sg/ibcs/books/?u=B2.4.2). The learner types what is
 written in the book, and the page marks it: see [The site](#the-site). Four floors of Blk B2 are open, each
 with its flats and its block party: floors 01, 02 and 03 (four flats each) and floor 04 (five flats).
-The flats of floors 01, 02 and 04 and flats B2.3.1 and B2.3.2 also have fresh questions, and two flats of
+The flats of floors 01, 02 and 04 and flats B2.3.1 to B2.3.3 also have fresh questions, and two flats of
 floor 04 have a lab.
 [computing.sg/ibcs/books/](https://computing.sg/ibcs/books/) takes a door code and lists the samples and each
 booklet whose pages on the site are live.
@@ -166,8 +166,8 @@ the door code, types what is in the book and presses Check.
   stairs. Of the other 22, 16 turn on an answer in words, and six could get a kind later. Floor 02 has 31
   kinds and 2,101 questions, for 31 of the 44 questions on its four stairs. Of the other 13, eight turn on an
   answer in words, four ask for a line of Java, which can be typed in several ways, and one could get a kind later. Floor 03 has
-  17 kinds and 850 questions so far, for 17 of the 19 questions on the stairs of flats B2.3.1 and B2.3.2.
-  The other two are the exam-style questions of the two flats.
+  30 kinds and 1,599 questions so far, for 30 of the 33 questions on the stairs of flats B2.3.1 to B2.3.3.
+  The other three are the exam-style questions of the three flats.
 - **Labs.** A flat may have a lab, where a learner does what the printed code does, one step at a time.
   In "the corridor" (B2.4.2) the doors are closed: tap the door that the search reads, then say what the code
   does next, on doors in order and on the same doors jumbled. In "rows of four" (B2.4.3) there is one tap for
@@ -199,7 +199,10 @@ types each row again as a program shows a list, with brackets and quotes, and ex
 party it also loses one mark from each flat in turn and expects only that flat's window to stay dark. At the
 width of a phone (320 and 390 px), nothing may make a page wider than the screen: a row or a table that is
 too wide scrolls inside its own box. Code in a table may not be cut inside a word either: a table of long
-code is marked `stack`, and on a narrow screen each of its rows stands as a small card.
+code is marked `stack`, and on a narrow screen each of its rows stands as a small card. A box for a number
+asks a phone for its number pad. The number pad of an iPhone has no minus sign, so a question with a negative
+number among its answers or its traps asks for the full keyboard in all its number boxes, and the test
+checks which keyboard each box asks for.
 
 No fresh question has a stored answer to compare with, so each is answered twice. `fresh.js` works its
 answer out in the browser: with `sims.js` on floor 04, and with a few lines of JavaScript beside each kind

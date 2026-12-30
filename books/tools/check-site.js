@@ -377,9 +377,10 @@ const marking = Object.assign({}, count);   // what sections 2 to 4 counted, bef
       game: d2.py_game, floor: d2.py_floor, walk: d2.py_walk, walk_cols: d2.py_walk_cols, gecko: d2.py_gecko, poles: d1.py_poles,
       juice: c1.py_juice, juice_count: c1.py_count,
       situps: c2.py_situps, situps_long: c2.py_long, station: c2.py_station, nested_a: c2.py_nested_a, nested_b: c2.py_nested_b, monday: c2.py_monday,
+      letters: c3.py_letters, wafers: c3.py_count, toast: c3.py_toast, moulds: c3.py_moulds, half: c3.py_half, garland_a: c3.py_garland_a, garland_b: c3.py_garland_b, yusheng: c3.py_yusheng,
       count_dish: g1.py_count, has_repeat: g1.py_repeat, linear_search: g2.lin, binary_search: g2.py, bubble_sort: g3.py_bubble, selection_sort: g3.py_selection, bubble_sort_stop: g3.py_stop,
       lunch: g4.py_lunch, off: g4.py_off, back: g4.py_back, echo: g4.py_echo, wash: g4.py_wash, more: g5.py_more, side: g5.py_side, plates: g5.py_plates },
-    jv: { juice: c1.jv_juice, situps: c2.jv_situps, station: c2.jv_station, has_repeat: g1.jv_repeat, linear_search: g2.jlin, binary_search: g2.jv, bubble_sort: g3.jv_bubble, selection_sort: g3.jv_selection, bubble_sort_stop: g3.jv_stop, lunch: g4.jv_lunch, wash: g4.jv_wash, more: g5.jv_more }
+    jv: { juice: c1.jv_juice, situps: c2.jv_situps, station: c2.jv_station, letters: c3.jv_letters, wafers: c3.jv_count, toast: c3.jv_toast, has_repeat: g1.jv_repeat, linear_search: g2.jlin, binary_search: g2.jv, bubble_sort: g3.jv_bubble, selection_sort: g3.jv_selection, bubble_sort_stop: g3.jv_stop, lunch: g4.jv_lunch, wash: g4.jv_wash, more: g5.jv_more }
   };
   for (const lang of ['py', 'jv']) {
     if (!same(Object.keys(FRESH.code[lang]).sort(), Object.keys(pages[lang]).sort())) fail('site/fresh.js: its ' + lang + ' listings are ' + Object.keys(FRESH.code[lang]).sort().join(', ') + ', and this script knows ' + Object.keys(pages[lang]).sort().join(', '));

@@ -104,6 +104,12 @@ async function tickAll(page, id, but) {
 //   { key, how: 'unticked' } the point of that mark is left without a tick
 async function answer(page, id, item, spoil) {
   const all = fieldsOf(item);
+  // a phone's number pad may have no minus sign: a question with a negative number among its answers or traps offers the full keyboard in all its number boxes
+  const minus = all.some(x => x.f.k === 'num' && ((typeof x.f.a === 'number' && x.f.a < 0) || (x.f.lo != null && x.f.lo < 0) || (x.f.t || []).some(t => typeof t.v === 'number' && t.v < 0)));
+  for (const x of all) if (x.f.k === 'num') {
+    const mode = await page.locator(sel(id) + ' [data-fk="' + x.fk + '"]').evaluate(e => e.inputMode);
+    if (mode !== (minus ? 'text' : 'decimal')) throw new Error(id + ': the number box ' + x.fk + ' has the keyboard "' + mode + '"' + (minus ? ', which may lack the minus sign that an answer needs' : ''));
+  }
   for (const x of all) await type(page, id, x, right(x.f));
   const bad = spoil && spoil.how !== 'unticked' ? all.find(x => x.key === spoil.key && !x.f.guess) : null;
   if (spoil && spoil.how !== 'unticked' && !bad) throw new Error(id + ': no blank to spoil in ' + spoil.key);
