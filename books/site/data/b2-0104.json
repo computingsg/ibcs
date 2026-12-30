@@ -1503,7 +1503,11 @@
           },
           {
            "v": 10,
-           "say": "Line 10 runs once, after the loop. The screen is wrong long before that."
+           "say": "In the Python, line 10 runs once, after the loop. The screen is wrong long before that."
+          },
+          {
+           "v": 12,
+           "say": "In the Java, line 12 runs once, after the loop. The screen is wrong long before that."
           },
           {
            "v": 8,
@@ -1532,11 +1536,11 @@
      "why": "At the miss the level stays, where it should go to 0, and `best` is lost, where it should stay at 2."
     },
     {
-     "say": "Is line 10 at fault?",
+     "say": "Is the `return` line at fault?",
      "m": 1,
      "mk": [
       {
-       "pt": "No. Line 10 only hands back `best`, and `best` was already wrong after row 3. The fault acts at the miss."
+       "pt": "No. The `return` line only hands back `best`, and `best` was already wrong after row 3. The fault acts at the miss."
       }
      ],
      "p": "c"

@@ -53,14 +53,15 @@
       v(0.4mm)
     })
 })
-// the worked example as a strip of pictures: one frame for each call
+// the worked example as a strip of pictures: one frame for each call. Its heads use the numbers beside the listings,
+// because the line numbers differ between Python and Java
 #let film = {
   let frames = D.film
   let said(f) = if f.call == "push" { [#cond([PUSH], weight: 700, size: 7.2pt, track: 0.06em) #mono(f.item, size: 7.6pt, weight: 600)] } else { cond(upper(f.call), weight: 700, size: 7.2pt, track: 0.06em) }
   let gives(f) = if f.call == "push" { [] } else { text(size: 8.4pt)[gives #mono(f.item, size: 8.2pt, weight: 700)] }
   let over(body) = block(width: 100%, inset: (x: 1.2mm, bottom: 1.3mm), stroke: (bottom: 0.6pt + c.deep), align(center, text(size: 7.8pt, fill: c.deep, weight: 600, body)))
   block(width: 100%, above: 0.7em, below: 0.6em, grid(columns: (1fr,) * frames.len(), row-gutter: 1.5mm, column-gutter: 1.2mm, align: center + bottom,
-    grid.cell(colspan: 4, over[#num(1) lines 3 and 4, once for each stool]), over[#num(2) line 5], grid.cell(colspan: 4, over[#num(3) #num(4) lines 6 and 7, until the pile is empty]),
+    grid.cell(colspan: 4, over[#num(1) once for each stool]), over[#num(2) once], grid.cell(colspan: 4, over[#num(3) #num(4) until the pile is empty]),
     ..frames.map(said),
     ..frames.map(f => pile(f.pile, w: 13mm, ht: 10.4mm, d: 3.9mm, room: 4, size: 6.2pt)),
     ..frames.map(gives)))
@@ -150,7 +151,7 @@ The guests from doors #doors-in-words(D.leaving) leave in that order, and each s
   #part("b", m: 1)[Which helper only looked? #blank(w: 9mm) #h(3mm) The stack's word for that call: #blank(w: 22mm)]
 ]
 #Q(3, parts: true)[
-  The gecko counts the family's own stool too, and changes line 6 of the worked program to #k("for i in range(" + str(D.gecko_count) + "):").
+  The gecko counts the family's own stool too. In the Python of the worked program, it changes line~6 to #k("for i in range(" + str(D.gecko_count) + "):").
   #part("a", m: 1)[The program prints its first line and #blank(w: 9mm) lines of #k("return to"). Then it stops at line #blank(w: 9mm).]
   #part("b", m: 1)[Python says #k("IndexError: pop from empty list"). What is this error called for a stack, and why does it happen here? #ln(1)]
   #part("c", m: 1)[Java stops at the same call. The call that would have saved both programs: #blank(w: 24mm)]

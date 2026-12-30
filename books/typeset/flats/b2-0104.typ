@@ -248,7 +248,7 @@ The first version runs #k(E.log) once more, and the computer does the tracing, i
   #part("b", m: 1)[A classmate writes #k("jump == \"Y\"") in the Java. Java refuses the program before it runs. \ Which two types was it asked to compare? #blank(w: 22mm) and #blank(w: 22mm)]
 ]
 #Q(7, parts: true)[
-  A helper's version ends with #k("return level") on line 10. The helper tests it with one log, #k("YYNYYY"), gets 3, and says: tested, so it is correct.
+  A helper's version ends with #k("return level"). The helper tests it with one log, #k("YYNYYY"), gets 3, and says: tested, so it is correct.
   #part("a", m: 1)[Why like that? Why does this log give the right answer? #ln(1)]
   #part("b", m: 2)[A log of two jumps catches the bug: #blank(w: 14mm). It returns #blank(w: 9mm), and the rules say #blank(w: 9mm).]
 ]
@@ -291,7 +291,7 @@ The first version runs #k(E.log) once more, and the computer does the tracing, i
       part("a", m: 1)[The first wrong row is row #blank(w: 9mm). By the rules it says #blank(w: 20mm)]
       part("b", m: 1)[The helper changed line #blank(w: 9mm). It now says #blank(w: 40mm)]
     })
-  #part("c", m: 1)[The program returns 3. Line 10 hands that value back. Is line 10 at fault? Why? #ln(1)]
+  #part("c", m: 1)[The program returns 3. The `return` line hands that value back. Is that line at fault? Why? #ln(1)]
 ]
 #sec([Jio a friend], [set your own question], note: [Work out the answer first. Then swap books and mark each other's answers.])
 Sabo one line of the mended function. Give your friend two logs, and what your version returns for each. Your friend names the line.
