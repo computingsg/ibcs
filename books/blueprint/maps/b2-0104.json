@@ -1,0 +1,251 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. This plan holds no answers.",
+ "code": "B2.1.4",
+ "door": "B2-0104",
+ "title": "Debugging like a detective",
+ "level": "SL and HL",
+ "kind": "skill of practice",
+ "has_code": true,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": [
+  "B2.3.2",
+  "B2.3.3"
+ ],
+ "goals": [
+  "say what a program should give before looking at what it gives",
+  "fill in a trace table, and find the first row that breaks the rules",
+  "say what a print, a breakpoint and a step will show, and where",
+  "choose a test that tells one bug from another"
+ ],
+ "can": [
+  "find the first wrong row of a trace",
+  "place a print or a breakpoint",
+  "say which lines run, in order",
+  "choose a test that catches a bug"
+ ],
+ "shown_as": [
+  "picture",
+  "table",
+  "code",
+  "words",
+  "numbers"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Predict",
+   "dial": "the log of jumps",
+   "keeps": "the mended function",
+   "marks": 3,
+   "setting": "zero point by the block's own house rules, scored from a log of clean jumps and misses"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "the suspect: line 5 or line 7",
+   "keeps": "the wrong answer, 0 for both",
+   "marks": 3
+  },
+  {
+   "q": 3,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "the bug: two lines change places",
+   "keeps": "the trace table and its columns",
+   "marks": 3
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "where the print stands",
+   "keeps": "the first version and its log",
+   "marks": 3
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "one line of the mended function",
+   "keeps": "the two logs of the test",
+   "marks": 3,
+   "bug": true
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Translate",
+   "dial": "the language: Python or Java",
+   "keeps": "what each line does",
+   "marks": 3
+  },
+  {
+   "q": 7,
+   "landing": 2,
+   "form": "Why like that?",
+   "dial": "the test: a log that hides the bug",
+   "keeps": "the line `return level`",
+   "marks": 3
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Trace",
+   "dial": "the setting: hopscotch squares",
+   "keeps": "the hunt for the first difference",
+   "marks": 3,
+   "setting": "hopscotch in chalk at the void deck, nine squares and a stone on square 4"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Like that also can?",
+   "dial": "the tool: a breakpoint, not steps",
+   "keeps": "the mended function",
+   "marks": 3
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Gostan",
+   "dial": "the direction: from the screen back",
+   "keeps": "the print at the end of the loop",
+   "marks": 3
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "several dials at once: bug, tool, test",
+   "keeps": "the rope and its log",
+   "marks": 9,
+   "setting": "how many times the rope fell back to the ankles in one turn"
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Zhng it",
+   "marks": 2
+  },
+  {
+   "door": 9,
+   "form": "Can or not?",
+   "marks": 2,
+   "setting": "the 1,024 logs of ten jumps, which no block could test one by one"
+  },
+  {
+   "door": 10,
+   "form": "Compare",
+   "marks": 2
+  }
+ ],
+ "letters": [
+  {
+   "from": "B1.1.4",
+   "as": "Flowcharts",
+   "marks": 1
+  },
+  {
+   "from": "B2.1.3",
+   "as": "Exceptions",
+   "marks": 1
+  },
+  {
+   "from": "B2.4.2",
+   "as": "Binary search",
+   "marks": 1
+  },
+  {
+   "from": "B2.3.4",
+   "as": "Functions",
+   "marks": 0
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "no error message means no bug",
+   "caught_at": [
+    "worked example",
+    "Q8"
+   ]
+  },
+  {
+   "believes": "the bug is where the wrong value shows",
+   "caught_at": [
+    "Q3",
+    "Q10"
+   ]
+  },
+  {
+   "believes": "the same wrong answer means the same bug",
+   "caught_at": [
+    "Q2"
+   ]
+  },
+  {
+   "believes": "a bug is always a line that is wrong",
+   "caught_at": [
+    "worked example",
+    "Q8"
+   ]
+  },
+  {
+   "believes": "a print anywhere shows the fault",
+   "caught_at": [
+    "Q4"
+   ]
+  },
+  {
+   "believes": "one test that passes proves the code",
+   "caught_at": [
+    "Q5(b)",
+    "Q7"
+   ]
+  },
+  {
+   "believes": "a breakpoint ends the program",
+   "caught_at": [
+    "worked example",
+    "Q9"
+   ]
+  },
+  {
+   "believes": "`\"Y\"` and `'Y'` are the same in Java",
+   "caught_at": [
+    "Q6"
+   ]
+  }
+ ],
+ "settings": [
+  "zero point by the block's own house rules, scored from a log of clean jumps and misses",
+  "hopscotch in chalk at the void deck, nine squares and a stone on square 4",
+  "how many times the rope fell back to the ankles in one turn",
+  "the 1,024 logs of ten jumps, which no block could test one by one",
+  "a rope of rubber bands about four metres long, and the cry of zero point"
+ ],
+ "built_on_the_site": "Lesson B2.1.4 on the site hunts an average that says 912, lays out the toolkit as cards, sorts bugs into three families, traces bus-stop temperatures and print-debugs a count of passes. The flat points to them and does not repeat them: it hunts through one function of a rope game with planted bugs, and its method is the first difference between what the rules say and what the program does.",
+ "facts": [
+  {
+   "claim": "Zero point is played with a rope of rubber bands about 4 metres long. Players cross it and shout zero point, and the rope is raised after each round: ankles, knees, waist, shoulders, ears, then over the head.",
+   "source": "Families for Life: Blast to the Past with Traditional Games",
+   "seen_at": "2026-12-30",
+   "url": "https://familiesforlife.sg/pages/Activity/Blast-To-The-Past-with-Traditional-Games"
+  },
+  {
+   "claim": "In hopscotch a player throws a marker into a square, hops through the course without landing in that square, and picks the marker up on the way back. Zero point starts at the ankles and ends above the head.",
+   "source": "HealthHub: 5 Local Games to Bring You Back in Time",
+   "seen_at": "2026-12-30",
+   "url": "https://www.healthhub.sg/live-healthy/5-local-games-to-bring-you-back-in-time"
+  },
+  {
+   "claim": "In Singapore, children strung rubber bands together for a jumping game that some call yeh-yeh.",
+   "source": "National Heritage Board, Roots: Are You Game? How We Used to Play",
+   "seen_at": "2026-12-30",
+   "url": "https://www.roots.gov.sg/stories-landing/stories/are-you-game-how-we-used-to-play/story"
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "fix": [
+  8,
+  9
+ ],
+ "example": {
+  "long_log": "YYNYYYN",
+  "first_says": 5,
+  "log": "YNY",
+  "rules_say": 1,
+  "first_gives": 2,
+  "rows": [
+   [
+    "Y",
+    "1",
+    "1"
+   ],
+   [
+    "N",
+    "1",
+    "1"
+   ],
+   [
+    "Y",
+    "2",
+    "2"
+   ]
+  ],
+  "rules_levels": [
+   "1",
+   "0",
+   "1"
+  ],
+  "print_line": "print(jump, level, best)",
+  "pause_line": 5,
+  "third_pause": {
+   "level": "1",
+   "best": "1",
+   "jump": "\"Y\""
+  },
+  "steps": [
+   5,
+   4,
+   5
+  ],
+  "long_steps": 30
+ },
+ "py_zero": [
+  "def highest(jumps):",
+  "    level = 0",
+  "    best = 0",
+  "    for jump in jumps:",
+  "        if jump == \"Y\":",
+  "            level = level + 1",
+  "            best = max(best, level)",
+  "        else:",
+  "            level = 0",
+  "    return best"
+ ],
+ "jv_zero": [
+  "static int highest(String jumps) {",
+  "    int level = 0;",
+  "    int best = 0;",
+  "    for (char jump : jumps.toCharArray()) {",
+  "        if (jump == 'Y') {",
+  "            level = level + 1;",
+  "            best = Math.max(best, level);",
+  "        } else {",
+  "            level = 0;",
+  "        }",
+  "    }",
+  "    return best;",
+  "}"
+ ],
+ "py_prints": [
+  "def highest(jumps):",
+  "    level = 0",
+  "    best = 0",
+  "    for jump in jumps:",
+  "        if jump == \"Y\":",
+  "            level = level + 1",
+  "            best = max(best, level)",
+  "            print(\"A\", jump, level, best)",
+  "        print(\"B\", jump, level, best)",
+  "    print(\"C\", jump, level, best)",
+  "    return best"
+ ],
+ "py_hop": [
+  "marker = 4",
+  "square = 1",
+  "while square < 9:",
+  "    if square != marker:",
+  "        print(\"hop\", square)",
+  "    square = square + 1",
+  "print(\"turn round\")"
+ ],
+ "py_falls": [
+  "def falls(jumps):",
+  "    level = 0",
+  "    count = 0",
+  "    for jump in jumps:",
+  "        if jump == \"Y\":",
+  "            level = level + 1",
+  "        else:",
+  "            count = count + 1",
+  "            level = 0",
+  "    return count"
+ ],
+ "jv_falls": [
+  "static int falls(String jumps) {",
+  "    int level = 0;",
+  "    int count = 0;",
+  "    for (char jump : jumps.toCharArray()) {",
+  "        if (jump == 'Y') {",
+  "            level = level + 1;",
+  "        } else {",
+  "            count = count + 1;",
+  "            level = 0;",
+  "        }",
+  "    }",
+  "    return count;",
+  "}"
+ ]
+}
