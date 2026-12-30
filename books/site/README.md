@@ -55,7 +55,7 @@ A blank has a kind `k`, a label `l` and an answer `a`:
 | --- | --- | --- |
 | `num` | A number | `lo` and `hi` for a range that is accepted, `also` for more ranges, `u` for a unit, `d` for how to show it |
 | `pick` | The indexes of the right options | `o`, the options |
-| `text` | The spellings that are accepted | Spaces and capital letters are ignored, unless `exact: true`: then both count, and an answer that differs only in them brings up a hint |
+| `text` | The spellings that are accepted | Spaces and capital letters are ignored, unless `exact: true`: then both count, and an answer that differs only in them brings up a hint. The box is as wide as the longest answer that is expected, right or wrong. `w` (`long` or `wide`) sets the width where the boxes of one question would still differ with their answers, and so give something away |
 | `seq` | A row of items, in order | Typed with spaces or commas between them. Capital letters are ignored. With `set: true` the order does not count |
 | `own` | An example of a right row | The learner makes up a row. `sim` names a function in `sims.js`, which runs the printed code on it. `want` is what must come out, and `tell` is the sentence that reports it |
 
@@ -72,7 +72,9 @@ that it follows (`q`, and `p` when it follows one part), its landing, form, `tag
 questions it has (`of`). `FRESH.make(code, id, n)` makes question `n` of a kind: `{ n, of, spec, stem, parts }`.
 
 - `stem` is a list of blocks, drawn before the parts. A code block may carry `fold` (the listing is folded
-  away until it is asked for) and `java` (the same listing in Java, behind a switch).
+  away until it is asked for) and `java` (the same listing in Java, behind a switch). A `row` block draws its
+  `cells` in boxes: `what` is `doors`, `items`, `chars` (a string on a ruler: one character in each box, a grey
+  box for a space, and the position under each box) or `letters` (the same with no positions).
 - `parts` are parts as above, with blanks only. A question that needs a point to be ticked stays in the book.
 - `spec` is the question as plain data: the row, the target, the changed line. It is all that
   `tools/fresh_answers.py` is given when it answers the question again.
@@ -99,4 +101,5 @@ node books/tools/check-site.js              # the data against the plans; sims.j
 node books/tools/test-site.js               # every open page, the landing page and the keyboard, in a browser
 node books/tools/test-site.js B2.4 keys     # only the block party and the keyboard test
 node books/tools/test-site.js fresh labs    # only the fresh questions and the labs
+node books/tools/test-site.js phone         # every page at the width of a phone: nothing is wider than the screen
 ```

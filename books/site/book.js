@@ -35,13 +35,14 @@
   // text from the data: `code` between backticks, **bold** between stars; everything else is plain text
   function rich(s) {
     var f = document.createDocumentFragment();
+    var code = function (x) { return el('code', x.length <= 18 ? 'whole' : '', x.slice(1, -1)); }; // a short piece of code is not broken at its spaces
     String(s).split(/(`[^`]+`|\*\*[^*]+\*\*)/).forEach(function (bit) {
       if (!bit) return;
-      if (bit.charAt(0) === '`') f.appendChild(el('code', '', bit.slice(1, -1)));
+      if (bit.charAt(0) === '`') f.appendChild(code(bit));
       else if (bit.slice(0, 2) === '**') { // bold, which may hold code
         var b = el('strong');
         bit.slice(2, -2).split(/(`[^`]+`)/).forEach(function (x) {
-          if (x) b.appendChild(x.charAt(0) === '`' ? el('code', '', x.slice(1, -1)) : document.createTextNode(x));
+          if (x) b.appendChild(x.charAt(0) === '`' ? code(x) : document.createTextNode(x));
         });
         f.appendChild(b);
       } else f.appendChild(document.createTextNode(bit));
@@ -342,9 +343,10 @@
       input.spellcheck = false;
       if (f.k === 'num') { input.inputMode = 'decimal'; if (String(f.a).length > 5) input.className = 'long'; }
       if (f.k === 'seq' || f.k === 'own') input.className = 'wide';
-      if (f.k === 'text') { // room for the longest answer that is accepted
-        var most = Math.max.apply(null, f.a.concat(f.d ? [f.d] : []).map(function (a) { return a.length; }));
-        if (most > 16) input.className = 'wide'; else if (most > 9) input.className = 'long';
+      if (f.k === 'text') { // room for the longest answer that is expected, right or wrong, so that the width does not give the answer away
+        var most = Math.max.apply(null, f.a.concat(f.d ? [f.d] : [], (f.t || []).map(function (t) { return String(t.v); })).map(function (a) { return a.length; }));
+        if (f.w) input.className = f.w;   // the data sets the width where boxes of one question would still differ
+        else if (most > 16) input.className = 'wide'; else if (most > 9) input.className = 'long';
       }
       input.value = raw;
     }
@@ -465,14 +467,21 @@
     }
     return box;
   }
-  // a row of doors, pairs or items, each with its index below it
+  // a row of doors, pairs or items, each with its index below it.
+  // "chars" is a string on a ruler: one character in each box, a grey box for a space, the position below.
+  // "letters" is the same with no positions, for a learner who must count them.
   function strip(cells, what) {
+    var text = what === 'chars' || what === 'letters';
     var ol = el('ol', 'strip ' + (what || 'doors'));
-    cells.forEach(function (c, i) { add(ol, el('li', '', [el('span', 'v', String(c)), el('span', 'i', [el('span', 'vh', ', index '), String(i)])])); });
-    var wrap = el('div', 'stripwrap', ol);
-    wrap.tabIndex = 0;   // it scrolls sideways on a narrow screen, so the keyboard must reach it
+    cells.forEach(function (c, i) {
+      var v = el('span', c === ' ' ? 'v sp' : 'v', c === ' ' ? el('span', 'vh', 'space') : String(c));
+      add(ol, el('li', '', what === 'letters' ? v : [v, el('span', 'i', [el('span', 'vh', text ? ', position ' : ', index '), String(i)])]));
+    });
+    var wrap = el('div', text ? 'stripwrap ruler' : 'stripwrap', ol);
+    if (!text) wrap.tabIndex = 0;   // it scrolls sideways on a narrow screen, so the keyboard must reach it. A ruler wraps
     wrap.setAttribute('role', 'group');
-    wrap.setAttribute('aria-label', (what === 'pairs' ? 'The row' : what === 'items' ? 'The list' : 'The corridor') + ', from left to right');
+    wrap.setAttribute('aria-label', text ? 'The text, one character in each box' + (what === 'chars' ? ', with its position' : '')
+      : (what === 'pairs' ? 'The row' : what === 'items' ? 'The list' : 'The corridor') + ', from left to right');
     return wrap;
   }
 
@@ -786,7 +795,7 @@
     var FRESH = window.SSBD_FRESH;
     if (!fs.fresh || typeof fs.fresh !== 'object') fs.fresh = {};
     add(root, el('div', 'how', [el('h2', '', 'Fresh questions'), el('ol', '', [
-      el('li', '', 'Each kind follows one question of the stairs: the same idea, with new numbers.'),
+      el('li', '', 'Each kind follows one question of the stairs: the same idea, with new values.'),
       el('li', '', ['Work it out on paper, type your answers and press ', el('strong', '', 'Check'), '. Then take another one.']),
       el('li', '', 'Three right in a row at the first check: that kind is yours. Go on to the next.')
     ]), el('p', 'soft', 'Questions with no kind here stay in the book: most of them are answered in words. Your answers stay in this browser. They are not sent anywhere.')]));

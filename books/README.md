@@ -27,8 +27,8 @@ two typeset samples, and the pages on the site that mark both floors. Floor 04 h
 The QR code on a flat opens that flat's page on the site, such as
 [computing.sg/ibcs/books/?u=B2.4.2](https://computing.sg/ibcs/books/?u=B2.4.2). The learner types what is
 written in the book, and the page marks it: see [The site](#the-site). Two floors of Blk B2 are open, each
-with its flats and its block party: floor 01 (four flats) and floor 04 (five flats). On floor 04 each flat's
-page also has fresh questions, and two flats have a lab. Floor 01 has no fresh questions yet.
+with its flats and its block party: floor 01 (four flats) and floor 04 (five flats). Each flat's page also
+has fresh questions, and two flats of floor 04 have a lab.
 [computing.sg/ibcs/books/](https://computing.sg/ibcs/books/) takes a door code and lists the samples and each
 booklet whose pages on the site are live.
 
@@ -142,12 +142,13 @@ the door code, types what is in the book and presses Check.
   A flat's window lights when its stairs are marked. A block party says which flat each mark came from, and
   the window of a flat lights there only when every mark from that flat is won.
 - **Fresh questions.** A flat's page has a second tab, "Fresh questions". Each kind follows one question of
-  the stairs whose answer the page can mark: the same idea with new numbers, and the same landing, form and
+  the stairs whose answer the page can mark: the same idea with new values, and the same landing, form and
   dial as in the plan. The page makes a question from its number alone, so No. 7 of a kind is the same
   question for everyone, and no answer is stored anywhere. Three right in a row at the first check is the
   sign to move on. Floor 04 has 36 kinds and 1,934 questions, for 35 of the 61 questions on its five stairs.
   The other 26 stay in the book: most of them turn on an answer in words, and three would need a graph, a
-  line of code or decimals.
+  line of code or decimals. Floor 01 has 22 kinds and 1,128 questions, for 22 of the 44 questions on its four
+  stairs. Of the other 22, 16 turn on an answer in words, and six could get a kind later.
 - **Labs.** A flat may have a lab, where a learner does what the printed code does, one step at a time.
   In "the corridor" (B2.4.2) the doors are closed: tap the door that the search reads, then say what the code
   does next, on doors in order and on the same doors jumbled. In "rows of four" (B2.4.3) there is one tap for
@@ -169,22 +170,29 @@ node books/tools/test-site.js           # every open page in a real browser (nee
 node books/tools/test-site.js B2.4.3    # the marking page of one flat or party
 node books/tools/test-site.js fresh     # the fresh questions of every flat ("fresh B2.4.3" for one)
 node books/tools/test-site.js labs      # both labs, walked to the end
+node books/tools/test-site.js phone     # every page at 320 and 390 px: nothing is wider than the screen
 ```
 
 The browser test types every stored answer into the real page and expects full marks, tries every trap and
 expects its hint, answers everything wrong and expects no marks and no answer before it is asked for. For a
-party it also loses one mark from each flat in turn and expects only that flat's window to stay dark.
+party it also loses one mark from each flat in turn and expects only that flat's window to stay dark. At the
+width of a phone (320 and 390 px), nothing may make a page wider than the screen: a row or a table that is
+too wide scrolls inside its own box.
 
-No fresh question has a stored answer to compare with, so each is answered twice. `fresh.js` works its answer
-out in the browser with `sims.js`. `check-site.js` then makes every question of every kind and hands each to
+No fresh question has a stored answer to compare with, so each is answered twice. `fresh.js` works its
+answer out in the browser: with `sims.js` on floor 04, and with a few lines of JavaScript beside each kind
+on floor 01. `check-site.js` then makes every question of every kind and hands each to
 `tools/fresh_answers.py`, which knows nothing of the first way: it reads the printed listings from
-`typeset/gen/`, changes the lines that the question changes, and runs them in Python. For a trace it reads the
-variable from the listing as it runs, and for a question that works backwards from an output it runs the
-listing with its lines in every order and finds the one order that prints that output. The two must agree on
-every blank. The check also compares the listings that the page shows, in Python and in Java, with the printed
-ones, and each kind's landing, form and dial with the plan of its question. In the browser test, the answers
-of `fresh.js` must earn every mark, every trap must bring up its hint, and each lab is walked to the end by a
-script that works out the steps for itself.
+`typeset/gen/`, changes the lines that the question changes, and runs them in Python. For a trace it reads
+the variable from the listing as it runs, and for a question that works backwards from an output it runs the
+listing with its lines in every order and finds the one order that prints that output. The listings of floor
+01 are whole programs, so there it runs the program and reads what it prints, the line where it stops, and
+what each name holds after each line. Where a question hides a changed line and shows only the screen, it
+tries every change in a list of changes that a helper might make, and the changes that give that screen must
+all be on one line. The two must agree on every blank. The check also compares the listings that the page
+shows, in Python and in Java, with the printed ones, and each kind's landing, form and dial with the plan of
+its question. In the browser test, the answers of `fresh.js` must earn every mark, every trap must bring up
+its hint, and each lab is walked to the end by a script that works out the steps for itself.
 
 After a change to `book.js`, `book.css`, `sims.js`, `fresh.js`, `labs.js` or the data, change the `?v=` stamp in
 `index.html`.

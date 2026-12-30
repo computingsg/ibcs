@@ -1,8 +1,9 @@
-/* Fresh questions for the flats of Blk B2 floor 04.
-   Each kind follows one question of a flat's stairs: the same form and the same dial, with new numbers.
+/* Fresh questions for the flats of Blk B2 floors 01 and 04.
+   Each kind follows one question of a flat's stairs: the same form and the same dial, with new values.
    A question is made from its number alone, so "No. 7" of a kind is the same question for everyone, and
-   tools/check-site.js can check every one of them before the page is published: the answers here come from
-   site/sims.js, and tools/fresh_answers.py works them out again by running the printed Python.
+   tools/check-site.js can check every one of them before the page is published. The answers of floor 04 come
+   from site/sims.js, and those of floor 01 from the few lines of JavaScript beside each kind. For both floors
+   tools/fresh_answers.py works every answer out again by running the printed Python.
    A question is { n, of, spec, stem: [BLOCK], parts: [PART] }: the same parts and blanks as in site/data, so
    the page marks it the same way. "spec" is what fresh_answers.py needs to answer it without this file. */
 (function (root) {
@@ -28,7 +29,19 @@
     wash: ['def wash(floor):', '    if floor == 0:', '        print("water off")', '        return', '    print("wash floor", floor)', '    wash(floor - 1)', '    print("take sign", floor)'],
     more: ['def more(empties):', '    if empties < 10:', '        return 0', '    cans = empties // 10', '    return cans + more(cans + empties % 10)'],
     side: ['def side(a, b):', '    if b == 0:', '        return a', '    return side(b, a % b)'],
-    plates: ['def plates(dishes, take):', '    if take == 0 or take == dishes:', '        return 1', '    with_it = plates(dishes - 1, take - 1)', '    without = plates(dishes - 1, take)', '    return with_it + without']
+    plates: ['def plates(dishes, take):', '    if take == 0 or take == dishes:', '        return 1', '    with_it = plates(dishes - 1, take - 1)', '    without = plates(dishes - 1, take)', '    return with_it + without'],
+    // floor 01: programs and functions of four flats
+    tally: ['total = 0', '', 'def add(boxes):', '    global total', '    cost = boxes * 68.80', '    total = total + boxes', '    return cost', '', 'first = add(2)', 'second = add(4)', 'print(total, second)'],
+    early: ['price = 68.80', 'early = price', 'price = price + 4', 'boxes = 2', 'boxes = boxes + boxes'],
+    battery: ['battery = 80', '', 'def play(minutes):', '    drain = minutes // 5', '    left = battery - drain', '    return left', '', 'after = play(32)', 'print(battery, after)'],
+    mark: ['line = "07:06 #10-123: Not me."', 'cut = line.find(": ")', 'unit = line[6:cut]', 'message = line[cut + 2:]', 'floor = unit[1:3]', 'label = "floor " + floor', 'print(line.replace(unit, label))', 'print(message.upper())'],
+    careful: ['lines = ["10", "8", "$20", "", "ten", "6"]', 'total = 0', 'skipped = 0', 'for line in lines:', '    try:', '        amount = int(line)', '        total = total + amount', '    except ValueError:', '        skipped = skipped + 1', '    finally:', '        print(total)', 'print("skipped", skipped)'],
+    outside: ['lines = ["10", "8", "$20", "", "ten", "6"]', 'total = 0', 'skipped = 0', 'try:', '    for line in lines:', '        amount = int(line)', '        total = total + amount', 'except ValueError:', '    skipped = skipped + 1', 'print(total, skipped)'],
+    sweets: ['sweets = 24', 'children = 5', 'print("open the tin")', 'try:', '    each = sweets // children', '    print("each child gets", each)', 'except ZeroDivisionError:', '    print("nobody came")', 'finally:', '    print("close the tin")', 'print("lights off")'],
+    way_1: ['def way_1(text):', '    if text.isdigit():', '        return int(text)', '    return "Type a number."'],
+    way_2: ['def way_2(text):', '    try:', '        return int(text)', '    except ValueError:', '        return "Type a number."'],
+    highest: ['def highest(jumps):', '    level = 0', '    best = 0', '    for jump in jumps:', '        if jump == "Y":', '            level = level + 1', '            best = max(best, level)', '        else:', '            level = 0', '    return best'],
+    prints: ['def highest(jumps):', '    level = 0', '    best = 0', '    for jump in jumps:', '        if jump == "Y":', '            level = level + 1', '            best = max(best, level)', '            print("A", jump, level, best)', '        print("B", jump, level, best)', '    print("C", jump, level, best)', '    return best']
   };
   var JV = { // the Java that the book prints beside the Python
     has_repeat: ['static boolean hasRepeat(String[] dishes) {', '    int n = dishes.length;', '    for (int i = 0; i < n; i++) {', '        for (int j = i + 1; j < n; j++) {', '            if (dishes[i].equals(dishes[j])) {', '                return true;', '            }', '        }', '    }', '    return false;', '}'],
@@ -124,6 +137,25 @@
     var t = traps(null, wrong, function (v) { return answers.indexOf(v) < 0; });
     if (t.length) f.t = t;
     return f;
+  }
+  // text that a program holds or prints, as a learner types it
+  function loose(t) { return String(t).toLowerCase().replace(/\s+/g, '').replace(/[×·]/g, '*').replace(/²/g, '^2').replace(/\u2212/g, '-').replace(/÷/g, '/'); } // the form in which the page compares typed text
+  function tidy(t) { return String(t).trim().replace(/\s+/g, ' '); }   // the form where capital letters and spaces count
+  // forms: every way of typing the answer. strict: capital letters and spaces count, when the answer has any
+  function words(l, forms, wrong, shown, strict) {
+    var exact = !!strict && forms.some(function (a) { return loose(a) !== tidy(a); }), form = exact ? tidy : loose;
+    var f = text(l, forms.map(form), (wrong || []).map(function (w) { return w && w[0] === tidy(w[0]) ? [form(w[0]), w[1]] : null; }), String(shown).replace(/^-(?=\d)/, MINUS));
+    if (exact) f.exact = true;
+    return f;
+  }
+  function said(l, value, wrong, strict) { return words(l, [value], wrong, value, strict); }   // what a program prints
+  function held(l, value, wrong, strict) { return words(l, [value, '"' + value + '"', "'" + value + "'"], wrong, value, strict); }   // a piece of text: with its quotes or without
+  // text blanks whose boxes must not differ in width, because the width would say which answer is which
+  function sameWidth(blanks) {
+    var most = 0, texts = blanks.filter(function (f) { return f.k === 'text'; });
+    texts.forEach(function (f) { f.a.concat(f.d ? [f.d] : [], (f.t || []).map(function (t) { return String(t.v); })).forEach(function (a) { most = Math.max(most, a.length); }); });
+    if (most > 9) texts.forEach(function (f) { f.w = most > 16 ? 'wide' : 'long'; });
+    return blanks;
   }
   function part(say, marks, more) { // marks: the things to mark. Each is a list of blanks, or { f: blanks, why: the working }
     var p = { say: say, m: marks.length, mk: marks.map(function (m) { return Array.isArray(m) ? { f: m } : m; }) }, key;
@@ -1285,6 +1317,951 @@
           [num('calls that are a base case', v, [[p.calls, 'That counts every call. Count only the ones that return 1 at line 3.'], [2, 'Line 2 has two tests, and many calls pass one of them.']])],
           [num('calls made in all', p.calls, [[v, 'That counts the base cases only. Count the calls above them too.'], [2 * v, 'One fewer. Above ' + v + ' base cases stand ' + (v - 1) + ' calls that each made two calls.']])]
         ], { why: 'Every base case returns 1, and the 1s are added on the way up. So the answer, ' + v + ', is also the number of base cases. Each of the other calls makes two calls, and that gives ' + v + ' ' + MINUS + ' 1 = ' + (v - 1) + ' of them: ' + p.calls + ' calls in all.' })]
+      };
+    }
+  });
+
+  // ===================== B2.1.1 Variables, data types and scope =====================
+  // The answers of floor 01 are worked out by the few lines beside each kind, and tools/fresh_answers.py runs the Python itself.
+  function pyFloat(x) { return Number.isInteger(x) ? x + '.0' : String(x); }   // a decimal, as Python prints it
+  function pr(code) { return '`print(' + code + ')`'; }
+  var COPY = 'Line 2 copied the value that `price` held at that moment. After that the two names are separate, so line 3 changes `price` only.';
+
+  kind('B2.1.1', {
+    id: 'ops', q: 1, land: 1, form: 'Predict', tag: 'the type of the operands', keeps: 'the symbols `+`, `*`, `/`, `//` and `%`', of: 60,
+    make: function (r) {
+      var a = r.int(2, 9), b, t = r.int(2, 4), k = r.pick([2, 4, 5, 8]), n, whole = r.bool(0.3);
+      do { b = r.int(2, 9); } while (b === a);
+      do { n = r.int(11, 49); } while ((n % k === 0) !== whole || (n === 23 && k === 4));
+      var full = Math.floor(n / k), rest = n % k, q = n / k, joined = String(a) + b, rep = new Array(t + 1).join(String(a));
+      var e = [a + ' + ' + b, '"' + a + '" + "' + b + '"', a + ' * ' + t, '"' + a + '" * ' + t, n + ' / ' + k, n + ' // ' + k, n + ' % ' + k];
+      var repeats = 'Text times a number repeats the text: ' + t + ' copies of "' + a + '".';
+      var div = whole
+        ? said(pr(e[4]), pyFloat(q), [[String(q), '`/` always gives a decimal in Python, also when nothing is left over. It prints ' + pyFloat(q) + '.']])
+        : num(pr(e[4]), q, [[full, '`/` keeps the part after the point. `//` is the one that drops it.'], [rest, 'That is what is left over. `/` divides, and keeps the part after the point.']]);
+      return {
+        spec: { exprs: e },
+        stem: [P('Predict what each line prints. The last three lines pack **' + n + ' mooncakes** into boxes of ' + k + ': `//` gives the full boxes and `%` gives the rest.')],
+        parts: [
+          part('Numbers and text', [
+            [num(pr(e[0]), a + b, [[Number(joined), 'These are two numbers, so `+` adds them.']]),
+              held(pr(e[1]), joined, [[String(a + b), 'The quotes make these two pieces of text. Between two pieces of text, `+` joins. It does not add.']])],
+            [num(pr(e[2]), a * t, [[Number(rep), 'These are two numbers, so `*` multiplies them.']]),
+              held(pr(e[3]), rep, [[String(a * t), repeats], [String(a) + t, repeats]])]
+          ]),
+          part('Packing ' + n + ' mooncakes into boxes of ' + k, [
+            [div],
+            [num(pr(e[5]), full, [[rest, 'That is what is left over. `//` gives the number of full boxes.'], whole ? null : [Math.ceil(q), '`//` does not round up. It drops the part after the point.']]),
+              num(pr(e[6]), rest, [[full, 'That is the number of full boxes. `%` gives what is left over.'], whole ? [k, 'Every box is full, so nothing is left over.'] : null])]
+          ], { why: many(full, 'full box holds', 'full boxes hold') + ' ' + full * k + ' mooncakes, and ' + n + ' ' + MINUS + ' ' + full * k + ' = ' + rest + ' left over.' })
+        ]
+      };
+    }
+  });
+
+  kind('B2.1.1', {
+    id: 'assign', q: 3, land: 1, form: 'Trace', tag: 'what `=` does', keeps: 'three names and five lines', of: 60,
+    make: function (r) {
+      var p = r.pick([48.5, 52.5, 56.5, 62.5, 66.5, 74.5, 78.5, 84.5]), up = r.bool(0.6), d = r.int(2, 6), b = r.int(2, 6);
+      var last = r.pick([['boxes + boxes', b + b], ['boxes + 1', b + 1], ['boxes * 3', b * 3]]), p2 = up ? p + d : p - d;
+      var code = edited(PY.early, [['68.80', p.toFixed(2)], ['price + 4', 'price ' + (up ? '+' : '-') + ' ' + d], ['boxes = 2', 'boxes = ' + b], ['boxes + boxes', last[0]]]).lines;
+      return {
+        spec: { lines: code },
+        stem: [P('Before Friday a box costs $' + p.toFixed(2) + '. After Friday it costs $' + d + (up ? ' more' : ' less') + ', and the host wants to remember the early price. Python shows ' + p.toFixed(2) + ' as ' + p + '.'), LINES(code)],
+        parts: [
+          part('After lines 2 and 3', [[
+            num('after line 2: `price`', p), num('after line 2: `early`', p),
+            num('after line 3: `price`', p2, [[p, 'Line 3 works out `price ' + (up ? '+' : '-') + ' ' + d + '` and gives the result back to `price`.']]),
+            num('after line 3: `early`', p, [[p2, COPY]])
+          ]]),
+          part('After lines 4 and 5', [[
+            num('after line 4: `boxes`', b),
+            num('after line 5: `boxes`', last[1], [[b, 'Line 5 works out `' + last[0] + '` with the old value, ' + b + ', and gives the result back to `boxes`.']]),
+            num('after line 5: `price`', p2, [[p, 'Lines 4 and 5 do not touch `price`. It still holds what line 3 gave it.']]),
+            num('after line 5: `early`', p, [[p2, COPY]])
+          ]], { why: '`early` got its value once, on line 2, and no later line gives it another: it stays at ' + p + '. A name changes only when a line gives it a new value.' })
+        ]
+      };
+    }
+  });
+
+  var CLEAN = range(1, 12).filter(function (x) { return String(x * 68.8).length <= 5; });   // boxes whose cost at $68.80 prints with one decimal
+  kind('B2.1.1', {
+    id: 'shadow', q: 5, land: 2, form: 'Sabo', bug: true, tag: 'line 4 of the tally', keeps: 'the tally, and the helper\'s `total = 0` on line 4', of: 60,
+    make: function (r) {
+      var s = r.pick([0, 0, 6, 10, 12, 20]), b = r.pick(CLEAN), a, cost = pyFloat(b * 68.8), edits = [];
+      do { a = r.int(1, 9); } while (a === b || (s === 0 && a === 2 && b === 4));
+      if (s) edits.push(['total = 0', 'total = ' + s]);
+      edits.push(['global total', 'total = 0'], ['first = add(2)', 'first = add(' + a + ')'], ['second = add(4)', 'second = add(' + b + ')']);
+      var code = edited(PY.tally, edits).lines;
+      return {
+        spec: { lines: code },
+        stem: [P('A helper wants the `global` line gone, and writes `total = 0` as line 4. ' + (s ? 'Before this program runs, ' + s + ' boxes are ordered already: see line 1. ' : '') + 'Then two orders come in, for ' + many(a, 'box', 'boxes') + ' and for ' + many(b, 'box', 'boxes') + '. The program runs to the end, and no message appears.'), LINES(code, null, [4])],
+        parts: [
+          part('What the program prints now', [[seq('it prints', [s, cost], [
+            [[s + a + b, cost], 'That is what the book\'s version prints. Line 4 now makes a new `total` inside `add`, and line 11 prints the one outside.'],
+            b !== s ? [[b, cost], 'That `total` lived inside the last call of `add`, and it is gone. Line 11 prints the `total` of line 1.'] : null,
+            s ? [[0, cost], 'Line 4 gives 0 to a `total` inside `add`. The `total` of line 1 still holds ' + s + '.'] : null
+          ])]]),
+          part('While `add(' + b + ')` runs', [[
+            pick('line 6 changes the `total` that is', ['local', 'global'], 'local', [['global', 'Line 4 gives `total` a value inside `add`, and no `global` line stands before it. So Python makes a local `total`, and line 6 changes that one.']]),
+            num('when this call ends, the local `total` is', b, [[a + b, 'Each call starts again: line 4 sets the local `total` to 0.'], s ? [s + b, 'The local `total` starts at 0 on line 4. It never sees the ' + s + ' of line 1.'] : null, [0, 'Line 6 adds the boxes of this call to it.']])
+          ]]),
+          part('With `global total` on line 4, as the book prints it', [[num('the total that line 11 prints', s + a + b, [[s, 'With the `global` line, line 6 changes the `total` of line 1, and both orders are added.'], s ? [a + b, 'The total starts at ' + s + ', on line 1.'] : null])]],
+            { why: 'The total should be ' + (s ? s + ' + ' : '') + a + ' + ' + b + ' = ' + (s + a + b) + '. The helper\'s version prints ' + s + ' with no message, and that is worse than an error: nobody is told that the total is wrong.' })
+        ]
+      };
+    }
+  });
+
+  kind('B2.1.1', {
+    id: 'cents', q: 7, land: 2, form: 'Why like that?', tag: 'the type of the price', keeps: 'a price, and a number of boxes',
+    list: (function () {
+      var out = [];
+      [6880, 5490, 7230, 4510, 3860, 8640, 5920].forEach(function (pc) {
+        range(3, 10).forEach(function (n) { if (String(n * (pc / 100)).length > 8 && !(pc === 6880 && n === 3)) out.push([n, pc]); });
+      });
+      return out;
+    })(),
+    make: function (r, c) {
+      var n = c[0], pc = c[1], price = (pc / 100).toFixed(2), cost = n * pc, ugly = String(n * (pc / 100));
+      var m = r.pick([5, 10, 20].filter(function (x) { return (x * pc) % 100 < 10; })), cost2 = m * pc, d2 = Math.floor(cost2 / 100), c2 = cost2 % 100;
+      return {
+        spec: { n: n, m: m, cents: pc, prints: ugly },
+        stem: [P(n + ' boxes at $' + price + ' cost $' + (cost / 100).toFixed(2) + '. But with `price = ' + price + '`, the line `print(' + n + ' * price)` prints `' + ugly + '`. A computer keeps a decimal in binary, and most decimals do not fit exactly. So the host keeps the price in cents: `price = ' + pc + '`.')],
+        parts: [
+          part('The cost in cents', [[num('`' + n + ' * price` is exactly', cost, [[cost / 100, 'The price is in cents now, so the cost is in cents too.']])]]),
+          part('To show the money, with `cost = ' + n + ' * price`', [[
+            num('`cost // 100`: dollars', Math.floor(cost / 100), [[cost % 100, 'That is what is left over. `// 100` gives the whole dollars.']]),
+            num('`cost % 100`: cents', cost % 100, [[Math.floor(cost / 100), 'That is the whole dollars. `% 100` gives the cents that are left over.']])
+          ]], { why: nf(cost) + ' cents are ' + nf(Math.floor(cost / 100)) + ' whole dollars, and ' + cost % 100 + ' cents are left over. Whole numbers are kept exactly, so nothing is rounded.' }),
+          part('Another order, of ' + m + ' boxes: `cost` is ' + nf(cost2), [[
+            num('`cost % 100`: cents', c2, [[d2, 'That is the whole dollars. `% 100` gives the cents that are left over.']]),
+            held('`str(dollars) + "." + str(cents)` gives', d2 + '.' + c2, [[d2 + '.0' + c2, '`str(' + c2 + ')` is one character. Nothing puts a second digit after the point.'], [String(d2), 'The point and the cents are joined on, also when the cents are ' + c2 + '.']])
+          ]], { why: 'The money should read ' + d2 + '.0' + c2 + '. `str(' + c2 + ')` gives one character, so a digit is missing. Question 11 of the book asks for the change that puts it right.' })
+        ]
+      };
+    }
+  });
+
+  kind('B2.1.1', {
+    id: 'battery', q: 9, land: 3, form: 'Trace', tag: 'the setting', keeps: 'a global that a function reads', of: 60,
+    make: function (r) {
+      var rate = r.pick([4, 5, 6, 8]), bat = r.pick([60, 65, 70, 75, 85, 90, 95, 100]), m1, m2;
+      do { m1 = r.int(11, 58); } while (m1 % rate === 0);
+      do { m2 = r.int(11, 58); } while (Math.floor(m2 / rate) === Math.floor(m1 / rate));
+      var d1 = Math.floor(m1 / rate), d2 = Math.floor(m2 / rate);
+      var code = edited(PY.battery, [['= 80', '= ' + bat], ['// 5', '// ' + rate], ['play(32)', 'play(' + m1 + ')']]).lines.concat(['print(play(' + m2 + '))']);
+      return {
+        spec: { lines: code },
+        stem: [P('A game uses 1 percent of a phone\'s battery for every ' + rate + ' minutes of play. A classmate adds line 10, to play once more.'), LINES(code, null, [10])],
+        parts: [
+          part('During `play(' + m1 + ')`', [[
+            num('`drain`', d1, [[Math.round(m1 / rate), '`//` drops the part after the point. It does not round up.'], [m1 % rate, 'That is what is left over. `//` gives how many times ' + rate + ' goes into ' + m1 + '.']]),
+            num('`left`', bat - d1, [[bat - m1, '1 percent goes for every ' + rate + ' minutes, not for every minute. Take `drain` away.'], [d1, 'That is `drain`. Line 5 takes it away from `battery`.']])
+          ]]),
+          part('What line 9 prints', [[seq('it prints', [bat, bat - d1], [
+            [[bat - d1, bat - d1], 'Line 5 reads `battery` and gives it no new value. The global still holds ' + bat + '.'],
+            [[bat, d1], 'The call returns `left`, not `drain`.']
+          ])]]),
+          part('What line 10 prints', [[num('it prints', bat - d2, [[bat - d1 - d2, 'The first call did not change `battery`. Every call starts from ' + bat + '.'], [d2, 'That is `drain` for this call. The call returns `left`.']])]],
+            { why: '`play` reads the global `battery` and never gives it a new value, so it holds ' + bat + ' for every call: ' + bat + ' ' + MINUS + ' ' + d2 + ' = ' + (bat - d2) + '. The function has no `global` line, and it needs none to read.' })
+        ]
+      };
+    }
+  });
+
+  var PYOPS = ['+', '-', '*', '/', '//', '%', '**'];
+  function pyOp(op, a, b) { // what Python prints for two whole numbers above 0
+    if (op === '+') return String(a + b);
+    if (op === '-') return String(a - b);
+    if (op === '*') return String(a * b);
+    if (op === '/') return pyFloat(a / b);
+    if (op === '//') return String(Math.floor(a / b));
+    if (op === '%') return String(a % b);
+    return String(Math.pow(a, b));
+  }
+  var OPSAY = { '+': 'adds', '-': 'takes away', '*': 'multiplies', '/': 'divides and always gives a decimal', '//': 'divides and drops the part after the point', '%': 'gives what is left over after dividing', '**': 'raises to a power' };
+  kind('B2.1.1', {
+    id: 'gostan', q: 10, land: 3, form: 'Gostan', tag: 'the direction', keeps: 'the operators of question 1', of: 60,
+    make: function (r) {
+      var gap = function (line, prints, pool, forms, wrong, why) {
+        return { spec: { line: 'print(' + line + ')', prints: prints, pool: pool }, row: [pr(line), '`' + prints + '`'], f: words(pr(line) + ' printed `' + prints + '`', forms, wrong, forms.map(function (x) { return '`' + x + '`'; }).join(' or ')), why: why };
+      };
+      // a piece of text
+      var a = r.int(2, 9), b = r.int(2, 9), t = r.int(2, 4), w = r.pick(['ha', 'ho', 'la', 'wa', 'ok', 'na', 'yo']), g1;
+      if (r.bool()) g1 = gap('___ + "' + b + '"', String(a) + b, 'text', ['"' + a + '"', "'" + a + "'"],
+        [[String(a), 'Without quotes, ' + a + ' is a number, and a number cannot be joined to text: Python stops with a `TypeError`. Put it in quotes.'], ['"' + a + b + '"', 'The line joins "' + b + '" to the missing piece. The piece is the part before it.']],
+        '`+` joined two pieces of text, so the missing piece is the text `"' + a + '"`, in quotes.');
+      else g1 = gap('___ * ' + t, new Array(t + 1).join(w), 'text', ['"' + w + '"', "'" + w + "'"],
+        [[w, 'Without quotes, Python takes ' + w + ' for the name of a variable, and there is none. Put it in quotes.'], ['"' + new Array(t + 1).join(w) + '"', 'The line repeats the missing piece ' + t + ' times. The piece is one copy.']],
+        'Text times ' + t + ' repeats the text ' + t + ' times, so the missing piece is `"' + w + '"`, in quotes.');
+      // a function
+      var c = r.int(2, 9), d = r.int(2, 9), word = r.pick(['mooncake', 'lotus', 'yolk', 'pastry', 'baked']), f = r.pick(['int', 'str', 'len']), g2;
+      if (f === 'int') g2 = gap('___("' + c + '") + ' + d, String(c + d), 'function', ['int', 'eval'],
+        [['str', '`"' + c + '"` is text already. To add ' + d + ' to it, the text must become a number.'], ['float', '`float("' + c + '") + ' + d + '` prints ' + (c + d) + '.0, with a point.']],
+        '`int("' + c + '")` turns the text into the number ' + c + ', and ' + c + ' + ' + d + ' = ' + (c + d) + '.');
+      else if (f === 'str') g2 = gap('___(' + c + ') + "' + d + '"', String(c) + d, 'function', ['str', 'repr'],
+        [['int', c + ' is a number already. To join it to text, the number must become text.'], ['text', 'The function that turns a value into text is called `str`.'], ['string', 'The function that turns a value into text is called `str`.']],
+        '`str(' + c + ')` turns the number into the text "' + c + '", and `+` joins the two pieces.');
+      else g2 = gap('___("' + word + '")', String(word.length), 'function', ['len'],
+        [['int', '`int` cannot read "' + word + '": it has no digits. Which function counts the characters?'], ['length', 'In Python the function is called `len`.'], ['count', 'In Python the function is called `len`.']],
+        '`len` counts the characters of a piece of text: "' + word + '" has ' + word.length + '.');
+      // two operators between the same two numbers
+      var pair = r.pick([['/', '//'], ['/', '//'], ['//', '%'], ['*', '**'], ['/', '%'], ['+', '*']]), n, k, tries = 0, o1, o2;
+      do {
+        k = r.int(2, 5);
+        n = pair[0] === '*' || pair[0] === '+' ? r.int(2, 9) : r.int(6, 30);
+        o1 = pyOp(pair[0], n, k); o2 = pyOp(pair[1], n, k);
+        tries++;
+      } while ((o1 === o2 || (n === 16 && k === 2) || (pair[0] === '/' && pair[1] === '//' && r.bool() !== (n % k === 0))) && tries < 300);
+      var opGap = function (op) {
+        var out = pyOp(op, n, k), fits = PYOPS.filter(function (o) { return pyOp(o, n, k) === out; }), wrong = [];
+        PYOPS.forEach(function (o) { if (fits.indexOf(o) < 0) wrong.push([o, '`' + n + ' ' + o + ' ' + k + '` prints ' + pyOp(o, n, k) + ': `' + o + '` ' + OPSAY[o] + '.']); });
+        if (fits.indexOf('*') >= 0) wrong.push(['x', 'Python writes multiplying with a star, `*`.']);
+        return gap(n + ' ___ ' + k, out, 'operator', fits, wrong, '`' + n + ' ' + op + ' ' + k + '` prints ' + out + ': `' + op + '` ' + OPSAY[op] + '.');
+      };
+      var g3 = opGap(pair[0]), g4 = opGap(pair[1]);
+      return {
+        spec: { gaps: [g1.spec, g2.spec, g3.spec, g4.spec] },
+        stem: [P('Gostan means reverse. Each line was run, and its output is shown. Fill in the missing piece.'), TABLE(['the line', 'it printed'], [g1.row, g2.row, g3.row, g4.row])],
+        parts: [
+          part('A piece of text', [[g1.f]], { why: g1.why }),
+          part('A function', [[g2.f]], { why: g2.why }),
+          part('Two operators', [[g3.f, g4.f]], { why: g3.why + ' ' + g4.why })
+        ]
+      };
+    }
+  });
+
+  // ===================== B2.1.2 Slicing and dicing strings =====================
+  // Lines for the block's chat. None of them is a line of the book. Beside each message: a word in it, and a word to put in its place.
+  var CHAT = {
+    times: ['06:52', '08:15', '12:05', '13:20', '18:30', '19:55', '21:14', '22:41'],
+    units: ['#03-11', '#05-17', '#09-33', '#12-08', '#07-145', '#11-204', '#06-118', '#08-52'],
+    says: [['Umbrella found.', 'found', 'lost'], ['Whose bicycle?', 'bicycle', 'scooter'], ['Lights are out.', 'out', 'on'], ['Too much noise!', 'noise', 'fun'],
+      ['Water is back.', 'back', 'off'], ['Gate is stuck.', 'stuck', 'open'], ['Corridor is wet.', 'wet', 'dry'], ['Thank you all!', 'all', 'too']]
+  };
+  function chatLine(r) {
+    var t = r.pick(CHAT.times), u = r.pick(CHAT.units), m = r.pick(CHAT.says)[0];
+    return { time: t, unit: u, says: m, line: t + ' ' + u + ': ' + m, end: 6 + u.length };
+  }
+  function RULER(text, cap, bare) { return ROW(text.split(''), cap, bare ? 'letters' : 'chars'); }
+  var RULER_SAYS = 'Each character has a box, and its position is under the box. The box of a space is grey.';
+  function fine(wrong) { return wrong.filter(function (w) { return w && w[0] !== '' && w[0] === tidy(w[0]); }); }   // the page drops spaces at the two ends, so such an answer cannot be typed
+
+  kind('B2.1.2', {
+    id: 'slice', q: 1, land: 1, form: 'Predict', tag: 'one number of the slice', keeps: 'the line and its ruler', of: 60,
+    make: function (r) {
+      var c = chatLine(r), L = c.line, e = c.end, m = e + 2, ws = c.says.split(' ');
+      var near = r.sample([[6, e - 1], [7, e], [6, e + 1], [8, e]], 2), far = [[m, m + ws[0].length], [L.length - ws[ws.length - 1].length, null]];
+      var code = function (s) { return 'line[' + s[0] + ':' + (s[1] == null ? '' : s[1]) + ']'; };
+      var cut = function (a, b) { return b == null ? L.slice(a) : L.slice(a, b); };
+      var fields = function (s) {
+        var a = s[0], b = s[1], v = cut(a, b);
+        var wrong = b == null
+          ? [[cut(a + 1), 'Position ' + a + ' is taken: a slice starts at its first number.'], [cut(a - 1), 'Count the positions from 0. This slice starts at position ' + a + '.']]
+          : [[cut(a, b + 1), 'A slice stops **before** its end: position ' + b + ' is not taken.'], [cut(a + 1, b + 1), 'Count the positions from 0. This slice starts at position ' + a + ' and stops before position ' + b + '.'], [cut(a - 1, b), 'Count the positions from 0. This slice starts at position ' + a + '.']];
+        return [held('`' + code(s) + '` gives', v, fine(wrong), true),
+          num('characters in `' + code(s) + '`', v.length, b == null ? [[v.length - 1, 'Position ' + a + ' is taken too.'], [L.length, 'That is the length of the whole line. Count from position ' + a + ' to the end.']]
+            : [[v.length + 1, 'The slice stops before position ' + b + ', so it takes ' + b + ' ' + MINUS + ' ' + a + ' characters.'], [b, 'That is where the slice stops. It takes ' + b + ' ' + MINUS + ' ' + a + ' characters.']])];
+      };
+      return {
+        spec: { line: L, slices: near.concat(far).map(code) },
+        stem: [P('The bot keeps this line of the chat in a variable called `line`. ' + RULER_SAYS), RULER(L),
+          P('`line[6:' + e + ']` gives `' + c.unit + '`, the unit: ' + (e - 6) + ' characters. Fill in what each slice gives. Here the capital letters count.')],
+        parts: [
+          part('Two slices beside the example', [fields(near[0]).concat(fields(near[1]))]),
+          part('Two words of the message', [fields(far[0]).concat(fields(far[1]))],
+            { why: 'A slice starts at its first number and stops before its second, so `line[a:b]` takes b ' + MINUS + ' a characters. With no second number it runs to the end of the line.' })
+        ]
+      };
+    }
+  });
+
+  kind('B2.1.2', {
+    id: 'find', q: 2, land: 1, form: 'Compare', tag: 'the text that `find` looks for', keeps: 'the line and its ruler', of: 60,
+    make: function (r) {
+      var c = chatLine(r), L = c.line, e = c.end, m = e + 2, cap = L.charAt(m), low = cap.toLowerCase(), last = L.length - 1;
+      var own = c.says.slice(-1), first = r.pick(['#', '-', ' ']), mark = r.bool() ? own : r.pick(['?', '!', '.'].filter(function (x) { return x !== own; })), lowAt = L.indexOf(low), markAt = L.indexOf(mark), none = 'When there is no match, `find` gives ' + MINUS + '1.';
+      var F = function (piece, wrong) { return num('`line.find("' + piece + '")`', L.indexOf(piece), wrong); };
+      var one = 'Count the positions from 0: the first character is at position 0.';
+      return {
+        spec: { line: L, finds: [first, ':', ': ', cap, low, mark].map(function (x) { return 'line.find("' + x + '")'; }) },
+        stem: [P('`find` looks for a piece of text, and gives the position where it starts. It gives ' + MINUS + '1 when there is no match. ' + RULER_SAYS), RULER(L)],
+        parts: [
+          part('Marks in the line', [[
+            F(first, first === ' ' ? [[e + 1, '`find` gives the first match from the left. The first space stands between the time and the unit.'], [6, one]] : [[L.indexOf(first) + 1, one]]),
+            F(':', [[e, '`find` gives the first match from the left. The first colon is inside the time.'], [3, one]]),
+            F(': ', [[2, 'The colon at position 2 has a digit after it. This search needs a colon with a space after it.'], [e + 1, '`find` gives the position where the match **starts**: the colon.']])
+          ]], { why: '`find(":")` gives 2, the colon inside the time. `find(": ")` gives ' + e + ', where the unit ends. That is why the bot looks for a colon **and a space**.' }),
+          part('Letters, and a mark at the end', [[
+            F(cap, [[m + 1, one], lowAt >= 0 ? [lowAt, '`find` tells a capital letter from a small one. Look for the capital ' + cap + '.'] : null]),
+            F(low, [[m, '`find` tells a capital letter from a small one. Position ' + m + ' holds a capital ' + cap + '.'], lowAt < 0 ? [0, none] : [lowAt + 1, one]]),
+            F(mark, markAt < 0 ? [[0, none], [last, 'This line ends with another mark. `find` gives ' + MINUS + '1 when there is no match.'], [L.length, none]]
+              : [[L.length, 'The last position is one less than the length: ' + last + '.'], [-1, 'This mark is in the line: look at its end.']])
+          ]])
+        ]
+      };
+    }
+  });
+
+  function botRun(L) { // what the eight lines of the worked example hold and print for a line
+    var cut = L.indexOf(': '), unit = cut < 0 ? L.slice(6, -1) : L.slice(6, cut), message = L.slice(cut + 2), floor = unit.slice(1, 3), label = 'floor ' + floor;
+    return { cut: cut, unit: unit, message: message, floor: floor, label: label, first: L.replace(unit, label), second: message.toUpperCase() };
+  }
+  function botCode(L) { return CODE('mark', { edits: [[PY.mark[0], 'line = "' + L + '"']] }); }
+  kind('B2.1.2', {
+    id: 'bot', q: 3, land: 1, form: 'Trace', tag: 'the input', keeps: 'the eight lines of the method', of: 60,
+    make: function (r) {
+      var c = chatLine(r), L = c.line, e = c.end, b = botRun(L);
+      return {
+        spec: { line: L },
+        stem: [P('At ' + c.time + ' the neighbour in ' + c.unit + ' writes. Trace the eight lines of the worked example for this line. ' + RULER_SAYS), RULER(L), botCode(L)],
+        parts: [
+          part('`cut` and `unit`', [[
+            num('after line 2: `cut`', b.cut, [[2, 'That colon is inside the time. Line 2 looks for a colon **and a space**.'], [e + 1, '`find` gives the position where the marker starts: the colon.'], [e + 2, 'That is where the message starts. `cut` is the position of the colon.']]),
+            held('after line 3: `unit`', b.unit, [[b.unit + ':', 'A slice stops before its end, so the colon at position ' + e + ' is not taken.'], [b.unit.slice(1), 'The slice starts at position 6, and position 6 holds the #.']], true)
+          ]]),
+          part('`message`, `floor` and `label`', [[
+            held('after line 4: `message`', b.message, [[': ' + b.message, 'Line 4 starts at `cut + 2`. It jumps over the colon and the space.'], [L, 'Line 4 takes a slice of the line: from `cut + 2` to the end.']], true),
+            held('after line 5: `floor`', b.floor, [[b.unit.slice(0, 3), 'Position 0 of `unit` holds the #. The slice starts at position 1.'], [b.unit.slice(1, 4), 'The slice stops before position 3: it takes positions 1 and 2.'], [b.unit.slice(0, 2), 'Position 0 of `unit` holds the #. The slice starts at position 1.']]),
+            held('after line 6: `label`', b.label, [[b.floor, 'Line 6 joins the text "floor " and `floor`.'], ['floor', 'Line 6 joins the text "floor " and `floor`.']], true)
+          ]]),
+          part('The two lines that are printed', [[
+            said('line 7 prints', b.first, [[L, 'Line 7 prints what `replace` gives back: the line with `label` in place of `unit`.'], [c.time + ' ' + b.label, 'Only `unit` is replaced. The rest of the line stays.']], true),
+            said('line 8 prints', b.second, [[b.message, '`upper` gives back the message in capital letters, and line 8 prints that.'], [L.toUpperCase(), 'Line 8 prints `message` in capital letters, not the whole line.']], true)
+          ]], { why: '`replace` and `upper` each give back a new string, and `print` shows it. `line` and `message` themselves have not changed.' })
+        ]
+      };
+    }
+  });
+
+  kind('B2.1.2', {
+    id: 'nomark', q: 4, land: 2, form: 'Predict', tag: 'edge case', keeps: 'the eight lines of the method',
+    list: (function () {
+      var out = [], rests = ['joined the chat', 'muted the chat', 'changed the icon', 'pinned a notice', 'added #02-41',
+        'set the topic: Cleaning day', 'renamed the chat: Level 3 and up', 'pinned: Keep the stairs clear', 'started a poll: Saturday or Sunday?'];
+      rests.forEach(function (rest, i) { [0, 1].forEach(function (j) { out.push([CHAT.times[(i + 3 * j) % 8], CHAT.units[(2 * i + 5 * j + 1) % 8], rest]); }); });
+      return out;
+    })(),
+    make: function (r, c) {
+      var L = c[0] + ' ' + c[1] + ' ' + c[2], e = 6 + c[1].length, b = botRun(L), none = b.cut < 0, good = c[0] + ' floor ' + c[1].slice(1, 3) + ' ' + c[2];
+      return {
+        spec: { line: L },
+        stem: [P('The chat itself adds this line. No colon stands after the unit. Trace the eight lines of the worked example for it. ' + RULER_SAYS), RULER(L), botCode(L)],
+        parts: [
+          part('The marker', [[num('after line 2: `cut`', b.cut, none
+            ? [[0, 'When `find` finds nothing, it gives ' + MINUS + '1, not 0.'], [2, 'The colon at position 2 has a digit after it. The marker is a colon **and a space**, and this line has none.'], [e, 'No colon stands after the unit in this line.']]
+            : [[2, 'The colon at position 2 has a digit after it. The marker is a colon **and a space**, and it comes later in this line.'], [-1, 'This line has the marker, further along: a colon with a space after it.'], [b.cut + 1, '`find` gives the position of the colon, where the marker starts.'], [e, 'No colon stands after the unit in this line. The marker comes later.']])]]),
+          part('The slice `line[6:cut]`', [[held('after line 3: `unit`', b.unit, fine([[c[1], 'That is what the bot should take. Follow the slice `line[6:cut]` with this value of `cut`.'],
+            none ? [L.slice(6), 'In a slice, ' + MINUS + '1 means the last position, and a slice stops before its end. So the last character is left out.'] : [L.slice(6, b.cut + 1), 'A slice stops before its end, so the colon is not taken.']]), true)]]),
+          part('The two lines that are printed', [
+            [said('line 7 prints', b.first, fine([[good, 'That would be right. But `unit` holds more than the unit here, and `replace` swaps all of it for the label.'], [L, 'Line 7 prints what `replace` gives back: the line with `label` in place of `unit`.']]), true)],
+            [said('line 8 prints', b.second, fine(none
+              ? [[L.toUpperCase(), '`message` is `line[cut + 2:]`. With `cut` at ' + MINUS + '1 that is `line[1:]`: the line without its first character.'], [c[2].toUpperCase(), '`message` is `line[cut + 2:]`. With `cut` at ' + MINUS + '1 that is `line[1:]`: the line without its first character.']]
+              : [[L.toUpperCase(), '`message` is the slice from `cut + 2` to the end.'], [c[2].toUpperCase(), '`message` starts after the marker, at position ' + (b.cut + 2) + '.']]), true)]
+          ], { why: 'No error stops the program. It prints a line that looks like an answer and is wrong, because the marker is not where the method expects it.' })
+        ]
+      };
+    }
+  });
+
+  var KEEPS = [ // lines 2 to 4 of a small program. a: a word of the message, b: the word to put in its place
+    function (a, b) { return ['message.upper()', 'message = message.replace("' + a + '", "' + b + '")', 'print(message)']; },
+    function (a, b) { return ['message = message.upper()', 'message.replace("' + a + '", "' + b + '")', 'print(message)']; },
+    function (a, b) { return ['shout = message.upper()', 'message.replace("' + a + '", "' + b + '")', 'print(shout)']; },
+    function (a, b) { return ['message.replace("' + a + '", "' + b + '")', 'message = message.upper()', 'print(message)']; },
+    function (a, b) { return ['message = message.replace("' + a + '", "' + b + '")', 'message.upper()', 'print(message)']; },
+    function (a, b) { return ['message.upper()', 'message.replace("' + a + '", "' + b + '")', 'print(message.lower())']; },
+    function (a, b) { return ['message = message.upper()', 'message = message.replace("' + a + '", "' + b + '")', 'print(message)']; },
+    function (a, b) { return ['message.lower()', 'shout = message.upper()', 'print(shout)']; }
+  ];
+  function keepRun(lines) { // the four lines, followed one by one: what is printed, and which of lines 2 and 3 leave every variable as it was
+    var names = { message: /^message = "(.*)"$/.exec(lines[0])[1] }, same = [], out = null;
+    var value = function (code) {
+      var m = /^message\.(upper|lower|replace)\((?:"([^"]*)", "([^"]*)")?\)$/.exec(code), s = names.message;
+      if (!m) return names[code];
+      return m[1] === 'upper' ? s.toUpperCase() : m[1] === 'lower' ? s.toLowerCase() : s.split(m[2]).join(m[3]);
+    };
+    lines.slice(1).forEach(function (line, i) {
+      var p = /^print\((.*)\)$/.exec(line), g = /^(\w+) = (.*)$/.exec(line);
+      if (p) out = value(p[1]);
+      else if (g) { if (names[g[1]] === value(g[2])) same.push(i + 2); names[g[1]] = value(g[2]); }
+      else same.push(i + 2);
+    });
+    return { prints: out, same: same };
+  }
+  kind('B2.1.2', {
+    id: 'keep', q: 7, land: 2, form: 'Why like that?', tag: 'the result', keeps: '`upper` and `replace`',
+    list: (function () { var out = []; CHAT.says.forEach(function (s, i) { KEEPS.forEach(function (k, j) { out.push([i, j]); }); }); return out; })(),
+    make: function (r, c) {
+      var s = CHAT.says[c[0]], M = s[0], swap = M.split(s[1]).join(s[2]), U = M.toUpperCase(), k = c[1];
+      var lines = ['message = "' + M + '"'].concat(KEEPS[k](s[1], s[2])), run = keepRun(lines);
+      var lost = '`upper`, `lower` and `replace` do not change a string. Each gives back a new string, and that string is lost unless a line keeps it in a variable.';
+      var caps = 'Line 2 keeps the capital letters in `message`.', small = '`replace` looks for "' + s[1] + '" in small letters. After line 2 the message is in capital letters, so nothing is replaced.';
+      var wrong = k === 5 ? [[M, 'Line 4 prints what `lower` gives back: the message in small letters.'], [U, lost], [swap, lost], [swap.toLowerCase(), lost], [swap.toUpperCase(), lost]]
+        : k === 6 ? [[M, caps], [swap, caps], [swap.toUpperCase(), small]]
+        : k === 7 ? [[M, 'Line 4 prints `shout`, and line 3 gave it the capital letters.'], [M.toLowerCase(), lost]]
+        : [[M, 'One line keeps its new string: it starts with a name and `=`.'], [U, lost], [swap, lost], [swap.toUpperCase(), lost]];
+      var rowWrong = run.same.length === 2 ? [[[2], 'Line 3 gives its new string to no name either.'], [[3], 'Line 2 gives its new string to no name either.']]
+        : k === 6 ? [[[2, 3], caps + ' That is a change.'], [[2], caps + ' That is a change.']]
+        : [[[2, 3], 'A line that starts with a name and `=` keeps the new string in that name.'], [run.same[0] === 2 ? [3] : [2], 'Look for the line that only makes a new string, and gives it to no name.']];
+      var row = seq('of lines 2 and 3, the lines that change nothing', run.same, rowWrong);
+      row.set = true;
+      var why = k === 5 ? 'Lines 2 and 3 each make a new string and give it to no name. Line 4 prints the small letters, and keeps nothing either.'
+        : k === 6 ? 'Line 3 does keep its result. But `replace` finds no "' + s[1] + '" in the capital letters of line 2, so it gives back the same text.'
+        : 'A string never changes. `upper`, `lower` and `replace` each make a new string, and only a line that starts with a name and `=` keeps it.';
+      return {
+        spec: { lines: lines },
+        stem: [P('The bot wants to change a message. A line **changes nothing** when every variable holds the same text after it as before it.'), LINES(lines)],
+        parts: [
+          part('What the program prints', [[said('it prints', run.prints, wrong, true)]]),
+          part('Lines 2 and 3', [[row]], { why: why })
+        ]
+      };
+    }
+  });
+
+  var SLICED = [ // a word, and the words inside it: at its start, at its end, in its middle. Each stands in the word once
+    ['playground', ['play'], ['ground', 'round'], ['lay']], ['staircase', ['stair'], ['case'], ['air']], ['raincoat', ['rain'], ['coat', 'oat'], ['in']],
+    ['bookshelf', ['book', 'books'], ['shelf', 'elf'], ['she']], ['sunflower', ['sun'], ['flower', 'lower'], ['flow', 'low']], ['keyboard', ['key'], ['board'], ['boa', 'oar']],
+    ['homework', ['home'], ['work'], ['me']], ['wardrobe', ['ward', 'war'], ['robe'], ['rob']], ['waterfall', ['water'], ['fall', 'all'], ['ate']], ['rainbow', ['rain'], ['bow'], ['in']]
+  ];
+  kind('B2.1.2', {
+    id: 'gostan', q: 10, land: 3, form: 'Gostan', tag: 'the direction', keeps: 'the rule of the slice',
+    list: (function () {
+      var out = [];
+      SLICED.forEach(function (w) { w[1].forEach(function (a) { w[2].forEach(function (b) { w[3].forEach(function (c) { out.push([w[0], a, b, c]); }); }); }); });
+      return out;
+    })(),
+    make: function (r, c) {
+      var w = c[0], n = w.length, pre = c[1], suf = c[2], mid = c[3], at = w.indexOf(mid), sufAt = n - suf.length;
+      var once = w.split('').filter(function (x) { return w.indexOf(x) === w.lastIndexOf(x); }), ch = r.pick(once), chAt = w.indexOf(ch);
+      var from0 = 'Count the positions from 0: the first letter is at position 0.';
+      var N = function (label, v, wrong) { return num(label, v, wrong, { lo: v, hi: v, also: [[v - n, v - n]], d: v + ' (' + MINUS + (n - v) + ' is right too)' }); };
+      var stops = function (b) { return [[b - 1, 'A slice stops **before** its end. To take position ' + (b - 1) + ', the end must be ' + b + '.']]; };
+      return {
+        spec: { word: w, gaps: [{ slice: 'word[a:b]', gives: pre }, { slice: 'word[a:]', gives: suf }, { slice: 'word[a:b]', gives: mid }, { slice: 'word[a]', gives: ch }] },
+        stem: [P('Gostan means reverse. Here `word = "' + w + '"`. Each slice gave the piece beside it. Count the positions from 0, then fill in the numbers.'), RULER(w, null, true),
+          TABLE(['the slice', 'it gave'], [['`word[a:b]`', '`' + pre + '`'], ['`word[a:]`', '`' + suf + '`'], ['`word[a:b]`', '`' + mid + '`'], ['`word[a]`', '`' + ch + '`']])],
+        parts: [
+          part('`' + pre + '` and `' + suf + '`', [[
+            N('`' + pre + '`: a, the start', 0, [[1, from0]]), N('`' + pre + '`: b, the end', pre.length, stops(pre.length)),
+            N('`' + suf + '`: a, the start', sufAt, [[sufAt + 1, from0], [suf.length, 'That is the number of letters in `' + suf + '`. The slice needs the position of its first letter.']])
+          ]]),
+          part('`' + mid + '` and `' + ch + '`', [[
+            N('`' + mid + '`: a, the start', at, [[at + 1, from0]]), N('`' + mid + '`: b, the end', at + mid.length, stops(at + mid.length)),
+            N('`' + ch + '`: a, the position', chAt, [[chAt + 1, from0]])
+          ]], { why: 'In `word[a:b]`, a is the position of the first letter taken, and b is one more than the position of the last. A position can also be counted from the end: ' + MINUS + '1 is the last letter.' })
+        ]
+      };
+    }
+  });
+
+  // ===================== B2.1.3 Exceptions =====================
+  function pyInt(t) { var m = /^\s*([+-]?)(\d+)\s*$/.exec(t); return m ? Number(m[1] + m[2]) : null; }   // what int(text) gives. null: it raises a ValueError
+  function pyDigits(t) { return /^\d+$/.test(t); }                                                       // text.isdigit()
+  var VE = ['VE', 'ValueError'], WHOLE = '`int` reads the whole text, or nothing. It does not stop part of the way and keep what it has.';
+  function Q(t) { return '`"' + t + '"`'; }   // a text, shown with its quotes
+
+  // one call of int. texts: [the text, the wrong answers with their hints], by the number n
+  var INTS = [
+    { say: 'Spaces', calls: [
+      function (n) { return [' ' + n + ' ', [['VE', 'Spaces around the digits are fine: `int` takes them off first.']]]; },
+      function (n) { return [' ' + n, [['VE', 'A space in front of the digits is fine: `int` takes it off first.']]]; },
+      function (n) { return [n + ' ', [['VE', 'A space after the digits is fine: `int` takes it off first.']]]; },
+      function (n) { var a = String(n).charAt(0), b = String(n).charAt(1); return [a + ' ' + b, [[n, 'A space inside the number is not taken off, and `int` cannot read it.'], [a, WHOLE]]]; },
+      function (n) { var a = String(n).charAt(0), b = String(n).charAt(1); return [' ' + a + ' ' + b + ' ', [[n, '`int` takes off the spaces at the two ends only. The space inside stays, and `int` cannot read it.'], [a, WHOLE]]]; }
+    ] },
+    { say: 'A zero in front, and a point', calls: [
+      function (n) { return ['0' + n, [['VE', 'A zero in front is fine for `int`.'], ['0' + n, 'An integer has no zero in front. `int` gives ' + n + '.']]]; },
+      function (n) { return ['00' + n, [['VE', 'Zeros in front are fine for `int`.'], ['00' + n, 'An integer has no zeros in front. `int` gives ' + n + '.']]]; },
+      function (n) { return [n + '.50', [[n, '`int` does not cut the text at the point. It cannot read a point at all.'], [n + 1, '`int` does not round text. It cannot read a point at all.'], [n + '.5', 'That is a decimal, and `int` cannot read a point. `float` could.'], [n + '.50', 'That is a decimal, and `int` cannot read a point. `float` could.']]]; },
+      function (n) { return [n + '.0', [[n, 'Even with a zero after it, `int` cannot read a point.'], [n + '.0', 'That is a decimal, and `int` cannot read a point. `float` could.']]]; }
+    ] },
+    { say: 'A sign in front, and other marks', calls: [
+      function (n) { return ['-' + n, [['VE', MINUS + n + ' is a whole number, and `int` reads the minus sign.'], [n, 'The minus sign is read too.']]]; },
+      function (n) { return ['+' + n, [['VE', '`int` reads a plus sign in front.'], ['+' + n, 'A number is shown without its plus sign: ' + n + '.']]]; },
+      function (n) { return [n + ',000', [[n * 1000, '`int` cannot read a comma.'], [n, WHOLE]]]; },
+      function (n) { return ['$' + n, [[n, '`int` reads digits, with one plus or minus sign in front at most. It cannot read a dollar sign.']]]; },
+      function (n) { return ['- ' + n, [[-n, 'The space stands between the sign and the digits. `int` takes off spaces at the two ends only.'], [n, 'The space stands between the sign and the digits. `int` takes off spaces at the two ends only.']]]; }
+    ] }
+  ];
+  kind('B2.1.3', {
+    id: 'int', q: 1, land: 1, form: 'Predict', tag: 'the text that `int` must read', keeps: 'the call `int(text)`', of: 60,
+    make: function (r) {
+      var n = r.pick([12, 15, 18, 24, 25, 28, 32, 36, 45, 48, 52, 64, 75, 86, 96]), sets, flat, reads;
+      do { // two calls for each part. Of the six, at least two give a number and at least two raise the exception
+        sets = INTS.map(function (g) { return r.sample(g.calls, 2).map(function (f) { return f(n); }); });
+        flat = sets[0].concat(sets[1], sets[2]);
+        reads = flat.filter(function (c) { return pyInt(c[0]) != null; }).length;
+      } while (reads < 2 || reads > 4);
+      var blank = function (c) {
+        var v = pyInt(c[0]), label = '`int("' + c[0] + '")`', wrong = c[1].map(function (w) { return [String(w[0]), w[1]]; });
+        if (v == null) return words(label, VE, wrong, 'VE');
+        var ve = wrong.filter(function (w) { return w[0] === 'VE'; })[0];
+        return said(label, String(v), wrong.concat(ve ? [['ValueError', ve[1]]] : []));
+      };
+      return {
+        spec: { calls: flat.map(function (c) { return 'int("' + c[0] + '")'; }) },
+        stem: [P('A boy of seven types amounts into a file, and `int` must read each text. Fill in what each call gives: a number, or VE when `int` raises a `ValueError`.')],
+        parts: (function () { var all = sameWidth(flat.map(blank)); return INTS.map(function (g, i) { return part(g.say, [all.slice(2 * i, 2 * i + 2)]); }); })()
+      };
+    }
+  });
+
+  // a file of festive packets: what the boy types
+  var PACKETS = {
+    good: [2, 6, 8, 10, 12, 20, 50],
+    words: { 6: 'six', 8: 'eight', 12: 'twelve', 20: 'twenty' },
+    bad: [ // [the text, what a hasty reader would add, how the hints name the text]
+      function (n) { return ['$' + n, n]; },
+      function (n) { return [n + '.0', n]; },
+      function (n) { return [n + ' dollars', n]; },
+      function (n) { return PACKETS.words[n] ? [PACKETS.words[n], n] : ['$' + n + '.00', n]; },
+      function (n) { return n > 9 ? [String(n).charAt(0) + ' ' + String(n).charAt(1), n] : [n + '!', n]; },
+      function () { return ['', 0]; }
+    ],
+    tricky: [
+      function (n) { return [' ' + n + ' ', '`int` takes off the spaces around the digits']; },
+      function (n) { return ['0' + n, 'A zero in front is fine for `int`']; },
+      function (n) { return ['+' + n, '`int` reads a plus sign in front']; }
+    ]
+  };
+  function packetFile(entries) { return 'lines = [' + entries.map(function (e) { return '"' + e + '"'; }).join(', ') + ']'; }
+  function carefulRun(entries) { // the program with the try inside the loop: after each line of the file, and at the end
+    var total = 0, skipped = 0, rows = entries.map(function (e) {
+      var v = pyInt(e), before = total;
+      if (v == null) skipped++; else total += v;
+      return { text: e, value: v, before: before, total: total };
+    });
+    return { rows: rows, total: total, skipped: skipped };
+  }
+  function named(e) { return e === '' ? 'the empty text' : Q(e); }
+  kind('B2.1.3', {
+    id: 'packets', q: 3, land: 1, form: 'Trace', tag: 'the input', keeps: 'the twelve lines of the program', of: 60,
+    make: function (r) {
+      var goods = r.shuffle(PACKETS.good), first = String(goods[0]), debt = r.pick([2, 6, 8, 10]), bads = r.shuffle(PACKETS.bad);
+      var bad = bads[0](goods[1]), third = r.pick(['bad', 'good', 'tricky']), slip = {};
+      var rest = [{ e: bad[0], kind: 'bad', adds: bad[1] }, { e: '-' + debt, kind: 'debt' }];
+      if (third === 'bad') { var b2 = bads[1](goods[2]); rest.push({ e: b2[0], kind: 'bad', adds: b2[1] }); }
+      else if (third === 'good') rest.push({ e: String(goods[2]), kind: 'good' });
+      else { var t = r.pick(PACKETS.tricky)(goods[2]); rest.push({ e: t[0], kind: 'tricky', fine: t[1] }); }
+      rest = r.shuffle(rest);
+      var entries = [first].concat(rest.map(function (x) { return x.e; })), run = carefulRun(entries), line1 = packetFile(entries);
+      var YN = ['yes', 'no'];
+      var rowBlanks = function (x, i) { // i: 1 to 3, for file lines 2 to 4
+        var at = '', row = run.rows[i], what = named(x.e);
+        if (x.kind === 'bad') return [
+          pick(at + 'does line 7 run?', YN, 'no', [['yes', 'Line 6 fails for ' + what + ', so the rest of the `try` is skipped.']]),
+          pick(at + 'does line 9 run?', YN, 'yes', [['no', 'Line 6 raises a `ValueError`, and line 8 catches it.']]),
+          num(at + 'line 11 prints', row.total, [[row.total + x.adds, '`int` cannot read ' + what + '. Nothing is added.'], [0, '`finally` prints the total so far, whatever happened.']])];
+        if (x.kind === 'debt') return [
+          pick(at + 'does line 7 run?', YN, 'yes', [['no', '`int` reads ' + MINUS + debt + ' without complaint, so line 7 runs.']]),
+          pick(at + 'does line 9 run?', YN, 'no', [['yes', '`int` reads ' + MINUS + debt + ' without complaint, so nothing is raised.']]),
+          num(at + 'line 11 prints', row.total, [[row.before, '`int` reads ' + MINUS + debt + ', and line 7 adds it: ' + row.before + ' ' + MINUS + ' ' + debt + '.'], [row.before + debt, 'The amount is ' + MINUS + debt + ', so the total goes down.']])];
+        var fine = x.kind === 'tricky' ? x.fine : '`int` reads ' + what;
+        return [
+          pick(at + 'does line 7 run?', YN, 'yes', [['no', fine + ', so line 7 adds the amount.']]),
+          pick(at + 'does line 9 run?', YN, 'no', [['yes', 'No exception is raised for ' + what + ', so the `except` part does not run.']]),
+          num(at + 'line 11 prints', row.total, [[row.before, 'Line 7 adds the amount first. Then `finally` prints the new total.']])];
+      };
+      var debtAt = 0, badAt = [];
+      rest.forEach(function (x, i) { if (x.kind === 'debt') debtAt = i + 2; if (x.kind === 'bad') badAt.push(i + 2); });
+      var last = said('the last line of the screen', 'skipped ' + run.skipped, [['skipped ' + (run.skipped + 1), 'Only a line that `int` cannot read is skipped. `int` reads ' + MINUS + debt + '.'],
+        ['skipped ' + (run.skipped - 1), 'Count each line of the file for which line 9 runs.'], [String(run.skipped), 'Write the whole line. Line 12 prints a word before the number.']]);
+      return {
+        spec: { lines: [line1].concat(PY.careful.slice(1)) },
+        stem: [P('The boy types another file of four lines. Trace the program of the worked example for this file.'), CODE('careful', { edits: [[PY.careful[0], line1]] }),
+          TABLE(['line of the file', 'does line 7 run?', 'does line 9 run?', 'line 11 prints'], [['1', 'yes', 'no', first]], 'The first line of the file, as an example')],
+        parts: [
+          part('Line 2 of the file, ' + named(rest[0].e), [rowBlanks(rest[0], 1)]),
+          part('Line 3 of the file, ' + named(rest[1].e), [rowBlanks(rest[1], 2)]),
+          part('Line 4 of the file, ' + named(rest[2].e) + ', and the end of the program', [rowBlanks(rest[2], 3).concat([last])]),
+          part('A line that raises no exception and is surely wrong', [[num('line of the file', debtAt, badAt.map(function (b) { return [b, 'Line ' + b + ' of the file does raise an exception, and the program counts it as skipped.']; }))]],
+            { why: 'A packet cannot hold less than nothing, and `int` reads ' + MINUS + debt + ' without complaint. A program that raises no exception can still give a wrong total.' })
+        ]
+      };
+    }
+  });
+
+  kind('B2.1.3', {
+    id: 'outside', q: 4, land: 2, form: 'Predict', tag: 'where the `try` stands', keeps: 'the six lines of the file', of: 60,
+    make: function (r) {
+      var at = r.int(2, 5), goods = r.shuffle(PACKETS.good), bads = r.shuffle(PACKETS.bad), entries = [], i;
+      for (i = 0; i < 6; i++) entries.push(String(goods[i]));
+      entries[at - 1] = bads[0](goods[at - 1])[0];
+      var second = at < 6 && r.bool() ? r.int(at + 1, 6) : 0;      // sometimes a second bad line comes later
+      if (second) entries[second - 1] = bads[1](goods[second - 1])[0];
+      var line1 = packetFile(entries), total = 0, careful = carefulRun(entries);
+      for (i = 0; i < at - 1; i++) total += pyInt(entries[i]);
+      var around = 'The `try` is around the whole loop now. The first bad line ends the loop.';
+      return {
+        spec: { lines: [line1].concat(PY.outside.slice(1)) },
+        stem: [P('A cousin moves the `try` so that it stands around the whole loop. The file has six lines.'), CODE('outside', { edits: [[PY.outside[0], line1]] }),
+          CODE('careful', { edits: [[PY.careful[0], line1]], mark: [], fold: 'The program of the worked example, with the `try` inside the loop' })],
+        parts: [
+          part('What the cousin\'s program prints', [[seq('line 10 prints', [total, 1], [[[careful.total, careful.skipped], around], [[total, careful.skipped], 'The loop ends at the first bad line, so only one line is counted.'],
+            [[careful.total, 1], around], [[total], 'Line 10 prints two values: the total, then `skipped`.']])]]),
+          part('Lines of the file that are never read', [[num('lines', 6 - at, [[7 - at, 'Line ' + at + ' of the file was read. It is the one that raised the exception.'], [0, 'After the `except` part, the program does not go back into the loop.'],
+            [at, 'That is how many lines were read. Count the lines after line ' + at + ' of the file.']])]]),
+          part('The same file in the program of the worked example', [[
+            num('the last total that it prints', careful.total, [[total, 'With the `try` inside the loop, one bad line is skipped and the loop goes on with the next line.']]),
+            num('its count of skipped lines', careful.skipped, [[careful.skipped + 1, 'Count the lines of the file that `int` cannot read.'], [careful.skipped - 1, 'Count the lines of the file that `int` cannot read.'], [6 - at, 'That program reads every line of the file. It skips only a line that `int` cannot read.']])
+          ]], { why: 'Around the loop, one bad line ends the reading: all or nothing. Inside the loop, one bad line costs one line.' })
+        ]
+      };
+    }
+  });
+
+  var TIN = { words: { 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight' } };
+  function tinRun(sweets, children) { // the eleven lines, for values that are numbers or text
+    var says = ['open the tin'], error = null;
+    if (typeof sweets !== 'number' || typeof children !== 'number') error = 'TypeError';
+    else if (children === 0) says.push('nobody came');
+    else says.push('each child gets ' + Math.floor(sweets / children));
+    says.push('close the tin');
+    if (!error) says.push('lights off');
+    return { says: says, error: error };
+  }
+  kind('B2.1.3', {
+    id: 'sweets', q: 8, land: 3, form: 'Trace', tag: 'the setting', keeps: 'try, except, finally', of: 60,
+    make: function (r) {
+      var c = r.int(3, 8), s = c * r.int(3, 7) + r.int(1, c - 1), few = r.int(2, c - 1);
+      var py = function (v) { return typeof v === 'string' ? '"' + v + '"' : String(v); };
+      var all = [
+        { s: s, c: c }, { s: few, c: c }, { s: s, c: 0 },
+        { s: s, c: r.bool() ? TIN.words[c] : String(c) }, { s: String(s), c: c }
+      ], runs;
+      do { runs = r.sample(all, 3); } while (runs.indexOf(all[3]) >= 0 && runs.indexOf(all[4]) >= 0);   // one run with a TypeError at most, so that no two runs have the same screen
+      var noCatch = 'Line 7 names `ZeroDivisionError` only. A `TypeError` is not caught.', stops = 'Nothing handles the `TypeError`, so the program stops after the `finally` part. Line 11 never runs.';
+      var parts = runs.map(function (x, i) {
+        var run = tinRun(x.s, x.c), says = run.says, end = says[says.length - 1], name = 'Run ' + (i + 1) + ': `sweets = ' + py(x.s) + '` and `children = ' + py(x.c) + '`', more = i === 2 ? { why: 'The tin is closed in all three runs. That is what `finally` is for.' } : null;
+        if (run.error) return part(name + ', and a `' + run.error + '`', [[
+          num('lines on the screen before the error message', says.length, [[3, stops], [1, '`finally` runs even when the program is about to stop.'], [4, noCatch + ' The program stops after `finally`.'], [0, 'Line 3 runs before the `try`, and `finally` runs even when the program is about to stop.']]),
+          said('the last of them', end, [['lights off', stops], ['nobody came', noCatch], ['open the tin', '`finally` runs even when the program is about to stop.']])
+        ]], more);
+        if (x.c === 0) return part(name, [[
+          num('lines on the screen', says.length, [[3, 'The exception is handled, so the program goes on to line 11.'], [5, 'Line 5 fails, so line 6 is skipped: no line says what each child gets.'], [2, 'This exception is handled: the `except` part prints a line, and the program goes on to line 11.']]),
+          said('its second line', says[1], [['each child gets 0', 'Dividing by 0 raises a `ZeroDivisionError`. Line 6 is skipped, and the `except` part runs.'], ['close the tin', 'The `except` part runs first, and then `finally`.']]),
+          said('its last line', end, [['close the tin', 'The exception was handled, so the program goes on after the `try` statement, to line 11.']])
+        ]], more);
+        var q = Math.floor(x.s / x.c), exact = Math.round(100 * x.s / x.c) / 100;
+        return part(name, [[
+          num('lines on the screen', says.length, [[3, '`finally` runs when nothing goes wrong too, and then line 11 runs.'], [5, 'No exception is raised, so the `except` part is skipped.']]),
+          said('its second line', says[1], [['each child gets ' + exact, '`//` drops the part after the point: ' + x.s + ' // ' + x.c + ' is ' + q + '.'], ['each child gets ' + (q + 1), '`//` does not round up: ' + x.s + ' // ' + x.c + ' is ' + q + '.'],
+            ['nobody came', x.s < x.c ? 'No exception is raised: ' + x.s + ' // ' + x.c + ' is 0. Only dividing **by** 0 raises one.' : 'No exception is raised, so the `except` part is skipped.'], [String(q), 'Write the whole line. Line 6 prints three words before the number.']]),
+          said('its last line', end, [['close the tin', 'No exception was raised, so the program goes on after the `try` statement, to line 11.']])
+        ]], more);
+      });
+      sameWidth([].concat.apply([], parts.map(function (p) { return p.mk[0].f; })));
+      return {
+        spec: { runs: runs.map(function (x) { return ['sweets = ' + py(x.s), 'children = ' + py(x.c)]; }) },
+        stem: [P('A tin of sweets is shared among the children who visit. Lines 1 and 2 change from run to run. For each run, fill in what is on the screen.'), CODE('sweets', { mark: [1, 2] })],
+        parts: parts
+      };
+    }
+  });
+
+  var TYPED = { // what a person types into the booking form, by the number n. way: what each way gives, T for "Type a number."
+    differ: [
+      function (n) { return { t: ' ' + n, one: '`isdigit` says no when any character is not a digit, and a space is not a digit.', two: '`int` takes off the spaces around the digits.' }; },
+      function (n) { return { t: n + ' ', one: '`isdigit` says no when any character is not a digit, and a space is not a digit.', two: '`int` takes off the spaces around the digits.' }; },
+      function (n) { return { t: '-' + n, one: 'A minus sign is not a digit, so `isdigit` says no.', two: '`int` reads a minus sign: ' + MINUS + n + ' is a whole number.', minus: n }; },
+      function (n) { return { t: '+' + n, one: 'A plus sign is not a digit, so `isdigit` says no.', two: '`int` reads a plus sign in front.' }; }
+    ],
+    refused: [
+      function (n) { return { t: n + ' pax', one: '`isdigit` looks at every character. The space and the letters are not digits.' }; },
+      function (n) { return { t: n + '.5', one: '`isdigit` looks at every character, and a point is not a digit.' }; },
+      function (n) { return { t: 'about ' + n, one: '`isdigit` looks at every character. The letters and the space are not digits.' }; },
+      function () { return { t: '', one: 'An empty text has no digits, so `isdigit` says no.' }; }
+    ],
+    read: [
+      function (n) { return { t: String(n) }; },
+      function (n) { return { t: '0' + n, zero: true }; }
+    ]
+  };
+  kind('B2.1.3', {
+    id: 'ways', q: 9, land: 3, form: 'Like that also can?', tag: 'the method', keeps: 'what the user types', of: 60,
+    make: function (r) {
+      var n = r.int(2, 12), d = r.shuffle(TYPED.differ), third = r.bool() ? d[1](n + 1) : r.pick(TYPED.read)(n + 1);
+      var typed = r.shuffle([d[0](n), r.pick(TYPED.refused)(n + 2), third]), T = ['T'];
+      var gives = function (x, way) { var ok = way === 1 ? pyDigits(x.t) : pyInt(x.t) != null; return ok ? pyInt(x.t) : null; };
+      var blank = function (x, way) {
+        var v = gives(x, way), label = Q(x.t) + ': way ' + way + ' gives', bare = String(pyInt(x.t) == null ? '' : Math.abs(pyInt(x.t)));
+        if (v == null) {
+          var hint = way === 1 ? x.one : WHOLE + ' It raises a `ValueError`, and the handler answers.';
+          return words(label, T, fine([[String(pyInt(x.t) == null ? parseInt(x.t, 10) : pyInt(x.t)), hint], [bare, hint]]).filter(function (w) { return w[0] !== 'NaN'; }), 'T');
+        }
+        var wrong = [['T', way === 1 ? 'Every character is a digit, so `isdigit` says yes, and `int` reads the text.' : (x.two || '`int` reads this text.')]];
+        if (x.minus) wrong.push([String(x.minus), 'The minus sign is read too.']);
+        if (x.zero) wrong.push([x.t, 'An integer has no zero in front. `int` gives ' + v + '.']);
+        return said(label, String(v), wrong);
+      };
+      var differ = typed.filter(function (x) { return gives(x, 1) !== gives(x, 2); }).length, minus = typed.filter(function (x) { return x.minus; })[0];
+      return {
+        spec: { texts: typed.map(function (x) { return x.t; }) },
+        stem: [P('A booking form asks how many people are coming. Two ways read what is typed. Fill in what each way gives for each text. Type T where the way answers "Type a number."'),
+          CODE('way_1', { mark: [] }), CODE('way_2', { mark: [] })],
+        parts: [
+          part('Way 1, which asks `isdigit` first', [typed.map(function (x) { return blank(x, 1); })]),
+          part('Way 2, which lets `int` try', [typed.map(function (x) { return blank(x, 2); })]),
+          part('Texts for which the two ways give different answers', [[num('texts', differ, [[3 - differ, 'Compare the two answers for each text. Count the texts where they are not the same.'], [3, 'Both ways answer "Type a number." for one of the texts.'], [0, 'A space or a sign stops `isdigit`, and `int` reads past it.']])]],
+            { why: 'Way 1 is stricter: `isdigit` says no to a space and to a sign. Way 2 lets `int` decide.' + (minus ? ' So way 2 lets a booking for ' + MINUS + minus.minus + ' people through: the number must be tested too.' : '') })
+        ]
+      };
+    }
+  });
+
+  // ===================== B2.1.4 Debugging =====================
+  // The ten lines of `highest`, read line by line, so that a changed line can be run here too.
+  function pyExpr(e, s) { // the few expressions that these lines use
+    var m;
+    if (/^\d+$/.test(e)) return Number(e);
+    if (/^[a-z]+$/.test(e)) return s[e];
+    if ((m = /^([a-z]+) ([+-]) (\d+)$/.exec(e))) return m[2] === '+' ? s[m[1]] + Number(m[3]) : s[m[1]] - Number(m[3]);
+    if ((m = /^(max|min)\(([a-z]+), ([a-z]+)\)$/.exec(e))) return Math[m[1]](s[m[2]], s[m[3]]);
+    throw new Error('cannot read ' + e);
+  }
+  function pyDo(line, s) { var m = /^([a-z]+) = (.+)$/.exec(line.trim()); if (!m) throw new Error('cannot run ' + line); s[m[1]] = pyExpr(m[2], s); }
+  function pyTest(line, s) { var m = /^if jump (==|!=) "(.)":$/.exec(line.trim()); if (!m) throw new Error('cannot test ' + line); return (s.jump === m[2]) === (m[1] === '=='); }
+  function hiRun(lines, log) { // level and best at the end of each pass, the level each time line 6 or line 9 is reached, and what is returned
+    var s = {}, rows = [], at6 = [], at9 = [];
+    pyDo(lines[1], s); pyDo(lines[2], s);
+    log.split('').forEach(function (j) {
+      s.jump = j;
+      if (pyTest(lines[4], s)) { at6.push(s.level); pyDo(lines[5], s); pyDo(lines[6], s); } else { at9.push(s.level); pyDo(lines[8], s); }
+      rows.push([j, s.level, s.best]);
+    });
+    return { rows: rows, value: s.best, at6: at6, at9: at9 };
+  }
+  function hiWith(n, text) { var lines = PY.highest.slice(), old = lines[n - 1]; lines[n - 1] = old.slice(0, old.length - old.trim().length) + text; return lines; }
+  function logsOf(lengths) { // every log of these lengths, in a fixed order
+    var out = [];
+    lengths.forEach(function (n) { for (var i = 0; i < (1 << n); i++) { var t = ''; for (var b = n - 1; b >= 0; b--) t += (i >> b) & 1 ? 'N' : 'Y'; out.push(t); } });
+    return out;
+  }
+  function spread(list, n) { var out = []; for (var i = 0; i < n && i < list.length; i++) out.push(list[Math.floor(i * list.length / Math.min(n, list.length))]); return out; }
+  var COUNTS = 'That counts the clean jumps. A miss sends the rope back to level 0, and the score is the highest level that it reached.';
+  var RULES = 'A turn at zero point is written as a log: Y for a clean jump, N for a miss. A clean jump takes the rope up one level. A miss sends it back to level 0. The score is the highest level that the rope reached.';
+
+  kind('B2.1.4', {
+    id: 'score', q: 1, land: 1, form: 'Predict', tag: 'the log of jumps', keeps: 'the mended function', of: 60,
+    make: function (r) {
+      var Y = function (n) { return new Array(n + 1).join('Y'); }, N = function (n) { return new Array(n + 1).join('N'); };
+      var a = r.int(1, 3), b = r.int(1, 3), c = r.int(1, 2), mid = r.shuffle([Y(a) + 'N' + Y(b + (a === b ? 1 : 0)), (r.bool() ? 'N' : '') + Y(c + 1) + 'N' + Y(c) + (r.bool() ? 'N' : 'NY')]);
+      var ends = r.shuffle([Y(r.int(2, 6)), N(r.int(2, 4))]), long = r.int(4, 6), from = r.bool() ? 0 : 1, alt = '', short = r.pick(['', 'Y', 'N']), i;
+      for (i = 0; i < long; i++) alt += (i + from) % 2 ? 'N' : 'Y';     // jump, miss, jump, miss: two misses at least
+      var last = r.shuffle([alt, short]);
+      var blank = function (log) {
+        var run = hiRun(PY.highest, log), ys = log.split('Y').length - 1, end = run.rows.length ? run.rows[run.rows.length - 1][1] : 0, wrong = [[ys, COUNTS]];
+        if (log && ys === 0) wrong = [[log.length, 'Every jump is a miss, so the rope never leaves level 0.']];
+        else if (log === alt) wrong.push([2, 'Each miss sends the rope back to 0, so it never gets past level 1.']);
+        wrong.push([end, 'That is the level at the end of the turn. The score is the highest level that the rope reached.'], [log.length, 'That is the number of jumps. The score is the highest level that the rope reached.']);
+        return num('`"' + log + '"`', run.value, wrong);
+      };
+      var why = short === '' ? 'For the empty log the loop never runs, and the function returns the 0 that `best` started with.'
+        : short === 'N' ? 'For one miss, line 9 sets the level to 0, and `best` is still the 0 that it started with.' : 'One clean jump takes the level to 1, and line 7 takes `best` to 1 with it.';
+      return {
+        spec: { logs: mid.concat(ends, last) },
+        stem: [P(RULES + ' Fill in what `highest` returns for each log.'), CODE('highest', { mark: [] })],
+        parts: [
+          part('A miss in the middle', [mid.map(blank)]),
+          part('All clean, and all misses', [ends.map(blank)]),
+          part('Jump and miss in turn, and a very short log', [last.map(blank)], { why: why })
+        ]
+      };
+    }
+  });
+
+  // changes that are shown, and traced: [what changed, the lines, how the hints say it]
+  var FAULTS = [
+    { id: 'swap', lines: function () { var l = PY.highest.slice(), t = l[5]; l[5] = l[6]; l[6] = t; return l; }, mark: [6, 7], says: 'Lines 6 and 7 have changed places.', does: '`best` is taken before `level` goes up, so it is one jump behind' },
+    { id: 'less', lines: function () { return hiWith(9, 'level = level - 1'); }, mark: [9], says: 'Line 9 has changed.', does: 'a miss takes one level off, and does not send the rope back to 0' },
+    { id: 'twos', lines: function () { return hiWith(6, 'level = level + 2'); }, mark: [6], says: 'Line 6 has changed.', does: 'a clean jump takes the rope up two levels' },
+    { id: 'min', lines: function () { return hiWith(7, 'best = min(best, level)'); }, mark: [7], says: 'Line 7 has changed.', does: '`min` keeps the smaller of the two, so `best` never leaves 0' }
+  ];
+  function firstWrong(mine, rules) { // the first row where a value differs, and the columns that differ in it
+    for (var i = 0; i < mine.length; i++) {
+      var lv = mine[i][1] !== rules[i][1], bs = mine[i][2] !== rules[i][2];
+      if (lv || bs) return { row: i + 1, col: lv && bs ? 'both' : lv ? 'level' : 'best' };
+    }
+    return null;
+  }
+  kind('B2.1.4', {
+    id: 'fault', q: 3, land: 1, form: 'Trace', tag: 'the bug', keeps: 'the trace table and its columns',
+    list: (function () {
+      var out = [];
+      FAULTS.forEach(function (f, i) {
+        var lines = f.lines(), fit = logsOf([3, 4, 5]).filter(function (log) {
+          var mine = hiRun(lines, log), rules = hiRun(PY.highest, log);
+          return mine.value !== rules.value && log.indexOf('N') >= 0 && log.split('N').length <= 3;     // a wrong score, and one or two misses
+        });
+        spread(fit, 6).forEach(function (log) { out.push([i, log]); });
+      });
+      return out;
+    })(),
+    make: function (r, c) {
+      var f = FAULTS[c[0]], log = c[1], lines = f.lines(), mine = hiRun(lines, log), rules = hiRun(PY.highest, log), w = firstWrong(mine.rows, rules.rows);
+      var col = function (rows, k) { return rows.map(function (x) { return x[k]; }); }, n = log.length;
+      var isRules = 'That is what the rules say. In this version ' + f.does + '.', isMine = 'That is what this version does. Fill in what the rules say.';
+      var names = { level: '`level`', best: '`best`', both: 'both' }, other = w.col === 'level' ? 'best' : 'level';
+      var colWrong = w.col === 'both' ? [['level', '`best` differs in that row too.'], ['best', '`level` differs in that row too.']]
+        : [[other, '`' + other + '` is the same in the two tables at that row.'], ['both', '`' + other + '` is the same in the two tables at that row.']];
+      return {
+        spec: { lines: lines, log: log },
+        stem: [P(RULES), P('A helper changes the mended function. ' + f.says + ' Trace this version for the log `' + log + '`. A row of the table holds the values at the end of one pass of the loop.'), LINES(lines, null, f.mark)],
+        parts: [
+          part('The table, for the log `' + log + '`', [
+            [seq('`level`, row by row', col(mine.rows, 1), [[col(rules.rows, 1), isRules]]), seq('`best`, row by row', col(mine.rows, 2), [[col(rules.rows, 2), isRules]]),
+              num('this version returns', mine.value, [[rules.value, isRules], [mine.rows[n - 1][1], 'Line 10 returns `best`, not `level`.']])],
+            [seq('`level` by the rules, row by row', col(rules.rows, 1), [[col(mine.rows, 1), isMine]]), seq('`best` by the rules, row by row', col(rules.rows, 2), [[col(mine.rows, 2), isMine], [col(rules.rows, 1), 'A miss sets the level back. `best` keeps the highest level so far.']])]
+          ]),
+          part('The first wrong row', [[
+            num('row', w.row, [[n, 'The wrong return shows last. Go down the rows from the top: where does a value first differ from the rules?'], w.row < n ? [w.row + 1, 'Look one row higher. Compare the two tables row by row from the top.'] : null]),
+            pick('the column that differs', ['level', 'best', 'both'], w.col, colWrong)
+          ]], { why: 'The wrong return shows last, but the fault acts in row ' + w.row + '. The first difference is the place to look.' })
+        ]
+      };
+    }
+  });
+
+  function printsRun(log) { // the first version with its three prints: every line on the screen, and the pass of the loop that printed it
+    var level = 0, best = 0, out = [], jump = '';
+    log.split('').forEach(function (x, pass) {
+      jump = x;
+      if (x === 'Y') { level++; best = Math.max(best, level); out.push({ says: ['A', x, level, best], pass: pass }); }
+      out.push({ says: ['B', x, level, best], pass: pass });
+    });
+    out.push({ says: ['C', jump, level, best], pass: log.length - 1 });
+    return out;
+  }
+  var COUNT_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+  kind('B2.1.4', {
+    id: 'prints', q: 4, land: 2, form: 'Predict', tag: 'where the print stands', keeps: 'the first version and its log',
+    list: logsOf([2, 3, 4]).filter(function (log) { return log !== 'YNY' && printsRun(log).length <= 7; }),
+    make: function (r, log) {
+      var out = printsRun(log), mended = hiRun(PY.highest, log).rows, extra = r.pick(['Y', 'N']), more = printsRun(log + extra).length;
+      var blanks = out.map(function (o, i) {
+        var line = o.says, wrong = [], m = mended[o.pass];
+        if (m[1] !== line[2] || m[2] !== line[3]) wrong.push([[line[0], line[1], m[1], m[2]], 'This is the first version. Nothing sets `level` back at a miss.']);
+        if (line[0] === 'B' && line[1] === 'N') wrong.push([['A', line[1], line[2], line[3]], 'Print A stands inside the `if`, so it runs only for a clean jump.']);
+        if (line[0] === 'A') wrong.push([['B', line[1], line[2], line[3]], 'For a clean jump print A runs first, and then print B.']);
+        if (line[0] === 'B' && i > 0 && out[i - 1].says[0] === 'A' && out[i + 1].says[0] !== 'C') wrong.push([out[i + 1].says, 'Print B runs in every pass, so it also runs for a clean jump, straight after print A.']);
+        if (line[0] === 'C') wrong.push([['C', line[3]], 'Print C shows the same three variables: `jump` still holds the last jump.'], [['C', line[2], line[3]], 'Print C shows the same three variables: `jump` still holds the last jump.']);
+        var b = seq('line ' + (i + 1), line, wrong);
+        b.d = line.join(' ');
+        return b;
+      });
+      var half = Math.ceil(blanks.length / 2), n = out.length;
+      return {
+        spec: { log: log, more: log + extra },
+        stem: [P('The first version of `highest` has no line that sets the level back at a miss. Three prints, A, B and C, were put into it. The call is `highest("' + log + '")`. Each line on the screen has four items, such as `A Y 1 1`.'),
+          CODE('prints', { mark: [8, 9, 10] })],
+        parts: [
+          part('The ' + COUNT_WORDS[n] + ' lines that the screen shows', [blanks.slice(0, half), blanks.slice(half)]),
+          part('One more jump at the end: `highest("' + log + extra + '")`', [[num('lines on the screen', more, extra === 'Y'
+            ? [[n + 1, 'A clean jump runs print A and print B: two more lines.'], [n + 3, 'Print C still runs once, after the loop.'], [n, 'One more pass of the loop prints more lines.']]
+            : [[n + 2, 'For a miss the `if` is false, so only print B runs: one more line.'], [n, 'Print B runs in every pass, also for a miss.']])]],
+            { why: 'Print A runs for each clean jump, print B in every pass, and print C once, after the loop.' })
+        ]
+      };
+    }
+  });
+
+  kind('B2.1.4', {
+    id: 'pauses', q: 9, land: 3, form: 'Like that also can?', tag: 'the tool', keeps: 'the mended function',
+    list: (function () { // logs of six to eight jumps with two or three misses, the first of them after a clean jump
+      var out = [], n, i, j, k;
+      for (n = 6; n <= 8; n++) for (i = 1; i <= n - 3; i++) for (j = i + 1; j <= n - 1; j++) {
+        out.push([n, [i, j]]);
+        if (n > 6) for (k = j + 1; k <= n - 1; k++) out.push([n, [i, j, k]]);
+      }
+      return spread(out, 60);
+    })(),
+    make: function (r, c) {
+      var n = c[0], at = c[1], m = at.length, i = at[0], log = '', k;
+      for (k = 0; k < n; k++) log += at.indexOf(k) >= 0 ? 'N' : 'Y';
+      var run = hiRun(PY.highest, log), next = log.charAt(i + 1), after = next === 'Y' ? [4, 5, 6] : [4, 5, 9], ys = run.at6.length, lastY = run.at6[ys - 1];
+      var before = 'The program pauses before the line runs, so `level` is not yet set back.', count = 'Line 9 runs only for a miss, and the log has ' + COUNT_WORDS[m] + '.';
+      var bestThen = at[m - 1] ? run.rows[at[m - 1] - 1][2] : 0;
+      return {
+        spec: { log: log },
+        stem: [P('A breakpoint makes the program pause each time it reaches a line, **before** that line runs. The call is `highest("' + log + '")`, with the mended function.'), CODE('highest', { mark: [] })],
+        parts: [
+          part('One breakpoint on line 9', [[
+            num('pauses', m, [[n, count], [n - m, count], [m === 2 ? 3 : 2, count]]),
+            num('`level` at the first pause', run.at9[0], [[0, before], [run.at9[0] + 1, 'Count the clean jumps before the first miss.']]),
+            num('`level` at the last pause', run.at9[m - 1], [[0, before], [run.at9[0], 'That was the first pause. Count the clean jumps since the miss before the last one.'], [bestThen, 'That is `best`. A miss sent `level` back to 0, and it has gone up again since then.'], [run.at9[m - 1] + 1, 'Count the clean jumps since the miss before the last one.']])
+          ]], { why: 'The pauses show the level that each run of clean jumps reached, just before the miss sets it back.' }),
+          part('From the first pause, step on', [[seq('line 9 runs, and then lines', after, next === 'Y'
+            ? [[[4, 5, 8], 'The next jump is a Y, so the test on line 5 is true and line 6 runs.'], [[10], 'The log is not over: more jumps follow the first miss.'], [[5, 6, 7], 'After line 9 the loop takes the next jump first: that is line 4.']]
+            : [[[4, 5, 8], 'Line 8 says `else:`, and nothing runs there. From the test on line 5, a step goes straight to line 9.'], [[4, 5, 6], 'The next jump is an N, so the test on line 5 is false.'], [[10], 'The log is not over: more jumps follow the first miss.'], [[5, 9, 4], 'After line 9 the loop takes the next jump first: that is line 4.']])]]),
+          part('The breakpoint moves to line 6', [[
+            num('pauses', ys, [[n, 'Line 6 runs only for a clean jump.'], [m, 'That is the number of pauses on line 9. Line 6 runs for each clean jump.']]),
+            num('`level` at the last pause', lastY, [[lastY + 1, 'The program pauses before line 6 runs, so `level` has not gone up yet.'], [run.rows[n - 1][2], 'That is `best`. The question asks for `level`, just before the last clean jump is counted.']])
+          ]], { why: 'A breakpoint shows the values before its line runs. The same variable reads one less on line 6 than after it.' })
+        ]
+      };
+    }
+  });
+
+  // changes that a helper might make to one line, by line number. tools/fresh_answers.py holds the same list
+  var HELPERS = { 2: ['level = 1'], 3: ['best = 1'], 5: ['if jump == "y":', 'if jump != "Y":', 'if jump == "N":'],
+    6: ['level = level + 2', 'level = 1', 'level = best + 1', 'best = level + 1'],
+    7: ['best = level', 'best = min(best, level)', 'best = best + 1', 'level = max(best, level)'],
+    9: ['best = 0', 'level = 1', 'level = level - 1', 'level = best'] };
+  var HIDDEN = [[6, 'level = 1'], [6, 'level = best + 1'], [6, 'best = level + 1'], [7, 'best = best + 1'], [9, 'level = 1'], [9, 'level = best']];   // the changes that the questions hide
+  function screenOf(lines, log) { return hiRun(lines, log).rows.map(function (x) { return x.join(' '); }); }
+  function whoShows(log, screen) { // every change of the list that gives this screen for this log
+    var out = [], want = screen.join('|');
+    Object.keys(HELPERS).forEach(function (n) { HELPERS[n].forEach(function (t) { if (screenOf(hiWith(Number(n), t), log).join('|') === want) out.push([Number(n), t]); }); });
+    return out;
+  }
+  function otherLines(h, log) { // the other changes of the same line that give another screen for this log
+    var screen = screenOf(hiWith(h[0], h[1]), log).join('|');
+    return HELPERS[h[0]].filter(function (t) { return screenOf(hiWith(h[0], t), log).join('|') !== screen; });
+  }
+  function standsOut(right, wrong) { return right.length >= 12 && right.length > 1.3 * Math.max.apply(null, wrong.map(function (t) { return t.length; })); }   // the right choice must not be the only long one
+  kind('B2.1.4', {
+    id: 'screen', q: 10, land: 3, form: 'Gostan', tag: 'the direction', keeps: 'the print at the end of the loop',
+    list: (function () {
+      var out = [];
+      HIDDEN.forEach(function (h, i) {
+        var fit = logsOf([4, 5]).filter(function (log) {
+          var screen = screenOf(hiWith(h[0], h[1]), log), who = whoShows(log, screen);
+          return log.indexOf('N') >= 0 && log.indexOf('Y') >= 0 && screen.join('|') !== screenOf(PY.highest, log).join('|') && who.every(function (x) { return x[0] === h[0]; })   // one line only can give this screen
+            && otherLines(h, log).length >= 2 && !standsOut(h[1], otherLines(h, log).concat([PY.highest[h[0] - 1].trim()]));
+        });
+        spread(fit, 10).forEach(function (log) { out.push([i, log]); });
+      });
+      return out;
+    })(),
+    make: function (r, c) {
+      var h = HIDDEN[c[0]], log = c[1], line = h[0], lines = hiWith(line, h[1]), screen = screenOf(lines, log), rules = screenOf(PY.highest, log), row = 0;
+      while (screen[row] === rules[row]) row++;
+      var was = PY.highest[line - 1].trim(), pool = otherLines(h, log), others = r.sample(pool, 2);
+      if (standsOut(h[1], others.concat([was]))) { // take the longest of the other changes, so that the length says nothing
+        var big = pool.slice().sort(function (a, b) { return b.length - a.length; })[0];
+        others = [big, others[0] === big ? others[1] : others[0]];
+      }
+      var options = r.shuffle([h[1], was].concat(others)), mine = hiRun(lines, log).rows[row], want = hiRun(PY.highest, log).rows[row];
+      var miss = mine[0] === 'N', lineWrong = [[10, 'Line 10 runs once, after the loop. The screen is wrong before that.'], [8, 'Line 8 says `else:`. The line under it is the one that acts for a miss.']];
+      if (miss) lineWrong.push([6, 'Row ' + (row + 1) + ' is a miss, and line 6 does not run for a miss.'], [7, 'Row ' + (row + 1) + ' is a miss, and line 7 does not run for a miss.']);
+      else lineWrong.push([9, 'Row ' + (row + 1) + ' is a clean jump, and line 9 does not run for a clean jump.'], [line === 6 ? 7 : 6, line === 6 ? 'Look at `level` in row ' + (row + 1) + '. Line 6 is the line that sets it.' : '`level` is right in row ' + (row + 1) + '. Line 7 is the line that sets `best`.']);
+      return {
+        spec: { log: log, screen: screen, options: options },
+        stem: [P(RULES), P('A helper changed **one** line of the mended function, and put `print(jump, level, best)` at the end of each pass of the loop. The call was `highest("' + log + '")`.'),
+          TABLE(['row', 'the screen'], screen.map(function (x, i) { return [String(i + 1), '`' + x + '`']; })), CODE('highest', { mark: [], cap: 'The mended function, before the helper changed it' })],
+        parts: [
+          part('The first wrong row', [[
+            num('row', row + 1, [[screen.length, 'Go down the rows from the top, and stop at the first one that breaks the rules.'], row + 2 <= screen.length ? [row + 2, 'Look one row higher. Go down the rows from the top, and stop at the first one that breaks the rules.'] : null]),
+            seq('by the rules it says', want, [[mine, 'That is what the screen shows. Fill in what the rules say for this row.']])
+          ]]),
+          part('The line that the helper changed', [[num('line', line, lineWrong), pick('it now says', options, h[1], [[was, 'That is the line as it was. It gives the rows that the rules say.']])]],
+            { why: 'The first wrong row shows which kind of jump the changed line acts on, and which variable it spoils. Each other choice gives another screen for this log.' })
+        ]
       };
     }
   });

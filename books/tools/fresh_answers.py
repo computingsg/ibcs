@@ -1,6 +1,7 @@
 """The answers to the fresh questions of site/fresh.js, worked out again from the printed code.
 
-site/fresh.js makes each question from its number and takes its answers from site/sims.js. For each question it
+site/fresh.js makes each question from its number. It takes its answers from site/sims.js (floor 04) or from a
+few lines of JavaScript beside each kind (floor 01). For each question it
 also gives a "spec": the few facts that set the question, such as a corridor and a target. answers(spec) returns
 what each blank of that question should hold, in the order of the blanks, and tools/check-site.js compares the
 two. Nothing here reads fresh.js or sims.js. Every answer comes from running the lines that the pages print
@@ -11,14 +12,18 @@ A blank's answer is a number, the words of the right choice, a list of items, or
     {"runs": [[lo, hi], ...]}    any number in one of these runs is right. The last hi is None when there is no upper end
     {"counts": [c1, ..., c6]}    an expression in n is right if it gives these counts for n = 1 to 6
     {"own": {...}}               what the example row of the blank must give
+    {"text": [...], "exact": b}  every way of typing the answer that the page takes, and whether capital letters
+                                 and spaces count
+    {"set": [...]}               a row of items in any order
 """
 import functools
 import itertools
 import math
 import random
+import re
 
 import printed
-from printed import G1, G2, G3, G4, G5
+from printed import G1, G2, G3, G4, G5, H1, H2, H3, H4
 
 BIG_O = {'same': 'O(1)', 'add': 'O(log n)', 'double': 'O(n)', 'four': 'O(n²)'}
 GROW = {'same': 'stay the same', 'add': 'go up by a fixed amount', 'double': 'double', 'four': 'grow 4 times'}
@@ -447,7 +452,383 @@ def tree(spec):
     return [run['value'], run['leaves'], len(run['calls'])]
 
 
+# ============================================================================= floor 01
+def word(*forms):
+    """An answer in a word or a sign: exactly these ways of typing it."""
+    return {'text': list(forms), 'exact': False}
+
+
+def said(value, strict=False):
+    """What a program prints. strict: capital letters and spaces count, when the text has any."""
+    return {'text': [value], 'exact': strict and (value != value.lower() or ' ' in value)}
+
+
+def held(value, strict=False):
+    """A piece of text that a name holds: typed as it is, or in either kind of quotes."""
+    assert value == value.strip() and value, value   # the page drops spaces at the two ends of what is typed
+    return {'text': [value, '"' + value + '"', "'" + value + "'"], 'exact': strict and (value != value.lower() or ' ' in value)}
+
+
+def kin(lines, listing, free=()):
+    """The lines that a question shows are a printed listing with other values: line for line the same, but for
+    numbers and for text in quotes. The lines named in free may differ more."""
+    def bare(line):
+        return re.sub(r'"[^"]*"|\d+(\.\d+)?', '#', line)
+    assert len(lines) == len(listing), (lines, listing)
+    for number, (mine, theirs) in enumerate(zip(lines, listing), 1):
+        assert number in free or bare(mine) == bare(theirs), (number, mine, theirs)
+
+
+def prints(line):
+    """What one line prints, or None when Python stops on it."""
+    run = printed.script([line])
+    return run['says'][0] if run['error'] is None and len(run['says']) == 1 else None
+
+
+# ----------------------------------------------------------------------------- B2.1.1
+def ops(spec):
+    out = []
+    for expr in spec['exprs']:
+        value = eval(expr, {})
+        assert prints('print(' + expr + ')') == str(value)
+        if isinstance(value, str):
+            out.append(held(value))
+        elif isinstance(value, float) and value == int(value):
+            out.append(said(repr(value)))      # 14.0: the point and the zero must be typed
+        else:
+            out.append(value)
+    return out
+
+
+def assign(spec):
+    lines = spec['lines']
+    kin(lines, H1['py_early'], free=(3, 5))
+    assert lines[2].startswith('price = price ') and lines[4].startswith('boxes = boxes ')
+    after = printed.script(lines)['after']
+    return [after[2]['price'], after[2]['early'], after[3]['price'], after[3]['early'],
+            after[4]['boxes'], after[5]['boxes'], after[5]['price'], after[5]['early']]
+
+
+def shadow(spec):
+    lines = spec['lines']
+    kin(lines, H1['py_tally'], free=(4,))
+    assert lines[3] == '    total = 0'
+    run = printed.script(lines)
+    assert run['error'] is None
+    start = run['after'][1]['total']
+    last = [end for end in run['ends'] if end['name'] == 'add'][-1]
+    rules = printed.script(lines[:3] + [H1['py_tally'][3]] + lines[4:])     # line 4 as the book prints it
+    return [run['says'][0].split(), 'local' if run['names']['total'] == start else 'global', last['names']['total'],
+            int(rules['says'][0].split()[0])]
+
+
+def cents(spec):
+    n, m, pc = spec['n'], spec['m'], spec['cents']
+    ugly = prints(f'print({n} * {pc / 100:.2f})')
+    assert ugly == spec['prints'] and len(ugly) > 8, ugly      # the decimal answer that the question shows
+    order = [line.strip() for line in H1['py_orders'][7:10]]   # dollars, cents and money, as the book's order makes them
+    assert order[0].startswith('dollars = ') and order[1].startswith('cents = ') and order[2].startswith('money = ')
+    first = printed.script([f'cost = {n} * {pc}'] + order)['names']
+    second = printed.script([f'cost = {m} * {pc}'] + order)['names']
+    assert second['cents'] < 10
+    return [first['cost'], first['dollars'], first['cents'], second['cents'], held(second['money'])]
+
+
+def battery(spec):
+    lines = spec['lines']
+    kin(lines[:9], H1['py_battery'])
+    assert len(lines) == 10 and lines[9].startswith('print(play(')
+    run = printed.script(lines)
+    first = run['ends'][0]['names']
+    return [first['drain'], first['left'], run['says'][0].split(), int(run['says'][1])]
+
+
+OPERATORS = ['+', '-', '*', '/', '//', '%', '**']
+FUNCTIONS = ['int', 'float', 'str', 'repr', 'len', 'eval', 'abs', 'round', 'bool', 'max', 'min', 'sorted', 'type', 'chr', 'ord']
+
+
+def gostan_11(spec):
+    """Every piece that fits the gap: each candidate is put into the line, and the line is run."""
+    out = []
+    for gap in spec['gaps']:
+        line, says = gap['line'], gap['prints']
+        if gap['pool'] == 'operator':
+            pool = OPERATORS
+        elif gap['pool'] == 'function':
+            pool = FUNCTIONS
+        else:   # a piece of the output, with quotes of either kind or with none
+            pieces = {says[i:j] for i in range(len(says)) for j in range(i + 1, len(says) + 1)}
+            pool = [form for piece in sorted(pieces) for form in ('"' + piece + '"', "'" + piece + "'", piece)]
+        fits = [c for c in pool if prints(line.replace('___', c)) == says]
+        assert fits and line.count('___') == 1, gap
+        out.append(word(*fits))
+    return out
+
+
+# ----------------------------------------------------------------------------- B2.1.2
+def chat_line(line):
+    """A line of the chat as the questions make it: a time, a space, a unit, then the rest."""
+    assert re.fullmatch(r'\d\d:\d\d #\d\d-\d{2,3}.+', line), line
+    return line
+
+
+def slice_12(spec):
+    line, out = chat_line(spec['line']), []
+    for code in spec['slices']:
+        assert re.fullmatch(r'line\[\d+:\d*\]', code), code
+        value = eval(code, {'line': line})
+        out += [held(value, strict=True), len(value)]
+    return out
+
+
+def find_12(spec):
+    line, out = chat_line(spec['line']), []
+    for code in spec['finds']:
+        assert re.fullmatch(r'line\.find\("[^"]+"\)', code), code
+        out.append(eval(code, {'line': line}))
+    return out
+
+
+def bot_run(line):
+    """The eight lines of the worked example, run for another line of the chat."""
+    lines = H2['py_mark']
+    printed_line = re.fullmatch(r'line = "(.*)"', lines[0]).group(1)
+    run = printed.script(lines, [(1, printed_line, chat_line(line))])
+    assert run['error'] is None and len(run['says']) == 2
+    return run
+
+
+def bot(spec):
+    run = bot_run(spec['line'])
+    assert re.match(r'\d\d:\d\d #\d\d-\d+: ', spec['line'])          # the marker stands right after the unit
+    names = run['names']
+    return [names['cut'], held(names['unit'], True), held(names['message'], True), held(names['floor']), held(names['label'], True),
+            said(run['says'][0], True), said(run['says'][1], True)]
+
+
+def nomark(spec):
+    run = bot_run(spec['line'])
+    assert not re.match(r'\d\d:\d\d #\d\d-\d+: ', spec['line'])      # no marker after the unit
+    names = run['names']
+    return [names['cut'], held(names['unit'], True), said(run['says'][0], True), said(run['says'][1], True)]
+
+
+def keep(spec):
+    lines = spec['lines']
+    assert len(lines) == 4 and re.fullmatch(r'message = "[^"]+"', lines[0]) and lines[3].startswith('print(')
+    run = printed.script(lines)
+    assert run['error'] is None and len(run['says']) == 1
+    same, before = [], run['after'][1]
+    for number in (2, 3):       # a line changes nothing when every name holds the same text after it as before it
+        if run['after'][number] == before:
+            same.append(number)
+        before = run['after'][number]
+    return [said(run['says'][0], True), {'set': same}]
+
+
+def gostan_12(spec):
+    """Each position from -n to n is tried in each slice, and every one that gives the piece is right."""
+    word = spec['word']
+    n = len(word)
+    span = range(-n, n + 1)
+
+    def runs(values):
+        assert values
+        return {'runs': [[v, v] for v in sorted(values)]}
+    out = []
+    for gap in spec['gaps']:
+        shape, gives = gap['slice'], gap['gives']
+        if shape == 'word[a:b]':
+            fits = [(a, b) for a in span for b in span if word[a:b] == gives]
+            starts, ends = {a for a, b in fits}, {b for a, b in fits}
+            assert len(fits) == len(starts) * len(ends)      # each start goes with each end
+            out += [runs(starts), runs(ends)]
+        elif shape == 'word[a:]':
+            out.append(runs({a for a in span if word[a:] == gives}))
+        else:
+            assert shape == 'word[a]'
+            out.append(runs({a for a in range(-n, n) if word[a] == gives}))
+    return out
+
+
+# ----------------------------------------------------------------------------- B2.1.3
+def int_13(spec):
+    out = []
+    for call in spec['calls']:
+        assert re.fullmatch(r'int\("[^"]*"\)', call), call
+        run = printed.script(['print(' + call + ')'])
+        if run['error'] is None:
+            out.append(said(run['says'][0]))
+        else:
+            assert run['error'] == 'ValueError', run
+            out.append(word('VE', 'ValueError'))
+    assert len(out) == 6
+    return out
+
+
+def packets(spec):
+    lines = spec['lines']
+    kin(lines, H3['py_careful'], free=(1,))
+    assert re.fullmatch(r'lines = \[("[^"]*"(, )?){4}\]', lines[0]), lines[0]
+    run = printed.script(lines)
+    assert run['error'] is None and len(run['says']) == 5
+    file, turns = run['names']['lines'], []
+    for number in run['ran']:          # what ran, cut at each reading of a line of the file
+        if number == 6:
+            turns.append([])
+        elif turns:
+            turns[-1].append(number)
+    assert len(turns) == len(file) == 4
+    out = []
+    for i in (1, 2, 3):
+        out += ['yes' if 7 in turns[i] else 'no', 'yes' if 9 in turns[i] else 'no', int(run['says'][i])]
+    out.append(said(run['says'][4]))
+    below = [i + 1 for i, text in enumerate(file) if 7 in turns[i] and int(text) < 0]    # read without complaint, and less than nothing
+    assert len(below) == 1
+    return out + below
+
+
+def outside(spec):
+    lines = spec['lines']
+    kin(lines, H3['py_outside'])
+    run = printed.script(lines)
+    assert run['error'] is None and len(run['says']) == 1
+    file = run['names']['lines']
+    careful = printed.script([lines[0]] + H3['py_careful'][1:])
+    assert careful['error'] is None and len(file) == 6
+    return [run['says'][0].split(), len(file) - run['ran'].count(6), int(careful['says'][-2]), int(careful['says'][-1].split()[1])]
+
+
+def sweets(spec):
+    out = []
+    assert len(spec['runs']) == 3
+    for first, second in spec['runs']:
+        lines = [first, second] + H3['py_sweets'][2:]
+        kin(lines, H3['py_sweets'])
+        run = printed.script(lines)
+        says = run['says']
+        if run['error'] is None:
+            out += [len(says), said(says[1]), said(says[-1])]
+        else:
+            assert run['error'] == 'TypeError', run     # the part's heading names this exception
+            out += [len(says), said(says[-1])]
+    return out
+
+
+def ways(spec):
+    texts = spec['texts']
+    assert len(texts) == 3
+
+    def gives(listing, name):
+        values = []
+        for text in texts:
+            got = printed.call(H3[listing], name, [text])
+            assert got['error'] is None and not got['says']
+            values.append(got['value'])
+        return values
+
+    def shown(value):
+        if isinstance(value, int):
+            return said(str(value))
+        assert value == 'Type a number.'
+        return word('T')
+    one, two = gives('py_way_1', 'way_1'), gives('py_way_2', 'way_2')
+    return [shown(v) for v in one] + [shown(v) for v in two] + [sum(a != b for a, b in zip(one, two))]
+
+
+# ----------------------------------------------------------------------------- B2.1.4
+ZERO = H4['py_zero']        # the mended function
+
+
+def score(spec):
+    out = []
+    for log in spec['logs']:
+        assert re.fullmatch(r'[YN]*', log), log
+        got = printed.call(ZERO, 'highest', [log])
+        assert got['error'] is None
+        out.append(got['value'])
+    assert len(out) == 6
+    return out
+
+
+def table_of(lines, log):
+    """level and best at the end of each pass of the loop: what they hold each time the loop comes back to line 4."""
+    seen = printed.spy(lines, 'highest', [log], 4, ['level', 'best'])
+    assert len(seen) == len(log) + 1
+    return [(s['level'], s['best']) for s in seen[1:]]
+
+
+def fault(spec):
+    lines, log = spec['lines'], spec['log']
+    assert len(lines) == len(ZERO) and 1 <= sum(a != b for a, b in zip(lines, ZERO)) <= 2    # one line changed, or two that change places
+    mine, rules = table_of(lines, log), table_of(ZERO, log)
+    value = printed.call(lines, 'highest', [log])['value']
+    assert value != printed.call(ZERO, 'highest', [log])['value']          # the score is wrong, so there is something to find
+    row = next(i for i, (a, b) in enumerate(zip(mine, rules)) if a != b)
+    level, best = mine[row][0] != rules[row][0], mine[row][1] != rules[row][1]
+    return [[str(m[0]) for m in mine], [str(m[1]) for m in mine], value, [str(x[0]) for x in rules], [str(x[1]) for x in rules],
+            row + 1, 'both' if level and best else 'level' if level else 'best']
+
+
+def prints_14(spec):
+    log, more = spec['log'], spec['more']
+    assert more[:-1] == log and re.fullmatch(r'[YN]+', more)
+    says = printed.call(H4['py_prints'], 'highest', [log])['says']
+    return [line.split() for line in says] + [len(printed.call(H4['py_prints'], 'highest', [more])['says'])]
+
+
+def pauses(spec):
+    log = spec['log']
+    at9 = printed.spy(ZERO, 'highest', [log], 9, ['level'])
+    at6 = printed.spy(ZERO, 'highest', [log], 6, ['level'])
+    assert len(at9) in (2, 3) and at6
+    ran = printed.script(ZERO + ['highest("' + log + '")'])['ran']      # every line in the order it runs
+    first = ran.index(9)
+    return [len(at9), at9[0]['level'], at9[-1]['level'], [str(n) for n in ran[first + 1:first + 4]], len(at6), at6[-1]['level']]
+
+
+# changes that a helper might make to one line of the mended function, by line number. site/fresh.js holds the same list
+HELPERS = {
+    2: ['level = 1'],
+    3: ['best = 1'],
+    5: ['if jump == "y":', 'if jump != "Y":', 'if jump == "N":'],
+    6: ['level = level + 2', 'level = 1', 'level = best + 1', 'best = level + 1'],
+    7: ['best = level', 'best = min(best, level)', 'best = best + 1', 'level = max(best, level)'],
+    9: ['best = 0', 'level = 1', 'level = level - 1', 'level = best'],
+}
+
+
+def with_line(number, text):
+    lines = list(ZERO)
+    old = lines[number - 1]
+    lines[number - 1] = old[:len(old) - len(old.lstrip())] + text
+    return lines
+
+
+def screen_of(lines, log):
+    """What `print(jump, level, best)` shows when it stands at the end of each pass of the loop."""
+    got = printed.call(lines[:9] + ['        print(jump, level, best)'] + lines[9:], 'highest', [log])
+    assert got['error'] is None and len(got['says']) == len(log)
+    return got['says']
+
+
+def screen(spec):
+    log, shown, options = spec['log'], spec['screen'], spec['options']
+    rules = screen_of(ZERO, log)
+    row = next(i for i, (a, b) in enumerate(zip(shown, rules)) if a != b)
+    fits = {n for n, texts in HELPERS.items() for text in texts if screen_of(with_line(n, text), log) == shown}
+    assert len(fits) == 1, (log, shown, fits)        # every change of the list that gives this screen is on one line
+    line = fits.pop()
+    right = [o for o in options if screen_of(with_line(line, o), log) == shown]
+    assert len(right) == 1 and ZERO[line - 1].strip() in options and len(set(options)) == len(options) >= 3
+    return [row + 1, rules[row].split(), line, right[0]]
+
+
 KINDS = {
+    'B2.1.1/ops': ops, 'B2.1.1/assign': assign, 'B2.1.1/shadow': shadow, 'B2.1.1/cents': cents, 'B2.1.1/battery': battery, 'B2.1.1/gostan': gostan_11,
+    'B2.1.2/slice': slice_12, 'B2.1.2/find': find_12, 'B2.1.2/bot': bot, 'B2.1.2/nomark': nomark, 'B2.1.2/keep': keep, 'B2.1.2/gostan': gostan_12,
+    'B2.1.3/int': int_13, 'B2.1.3/packets': packets, 'B2.1.3/outside': outside, 'B2.1.3/sweets': sweets, 'B2.1.3/ways': ways,
+    'B2.1.4/score': score, 'B2.1.4/fault': fault, 'B2.1.4/prints': prints_14, 'B2.1.4/pauses': pauses, 'B2.1.4/screen': screen,
     'B2.4.1/turns': turns, 'B2.4.1/lucky': lucky, 'B2.4.1/predict': predict, 'B2.4.1/gostan': gostan_1, 'B2.4.1/joined': joined,
     'B2.4.2/compare': compare, 'B2.4.2/jumbled': jumbled, 'B2.4.2/sabo': sabo, 'B2.4.2/where': where_2, 'B2.4.2/size': size_2,
     'B2.4.2/down': down, 'B2.4.2/repeats': repeats, 'B2.4.2/gostan': gostan_2,

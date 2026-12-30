@@ -26,6 +26,9 @@
 //   9. a marked question of the stairs links to the fresh questions of its kind
 // With "labs" it walks both labs to the end, with wrong taps on the way, and compares what the page says with
 // what the searches and sorts do.
+// With "phone" it opens every page, every set of fresh questions and every lab at the width of a small phone
+// (320 px) and of a common one (390 px), and checks that nothing makes the page wider than the screen. A row or
+// a table that is too wide must scroll inside its own box.
 'use strict';
 const http = require('http');
 const fs = require('fs');
@@ -62,7 +65,8 @@ const commas = n => { const s = String(n).split('.'); s[0] = s[0].replace(/\B(?=
 const right = f => f.k === 'num' ? commas(f.a) : f.k === 'pick' ? String(f.a[0]) : f.k === 'text' ? f.a[0] : f.a.join(', ');
 const wrong = f => f.k === 'pick' ? String(f.o.findIndex((o, i) => !f.a.includes(i))) : f.k === 'num' ? '987654321' : 'zzz';
 const trapText = (f, t) => Array.isArray(t.v) ? t.v.join(' ') : String(t.v);
-const plain = s => s.replace(/`/g, '').replace(/\*\*/g, '');
+// the words that the page shows for a text of the data: as rich() in site/book.js reads it, code first and then bold
+const plain = s => String(s).split(/(`[^`]+`|\*\*[^*]+\*\*)/).map(bit => /^`[^`]+`$/.test(bit) ? bit.slice(1, -1) : /^\*\*[^*]+\*\*$/.test(bit) ? bit.slice(2, -2).replace(/`/g, '') : bit).join('');
 const exactSays = c => (c.nearly ? ' · ' + c.nearly + (c.nearly === 1 ? ' answer' : ' answers') + ' without capitals and spaces: nearly' : '') + (c.curly ? ' · ' + c.curly + (c.curly === 1 ? ' answer' : ' answers') + ' in curly quotes: right' : '');
 const NEARLY = 'Nearly. Here the capital letters and the spaces count. Check each one.';   // as in site/book.js
 const fieldsOf = item => { const out = []; item.parts.forEach((p, pi) => p.mk.forEach((mk, mi) => (mk.f || []).forEach((f, fi) => out.push({ fk: pi + '.' + mi + '.' + fi, key: pi + '.' + mi, f, mk })))); return out; };
@@ -668,13 +672,47 @@ async function trapsAndWrongs(page, items, count) {
     console.log('labs      rows of four: 4 walks (both sorts on 4 pairs and on 6) · each look lights the places that the sort compares · wrong taps explained · looks, swaps and the row after each pass as site/sims.js gives them');
   }
 
+  // ---------- the width of a phone ----------
+  async function phone() {
+    const first = [''];
+    for (const o of INDEX.open) { first.push('?u=' + o.code); if (FRESH.flats().includes(o.code)) first.push('?u=' + o.code + '&do=fresh'); }
+    for (const p of (INDEX.parties || [])) first.push('?u=' + p.code);
+    let count = 0;
+    for (const width of [320, 390]) {
+      const list = first.slice();
+      for (let i = 0; i < list.length; i++) {
+        const page = await open(list[i], { viewport: { width, height: 800 } });
+        await page.waitForTimeout(150);
+        const lab = /^\?u=[^&]+$/.test(list[i]) && await page.evaluate(() => !!(window.SSBD_LABS && window.SSBD_LABS[new URLSearchParams(location.search).get('u')]));
+        if (lab) list.push(list[i] + '&do=lab');
+        const wide = await page.evaluate(() => {
+          const w = document.documentElement.clientWidth, out = [];
+          if (document.documentElement.scrollWidth > w) out.push('the page is ' + document.documentElement.scrollWidth + ' px wide');
+          document.querySelectorAll('body *').forEach(e => {
+            const r = e.getBoundingClientRect();
+            if (!r.width || r.right <= w + 1) return;
+            for (let a = e.parentElement; a; a = a.parentElement) if (getComputedStyle(a).overflowX !== 'visible') return;   // it scrolls inside its own box
+            out.push(e.tagName.toLowerCase() + (e.className ? '.' + String(e.className).split(' ').join('.') : '') + ' reaches ' + Math.round(r.right) + ' px');
+          });
+          return out.slice(0, 5);
+        });
+        if (wide.length) throw new Error('phone: at ' + width + ' px, "' + (list[i] || 'the landing page') + '" is wider than the screen: ' + wide.join(' · '));
+        count++;
+        await page.context().close();
+      }
+    }
+    console.log('phone     ' + count + ' page views at 320 and 390 px (flats, parties, fresh questions, labs, the landing page): nothing is wider than the screen');
+  }
+
   const asked = process.argv.slice(2).map(a => a.toUpperCase());
-  const only = asked.includes('FRESH') || asked.includes('LABS');   // "fresh" and "labs" ask for those alone, for all flats or for the ones named
-  const named = asked.filter(a => a !== 'FRESH' && a !== 'LABS');
+  const ALONE = ['FRESH', 'LABS', 'PHONE'];                            // these ask for that test alone ("fresh" for all flats or for the ones named)
+  const only = ALONE.some(a => asked.includes(a));
+  const named = asked.filter(a => !ALONE.includes(a));
   const wanted = code => only ? false : !asked.length || asked.includes(code);
   try {
     for (const o of INDEX.open) if (asked.includes('FRESH') ? !named.length || named.includes(o.code) : !asked.length) await fresh(o.code, o.door);
     if (asked.includes('LABS') || !asked.length) await labs();
+    if (asked.includes('PHONE') || !asked.length) await phone();
     for (const o of INDEX.open) if (wanted(o.code)) await flat(o.code, o.door);
     for (const p of (INDEX.parties || [])) if (wanted(p.code)) await party(p.code, p.door);
     if (wanted('HOME')) await home();

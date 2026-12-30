@@ -10,7 +10,8 @@
    3. Each party's data agrees with its plan in blueprint/parties: the questions, the flats they draw on,
       the marks, the boxes with a thick edge, and what the boxes add up to (the totals printed on the page).
    4. Every blank can be marked: a kind that the page knows, an answer of the right shape, and traps that
-      are wrong answers. In a choice, the right option does not stand out as the longest.
+      are wrong answers. In a choice, the right option does not stand out as the longest. A width that is
+      set for a text box is one that the page knows.
    5. The words follow the rules of the pages: no long dashes, no double spaces, only the two marks that
       the page can draw.
    6. site/sims.js, the printed code written again for the browser, does what the printed Python does:
@@ -19,7 +20,8 @@
    7. site/fresh.js, the fresh questions: every question of every kind is made here, one by one. Each must
       follow the plan of the question that it practises (landing, form and dial), keep to rules 4 and 5, and
       show the listings as the pages print them. Then tools/fresh_answers.py answers each question again by
-      running the printed Python, and the two sets of answers must agree, blank by blank.
+      running the printed Python, and the two sets of answers must agree, blank by blank: numbers, choices,
+      rows, and every way of typing a text that the page takes.
    It stops with an error at the first difference. */
 'use strict';
 const fs = require('fs');
@@ -94,6 +96,7 @@ function field(where, f, guessOk) {
     if (!Array.isArray(f.a) || !f.a.length) fail(where + ': no answer');
     const form = f.exact ? pageExact : pageText;
     if (f.exact != null && f.exact !== true) fail(where + ': exact is true or left out');
+    if (f.w != null && f.w !== 'long' && f.w !== 'wide') fail(where + ': w is long, wide or left out');
     f.a.forEach(a => { words(where + ' answer', a, true); if (form(a) !== a) fail(where + ': the page could never match the answer "' + a + '". Store it as "' + form(a) + '"'); });
     if (f.exact && !f.a.some(a => pageText(a) !== a)) fail(where + ': exact is set, but no answer has a capital letter or a space');
   } else if (f.k === 'seq') {
@@ -357,8 +360,11 @@ const FRESH = require(path.join(books, 'site', 'fresh.js'));
 const marking = Object.assign({}, count);   // what sections 2 to 4 counted, before the fresh questions add theirs
 {
   const g3 = read('typeset/gen/b2-0403.json');
+  const [h1, h2, h3, h4] = [1, 2, 3, 4].map(n => read('typeset/gen/b2-010' + n + '.json'));
   const pages = {
-    py: { count_dish: g1.py_count, has_repeat: g1.py_repeat, linear_search: g2.lin, binary_search: g2.py, bubble_sort: g3.py_bubble, selection_sort: g3.py_selection, bubble_sort_stop: g3.py_stop,
+    py: { tally: h1.py_tally, early: h1.py_early, battery: h1.py_battery, mark: h2.py_mark, careful: h3.py_careful, outside: h3.py_outside, sweets: h3.py_sweets,
+      way_1: h3.py_way_1, way_2: h3.py_way_2, highest: h4.py_zero, prints: h4.py_prints,
+      count_dish: g1.py_count, has_repeat: g1.py_repeat, linear_search: g2.lin, binary_search: g2.py, bubble_sort: g3.py_bubble, selection_sort: g3.py_selection, bubble_sort_stop: g3.py_stop,
       lunch: g4.py_lunch, off: g4.py_off, back: g4.py_back, echo: g4.py_echo, wash: g4.py_wash, more: g5.py_more, side: g5.py_side, plates: g5.py_plates },
     jv: { has_repeat: g1.jv_repeat, linear_search: g2.jlin, binary_search: g2.jv, bubble_sort: g3.jv_bubble, selection_sort: g3.jv_selection, bubble_sort_stop: g3.jv_stop, lunch: g4.jv_lunch, wash: g4.jv_wash, more: g5.jv_more }
   };
@@ -374,8 +380,9 @@ const strings = (x, out) => { if (typeof x === 'string') out.push(x); else if (x
 function freshBlock(where, b) {
   if (b.t === 'row') {
     if (b.cap) words(where + ' caption', b.cap);
-    if (!['doors', 'pairs', 'items'].includes(b.what)) fail(where + ': a row of "' + b.what + '"');
-    if (!Array.isArray(b.cells) || b.cells.length < 2 || b.cells.some(c => !pageItem(c))) fail(where + ': a row needs two cells or more, each one item');
+    if (!['doors', 'pairs', 'items', 'chars', 'letters'].includes(b.what)) fail(where + ': a row of "' + b.what + '"');
+    const text = b.what === 'chars' || b.what === 'letters';   // a string on a ruler: one character in each cell, and a space is a character
+    if (!Array.isArray(b.cells) || b.cells.length < 2 || b.cells.some(c => text ? !(typeof c === 'string' && c.length === 1 && !/[\t\n\u2013\u2014]/.test(c)) : !pageItem(c))) fail(where + ': a row needs two cells or more, each ' + (text ? 'one character' : 'one item'));
     return;
   }
   if (b.t === 'code') {
@@ -443,7 +450,12 @@ for (const code of FRESH.flats()) {
       const w = want[j], at = a.at + ', blank ' + (j + 1) + ' (' + f.l + ')', no = () => fail(at + ': the page holds ' + JSON.stringify(f.a) + (f.lo != null ? ' (' + f.lo + ' to ' + f.hi + ')' : '') + ', and the printed code gives ' + JSON.stringify(w));
       if (typeof w === 'number') { if (f.k !== 'num' || f.a !== w || f.lo != null || f.hi != null || f.also) no(); }
       else if (typeof w === 'string') { if (f.k !== 'pick' || f.a.length !== 1 || f.o[f.a[0]] !== w) no(); }
-      else if (Array.isArray(w)) { if (f.k !== 'seq' || !same(f.a, w)) no(); }
+      else if (Array.isArray(w)) { if (f.k !== 'seq' || f.set || !same(f.a, w)) no(); }
+      else if (w.set) { if (f.k !== 'seq' || !f.set || !same(f.a.slice().sort(), w.set.map(String).sort())) no(); }   // a row whose order does not count
+      else if (w.text) {   // every form of the answer that the page takes, and whether capital letters and spaces count
+        const form = w.exact ? pageExact : pageText;
+        if (f.k !== 'text' || !!f.exact !== !!w.exact || !same(f.a.slice().sort(), w.text.map(form).sort())) no();
+      }
       else if (w.range) {
         if (f.k !== 'num' || f.lo !== w.range[0] || f.hi !== w.range[1] || !f.d || f.also) no();
       } else if (w.runs) {

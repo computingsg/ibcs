@@ -57,6 +57,7 @@ a:hover { text-decoration-thickness: 2px; }
 h1, h2, h3, p, ul, ol { margin: 0; }
 code, .mono { font-family: var(--mono); font-size: 0.9em; font-variant-ligatures: none; }
 code { background: var(--pale); border-radius: 3px; padding: 0.05em 0.3em; white-space: pre-wrap; overflow-wrap: anywhere; } /* a long line of code with no space breaks where it must, on a phone */
+code.whole { white-space: pre; } /* a short piece, such as `children = 4`, stays on one line */
 strong { font-weight: 700; }
 [hidden] { display: none !important; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -250,7 +251,7 @@ table.t td.nw { white-space: nowrap; }
 .more { flex-basis: 100%; font-size: 0.95rem; margin-top: 0.1rem; }
 .kindfoot { margin-top: 1.2rem; font-size: 0.92rem; }
 /* a row of doors, of pairs or of items, with the index below each one */
-.stripwrap { overflow-x: auto; max-width: 100%; padding: 0.15rem 0.1rem 0.3rem; }
+.stripwrap { position: relative; overflow-x: auto; max-width: 100%; padding: 0.15rem 0.1rem 0.3rem; } /* positioned, so that the hidden label of a box scrolls with its row and does not make the page wider */
 .strip { display: flex; list-style: none; margin: 0; padding: 0; width: max-content; }
 .strip li { display: flex; flex-direction: column; align-items: center; margin-right: 0.3rem; }
 .strip .v { min-width: 2.7rem; text-align: center; padding: 0.4rem 0.3rem 0.3rem; border: 1.5px solid var(--ink); border-bottom: 4px solid var(--main); border-radius: 4px 4px 0 0; background: var(--card); font: 700 0.98rem/1.2 var(--sans); }
@@ -258,6 +259,14 @@ table.t td.nw { white-space: nowrap; }
 .strip.pairs .v { border-bottom-width: 1.5px; border-radius: 0.9rem 0.9rem 0.4rem 0.4rem; }
 .strip.items li { margin-right: -1.5px; }
 .strip.items .v { border-bottom-width: 1.5px; border-radius: 0; }
+/* a string on a ruler: one character in each box. It wraps on a narrow screen, and each box keeps its position */
+.stripwrap.ruler { overflow-x: visible; }
+.strip.chars, .strip.letters { flex-wrap: wrap; width: auto; row-gap: 0.4rem; }
+.strip.chars li, .strip.letters li { margin-right: -1.5px; }
+.strip.chars .v, .strip.letters .v { min-width: 1.36rem; min-height: 1.85rem; padding: 0.3rem 0 0.2rem; border-bottom-width: 1.5px; border-radius: 0; font: 400 0.98rem/1.2 var(--mono); }
+.strip.letters .v { min-width: 1.7rem; }
+.strip .v.sp { background: var(--wall); }
+.strip.chars .i { font-size: 0.64rem; line-height: 1.6; }
 /* a listing that opens when asked for, and one that comes in two languages */
 .fold { border: 1px solid var(--rule); border-radius: 5px; background: var(--card); }
 .fold > summary { cursor: pointer; padding: 0.4rem 0.6rem; font-size: 0.92rem; color: var(--soft); }

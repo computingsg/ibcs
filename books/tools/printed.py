@@ -1,4 +1,4 @@
-"""The printed listings of Blk B2 floor 04, run unchanged with counters around them.
+"""The printed listings of Blk B2 floors 01 and 04, run unchanged with counters around them.
 
 check-site.js sends work on standard input as JSON and reads the results as JSON:
 
@@ -20,6 +20,7 @@ def gen(door):
 
 
 G1, G2, G3, G4, G5 = (gen(f'b2-040{i}') for i in range(1, 6))
+H1, H2, H3, H4 = (gen(f'b2-010{i}') for i in range(1, 5))
 
 
 
@@ -153,6 +154,64 @@ def spy(lines, name, args, at, names, edits=()):
     finally:
         sys.settrace(old)
     return seen
+
+
+def script(lines, edits=()):
+    """Printed lines that are a whole program, run after the edits. It returns what the program prints (says), the
+    error that stops it and the printed line where it stops, the line numbers in the order they ran, what every
+    name of the program holds after each of its top lines (after) and at the end (names), and what the names of
+    a function hold each time a call of it ends (ends)."""
+    code = compile('\n'.join(change(lines, edits)), '<printed>', 'exec')
+    out = dict(says=[], error=None, line=None, ran=[], after={}, ends=[], names={})
+
+    def plain(space):
+        return {k: v for k, v in space.items() if not k.startswith('__') and k != 'print' and not callable(v)}
+
+    space = {'print': lambda *parts: out['says'].append(' '.join(str(p) for p in parts))}
+    last = [None]
+
+    def tracer(frame, event, arg):
+        if frame.f_code.co_filename != '<printed>':
+            return None
+        if event == 'line':
+            out['ran'].append(frame.f_lineno)
+            if frame.f_code.co_name == '<module>':
+                if last[0] is not None:
+                    out['after'][last[0]] = plain(space)
+                last[0] = frame.f_lineno
+        elif event == 'return' and frame.f_code.co_name != '<module>':
+            out['ends'].append(dict(name=frame.f_code.co_name, names=dict(frame.f_locals), value=arg))
+        return tracer
+
+    old = sys.gettrace()
+    sys.settrace(tracer)
+    try:
+        exec(code, space)
+    except Exception as error:   # the program stops, as it would on a learner's screen
+        out['error'] = type(error).__name__
+        tb = error.__traceback__
+        while tb:
+            if tb.tb_frame.f_code.co_filename == '<printed>':
+                out['line'] = tb.tb_lineno
+            tb = tb.tb_next
+    finally:
+        sys.settrace(old)
+    out['names'] = plain(space)
+    if last[0] is not None and out['error'] is None:
+        out['after'][last[0]] = out['names']
+    return out
+
+
+def call(lines, name, args, edits=()):
+    """A printed function called once: the value it returns, the lines it prints, and the error that stops it."""
+    space, f = load(lines, name, edits)
+    out = dict(value=None, says=[], error=None)
+    space['print'] = lambda *parts: out['says'].append(' '.join(str(p) for p in parts))
+    try:
+        out['value'] = f(*args)
+    except Exception as error:
+        out['error'] = type(error).__name__
+    return out
 
 
 def passes_of(looks, n):
