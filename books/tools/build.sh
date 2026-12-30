@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the two samples and the booklets of Blk B2, floors 01, 02 and 04, from their sources.
+# Builds the two samples and the booklets of Blk B2, floors 01 to 04, from their sources.
 #   sh books/tools/build.sh
 # Needs: Node, Python 3, a JDK (for the Java run), Typst 0.15, curl and sha256sum.
 set -e
@@ -22,6 +22,7 @@ python3 code/make_b2_0301_data.py       # flat B2.3.1: the juice machine in both
 python3 code/make_b2_0302_data.py       # flat B2.3.2: the chain of tests in both languages, the gates of the worked count, the listings of the questions
 python3 code/make_b2_0303_data.py       # flat B2.3.3: four pairs of loops in both languages, the worked bowl test by test, the listings of the questions
 python3 code/make_b2_0304_data.py       # flat B2.3.4: runs the notices in Python and Java, films one call
+python3 code/make_b2_03_party_data.py   # the block party of B2.3: the game of pass the parcel in both languages, and what the five questions give
 python3 code/make_b2_0401_data.py       # flat B2.4.1: counts the comparisons of the printed code
 python3 code/make_b2_0403_data.py       # flat B2.4.3: runs the printed sorts and counts their looks and swaps
 python3 code/make_b2_0404_data.py       # flat B2.4.4: runs the printed recursion and watches its pile of calls
@@ -41,10 +42,11 @@ build sample-a1 sample/same-same-but-different-sample-flat-a1-0304
 mkdir -p booklets
 build floor-b2-01 booklets/same-same-but-different-blk-b2-floor-01
 build floor-b2-02 booklets/same-same-but-different-blk-b2-floor-02
+build floor-b2-03 booklets/same-same-but-different-blk-b2-floor-03
 build floor-b2-04 booklets/same-same-but-different-blk-b2-floor-04
 
 # the pages against the plan: pages, questions, marks, doors, letters, and the block party
-node tools/check-pages.js typeset/sample.typ typeset/floor-b2-01.typ typeset/floor-b2-02.typ typeset/floor-b2-04.typ
+node tools/check-pages.js typeset/sample.typ typeset/floor-b2-01.typ typeset/floor-b2-02.typ typeset/floor-b2-03.typ typeset/floor-b2-04.typ
 
 # the site's marking data against the plans, and the sorts that the site runs against the printed Python
 node tools/check-site.js

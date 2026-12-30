@@ -5,9 +5,9 @@ Plans and sample pages for a workbook series that goes with this site. The worki
 estate, and a learner practises it by changing one thing at a time and by looking at it from other people's
 points of view.
 
-**What exists today:** a blueprint of all 112 flats, the design of the pages, the booklets of three floors,
-two typeset samples, and the pages on the site that mark all three floors. All three floors have fresh questions
-there as well, and floor 04 has two labs.
+**What exists today:** a blueprint of all 112 flats, the design of the pages, the booklets of four floors,
+two typeset samples, and the pages on the site that mark three of the floors. Those three floors have fresh
+questions there as well, and floor 04 has two labs.
 
 - [Blk B2, floor 01: Fundamentals](booklets/same-same-but-different-blk-b2-floor-01.pdf): 35 pages. Four flats of
   six pages (B2.1.1 variables, data types and scope, B2.1.2 strings, B2.1.3 exceptions and B2.1.4 debugging),
@@ -19,6 +19,11 @@ there as well, and floor 04 has two labs.
   B2.2.4 queues in six each), the block party that mixes them, a key plan for each of the five, and the same
   front and last pages. The flats and the party are 26 pages of practice, on one paper for both levels. Its
   pages on the site mark the book. All four of its flats have fresh questions as well.
+- [Blk B2, floor 03: Constructs](booklets/same-same-but-different-blk-b2-floor-03.pdf): 37 pages. Four flats
+  (B2.3.1 sequence in four pages, B2.3.2 selection in six, B2.3.3 loops and B2.3.4 functions and modularization
+  in eight each), the block party that mixes them, a key plan for each of the five, and the same front and
+  last pages. The flats and the party are 28 pages of practice, on one paper for both levels. Its pages on the
+  site are not built: a door code of this floor opens the front page, which says so.
 - [Blk B2, floor 04: Algorithms](booklets/same-same-but-different-blk-b2-floor-04.pdf): the first booklet, 46
   pages. A cover with the directory of the floor, the opener of the block, a guide to the estate, five flats
   (B2.4.1 Big O, B2.4.2 linear and binary search, B2.4.3 bubble sort and selection sort, B2.4.4 recursion and
@@ -96,7 +101,8 @@ This needs Node, Python 3, a JDK, [Typst](https://typst.app) 0.15, curl and sha2
    four flats of floor 01 in Python and in Java: to their end, or to the message that stops them, and for
    flat B2.1.4 also step by step, as a debugger shows them. `make_b2_01_party_data.py` runs the listings of
    that floor's party. `make_b2_0201_data.py` to `make_b2_0204_data.py` and `make_b2_02_party_data.py` do the
-   same for floor 02. None of these scripts states an answer: each checks only what the pages give, and
+   same for floor 02, and `make_b2_0301_data.py` to `make_b2_0304_data.py` and `make_b2_03_party_data.py` for
+   floor 03. None of these scripts states an answer: each checks only what the pages give, and
    that Java does what Python does.
 3. `sh books/tools/get-fonts.sh` downloads the open fonts and checks each file.
 4. Typst sets the pages. `typeset/flat.typ` reads a flat's plan and makes the opener, the tags and marks of
@@ -115,7 +121,7 @@ back each sample and each booklet whose pages look the same as before.
 ## The booklet of a floor
 
 `typeset/floor-b2-04.typ` puts a floor together, and it is the model for the next one. `typeset/floor-b2-01.typ`
-and `typeset/floor-b2-02.typ` were made from it.
+`typeset/floor-b2-02.typ` and `typeset/floor-b2-03.typ` were made from it.
 
 - **The cover** (`floor-cover` in `front.typ`) draws one door for each flat of the floor, with a small thing
   from that flat beside it. Its directory reads the page numbers from the pages themselves, so it cannot go

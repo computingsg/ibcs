@@ -1,0 +1,203 @@
+{
+ "note": "The plan of one block party: the mixed review at the end of a floor. Its questions come from all the flats of the floor, in no order, and no question says which flat it comes from. typeset/flat.typ makes the title, the tags and the key from this plan. Text between backticks is set as code. This plan holds no answers.",
+ "code": "B2.3",
+ "door": "B2-03",
+ "title": "Floor 03, all together",
+ "pages": 2,
+ "has_code": true,
+ "time": {
+  "sl": "30 minutes",
+  "hl": "30 minutes"
+ },
+ "questions": [
+  {
+   "q": 1,
+   "form": "Trace",
+   "from": [
+    "B2.3.3",
+    "B2.3.4"
+   ],
+   "sl": 4,
+   "hl": 0,
+   "boxes": {
+    "sl": 5,
+    "hl": 0
+   },
+   "mixes": "a loop that calls a function once in every pass",
+   "checks": "the count of each round, and what each call hands back"
+  },
+  {
+   "q": 2,
+   "form": "Sabo",
+   "bug": true,
+   "from": [
+    "B2.3.1",
+    "B2.3.3"
+   ],
+   "sl": 4,
+   "hl": 0,
+   "boxes": {
+    "sl": 2,
+    "hl": 0
+   },
+   "mixes": "one line moved up, then a start value moved in",
+   "checks": "what a moved line changes when no error is shown"
+  },
+  {
+   "q": 3,
+   "form": "Like that also can?",
+   "from": [
+    "B2.3.3",
+    "B2.3.4",
+    "B2.3.2"
+   ],
+   "sl": 4,
+   "hl": 0,
+   "boxes": {
+    "sl": 2,
+    "hl": 0
+   },
+   "mixes": "one game by `for` and by `while`, on lists that misfit",
+   "checks": "where each loop stops, and which line holds the fault"
+  },
+  {
+   "q": 4,
+   "form": "Compare",
+   "from": [
+    "B2.3.2",
+    "B2.3.4"
+   ],
+   "sl": 3,
+   "hl": 0,
+   "boxes": {
+    "sl": 0,
+    "hl": 0
+   },
+   "mixes": "two orders of the same tests, in a function",
+   "checks": "which test is reached, and what a return does next"
+  },
+  {
+   "q": 5,
+   "form": "Exam style",
+   "from": [
+    "B2.3.3",
+    "B2.3.2",
+    "B2.3.4"
+   ],
+   "sl": 5,
+   "hl": 0,
+   "boxes": {
+    "sl": 1,
+    "hl": 0
+   },
+   "mixes": "a counter, a test and a call inside one loop",
+   "checks": "a function that returns a count, with a count of its own"
+  }
+ ],
+ "box_totals": {
+  "sl": 25,
+  "all": 25
+ },
+ "met_again": [
+  {
+   "flat": "B2.3.1",
+   "believes": "any two lines can change places",
+   "at": [
+    "Q2"
+   ]
+  },
+  {
+   "flat": "B2.3.1",
+   "believes": "a wrong order always gives an error",
+   "at": [
+    "Q2"
+   ]
+  },
+  {
+   "flat": "B2.3.3",
+   "believes": "a start value can sit inside the loop",
+   "at": [
+    "Q2"
+   ]
+  },
+  {
+   "flat": "B2.3.4",
+   "believes": "the fault is in the line that stops",
+   "at": [
+    "Q3"
+   ]
+  },
+  {
+   "flat": "B2.3.2",
+   "believes": "and, or: either word will do",
+   "at": [
+    "Q3"
+   ]
+  },
+  {
+   "flat": "B2.3.2",
+   "believes": "the order of tests does not matter",
+   "at": [
+    "Q4"
+   ]
+  },
+  {
+   "flat": "B2.3.2",
+   "believes": "every true test runs its branch",
+   "at": [
+    "Q4"
+   ]
+  },
+  {
+   "flat": "B2.3.4",
+   "believes": "lines after a return still run",
+   "at": [
+    "Q4"
+   ]
+  },
+  {
+   "flat": "B2.3.4",
+   "believes": "print and return do the same job",
+   "at": [
+    "Q5"
+   ]
+  }
+ ],
+ "new_here": [
+  {
+   "believes": "a rule that runs is a fair rule",
+   "at": [
+    "Q2"
+   ]
+  },
+  {
+   "believes": "a list always fits its loop",
+   "at": [
+    "Q3"
+   ]
+  }
+ ],
+ "settings": [
+  "pass the parcel at the block party: a ring of six, and the parcel moves one player on every second",
+  "a parcel that is a bag of rice in newspaper, kept by the last player in the ring",
+  "the gecko's order of lines, with which one player of the ring can never be out",
+  "two rounds of music too many, and a list of music that runs out",
+  "something to take home by place: the rice, a towel, a packet drink",
+  "a player at position 0 who says that position 0 is picked too often",
+  "a notice to all players about what is in the parcel"
+ ],
+ "facts": [
+  {
+   "claim": "Counting out round a ring until one person is left is known as the Josephus problem. It is the third of the three problems in chapter 1, Recurrent Problems, of the textbook Concrete Mathematics, after The Tower of Hanoi and Lines in the Plane.",
+   "source": "R. L. Graham, D. E. Knuth and O. Patashnik, Concrete Mathematics, second edition, 1994, section 1.3",
+   "url": "https://www.oreilly.com/library/view/concrete-mathematics-a/9780134389974/ch01.xhtml",
+   "seen_at": "2026-12-31"
+  }
+ ],
+ "short": {
+  "B2.3.1": "Sequence",
+  "B2.3.2": "Selection",
+  "B2.3.3": "Loops",
+  "B2.3.4": "Functions"
+ }
+}
