@@ -1,0 +1,291 @@
+{
+ "py_notices": [
+  "def plural(n, word):",
+  "    if n == 1:",
+  "        return \"1 \" + word",
+  "    return str(n) + \" \" + word + \"s\"",
+  "",
+  "def notice(lifts, hours):",
+  "    what = plural(lifts, \"lift\")",
+  "    period = plural(hours, \"hour\")",
+  "    return what + \" closed for \" + period",
+  "",
+  "print(notice(1, 2))",
+  "print(notice(2, 1))"
+ ],
+ "jv_notices": [
+  "static String plural(int n, String word) {",
+  "    if (n == 1) {",
+  "        return \"1 \" + word;",
+  "    }",
+  "    return n + \" \" + word + \"s\";",
+  "}",
+  "",
+  "static String notice(int lifts, int hours) {",
+  "    String what = plural(lifts, \"lift\");",
+  "    String period = plural(hours, \"hour\");",
+  "    return what + \" closed for \" + period;",
+  "}",
+  "",
+  "public static void main(String[] args) {",
+  "    System.out.println(notice(1, 2));",
+  "    System.out.println(notice(2, 1));",
+  "}"
+ ],
+ "shown": [
+  "1 lift closed for 2 hours",
+  "2 lifts closed for 1 hour"
+ ],
+ "film": [
+  {
+   "event": "call",
+   "name": "notice",
+   "pile": [
+    "notice"
+   ],
+   "names": {
+    "lifts": 1,
+    "hours": 2
+   }
+  },
+  {
+   "event": "call",
+   "name": "plural",
+   "pile": [
+    "notice",
+    "plural"
+   ],
+   "names": {
+    "n": 1,
+    "word": "lift"
+   }
+  },
+  {
+   "event": "return",
+   "name": "plural",
+   "pile": [
+    "notice"
+   ],
+   "back": "1 lift",
+   "names": {
+    "lifts": 1,
+    "hours": 2,
+    "what": "1 lift"
+   }
+  },
+  {
+   "event": "call",
+   "name": "plural",
+   "pile": [
+    "notice",
+    "plural"
+   ],
+   "names": {
+    "n": 2,
+    "word": "hour"
+   }
+  },
+  {
+   "event": "return",
+   "name": "plural",
+   "pile": [
+    "notice"
+   ],
+   "back": "2 hours",
+   "names": {
+    "lifts": 1,
+    "hours": 2,
+    "what": "1 lift",
+    "period": "2 hours"
+   }
+  },
+  {
+   "event": "return",
+   "name": "notice",
+   "pile": [],
+   "back": "1 lift closed for 2 hours",
+   "names": {}
+  }
+ ],
+ "at": {
+  "header": 1,
+  "first_return": 3,
+  "last_return": 4,
+  "call": 7,
+  "second_call": 8,
+  "hands_back": 9,
+  "main": 11
+ },
+ "at_java": {
+  "header": 1,
+  "first_return": 3,
+  "call": 9,
+  "main": 15
+ },
+ "turn": {
+  "n": 5,
+  "word": "day"
+ },
+ "py_chop": [
+  "def chop(text):",
+  "    print(text + \" [Estate office]\")",
+  "",
+  "chop(notice(1, 2))"
+ ],
+ "chop_from": 11,
+ "jv_chop": [
+  "static void chop(String text) {",
+  "    System.out.println(text + \" [Estate office]\");",
+  "}"
+ ],
+ "jv_chop_from": 14,
+ "chop_shown": "1 lift closed for 2 hours [Estate office]",
+ "py_use": [
+  "from words import plural",
+  "",
+  "print(plural(2, \"block\"))"
+ ],
+ "use_shown": "2 blocks",
+ "jv_use": "System.out.println(Words.plural(2, \"block\"));",
+ "third": {
+  "lifts": 3,
+  "hours": 1
+ },
+ "calls": [
+  {
+   "text": "plural(2 + 1, \"block\")",
+   "back": "3 blocks"
+  },
+  {
+   "text": "plural(len(\"lift\"), \"letter\")"
+  },
+  {
+   "text": "plural(2, \"lift\") + plural(1, \"lift\")"
+  },
+  {
+   "text": "plural(1, plural(2, \"lift\"))"
+  }
+ ],
+ "py_says": [
+  "def plural(n, word):",
+  "    if n == 1:",
+  "        print(\"1 \" + word)",
+  "    print(str(n) + \" \" + word + \"s\")",
+  "",
+  "print(plural(1, \"lift\"))"
+ ],
+ "py_cousin_1": [
+  "def plural(n, word):",
+  "    text = str(n) + \" \" + word",
+  "    if n != 1:",
+  "        text = text + \"s\"",
+  "    return text"
+ ],
+ "py_cousin_2": [
+  "def plural(n, word):",
+  "    if n > 1:",
+  "        return str(n) + \" \" + word + \"s\"",
+  "    return str(n) + \" \" + word"
+ ],
+ "try_1": "what = plural(\"lift\", lifts)",
+ "trace": [
+  "Traceback (most recent call last):",
+  "  File \"notices.py\", line 11, in <module>",
+  "  File \"notices.py\", line 7, in notice",
+  "  File \"notices.py\", line 4, in plural",
+  "TypeError: can only concatenate str (not \"int\") to str"
+ ],
+ "try_2": "what + \" closed for \" + period",
+ "rows": [
+  [
+   "x = 1",
+   "print(notice(x, x + 1))"
+  ],
+  [
+   "lifts = 1",
+   "hours = 2",
+   "print(notice(hours, lifts))"
+  ],
+  [
+   "print(notice(1))"
+  ],
+  [
+   "print(notice(\"1\", 2))"
+  ],
+  [
+   "print(notice(int(\"1\"), 2))"
+  ]
+ ],
+ "added": [
+  "hours = 5",
+  "print(notice(1, 2))",
+  "print(period)"
+ ],
+ "added_from": 13,
+ "java_says": {
+  "says": "'void' type not allowed here",
+  "try_1": "incompatible types: String cannot be converted to int",
+  "try_2": "not a statement",
+  "one_argument": "method notice in class Main cannot be applied to given types",
+  "text_for_number": "incompatible types: String cannot be converted to int",
+  "name_outside": "cannot find symbol"
+ },
+ "py_fog_typed": [
+  "print(\"Fogging at Blk 12. Close windows.\")",
+  "print(\"Fogging at Blk 14. Close windows.\")",
+  "print(\"Fogging at Blk 16. Close windows.\")"
+ ],
+ "py_fog_once": [
+  "def fog(block):",
+  "    text = \"Fogging at Blk \" + str(block)",
+  "    return text + \". Close windows.\"",
+  "",
+  "for block in [12, 14, 16]:",
+  "    print(fog(block))"
+ ],
+ "fog_blocks": [
+  12,
+  14,
+  16
+ ],
+ "estate_blocks": 14,
+ "py_post": [
+  "def post(notices):",
+  "    for text in notices:",
+  "        print(text)",
+  "",
+  "board = [\"lift closed\", \"fogging\", \"no water\"]",
+  "post(board)",
+  "post(board)"
+ ],
+ "gecko": [
+  "while len(notices) > 0:",
+  "    print(notices.pop(0))"
+ ],
+ "board": [
+  "lift closed",
+  "fogging",
+  "no water"
+ ],
+ "py_bulky": [
+  "def fee(items):",
+  "    extra = items - 3",
+  "    if extra < 0:",
+  "        extra = 0",
+  "    return extra * 10",
+  "",
+  "month = [2, 5, 3, 7]",
+  "total = 0",
+  "for n in month:",
+  "    total = total + fee(n)",
+  "print(total)"
+ ],
+ "free_items": 3,
+ "extra_fee": 10,
+ "month": [
+  2,
+  5,
+  3,
+  7
+ ]
+}

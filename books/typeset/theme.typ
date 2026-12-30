@@ -127,7 +127,8 @@
 #let tick-box = box(width: 3.4mm, height: 3.4mm, baseline: 10%, stroke: 0.8pt + ink, radius: 0.8pt)
 
 // code with line numbers; tags is a dictionary from line number to a subgoal number
-#let listing(lines-of-code, lang: "python", title: none, tags: (:), width: 100%, size: 8.5pt, mark: ()) = context {
+// start: the number of the first line, for a part of a longer listing
+#let listing(lines-of-code, lang: "python", title: none, tags: (:), width: 100%, size: 8.5pt, mark: (), start: 1) = context {
   let c = blocks.at(blk.get())
   block(width: width, breakable: false, stroke: 0.8pt + ink, radius: 3pt, clip: true, {
     if title != none {
@@ -137,7 +138,7 @@
       set par(leading: 0.5em)
       grid(columns: (6.2mm, 1fr, 4.6mm), rows: (3.6mm,) * lines-of-code.len(), align: (right + horizon, left + horizon, right + horizon),
         ..lines-of-code.enumerate().map(((i, l)) => {
-          let n = i + 1
+          let n = i + start
           let hit = mark.contains(n)
           (
             pad(right: 5pt, text(font: "Fira Mono", size: 6.4pt, fill: concrete, str(n))),
