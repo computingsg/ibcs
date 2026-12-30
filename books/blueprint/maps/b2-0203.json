@@ -1,0 +1,255 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. This plan holds no answers.",
+ "code": "B2.2.3",
+ "door": "B2-0203",
+ "title": "Stacks: last in, first out",
+ "level": "SL and HL",
+ "kind": "procedure",
+ "has_code": true,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": [
+  "B2.2.2",
+  "B2.3.3"
+ ],
+ "goals": [
+  "say what a stack is: one open end, and last in, first out",
+  "trace push, pop, peek and isEmpty, in Python and in Java",
+  "see an underflow or an overflow coming, and guard against it",
+  "decide whether a stack fits a job, with a reason from the job"
+ ],
+ "can": [
+  "trace push and pop",
+  "use peek and isEmpty",
+  "guard an empty stack",
+  "say when a stack fits"
+ ],
+ "shown_as": [
+  "picture",
+  "table",
+  "code",
+  "words",
+  "numbers"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "the calls: pushes and pops mixed",
+   "keeps": "the stools and the four calls",
+   "marks": 3,
+   "setting": "stools borrowed from four neighbours for a Deepavali open house, stacked by the door"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "the call: look or take",
+   "keeps": "one pile of three stools",
+   "marks": 3
+  },
+  {
+   "q": 3,
+   "landing": 1,
+   "form": "Sabo",
+   "dial": "one pop too many: an empty pile",
+   "keeps": "the worked program",
+   "marks": 3,
+   "bug": true
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "the piles: one becomes two",
+   "keeps": "the four stools and the calls",
+   "marks": 3,
+   "setting": "two piles of stools, moved from one to the other"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Gostan",
+   "dial": "the direction: from the returns back",
+   "keeps": "the stools and their doors",
+   "marks": 3,
+   "setting": "a helper who returns stools while guests are still leaving"
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Can or not?",
+   "dial": "the order asked for: six of them",
+   "keeps": "three stools, pushed in one order",
+   "marks": 3
+  },
+  {
+   "q": 7,
+   "landing": 2,
+   "form": "Translate",
+   "dial": "the language: Python and Java",
+   "keeps": "the pile and the four calls",
+   "marks": 3
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Zhng it",
+   "dial": "the setting: key presses, not stools",
+   "keeps": "push and pop",
+   "marks": 4,
+   "setting": "a line of text typed with a backspace key"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Why like that?",
+   "dial": "the tools: a list can do more",
+   "keeps": "the pile of four stools",
+   "marks": 3
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Like that also can?",
+   "dial": "the top: the other end of the list",
+   "keeps": "last in, first out",
+   "marks": 3
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "place, data and task, all at once",
+   "keeps": "nothing: this is the exam",
+   "marks": 10,
+   "setting": "bags in the hold of a coach with three stops"
+  }
+ ],
+ "doors": [
+  {
+   "door": 4,
+   "form": "Like that also can?",
+   "marks": 2,
+   "setting": "Back and Forward in a browser, built with two stacks"
+  },
+  {
+   "door": 6,
+   "form": "Why like that?",
+   "marks": 2,
+   "setting": "a town council app that lists residents' reports with the newest on top"
+  },
+  {
+   "door": 7,
+   "form": "Trace",
+   "marks": 2,
+   "setting": "a formula worked out by the cellar method of 1955, with each sign after its two numbers"
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.2.1",
+   "as": "Static or dynamic",
+   "marks": 1
+  },
+  {
+   "from": "B2.3.4",
+   "as": "Functions",
+   "marks": 1
+  },
+  {
+   "from": "A1.3.4",
+   "as": "Interrupts",
+   "marks": 1
+  },
+  {
+   "from": "B2.4.1",
+   "as": "Big O",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "the first item in is the first out",
+   "caught_at": [
+    "Q1",
+    "Q6"
+   ]
+  },
+  {
+   "believes": "peek takes the item off the stack",
+   "caught_at": [
+    "Q2"
+   ]
+  },
+  {
+   "believes": "an empty stack can still be popped",
+   "caught_at": [
+    "Q3",
+    "Q8(b)"
+   ]
+  },
+  {
+   "believes": "moving a pile keeps its order",
+   "caught_at": [
+    "Q4"
+   ]
+  },
+  {
+   "believes": "pops can come in any order",
+   "caught_at": [
+    "Q5",
+    "Q6"
+   ]
+  },
+  {
+   "believes": "a stack lets you reach the middle",
+   "caught_at": [
+    "Q9",
+    "Q11(d)"
+   ]
+  },
+  {
+   "believes": "a stack is a place, not a rule",
+   "caught_at": [
+    "Q10"
+   ]
+  },
+  {
+   "believes": "the order of two tests never matters",
+   "caught_at": [
+    "Q11(c)"
+   ]
+  }
+ ],
+ "settings": [
+  "stools borrowed from four neighbours for a Deepavali open house, stacked by the door",
+  "a helper who returns stools while guests are still leaving",
+  "two piles of stools, moved from one to the other",
+  "a line of text typed with a backspace key",
+  "bags in the hold of a coach with three stops",
+  "Back and Forward in a browser, built with two stacks",
+  "a town council app that lists residents' reports with the newest on top",
+  "a formula worked out by the cellar method of 1955, with each sign after its two numbers",
+  "the unfinished calls of a program as a stack, and Python's limit on its height",
+  "a keyboard and a network card that interrupt a video",
+  "a roll of haw flakes and bangles on a wrist",
+  "a notice in the corridor about the bottom stool of a pile"
+ ],
+ "built_on_the_site": "Lesson B2.2.3 on the site has a stack of plates to push and pop, five uses of a stack to match, three puzzles on paper and a bracket checker. The flat takes the four calls to a pile of borrowed stools, and repeats none of the site's activities. One door looks from the user's side at the Back button, which the site names in one line.",
+ "facts": [
+  {
+   "claim": "Deepavali is known as the festival of lights. Households light small oil lamps at their doors, and murukku is one of its snacks.",
+   "source": "National Heritage Board, Roots: Deepavali",
+   "seen_at": "2026-12-30",
+   "url": "https://www.roots.gov.sg/en/ich-landing/ich/deepavali"
+  },
+  {
+   "claim": "In 1955 Friedrich L. Bauer and Klaus Samelson developed the stack method of working out expressions, known in German as the Keller (cellar) method.",
+   "source": "IEEE Computer Society, Computer Pioneers: Friedrich L. Bauer",
+   "seen_at": "2026-12-30",
+   "url": "https://history.computer.org/pioneers/bauer.html"
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+{
+ "py_stools": [
+  "leaving = [\"07\", \"02\", \"11\", \"05\"]",
+  "pile = []",
+  "for door in leaving:",
+  "    pile.append(door)",
+  "print(pile[-1], len(pile))",
+  "while len(pile) > 0:",
+  "    door = pile.pop()",
+  "    print(\"return to\", door)"
+ ],
+ "jv_stools": [
+  "String[] leaving = {\"07\", \"02\", \"11\", \"05\"};",
+  "ArrayDeque<String> pile = new ArrayDeque<>();",
+  "for (String door : leaving) {",
+  "    pile.push(door);",
+  "}",
+  "System.out.println(pile.peek() + \" \" + pile.size());",
+  "while (!pile.isEmpty()) {",
+  "    String door = pile.pop();",
+  "    System.out.println(\"return to \" + door);",
+  "}"
+ ],
+ "out_stools": [
+  "05 4",
+  "return to 05",
+  "return to 11",
+  "return to 02",
+  "return to 07"
+ ],
+ "leaving": [
+  "07",
+  "02",
+  "11",
+  "05"
+ ],
+ "film": [
+  {
+   "call": "push",
+   "item": "07",
+   "pile": [
+    "07"
+   ]
+  },
+  {
+   "call": "push",
+   "item": "02",
+   "pile": [
+    "07",
+    "02"
+   ]
+  },
+  {
+   "call": "push",
+   "item": "11",
+   "pile": [
+    "07",
+    "02",
+    "11"
+   ]
+  },
+  {
+   "call": "push",
+   "item": "05",
+   "pile": [
+    "07",
+    "02",
+    "11",
+    "05"
+   ]
+  },
+  {
+   "call": "peek",
+   "item": "05",
+   "pile": [
+    "07",
+    "02",
+    "11",
+    "05"
+   ]
+  },
+  {
+   "call": "pop",
+   "item": "05",
+   "pile": [
+    "07",
+    "02",
+    "11"
+   ]
+  },
+  {
+   "call": "pop",
+   "item": "11",
+   "pile": [
+    "07",
+    "02"
+   ]
+  },
+  {
+   "call": "pop",
+   "item": "02",
+   "pile": [
+    "07"
+   ]
+  },
+  {
+   "call": "pop",
+   "item": "07",
+   "pile": []
+  }
+ ],
+ "turn": [
+  "11",
+  "05",
+  "02",
+  "07"
+ ],
+ "py_trace": [
+  "pile = []",
+  "pile.append(\"07\")",
+  "pile.append(\"02\")",
+  "print(pile.pop())",
+  "pile.append(\"11\")",
+  "pile.append(\"05\")",
+  "print(pile.pop())",
+  "print(pile.pop())",
+  "print(pile[-1])"
+ ],
+ "py_two": [
+  "a = [\"07\", \"02\", \"11\", \"05\"]",
+  "b = []",
+  "while len(a) > 0:",
+  "    b.append(a.pop())",
+  "print(b)"
+ ],
+ "py_back": [
+  "keys = \"stoo<<ack\"",
+  "text = []",
+  "for key in keys:",
+  "    if key == \"<\":",
+  "        text.pop()",
+  "    else:",
+  "        text.append(key)",
+  "print(\"\".join(text))"
+ ],
+ "keys": "stoo<<ack",
+ "q2_pile": [
+  "07",
+  "02",
+  "11"
+ ],
+ "gecko_count": 5,
+ "walk": [
+  "02",
+  "05",
+  "07",
+  "11"
+ ],
+ "home_order": [
+  "02",
+  "11",
+  "05",
+  "07"
+ ],
+ "three": [
+  "02",
+  "05",
+  "07"
+ ],
+ "six": [
+  [
+   "02",
+   "05",
+   "07"
+  ],
+  [
+   "02",
+   "07",
+   "05"
+  ],
+  [
+   "05",
+   "02",
+   "07"
+  ],
+  [
+   "05",
+   "07",
+   "02"
+  ],
+  [
+   "07",
+   "02",
+   "05"
+  ],
+  [
+   "07",
+   "05",
+   "02"
+  ]
+ ],
+ "shown_py": "['07', '02', '11', '05']",
+ "many": "1,000",
+ "hold": [
+  3,
+  3,
+  2,
+  2,
+  1,
+  1
+ ],
+ "late": [
+  3,
+  3,
+  2,
+  2,
+  1,
+  1,
+  2
+ ],
+ "formula": [
+  "2",
+  "3",
+  "4",
+  "×",
+  "+"
+ ],
+ "relak": [
+  {
+   "stools": 4,
+   "can": "14",
+   "all": "24"
+  },
+  {
+   "stools": 5,
+   "can": "42",
+   "all": "120"
+  },
+  {
+   "stools": 6,
+   "can": "132",
+   "all": "720"
+  },
+  {
+   "stools": 10,
+   "can": "16,796",
+   "all": "3,628,800"
+  }
+ ],
+ "limit": "1,000"
+}
