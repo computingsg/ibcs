@@ -1,0 +1,3418 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B3.1.2",
+ "door": "B3-0102",
+ "block": "B3",
+ "floor": 1,
+ "flat": 2,
+ "title": "Designing classes with UML",
+ "level": "SL and HL",
+ "pages": 6,
+ "goals": [
+  "read a class box: its three parts, its signs and its types",
+  "move between words, a class box, code and objects",
+  "find the mistakes in a class box, and mend them",
+  "design a class from a description, and defend its types"
+ ],
+ "can": [
+  "read a class box",
+  "turn a box into code",
+  "mend a faulty box",
+  "design a class in UML"
+ ],
+ "marks": {
+  "stairs": 44,
+  "doors": 6,
+  "letters": 3,
+  "flat": 53
+ },
+ "next": "B3.1.3",
+ "agak": [
+  {
+   "say": "The owner has 3 machines of this kind. Designs that a programmer needs for them",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 1,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "One class box serves every machine: each machine is an object that is made from it. Question 1."
+  },
+  {
+   "say": "One coin goes in. Machines that count it",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 1,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "Only the machine that took the coin counts it: each object keeps values of its own. Question 1."
+  },
+  {
+   "say": "Two coins, then two watermelons. Tickets that come out",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 1,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "The machine remembers only that a coin is waiting, and not how many. The second watermelon gets no ticket. Question 7."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The new line of the box: each machine knows the name of its shop",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "**A name that fits**, such as `shop` or `shopName`: a noun that starts with a small letter.",
+     "f": [
+      {
+       "k": "text",
+       "l": "the type after the colon",
+       "a": [
+        "String"
+       ],
+       "d": "String",
+       "code": true,
+       "t": [
+        {
+         "v": "str",
+         "say": "The boxes of these pages use the types of Java. Read the note under the Python listing of the worked example."
+        },
+        {
+         "v": "int",
+         "say": "A name is text, not a number."
+        },
+        {
+         "v": "char",
+         "say": "A char holds one character. A name has many."
+        },
+        {
+         "v": "text",
+         "say": "The boxes of these pages use the types of Java. Read the note under the Python listing of the worked example."
+        },
+        {
+         "v": "boolean",
+         "say": "A boolean is true or false. A name is text."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "show": [
+    {
+     "t": "uml",
+     "items": [
+      {
+       "k": "line",
+       "m": {
+        "sign": "+",
+        "text": "shop : String",
+        "static": false
+       }
+      }
+     ]
+    }
+   ],
+   "why": "The line of the constructor would change too, to `+ Weigher(tickets : int, shop : String)`. The question asks for the line of the attribute only."
+  },
+  {
+   "say": "The object after line 2",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "`coins`",
+       "a": 1,
+       "t": [
+        {
+         "v": 0,
+         "say": "Line 2 puts a coin in, and the machine counts it."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "`tickets`",
+       "a": 50,
+       "t": [
+        {
+         "v": 49,
+         "say": "A ticket comes out at a weighing. Has line 3 run yet?"
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "l": "`paid`",
+       "a": [
+        "true"
+       ],
+       "d": "true",
+       "t": [
+        {
+         "v": "false",
+         "say": "Line 2 puts a coin in. Is a coin waiting then?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "show": [
+    {
+     "t": "uml",
+     "items": [
+      {
+       "k": "object",
+       "name": "a",
+       "cls": "Weigher",
+       "rows": [
+        [
+         "coins",
+         "1"
+        ],
+        [
+         "tickets",
+         "50"
+        ],
+        [
+         "paid",
+         "true"
+        ]
+       ],
+       "cap": "the object after line 2"
+      }
+     ]
+    }
+   ],
+   "why": "Line 2 puts in a coin: `coins` is 1 and `paid` is true. No ticket has gone yet, so `tickets` is still 50."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 2,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The two objects, as line 5 leaves them",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "object `a`: `coins`",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 3 puts a coin into `a`, and `coins` counts it."
+          },
+          {
+           "v": 2,
+           "say": "Count the calls of `insertCoin` on `a`."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "object `a`: `tickets`",
+         "a": 49,
+         "t": [
+          {
+           "v": 50,
+           "say": "Does `a` give a ticket at line 5? Check whether a coin is waiting in `a`."
+          },
+          {
+           "v": 2,
+           "say": "That is the roll of the other machine. Each object has a roll of its own."
+          },
+          {
+           "v": 48,
+           "say": "Only one of the two weighings is on `a`."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "object `a`: `paid`",
+         "a": [
+          "false"
+         ],
+         "d": "false",
+         "t": [
+          {
+           "v": "true",
+           "say": "A weighing that gives a ticket uses the coin up: read what `weigh` does to `paid`."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "object `b`: `coins`",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Into which machine did the coin of line 3 go? Each object counts its own coins."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "object `b`: `tickets`",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Does `b` give a ticket at line 4? Check whether a coin is waiting in `b`."
+          },
+          {
+           "v": 50,
+           "say": "That is the roll of the other machine. Each object has a roll of its own."
+          },
+          {
+           "v": 49,
+           "say": "That is the roll of the other machine. Each object has a roll of its own."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "object `b`: `paid`",
+         "a": [
+          "false"
+         ],
+         "d": "false",
+         "t": [
+          {
+           "v": "true",
+           "say": "Into which machine did the coin of line 3 go?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "object",
+         "name": "a",
+         "cls": "Weigher",
+         "rows": [
+          [
+           "coins",
+           "1"
+          ],
+          [
+           "tickets",
+           "49"
+          ],
+          [
+           "paid",
+           "false"
+          ]
+         ]
+        },
+        {
+         "k": "object",
+         "name": "b",
+         "cls": "Weigher",
+         "rows": [
+          [
+           "coins",
+           "0"
+          ],
+          [
+           "tickets",
+           "2"
+          ],
+          [
+           "paid",
+           "false"
+          ]
+         ]
+        }
+       ],
+       "cap": "The two objects after line 5"
+      }
+     ]
+    },
+    {
+     "say": "What lines 4 and 5 print",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 4 prints",
+         "a": [
+          "noticket",
+          "\"noticket\"",
+          "'noticket'"
+         ],
+         "d": "No ticket",
+         "t": [
+          {
+           "v": "6400g",
+           "say": "The coin of line 3 went into `a`. Is a coin waiting in `b`?"
+          },
+          {
+           "v": "\"6400g\"",
+           "say": "The coin of line 3 went into `a`. Is a coin waiting in `b`?"
+          },
+          {
+           "v": "none",
+           "say": "The method always hands back some text: read its two `return` lines."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "line 5 prints",
+         "a": [
+          "6400g",
+          "\"6400g\"",
+          "'6400g'"
+         ],
+         "d": "6400 g",
+         "t": [
+          {
+           "v": "noticket",
+           "say": "`a` took a coin at line 3, and its roll is not empty."
+          },
+          {
+           "v": "\"noticket\"",
+           "say": "`a` took a coin at line 3, and its roll is not empty."
+          },
+          {
+           "v": "6400",
+           "say": "The ticket shows the unit too: read the last line of `weigh`."
+          },
+          {
+           "v": "6400grams",
+           "say": "Read the last line of `weigh`: which text does it join to the number?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "After a third machine, `c`, is set up",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "class boxes",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "A class box is the design. Is a new design drawn for each machine?"
+          },
+          {
+           "v": 2,
+           "say": "A class box is the design. Is a new design drawn for a new machine?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "objects",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "Each machine is an object of its own, with values of its own."
+          },
+          {
+           "v": 2,
+           "say": "The new machine is an object too."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The coin went into `a`, so `b` has no coin waiting: the same call gives two results on two objects."
+    }
+   ],
+   "tag": "the object that a call acts on",
+   "keeps": "the class `Weigher`"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Where the box of the worked example puts each thing",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the weight on the plate",
+         "o": [
+          "an attribute",
+          "a parameter",
+          "what comes back",
+          "not in the box"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Must the machine still know this weight after the ticket is out?"
+          },
+          {
+           "v": 2,
+           "say": "The weight goes in. Find `grams` in line F of the box: where does it stand?"
+          },
+          {
+           "v": 3,
+           "say": "It is in the box, under another name. Read line F."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the words on the ticket",
+         "o": [
+          "an attribute",
+          "a parameter",
+          "what comes back",
+          "not in the box"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "No line from A to C keeps the words. Which method makes them?"
+          },
+          {
+           "v": 1,
+           "say": "A parameter goes in. The words come out of the machine."
+          },
+          {
+           "v": 3,
+           "say": "The box does not show the words themselves, but line F shows their type. Where?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "whether a coin is waiting",
+         "o": [
+          "an attribute",
+          "a parameter",
+          "what comes back",
+          "not in the box"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "No call hands this in. The machine must remember it from one call to the next."
+          },
+          {
+           "v": 2,
+           "say": "No method hands this back. The machine keeps it to itself."
+          },
+          {
+           "v": 3,
+           "say": "It is in the box, under another name. Read lines A to C."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the colour of the machine",
+         "o": [
+          "an attribute",
+          "a parameter",
+          "what comes back",
+          "not in the box"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read lines A to C: is a colour among them? The program has no need of it."
+          },
+          {
+           "v": 1,
+           "say": "No method takes a colour: read the brackets of lines D to F."
+          },
+          {
+           "v": 2,
+           "say": "No method hands a colour back."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the first two rows, and one for the last two."
+    },
+    {
+     "say": "The tick for the weight on the plate, defended",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A parameter, with the reason:** the machine needs the weight for one weighing only. It is handed in at the call and need not be remembered afterwards."
+      }
+     ],
+     "p": "b",
+     "why": "A defence of a wrong tick earns nothing."
+    }
+   ],
+   "tag": "the thing",
+   "keeps": "the box of the worked example"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The second `weigh`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "it takes",
+         "a": [
+          "astring",
+          "string",
+          "onestring",
+          "text"
+         ],
+         "d": "a String",
+         "t": [
+          {
+           "v": "anint",
+           "say": "That is the first line of the pair. Read the second one."
+          },
+          {
+           "v": "int",
+           "say": "That is the first line of the pair. Read the second one."
+          },
+          {
+           "v": "grams",
+           "say": "That is the name of what goes in. What is its type in the second line?"
+          },
+          {
+           "v": "integer",
+           "say": "That is the first line of the pair. Read the second one."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "and gives back",
+         "a": [
+          "anint",
+          "int",
+          "integer",
+          "aninteger",
+          "oneint",
+          "awholenumber",
+          "wholenumber",
+          "anumber",
+          "number"
+         ],
+         "d": "an int",
+         "t": [
+          {
+           "v": "astring",
+           "say": "That is the first line of the pair. Read the second one."
+          },
+          {
+           "v": "string",
+           "say": "That is the first line of the pair. Read the second one."
+          },
+          {
+           "v": "grams",
+           "say": "That goes in. What stands after the brackets of the second line?"
+          },
+          {
+           "v": "void",
+           "say": "A type stands after the brackets of the second line. Which?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "In the brackets stands what goes in, after them what comes back."
+    },
+    {
+     "say": "The method of the second pair",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the method is",
+         "o": [
+          "the first line",
+          "the second line"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The first line has a name, a colon and a type, and nothing more: that is how an attribute reads."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "its mark",
+         "a": [
+          "brackets",
+          "thebrackets",
+          "()",
+          "bracket",
+          "thebrackets()",
+          "brackets()",
+          "roundbrackets",
+          "theroundbrackets",
+          "parentheses",
+          "theparentheses",
+          "apairofbrackets",
+          "twobrackets",
+          "emptybrackets",
+          "theemptybrackets"
+         ],
+         "d": "the brackets ( )",
+         "t": [
+          {
+           "v": "colon",
+           "say": "Both lines have a colon. What has only one of them?"
+          },
+          {
+           "v": ":",
+           "say": "Both lines have a colon. What has only one of them?"
+          },
+          {
+           "v": "thecolon",
+           "say": "Both lines have a colon. What has only one of them?"
+          },
+          {
+           "v": "int",
+           "say": "Both lines end with `int`. What has only one of them?"
+          },
+          {
+           "v": "thetype",
+           "say": "Both lines have a type. What has only one of them?"
+          },
+          {
+           "v": "+",
+           "say": "Both lines start with +. What has only one of them?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "A coin goes into `a`: the coins of `b`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "by the first line",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "In the first line nothing is underlined. Whose count is it then?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "by the second line",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "In the second line the member is underlined. Read what the question says about an underlined member."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "line",
+         "m": {
+          "sign": "+",
+          "text": "coins : int",
+          "static": false
+         },
+         "cap": "each object has its own"
+        },
+        {
+         "k": "line",
+         "m": {
+          "sign": "+",
+          "text": "coins : int",
+          "static": true
+         },
+         "cap": "one for all the objects"
+        }
+       ]
+      }
+     ],
+     "why": "An attribute that is not underlined is each object's own: `b` took no coin. An underlined one is shared: there is one count for all."
+    }
+   ],
+   "tag": "one detail of a line of the box",
+   "keeps": "the rest of the line"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 3,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "What is wrong with each line of the box that was drawn in a hurry",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line A",
+         "o": [
+          "nothing is wrong",
+          "a value where the type belongs",
+          "the type before the name",
+          "a type after the constructor",
+          "no brackets after the name",
+          "a wrong sign",
+          "a wrong capital letter"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line A gives a number. What must a line of a class box give after the name?"
+          },
+          {
+           "v": 2,
+           "say": "No type stands in line A at all. What stands in its place?"
+          },
+          {
+           "v": 4,
+           "say": "Line A is an attribute, and an attribute has no brackets. Look at what follows its name."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line B",
+         "o": [
+          "nothing is wrong",
+          "a value where the type belongs",
+          "the type before the name",
+          "a type after the constructor",
+          "no brackets after the name",
+          "a wrong sign",
+          "a wrong capital letter"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Java writes a member in this order. A class box reads another way: sign, name, colon, type."
+          },
+          {
+           "v": 1,
+           "say": "That word is a type, not a value. Look at where it stands."
+          },
+          {
+           "v": 4,
+           "say": "Line B is an attribute, and an attribute has no brackets. Look at the order of its two words."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line C",
+         "o": [
+          "nothing is wrong",
+          "a value where the type belongs",
+          "the type before the name",
+          "a type after the constructor",
+          "no brackets after the name",
+          "a wrong sign",
+          "a wrong capital letter"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The word after the colon is a type: its values are true and false."
+          },
+          {
+           "v": 6,
+           "say": "The types of these pages are spelled as Java spells them, and Java writes this one small."
+          },
+          {
+           "v": 2,
+           "say": "Line C reads sign, name, colon, type: as it should."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line D",
+         "o": [
+          "nothing is wrong",
+          "a value where the type belongs",
+          "the type before the name",
+          "a type after the constructor",
+          "no brackets after the name",
+          "a wrong sign",
+          "a wrong capital letter"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line D is named after the class. What does the worked example say about what follows such a line?"
+          },
+          {
+           "v": 4,
+           "say": "Line D has its brackets. Look at its end."
+          },
+          {
+           "v": 2,
+           "say": "Inside the brackets the name comes first, as it should. Look at the end of the line."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line E",
+         "o": [
+          "nothing is wrong",
+          "a value where the type belongs",
+          "the type before the name",
+          "a type after the constructor",
+          "no brackets after the name",
+          "a wrong sign",
+          "a wrong capital letter"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "As drawn, line E reads as an attribute. What does a method need after its name?"
+          },
+          {
+           "v": 3,
+           "say": "Line E is not named after the class, so it needs its type. Look at what is missing before the colon."
+          },
+          {
+           "v": 1,
+           "say": "That word is a type, not a value. Look at where it stands."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line F",
+         "o": [
+          "nothing is wrong",
+          "a value where the type belongs",
+          "the type before the name",
+          "a type after the constructor",
+          "no brackets after the name",
+          "a wrong sign",
+          "a wrong capital letter"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "Line F is not named after the class, so it is no constructor. A method needs its type."
+          },
+          {
+           "v": 2,
+           "say": "Inside the brackets the name comes first, then the colon and the type: as it should."
+          },
+          {
+           "v": 6,
+           "say": "The types of these pages are spelled as Java spells them, and Java writes this one with a capital letter."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "class",
+         "d": {
+          "name": "Weigher",
+          "attrs": [
+           {
+            "sign": "+",
+            "text": "coins = 1",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "int tickets",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "paid : boolean",
+            "static": false
+           }
+          ],
+          "ops": [
+           {
+            "sign": "+",
+            "text": "Weigher(tickets : int) : void",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "insertCoin : void",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "weigh(grams : int) : String",
+            "static": false
+           }
+          ]
+         },
+         "letters": true,
+         "mark": [
+          "a1",
+          "a2",
+          "o1",
+          "o2"
+         ],
+         "cap": "as drawn: four lines break the notation"
+        },
+        {
+         "k": "class",
+         "d": {
+          "name": "Weigher",
+          "attrs": [
+           {
+            "sign": "+",
+            "text": "coins : int",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "tickets : int",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "paid : boolean",
+            "static": false
+           }
+          ],
+          "ops": [
+           {
+            "sign": "+",
+            "text": "Weigher(tickets : int)",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "insertCoin() : void",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "weigh(grams : int) : String",
+            "static": false
+           }
+          ]
+         },
+         "letters": true,
+         "cap": "as it should be"
+        }
+       ]
+      }
+     ],
+     "why": "For line A, \"no type\" earns the mark too. The 1 is the count of one machine after one coin: it belongs to an object, not to the class.",
+     "rule": "One mark for each of lines A, B, D and E. Line C counts with line B, and line F with line E."
+    }
+   ],
+   "tag": "the notation",
+   "keeps": "the class of the worked example",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "What the design lets the owner's program do with its machine `a`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "call `insertCoin()`",
+         "o": [
+          "allowed",
+          "not allowed"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Read the sign in front of `insertCoin`, and what the page says that sign means."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "set `coins` to 0",
+         "o": [
+          "allowed",
+          "not allowed"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the sign in front of `coins`, and what the page says that sign means."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "call `printTicket(\"free\")`",
+         "o": [
+          "allowed",
+          "not allowed"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the sign in front of `printTicket`, and what the page says that sign means."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "call `getCoins()`",
+         "o": [
+          "allowed",
+          "not allowed"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The attribute `coins` is private, but this is a method with a sign of its own. Read that sign."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "class",
+         "d": {
+          "name": "Weigher",
+          "attrs": [
+           {
+            "sign": "-",
+            "text": "coins : int",
+            "static": false
+           },
+           {
+            "sign": "#",
+            "text": "tickets : int",
+            "static": false
+           },
+           {
+            "sign": "-",
+            "text": "paid : boolean",
+            "static": false
+           }
+          ],
+          "ops": [
+           {
+            "sign": "+",
+            "text": "Weigher(tickets : int)",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "insertCoin() : void",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "weigh(grams : int) : String",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "getCoins() : int",
+            "static": false
+           },
+           {
+            "sign": "-",
+            "text": "printTicket(text : String) : void",
+            "static": false
+           }
+          ]
+         },
+         "mark": [
+          "a1",
+          "o5"
+         ],
+         "cap": "The two members that the owner's program asked for and may not use are marked."
+        }
+       ]
+      }
+     ],
+     "why": "The two members that the program may use are public. `coins` and `printTicket` are private: only the code inside `Weigher` may use them."
+    },
+    {
+     "say": "Why \"private means that nobody can see it\" is wrong",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**It keeps out code, not people.** Anyone can read the three private lines of this box, and the code. Only the code inside the class may use a private member."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The one caller of `printTicket`, and what a cheeky program could do",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A fitting misuse**, such as: a program calls `printTicket(\"free\")` itself and prints a ticket that no coin has paid for, with any words on it.",
+       "f": [
+        {
+         "k": "text",
+         "l": "only ... is meant to call `printTicket`",
+         "a": [
+          "weigh",
+          "weigh()",
+          "themethodweigh",
+          "theclass",
+          "theclassitself",
+          "weigher",
+          "theclassweigher",
+          "thecodeinsideweigher",
+          "thecodeinsidetheclass",
+          "thecodeoftheclass",
+          "themachineitself",
+          "themachine"
+         ],
+         "d": "weigh",
+         "t": [
+          {
+           "v": "insertcoin",
+           "say": "`insertCoin` only takes the coin. Which method gives the ticket?"
+          },
+          {
+           "v": "insertcoin()",
+           "say": "`insertCoin` only takes the coin. Which method gives the ticket?"
+          },
+          {
+           "v": "theowner",
+           "say": "The owner's program stands outside the class, and the sign keeps it out. Which method of the class gives a ticket?"
+          },
+          {
+           "v": "owner",
+           "say": "The owner's program stands outside the class, and the sign keeps it out. Which method of the class gives a ticket?"
+          },
+          {
+           "v": "getcoins",
+           "say": "`getCoins` only hands back a count. Which method gives the ticket?"
+          },
+          {
+           "v": "getcoins()",
+           "say": "`getCoins` only hands back a count. Which method gives the ticket?"
+          },
+          {
+           "v": "printticket",
+           "say": "A method does not call itself here. Which other method gives the ticket?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the sign",
+   "keeps": "the members of the class"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Translate",
+   "marks": 4,
+   "page": 4,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The header of each method, in your language",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`+ isEmpty() : boolean`",
+         "a": [
+          "def is_empty(self):",
+          "def is_empty(self)",
+          "def is_empty(self)->bool:",
+          "def is_empty(self)->bool",
+          "boolean isEmpty(){",
+          "boolean isEmpty()",
+          "public boolean isEmpty(){",
+          "public boolean isEmpty()"
+         ],
+         "d": "Python: def is_empty(self): · Java: boolean isEmpty() {",
+         "code": true,
+         "t": [
+          {
+           "v": "def is_empty():",
+           "say": "A method of a Python class takes `self` first."
+          },
+          {
+           "v": "def is_empty()",
+           "say": "A method of a Python class takes `self` first."
+          },
+          {
+           "v": "def isEmpty(self):",
+           "say": "Nearly. Python writes a name of two words with an underscore, as `insert_coin` in the worked example."
+          },
+          {
+           "v": "def isEmpty(self)",
+           "say": "Nearly. Python writes a name of two words with an underscore, as `insert_coin` in the worked example."
+          },
+          {
+           "v": "def isempty(self):",
+           "say": "Nearly. Python writes a name of two words with an underscore, as `insert_coin` in the worked example."
+          },
+          {
+           "v": "def isempty(self)",
+           "say": "Nearly. Python writes a name of two words with an underscore, as `insert_coin` in the worked example."
+          },
+          {
+           "v": "isEmpty():boolean",
+           "say": "That is the line of the box. Write the header as your language writes it."
+          },
+          {
+           "v": "+isEmpty():boolean",
+           "say": "That is the line of the box. Write the header as your language writes it."
+          },
+          {
+           "v": "isEmpty()",
+           "say": "In Java the type that comes back stands first. In Python a header starts with `def`."
+          },
+          {
+           "v": "isEmpty(){",
+           "say": "In Java the type that comes back stands first. In Python a header starts with `def`."
+          },
+          {
+           "v": "void isEmpty(){",
+           "say": "The box says what comes back: read the end of its line."
+          },
+          {
+           "v": "void isEmpty()",
+           "say": "The box says what comes back: read the end of its line."
+          },
+          {
+           "v": "bool isEmpty(){",
+           "say": "Java spells this type in full, as the box does."
+          },
+          {
+           "v": "bool isEmpty()",
+           "say": "Java spells this type in full, as the box does."
+          },
+          {
+           "v": "def is_empty(self):boolean",
+           "say": "Python writes no type after the header. The box keeps the types."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`+ refill(more : int) : void`",
+         "a": [
+          "def refill(self,more):",
+          "def refill(self,more)",
+          "def refill(self,more:int):",
+          "def refill(self,more:int)",
+          "def refill(self,more:int)->None:",
+          "def refill(self,more:int)->None",
+          "void refill(int more){",
+          "void refill(int more)",
+          "public void refill(int more){",
+          "public void refill(int more)"
+         ],
+         "d": "Python: def refill(self, more): · Java: void refill(int more) {",
+         "code": true,
+         "t": [
+          {
+           "v": "def refill(more):",
+           "say": "A method of a Python class takes `self` first."
+          },
+          {
+           "v": "def refill(more)",
+           "say": "A method of a Python class takes `self` first."
+          },
+          {
+           "v": "def refill(self):",
+           "say": "The box shows one thing in the brackets. In Python it stands after `self`."
+          },
+          {
+           "v": "def refill(self)",
+           "say": "The box shows one thing in the brackets. In Python it stands after `self`."
+          },
+          {
+           "v": "def refill(self,int more):",
+           "say": "Python writes no type before a name. The box keeps the types."
+          },
+          {
+           "v": "void refill(more){",
+           "say": "Java needs the type of every parameter, and writes it before the name."
+          },
+          {
+           "v": "void refill(more)",
+           "say": "Java needs the type of every parameter, and writes it before the name."
+          },
+          {
+           "v": "void refill(more:int){",
+           "say": "That is the order of the box. Java writes the type before the name."
+          },
+          {
+           "v": "void refill(more:int)",
+           "say": "That is the order of the box. Java writes the type before the name."
+          },
+          {
+           "v": "refill(more:int):void",
+           "say": "That is the line of the box. Write the header as your language writes it."
+          },
+          {
+           "v": "+refill(more:int):void",
+           "say": "That is the line of the box. Write the header as your language writes it."
+          },
+          {
+           "v": "refill(int more){",
+           "say": "In Java the type that comes back stands first. In Python a header starts with `def`."
+          },
+          {
+           "v": "refill(int more)",
+           "say": "In Java the type that comes back stands first. In Python a header starts with `def`."
+          },
+          {
+           "v": "int refill(int more){",
+           "say": "The box says what comes back: read the end of its line."
+          },
+          {
+           "v": "int refill(int more)",
+           "say": "The box says what comes back: read the end of its line."
+          },
+          {
+           "v": "void refill(){",
+           "say": "The box shows one thing in the brackets. It goes into the header too."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Python: `self` first, no types, and names with an underscore. Java: the type that comes back first, then the name, then each parameter with its type. A missing colon or brace costs no mark."
+    },
+    {
+     "say": "The line of the box for the Java header of `isHeavy`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "its line of the box",
+         "a": [
+          "+isHeavy(grams:int,limit:int):boolean"
+         ],
+         "d": "+ isHeavy(grams : int, limit : int) : boolean",
+         "code": true,
+         "t": [
+          {
+           "v": "isHeavy(grams:int,limit:int):boolean",
+           "say": "A line starts with its sign. This Java header has no keyword in front: which sign do these pages draw for that?"
+          },
+          {
+           "v": "+isHeavy(int grams,int limit):boolean",
+           "say": "Inside the brackets too, the name comes first, then a colon, then the type."
+          },
+          {
+           "v": "+boolean isHeavy(int grams,int limit)",
+           "say": "That is Java's order. A class box writes the type that comes back last, after a colon."
+          },
+          {
+           "v": "+isHeavy(grams:int,limit:int)",
+           "say": "What comes back from the method? Its type goes after the brackets, and `void` stands for nothing."
+          },
+          {
+           "v": "+isHeavy(grams,limit):boolean",
+           "say": "Each thing in the brackets needs a colon and its type."
+          },
+          {
+           "v": "+isHeavy(grams:int,limit:int):bool",
+           "say": "The boxes of these pages use the types of Java. Read the note under the Python listing of the worked example."
+          },
+          {
+           "v": "-isHeavy(grams:int,limit:int):boolean",
+           "say": "That sign stands for private. A Java member without a keyword is drawn with another sign on these pages."
+          },
+          {
+           "v": "+isHeavy(grams:int,limit:int):void",
+           "say": "The Java header starts with the type that comes back. Read it again."
+          },
+          {
+           "v": "+isHeavy(grams:int limit:int):boolean",
+           "say": "A comma parts the two things in the brackets."
+          },
+          {
+           "v": "+isHeavy(grams,limit:int):boolean",
+           "say": "Each thing in the brackets needs a colon and its type."
+          },
+          {
+           "v": "+isHeavy():boolean",
+           "say": "The header takes two things. They stand in the brackets of the line too."
+          }
+         ],
+         "uml": true,
+         "w": "line"
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "45 tickets, then `refill(20)`: is the box alone enough to be sure of the count?",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The reason:** the box says that `refill` takes an int and gives nothing back. Whether it adds 20 to the roll or sets the roll to 20 is inside the method, in the code.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "is the box alone enough?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The box shows what `refill` takes and what it gives back. Does it show what `refill` does with the number?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Two classes with these two bodies have the same box. One leaves 65 tickets, the other 20."
+    }
+   ],
+   "tag": "the language",
+   "keeps": "what each header says"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The three lines that the program prints",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 1",
+         "a": [
+          "6400g",
+          "\"6400g\"",
+          "'6400g'"
+         ],
+         "d": "6400 g",
+         "t": [
+          {
+           "v": "noticket",
+           "say": "A coin is waiting when the first watermelon goes on the plate."
+          },
+          {
+           "v": "\"noticket\"",
+           "say": "A coin is waiting when the first watermelon goes on the plate."
+          },
+          {
+           "v": "6400",
+           "say": "The ticket shows the unit too: read the last line of `weigh`."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "line 2",
+         "a": [
+          "noticket",
+          "\"noticket\"",
+          "'noticket'"
+         ],
+         "d": "No ticket",
+         "t": [
+          {
+           "v": "5900g",
+           "say": "Follow `paid` through the two coins and the first weighing. What does the second weighing find?"
+          },
+          {
+           "v": "\"5900g\"",
+           "say": "Follow `paid` through the two coins and the first weighing. What does the second weighing find?"
+          },
+          {
+           "v": "5900",
+           "say": "Follow `paid` through the two coins and the first weighing. What does the second weighing find?"
+          },
+          {
+           "v": "6400g",
+           "say": "The second weighing is of the other watermelon. And is a coin still waiting?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 3",
+         "a": [
+          "2 49"
+         ],
+         "d": "2 49",
+         "exact": true,
+         "t": [
+          {
+           "v": "2 48",
+           "say": "Count the tickets that came out, not the weighings."
+          },
+          {
+           "v": "1 49",
+           "say": "`coins` goes up at every call of `insertCoin`, whatever `paid` says."
+          },
+          {
+           "v": "2,49",
+           "say": "The line has a space between its two numbers, and no comma."
+          },
+          {
+           "v": "2, 49",
+           "say": "The line has a space between its two numbers, and no comma."
+          },
+          {
+           "v": "249",
+           "say": "The line has a space between its two numbers."
+          },
+          {
+           "v": "1 48",
+           "say": "Follow `coins` and `tickets` one line at a time: each coin is counted, and each ticket that comes out."
+          },
+          {
+           "v": "2 50",
+           "say": "The first weighing found a coin waiting, so one ticket came out."
+          },
+          {
+           "v": "49 2",
+           "say": "The last line prints `coins` first."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the first two lines, and one for the third."
+    },
+    {
+     "say": "Coins taken and tickets given",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "coins taken",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Both coins went in: `coins` counts every call of `insertCoin`."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "tickets given",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Two weighings. How many of them found a coin waiting?"
+          },
+          {
+           "v": 0,
+           "say": "The first weighing found a coin waiting."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "`paid` is true or false: it cannot count. The second coin sets it to true again, the first weighing sets it to false, and the second weighing finds no coin waiting."
+    }
+   ],
+   "tag": "the calls",
+   "keeps": "the class of the worked example"
+  },
+  {
+   "q": 8,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The line that is the cause, and the line to put in its place",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the line that is the cause",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That line counts as it should. Which attribute can only say yes or no?"
+          },
+          {
+           "v": 1,
+           "say": "That line counts as it should. Which attribute can only say yes or no?"
+          },
+          {
+           "v": 3,
+           "say": "That line is a method, and its line of the box can stay as it is. Which attribute cannot count?"
+          },
+          {
+           "v": 4,
+           "say": "That line is a method, and its line of the box can stay as it is. Which attribute cannot count?"
+          },
+          {
+           "v": 5,
+           "say": "That line is a method, and its line of the box can stay as it is. Which attribute cannot count?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the type of the new attribute",
+         "a": [
+          "int"
+         ],
+         "d": "int",
+         "code": true,
+         "t": [
+          {
+           "v": "boolean",
+           "say": "A boolean holds two values only. Can it say how many coins are waiting?"
+          },
+          {
+           "v": "String",
+           "say": "The machine must add to this value and take away from it. Which type is for whole numbers?"
+          },
+          {
+           "v": "integer",
+           "say": "The boxes of these pages use the types of Java. Read the note under the Python listing of the worked example."
+          },
+          {
+           "v": "Integer",
+           "say": "The boxes of these pages use the types of Java. Read the note under the Python listing of the worked example."
+          },
+          {
+           "v": "double",
+           "say": "Coins are counted in whole numbers."
+          },
+          {
+           "v": "float",
+           "say": "Coins are counted in whole numbers."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "class",
+         "d": {
+          "name": "Weigher",
+          "attrs": [
+           {
+            "sign": "+",
+            "text": "coins : int",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "tickets : int",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "credit : int",
+            "static": false
+           }
+          ],
+          "ops": [
+           {
+            "sign": "+",
+            "text": "Weigher(tickets : int)",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "insertCoin() : void",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "weigh(grams : int) : String",
+            "static": false
+           }
+          ]
+         },
+         "letters": true,
+         "mark": [
+          "a3"
+         ],
+         "cap": "The box with its weak point mended"
+        }
+       ]
+      }
+     ],
+     "why": "A boolean holds two values only, so it cannot say how many coins are waiting. Another fitting name, such as `waiting` or `paidFor`, earns the mark with the type `int`."
+    },
+    {
+     "say": "What each method must now do to the new attribute",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**`insertCoin`** adds 1 to it."
+      },
+      {
+       "pt": "**`weigh`** checks that it is above 0, and takes 1 away when it gives a ticket."
+      }
+     ],
+     "p": "b",
+     "why": "With this change the six lines of question 7 print 6400 g, 5900 g and 2 48: two coins, two tickets."
+    }
+   ],
+   "tag": "one line of the box",
+   "keeps": "the methods of the box"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 4,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The class box of the stepper, line by line",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the name on top",
+         "a": [
+          "Stepper"
+         ],
+         "d": "Stepper",
+         "exact": true,
+         "t": [
+          {
+           "v": "stepper",
+           "say": "The name of a class starts with a capital letter, as in the code."
+          },
+          {
+           "v": "class Stepper",
+           "say": "Only the name stands on top."
+          },
+          {
+           "v": "Stepper()",
+           "say": "That is the constructor. The name on top has no brackets."
+          },
+          {
+           "v": "+ Stepper",
+           "say": "The name on top has no sign."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the attribute",
+         "a": [
+          "+steps:int",
+          "+steps:int=0"
+         ],
+         "d": "+ steps : int",
+         "code": true,
+         "t": [
+          {
+           "v": "steps:int",
+           "say": "A line starts with its sign. Any code may use this member: which sign says so?"
+          },
+          {
+           "v": "+steps",
+           "say": "An attribute needs a colon and its type. What kind of value does the code keep in it?"
+          },
+          {
+           "v": "+self.steps:int",
+           "say": "The box leaves out `self.`: it names the attribute only."
+          },
+          {
+           "v": "+steps=0",
+           "say": "A line of a class box gives the type after a colon. The 0 is only where the count starts."
+          },
+          {
+           "v": "+int steps",
+           "say": "In a class box the name comes first, then a colon, then the type."
+          },
+          {
+           "v": "+steps:integer",
+           "say": "The boxes of these pages use the types of Java. Read the note under the Python listing of the worked example."
+          },
+          {
+           "v": "+steps:Integer",
+           "say": "The boxes of these pages use the types of Java. Read the note under the Python listing of the worked example."
+          },
+          {
+           "v": "+steps:number",
+           "say": "The boxes of these pages use the types of Java. Read the note under the Python listing of the worked example."
+          },
+          {
+           "v": "-steps:int",
+           "say": "Nothing in this code keeps other code away from `steps`, so these pages draw it with another sign."
+          },
+          {
+           "v": "+steps:String",
+           "say": "`steps` starts at 0 and goes up by 1. Which type is that?"
+          },
+          {
+           "v": "+steps:boolean",
+           "say": "`steps` starts at 0 and goes up by 1. Which type is that?"
+          }
+         ],
+         "uml": true,
+         "w": "line"
+        }
+       ]
+      },
+      {
+       "pt": "**The constructor**, if you drew it, is `+ Stepper()`: named after the class, with empty brackets and no type after it. A constructor that takes nothing may be left out.",
+       "f": [
+        {
+         "k": "text",
+         "l": "the method `step`",
+         "a": [
+          "+step():void"
+         ],
+         "d": "+ step() : void",
+         "code": true,
+         "t": [
+          {
+           "v": "+step()",
+           "say": "What comes back from the method? Its type goes after the brackets, and `void` stands for nothing."
+          },
+          {
+           "v": "+step():int",
+           "say": "`step` changes `steps` and hands nothing back: its code has no `return`."
+          },
+          {
+           "v": "+step:void",
+           "say": "A method needs its brackets, even when nothing goes in."
+          },
+          {
+           "v": "+step(self):void",
+           "say": "The box leaves out `self`: it is the object itself, and no caller hands it in."
+          },
+          {
+           "v": "step():void",
+           "say": "A line starts with its sign. Any code may use this member: which sign says so?"
+          },
+          {
+           "v": "+step():None",
+           "say": "The boxes of these pages use the types of Java. Read the note under the Python listing of the worked example."
+          },
+          {
+           "v": "+step():none",
+           "say": "The boxes of these pages use the types of Java. Read the note under the Python listing of the worked example."
+          },
+          {
+           "v": "+step():boolean",
+           "say": "`step` changes `steps` and hands nothing back: its code has no `return`."
+          },
+          {
+           "v": "+void step()",
+           "say": "That is Java's order. A class box writes the type that comes back last, after a colon."
+          }
+         ],
+         "uml": true,
+         "w": "line"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the method `reached`",
+         "a": [
+          "+reached(target:int):boolean"
+         ],
+         "d": "+ reached(target : int) : boolean",
+         "code": true,
+         "t": [
+          {
+           "v": "+reached(target):boolean",
+           "say": "Each thing in the brackets needs a colon and its type."
+          },
+          {
+           "v": "+reached(target:int)",
+           "say": "What comes back from the method? Its type goes after the brackets, and `void` stands for nothing."
+          },
+          {
+           "v": "+reached(target:int):bool",
+           "say": "The boxes of these pages use the types of Java. Read the note under the Python listing of the worked example."
+          },
+          {
+           "v": "+reached(self,target:int):boolean",
+           "say": "The box leaves out `self`: it is the object itself, and no caller hands it in."
+          },
+          {
+           "v": "+reached(self,target):boolean",
+           "say": "The box leaves out `self`: it is the object itself, and no caller hands it in."
+          },
+          {
+           "v": "+reached(target:int):int",
+           "say": "The method hands back the result of `>=`. Which type has only the values true and false?"
+          },
+          {
+           "v": "+reached(int target):boolean",
+           "say": "Inside the brackets too, the name comes first, then a colon, then the type."
+          },
+          {
+           "v": "+reached():boolean",
+           "say": "The code hands `target` in at each call. It stands in the brackets of the line."
+          },
+          {
+           "v": "reached(target:int):boolean",
+           "say": "A line starts with its sign. Any code may use this member: which sign says so?"
+          },
+          {
+           "v": "+reached(target:int):void",
+           "say": "The method has a `return`. What type has the result of `>=`?"
+          },
+          {
+           "v": "+reached:boolean",
+           "say": "A method needs its brackets, even when nothing goes in."
+          },
+          {
+           "v": "+reached(target:boolean):boolean",
+           "say": "`target` is compared with a count of steps. Which type is that?"
+          }
+         ],
+         "uml": true,
+         "w": "line"
+        },
+        {
+         "k": "text",
+         "l": "the method `board`",
+         "a": [
+          "+board():String"
+         ],
+         "d": "+ board() : String",
+         "code": true,
+         "t": [
+          {
+           "v": "+board():str",
+           "say": "The boxes of these pages use the types of Java. Read the note under the Python listing of the worked example."
+          },
+          {
+           "v": "+board()",
+           "say": "What comes back from the method? Its type goes after the brackets, and `void` stands for nothing."
+          },
+          {
+           "v": "+board():void",
+           "say": "`board` has a `return`: it hands back the text that it builds."
+          },
+          {
+           "v": "+board(self):String",
+           "say": "The box leaves out `self`: it is the object itself, and no caller hands it in."
+          },
+          {
+           "v": "+board:String",
+           "say": "A method needs its brackets, even when nothing goes in."
+          },
+          {
+           "v": "board():String",
+           "say": "A line starts with its sign. Any code may use this member: which sign says so?"
+          },
+          {
+           "v": "+board():int",
+           "say": "`board` hands back text: read what its `return` joins."
+          },
+          {
+           "v": "+String board()",
+           "say": "That is Java's order. A class box writes the type that comes back last, after a colon."
+          },
+          {
+           "v": "+board():text",
+           "say": "The boxes of these pages use the types of Java. Read the note under the Python listing of the worked example."
+          }
+         ],
+         "uml": true,
+         "w": "line"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "class",
+         "d": {
+          "name": "Stepper",
+          "attrs": [
+           {
+            "sign": "+",
+            "text": "steps : int",
+            "static": false
+           }
+          ],
+          "ops": [
+           {
+            "sign": "+",
+            "text": "Stepper()",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "step() : void",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "reached(target : int) : boolean",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "board() : String",
+            "static": false
+           }
+          ]
+         },
+         "cap": "The box of the stepper: one line for attributes and four for methods"
+        }
+       ]
+      }
+     ],
+     "why": "`steps` starts at 0 and goes up by 1: `int`. `step` gives nothing back: `void`. `reached` gives back the result of `>=`: `boolean`, and compares `target` with a count: `int`. `board` gives back text: `String`.",
+     "rule": "One mark for the name with the attribute, one for `step` with the constructor as it should be, and one for `reached` with `board`."
+    },
+    {
+     "say": "The Java header of `reached`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the Java header",
+         "a": [
+          "boolean reached(int target){",
+          "boolean reached(int target)",
+          "public boolean reached(int target){",
+          "public boolean reached(int target)"
+         ],
+         "d": "boolean reached(int target) {",
+         "code": true,
+         "t": [
+          {
+           "v": "bool reached(int target){",
+           "say": "Java spells this type in full, as the box does."
+          },
+          {
+           "v": "bool reached(int target)",
+           "say": "Java spells this type in full, as the box does."
+          },
+          {
+           "v": "boolean reached(target){",
+           "say": "Java needs the type of every parameter, and writes it before the name."
+          },
+          {
+           "v": "boolean reached(target)",
+           "say": "Java needs the type of every parameter, and writes it before the name."
+          },
+          {
+           "v": "boolean reached(target:int){",
+           "say": "That is the order of the box. Java writes the type before the name."
+          },
+          {
+           "v": "boolean reached(target:int)",
+           "say": "That is the order of the box. Java writes the type before the name."
+          },
+          {
+           "v": "reached(int target){",
+           "say": "In Java the type that comes back stands first."
+          },
+          {
+           "v": "reached(int target)",
+           "say": "In Java the type that comes back stands first."
+          },
+          {
+           "v": "def reached(self,target):",
+           "say": "That is the Python header, which the page prints. Write the Java one."
+          },
+          {
+           "v": "void reached(int target){",
+           "say": "The method hands back the result of `>=`. Which type is that?"
+          },
+          {
+           "v": "void reached(int target)",
+           "say": "The method hands back the result of `>=`. Which type is that?"
+          },
+          {
+           "v": "int reached(int target){",
+           "say": "The method hands back the result of `>=`. Which type is that?"
+          },
+          {
+           "v": "boolean reached(){",
+           "say": "The Python header takes `target` after `self`. Java takes it too, with its type."
+          },
+          {
+           "v": "+reached(target:int):boolean",
+           "say": "That is the line of the box. Write the header as Java writes it."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "A missing brace costs no mark."
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "how a line of the box reads"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The three lines of B's box that differ from A's",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "an attribute",
+         "a": [
+          "+target:int"
+         ],
+         "d": "+ target : int",
+         "code": true,
+         "t": [
+          {
+           "v": "+target",
+           "say": "An attribute needs a colon and its type. A target is a count of steps."
+          },
+          {
+           "v": "target:int",
+           "say": "A line starts with its sign. Any code may use this member: which sign says so?"
+          },
+          {
+           "v": "+int target",
+           "say": "In a class box the name comes first, then a colon, then the type."
+          },
+          {
+           "v": "+steps:int",
+           "say": "A's box has that line too. Which new thing must each stepper of design B remember?"
+          },
+          {
+           "v": "+target:integer",
+           "say": "The boxes of these pages use the types of Java. Read the note under the Python listing of the worked example."
+          },
+          {
+           "v": "+target:Integer",
+           "say": "The boxes of these pages use the types of Java. Read the note under the Python listing of the worked example."
+          },
+          {
+           "v": "-target:int",
+           "say": "Nothing in the question keeps other code away from the target, so these pages draw it with another sign."
+          },
+          {
+           "v": "+target=100",
+           "say": "A line of a class box gives the type after a colon, and no value of one stepper."
+          }
+         ],
+         "uml": true,
+         "w": "line"
+        },
+        {
+         "k": "text",
+         "l": "the constructor",
+         "a": [
+          "+Stepper(target:int)"
+         ],
+         "d": "+ Stepper(target : int)",
+         "code": true,
+         "t": [
+          {
+           "v": "+Stepper()",
+           "say": "That is the constructor of design A. In B the target is set when the stepper is made: how does the stepper get it?"
+          },
+          {
+           "v": "+Stepper(target:int):void",
+           "say": "Look at the end of the line: what follows a constructor in a class box?"
+          },
+          {
+           "v": "+Stepper(target)",
+           "say": "Each thing in the brackets needs a colon and its type."
+          },
+          {
+           "v": "+Stepper(int target)",
+           "say": "Inside the brackets too, the name comes first, then a colon, then the type."
+          },
+          {
+           "v": "Stepper(target:int)",
+           "say": "A line starts with its sign. Any code may use this member: which sign says so?"
+          },
+          {
+           "v": "+Stepper(self,target:int)",
+           "say": "The box leaves out `self`: it is the object itself, and no caller hands it in."
+          },
+          {
+           "v": "+Stepper(target:int):Stepper",
+           "say": "Look at the end of the line: what follows a constructor in a class box?"
+          }
+         ],
+         "uml": true,
+         "w": "line"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`reached`",
+         "a": [
+          "+reached():boolean"
+         ],
+         "d": "+ reached() : boolean",
+         "code": true,
+         "t": [
+          {
+           "v": "+reached(target:int):boolean",
+           "say": "That is the line of design A. In B each stepper keeps its target. Must a caller still hand one in?"
+          },
+          {
+           "v": "+reached()",
+           "say": "What comes back from the method? Its type goes after the brackets, and `void` stands for nothing."
+          },
+          {
+           "v": "+reached:boolean",
+           "say": "A method needs its brackets, even when nothing goes in."
+          },
+          {
+           "v": "+reached():bool",
+           "say": "The boxes of these pages use the types of Java. Read the note under the Python listing of the worked example."
+          },
+          {
+           "v": "reached():boolean",
+           "say": "A line starts with its sign. Any code may use this member: which sign says so?"
+          },
+          {
+           "v": "+reached():void",
+           "say": "The method still says whether the target is reached: true or false."
+          },
+          {
+           "v": "+reached(steps:int):boolean",
+           "say": "The stepper keeps its own count of steps. Nothing is handed in."
+          }
+         ],
+         "uml": true,
+         "w": "line"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the attribute with the constructor, and one for `reached`."
+    },
+    {
+     "say": "The one mark more on C's attribute",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the mark",
+         "a": [
+          "anunderline",
+          "underline",
+          "underlined",
+          "itisunderlined",
+          "theunderline",
+          "underlining",
+          "alineunderit",
+          "alineunder",
+          "anunderlining",
+          "alineunderneath",
+          "alineunderneathit"
+         ],
+         "d": "an underline",
+         "t": [
+          {
+           "v": "static",
+           "say": "That is what the mark means. Which mark does a class box draw to show it?"
+          },
+          {
+           "v": "thewordstatic",
+           "say": "That is what the mark means. Which mark does a class box draw to show it?"
+          },
+          {
+           "v": "itisstatic",
+           "say": "That is what the mark means. Which mark does a class box draw to show it?"
+          },
+          {
+           "v": "#",
+           "say": "That sign stands for protected. How does a class box show a member that all the objects share?"
+          },
+          {
+           "v": "hash",
+           "say": "That sign stands for protected. How does a class box show a member that all the objects share?"
+          },
+          {
+           "v": "-",
+           "say": "That sign stands for private. How does a class box show a member that all the objects share?"
+          },
+          {
+           "v": "minus",
+           "say": "That sign stands for private. How does a class box show a member that all the objects share?"
+          },
+          {
+           "v": "+",
+           "say": "B's attribute has that sign already. Read the opening of question 3 again."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The design that fits each need best",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the void deck at 100 steps, the park at 200",
+         "o": [
+          "A",
+          "B",
+          "C"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "With A, every call must hand the target in again. Here each stepper has one target, which stays."
+          },
+          {
+           "v": 2,
+           "say": "With C, all the steppers share one target. The void deck and the park differ."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a grandmother and her grandson, in turns, on one stepper",
+         "o": [
+          "A",
+          "B",
+          "C"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "With B, a stepper's target is set when the stepper is made. Here it changes from one user to the next."
+          },
+          {
+           "v": 2,
+           "say": "With C, the two would share one target, and so would every other stepper."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "one line of code raises the target of every stepper",
+         "o": [
+          "A",
+          "B",
+          "C"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "With B, each stepper keeps a target of its own: the code would have to change every one."
+          },
+          {
+           "v": 0,
+           "say": "With A, no stepper keeps a target at all."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "class",
+         "d": {
+          "name": "Stepper",
+          "attrs": [
+           {
+            "sign": "+",
+            "text": "steps : int",
+            "static": false
+           }
+          ],
+          "ops": [
+           {
+            "sign": "+",
+            "text": "Stepper()",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "step() : void",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "reached(target : int) : boolean",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "board() : String",
+            "static": false
+           }
+          ]
+         },
+         "cap": "Design A"
+        },
+        {
+         "k": "class",
+         "d": {
+          "name": "Stepper",
+          "attrs": [
+           {
+            "sign": "+",
+            "text": "steps : int",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "target : int",
+            "static": false
+           }
+          ],
+          "ops": [
+           {
+            "sign": "+",
+            "text": "Stepper(target : int)",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "step() : void",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "reached() : boolean",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "board() : String",
+            "static": false
+           }
+          ]
+         },
+         "mark": [
+          "a2",
+          "o1",
+          "o3"
+         ],
+         "cap": "Design B"
+        },
+        {
+         "k": "class",
+         "d": {
+          "name": "Stepper",
+          "attrs": [
+           {
+            "sign": "+",
+            "text": "steps : int",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "target : int",
+            "static": true
+           }
+          ],
+          "ops": [
+           {
+            "sign": "+",
+            "text": "Stepper()",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "step() : void",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "reached() : boolean",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "board() : String",
+            "static": false
+           }
+          ]
+         },
+         "mark": [
+          "a2",
+          "o3"
+         ],
+         "cap": "Design C"
+        }
+       ],
+       "cap": "The three designs. The lines that differ from A are marked."
+      }
+     ],
+     "why": "B: each place makes its steppers with its own target. A: one stepper, and the target changes from call to call. C: the target is shared, so one line changes it for all."
+    }
+   ],
+   "tag": "where a value lives",
+   "keeps": "the stepper and its target"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 9,
+   "page": 5,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The UML class diagram of `Cabinet`",
+     "m": 5,
+     "mk": [
+      {
+       "pt": "**Three parts**, with the name `Cabinet` on top and the attributes above the methods."
+      },
+      {
+       "pt": "**The three attributes of one cabinet**, each with a fitting type: the block as `String`, the year as `int`, the door as `boolean`."
+      },
+      {
+       "pt": "**One more attribute** for the years that pads last, underlined: it is the same at every cabinet."
+      },
+      {
+       "pt": "**A constructor** named `Cabinet`, with its parameters in brackets and no type after it."
+      },
+      {
+       "pt": "**The methods** with brackets, a typed parameter where a year is given, and return types: `void` for the door and the new pads, `boolean` for out of date."
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "class",
+         "d": {
+          "name": "Cabinet",
+          "attrs": [
+           {
+            "sign": "+",
+            "text": "padYears : int",
+            "static": true
+           },
+           {
+            "sign": "+",
+            "text": "block : String",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "padsYear : int",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "doorOpen : boolean",
+            "static": false
+           }
+          ],
+          "ops": [
+           {
+            "sign": "+",
+            "text": "Cabinet(block : String, padsYear : int)",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "open() : void",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "close() : void",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "changePads(year : int) : void",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "outOfDate(year : int) : boolean",
+            "static": false
+           }
+          ]
+         },
+         "cap": "One diagram that earns the five marks"
+        }
+       ]
+      }
+     ],
+     "why": "Any clear names earn the marks. One method for the door that takes a boolean, in place of `open` and `close`, earns the mark too. The sign − before the attributes is fine when the signs are used in one way throughout."
+    },
+    {
+     "say": "The type of the attribute for the block, justified",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the type",
+         "a": [
+          "String"
+         ],
+         "d": "String",
+         "code": true,
+         "t": [
+          {
+           "v": "int",
+           "say": "Read the example of a block in the question. Can this type hold all of it?"
+          },
+          {
+           "v": "char",
+           "say": "A char holds one character. Read the example of a block in the question."
+          },
+          {
+           "v": "str",
+           "say": "The boxes of these pages use the types of Java. Read the note under the Python listing of the worked example."
+          },
+          {
+           "v": "text",
+           "say": "The boxes of these pages use the types of Java. Read the note under the Python listing of the worked example."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The reason:** `Blk 204A` has a letter in it, and nobody does sums with a block number. It is a label."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "One thing that the diagram tells about a method, and one that it does not",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**It tells** a method's name, what it takes (the parameters and their types) or the type that it gives back."
+      },
+      {
+       "pt": "**It does not tell** how the method works: the lines inside it, for example whether pads are out of date in their last year or after it."
+      }
+     ],
+     "p": "c"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The change that is safe, and why",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the safe change",
+         "o": [
+          "the name of one method",
+          "the type of one parameter",
+          "the lines inside a method"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The other builder's program was written from the box. Does this change alter a line of the box?"
+          },
+          {
+           "v": 1,
+           "say": "The other builder's program was written from the box. Does this change alter a line of the box?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The reason:** the other builder's program uses only what the box shows: each name, what goes in and what comes back. The lines inside a method are not in the box."
+      }
+     ],
+     "why": "With a new name Python stops with AttributeError and Java does not compile. With a parameter of another type Python stops with TypeError and Java does not compile. With other lines inside `insertCoin` both still print 6400 g."
+    }
+   ]
+  },
+  {
+   "door": 4,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "A ticket in the language of each customer, and a method for a boy of six",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The new line of `weigh`** takes the language too, in the brackets, with a type."
+      },
+      {
+       "pt": "**The line of a new method** that needs no reading, in the notation of a class box."
+      }
+     ],
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "line",
+         "m": {
+          "sign": "+",
+          "text": "weigh(grams : int, language : String) : String",
+          "static": false
+         },
+         "cap": "one new line of weigh"
+        },
+        {
+         "k": "line",
+         "m": {
+          "sign": "+",
+          "text": "beep(grams : int) : void",
+          "static": false
+         },
+         "cap": "one method for the boy"
+        }
+       ]
+      }
+     ],
+     "why": "Any new method in correct notation that needs no reading earns the mark: one that beeps once for each kilogram, lights a lamp or shows a picture. A language may also be an `int` code."
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Compare",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The health booklet of a baby: class, object, and the part that is missing",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the printed tables are like",
+         "o": [
+          "a class",
+          "an object"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The printed tables are the same in every booklet, and empty. Which of the two holds no values?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "one child's filled booklet is like",
+         "o": [
+          "a class",
+          "an object"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "One child's rows are values of its own. Which of the two keeps values?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the part of a class box that a booklet lacks",
+         "o": [
+          "the top: the name",
+          "the middle: the attributes",
+          "the bottom: the methods"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Date, weight and height are what a booklet remembers. What can a booklet not do?"
+          },
+          {
+           "v": 0,
+           "say": "A booklet has a name on its cover. What can a booklet not do?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A booklet remembers, and it can do nothing."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A class box shows how many coins a machine has taken.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A class box shows that every machine has a count of coins, and its type. The number itself is in an object."
+    }
+   ]
+  },
+  {
+   "say": "An underlined member is the most important one.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "An underlined member is shared by all the objects of its class (it is static)."
+    }
+   ]
+  },
+  {
+   "say": "A class box is a program in short form.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A class box is a design. It cannot run: the lines inside the methods are missing."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.3.4",
+   "label": "Blk B2 #03-04 · Functions",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The argument of `a.weigh(6400)` and the parameter of line F",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the argument",
+         "a": [
+          "6400"
+         ],
+         "d": "6400",
+         "t": [
+          {
+           "v": "grams",
+           "say": "That is the name that waits for the value. Which value does the call hand in?"
+          },
+          {
+           "v": "a",
+           "say": "`a` is the object that is asked. What stands in the brackets of the call?"
+          },
+          {
+           "v": "int",
+           "say": "That is a type. Which value does the call hand in?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the parameter",
+         "a": [
+          "grams"
+         ],
+         "d": "grams",
+         "t": [
+          {
+           "v": "6400",
+           "say": "That is the value that goes in. Which name waits for it in line F?"
+          },
+          {
+           "v": "int",
+           "say": "That is its type. Which name stands before the colon?"
+          },
+          {
+           "v": "weigh",
+           "say": "That is the method. What stands inside its brackets?"
+          },
+          {
+           "v": "grams:int",
+           "say": "Give the name alone."
+          },
+          {
+           "v": "string",
+           "say": "That is the type that comes back. Which name stands inside the brackets?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The argument is the value that a call hands in. The parameter is the name that waits for it."
+    }
+   ]
+  },
+  {
+   "from": "B1.1.2",
+   "label": "Blk B1 #01-02 · The four big ideas",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The big idea that leaves out the age of the machine and the lines inside its methods",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the big idea at work",
+         "o": [
+          "abstraction",
+          "algorithmic design",
+          "decomposition",
+          "pattern recognition"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Decomposition cuts a job into parts. Here detail is left out."
+          },
+          {
+           "v": 3,
+           "say": "Pattern recognition finds what several cases share. Here detail is left out of one design."
+          },
+          {
+           "v": 1,
+           "say": "An algorithm is a list of steps. The box leaves the steps out."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The box keeps what a programmer needs in order to use the class and leaves out the rest."
+    }
+   ]
+  },
+  {
+   "from": "B3.1.1",
+   "label": "#01-01 · Why objects?",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The part of a class box that shows what an object remembers, and what it can do",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "remembers",
+         "o": [
+          "top",
+          "middle",
+          "bottom"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "The bottom part holds the methods. Is a method something that an object remembers?"
+          },
+          {
+           "v": 0,
+           "say": "The top part holds the name of the class only."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "can do",
+         "o": [
+          "top",
+          "middle",
+          "bottom"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The middle part holds the attributes. Is an attribute something that an object does?"
+          },
+          {
+           "v": 0,
+           "say": "The top part holds the name of the class only."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "relak": [
+  {
+   "say": "Guess my box: three lines, and a name to guess",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "An open game. The three lines fit a ceiling fan, and other things with a speed and a switch. A good guess is one that the three lines fit."
+    }
+   ]
+  }
+ ]
+}

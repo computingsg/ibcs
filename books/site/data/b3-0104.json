@@ -1,0 +1,4551 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B3.1.4",
+ "door": "B3-0104",
+ "block": "B3",
+ "floor": 1,
+ "flat": 4,
+ "title": "Defining classes and creating objects",
+ "level": "SL and HL",
+ "pages": 8,
+ "goals": [
+  "trace objects: each keeps its own state, call by call",
+  "tell a class from an object, and a name from an object",
+  "write a class in Python or Java: a constructor and methods",
+  "use objects together: as arguments, and in a list"
+ ],
+ "can": [
+  "trace each object",
+  "class, object or name",
+  "write a class",
+  "use objects together"
+ ],
+ "marks": {
+  "stairs": 52,
+  "doors": 11,
+  "letters": 4,
+  "flat": 67
+ },
+ "next": "B3.1.5",
+ "agak": [
+  {
+   "say": "The rocket: a coin, 70 seconds, then a second coin. Seconds left then",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 60,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "The first 60 seconds are used up, and `left` stops at 0. So the second coin starts from 0: 60, and not 50. Question 4."
+  },
+  {
+   "say": "One line of the class changes. Rides that behave in the new way",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 3,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "All three: the rides share the one class. Question 8."
+  },
+  {
+   "say": "After `favourite = rocket`: rides that the program has",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 3,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "Still three: `favourite` is a second name for the rocket, and not a fourth ride. Question 10."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The bumboat's box after its four statements",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "text",
+       "l": "`tune`",
+       "a": [
+        "molihua",
+        "\"molihua\"",
+        "'molihua'"
+       ],
+       "d": "\"Mo Li Hua\"",
+       "t": [
+        {
+         "v": "rasasayang",
+         "say": "That is the tune of another ride. Read the statement that makes the bumboat."
+        },
+        {
+         "v": "\"rasasayang\"",
+         "say": "That is the tune of another ride. Read the statement that makes the bumboat."
+        },
+        {
+         "v": "ikankekek",
+         "say": "That is the tune of another ride. Read the statement that makes the bumboat."
+        },
+        {
+         "v": "\"ikankekek\"",
+         "say": "That is the tune of another ride. Read the statement that makes the bumboat."
+        }
+       ],
+       "w": "long"
+      },
+      {
+       "k": "num",
+       "l": "`seconds`",
+       "a": 45,
+       "t": [
+        {
+         "v": 90,
+         "say": "Two coins buy 90 seconds, and those go into `left`. `seconds` is what one coin buys: no method changes it."
+        },
+        {
+         "v": 0,
+         "say": "`tick` takes time away from `left`. No method changes `seconds`."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "`left`",
+       "a": 0,
+       "t": [
+        {
+         "v": -10,
+         "say": "`tick` does not let `left` stay below 0: read its `if`."
+        },
+        {
+         "v": 90,
+         "say": "The last statement lets 100 seconds pass."
+        },
+        {
+         "v": 45,
+         "say": "Two coins go in, and then 100 seconds pass."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "`coins`",
+       "a": 2,
+       "t": [
+        {
+         "v": 0,
+         "say": "`tick` takes seconds away. It does not touch `coins`."
+        },
+        {
+         "v": 1,
+         "say": "Count the statements that put a coin in."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "show": [
+    {
+     "t": "uml",
+     "items": [
+      {
+       "k": "object",
+       "name": "boat",
+       "cls": "Ride",
+       "rows": [
+        [
+         "tune",
+         "\"Mo Li Hua\""
+        ],
+        [
+         "seconds",
+         "45"
+        ],
+        [
+         "left",
+         "0"
+        ],
+        [
+         "coins",
+         "2"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Two coins give 90 seconds. `tick(100)` takes more than that, and `left` stops at 0."
+  },
+  {
+   "say": "The call `rocket.insert_coin()`, line by line",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "text",
+       "l": "`self` is the object that this name holds",
+       "a": [
+        "rocket"
+       ],
+       "d": "rocket",
+       "t": [
+        {
+         "v": "self",
+         "say": "Yes, and which object is that here? Read the call."
+        },
+        {
+         "v": "ride",
+         "say": "With a capital letter, `Ride` is the class. Which ride does this call name?"
+        },
+        {
+         "v": "insert_coin",
+         "say": "That is the method. Which name stands in front of it?"
+        }
+       ],
+       "w": "long"
+      },
+      {
+       "k": "num",
+       "l": "the line that adds 1",
+       "a": 9,
+       "t": [
+        {
+         "v": 8,
+         "say": "Line 8 is the header of the method. Which line does the adding?"
+        },
+        {
+         "v": 10,
+         "say": "That line adds more than 1. Which line adds 1?"
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "l": "it adds 1 to its",
+       "a": [
+        "coins"
+       ],
+       "d": "coins",
+       "t": [
+        {
+         "v": "left",
+         "say": "`left` grows by more than 1. What does the line that adds 1 count?"
+        },
+        {
+         "v": "seconds",
+         "say": "No method changes `seconds`. What does the line that adds 1 count?"
+        }
+       ],
+       "w": "long"
+      },
+      {
+       "k": "num",
+       "l": "the line that adds to `left`",
+       "a": 10,
+       "t": [
+        {
+         "v": 9,
+         "say": "That line adds 1. Which line adds the time?"
+        },
+        {
+         "v": 13,
+         "say": "Line 13 is in `tick`, and it takes away. Stay inside `insert_coin`."
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "l": "it adds its own",
+       "a": [
+        "seconds"
+       ],
+       "d": "seconds",
+       "t": [
+        {
+         "v": "left",
+         "say": "It adds to `left`. What does it add?"
+        },
+        {
+         "v": "coins",
+         "say": "The coin is counted by the line that adds 1. What does the other line add to `left`?"
+        },
+        {
+         "v": "60",
+         "say": "For the rocket, yes. Which attribute holds that value?"
+        },
+        {
+         "v": "passed",
+         "say": "`passed` belongs to `tick`. Read the line of `insert_coin` that adds to `left`."
+        }
+       ],
+       "w": "long"
+      }
+     ]
+    }
+   ],
+   "show": [
+    {
+     "t": "uml",
+     "items": [
+      {
+       "k": "names",
+       "names": [
+        "rocket"
+       ],
+       "objects": [
+        {
+         "name": null,
+         "cls": "Ride",
+         "rows": [
+          [
+           "left",
+           "60"
+          ],
+          [
+           "coins",
+           "1"
+          ]
+         ]
+        }
+       ],
+       "to": [
+        0
+       ],
+       "cap": "after the call"
+      }
+     ]
+    }
+   ],
+   "why": "Inside this call, `self` is the rocket. Line 9 counts the coin, and line 10 adds the rocket's own 60 seconds to its `left`."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The rocket's box after each of the four statements",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after 1: `left`",
+         "a": 60,
+         "t": [
+          {
+           "v": 0,
+           "say": "Statement 1 puts a coin into the rocket: it adds the rocket's own seconds."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after 1: `coins`",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "The coin is counted: read the first line of `insert_coin`."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after 2: `left`",
+         "a": 60,
+         "t": [
+          {
+           "v": 120,
+           "say": "Statement 2 names the pony. Does it change the rocket's box?"
+          },
+          {
+           "v": 150,
+           "say": "Statement 2 names the pony. Does it change the rocket's box?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after 2: `coins`",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Statement 2 names the pony. Does it change the rocket's box?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after 3: `left`",
+         "a": 35,
+         "t": [
+          {
+           "v": 60,
+           "say": "Statement 3 lets 25 seconds pass for the rocket."
+          },
+          {
+           "v": 85,
+           "say": "`tick` takes seconds away from `left`."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after 3: `coins`",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "`tick` takes seconds away. It does not touch `coins`."
+          },
+          {
+           "v": 2,
+           "say": "Statement 2 names the pony. Does it change the rocket's box?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after 4: `left`",
+         "a": 95,
+         "t": [
+          {
+           "v": 60,
+           "say": "A coin adds to what is left. It does not set `left` back to 60."
+          },
+          {
+           "v": 120,
+           "say": "Before the second coin, 25 seconds have passed."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after 4: `coins`",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Statement 2 put its coin into the pony."
+          },
+          {
+           "v": 1,
+           "say": "Statement 4 puts a second coin into the rocket."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "object",
+         "name": "rocket",
+         "cls": "Ride",
+         "rows": [
+          [
+           "left",
+           "60"
+          ],
+          [
+           "coins",
+           "1"
+          ]
+         ],
+         "cap": "after statement 1"
+        },
+        {
+         "k": "object",
+         "name": "rocket",
+         "cls": "Ride",
+         "rows": [
+          [
+           "left",
+           "60"
+          ],
+          [
+           "coins",
+           "1"
+          ]
+         ],
+         "cap": "after statement 2"
+        }
+       ]
+      },
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "object",
+         "name": "rocket",
+         "cls": "Ride",
+         "rows": [
+          [
+           "left",
+           "35"
+          ],
+          [
+           "coins",
+           "1"
+          ]
+         ],
+         "cap": "after statement 3"
+        },
+        {
+         "k": "object",
+         "name": "rocket",
+         "cls": "Ride",
+         "rows": [
+          [
+           "left",
+           "95"
+          ],
+          [
+           "coins",
+           "2"
+          ]
+         ],
+         "cap": "after statement 4"
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for the boxes after statements 1 and 2, and one for the boxes after statements 3 and 4."
+    },
+    {
+     "say": "The boat and the pony at the end",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "statements that changed the boat",
+         "a": 0,
+         "t": [
+          {
+           "v": 4,
+           "say": "A statement changes only the ride that it names. Which statement names the boat?"
+          },
+          {
+           "v": 1,
+           "say": "Which statement names the boat? Read the name in front of each call."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the pony's `left` at the end",
+         "a": 90,
+         "t": [
+          {
+           "v": 0,
+           "say": "Statement 2 puts a coin into the pony."
+          },
+          {
+           "v": 65,
+           "say": "Statement 3 names the rocket. Time passes for a ride only when a statement says so."
+          },
+          {
+           "v": 60,
+           "say": "The pony's coin buys the pony's own seconds."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Statement 2 is for the pony, so the rocket's box does not change there. No statement names the boat."
+    }
+   ],
+   "tag": "the name before the dot",
+   "keeps": "one class, three new rides"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Each call alone, on the pony with one coin in",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`pony.insert_coin()`: changes the pony?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A coin goes in. Do `coins` and `left` stay as they were?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`pony.insert_coin()`: it hands back",
+         "a": [
+          "nothing",
+          "none",
+          "void",
+          "novalue"
+         ],
+         "d": "nothing",
+         "t": [
+          {
+           "v": "180",
+           "say": "Read the method: does it have a `return` line?"
+          },
+          {
+           "v": "true",
+           "say": "Read the method: does it have a `return` line?"
+          },
+          {
+           "v": "2",
+           "say": "Read the method: does it have a `return` line?"
+          },
+          {
+           "v": "90",
+           "say": "Read the method: does it have a `return` line?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "`pony.insert_coin()`: `left` after it",
+         "a": 180,
+         "t": [
+          {
+           "v": 90,
+           "say": "The pony has one coin in already. The new coin adds 90 more."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`pony.tick(30)`: changes the pony?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "`tick` takes seconds away from `left`."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`pony.tick(30)`: it hands back",
+         "a": [
+          "nothing",
+          "none",
+          "void",
+          "novalue"
+         ],
+         "d": "nothing",
+         "t": [
+          {
+           "v": "60",
+           "say": "Read the method: does it have a `return` line?"
+          },
+          {
+           "v": "30",
+           "say": "Read the method: does it have a `return` line?"
+          },
+          {
+           "v": "true",
+           "say": "Read the method: does it have a `return` line?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "`pony.tick(30)`: `left` after it",
+         "a": 60,
+         "t": [
+          {
+           "v": 30,
+           "say": "`tick(30)` takes 30 away from `left`. It does not set `left` to 30."
+          },
+          {
+           "v": 120,
+           "say": "`tick` takes seconds away."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`pony.is_running()`: changes the pony?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the one line of the method. Does it set any attribute?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`pony.is_running()`: it hands back",
+         "a": [
+          "true"
+         ],
+         "d": "True (true in Java)",
+         "t": [
+          {
+           "v": "nothing",
+           "say": "Read the one line inside `is_running`: it is a `return`."
+          },
+          {
+           "v": "none",
+           "say": "Read the one line inside `is_running`: it is a `return`."
+          },
+          {
+           "v": "void",
+           "say": "Read the one line inside `is_running`: it is a `return`."
+          },
+          {
+           "v": "90",
+           "say": "That is `left`. The method hands back the answer to a question about it: read its `return` line."
+          },
+          {
+           "v": "false",
+           "say": "The pony has 90 seconds left. Is 90 above 0?"
+          },
+          {
+           "v": "yes",
+           "say": "Nearly: write the value as your language spells it."
+          },
+          {
+           "v": "boolean",
+           "say": "That is the type. Which of its two values comes back here?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "`pony.is_running()`: `left` after it",
+         "a": 90,
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the one line of the method: does it set `left`?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the call",
+        "changes the pony?",
+        "it hands back",
+        "`left` after it"
+       ],
+       "rows": [
+        [
+         "`pony.insert_coin()`",
+         "yes",
+         "nothing",
+         "180"
+        ],
+        [
+         "`pony.tick(30)`",
+         "yes",
+         "nothing",
+         "60"
+        ],
+        [
+         "`pony.is_running()`",
+         "no",
+         "True (true in Java)",
+         "90"
+        ]
+       ],
+       "stack": true
+      }
+     ],
+     "why": "\"Nothing\" is `None` in Python and `void` in Java. `is_running` hands back `True` (`true` in Java) and changes nothing.",
+     "rule": "One mark for the rows of `insert_coin` and `tick`, and one for the row of `is_running`."
+    },
+    {
+     "say": "After the call `pony.tick(30)`: what to print, to see the seconds left",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "after the call, print",
+         "a": [
+          "pony.left",
+          "print(pony.left)",
+          "System.out.println(pony.left);",
+          "System.out.println(pony.left)"
+         ],
+         "d": "pony.left",
+         "code": true,
+         "t": [
+          {
+           "v": "pony.tick(30)",
+           "say": "That calls `tick` again, and `tick` still hands back nothing. Which attribute holds the seconds?"
+          },
+          {
+           "v": "left",
+           "say": "Whose `left`? Outside the class, the name of the ride and a dot come first."
+          },
+          {
+           "v": "self.left",
+           "say": "`self` is a name inside the methods. Outside the class, use the name of the ride."
+          },
+          {
+           "v": "pony.left()",
+           "say": "`left` is an attribute, and not a method: it takes no brackets."
+          },
+          {
+           "v": "pony.is_running()",
+           "say": "That tells whether the pony still moves, and not for how many seconds."
+          },
+          {
+           "v": "Ride.left",
+           "say": "Which ride? `Ride` has no `left` of its own."
+          },
+          {
+           "v": "pony.seconds",
+           "say": "`seconds` is what one coin buys, and it never changes. Which attribute counts down?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "After `pony.tick(30)`, `print(pony.left)` shows 60. In Java: `System.out.println(pony.left);`"
+    }
+   ],
+   "tag": "the method",
+   "keeps": "the pony with one coin in"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Each line alone: can it run?",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`print(Ride.coins)`",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Each ride has its own `coins`. Whose would this line show?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`boat.insert_coin()`",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The boat is a ride, and every ride can take a coin."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`print(boat.coins)`",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The boat has a count of its own, 0 for now. A statement may show it."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`Ride.insert_coin()`",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Into which ride would this coin go?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the first two lines, and one for the last two."
+    },
+    {
+     "say": "What the two lines that cannot run have before the dot",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "before the dot they name the",
+         "a": [
+          "class"
+         ],
+         "d": "class",
+         "t": [
+          {
+           "v": "ride",
+           "say": "With a capital letter, `Ride` is not one of the three rides. What is it?"
+          },
+          {
+           "v": "object",
+           "say": "The rocket, the pony and the boat are made from `Ride`. What is `Ride` itself?"
+          },
+          {
+           "v": "plan",
+           "say": "Yes, the plan. What is the plan called in a program?"
+          },
+          {
+           "v": "name",
+           "say": "A name of what? `Ride` is not the name of a ride."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "where there must stand an",
+         "a": [
+          "object",
+          "instance"
+         ],
+         "d": "object",
+         "t": [
+          {
+           "v": "ride",
+           "say": "A ride, yes. Which word names one thing that is made from the plan?"
+          },
+          {
+           "v": "class",
+           "say": "Not the plan itself: one thing that is made from it."
+          },
+          {
+           "v": "name",
+           "say": "The name of what? It must hold one thing that is made from the plan."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "`coins` and `insert_coin` belong to each ride. The class `Ride` is the plan: it has no coins of its own, and no ride for `self` to be."
+    }
+   ],
+   "tag": "who is asked",
+   "keeps": "three new rides"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "What each run shows at its end",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "run A shows",
+         "a": [
+          "90 2"
+         ],
+         "d": "90 2",
+         "exact": true,
+         "t": [
+          {
+           "v": "80 2",
+           "say": "In run A the 100 seconds pass when only 90 are left. What does `tick` do with a `left` below 0?"
+          },
+          {
+           "v": "90,2",
+           "say": "The line has a space between its two numbers, and no comma."
+          },
+          {
+           "v": "90 1",
+           "say": "Both coins go in. Count the calls of `insert_coin`."
+          },
+          {
+           "v": "180 2",
+           "say": "The call `pony.tick(100)` lets 100 seconds pass."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "run B shows",
+         "a": [
+          "80 2"
+         ],
+         "d": "80 2",
+         "exact": true,
+         "t": [
+          {
+           "v": "90 2",
+           "say": "In run B both coins are in before the time passes. How many seconds are there when the 100 go?"
+          },
+          {
+           "v": "80,2",
+           "say": "The line has a space between its two numbers, and no comma."
+          },
+          {
+           "v": "80 1",
+           "say": "Both coins go in. Count the calls of `insert_coin`."
+          },
+          {
+           "v": "180 2",
+           "say": "The last call lets 100 seconds pass."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Run A, just before the second coin",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`left` is",
+         "a": 0,
+         "t": [
+          {
+           "v": -10,
+           "say": "`tick` does not let `left` stay below 0: read its `if`."
+          },
+          {
+           "v": 90,
+           "say": "The 100 seconds pass before the second coin."
+          },
+          {
+           "v": 10,
+           "say": "Take 100 from 90: is the result above 0?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "without the stop at 0 it would be",
+         "a": -10,
+         "t": [
+          {
+           "v": 10,
+           "say": "Take 100 from 90. On which side of 0 is the result?"
+          },
+          {
+           "v": 0,
+           "say": "Leave out the `if` of `tick`: take 100 from 90, and keep the result as it is."
+          },
+          {
+           "v": 80,
+           "say": "In run A only 90 seconds are there when the 100 pass. Take 100 from 90."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "In run A the 100 seconds pass when only 90 are left: 10 seconds of the tick are lost at the stop, so A ends 10 higher than B."
+    }
+   ],
+   "tag": "the order of three calls",
+   "keeps": "two coins and 100 seconds"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The three names that the rain took",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "statement 1, a coin",
+         "o": [
+          "rocket",
+          "pony",
+          "boat"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The pony ends with 1 coin and 40 seconds: 90 less 50. So its coin came before its tick. Which statement can that coin be?"
+          },
+          {
+           "v": 2,
+           "say": "The boat's box shows 0 coins at the end. Did any coin go into it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "statement 3, 50 seconds pass",
+         "o": [
+          "rocket",
+          "pony",
+          "boat"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The rocket ends with 2 coins and all of their 120 seconds. Has any time passed for it?"
+          },
+          {
+           "v": 2,
+           "say": "A tick for the boat would change nothing. Then which statement took 50 seconds from the pony?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "statement 4, a coin",
+         "o": [
+          "rocket",
+          "pony",
+          "boat"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The pony ends with 1 coin and 40 seconds: 90 less 50. So its coin came before its tick."
+          },
+          {
+           "v": 2,
+           "say": "The boat's box shows 0 coins at the end. Did any coin go into it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "pony.insert_coin()",
+        "rocket.insert_coin()",
+        "pony.tick(50)",
+        "rocket.insert_coin()"
+       ],
+       "cap": "The four statements"
+      }
+     ],
+     "why": "The rocket has two coins and all of its 120 seconds, so no tick was for it. The pony has 40 = 90 - 50, so its coin came before its tick. The boat was never named."
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "four statements, three rides"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 4,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The new header of the constructor, in Python or Java",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the header",
+         "a": [
+          "def __init__(self,tune,seconds,coins):",
+          "def __init__(self,tune,seconds,coins)",
+          "Ride(String tune,int seconds,int coins){",
+          "Ride(String tune,int seconds,int coins)",
+          "public Ride(String tune,int seconds,int coins){",
+          "public Ride(String tune,int seconds,int coins)"
+         ],
+         "d": "Python: def __init__(self, tune, seconds, coins): · Java: Ride(String tune, int seconds, int coins) {",
+         "code": true,
+         "t": [
+          {
+           "v": "def __init__(tune,seconds,coins):",
+           "say": "A method of a Python class takes `self` first."
+          },
+          {
+           "v": "def __init__(tune,seconds,coins)",
+           "say": "A method of a Python class takes `self` first."
+          },
+          {
+           "v": "def __init__(self,tune,seconds):",
+           "say": "That is the header as it was. The new one takes a third value."
+          },
+          {
+           "v": "def __init__(self,tune,seconds)",
+           "say": "That is the header as it was. The new one takes a third value."
+          },
+          {
+           "v": "def Ride(self,tune,seconds,coins):",
+           "say": "Python's constructor has a name of its own: `__init__`, with two underscores on each side."
+          },
+          {
+           "v": "def Ride(self,tune,seconds,coins)",
+           "say": "Python's constructor has a name of its own: `__init__`, with two underscores on each side."
+          },
+          {
+           "v": "def init(self,tune,seconds,coins):",
+           "say": "Python's constructor has a name of its own: `__init__`, with two underscores on each side."
+          },
+          {
+           "v": "def init(self,tune,seconds,coins)",
+           "say": "Python's constructor has a name of its own: `__init__`, with two underscores on each side."
+          },
+          {
+           "v": "def _init_(self,tune,seconds,coins):",
+           "say": "Python's constructor has a name of its own: `__init__`, with two underscores on each side."
+          },
+          {
+           "v": "def _init_(self,tune,seconds,coins)",
+           "say": "Python's constructor has a name of its own: `__init__`, with two underscores on each side."
+          },
+          {
+           "v": "__init__(self,tune,seconds,coins):",
+           "say": "A Python header starts with `def`."
+          },
+          {
+           "v": "__init__(self,tune,seconds,coins)",
+           "say": "A Python header starts with `def`."
+          },
+          {
+           "v": "def __init__(self,tune,seconds,512):",
+           "say": "A header names the parameter. The value 512 comes with the call, in part (c)."
+          },
+          {
+           "v": "def __init__(self,tune,seconds,512)",
+           "say": "A header names the parameter. The value 512 comes with the call, in part (c)."
+          },
+          {
+           "v": "Ride(tune,seconds,coins){",
+           "say": "Java needs the type of every parameter, and writes it before the name."
+          },
+          {
+           "v": "Ride(tune,seconds,coins)",
+           "say": "Java needs the type of every parameter, and writes it before the name."
+          },
+          {
+           "v": "Ride(String tune,int seconds,coins){",
+           "say": "Java needs the type of every parameter, and writes it before the name."
+          },
+          {
+           "v": "Ride(String tune,int seconds,coins)",
+           "say": "Java needs the type of every parameter, and writes it before the name."
+          },
+          {
+           "v": "void Ride(String tune,int seconds,int coins){",
+           "say": "A constructor has no type in front, not even `void`."
+          },
+          {
+           "v": "void Ride(String tune,int seconds,int coins)",
+           "say": "A constructor has no type in front, not even `void`."
+          },
+          {
+           "v": "Ride(String tune,int seconds){",
+           "say": "That is the header as it was. The new one takes a third value."
+          },
+          {
+           "v": "Ride(String tune,int seconds)",
+           "say": "That is the header as it was. The new one takes a third value."
+          },
+          {
+           "v": "Ride(String tune,int seconds,String coins){",
+           "say": "A count of coins is a whole number."
+          },
+          {
+           "v": "Ride(String tune,int seconds,String coins)",
+           "say": "A count of coins is a whole number."
+          },
+          {
+           "v": "+Ride(tune:String,seconds:int,coins:int)",
+           "say": "That is the line of the class box. Write the header as your language writes it."
+          },
+          {
+           "v": "Ride(tune:String,seconds:int,coins:int)",
+           "say": "That is the line of the class box. Write the header as your language writes it."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "The page takes the name `coins`, as the third parameter. Another name, or another place, earns the mark too when parts (b) and (c) agree with it."
+    },
+    {
+     "say": "The line of its body that changes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the new line",
+         "a": [
+          "self.coins=coins",
+          "this.coins=coins;",
+          "this.coins=coins"
+         ],
+         "d": "Python: self.coins = coins · Java: this.coins = coins;",
+         "code": true,
+         "t": [
+          {
+           "v": "self.coins=512",
+           "say": "Then every ride would start at 512. The count must come in through the new parameter."
+          },
+          {
+           "v": "this.coins=512;",
+           "say": "Then every ride would start at 512. The count must come in through the new parameter."
+          },
+          {
+           "v": "this.coins=512",
+           "say": "Then every ride would start at 512. The count must come in through the new parameter."
+          },
+          {
+           "v": "coins=512;",
+           "say": "Then every ride would start at 512. The count must come in through the new parameter."
+          },
+          {
+           "v": "coins=512",
+           "say": "Then every ride would start at 512. The count must come in through the new parameter."
+          },
+          {
+           "v": "coins=coins;",
+           "say": "Both names in this line mean the parameter, so the attribute is never set. Which of the two should be the attribute of the object?"
+          },
+          {
+           "v": "coins=coins",
+           "say": "Both names in this line mean the parameter, so the attribute is never set. Which of the two should be the attribute of the object?"
+          },
+          {
+           "v": "self.coins=0",
+           "say": "That is the line as it was. Where does the new count come from?"
+          },
+          {
+           "v": "coins=0;",
+           "say": "That is the line as it was. Where does the new count come from?"
+          },
+          {
+           "v": "coins=0",
+           "say": "That is the line as it was. Where does the new count come from?"
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "def __init__(self, tune, seconds, coins):",
+        "    self.tune = tune",
+        "    self.seconds = seconds",
+        "    self.left = 0",
+        "    self.coins = coins"
+       ],
+       "cap": "Python",
+       "mark": [
+        1,
+        5
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "Ride(String tune, int seconds, int coins) {",
+        "    this.tune = tune;",
+        "    this.seconds = seconds;",
+        "    left = 0;",
+        "    this.coins = coins;",
+        "}"
+       ],
+       "cap": "Java",
+       "mark": [
+        1,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The statement that makes this ride, with the name `old`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the statement",
+         "a": [
+          "old=Ride(\"Suriram\",45,512)",
+          "old=Ride('Suriram',45,512)",
+          "Ride old=new Ride(\"Suriram\",45,512);",
+          "Ride old=new Ride(\"Suriram\",45,512)"
+         ],
+         "d": "Python: old = Ride(\"Suriram\", 45, 512) · Java: Ride old = new Ride(\"Suriram\", 45, 512);",
+         "code": true,
+         "t": [
+          {
+           "v": "old=Ride.__init__(\"Suriram\",45,512)",
+           "say": "A constructor is not called by its name. The name of the class, with its brackets, makes the object and runs the constructor."
+          },
+          {
+           "v": "old.__init__(\"Suriram\",45,512)",
+           "say": "A constructor is not called by its name. The name of the class, with its brackets, makes the object and runs the constructor."
+          },
+          {
+           "v": "old=new Ride(\"Suriram\",45,512);",
+           "say": "Nearly. Java wants the type of the name in front. Python has no `new`."
+          },
+          {
+           "v": "old=new Ride(\"Suriram\",45,512)",
+           "say": "Nearly. Java wants the type of the name in front. Python has no `new`."
+          },
+          {
+           "v": "Ride old=Ride(\"Suriram\",45,512);",
+           "say": "Java makes an object with the word `new` before the name of the class."
+          },
+          {
+           "v": "Ride old=Ride(\"Suriram\",45,512)",
+           "say": "Java makes an object with the word `new` before the name of the class."
+          },
+          {
+           "v": "old=Ride(Suriram,45,512)",
+           "say": "The tune is text: it needs its quotes."
+          },
+          {
+           "v": "old=Ride(\"Suriram\",45)",
+           "say": "The new constructor takes three values. The third is the number on the counter."
+          },
+          {
+           "v": "Ride old=new Ride(\"Suriram\",45);",
+           "say": "The new constructor takes three values. The third is the number on the counter."
+          },
+          {
+           "v": "Ride old=new Ride(\"Suriram\",45)",
+           "say": "The new constructor takes three values. The third is the number on the counter."
+          },
+          {
+           "v": "Ride(\"Suriram\",45,512)",
+           "say": "That makes the ride, and no name holds it. Give it to the name `old`."
+          },
+          {
+           "v": "old=Ride(\"Suriram\",512,45)",
+           "say": "The values go in the order of the header: the tune, the seconds, then the coins."
+          },
+          {
+           "v": "old=ride(\"Suriram\",45,512)",
+           "say": "The class is spelled with a capital letter."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "rule": "The page takes the three values in the order of its own header: the tune, the seconds, the coins."
+    },
+    {
+     "say": "What a constructor hands back",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "a constructor hands back",
+         "a": [
+          "nothing",
+          "none",
+          "void",
+          "novalue"
+         ],
+         "d": "nothing",
+         "t": [
+          {
+           "v": "self",
+           "say": "That is what the classmate tried, and both languages refuse it. The constructor only fills the new object in. What does it hand back, then?"
+          },
+          {
+           "v": "this",
+           "say": "That is what the classmate tried, and both languages refuse it. The constructor only fills the new object in. What does it hand back, then?"
+          },
+          {
+           "v": "theobject",
+           "say": "That is what the classmate tried, and both languages refuse it. The constructor only fills the new object in. What does it hand back, then?"
+          },
+          {
+           "v": "thenewobject",
+           "say": "That is what the classmate tried, and both languages refuse it. The constructor only fills the new object in. What does it hand back, then?"
+          },
+          {
+           "v": "theride",
+           "say": "That is what the classmate tried, and both languages refuse it. The constructor only fills the new object in. What does it hand back, then?"
+          },
+          {
+           "v": "anobject",
+           "say": "That is what the classmate tried, and both languages refuse it. The constructor only fills the new object in. What does it hand back, then?"
+          },
+          {
+           "v": "object",
+           "say": "That is what the classmate tried, and both languages refuse it. The constructor only fills the new object in. What does it hand back, then?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "The constructor fills in the new object. Making the object and handing it to the name is the job of the call `Ride(...)`, `new Ride(...)` in Java."
+    }
+   ],
+   "tag": "the constructor",
+   "keeps": "the four attributes"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The call `boat.tick(20)`: what the two names of the header get",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`self` is the object that this name holds",
+         "a": [
+          "boat",
+          "theboat",
+          "bumboat",
+          "thebumboat"
+         ],
+         "d": "boat",
+         "t": [
+          {
+           "v": "ride",
+           "say": "With a capital letter, `Ride` is the class. Which ride is this call for?"
+          },
+          {
+           "v": "self",
+           "say": "Yes, and which object is that in this call?"
+          },
+          {
+           "v": "tick",
+           "say": "That is the method. Which ride is asked to run it?"
+          },
+          {
+           "v": "20",
+           "say": "That is what `passed` gets. Which ride is the call for?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "`passed` is",
+         "a": 20,
+         "t": [
+          {
+           "v": 2,
+           "say": "Two is the count of names in the header. Which value does the call give?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "`self` is the object that the name `boat` holds, the bumboat. The call gives one value, and it goes to `passed`."
+    },
+    {
+     "say": "The call `boat.tick(boat, 20)`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`tick` takes 2 values and got",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Those are the two in the brackets. Python passes one more value by itself."
+          },
+          {
+           "v": 1,
+           "say": "Count the values in the brackets, and add the one that Python passes by itself."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the value that was not counted stands before the",
+         "a": [
+          "dot",
+          ".",
+          "fullstop",
+          "period"
+         ],
+         "d": "dot",
+         "t": [
+          {
+           "v": "brackets",
+           "say": "The classmate counted the two values in the brackets. Where does the third one stand?"
+          },
+          {
+           "v": "bracket",
+           "say": "The classmate counted the two values in the brackets. Where does the third one stand?"
+          },
+          {
+           "v": "comma",
+           "say": "The classmate counted the two values in the brackets. Where does the third one stand?"
+          },
+          {
+           "v": "20",
+           "say": "The classmate counted the two values in the brackets. Where does the third one stand?"
+          },
+          {
+           "v": "method",
+           "say": "Nearly: between that value and the method stands a small mark. Which one?"
+          },
+          {
+           "v": "tick",
+           "say": "Nearly: between that value and `tick` stands a small mark. Which one?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Python passes the object before the dot as the first value, by itself. So `boat.tick(boat, 20)` hands over the boat twice."
+    },
+    {
+     "say": "Why only the first of the two Java lines needs `this.`",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A parameter of the constructor is also called `tune`, so plain `tune` means the parameter there: `this.tune` is the attribute. No parameter is called `left`, so plain `left` can only be the attribute."
+      }
+     ],
+     "p": "c",
+     "why": "The mark is for: the parameter has the same name as the attribute. \"`tune` alone would mean the parameter\" says the same."
+    }
+   ],
+   "tag": "the brackets",
+   "keeps": "the call `boat.tick(20)`"
+  },
+  {
+   "q": 8,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 4,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Python: the line that adds the seconds, as it should be",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the line",
+         "a": [
+          "self.left=self.left+self.seconds",
+          "self.left+=self.seconds",
+          "self.left=self.seconds+self.left"
+         ],
+         "d": "self.left = self.left + self.seconds",
+         "code": true,
+         "t": [
+          {
+           "v": "left=self.left+self.seconds",
+           "say": "That is the gecko's line. One name in it has lost something: which?"
+          },
+          {
+           "v": "self.left=left+seconds",
+           "say": "In Python every attribute needs `self.` in front, on both sides of the `=`."
+          },
+          {
+           "v": "self.left=self.left+seconds",
+           "say": "In Python every attribute needs `self.` in front, on both sides of the `=`."
+          },
+          {
+           "v": "self.left=left+self.seconds",
+           "say": "In Python every attribute needs `self.` in front, on both sides of the `=`."
+          },
+          {
+           "v": "left=left+seconds;",
+           "say": "That is the line of the Java class. This part asks for the Python line."
+          },
+          {
+           "v": "this.left=this.left+this.seconds;",
+           "say": "Python calls the object `self`, and writes no semicolon."
+          },
+          {
+           "v": "this.left=this.left+this.seconds",
+           "say": "Python calls the object `self`, and writes no semicolon."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What the gecko's `left` is, and how many rides it stops",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the kind of name",
+         "a": [
+          "local"
+         ],
+         "d": "local",
+         "t": [
+          {
+           "v": "global",
+           "say": "A global name lives outside every method. This one is made inside the method, and it is gone when the call ends."
+          },
+          {
+           "v": "new",
+           "say": "True, and there is a word for a name that lives only while its method runs. It is the opposite of global."
+          },
+          {
+           "v": "temporary",
+           "say": "True, and there is a word for a name that lives only while its method runs. It is the opposite of global."
+          },
+          {
+           "v": "temp",
+           "say": "True, and there is a word for a name that lives only while its method runs. It is the opposite of global."
+          },
+          {
+           "v": "lost",
+           "say": "True, and there is a word for a name that lives only while its method runs. It is the opposite of global."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "rides that now stand still, of 3",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "The gecko changed the class, and every ride is made from that one class."
+          },
+          {
+           "v": 2,
+           "say": "The gecko changed the class, and every ride is made from that one class."
+          },
+          {
+           "v": 0,
+           "say": "After its coin the rocket shows 0 seconds: it does not move. Is it the only one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Java: the two lines of the constructor, as they should be",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the first line",
+         "a": [
+          "this.tune=tune;",
+          "this.tune=tune"
+         ],
+         "d": "this.tune = tune;",
+         "code": true,
+         "t": [
+          {
+           "v": "tune=tune;",
+           "say": "That is the gecko's line. Which of its two names should be the attribute?"
+          },
+          {
+           "v": "tune=tune",
+           "say": "That is the gecko's line. Which of its two names should be the attribute?"
+          },
+          {
+           "v": "self.tune=tune",
+           "say": "That is Python. Java calls the object `this`, and ends the line with a semicolon."
+          },
+          {
+           "v": "this.tune=this.tune;",
+           "say": "That gives the attribute its own value. The value must come from the parameter."
+          },
+          {
+           "v": "this.tune=this.tune",
+           "say": "That gives the attribute its own value. The value must come from the parameter."
+          },
+          {
+           "v": "tune=this.tune;",
+           "say": "The other way round: the attribute gets the value of the parameter."
+          },
+          {
+           "v": "tune=this.tune",
+           "say": "The other way round: the attribute gets the value of the parameter."
+          }
+         ],
+         "w": "wide"
+        },
+        {
+         "k": "text",
+         "l": "the second line",
+         "a": [
+          "this.seconds=seconds;",
+          "this.seconds=seconds"
+         ],
+         "d": "this.seconds = seconds;",
+         "code": true,
+         "t": [
+          {
+           "v": "seconds=seconds;",
+           "say": "That is the gecko's line. Which of its two names should be the attribute?"
+          },
+          {
+           "v": "seconds=seconds",
+           "say": "That is the gecko's line. Which of its two names should be the attribute?"
+          },
+          {
+           "v": "self.seconds=seconds",
+           "say": "That is Python. Java calls the object `this`, and ends the line with a semicolon."
+          },
+          {
+           "v": "this.seconds=this.seconds;",
+           "say": "That gives the attribute its own value. The value must come from the parameter."
+          },
+          {
+           "v": "this.seconds=this.seconds",
+           "say": "That gives the attribute its own value. The value must come from the parameter."
+          },
+          {
+           "v": "seconds=this.seconds;",
+           "say": "The other way round: the attribute gets the value of the parameter."
+          },
+          {
+           "v": "seconds=this.seconds",
+           "say": "The other way round: the attribute gets the value of the parameter."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Java: two attributes after the gecko's constructor",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`seconds` is",
+         "a": 0,
+         "t": [
+          {
+           "v": 60,
+           "say": "The gecko's line gives the parameter its own value. Was the attribute ever set?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`tune` is",
+         "a": [
+          "null"
+         ],
+         "d": "null",
+         "t": [
+          {
+           "v": "rasasayang",
+           "say": "The gecko's line gives the parameter its own value. Was the attribute ever set?"
+          },
+          {
+           "v": "\"rasasayang\"",
+           "say": "The gecko's line gives the parameter its own value. Was the attribute ever set?"
+          },
+          {
+           "v": "none",
+           "say": "That is Python's word. Java has another one: read the first sentence of this part."
+          },
+          {
+           "v": "0",
+           "say": "An `int` that no line has set holds 0. This attribute is a `String`: read the first sentence of this part."
+          },
+          {
+           "v": "\"\"",
+           "say": "An empty text would be an object. Read the first sentence of this part."
+          },
+          {
+           "v": "nothing",
+           "say": "Yes, no object at all. Which word does Java have for that?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "Without `self.` the line makes a new local name `left` inside the method, and the ride's own `left` stays 0. In Java, `tune = tune;` gives the parameter its own value: the attribute is never set. Every ride is made from the one class, so all three stand still."
+    }
+   ],
+   "tag": "one name",
+   "keeps": "one coin into the rocket",
+   "bug": true
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Predict",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "After line 2",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "objects",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Each `Betta(...)` makes a new object, even when the values are the same."
+          },
+          {
+           "v": 4,
+           "say": "Count the objects, and not their values."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "jars needed",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Two fighting fish in one jar will fight. How many fish has the stall?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What line 4 shows",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 4 shows",
+         "a": [
+          "5 4"
+         ],
+         "d": "5 4",
+         "exact": true,
+         "t": [
+          {
+           "v": "5 5",
+           "say": "Line 3 names `a` only. Does the other fish grow too?"
+          },
+          {
+           "v": "4 4",
+           "say": "Line 3 calls `grow` on one of the fish."
+          },
+          {
+           "v": "4 5",
+           "say": "Line 3 names `a`, and line 4 prints `a.months` first."
+          },
+          {
+           "v": "5,4",
+           "say": "The line has a space between its two numbers, and no comma."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Between lines 2 and 3: `a == b`, and what `==` asks",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`a == b` is still",
+         "a": [
+          "false"
+         ],
+         "d": "False (false in Java)",
+         "t": [
+          {
+           "v": "true",
+           "say": "Equal values do not make two objects one. For objects of a class like this one, `==` asks another question."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "`==` asks whether the two names hold",
+         "a": [
+          "thesameobject",
+          "oneobject",
+          "theverysameobject",
+          "oneandthesameobject",
+          "sameobject"
+         ],
+         "d": "the same object",
+         "t": [
+          {
+           "v": "thesamevalues",
+           "say": "The two fish do have equal values here, and `==` still says no. So what does it ask?"
+          },
+          {
+           "v": "equalvalues",
+           "say": "The two fish do have equal values here, and `==` still says no. So what does it ask?"
+          },
+          {
+           "v": "thesamevalue",
+           "say": "The two fish do have equal values here, and `==` still says no. So what does it ask?"
+          },
+          {
+           "v": "thesameclass",
+           "say": "Both fish are of the class `Betta`, and `==` still says no."
+          },
+          {
+           "v": "thesamefish",
+           "say": "Yes. Say it with the word for one thing that is made from a class."
+          },
+          {
+           "v": "onefish",
+           "say": "Yes. Say it with the word for one thing that is made from a class."
+          },
+          {
+           "v": "twoobjects",
+           "say": "That is what they hold here, and it is why `==` says no. The blank is the question that `==` asks: do the two names hold ...?"
+          },
+          {
+           "v": "differentobjects",
+           "say": "That is what they hold here, and it is why `==` says no. The blank is the question that `==` asks: do the two names hold ...?"
+          },
+          {
+           "v": "twodifferentobjects",
+           "say": "That is what they hold here, and it is why `==` says no. The blank is the question that `==` asks: do the two names hold ...?"
+          },
+          {
+           "v": "twofish",
+           "say": "That is what they hold here, and it is why `==` says no. The blank is the question that `==` asks: do the two names hold ...?"
+          },
+          {
+           "v": "differentfish",
+           "say": "That is what they hold here, and it is why `==` says no. The blank is the question that `==` asks: do the two names hold ...?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "names",
+         "names": [
+          "a",
+          "b"
+         ],
+         "objects": [
+          {
+           "name": null,
+           "cls": "Betta",
+           "rows": [
+            [
+             "colour",
+             "\"red\""
+            ],
+            [
+             "months",
+             "4"
+            ]
+           ]
+          },
+          {
+           "name": null,
+           "cls": "Betta",
+           "rows": [
+            [
+             "colour",
+             "\"red\""
+            ],
+            [
+             "months",
+             "4"
+            ]
+           ]
+          }
+         ],
+         "to": [
+          0,
+          1
+         ],
+         "cap": "between lines 2 and 3"
+        }
+       ]
+      }
+     ],
+     "why": "Each statement `Betta(...)` makes a new object. Only the fish that the name `a` holds grows. Equal values do not make two objects one."
+    }
+   ],
+   "tag": "the class",
+   "keeps": "one class, four statements"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Trace",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The two pictures: the arrow of `favourite`, and `coins` in both boxes",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "after line 2: the arrow of `favourite` leads to",
+         "o": [
+          "the object of rocket",
+          "the object of boat",
+          "a new object"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "No statement makes a ride here: only the name of the class, with brackets, makes one. What does `favourite = rocket` do, then?"
+          },
+          {
+           "v": 1,
+           "say": "Line 3 has not run yet. Which object does line 1 give to the name?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after line 2: `coins` of the rocket",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 2 puts a coin in through the name `favourite`. Which object does that name hold then?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after line 2: `coins` of the boat",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Line 2 uses the name `favourite`. Which object does that name hold then?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "after line 5: the arrow of `favourite` leads to",
+         "o": [
+          "the object of rocket",
+          "the object of boat",
+          "a new object"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 3 gives the name `favourite` another object to hold."
+          },
+          {
+           "v": 2,
+           "say": "No statement makes a ride here: only the name of the class, with brackets, makes one. What does `favourite = boat` do, then?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after line 5: `coins` of the rocket",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "Line 3 moved the name. Where do the coins of lines 4 and 5 go?"
+          },
+          {
+           "v": 0,
+           "say": "The coin of line 2 stays where it went."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after line 5: `coins` of the boat",
+         "a": 2,
+         "t": [
+          {
+           "v": 0,
+           "say": "After line 3, which object does `favourite` hold?"
+          },
+          {
+           "v": 3,
+           "say": "The coin of line 2 went in before the name moved."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "names",
+         "names": [
+          "rocket",
+          "boat",
+          "favourite"
+         ],
+         "objects": [
+          {
+           "name": null,
+           "cls": "Ride",
+           "rows": [
+            [
+             "coins",
+             "1"
+            ]
+           ]
+          },
+          {
+           "name": null,
+           "cls": "Ride",
+           "rows": [
+            [
+             "coins",
+             "0"
+            ]
+           ]
+          }
+         ],
+         "to": [
+          0,
+          1,
+          0
+         ],
+         "cap": "after line 2"
+        },
+        {
+         "k": "names",
+         "names": [
+          "rocket",
+          "boat",
+          "favourite"
+         ],
+         "objects": [
+          {
+           "name": null,
+           "cls": "Ride",
+           "rows": [
+            [
+             "coins",
+             "1"
+            ]
+           ]
+          },
+          {
+           "name": null,
+           "cls": "Ride",
+           "rows": [
+            [
+             "coins",
+             "2"
+            ]
+           ]
+          }
+         ],
+         "to": [
+          0,
+          1,
+          1
+         ],
+         "cap": "after line 5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "With the pony: objects, and names",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`Ride` objects",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "A new name is not a new object. Count the statements that make a ride."
+          },
+          {
+           "v": 2,
+           "say": "The pictures leave the pony out. The program still has it."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "names that hold one",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "`favourite` is a name too."
+          },
+          {
+           "v": 5,
+           "say": "Write the names down, one by one. How many of them hold a ride?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "`favourite = rocket` makes no ride: it gives the rocket a second name. Line 3 moves the name to the boat, so lines 4 and 5 put their coins into the boat."
+    }
+   ],
+   "tag": "a name that moves",
+   "keeps": "two rides and three coins"
+  },
+  {
+   "q": 11,
+   "land": 3,
+   "form": "Trace",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The call `red.pour_into(blue)`: the two arrows, and the fish when it has ended",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the arrow of `self` leads to",
+         "o": [
+          "the pail of red",
+          "the pail of blue"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "In `red.pour_into(blue)`, which name stands in front of the method?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the arrow of `other` leads to",
+         "o": [
+          "the pail of red",
+          "the pail of blue"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "`other` is the parameter. Which name stands in the brackets of the call?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "fish in the pail of red",
+         "a": 0,
+         "t": [
+          {
+           "v": 3,
+           "say": "The last line of the method empties the pail that pours."
+          },
+          {
+           "v": 8,
+           "say": "Which pail takes the fish? Read the first line of the method."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "fish in the pail of blue",
+         "a": 8,
+         "t": [
+          {
+           "v": 5,
+           "say": "The first line of the method adds the brother's fish to this pail."
+          },
+          {
+           "v": 0,
+           "say": "Which pail is emptied? Read the last line of the method."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "names",
+         "names": [
+          "red",
+          "blue",
+          "self",
+          "other"
+         ],
+         "objects": [
+          {
+           "name": null,
+           "cls": "Pail",
+           "rows": [
+            [
+             "fish",
+             "0"
+            ]
+           ]
+          },
+          {
+           "name": null,
+           "cls": "Pail",
+           "rows": [
+            [
+             "fish",
+             "8"
+            ]
+           ]
+          }
+         ],
+         "to": [
+          0,
+          1,
+          0,
+          1
+         ],
+         "cap": "the arrows while the call runs, and the fish when it has ended"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The second run: `red.pour_into(red)`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`self` and `other` hold",
+         "a": [
+          "thesameobject",
+          "oneobject",
+          "thesamepail",
+          "onepail",
+          "theredpail"
+         ],
+         "d": "the same object",
+         "t": [
+          {
+           "v": "red",
+           "say": "Nearly: `red` is a name. What do the two names hold? Say it in words."
+          },
+          {
+           "v": "twopails",
+           "say": "The call names `red` twice. How many pails is that?"
+          },
+          {
+           "v": "differentobjects",
+           "say": "The call names `red` twice. How many pails is that?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "`red.fish` ends at",
+         "a": 0,
+         "t": [
+          {
+           "v": 6,
+           "say": "The first line doubles the fish to 6. Then the last line of the method runs too."
+          },
+          {
+           "v": 3,
+           "say": "Follow the two lines of the method, one after the other, with `red` in both places."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "fish that the program has lost",
+         "a": 3,
+         "t": [
+          {
+           "v": 6,
+           "say": "The pail held 3 fish before the call. How many does it hold after it?"
+          },
+          {
+           "v": 0,
+           "say": "Count the fish in both pails before the call, and after it."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "In `red.pour_into(red)` the first line doubles the fish of the one pail to 6, and the second line sets the same pail to 0: its 3 fish are gone. The blue pail keeps its 5."
+    }
+   ],
+   "tag": "the argument",
+   "keeps": "two pails and their fish"
+  },
+  {
+   "q": 12,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "What the program shows",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "it shows",
+         "a": 11,
+         "t": [
+          {
+           "v": 3,
+           "say": "That is the number of rides. Line 4 adds up `ride.coins`."
+          },
+          {
+           "v": 65,
+           "say": "That adds up the seconds left. Line 4 adds up `ride.coins`."
+          },
+          {
+           "v": 2,
+           "say": "Line 4 adds the coins of each ride in turn. It does not count rides."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The two lines that count the rides that still move",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the test",
+         "a": [
+          "if ride.is_running():",
+          "if ride.is_running()",
+          "if ride.is_running()==True:",
+          "if ride.is_running()==True",
+          "if(ride.isRunning()){",
+          "if(ride.isRunning())",
+          "if(ride.isRunning()==true){",
+          "if(ride.isRunning()==true)"
+         ],
+         "d": "Python: if ride.is_running(): · Java: if (ride.isRunning()) {",
+         "code": true,
+         "t": [
+          {
+           "v": "if ride.is_running:",
+           "say": "Without its brackets the method is not called, and the test is always true."
+          },
+          {
+           "v": "if ride.is_running",
+           "say": "Without its brackets the method is not called, and the test is always true."
+          },
+          {
+           "v": "if is_running(ride):",
+           "say": "A method is called on its object: the name of the object, a dot, then the method."
+          },
+          {
+           "v": "if is_running(ride)",
+           "say": "A method is called on its object: the name of the object, a dot, then the method."
+          },
+          {
+           "v": "if pony.is_running():",
+           "say": "The loop looks at each ride in turn. Which name holds one ride at a time? Read line 3."
+          },
+          {
+           "v": "if pony.is_running()",
+           "say": "The loop looks at each ride in turn. Which name holds one ride at a time? Read line 3."
+          },
+          {
+           "v": "if row.is_running():",
+           "say": "`row` is the whole list. Which name holds one ride at a time? Read line 3."
+          },
+          {
+           "v": "if row.is_running()",
+           "say": "`row` is the whole list. Which name holds one ride at a time? Read line 3."
+          },
+          {
+           "v": "if self.is_running():",
+           "say": "`self` is a name inside the class. Which name holds one ride at a time? Read line 3."
+          },
+          {
+           "v": "if self.is_running()",
+           "say": "`self` is a name inside the class. Which name holds one ride at a time? Read line 3."
+          },
+          {
+           "v": "if ride.left>0:",
+           "say": "That works. The question asks for `is_running()`: let the ride answer for itself."
+          },
+          {
+           "v": "if ride.left>0",
+           "say": "That works. The question asks for `is_running()`: let the ride answer for itself."
+          },
+          {
+           "v": "if(ride.left>0){",
+           "say": "That works. The question asks for `isRunning()`: let the ride answer for itself."
+          },
+          {
+           "v": "if(ride.left>0)",
+           "say": "That works. The question asks for `isRunning()`: let the ride answer for itself."
+          },
+          {
+           "v": "if(ride.is_running()){",
+           "say": "Java spells the method `isRunning`, as the class box does."
+          },
+          {
+           "v": "if(ride.is_running())",
+           "say": "Java spells the method `isRunning`, as the class box does."
+          },
+          {
+           "v": "if ride.isRunning():",
+           "say": "Python spells the method `is_running`."
+          },
+          {
+           "v": "if ride.isRunning()",
+           "say": "Python spells the method `is_running`."
+          }
+         ],
+         "w": "wide"
+        },
+        {
+         "k": "text",
+         "l": "the count, under the test",
+         "a": [
+          "total=total+1",
+          "total+=1",
+          "total=total+1;",
+          "total+=1;",
+          "total++;",
+          "total++"
+         ],
+         "d": "Python: total = total + 1 · Java: total = total + 1;",
+         "code": true,
+         "t": [
+          {
+           "v": "total=total+ride.coins;",
+           "say": "That is line 4 as it was: it adds coins. Add 1 for a ride that moves."
+          },
+          {
+           "v": "total=total+ride.coins",
+           "say": "That is line 4 as it was: it adds coins. Add 1 for a ride that moves."
+          },
+          {
+           "v": "total=total+ride.left;",
+           "say": "That adds up seconds. Add 1 for a ride that moves."
+          },
+          {
+           "v": "total=total+ride.left",
+           "say": "That adds up seconds. Add 1 for a ride that moves."
+          },
+          {
+           "v": "total=1;",
+           "say": "That sets the total to 1 again and again. Add 1 to it."
+          },
+          {
+           "v": "total=1",
+           "say": "That sets the total to 1 again and again. Add 1 to it."
+          },
+          {
+           "v": "total+1;",
+           "say": "That works out a sum and keeps it nowhere. Give it back to `total`."
+          },
+          {
+           "v": "total+1",
+           "say": "That works out a sum and keeps it nowhere. Give it back to `total`."
+          },
+          {
+           "v": "count=count+1;",
+           "say": "Line 5 prints `total`, so count in that name."
+          },
+          {
+           "v": "count=count+1",
+           "say": "Line 5 prints `total`, so count in that name."
+          },
+          {
+           "v": "count+=1;",
+           "say": "Line 5 prints `total`, so count in that name."
+          },
+          {
+           "v": "count+=1",
+           "say": "Line 5 prints `total`, so count in that name."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "row = [rocket, pony, boat]",
+        "total = 0",
+        "for ride in row:",
+        "    if ride.is_running():",
+        "        total = total + 1",
+        "print(total)"
+       ],
+       "cap": "Python",
+       "mark": [
+        4,
+        5
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "if (ride.isRunning()) {",
+        "    total = total + 1;",
+        "}"
+       ],
+       "cap": "Java, in the loop"
+      }
+     ],
+     "why": "With these lines the program shows 2: the rocket and the boat still move. The count stands deeper than the test. The page cannot see your indent, so check it against the listing."
+    },
+    {
+     "say": "The loop that finds the ride with the most coins",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`best =`",
+         "a": [
+          "ride"
+         ],
+         "d": "ride",
+         "code": true,
+         "t": [
+          {
+           "v": "ride.coins",
+           "say": "Then `best` would be a number, and the next test of `best.coins` would stop the program. Keep the ride itself."
+          },
+          {
+           "v": "row[0]",
+           "say": "That is where `best` starts. Inside the loop, which name holds the ride that has just beaten it?"
+          },
+          {
+           "v": "pony",
+           "say": "The loop cannot know the winner in advance. Which name holds the ride that it is looking at?"
+          },
+          {
+           "v": "best",
+           "say": "That changes nothing. Which name holds the ride that has just beaten `best`?"
+          },
+          {
+           "v": "ride.tune",
+           "say": "Line 5 asks `best` for its tune, so `best` must be a ride, and not a tune."
+          },
+          {
+           "v": "Ride",
+           "say": "With a capital letter, that is the class. Which name holds the ride that the loop is looking at?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "`best` and this name hold one object",
+         "a": [
+          "pony"
+         ],
+         "d": "pony",
+         "t": [
+          {
+           "v": "ride",
+           "say": "At the end of the loop, `ride` holds the last ride of the row, the boat. Which ride took the most coins?"
+          },
+          {
+           "v": "rocket",
+           "say": "The rocket took 3 coins. Which ride took the most?"
+          },
+          {
+           "v": "boat",
+           "say": "The boat took 2 coins. Which ride took the most?"
+          },
+          {
+           "v": "row[1]",
+           "say": "True: the list holds that object too. Which of the three names of the rides holds it?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "names",
+         "names": [
+          "pony",
+          "best"
+         ],
+         "objects": [
+          {
+           "name": null,
+           "cls": "Ride",
+           "rows": [
+            [
+             "tune",
+             "\"Ikan Kekek\""
+            ],
+            [
+             "coins",
+             "6"
+            ]
+           ]
+          }
+         ],
+         "to": [
+          0,
+          0
+         ],
+         "cap": "at the end of the loop"
+        }
+       ]
+      }
+     ],
+     "why": "`print(best.tune)` shows Ikan Kekek: the pony took 6 coins. `best = ride` copies no ride: it gives the best earner a second name."
+    },
+    {
+     "say": "After `row.remove(pony)`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`len(row)`",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "`remove` takes the pony out of the list."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`pony.coins`",
+         "a": 6,
+         "t": [
+          {
+           "v": 0,
+           "say": "Taking the pony out of the list does not change the pony."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`Ride` objects in the program",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "The list has lost a place. Has the program lost an object? Ask what the name `pony` holds."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "The list holds the objects themselves, not copies. Taking the pony out of the list does not end the pony: the name `pony` still holds it, with its 6 coins."
+    }
+   ],
+   "tag": "the caller",
+   "keeps": "the three rides at noon"
+  },
+  {
+   "q": 13,
+   "land": 3,
+   "form": "Translate",
+   "marks": 3,
+   "page": 6,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Each Java line of `Betta`, in Python",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`int months;`",
+         "a": [
+          "none",
+          "None"
+         ],
+         "d": "none",
+         "code": true,
+         "t": [
+          {
+           "v": "months=0",
+           "say": "Python has no line that only names an attribute. Where does a Python attribute begin?"
+          },
+          {
+           "v": "self.months=0",
+           "say": "Python has no line that only names an attribute. Where does a Python attribute begin?"
+          },
+          {
+           "v": "months",
+           "say": "Python has no line that only names an attribute. Where does a Python attribute begin?"
+          },
+          {
+           "v": "int months",
+           "say": "Python has no line that only names an attribute. Where does a Python attribute begin?"
+          },
+          {
+           "v": "self.months=months",
+           "say": "That line is in the constructor: it matches `this.months = months;`. Does Python have a line that only names an attribute?"
+          }
+         ],
+         "w": "wide"
+        },
+        {
+         "k": "text",
+         "l": "`Betta(String colour, int months) {`",
+         "a": [
+          "def __init__(self,colour,months):",
+          "def __init__(self,colour,months)"
+         ],
+         "d": "def __init__(self, colour, months):",
+         "code": true,
+         "t": [
+          {
+           "v": "def Betta(self,colour,months):",
+           "say": "Python's constructor has a name of its own: `__init__`, with two underscores on each side."
+          },
+          {
+           "v": "def Betta(self,colour,months)",
+           "say": "Python's constructor has a name of its own: `__init__`, with two underscores on each side."
+          },
+          {
+           "v": "def __init__(colour,months):",
+           "say": "A method of a Python class takes `self` first."
+          },
+          {
+           "v": "def __init__(colour,months)",
+           "say": "A method of a Python class takes `self` first."
+          },
+          {
+           "v": "def __init__(self,String colour,int months):",
+           "say": "Python writes no types in a header."
+          },
+          {
+           "v": "def __init__(self,String colour,int months)",
+           "say": "Python writes no types in a header."
+          },
+          {
+           "v": "__init__(self,colour,months):",
+           "say": "A Python header starts with `def`."
+          },
+          {
+           "v": "__init__(self,colour,months)",
+           "say": "A Python header starts with `def`."
+          },
+          {
+           "v": "def __init__(self):",
+           "say": "The Java constructor takes two values. Python's takes them too, after `self`."
+          },
+          {
+           "v": "def __init__(self)",
+           "say": "The Java constructor takes two values. Python's takes them too, after `self`."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`void grow() {`",
+         "a": [
+          "def grow(self):",
+          "def grow(self)"
+         ],
+         "d": "def grow(self):",
+         "code": true,
+         "t": [
+          {
+           "v": "def grow():",
+           "say": "A method of a Python class takes `self` first."
+          },
+          {
+           "v": "def grow()",
+           "say": "A method of a Python class takes `self` first."
+          },
+          {
+           "v": "void grow(self):",
+           "say": "Python has no `void`. Its header starts with `def`."
+          },
+          {
+           "v": "void grow(self)",
+           "say": "Python has no `void`. Its header starts with `def`."
+          },
+          {
+           "v": "grow(self):",
+           "say": "A Python header starts with `def`."
+          },
+          {
+           "v": "grow(self)",
+           "say": "A Python header starts with `def`."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`months = months + 1;`",
+         "a": [
+          "self.months=self.months+1",
+          "self.months+=1",
+          "self.months=1+self.months"
+         ],
+         "d": "self.months = self.months + 1",
+         "code": true,
+         "t": [
+          {
+           "v": "months=months+1",
+           "say": "In Python this line stops the program: plain `months` is a new name with no value yet. Which name is the attribute?"
+          },
+          {
+           "v": "months+=1",
+           "say": "In Python this line stops the program: plain `months` is a new name with no value yet. Which name is the attribute?"
+          },
+          {
+           "v": "self.months=months+1",
+           "say": "In Python every attribute needs `self.` in front, on both sides of the `=`."
+          },
+          {
+           "v": "months=self.months+1",
+           "say": "That makes a new name inside the method, and the fish does not grow. The gecko of question 8 did the same."
+          },
+          {
+           "v": "this.months=this.months+1",
+           "say": "Python calls the object `self`, and writes no semicolon."
+          },
+          {
+           "v": "this.months=this.months+1;",
+           "say": "Python calls the object `self`, and writes no semicolon."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "in Java",
+        "in Python"
+       ],
+       "rows": [
+        [
+         "`int months;`",
+         "none"
+        ],
+        [
+         "`Betta(String colour, int months) {`",
+         "`def __init__(self, colour, months):`"
+        ],
+        [
+         "`void grow() {`",
+         "`def grow(self):`"
+        ],
+        [
+         "`months = months + 1;`",
+         "`self.months = self.months + 1`"
+        ]
+       ],
+       "stack": true
+      }
+     ],
+     "why": "Python names no attribute before the constructor: an attribute begins when a line sets `self.months`. Java names the object only where it must (`this.`), Python always (`self.`).",
+     "rule": "One mark for the first two rows, one for the third and one for the fourth."
+    }
+   ],
+   "tag": "the language",
+   "keeps": "the class of question 9"
+  },
+  {
+   "q": 14,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 10,
+   "page": 6,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The class `Gasing`, in Python or Java",
+     "m": 6,
+     "mk": [
+      {
+       "pt": "**The class and the header of its constructor:** one parameter for the colour. In Python it stands after `self`."
+      },
+      {
+       "pt": "**The constructor sets all three attributes:** `colour` from the parameter (Java: with `this.colour`), and `best` and `tries` to 0."
+      },
+      {
+       "pt": "**`spin` has one parameter** and adds 1 to `tries` on every call."
+      },
+      {
+       "pt": "**`spin` compares** the parameter with `best`, with `>`. With `>=` the mark is earned too: the result is the same."
+      },
+      {
+       "pt": "**`spin` sets `best`** to the parameter, and only inside that test."
+      },
+      {
+       "pt": "**`beats` takes a `Gasing`** as its parameter and returns the comparison of the two best values. An `if` with two returns earns the mark too."
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "class Gasing:",
+        "    def __init__(self, colour):",
+        "        self.colour = colour",
+        "        self.best = 0",
+        "        self.tries = 0",
+        "",
+        "    def spin(self, seconds):",
+        "        self.tries = self.tries + 1",
+        "        if seconds > self.best:",
+        "            self.best = seconds",
+        "",
+        "    def beats(self, other):",
+        "        return self.best > other.best"
+       ],
+       "cap": "Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "class Gasing {",
+        "    String colour;",
+        "    int best;",
+        "    int tries;",
+        "",
+        "    Gasing(String colour) {",
+        "        this.colour = colour;",
+        "        best = 0;",
+        "        tries = 0;",
+        "    }",
+        "",
+        "    void spin(int seconds) {",
+        "        tries = tries + 1;",
+        "        if (seconds > best) {",
+        "            best = seconds;",
+        "        }",
+        "    }",
+        "",
+        "    boolean beats(Gasing other) {",
+        "        return best > other.best;",
+        "    }",
+        "}"
+       ],
+       "cap": "Java"
+      }
+     ],
+     "why": "In every place `self.best` is right in Python, and `best` or `this.best` in Java. Java must name the three attributes with their types. No mark for names other than those of the class box, for a constructor that is called by name, or for a `return` in the constructor."
+    },
+    {
+     "say": "The statements: two tops, and a spin of 48 seconds for the red one",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the red top is made",
+         "a": [
+          "red=Gasing(\"red\")",
+          "red=Gasing('red')",
+          "Gasing red=new Gasing(\"red\");",
+          "Gasing red=new Gasing(\"red\")"
+         ],
+         "d": "Python: red = Gasing(\"red\") · Java: Gasing red = new Gasing(\"red\");",
+         "code": true,
+         "t": [
+          {
+           "v": "red=Gasing()",
+           "say": "A new top needs its colour: the constructor takes one value."
+          },
+          {
+           "v": "Gasing red=Gasing(\"red\");",
+           "say": "Java makes an object with the word `new` before the name of the class."
+          },
+          {
+           "v": "Gasing red=Gasing(\"red\")",
+           "say": "Java makes an object with the word `new` before the name of the class."
+          },
+          {
+           "v": "red=new Gasing(\"red\");",
+           "say": "Nearly. Java wants the type of the name in front. Python has no `new`."
+          },
+          {
+           "v": "red=new Gasing(\"red\")",
+           "say": "Nearly. Java wants the type of the name in front. Python has no `new`."
+          },
+          {
+           "v": "red=Gasing(red)",
+           "say": "The colour is text: it needs its quotes."
+          },
+          {
+           "v": "red=gasing(\"red\")",
+           "say": "The class is spelled with a capital letter."
+          },
+          {
+           "v": "red=Gasing.__init__(\"red\")",
+           "say": "A constructor is not called by its name. The name of the class, with its brackets, makes the object and runs the constructor."
+          },
+          {
+           "v": "Gasing(\"red\")",
+           "say": "That makes the top, and no name holds it. Give it to the name `red`."
+          }
+         ],
+         "w": "wide"
+        },
+        {
+         "k": "text",
+         "l": "the blue top is made",
+         "a": [
+          "blue=Gasing(\"blue\")",
+          "blue=Gasing('blue')",
+          "Gasing blue=new Gasing(\"blue\");",
+          "Gasing blue=new Gasing(\"blue\")"
+         ],
+         "d": "Python: blue = Gasing(\"blue\") · Java: Gasing blue = new Gasing(\"blue\");",
+         "code": true,
+         "t": [
+          {
+           "v": "blue=Gasing()",
+           "say": "A new top needs its colour: the constructor takes one value."
+          },
+          {
+           "v": "Gasing blue=Gasing(\"blue\");",
+           "say": "Java makes an object with the word `new` before the name of the class."
+          },
+          {
+           "v": "Gasing blue=Gasing(\"blue\")",
+           "say": "Java makes an object with the word `new` before the name of the class."
+          },
+          {
+           "v": "blue=new Gasing(\"blue\");",
+           "say": "Nearly. Java wants the type of the name in front. Python has no `new`."
+          },
+          {
+           "v": "blue=new Gasing(\"blue\")",
+           "say": "Nearly. Java wants the type of the name in front. Python has no `new`."
+          },
+          {
+           "v": "blue=Gasing(blue)",
+           "say": "The colour is text: it needs its quotes."
+          },
+          {
+           "v": "blue=gasing(\"blue\")",
+           "say": "The class is spelled with a capital letter."
+          },
+          {
+           "v": "blue=Gasing.__init__(\"blue\")",
+           "say": "A constructor is not called by its name. The name of the class, with its brackets, makes the object and runs the constructor."
+          },
+          {
+           "v": "Gasing(\"blue\")",
+           "say": "That makes the top, and no name holds it. Give it to the name `blue`."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the spin is recorded",
+         "a": [
+          "red.spin(48)",
+          "red.spin(48);"
+         ],
+         "d": "Python: red.spin(48) · Java: red.spin(48);",
+         "code": true,
+         "t": [
+          {
+           "v": "red.spin=48",
+           "say": "That would put a number where the method was. Call the method: brackets, with the seconds inside."
+          },
+          {
+           "v": "spin(red,48)",
+           "say": "A method is called on its object: the name of the top, a dot, then the method."
+          },
+          {
+           "v": "Gasing.spin(48)",
+           "say": "Which top spins? Call the method on the red top."
+          },
+          {
+           "v": "red.spin()",
+           "say": "The spin lasts 48 seconds: the method takes that value."
+          },
+          {
+           "v": "blue.spin(48)",
+           "say": "The spin of 48 seconds is the red top's."
+          },
+          {
+           "v": "red.spin(\"48\")",
+           "say": "The seconds are a number: no quotes."
+          },
+          {
+           "v": "red.best=48",
+           "say": "That sets `best` and counts no try. Let the method record the spin."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "rule": "In an exam other names for the two tops earn the marks. The page takes `red` and `blue`, the names that part (c) uses."
+    },
+    {
+     "say": "After spins of 75 and 61 seconds for the red top, and one of 62 for the blue top",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`red.best`",
+         "a": 75,
+         "t": [
+          {
+           "v": 61,
+           "say": "Is 61 longer than the best spin before it? If not, `best` stays."
+          },
+          {
+           "v": 48,
+           "say": "A later spin was longer than 48, and `best` keeps the longest."
+          },
+          {
+           "v": 184,
+           "say": "`best` keeps the longest spin, and not the sum."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`red.tries`",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "`tries` counts every spin of the red top: the one of part (b) too."
+          },
+          {
+           "v": 1,
+           "say": "`tries` counts every spin, also those that are not the best."
+          },
+          {
+           "v": 4,
+           "say": "One of the four spins is of the blue top."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "what `red.beats(blue)` returns",
+         "a": [
+          "true"
+         ],
+         "d": "True (true in Java)",
+         "t": [
+          {
+           "v": "false",
+           "say": "Compare the two best spins. Which top has the longer one?"
+          },
+          {
+           "v": "75",
+           "say": "The method returns the answer to a comparison: one of two values."
+          },
+          {
+           "v": "red",
+           "say": "The method returns the answer to a comparison: one of two values."
+          },
+          {
+           "v": "yes",
+           "say": "Nearly: write the value as your language spells it."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "61 is not longer than 75, so `best` stays. `tries` counts every spin, also the ones that are not the best. After a tie, `beats` returns `False`: neither top has the longer spin."
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Predict",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "After `pony.seconds = 120`, and after one line of `tick` changes in the class",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rides that now give 120 seconds for a coin",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "The statement names one ride, and `seconds` is a value of that ride alone."
+          },
+          {
+           "v": 0,
+           "say": "The statement sets the value of the pony. Its next coin adds 120."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rides whose `tick` is now different",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "The methods are kept once, with the class, and every ride runs the same lines."
+          },
+          {
+           "v": 0,
+           "say": "The methods are kept once, with the class, and every ride runs the same lines."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A value belongs to one object. A method belongs to the class, so a change to it reaches every object."
+    }
+   ]
+  },
+  {
+   "door": 2,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "A new attribute `ran`, and a careless line",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the new line of the constructor",
+         "a": [
+          "self.ran=0",
+          "ran=0;",
+          "this.ran=0;",
+          "this.ran=0"
+         ],
+         "d": "Python: self.ran = 0 · Java: ran = 0;",
+         "code": true,
+         "t": [
+          {
+           "v": "ran=0",
+           "say": "In Python this makes a new name inside the constructor, as the gecko of question 8 did: write `self.` in front. In Java the line needs its semicolon."
+          },
+          {
+           "v": "self.ran=ran",
+           "say": "No value comes in for it: the count starts from 0."
+          },
+          {
+           "v": "this.ran=ran;",
+           "say": "No value comes in for it: the count starts from 0."
+          },
+          {
+           "v": "int ran;",
+           "say": "That names the attribute among the others. The constructor still needs the line that sets it."
+          },
+          {
+           "v": "int ran=0;",
+           "say": "Inside the constructor that makes a new name, which is gone when the constructor ends. Name the attribute with the others, and set it here without its type."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "seconds that the ride really moves",
+         "a": 60,
+         "t": [
+          {
+           "v": 150,
+           "say": "The ride stops when `left` reaches 0. How many seconds did it have?"
+          },
+          {
+           "v": 90,
+           "say": "The ride stops when `left` reaches 0. How many seconds did it have?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "with the careless line, `ran` grows by",
+         "a": 150,
+         "t": [
+          {
+           "v": 60,
+           "say": "The careless line adds `passed`, whatever the ride does."
+          },
+          {
+           "v": 90,
+           "say": "The careless line adds `passed`, whatever the ride does."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The ride stops when `left` reaches 0, so it moves for 60 of the 150 seconds. A careful `tick` adds what `left` really lost. Java also needs `int ran;` among the attributes."
+    }
+   ]
+  },
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 7,
+   "parts": [
+    {
+     "say": "The tester: a call on `spare`, and a ride without a coin",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "before the dot there stands no",
+         "a": [
+          "object",
+          "instance"
+         ],
+         "d": "object",
+         "t": [
+          {
+           "v": "name",
+           "say": "A name does stand there: `spare`. What does that name not hold?"
+          },
+          {
+           "v": "ride",
+           "say": "Yes. Which word names one thing that is made from a class?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`left` after the second call",
+         "a": 1000,
+         "t": [
+          {
+           "v": 0,
+           "say": "Taking away a negative number adds. Is the result below 0?"
+          },
+          {
+           "v": -1000,
+           "say": "Taking away a negative number adds."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`coins` after the second call",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "No coin went in: the tester called `tick` only."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`tick` never checks",
+         "a": [
+          "passed",
+          "thatpassedispositive",
+          "thesignofpassed",
+          "theargument",
+          "itsargument",
+          "theparameter",
+          "itsparameter",
+          "thatpassedisnotbelow0"
+         ],
+         "d": "passed",
+         "t": [
+          {
+           "v": "left",
+           "say": "It does check `left`. What comes into the method from outside?"
+          },
+          {
+           "v": "coins",
+           "say": "True, and `tick` was never meant to. Which value let the tester in?"
+          },
+          {
+           "v": "thecoin",
+           "say": "True, and `tick` was never meant to. Which value let the tester in?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "why": "Taking away -1000 adds 1000. The method guards its result and trusts its input. On this floor any statement may also set `rocket.left` itself: the next flat closes that door."
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Like that also can?",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "This book as a class",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the plan of rooms is the",
+         "a": [
+          "class"
+         ],
+         "d": "class",
+         "t": [
+          {
+           "v": "object",
+           "say": "The plan is written once, and every flat is made from it. What is such a plan called in a program?"
+          },
+          {
+           "v": "flat",
+           "say": "A flat is made from the plan. What is the plan itself called in a program?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "one flat is an",
+         "a": [
+          "object",
+          "instance"
+         ],
+         "d": "object",
+         "t": [
+          {
+           "v": "class",
+           "say": "One flat is one thing that is made from the plan. What is that called?"
+          },
+          {
+           "v": "room",
+           "say": "One flat is one thing that is made from the plan. What is that called?"
+          },
+          {
+           "v": "attribute",
+           "say": "One flat is one thing that is made from the plan. What is that called?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "what fills it is its",
+         "a": [
+          "state"
+         ],
+         "d": "state",
+         "t": [
+          {
+           "v": "values",
+           "say": "Yes. This flat has one word for all the values of an object at one moment."
+          },
+          {
+           "v": "data",
+           "say": "Yes. This flat has one word for all the values of an object at one moment."
+          },
+          {
+           "v": "attributes",
+           "say": "The attributes are the same in every flat: twelve rooms. What differs from flat to flat?"
+          },
+          {
+           "v": "questions",
+           "say": "In the book, yes. What is that called for an object?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "\"So the plan is the first flat.\" Like that also can?",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Is `Ride` the first of the rides?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "nobody can live in a",
+         "a": [
+          "plan",
+          "class",
+          "drawing"
+         ],
+         "d": "plan",
+         "t": [
+          {
+           "v": "flat",
+           "say": "People do live in a flat. In what can nobody live?"
+          },
+          {
+           "v": "object",
+           "say": "People do live in a flat. In what can nobody live?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "why": "A class is the plan, and not one of the things made from it. Twelve rooms are what every flat has; the questions in them are the values of one flat."
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Exam style",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "The candidate's constructor, and the header that fits the class box",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "every ride plays",
+         "a": [
+          "rasasayang",
+          "\"rasasayang\"",
+          "'rasasayang'"
+         ],
+         "d": "\"Rasa Sayang\"",
+         "t": [
+          {
+           "v": "ikankekek",
+           "say": "Read the line that sets the tune inside the constructor. Does it depend on the ride?"
+          },
+          {
+           "v": "\"ikankekek\"",
+           "say": "Read the line that sets the tune inside the constructor. Does it depend on the ride?"
+          },
+          {
+           "v": "itsowntune",
+           "say": "Read the line that sets the tune inside the constructor. Does it depend on the ride?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "for this many seconds",
+         "a": 60,
+         "t": [
+          {
+           "v": 90,
+           "say": "Read the constructor: which value does it set, whatever ride is made?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the header that fits the class box",
+         "a": [
+          "def __init__(self,tune,seconds):",
+          "def __init__(self,tune,seconds)",
+          "Ride(String tune,int seconds){",
+          "Ride(String tune,int seconds)",
+          "public Ride(String tune,int seconds){",
+          "public Ride(String tune,int seconds)"
+         ],
+         "d": "Python: def __init__(self, tune, seconds): · Java: Ride(String tune, int seconds) {",
+         "code": true,
+         "t": [
+          {
+           "v": "def __init__(self):",
+           "say": "That is the candidate's header. The class box gives the constructor two parameters."
+          },
+          {
+           "v": "def __init__(self)",
+           "say": "That is the candidate's header. The class box gives the constructor two parameters."
+          },
+          {
+           "v": "Ride(){",
+           "say": "That is the candidate's header. The class box gives the constructor two parameters."
+          },
+          {
+           "v": "Ride()",
+           "say": "That is the candidate's header. The class box gives the constructor two parameters."
+          },
+          {
+           "v": "def __init__(tune,seconds):",
+           "say": "A method of a Python class takes `self` first."
+          },
+          {
+           "v": "def __init__(tune,seconds)",
+           "say": "A method of a Python class takes `self` first."
+          },
+          {
+           "v": "Ride(tune,seconds){",
+           "say": "Java needs the type of every parameter, and writes it before the name."
+          },
+          {
+           "v": "Ride(tune,seconds)",
+           "say": "Java needs the type of every parameter, and writes it before the name."
+          },
+          {
+           "v": "def Ride(self,tune,seconds):",
+           "say": "Python's constructor has a name of its own: `__init__`, with two underscores on each side."
+          },
+          {
+           "v": "def Ride(self,tune,seconds)",
+           "say": "Python's constructor has a name of its own: `__init__`, with two underscores on each side."
+          },
+          {
+           "v": "+Ride(tune:String,seconds:int)",
+           "say": "That is the line of the class box. Write the header as your language writes it."
+          },
+          {
+           "v": "Ride(tune:String,seconds:int)",
+           "say": "That is the line of the class box. Write the header as your language writes it."
+          },
+          {
+           "v": "void Ride(String tune,int seconds){",
+           "say": "A constructor has no type in front, not even `void`."
+          },
+          {
+           "v": "void Ride(String tune,int seconds)",
+           "say": "A constructor has no type in front, not even `void`."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "why": "The class box gives the constructor two parameters. A constructor that sets fixed values runs, and makes three rockets."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "`Ride` is the first of the rides.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "`Ride` is the class: the plan of every ride. It is not one of the rides."
+    }
+   ]
+  },
+  {
+   "say": "`rocket.insert_coin()` puts a coin into every ride.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "`rocket.insert_coin()` puts a coin into the rocket only: the object before the dot."
+    }
+   ]
+  },
+  {
+   "say": "The last line of a constructor returns the new object.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A constructor returns nothing. The call `Ride(...)` hands the new object over (`new Ride(...)` in Java)."
+    }
+   ]
+  },
+  {
+   "say": "`favourite = rocket` makes a copy of the rocket.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "`favourite = rocket` gives the rocket a second name. There is still one rocket."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B3.1.2",
+   "label": "#01-02 · Class boxes",
+   "marks": 1,
+   "page": 8,
+   "parts": [
+    {
+     "say": "The constructor's line of the class box, after question 6",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the new parameter, as a class box writes it",
+         "a": [
+          "coins:int"
+         ],
+         "d": "coins : int",
+         "code": true,
+         "t": [
+          {
+           "v": "int coins",
+           "say": "That is Java's order. A class box writes the name first, then a colon, then the type."
+          },
+          {
+           "v": "coins",
+           "say": "In a class box each parameter has a colon and its type."
+          },
+          {
+           "v": "coins:String",
+           "say": "A count of coins is a whole number."
+          },
+          {
+           "v": "coins:integer",
+           "say": "The class boxes of these pages use the types of Java: `int` for a whole number."
+          },
+          {
+           "v": "512",
+           "say": "The box shows the name and the type of the parameter. A value belongs to one call."
+          },
+          {
+           "v": "coins=512",
+           "say": "The box shows the name and the type of the parameter. A value belongs to one call."
+          },
+          {
+           "v": "coins:512",
+           "say": "The box shows the name and the type of the parameter. A value belongs to one call."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "line",
+         "m": {
+          "sign": "+",
+          "text": "Ride(tune : String, seconds : int, coins : int)",
+          "static": false
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B3.1.3",
+   "label": "#01-03 · Static members",
+   "marks": 1,
+   "page": 8,
+   "parts": [
+    {
+     "say": "One total for the whole row: the statement that shows it",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the name before `.total`",
+         "a": [
+          "Ride"
+         ],
+         "d": "Ride",
+         "code": true,
+         "t": [
+          {
+           "v": "ride",
+           "say": "Nearly. The class is spelled with a capital letter."
+          },
+          {
+           "v": "rocket",
+           "say": "Python lets a ride show it too. A value of the whole class is asked of the class: which name is that?"
+          },
+          {
+           "v": "row",
+           "say": "`row` is the list of question 12. A static attribute belongs to the class."
+          },
+          {
+           "v": "self",
+           "say": "`self` is a name inside the methods. Outside, the class has a name of its own."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A static attribute is one value for the class, so the class is asked for it: `print(Ride.total)`."
+    }
+   ]
+  },
+  {
+   "from": "A3.2.4",
+   "label": "Blk A3 #02-04 · Tables and keys",
+   "marks": 1,
+   "page": 8,
+   "parts": [
+    {
+     "say": "The value of its own that tells two equal rows of a table apart",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the kind of key",
+         "a": [
+          "primary"
+         ],
+         "d": "primary",
+         "t": [
+          {
+           "v": "foreign",
+           "say": "A foreign key points at a row of another table. Which key tells the rows of its own table apart?"
+          },
+          {
+           "v": "unique",
+           "say": "Its values are unique, yes. What is this key called?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A1.1.4",
+   "label": "Blk A1 #01-04 · Volatile memory",
+   "marks": 1,
+   "page": 8,
+   "parts": [
+    {
+     "say": "The power fails at noon, and the program starts again",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the pony's `coins`",
+         "a": 0,
+         "t": [
+          {
+           "v": 6,
+           "say": "The objects lived in RAM, and RAM forgets when the power goes. The program starts again with new rides."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "to keep the takings, write them to",
+         "a": [
+          "afile",
+          "storage",
+          "secondarystorage",
+          "adisk",
+          "adatabase",
+          "file",
+          "disk",
+          "database",
+          "thedisk"
+         ],
+         "d": "a file (secondary storage)",
+         "t": [
+          {
+           "v": "ram",
+           "say": "RAM forgets when the power goes: that is the trouble here."
+          },
+          {
+           "v": "memory",
+           "say": "The main memory forgets when the power goes. Which kind of store keeps what is written to it?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "why": "RAM is volatile. Secondary storage keeps what is written to it when the power is off."
+    }
+   ]
+  }
+ ],
+ "relak": [
+  {
+   "say": "Three rides, and each one says that it is `self`",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Each ride speaks from inside its own call. `self` is not one object: in every call it is the object before the dot. So the rocket's `self` is the rocket, and the pony's `self` is the pony.",
+     "f": [
+      {
+       "k": "text",
+       "l": "in Java the pony calls itself",
+       "a": [
+        "this"
+       ],
+       "d": "this",
+       "t": [
+        {
+         "v": "self",
+         "say": "That is Python's word. Which word does Java use for the object before the dot?"
+        },
+        {
+         "v": "pony",
+         "say": "That is its name outside the class. Inside a Java method, which word means the object itself?"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bye": [
+  {
+   "say": "Any statement can say `rocket.left = 1000` today. Who gets a free ride?",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Anybody who can add a statement to the program. The rocket then moves for 1000 seconds, and its `coins` stays at 0: nothing guards an attribute on this floor. The next flat closes that door."
+    }
+   ]
+  }
+ ]
+}

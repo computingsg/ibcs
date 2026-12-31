@@ -1,0 +1,2882 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B3.1.3",
+ "door": "B3-0103",
+ "block": "B3",
+ "floor": 1,
+ "flat": 3,
+ "title": "Static vs instance members",
+ "level": "SL and HL",
+ "pages": 6,
+ "goals": [
+  "trace what the class keeps and what each object keeps",
+  "write static attributes and methods, in Python and in Java",
+  "choose static or instance for a new member, with a reason"
+ ],
+ "can": [
+  "trace both kinds",
+  "write static members",
+  "choose, with a reason"
+ ],
+ "marks": {
+  "stairs": 39,
+  "doors": 6,
+  "letters": 4,
+  "flat": 49
+ },
+ "next": "B3.1.4",
+ "agak": [
+  {
+   "say": "Numbers that the program keeps for this row",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 6,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "Two for the class, `minutes` and `sessions`, and two for each of the 2 chairs, `coins` and `left`: the six values of the picture under the worked example."
+  },
+  {
+   "say": "Numbers that must change for a new price",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 1,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "Only `minutes`. The class keeps one copy, and every chair reads it. Your turn."
+  },
+  {
+   "say": "Numbers that exist before the first chair",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 2,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "`minutes` and `sessions`: the class has them before any object is made. Door 1."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Line 2 says 4 now: what the program prints",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "the first line that it prints",
+       "a": 16,
+       "t": [
+        {
+         "v": 20,
+         "say": "That is with 5 minutes a coin. `Chair.buys(4)` is `4 * Chair.minutes`, and line 2 now says 4."
+        },
+        {
+         "v": 4,
+         "say": "`Chair.buys(4)` asks what 4 coins buy: `4 * Chair.minutes`."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "the last line that it prints",
+       "a": 3,
+       "t": [
+        {
+         "v": 12,
+         "say": "The last line prints `Chair.sessions`. It counts coins, not minutes."
+        },
+        {
+         "v": 4,
+         "say": "The last line prints `Chair.sessions`, the count of coins. Line 2 sets the other static attribute."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "`Chair.buys(4)` is `4 * 4`. The count of coins does not depend on the minutes, so it is 3 as before."
+  },
+  {
+   "say": "The minutes left at the end",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "chair 1",
+       "a": 8,
+       "t": [
+        {
+         "v": 10,
+         "say": "That is with 5 minutes a coin. Each coin now adds 4."
+        },
+        {
+         "v": 4,
+         "say": "Chair 1 took two coins."
+        },
+        {
+         "v": 12,
+         "say": "Chair 1 took two of the three coins."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "chair 2",
+       "a": 4,
+       "t": [
+        {
+         "v": 5,
+         "say": "That is with 5 minutes a coin. Each coin now adds 4."
+        },
+        {
+         "v": 8,
+         "say": "Chair 2 took one coin."
+        },
+        {
+         "v": 12,
+         "say": "Chair 2 took one of the three coins."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "show": [
+    {
+     "t": "table",
+     "head": [
+      "kept by",
+      "name",
+      "value"
+     ],
+     "rows": [
+      [
+       "the class",
+       "`minutes`",
+       "4"
+      ],
+      [
+       "the class",
+       "`sessions`",
+       "3"
+      ],
+      [
+       "`chair1`",
+       "`coins`",
+       "2"
+      ],
+      [
+       "`chair1`",
+       "`left`",
+       "8"
+      ],
+      [
+       "`chair2`",
+       "`coins`",
+       "1"
+      ],
+      [
+       "`chair2`",
+       "`left`",
+       "4"
+      ]
+     ],
+     "cap": "What the program keeps at the end"
+    }
+   ],
+   "why": "One number changed, on line 2, and both chairs follow it."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The four rows of the trace: the minutes left on each chair, and the count of the class",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "row 1: chair 1",
+         "a": 10
+        },
+        {
+         "k": "num",
+         "l": "row 1: chair 2",
+         "a": 5
+        },
+        {
+         "k": "num",
+         "l": "row 1: chair 3",
+         "a": 0,
+         "t": [
+          {
+           "v": 5,
+           "say": "A new chair has taken no coin yet. Read what the constructor gives `left`."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 1: `sessions`",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Making a chair is not a session. Only `insert_coin` adds 1 to the count."
+          },
+          {
+           "v": 0,
+           "say": "`sessions` belongs to the class. A new chair does not set it back."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 2: chair 1",
+         "a": 10,
+         "t": [
+          {
+           "v": 15,
+           "say": "Each chair has a `left` of its own, and this coin went into another chair."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 2: chair 2",
+         "a": 5,
+         "t": [
+          {
+           "v": 10,
+           "say": "Each chair has a `left` of its own, and this coin went into another chair."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 2: chair 3",
+         "a": 5,
+         "t": [
+          {
+           "v": 0,
+           "say": "Chair 3 has just taken a coin."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 2: `sessions`",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Every coin counts, whichever chair takes it: the class keeps one count for the row."
+          },
+          {
+           "v": 1,
+           "say": "The count is one number for the whole row. A new chair does not start a count of its own."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "row 3: chair 1",
+         "a": 15,
+         "t": [
+          {
+           "v": 10,
+           "say": "This coin went into chair 1."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 3: chair 2",
+         "a": 5
+        },
+        {
+         "k": "num",
+         "l": "row 3: chair 3",
+         "a": 5,
+         "t": [
+          {
+           "v": 10,
+           "say": "Each chair has a `left` of its own, and this coin went into another chair."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 3: `sessions`",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "Every coin counts, whichever chair takes it: the class keeps one count for the row."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 4: chair 1",
+         "a": 15,
+         "t": [
+          {
+           "v": 20,
+           "say": "Each chair has a `left` of its own, and this coin went into another chair."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 4: chair 2",
+         "a": 5
+        },
+        {
+         "k": "num",
+         "l": "row 4: chair 3",
+         "a": 10,
+         "t": [
+          {
+           "v": 5,
+           "say": "Chair 3 takes its second coin here."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 4: `sessions`",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "Every coin counts, whichever chair takes it: the class keeps one count for the row."
+          },
+          {
+           "v": 2,
+           "say": "That is the count of chair 3 alone. The class counts the coins of the whole row."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "row",
+        "chair 1",
+        "chair 2",
+        "chair 3",
+        "`sessions`"
+       ],
+       "rows": [
+        [
+         "1",
+         "10",
+         "5",
+         "0",
+         "3"
+        ],
+        [
+         "2",
+         "10",
+         "5",
+         "5",
+         "4"
+        ],
+        [
+         "3",
+         "15",
+         "5",
+         "5",
+         "5"
+        ],
+        [
+         "4",
+         "15",
+         "5",
+         "10",
+         "6"
+        ]
+       ],
+       "cap": "After each of the four statements"
+      }
+     ],
+     "why": "A coin changes the `left` of one chair, and the one count of the class.",
+     "rule": "One mark for rows 1 and 2, and one for rows 3 and 4."
+    },
+    {
+     "say": "The coins of chair 1, and the count of the whole row",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "coins that chair 1 now holds",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "That was at the end of the worked example. Chair 1 takes one more coin here."
+          },
+          {
+           "v": 6,
+           "say": "Six coins went into the row. How many of them went into chair 1?"
+          },
+          {
+           "v": 15,
+           "say": "That is its minutes left. Count its coins."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the attribute that counts the row's coins",
+         "a": [
+          "sessions",
+          "chair.sessions"
+         ],
+         "d": "Chair.sessions",
+         "t": [
+          {
+           "v": "coins",
+           "say": "Each chair has a `coins` of its own, for its own coin box. Which number goes up with every coin of the row?"
+          },
+          {
+           "v": "chair1.coins",
+           "say": "That counts the coins of chair 1 alone. Which number goes up with every coin of the row?"
+          },
+          {
+           "v": "self.coins",
+           "say": "That counts the coins of one chair alone. Which number goes up with every coin of the row?"
+          },
+          {
+           "v": "minutes",
+           "say": "`minutes` is what a coin buys. Which number goes up by 1 with every coin?"
+          },
+          {
+           "v": "left",
+           "say": "Each chair has a `left` of its own, and it counts minutes. Which number goes up by 1 with every coin?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The three chairs hold 3, 1 and 2 coins. Only the count of the class holds all 6."
+    }
+   ],
+   "tag": "the object",
+   "keeps": "the class `Chair`"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Predict",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "After `Chair.minutes = 4`, each chair takes a coin",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "minutes left on chair 1",
+         "a": 14,
+         "t": [
+          {
+           "v": 15,
+           "say": "That is with 5 minutes a coin. The assignment changed what a coin buys."
+          },
+          {
+           "v": 4,
+           "say": "The assignment sets what a coin buys. Chair 1 had 10 minutes left, and its coin adds to them."
+          },
+          {
+           "v": 10,
+           "say": "Each chair takes a coin after the assignment."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "minutes left on chair 2",
+         "a": 9,
+         "t": [
+          {
+           "v": 10,
+           "say": "The class keeps one `minutes`, and chair 2 reads it too."
+          },
+          {
+           "v": 5,
+           "say": "Each chair takes a coin after the assignment."
+          },
+          {
+           "v": 4,
+           "say": "The assignment sets what a coin buys. Chair 2 had 5 minutes left, and its coin adds to them."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "After `chair1.left = 3`, each chair takes a coin",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "minutes left on chair 1",
+         "a": 8,
+         "t": [
+          {
+           "v": 15,
+           "say": "The assignment set the `left` of chair 1 to 3. Then its coin adds to that."
+          },
+          {
+           "v": 3,
+           "say": "After the assignment, chair 1 takes a coin."
+          },
+          {
+           "v": 7,
+           "say": "A coin still buys 5 minutes: this assignment did not touch `minutes`."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "minutes left on chair 2",
+         "a": 10,
+         "t": [
+          {
+           "v": 8,
+           "say": "The assignment names `chair1`. Chair 2 keeps a `left` of its own."
+          },
+          {
+           "v": 3,
+           "say": "The assignment names `chair1`. Chair 2 keeps a `left` of its own."
+          },
+          {
+           "v": 5,
+           "say": "Each chair takes a coin after the assignment."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The assignment that changed what a coin buys, on which chairs, and why",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why.** The class keeps one copy of `minutes`, and every chair reads it when it takes a coin.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the assignment",
+         "o": [
+          "Chair.minutes = 4",
+          "chair1.left = 3"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "That one set the minutes left on one chair, once. What did the next coin on that chair buy?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "it changed what a coin buys on",
+         "o": [
+          "chair 1 only",
+          "chair 2 only",
+          "both chairs"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Look at your answer to part (a): what did the coin of chair 2 buy?"
+          },
+          {
+           "v": 1,
+           "say": "Look at your answer to part (a): what did the coin of chair 1 buy?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "`chair1.left = 3` changes the copy of one chair, and a coin still buys 5 minutes on both."
+    }
+   ],
+   "tag": "what is set",
+   "keeps": "the two chairs of the example"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The four blanks of the picture",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the class: `sessions`",
+         "a": 3,
+         "t": [
+          {
+           "v": 0,
+           "say": "The count still goes up with every coin, and three coins went in."
+          },
+          {
+           "v": 2,
+           "say": "Three coins went in: two into chair 1 and one into chair 2."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the class: `left`",
+         "a": 15,
+         "t": [
+          {
+           "v": 10,
+           "say": "There is one `left` now, kept by the class, and every coin of the row adds to it."
+          },
+          {
+           "v": 5,
+           "say": "There is one `left` now, kept by the class, and every coin of the row adds to it."
+          },
+          {
+           "v": 0,
+           "say": "Each coin adds 5 to the one `left` of the class."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`chair1`: `coins`",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "`coins` is still each chair's own. Chair 1 took two of the three coins."
+          },
+          {
+           "v": 1,
+           "say": "Chair 1 took two coins."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`chair2`: `coins`",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "`coins` is still each chair's own. Chair 2 took one of the three coins."
+          },
+          {
+           "v": 2,
+           "say": "Chair 2 took one coin."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "kept by",
+        "name",
+        "value"
+       ],
+       "rows": [
+        [
+         "the class",
+         "`minutes`",
+         "5"
+        ],
+        [
+         "the class",
+         "`sessions`",
+         "3"
+        ],
+        [
+         "the class",
+         "`left`",
+         "15"
+        ],
+        [
+         "`chair1`",
+         "`coins`",
+         "2"
+        ],
+        [
+         "`chair2`",
+         "`coins`",
+         "1"
+        ]
+       ],
+       "cap": "What the program keeps now: no chair has a `left` of its own"
+      }
+     ],
+     "why": "Only `left` moved. Each of the three coins added 5 to the one `left` of the class."
+    },
+    {
+     "say": "Chair 2 takes one more coin: what the display of chair 1 shows",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "minutes on the display of chair 1",
+         "a": 20,
+         "t": [
+          {
+           "v": 15,
+           "say": "The coin went into chair 2. Where does `left` live now?"
+          },
+          {
+           "v": 10,
+           "say": "There is one `left` for the whole row now, and this coin adds to it."
+          },
+          {
+           "v": 5,
+           "say": "There is one `left` for the whole row now, and this coin adds to it."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The coin went into chair 2, and the one `left` of the class grew: chair 1 shows it too."
+    },
+    {
+     "say": "What the row lost",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Each chair lost its own time. Every display shows the same number, so a chair cannot tell how long its own user has left."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "where `left` lives",
+   "keeps": "the statements of the example"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "What the Python prints, with `self` in front of the count",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the Python prints, for `chair1.sessions`",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "That is what the Java prints, and part (b) gives it. This part asks for the Python. The line with `self` writes into the chair that took the coin."
+          },
+          {
+           "v": 1,
+           "say": "Chair 1 took two coins. At its second coin, Python finds a `sessions` in the object itself."
+          },
+          {
+           "v": 0,
+           "say": "To read `chair1.sessions`, Python looks in the object first, and the line with `self` has made a `sessions` there."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the Python prints, for `chair2.sessions`",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "That is what the Java prints, and part (b) gives it. This part asks for the Python. The line with `self` writes into the chair that took the coin."
+          },
+          {
+           "v": 2,
+           "say": "Chair 2 took one coin. At that coin Python finds no `sessions` in chair 2 itself, so it reads the one of the class."
+          },
+          {
+           "v": 0,
+           "say": "To read `chair2.sessions`, Python looks in the object first, and the line with `self` has made a `sessions` there."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the Python prints, for `Chair.sessions`",
+         "a": 0,
+         "t": [
+          {
+           "v": 3,
+           "say": "That is what the Java prints, and part (b) gives it. This part asks for the Python. With `self` in front, does any line of the Python still write into the class?"
+          },
+          {
+           "v": 2,
+           "say": "With `self` in front, the line writes into one chair. Does any line still write into the class?"
+          },
+          {
+           "v": 1,
+           "say": "With `self` in front, the line writes into one chair. Does any line still write into the class?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "object",
+         "name": "chair1",
+         "cls": "Chair",
+         "rows": [
+          [
+           "coins",
+           "2"
+          ],
+          [
+           "left",
+           "10"
+          ],
+          [
+           "sessions",
+           "2"
+          ]
+         ],
+         "mark": [
+          "sessions"
+         ]
+        },
+        {
+         "k": "object",
+         "name": "chair2",
+         "cls": "Chair",
+         "rows": [
+          [
+           "coins",
+           "1"
+          ],
+          [
+           "left",
+           "5"
+          ],
+          [
+           "sessions",
+           "1"
+          ]
+         ],
+         "mark": [
+          "sessions"
+         ]
+        }
+       ],
+       "cap": "In the Python, each chair now has a `sessions` of its own. The class still keeps `sessions = 0`."
+      }
+     ],
+     "why": "This part is marked for the Python, as the question asks, whichever language you write in. In Java, `this.sessions` is the one count of the class, so the Java prints `3 3 3`."
+    },
+    {
+     "say": "Where the three sessions went in the Python, and the name that makes the count right again",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Where they went.** Two went into an attribute `sessions` of chair 1 alone, and one into an attribute of chair 2 alone. The count of the class stayed 0.",
+       "f": [
+        {
+         "k": "text",
+         "l": "the name in front of `sessions`",
+         "a": [
+          "Chair",
+          "Chair.",
+          "Chair.sessions",
+          "Chair.sessions=Chair.sessions+1"
+         ],
+         "d": "Chair",
+         "code": true,
+         "t": [
+          {
+           "v": "self",
+           "say": "That is the helper's line. `self` is one chair, and the count belongs to the whole row."
+          },
+          {
+           "v": "this",
+           "say": "That is the Java. In the Python, which name stands for the whole class?"
+          },
+          {
+           "v": "chair1",
+           "say": "That names one chair. Which name stands for the whole class?"
+          },
+          {
+           "v": "cls",
+           "say": "That name needs a class method. Which name does the worked example write in front?"
+          },
+          {
+           "v": "sessions",
+           "say": "That is the attribute. Which name goes in front of it, before the dot?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "With `Chair` in front (`Chair.sessions`), as in the worked example, the row counts 3 again."
+    }
+   ],
+   "tag": "the counting line",
+   "keeps": "the rest of the class",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "What the Python prints, after `chair1.minutes = 3`",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the Python prints, for `chair1.minutes`",
+         "a": 3,
+         "t": [
+          {
+           "v": 5,
+           "say": "To read `chair1.minutes`, Python looks in the object first. Her line has just written a `minutes` there."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the Python prints, for `chair2.minutes`",
+         "a": 5,
+         "t": [
+          {
+           "v": 3,
+           "say": "That is what the Java prints, and part (b) gives it. This part asks for the Python. Her line wrote into chair 1 alone: where does Python find `chair2.minutes`?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "then the Python prints, for `chair1.left`",
+         "a": 5,
+         "t": [
+          {
+           "v": 3,
+           "say": "That is what the Java prints, and part (b) gives it. This part asks for the Python. Read `insert_coin`: whose `minutes` does it add?"
+          },
+          {
+           "v": 13,
+           "say": "She made two new chairs, so the `left` of chair 1 starts at 0."
+          },
+          {
+           "v": 15,
+           "say": "She made two new chairs, so the `left` of chair 1 starts at 0."
+          },
+          {
+           "v": 0,
+           "say": "Chair 1 takes a coin before the last print."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "object",
+         "name": "chair1",
+         "cls": "Chair",
+         "rows": [
+          [
+           "coins",
+           "1"
+          ],
+          [
+           "left",
+           "5"
+          ],
+          [
+           "minutes",
+           "3"
+          ]
+         ],
+         "mark": [
+          "minutes"
+         ]
+        },
+        {
+         "k": "object",
+         "name": "chair2",
+         "cls": "Chair",
+         "rows": [
+          [
+           "coins",
+           "0"
+          ],
+          [
+           "left",
+           "0"
+          ]
+         ]
+        }
+       ],
+       "cap": "In the Python, chair 1 now has a `minutes` of its own. The class still keeps `minutes = 5`."
+      }
+     ],
+     "why": "This part is marked for the Python, as the question asks, whichever language you write in. In Java, `chair1.minutes` is the one `minutes` of the class, so the Java prints 3, 3 and then 3."
+    },
+    {
+     "say": "What her line changed, in Java and in Python",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "in Java, her line changed",
+         "o": [
+          "the copy of the class",
+          "a new copy in chair 1",
+          "a copy in every chair"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "That is what Python does. A Java object cannot get a new attribute: there `chair1.minutes` names the static `minutes` of the class."
+          },
+          {
+           "v": 2,
+           "say": "A static attribute has one copy, kept by the class. The chairs keep none."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "in Python, her line changed",
+         "o": [
+          "the copy of the class",
+          "a new copy in chair 1",
+          "a copy in every chair"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That is what Java does. Python's rule: to set `chair1.minutes`, it writes into that one object."
+          },
+          {
+           "v": 2,
+           "say": "Her line names `chair1` only. Look at what `chair2.minutes` printed in part (a)."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "In Java it changed the one `minutes` of the class, so every chair gives 3 minutes for a coin. In Python it gave chair 1 a new attribute `minutes` of its own. The class still has 5, and `insert_coin` reads the class, so the coin bought 5 minutes."
+    }
+   ],
+   "tag": "the name before the dot",
+   "keeps": "the class, in both languages"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Translate",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The three gaps",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "Python: the line above `def close():`",
+         "a": [
+          "@staticmethod"
+         ],
+         "d": "@staticmethod",
+         "code": true,
+         "t": [
+          {
+           "v": "staticmethod",
+           "say": "Nearly. A decorator starts with the sign `@`."
+          },
+          {
+           "v": "static",
+           "say": "That is the Java word. Python writes a decorator on a line of its own. Look at the line above `buys` in the worked example."
+          },
+          {
+           "v": "@static",
+           "say": "Nearly: the decorator is a longer word. Look at the line above `buys` in the worked example."
+          },
+          {
+           "v": "@staticmethod()",
+           "say": "Nearly: this decorator takes no brackets. Look at the line above `buys` in the worked example."
+          },
+          {
+           "v": "@classmethod",
+           "say": "A class method gets the class as its first parameter, and `close()` has no parameter. Look at the line above `buys` in the worked example."
+          },
+          {
+           "v": "def",
+           "say": "The `def` stands on the next line. What must stand above a method that needs no object?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "Python: in front of `= 0`",
+         "a": [
+          "Chair.sessions",
+          "Chair.sessions=0"
+         ],
+         "d": "Chair.sessions",
+         "code": true,
+         "t": [
+          {
+           "v": "sessions",
+           "say": "Plain `sessions = 0` makes a local variable inside `close`, and the count of the class stays as it was."
+          },
+          {
+           "v": "self.sessions",
+           "say": "A static method has no `self`. Which name stands for the class?"
+          },
+          {
+           "v": "this.sessions",
+           "say": "That is Java, and `this` is an object. A static method has none."
+          },
+          {
+           "v": "chair1.sessions",
+           "say": "That names one chair, and `close` is for the count of the whole row."
+          },
+          {
+           "v": "cls.sessions",
+           "say": "That needs a class method with a parameter `cls`. Here the method has no parameter: name the class itself."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "Java: between `static` and `int LIMIT = 30;`",
+         "a": [
+          "final"
+         ],
+         "d": "final",
+         "code": true,
+         "t": [
+          {
+           "v": "const",
+           "say": "That is the word in some other languages. Java's word is in the sentence above the two boxes."
+          },
+          {
+           "v": "constant",
+           "say": "That is what it is called. Java's word for it is in the sentence above the two boxes."
+          },
+          {
+           "v": "static",
+           "say": "`static` is there already. Which word stops a new value?"
+          },
+          {
+           "v": "finally",
+           "say": "`finally` belongs to `try`. The word for a constant is shorter."
+          },
+          {
+           "v": "private",
+           "say": "`private` hides a member. Which word stops a new value?"
+          },
+          {
+           "v": "final int",
+           "say": "The `int` is printed already. One word goes into the gap."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "LIMIT = 30",
+        "@staticmethod",
+        "def close():",
+        "    Chair.sessions = 0"
+       ],
+       "cap": "New in the Python class",
+       "mark": [
+        2,
+        4
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "static final int LIMIT = 30;",
+        "static void close() {",
+        "    sessions = 0;",
+        "}"
+       ],
+       "cap": "New in the Java class",
+       "mark": [
+        1
+       ]
+      }
+     ],
+     "why": "Python needs `Chair` in front of `sessions`: plain `sessions = 0` makes a local variable, and the count stays.",
+     "rule": "One mark for the two gaps of the Python class, and one for the gap of the Java class."
+    },
+    {
+     "say": "The line that Java refuses, and the limit of the Python afterwards",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Java refuses",
+         "o": [
+          "Chair.minutes = 4;",
+          "Chair.LIMIT = 40;"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A static attribute can change: question 2 did just this. Which of the two names is a constant?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "then the limit of the Python is",
+         "a": 40,
+         "t": [
+          {
+           "v": 30,
+           "say": "Python runs the line. Capital letters are a promise, and nothing stops a new value."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "javac says: `cannot assign a value to static final variable LIMIT`. Python has no such word, and trusts the capital letters."
+    }
+   ],
+   "tag": "the language",
+   "keeps": "what each member is"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Why the call can give no answer",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The call names the class and no chair. There are three values of `left` (10, 5 and 0), and a static method has no `self` or `this` to say which one is meant."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "A static attribute that `insert_coin` uses",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "one static attribute",
+         "a": [
+          "minutes",
+          "sessions",
+          "chair.minutes",
+          "chair.sessions"
+         ],
+         "d": "minutes or sessions",
+         "t": [
+          {
+           "v": "coins",
+           "say": "`coins` is the chair's own. Which names in `insert_coin` belong to the class, once for all chairs?"
+          },
+          {
+           "v": "left",
+           "say": "`left` is the chair's own. Which names in `insert_coin` belong to the class, once for all chairs?"
+          },
+          {
+           "v": "self.coins",
+           "say": "`coins` is the chair's own. Which names in `insert_coin` belong to the class, once for all chairs?"
+          },
+          {
+           "v": "self.left",
+           "say": "`left` is the chair's own. Which names in `insert_coin` belong to the class, once for all chairs?"
+          },
+          {
+           "v": "buys",
+           "say": "`buys` is a static method, and `insert_coin` does not call it. Name an attribute."
+          },
+          {
+           "v": "limit",
+           "say": "`LIMIT` came in with question 6, and `insert_coin` does not use it."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "An instance method knows its object, and the class is there for every object. So it can use both kinds of member."
+    },
+    {
+     "say": "The first line of the method, so that it works",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the first line in Python",
+         "a": [
+          "def time_left(self):",
+          "def time_left(self)",
+          "def time_left(self)->int:",
+          "def time_left(self)->int"
+         ],
+         "d": "def time_left(self):",
+         "code": true,
+         "t": [
+          {
+           "v": "def time_left():",
+           "say": "That is the header that failed. The line inside says `self.left`: where does `self` come from?"
+          },
+          {
+           "v": "def time_left()",
+           "say": "That is the header that failed. The line inside says `self.left`: where does `self` come from?"
+          },
+          {
+           "v": "@staticmethod",
+           "say": "That line goes. Type the line with `def`, and give the method its object."
+          },
+          {
+           "v": "def time_left(cls):",
+           "say": "The line inside says `self.left`, so the parameter must be called `self`."
+          },
+          {
+           "v": "def time_left(cls)",
+           "say": "The line inside says `self.left`, so the parameter must be called `self`."
+          },
+          {
+           "v": "def time_left(chair):",
+           "say": "The line inside says `self.left`, so the parameter must be called `self`."
+          },
+          {
+           "v": "def time_left(chair)",
+           "say": "The line inside says `self.left`, so the parameter must be called `self`."
+          },
+          {
+           "v": "def timeLeft(self):",
+           "say": "Right idea. Keep Python's name for the method, `time_left`."
+          },
+          {
+           "v": "def timeLeft(self)",
+           "say": "Right idea. Keep Python's name for the method, `time_left`."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the first line in Java",
+         "a": [
+          "int timeLeft(){",
+          "int timeLeft()",
+          "public int timeLeft(){",
+          "public int timeLeft()"
+         ],
+         "d": "int timeLeft() {",
+         "code": true,
+         "t": [
+          {
+           "v": "static int timeLeft(){",
+           "say": "That is the header that Java refused. Which word makes a method belong to the class?"
+          },
+          {
+           "v": "static int timeLeft()",
+           "say": "That is the header that Java refused. Which word makes a method belong to the class?"
+          },
+          {
+           "v": "int timeLeft(this){",
+           "say": "Java hands `this` over by itself, so the brackets stay empty."
+          },
+          {
+           "v": "int timeLeft(this)",
+           "say": "Java hands `this` over by itself, so the brackets stay empty."
+          },
+          {
+           "v": "int timeLeft(self){",
+           "say": "That is Python's way. In Java the brackets stay empty."
+          },
+          {
+           "v": "int timeLeft(self)",
+           "say": "That is Python's way. In Java the brackets stay empty."
+          },
+          {
+           "v": "void timeLeft(){",
+           "say": "The method hands back the minutes, so the type in front stays `int`."
+          },
+          {
+           "v": "void timeLeft()",
+           "say": "The method hands back the minutes, so the type in front stays `int`."
+          },
+          {
+           "v": "timeLeft(){",
+           "say": "The type that comes back stays in front. Only one word goes."
+          },
+          {
+           "v": "timeLeft()",
+           "say": "The type that comes back stays in front. Only one word goes."
+          },
+          {
+           "v": "int time_left(){",
+           "say": "Right idea. Keep Java's name for the method, `timeLeft`."
+          },
+          {
+           "v": "int time_left()",
+           "say": "Right idea. Keep Java's name for the method, `timeLeft`."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "def time_left(self):",
+        "    return self.left"
+       ],
+       "cap": "The method in Python",
+       "mark": [
+        1
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "int timeLeft() {",
+        "    return left;",
+        "}"
+       ],
+       "cap": "The method in Java",
+       "mark": [
+        1
+       ]
+      }
+     ],
+     "why": "In Python the line `@staticmethod` goes, and `self` comes in. In Java the word `static` goes. A missing colon or brace costs no mark.",
+     "rule": "One mark for a first line that is right, in Python or in Java."
+    }
+   ],
+   "tag": "the method",
+   "keeps": "the class and its chairs"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Trace",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Three bibs are made: two of their numbers, and the next number of the class",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`first.number`",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the second line of the class: with which number does it start?"
+          },
+          {
+           "v": 2,
+           "say": "The bib takes the number first. The class adds 1 afterwards."
+          },
+          {
+           "v": 3,
+           "say": "`number` is the bib's own copy. A later bib does not change it."
+          },
+          {
+           "v": 4,
+           "say": "`number` is the bib's own copy. A later bib does not change it."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`third.number`",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "The bib takes the number first. The class adds 1 afterwards."
+          },
+          {
+           "v": 2,
+           "say": "Count the bibs: this one is the third."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the next number of the class",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "After the third bib took its number, the constructor added 1 once more."
+          },
+          {
+           "v": 1,
+           "say": "Each new bib adds 1 to the one number of the class."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "object",
+         "name": "first",
+         "cls": "Bib",
+         "rows": [
+          [
+           "number",
+           "1"
+          ]
+         ]
+        },
+        {
+         "k": "object",
+         "name": "second",
+         "cls": "Bib",
+         "rows": [
+          [
+           "number",
+           "2"
+          ]
+         ]
+        },
+        {
+         "k": "object",
+         "name": "third",
+         "cls": "Bib",
+         "rows": [
+          [
+           "number",
+           "3"
+          ]
+         ]
+        }
+       ],
+       "cap": "Each bib keeps its own number. The class keeps the next number, 4, once."
+      }
+     ]
+    },
+    {
+     "say": "The two lines of the constructor change places: what the bibs show",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the first bib shows",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Now the class adds 1 before the bib takes its number."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the second bib shows",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Now the class adds 1 before the bib takes its number."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the third bib shows",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Now the class adds 1 before the bib takes its number."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The class adds 1 first, so each bib gets one more than before, and no bib shows 1."
+    },
+    {
+     "say": "Why all three bibs show the same number, with `number` static too",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "There is one `number` now, kept by the class. Each new bib writes over it, and the third bib wrote 3. All three bibs read that one copy, so all show 3."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the setting",
+   "keeps": "one copy, and own copies"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The screen shows `7 9`: the bibs made before `mine` and after it",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bibs made before `mine`",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "`mine` shows 7, so it is the seventh bib. How many came before it?"
+          },
+          {
+           "v": 8,
+           "say": "Eight bibs were made in all. How many of them came before bib 7?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "bibs made after `mine`",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "The next number is 9, so the last bib that was made shows 8."
+          },
+          {
+           "v": 9,
+           "say": "No bib shows 9 yet: it is the number that the next bib will get."
+          },
+          {
+           "v": 0,
+           "say": "The next number is 9, and `mine` shows 7. Which bib lies between them?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The next number is 9, so 8 bibs were made: bibs 1 to 6, then `mine`, then bib 8."
+    },
+    {
+     "say": "Five bibs are made and one is let go: the next number, and what the class counts",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the next number",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "The next number is the one that a new bib would get. Letting go of a bib does not change it."
+          },
+          {
+           "v": 4,
+           "say": "Letting go of a bib runs no line of the class, so nothing counts down."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the class counts the bibs that were",
+         "a": [
+          "made",
+          "evermade",
+          "givenout",
+          "given",
+          "created",
+          "handedout",
+          "issued",
+          "collected",
+          "madesofar",
+          "madeinall"
+         ],
+         "d": "made",
+         "t": [
+          {
+           "v": "held",
+           "say": "Four bibs are still held. Set that beside your next number: which bibs does the class count?"
+          },
+          {
+           "v": "stillheld",
+           "say": "Four bibs are still held. Set that beside your next number: which bibs does the class count?"
+          },
+          {
+           "v": "left",
+           "say": "Four bibs are still held. Set that beside your next number: which bibs does the class count?"
+          },
+          {
+           "v": "kept",
+           "say": "Four bibs are still held. Set that beside your next number: which bibs does the class count?"
+          },
+          {
+           "v": "inuse",
+           "say": "Four bibs are still held. Set that beside your next number: which bibs does the class count?"
+          },
+          {
+           "v": "returned",
+           "say": "One bib was let go. Set that beside your next number: which bibs does the class count?"
+          },
+          {
+           "v": "letgo",
+           "say": "One bib was let go. Set that beside your next number: which bibs does the class count?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The class counts up at every new bib and never down: 5 bibs were made, and 4 are still held."
+    },
+    {
+     "say": "The bib of the first girl, and why the last boy still shows 30",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why.** Each bib keeps its own copy of the number that it was given. Setting the class back changes the next number only, not a bib that was made before.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the first girl gets bib",
+         "a": 1,
+         "t": [
+          {
+           "v": 31,
+           "say": "The helper set the next number back to 1 before her bib was made."
+          },
+          {
+           "v": 2,
+           "say": "Her bib takes the next number as it is. The class adds 1 afterwards."
+          },
+          {
+           "v": 30,
+           "say": "That is the last boy's bib. Hers takes the next number of the class."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Two runners now wear bib 1: the first boy and the first girl."
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "the class `Bib`"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "A static `charge`, set to 1 and then to 3",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "dollars that both gantries charge",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "There is one copy, and the second assignment wrote over the first."
+          },
+          {
+           "v": 4,
+           "say": "An assignment puts a new value in place of the old one. Nothing is added."
+          },
+          {
+           "v": 2,
+           "say": "There is one copy, and it holds the value that was set last."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Can or not, with the test and the objects of the class",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a static `charge`",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Part (a) shows what a static `charge` does to two gantries that should differ."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the objects of this class are",
+         "o": [
+          "cars",
+          "gantries",
+          "roads"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The class is `Gantry`. What is one object of it?"
+          },
+          {
+           "v": 2,
+           "say": "The class is `Gantry`. What is one object of it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The test.** The test asks whether each object needs its own copy, and each gantry does: its charge differs from the next gantry's. So `charge` is an instance attribute."
+      }
+     ],
+     "p": "b",
+     "why": "\"The same for every car\" is about one gantry."
+    }
+   ],
+   "tag": "the borderline case",
+   "keeps": "the test: own copy, or one?"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 9,
+   "page": 5,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "One static attribute and one instance attribute of `Turn`, and the copies of each after the 10 objects are made",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "a static attribute",
+         "a": [
+          "limit",
+          "inside",
+          "turn.limit",
+          "turn.inside"
+         ],
+         "d": "LIMIT or inside",
+         "t": [
+          {
+           "v": "left",
+           "say": "Each child has a `left` of his or her own. Which attributes does the class keep once, for the whole castle?"
+          },
+          {
+           "v": "self.left",
+           "say": "Each child has a `left` of his or her own. Which attributes does the class keep once, for the whole castle?"
+          },
+          {
+           "v": "room",
+           "say": "`room` is a static method. Name an attribute."
+          },
+          {
+           "v": "enter",
+           "say": "`enter` is a method. Name an attribute that belongs to the class."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "copies of the static attribute",
+         "a": 1,
+         "t": [
+          {
+           "v": 10,
+           "say": "A static attribute is kept once, by the class, however many objects are made."
+          },
+          {
+           "v": 8,
+           "say": "That is the value of `LIMIT`. How many copies of a static attribute are there?"
+          },
+          {
+           "v": 0,
+           "say": "The class keeps it, so there is a copy even before the first object."
+          },
+          {
+           "v": 11,
+           "say": "The objects keep no copy of a static attribute. Only the class does."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "an instance attribute",
+         "a": [
+          "left",
+          "self.left",
+          "this.left"
+         ],
+         "d": "left",
+         "t": [
+          {
+           "v": "limit",
+           "say": "`LIMIT` is one value for the whole castle, kept by the class."
+          },
+          {
+           "v": "inside",
+           "say": "`inside` is one value for the whole castle, kept by the class."
+          },
+          {
+           "v": "room",
+           "say": "`room` is a method. Name an attribute that each object keeps."
+          },
+          {
+           "v": "enter",
+           "say": "`enter` is a method. Name an attribute that each object keeps."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "copies of the instance attribute",
+         "a": 10,
+         "t": [
+          {
+           "v": 1,
+           "say": "Each object keeps its own copy. How many objects were made?"
+          },
+          {
+           "v": 8,
+           "say": "Every object has a `left`, whether its child got in or not."
+          },
+          {
+           "v": 2,
+           "say": "Every object has a `left`, whether its child got in or not."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "`LIMIT` and `inside` have 1 copy each, kept by the class. `left` has 10 copies, one in each object."
+    },
+    {
+     "say": "After the 10 calls of `enter`: what `Turn.room()` returns, and the objects whose `left` is still 0",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`Turn.room()` returns",
+         "a": 0,
+         "t": [
+          {
+           "v": 8,
+           "say": "That is the room before anyone enters. `room` is `LIMIT - inside`."
+          },
+          {
+           "v": -2,
+           "say": "The `if` of `enter` lets nobody in once the castle is full, so `inside` never passes `LIMIT`."
+          },
+          {
+           "v": 2,
+           "say": "`room` is `LIMIT - inside`. How many children are inside after the 10 calls?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "objects whose `left` is still 0",
+         "a": 2,
+         "t": [
+          {
+           "v": 0,
+           "say": "Ten children call `enter`, and the castle holds 8. What happens at the ninth call?"
+          },
+          {
+           "v": 8,
+           "say": "Those are the children who got in: their `left` is 5. How many did not?"
+          },
+          {
+           "v": 10,
+           "say": "For the first eight calls the test is true, and `left` becomes 5."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Eight children get in, and `inside` stops at 8. For the last two the test `inside < LIMIT` is false, so their `left` stays 0."
+    },
+    {
+     "say": "Why `room` can be a static method, and why `enter` cannot be one",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "`room` uses `LIMIT` and `inside` only, which are static: it needs no object, so it can be called on the class."
+      },
+      {
+       "pt": "`enter` sets `left`, and each child has a `left` of his or her own: the method must know which object it works on (`self`, `this`)."
+      },
+      {
+       "pt": "A static method has no `self` or `this`, so it cannot reach an instance attribute."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "With `Turn.LIMIT = 10` at the top of the main program: what happens in Java, and in Python",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**In Java.** The program does not compile: `LIMIT` is `final`, and Java refuses an assignment to it. Nobody enters, because nothing runs."
+      },
+      {
+       "pt": "**In Python.** The line runs, because capitals are only a promise. The limit is 10 for every object: all 10 children are inside, `room()` returns 0 and nobody waits."
+      }
+     ],
+     "p": "d",
+     "why": "javac says: `cannot assign a value to static final variable LIMIT`."
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Trace",
+   "marks": 2,
+   "page": 5,
+   "parts": [
+    {
+     "say": "The four things in the order in which they happen, and what the order shows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "chair 2 gets its `coins` and its `left`",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "The lines run from the top. Which chair is made first?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the class gets `minutes` and `sessions`",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "Which statement stands at the very top of the listing?"
+          },
+          {
+           "v": 2,
+           "say": "The call of `buys` needs `minutes`. What must be there before it?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`Chair.buys(4)` is worked out",
+         "a": 2,
+         "t": [
+          {
+           "v": 4,
+           "say": "The call stands before the two lines that make the chairs."
+          },
+          {
+           "v": 1,
+           "say": "The call of `buys` needs `minutes`. What must be there before it?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "chair 1 gets its `coins` and its `left`",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "The lines run from the top. Which chair is made first?"
+          },
+          {
+           "v": 1,
+           "say": "A chair can be made only when its class is there."
+          },
+          {
+           "v": 2,
+           "say": "The call of `buys` stands before the lines that make the chairs."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What the order shows.** A static attribute is there as soon as the class is, before the first object. That is why a static method can be called with no object at all."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "Two prices for two rows: can or not as the class is, and the cost of an instance attribute",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**As the class is.** Cannot: there is one copy of `minutes` for every object of `Chair`, so both rows get the same minutes for a coin.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "two prices, as the class is",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Every chair of both rows is an object of the one class. How many copies of `minutes` does the class keep?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What can go wrong.** One chair is missed or mistyped, and then chairs of one row give different minutes for the same coin.",
+       "f": [
+        {
+         "k": "num",
+         "l": "assignments for a new price in a row of 9 chairs",
+         "a": 9,
+         "t": [
+          {
+           "v": 1,
+           "say": "As an instance attribute, `minutes` has a copy in every chair. How many chairs must get the new value?"
+          },
+          {
+           "v": 18,
+           "say": "Only the row whose price changes: that is 9 chairs."
+          },
+          {
+           "v": 2,
+           "say": "One for each chair of the row, not one for each row."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Each chair would also store a copy of `minutes` of its own."
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The auntie's coin after the technician's test, and two lines that zhng the test",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "minutes that the auntie gets",
+         "a": 1,
+         "t": [
+          {
+           "v": 5,
+           "say": "The technician set `Chair.minutes` to 1 and went home. Did any line set it back?"
+          },
+          {
+           "v": 0,
+           "say": "A coin still buys what `Chair.minutes` says, and that is not 0."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "is that fair?",
+         "o": [
+          "fair",
+          "not fair"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "She pays a whole coin, and the notice promises more than she gets."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Zhng.** One line before the test keeps the old value in a variable, and one line after the test puts it back into `Chair.minutes`. Any name for the variable earns the mark."
+      }
+     ],
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "old = Chair.minutes",
+        "Chair.minutes = 1",
+        "chair3.insert_coin()",
+        "print(chair3.left)",
+        "Chair.minutes = old"
+       ],
+       "cap": "The test in Python",
+       "mark": [
+        1,
+        5
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "int old = Chair.minutes;",
+        "Chair.minutes = 1;",
+        "chair3.insertCoin();",
+        "System.out.println(chair3.left);",
+        "Chair.minutes = old;"
+       ],
+       "cap": "The test in Java",
+       "mark": [
+        1,
+        5
+       ]
+      }
+     ],
+     "why": "The technician's change to the class reached every chair, and it stayed. With the two lines the auntie gets 5 minutes again."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "Every chair keeps its own copy of `minutes`.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The class keeps one copy of `minutes`, and every chair reads it."
+    }
+   ]
+  },
+  {
+   "say": "A static attribute can never change.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A static attribute can change, and the change reaches every object. A value that must not change is a constant (`final` in Java)."
+    }
+   ]
+  },
+  {
+   "say": "A static method can use `self.left`, because it is written inside the class.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A static method has no `self` or `this`, so it cannot use `left`. It can use static members only."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.1.1",
+   "label": "Blk B2 #01-01 · Scope",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "What Python took plain `sessions` for",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "Python took `sessions` for a ... variable",
+         "a": [
+          "local"
+         ],
+         "d": "local",
+         "t": [
+          {
+           "v": "global",
+           "say": "An assignment inside a method makes the name belong to that method alone. Scope has a word for a name that lives inside one function."
+          },
+          {
+           "v": "static",
+           "say": "Without `Chair.` in front, Python does not look in the class. Scope has a word for a name that lives inside one function."
+          },
+          {
+           "v": "class",
+           "say": "Without `Chair.` in front, Python does not look in the class. Scope has a word for a name that lives inside one function."
+          },
+          {
+           "v": "instance",
+           "say": "Without `self.` in front, Python does not look in the object. Scope has a word for a name that lives inside one function."
+          },
+          {
+           "v": "new",
+           "say": "It is new, yes. Scope has a word for a name that lives inside one function."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "An assignment inside a method makes a local variable, unless the line says whose the name is: `Chair.sessions` or `self.sessions`."
+    }
+   ]
+  },
+  {
+   "from": "B3.1.2",
+   "label": "#01-02 · Class diagrams",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The three members of `Chair` that a class diagram underlines",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the three members, names only",
+         "a": [
+          "minutes",
+          "sessions",
+          "buys"
+         ],
+         "set": true,
+         "d": "minutes, sessions, buys",
+         "t": [
+          {
+           "v": [
+            "minutes",
+            "sessions",
+            "buys()"
+           ],
+           "say": "Those are the three. Type the names only, without the brackets, to get the mark."
+          },
+          {
+           "v": [
+            "minutes",
+            "sessions",
+            "buys(n)"
+           ],
+           "say": "Those are the three. Type the names only, without the brackets, to get the mark."
+          },
+          {
+           "v": [
+            "minutes",
+            "sessions",
+            "insert_coin"
+           ],
+           "say": "`insert_coin` is called on a chair, and uses the `coins` and the `left` of that chair. Which method is called on the class?"
+          },
+          {
+           "v": [
+            "minutes",
+            "sessions",
+            "insertCoin"
+           ],
+           "say": "`insertCoin` is called on a chair, and uses the `coins` and the `left` of that chair. Which method is called on the class?"
+          },
+          {
+           "v": [
+            "coins",
+            "left",
+            "insert_coin"
+           ],
+           "say": "Those are the members that each chair has for itself. A line goes under the members that belong to the class."
+          },
+          {
+           "v": [
+            "coins",
+            "left",
+            "insertCoin"
+           ],
+           "say": "Those are the members that each chair has for itself. A line goes under the members that belong to the class."
+          },
+          {
+           "v": [
+            "minutes",
+            "sessions",
+            "coins"
+           ],
+           "say": "`coins` is the own count of each chair. The third static member is a method."
+          },
+          {
+           "v": [
+            "minutes",
+            "sessions",
+            "left"
+           ],
+           "say": "`left` is the own time of each chair. The third static member is a method."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "class",
+         "d": {
+          "name": "Chair",
+          "attrs": [
+           {
+            "sign": "+",
+            "text": "minutes : int",
+            "static": true
+           },
+           {
+            "sign": "+",
+            "text": "sessions : int",
+            "static": true
+           },
+           {
+            "sign": "+",
+            "text": "coins : int",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "left : int",
+            "static": false
+           }
+          ],
+          "ops": [
+           {
+            "sign": "+",
+            "text": "Chair()",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "insertCoin() : void",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "buys(n : int) : int",
+            "static": true
+           }
+          ]
+         }
+        }
+       ],
+       "cap": "The class box of `Chair`, read off the printed Java"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.2.1",
+   "label": "Blk B2 #02-01 · The word static",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "Whether a static attribute keeps its value, with an example",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**No.** For example `sessions` went from 0 to 3 in the worked example (`minutes`, `next_number` and `inside` changed too). Only a constant such as `LIMIT` keeps its value.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "a static attribute keeps its value",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The word static has two meanings on these pages. Follow `sessions` through the worked example."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.3.4",
+   "label": "Blk B2 #03-04 · Functions",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The method of `Chair` that is called with no object",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the method",
+         "a": [
+          "buys",
+          "buys()",
+          "buys(n)",
+          "buys(4)",
+          "chair.buys",
+          "chair.buys()",
+          "chair.buys(n)",
+          "chair.buys(4)",
+          "close",
+          "close()",
+          "chair.close",
+          "chair.close()"
+         ],
+         "d": "buys",
+         "t": [
+          {
+           "v": "insert_coin",
+           "say": "That one is called on a chair, as in `chair1.insert_coin()`. Which method is called on the class, with no object?"
+          },
+          {
+           "v": "insertcoin",
+           "say": "That one is called on a chair, as in `chair1.insertCoin()`. Which method is called on the class, with no object?"
+          },
+          {
+           "v": "chair",
+           "say": "In Java, `Chair()` is the constructor, and it makes an object. Which method is called on the class, with no object?"
+          },
+          {
+           "v": "__init__",
+           "say": "The constructor makes an object. Which method is called on the class, with no object?"
+          },
+          {
+           "v": "time_left",
+           "say": "The helper called it like that in question 7, and it failed. Which method of the worked example is called on the class?"
+          },
+          {
+           "v": "timeleft",
+           "say": "The helper called it like that in question 7, and it failed. Which method of the worked example is called on the class?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "`Chair.buys(4)` names the class, and it runs before any chair is made. The `close` of question 6 is called in the same way."
+    }
+   ]
+  }
+ ],
+ "relak": [
+  {
+   "say": "Own or shared: a game for two",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "An open game. A name tag and a shoe bag are own: each pupil has one. The bell is shared by the whole school. The timetable and the marker are for arguing: the answer depends on what the objects are, as in question 10."
+    }
+   ]
+  }
+ ]
+}

@@ -3,7 +3,7 @@
 `../index.html` is the only page. `boot.js` runs first and hides the landing page when the address has `?u=`.
 `book.js` then draws either the landing page or the page of one flat or block party, from the files in `data/`.
 `book.css` is the look of the book on a screen. `sims.js` follows the printed sorts, searches and recursive
-functions step by step, and loads the trolley of flat B1.1.2 by the steps on its page, `chart.js` walks a flowchart and draws it, `fresh.js` makes the fresh questions, and `labs.js` holds the labs. Nothing here is
+functions step by step, and loads the trolley of flat B1.1.2 by the steps on its page, `chart.js` walks a flowchart and draws it, `uml.js` draws the class boxes of Blk B3 and reads a typed line of one, `fresh.js` makes the fresh questions, and `labs.js` holds the labs. Nothing here is
 built: the files are served as they are.
 
 A flat's page has up to three views, as tabs under its title: `?u=B2.4.2` marks the book, `?u=B2.4.2&do=fresh`
@@ -58,7 +58,7 @@ A blank has a kind `k`, a label `l` and an answer `a`:
 | --- | --- | --- |
 | `num` | A number | `lo` and `hi` for a range that is accepted, `also` for more ranges, `u` for a unit, `d` for how to show it. Every number box has one width, so that a longer box does not say that its answer is a long one: an answer has at most 8 characters |
 | `pick` | The indexes of the right options | `o`, the options |
-| `text` | The spellings that are accepted | Spaces and capital letters are ignored, unless `exact: true`: then both count, and an answer that differs only in them brings up a hint. `code: true` is for a line of code, which is compared token by token (`codeForm` in `book.js`): capital letters count, and a space counts only between two words, inside quotes and inside a sign such as `!=`. The answers and traps are stored in that form, with a space only where two tokens would run together. A line that differs only in its capital letters brings up a hint, one that differs only in its spaces brings up another, and a trap is also met without its capital letters and spaces. `site/fresh.js` holds the same lines of code as `book.js` for this, and `tools/check-site.js` fails if the two differ, or if a stored line has two words run together. The box is as wide as the longest answer that is expected, right or wrong. `w` (`long` or `wide`) sets the width where the boxes of one question would still differ with their answers, and so give something away |
+| `text` | The spellings that are accepted | Spaces and capital letters are ignored, unless `exact: true`: then both count, and an answer that differs only in them brings up a hint. `code: true` is for a line of code, which is compared token by token (`codeForm` in `book.js`): capital letters count, and a space counts only between two words, inside quotes and inside a sign such as `!=`. The answers and traps are stored in that form, with a space only where two tokens would run together. A line that differs only in its capital letters brings up a hint, one that differs only in its spaces brings up another, and a trap is also met without its capital letters and spaces. `site/fresh.js` holds the same lines of code as `book.js` for this, and `tools/check-site.js` fails if the two differ, or if a stored line has two words run together. With `uml: true` as well, the line is a line of a class box: a minus sign of any kind is read as the keyboard's, the two hints speak of a class box, a typed line that is not in the notation at all brings up a hint that says how a line reads (`parse` in `uml.js`), every stored answer must be a line that `parse` reads, and the box has the width `w: "line"`, one width for every line. The box is as wide as the longest answer that is expected, right or wrong. `w` (`long` or `wide`) sets the width where the boxes of one question would still differ with their answers, and so give something away |
 | `seq` | A row of items, in order | Typed with spaces or commas between them. Capital letters are ignored, and so are brackets round the row and quotes round an item, so `["red", "blue"]` is read as `red blue`. With `set: true` the order does not count |
 | `own` | An example of a right row | The learner makes up a row. `sim` names a function in `sims.js`, which runs the printed code on it. `want` is what must come out, and `tell` is the sentence that reports it |
 
@@ -99,6 +99,21 @@ questions it has (`of`). `FRESH.make(code, id, n)` makes question `n` of a kind:
   where there is room (`scale`). It shrinks to fit a narrower place, down to 3.65 px to the millimetre
   (`floor`, words of 9 px), and below that its frame scrolls sideways. Every chart that a stem draws must
   also be in the question's `spec`, as a value or in a list.
+- A `uml` block draws one to three pictures side by side, in a model answer (`show`) or in a stem: `items` is
+  a list, and `uml.js` draws each as text that a screen reader can read. `{ k: "class", d, letters, hide, mark }`
+  is a class box: `d` is the box that `code/uml_model.py` reads off the printed code (`name`, `attrs`, `ops`,
+  each member as `{ sign, text, static }`; a part may be a number of lines to write on, and `name` may be
+  `null`), `letters: true` puts A, B, C beside the members, `hide: ["a2", "o1"]` leaves the second attribute
+  and the first method out as lines to write on, and `mark` tints members named in the same way.
+  `{ k: "object", name, cls, rows, mark }` is one object: each row is `[attribute, value]`, with `null` for a
+  blank. `{ k: "names", names, objects, to }` puts names on the left and objects on the right, with an arrow
+  from each name to the object at the place `to` gives it (`null`: no arrow). `{ k: "line", m }` sets one
+  member alone. Any picture may have a `cap`, a short label above it. A sign is shown as `+`, `−` or `#`, and
+  a screen reader hears plus, minus or hash: the mark, not its meaning, which some questions ask for. A static
+  member is underlined, and the word "underlined" follows it for a screen reader. The arrows are also given
+  in sentences. The words are 13.4 px, and 12.8 px on a phone. In a narrow place a long line of a class box
+  goes on in the next line, after a comma or before the colon of its return type, and a picture that is
+  still too wide slides sideways in its frame.
 - `parts` are parts as above, with blanks only. A question that needs a point to be ticked stays in the book.
 - `spec` is the question as plain data: the row, the target, the changed line. It is all that
   `tools/fresh_answers.py` is given when it answers the question again.
@@ -121,10 +136,11 @@ computing.sg sites share one origin, so the key has its own prefix and holds not
 ## Tests
 
 ```sh
-node books/tools/check-site.js              # the data against the plans; sims.js and fresh.js against the printed Python; chart.js against the model of a flowchart
+node books/tools/check-site.js              # the data against the plans; sims.js and fresh.js against the printed Python; chart.js against the model of a flowchart; uml.js against the class boxes of the pages
 node books/tools/test-site.js               # every open page, the landing page and the keyboard, in a browser
 node books/tools/test-site.js B2.4 keys     # only the block party and the keyboard test
 node books/tools/test-site.js fresh labs    # only the fresh questions and the labs
+node books/tools/test-site.js uml           # the class boxes, objects and arrows of uml.js, light and dark, at 900, 390, 360 and 320 px
 node books/tools/test-site.js phone         # every page at the width of a phone, before any marking: nothing is wider than the screen
 SSBD_LIVE=https://computing.sg/ibcs/books/ node books/tools/test-site.js fresh B2.2.2   # the same test on the live pages
 ```

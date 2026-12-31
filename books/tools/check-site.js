@@ -26,6 +26,10 @@
       box does not say which answer is the long one. Then tools/fresh_answers.py answers each question again by
       running the printed Python, and the two sets of answers must agree, blank by blank: numbers, choices,
       rows, and every way of typing a text that the page takes.
+   8. site/uml.js, the class boxes of Blk B3: a block of type "uml" in a model answer or in the stem of a fresh
+      question is one that the page can draw. A typed line of a class box (a text blank with code and uml) has
+      one width, and every answer that it takes is a line of the notation, as site/uml.js reads it. That reader
+      is tried on every class box that the pages print: it reads each line back as code/uml_model.py wrote it.
    It stops with an error at the first difference. */
 'use strict';
 const fs = require('fs');
@@ -36,6 +40,7 @@ const read = p => JSON.parse(fs.readFileSync(path.join(books, p), 'utf8'));
 const fail = message => { console.error('FAILED: ' + message); process.exit(1); };
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const SIMS = require(path.join(books, 'site', 'sims.js'));
+const UML = require(path.join(books, 'site', 'uml.js'));
 
 const index = read('site/data/index.json');
 const flats = read('blueprint/flats.json').flats;
@@ -59,7 +64,7 @@ const listed = index.open.map(o => o.door.toLowerCase() + '.json').concat((index
 if (!same(dataFiles, listed)) fail('site/data holds ' + dataFiles.join(', ') + ' and index.json opens ' + listed.join(', '));
 
 // ---------- 4 and 5. blanks and words ----------
-const count = { blanks: 0, points: 0, traps: 0, owns: 0, picks: 0 };
+const count = { blanks: 0, points: 0, traps: 0, owns: 0, picks: 0, umlLines: 0, umlBlocks: 0, classes: 0, objects: 0, names: 0, lines: 0 };
 function words(where, text, code) {
   if (typeof text !== 'string') fail(where + ': not text');
   if (/[\u2013\u2014]/.test(text)) fail(where + ': a long dash in "' + text + '"');
@@ -97,7 +102,9 @@ function runTogether(word, pieces) {
   for (let i = 1; i <= word.length; i++) can[i] = [...pieces].some(p => p.length >= 2 && p.length <= i && can[i - p.length] && word.slice(i - p.length, i) === p);
   return can[word.length];
 }
-const formOf = f => f.exact ? pageExact : f.code ? pageCode : pageText;
+// a blank with code: true and uml: true is a line of a class box: a minus sign of any kind is the keyboard's, then as code
+const pageUml = s => pageCode(UML.plain(s));
+const formOf = f => f.exact ? pageExact : f.code ? (f.uml ? pageUml : pageCode) : pageText;
 const pageItem = s => typeof s === 'string' && s !== '' && !/[\s,;\u2212]/.test(s);
 function field(where, f, guessOk) {
   count.blanks++;
@@ -135,7 +142,15 @@ function field(where, f, guessOk) {
         if (runTogether(w, pieces)) fail(where + ': in the line "' + line + '" the words of "' + w + '" run together. A space between two words counts, so store them apart. If it is one word, add it to CODE_ONE_WORD in this script');
       }));
     }
-    if (f.w != null && f.w !== 'long' && f.w !== 'wide') fail(where + ': w is long, wide or left out');
+    if (f.uml != null && f.uml !== true) fail(where + ': uml is true or left out');
+    if (f.uml) {   // a line of a class box, typed
+      count.umlLines++;
+      if (!f.code) fail(where + ': a line of a class box is compared as code, so it needs code: true');
+      if (f.w !== 'line') fail(where + ': every line of a class box is typed into a box of one width, w: "line", so that the width says nothing about the line');
+      f.a.concat([f.d]).forEach(a => { if (!UML.parse(a)) fail(where + ': "' + a + '" is taken as a right answer, and site/uml.js does not read it as a line of a class box'); });
+    }
+    if (f.w != null && f.w !== 'long' && f.w !== 'wide' && f.w !== 'line') fail(where + ': w is long, wide, line or left out');
+    if (f.w === 'line' && !f.uml) fail(where + ': the width "line" is for a line of a class box');
     f.a.forEach(a => { words(where + ' answer', a, true); if (form(a) !== a) fail(where + ': the page could never match the answer "' + a + '". Store it as "' + form(a) + '"'); });
     if (f.exact && !f.a.some(a => pageText(a) !== a)) fail(where + ': exact is set, but no answer has a capital letter or a space');
   } else if (f.k === 'seq') {
@@ -168,7 +183,23 @@ function block(where, b) {
   else if (b.t === 'table') { b.head.forEach(h => h && words(where + ' head', h)); b.rows.forEach(r => { if (r.length !== b.head.length) fail(where + ': a row of ' + r.length + ' cells under ' + b.head.length + ' heads'); r.forEach(c => c && c.split('\n').forEach(line => words(where + ' cell', line))); }); }
   else if (b.t === 'code') { if (!['python', 'java', 'text', 'file'].includes(b.lang)) fail(where + ': code in "' + b.lang + '"'); b.lines.forEach(l => words(where + ' code', l, true)); (b.mark || []).forEach(n => { if (!(n >= 1 && n <= b.lines.length)) fail(where + ': a marked line that is not there'); }); }
   else if (b.t === 'ul') b.items.forEach(x => words(where + ' item', x));
+  else if (b.t === 'uml') umlBlock(where, b);
   else fail(where + ': a block of kind "' + b.t + '"');
+}
+// a block of class boxes, object boxes, names with their objects, or single lines: one that site/uml.js can draw,
+// with a name for a screen reader and the arrows in sentences
+function umlBlock(where, b) {
+  let n;
+  try { n = UML.check(b); } catch (e) { fail(where + ': ' + e.message); }
+  b.items.forEach((it, i) => {
+    const at = where + ', picture ' + (i + 1);
+    if (it.cap) words(at + ' label', it.cap);
+    words(at + ' name', UML.label(it));
+    UML.inWords(it).forEach(line => words(at + ' in words', line));
+    if (it.k === 'names' && UML.inWords(it).length !== it.names.length) fail(at + ': the arrows are not said in words, one sentence for each name');
+  });
+  count.umlBlocks++;
+  ['classes', 'objects', 'names', 'lines'].forEach(k => { count[k] += n[k]; });
 }
 // one item: its parts add up to "marks" (when given), and each part can earn all of its marks
 function item(where, it, marks, party) {
@@ -538,6 +569,70 @@ const CHART = require(path.join(books, 'site', 'chart.js'));
   console.log(`site/chart.js walks a flowchart as code/flowchart_model.py does: ${walked} walks step for step (${stopped.END} to END, ${stopped.limit} without end, ${stopped['no input']} to an empty input), and ${refused} charts that neither can read`);
 }
 
+// ---------- 8. site/uml.js against the class boxes that the pages print ----------
+// code/uml_model.py reads every printed class and writes the lines of its box into typeset/gen. site/uml.js must be able
+// to draw each of those boxes, and its reader of the notation must read each line back as it was written: sign, name,
+// parameters with their types, and the type that comes back. A box with planted mistakes (a Sabo question) holds lines
+// that are not in the notation: it is named here, and its faulty lines must be refused.
+{
+  const PLANTED = ['b3-0102.hurried'];
+  const written = p => p.op ? p.name + '(' + p.params.map(x => x[0] + ' : ' + x[1]).join(', ') + ')' + (p.type ? ' : ' + p.type : '') : p.name + ' : ' + p.type + (p.value ? ' = ' + p.value : '');
+  const seen = { boxes: 0, lines: 0, refused: 0, files: 0 };
+  const walk = (x, at) => {
+    if (Array.isArray(x)) { x.forEach((v, i) => walk(v, at + '[' + i + ']')); return; }
+    if (!x || typeof x !== 'object') return;
+    const members = Array.isArray(x.attrs) && Array.isArray(x.ops) ? x.attrs.concat(x.ops) : null;
+    if (members && members.length && members.every(m => m && typeof m.text === 'string' && typeof m.sign === 'string')) {   // a box, as box() of code/uml_model.py gives it
+      try { UML.check({ items: [{ k: 'class', d: x, letters: true }] }); } catch (e) { fail('site/uml.js cannot draw the class box ' + at + ' of the pages: ' + e.message); }
+      seen.boxes++;
+      members.forEach(m => {
+        const line = m.sign + ' ' + m.text, p = UML.parse(line);
+        if (p && p.sign === m.sign && written(p) === m.text) { seen.lines++; return; }
+        if (!PLANTED.includes(at)) fail('site/uml.js reads the line "' + line + '" of the class box ' + at + ' as ' + (p ? '"' + written(p) + '"' : 'no line of the notation') + '. If the box holds planted mistakes, name it in PLANTED in this script');
+        if (p) fail('site/uml.js: the line "' + line + '" of ' + at + ' is not as code/uml_model.py writes a line, and yet it is read as one');
+        seen.refused++;
+      });
+      return;
+    }
+    Object.keys(x).forEach(k => walk(x[k], at + '.' + k));
+  };
+  fs.readdirSync(path.join(books, 'typeset', 'gen')).filter(f => /^b3-.*\.json$/.test(f)).sort().forEach(f => { seen.files++; walk(read('typeset/gen/' + f), f.replace('.json', '')); });
+  if (seen.boxes < 10 || seen.lines < 60) fail('site/uml.js: only ' + seen.boxes + ' class boxes and ' + seen.lines + ' lines were found in typeset/gen to try it on');
+  // the reader refuses what the pages call a mistake of notation, and takes a line however its spaces and its minus sign are typed
+  [['+ int tickets', null], ['+ coins = 1', null], ['+ weigh(grams) : String', null], ['weigh(grams : int', null], ['+', null], ['', null],
+    ['+shop:String', 'shop : String'], ['\u2212 coins : int', 'coins : int'], ['-coins:int', 'coins : int'], ['# tickets : int', 'tickets : int'], ['+ Weigher( tickets : int )', 'Weigher(tickets : int)'],
+    ['+ isHeavy(grams:int,limit:int):boolean', 'isHeavy(grams : int, limit : int) : boolean'], ['coins : int = 0', 'coins : int = 0']].forEach(([line, want]) => {
+    const p = UML.parse(line), got = p ? written(p) : null;
+    if (got !== want) fail('site/uml.js reads "' + line + '" as ' + JSON.stringify(got) + ', not ' + JSON.stringify(want));
+  });
+  if (UML.plain('\u2212 \u2013 \u2014 -') !== '- - - -' || UML.sign('-') !== '\u2212' || UML.sign('+') !== '+') fail('site/uml.js: a minus sign is not turned as the page needs it');
+  // what a screen reader is told about a picture, and the arrows in sentences
+  const mm = (sign, text) => ({ sign, text, static: false }), ob = (name, rows) => ({ name, cls: 'Ride', rows });
+  [[{ k: 'class', d: { name: 'Ride', attrs: [mm('+', 'tune : String')], ops: [mm('+', 'Ride(tune : String)'), mm('-', 'reset() : void')] } }, 'The class box of Ride: 1 line for attributes and 2 lines for methods'],
+    [{ k: 'class', d: { name: 'Ride', attrs: [mm('+', 'tune : String')], ops: [] }, hide: ['a1'] }, 'The class box of Ride: 1 line for attributes and no lines for methods, some of them left out'],
+    [{ k: 'class', d: { name: null, attrs: 2, ops: 5 } }, 'A class box with its name left out: 2 lines for attributes and 5 lines for methods, some of them left out'],
+    [Object.assign({ k: 'object' }, ob('a', [['tune', '"A"'], ['left', null]])), 'The object a of class Ride, with 2 values'],
+    [Object.assign({ k: 'object' }, ob(null, [['left', '0']])), 'An object of class Ride, with 1 value'],
+    [{ k: 'names', names: ['a', 'b', 'c'], objects: [ob(null, []), ob(null, [])], to: [1, null, 0] }, '3 names and 2 objects, with the arrows from the names to the objects'],
+    [{ k: 'line', m: mm('#', 'left : int') }, 'One line of a class box']].forEach(([it, want]) => {
+    try { UML.check({ items: [it] }); } catch (e) { fail('site/uml.js refuses a picture of this check: ' + e.message); }
+    if (UML.label(it) !== want) fail('site/uml.js names a picture "' + UML.label(it) + '", not "' + want + '"');
+  });
+  if (!same(UML.inWords({ k: 'names', names: ['a', 'b', 'c'], objects: [ob(null, []), ob(null, [])], to: [1, null, 0] }), ['An arrow leads from a to object 2.', 'No arrow leads from b.', 'An arrow leads from c to object 1.'])) fail('site/uml.js does not say the arrows of a picture in words as this check expects');
+  // what the page must refuse to draw
+  [[{ items: [] }, 'no picture'], [{ items: [{ k: 'class', d: { name: 'Ride', attrs: [mm('+', '+ tune : String')], ops: [] } }] }, 'a sign inside the text'], [{ items: [{ k: 'class', d: { name: 'Ride', attrs: [mm('*', 'tune : String')], ops: [] } }] }, 'a sign that is none'],
+    [{ items: [{ k: 'class', d: { name: 'Ride', attrs: [mm('+', 'tune : String')], ops: [] }, hide: ['a2'] }] }, 'a hidden line that is not there'], [{ items: [{ k: 'class', d: { name: 'Ride', attrs: 2, ops: [] }, mark: ['a1'] }] }, 'a mark on a line to write on'],
+    [{ items: [{ k: 'class', d: { name: 'Ride', attrs: [mm('+', 'go(a : int,b : int)')], ops: [] } }] }, 'a line that does not read back from its pieces'],
+    [{ items: [{ k: 'names', names: ['a'], objects: [ob(null, [])], to: [1] }] }, 'an arrow to no object'], [{ items: [{ k: 'names', names: ['a', 'a'], objects: [ob(null, [])], to: [0, 0] }] }, 'a name twice'],
+    [{ items: [Object.assign({ k: 'object', mark: ['seconds'] }, ob('a', [['left', '0']]))] }, 'a mark on no row'], [{ items: [{ k: 'tree' }] }, 'a kind that is not known']].forEach(([b, what]) => {
+    let refused = false;
+    try { UML.check(b); } catch (e) { refused = true; }
+    if (!refused) fail('site/uml.js takes ' + what + ' for a picture that it can draw');
+  });
+  if (!same(UML.pieces('Cabinet(block : String, padsYear : int)'), ['Cabinet(block : String,', 'padsYear : int)']) || !same(UML.pieces('changePads(year : int) : void'), ['changePads(year : int)', ': void']) || !same(UML.pieces('coins : int'), ['coins : int'])) fail('site/uml.js: a long line is not cut into the pieces that stay whole');
+  console.log(`site/uml.js draws the class boxes that the pages print and reads their lines as code/uml_model.py writes them: ${seen.lines} lines of ${seen.boxes} boxes in ${seen.files} flats of Blk B3, and ${seen.refused} planted mistakes refused`);
+}
+
 // ---------- 7. the fresh questions ----------
 const FRESH = require(path.join(books, 'site', 'fresh.js'));
 const marking = Object.assign({}, count);   // what sections 2 to 4 counted, before the fresh questions add theirs
@@ -588,7 +683,7 @@ function freshBlock(where, b) {
     }
   }
   if (b.t === 'chart') return flowcharts(where, b);
-  block(where, b);
+  block(where, b);   // a block of type "uml" is checked there, as in a model answer
 }
 // a block of flowcharts: each one is a whole chart that site/chart.js can place, in words that the page may show
 const chartCount = { charts: 0 };
@@ -723,4 +818,5 @@ for (const code of FRESH.flats()) {
   });
 }
 console.log(`site/fresh.js agrees with the printed code: ${freshCount.questions} fresh questions of ${freshCount.kinds} kinds in ${freshCount.flats} flats, ${freshCount.blanks} blanks (${freshCount.own} rows of the learner's own), each answered again by tools/fresh_answers.py`);
-console.log(`All the site's data agrees with the plans: ${index.open.length} flats, ${(index.parties || []).length} ${(index.parties || []).length === 1 ? 'party' : 'parties'}, ${marking.blanks} blanks (${marking.picks} choices, ${marking.owns} rows of the learner's own), ${marking.points} points, ${marking.traps} traps.`);
+console.log(`All the site's data agrees with the plans: ${index.open.length} flats, ${(index.parties || []).length} ${(index.parties || []).length === 1 ? 'party' : 'parties'}, ${marking.blanks} blanks (${marking.picks} choices, ${marking.owns} rows of the learner's own), ${marking.points} points, ${marking.traps} traps.` +
+  (count.umlBlocks ? ` Class diagrams: ${count.umlBlocks} blocks (${count.classes} class boxes, ${count.objects} objects, ${count.names} pictures of names and objects, ${count.lines} single lines), and ${count.umlLines} typed lines of a class box.` : ''));

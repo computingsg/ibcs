@@ -32,6 +32,11 @@
 //   9. a marked question of the stairs links to the fresh questions of its kind
 // With "labs" it walks both labs to the end, with wrong taps on the way, and compares what the page says with
 // what the searches and sorts do.
+// With "uml" it draws every class box that the pages of Blk B3 print, and objects, names with arrows and single
+// lines, through site/uml.js on a page of the site, in light and in dark, at 900, 390, 360 and 320 px. Each picture
+// must show what its data says: every line, sign, underline, blank, letter and arrow. Its words are 12 px or more,
+// and a picture that is wider than its place slides in its frame, which the keyboard can then reach.
+// A marked flat or party that shows class diagrams in its model answers gets the same look at each of them.
 // With "phone" it opens every page, every set of fresh questions and every lab at the width of a small phone
 // (320 px) and of a common one (390 px), and checks that nothing makes the page wider than the screen. A row or
 // a table that is too wide must scroll inside its own box.
@@ -47,6 +52,7 @@ const DATA = path.join(ROOT, 'books', 'site', 'data');
 const SIMS = require(path.join(ROOT, 'books', 'site', 'sims.js'));
 const FRESH = require(path.join(ROOT, 'books', 'site', 'fresh.js'));
 const CHART = require(path.join(ROOT, 'books', 'site', 'chart.js'));
+const UML = require(path.join(ROOT, 'books', 'site', 'uml.js'));
 const INDEX = JSON.parse(fs.readFileSync(path.join(DATA, 'index.json'), 'utf8'));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8' };
 
@@ -76,10 +82,13 @@ const trapText = (f, t) => Array.isArray(t.v) ? t.v.join(' ') : String(t.v);
 const plain = s => String(s).split(/(`[^`]+`|\*\*[^*]+\*\*)/).map(bit => /^`[^`]+`$/.test(bit) ? bit.slice(1, -1) : /^\*\*[^*]+\*\*$/.test(bit) ? bit.slice(2, -2).replace(/`/g, '') : bit).join('');
 const exactSays = c => (c.lists ? ' · ' + c.lists + (c.lists === 1 ? ' row' : ' rows') + ' typed as a list, with brackets and quotes: right' : '') + (c.nearly ? ' · ' + c.nearly + (c.nearly === 1 ? ' answer' : ' answers') + ' without capitals and spaces: nearly' : '') + (c.curly ? ' · ' + c.curly + (c.curly === 1 ? ' answer' : ' answers') + ' in curly quotes: right' : '') +
   (c.codes ? ' · ' + c.codes + (c.codes === 1 ? ' line' : ' lines') + ' of code in small letters: nearly' : '') + (c.lows ? ' · ' + c.lows + (c.lows === 1 ? ' trap' : ' traps') + ' of a line of code in small letters: its hint' : '') + (c.spaced ? ' · ' + c.spaced + (c.spaced === 1 ? ' line' : ' lines') + ' of code with other spaces: right' : '') +
-  (c.joined ? ' · ' + c.joined + ' with two words run together: wrong' : '') + (c.split ? ' · ' + c.split + ' with a space inside a sign: wrong' : '') + (c.quoted ? ' · ' + c.quoted + ' with a space put inside quotes: wrong' : '');
+  (c.joined ? ' · ' + c.joined + ' with two words run together: wrong' : '') + (c.split ? ' · ' + c.split + ' with a space inside a sign: wrong' : '') + (c.quoted ? ' · ' + c.quoted + ' with a space put inside quotes: wrong' : '') +
+  (c.umlSpaced ? ' · ' + c.umlSpaced + ' lines of a class box with other spaces round colons, or with none: right' : '') + (c.umlWrong ? ' · ' + c.umlWrong + ' with a space inside a name, as words that are no line, or as a trap with a real minus sign or a dash for its minus: wrong, each with its hint' : '');
 const NEARLY = 'Nearly. Here the capital letters and the spaces count. Check each one.';   // as in site/book.js
 const NEARLY_CODE = 'Nearly. In code the capital letters count. Check each one.';              // as in site/book.js
 const NEARLY_SPACE = 'Nearly. Check the spaces. They count between two words, inside quotes, and inside a sign such as !=.';   // as in site/book.js
+const NEARLY_UML = 'Nearly. In a class box the capital letters count. Check each one.';   // as in site/book.js, for a typed line of a class box
+const NEARLY_UML_SPACE = 'Nearly. Check the spaces: a space inside a name or a type cuts it in two.';   // as in site/book.js
 const QUOTED = /("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/;   // text in quotes, for split()
 const fieldsOf = item => { const out = []; item.parts.forEach((p, pi) => p.mk.forEach((mk, mi) => (mk.f || []).forEach((f, fi) => out.push({ fk: pi + '.' + mi + '.' + fi, key: pi + '.' + mi, f, mk })))); return out; };
 const sel = id => '[id="' + id + '"]';
@@ -172,7 +181,7 @@ async function trapsAndWrongs(page, items, count) {
           await type(page, id, x, near);
           await page.locator(sel(id) + ' .btn.check').click();
           const hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
-          if (!hints.includes(NEARLY_CODE)) throw new Error(id + ' ' + x.fk + ': "' + near + '" did not bring up the hint for capital letters in code: ' + JSON.stringify(hints));
+          if (!hints.includes(x.f.uml ? NEARLY_UML : NEARLY_CODE)) throw new Error(id + ' ' + x.fk + ': "' + near + '" did not bring up the hint for capital letters in code: ' + JSON.stringify(hints));
           count.codes = (count.codes || 0) + 1;
           await again();
         }
@@ -210,9 +219,38 @@ async function trapsAndWrongs(page, items, count) {
           await page.locator(sel(id) + ' .btn.check').click();
           if (!(await page.locator(sel(id) + ' .fld.no').count())) throw new Error(id + ' ' + x.fk + ': the line "' + wrong + '" was marked right, and its spaces are not those of code (' + what + ')');
           const hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
-          if (!hints.includes(NEARLY_SPACE)) throw new Error(id + ' ' + x.fk + ': "' + wrong + '" did not bring up the hint for spaces in code: ' + JSON.stringify(hints));
+          if (!hints.includes(x.f.uml ? NEARLY_UML_SPACE : NEARLY_SPACE)) throw new Error(id + ' ' + x.fk + ': "' + wrong + '" did not bring up the hint for spaces in code: ' + JSON.stringify(hints));
           count[what] = (count[what] || 0) + 1;
           await again();
+        }
+        // a typed line of a class box. Spaces round a colon, a comma and a bracket do not count, and no space at all is
+        // right too. A space inside a name is wrong, and the page says that only the spaces differ. A minus sign of any
+        // kind, and the dash that a phone may put for it, is the keyboard's minus. Words that are no line of a class box bring the hint that says how a line reads
+        if (x.f.uml) {
+          const shown = x.f.d;
+          for (const v of [shown.replace(/\s*:\s*/g, '   :   '), shown.replace(/\s+/g, ''), shown.replace(/\s+/g, ' ').replace(/ ?: ?/g, ':')]) {
+            for (const y of all) await type(page, id, y, right(y.f));
+            await type(page, id, x, v);
+            await page.locator(sel(id) + ' .btn.check').click();
+            if (await page.locator(sel(id) + ' .fld.no').count()) throw new Error(id + ' ' + x.fk + ': the line of a class box "' + v + '" with other spaces was marked wrong');
+            count.umlSpaced = (count.umlSpaced || 0) + 1;
+            await page.locator(sel(id) + ' .btn.link').click();
+          }
+          const name = /[A-Za-z_]{4,}/.exec(shown)[0], cut = shown.replace(name, name.slice(0, 2) + ' ' + name.slice(2));
+          const wrongs = [[cut, NEARLY_UML_SPACE, 'a space inside the name ' + name], ['the machine weighs things', UML.NOT_A_LINE, 'words that are no line of a class box']];
+          const minus = (x.f.t || []).find(t => t.v[0] === '-');
+          // the page's loose reading of a trap knows the real minus sign; the dash that a phone's keyboard may put for a minus is read only by plain() of site/uml.js
+          if (minus) wrongs.push(['\u2212 ' + minus.v.slice(1), plain(minus.say), 'a trap typed with a real minus sign'], ['\u2013' + minus.v.slice(1), plain(minus.say), 'a trap typed with a dash for its minus sign']);
+          for (const [v, hint, what] of wrongs) {
+            for (const y of all) await type(page, id, y, right(y.f));
+            await type(page, id, x, v);
+            await page.locator(sel(id) + ' .btn.check').click();
+            if (!(await page.locator(sel(id) + ' .fld.no').count())) throw new Error(id + ' ' + x.fk + ': "' + v + '" was marked right (' + what + ')');
+            const hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
+            if (!hints.includes(hint)) throw new Error(id + ' ' + x.fk + ': "' + v + '" did not bring up its hint (' + what + '): ' + JSON.stringify(hints));
+            count.umlWrong = (count.umlWrong || 0) + 1;
+            await again();
+          }
         }
       }
       const quoted = x.f.a.find(a => /["']/.test(a));
@@ -288,17 +326,154 @@ const CODE_CUT = () => {
   });
   return out;
 };
+// ---------- class boxes, object boxes, names and their objects (site/uml.js) ----------
+// what each picture inside "scope" shows now: its lines, signs, underlines, blanks, letters and arrows, the size of
+// its smallest words, and whether it fits its frame
+const UML_SHOWN = scope => [...document.querySelectorAll(scope + ' .um1')].map(fig => {
+  const frame = fig.querySelector('.umpic'), px = e => parseFloat(getComputedStyle(e).fontSize);
+  const texts = [...fig.querySelectorAll('.ucn, .umt, .uval, .uon, .untag, .usg, .ulet')].filter(e => e.getClientRects().length);
+  const under = e => !!e && getComputedStyle(e).textDecorationLine.includes('underline');
+  const lineOf = li => ({ letter: li.querySelector('.ulet') ? li.querySelector('.ulet').textContent : '', sign: li.querySelector('.usg') ? li.querySelector('.usg').textContent : '',
+    said: li.querySelector('.usg') ? li.querySelector('.usg').getAttribute('role') + ': ' + li.querySelector('.usg').getAttribute('aria-label') : '',
+    text: li.querySelector('.umt') ? li.querySelector('.umt').textContent : null, under: under(li.querySelector('.umt')), gap: li.classList.contains('gap'), on: li.classList.contains('on'), none: li.classList.contains('none'),
+    hidden: [...li.querySelectorAll('.vh')].map(v => v.textContent).join(''), value: li.querySelector('.uval') ? li.querySelector('.uval').textContent : li.querySelector('.ubl') ? null : undefined,
+    blank: li.querySelector('.ubl, .uwr') ? li.querySelector('.ubl, .uwr').getAttribute('role') + ': ' + li.querySelector('.ubl, .uwr').getAttribute('aria-label') : '' });
+  const boxOf = o => ({ head: o.querySelector('.uon').textContent, headUnder: under(o.querySelector('.uon')), label: o.getAttribute('aria-label') || '', rows: [...o.querySelectorAll('.upart > li')].map(lineOf) });
+  const pic = fig.querySelector('.unames'), b = pic ? pic.getBoundingClientRect() : null;
+  const tags = pic ? [...pic.querySelectorAll('.untag')] : [], objs = pic ? [...pic.querySelectorAll('.unobjs > .uobj')] : [];
+  const f = frame.getBoundingClientRect(), cls = fig.querySelector('.ucls');
+  return {
+    kind: (fig.className.match(/um-(\w+)/) || [])[1], cap: fig.querySelector('figcaption') ? fig.querySelector('figcaption').textContent : '',
+    role: frame.getAttribute('role'), label: frame.getAttribute('aria-label'),
+    least: Math.min(...texts.map(px)), over: frame.scrollWidth - frame.clientWidth, tab: frame.getAttribute('tabindex'),
+    slide: getComputedStyle(fig.querySelector('.fcslide')).display !== 'none', right: Math.round(f.right), screen: document.documentElement.clientWidth,
+    cut: [...fig.querySelectorAll('.useg')].filter(x => x.getClientRects().length > 1).map(x => x.textContent),
+    name: cls ? (cls.querySelector('.ucn') ? cls.querySelector('.ucn').textContent : null) : undefined,
+    nameGap: cls && cls.querySelector('.uhead .uwr') ? cls.querySelector('.uhead .uwr').getAttribute('role') + ': ' + cls.querySelector('.uhead .uwr').getAttribute('aria-label') : '',
+    parts: cls ? [...cls.querySelectorAll(':scope > .upart')].map(ul => ({ label: ul.getAttribute('role') + ': ' + ul.getAttribute('aria-label'), lines: [...ul.children].map(lineOf) })) : [],
+    line: fig.querySelector('.uline') ? lineOf(fig.querySelector('.uline')) : undefined,
+    objects: [...fig.querySelectorAll('.uobj')].map(boxOf),
+    names: tags.map(t => t.textContent), namesLabel: pic ? pic.querySelector('.untags').getAttribute('role') + ': ' + pic.querySelector('.untags').getAttribute('aria-label') : '',
+    arrows: pic ? [...pic.querySelectorAll('.ua-line')].map(l => {
+      const i = Number(l.getAttribute('data-from')), j = Number(l.getAttribute('data-to')), t = tags[i].getBoundingClientRect(), o = objs[j].getBoundingClientRect();
+      const tip = l.nextElementSibling.getAttribute('points').split(' ').map(Number);
+      const x0 = Number(l.getAttribute('x1')) + b.left, y0 = Number(l.getAttribute('y1')) + b.top, x1 = tip[0] + b.left, y1 = tip[1] + b.top;
+      return { from: i, to: j, starts: x0 >= t.right && x0 <= t.right + 8 && y0 >= t.top && y0 <= t.bottom, ends: x1 <= o.left && x1 >= o.left - 6 && y1 >= o.top && y1 <= o.bottom, long: Math.round(x1 - x0) };
+    }) : [],
+    words: pic ? [...pic.querySelectorAll('.uwords li')].map(li => li.textContent) : [], wordsHidden: pic ? pic.querySelector('.uwords').classList.contains('vh') : true,
+  };
+});
+// a picture of the data against what the page shows
+function umlSame(it, g, where) {
+  const no = say => { throw new Error(where + ': ' + say); };
+  const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', listOf = part => typeof part === 'number' ? Array(part).fill(null) : part;
+  if (!g) no('it is not drawn');
+  if (g.kind !== it.k) no('drawn as "' + g.kind + '", not as "' + it.k + '"');
+  if (g.cap !== (it.cap || '')) no('labelled "' + g.cap + '", not "' + (it.cap || '') + '"');
+  if (g.role !== 'group' || g.label !== (it.cap ? it.cap + '. ' : '') + UML.label(it)) no('its frame says of itself "' + g.role + ': ' + g.label + '"');
+  const member = (m, l, at) => {
+    const sign = { '+': ['+', 'plus'], '-': ['\u2212', 'minus'], '#': ['#', 'hash'] }[m.sign];   // a true minus in sight, and the name of each mark for a screen reader
+    if (l.sign !== sign[0] || l.said !== 'img: ' + sign[1]) no(at + ' shows the sign "' + l.sign + '" and says "' + l.said + '" for "' + m.sign + '"');
+    if (l.text !== m.text) no(at + ' reads "' + l.text + '", not "' + m.text + '"');
+    if (l.under !== m.static || (l.hidden.indexOf('underlined') >= 0) !== m.static) no(at + (m.static ? ' is static, and is not underlined in sight and in words' : ' is underlined, and is not static'));
+  };
+  const object = (o, b, at, label) => {
+    if (b.head !== (o.name == null ? '' : o.name + ' ') + ': ' + o.cls || !b.headUnder) no(at + ' is headed "' + b.head + '"' + (b.headUnder ? '' : ', not underlined'));
+    if (b.label !== label) no(at + ' says of itself "' + b.label + '", not "' + label + '"');
+    if (b.rows.length !== Math.max(o.rows.length, 1) || (!o.rows.length && !b.rows[0].none)) no(at + ' has ' + b.rows.length + ' rows for ' + o.rows.length);
+    o.rows.forEach((r, i) => {
+      const l = b.rows[i];
+      if (l.text !== r[0] + ' = ' || l.value !== r[1] || (r[1] === null && l.blank !== 'img: blank')) no(at + ', row ' + (i + 1) + ' shows "' + l.text + (l.value === null ? '(a blank that says "' + l.blank + '")' : l.value) + '", not "' + r[0] + ' = ' + (r[1] === null ? '(a blank)' : r[1]) + '"');
+      if (l.on !== (o.mark || []).includes(r[0]) || l.on !== (l.hidden.indexOf('marked') >= 0)) no(at + ', row ' + (i + 1) + ': its mark is not as the data says, in sight and in words');
+    });
+  };
+  if (it.k === 'class') {
+    const parts = [listOf(it.d.attrs), listOf(it.d.ops)];
+    if (g.name !== it.d.name || (it.d.name === null && g.nameGap !== 'img: the name is left out')) no('its name shows as ' + JSON.stringify(g.name));
+    if (g.parts.length !== 2 || g.parts[0].label !== 'list: Attributes' || g.parts[1].label !== 'list: Methods') no('its two parts say of themselves ' + JSON.stringify(g.parts.map(x => x.label)));
+    parts.forEach((list, pi) => {
+      const shown = g.parts[pi].lines;
+      if (shown.length !== Math.max(list.length, 1) || (!list.length && !shown[0].none)) no('part ' + (pi + 1) + ' has ' + shown.length + ' lines for ' + list.length);
+      list.forEach((m, i) => {
+        const key = 'ao'[pi] + (i + 1), l = shown[i], at = 'line ' + key, gap = !m || (it.hide || []).includes(key);
+        if (l.letter !== (it.letters ? LETTERS[(pi ? parts[0].length : 0) + i] : '')) no(at + ' has the letter "' + l.letter + '"');
+        if (l.gap !== gap || (gap && (l.text !== null || l.blank !== 'img: a line that is left out'))) no(at + (gap ? ' is not left out' : ' is left out'));
+        if (!gap) member(m, l, at);
+        if (l.on !== (it.mark || []).includes(key) || l.on !== (l.hidden.indexOf('marked') >= 0)) no(at + ': its mark is not as the data says, in sight and in words');
+      });
+    });
+  } else if (it.k === 'object') {
+    if (g.objects.length !== 1) no(g.objects.length + ' objects drawn');
+    object(it, g.objects[0], 'the object', '');
+  } else if (it.k === 'names') {
+    if (JSON.stringify(g.names) !== JSON.stringify(it.names) || g.namesLabel !== 'list: Names') no('its names show as ' + JSON.stringify(g.names));
+    if (g.objects.length !== it.objects.length) no(g.objects.length + ' objects drawn for ' + it.objects.length);
+    it.objects.forEach((o, i) => object(o, g.objects[i], 'object ' + (i + 1), 'Object ' + (i + 1) + ': ' + (o.name == null ? 'an object of class ' + o.cls : 'the object ' + o.name + ' of class ' + o.cls)));
+    const want = it.to.map((j, i) => [i, j]).filter(x => x[1] !== null);
+    if (JSON.stringify(g.arrows.map(a => [a.from, a.to])) !== JSON.stringify(want)) no('its arrows run ' + JSON.stringify(g.arrows.map(a => [a.from, a.to])) + ', not ' + JSON.stringify(want));
+    if (JSON.stringify(g.words) !== JSON.stringify(UML.inWords(it)) || !g.wordsHidden) no('its arrows in words are ' + JSON.stringify(g.words) + (g.wordsHidden ? '' : ', and they show beside the arrows'));
+  } else {
+    member(it.m, g.line, 'the line');
+  }
+}
+// The words of a picture are never under 12 px, and its frame never reaches past the screen. No piece of a line is cut
+// in two. A picture that does not fit slides in its frame: then the keyboard can reach the frame and a line under it
+// says so. One that fits has neither. Every arrow runs from its name to its object
+function umlFits(g, where) {
+  if (!(g.least >= 12)) throw new Error(where + ': its smallest words are ' + g.least + ' px high');
+  if (g.right > g.screen + 1) throw new Error(where + ': its frame reaches ' + g.right + ' px on a screen of ' + g.screen + ' px');
+  if (g.cut.length) throw new Error(where + ': a piece of a line is cut in two: ' + g.cut.join(' · '));
+  const slides = g.over > 1;
+  if (slides !== (g.tab === '0') || slides !== g.slide) throw new Error(where + ': the picture ' + (slides ? 'slides' : 'fits') + ' in its frame, but the frame ' + (g.tab === '0' ? 'can' : 'cannot') + ' be reached with the keyboard and the line about sliding ' + (g.slide ? 'shows' : 'does not show'));
+  g.arrows.forEach(a => { if (!a.starts || !a.ends || a.long < 20) throw new Error(where + ': the arrow of name ' + (a.from + 1) + ' does not run from its name to object ' + (a.to + 1) + ' (' + JSON.stringify(a) + ')'); });
+  return slides;
+}
+// every picture that a marked item shows in its model answers, against the data
+async function umlsMarked(page, items, name) {
+  let n = 0;
+  for (const [id, item] of items) {
+    const want = [].concat(...item.parts.map(p => [].concat(...(p.show || []).filter(b => b.t === 'uml').map(b => b.items))));
+    if (!want.length) continue;
+    const got = await page.evaluate(UML_SHOWN, sel(id));
+    if (got.length !== want.length) throw new Error(name + ' ' + id + ': ' + got.length + ' class diagrams drawn for ' + want.length);
+    want.forEach((it, i) => { umlSame(it, got[i], name + ' ' + id + ', class diagram ' + (i + 1)); umlFits(got[i], name + ' ' + id + ', class diagram ' + (i + 1)); });
+    n += want.length;
+  }
+  return n;
+}
+// a frame that slides can be slid with the keyboard alone, and at its end the picture's last column is in view
+async function umlSlides(page, where) {
+  const frames = page.locator('.um1.slides .umpic');
+  const n = await frames.count();
+  for (let i = 0; i < n; i++) {
+    const frame = frames.nth(i);
+    await frame.focus();
+    for (let k = 0; k < 4; k++) await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(250);
+    const moved = await frame.evaluate(f => f.scrollLeft);
+    if (!(moved > 0)) throw new Error(where + ': picture ' + (i + 1) + ' that slides does not move with the arrow keys');
+    const far = await frame.evaluate(f => { f.scrollLeft = f.scrollWidth; const c = f.firstElementChild.getBoundingClientRect(), b = f.getBoundingClientRect(); const out = [Math.round(c.right), Math.round(b.right)]; f.scrollLeft = 0; return out; });
+    if (far[0] > far[1] + 1) throw new Error(where + ': at the end of the slide the picture still runs ' + (far[0] - far[1]) + ' px past its frame');
+  }
+  return n;
+}
+
 // a page with every answer, table and model showing, at the two widths of a phone. The test "phone" opens pages
 // that are not marked yet, so it cannot see what a marked question shows.
 async function narrow(page, name) {
   const size = page.viewportSize();
-  for (const width of [320, 390]) {
+  const pictures = await page.locator('.um1').count();   // class diagrams in the model answers: a third width, and a look at each
+  for (const width of pictures ? [320, 360, 390] : [320, 390]) {
     await page.setViewportSize({ width, height: 800 });
     await page.waitForTimeout(120);
     const wide = await page.evaluate(TOO_WIDE);
     if (wide.length) throw new Error(name + ': marked, at ' + width + ' px, the page is wider than the screen: ' + wide.join(' · '));
     const cut = await page.evaluate(CODE_CUT);
     if (cut.length) throw new Error(name + ': marked, at ' + width + ' px, code in a table is cut inside a word: ' + cut.slice(0, 6).join(' · '));
+    if (pictures) {
+      (await page.evaluate(UML_SHOWN, 'body')).forEach((g, i) => umlFits(g, name + ': marked, at ' + width + ' px, class diagram ' + (i + 1)));
+      if (width === 320) await umlSlides(page, name + ': marked, at 320 px');
+    }
   }
   await page.setViewportSize(size);
 }
@@ -336,6 +511,7 @@ async function narrow(page, name) {
     if (!(await page.locator('#confirm .chop:not(.off)').count())) throw new Error(code + ': no stamp');
     const cans = await page.locator('#confirm table.t').nth(1).locator('tbody tr td:last-child').allInnerTexts();
     if (cans.length !== data.can.length || cans.some(c => c !== 'can teach it')) throw new Error(code + ': the "I can" rows say ' + cans.join(', '));
+    const diagrams = await umlsMarked(page, itemsOf(data), code);
     await narrow(page, code);
     await page.reload({ waitUntil: 'networkidle' });
     if ((await cellOf(page, 'The stairs', 2)) !== want.stairs + ' of ' + want.stairs || !(await page.locator('#confirm .window.lit').count())) throw new Error(code + ': the marks were lost on a reload');
@@ -350,7 +526,8 @@ async function narrow(page, name) {
     if (after !== '0 of ' + want.stairs) throw new Error(code + ': wrong answers show ' + after + ' on the stairs');
     await page.context().close();
     const blanks = itemsOf(data).reduce((n, x) => n + fieldsOf(x[1]).length, 0);
-    console.log(code + '  full marks ' + rows.map(r => r[1]).join(' + ') + ' · ' + blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' items wrong, then shown, no marks' + exactSays(count));
+    console.log(code + '  full marks ' + rows.map(r => r[1]).join(' + ') + ' · ' + blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' items wrong, then shown, no marks' + exactSays(count) +
+      (diagrams ? ' · ' + diagrams + ' class diagrams in the model answers: as the data says, words of 12 px or more at 320, 360 and 390 px' : ''));
   }
 
   // ---------- a block party ----------
@@ -367,6 +544,7 @@ async function narrow(page, name) {
     // 1. all right
     let page = await open('?u=' + code);
     await all(page);
+    await umlsMarked(page, itemsOf(data), code);   // class diagrams in the model answers, as the data says
     if ((await cellOf(page, slRow, 2)) !== data.marks.sl + ' of ' + data.marks.sl) throw new Error(code + ': SL marks show ' + await cellOf(page, slRow, 2));
     if (hl.length && (await cellOf(page, hlRow, 2)) !== data.marks.hl + ' of ' + data.marks.hl) throw new Error(code + ': HL marks show ' + await cellOf(page, hlRow, 2));
     let w = await wins(page);
@@ -642,10 +820,20 @@ async function narrow(page, name) {
         count.questions++;
         count.blanks += fieldsOf(q).length;
       };
+      // every class box, object and picture of names in the stem of the question shows what its data says
+      const diagrams = async (q, n) => {
+        const want = [].concat(...q.stem.filter(b => b.t === 'uml').map(b => b.items));
+        if (!want.length) return;
+        const got = await page.evaluate(UML_SHOWN, box + ' .stem');
+        if (got.length !== want.length) throw new Error(at + ' No. ' + n + ': ' + got.length + ' class diagrams drawn for ' + want.length);
+        want.forEach((it, i) => { umlSame(it, got[i], at + ' No. ' + n + ', class diagram ' + (i + 1)); umlFits(got[i], at + ' No. ' + n + ', class diagram ' + (i + 1)); });
+        count.diagrams = (count.diagrams || 0) + want.length;
+      };
       // No. 1: the answers of site/fresh.js earn every mark
       if ((await no()) !== 'No. 1 of ' + k.of) throw new Error(at + ': it starts at ' + await no());
       let q = FRESH.make(code, k.id, 1);
       await charts(q, 1);
+      await diagrams(q, 1);
       const words = async () => (await page.locator(box + ' .stem, ' + box + ' .phead, ' + box + ' .fld > span:first-child').allInnerTexts()).join(' | ');
       const first = await words();
       await full(q, 1);
@@ -913,8 +1101,91 @@ async function narrow(page, name) {
     console.log('phone     ' + count + ' page views at 320 and 390 px (flats, parties, fresh questions, labs, the landing page): nothing is wider than the screen, and no code in a table is cut inside a word' + (charts.drawn ? ' · ' + charts.drawn + ' flowcharts with words of 9 px or more, ' + charts.slide + ' of them slide in their frames (' + charts.keys + ' moved with the keyboard)' : ''));
   }
 
+  // ---------- the kit of class diagrams ----------
+  // The pictures to draw: every class box that the pages of Blk B3 print (typeset/gen), plain, with letters, with
+  // lines left out and with marks; a box to fill in; objects with values and with blanks; names with arrows that
+  // share an object, cross, or are left out; and members set alone.
+  function umlSamples() {
+    const dir = path.join(ROOT, 'books', 'typeset', 'gen'), boxes = [];
+    const walk = x => {
+      if (Array.isArray(x)) { x.forEach(walk); return; }
+      if (!x || typeof x !== 'object') return;
+      const members = Array.isArray(x.attrs) && Array.isArray(x.ops) ? x.attrs.concat(x.ops) : null;
+      if (members && members.length && members.every(m => m && typeof m.text === 'string' && typeof m.sign === 'string')) { boxes.push(x); return; }
+      Object.keys(x).forEach(k => walk(x[k]));
+    };
+    fs.readdirSync(dir).filter(f => /^b3-.*\.json$/.test(f)).sort().forEach(f => walk(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))));
+    if (boxes.length < 10) throw new Error('uml: only ' + boxes.length + ' class boxes of the pages were found in typeset/gen');
+    const blocks = boxes.map((d, i) => ({ t: 'uml', items: [{ k: 'class', d, letters: i % 2 === 0 }].concat(i % 3 === 0 && d.attrs.length > 1 && d.ops.length ?
+      [{ k: 'class', d, letters: true, hide: ['a1', 'o' + d.ops.length], mark: ['a2'], cap: 'With two lines left out' }] : []) }));
+    const m = (sign, text, st) => ({ sign, text, static: !!st });
+    const all = [].concat(...boxes.map(d => d.attrs.concat(d.ops)));
+    const longest = all.slice().sort((a, b) => b.text.length - a.text.length)[0], shared = all.find(x => x.static) || m('+', 'count : int', true);
+    const one = boxes[0], values = ['1', '49', 'false', '"Rasa Sayang"', '60', '0'];
+    const object = (name, blanks) => ({ name, cls: one.name, rows: one.attrs.map((a, i) => [a.text.split(' ')[0], blanks ? null : values[i % values.length]]) });
+    blocks.push({ t: 'uml', items: [{ k: 'class', d: { name: null, attrs: 2, ops: 5 }, cap: 'A box to fill in' }, { k: 'class', d: { name: 'Token', attrs: [], ops: [m('-', 'check(code : String, tries : int, limits : int[]) : boolean'), m('#', 'reset() : void', true)] } }] });
+    blocks.push({ t: 'uml', items: [Object.assign({ k: 'object', mark: [one.attrs[0].text.split(' ')[0]] }, object('a', false)), Object.assign({ k: 'object' }, object(null, true)), { k: 'object', name: 'empty', cls: 'Nothing', rows: [] }] });
+    blocks.push({ t: 'uml', items: [{ k: 'names', names: ['rocket', 'boat', 'favourite'], objects: [object(null, false), object(null, true)], to: [0, 1, 0], cap: 'After line 3' }] });
+    blocks.push({ t: 'uml', items: [{ k: 'names', names: ['red', 'blue', 'self', 'other'], objects: [{ name: null, cls: 'Pail', rows: [['fish', '3']] }, { name: 'spare', cls: 'Pail', rows: [['fish', null]], mark: ['fish'] }], to: [1, 0, null, 0] },
+      { k: 'names', names: ['only'], objects: [{ name: null, cls: 'Pail', rows: [['fish', '0']] }], to: [0] }] });
+    blocks.push({ t: 'uml', items: [{ k: 'line', m: longest }, { k: 'line', m: shared }, { k: 'line', m: m('-', 'printTicket(text : String) : void'), cap: 'A private method' }] });
+    return blocks;
+  }
+  // the least contrast between the words, signs, letters and arrows of the pictures and what lies behind them
+  const UML_CONTRAST = () => {
+    const lum = c => { const v = c.match(/[\d.]+/g).map(Number).slice(0, 3).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+    const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const behind = e => { for (let a = e; a; a = a.parentElement) { const c = getComputedStyle(a).backgroundColor; if (c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c; } return 'rgb(255, 255, 255)'; };
+    const out = [];
+    document.querySelectorAll('.um1 .ucn, .um1 .umt, .um1 .uval, .um1 .uon, .um1 .untag, .um1 .ulet, .um1 .usg').forEach(e => out.push(ratio(getComputedStyle(e).color, behind(e))));
+    document.querySelectorAll('.um1 .ua-line').forEach(e => out.push(ratio(getComputedStyle(e).stroke, behind(e.closest('.umpic')))));
+    document.querySelectorAll('.um1 .ucls, .um1 .uobj').forEach(e => out.push(ratio(getComputedStyle(e).borderTopColor, behind(e.parentElement))));
+    return Math.min(...out);
+  };
+  async function umlKit() {
+    const blocks = umlSamples(), count = { pictures: 0, views: 0, slides: 0, least: 99, contrast: 99, arrows: 0, lines: 0 };
+    blocks.forEach((b, i) => { try { UML.check(b); } catch (e) { throw new Error('uml: sample ' + (i + 1) + ' is not a block that site/uml.js draws: ' + e.message); } });
+    for (const scheme of ['light', 'dark']) {
+      const page = await open('', { colorScheme: scheme });
+      await page.evaluate(list => {
+        const wrap = document.querySelector('.wrap');
+        wrap.textContent = '';
+        wrap.className = 'wrap blk-B3';
+        list.forEach((block, i) => {
+          const q = document.createElement('div'), shows = document.createElement('div'), box = document.createElement('div');
+          q.className = 'q'; q.id = 'kit-' + i; shows.className = 'shows'; box.className = 'umwrap';
+          box.appendChild(window.SSBD_UML.draw(block)); shows.appendChild(box); q.appendChild(shows); wrap.appendChild(q);
+        });
+      }, blocks);
+      for (const width of [900, 390, 360, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.waitForTimeout(150);
+        const wide = await page.evaluate(TOO_WIDE);
+        if (wide.length) throw new Error('uml: ' + scheme + ', at ' + width + ' px, the page is wider than the screen: ' + wide.join(' · '));
+        for (let i = 0; i < blocks.length; i++) {
+          const got = await page.evaluate(UML_SHOWN, sel('kit-' + i));
+          if (got.length !== blocks[i].items.length) throw new Error('uml: sample ' + (i + 1) + ': ' + got.length + ' pictures drawn for ' + blocks[i].items.length);
+          blocks[i].items.forEach((it, k) => {
+            const where = 'uml: ' + scheme + ', at ' + width + ' px, sample ' + (i + 1) + ', picture ' + (k + 1);
+            umlSame(it, got[k], where);
+            if (umlFits(got[k], where)) count.slides++;
+            count.least = Math.min(count.least, got[k].least);
+            count.views++;
+            if (width === 900 && scheme === 'light') { count.pictures++; count.arrows += got[k].arrows.length; count.lines += got[k].parts.reduce((n, x) => n + x.lines.filter(l => l.text !== null).length, 0); }
+          });
+        }
+        if (width === 320) { if (!(await umlSlides(page, 'uml: ' + scheme + ', at 320 px'))) throw new Error('uml: no picture of the kit slides at 320 px, so the sliding was not tried'); }
+        count.contrast = Math.min(count.contrast, await page.evaluate(UML_CONTRAST));
+      }
+      await page.context().close();
+    }
+    if (count.contrast < 4.5) throw new Error('uml: the least contrast of words, signs, letters, edges and arrows is ' + count.contrast.toFixed(2) + ' to 1');
+    console.log('uml       ' + count.pictures + ' pictures of the kit (' + count.lines + ' lines of class boxes, ' + count.arrows + ' arrows), light and dark, at 900, 390, 360 and 320 px: each shows what its data says · words of ' + count.least.toFixed(1) +
+      ' px or more · ' + count.slides + ' of ' + count.views + ' views slide in their frames, and the keyboard slides them · least contrast ' + count.contrast.toFixed(1) + ' to 1');
+  }
+
   const asked = process.argv.slice(2).map(a => a.toUpperCase());
-  const ALONE = ['FRESH', 'LABS', 'PHONE'];                            // these ask for that test alone ("fresh" for all flats or for the ones named)
+  const ALONE = ['FRESH', 'LABS', 'PHONE', 'UML'];                     // these ask for that test alone ("fresh" for all flats or for the ones named)
   const only = ALONE.some(a => asked.includes(a));
   const named = asked.filter(a => !ALONE.includes(a));
   const wanted = code => only ? false : !asked.length || asked.includes(code);
@@ -922,6 +1193,7 @@ async function narrow(page, name) {
     for (const o of INDEX.open) if (asked.includes('FRESH') ? !named.length || named.includes(o.code) : !asked.length) await fresh(o.code, o.door);
     if (asked.includes('LABS') || !asked.length) await labs();
     if (asked.includes('PHONE') || !asked.length) await phone();
+    if (asked.includes('UML') || !asked.length) await umlKit();
     for (const o of INDEX.open) if (wanted(o.code)) await flat(o.code, o.door);
     for (const p of (INDEX.parties || [])) if (wanted(p.code)) await party(p.code, p.door);
     if (wanted('HOME')) await home();

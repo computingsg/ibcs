@@ -1,0 +1,1718 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B3.1.1",
+ "door": "B3-0101",
+ "block": "B3",
+ "floor": 1,
+ "flat": 1,
+ "title": "Why objects? Weighing up OOP",
+ "level": "SL and HL",
+ "pages": 4,
+ "goals": [
+  "say what an object is: what it remembers, and what it can do",
+  "read one job written twice: with lists and a function, and with a class",
+  "weigh what a class gives a program against what it costs",
+  "choose objects or a plain procedure for a job, and give the reason"
+ ],
+ "can": [
+  "say what an object is",
+  "read both programs",
+  "weigh gains and costs",
+  "choose, with a reason"
+ ],
+ "marks": {
+  "stairs": 35,
+  "doors": 6,
+  "letters": 2,
+  "flat": 43
+ },
+ "next": "B3.1.2",
+ "agak": [
+  {
+   "say": "Is the program with a class the shorter one?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "No. With its class, Program B is the longer one (question 1(c))."
+  },
+  {
+   "say": "One list is sorted. Is the report still right?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "No. The sort moves one list only (question 3)."
+  },
+  {
+   "say": "Something new joins. Which design changes less?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "the three lists",
+        "the class",
+        "it depends"
+       ],
+       "a": [
+        2
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "It depends on what joins. A new machine changes the program with a class less (question 4). A new value for every machine changes the lists less (question 5)."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The box of the claw, in each program",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "text",
+       "l": "in Program A",
+       "a": [
+        "boxes[1]"
+       ],
+       "d": "boxes[1]",
+       "code": true,
+       "t": [
+        {
+         "v": "boxes[2]",
+         "say": "The lists start at index 0. Where does the claw stand in `names`?"
+        },
+        {
+         "v": "coins[1]",
+         "say": "That is the coins in the box of the claw now. Which list says how many it can hold?"
+        },
+        {
+         "v": "names[1]",
+         "say": "That is the name of the claw. Its box is in another list."
+        },
+        {
+         "v": "boxes(1)",
+         "say": "An index goes in square brackets."
+        },
+        {
+         "v": "box[1]",
+         "say": "The list is called `boxes`: read line 2."
+        },
+        {
+         "v": "boxes[claw]",
+         "say": "A list takes a number as its index."
+        },
+        {
+         "v": "boxes[\"claw\"]",
+         "say": "A list takes a number as its index."
+        }
+       ],
+       "w": "long"
+      },
+      {
+       "k": "text",
+       "l": "in Program B",
+       "a": [
+        "claw.box"
+       ],
+       "d": "claw.box",
+       "code": true,
+       "t": [
+        {
+         "v": "claw.boxes",
+         "say": "The attribute is called `box`: read the card of the class."
+        },
+        {
+         "v": "claw.coins",
+         "say": "That is the coins in the box now. Which attribute says how many it can hold?"
+        },
+        {
+         "v": "box.claw",
+         "say": "The object comes first, then the dot, then its attribute."
+        },
+        {
+         "v": "claw.box()",
+         "say": "An attribute has no brackets. A method has them."
+        },
+        {
+         "v": "CoinMachine.box",
+         "say": "That asks the class. Each object keeps a box of its own: name the object."
+        },
+        {
+         "v": "claw[1]",
+         "say": "An object has no index. A dot reaches its attribute."
+        }
+       ],
+       "w": "long"
+      }
+     ]
+    }
+   ],
+   "why": "The claw is index 1 in every list. In Program B the object has a name, and the dot reaches its box. Both give 60."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 2,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The list that tells the helper which machine index 2 is",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the list",
+         "a": [
+          "names"
+         ],
+         "d": "names",
+         "code": true,
+         "t": [
+          {
+           "v": "boxes",
+           "say": "That list says how many coins each box can hold. Which list says what each machine is?"
+          },
+          {
+           "v": "coins",
+           "say": "That list holds the coins in each box now. Which list says what each machine is?"
+          },
+          {
+           "v": "name",
+           "say": "Nearly. Read the name of the list again, in line 1."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The call gives an index only. `names[2]` is \"chair\"."
+    },
+    {
+     "say": "How the method knows whose coins to change",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The object before the dot.** The call is made on `rocket`, so the method changes the coins of that object. \"It is called on rocket\" says the same."
+      }
+     ],
+     "p": "b",
+     "why": "In Python the method reaches the object as `self`. In Java, `coins` inside the method means the coins of this object."
+    },
+    {
+     "say": "The lines of each program in your language, and what the class does to the length",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Program A",
+         "a": 6,
+         "lo": 6,
+         "hi": 7,
+         "d": "6 in Python, 7 in Java",
+         "t": [
+          {
+           "v": 8,
+           "say": "Count without the blank lines."
+          },
+          {
+           "v": 9,
+           "say": "Count without the blank lines."
+          },
+          {
+           "v": 3,
+           "say": "The function and the call are lines of Program A too."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Program B with its class",
+         "a": 11,
+         "lo": 11,
+         "hi": 11,
+         "d": "11 in Python, 17 in Java",
+         "t": [
+          {
+           "v": 4,
+           "say": "That is Program B without its class. The title of its listing says how many more lines the class has."
+          },
+          {
+           "v": 7,
+           "say": "Program B with its class has the 4 lines of its listing, and the lines of its class as well."
+          },
+          {
+           "v": 13,
+           "say": "Program B with its class has the 4 lines of its listing, and the lines of its class as well."
+          },
+          {
+           "v": 20,
+           "say": "Program B with its class has the 4 lines of its listing, and the lines of its class as well."
+          }
+         ],
+         "also": [
+          [
+           17,
+           17
+          ]
+         ]
+        }
+       ],
+       "why": "Python: 6 lines, and 4 + 7 = 11. Java: 7 lines, and 4 + 13 = 17. Both counts must come from one language."
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "so the class makes the whole program",
+         "a": [
+          "longer",
+          "bigger",
+          "larger"
+         ],
+         "d": "longer",
+         "t": [
+          {
+           "v": "shorter",
+           "say": "Set your two counts side by side: which program has more lines?"
+          },
+          {
+           "v": "smaller",
+           "say": "Set your two counts side by side: which program has more lines?"
+          }
+         ],
+         "w": "long"
+        }
+       ],
+       "why": "The first guess is settled here: the program with a class is not the shorter one."
+      }
+     ],
+     "p": "c",
+     "rule": "One mark for the two counts, and one for the word."
+    }
+   ],
+   "tag": "where the job lives",
+   "keeps": "the job and the coin"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 2,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The two gaps under the programs, the two rows of numbers, and the box that is full",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "row 2, Program B",
+         "a": [
+          "claw.insert_coin()",
+          "claw.insertCoin();",
+          "claw.insertCoin()",
+          "claw.insert_coin();"
+         ],
+         "d": "Python: claw.insert_coin() · Java: claw.insertCoin();",
+         "code": true,
+         "t": [
+          {
+           "v": "insert_coin(1)",
+           "say": "That is the line of Program A, which stands beside the gap. Program B asks the object itself."
+          },
+          {
+           "v": "insertCoin(1);",
+           "say": "That is the line of Program A, which stands beside the gap. Program B asks the object itself."
+          },
+          {
+           "v": "insertCoin(1)",
+           "say": "That is the line of Program A, which stands beside the gap. Program B asks the object itself."
+          },
+          {
+           "v": "rocket.insert_coin()",
+           "say": "Program A says index 1 in this row. Read the list `names`: its indexes start at 0."
+          },
+          {
+           "v": "rocket.insertCoin();",
+           "say": "Program A says index 1 in this row. Read the list `names`: its indexes start at 0."
+          },
+          {
+           "v": "rocket.insertCoin()",
+           "say": "Program A says index 1 in this row. Read the list `names`: its indexes start at 0."
+          },
+          {
+           "v": "chair.insert_coin()",
+           "say": "Program A says index 1 in this row. Read the list `names`: its indexes start at 0."
+          },
+          {
+           "v": "chair.insertCoin();",
+           "say": "Program A says index 1 in this row. Read the list `names`: its indexes start at 0."
+          },
+          {
+           "v": "chair.insertCoin()",
+           "say": "Program A says index 1 in this row. Read the list `names`: its indexes start at 0."
+          },
+          {
+           "v": "claw.insert_coin(1)",
+           "say": "The object stands before the dot, so the brackets stay empty."
+          },
+          {
+           "v": "claw.insertCoin(1);",
+           "say": "The object stands before the dot, so the brackets stay empty."
+          },
+          {
+           "v": "claw.insertCoin(1)",
+           "say": "The object stands before the dot, so the brackets stay empty."
+          },
+          {
+           "v": "claw.insert_coin",
+           "say": "A call needs its brackets, even when they are empty."
+          },
+          {
+           "v": "claw.insertCoin",
+           "say": "A call needs its brackets, even when they are empty."
+          },
+          {
+           "v": "claw.insertCoin;",
+           "say": "A call needs its brackets, even when they are empty."
+          },
+          {
+           "v": "insert_coin(claw)",
+           "say": "In Program B the object comes first, then the dot, then the method."
+          },
+          {
+           "v": "insertCoin(claw);",
+           "say": "In Program B the object comes first, then the dot, then the method."
+          },
+          {
+           "v": "insertCoin(claw)",
+           "say": "In Program B the object comes first, then the dot, then the method."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "row 3, Program A",
+         "a": [
+          "insert_coin(0)",
+          "insertCoin(0);",
+          "insertCoin(0)",
+          "insert_coin(0);"
+         ],
+         "d": "Python: insert_coin(0) · Java: insertCoin(0);",
+         "code": true,
+         "t": [
+          {
+           "v": "rocket.insert_coin()",
+           "say": "That is the line of Program B, which stands beside the gap. Program A hands an index to a function."
+          },
+          {
+           "v": "rocket.insertCoin();",
+           "say": "That is the line of Program B, which stands beside the gap. Program A hands an index to a function."
+          },
+          {
+           "v": "rocket.insertCoin()",
+           "say": "That is the line of Program B, which stands beside the gap. Program A hands an index to a function."
+          },
+          {
+           "v": "insert_coin(1)",
+           "say": "Program B names the rocket in this row. Where does the rocket stand in the list `names`? Its indexes start at 0."
+          },
+          {
+           "v": "insertCoin(1);",
+           "say": "Program B names the rocket in this row. Where does the rocket stand in the list `names`? Its indexes start at 0."
+          },
+          {
+           "v": "insertCoin(1)",
+           "say": "Program B names the rocket in this row. Where does the rocket stand in the list `names`? Its indexes start at 0."
+          },
+          {
+           "v": "insert_coin(2)",
+           "say": "Program B names the rocket in this row. Where does the rocket stand in the list `names`? Its indexes start at 0."
+          },
+          {
+           "v": "insertCoin(2);",
+           "say": "Program B names the rocket in this row. Where does the rocket stand in the list `names`? Its indexes start at 0."
+          },
+          {
+           "v": "insertCoin(2)",
+           "say": "Program B names the rocket in this row. Where does the rocket stand in the list `names`? Its indexes start at 0."
+          },
+          {
+           "v": "insert_coin(rocket)",
+           "say": "The function takes an index, and an index is a number."
+          },
+          {
+           "v": "insertCoin(rocket);",
+           "say": "The function takes an index, and an index is a number."
+          },
+          {
+           "v": "insertCoin(rocket)",
+           "say": "The function takes an index, and an index is a number."
+          },
+          {
+           "v": "insert_coin(\"rocket\")",
+           "say": "The function takes an index, and an index is a number."
+          },
+          {
+           "v": "insertCoin(\"rocket\");",
+           "say": "The function takes an index, and an index is a number."
+          },
+          {
+           "v": "insertCoin(\"rocket\")",
+           "say": "The function takes an index, and an index is a number."
+          },
+          {
+           "v": "insert_coin()",
+           "say": "Program A must say which machine: the function takes an index."
+          },
+          {
+           "v": "insertCoin();",
+           "say": "Program A must say which machine: the function takes an index."
+          },
+          {
+           "v": "insertCoin()",
+           "say": "Program A must say which machine: the function takes an index."
+          },
+          {
+           "v": "coins[0]=coins[0]+1",
+           "say": "That is the line inside the function. The program calls the function, as its last line does."
+          },
+          {
+           "v": "coins[0]=coins[0]+1;",
+           "say": "That is the line inside the function. The program calls the function, as its last line does."
+          },
+          {
+           "v": "coins[0]+=1",
+           "say": "That is the line inside the function. The program calls the function, as its last line does."
+          },
+          {
+           "v": "coins[0]+=1;",
+           "say": "That is the line inside the function. The program calls the function, as its last line does."
+          },
+          {
+           "v": "coins[0]++;",
+           "say": "That is the line inside the function. The program calls the function, as its last line does."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "row 1: rocket, claw, chair",
+         "a": [
+          "9",
+          "12",
+          "50"
+         ],
+         "t": [
+          {
+           "v": [
+            "10",
+            "12",
+            "49"
+           ],
+           "say": "The lists start at index 0, so index 2 is the third machine. Program B names it."
+          },
+          {
+           "v": [
+            "9",
+            "13",
+            "49"
+           ],
+           "say": "The lists start at index 0, so index 2 is the third machine. Program B names it."
+          },
+          {
+           "v": [
+            "8",
+            "12",
+            "50"
+           ],
+           "say": "The worked example gave the rocket a coin already. Start from the row \"before the afternoon\"."
+          },
+          {
+           "v": [
+            "9",
+            "12",
+            "49"
+           ],
+           "say": "That is the row before the afternoon. Row 1 gives one machine a coin."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row 2: rocket, claw, chair",
+         "a": [
+          "9",
+          "13",
+          "50"
+         ],
+         "t": [
+          {
+           "v": [
+            "10",
+            "13",
+            "49"
+           ],
+           "say": "Read the two calls again: `insert_coin(2)` and `insert_coin(1)`. Neither is the rocket, which is index 0."
+          },
+          {
+           "v": [
+            "9",
+            "13",
+            "49"
+           ],
+           "say": "Each row starts from the row above it: the coin of row 1 stays in its box."
+          },
+          {
+           "v": [
+            "8",
+            "13",
+            "50"
+           ],
+           "say": "The worked example gave the rocket a coin already. Start from the row \"before the afternoon\"."
+          },
+          {
+           "v": [
+            "9",
+            "12",
+            "50"
+           ],
+           "say": "That is row 1 again. Row 2 gives one more coin: read its call in Program A."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "whose box is full now",
+         "a": [
+          "chair",
+          "thechair",
+          "chair's",
+          "thechair's",
+          "massagechair",
+          "themassagechair",
+          "themassagechair's"
+         ],
+         "d": "the chair",
+         "t": [
+          {
+           "v": "rocket",
+           "say": "A box is full when its coins reach the number in the list `boxes`. Compare the last row of the table with that list."
+          },
+          {
+           "v": "therocket",
+           "say": "A box is full when its coins reach the number in the list `boxes`. Compare the last row of the table with that list."
+          },
+          {
+           "v": "claw",
+           "say": "A box is full when its coins reach the number in the list `boxes`. Compare the last row of the table with that list."
+          },
+          {
+           "v": "theclaw",
+           "say": "A box is full when its coins reach the number in the list `boxes`. Compare the last row of the table with that list."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "coin",
+        "Program A",
+        "Program B",
+        "rocket",
+        "claw",
+        "chair"
+       ],
+       "rows": [
+        [
+         "1",
+         "`insert_coin(2)`",
+         "`chair.insert_coin()`",
+         "9",
+         "12",
+         "50"
+        ],
+        [
+         "2",
+         "`insert_coin(1)`",
+         "`claw.insert_coin()`",
+         "9",
+         "13",
+         "50"
+        ],
+        [
+         "3",
+         "`insert_coin(0)`",
+         "`rocket.insert_coin()`",
+         "10",
+         "13",
+         "50"
+        ]
+       ],
+       "cap": "The afternoon, in Python",
+       "stack": true
+      }
+     ],
+     "why": "The calls give the coins to the chair, then the claw, then the rocket: index 2, index 1, index 0. The chair now holds 50 coins, and its box holds 50.",
+     "rule": "One mark for each gap, one for the two rows of numbers, and one for the box that is full."
+    }
+   ],
+   "tag": "the program",
+   "keeps": "the three coins of the afternoon"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 2,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The three lists after the new line",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "`names`",
+         "a": [
+          "chair",
+          "claw",
+          "rocket"
+         ],
+         "t": [
+          {
+           "v": [
+            "rocket",
+            "claw",
+            "chair"
+           ],
+           "say": "That is the list before the new line. The line puts the names in alphabetical order."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "`boxes`",
+         "a": [
+          "40",
+          "60",
+          "50"
+         ],
+         "t": [
+          {
+           "v": [
+            "50",
+            "60",
+            "40"
+           ],
+           "say": "The new line names one list only: `names`. Nothing moves the other two."
+          },
+          {
+           "v": [
+            "40",
+            "50",
+            "60"
+           ],
+           "say": "The new line names one list only: `names`. Nothing moves the other two."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "`coins`",
+         "a": [
+          "10",
+          "13",
+          "50"
+         ],
+         "t": [
+          {
+           "v": [
+            "50",
+            "13",
+            "10"
+           ],
+           "say": "The new line names one list only: `names`. Nothing moves the other two."
+          },
+          {
+           "v": [
+            "9",
+            "12",
+            "49"
+           ],
+           "say": "The report comes at closing time, after the three coins of question 2."
+          },
+          {
+           "v": [
+            "8",
+            "12",
+            "49"
+           ],
+           "say": "The report comes at closing time, after the coin of the worked example and the three coins of question 2."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "index",
+        "0",
+        "1",
+        "2"
+       ],
+       "rows": [
+        [
+         "`names`",
+         "\"chair\"",
+         "\"claw\"",
+         "\"rocket\""
+        ],
+        [
+         "`boxes`",
+         "40",
+         "60",
+         "50"
+        ],
+        [
+         "`coins`",
+         "10",
+         "13",
+         "50"
+        ]
+       ],
+       "cap": "Program A after the new line"
+      }
+     ],
+     "why": "The sort moved one list and left the other two. Only the index joined them.",
+     "rule": "One mark for the names, and one for the two lists of numbers."
+    },
+    {
+     "say": "The box that is full, and the box that the report calls full",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "whose box is full",
+         "a": [
+          "chair",
+          "thechair",
+          "chair's",
+          "thechair's",
+          "massagechair",
+          "themassagechair",
+          "themassagechair's"
+         ],
+         "d": "the chair",
+         "t": [
+          {
+           "v": "rocket",
+           "say": "That is what the report says. Which machine took its fiftieth coin in question 2?"
+          },
+          {
+           "v": "therocket",
+           "say": "That is what the report says. Which machine took its fiftieth coin in question 2?"
+          },
+          {
+           "v": "claw",
+           "say": "A box is full when its coins reach the number in the list `boxes`. Look at the last row of question 2."
+          },
+          {
+           "v": "theclaw",
+           "say": "A box is full when its coins reach the number in the list `boxes`. Look at the last row of question 2."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "whose box the report calls full",
+         "a": [
+          "rocket",
+          "therocket",
+          "rocket's",
+          "therocket's",
+          "rocketride",
+          "therocketride",
+          "therocketride's"
+         ],
+         "d": "the rocket",
+         "t": [
+          {
+           "v": "chair",
+           "say": "Read the report: which line says 50 of 50?"
+          },
+          {
+           "v": "thechair",
+           "say": "Read the report: which line says 50 of 50?"
+          },
+          {
+           "v": "claw",
+           "say": "Read the report: which line says 50 of 50?"
+          },
+          {
+           "v": "theclaw",
+           "say": "Read the report: which line says 50 of 50?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The report reads \"rocket 50 of 50\". The name at index 2 is now the rocket, and the numbers at index 2 are still those of the chair."
+    },
+    {
+     "say": "The line of the report that is still true, and why that is only luck",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why it is luck.** The name of the claw is second before the sort and second after it. So it kept index 1 and still meets its own numbers.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the line that is still true",
+         "o": [
+          "chair 10 of 40",
+          "claw 13 of 60",
+          "rocket 50 of 50"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Before the sort, these two numbers stood with another name. Look at the last row of question 2."
+          },
+          {
+           "v": 2,
+           "say": "Before the sort, these two numbers stood with another name. Look at the last row of question 2."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Objects sorted by name give the right report, because each one carries its own numbers: chair 50 of 50, claw 13 of 60, rocket 10 of 40. The second guess is settled here."
+    }
+   ],
+   "tag": "the order of one list",
+   "keeps": "Program A and its report",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 2,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The lines of Program A that must change, and the one new line of Program B",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines of Program A that must change",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "In Program A a machine has three values, and each stands in a list of its own."
+          },
+          {
+           "v": 4,
+           "say": "The function works for any index, so it stays as it is. Count the lists."
+          },
+          {
+           "v": 2,
+           "say": "A machine has a name, a box and its coins. Each stands in a list of its own."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**One new line that makes the object**, with the name, 30 and 0 in this order: `weigher = CoinMachine(\"weigher\", 30, 0)` in Python, `CoinMachine weigher = new CoinMachine(\"weigher\", 30, 0);` in Java. Another name for the object is right too."
+      }
+     ],
+     "p": "a",
+     "why": "In Program A the lines 1, 2 and 3 change: each list gets one more value."
+    },
+    {
+     "say": "The message that points at the mistake, and what the other line is doing",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the program whose message points at the line with the mistake",
+         "o": [
+          "Program A",
+          "Program B"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Program A takes a list that is one value short without a word. Its message comes later."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**A line that uses the missing coins of the weigher**, however it is worded. Such as the line that gives the weigher a coin, or the line of the report. It asks for place 3 of the list `coins`, which is not there."
+      }
+     ],
+     "p": "b",
+     "why": "Program B stops at the line that makes the weigher: a `TypeError` in Python, and in Java the compiler refuses the program. Program A stops later, at a line that reads `coins[3]`: an `IndexError` in Python, an `ArrayIndexOutOfBoundsException` in Java."
+    }
+   ],
+   "tag": "one more machine",
+   "keeps": "both programs, the same row"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Predict",
+   "marks": 4,
+   "page": 3,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Your prediction: the program that changes in fewer lines this time",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the whole program that changes in fewer lines",
+         "o": [
+          "Program A",
+          "Program B"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Part (b) asks you to count the lines. Count them, then come back to this box."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The new or changed lines of each program",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Program A",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "One new list holds the days of all three machines."
+          },
+          {
+           "v": 0,
+           "say": "The days must stand somewhere. What does Program A need for them?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Program B with its class",
+         "a": 5,
+         "lo": 5,
+         "hi": 6,
+         "d": "5 in Python, 6 in Java",
+         "t": [
+          {
+           "v": 2,
+           "say": "Two kinds of line change: the lines that make the objects, and lines of the class. Add them."
+          },
+          {
+           "v": 3,
+           "say": "Two kinds of line change: the lines that make the objects, and lines of the class. Add them."
+          },
+          {
+           "v": 4,
+           "say": "Two kinds of line change: the lines that make the objects, and lines of the class. Add them."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "A: one new list. B: each of the three lines that make an object gets one more value, and the class changes in 2 lines (3 in Java)."
+    },
+    {
+     "say": "What the class gives, besides lines",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The values of one machine stay together.** Sorting cannot give a machine the numbers of another (question 3)."
+      },
+      {
+       "pt": "**A value that is left out is caught at once**, at the line that makes the object (question 4(b))."
+      },
+      {
+       "pt": "**Another true gain**, such as: a new machine is one line."
+      }
+     ],
+     "p": "c",
+     "why": "The third guess is settled here. A new machine changes the program with a class less (question 4). A new value for every machine changes the lists less.",
+     "rule": "Any two of these three gains earn the two marks."
+    }
+   ],
+   "tag": "one more value",
+   "keeps": "both programs, three machines"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The card of the pair at index 1, and one thing that it could do",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`tag`",
+         "a": 18,
+         "t": [
+          {
+           "v": 17,
+           "say": "That is the pair at index 0. The lists start at index 0, so index 1 is the second pair."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`repair`",
+         "a": [
+          "gluesole",
+          "\"gluesole\"",
+          "'gluesole'"
+         ],
+         "d": "\"glue sole\"",
+         "t": [
+          {
+           "v": "newheel",
+           "say": "That is the pair at index 0. The lists start at index 0, so index 1 is the second pair."
+          },
+          {
+           "v": "\"newheel\"",
+           "say": "That is the pair at index 0. The lists start at index 0, so index 1 is the second pair."
+          },
+          {
+           "v": "'newheel'",
+           "say": "That is the pair at index 0. The lists start at index 0, so index 1 is the second pair."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`price`",
+         "a": 12,
+         "t": [
+          {
+           "v": 8,
+           "say": "That is the pair at index 0. The lists start at index 0, so index 1 is the second pair."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Something that the pair does**, such as: mark itself ready, change its price, say what is still to pay. A fourth value, such as \"ready\", is something that it remembers. It does not earn this mark."
+      }
+     ],
+     "why": "The pair at index 1 is the second one: tag 18, \"glue sole\", 12. The card holds the three values together, and adds what the pair can do.",
+     "rule": "One mark for the tag and the repair, one for the price, and one for something that the pair does."
+    }
+   ],
+   "tag": "the notation",
+   "keeps": "the cobbler and the shoes"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 3,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Objects or a plain procedure for each job, with the reason",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**Because:** Every pair has its own tag, repair, price and state, and they change. The values of one pair must stay together.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "Cobbler: keep each pair up to date, ready or not",
+         "o": [
+          "objects",
+          "procedure"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Each pair keeps several values of its own, and they change from day to day."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Because:** One loop over the prices gives one total. Nothing is kept for later.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "Cobbler: add up today's prices",
+         "o": [
+          "objects",
+          "procedure"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The job gives one total, worked out once. What would an object have to remember afterwards?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Because:** One division: 10 sweets a bag. Nothing is kept for each bag.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "Party: share 240 sweets among 24 bags",
+         "o": [
+          "objects",
+          "procedure"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The job is one division, done once. What would a bag have to remember afterwards?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Because:** Every bag has its own contents, which grow, and the same things are done to every bag.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "Party: keep what each child's bag holds so far",
+         "o": [
+          "objects",
+          "procedure"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Every bag has contents of its own, and they grow. The same things are done to every bag."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A tick without a reason earns nothing. The other tick can earn the mark from a teacher, with a reason from the job: for example a plain list of lists for a party that happens once.",
+     "rule": "One mark for each row: the tick, with a reason that fits the job."
+    }
+   ],
+   "tag": "the job",
+   "keeps": "the choice: objects or not"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 8,
+   "page": 3,
+   "can": [
+    0,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Two attributes and one method of `House`",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Two attributes**, from: the name, the points, the captain."
+      },
+      {
+       "pt": "**One method.** Something that a house does, such as: add points, take points away, give its points. \"captain\" is not one."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "One advantage of the class over the two lists, for this program",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**An advantage is named.** Such as: the values of one house stay together, or each way of giving points is written once, or a house that is made without one of its values is caught at that line."
+      },
+      {
+       "pt": "**It is tied to this program.** The answer names the houses, the points or the captains."
+      }
+     ],
+     "p": "b",
+     "why": "A model answer: The name, the points and the captain of one house stay together. A third list for the captains could fall out of step with the other two."
+    },
+    {
+     "say": "One cost of writing the program again with a class",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A cost is named.** Such as: a class, a constructor and new names must be designed and written first, or a program that works must be written and tested again, or the prefect must learn to read a class."
+      },
+      {
+       "pt": "**It is developed.** The answer says what the cost means here, such as: more lines for only four houses, before anything runs."
+      }
+     ],
+     "p": "c",
+     "why": "A model answer: A class, a constructor and new names must be designed and written before anything runs: more lines for four houses."
+    },
+    {
+     "say": "Whether a script of six lines should get a class too",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A verdict, with a reason from the script.** Such as: no, because it is short, runs once and keeps nothing for later."
+      },
+      {
+       "pt": "**The other side, or what would change the verdict.** Such as: a class would be worth it if the script grew, or if other programs came to use it."
+      }
+     ],
+     "p": "d",
+     "why": "A model answer: No. The script is short, runs once and keeps nothing for later, so there is nothing for an object to remember and nothing to reuse. A class would add lines and names for no gain. It would be worth one only if the script grew, or if other programs came to use it."
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 5,
+   "form": "Gostan",
+   "marks": 2,
+   "page": 4,
+   "parts": [
+    {
+     "say": "Two things that would have to be true before the class is worth its extra lines",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**More machines will join the row**: each one is one line in Program B and three in Program A."
+      },
+      {
+       "pt": "**The lists will be sorted or put in another order**: then the values of one machine must stay together."
+      },
+      {
+       "pt": "**More people will change the program, so a value will be left out one day**: the class catches it at its line."
+      },
+      {
+       "pt": "**The machines will get more things to do**: each is written once in the class."
+      }
+     ],
+     "why": "Not this one: a new value for every machine. That change cost the class more lines (question 5).",
+     "rule": "Any two of these four things earn the two marks."
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Translate",
+   "marks": 2,
+   "page": 4,
+   "parts": [
+    {
+     "say": "Line 4 of Program B as a message: who receives it, and what it asks for",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "who receives it",
+         "a": [
+          "rocket",
+          "therocket",
+          "theobjectrocket",
+          "objectrocket",
+          "therocketobject",
+          "rocketobject",
+          "therocketride",
+          "rocketride",
+          "therocketmachine"
+         ],
+         "d": "the object `rocket`",
+         "t": [
+          {
+           "v": "coinmachine",
+           "say": "That is the class. The message goes to one object: read what stands before the dot."
+          },
+          {
+           "v": "theclass",
+           "say": "That is the class. The message goes to one object: read what stands before the dot."
+          },
+          {
+           "v": "theclasscoinmachine",
+           "say": "That is the class. The message goes to one object: read what stands before the dot."
+          },
+          {
+           "v": "insert_coin",
+           "say": "That is the message. The one who gets it stands before the dot."
+          },
+          {
+           "v": "insertcoin",
+           "say": "That is the message. The one who gets it stands before the dot."
+          },
+          {
+           "v": "themethod",
+           "say": "That is the message. The one who gets it stands before the dot."
+          },
+          {
+           "v": "insert_coin()",
+           "say": "That is the message. The one who gets it stands before the dot."
+          },
+          {
+           "v": "insertcoin()",
+           "say": "That is the message. The one who gets it stands before the dot."
+          },
+          {
+           "v": "programb",
+           "say": "The program holds the line. The message goes to one object: read what stands before the dot."
+          },
+          {
+           "v": "themachine",
+           "say": "Which machine? Line 4 names it before the dot."
+          },
+          {
+           "v": "claw",
+           "say": "Read line 4 of Program B again: which name stands before the dot?"
+          },
+          {
+           "v": "theclaw",
+           "say": "Read line 4 of Program B again: which name stands before the dot?"
+          },
+          {
+           "v": "chair",
+           "say": "Read line 4 of Program B again: which name stands before the dot?"
+          },
+          {
+           "v": "thechair",
+           "say": "Read line 4 of Program B again: which name stands before the dot?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "pt": "**To take one coin**: to add 1 to its own coins. That is the method `insert_coin`, or `insertCoin` in Java."
+      }
+     ],
+     "why": "Kay pictured objects as little computers. The caller does not reach into the coins: it asks."
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 4,
+   "parts": [
+    {
+     "say": "The poster: a question for it, a question against it, and why one case against is enough",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the question that speaks for the poster",
+         "a": 4,
+         "lo": 3,
+         "hi": 4,
+         "d": "4 (3 is right too)",
+         "t": [
+          {
+           "v": 5,
+           "say": "Look at your counts in question 5(b): which program changed in fewer lines there?"
+          },
+          {
+           "v": 1,
+           "say": "Question 1 counts lines. The poster speaks about changing a program."
+          },
+          {
+           "v": 2,
+           "say": "Question 2 changes no program: it runs both. The poster speaks about changing a program."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the question that speaks against it",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "Look at question 4(a): which program needed fewer lines for the new machine?"
+          },
+          {
+           "v": 3,
+           "say": "In question 3 the lists went wrong and objects would have stayed right. That speaks for classes."
+          },
+          {
+           "v": 1,
+           "say": "Question 1 counts lines. The poster speaks about changing a program."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**\"Always\" speaks about every case**, so one case against it shows that it is false. **And a poster that is true**, such as: \"Programs with classes are easier to change when more things of the same kind join.\""
+      }
+     ],
+     "why": "Question 4: a new machine is one line in B and three in A. Question 5: a new value for every machine is 1 line in A, and 5 or 6 in B. No number of cases for the poster can prove it."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A program with a class is shorter than one without.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A class adds lines. Here Program B with its class has 11 lines against 6 (17 against 7 in Java). The lines pay back when many objects are made or the program changes."
+    }
+   ]
+  },
+  {
+   "say": "Three lists hold a machine together as well as an object does.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Only the index joins the three lists. Sort one list, and each machine meets the numbers of another. An object carries its own values."
+    }
+   ]
+  },
+  {
+   "say": "With objects, every change to a program is easier.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Some changes are easier: a new machine is one line. Others are not: a new value for every machine changed 5 or 6 lines of Program B and 1 line of Program A."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.3.4",
+   "label": "Blk B2 #03-04 · Functions",
+   "marks": 1,
+   "page": 4,
+   "parts": [
+    {
+     "say": "What a class keeps in one place, besides the job",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The data that the job works on**: the values (attributes) of each machine."
+      }
+     ],
+     "why": "A function keeps the steps in one place. A class keeps the steps and the values that they work on."
+    }
+   ]
+  },
+  {
+   "from": "A3.2.4",
+   "label": "Blk A3 #02-04 · Rows of a table",
+   "marks": 1,
+   "page": 4,
+   "parts": [
+    {
+     "say": "What an object has that a row of a table has not",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Methods**: things that it can do. A row only holds values."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "relak": [
+  {
+   "say": "The riddle from the row: who remembers without a brain, and does without hands?",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "An object: a coin machine of Program B. It remembers (its attributes) and it can do (its methods)."
+    }
+   ]
+  }
+ ]
+}

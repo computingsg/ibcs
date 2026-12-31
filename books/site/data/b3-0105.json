@@ -1,0 +1,3223 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B3.1.5",
+ "door": "B3-0105",
+ "block": "B3",
+ "floor": 1,
+ "flat": 5,
+ "title": "Encapsulation and information hiding",
+ "level": "SL and HL",
+ "pages": 6,
+ "goals": [
+  "say what encapsulation is, and point to it in a class",
+  "make attributes private, and say what each language then refuses",
+  "write a getter, and a method that tests before it changes an attribute",
+  "say what information hiding is, and change the inside of a class"
+ ],
+ "can": [
+  "explain encapsulation",
+  "write private members",
+  "refuse a bad change",
+  "say what hiding allows"
+ ],
+ "marks": {
+  "stairs": 42,
+  "doors": 6,
+  "letters": 3,
+  "flat": 51
+ },
+ "next": "B3.1",
+ "agak": [
+  {
+   "say": "One line outside the class sets the count of plays to 2: does the gecko win a prize?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "a prize for no coin?",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "No. In Python the line makes a new attribute and the real count stays 0, so the first play finds no coin. In Java the program does not compile. Question 4 follows it line by line."
+  },
+  {
+   "say": "A list of names takes the place of the number: the lines of a player's program that must change",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "lines that must change",
+       "a": 0,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "None: 0 lines. Question 7 shows why."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Two more coins and two more plays, just before line 7",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "text",
+       "l": "the first new line",
+       "a": [
+        "slip",
+        "\"slip\"",
+        "'slip'"
+       ],
+       "d": "slip",
+       "t": [
+        {
+         "v": "prize",
+         "say": "How many plays have taken a coin by now, counting this one? The play with no coin does not count."
+        },
+        {
+         "v": "\"prize\"",
+         "say": "How many plays have taken a coin by now, counting this one? The play with no coin does not count."
+        },
+        {
+         "v": "nocoin",
+         "say": "Two more coins went in before this play."
+        },
+        {
+         "v": "\"nocoin\"",
+         "say": "Two more coins went in before this play."
+        }
+       ],
+       "w": "long"
+      },
+      {
+       "k": "text",
+       "l": "the second new line",
+       "a": [
+        "prize",
+        "\"prize\"",
+        "'prize'"
+       ],
+       "d": "prize",
+       "t": [
+        {
+         "v": "slip",
+         "say": "How many plays have taken a coin by now, counting this one? The play with no coin does not count."
+        },
+        {
+         "v": "\"slip\"",
+         "say": "How many plays have taken a coin by now, counting this one? The play with no coin does not count."
+        },
+        {
+         "v": "nocoin",
+         "say": "Three coins are in. How many plays have used one?"
+        },
+        {
+         "v": "\"nocoin\"",
+         "say": "Three coins are in. How many plays have used one?"
+        }
+       ],
+       "w": "long"
+      },
+      {
+       "k": "num",
+       "l": "`get_prizes()` then gives",
+       "a": 1,
+       "t": [
+        {
+         "v": 2,
+         "say": "Did one of the two new plays win a prize? Read what the class does to `prizes` then."
+        },
+        {
+         "v": 0,
+         "say": "The machine began with 2 prizes. How many have dropped?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Three coins are in now. The second play that takes a coin slips, and the third grips firmly: 2 prizes become 1."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Predict",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Four pieces of code read the prizes of `claw2` straight from the attribute",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "A: a statement outside every class",
+         "o": [
+          "it works",
+          "it does not"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 7 at the glass is such a statement. What did each language do with it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "B: a method of `Claw`, called on `claw2` itself",
+         "o": [
+          "it works",
+          "it does not"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The getter is such a method. Does the getter work?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "C: a method of `Claw` that is given `claw2` as a parameter",
+         "o": [
+          "it works",
+          "it does not"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The code that reads stands inside `Claw`. Fact 1 says who may use a private member: is it an object, or a class?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "D: a method of another class that is given `claw2` as a parameter",
+         "o": [
+          "it works",
+          "it does not"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The code that reads stands inside another class. Read fact 1 again."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "In Python rows A and D stop with an `AttributeError` when the line runs. In Java they do not compile.",
+     "rule": "One mark for rows A and B, and one for rows C and D."
+    },
+    {
+     "say": "The row that speaks against \"only the object itself\"",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the row",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In row A no object of `Claw` does the reading. Look for a row where one object reads the prizes of another object of its own class."
+          },
+          {
+           "v": 1,
+           "say": "In row B the object reads its own prizes, which fits what the classmate says. Look for a row where one object reads the prizes of another object of its own class."
+          },
+          {
+           "v": 3,
+           "say": "In row D the reader belongs to another class. Look for a row where one object reads the prizes of another object of its own class."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "def more_than(self, other):",
+        "    return self.__prizes > other.__prizes"
+       ],
+       "cap": "Row C in Python: a method of the class Claw"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "public boolean moreThan(Claw other) {",
+        "    return prizes > other.prizes;",
+        "}"
+       ],
+       "cap": "The same in Java"
+      }
+     ],
+     "why": "In row C the method runs on `claw1` and reads the prizes of `claw2`, another object. It works, because the two belong to the same class: private means the class, not the object."
+    }
+   ],
+   "tag": "who asks",
+   "keeps": "the attribute and its class"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 2,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The five empty rows of the table, in order",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "row 1, a play: `play` gives",
+         "o": [
+          "slip",
+          "prize",
+          "no coin",
+          "a dash"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Only every third play that takes a coin grips firmly. Which one is this?"
+          },
+          {
+           "v": 2,
+           "say": "One coin went in, and no play has used it yet."
+          },
+          {
+           "v": 3,
+           "say": "A dash is for a row without a play. This row has one."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 1: `coins`",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "`coins` counts the coins that went in. A play does not take one away."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 1: `plays`",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "This play had a coin, so it counts."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 1: `prizes`",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "A prize drops only when the claw grips firmly."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 2, a play: `play` gives",
+         "o": [
+          "slip",
+          "prize",
+          "no coin",
+          "a dash"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "`play` first compares `plays` with `coins`. What are the two counts before this play?"
+          },
+          {
+           "v": 1,
+           "say": "`play` first compares `plays` with `coins`. What are the two counts before this play?"
+          },
+          {
+           "v": 3,
+           "say": "A dash is for a row without a play. This row has one."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 2: `coins`",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "`coins` counts the coins that went in. A play does not take one away."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 2: `plays`",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "This play found no coin and gave its answer at once. Did it reach the line that adds 1 to `plays`?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 2: `prizes`",
+         "a": 1
+        },
+        {
+         "k": "pick",
+         "l": "row 3, two coins go in: `play` gives",
+         "o": [
+          "slip",
+          "prize",
+          "no coin",
+          "a dash"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "No play is called in this row. What does the page ask you to write then?"
+          },
+          {
+           "v": 0,
+           "say": "No play is called in this row. What does the page ask you to write then?"
+          },
+          {
+           "v": 1,
+           "say": "No play is called in this row. What does the page ask you to write then?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 3: `coins`",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "One coin was in already. Two more go in."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 3: `plays`",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "The play with no coin did not count, and no play is called in this row."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 3: `prizes`",
+         "a": 1
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "row 4, a play: `play` gives",
+         "o": [
+          "slip",
+          "prize",
+          "no coin",
+          "a dash"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Only every third play that takes a coin grips firmly. Which one is this?"
+          },
+          {
+           "v": 2,
+           "say": "Three coins are in. How many plays have used one?"
+          },
+          {
+           "v": 3,
+           "say": "A dash is for a row without a play. This row has one."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 4: `coins`",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "`coins` counts the coins that went in. A play does not take one away."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 4: `plays`",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "The play with no coin did not count. How many plays have taken a coin?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 4: `prizes`",
+         "a": 1
+        },
+        {
+         "k": "pick",
+         "l": "row 5, a play: `play` gives",
+         "o": [
+          "slip",
+          "prize",
+          "no coin",
+          "a dash"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Count the plays that have taken a coin, with this one. Is a prize left?"
+          },
+          {
+           "v": 2,
+           "say": "Three coins are in. How many plays have used one?"
+          },
+          {
+           "v": 3,
+           "say": "A dash is for a row without a play. This row has one."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 5: `coins`",
+         "a": 3
+        },
+        {
+         "k": "num",
+         "l": "row 5: `plays`",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "The play with no coin did not count. How many plays have taken a coin?"
+          },
+          {
+           "v": 2,
+           "say": "This play had a coin, so it counts."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 5: `prizes`",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "A prize dropped in this row. What does the class do to `prizes` then?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "what happens",
+        "play gives",
+        "coins",
+        "plays",
+        "prizes"
+       ],
+       "rows": [
+        [
+         "at the start",
+         "−",
+         "0",
+         "0",
+         "1"
+        ],
+        [
+         "a coin goes in",
+         "−",
+         "1",
+         "0",
+         "1"
+        ],
+        [
+         "a play",
+         "slip",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "a play",
+         "no coin",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "two coins go in",
+         "−",
+         "3",
+         "1",
+         "1"
+        ],
+        [
+         "a play",
+         "slip",
+         "3",
+         "2",
+         "1"
+        ],
+        [
+         "a play",
+         "prize",
+         "3",
+         "3",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "why": "The play with no coin left changes nothing: `plays` stays 1.",
+     "rule": "One mark for the first three rows, and one for the last two."
+    },
+    {
+     "say": "Three more coins and three more plays",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "plays that win a prize",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "The sixth play grips firmly. How many prizes are in the box by then?"
+          },
+          {
+           "v": 3,
+           "say": "Only every third play that takes a coin grips firmly, and it needs a prize to take."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the test that decides it, by its number",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Test 2 asks for a coin. Did each of the three plays have one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The sixth play grips firmly, but no prize is left: the test at place 3 asks for a prize. Place 2 lets all three plays go on, because each has a coin. After them `coins` is 6, `plays` is 6 and `prizes` is still 0: the machine takes coins while it is empty."
+    }
+   ],
+   "tag": "the calls",
+   "keeps": "the class as printed"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The seven empty cells of the table",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "gives out `prizes`",
+         "a": [
+          "get_prizes",
+          "get_prizes()",
+          "getprizes",
+          "getprizes()"
+         ],
+         "d": "Python: get_prizes · Java: getPrizes",
+         "t": [
+          {
+           "v": "play",
+           "say": "`play` hands back a word, not the number of prizes. Which method returns the number?"
+          },
+          {
+           "v": "play()",
+           "say": "`play` hands back a word, not the number of prizes. Which method returns the number?"
+          },
+          {
+           "v": "none",
+           "say": "Read the last two methods of the class. What does each of them return?"
+          },
+          {
+           "v": "prizes",
+           "say": "That is the attribute itself. Which method hands its value out?"
+          },
+          {
+           "v": "__prizes",
+           "say": "That is the attribute itself. Which method hands its value out?"
+          },
+          {
+           "v": "get_coins",
+           "say": "That one hands out the coins."
+          },
+          {
+           "v": "get_coins()",
+           "say": "That one hands out the coins."
+          },
+          {
+           "v": "getcoins",
+           "say": "That one hands out the coins."
+          },
+          {
+           "v": "getcoins()",
+           "say": "That one hands out the coins."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "gives out `coins`",
+         "a": [
+          "get_coins",
+          "get_coins()",
+          "getcoins",
+          "getcoins()"
+         ],
+         "d": "Python: get_coins · Java: getCoins",
+         "t": [
+          {
+           "v": "insert_coin",
+           "say": "That method changes the coins. Which one hands the number out?"
+          },
+          {
+           "v": "insert_coin()",
+           "say": "That method changes the coins. Which one hands the number out?"
+          },
+          {
+           "v": "insertcoin",
+           "say": "That method changes the coins. Which one hands the number out?"
+          },
+          {
+           "v": "insertcoin()",
+           "say": "That method changes the coins. Which one hands the number out?"
+          },
+          {
+           "v": "none",
+           "say": "Read the last two methods of the class. What does each of them return?"
+          },
+          {
+           "v": "coins",
+           "say": "That is the attribute itself. Which method hands its value out?"
+          },
+          {
+           "v": "__coins",
+           "say": "That is the attribute itself. Which method hands its value out?"
+          },
+          {
+           "v": "get_prizes",
+           "say": "That one hands out the prizes."
+          },
+          {
+           "v": "get_prizes()",
+           "say": "That one hands out the prizes."
+          },
+          {
+           "v": "getprizes",
+           "say": "That one hands out the prizes."
+          },
+          {
+           "v": "getprizes()",
+           "say": "That one hands out the prizes."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "pick",
+         "l": "can a call make `coins` smaller?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read every line that changes `coins`. Does any of them take away?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "can a call make `plays` smaller?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read every line that changes `plays`. Does any of them take away?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "changes `prizes` later",
+         "a": [
+          "play",
+          "play()",
+          "playandtheconstructor",
+          "play,theconstructor",
+          "theconstructorandplay",
+          "theconstructor,play",
+          "playand__init__",
+          "play,__init__",
+          "__init__andplay",
+          "__init__,play",
+          "playandclaw",
+          "play,claw",
+          "clawandplay",
+          "claw,play"
+         ],
+         "d": "play",
+         "t": [
+          {
+           "v": "get_prizes",
+           "say": "A getter only hands the value out. Which method takes a prize away?"
+          },
+          {
+           "v": "get_prizes()",
+           "say": "A getter only hands the value out. Which method takes a prize away?"
+          },
+          {
+           "v": "getprizes",
+           "say": "A getter only hands the value out. Which method takes a prize away?"
+          },
+          {
+           "v": "getprizes()",
+           "say": "A getter only hands the value out. Which method takes a prize away?"
+          },
+          {
+           "v": "none",
+           "say": "One method takes a prize away when the claw grips firmly. Which?"
+          },
+          {
+           "v": "insert_coin",
+           "say": "A coin does not change the prizes. Which method lets a prize drop?"
+          },
+          {
+           "v": "insert_coin()",
+           "say": "A coin does not change the prizes. Which method lets a prize drop?"
+          },
+          {
+           "v": "insertcoin",
+           "say": "A coin does not change the prizes. Which method lets a prize drop?"
+          },
+          {
+           "v": "insertcoin()",
+           "say": "A coin does not change the prizes. Which method lets a prize drop?"
+          },
+          {
+           "v": "__init__",
+           "say": "The constructor gives the first value. The row asks for what changes it later."
+          },
+          {
+           "v": "theconstructor",
+           "say": "The constructor gives the first value. The row asks for what changes it later."
+          },
+          {
+           "v": "constructor",
+           "say": "The constructor gives the first value. The row asks for what changes it later."
+          },
+          {
+           "v": "claw",
+           "say": "The constructor gives the first value. The row asks for what changes it later."
+          },
+          {
+           "v": "claw()",
+           "say": "The constructor gives the first value. The row asks for what changes it later."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "changes `coins` later",
+         "a": [
+          "insert_coin",
+          "insert_coin()",
+          "insertcoin",
+          "insertcoin()"
+         ],
+         "d": "Python: insert_coin · Java: insertCoin",
+         "t": [
+          {
+           "v": "play",
+           "say": "`play` compares `coins` with `plays` and leaves `coins` as it is. Which method adds a coin?"
+          },
+          {
+           "v": "play()",
+           "say": "`play` compares `coins` with `plays` and leaves `coins` as it is. Which method adds a coin?"
+          },
+          {
+           "v": "get_coins",
+           "say": "A getter only hands the value out. Which method adds a coin?"
+          },
+          {
+           "v": "get_coins()",
+           "say": "A getter only hands the value out. Which method adds a coin?"
+          },
+          {
+           "v": "getcoins",
+           "say": "A getter only hands the value out. Which method adds a coin?"
+          },
+          {
+           "v": "getcoins()",
+           "say": "A getter only hands the value out. Which method adds a coin?"
+          },
+          {
+           "v": "none",
+           "say": "One method adds 1 to `coins`. Which?"
+          },
+          {
+           "v": "__init__",
+           "say": "The constructor gives the first value. The row asks for what changes it later."
+          },
+          {
+           "v": "theconstructor",
+           "say": "The constructor gives the first value. The row asks for what changes it later."
+          },
+          {
+           "v": "constructor",
+           "say": "The constructor gives the first value. The row asks for what changes it later."
+          },
+          {
+           "v": "claw",
+           "say": "The constructor gives the first value. The row asks for what changes it later."
+          },
+          {
+           "v": "claw()",
+           "say": "The constructor gives the first value. The row asks for what changes it later."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "changes `plays` later",
+         "a": [
+          "play",
+          "play()"
+         ],
+         "d": "play",
+         "t": [
+          {
+           "v": "none",
+           "say": "No method hands `plays` out, but one method changes it. Which?"
+          },
+          {
+           "v": "insert_coin",
+           "say": "A coin changes `coins` only. Which method counts a play?"
+          },
+          {
+           "v": "insert_coin()",
+           "say": "A coin changes `coins` only. Which method counts a play?"
+          },
+          {
+           "v": "insertcoin",
+           "say": "A coin changes `coins` only. Which method counts a play?"
+          },
+          {
+           "v": "insertcoin()",
+           "say": "A coin changes `coins` only. Which method counts a play?"
+          },
+          {
+           "v": "__init__",
+           "say": "The constructor gives the first value. The row asks for what changes it later."
+          },
+          {
+           "v": "theconstructor",
+           "say": "The constructor gives the first value. The row asks for what changes it later."
+          },
+          {
+           "v": "constructor",
+           "say": "The constructor gives the first value. The row asks for what changes it later."
+          },
+          {
+           "v": "claw",
+           "say": "The constructor gives the first value. The row asks for what changes it later."
+          },
+          {
+           "v": "claw()",
+           "say": "The constructor gives the first value. The row asks for what changes it later."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "for each attribute",
+        "`prizes`",
+        "`coins`",
+        "`plays`"
+       ],
+       "rows": [
+        [
+         "a method that gives it out",
+         "Python: `get_prizes` · Java: `getPrizes`",
+         "Python: `get_coins` · Java: `getCoins`",
+         "none"
+        ],
+        [
+         "the methods that change it later",
+         "`play`",
+         "Python: `insert_coin` · Java: `insertCoin`",
+         "`play`"
+        ],
+        [
+         "can a call make it smaller?",
+         "yes",
+         "no",
+         "no"
+        ]
+       ],
+       "stack": true
+      }
+     ],
+     "why": "The constructor gives the first value, so it is not asked for. It is taken as right beside `play`.",
+     "rule": "One mark for the first row and the last row, and one for the middle row."
+    },
+    {
+     "say": "One thing that a line outside the class still cannot do to `prizes`",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Give it a value of its own choosing:** set it to 99, or add to it."
+      }
+     ],
+     "why": "The getter hands out a copy of the value, and the attribute stays private. A line outside can still call `play`, which takes one prize away under the rules of the class: that is the point."
+    }
+   ],
+   "tag": "the attribute",
+   "keeps": "the class and its methods"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 3,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "What the gecko's line 2 leads to, for each class of `claw`",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "open: the first line on the screen",
+         "a": [
+          "prize",
+          "\"prize\"",
+          "'prize'"
+         ],
+         "d": "prize",
+         "t": [
+          {
+           "v": "nocoin",
+           "say": "On the open class, line 2 sets the count that `play` reads. Are `plays` and `coins` equal then?"
+          },
+          {
+           "v": "\"nocoin\"",
+           "say": "On the open class, line 2 sets the count that `play` reads. Are `plays` and `coins` equal then?"
+          },
+          {
+           "v": "slip",
+           "say": "After line 2, `plays` is 2. Which play is the next one?"
+          },
+          {
+           "v": "\"slip\"",
+           "say": "After line 2, `plays` is 2. Which play is the next one?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "open: the second line",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "No coin went in. `get_coins()` gives the count of coins."
+          },
+          {
+           "v": 2,
+           "say": "Line 2 sets the plays. `get_coins()` gives the coins."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "private, in Python: the first line",
+         "a": [
+          "nocoin",
+          "\"nocoin\"",
+          "'nocoin'"
+         ],
+         "d": "no coin",
+         "t": [
+          {
+           "v": "prize",
+           "say": "Inside the class the count of plays has a longer name. Which name does line 2 write to?"
+          },
+          {
+           "v": "\"prize\"",
+           "say": "Inside the class the count of plays has a longer name. Which name does line 2 write to?"
+          },
+          {
+           "v": "slip",
+           "say": "`play` first compares the real counts of plays and of coins. What are they?"
+          },
+          {
+           "v": "\"slip\"",
+           "say": "`play` first compares the real counts of plays and of coins. What are they?"
+          },
+          {
+           "v": "attributeerror",
+           "say": "Reading a name that is not there stops Python, as at the glass. Line 2 writes to a name: Python lets it."
+          },
+          {
+           "v": "nothing",
+           "say": "Python runs line 2 without a word, and goes on to line 3."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "private, in Python: the second line",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "No coin went in. `get_coins()` gives the count of coins."
+          },
+          {
+           "v": 2,
+           "say": "`get_coins()` gives the coins, and line 2 did not reach them."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "private, in Python: attributes of `claw`",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Line 2 ran without an error. So where did its 2 go?"
+          },
+          {
+           "v": 2,
+           "say": "Count the attributes that the constructor makes, and then ask where the 2 went."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "private, in Java: the program",
+         "o": [
+          "prints prize, then 0",
+          "prints no coin, then 0",
+          "does not compile",
+          "stops when line 2 runs"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "`plays` is private in this class. Read what the compiler said about line 7 at the glass."
+          },
+          {
+           "v": 1,
+           "say": "That is what Python shows. Java checks each name against the class first: may a line outside use `plays`?"
+          },
+          {
+           "v": 3,
+           "say": "Java reads the whole program before it runs any of it. When does it meet the line that names a private attribute?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the class of `claw`",
+        "line 2",
+        "the screen shows",
+        "attributes of `claw`"
+       ],
+       "rows": [
+        [
+         "open, as in the earlier flats",
+         "`claw.plays = 2`",
+         "prize, then 0",
+         "3"
+        ],
+        [
+         "private, in Python",
+         "`claw.__plays = 2`",
+         "no coin, then 0",
+         "4"
+        ],
+        [
+         "private, in Java",
+         "`claw.plays = 2;`",
+         "nothing: the program does not compile",
+         "−"
+        ]
+       ],
+       "stack": true
+      }
+     ],
+     "why": "On the open class the line sets `plays` to 2, so the first play is the third: a prize for no coin. On the private class Python makes a **new** attribute named `__plays` on the object. Inside the class the real count has the longer name `_Claw__plays` and is still 0, so `play` finds no coin. The object now has 4 attributes. Java refuses the whole program: `plays has private access in Claw`."
+    }
+   ],
+   "tag": "the attributes",
+   "keeps": "the gecko's program",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 3,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The method `refill`, in your language",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The first line** has the name `refill` and one parameter for the number of prizes."
+      },
+      {
+       "pt": "**A test of both rules** stands before the change: `n` is at least 1, and the prizes still fit in a box of 10."
+      },
+      {
+       "pt": "**The change and the number:** `n` is added only when the test allows it, and the number of prizes is given back in every case."
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "def refill(self, n):",
+        "    if n >= 1 and self.__prizes + n <= 10:",
+        "        self.__prizes += n",
+        "    return self.__prizes"
+       ],
+       "cap": "A model answer in Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "public int refill(int n) {",
+        "    if (n >= 1 && prizes + n <= 10) {",
+        "        prizes += n;",
+        "    }",
+        "    return prizes;",
+        "}"
+       ],
+       "cap": "The same in Java"
+      },
+      {
+       "t": "p",
+       "x": "Two tests, or a test that gives back early, are as good."
+      }
+     ]
+    },
+    {
+     "say": "One call of the setter that breaks a rule of the machine",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the number in the brackets of your call",
+         "a": 11,
+         "lo": 11,
+         "hi": 99999999,
+         "d": "any whole number below 0 or above 10",
+         "t": [
+          {
+           "v": 0,
+           "say": "An empty box breaks no rule: the machine may run out of prizes."
+          },
+          {
+           "v": 10,
+           "say": "Ten prizes just fit: the box holds at most 10."
+          },
+          {
+           "v": 1,
+           "say": "One prize in the box breaks no rule. Which numbers can the box never hold?"
+          },
+          {
+           "v": 5,
+           "say": "Five prizes in the box break no rule. Which numbers can the box never hold?"
+          }
+         ],
+         "also": [
+          [
+           -9999999,
+           -1
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "claw.set_prizes(-1)",
+        "claw.set_prizes(11)"
+       ],
+       "cap": "Two such calls. In Java the method is named setPrizes."
+      }
+     ],
+     "why": "A plain setter stores whatever it is given, so the box could hold fewer than no prizes, or more than it has room for."
+    }
+   ],
+   "tag": "a new method",
+   "keeps": "every other method"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Translate",
+   "marks": 4,
+   "page": 3,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The four empty cells of the table",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "\"The prizes stay behind glass\", in your language",
+         "a": [
+          "self.__prizes=prizes",
+          "private int prizes;",
+          "private int prizes"
+         ],
+         "d": "Python: self.__prizes = prizes · Java: private int prizes;",
+         "code": true,
+         "t": [
+          {
+           "v": "self.prizes=prizes",
+           "say": "That attribute is open to every line outside. How does Python mark a name as private?"
+          },
+          {
+           "v": "self._prizes=prizes",
+           "say": "One underscore is only a hint to readers. Which mark makes Python keep the attribute under a longer name?"
+          },
+          {
+           "v": "__prizes=prizes",
+           "say": "Without `self.` in front, the value is not kept in the object."
+          },
+          {
+           "v": "int prizes;",
+           "say": "Without a keyword in front, other classes can still reach it. Which keyword keeps it inside the class?"
+          },
+          {
+           "v": "int prizes",
+           "say": "Without a keyword in front, other classes can still reach it. Which keyword keeps it inside the class?"
+          },
+          {
+           "v": "public int prizes;",
+           "say": "That keyword opens the attribute to every class. Which keyword stands for the minus sign of the class box?"
+          },
+          {
+           "v": "public int prizes",
+           "say": "That keyword opens the attribute to every class. Which keyword stands for the minus sign of the class box?"
+          },
+          {
+           "v": "private prizes;",
+           "say": "Java needs the type between the keyword and the name."
+          },
+          {
+           "v": "private prizes",
+           "say": "Java needs the type between the keyword and the name."
+          },
+          {
+           "v": "this.prizes=prizes;",
+           "say": "That line gives the first value. Which line of the Java class says that `prizes` is private?"
+          },
+          {
+           "v": "this.prizes=prizes",
+           "say": "That line gives the first value. Which line of the Java class says that `prizes` is private?"
+          },
+          {
+           "v": "-prizes:int",
+           "say": "That is the line of the class box. This cell takes the line of your language."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "\"Anybody may ask for the coins\", in the class box",
+         "a": [
+          "+getCoins():int"
+         ],
+         "d": "+ getCoins() : int",
+         "code": true,
+         "t": [
+          {
+           "v": "+get_coins():int",
+           "say": "Class boxes spell names as Java does: no underscore, and a capital letter inside the name."
+          },
+          {
+           "v": "getCoins():int",
+           "say": "A line of a class box starts with its sign. Anybody may call this method: which sign says so?"
+          },
+          {
+           "v": "-getCoins():int",
+           "say": "That sign keeps the method inside the class. Anybody may ask: which sign says so?"
+          },
+          {
+           "v": "+getCoins:int",
+           "say": "A method needs its brackets, even when nothing goes in."
+          },
+          {
+           "v": "+getCoins()",
+           "say": "A method that hands a value back shows the type of that value after a colon."
+          },
+          {
+           "v": "+getCoins():void",
+           "say": "The method hands the count back. What type is a count?"
+          },
+          {
+           "v": "+coins:int",
+           "say": "That opens the attribute itself to every line outside. The owner wants a method that hands the count out."
+          },
+          {
+           "v": "-coins:int",
+           "say": "That is the attribute, and it stays private. Which public method hands its value out?"
+          },
+          {
+           "v": "+int getCoins()",
+           "say": "That is Java's order. A class box writes the type last, after a colon."
+          },
+          {
+           "v": "+getCoins(self):int",
+           "say": "A class box leaves `self` out: its brackets show only what a caller hands in."
+          },
+          {
+           "v": "def get_coins(self):",
+           "say": "That is the Python line, which the page prints. This cell takes the line of the class box."
+          },
+          {
+           "v": "public int getCoins(){",
+           "say": "That is the Java line, which the page prints. This cell takes the line of the class box."
+          }
+         ],
+         "uml": true,
+         "w": "line"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "\"The count of plays stays inside\", in the class box",
+         "a": [
+          "-plays:int",
+          "-plays:int=0"
+         ],
+         "d": "- plays : int",
+         "code": true,
+         "t": [
+          {
+           "v": "+plays:int",
+           "say": "That sign opens the attribute to every line outside. The count stays inside: which sign says so?"
+          },
+          {
+           "v": "plays:int",
+           "say": "A line of a class box starts with its sign. The count stays inside: which sign says so?"
+          },
+          {
+           "v": "-plays",
+           "say": "An attribute shows its type after a colon. What kind of value is a count?"
+          },
+          {
+           "v": "-int plays",
+           "say": "That is Java's order. A class box writes the name first, then a colon and the type."
+          },
+          {
+           "v": "-plays:integer",
+           "say": "Class boxes spell types as Java does. How does Java write the type of a whole number?"
+          },
+          {
+           "v": "-plays:Integer",
+           "say": "Class boxes spell types as Java does. How does Java write the type of a whole number?"
+          },
+          {
+           "v": "-plays:number",
+           "say": "Class boxes spell types as Java does. How does Java write the type of a whole number?"
+          },
+          {
+           "v": "-__plays:int",
+           "say": "The two underscores are how Python writes private. A class box has a sign for that, and keeps the plain name."
+          },
+          {
+           "v": "__plays:int",
+           "say": "The two underscores are how Python writes private. A class box has a sign for that, and keeps the plain name."
+          },
+          {
+           "v": "#plays:int",
+           "say": "That sign lets child classes in. Which sign keeps a member to its own class?"
+          },
+          {
+           "v": "-plays():int",
+           "say": "Brackets make it a method. The count is an attribute."
+          },
+          {
+           "v": "-plays=0",
+           "say": "A line of a class box gives the type after a colon. The 0 is only where the count starts."
+          }
+         ],
+         "uml": true,
+         "w": "line"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "\"The count of plays stays inside\", in your language",
+         "a": [
+          "self.__plays=0",
+          "private int plays=0;",
+          "private int plays=0",
+          "private int plays;",
+          "private int plays"
+         ],
+         "d": "Python: self.__plays = 0 · Java: private int plays = 0;",
+         "code": true,
+         "t": [
+          {
+           "v": "self.plays=0",
+           "say": "That attribute is open to every line outside. How does Python mark a name as private?"
+          },
+          {
+           "v": "self._plays=0",
+           "say": "One underscore is only a hint to readers. Which mark makes Python keep the attribute under a longer name?"
+          },
+          {
+           "v": "__plays=0",
+           "say": "Without `self.` in front, the value is not kept in the object."
+          },
+          {
+           "v": "int plays=0;",
+           "say": "Without a keyword in front, other classes can still reach it. Which keyword keeps it inside the class?"
+          },
+          {
+           "v": "int plays=0",
+           "say": "Without a keyword in front, other classes can still reach it. Which keyword keeps it inside the class?"
+          },
+          {
+           "v": "int plays;",
+           "say": "Without a keyword in front, other classes can still reach it. Which keyword keeps it inside the class?"
+          },
+          {
+           "v": "public int plays=0;",
+           "say": "That keyword opens the attribute to every class. Which keyword stands for the minus sign of the class box?"
+          },
+          {
+           "v": "public int plays=0",
+           "say": "That keyword opens the attribute to every class. Which keyword stands for the minus sign of the class box?"
+          },
+          {
+           "v": "private plays=0;",
+           "say": "Java needs the type between the keyword and the name."
+          },
+          {
+           "v": "private plays=0",
+           "say": "Java needs the type between the keyword and the name."
+          },
+          {
+           "v": "self.__plays=plays",
+           "say": "The constructor takes no number of plays. Every machine starts its count at the same value: which?"
+          },
+          {
+           "v": "-plays:int",
+           "say": "That is the line of the class box. This cell takes the line of your language."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "class",
+         "d": {
+          "name": "Claw",
+          "attrs": [
+           {
+            "sign": "-",
+            "text": "prizes : int",
+            "static": false
+           },
+           {
+            "sign": "-",
+            "text": "coins : int",
+            "static": false
+           },
+           {
+            "sign": "-",
+            "text": "plays : int",
+            "static": false
+           }
+          ],
+          "ops": [
+           {
+            "sign": "+",
+            "text": "Claw(prizes : int)",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "insertCoin() : void",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "play() : String",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "getPrizes() : int",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "getCoins() : int",
+            "static": false
+           }
+          ]
+         },
+         "mark": [
+          "a1",
+          "a3",
+          "o5"
+         ],
+         "cap": "The class box of the worked example. The three lines of this question are marked."
+        }
+       ]
+      }
+     ],
+     "why": "The class box writes a minus sign for private. Python learners write `get_coins` as `getCoins` in the class box. In Java, `private int plays;` is as good: an `int` attribute starts at 0."
+    }
+   ],
+   "tag": "the form",
+   "keeps": "the member that is meant"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Compare",
+   "marks": 4,
+   "page": 4,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Lines 1 to 6 of the program at the glass, on inside B",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines that must be rewritten",
+         "a": 0,
+         "t": [
+          {
+           "v": 6,
+           "say": "Each of these lines calls a public method. Did the first line of any public method change, or what it gives back?"
+          },
+          {
+           "v": 4,
+           "say": "Four places changed inside the class. The question is about the lines outside it."
+          },
+          {
+           "v": 1,
+           "say": "Line 7 is not among them. Do lines 1 to 6 name the attribute?"
+          },
+          {
+           "v": 2,
+           "say": "The getter still gives back a number. Does a line that calls it have to change?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "class",
+         "d": {
+          "name": "Claw",
+          "attrs": [
+           {
+            "sign": "-",
+            "text": "prizes : int",
+            "static": false
+           },
+           {
+            "sign": "-",
+            "text": "coins : int",
+            "static": false
+           },
+           {
+            "sign": "-",
+            "text": "plays : int",
+            "static": false
+           }
+          ],
+          "ops": [
+           {
+            "sign": "+",
+            "text": "Claw(prizes : int)",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "insertCoin() : void",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "play() : String",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "getPrizes() : int",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "getCoins() : int",
+            "static": false
+           }
+          ]
+         },
+         "cap": "inside A: a number"
+        },
+        {
+         "k": "class",
+         "d": {
+          "name": "Claw",
+          "attrs": [
+           {
+            "sign": "-",
+            "text": "box : ArrayList<String>",
+            "static": false
+           },
+           {
+            "sign": "-",
+            "text": "coins : int",
+            "static": false
+           },
+           {
+            "sign": "-",
+            "text": "plays : int",
+            "static": false
+           }
+          ],
+          "ops": [
+           {
+            "sign": "+",
+            "text": "Claw(prizes : int)",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "insertCoin() : void",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "play() : String",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "getPrizes() : int",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "getCoins() : int",
+            "static": false
+           }
+          ]
+         },
+         "mark": [
+          "a1"
+         ],
+         "cap": "inside B: a list of names. One private line differs."
+        }
+       ]
+      }
+     ],
+     "why": "Every statement uses a public method, and no public method changed its first line or what it gives back."
+    },
+    {
+     "say": "What inside B had to keep the same",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the names of the private attributes",
+         "o": [
+          "had to stay the same",
+          "was free to change"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Inside B has no attribute named `prizes` at all. Did any line outside notice?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the first line of every public method",
+         "o": [
+          "had to stay the same",
+          "was free to change"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A player's program calls each method by its name, with what goes in the brackets. What if those changed?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "what each public method gives back",
+         "o": [
+          "had to stay the same",
+          "was free to change"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A player's program prints what `get_prizes()` gives. What if a list came back in place of a number?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The attribute `prizes` is gone, and nothing outside notices."
+    },
+    {
+     "say": "The idea behind each sentence",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "\"Code outside reaches `box` through methods only.\"",
+         "o": [
+          "encapsulation",
+          "information hiding"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Read facts 2 and 3 again. Which of them speaks of reaching the data through public methods?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "\"Code outside cannot tell a number from a list.\"",
+         "o": [
+          "encapsulation",
+          "information hiding"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read facts 2 and 3 again. Which of them speaks of an inside that may change?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The first sentence is about how the data is reached: through methods only. The second is about a design decision that code outside cannot see: how the prizes are kept."
+    }
+   ],
+   "tag": "the inside",
+   "keeps": "every public method"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Who can do what, and by which method",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the parent reads the mark",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Look at the bottom part of the class box. Does a public method hand the mark out?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "reads the mark: the method, or \"none\"",
+         "a": [
+          "get_mark",
+          "get_mark()",
+          "getmark",
+          "getmark()"
+         ],
+         "d": "Python: get_mark · Java: getMark",
+         "t": [
+          {
+           "v": "none",
+           "say": "Look at the bottom part of the class box. Does a public method hand the mark out?"
+          },
+          {
+           "v": "nomethod",
+           "say": "Look at the bottom part of the class box. Does a public method hand the mark out?"
+          },
+          {
+           "v": "no",
+           "say": "Look at the bottom part of the class box. Does a public method hand the mark out?"
+          },
+          {
+           "v": "-",
+           "say": "Look at the bottom part of the class box. Does a public method hand the mark out?"
+          },
+          {
+           "v": "mark",
+           "say": "That is the private attribute. Which public method gives its value?"
+          },
+          {
+           "v": "__mark",
+           "say": "That is the private attribute. Which public method gives its value?"
+          },
+          {
+           "v": "is_signed",
+           "say": "That one only tells whether the book is signed. Which one gives the mark?"
+          },
+          {
+           "v": "is_signed()",
+           "say": "That one only tells whether the book is signed. Which one gives the mark?"
+          },
+          {
+           "v": "issigned",
+           "say": "That one only tells whether the book is signed. Which one gives the mark?"
+          },
+          {
+           "v": "issigned()",
+           "say": "That one only tells whether the book is signed. Which one gives the mark?"
+          },
+          {
+           "v": "sign",
+           "say": "That one signs the book. Which one gives the mark?"
+          },
+          {
+           "v": "sign()",
+           "say": "That one signs the book. Which one gives the mark?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "pick",
+         "l": "the student sets the mark to 94",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "`mark` is private. Is there a public method that takes a new mark?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "sets the mark: the method, or \"none\"",
+         "a": [
+          "none",
+          "nomethod",
+          "no",
+          "-"
+         ],
+         "d": "none",
+         "t": [
+          {
+           "v": "get_mark",
+           "say": "A getter hands the mark out. Can it take a new one?"
+          },
+          {
+           "v": "get_mark()",
+           "say": "A getter hands the mark out. Can it take a new one?"
+          },
+          {
+           "v": "getmark",
+           "say": "A getter hands the mark out. Can it take a new one?"
+          },
+          {
+           "v": "getmark()",
+           "say": "A getter hands the mark out. Can it take a new one?"
+          },
+          {
+           "v": "set_mark",
+           "say": "Look for it in the class box. Is such a method there?"
+          },
+          {
+           "v": "set_mark()",
+           "say": "Look for it in the class box. Is such a method there?"
+          },
+          {
+           "v": "setmark",
+           "say": "Look for it in the class box. Is such a method there?"
+          },
+          {
+           "v": "setmark()",
+           "say": "Look for it in the class box. Is such a method there?"
+          },
+          {
+           "v": "reportbook",
+           "say": "The constructor gives the mark once, when a book is made. This book is made already."
+          },
+          {
+           "v": "reportbook()",
+           "say": "The constructor gives the mark once, when a book is made. This book is made already."
+          },
+          {
+           "v": "__init__",
+           "say": "The constructor gives the mark once, when a book is made. This book is made already."
+          },
+          {
+           "v": "theconstructor",
+           "say": "The constructor gives the mark once, when a book is made. This book is made already."
+          },
+          {
+           "v": "constructor",
+           "say": "The constructor gives the mark once, when a book is made. This book is made already."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the parent signs the book",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Look at the bottom part of the class box. One public method changes `signed`."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "signs the book: the method, or \"none\"",
+         "a": [
+          "sign",
+          "sign()"
+         ],
+         "d": "sign",
+         "t": [
+          {
+           "v": "is_signed",
+           "say": "That one only tells whether the book is signed. Which one signs it?"
+          },
+          {
+           "v": "is_signed()",
+           "say": "That one only tells whether the book is signed. Which one signs it?"
+          },
+          {
+           "v": "issigned",
+           "say": "That one only tells whether the book is signed. Which one signs it?"
+          },
+          {
+           "v": "issigned()",
+           "say": "That one only tells whether the book is signed. Which one signs it?"
+          },
+          {
+           "v": "none",
+           "say": "Look at the bottom part of the class box. One public method changes `signed`."
+          },
+          {
+           "v": "nomethod",
+           "say": "Look at the bottom part of the class box. One public method changes `signed`."
+          },
+          {
+           "v": "no",
+           "say": "Look at the bottom part of the class box. One public method changes `signed`."
+          },
+          {
+           "v": "-",
+           "say": "Look at the bottom part of the class box. One public method changes `signed`."
+          },
+          {
+           "v": "signed",
+           "say": "That is the private attribute. Which public method changes it?"
+          },
+          {
+           "v": "__signed",
+           "say": "That is the private attribute. Which public method changes it?"
+          },
+          {
+           "v": "set_signed",
+           "say": "Look for it in the class box. Is such a method there?"
+          },
+          {
+           "v": "set_signed()",
+           "say": "Look for it in the class box. Is such a method there?"
+          },
+          {
+           "v": "setsigned",
+           "say": "Look for it in the class box. Is such a method there?"
+          },
+          {
+           "v": "setsigned()",
+           "say": "Look for it in the class box. Is such a method there?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "pick",
+         "l": "the parent rubs out the signature",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Look at the methods that change `signed`. Can any of them set it back to false?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "rubs out the signature: the method, or \"none\"",
+         "a": [
+          "none",
+          "nomethod",
+          "no",
+          "-"
+         ],
+         "d": "none",
+         "t": [
+          {
+           "v": "sign",
+           "say": "Nothing goes in the brackets of `sign()`, so it can set one value only. Which?"
+          },
+          {
+           "v": "sign()",
+           "say": "Nothing goes in the brackets of `sign()`, so it can set one value only. Which?"
+          },
+          {
+           "v": "is_signed",
+           "say": "That one only tells whether the book is signed."
+          },
+          {
+           "v": "is_signed()",
+           "say": "That one only tells whether the book is signed."
+          },
+          {
+           "v": "issigned",
+           "say": "That one only tells whether the book is signed."
+          },
+          {
+           "v": "issigned()",
+           "say": "That one only tells whether the book is signed."
+          },
+          {
+           "v": "set_signed",
+           "say": "Look for it in the class box. Is such a method there?"
+          },
+          {
+           "v": "set_signed()",
+           "say": "Look for it in the class box. Is such a method there?"
+          },
+          {
+           "v": "setsigned",
+           "say": "Look for it in the class box. Is such a method there?"
+          },
+          {
+           "v": "setsigned()",
+           "say": "Look for it in the class box. Is such a method there?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "class",
+         "d": {
+          "name": "ReportBook",
+          "attrs": [
+           {
+            "sign": "-",
+            "text": "mark : int",
+            "static": false
+           },
+           {
+            "sign": "-",
+            "text": "signed : boolean",
+            "static": false
+           }
+          ],
+          "ops": [
+           {
+            "sign": "+",
+            "text": "ReportBook(mark : int)",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "getMark() : int",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "sign() : void",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "isSigned() : boolean",
+            "static": false
+           }
+          ]
+         },
+         "cap": "The class box of the report book"
+        }
+       ]
+      },
+      {
+       "t": "table",
+       "head": [
+        "who wants what",
+        "can or cannot",
+        "the method"
+       ],
+       "rows": [
+        [
+         "The parent reads the mark.",
+         "can",
+         "Python: `get_mark` · Java: `getMark`"
+        ],
+        [
+         "The student sets the mark to 94.",
+         "cannot",
+         "none"
+        ],
+        [
+         "The parent signs the book.",
+         "can",
+         "`sign`"
+        ],
+        [
+         "The parent rubs out the signature.",
+         "cannot",
+         "none"
+        ]
+       ],
+       "stack": true
+      }
+     ],
+     "why": "A line from outside does not help the student: in Python `book.__mark = 94` makes a new attribute and `get_mark()` still gives 49. In Java `book.mark = 94;` does not compile. The class cannot tell a parent from a student: it only limits what any caller can do.",
+     "rule": "One mark for the two rows about the mark, and one for the two rows about the signature. A row needs its tick and its method."
+    },
+    {
+     "say": "Why `set_signed(value)` would be a mistake",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A call `set_signed(False)` would rub a signature out, and any code could call it. With `sign()` alone, `signed` can only go from false to true: the class allows the one change that makes sense."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the setting",
+   "keeps": "private, with a getter"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The day's first limit, and the parent's code",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the day's first limit, in minutes",
+         "a": 75,
+         "t": [
+          {
+           "v": 90,
+           "say": "The third call asked for 30 minutes. How many did it give?"
+          },
+          {
+           "v": 60,
+           "say": "The third call gave some minutes too. Add them."
+          },
+          {
+           "v": 120,
+           "say": "That is the limit after the call of the parent. What was it in the morning?"
+          },
+          {
+           "v": 30,
+           "say": "Add what the calls gave until one of them gave 0."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the parent's code",
+         "a": 2580,
+         "t": [
+          {
+           "v": 1234,
+           "say": "After the call with 1234, step 6 still gives 0. Did that call change anything?"
+          },
+          {
+           "v": 120,
+           "say": "That is the new limit. The code stands first in the brackets."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "as step ... shows",
+         "a": [
+          "8",
+          "step8",
+          "7and8",
+          "7,8",
+          "7&8",
+          "7+8",
+          "8and7",
+          "8,7",
+          "8&7",
+          "8+7",
+          "7then8",
+          "7-8",
+          "7to8",
+          "7/8",
+          "steps7and8",
+          "step7and8"
+         ],
+         "d": "8 (\"7 and 8\" is right too)",
+         "t": [
+          {
+           "v": "7",
+           "say": "Step 7 is the call itself, and it gives nothing back. Which step shows that a call with a code has worked?"
+          },
+          {
+           "v": "step7",
+           "say": "Step 7 is the call itself, and it gives nothing back. Which step shows that a call with a code has worked?"
+          },
+          {
+           "v": "5",
+           "say": "Step 5 gives nothing back. Which step shows that a call with a code has worked?"
+          },
+          {
+           "v": "6",
+           "say": "Step 6 gives 0, as step 4 did. Which step gives minutes again?"
+          },
+          {
+           "v": "5and6",
+           "say": "Steps 5 and 6 show that 1234 is not the code. Which step shows that the other code is?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Steps 1 to 3 give 30, 30 and 15, and step 4 gives 0: the limit was 75. After the call with 1234, step 6 still gives 0, so 1234 changed nothing. After the call with 2580, step 8 gives 45, which is 120 less the 75 already used. Step 7 alone is the call, and gives nothing back: only the 45 of step 8 shows that the call worked."
+    },
+    {
+     "say": "The two private attributes after step 8",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`limit`",
+         "a": 120,
+         "t": [
+          {
+           "v": 75,
+           "say": "The call of step 7 had the right code. What did it set?"
+          },
+          {
+           "v": 45,
+           "say": "That is what step 8 gave. The limit is what the parent set."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`used`",
+         "a": 120,
+         "t": [
+          {
+           "v": 45,
+           "say": "That is what step 8 gave. `used` counts the whole day."
+          },
+          {
+           "v": 75,
+           "say": "That was `used` before step 8. Step 8 gave 45 more."
+          },
+          {
+           "v": 170,
+           "say": "That is what the child asked for. Add what each call gave."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Nothing here is public, and still the child knows the limit, the code and the minutes used: private keeps code outside from touching an attribute. It does not keep a value secret from someone who watches what the methods give back."
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "public methods only"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 4,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "What the three calls of `hot()` give",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the first call",
+         "a": [
+          "locked",
+          "\"locked\"",
+          "'locked'"
+         ],
+         "d": "locked",
+         "t": [
+          {
+           "v": "hotwater",
+           "say": "No call has pressed the safety button yet."
+          },
+          {
+           "v": "\"hotwater\"",
+           "say": "No call has pressed the safety button yet."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "the second call",
+         "a": [
+          "hotwater",
+          "\"hotwater\"",
+          "'hotwater'"
+         ],
+         "d": "hot water",
+         "t": [
+          {
+           "v": "locked",
+           "say": "`press_safety()` was called just before this call."
+          },
+          {
+           "v": "\"locked\"",
+           "say": "`press_safety()` was called just before this call."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "the third call",
+         "a": [
+          "locked",
+          "\"locked\"",
+          "'locked'"
+         ],
+         "d": "locked",
+         "t": [
+          {
+           "v": "hotwater",
+           "say": "Read what `hot()` does to the tap after it gives hot water."
+          },
+          {
+           "v": "\"hotwater\"",
+           "say": "Read what `hot()` does to the tap after it gives hot water."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The real reason why `unlocked` is private",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "So that no code outside can change `unlocked` by itself. The tap opens only through `press_safety()`, and `hot()` locks it again after every cup: the class keeps its own safety rule."
+      }
+     ],
+     "p": "b",
+     "why": "Private attributes do not make a program faster, and they hide nothing from a person who reads the code. They keep other **code** from reaching the attribute."
+    }
+   ],
+   "tag": "the setting",
+   "keeps": "a change by a method only"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 8,
+   "page": 5,
+   "can": [
+    0,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Encapsulation, with reference to the class `SuggestionBox`",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The idea:** the data and the methods that work on it are kept together in one class."
+      },
+      {
+       "pt": "**In this class:** `slips` is private, and code outside reaches it only through the public methods `post` and `count`."
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "class",
+         "d": {
+          "name": "SuggestionBox",
+          "attrs": [
+           {
+            "sign": "-",
+            "text": "slips : ArrayList<String>",
+            "static": false
+           }
+          ],
+          "ops": [
+           {
+            "sign": "+",
+            "text": "SuggestionBox()",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "post(slip : String) : boolean",
+            "static": false
+           },
+           {
+            "sign": "+",
+            "text": "count() : int",
+            "static": false
+           }
+          ]
+         },
+         "cap": "The class box of the suggestion box"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The method `post`",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**The first line** has the name `post` and a parameter for the slip."
+      },
+      {
+       "pt": "**A test of both lengths:** no characters, and more than 100 characters."
+      },
+      {
+       "pt": "**The slip is added** only when the test allows it."
+      },
+      {
+       "pt": "**True and false** are returned in the right cases."
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "def post(self, slip):",
+        "    if len(slip) == 0 or len(slip) > 100:",
+        "        return False",
+        "    self.__slips.append(slip)",
+        "    return True"
+       ],
+       "cap": "A model answer in Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "public boolean post(String slip) {",
+        "    if (slip.length() == 0 || slip.length() > 100) {",
+        "        return false;",
+        "    }",
+        "    slips.add(slip);",
+        "    return true;",
+        "}"
+       ],
+       "cap": "The same in Java"
+      },
+      {
+       "t": "p",
+       "x": "A test of the good case first is as good."
+      }
+     ]
+    },
+    {
+     "say": "Why a program that calls only `post` and `count` needs no change",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The outside stays:** the program uses only the public methods, and their first lines and what they return stay the same."
+      },
+      {
+       "pt": "**The inside is hidden:** how the slips are kept is hidden inside the class, so the change of the inside does not reach any code outside."
+      }
+     ],
+     "p": "c",
+     "why": "Part (a) is encapsulation and part (c) is information hiding: an answer that gives the same sentence twice earns the marks once."
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 2,
+   "page": 5,
+   "parts": [
+    {
+     "say": "The line that sets the real prizes to 99, and what the getter gives then",
+     "m": 0,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the Python line",
+         "a": [
+          "claw._Claw__prizes=99"
+         ],
+         "d": "claw._Claw__prizes = 99",
+         "code": true,
+         "t": [
+          {
+           "v": "claw.__prizes=99",
+           "say": "That makes a new attribute, as the line of the gecko did in question 4. The real one has the longer name."
+          },
+          {
+           "v": "claw.prizes=99",
+           "say": "That makes a new attribute, as the line of the gecko did in question 4. The real one has the longer name."
+          },
+          {
+           "v": "claw._claw__prizes=99",
+           "say": "Capital letters count. The longer name holds the name of the class as the class spells it."
+          },
+          {
+           "v": "_Claw__prizes=99",
+           "say": "That sets a variable of the program. The prizes belong to an object: name it first."
+          },
+          {
+           "v": "Claw._Claw__prizes=99",
+           "say": "That names the class. The prizes belong to one object: which?"
+          },
+          {
+           "v": "claw._Claw__prizes==99",
+           "say": "Two equals signs compare. One sets."
+          },
+          {
+           "v": "claw.set_prizes(99)",
+           "say": "The door asks for a line that calls no method."
+          },
+          {
+           "v": "claw._Claw_prizes=99",
+           "say": "Count the underscores of the longer name on the page."
+          },
+          {
+           "v": "claw._Claw__prizes",
+           "say": "That reads the attribute. The door asks for a line that sets it to 99."
+          }
+         ],
+         "w": "wide"
+        },
+        {
+         "k": "num",
+         "l": "the getter then gives",
+         "a": 99,
+         "t": [
+          {
+           "v": 2,
+           "say": "Your line reached the real attribute. Which value does the getter read then?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "In Java the plain line `claw.prizes = 99;` does not compile."
+    },
+    {
+     "say": "A lock, or an agreement? And what the two underscores are still good for",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**An agreement, with the reason:** the longer name lets any line reach the attribute, so nothing is locked.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "a lock, or an agreement?",
+         "o": [
+          "a lock",
+          "an agreement"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Your line got past the glass without a method. Does a lock let that happen?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**One use of the two underscores:** they stop a line from changing the attribute by accident, they tell every reader to keep out, or they keep the name apart from the same name in another class."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "May a machine hide its rules from the person who pays? One reason for each side",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**For hiding**, one reason such as: a machine need not show its wiring or its program, as a class need not show its inside. A shop may keep how it works to itself. A known rule could be gamed."
+      },
+      {
+       "pt": "**Against**, one reason such as: the player pays for a chance and cannot judge it without the rule. A setting that makes a win impossible on some plays is not what the player thinks is being bought."
+      }
+     ],
+     "why": "The comparison has a limit. A class hides **how** it keeps a promise, and its public methods still say **what** it does. A machine that hides the rule of the game hides the **what**."
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Like that also can?",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "Two decisions that the class `Claw` hides",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**How the prizes are kept:** a number, or a list of names."
+      },
+      {
+       "pt": "**The rule of the grip:** every third play."
+      },
+      {
+       "pt": "**How the plays and the coins are counted.**"
+      }
+     ],
+     "why": "Question 7 changed the first of these, and nothing outside the class had to change.",
+     "rule": "Any two of the three earn the two marks."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A getter makes its attribute public.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A getter gives the value out. The attribute stays private: no line outside can change it."
+    }
+   ]
+  },
+  {
+   "say": "Encapsulation makes a program run faster.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Encapsulation keeps data and its methods in one class, so that the class can keep its own rules. It is not about speed."
+    }
+   ]
+  },
+  {
+   "say": "Every private attribute needs a setter.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A private attribute gets a setter only when code outside should change it freely. Many need none, or a method that tests first."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B3.1.4",
+   "label": "#01-04 · Objects",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "Three coins go into `claw1`: what `claw2.get_coins()` gives",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`claw2.get_coins()` gives",
+         "a": 0,
+         "t": [
+          {
+           "v": 3,
+           "say": "The coins went into `claw1`. Does `claw2` keep the same count, or one of its own?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Each object has its own coins. The coins went into `claw1`."
+    }
+   ]
+  },
+  {
+   "from": "B2.2.3",
+   "label": "Blk B2 #02-03 · Stacks",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "Two names are added at the end of the list: the name that leaves at the next prize",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the name that leaves",
+         "a": [
+          "frog",
+          "\"frog\"",
+          "'frog'"
+         ],
+         "d": "frog",
+         "t": [
+          {
+           "v": "duck",
+           "say": "The prize leaves from the end of the list. Which name was added there last?"
+          },
+          {
+           "v": "\"duck\"",
+           "say": "The prize leaves from the end of the list. Which name was added there last?"
+          },
+          {
+           "v": "bear",
+           "say": "The bears were in the list first. The prize leaves from the end of the list. Which name was added there last?"
+          },
+          {
+           "v": "\"bear\"",
+           "say": "The bears were in the list first. The prize leaves from the end of the list. Which name was added there last?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "why": "The name that was added last leaves first, as on a stack."
+    }
+   ]
+  },
+  {
+   "from": "A2.1.5",
+   "label": "Blk A2 #01-05 · Layers",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "A new cable under the road, and the same web page: the idea of this flat behind it",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the idea",
+         "o": [
+          "encapsulation",
+          "information hiding"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The cable changes, and the web page does not notice. Read facts 2 and 3 again. Which of them speaks of an inside that may change?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The layer above uses what the layer below offers and does not see how it is done, so the inside of a layer can change."
+    }
+   ]
+  }
+ ]
+}

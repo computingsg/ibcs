@@ -162,6 +162,8 @@
   var NEARLY = 'Nearly. Here the capital letters and the spaces count. Check each one.';
   var NEARLY_CODE = 'Nearly. In code the capital letters count. Check each one.';
   var NEARLY_SPACE = 'Nearly. Check the spaces. They count between two words, inside quotes, and inside a sign such as !=.';
+  var NEARLY_UML = 'Nearly. In a class box the capital letters count. Check each one.';
+  var NEARLY_UML_SPACE = 'Nearly. Check the spaces: a space inside a name or a type cuts it in two.';
   var LANDING_SAYS = ['two cases, one difference', 'one dial moves, the rest stay', 'the same idea in a new place', 'several things change at once, as in an exam'];
 
   // A typed line of code is compared token by token. Capital letters count. A space counts only where it parts two
@@ -211,7 +213,7 @@
       return /^-?\d+(\.\d+)?$/.test(t) ? parseFloat(t) : NaN;
     }
     if (f.k === 'pick') return parseInt(t, 10);
-    if (f.k === 'text' && f.code) return codeForm(t);              // a line of code: capital letters count, and so do the spaces that code needs
+    if (f.k === 'text' && f.code) return codeForm(f.uml && window.SSBD_UML ? window.SSBD_UML.plain(t) : t);   // a line of code, or of a class box (uml): capital letters count, and so do the spaces that code needs
     if (f.k === 'text' && f.exact) return t.replace(/\s+/g, ' '); // capital letters and spaces count: a run of spaces is one space
     if (f.k === 'text') return loose(t);
     // seq, own: a row may be typed as a program shows a list, with brackets round it and quotes round each item
@@ -239,9 +241,10 @@
     var hint = null;
     if (!ok) (f.t || []).forEach(function (t) { if (f.set ? same(sorted(t.v), sorted(v)) : same(t.v, v)) hint = t.say; });
     if (!ok && !hint && f.exact && f.a.some(function (a) { return loose(a) === loose(v); })) hint = NEARLY;
-    if (!ok && !hint && f.code && f.a.some(function (a) { return a.toLowerCase() === v.toLowerCase(); })) hint = NEARLY_CODE;   // only capital letters differ
-    if (!ok && !hint && f.code && f.a.some(function (a) { return a.replace(/\s+/g, '') === v.replace(/\s+/g, ''); })) hint = NEARLY_SPACE;   // only spaces differ
+    if (!ok && !hint && f.code && f.a.some(function (a) { return a.toLowerCase() === v.toLowerCase(); })) hint = f.uml ? NEARLY_UML : NEARLY_CODE;   // only capital letters differ
+    if (!ok && !hint && f.code && f.a.some(function (a) { return a.replace(/\s+/g, '') === v.replace(/\s+/g, ''); })) hint = f.uml ? NEARLY_UML_SPACE : NEARLY_SPACE;   // only spaces differ
     if (!ok && !hint && f.code) (f.t || []).forEach(function (t) { if (!hint && loose(t.v) === loose(v)) hint = t.say; });   // a trap of a line of code is also met without its capital letters
+    if (!ok && !hint && f.uml && window.SSBD_UML && !window.SSBD_UML.parse(String(raw))) hint = window.SSBD_UML.NOT_A_LINE;   // not a line of a class box at all: say how a line reads
     return { ok: ok, hint: hint };
   }
   // a row that the learner made up: the page runs the printed code on it and says what happened
@@ -547,6 +550,9 @@
       add(box, el('ul', 'hand', b.items.map(function (x) { return el('li', '', rich(x)); })));
     } else if (b.t === 'chart') {
       add(box, flowcharts(b));
+    } else if (b.t === 'uml') {
+      box.className = 'umwrap';
+      add(box, umls(b));
     }
     return box;
   }
@@ -579,6 +585,11 @@
       add(row, fig);
     });
     return row;
+  }
+  // Class boxes, object boxes, and names with arrows to their objects: site/uml.js draws them as text, and lets
+  // a picture that is wider than its place slide sideways in its frame, as a flowchart does.
+  function umls(b) {
+    return window.SSBD_UML ? window.SSBD_UML.draw(b) : el('p', 'hand', 'The picture did not load. Load the page again.');
   }
   // a row of doors, pairs or items, each with its index below it.
   // "chars" is a string on a ruler: one character in each box, a grey box for a space, the position below.

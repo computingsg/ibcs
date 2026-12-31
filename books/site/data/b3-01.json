@@ -1,0 +1,767 @@
+{
+ "v": 1,
+ "kind": "party",
+ "code": "B3.1",
+ "door": "B3-01",
+ "block": "B3",
+ "floor": 1,
+ "title": "Two carts, one cup of sticks",
+ "pages": 2,
+ "time": {
+  "sl": "30 minutes",
+  "hl": "30 minutes"
+ },
+ "marks": {
+  "sl": 20,
+  "hl": 0
+ },
+ "boxes": {
+  "sl": 32,
+  "all": 32
+ },
+ "flats": [
+  "B3.1.1",
+  "B3.1.2",
+  "B3.1.3",
+  "B3.1.4",
+  "B3.1.5"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "form": "Trace",
+   "marks": 5,
+   "page": 1,
+   "from": [
+    "B3.1.3",
+    "B3.1.4",
+    "B3.1.5"
+   ],
+   "parts": [
+    {
+     "say": "The table: the three numbers after each line",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "scoops of `pink`, after lines 3 to 8",
+         "a": [
+          "1",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "1",
+            "0",
+            "-1",
+            "-1",
+            "-1"
+           ],
+           "say": "At line 6 the tub of the pink cart is empty. Read the test in `spin`."
+          },
+          {
+           "v": [
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "Line 4 calls `spin` on `blue`. A call changes the cart that stands before its dot, and no other."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B3.1.4"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "scoops of `blue`, after lines 3 to 7",
+         "a": [
+          "3",
+          "2",
+          "2",
+          "2",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "3",
+            "2",
+            "2",
+            "2",
+            "2"
+           ],
+           "say": "A call that finds its tub empty takes no stick either. Is the cup empty at line 7?"
+          },
+          {
+           "v": [
+            "2",
+            "1",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "Line 3 calls `spin` on `pink`. A call changes the cart that stands before its dot, and no other."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "scoops of `blue`, after line 8",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "At line 8 the cup is empty. Read the test in `spin`."
+          },
+          {
+           "v": 2,
+           "say": "Line 7 finds one stick in the cup, so the blue cart gives a scoop there."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B3.1.4",
+        "B3.1.5"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "sticks of `Cart`, after line 3",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Line 3 is a call of `spin`. One scoop, one stick."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "sticks of `Cart`, after line 4",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Both carts take their sticks from one cup: `sticks` belongs to the class, not to a cart."
+          },
+          {
+           "v": 4,
+           "say": "Lines 3 and 4 are two calls of `spin`. Each takes a stick."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "seq",
+         "l": "sticks of `Cart`, after lines 5 to 8",
+         "a": [
+          "1",
+          "1",
+          "0",
+          "0"
+         ],
+         "t": [
+          {
+           "v": [
+            "2",
+            "2",
+            "2",
+            "1"
+           ],
+           "say": "Both carts take their sticks from one cup: `sticks` belongs to the class, not to a cart."
+          },
+          {
+           "v": [
+            "1",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "A call that finds its tub empty takes no stick either. Read the test in `spin`."
+          },
+          {
+           "v": [
+            "1",
+            "1",
+            "0",
+            "-1"
+           ],
+           "say": "A cup cannot hold fewer than 0 sticks. Read the test in `spin`."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B3.1.3"
+       ]
+      },
+      {
+       "pt": "**The rows after lines 6 and 8 repeat the row above them.** At line 6 the pink tub is empty. At line 8 the cup is empty, though the blue tub has a scoop.",
+       "src": [
+        "B3.1.3",
+        "B3.1.5"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "after line",
+        "scoops of `pink`",
+        "scoops of `blue`",
+        "sticks of `Cart`"
+       ],
+       "rows": [
+        [
+         "2",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "3",
+         "1",
+         "3",
+         "3"
+        ],
+        [
+         "4",
+         "1",
+         "2",
+         "2"
+        ],
+        [
+         "5",
+         "0",
+         "2",
+         "1"
+        ],
+        [
+         "6",
+         "0",
+         "2",
+         "1"
+        ],
+        [
+         "7",
+         "0",
+         "1",
+         "0"
+        ],
+        [
+         "8",
+         "0",
+         "1",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "why": "`spin` takes a scoop from its own cart and a stick from the cup of the class. It does both, or neither.",
+     "rule": "One mark for each column that is right down to line 8, and one for the two rows that repeat the row above."
+    },
+    {
+     "say": "The scoops that the two tubs hold together, at the end",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "scoops in the two tubs together",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Add the last row of your table: the scoops of `pink` and the scoops of `blue`."
+          },
+          {
+           "v": 5,
+           "say": "That is what the two tubs held at the start. Six calls came after."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B3.1.5"
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ]
+  },
+  {
+   "q": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 1,
+   "from": [
+    "B3.1.4",
+    "B3.1.5"
+   ],
+   "parts": [
+    {
+     "say": "What lines 5 and 6 print",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "line 5 prints",
+         "a": 8,
+         "t": [
+          {
+           "v": 9,
+           "say": "How many carts does this program make? Count the calls of the constructor."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B3.1.4"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "line 6 prints",
+         "a": 9,
+         "t": [
+          {
+           "v": 8,
+           "say": "Line 3 read a number and gave it a name. What happens to that number when the cart changes later?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B3.1.5"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The call through `mine` changed the one cart, so line 5 prints 8. `before` holds the number that was read at line 3, so line 6 prints 9."
+    },
+    {
+     "say": "What line 2 makes",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A second name for the same cart.** Line 2 makes no new cart: the program has one `Cart` object. \"A copy of the cart\" earns nothing.",
+       "src": [
+        "B3.1.4"
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ]
+  },
+  {
+   "q": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 2,
+   "from": [
+    "B3.1.1",
+    "B3.1.5"
+   ],
+   "parts": [
+    {
+     "say": "Why a jump like this can only come from a line inside `Cart`",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**`scoops` is private**: the class box shows it with a minus sign.",
+       "src": [
+        "B3.1.5"
+       ]
+      },
+      {
+       "pt": "**So only the methods of `Cart` can change it**, here `spin`. No line of the rest of the program can, so the faulty line is inside the class.",
+       "src": [
+        "B3.1.5"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Java refuses a line outside the class that names `scoops`. Python stops no one who spells `_Cart__scoops`, so the answer holds for programs that keep to the rule."
+    },
+    {
+     "say": "One thing that the class costs in a program this small",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**One real cost**, such as: more lines to write before anything runs (a constructor, a getter); a design to think out first; a reader must learn the class before the short program makes sense; a call to a method for every read of the number. \"It is slower\" earns nothing without a reason.",
+       "src": [
+        "B3.1.1"
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ]
+  },
+  {
+   "q": 4,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 2,
+   "from": [
+    "B3.1.2",
+    "B3.1.3",
+    "B3.1.5"
+   ],
+   "parts": [
+    {
+     "say": "The faulty line, and the line written right",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the faulty line",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Line 3 gives the cart its new name, as the story says. Which line does by hand what `spin` should do?"
+          },
+          {
+           "v": 2,
+           "say": "That line is a call of `spin`: one scoop, one stick, as the notice on the cup says."
+          },
+          {
+           "v": 5,
+           "say": "That line is a call of `spin`: one scoop, one stick, as the notice on the cup says."
+          },
+          {
+           "v": 6,
+           "say": "Line 6 only prints. The number that it prints went wrong earlier."
+          },
+          {
+           "v": 1,
+           "say": "Line 1 makes the cart with 3 scoops, as the story needs."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "text",
+         "l": "written right",
+         "a": [
+          "pink.spin()",
+          "pink.spin();"
+         ],
+         "d": "Python: pink.spin() · Java: pink.spin();",
+         "code": true,
+         "t": [
+          {
+           "v": "pink.spin",
+           "say": "A call needs its brackets, even when they are empty."
+          },
+          {
+           "v": "pink.spin;",
+           "say": "A call needs its brackets, even when they are empty."
+          },
+          {
+           "v": "spin()",
+           "say": "Which cart is to spin? Name it before the dot."
+          },
+          {
+           "v": "spin();",
+           "say": "Which cart is to spin? Name it before the dot."
+          },
+          {
+           "v": "spin(pink)",
+           "say": "The cart comes first, then the dot, then the method."
+          },
+          {
+           "v": "spin(pink);",
+           "say": "The cart comes first, then the dot, then the method."
+          },
+          {
+           "v": "Cart.spin()",
+           "say": "That asks the class. `spin` works on one cart: name it before the dot."
+          },
+          {
+           "v": "Cart.spin();",
+           "say": "That asks the class. `spin` works on one cart: name it before the dot."
+          },
+          {
+           "v": "rose.spin()",
+           "say": "The new name is a value of `colour`. The program still reaches the cart by the name of line 1."
+          },
+          {
+           "v": "rose.spin();",
+           "say": "The new name is a value of `colour`. The program still reaches the cart by the name of line 1."
+          },
+          {
+           "v": "blue.spin()",
+           "say": "This program makes one cart. Read line 1."
+          },
+          {
+           "v": "blue.spin();",
+           "say": "This program makes one cart. Read line 1."
+          },
+          {
+           "v": "pink.scoops-=1",
+           "say": "The scoops are private: no line outside the class can change them. Which method takes a scoop and a stick together?"
+          },
+          {
+           "v": "pink.scoops-=1;",
+           "say": "The scoops are private: no line outside the class can change them. Which method takes a scoop and a stick together?"
+          },
+          {
+           "v": "pink.scoops--;",
+           "say": "The scoops are private: no line outside the class can change them. Which method takes a scoop and a stick together?"
+          },
+          {
+           "v": "pink.__scoops-=1",
+           "say": "The scoops are private: no line outside the class can change them. Which method takes a scoop and a stick together?"
+          }
+         ],
+         "w": "long"
+        }
+       ],
+       "src": [
+        "B3.1.5"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The mark is for line 4 together with the call: a line number alone earns nothing. Line 3 written as a call also prints 0, but the story then loses the new name, and the count of sticks is wrong."
+    },
+    {
+     "say": "What that line changed, and what it left as it was",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What it changed.** It took one stick off the count of the class: 3 to 2.",
+       "src": [
+        "B3.1.3"
+       ]
+      },
+      {
+       "pt": "**What it left.** The scoops of the cart stayed as they were, at 2. So the cart still counts a scoop that is gone.",
+       "src": [
+        "B3.1.5"
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The new line of the class box",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the new line",
+         "a": [
+          "-sticks:int"
+         ],
+         "d": "- sticks : int",
+         "code": true,
+         "t": [
+          {
+           "v": "+sticks:int",
+           "say": "That is the line as it stands, open to every line of the program. Which sign keeps other code out?"
+          },
+          {
+           "v": "-scoops:int",
+           "say": "That line is private already. Which attribute did the faulty line write to?"
+          },
+          {
+           "v": "sticks:int",
+           "say": "A line of a class box starts with its sign."
+          },
+          {
+           "v": "-sticks",
+           "say": "Keep the colon and the type: the cup still holds a whole number."
+          },
+          {
+           "v": "-int sticks",
+           "say": "A class box writes the name first, then a colon, then the type."
+          }
+         ],
+         "uml": true,
+         "w": "line"
+        }
+       ],
+       "src": [
+        "B3.1.2"
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "line",
+         "m": {
+          "sign": "-",
+          "text": "sticks : int",
+          "static": true
+         }
+        }
+       ]
+      }
+     ],
+     "why": "The line stays underlined: `sticks` is still one value for the whole class. \"Make sticks private\" says the same. The class then needs a method that tells the number of sticks."
+    }
+   ]
+  },
+  {
+   "q": 5,
+   "form": "Exam style",
+   "marks": 5,
+   "page": 2,
+   "from": [
+    "B3.1.2",
+    "B3.1.3",
+    "B3.1.4"
+   ],
+   "parts": [
+    {
+     "say": "The values that a program with six carts keeps",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "values of `scoops`",
+         "a": 6,
+         "t": [
+          {
+           "v": 1,
+           "say": "Every cart has a tub of its own. How many carts does the program make?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "values of `sticks`",
+         "a": 1,
+         "t": [
+          {
+           "v": 6,
+           "say": "The line of `sticks` is underlined in the class box. What does the underline say?"
+          },
+          {
+           "v": 4,
+           "say": "That is the number in the cup. How many values of `sticks` does the program keep?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B3.1.3",
+        "B3.1.4"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Each cart keeps its own `scoops`. The class keeps `sticks` once, for all its carts."
+    },
+    {
+     "say": "The method, in Python or in Java",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Static, with `n` and nothing else.** Python: `@staticmethod` above `def add_sticks(n):`, with no `self`. Java: `public static void addSticks(int n)`.",
+       "src": [
+        "B3.1.2"
+       ]
+      },
+      {
+       "pt": "**It adds `n` to the sticks of the class.** Python must name the class: `Cart.sticks += n`. Java may write `sticks += n;` or `Cart.sticks += n;`.",
+       "src": [
+        "B3.1.3"
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "@staticmethod",
+        "def add_sticks(n):",
+        "    Cart.sticks += n"
+       ],
+       "cap": "Python, inside the class"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "public static void addSticks(int n) {",
+        "    sticks += n;",
+        "}"
+       ],
+       "cap": "Java, inside the class"
+      }
+     ],
+     "why": "Python with `@classmethod` and `cls.sticks += n` earns both marks too."
+    },
+    {
+     "say": "Why this method can be called before any cart is made, and `spin` cannot",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The method is static.** It belongs to the class and uses only `sticks`, which the class keeps once.",
+       "src": [
+        "B3.1.3"
+       ]
+      },
+      {
+       "pt": "**`spin` needs a cart to work on.** It changes `scoops`, and every cart has its own.",
+       "src": [
+        "B3.1.4"
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ]
+  }
+ ]
+}
