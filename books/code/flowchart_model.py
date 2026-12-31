@@ -356,6 +356,17 @@ def with_box(chart, box, text):
     return c
 
 
+def without_box(chart, box):
+    """A copy of the chart without one box: every arrow that led to it leads to the box after it."""
+    c = copy.deepcopy(chart)
+    out = exits(c, box)
+    assert len(out) == 1, f"box {box}: only a box with one way out can be taken out"
+    c["e"] = [[e[0], out[0][1], e[2]] if e[1] == box else e for e in c["e"] if e[0] != box]
+    del c["n"][box]
+    c.get("run", {}).pop(box, None)
+    return c
+
+
 if __name__ == "__main__":
     count_to = {"n": {"1": [0, 0, "end", "START"], "2": [0, 1, "box", "n ← 0\ntotal ← 0"], "3": [0, 2, "ask", "n < 3 ?"],
                       "4": [0, 3, "box", "n ← n + 1"], "5": [0, 4, "box", "total ← total + n × 2"],
@@ -380,6 +391,8 @@ if __name__ == "__main__":
     assert run(with_box(echo, "3", "1 = 1 ?"), [5])["why"] == "no input"
     assert run(with_arrow(count_to, ["5", "3", ""], ["5", "4", ""]), limit=300)["why"] == "limit"
     assert run(with_box(count_to, "3", "n < 5 ÷ 2 ?"))["outputs"] == r0, "a whole number can be compared with a number that is not whole"
+    assert check(without_box(count_to, "5")) and run(without_box(count_to, "5"))["outputs"] == ["0, done"]
+    assert run(without_box(count_to, "4"), limit=300)["why"] == "limit", "without the box that adds 1, the loop never ends"
     try:
         run(with_box(count_to, "3", "n = \"three\" ?"))
         raise RuntimeError("a number was compared with words")

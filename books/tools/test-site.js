@@ -46,6 +46,7 @@ const ROOT = path.resolve(__dirname, '..', '..');           // the site's root: 
 const DATA = path.join(ROOT, 'books', 'site', 'data');
 const SIMS = require(path.join(ROOT, 'books', 'site', 'sims.js'));
 const FRESH = require(path.join(ROOT, 'books', 'site', 'fresh.js'));
+const CHART = require(path.join(ROOT, 'books', 'site', 'chart.js'));
 const INDEX = JSON.parse(fs.readFileSync(path.join(DATA, 'index.json'), 'utf8'));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8' };
 
@@ -574,12 +575,36 @@ async function narrow(page, name) {
     console.log('keys      ' + pick.o.code + ' question ' + pick.q.q + ': ' + tabs + ' Tabs to its first blank · ' + pick.fl.length + ' blanks filled · ' + pick.points + (pick.points === 1 ? ' point' : ' points') + ' ticked · ' + res.replace(/\s+/g, ' ') + ' · a focus ring at every step');
   }
 
+  // ---------- the flowcharts of a page ----------
+  // what each figure shows: its name, how the picture names itself, the size of its words on the screen, and its frame
+  const CHARTS_SHOWN = scope => Array.from((scope ? document.querySelector(scope) : document).querySelectorAll('figure.fc1')).map(f => {
+    const svg = f.querySelector('.fcpic svg.fc'), frame = f.querySelector('.fcpic'), words = f.querySelector('details.fold.fcwords'), cap = f.querySelector('figcaption.fctag'), hint = f.querySelector('.fcslide');
+    const w = svg && svg.querySelector('text.fc-w'), wide = svg ? svg.getBoundingClientRect().width : 0;
+    return { cap: cap ? cap.textContent : '', label: svg ? svg.getAttribute('aria-label') : null, role: svg ? svg.getAttribute('role') : null,
+      wide, high: svg ? svg.getBoundingClientRect().height : 0, room: f.getBoundingClientRect().width, texts: svg ? svg.querySelectorAll('text').length : 0,
+      px: w ? parseFloat(w.getAttribute('font-size')) * wide / svg.viewBox.baseVal.width : 0,
+      frame: frame ? frame.getBoundingClientRect().width : 0, inner: frame ? frame.clientWidth : 0, full: frame ? frame.scrollWidth : 0,
+      reach: frame ? frame.getAttribute('tabindex') : null, group: frame ? frame.getAttribute('role') + ': ' + frame.getAttribute('aria-label') : '',
+      hint: hint ? getComputedStyle(hint).display !== 'none' : null,
+      open: words ? words.open : null, head: words ? words.querySelector('summary').textContent : '',
+      lines: words ? Array.from(words.querySelectorAll('ol > li')).map(li => li.textContent) : [] };
+  });
+  // The words of a chart are never under 9 px, and its frame is never wider than its place. A chart that does not fit
+  // slides in its frame: then the keyboard can reach the frame and a line under it says so. One that fits has neither
+  const chartFits = (g, where) => {
+    if (g.px < 8.9) throw new Error(where + ': its words are ' + g.px.toFixed(1) + ' px high, too small to read');
+    if (g.wide < 60 || g.high < 60 || g.frame > g.room + 1) throw new Error(where + ': a picture of ' + Math.round(g.wide) + ' px in a frame of ' + Math.round(g.frame) + ' px, in a place of ' + Math.round(g.room) + ' px');
+    const slides = g.full > g.inner + 1;
+    if (slides !== (g.reach === '0') || slides !== g.hint) throw new Error(where + ': the picture ' + (slides ? 'slides' : 'fits') + ' in its frame, but the frame ' + (g.reach === '0' ? 'can' : 'cannot') + ' be reached with the keyboard and the line about sliding ' + (g.hint ? 'shows' : 'does not show'));
+    return slides;
+  };
+
   // ---------- the fresh questions of a flat ----------
   async function fresh(code, door) {
     const kinds = FRESH.kinds(code);
     if (!kinds.length) return;
     const data = JSON.parse(fs.readFileSync(path.join(DATA, door.toLowerCase() + '.json'), 'utf8'));
-    const count = { questions: 0, blanks: 0, traps: 0, owns: 0, wrongs: 0, nearly: 0, curly: 0 };
+    const count = { questions: 0, blanks: 0, traps: 0, owns: 0, wrongs: 0, nearly: 0, curly: 0, charts: 0 };
     let page = await open('?u=' + code + '&do=fresh');
     const tabs = await page.locator('nav.views a').evaluateAll(list => list.map(a => [a.textContent, a.getAttribute('aria-current'), a.getAttribute('href')]));
     if (tabs[0][0] !== 'Mark my book' || tabs[0][2] !== '?u=' + code || tabs[1][0] !== 'Fresh questions' || tabs[1][1] !== 'page') throw new Error(code + ' fresh: the tabs are ' + JSON.stringify(tabs));
@@ -590,6 +615,26 @@ async function narrow(page, name) {
       const no = async () => (await page.locator(box + ' .pg').innerText()).trim();
       const streak = async () => (await page.locator(box + ' .streak').innerText()).trim();
       const another = async n => { await page.locator(sel(id) + ' .btn.another').click(); if ((await no()) !== 'No. ' + n + ' of ' + k.of) throw new Error(at + ': after "Another one" it shows ' + await no()); return FRESH.make(code, k.id, n); };
+      // every flowchart of the question is drawn as a picture that names itself, with words that can be read, in a frame
+      // no wider than its place, and the same chart is under it in words: one line for each shape, as site/chart.js gives them
+      const charts = async (q, n) => {
+        const want = [].concat(...q.stem.filter(b => b.t === 'chart').map(b => b.charts));
+        const got = await page.evaluate(CHARTS_SHOWN, box);
+        if (got.length !== want.length) throw new Error(at + ' No. ' + n + ': ' + got.length + ' flowcharts drawn for ' + want.length);
+        want.forEach((c, i) => {
+          const g = got[i], shapes = Object.keys(c.d.n).length, where = at + ' No. ' + n + ', chart ' + (i + 1);
+          if (g.cap !== (c.cap || '')) throw new Error(where + ': it is named "' + g.cap + '", not "' + c.cap + '"');
+          if (g.role !== 'img' || !g.label || g.label.indexOf('flowchart of ' + shapes + ' shapes') < 0 || g.label.indexOf(c.cap || 'A flowchart') !== 0) throw new Error(where + ': the picture says of itself "' + g.label + '"');
+          if (g.group !== 'group: ' + (c.cap || 'The flowchart') + ', as a picture') throw new Error(where + ': its frame says of itself "' + g.group + '"');
+          chartFits(g, where);
+          if (g.texts < shapes) throw new Error(where + ': ' + g.texts + ' pieces of text in a picture of ' + shapes + ' shapes');
+          if (g.open !== false) throw new Error(where + ': the chart in words is open before it is asked for');
+          if (g.head !== (c.cap ? c.cap + ' in words' : 'The chart in words')) throw new Error(where + ': the words are headed "' + g.head + '"');
+          const lines = CHART.inWords(c.d);
+          if (lines.length !== shapes || JSON.stringify(g.lines) !== JSON.stringify(lines)) throw new Error(where + ': the chart in words has ' + g.lines.length + ' lines, and site/chart.js gives ' + lines.length + ' for its ' + shapes + ' shapes');
+        });
+        count.charts += want.length;
+      };
       const full = async (q, n) => {
         await answer(page, id, q);
         const res = (await page.locator(sel(id) + ' .result').innerText()).trim(), m = marksOf(q);
@@ -600,6 +645,7 @@ async function narrow(page, name) {
       // No. 1: the answers of site/fresh.js earn every mark
       if ((await no()) !== 'No. 1 of ' + k.of) throw new Error(at + ': it starts at ' + await no());
       let q = FRESH.make(code, k.id, 1);
+      await charts(q, 1);
       const words = async () => (await page.locator(box + ' .stem, ' + box + ' .phead, ' + box + ' .fld > span:first-child').allInnerTexts()).join(' | ');
       const first = await words();
       await full(q, 1);
@@ -607,6 +653,7 @@ async function narrow(page, name) {
       // No. 2: every trap, a row of the learner's own, then wrong answers
       q = await another(2);
       if ((await words()) === first) throw new Error(at + ': No. 2 shows the words of No. 1');
+      await charts(q, 2);
       if (await page.locator(sel(id) + '.done').count()) throw new Error(at + ': No. 2 came marked');
       await trapsAndWrongs(page, [[id, q]], count);
       if (!(await streak()).includes('0 of 3')) throw new Error(at + ': after answers were shown the count says ' + await streak());
@@ -630,7 +677,17 @@ async function narrow(page, name) {
       }
     }
     // a listing opens, and it changes between Python and Java on the whole page, also after a reload
-    const folds = page.locator('details.fold');
+    const told = page.locator('details.fold.fcwords');
+    if (await told.count()) {
+      const first = told.first();
+      if (await first.locator('ol').isVisible()) throw new Error(code + ' fresh: a chart in words is open before it is asked for');
+      await first.locator('summary').click();
+      if (!(await first.locator('ol').isVisible()) || !(await first.locator('ol > li').first().isVisible())) throw new Error(code + ' fresh: the chart in words did not open');
+      await first.locator('summary').focus();
+      await page.keyboard.press('Enter');
+      if (await first.locator('ol').isVisible()) throw new Error(code + ' fresh: the chart in words did not close from the keyboard');
+    }
+    const folds = page.locator('details.fold:has(.listing)');
     if (await folds.count()) {
       const first = folds.first();
       if (await first.locator('.listing').isVisible()) throw new Error(code + ' fresh: a folded listing is open before it is asked for');
@@ -668,7 +725,7 @@ async function narrow(page, name) {
     await page.waitForSelector('#k-' + k.id);
     if (!/do=fresh/.test(page.url()) || !(await page.locator('#k-' + k.id).isVisible())) throw new Error(code + ': the link did not open the fresh questions');
     await page.context().close();
-    console.log(code + '  fresh: ' + kinds.length + ' kinds · ' + count.questions + ' questions answered in full, ' + count.blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' wrong, then shown, no marks' + exactSays(count));
+    console.log(code + '  fresh: ' + kinds.length + ' kinds · ' + count.questions + ' questions answered in full, ' + count.blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' wrong, then shown, no marks' + (count.charts ? ' · ' + count.charts + ' flowcharts drawn, each with the same chart in words' : '') + exactSays(count));
   }
 
   // ---------- the labs ----------
@@ -818,7 +875,7 @@ async function narrow(page, name) {
     for (const o of INDEX.open) { first.push('?u=' + o.code); if (FRESH.flats().includes(o.code)) first.push('?u=' + o.code + '&do=fresh'); }
     for (const p of (INDEX.parties || [])) first.push('?u=' + p.code);
     let count = 0;
-    const cuts = [];
+    const cuts = [], charts = { drawn: 0, slide: 0, keys: 0 };
     for (const width of [320, 390]) {
       const list = first.slice();
       for (let i = 0; i < list.length; i++) {
@@ -830,12 +887,30 @@ async function narrow(page, name) {
         if (wide.length) throw new Error('phone: at ' + width + ' px, "' + (list[i] || 'the landing page') + '" is wider than the screen: ' + wide.join(' · '));
         const cut = await page.evaluate(CODE_CUT);
         if (cut.length) cuts.push(width + ' px, "' + (list[i] || 'the landing page') + '": ' + cut.slice(0, 4).join(' · '));
+        const drawn = await page.evaluate(CHARTS_SHOWN, '');
+        for (let c = 0; c < drawn.length; c++) {
+          const at = 'phone: at ' + width + ' px, "' + list[i] + '", flowchart ' + (c + 1) + ' (' + drawn[c].cap + ')';
+          charts.drawn++;
+          if (!chartFits(drawn[c], at)) continue;
+          charts.slide++;
+          // a frame that slides shows the rest of its chart when it is moved, with the keyboard too
+          const frame = page.locator('figure.fc1 .fcpic').nth(c);
+          await frame.focus();
+          await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight');
+          await page.waitForTimeout(350);
+          let moved = await frame.evaluate(f => f.scrollLeft);
+          if (!(moved > 0)) { await frame.evaluate(f => { f.scrollLeft = f.scrollWidth; }); moved = -(await frame.evaluate(f => f.scrollLeft)); }   // a browser without keys for a frame: it must slide all the same
+          if (moved === 0) throw new Error(at + ': the frame does not slide');
+          if (moved > 0) charts.keys++;
+          const far = await frame.evaluate(f => { f.scrollLeft = f.scrollWidth; const s = f.querySelector('svg').getBoundingClientRect(), b = f.getBoundingClientRect(); return [Math.round(s.right), Math.round(b.right)]; });
+          if (far[0] > far[1] + 1) throw new Error(at + ': at the end of the slide the picture still runs ' + (far[0] - far[1]) + ' px past its frame');
+        }
         count++;
         await page.context().close();
       }
     }
     if (cuts.length) throw new Error('phone: code in a table is cut inside a word on ' + cuts.length + ' page views:\n  ' + cuts.join('\n  '));
-    console.log('phone     ' + count + ' page views at 320 and 390 px (flats, parties, fresh questions, labs, the landing page): nothing is wider than the screen, and no code in a table is cut inside a word');
+    console.log('phone     ' + count + ' page views at 320 and 390 px (flats, parties, fresh questions, labs, the landing page): nothing is wider than the screen, and no code in a table is cut inside a word' + (charts.drawn ? ' · ' + charts.drawn + ' flowcharts with words of 9 px or more, ' + charts.slide + ' of them slide in their frames (' + charts.keys + ' moved with the keyboard)' : ''));
   }
 
   const asked = process.argv.slice(2).map(a => a.toUpperCase());

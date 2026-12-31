@@ -545,8 +545,40 @@
       add(box, el('div', 'tbl', t));
     } else if (b.t === 'ul') {
       add(box, el('ul', 'hand', b.items.map(function (x) { return el('li', '', rich(x)); })));
+    } else if (b.t === 'chart') {
+      add(box, flowcharts(b));
     }
     return box;
+  }
+  // one flowchart or more, side by side where there is room. Under each picture, the same chart in words:
+  // a reader who cannot see the picture gets every box and where its arrows lead.
+  // A chart does not shrink below the size at which its words can be read (site/chart.js sets that width). In a
+  // place that is narrower, its frame scrolls sideways: then the keyboard can reach the frame, and a line under it says so
+  function slides(frame) {
+    var on = frame.scrollWidth > frame.clientWidth + 1;
+    if (on) frame.tabIndex = 0; else frame.removeAttribute('tabindex');
+    if (frame.parentNode) frame.parentNode.classList.toggle('slides', on);
+  }
+  var frames = window.ResizeObserver ? new window.ResizeObserver(function (list) {
+    list.forEach(function (e) { if (e.target.isConnected) slides(e.target); else frames.unobserve(e.target); });   // a question that was replaced takes its frames with it
+  }) : null;
+  function flowcharts(b) {
+    var CH = window.SSBD_CHART, row = el('div', 'fcs');
+    b.charts.forEach(function (c) {
+      var fig = el('figure', 'fc1'), frame = el('div', 'fcpic', CH.draw(c.d, { numbers: c.numbers !== false, label: c.cap }));
+      if (c.cap) add(fig, el('figcaption', 'fctag', c.cap));
+      frame.setAttribute('role', 'group');
+      frame.setAttribute('aria-label', (c.cap || 'The flowchart') + ', as a picture');
+      add(fig, frame);
+      add(fig, el('p', 'fcslide', 'Slide the chart sideways to see the rest of it.'));
+      if (frames) frames.observe(frame); else frame.tabIndex = 0;
+      var words = el('details', 'fold fcwords');
+      add(words, el('summary', '', c.cap ? c.cap + ' in words' : 'The chart in words'));
+      add(words, el('ol', '', CH.inWords(c.d).map(function (line) { return el('li', '', line); })));
+      add(fig, words);
+      add(row, fig);
+    });
+    return row;
   }
   // a row of doors, pairs or items, each with its index below it.
   // "chars" is a string on a ruler: one character in each box, a grey box for a space, the position below.

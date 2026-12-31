@@ -6,8 +6,8 @@ estate, and a learner practises it by changing one thing at a time and by lookin
 points of view.
 
 **What exists today:** a blueprint of all 112 flats, the design of the pages, the booklets of the five
-floors of Blk B2 and of floor 01 of Blk B1, two typeset samples, and the pages on the site that mark all six. Every flat of Blk B2
-and the first three flats of Blk B1 have fresh questions there as well, and floor 04 of Blk B2 has two labs.
+floors of Blk B2 and of floor 01 of Blk B1, two typeset samples, and the pages on the site that mark all six. Every flat of both
+blocks has fresh questions there as well, and floor 04 of Blk B2 has two labs.
 
 - [Blk B1, floor 01: Approaches](booklets/same-same-but-different-blk-b1-floor-01.pdf): 37 pages. Four flats
   (B1.1.1 writing a problem specification, B1.1.2 the four big ideas of computational thinking and B1.1.3
@@ -15,7 +15,8 @@ and the first three flats of Blk B1 have fresh questions there as well, and floo
   that mixes them, a key plan for each of the five, and the same front and last pages. The flats and the
   party are 28 pages of practice, on one paper for both levels. No page of this floor prints code: its
   counts, tables and traces come from models in `code/`, and its flowcharts are drawn from charts written
-  as data. Its pages on the site mark the book. Its first three flats have fresh questions as well.
+  as data. Its pages on the site mark the book, and every flat has fresh questions as well. Those of B1.1.4
+  change a chart or what is fed to it, and the page draws each chart from the same kind of data as the book.
 - [Blk B2, floor 01: Fundamentals](booklets/same-same-but-different-blk-b2-floor-01.pdf): 35 pages. Four flats of
   six pages (B2.1.1 variables, data types and scope, B2.1.2 strings, B2.1.3 exceptions and B2.1.4 debugging),
   the block party that mixes them, a key plan for each of the five, and the same front and last pages as the
@@ -52,7 +53,7 @@ The QR code on a flat opens that flat's page on the site, such as
 written in the book, and the page marks it: see [The site](#the-site). The five floors of Blk B2 are open,
 each with its flats and its block party: floors 01, 02 and 03 (four flats each), floor 04 (five flats) and
 floor 05 (one flat). Every flat of Blk B2 also has fresh questions, and two flats of its floor 04 have a lab.
-Floor 01 of Blk B1 is open too, with its four flats and its block party, and its first three flats have fresh questions.
+Floor 01 of Blk B1 is open too, with its four flats and its block party, and every flat has fresh questions.
 [computing.sg/ibcs/books/](https://computing.sg/ibcs/books/) takes a door code and lists the samples and each
 booklet whose pages on the site are live.
 
@@ -84,7 +85,7 @@ for an SL build. Run `node books/tools/check.js` to see the table for each block
 | `code/` | The listings that the pages print, in Python and Java, the model of the doorbell in flat A1.3.4, and one script for each flat that runs them (`run_java.py` runs the Java beside the Python) |
 | `typeset/` | The page design (`theme.typ`), the builder that makes a flat's fixed parts from its plan (`flat.typ`), the drawing of a flowchart from a chart written as data (`flowchart.typ`, checked and walked by `code/flowchart_model.py`), the pages that a booklet and a sample share (`front.typ`: the cover of a floor, the opener of a block, the guide to the estate, the page on how it was made), one file for each flat that is written (`flats/`) and for each block party (`parties/`), the two samples (`sample.typ` and `sample-a1.typ`), the booklet of a floor (`floor-b2-04.typ`), the art, and the generated data in `gen/` |
 | `tools/` | `build.sh` builds everything, `check.js` checks the blueprint, `check-pages.js` checks the made pages against the plans, `check-site.js` checks the site's marking data against the plans and its fresh questions against the printed code, `printed.py` and `fresh_answers.py` run the printed Python again for that check, `test-site.js` tests the site's pages in a browser, `add-settings.py` copies a plan's settings into the register, `make-qr.py` writes the QR codes, `get-fonts.sh` downloads the fonts, `make-web-fonts.py` cuts the fonts down for the site, `keep-unchanged.py` puts back a PDF whose pages did not change |
-| `site/` | The pages on the site: `book.js` draws and marks a flat or a party, `book.css` is the look of the book on a screen, `sims.js` follows the printed code step by step, `fresh.js` makes the fresh questions, `labs.js` holds the labs, `data/` has one file of marking data for each open flat and party, and `fonts/` has the web fonts. [site/README.md](site/README.md) describes the data |
+| `site/` | The pages on the site: `book.js` draws and marks a flat or a party, `book.css` is the look of the book on a screen, `sims.js` follows the printed code step by step, `chart.js` walks a flowchart written as data and draws it, `fresh.js` makes the fresh questions, `labs.js` holds the labs, `data/` has one file of marking data for each open flat and party, and `fonts/` has the web fonts. [site/README.md](site/README.md) describes the data |
 | `booklets/` | The built booklets, one for each floor that is complete |
 | `sample/` | The built sample pages |
 | `index.html` | The one page of the site. With `?u=B2.4.2` it is the page of that flat, and with no code it is the landing page |
@@ -129,7 +130,8 @@ This needs Node, Python 3, a JDK, [Typst](https://typst.app) 0.15, curl and sha2
    and the same for a block party. It checks that every key plan takes one page, and prints how many
    millimetres are left at the foot of each page.
 6. `node books/tools/check-site.js` compares the site's marking data with the plans, and runs `site/sims.js`
-   against the printed Python, and its trolley of flat B1.1.2 against `code/moving_model.py`.
+   against the printed Python, its trolley of flat B1.1.2 against `code/moving_model.py`, and `site/chart.js`
+   against `code/flowchart_model.py`: both walk the same flowcharts and must agree at every step.
 
 Typst writes the time into every PDF, so the build ends with `python3 books/tools/keep-unchanged.py`: it puts
 back each sample and each booklet whose pages look the same as before.
@@ -187,11 +189,20 @@ the door code, types what is in the book and presses Check.
   on its one stair. The other one is the exam-style question. One of its kinds asks for lines of code. Such a
   line is compared word by word, in Python and in Java: capital letters count, and so does a space between
   two words, inside quotes or inside a sign such as `!=`. Any other space does not.
-  Floor 01 of Blk B1 has 18 kinds and 1,080 questions, for 18 of the 33 questions on the stairs of its first
-  three flats: nine in B1.1.1, three in B1.1.2 and six in B1.1.3. These flats print no code, so a kind holds
+  Floor 01 of Blk B1 has 29 kinds and 1,710 questions, for 29 of the 47 questions on its four stairs: nine
+  in B1.1.1, three in B1.1.2, six in B1.1.3 and eleven in B1.1.4. These flats print no code, so a kind holds
   a few lines that work out its answers, and the flat's model in `code/` works them out a second time. The
-  other 15 questions stay in the book: three are exam style, and some of the rest could get a kind later.
-  Flat B1.1.4 has no kinds: each of its questions turns on a flowchart, and the page does not draw one.
+  other 18 questions stay in the book: four are exam style, and some of the rest could get a kind later.
+- **Flowcharts on the page.** Every fresh question of flat B1.1.4 turns on a flowchart: the chart of the
+  book fed something new, the same chart with one box, one test or one arrow changed, or two or three charts
+  side by side. A chart is data: a place, a shape and its words for each box, and the arrows between them.
+  `site/chart.js` draws it as the book does, and walks it box by box to find what it writes, how often each
+  box runs and what its trace table holds. Under each picture the same chart is given in words, one line for
+  each shape, for a reader who cannot see the picture. A chart stands as large as its place allows, up to
+  words near 13 px, and on a phone it takes the whole width of the question's card. It does not shrink below
+  words of 9 px: a chart that still does not fit slides sideways in its frame, the keyboard can reach that
+  frame, and a line under it says so. The widest chart of the book, 87 mm, is in view as a whole on a screen
+  of 360 px. A chart of more than 96 mm is refused, because a phone would show too little of it at a time.
 - **Labs.** A flat may have a lab, where a learner does what the printed code does, one step at a time.
   In "the corridor" (B2.4.2) the doors are closed: tap the door that the search reads, then say what the code
   does next, on doors in order and on the same doors jumbled. In "rows of four" (B2.4.3) there is one tap for
@@ -231,8 +242,8 @@ number among its answers or its traps asks for the full keyboard in all its numb
 checks which keyboard each box asks for.
 
 No fresh question has a stored answer to compare with, so each is answered twice. `fresh.js` works its
-answer out in the browser: with `sims.js` on floor 04, and with a few lines of JavaScript beside each kind
-on floors 01, 02 and 03. `check-site.js` then makes every question of every kind and hands each to
+answer out in the browser: with `sims.js` on floor 04, with a few lines of JavaScript beside each kind
+on floors 01, 02 and 03, and by walking the chart with `chart.js` in flat B1.1.4. `check-site.js` then makes every question of every kind and hands each to
 `tools/fresh_answers.py`, which knows nothing of the first way: it reads the printed listings from
 `typeset/gen/`, changes the lines that the question changes, and runs them in Python. For a trace it reads
 the variable from the listing as it runs, and for a question that works backwards from an output it runs the
@@ -253,7 +264,19 @@ the long one: `sameWidth` in `fresh.js` gives them one width. Every number box h
 must earn every mark, every trap must bring up its hint, and each lab is walked to the end by a script that
 works out the steps for itself.
 
-After a change to `book.js`, `book.css`, `sims.js`, `fresh.js`, `labs.js` or the data, change the `?v=` stamp in
+A flowchart is walked twice as well. `check-site.js` gives the printed charts of flat B1.1.4, copies of them
+with an arrow or a box changed, and boxes written for the check to `site/chart.js` and to
+`code/flowchart_model.py`, on the lists of the pages and on lists that it makes up. The two must agree step
+for step: the box, the answer of a diamond, what is read, set and written, why the walk stopped (END, a
+limit of steps, or nothing left to read), and the rows of the trace table. A box that one of them cannot
+read, the other must refuse too. For a fresh question, `fresh_answers.py` is given the chart as data and
+walks it with the model. A chart that the page draws must be a chart in the data that `fresh_answers.py` is
+given, so the picture cannot show one chart while the answer comes from another. In the browser test every
+chart of a question must be drawn with words of 9 px or more, in a frame no wider than its place, with as
+many lines in words as it has shapes. At the width of a phone, a chart that does not fit must slide in its
+frame, with the keyboard too, until its far edge is in view.
+
+After a change to `book.js`, `book.css`, `sims.js`, `chart.js`, `fresh.js`, `labs.js` or the data, change the `?v=` stamp in
 `index.html`.
 `python3 books/tools/make-web-fonts.py` makes `site/fonts/` again from the fonts of the book.
 

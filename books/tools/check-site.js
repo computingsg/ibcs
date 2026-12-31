@@ -436,6 +436,108 @@ console.log(`site/sims.js does what the printed Python does: ${work.rows.length}
   console.log(`site/sims.js loads the trolley of B1.1.2 as code/moving_model.py does: ${loads.length} rows of boxes, trip by trip and load by load`);
 }
 
+// The flowcharts of flat B1.1.4 are data. code/flowchart_model.py walked them for the pages, and site/chart.js walks them
+// on the site. The two walk the printed charts, the same charts with an arrow or a box changed, and boxes written for
+// this check, on inputs made up here. They must agree step for step: the box, the answer of a diamond, what is read,
+// set and written, why the walk stopped, and the rows of a trace table. Where one of them cannot read a box, both cannot.
+const CHART = require(path.join(books, 'site', 'chart.js'));
+{
+  const g = read('typeset/gen/b1-0104.json'), C = g.charts;
+  let s3 = 20270101;
+  const r3 = n => { s3 = (s3 * 1103515245 + 12345) % 2147483648; return Math.floor(s3 / 2147483648 * n); };
+  const some = (list, n) => { const out = []; for (let i = 0; i < n; i++) out.push(list[r3(list.length)]); return out; };
+  const feeds = {   // inputs for each printed chart: the lists of its page first, then lists made up here
+    one: [[30, 1], [8, 1], [30, 2], [33, 1], [3, 0], []],
+    count: [g.worked_two.pile, g.q1.pile, g.q6.pile, g.q8.pile, g.q8.hides, []].concat(Array.from({ length: 40 }, () => some(['A', 'B', 'C', 'D'], r3(9)))),
+    x: [[71], [72], [73], [0], [96], []], y: [[71], [72], [73], [0], [96], []],
+    stamp: [[]], fold: [[]],
+    s: [[3], [0], [1], [6], [-1 + 0], []], t: [[3], [0], [1], [6], []],
+    best: [g.q10.counts, [9, 9, 9, 9], [1, 2, 3, 4], [4, 3, 2, 1], [0, 0, 0, 0], [5, 6, 7], [5, 6, 7, 8, 9]].concat(Array.from({ length: 30 }, () => Array.from({ length: 4 }, () => r3(40)))),
+    chairs: [[g.q11.trace], [g.q11.predict], [g.q11.never], [1], [2], []],
+    wolf: g.q12.calls.concat([g.q12.before, g.q12.close, [0], [20], [19, 1], [12, 7], []]).concat(Array.from({ length: 30 }, () => Array.from({ length: 1 + r3(7) }, () => r3(13)))),
+    ice: [['catcher', 'friend', 'nobody'], ['nobody'], ['catcher', 'catcher', 'bell'], ['friend', 'catcher'], []].concat(Array.from({ length: 20 }, () => some(['catcher', 'friend', 'catcher', 'friend', 'bell'], 1 + r3(6)))),
+    game: [g.q14.score.concat(g.q14.rallies), [20, 20, 'A'], [20, 20, 'B'], [0, 0], [13, 14, 'B'], [14, 14, 'A', 'B', 'A', 'A']].concat(Array.from({ length: 30 }, () => [10 + r3(11), 10 + r3(11)].concat(some(['A', 'B'], r3(12)))))
+  };
+  const work = [];   // [the chart, the inputs, the limit of steps, the helpers by name, the box where a pass begins, the names of its table]
+  const heads = { count: ['4', ['choice', 'forms', 'votes']], best: ['3', ['i', 'count', 'best', 'winner']], stamp: ['3', ['n']], chairs: ['4', ['players', 'rounds']], wolf: ['3', ['call', 'steps']] };
+  Object.keys(C).forEach(key => {
+    if (!feeds[key]) fail('tools/check-site.js: no inputs for the printed chart "' + key + '"');
+    const d = { n: C[key].n, e: C[key].e, run: C[key].run || {} }, head = heads[key] || [null, []];
+    try { CHART.check(d); } catch (e) { fail('site/chart.js: the printed chart "' + key + '" is not a whole chart: ' + e.message); }
+    feeds[key].forEach(inputs => work.push([d, inputs, 400, key === 'one', head[0], head[1]]));
+    d.e.forEach((e, i) => {   // each arrow in turn leads to another box
+      const ids = Object.keys(d.n), to = ids[r3(ids.length)];
+      const c = CHART.copy(d);
+      c.e[i] = [e[0], to, e[2] || ''];
+      work.push([c, feeds[key][r3(feeds[key].length)], 300, key === 'one', head[0], head[1]]);
+    });
+    Object.keys(d.n).filter(id => d.n[id][2] === 'box').forEach(id => {   // each box in turn is taken out
+      work.push([CHART.withoutBox(d, id), feeds[key][r3(feeds[key].length)], 300, key === 'one', head[0], head[1]]);
+    });
+  });
+  // boxes written for this check: every sign of the notation, the order of operations, and words that cannot be read
+  const tiny = (box, ask) => ({ n: { 1: [0, 0, 'end', 'START'], 2: [0, 1, 'io', 'INPUT a, b, w'], 3: [0, 2, 'box', box], 4: [0, 3, 'ask', ask], 5: [0, 4, 'io', 'OUTPUT x, "yes"'], 6: [1, 4, 'io', 'OUTPUT x, "no", w'], 7: [0, 5, 'end', 'END'] },
+    e: [['1', '2', ''], ['2', '3', ''], ['3', '4', ''], ['4', '5', 'yes'], ['4', '6', 'no'], ['5', '7', ''], ['6', '7', '']], run: {} });
+  const boxes = ['x ← a + b × 2', 'x ← (a + b) × 2', 'x ← a − b − 1', 'x ← −a + b', 'x ← a div b', 'x ← a mod b', 'x ← −a div b', 'x ← −a mod b', 'x ← a × b div 3 mod 4', 'x ← 12 ÷ b × b', 'x ← a\ny ← x + 1\nx ← y × y', 'x ← a − −b',
+    'x ← a ÷ 0', 'x ← a div 0', 'x ← a mod 0', 'x ← a +', 'x ← z', 'x ← 1 2', 'x ← w + 1', 'x ← a - 1', 'x ← (a', 'x ← a)', 'x ←', 'a + b', 'x ← "A"', 'x ← w', 'x ← a = b', 'x ← not a', 'x ← MORE()', 'x ← NONE(a)', 'x ← a × (b + (a − 1))', '  x   ←   a  '];
+  const asks = ['a < b ?', 'a ≤ b ?', 'a > b ?', 'a ≥ b ?', 'a = b ?', 'a ≠ b ?', 'a < b and b < 10 ?', 'a < b or b < 10 ?', 'not a < b ?', 'not (a = b) and a ≥ 3 or a = 0 ?', 'w = "A" ?', 'w ≠ "A" ?', 'w < "B" ?', 'a = "A" ?', 'w = 3 ?',
+    'a ?', 'a < b', 'a < b ? a', 'a < b < 3 ?', 'a ÷ 2 > b ÷ 3 ?', 'a mod 2 = 0 ?', 'a + b ≥ 2 × b ?', 'MORE() ?', 'not MORE() or a = b ?', '(a = b) = (b = a) ?', 'a = b = 1 ?', '−a < −b ?', 'a and b ?', '"A" ?', '?'];
+  const fed = [[7, 2, 'A'], [2, 7, 'B'], [5, 5, 'A'], [0, 3, 'C'], [12, 4, 'A', 'more'], [9, 0, 'B']];
+  boxes.forEach((box, i) => work.push([tiny(box, asks[i % 13]), fed[i % fed.length], 100, false, null, []]));
+  asks.forEach((ask, i) => fed.forEach((inputs, j) => { if ((i + j) % 2 === 0) work.push([tiny('x ← a + b', ask), inputs, 100, false, null, []]); }));
+  const code = [
+    'import json, sys', 'sys.path.insert(0, sys.argv[1])', 'import flowchart_model as m', 'out = []',
+    'for chart, inputs, limit, helped, head, names in json.load(sys.stdin):',
+    '    seen = []',
+    '    calls = {"IN_BLOCK": lambda u: u > 10, "ON_LIST": lambda u: u % 3 == 0, "WRITE": lambda u: seen.append(u) or len(seen)} if helped else None',
+    '    try:',
+    '        r = m.run(chart, inputs, calls, limit)',
+    '        steps = [[s["box"], s["said"], s["read"], s["set"], s["out"]] for s in r["steps"]]',
+    '        rows = m.table(r, head, names) if head else []',
+    '        out.append([steps, r["outputs"], r["why"], r["values"], r["left"], rows, dict(m.visits(r))])',
+    '    except Exception as error:',
+    '        out.append({"error": type(error).__name__})',
+    'print(json.dumps(out))'].join('\n');
+  let model;
+  try { model = JSON.parse(execFileSync('python3', ['-c', code, path.join(books, 'code')], { input: JSON.stringify(work), encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'pipe'] })); }
+  catch (e) { fail('code/flowchart_model.py: ' + String(e.stderr || e.message).trim().split('\n').pop()); }
+  let walked = 0, refused = 0, stopped = { END: 0, limit: 0, 'no input': 0 };
+  work.forEach(([chart, inputs, limit, helped, head, names], i) => {
+    const seen = [], calls = helped ? { IN_BLOCK: u => u > 10, ON_LIST: u => u % 3 === 0, WRITE: u => { seen.push(u); return seen.length; } } : null;
+    let page;
+    try {
+      const r = CHART.walk(chart, inputs, calls, limit);
+      page = [r.steps.map(s => [s.box, s.said, s.read, s.set, s.out]), r.outputs, r.why, r.values, r.left, head ? CHART.table(r, head, names) : [], CHART.visits(r)];
+      stopped[r.why]++;
+    } catch (e) { page = { error: true }; }
+    const where = 'site/chart.js, walk ' + (i + 1) + ' of the check (boxes ' + JSON.stringify(Object.keys(chart.n).map(id => chart.n[id][3])).slice(0, 160) + ', inputs ' + JSON.stringify(inputs) + ')';
+    if (model[i].error || page.error) {
+      if (!(model[i].error && page.error)) fail(where + ': ' + (page.error ? 'the page cannot walk it, and the model can' : 'the page walks it, and the model cannot (' + model[i].error + ')'));
+      refused++;
+      return;
+    }
+    // a pair of [key, value] lists says the same as an object, whatever the order of its keys
+    const flat = x => JSON.stringify(x, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).sort().map(key => [key, v[key]]) : v);
+    ['the steps', 'the outputs', 'why it stopped', 'the values at the end', 'the inputs left', 'the trace table', 'the visits to each box'].forEach((what, k) => {
+      if (flat(page[k]) !== flat(model[i][k])) fail(where + ': ' + what + ' differ. The page gives ' + flat(page[k]).slice(0, 300) + ', and the model gives ' + flat(model[i][k]).slice(0, 300));
+    });
+    walked++;
+  });
+  if (walked < 300 || refused < 15 || stopped.limit < 5 || stopped['no input'] < 10) fail('site/chart.js: the check walked too few charts to an END, to a limit, to an empty input or to a box that cannot be read: ' + JSON.stringify([walked, refused, stopped]));
+  // the printed numbers of the page, from the page's own walk
+  const walkOf = (key, inputs) => CHART.walk({ n: C[key].n, e: C[key].e, run: C[key].run || {} }, inputs, null, 400);
+  const w2 = walkOf('count', g.worked_two.pile), rows2 = CHART.table(w2, '4', ['choice', 'forms', 'votes']).map(r => [r.choice, r.forms, r.votes, r.OUTPUT].map(String));
+  if (!same(rows2, g.worked_two.rows) || w2.outputs.join() !== g.worked_two.out || CHART.visits(w2)['4'] !== g.worked_two.asked) fail('site/chart.js: the worked trace of the count differs from the page of B1.1.4');
+  if (walkOf('chairs', [g.q11.trace]).outputs.join() !== String(g.q11.trace - 1) || walkOf('chairs', [g.q11.never]).why !== 'limit') fail('site/chart.js: musical chairs differs from the page of B1.1.4');
+  // every printed chart can be placed, and a picture is no wider than the page's column
+  Object.keys(C).forEach(key => {
+    let room;
+    try { room = CHART.place(C[key], { numbers: true }); } catch (e) { fail('site/chart.js: the printed chart "' + key + '" cannot be placed: ' + e.message); }
+    if (!(room.wide > 20 && room.wide < 110 && room.high > 20 && room.high < 130)) fail('site/chart.js: the printed chart "' + key + '" is placed in ' + room.wide.toFixed(1) + ' by ' + room.high.toFixed(1) + ' mm');
+  });
+  console.log(`site/chart.js walks a flowchart as code/flowchart_model.py does: ${walked} walks step for step (${stopped.END} to END, ${stopped.limit} without end, ${stopped['no input']} to an empty input), and ${refused} charts that neither can read`);
+}
+
 // ---------- 7. the fresh questions ----------
 const FRESH = require(path.join(books, 'site', 'fresh.js'));
 const marking = Object.assign({}, count);   // what sections 2 to 4 counted, before the fresh questions add theirs
@@ -485,7 +587,33 @@ function freshBlock(where, b) {
       if (!!(b.mark && b.mark.length) !== !!(b.java.mark && b.java.mark.length)) fail(where + ': lines are marked in one language only');
     }
   }
+  if (b.t === 'chart') return flowcharts(where, b);
   block(where, b);
+}
+// a block of flowcharts: each one is a whole chart that site/chart.js can place, in words that the page may show
+const chartCount = { charts: 0 };
+function flowcharts(where, b) {
+  if (!Array.isArray(b.charts) || !b.charts.length || b.charts.length > 3) fail(where + ': one to three flowcharts stand side by side');
+  if (b.cap) fail(where + ': each flowchart has its own caption, and the block has none');
+  b.charts.forEach((c, i) => {
+    const at = where + ', flowchart ' + (i + 1), d = c.d;
+    if (c.cap != null) words(at + ' caption', c.cap);
+    if (b.charts.length > 1 && !c.cap) fail(at + ': side by side, every flowchart needs its name');
+    if (!d || typeof d.n !== 'object' || !Array.isArray(d.e)) fail(at + ': no boxes or no arrows');
+    try { CHART.check(d); } catch (e) { fail(at + ': ' + e.message); }
+    Object.keys(d.n).forEach(id => {
+      const n = d.n[id], text = d.run && d.run[id] != null ? [n[3], d.run[id]] : [n[3]];
+      if (!/^(\d{1,2}|[A-Z]\d)$/.test(id)) fail(at + ': a box called "' + id + '"');
+      if (n[2] !== 'dot' && c.numbers !== false && !/^\d+$/.test(id)) fail(at + ': box "' + id + '" has no number to call it by');
+      text.forEach(t => String(t).split('\n').forEach(line => words(at + ' box ' + id, line)));
+      if (/÷/.test(text.join(' ')) && n[2] !== 'ask') fail(at + ' box ' + id + ': ÷ belongs in the question of a diamond (the page and the model write a whole result of ÷ in different ways)');
+      if (String(n[3]).split('\n').some(line => line.length > 26)) fail(at + ' box ' + id + ': a line of more than 26 characters makes a box that is too wide');
+    });
+    let room;
+    try { room = CHART.place(d, { numbers: c.numbers !== false }); } catch (e) { fail(at + ': ' + e.message); }
+    if (room.wide > 96) fail(at + ': ' + room.wide.toFixed(1) + ' mm wide. Of a chart of more than 96 mm a phone shows too little at a time');
+    chartCount.charts++;
+  });
 }
 // the width that site/book.js gives a text box: room for the longest answer that is expected, right or wrong
 function boxWidth(f) {
@@ -520,6 +648,17 @@ for (const code of FRESH.flats()) {
       if (!same(q, FRESH.make(code, k.id, n))) fail(at + ': made twice, it is not the same question');
       if (!Array.isArray(q.stem) || !q.stem.length) fail(at + ': nothing sets the question');
       q.stem.forEach((b, i) => freshBlock(at + ' stem ' + (i + 1), b));
+      // The flowcharts that the page draws are the flowcharts that the question is answered with, each of them once.
+      // The second answering is handed the spec only: a chart of the page that the spec does not hold would be checked
+      // by nobody, and a chart of the spec that the page does not draw would be answered without being seen
+      {
+        const isChart = v => !!v && typeof v === 'object' && !Array.isArray(v) && !!v.n && typeof v.n === 'object' && Array.isArray(v.e);
+        const drawn = [].concat(...q.stem.map((b, i) => b.t === 'chart' ? b.charts.map((c, ci) => [at + ' stem ' + (i + 1) + ', flowchart ' + (ci + 1), c.d]) : []));
+        const held = [];
+        Object.keys(q.spec).forEach(key => { const v = q.spec[key]; if (isChart(v)) held.push([key, v]); else if (Array.isArray(v)) v.forEach((x, xi) => { if (isChart(x)) held.push([key + ', chart ' + (xi + 1), x]); }); });
+        drawn.forEach(d => { if (!held.some(h => same(h[1], d[1]))) fail(d[0] + ': the spec of the question does not hold this chart, so no second answer was worked out from it'); });
+        held.forEach(h => { if (drawn.filter(d => same(d[1], h[1])).length !== 1) fail(at + ': the chart "' + h[0] + '" of the spec is drawn ' + drawn.filter(d => same(d[1], h[1])).length + ' times on the page. A chart that an answer is worked out from is shown once'); });
+      }
       q.parts.forEach((p, pi) => {
         if (!(p.m >= 1) || p.m !== p.mk.length) fail(at + ', part ' + (pi + 1) + ': each thing to mark carries one mark');
         const widths = new Set();   // a box that is wider than its neighbour says which of the two answers is the long one

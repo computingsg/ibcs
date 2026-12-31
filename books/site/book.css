@@ -290,6 +290,36 @@ table.t td.nw { white-space: nowrap; }
 .fold[open] > summary { border-bottom: 1px solid var(--rule); }
 .fold > .cap { margin: 0.5rem 0.6rem 0; }
 .fold > .code2 { padding: 0.5rem 0.6rem 0.6rem; }
+/* a flowchart: drawn by site/chart.js in millimetres as on paper. Where there is room it stands at 5.2 px to the millimetre,
+   with words near 13 px. In a narrower place it shrinks to fit, down to the width that chart.js gives it as its least
+   (words of 9 px). A place that is narrower still shows a part of it, and the frame scrolls sideways.
+   On a phone the frame takes the whole width of the question's card, so that the widest chart of the book (87 mm)
+   is in view as a whole on a screen of 360 px */
+.fcs { display: flex; flex-wrap: wrap; gap: 0.9rem 1.4rem; align-items: flex-start; margin: 0.5rem 0 0.7rem; }
+.fc1 { margin: 0; min-width: 0; max-width: 100%; }
+.fctag { font: 700 0.78rem/1.3 var(--cond); letter-spacing: 0.07em; text-transform: uppercase; color: var(--deep); margin-bottom: 0.3rem; }
+.fcpic { background: var(--card); border: 1px solid var(--rule); border-radius: 5px; padding: 0.5rem 0.55rem 0.4rem; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 520px) {
+  .stem .fcs { margin-left: -0.9rem; margin-right: -0.9rem; }   /* the side padding of .q */
+  .stem .fc1 { width: 100%; }
+  .stem .fcpic { border-left: 0; border-right: 0; border-radius: 0; padding: 0.4rem 0.2rem 0.3rem; }
+  .stem .fcpic svg.fc { margin-left: auto; margin-right: auto; }
+  .stem .fctag, .stem .fcslide, .stem .fcwords { margin-left: 0.9rem; margin-right: 0.9rem; }
+}
+svg.fc { display: block; max-width: 100%; height: auto; }
+.fcslide { display: none; margin: 0.25rem 0 0; font-size: 0.82rem; color: var(--soft); }
+.fc1.slides .fcslide { display: block; }
+.fc-line { fill: none; stroke: var(--ink); stroke-width: 0.21; stroke-linecap: square; }
+.fc-tip { fill: var(--ink); }
+.fc-box, .fc-io, .fc-dot, .fc-blank { fill: var(--card); stroke: var(--ink); stroke-width: 0.21; }
+.fc-ask { fill: var(--tint); stroke: var(--ink); stroke-width: 0.21; }
+.fc-end { fill: var(--ink); stroke: var(--ink); stroke-width: 0.21; }
+.fc-w { font-family: var(--mono); fill: var(--ink); font-variant-ligatures: none; }
+.fc-w-end { fill: var(--card); }
+.fc-lab, .fc-no { font-family: var(--sans); font-weight: 700; fill: var(--deep); }
+.fcwords { margin-top: 0.4rem; max-width: 26rem; }
+.fcwords ol { list-style: none; margin: 0; padding: 0.45rem 0.6rem 0.5rem; font-size: 0.9rem; }
+.fcwords li { margin: 0 0 0.25rem; }
 .langs { display: flex; margin-bottom: 0.3rem; }
 .lang { font: 700 0.78rem/1.3 var(--cond); letter-spacing: 0.06em; text-transform: uppercase; border: 1.5px solid var(--soft); background: var(--card); color: var(--soft); padding: 0.22rem 0.6rem; min-height: 1.9rem; cursor: pointer; }
 .lang:first-child { border-radius: 4px 0 0 4px; border-right: 0; }
@@ -406,4 +436,6 @@ noscript p { background: var(--notyet-bg); border-left: 4px solid var(--notyet);
   .rooms, .views, .langs, .acts .btn, .top a.out { display: none; }
   body { background: #fff; }
   .q { break-inside: avoid; }
+  .fcpic { overflow: visible; }
+  .fc1 .fcslide, .fc1.slides .fcslide { display: none; }
 }

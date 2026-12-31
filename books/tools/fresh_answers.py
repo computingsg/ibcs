@@ -21,6 +21,7 @@ A blank's answer is a number, the words of the right choice, a list of items, or
 """
 import ast
 import contextlib
+import copy
 import datetime
 import functools
 import itertools
@@ -43,6 +44,7 @@ import run_files   # a program that leaves a writer open must end as a program d
 import trolley_model as TM   # the model of flat B1.1.1, which prints no code
 import moving_model as MM    # the model of flat B1.1.2, which prints no code either
 import report_page_model as RM   # the model of flat B1.1.3, which prints no code either
+import flowchart_model as FM     # the model of flat B1.1.4: it walks a flowchart that is written as data
 
 BIG_O = {'same': 'O(1)', 'add': 'O(log n)', 'double': 'O(n)', 'four': 'O(n²)'}
 GROW = {'same': 'stay the same', 'add': 'go up by a fixed amount', 'double': 'double', 'four': 'grow 4 times'}
@@ -3146,6 +3148,265 @@ def faults_113(spec):
     return parts
 
 
+# ----- B1.1.4: the flat prints no code. Its charts are data, and the model that walked them for the pages (code/flowchart_model.py) walks each fresh chart again -----
+T4 = json.loads((printed.books / 'typeset' / 'gen' / 'b1-0104.json').read_text(encoding='utf-8'))
+PILES_114 = [T4['worked_two']['pile'], T4['q1']['pile'], T4['q6']['pile'], T4['q8']['pile'], T4['q8']['hides']]   # the piles that the flat prints
+
+
+def same_chart_114(chart, printed_chart):
+    """The chart of a fresh question is a printed chart: its boxes and places, its arrows, and what each box runs."""
+    return all(chart.get(k) == printed_chart.get(k) for k in ('n', 'e', 'run', 'gap'))
+
+
+def walk_114(chart, inputs=(), limit=1200):
+    assert FM.check(chart)
+    return FM.run(chart, list(inputs), limit=limit)
+
+
+def the_count_114(spec):
+    """The chart of the count, as printed. Its one question about a form asks whether it says A, so B, C and D count alike."""
+    chart = spec['chart']
+    assert same_chart_114(chart, T4['charts']['count']), 'the chart of the count, as the flat prints it'
+    about = [n[3] for n in chart['n'].values() if 'choice' in n[3]]
+    assert sorted(about) == ['INPUT choice', 'choice = "A" ?'], about
+    return chart
+
+
+def a_pile_114(pile, least=1, most=7):
+    assert least <= len(pile) <= most and all(c in ('A', 'B', 'C', 'D') for c in pile), pile
+    return list(pile)
+
+
+def column_114(chart, pile):
+    """The votes column of the trace table, after each form, and the output."""
+    res = walk_114(chart, pile)
+    rows = FM.table(res, '4', ['choice', 'forms', 'votes'])
+    assert res['ended'] and len(rows) == len(pile) + 1 and [r['choice'] for r in rows[1:]] == list(pile) and [r['forms'] for r in rows[1:]] == list(range(1, len(pile) + 1))
+    assert res['outputs'] == [f"{pile.count('A')}, {len(pile)}"] and rows[-1]['OUTPUT'] == res['outputs'][0]
+    return [r['votes'] for r in rows[1:]]
+
+
+def order_114(spec):
+    chart, first, second = the_count_114(spec), a_pile_114(spec['first'], 5, 6), a_pile_114(spec['second'], 5, 6)
+    assert sorted(first) == sorted(second) and first != second, 'the same forms in another order'
+    assert first not in PILES_114 and second not in PILES_114, 'a printed pile'
+    assert 2 <= first.count('A') <= len(first) - 2, spec
+    one, two = column_114(chart, first), column_114(chart, second)
+    alike = sum(1 for a, b in zip(one, two) if a == b)
+    assert alike <= len(first) - 2, 'the two tables differ in two rows or more'
+    return [second.count('A'), len(second), [str(v) for v in two], alike, 'forms']   # forms goes 1, 2, 3 in both tables (column_114), choice and votes do not
+
+
+def rule_114(spec):
+    homes, needed, tries, charts = spec['households'], spec['needed'], spec['tries'], spec['charts']
+    assert needed * 4 == homes * 3 and homes != T4['households'] and tries == [needed - 1, needed, needed + 1] and len(charts) == 3, spec
+    said = []
+    for chart in charts:
+        assert [n[3] for n in chart['n'].values() if n[2] == 'ask'] == [chart['n']['3'][3]] and sorted(n[3] for n in chart['n'].values() if n[2] == 'io') == ['INPUT support', 'OUTPUT "fail"', 'OUTPUT "pass"'], chart
+        runs = [walk_114(chart, [s]) for s in tries]
+        assert all(r['ended'] and len(r['outputs']) == 1 for r in runs)
+        said.append([r['outputs'][0] for r in runs])
+    should = ['pass' if s >= needed else 'fail' for s in tries]
+    breaks = [i for i in range(3) if said[i] != should]
+    assert len(breaks) == 1, 'one chart breaks the rule'
+    at = [s for s, mine, right in zip(tries, said[breaks[0]], should) if mine != right]
+    assert len(at) == 1, 'for one of the three numbers'
+    assert len({json.dumps(c['n']['3'][3:] + c['n']['4'][3:]) for c in charts}) == 3, 'three charts that differ'
+    return said[0] + said[1] + said[2] + ['chart ' + 'XYZ'[breaks[0]], at[0]]
+
+
+def stamp_chart_114(chart):
+    """A loop that counts in ones: where it starts, and which of boxes 4 and 5 writes."""
+    n = chart['n']
+    m = re.fullmatch(r'n ← (\d+)', n['2'][3])
+    assert m and re.fullmatch(r'n (<|≤|≠) \d+ \?', n['3'][3]) and sorted([n['4'][3], n['5'][3]]) == ['OUTPUT n', 'n ← n + 1'], n
+    assert [e[:3] for e in chart['e']] == [['1', '2', ''], ['2', '3', ''], ['3', '4', 'yes'], ['3', '6', 'no'], ['4', '5', ''], ['5', '3', '']], chart['e']
+    assert not (m.group(1) == '0' and n['3'][3] == 'n < 3 ?'), 'the chart of the page'
+    return int(m.group(1)), '4' if n['4'][3] == 'OUTPUT n' else '5'
+
+
+def stamp_114(spec):
+    P, R = spec['P'], spec['R']
+    start, writes = stamp_chart_114(P)
+    assert writes == '5' and stamp_chart_114(R) == (start, '4'), 'chart P adds first, chart R writes first'
+    assert {k: v for k, v in P.items() if k != 'n'} == {k: v for k, v in R.items() if k != 'n'} and all(P['n'][b] == R['n'][b] for b in '1236')
+    assert [P['n']['4'][2:], P['n']['5'][2:]] == [R['n']['5'][2:], R['n']['4'][2:]], 'boxes 4 and 5 in each other\'s place'
+    p, r = walk_114(P), walk_114(R)
+    assert p['ended'] and r['ended'] and 3 <= len(p['outputs']) == len(r['outputs']) <= 4 and p['values'] == r['values']
+    only_r, only_p = set(r['outputs']) - set(p['outputs']), set(p['outputs']) - set(r['outputs'])
+    assert len(only_r) == 1 and len(only_p) == 1 and int(min(only_r)) == start
+    return [p['outputs'], r['outputs'], int(only_r.pop()), int(only_p.pop())]
+
+
+def out_114(spec):
+    chart = spec['chart']
+    start, _ = stamp_chart_114(chart)
+    assert walk_114(chart)['ended']
+    out = []
+    for box in '45':
+        res = walk_114(FM.without_box(chart, box), limit=400)
+        asked, n, fourth = 0, None, None
+        for s in res['steps']:
+            n = s['set'].get('n', n)
+            if s['box'] == '3':
+                asked += 1
+                if asked == 4:
+                    fourth = n
+        assert fourth is not None, 'box 3 is asked four times'
+        if res['ended']:
+            assert not res['outputs'] and chart['n'][box][3] == 'OUTPUT n', 'only the chart without its OUTPUT box ends, and it writes nothing'
+            out += ['it writes nothing and reaches END', fourth]
+        else:
+            assert res['why'] == 'limit' and set(res['outputs']) == {str(start)} and chart['n'][box][3] == 'n ← n + 1' and fourth == start
+            out += [f'it writes {start} again and again, without end', fourth]
+    return out
+
+
+def slips_114(spec):
+    S, T, left = spec['S'], spec['T'], spec['left']
+    assert 1 <= left <= 5 and S['n']['3'][2] == 'ask' and T['n']['5'][2] == 'ask' and S['n']['3'][3] == T['n']['5'][3] and S['n']['3'][3] in ('left > 0 ?', 'left ≠ 0 ?', 'left ≥ 1 ?'), spec
+    for chart, body in ((S, '45'), (T, '34')):
+        assert [n[2] for n in chart['n'].values()].count('ask') == 1 and sorted(chart['n'][b][3] for b in body) == ['OUTPUT "slip"', 'left ← left − 1'] and chart['n']['2'][3] == 'INPUT left'
+    assert [S['n']['4'][3], S['n']['5'][3]] == [T['n']['3'][3], T['n']['4'][3]], 'the two boxes of the loop in the same order'
+
+    def does(chart, k):
+        res = walk_114(chart, [k], limit=300)
+        return (len(res['outputs']), FM.visits(res)[('3' if chart is S else '5')]) if res['ended'] else 'never ends'
+    differ = [k for k in range(0, 8) if does(S, k) == 'never ends' or does(T, k) == 'never ends' or does(S, k)[0] != does(T, k)[0]]
+    assert differ == [0] and does(S, 0)[0] == 0, 'the two charts write the same number of slips but for 0'
+    zero = does(T, 0)
+    assert zero == 'never ends' or zero[0] == 1
+    return [does(S, left)[0], does(S, left)[1], does(T, left)[0], does(T, left)[1], 0, 'it never ends' if zero == 'never ends' else 'it writes 1 slip']
+
+
+def pile_114(spec):
+    chart, pile, forms, votes = the_count_114(spec), a_pile_114(spec['pile'], 5, 7), spec['forms'], spec['votes']
+    assert pile not in PILES_114 and 1 <= pile.count('A') < len(pile) and 20 <= forms < T4['households'] and 0 < votes < forms, spec
+    column = column_114(chart, pile)
+    big = ['A' if i % forms < votes else 'D' for i in range(7, forms + 7)]   # votes forms for A, somewhere in the pile
+    assert big.count('A') == votes
+    res = walk_114(chart, big, limit=3000)
+    v = FM.visits(res)
+    assert res['ended'] and (v['4'], v['6'], v['8']) == (forms + 1, forms, votes)
+    return [[str(x) for x in column], pile.count('A'), len(pile), v['4'], v['6'], v['8']]
+
+
+def piles_114(n, letters):
+    return [list(p) for p in itertools.product(letters, repeat=n)]
+
+
+def gives_114(chart, pile):
+    res = walk_114(chart, pile)
+    assert res['ended'] and len(res['outputs']) == 1
+    return res['outputs'][0]
+
+
+def back_114(spec):
+    chart, n, out, at, other, options, two = the_count_114(spec), spec['forms'], spec['out'], spec['at'], spec['other'], spec['options'], spec['two']
+    assert 4 <= n <= 6 and 1 <= at <= n and other in ('B', 'C', 'D') and out == f'{n - 1}, {n}', spec
+    # B, C and D count alike (the_count_114), so a pile is told by where its forms for A lie: X stands for any other form
+    fits = [p for p in piles_114(n, 'AX') if p[at - 1] == 'X' and gives_114(chart, p) == out]
+    assert len(fits) == 1, 'one pile only'
+    pile = [other if c == 'X' else c for c in fits[0]]
+    assert gives_114(chart, pile) == out
+    # an output that no pile gives: no pile of that many forms writes it
+    assert len(options) == 4 and len(set(options)) == 4 and all(re.fullmatch(r'\d, \d', o) for o in options), options
+    never = [o for o in options if not any(gives_114(chart, p) == o for p in piles_114(int(o[-1]), 'AX'))]
+    assert len(never) == 1 and never[0] != T4['q7']['cannot'], never
+    # how many piles give an output: every other form says B, C or D
+    a, m = (int(x) for x in two.split(', '))
+    assert 2 <= m <= 4 and two != T4['q7']['pair'], two
+    ways = sum(3 ** p.count('X') for p in piles_114(m, 'AX') if gives_114(chart, p) == two)
+    assert ways == math.comb(m, a) * 3 ** (m - a) and (m > 3 or ways == sum(1 for p in piles_114(m, 'ABCD') if gives_114(chart, p) == two))
+    return [pile, never[0], ways]
+
+
+def joined_114(chart, box):
+    """The chart of the count with both arrows that go back up joining the flow above another box."""
+    c = copy.deepcopy(chart)
+    back = [e for e in c['e'] if e[0] in ('7', '8') and e[1] == '4']
+    assert len(back) == 2
+    c['e'] = [[e[0], str(box), e[2]] if e in back else e for e in c['e']]
+    return c
+
+
+def seen_114(chart, pile):
+    """What the counters see when they try a chart with a pile."""
+    res = walk_114(chart, pile, limit=400)
+    reads = sum(1 for s in res['steps'] if s['read'])
+    if res['ended']:
+        return {'out': res['outputs'][0]}
+    if res['why'] == 'no input':
+        return {'waits': reads}
+    return {'round': reads, 'forms': 'grows' if res['values']['forms'] > len(pile) else 'stays', 'votes': 'grows' if res['values']['votes'] > len(pile) else 'stays'}
+
+
+def joins_114(spec):
+    chart, pile, saw, second = the_count_114(spec), a_pile_114(spec['pile'], 3, 5), spec['seen'], a_pile_114(spec['second'], 0, 4)
+    assert pile not in PILES_114 and second not in PILES_114 and 'A' in pile and 'A' not in second, spec
+    fits = [b for b in (2, 3, 5, 6, 7, 8) if seen_114(joined_114(chart, b), pile) == saw]
+    assert len(fits) == 1 and seen_114(chart, pile) != saw, 'what the copy does fits one place for the arrow, and not the right chart'
+    copy_does, right_does = seen_114(joined_114(chart, fits[0]), second), seen_114(chart, second)
+    does = 'it writes ' + copy_does['out'] if 'out' in copy_does else 'it waits for one more form' if 'waits' in copy_does else 'it goes round without end'
+    return [fits[0], does, 'it hides the fault' if copy_does == right_does else 'it shows the fault']
+
+
+def best_114(spec):
+    chart, counts = spec['chart'], spec['counts']
+    assert same_chart_114(chart, T4['charts']['best']), 'the chart of the winner, as the flat prints it'
+    assert len(counts) == 4 and all(isinstance(c, int) and c > 0 for c in counts) and sum(counts) <= T4['households'] and counts != T4['q10']['counts'], counts
+    assert counts.count(max(counts)) <= 2
+    res = walk_114(chart, counts)
+    rows = FM.table(res, '3', ['i', 'count', 'best', 'winner'])
+    assert res['ended'] and len(rows) == 5 and [r['count'] for r in rows[1:]] == counts
+    winner, best = (int(x) for x in res['outputs'][0].split(', '))
+    assert best == max(counts) and winner == counts.index(best) + 1 and rows[-1]['best'] == best and rows[-1]['winner'] == winner
+    other = walk_114(FM.with_box(chart, '5', 'count ≥ best ?'), counts)
+    winner2, best2 = (int(x) for x in other['outputs'][0].split(', '))
+    assert best2 == best and winner2 == len(counts) - counts[::-1].index(best)
+    return [[str(r['best']) for r in rows[1:]], [str(r['winner']) for r in rows[1:]], winner, best, winner2, best2]
+
+
+def chairs_114(spec):
+    chart, small, large, odd = spec['chart'], spec['small'], spec['large'], spec['odd']
+    m, test = re.fullmatch(r'players ← players − ([12])', chart['n']['5'][3]), chart['n']['4'][3]
+    assert m and test in ('players ≠ 1 ?', 'players > 1 ?'), chart['n']
+    step = int(m.group(1))
+    printed_chart = FM.with_box(FM.with_box(T4['charts']['chairs'], '4', test), '5', chart['n']['5'][3])
+    assert same_chart_114(chart, printed_chart), 'the chart of musical chairs, with another question or another step'
+    assert not (step == 1 and test == 'players ≠ 1 ?' and (small == T4['q11']['trace'] or large == T4['q11']['predict'])), 'the game of the page'
+    assert 3 <= small <= 9 < large <= 61 and (small - 1) % step == 0 and (large - 1) % step == 0 and (odd == 0 or (step == 2 and odd in (4, 6, 8))), spec
+    a, b, c = walk_114(chart, [small]), walk_114(chart, [large], limit=2000), walk_114(chart, [odd], limit=300)
+    assert a['ended'] and b['ended'] and int(a['outputs'][0]) == (small - 1) // step and int(b['outputs'][0]) == (large - 1) // step
+    assert c['ended'] == (test == 'players > 1 ?'), 'only the question with > ends for a number that the game does not allow'
+    return [int(a['outputs'][0]), FM.visits(a)['4'], int(b['outputs'][0]), 'it writes ' + c['outputs'][0] if c['ended'] else 'it never ends']
+
+
+def wolf_114(spec):
+    chart, games, before, close = spec['chart'], spec['games'], spec['before'], spec['close']
+    m = re.fullmatch(r'steps ≥ (\d+) \?', chart['n']['6'][3])
+    assert m and same_chart_114(chart, FM.with_box(T4['charts']['wolf'], '6', chart['n']['6'][3])), 'the chart of the game, with the wolf at another distance'
+    far = int(m.group(1))
+    assert len(games) == 2 and games[0] != games[1] and all(g[-1] == 0 and 0 not in g[:-1] and all(0 <= c <= 12 for c in g) and 3 <= len(g) <= 7 for g in games), games
+    out = []
+    for g in games:
+        res = walk_114(chart, g)
+        assert res['ended'] and res['outputs'] in (['run'], ['tag'])
+        reads = sum(1 for s in res['steps'] if s['read'])
+        assert reads == (len(g) if res['outputs'] == ['run'] else next(i + 1 for i in range(len(g)) if sum(g[:i + 1]) >= far))
+        out += [res['outputs'][0], res['values']['steps'], reads]
+
+    def after(calls, hour):
+        res = walk_114(chart, list(calls) + [hour])
+        return res['outputs'][0] if res['ended'] else 'still on'
+    for calls in (before, close):
+        assert all(1 <= c <= 12 for c in calls) and not walk_114(chart, calls)['ended'], 'the game is still on after these calls'
+    tags = [h for h in range(1, 13) if after(before, h) == 'tag']
+    on = [h for h in range(1, 13) if after(close, h) == 'still on']
+    assert tags and on and tags[0] > 1 and on[-1] < 12 and after(close, on[-1] + 1) == 'tag', 'an hour of the clock answers each question'
+    return out + [tags[0], on[-1]]
+
+
 KINDS = {
     'B2.1.1/ops': ops, 'B2.1.1/assign': assign, 'B2.1.1/shadow': shadow, 'B2.1.1/cents': cents, 'B2.1.1/battery': battery, 'B2.1.1/gostan': gostan_11,
     'B2.1.2/slice': slice_12, 'B2.1.2/find': find_12, 'B2.1.2/bot': bot, 'B2.1.2/nomark': nomark, 'B2.1.2/keep': keep, 'B2.1.2/gostan': gostan_12,
@@ -3178,6 +3439,8 @@ KINDS = {
     'B1.1.1/needs': needs_111, 'B1.1.1/done': done_111, 'B1.1.1/sensor': sensor_111, 'B1.1.1/bill': bill_111,
     'B1.1.2/plan': plan_112, 'B1.1.2/trips': trips_112, 'B1.1.2/grid': grid_112,
     'B1.1.3/street': street_113, 'B1.1.3/shown': shown_113, 'B1.1.3/gate': gate_113, 'B1.1.3/photos': photos_113, 'B1.1.3/round': round_113, 'B1.1.3/faults': faults_113,
+    'B1.1.4/order': order_114, 'B1.1.4/rule': rule_114, 'B1.1.4/stamp': stamp_114, 'B1.1.4/out': out_114, 'B1.1.4/slips': slips_114, 'B1.1.4/pile': pile_114,
+    'B1.1.4/back': back_114, 'B1.1.4/joins': joins_114, 'B1.1.4/best': best_114, 'B1.1.4/chairs': chairs_114, 'B1.1.4/wolf': wolf_114,
 }
 
 

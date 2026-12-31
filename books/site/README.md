@@ -3,7 +3,7 @@
 `../index.html` is the only page. `boot.js` runs first and hides the landing page when the address has `?u=`.
 `book.js` then draws either the landing page or the page of one flat or block party, from the files in `data/`.
 `book.css` is the look of the book on a screen. `sims.js` follows the printed sorts, searches and recursive
-functions step by step, and loads the trolley of flat B1.1.2 by the steps on its page, `fresh.js` makes the fresh questions, and `labs.js` holds the labs. Nothing here is
+functions step by step, and loads the trolley of flat B1.1.2 by the steps on its page, `chart.js` walks a flowchart and draws it, `fresh.js` makes the fresh questions, and `labs.js` holds the labs. Nothing here is
 built: the files are served as they are.
 
 A flat's page has up to three views, as tabs under its title: `?u=B2.4.2` marks the book, `?u=B2.4.2&do=fresh`
@@ -87,6 +87,18 @@ questions it has (`of`). `FRESH.make(code, id, n)` makes question `n` of a kind:
   `cells` in boxes: `what` is `doors`, `items` (a list with the index under each item, in narrower boxes when it
   has more than 18 items), `chars` (a string on a ruler: one character in each box, a grey
   box for a space, and the position under each box) or `letters` (the same with no positions).
+- A `chart` block draws one to three flowcharts side by side: `charts` is a list of `{ d, cap, numbers }`.
+  `cap` names the chart (each needs a name when two or three stand together), and `numbers: false` leaves
+  the numbers off its boxes. `d` is the chart as data, in the form that `typeset/flowchart.typ` draws for the
+  book: `n` gives each box by its number as `[column, row, kind, words]`, where the kind is `end`, `box`,
+  `io`, `ask` or `dot` (a circle that joins the flow), `e` lists the arrows as `[from, to, label, way]` with
+  the label `yes` or `no` out of a diamond, and `run` may hold what a box does when its words on the page are
+  shorter. `chart.js` places the boxes, routes the arrows, and writes the same chart in words under the
+  picture. Its `walk(chart, inputs, calls, limit)` follows the arrows and returns each step, what was
+  written, and why it stopped. A picture is drawn in millimetres as on paper, at 5.2 px to the millimetre
+  where there is room (`scale`). It shrinks to fit a narrower place, down to 3.65 px to the millimetre
+  (`floor`, words of 9 px), and below that its frame scrolls sideways. Every chart that a stem draws must
+  also be in the question's `spec`, as a value or in a list.
 - `parts` are parts as above, with blanks only. A question that needs a point to be ticked stays in the book.
 - `spec` is the question as plain data: the row, the target, the changed line. It is all that
   `tools/fresh_answers.py` is given when it answers the question again.
@@ -109,7 +121,7 @@ computing.sg sites share one origin, so the key has its own prefix and holds not
 ## Tests
 
 ```sh
-node books/tools/check-site.js              # the data against the plans; sims.js and fresh.js against the printed Python
+node books/tools/check-site.js              # the data against the plans; sims.js and fresh.js against the printed Python; chart.js against the model of a flowchart
 node books/tools/test-site.js               # every open page, the landing page and the keyboard, in a browser
 node books/tools/test-site.js B2.4 keys     # only the block party and the keyboard test
 node books/tools/test-site.js fresh labs    # only the fresh questions and the labs
