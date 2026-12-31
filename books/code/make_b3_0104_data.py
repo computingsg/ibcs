@@ -214,7 +214,9 @@ both(py, [jv], moves, moves_jv)
 pail_py, pail_jv = listing(here / 'pail.py'), listing(here / 'Pail.java')
 assert uml_model.differences(uml_model.python_class('\n'.join(pail_py)), uml_model.java_class('\n'.join(pail_jv))) == []
 out['q11'] = {'py_class': pail_py, 'calls': ['red = Pail(3)', 'blue = Pail(5)', 'red.pour_into(blue)'],
-              'itself': 'red.pour_into(red)', 'java_header': pail_jv[at(pail_jv, 'void pourInto(Pail other) {') - 1].strip().rstrip(' {')}
+              'itself': 'red.pour_into(red)', 'java_header': pail_jv[at(pail_jv, 'void pourInto(Pail other) {') - 1].strip().rstrip(' {'),
+              'java_body': [pail_jv[at(pail_jv, 'void pourInto(Pail other) {') + i].strip() for i in (0, 1)]}
+assert out['q11']['java_body'] == ['other.fish = other.fish + fish;', 'fish = 0;'], 'the two lines of the Java method, as the note under question 11 prints them'
 for last in (out['q11']['calls'][-1], out['q11']['itself']):
     both(pail_py, [pail_jv], out['q11']['calls'][:-1] + [last, 'print(red.fish, blue.fish)'])
 

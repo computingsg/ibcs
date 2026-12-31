@@ -83,7 +83,7 @@
 
 #assert(D.use.out == ("slip", "no coin", "1", "2") and D.use.glass == 7, message: "the statements at the machine print four lines, and the seventh reaches for the attribute")
 #assert(D.use.stop.ends-with("has no attribute '__prizes'") and D.use.refusal == "prizes has private access in Claw", message: "what Python and Java say at the glass")
-#assert(D.use.mangled == "_Claw__prizes", message: "the longer name that page 2 and door 3 print")
+#assert(D.use.mangled == "_Claw__prizes", message: "the longer name that the second worked example and door 3 print")
 #assert(D.places.len() == 4 and D.private_py.len() == 3 and D.private_jv.len() == 3, message: "four numbered places, three private attributes")
 #assert(D.trace.prizes == 1 and D.trace.steps.len() == 6 and D.trace.given == ((0, 0, 1), (1, 0, 1)) and D.trace.more == 3, message: "question 2: one prize, six rows, two of them given, three more coins")
 #assert(D.gecko.cheat == 2 and D.gecko.line == 2 and D.gecko.py.at(1) == "claw.__plays = 2" and D.gecko.jv.at(1) == "claw.plays = 2;", message: "question 4 names the gecko's line")
@@ -211,7 +211,7 @@
   #part("b", m: 1)[A classmate writes a setter in its place: `set_prizes(n)` stores any `n`. Write one call of it that breaks a rule of the machine. #blank(w: 44mm)]
 ]
 #Q(6)[
-  Each row says one thing in three ways. Fill in the four empty cells, with code in your language.
+  Each row says one thing in three ways. Fill in the class box and the column of your language.
   #block(width: 100%, above: 0.6em, below: 0.2em, breakable: false, {
     set text(size: 9.2pt)
     table(columns: (1fr, 37mm, 33mm, 39mm), rows: (auto,) + (5.8mm,) * 3, align: left + horizon, inset: (x: 3.4pt, y: 2.4pt),
@@ -231,7 +231,7 @@
     ruled((38mm, 1fr, 1fr), ([where the insides differ], [inside B, in Python], [inside B, in Java]),
       D.inside.map(r => ([#r.what], text(size: 8.2pt, k(r.py)), text(size: 8.2pt)[#k(r.jv)#if r.what == "the constructor" [ #h(1mm) in a loop]])).flatten(), row-h: 5.5mm)
   })
-  #part("a", m: 1)[Lines 1 to #(D.use.glass - 1) of page 2 run on inside B. How many of them must be rewritten? #blank(w: 9mm)]
+  #part("a", m: 1)[Lines 1 to #(D.use.glass - 1) of “at the glass” run on inside B. How many must be rewritten? #blank(w: 9mm)]
   #part("b", m: 1)[Tick what inside B had to keep the same. #h(1.5mm) #tick-box the names of the private attributes #linebreak() #tick-box the first line of every public method #h(2.5mm) #tick-box what each public method gives back]
   #part("c", m: 2)[“Code outside reaches `box` through methods only.” #h(1fr) #tick-box encapsulation #h(2mm) #tick-box information hiding \ “Code outside cannot tell a number from a list.” #h(1fr) #tick-box encapsulation #h(2mm) #tick-box information hiding]
 ]
@@ -286,7 +286,7 @@ Think of a thing with one value that nobody should change freely. Write the memb
 #jio-box(q-lines: 3, a-lines: 2)
 
 #sec([Knock next door], [other points of view], note: [The same class looks different from each flat. Knock on at least two doors.])
-#K(3)[Page 2 gave away Python's longer name. Write one Python line outside the class that sets the real prizes of `claw` to 99 without calling a method. #blank(w: 56mm) #h(1mm) Run it, and check with the getter. Java has no longer name to type. Is Python's privacy a lock, or an agreement between programmers? Say what the two underscores are still good for.][#ln(2)]
+#K(3)[At the glass, Python gave away its longer name. Write one Python line outside the class that sets the real prizes of `claw` to 99 without calling a method. #blank(w: 56mm) #h(1mm) Run it, and check with the getter. Java has no longer name to type. Is Python's privacy a lock, or an agreement between programmers? Say what the two underscores are still good for.][#ln(2)]
 
 #page-end()
 #sec([Knock next door], [two more doors])
@@ -338,6 +338,6 @@ Think of a thing with one value that nobody should change freely. Write the memb
       + Lesson: Landing 3 in pairs, Landing 4, two doors.
     ]
     kp([Play it out], [before the listings])[One pupil keeps a shoebox with a slot in its lid under the desk. The others pass notes through the slot: a coin, a play, a question about the prizes. Out of sight, the keeper swaps the counters in the box for name cards. The class plays on. Who noticed?]
-    kp([Two speeds], [same flat])[*More time:* act out question 2 with real coins. \ *Flying:* in Python, print #k("vars(claw)") after the gecko's line and explain each name. \ Python 3.13 adds “Did you mean: 'get_prizes'?” to its message at the glass. Page 2 leaves the hint out.]
+    kp([Two speeds], [same flat])[*More time:* act out question 2 with real coins. \ *Flying:* in Python, print #k("vars(claw)") after the gecko's line and explain each name. \ Python 3.13 adds “Did you mean: 'get_prizes'?” to its message at the glass. The page leaves the hint out.]
     kp([Sources], [for the facts])[#text(size: 8.4pt, F.map.facts.map(x => x.source).dedup().join([ #h(2pt)·#h(2pt) ]))]
   })

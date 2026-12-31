@@ -197,9 +197,9 @@ The owner changes the 5 on line 2 of both listings to 4, and the program runs ag
   #part("b", m: 1)[The Java prints #k(D.q4.java). In the Python, where did the three sessions go, and which name in front of `sessions` makes the row's count right again? #ln(1)]
 ]
 #Q(5, parts: true)[
-  The technician wants a shorter session on chair 1 only. He makes two new chairs, and then writes #k(D.q5.line) (in Java, with a semicolon). The program prints `chair1.minutes` and `chair2.minutes`. Then chair 1 takes a coin, and the program prints `chair1.left`.
+  The technician wants a shorter session on chair 1 only. She makes two new chairs, and then writes #k(D.q5.line) (in Java, with a semicolon). The program prints `chair1.minutes` and `chair2.minutes`. Then chair 1 takes a coin, and the program prints `chair1.left`.
   #part("a", m: 2)[Use Python's rule. The Python prints #blank(w: 11mm), #blank(w: 11mm) and then #blank(w: 11mm).]
-  #part("b", m: 1)[The Java prints #D.q5.java.slice(0, 2).join(", ") and then #D.q5.java.at(2). What did his line change in Java, and what in Python? #ln(2)]
+  #part("b", m: 1)[The Java prints #D.q5.java.slice(0, 2).join(", ") and then #D.q5.java.at(2). What did her line change in Java, and what in Python? #ln(2)]
 ]
 #Q(6, parts: true)[
   A row may hold 30 chairs at most. A value that must never change is a *constant*. Python writes its name in capitals and trusts you. Java adds the word `final`, and then refuses to give it a new value. The owner also wants a method `close`, which sets the day's count back to 0.
@@ -286,7 +286,7 @@ Write four statements for a friend to trace, as in question 1. One may set `Chai
 #page-end()
 #sec([Knock next door], [two more doors])
 #K(5)[A second row opens at Blk 12, where a coin must buy 3 minutes. Every chair of both rows is an object of the one class `Chair`. Can or not, as the class is? With `minutes` as an instance attribute, how many assignments does a new price for a row of 9 chairs take, and what can go wrong?][#ln(2)]
-#K(6)[The technician tests chair 3: he sets #k("Chair.minutes = 1"), puts in a coin, reads the display and goes home. Next morning, an auntie puts a coin into chair 1. How many minutes does she get? Is that fair? Zhng his test with one line before his line and one after it, so that nobody else pays.][#ln(2)]
+#K(6)[The technician tests chair 3: she sets #k("Chair.minutes = 1"), puts in a coin, reads the display and goes home. Next morning, an auntie puts a coin into chair 1. How many minutes does the auntie get? Is that fair? Zhng the test with one line before the technician's line and one after it, so that nobody else pays.][#ln(2)]
 
 #sec([Down the chute], [ideas to throw away], note: [Each sentence sounds right and is wrong. Cross it out and write a true one.])
 #chute([Every chair keeps its own copy of `minutes`.], [A static attribute can never change.], [A static method can use `self.left`, because it is written inside the class.])

@@ -38,6 +38,9 @@
   set par(leading: 0.62em, spacing: 0.82em, justify: false)
   set raw(theme: "estate.tmTheme")
   show raw: set text(font: "Fira Mono", ligatures: false, size: 1.06em)
+  // A listing is set one line at a time, and a line that stands alone does not show the grammar that `void` is the
+  // type of a method. So the word is set in bold here, as int and boolean are. No printed Java has it in a string.
+  show raw.where(lang: "java"): it => { show regex("\\bvoid\\b"): set text(weight: 700); it }
   set list(marker: context text(fill: blocks.at(blk.get()).deep, weight: 700, "›"), indent: 0pt, body-indent: 5pt, spacing: 0.55em)
   set enum(indent: 0pt, body-indent: 5pt, spacing: 0.55em)
   set table(stroke: 0.6pt + ink, inset: (x: 5pt, y: 4pt))

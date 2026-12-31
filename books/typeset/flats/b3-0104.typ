@@ -296,7 +296,7 @@ Every question starts with *three new rides*: a coin buys #ride("rocket").second
       pour-pic))
   #part("a", m: 2)[The method has two names of its own. Draw the arrows of `self` and `other`. Then write the fish in each pail when the call has ended.]
   #part("b", m: 1)[In a second run the call is #k(D.q11.itself): the red pail is poured into itself. Then `self` and `other` hold #blank(w: 28mm). #k("red.fish") ends at #blank(w: 9mm): the program has lost #blank(w: 9mm) fish.]
-  #small-note[Java’s header is #k(D.q11.java_header): the type of the parameter is the class itself.]
+  #small-note[Java: #k(D.q11.java_header + " {") holds the lines #k(D.q11.java_body.at(0)) and #k(D.q11.java_body.at(1)). The type of the parameter is the class itself, and `this` stands where Python has `self`.]
 ]
 #Q(12, parts: true)[
   At noon the rocket has #noon.rocket.at(0) seconds left and #noon.rocket.at(1) coins, the pony #noon.pony.at(0) and #noon.pony.at(1), and the boat #noon.boat.at(0) and #noon.boat.at(1). The technician puts the three rides in a list, and a loop adds up the takings.
@@ -421,6 +421,6 @@ Write four secret statements for the pony: coins and ticks, in an order of your 
       + Lesson 2: Landing 4 against the clock, then two doors.
     ]
     kp([Play it out], [before the listings])[Three learners are the rides. Each holds two cards, `left` and `coins`. The class calls statements: “pony, insert coin”, “rocket, tick 20”. Only the ride that is named changes its cards. Then give one learner a second name, and call it.]
-    kp([Two speeds], [same flat])[*More time:* play the morning of page 1 with cards first. \ *Flying:* add `refund()`, which gives the last coin back if the ride has not moved since. What must the object remember?]
+    kp([Two speeds], [same flat])[*More time:* play the morning of the first worked example with cards first. \ *Flying:* add `refund()`, which gives the last coin back if the ride has not moved since. What must the object remember?]
     kp([Sources], [for the facts])[#text(size: 8.4pt, F.map.facts.map(x => x.source).dedup().join([ #h(2pt)·#h(2pt) ]))]
   })

@@ -64,7 +64,7 @@
 #sec([Like this], [from the owner's words to a class box], note: [The marks become the lines of the box.])
 The shop's owner wrote down what the machine must do. A designer marks each thing that a machine must #keep[remember] and each thing that it must #act[do], and draws the box.
 #v(-0.2mm)
-#grid(columns: (53mm, auto, 1fr), column-gutter: 4.5mm, align: (left + top, left + top, left + top),
+#grid(columns: (51mm, auto, 1fr), column-gutter: 3.4mm, align: (left + top, left + top, left + top),
   {
     v(1.5mm)
     notice([The owner's note], turn: -0.7deg, fill: pale, {
@@ -221,8 +221,8 @@ A programmer writes the class from its box. The box gives every header. What hap
   #part("b", m: 1)[The machine has taken #blank(w: 8mm) coins and given #blank(w: 8mm) ticket(s).]
 ]
 #Q(8, parts: true)[
-  Upgrade the design of the worked example. A customer may now put in several coins before the first weighing, and each coin buys one ticket.
-  #part("a", m: 1)[Line #blank(w: 9mm) of its box cannot do this. #h(1mm) Put in its place: #k("+") #blank(w: 24mm) #k(":") #blank(w: 18mm)]
+  Question 7 shows a weak point in the design of the worked example. Upgrade the design to mend it.
+  #part("a", m: 1)[Line #blank(w: 9mm) of its box is the cause. #h(1mm) Put in its place: #k("+") #blank(w: 24mm) #k(":") #blank(w: 18mm)]
   #part("b", m: 2)[Say in words what each method must now do to your new attribute. \ #k("insertCoin") #blank(w: 58mm) #h(3mm) #k("weigh") #blank(w: 62mm)]
 ]
 #land(3)
