@@ -1,0 +1,4585 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B1.1.4",
+ "door": "B1-0104",
+ "block": "B1",
+ "floor": 1,
+ "flat": 4,
+ "title": "Tracing flowcharts",
+ "level": "SL and HL",
+ "pages": 8,
+ "goals": [
+  "name the six symbols of a flowchart, and say what each one does",
+  "trace a chart with selection and loops, and keep a trace table as you go",
+  "state the output for an input, and say what the chart is for",
+  "find the box or the arrow that makes a chart go wrong, and mend it"
+ ],
+ "can": [
+  "read the six symbols",
+  "keep a trace table",
+  "say what a chart is for",
+  "find and mend a fault"
+ ],
+ "marks": {
+  "stairs": 52,
+  "doors": 10,
+  "letters": 4,
+  "flat": 66
+ },
+ "next": "B1.1",
+ "agak": [
+  {
+   "say": "A box asks “a form is left?” before every form. How many times is it asked for 96 forms?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 97,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "It is asked 97 times: once before each of the 96 forms, and once more when no form is left. That last time it says no. Question 6(c)."
+  },
+  {
+   "say": "72 of the 96 households say yes. Is that “at least 75%”?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "Yes. 72 is exactly 75% of 96, and “at least” takes in the number itself. Question 2."
+  },
+  {
+   "say": "A chart has a START and an END. Can it still go round for ever?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "Yes. Chart Q of question 4 has an END and never reaches it. Question 11(c) has another."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Forms 4 and 5, on the chart for one form (the first page of the flat)",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "seq",
+       "l": "path of form 4, as box numbers",
+       "a": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "8",
+        "9"
+       ],
+       "d": "1 2 3 4 5 8 9",
+       "t": [
+        {
+         "v": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "9"
+         ],
+         "say": "Box 5 asks `ticks = 1 ?`. How many boxes did the uncle tick?"
+        },
+        {
+         "v": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "8",
+          "9"
+         ],
+         "say": "The list holds the units whose forms have been counted. Is #09-01 one of them when form 4 comes?"
+        },
+        {
+         "v": [
+          "1",
+          "2",
+          "3",
+          "8",
+          "9"
+         ],
+         "say": "#09-01 is on floor 9, and Blk B1 has 12 floors. What does box 3 say?"
+        },
+        {
+         "v": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "8"
+         ],
+         "say": "A path runs from START to END. Type the numbers of those two boxes too."
+        },
+        {
+         "v": [
+          "1234589"
+         ],
+         "say": "Put a space after each box number."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "OUTPUT of form 4",
+       "o": [
+        "count it",
+        "set aside"
+       ],
+       "a": [
+        1
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "Follow form 4 as far as the diamond that asks about ticks. Which arrow does it take there?"
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "OUTPUT of form 5",
+       "o": [
+        "count it",
+        "set aside"
+       ],
+       "a": [
+        0
+       ],
+       "t": [
+        {
+         "v": 1,
+         "say": "Form 5 has the unit of form 4. Was that unit ever written on the list? Look at where the path of form 4 went."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "the box that form 4 never reached, so that form 5 can pass: box",
+       "a": 6,
+       "t": [
+        {
+         "v": 7,
+         "say": "Form 4 never reached box 7, but that box only writes an output. Which box changes what the next form finds?"
+        },
+        {
+         "v": 4,
+         "say": "Form 4 did reach box 4, and the box said no. Which box would have made it say yes to form 5?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Form 4 has 4 ticks, so box 5 says no and the form is set aside. It never reaches box 6, which writes the unit on the list. So form 5 finds the list without its unit, and it is counted."
+  },
+  {
+   "say": "The pile D, A, D, D, on the chart of the count (the second page of the flat)",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "seq",
+       "l": "row 1, before the loop: `forms` and `votes`",
+       "a": [
+        "0",
+        "0"
+       ],
+       "t": [
+        {
+         "v": [
+          "D",
+          "1",
+          "0"
+         ],
+         "say": "In row 1 you have the row at the end of the first pass. One row comes before it, for the values that are set before the loop."
+        },
+        {
+         "v": [
+          "1",
+          "0"
+         ],
+         "say": "In row 1 you have the row at the end of the first pass. One row comes before it, for the values that are set before the loop."
+        },
+        {
+         "v": [
+          "0"
+         ],
+         "say": "Row 1 has two values. Box 2 sets one, and box 3 sets the other."
+        },
+        {
+         "v": [
+          "0",
+          "0",
+          "0"
+         ],
+         "say": "Row 1 comes before any form is taken, so `choice` has no value yet. Type the two values that boxes 2 and 3 set."
+        }
+       ]
+      },
+      {
+       "k": "seq",
+       "l": "row 2: `choice`, `forms`, `votes`",
+       "a": [
+        "D",
+        "1",
+        "0"
+       ],
+       "t": [
+        {
+         "v": [
+          "1",
+          "0"
+         ],
+         "say": "Row 2 has three values. Type the `choice` first."
+        },
+        {
+         "v": [
+          "D",
+          "1"
+         ],
+         "say": "Every row holds every value. `votes` did not change in this pass, and row 2 still shows it."
+        },
+        {
+         "v": [
+          "D",
+          "1",
+          "1"
+         ],
+         "say": "In row 2 the choice is D, so box 7 says no. Its arrow goes back to box 4 and passes box 8 by."
+        },
+        {
+         "v": [
+          "D",
+          "0",
+          "1"
+         ],
+         "say": "In row 2 two values have changed places. The columns are `choice`, `forms`, `votes`."
+        },
+        {
+         "v": [
+          "D",
+          "0",
+          "0"
+         ],
+         "say": "Box 6 runs in every pass, whatever the form says. Check `forms` in row 2 and in the rows above."
+        }
+       ]
+      },
+      {
+       "k": "seq",
+       "l": "row 3: `choice`, `forms`, `votes`",
+       "a": [
+        "A",
+        "2",
+        "1"
+       ],
+       "t": [
+        {
+         "v": [
+          "2",
+          "1"
+         ],
+         "say": "Row 3 has three values. Type the `choice` first."
+        },
+        {
+         "v": [
+          "A",
+          "2",
+          "0"
+         ],
+         "say": "In row 3 the choice is A. Box 7 says yes, so box 8 runs in this pass."
+        },
+        {
+         "v": [
+          "A",
+          "2",
+          "2"
+         ],
+         "say": "`votes` is too high in row 3. Box 8 runs only in a pass where box 7 says yes. Check the rows above."
+        },
+        {
+         "v": [
+          "A",
+          "1",
+          "2"
+         ],
+         "say": "In row 3 two values have changed places. The columns are `choice`, `forms`, `votes`."
+        },
+        {
+         "v": [
+          "A",
+          "1",
+          "1"
+         ],
+         "say": "Box 6 runs in every pass, whatever the form says. Check `forms` in row 3 and in the rows above."
+        }
+       ]
+      },
+      {
+       "k": "seq",
+       "l": "row 4: `choice`, `forms`, `votes`",
+       "a": [
+        "D",
+        "3",
+        "1"
+       ],
+       "t": [
+        {
+         "v": [
+          "3",
+          "1"
+         ],
+         "say": "Row 4 has three values. Type the `choice` first."
+        },
+        {
+         "v": [
+          "D",
+          "3"
+         ],
+         "say": "Every row holds every value. `votes` did not change in this pass, and row 4 still shows it."
+        },
+        {
+         "v": [
+          "D",
+          "3",
+          "2"
+         ],
+         "say": "In row 4 the choice is D, so box 7 says no. Its arrow goes back to box 4 and passes box 8 by."
+        },
+        {
+         "v": [
+          "D",
+          "3",
+          "3"
+         ],
+         "say": "`votes` is too high in row 4. Box 8 runs only in a pass where box 7 says yes. Check the rows above."
+        },
+        {
+         "v": [
+          "D",
+          "1",
+          "3"
+         ],
+         "say": "In row 4 two values have changed places. The columns are `choice`, `forms`, `votes`."
+        },
+        {
+         "v": [
+          "D",
+          "1",
+          "1"
+         ],
+         "say": "Box 6 runs in every pass, whatever the form says. Check `forms` in row 4 and in the rows above."
+        }
+       ]
+      },
+      {
+       "k": "seq",
+       "l": "row 5: `choice`, `forms`, `votes`",
+       "a": [
+        "D",
+        "4",
+        "1"
+       ],
+       "t": [
+        {
+         "v": [
+          "4",
+          "1"
+         ],
+         "say": "Row 5 has three values. Type the `choice` first."
+        },
+        {
+         "v": [
+          "D",
+          "4"
+         ],
+         "say": "Every row holds every value. `votes` did not change in this pass, and row 5 still shows it."
+        },
+        {
+         "v": [
+          "D",
+          "4",
+          "2"
+         ],
+         "say": "In row 5 the choice is D, so box 7 says no. Its arrow goes back to box 4 and passes box 8 by."
+        },
+        {
+         "v": [
+          "D",
+          "4",
+          "4"
+         ],
+         "say": "`votes` is too high in row 5. Box 8 runs only in a pass where box 7 says yes. Check the rows above."
+        },
+        {
+         "v": [
+          "D",
+          "1",
+          "4"
+         ],
+         "say": "In row 5 two values have changed places. The columns are `choice`, `forms`, `votes`."
+        },
+        {
+         "v": [
+          "D",
+          "1",
+          "1"
+         ],
+         "say": "Box 6 runs in every pass, whatever the form says. Check `forms` in row 5 and in the rows above."
+        },
+        {
+         "v": [
+          "D",
+          "4",
+          "1",
+          "1",
+          "4"
+         ],
+         "say": "Row 5 has three values. The OUTPUT has a box of its own."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "f": [
+      {
+       "k": "seq",
+       "l": "OUTPUT",
+       "a": [
+        "1",
+        "4"
+       ],
+       "t": [
+        {
+         "v": [
+          "4",
+          "1"
+         ],
+         "say": "The OUTPUT has `votes` first, then `forms`: read box 9."
+        },
+        {
+         "v": [
+          "1",
+          "3"
+         ],
+         "say": "The OUTPUT shows the count before the last form. Is a row missing at the bottom of your table?"
+        },
+        {
+         "v": [
+          "4",
+          "4"
+         ],
+         "say": "The OUTPUT has too many votes. Box 8 runs only in a pass where box 7 says yes."
+        },
+        {
+         "v": [
+          "1"
+         ],
+         "say": "The OUTPUT has two values: box 9 writes both."
+        },
+        {
+         "v": [
+          "4"
+         ],
+         "say": "The OUTPUT has two values: box 9 writes both."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "box 4 was asked, times",
+       "a": 5,
+       "t": [
+        {
+         "v": 4,
+         "say": "Box 4 is asked before every form. What is it asked when the pile is empty at last?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "box 8 ran, times",
+       "a": 1,
+       "t": [
+        {
+         "v": 4,
+         "say": "Box 8 runs only in a pass where box 7 says yes."
+        },
+        {
+         "v": 3,
+         "say": "That is the number of passes in which box 7 said no. Box 8 runs in the others."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "show": [
+    {
+     "t": "table",
+     "head": [
+      "choice",
+      "forms",
+      "votes",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "",
+       "0",
+       "0",
+       ""
+      ],
+      [
+       "D",
+       "1",
+       "0",
+       ""
+      ],
+      [
+       "A",
+       "2",
+       "1",
+       ""
+      ],
+      [
+       "D",
+       "3",
+       "1",
+       ""
+      ],
+      [
+       "D",
+       "4",
+       "1",
+       "1, 4"
+      ]
+     ]
+    }
+   ],
+   "why": "A diamond that asks first is asked once more than its loop runs: the last time, it says no."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Predict",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Before you trace: the output for the same five forms in another order",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The reason.** The same five forms are counted, and a count does not depend on the order in which the forms come.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the output will be",
+         "o": [
+          "the same",
+          "different"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The forms are the same five. Does box 6 or box 8 look at where a form lies in the pile?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The chart of the count writes `3, 5` again."
+    },
+    {
+     "say": "The `votes` column of your trace table (the chart of the count, on this page)",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the `votes` column, from top to bottom",
+         "a": [
+          "0",
+          "1",
+          "1",
+          "2",
+          "3",
+          "3"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "1",
+            "2",
+            "3",
+            "3"
+           ],
+           "say": "Your column starts at the end of the first pass. The top row is the one before the loop, with the value that box 3 sets."
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "1",
+            "2",
+            "3"
+           ],
+           "say": "A row is missing at the bottom. The pile has five forms, and every pass has its row."
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "1",
+            "2",
+            "2",
+            "3"
+           ],
+           "say": "That is the column of the worked example. Now the pile is A, D, A, A, C."
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+           ],
+           "say": "That is the `forms` column. `votes` goes up only in a pass where box 7 says yes."
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "2",
+            "3"
+           ],
+           "say": "Every row holds every value. Type `votes` for the rows in which it did not change too."
+          },
+          {
+           "v": [
+            "011233"
+           ],
+           "say": "Put a space after each number."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "choice",
+        "forms",
+        "votes",
+        "OUTPUT"
+       ],
+       "rows": [
+        [
+         "",
+         "0",
+         "0",
+         ""
+        ],
+        [
+         "A",
+         "1",
+         "1",
+         ""
+        ],
+        [
+         "D",
+         "2",
+         "1",
+         ""
+        ],
+        [
+         "A",
+         "3",
+         "2",
+         ""
+        ],
+        [
+         "A",
+         "4",
+         "3",
+         ""
+        ],
+        [
+         "C",
+         "5",
+         "3",
+         "3, 5"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The variable with the same values in both tables, row for row",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the variable",
+         "o": [
+          "choice",
+          "forms",
+          "votes"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Set your `votes` column beside the one of the worked example, row for row. Do the middle rows agree?"
+          },
+          {
+           "v": 0,
+           "say": "The forms come in another order now, so the `choice` column cannot be the same."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "`forms` goes up by 1 in every pass, whatever the form says. `votes` ends at the same number, but it gets there by other steps."
+    }
+   ],
+   "tag": "the order",
+   "keeps": "the chart and its five forms"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 3,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "P or F for each chart (charts X and Y are on this page, and chart Z is chart X with `>` in place of `≥`)",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "chart X, for 71, 72 and 73",
+         "a": [
+          "F",
+          "P",
+          "P"
+         ],
+         "t": [
+          {
+           "v": [
+            "F",
+            "F",
+            "P"
+           ],
+           "say": "Chart X asks with `≥`. Try the middle number again: is it at least as large as itself?"
+          },
+          {
+           "v": [
+            "FPP"
+           ],
+           "say": "Chart X: put a space after each letter."
+          },
+          {
+           "v": [
+            "fail",
+            "pass",
+            "pass"
+           ],
+           "say": "Chart X: type the letters P and F, as the table in the book asks."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "chart Y, for 71, 72 and 73",
+         "a": [
+          "F",
+          "P",
+          "P"
+         ],
+         "t": [
+          {
+           "v": [
+            "P",
+            "F",
+            "F"
+           ],
+           "say": "In chart Y the arrow that goes down leads to “fail”. Answer the diamond, then follow the arrow that carries your answer."
+          },
+          {
+           "v": [
+            "P",
+            "P",
+            "F"
+           ],
+           "say": "In chart Y the arrow that goes down leads to “fail”. Answer the diamond, then follow the arrow that carries your answer."
+          },
+          {
+           "v": [
+            "FPP"
+           ],
+           "say": "Chart Y: put a space after each letter."
+          },
+          {
+           "v": [
+            "fail",
+            "pass",
+            "pass"
+           ],
+           "say": "Chart Y: type the letters P and F, as the table in the book asks."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "chart Z, for 71, 72 and 73",
+         "a": [
+          "F",
+          "F",
+          "P"
+         ],
+         "t": [
+          {
+           "v": [
+            "F",
+            "P",
+            "P"
+           ],
+           "say": "Chart Z asks with `>`, not with `≥`. Try the middle number again: is it larger than itself?"
+          },
+          {
+           "v": [
+            "FFP"
+           ],
+           "say": "Chart Z: put a space after each letter."
+          },
+          {
+           "v": [
+            "fail",
+            "fail",
+            "pass"
+           ],
+           "say": "Chart Z: type the letters P and F, as the table in the book asks."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "chart",
+        "71",
+        "72",
+        "73"
+       ],
+       "rows": [
+        [
+         "X",
+         "F",
+         "P",
+         "P"
+        ],
+        [
+         "Y",
+         "F",
+         "P",
+         "P"
+        ],
+        [
+         "Z",
+         "F",
+         "F",
+         "P"
+        ]
+       ]
+      }
+     ],
+     "why": "Charts X and Y are the same rule, asked from two sides. Chart Z differs from them at one number only.",
+     "rule": "One mark for charts X and Y, and one for chart Z."
+    },
+    {
+     "say": "The chart that breaks the rule, and the number for which it does",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the chart that breaks the rule",
+         "o": [
+          "X",
+          "Y",
+          "Z"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Chart Y looks different. Set its row of the table beside the row of chart X."
+          },
+          {
+           "v": 0,
+           "say": "Chart X is the rule as the question words it: at least 75% must say yes."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "for `support` =",
+         "a": 72,
+         "t": [
+          {
+           "v": 71,
+           "say": "For 71 all three charts say fail, and by the rule that is right."
+          },
+          {
+           "v": 73,
+           "say": "For 73 all three charts say pass, and by the rule that is right."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "`72 > 72` is false, so chart Z fails a block that has exactly the 72 households that the rule asks for."
+    },
+    {
+     "say": "What to read before you follow an arrow out of a diamond",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The label on the arrow: yes or no.** Then read the box that the arrow leads to. The direction of an arrow says nothing: the arrow that goes down leads to “pass” in chart X and to “fail” in chart Y."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the diamond",
+   "keeps": "the rule of 72 in 96"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The outputs of chart P (on this page)",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the outputs of chart P, in order",
+         "a": [
+          "1",
+          "2",
+          "3"
+         ],
+         "t": [
+          {
+           "v": [
+            "0",
+            "1",
+            "2"
+           ],
+           "say": "In chart P box 4 adds 1 before box 5 writes."
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "2",
+            "3"
+           ],
+           "say": "Chart P adds 1 before it writes for the first time. Is 0 ever written?"
+          },
+          {
+           "v": [
+            "1",
+            "2"
+           ],
+           "say": "After the second output, ask box 3 again with the value of `n` at that moment."
+          },
+          {
+           "v": [
+            "3"
+           ],
+           "say": "Box 5 is inside the loop. It writes in every pass."
+          },
+          {
+           "v": [
+            "123"
+           ],
+           "say": "Put a space after each number."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The outputs of chart R: chart P with boxes 4 and 5 in each other’s place",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the outputs of chart R, in order",
+         "a": [
+          "0",
+          "1",
+          "2"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "2",
+            "3"
+           ],
+           "say": "In chart R the two boxes have changed places: it writes `n` first, and then it adds 1."
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "2",
+            "3"
+           ],
+           "say": "Count the passes. Box 3 lets the flow into the loop only while `n < 3`."
+          },
+          {
+           "v": [
+            "0",
+            "1"
+           ],
+           "say": "After the second output, ask box 3 again with the value of `n` at that moment."
+          },
+          {
+           "v": [
+            "012"
+           ],
+           "say": "Put a space after each number."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The chart that never writes the last value of `n`, and why",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why.** Chart R writes `n` before it adds 1. After the last addition box 3 says no, and the flow goes to END without passing the box that writes.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the chart that never writes it",
+         "o": [
+          "chart P",
+          "chart R"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Look at your outputs of chart P. Is the value that `n` has at the end among them?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Both charts end with `n` = 3. The order of two boxes changed what is written, and it did not change the last value."
+    }
+   ],
+   "tag": "two boxes",
+   "keeps": "a loop of three passes"
+  },
+  {
+   "q": 4,
+   "land": 1,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 3,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The first 4 outputs of chart Q: chart P without box 4",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the first 4 outputs of chart Q",
+         "a": [
+          "0",
+          "0",
+          "0",
+          "0"
+         ],
+         "t": [
+          {
+           "v": [
+            "0",
+            "1",
+            "2",
+            "3"
+           ],
+           "say": "Box 4 is gone, so no box adds 1. What is `n` each time box 5 writes?"
+          },
+          {
+           "v": [
+            "1",
+            "2",
+            "3",
+            "4"
+           ],
+           "say": "Box 4 is gone, so no box adds 1. What is `n` each time box 5 writes?"
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "2"
+           ],
+           "say": "The question asks for 4 outputs. And box 4 is gone, so no box adds 1."
+          },
+          {
+           "v": [
+            "1",
+            "2",
+            "3"
+           ],
+           "say": "Those are the outputs of chart P. In chart Q the box that adds 1 is gone."
+          },
+          {
+           "v": [
+            "0000"
+           ],
+           "say": "Put a space after each number."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "When the flow of chart Q reaches END",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why.** No box changes `n` any more, so `n` stays 0. Box 3 asks `n < 3 ?` and says yes every time, and the flow never takes the no arrow to END.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the flow reaches END",
+         "o": [
+          "after 3 outputs",
+          "after 4 outputs",
+          "never"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The question asked for the first four outputs only. What is the fifth?"
+          },
+          {
+           "v": 0,
+           "say": "That is chart P. In chart Q, what does box 3 say after the third output?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "One missing box turned a loop of three passes into a loop without an end."
+    }
+   ],
+   "tag": "one box",
+   "keeps": "the other boxes of chart P"
+  },
+  {
+   "q": 5,
+   "land": 1,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The number of slips from chart S and from chart T (both on this page)",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`left` = 3: slips from S",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Chart S asks before each slip. Take `left` down by 1 after each slip, and ask box 3 with the new value."
+          },
+          {
+           "v": 2,
+           "say": "Count a slip each time the flow passes box 4 of chart S."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`left` = 3: slips from T",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Chart T asks after each slip. Take `left` down by 1 each time, and ask box 5 with the new value."
+          },
+          {
+           "v": 2,
+           "say": "Chart T writes its first slip before it asks anything. Count that one too."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`left` = 0: slips from S",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Chart S asks first. What does box 3 say when `left` is 0 at the start?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`left` = 0: slips from T",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Follow the arrows of chart T from box 2. Which box comes before the diamond?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "left",
+        "from S",
+        "from T"
+       ],
+       "rows": [
+        [
+         "3",
+         "3",
+         "3"
+        ],
+        [
+         "0",
+         "0",
+         "1"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for each row of the table."
+    },
+    {
+     "say": "Chart T for every block: can or not, and why",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why not.** In a block where every household has voted, `left` is 0. Chart T still writes one slip before it asks, and nobody needs that slip. For every other number the two charts agree.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "chart T for every block",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Look at the last row of your table. Who gets the slip that chart T writes there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "With `left` = 0, chart T also leaves `left` at −1: a count of households that makes no sense."
+    }
+   ],
+   "tag": "the question",
+   "keeps": "the slip and the count down"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Trace",
+   "marks": 5,
+   "page": 4,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The trace table for the pile B, A, A, C, D, A (the chart of the count, on this page)",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "row 1, before the loop: `forms` and `votes`",
+         "a": [
+          "0",
+          "0"
+         ],
+         "t": [
+          {
+           "v": [
+            "B",
+            "1",
+            "0"
+           ],
+           "say": "In row 1 you have the row at the end of the first pass. One row comes before it, for the values that are set before the loop."
+          },
+          {
+           "v": [
+            "1",
+            "0"
+           ],
+           "say": "In row 1 you have the row at the end of the first pass. One row comes before it, for the values that are set before the loop."
+          },
+          {
+           "v": [
+            "0"
+           ],
+           "say": "Row 1 has two values. Box 2 sets one, and box 3 sets the other."
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "Row 1 comes before any form is taken, so `choice` has no value yet. Type the two values that boxes 2 and 3 set."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row 2: `choice`, `forms`, `votes`",
+         "a": [
+          "B",
+          "1",
+          "0"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "0"
+           ],
+           "say": "Row 2 has three values. Type the `choice` first."
+          },
+          {
+           "v": [
+            "B",
+            "1"
+           ],
+           "say": "Every row holds every value. `votes` did not change in this pass, and row 2 still shows it."
+          },
+          {
+           "v": [
+            "B",
+            "1",
+            "1"
+           ],
+           "say": "In row 2 the choice is B, so box 7 says no. Its arrow goes back to box 4 and passes box 8 by."
+          },
+          {
+           "v": [
+            "B",
+            "0",
+            "1"
+           ],
+           "say": "In row 2 two values have changed places. The columns are `choice`, `forms`, `votes`."
+          },
+          {
+           "v": [
+            "B",
+            "0",
+            "0"
+           ],
+           "say": "Box 6 runs in every pass, whatever the form says. Check `forms` in row 2 and in the rows above."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row 3: `choice`, `forms`, `votes`",
+         "a": [
+          "A",
+          "2",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "2",
+            "1"
+           ],
+           "say": "Row 3 has three values. Type the `choice` first."
+          },
+          {
+           "v": [
+            "A",
+            "2",
+            "0"
+           ],
+           "say": "In row 3 the choice is A. Box 7 says yes, so box 8 runs in this pass."
+          },
+          {
+           "v": [
+            "A",
+            "2",
+            "2"
+           ],
+           "say": "`votes` is too high in row 3. Box 8 runs only in a pass where box 7 says yes. Check the rows above."
+          },
+          {
+           "v": [
+            "A",
+            "1",
+            "2"
+           ],
+           "say": "In row 3 two values have changed places. The columns are `choice`, `forms`, `votes`."
+          },
+          {
+           "v": [
+            "A",
+            "1",
+            "1"
+           ],
+           "say": "Box 6 runs in every pass, whatever the form says. Check `forms` in row 3 and in the rows above."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "row 4: `choice`, `forms`, `votes`",
+         "a": [
+          "A",
+          "3",
+          "2"
+         ],
+         "t": [
+          {
+           "v": [
+            "3",
+            "2"
+           ],
+           "say": "Row 4 has three values. Type the `choice` first."
+          },
+          {
+           "v": [
+            "A",
+            "3",
+            "1"
+           ],
+           "say": "In row 4 the choice is A. Box 7 says yes, so box 8 runs in this pass."
+          },
+          {
+           "v": [
+            "A",
+            "3",
+            "3"
+           ],
+           "say": "`votes` is too high in row 4. Box 8 runs only in a pass where box 7 says yes. Check the rows above."
+          },
+          {
+           "v": [
+            "A",
+            "2",
+            "3"
+           ],
+           "say": "In row 4 two values have changed places. The columns are `choice`, `forms`, `votes`."
+          },
+          {
+           "v": [
+            "A",
+            "2",
+            "2"
+           ],
+           "say": "Box 6 runs in every pass, whatever the form says. Check `forms` in row 4 and in the rows above."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row 5: `choice`, `forms`, `votes`",
+         "a": [
+          "C",
+          "4",
+          "2"
+         ],
+         "t": [
+          {
+           "v": [
+            "4",
+            "2"
+           ],
+           "say": "Row 5 has three values. Type the `choice` first."
+          },
+          {
+           "v": [
+            "C",
+            "4"
+           ],
+           "say": "Every row holds every value. `votes` did not change in this pass, and row 5 still shows it."
+          },
+          {
+           "v": [
+            "C",
+            "4",
+            "3"
+           ],
+           "say": "In row 5 the choice is C, so box 7 says no. Its arrow goes back to box 4 and passes box 8 by."
+          },
+          {
+           "v": [
+            "C",
+            "4",
+            "4"
+           ],
+           "say": "`votes` is too high in row 5. Box 8 runs only in a pass where box 7 says yes. Check the rows above."
+          },
+          {
+           "v": [
+            "C",
+            "2",
+            "4"
+           ],
+           "say": "In row 5 two values have changed places. The columns are `choice`, `forms`, `votes`."
+          },
+          {
+           "v": [
+            "C",
+            "2",
+            "2"
+           ],
+           "say": "Box 6 runs in every pass, whatever the form says. Check `forms` in row 5 and in the rows above."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "row 6: `choice`, `forms`, `votes`",
+         "a": [
+          "D",
+          "5",
+          "2"
+         ],
+         "t": [
+          {
+           "v": [
+            "5",
+            "2"
+           ],
+           "say": "Row 6 has three values. Type the `choice` first."
+          },
+          {
+           "v": [
+            "D",
+            "5"
+           ],
+           "say": "Every row holds every value. `votes` did not change in this pass, and row 6 still shows it."
+          },
+          {
+           "v": [
+            "D",
+            "5",
+            "3"
+           ],
+           "say": "In row 6 the choice is D, so box 7 says no. Its arrow goes back to box 4 and passes box 8 by."
+          },
+          {
+           "v": [
+            "D",
+            "5",
+            "5"
+           ],
+           "say": "`votes` is too high in row 6. Box 8 runs only in a pass where box 7 says yes. Check the rows above."
+          },
+          {
+           "v": [
+            "D",
+            "2",
+            "5"
+           ],
+           "say": "In row 6 two values have changed places. The columns are `choice`, `forms`, `votes`."
+          },
+          {
+           "v": [
+            "D",
+            "2",
+            "2"
+           ],
+           "say": "Box 6 runs in every pass, whatever the form says. Check `forms` in row 6 and in the rows above."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row 7: `choice`, `forms`, `votes`",
+         "a": [
+          "A",
+          "6",
+          "3"
+         ],
+         "t": [
+          {
+           "v": [
+            "6",
+            "3"
+           ],
+           "say": "Row 7 has three values. Type the `choice` first."
+          },
+          {
+           "v": [
+            "A",
+            "6",
+            "2"
+           ],
+           "say": "In row 7 the choice is A. Box 7 says yes, so box 8 runs in this pass."
+          },
+          {
+           "v": [
+            "A",
+            "6",
+            "6"
+           ],
+           "say": "`votes` is too high in row 7. Box 8 runs only in a pass where box 7 says yes. Check the rows above."
+          },
+          {
+           "v": [
+            "A",
+            "3",
+            "6"
+           ],
+           "say": "In row 7 two values have changed places. The columns are `choice`, `forms`, `votes`."
+          },
+          {
+           "v": [
+            "A",
+            "3",
+            "3"
+           ],
+           "say": "Box 6 runs in every pass, whatever the form says. Check `forms` in row 7 and in the rows above."
+          },
+          {
+           "v": [
+            "A",
+            "6",
+            "3",
+            "3",
+            "6"
+           ],
+           "say": "Row 7 has three values. The OUTPUT has a box of its own."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "OUTPUT",
+         "a": [
+          "3",
+          "6"
+         ],
+         "t": [
+          {
+           "v": [
+            "6",
+            "3"
+           ],
+           "say": "The OUTPUT has `votes` first, then `forms`: read box 9."
+          },
+          {
+           "v": [
+            "2",
+            "5"
+           ],
+           "say": "The OUTPUT shows the count before the last form. Is a row missing at the bottom of your table?"
+          },
+          {
+           "v": [
+            "6",
+            "6"
+           ],
+           "say": "The OUTPUT has too many votes. Box 8 runs only in a pass where box 7 says yes."
+          },
+          {
+           "v": [
+            "3"
+           ],
+           "say": "The OUTPUT has two values: box 9 writes both."
+          },
+          {
+           "v": [
+            "6"
+           ],
+           "say": "The OUTPUT has two values: box 9 writes both."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "choice",
+        "forms",
+        "votes",
+        "OUTPUT"
+       ],
+       "rows": [
+        [
+         "",
+         "0",
+         "0",
+         ""
+        ],
+        [
+         "B",
+         "1",
+         "0",
+         ""
+        ],
+        [
+         "A",
+         "2",
+         "1",
+         ""
+        ],
+        [
+         "A",
+         "3",
+         "2",
+         ""
+        ],
+        [
+         "C",
+         "4",
+         "2",
+         ""
+        ],
+        [
+         "D",
+         "5",
+         "2",
+         ""
+        ],
+        [
+         "A",
+         "6",
+         "3",
+         "3, 6"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for rows 1 to 3, one for rows 4 and 5, and one for rows 6 and 7 with the output."
+    },
+    {
+     "say": "The empty pile: no form at all",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "empty pile: OUTPUT",
+         "a": [
+          "0",
+          "0"
+         ],
+         "t": [
+          {
+           "v": [
+            "0"
+           ],
+           "say": "The OUTPUT has two values: box 9 writes both."
+          },
+          {
+           "v": [
+            "0",
+            "1"
+           ],
+           "say": "The OUTPUT counts a form that is not there. For an empty pile the loop does not run at all."
+          },
+          {
+           "v": [
+            "nothing"
+           ],
+           "say": "The flow still comes to box 9: the no arrow of box 4 leads there. What are `votes` and `forms` at that moment?"
+          },
+          {
+           "v": [
+            "none"
+           ],
+           "say": "The flow still comes to box 9: the no arrow of box 4 leads there. What are `votes` and `forms` at that moment?"
+          },
+          {
+           "v": [
+            "no",
+            "output"
+           ],
+           "say": "The flow still comes to box 9: the no arrow of box 4 leads there. What are `votes` and `forms` at that moment?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "empty pile: box 4 is asked, times",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Box 4 stands before the loop can start. It is asked even when no form is there."
+          },
+          {
+           "v": 2,
+           "say": "Box 4 says no the first time, and the flow leaves for box 9. Nothing leads back to box 4."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "A loop that asks first can run no times at all. Its diamond is still asked once."
+    },
+    {
+     "say": "Every household votes: 96 forms",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "96 forms: box 4 is asked, times",
+         "a": 97,
+         "t": [
+          {
+           "v": 96,
+           "say": "Box 4 is asked before every form. What is it asked when the pile is empty at last?"
+          },
+          {
+           "v": 95,
+           "say": "Box 4 is asked before every form, and then once more."
+          },
+          {
+           "v": 98,
+           "say": "Box 4 is asked before every form, and once when no form is left. Count again."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "96 forms: box 6 runs, times",
+         "a": 96,
+         "t": [
+          {
+           "v": 97,
+           "say": "Box 6 runs once for each form. Box 4 is the box that is asked once more."
+          },
+          {
+           "v": 95,
+           "say": "Box 6 runs in every pass, and there is a pass for every form."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "A diamond that asks first is asked once more than its loop runs."
+    }
+   ],
+   "tag": "the pile",
+   "keeps": "the chart of the count"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The pile of four forms that gave `3, 4`, with a vote for C first (the chart of the count, beside question 6)",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the pile, form by form",
+         "a": [
+          "C",
+          "A",
+          "A",
+          "A"
+         ],
+         "t": [
+          {
+           "v": [
+            "A",
+            "A",
+            "A",
+            "C"
+           ],
+           "say": "That pile gives `3, 4` too. But the first form was a vote for C."
+          },
+          {
+           "v": [
+            "A",
+            "A",
+            "C",
+            "A"
+           ],
+           "say": "That pile gives `3, 4` too. But the first form was a vote for C."
+          },
+          {
+           "v": [
+            "A",
+            "C",
+            "A",
+            "A"
+           ],
+           "say": "That pile gives `3, 4` too. But the first form was a vote for C."
+          },
+          {
+           "v": [
+            "C",
+            "A",
+            "A"
+           ],
+           "say": "The second number of the output counts the forms. Type one letter for each form."
+          },
+          {
+           "v": [
+            "CAAA"
+           ],
+           "say": "Put a space after each letter."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The output says 3 votes in 4 forms. One form is not for A, and the question says that it came first."
+    },
+    {
+     "say": "Why no pile gives the output `5, 4`",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**`votes` can never be more than `forms`.** Box 8 adds a vote only in a pass in which box 6 has added a form. So the first number of the output is never larger than the second."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The number of piles of two forms that give `1, 2`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "piles that it could have been",
+         "a": 6,
+         "t": [
+          {
+           "v": 3,
+           "say": "The vote for A can be the first form or the second. Count both orders."
+          },
+          {
+           "v": 2,
+           "say": "The form that is not for A can be for B, C or D. Count each of them, in both orders."
+          },
+          {
+           "v": 7,
+           "say": "A pile of two votes for A would give 2 votes. Leave it out."
+          },
+          {
+           "v": 8,
+           "say": "A pile of two votes for A would give 2 votes. Leave it out."
+          },
+          {
+           "v": 12,
+           "say": "Only one of the two forms is a vote for A. Fix that form, then count what the other can be."
+          },
+          {
+           "v": 16,
+           "say": "That is every pile of two forms. Keep the piles with one vote for A."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "One form is for A and the other is for B, C or D, in either order: AB, AC, AD, BA, CA, DA."
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "every box and every arrow"
+  },
+  {
+   "q": 8,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 2,
+   "page": 4,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The copy that gives `OUTPUT 0, 3` for the pile A, A, C: where its arrow joins (the chart of the count, beside question 6)",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the arrow joins above box",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Try it. Joined above box 2, the copy sets `forms` back in every pass too, and it writes `0, 0` for this pile."
+          },
+          {
+           "v": 5,
+           "say": "Try it. Joined above box 5, the flow never comes back to box 4. Box 5 asks for a fourth form, and the pile has three."
+          },
+          {
+           "v": 4,
+           "say": "Above box 4 is where the arrow joins in the chart in the book. The copy has it at another place."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The right chart writes `2, 3` for this pile. In the copy `forms` is right and `votes` is 0, so the flow passes a box that sets `votes` to 0 in every pass."
+    },
+    {
+     "say": "Why the pile C, B, D hid the fault",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The pile has no vote for A.** `votes` is 0 from start to end in the right chart too, so a box that sets it to 0 again changes nothing. One test that passes does not show that a chart is right."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the bug",
+   "keeps": "every box of the count",
+   "bug": true
+  },
+  {
+   "q": 9,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 4,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The question in the new diamond, after the loop of the count",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the question in the new diamond",
+         "a": [
+          "votes*2>forms",
+          "votes*2>forms?",
+          "2*votes>forms",
+          "2*votes>forms?",
+          "forms<votes*2",
+          "forms<votes*2?",
+          "forms<2*votes",
+          "forms<2*votes?",
+          "2votes>forms",
+          "2votes>forms?",
+          "forms<2votes",
+          "forms<2votes?",
+          "votes+votes>forms",
+          "votes+votes>forms?",
+          "forms<votes+votes",
+          "forms<votes+votes?",
+          "votes>forms/2",
+          "votes>forms/2?",
+          "forms/2<votes",
+          "forms/2<votes?",
+          "votes>forms-votes",
+          "votes>forms-votes?",
+          "forms-votes<votes",
+          "forms-votes<votes?",
+          "votes>formsdiv2",
+          "votes>formsdiv2?",
+          "formsdiv2<votes",
+          "formsdiv2<votes?",
+          "votes>=formsdiv2+1",
+          "votes>=formsdiv2+1?",
+          "votes≥formsdiv2+1",
+          "votes≥formsdiv2+1?",
+          "votes>halfofforms",
+          "votes>halfofforms?",
+          "votes>halftheforms",
+          "votes>halftheforms?",
+          "votes>forms*0.5",
+          "votes>forms*0.5?",
+          "votes>0.5*forms",
+          "votes>0.5*forms?",
+          "votesx2>forms",
+          "votesx2>forms?",
+          "2xvotes>forms",
+          "2xvotes>forms?",
+          "forms<votesx2",
+          "forms<votesx2?",
+          "forms<2xvotes",
+          "forms<2xvotes?",
+          "votes/forms>0.5",
+          "votes/forms>0.5?",
+          "votes/forms>1/2",
+          "votes/forms>1/2?",
+          "votes/forms*100>50",
+          "votes/forms*100>50?",
+          "votes*100/forms>50",
+          "votes*100/forms>50?",
+          "100*votes/forms>50",
+          "100*votes/forms>50?"
+         ],
+         "d": "votes × 2 > forms ?",
+         "t": [
+          {
+           "v": "votes*2>=forms",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes*2>=forms?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "2*votes>=forms",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "2*votes>=forms?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "forms<=votes*2",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "forms<=votes*2?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "forms<=2*votes",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "forms<=2*votes?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes>=forms/2",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes>=forms/2?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "forms/2<=votes",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "forms/2<=votes?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes>=formsdiv2",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes>=formsdiv2?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes/forms>=0.5",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes/forms>=0.5?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes*2≥forms",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes*2≥forms?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "2*votes≥forms",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "2*votes≥forms?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "forms≤votes*2",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "forms≤votes*2?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "forms≤2*votes",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "forms≤2*votes?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes≥forms/2",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes≥forms/2?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "forms/2≤votes",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "forms/2≤votes?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes≥formsdiv2",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes≥formsdiv2?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes/forms≥0.5",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes/forms≥0.5?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes>forms",
+           "say": "That asks whether scheme A has more votes than there are forms, and it never has. Compare `votes` with half of `forms`."
+          },
+          {
+           "v": "votes>forms?",
+           "say": "That asks whether scheme A has more votes than there are forms, and it never has. Compare `votes` with half of `forms`."
+          },
+          {
+           "v": "forms<votes",
+           "say": "That asks whether scheme A has more votes than there are forms, and it never has. Compare `votes` with half of `forms`."
+          },
+          {
+           "v": "forms<votes?",
+           "say": "That asks whether scheme A has more votes than there are forms, and it never has. Compare `votes` with half of `forms`."
+          },
+          {
+           "v": "votes*2<forms",
+           "say": "Read the two arrows again. Yes must be the answer when scheme A has more than half of the forms."
+          },
+          {
+           "v": "votes*2<forms?",
+           "say": "Read the two arrows again. Yes must be the answer when scheme A has more than half of the forms."
+          },
+          {
+           "v": "2*votes<forms",
+           "say": "Read the two arrows again. Yes must be the answer when scheme A has more than half of the forms."
+          },
+          {
+           "v": "2*votes<forms?",
+           "say": "Read the two arrows again. Yes must be the answer when scheme A has more than half of the forms."
+          },
+          {
+           "v": "votes<forms/2",
+           "say": "Read the two arrows again. Yes must be the answer when scheme A has more than half of the forms."
+          },
+          {
+           "v": "votes<forms/2?",
+           "say": "Read the two arrows again. Yes must be the answer when scheme A has more than half of the forms."
+          },
+          {
+           "v": "forms>votes*2",
+           "say": "Read the two arrows again. Yes must be the answer when scheme A has more than half of the forms."
+          },
+          {
+           "v": "forms>votes*2?",
+           "say": "Read the two arrows again. Yes must be the answer when scheme A has more than half of the forms."
+          },
+          {
+           "v": "forms>2*votes",
+           "say": "Read the two arrows again. Yes must be the answer when scheme A has more than half of the forms."
+          },
+          {
+           "v": "forms>2*votes?",
+           "say": "Read the two arrows again. Yes must be the answer when scheme A has more than half of the forms."
+          },
+          {
+           "v": "forms/2>votes",
+           "say": "Read the two arrows again. Yes must be the answer when scheme A has more than half of the forms."
+          },
+          {
+           "v": "forms/2>votes?",
+           "say": "Read the two arrows again. Yes must be the answer when scheme A has more than half of the forms."
+          },
+          {
+           "v": "a*2>forms",
+           "say": "The chart keeps the count for scheme A in `votes`. Use that name."
+          },
+          {
+           "v": "a*2>forms?",
+           "say": "The chart keeps the count for scheme A in `votes`. Use that name."
+          },
+          {
+           "v": "2*a>forms",
+           "say": "The chart keeps the count for scheme A in `votes`. Use that name."
+          },
+          {
+           "v": "2*a>forms?",
+           "say": "The chart keeps the count for scheme A in `votes`. Use that name."
+          },
+          {
+           "v": "a>forms/2",
+           "say": "The chart keeps the count for scheme A in `votes`. Use that name."
+          },
+          {
+           "v": "a>forms/2?",
+           "say": "The chart keeps the count for scheme A in `votes`. Use that name."
+          },
+          {
+           "v": "forms<2*a",
+           "say": "The chart keeps the count for scheme A in `votes`. Use that name."
+          },
+          {
+           "v": "forms<2*a?",
+           "say": "The chart keeps the count for scheme A in `votes`. Use that name."
+          },
+          {
+           "v": "forms<a*2",
+           "say": "The chart keeps the count for scheme A in `votes`. Use that name."
+          },
+          {
+           "v": "forms<a*2?",
+           "say": "The chart keeps the count for scheme A in `votes`. Use that name."
+          },
+          {
+           "v": "forms/2<a",
+           "say": "The chart keeps the count for scheme A in `votes`. Use that name."
+          },
+          {
+           "v": "forms/2<a?",
+           "say": "The chart keeps the count for scheme A in `votes`. Use that name."
+          },
+          {
+           "v": "votes>50",
+           "say": "A pile does not always hold 100 forms. Compare `votes` with half of `forms`."
+          },
+          {
+           "v": "votes>50?",
+           "say": "A pile does not always hold 100 forms. Compare `votes` with half of `forms`."
+          },
+          {
+           "v": "votes>50%",
+           "say": "A pile does not always hold 100 forms. Compare `votes` with half of `forms`."
+          },
+          {
+           "v": "votes>50%?",
+           "say": "A pile does not always hold 100 forms. Compare `votes` with half of `forms`."
+          },
+          {
+           "v": "votes>half",
+           "say": "Half of what? Write the question with `votes` and `forms`."
+          },
+          {
+           "v": "votes>half?",
+           "say": "Half of what? Write the question with `votes` and `forms`."
+          },
+          {
+           "v": "votes>=half",
+           "say": "Half of what? Write the question with `votes` and `forms`."
+          },
+          {
+           "v": "votes>=half?",
+           "say": "Half of what? Write the question with `votes` and `forms`."
+          },
+          {
+           "v": "votes≥half",
+           "say": "Half of what? Write the question with `votes` and `forms`."
+          },
+          {
+           "v": "votes≥half?",
+           "say": "Half of what? Write the question with `votes` and `forms`."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Any question earns the mark if it says yes only when `votes` is more than half of `forms`, such as `votes > forms ÷ 2 ?`. A question that divides by `forms` is marked right too, but it fails for an empty pile: nothing can be divided by 0."
+    },
+    {
+     "say": "Your question, tried with `votes` = 3 and `forms` = 6",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "OUTPUT",
+         "o": [
+          "more than half",
+          "not more than half"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Three forms of six is exactly half. If your diamond says yes here, look at its sign again."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "3 is exactly half of 6, and exactly half is not more than half. A diamond that asks with `≥` gets this try wrong."
+    }
+   ],
+   "tag": "the ending",
+   "keeps": "the loop of the count"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Trace",
+   "marks": 5,
+   "page": 5,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The trace table for the counts 31, 22, 31, 9 (the chart beside this question)",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "row 1, before the loop: `i` and `best`",
+         "a": [
+          "1",
+          "0"
+         ],
+         "t": [
+          {
+           "v": [
+            "2",
+            "31",
+            "31",
+            "1"
+           ],
+           "say": "In row 1 you have the row at the end of the first pass. One row comes before it, for the values that are set before the loop."
+          },
+          {
+           "v": [
+            "0",
+            "1"
+           ],
+           "say": "Row 1: type `i` first, then `best`. The columns are `i`, `count`, `best`, `winner`."
+          },
+          {
+           "v": [
+            "1",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "Row 1 comes before the loop, so `count` and `winner` have no value yet. Type the two values that box 2 sets."
+          },
+          {
+           "v": [
+            "1",
+            "0",
+            "0"
+           ],
+           "say": "Row 1 comes before the loop, so `count` and `winner` have no value yet. Type the two values that box 2 sets."
+          },
+          {
+           "v": [
+            "1"
+           ],
+           "say": "Row 1 has two values: box 2 sets both."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row 2: `i`, `count`, `best`, `winner`",
+         "a": [
+          "2",
+          "31",
+          "31",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "31",
+            "31",
+            "1"
+           ],
+           "say": "Row 2 has four values. Type `i` first."
+          },
+          {
+           "v": [
+            "1",
+            "31",
+            "31",
+            "1"
+           ],
+           "say": "A row is written at the end of a pass, when box 7 has added 1 to `i`. Check `i` in row 2."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "row 3: `i`, `count`, `best`, `winner`",
+         "a": [
+          "3",
+          "22",
+          "31",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "22",
+            "31",
+            "1"
+           ],
+           "say": "Row 3 has four values. Type `i` first."
+          },
+          {
+           "v": [
+            "3",
+            "22",
+            "22",
+            "2"
+           ],
+           "say": "In row 3 the count is smaller than `best`. The diamond says no, so box 6 does not run in this pass."
+          },
+          {
+           "v": [
+            "2",
+            "22",
+            "31",
+            "1"
+           ],
+           "say": "A row is written at the end of a pass, when box 7 has added 1 to `i`. Check `i` in row 3."
+          },
+          {
+           "v": [
+            "3",
+            "22"
+           ],
+           "say": "Every row holds every value. `best` and `winner` did not change in this pass, and row 3 still shows them."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row 4: `i`, `count`, `best`, `winner`",
+         "a": [
+          "4",
+          "31",
+          "31",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "31",
+            "31",
+            "1"
+           ],
+           "say": "Row 4 has four values. Type `i` first."
+          },
+          {
+           "v": [
+            "4",
+            "31",
+            "31",
+            "3"
+           ],
+           "say": "In row 4 the count is equal to `best`. Read the diamond inside the loop again: does an equal count pass?"
+          },
+          {
+           "v": [
+            "3",
+            "31",
+            "31",
+            "1"
+           ],
+           "say": "A row is written at the end of a pass, when box 7 has added 1 to `i`. Check `i` in row 4."
+          },
+          {
+           "v": [
+            "4",
+            "31"
+           ],
+           "say": "Every row holds every value. `best` and `winner` did not change in this pass, and row 4 still shows them."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "row 5: `i`, `count`, `best`, `winner`",
+         "a": [
+          "5",
+          "9",
+          "31",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "9",
+            "31",
+            "1"
+           ],
+           "say": "Row 5 has four values. Type `i` first."
+          },
+          {
+           "v": [
+            "5",
+            "9",
+            "31",
+            "3"
+           ],
+           "say": "In row 5 the winner has changed. Look back at row 4: its count is equal to `best`, and the diamond inside the loop asks for a larger one."
+          },
+          {
+           "v": [
+            "5",
+            "9",
+            "9",
+            "4"
+           ],
+           "say": "In row 5, `best` and `winner` are not right. They change only when a count is larger than `best`: look back at row 3."
+          },
+          {
+           "v": [
+            "4",
+            "9",
+            "31",
+            "1"
+           ],
+           "say": "A row is written at the end of a pass, when box 7 has added 1 to `i`. Check `i` in row 5."
+          },
+          {
+           "v": [
+            "5",
+            "9"
+           ],
+           "say": "Every row holds every value. `best` and `winner` did not change in this pass, and row 5 still shows them."
+          },
+          {
+           "v": [
+            "5",
+            "9",
+            "31",
+            "1",
+            "1",
+            "31"
+           ],
+           "say": "Row 5 has four values. The OUTPUT has a box of its own."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "OUTPUT",
+         "a": [
+          "1",
+          "31"
+         ],
+         "t": [
+          {
+           "v": [
+            "31",
+            "1"
+           ],
+           "say": "The OUTPUT has `winner` first, then `best`: read box 8."
+          },
+          {
+           "v": [
+            "3",
+            "31"
+           ],
+           "say": "The OUTPUT names the wrong scheme. Two schemes have the same count: does the second of them pass the diamond inside the loop?"
+          },
+          {
+           "v": [
+            "4",
+            "9"
+           ],
+           "say": "The OUTPUT shows the last scheme and its count. `best` and `winner` change only when a count is larger than `best`."
+          },
+          {
+           "v": [
+            "A",
+            "31"
+           ],
+           "say": "The OUTPUT is the number of the scheme, not its letter."
+          },
+          {
+           "v": [
+            "1"
+           ],
+           "say": "The OUTPUT has two values: box 8 writes both."
+          },
+          {
+           "v": [
+            "31"
+           ],
+           "say": "The OUTPUT has two values: box 8 writes both."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "i",
+        "count",
+        "best",
+        "winner",
+        "OUTPUT"
+       ],
+       "rows": [
+        [
+         "1",
+         "",
+         "0",
+         "",
+         ""
+        ],
+        [
+         "2",
+         "31",
+         "31",
+         "1",
+         ""
+        ],
+        [
+         "3",
+         "22",
+         "31",
+         "1",
+         ""
+        ],
+        [
+         "4",
+         "31",
+         "31",
+         "1",
+         ""
+        ],
+        [
+         "5",
+         "9",
+         "31",
+         "1",
+         "1, 31"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for rows 1 and 2, one for rows 3 and 4, and one for row 5 with the output."
+    },
+    {
+     "say": "The box that decides between two schemes with the same count",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the box that decides: box",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "Box 6 names a new winner when it runs. Which box decides whether it runs?"
+          },
+          {
+           "v": 3,
+           "say": "Box 3 only counts the schemes off. Look for the box that sets a count against `best`."
+          },
+          {
+           "v": 8,
+           "say": "Box 8 writes the result at the end. The decision is made inside the loop."
+          },
+          {
+           "v": 4,
+           "say": "Box 4 takes the next count in. Look for the box that sets a count against `best`."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Box 5 asks `count > best ?`. An equal count is not larger, so the first of the two schemes stays the winner."
+    },
+    {
+     "say": "The box of part (b), with one sign changed so that the other scheme is named",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the box with its new sign",
+         "a": [
+          "count>=best",
+          "count>=best?",
+          "count≥best",
+          "count≥best?",
+          "best<=count",
+          "best<=count?",
+          "best≤count",
+          "best≤count?",
+          ">=",
+          "≥",
+          ">to>=",
+          ">to≥",
+          ">becomes>=",
+          ">becomes≥",
+          "change>to>=",
+          "change>to≥"
+         ],
+         "d": "count ≥ best ?",
+         "t": [
+          {
+           "v": "count>best",
+           "say": "That is the box as it stands. Change its sign so that an equal count passes too."
+          },
+          {
+           "v": "count>best?",
+           "say": "That is the box as it stands. Change its sign so that an equal count passes too."
+          },
+          {
+           "v": "best<count",
+           "say": "That is the box as it stands. Change its sign so that an equal count passes too."
+          },
+          {
+           "v": "best<count?",
+           "say": "That is the box as it stands. Change its sign so that an equal count passes too."
+          },
+          {
+           "v": ">",
+           "say": "That is the box as it stands. Change its sign so that an equal count passes too."
+          },
+          {
+           "v": "count=best",
+           "say": "With `=` alone, a larger count would not pass any more. Which sign lets a larger count and an equal count through?"
+          },
+          {
+           "v": "count=best?",
+           "say": "With `=` alone, a larger count would not pass any more. Which sign lets a larger count and an equal count through?"
+          },
+          {
+           "v": "count==best",
+           "say": "With `=` alone, a larger count would not pass any more. Which sign lets a larger count and an equal count through?"
+          },
+          {
+           "v": "count==best?",
+           "say": "With `=` alone, a larger count would not pass any more. Which sign lets a larger count and an equal count through?"
+          },
+          {
+           "v": "=",
+           "say": "With `=` alone, a larger count would not pass any more. Which sign lets a larger count and an equal count through?"
+          },
+          {
+           "v": "count<best",
+           "say": "With that sign a count passes only when it is smaller than `best`. Which sign lets a larger count and an equal count through?"
+          },
+          {
+           "v": "count<best?",
+           "say": "With that sign a count passes only when it is smaller than `best`. Which sign lets a larger count and an equal count through?"
+          },
+          {
+           "v": "<",
+           "say": "With that sign a count passes only when it is smaller than `best`. Which sign lets a larger count and an equal count through?"
+          },
+          {
+           "v": "count<=best",
+           "say": "That lets an equal count through, but it stops every larger one. Turn the sign round."
+          },
+          {
+           "v": "count<=best?",
+           "say": "That lets an equal count through, but it stops every larger one. Turn the sign round."
+          },
+          {
+           "v": "count≤best",
+           "say": "That lets an equal count through, but it stops every larger one. Turn the sign round."
+          },
+          {
+           "v": "count≤best?",
+           "say": "That lets an equal count through, but it stops every larger one. Turn the sign round."
+          },
+          {
+           "v": "<=",
+           "say": "That lets an equal count through, but it stops every larger one. Turn the sign round."
+          },
+          {
+           "v": "≤",
+           "say": "That lets an equal count through, but it stops every larger one. Turn the sign round."
+          },
+          {
+           "v": "count=>best",
+           "say": "Type the sign as ≥ or as >=."
+          },
+          {
+           "v": "count=>best?",
+           "say": "Type the sign as ≥ or as >=."
+          },
+          {
+           "v": "=>",
+           "say": "Type the sign as ≥ or as >=."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "With `≥` an equal count passes the test, so the later of the two schemes takes the lead. The output becomes `3, 31`."
+    }
+   ],
+   "tag": "the job",
+   "keeps": "a loop and its trace table"
+  },
+  {
+   "q": 11,
+   "land": 3,
+   "form": "Predict",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The output for 4 players (the chart beside this question)",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "OUTPUT for 4 players",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "The loop stops when one player is left. Nobody puts that player out."
+          },
+          {
+           "v": 1,
+           "say": "The chart writes `rounds`. Read box 7 again."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Each pass of the loop is one round: one player out, one round more."
+    },
+    {
+     "say": "The output for 30 players, and what the chart works out",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "OUTPUT for 30 players",
+         "a": 29,
+         "t": [
+          {
+           "v": 30,
+           "say": "One player is left at the end, and nobody puts that player out."
+          },
+          {
+           "v": 1,
+           "say": "The chart writes `rounds`. It is `players` that ends at 1."
+          },
+          {
+           "v": 31,
+           "say": "Each round puts one player out, and the last player stays in."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What the chart works out.** The number of rounds until one player is left. It is always one fewer than the number of players, because each round puts one player out."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "What happens when someone types 0 for `players`, and the mend",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**What happens.** The chart never reaches END. `players` goes from 0 to −1, then to −2 and on. It is never 1, so box 4 says yes for ever.",
+       "f": [
+        {
+         "k": "text",
+         "l": "box 4 with one new sign",
+         "a": [
+          "players>1",
+          "players>1?",
+          "1<players",
+          "1<players?",
+          "players>=2",
+          "players>=2?",
+          "players≥2",
+          "players≥2?",
+          "2<=players",
+          "2<=players?",
+          "2≤players",
+          "2≤players?",
+          ">",
+          "≠to>",
+          "≠becomes>",
+          "!=to>",
+          "change≠to>"
+         ],
+         "d": "players > 1 ?",
+         "t": [
+          {
+           "v": "players≠1",
+           "say": "That is box 4 as it stands. With 0 players it says yes for ever."
+          },
+          {
+           "v": "players≠1?",
+           "say": "That is box 4 as it stands. With 0 players it says yes for ever."
+          },
+          {
+           "v": "players!=1",
+           "say": "That is box 4 as it stands. With 0 players it says yes for ever."
+          },
+          {
+           "v": "players!=1?",
+           "say": "That is box 4 as it stands. With 0 players it says yes for ever."
+          },
+          {
+           "v": "≠",
+           "say": "That is box 4 as it stands. With 0 players it says yes for ever."
+          },
+          {
+           "v": "!=",
+           "say": "That is box 4 as it stands. With 0 players it says yes for ever."
+          },
+          {
+           "v": "players>0",
+           "say": "With that test the last player is put out too. Try it with 4 players."
+          },
+          {
+           "v": "players>0?",
+           "say": "With that test the last player is put out too. Try it with 4 players."
+          },
+          {
+           "v": "players>=1",
+           "say": "With that test the last player is put out too. Try it with 4 players."
+          },
+          {
+           "v": "players>=1?",
+           "say": "With that test the last player is put out too. Try it with 4 players."
+          },
+          {
+           "v": "players≥1",
+           "say": "With that test the last player is put out too. Try it with 4 players."
+          },
+          {
+           "v": "players≥1?",
+           "say": "With that test the last player is put out too. Try it with 4 players."
+          },
+          {
+           "v": ">=",
+           "say": "With that test the last player is put out too. Try it with 4 players."
+          },
+          {
+           "v": "≥",
+           "say": "With that test the last player is put out too. Try it with 4 players."
+          },
+          {
+           "v": "players=1",
+           "say": "With `=` the loop runs only when one player is left. Which sign keeps it going while more than one is left?"
+          },
+          {
+           "v": "players=1?",
+           "say": "With `=` the loop runs only when one player is left. Which sign keeps it going while more than one is left?"
+          },
+          {
+           "v": "=",
+           "say": "With `=` the loop runs only when one player is left. Which sign keeps it going while more than one is left?"
+          },
+          {
+           "v": "players<1",
+           "say": "With `<` the loop would run only when no player is left. It must run while more than one is left."
+          },
+          {
+           "v": "players<1?",
+           "say": "With `<` the loop would run only when no player is left. It must run while more than one is left."
+          },
+          {
+           "v": "<",
+           "say": "With `<` the loop would run only when no player is left. It must run while more than one is left."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "With `players > 1 ?` the chart writes 0 for 0 players and for 1 player. For every other number it writes what it wrote before."
+    }
+   ],
+   "tag": "the game",
+   "keeps": "a loop and its diamond"
+  },
+  {
+   "q": 12,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The table for two games (the chart beside this question)",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "calls 3, 7, 5, 0: OUTPUT",
+         "o": [
+          "run",
+          "tag"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "For the OUTPUT, add the calls one at a time. Do the steps reach 20 before the call of 0 comes?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "calls 3, 7, 5, 0: `steps` at the end",
+         "a": 15,
+         "t": [
+          {
+           "v": 0,
+           "say": "For `steps`, a call of 0 does not set the total back. Box 5 is passed by for it."
+          },
+          {
+           "v": 10,
+           "say": "For `steps`, add the third call too. Box 5 adds every call that is not 0."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "calls 3, 7, 5, 0: calls read",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "For the calls read, count the call of 0 too. Box 3 takes it in before box 4 asks about it."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "calls 6, 9, 5, 0: OUTPUT",
+         "o": [
+          "run",
+          "tag"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "For the OUTPUT, add the calls one at a time, and ask box 6 after each one."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "calls 6, 9, 5, 0: `steps` at the end",
+         "a": 20,
+         "t": [
+          {
+           "v": 15,
+           "say": "For `steps`, add the call that ends the game too. Box 5 adds a call before box 6 asks."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "calls 6, 9, 5, 0: calls read",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "For the calls read: when box 6 says yes, the flow goes to the output and to END. Is the call of 0 ever read?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "calls",
+        "OUTPUT",
+        "steps at the end",
+        "calls read"
+       ],
+       "rows": [
+        [
+         "3, 7, 5, 0",
+         "run",
+         "15",
+         "4"
+        ],
+        [
+         "6, 9, 5, 0",
+         "tag",
+         "20",
+         "3"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for each game."
+    },
+    {
+     "say": "After the calls 4, 8, 2: the smallest hour that ends the game with “tag”",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the smallest hour",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "The second diamond asks `steps ≥ 20 ?`. The steps must reach 20. They need not pass it."
+          },
+          {
+           "v": 5,
+           "say": "Add it up: the three calls, and then your hour. Does the sum reach 20?"
+          },
+          {
+           "v": 14,
+           "say": "That is how far the players have come. How many steps are left to the wolf?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The players have taken 14 steps, and 20 − 14 = 6."
+    },
+    {
+     "say": "After the calls 8, 3: the hour that brings the players as near as can be, with the game still on",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the hour that the wolf calls",
+         "a": 8,
+         "t": [
+          {
+           "v": 9,
+           "say": "With that hour the players reach the wolf: the diamond `steps ≥ 20 ?` says yes, and the game is over."
+          },
+          {
+           "v": 11,
+           "say": "That is how far the players have come. How many more steps keep them just short of the wolf?"
+          },
+          {
+           "v": 0,
+           "say": "A call of 0 ends the game with “run”. The wolf wants the game still on."
+          },
+          {
+           "v": 12,
+           "say": "That hour takes the players all the way to the wolf, and the game is over."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The players have taken 11 steps. With 8 more they stand at 19, one step short of the wolf."
+    }
+   ],
+   "tag": "the exits",
+   "keeps": "a total that grows in a loop"
+  },
+  {
+   "q": 13,
+   "land": 3,
+   "form": "Translate",
+   "marks": 3,
+   "page": 6,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Steps 3 and 4 of the list (the chart of ice and water, beside this question)",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The two tests, and what each one sets.** Step 3: if the catcher touched the player, the player turns to ice. Step 4: if a friend touched the player, the player turns to water."
+      },
+      {
+       "pt": "**The way back.** Both steps end with “Go back to step 2”, because the game goes on after such a touch. Only step 5 stops."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The shapes that do the job of an arrow that goes back up",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The circles marked A.** From a circle at the side, the flow goes on at the circle with the same letter, above `INPUT touch`. That is the way back to the next touch.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the name of this shape",
+         "o": [
+          "terminator",
+          "process",
+          "decision",
+          "input or output",
+          "flowline",
+          "connector"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "A flowline is an arrow, and the question says that no arrow goes back up. Which shape stands at the end of the arrows at the side?"
+          },
+          {
+           "v": 2,
+           "say": "The diamonds send the flow to the side. Which shape takes it from the side back to the top?"
+          },
+          {
+           "v": 1,
+           "say": "The boxes at the side set the state. Which shape comes after each of them?"
+          },
+          {
+           "v": 0,
+           "say": "A terminator is START or END. Look at the small shapes with a letter inside."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "A connector saves a long arrow. Two circles with the same letter are one place in the chart."
+    }
+   ],
+   "tag": "the form",
+   "keeps": "one game of ice and water"
+  },
+  {
+   "q": 14,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 9,
+   "page": 6,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The trace table from 14 to 13, with the rallies B, A, B, B, B (the chart of the game, beside this question)",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "row 1, before the first rally: `a` and `b`",
+         "a": [
+          "14",
+          "13"
+         ],
+         "t": [
+          {
+           "v": [
+            "B",
+            "14",
+            "14"
+           ],
+           "say": "In row 1 you have the row after the first rally. One row comes before it, for the score that the chart takes in at the start."
+          },
+          {
+           "v": [
+            "14",
+            "14"
+           ],
+           "say": "In row 1 you have the row after the first rally. One row comes before it, for the score that the chart takes in at the start."
+          },
+          {
+           "v": [
+            "13",
+            "14"
+           ],
+           "say": "Row 1: type `a` first, then `b`."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "row 2: `rally`, `a`, `b`",
+         "a": [
+          "B",
+          "14",
+          "14"
+         ],
+         "t": [
+          {
+           "v": [
+            "14",
+            "14"
+           ],
+           "say": "Row 2 has three values. Type the `rally` first."
+          },
+          {
+           "v": [
+            "B",
+            "15",
+            "13"
+           ],
+           "say": "In row 2 the rally goes to side B. Answer the diamond `rally = \"A\" ?`, and follow the arrow that carries your answer."
+          },
+          {
+           "v": [
+            "B",
+            "14"
+           ],
+           "say": "Every row holds every value. Type `a` and `b` in row 2, also the one that did not change."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row 3: `rally`, `a`, `b`",
+         "a": [
+          "A",
+          "15",
+          "14"
+         ],
+         "t": [
+          {
+           "v": [
+            "15",
+            "14"
+           ],
+           "say": "Row 3 has three values. Type the `rally` first."
+          },
+          {
+           "v": [
+            "A",
+            "14",
+            "15"
+           ],
+           "say": "In row 3 the rally goes to side A. Answer the diamond `rally = \"A\" ?`, and follow the arrow that carries your answer."
+          },
+          {
+           "v": [
+            "A",
+            "15"
+           ],
+           "say": "Every row holds every value. Type `a` and `b` in row 3, also the one that did not change."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "row 4: `rally`, `a`, `b`",
+         "a": [
+          "B",
+          "15",
+          "15"
+         ],
+         "t": [
+          {
+           "v": [
+            "15",
+            "15"
+           ],
+           "say": "Row 4 has three values. Type the `rally` first."
+          },
+          {
+           "v": [
+            "B",
+            "16",
+            "14"
+           ],
+           "say": "In row 4 the rally goes to side B. Answer the diamond `rally = \"A\" ?`, and follow the arrow that carries your answer."
+          },
+          {
+           "v": [
+            "B",
+            "15"
+           ],
+           "say": "Every row holds every value. Type `a` and `b` in row 4, also the one that did not change."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row 5: `rally`, `a`, `b`",
+         "a": [
+          "B",
+          "15",
+          "16"
+         ],
+         "t": [
+          {
+           "v": [
+            "15",
+            "16"
+           ],
+           "say": "Row 5 has three values. Type the `rally` first."
+          },
+          {
+           "v": [
+            "B",
+            "16",
+            "15"
+           ],
+           "say": "In row 5 the rally goes to side B. Answer the diamond `rally = \"A\" ?`, and follow the arrow that carries your answer."
+          },
+          {
+           "v": [
+            "B",
+            "16"
+           ],
+           "say": "Every row holds every value. Type `a` and `b` in row 5, also the one that did not change."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row 6: `rally`, `a`, `b`",
+         "a": [
+          "B",
+          "15",
+          "17"
+         ],
+         "t": [
+          {
+           "v": [
+            "15",
+            "17"
+           ],
+           "say": "Row 6 has three values. Type the `rally` first."
+          },
+          {
+           "v": [
+            "B",
+            "16",
+            "16"
+           ],
+           "say": "In row 6 the rally goes to side B. Answer the diamond `rally = \"A\" ?`, and follow the arrow that carries your answer."
+          },
+          {
+           "v": [
+            "B",
+            "17"
+           ],
+           "say": "Every row holds every value. Type `a` and `b` in row 6, also the one that did not change."
+          },
+          {
+           "v": [
+            "B",
+            "17",
+            "15"
+           ],
+           "say": "In row 6 two values have changed places. The columns are `rally`, `a`, `b`."
+          },
+          {
+           "v": [
+            "B",
+            "15",
+            "17",
+            "15",
+            "17"
+           ],
+           "say": "Row 6 has three values. The OUTPUT has a box of its own."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "OUTPUT",
+         "a": [
+          "15",
+          "17"
+         ],
+         "t": [
+          {
+           "v": [
+            "17",
+            "15"
+           ],
+           "say": "The OUTPUT has `a` first, then `b`."
+          },
+          {
+           "v": [
+            "15",
+            "16"
+           ],
+           "say": "The OUTPUT shows a score at which the lead is one point. The last diamond says no there, and the game goes on. Is a row missing at the bottom of your table?"
+          },
+          {
+           "v": [
+            "15",
+            "14"
+           ],
+           "say": "The OUTPUT shows a score at which a side has 15 points, but the lead is one point. Ask the last diamond: is the game over?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the seventh row of the table in the book",
+         "o": [
+          "left empty",
+          "filled in"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "After the fifth rally the flow reaches the output, and then END. No rally is left to trace. What did you put in a seventh row?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "rally",
+        "a",
+        "b",
+        "OUTPUT"
+       ],
+       "rows": [
+        [
+         "",
+         "14",
+         "13",
+         ""
+        ],
+        [
+         "B",
+         "14",
+         "14",
+         ""
+        ],
+        [
+         "A",
+         "15",
+         "14",
+         ""
+        ],
+        [
+         "B",
+         "15",
+         "15",
+         ""
+        ],
+        [
+         "B",
+         "15",
+         "16",
+         ""
+        ],
+        [
+         "B",
+         "15",
+         "17",
+         "15, 17"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for row 1, one for rows 2 and 3, one for rows 4 to 6, and one for the output with no row after it."
+    },
+    {
+     "say": "How many times the last diamond is asked in this trace",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the last diamond is asked, times",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "The last diamond is asked only when the diamond above it says yes. What does that one say at 14 all?"
+          },
+          {
+           "v": 6,
+           "say": "Count the rallies after which a side has 15 points or more. The last diamond is asked after those only."
+          },
+          {
+           "v": 1,
+           "say": "A diamond is asked each time the flow comes to it, also when it then says no."
+          },
+          {
+           "v": 3,
+           "say": "Go down your table row by row. After which rallies does a side have 15 points or more?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "After the first rally the score is 14 all. The diamond `a ≥ 15 or b ≥ 15 ?` says no, and the flow goes back for the next rally without asking about the lead."
+    },
+    {
+     "say": "At 20 all, side A wins the rally: how the chart ends the game with a lead of one point",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The diamond that asks about 21 says yes.** `a` becomes 21, and the diamond `a = 21 or b = 21 ?` comes first after the point is added."
+      },
+      {
+       "pt": "**The flow goes straight to the output.** The two diamonds below it are not asked, so nobody asks about the lead of two. The chart writes `21, 20`."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The changes that turn the chart back to the rule until 2026",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The diamond that ends a game at once.** 21 becomes 30: `a = 30 or b = 30 ?`. At 29 all, the next point wins."
+      },
+      {
+       "pt": "**The diamond that asks whether a side has enough points.** 15 becomes 21: `a ≥ 21 or b ≥ 21 ?`. The diamond about the lead of two stays as it is."
+      }
+     ],
+     "p": "d"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "The fewest forms that walk every arrow of the chart for one form (the first page of the flat), and which form of the pair goes first",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the smallest number of forms",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Every diamond has a yes arrow and a no arrow. Check that your forms walk both arrows of all three diamonds."
+          },
+          {
+           "v": 5,
+           "say": "One of your forms walks no arrow that the others have not walked already. Look for it."
+          },
+          {
+           "v": 2,
+           "say": "A form that leaves the first diamond by its no arrow never comes to the other two. Can one more form walk all their arrows?"
+          },
+          {
+           "v": 6,
+           "say": "One form can walk the yes arrow of one diamond and the no arrow of another. Look for forms that do two jobs."
+          },
+          {
+           "v": 11,
+           "say": "That is the number of arrows. One form walks many of them on its way."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Why.** Box 6 must write the unit on the list before the second form of that flat comes. Otherwise box 4 never says yes, and its yes arrow is never walked.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "of the two forms from one flat, first comes",
+         "o": [
+          "the form that is counted",
+          "the form that is set aside"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A form that is set aside leaves the list as it was. What must be on the list before the diamond `unit on the list ?` can say yes?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "One set that works: a good form, a second form from the same flat, a form from a floor that the block does not have, and a form with no tick or with two."
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "Why an hour of tracing by hand was well spent then, and a reason to trace by hand today",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Then.** A mistake found by hand costs an hour. A mistake found by the computer costs a day for each run that fails."
+      },
+      {
+       "pt": "**Today.** Any one of these: to understand what a chart does and why. To find a logic error, which gives no message. To check a chart before any code is written. In an exam there is no computer."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Translate",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "The diamonds that the menu of the hotline needs, and its loop",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "diamonds",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "A key that is not 1, 2, 3 or 4 needs no question of its own. Where does the flow go when the answer to the last question is no?"
+          },
+          {
+           "v": 1,
+           "say": "Each diamond has a yes and a no only, so one diamond can tell one key from all the others."
+          },
+          {
+           "v": 3,
+           "say": "With three diamonds, the no arrow of the last one would have to mean key 4 and every wrong key at once."
+          },
+          {
+           "v": 2,
+           "say": "Each diamond has a yes and a no only, so one diamond can tell one key from all the others."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The loop.** The no arrow of the last diamond leads back to the start of the menu. A key from 1 to 4 lets the caller out."
+      }
+     ],
+     "why": "One diamond for each key: 1? 2? 3? 4? Each has a yes and a no."
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "The starts for which the loop ends, and why the count of question 6 must end for every pile",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the starts that you circled",
+         "a": [
+          "1",
+          "4",
+          "7",
+          "10"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "1",
+            "4",
+            "7"
+           ],
+           "say": "One more start works. For it, the diamond says no the first time it is asked."
+          },
+          {
+           "v": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+           ],
+           "say": "Try a start of 2: it goes to 5, 8, 11 and on. Does it ever stand on 10?"
+          },
+          {
+           "v": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+           ],
+           "say": "Try a start of 2: it goes to 5, 8, 11 and on. Does it ever stand on 10?"
+          },
+          {
+           "v": [
+            "2",
+            "3",
+            "5",
+            "6",
+            "8",
+            "9"
+           ],
+           "say": "Those are the starts for which the loop never ends. Circle the others."
+          },
+          {
+           "v": [
+            "10"
+           ],
+           "say": "Other starts come to 10 in steps of 3. Try each start below 10."
+          },
+          {
+           "v": [
+            "4",
+            "7",
+            "10"
+           ],
+           "say": "Try the smallest start of all. Add 3, and again."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Why the count must end.** Every pass takes one form from the pile, and no box puts a form back. A pile of n forms is empty after n passes, and then box 4 says no."
+      }
+     ],
+     "why": "The loop with `n ≠ 10 ?` ends only if `n` stands on 10 exactly. A start that steps over 10 goes on for ever."
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Exam style",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "Your mark for the candidate’s trace table, and what is missing",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "your mark, out of 3",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "The table stops at 16. Ask the diamond once more with that value. Then look at the output that the candidate wrote."
+          },
+          {
+           "v": 3,
+           "say": "The table stops at 16. Ask the diamond once more with that value: is the loop over?"
+          },
+          {
+           "v": 0,
+           "say": "Look at the first value in the candidate’s table. Does it earn the mark for the row before the loop?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What is missing.** The last pass. 16 is less than 20, so the loop runs once more and `n` becomes 32. Then the diamond says no, and the output is 32."
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "row",
+        "n",
+        "OUTPUT"
+       ],
+       "rows": [
+        [
+         "before the loop",
+         "1",
+         ""
+        ],
+        [
+         "pass 1",
+         "2",
+         ""
+        ],
+        [
+         "pass 2",
+         "4",
+         ""
+        ],
+        [
+         "pass 3",
+         "8",
+         ""
+        ],
+        [
+         "pass 4",
+         "16",
+         ""
+        ],
+        [
+         "pass 5",
+         "32",
+         "32"
+        ]
+       ]
+      }
+     ],
+     "why": "The candidate earns the mark for the row before the loop. The mark for every pass and the mark for the output are lost."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The yes arrow of a diamond always points down.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The yes arrow leaves a diamond in any direction. Read its label."
+    }
+   ]
+  },
+  {
+   "say": "In a trace table, a value that did not change is left out of the row.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Every row holds every value, also a value that did not change."
+    }
+   ]
+  },
+  {
+   "say": "A chart that has an END always reaches it.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A chart can have an END and never reach it, when its loop never lets the flow out."
+    }
+   ]
+  },
+  {
+   "say": "The diamond of a loop is asked once for each pass, and no more.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A diamond that asks first is asked once more than its loop runs."
+    }
+   ]
+  },
+  {
+   "say": "A chart that is right for one input is right for every input.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A chart is right only if it is right for every input: one test can hide a fault."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.1.4",
+   "label": "Blk B2 #01-04 · Debugging",
+   "marks": 1,
+   "page": 8,
+   "parts": [
+    {
+     "say": "The kind of error that gives a wrong answer and no message, and how a trace table finds the line",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**How a trace finds it.** Trace with an input whose answer you know. The first row in which the table differs from what you expect names the line at fault.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the kind of error",
+         "o": [
+          "syntax error",
+          "run-time error",
+          "logic error"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A syntax error stops the program before it runs, and a message says so."
+          },
+          {
+           "v": 1,
+           "say": "A run-time error stops the program part of the way, with a message. This program runs to its end."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.3.3",
+   "label": "Blk B2 #03-03 · Loops",
+   "marks": 1,
+   "page": 8,
+   "parts": [
+    {
+     "say": "The loop of Java that asks at the bottom, as chart T of question 5 does",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the loop",
+         "o": [
+          "while",
+          "do … while"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A `while` loop asks before every pass, as chart S does. Chart T runs its boxes once before it asks."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A `do … while` loop runs its body once and then asks. Chart S is a `while` loop."
+    }
+   ]
+  },
+  {
+   "from": "A1.1.5",
+   "label": "Blk A1 #01-05 · The processor’s cycle",
+   "marks": 1,
+   "page": 8,
+   "parts": [
+    {
+     "say": "The register that keeps the processor’s place in a program",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the register",
+         "a": [
+          "programcounter",
+          "pc",
+          "theprogramcounter",
+          "programcounter(pc)"
+         ],
+         "d": "program counter",
+         "t": [
+          {
+           "v": "mar",
+           "say": "The MAR holds the address that is being read or written now. Which register holds the address of the next instruction?"
+          },
+          {
+           "v": "memoryaddressregister",
+           "say": "The MAR holds the address that is being read or written now. Which register holds the address of the next instruction?"
+          },
+          {
+           "v": "ir",
+           "say": "The instruction register holds the instruction itself. Which register holds the address of the next instruction?"
+          },
+          {
+           "v": "instructionregister",
+           "say": "The instruction register holds the instruction itself. Which register holds the address of the next instruction?"
+          },
+          {
+           "v": "accumulator",
+           "say": "The accumulator holds the results of sums. Which register holds the address of the next instruction?"
+          },
+          {
+           "v": "counter",
+           "say": "Give its full name: it counts through the program."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "why": "The program counter holds the address of the next instruction, as a finger holds the place of the next box."
+    }
+   ]
+  },
+  {
+   "from": "A1.2.3",
+   "label": "Blk A1 #02-03 · Logic gates",
+   "marks": 1,
+   "page": 8,
+   "parts": [
+    {
+     "say": "The condition for a form to be counted, with AND and NOT (the chart for one form, on the first page of the flat)",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The condition.** `unit in Blk B1 AND NOT unit on the list AND ticks = 1`. The three tests may stand in any order. NOT goes with the test of box 4 only, because that is the one box that must say no."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

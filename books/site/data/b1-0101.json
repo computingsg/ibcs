@@ -1,0 +1,2459 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B1.1.1",
+ "door": "B1-0101",
+ "block": "B1",
+ "floor": 1,
+ "flat": 1,
+ "title": "Writing a problem specification",
+ "level": "SL and HL",
+ "pages": 6,
+ "goals": [
+  "state a problem with a number, and with no blame or solution in it",
+  "write goals and criteria that carry a number, a unit and a date",
+  "specify an input and an output: type, range or format, reader",
+  "judge a specification line by line, and construct one of your own"
+ ],
+ "can": [
+  "state the problem",
+  "make a goal checkable",
+  "specify input, output",
+  "construct a card"
+ ],
+ "marks": {
+  "stairs": 44,
+  "doors": 6,
+  "letters": 3,
+  "flat": 53
+ },
+ "next": "B1.1.2",
+ "agak": [
+  {
+   "say": "Two blocks each average 2 trolleys a morning. Same problem?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "No. The same average can hide a few trolleys every morning, or a crowd of them on one morning. Question 1."
+  },
+  {
+   "say": "“The reports of the last day”: can it be read in one way only?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "No. Question 5 has three programmers who read it in three ways."
+  },
+  {
+   "say": "Four friends share a bill, to the cent. Always possible?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "No. Some totals do not divide by 4 to the cent, and somebody has to pay the cents that are left. Question 9."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The statement for Blk B2, and the word of blame in its grumble",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "mornings",
+       "a": 7,
+       "t": [
+        {
+         "v": 14,
+         "say": "That was the count at Blk B1. Blk B2 was counted for one week."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "between",
+       "a": 2,
+       "t": [
+        {
+         "v": 4,
+         "say": "That is the first count of the week. Look for the smallest of the seven."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "and",
+       "a": 5,
+       "t": [
+        {
+         "v": 2,
+         "say": "That is the last count of the week. Look for the largest of the seven."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "on average",
+       "a": 3,
+       "t": [
+        {
+         "v": 21,
+         "say": "That is the total of the week. Share it out over the mornings."
+        },
+        {
+         "v": 2,
+         "say": "That is the count that comes most often. An average shares the total out over all the mornings."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "f": [
+      {
+       "k": "text",
+       "l": "the word of blame",
+       "a": [
+        "lazy",
+        "solazy"
+       ],
+       "d": "lazy",
+       "t": [
+        {
+         "v": "never",
+         "say": "“NEVER” overstates how often, and a count will correct it. The word of blame says what kind of people work at the shop."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The week adds up to 21 trolleys on 7 mornings. The statement keeps the numbers and drops the blame."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 2,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The last four columns for each block",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Blk B3: total",
+         "a": 14,
+         "t": [
+          {
+           "v": 2,
+           "say": "For Blk B3, that is one morning. Add the seven counts."
+          },
+          {
+           "v": 7,
+           "say": "For Blk B3, that is the number of mornings. Add the seven counts."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Blk B3: average",
+         "a": 2,
+         "t": [
+          {
+           "v": 14,
+           "say": "For Blk B3, that is the total. An average shares it out over the mornings."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Blk B3: most on one morning",
+         "a": 2,
+         "t": [
+          {
+           "v": 14,
+           "say": "For Blk B3, that is the whole week. The column asks for the largest count of one morning."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Blk B3: mornings with none",
+         "a": 0,
+         "t": [
+          {
+           "v": 2,
+           "say": "For Blk B3, that is the count of each morning. The column asks how many mornings had no trolley at all."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Blk B4: total",
+         "a": 14,
+         "t": [
+          {
+           "v": 13,
+           "say": "For Blk B4, that is the count of one morning. Add all seven counts."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Blk B4: average",
+         "a": 2,
+         "t": [
+          {
+           "v": 0,
+           "say": "For Blk B4, 0 is the count that comes most often. An average shares the total out over all the mornings."
+          },
+          {
+           "v": 13,
+           "say": "For Blk B4, that is Sunday alone. Share the total of the week out over the mornings."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Blk B4: most on one morning",
+         "a": 13,
+         "t": [
+          {
+           "v": 14,
+           "say": "For Blk B4, that is the whole week. Which single morning had the most?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Blk B4: mornings with none",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "For Blk B4, look at Saturday again before you count the mornings with none."
+          },
+          {
+           "v": 2,
+           "say": "For Blk B4, that is the number of mornings with trolleys. The column asks for the mornings with none."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "block",
+        "total",
+        "average",
+        "most on one morning",
+        "mornings with none"
+       ],
+       "rows": [
+        [
+         "Blk B3",
+         "14",
+         "2",
+         "2",
+         "0"
+        ],
+        [
+         "Blk B4",
+         "14",
+         "2",
+         "13",
+         "5"
+        ]
+       ]
+      }
+     ],
+     "why": "The two blocks have the same total and the same average. Only the last two columns tell them apart.",
+     "rule": "One mark for each block."
+    },
+    {
+     "say": "The statement for Blk B4",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "mornings with no trolley, out of 7",
+         "a": 5,
+         "t": [
+          {
+           "v": 2,
+           "say": "That is the number of mornings with trolleys. The statement counts the mornings with none."
+          },
+          {
+           "v": 6,
+           "say": "Read the row of Blk B4 again, morning by morning. Is every small count a 0?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "trolleys on Sunday morning",
+         "a": 13,
+         "t": [
+          {
+           "v": 14,
+           "say": "That is the total of the week. The statement asks for Sunday morning alone."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The statement now says what the average hides: the trouble comes on one morning of the week."
+    },
+    {
+     "say": "The block and the morning for one early van a week",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the block",
+         "o": [
+          "Blk B3",
+          "Blk B4"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "At Blk B3 an early van finds 2 trolleys, whichever morning it comes. Look for one morning that stands out."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the morning",
+         "o": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+         ],
+         "a": [
+          6
+         ],
+         "t": [
+          {
+           "v": 5,
+           "say": "One trolley stood at Blk B4 on Saturday morning. Look for the morning with the most."
+          },
+          {
+           "v": 0,
+           "say": "On Monday morning the count at Blk B4 was 0. Look for the morning with the most."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "On Sunday morning 13 of the 14 trolleys of the week stand at Blk B4. At Blk B3 no morning stands out."
+    }
+   ],
+   "tag": "the spread",
+   "keeps": "the average, and the grumble"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 2,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "What each of the five lines has lost",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line 1, the goal",
+         "o": [
+          "a number",
+          "a unit",
+          "a date",
+          "a reader",
+          "nothing"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Line 1 has its date: 1 March 2027. Which word in it could nobody count?"
+          },
+          {
+           "v": 4,
+           "say": "Line 1: two people could count the same morning and still disagree about “most”."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 2, a constraint",
+         "o": [
+          "a number",
+          "a unit",
+          "a date",
+          "a reader",
+          "nothing"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 2: no count is missing. What would you ask the committee about “soon”?"
+          },
+          {
+           "v": 4,
+           "say": "Line 2: next week and next year can both be called “soon”."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 3, a constraint",
+         "o": [
+          "a number",
+          "a unit",
+          "a date",
+          "a reader",
+          "nothing"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Line 3 has its time: “in the first year”."
+          },
+          {
+           "v": 1,
+           "say": "Line 3 has its unit: dollars."
+          },
+          {
+           "v": 3,
+           "say": "Line 3 is a constraint: a rule that every solution must obey. A rule has no reader to name."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line 4, the output",
+         "o": [
+          "a number",
+          "a unit",
+          "a date",
+          "a reader",
+          "nothing"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "Line 4 says when and what. Compare it with part 5 of the card: what else does the card say about each output?"
+          },
+          {
+           "v": 2,
+           "say": "Line 4 has its day: every Monday."
+          },
+          {
+           "v": 0,
+           "say": "Line 4 promises a chart, and a chart needs no target. Part 5 of the card shows what a line about an output holds."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 5, the criterion",
+         "o": [
+          "a number",
+          "a unit",
+          "a date",
+          "a reader",
+          "nothing"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 5 has its number: 30. What is it 30 of?"
+          },
+          {
+           "v": 4,
+           "say": "Line 5: under 30 seconds and under 30 minutes would be two very different pages."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "line",
+        "part",
+        "the line",
+        "it has lost"
+       ],
+       "rows": [
+        [
+         "1",
+         "Goal",
+         "From 1 March 2027, most trolleys are fetched before 07:00.",
+         "a number: how many are “most”?"
+        ],
+        [
+         "2",
+         "Constraint",
+         "The page must be ready soon.",
+         "a date: ready by when?"
+        ],
+        [
+         "3",
+         "Constraint",
+         "The shop pays at most $2,000 in the first year.",
+         "nothing: the line is whole"
+        ],
+        [
+         "4",
+         "Output",
+         "Every Monday: a chart of last week's counts, block by block.",
+         "a reader: a chart for whom?"
+        ],
+        [
+         "5",
+         "Criterion",
+         "A new user sends a report in under 30.",
+         "a unit: 30 what?"
+        ]
+       ],
+       "stack": true
+      }
+     ],
+     "rule": "One mark for lines 1 to 3, and one for lines 4 and 5."
+    },
+    {
+     "say": "Lines 1 and 2, written so that each can be checked",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Line 1, with a number.** Such as: “From 1 March 2027, at least 9 of every 10 trolleys are fetched before 07:00.” Any number that somebody could count earns the mark: a fraction, a percentage, or “at most 2 trolleys are left at 07:00”."
+      },
+      {
+       "pt": "**Line 2, with a date.** Such as: “The page must be ready by 1 February 2027.” Any day earns the mark. “In two weeks” does too, if the line says from which day."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the bug",
+   "keeps": "the trolley problem",
+   "bug": true
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Accepted or refused, and the input that breaks the card",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "report 1: `B1` `6` `2026-11-02` `06:55`",
+         "o": [
+          "accepted",
+          "refused: block",
+          "refused: count",
+          "refused: date",
+          "refused: time"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "Report 1: `06:55` is in the form `HH:MM`. The card sets no earliest hour."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "report 2: `B1` `0` `2026-11-02` `06:58`",
+         "o": [
+          "accepted",
+          "refused: block",
+          "refused: count",
+          "refused: date",
+          "refused: time"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Report 2: every input has the right form. One value is outside what the card allows."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "report 3: `A1` `40` `2026-11-08` `07:02`",
+         "o": [
+          "accepted",
+          "refused: block",
+          "refused: count",
+          "refused: date",
+          "refused: time"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Report 3: 40 is the top of the range, and the range takes it in."
+          },
+          {
+           "v": 4,
+           "say": "Report 3: the card sets a form for the time, not an hour of the day. `07:02` is in that form."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "report 4: `A3` `12` `2026-11-31` `19:05`",
+         "o": [
+          "accepted",
+          "refused: block",
+          "refused: count",
+          "refused: date",
+          "refused: time"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Report 4: every input is in the right form. A form can still hold something that does not exist."
+          },
+          {
+           "v": 4,
+           "say": "Report 4: `19:05` is a time on the 24-hour clock, so its form is right."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "report 5: `B9` `3` `2026-11-03` `07:10`",
+         "o": [
+          "accepted",
+          "refused: block",
+          "refused: count",
+          "refused: date",
+          "refused: time"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Report 5: nothing is wrong with the form of its inputs. Compare each value with what part 4 of the card lists."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "report 6: `B2` `2` `2026-11-04` `7.05pm`",
+         "o": [
+          "accepted",
+          "refused: block",
+          "refused: count",
+          "refused: date",
+          "refused: time"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Report 6: a person can read all four inputs. The program compares each one with the form that the card sets."
+          },
+          {
+           "v": 3,
+           "say": "Report 6: `2026-11-04` is a real day, in the right form."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "report",
+        "the program"
+       ],
+       "rows": [
+        [
+         "1",
+         "accepted"
+        ],
+        [
+         "2",
+         "refused: the count `0` is below 1"
+        ],
+        [
+         "3",
+         "accepted"
+        ],
+        [
+         "4",
+         "refused: November has 30 days, so `2026-11-31` is no date"
+        ],
+        [
+         "5",
+         "refused: the estate has no block `B9`"
+        ],
+        [
+         "6",
+         "refused: `7.05pm` is not in the form `HH:MM`"
+        ]
+       ]
+      }
+     ],
+     "why": "One input that breaks the card is enough to refuse a report, even when it looks sensible to a person.",
+     "rule": "One mark for reports 1 to 3, and one for reports 4 to 6."
+    },
+    {
+     "say": "The two inputs that a phone can fill in by itself",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the two inputs",
+         "o": [
+          "block and count",
+          "block and date",
+          "block and time",
+          "count and date",
+          "count and time",
+          "date and time"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Only somebody at the void deck knows how many trolleys stand there. What does a phone know without being told?"
+          },
+          {
+           "v": 3,
+           "say": "A phone knows the date. It cannot count trolleys."
+          },
+          {
+           "v": 4,
+           "say": "A phone knows the time. It cannot count trolleys."
+          },
+          {
+           "v": 1,
+           "say": "A phone can only guess the block from where it is, and a guess can be one block out. Which two inputs does it know for certain?"
+          },
+          {
+           "v": 2,
+           "say": "From where it is, a phone can only guess the block. Which two of the inputs need no guessing at all?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "A phone has a clock and a calendar, and what nobody types, nobody mistypes. With its location switched on, a phone could suggest the block as well."
+    }
+   ],
+   "tag": "the test",
+   "keeps": "the input lines of the card"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 4,
+   "page": 3,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The number of ideas left, rule by rule",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after rule 1",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "That is the number of ideas that rule 1 crosses out. The blank asks how many are left."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after rules 1 and 2",
+         "a": 3,
+         "t": [
+          {
+           "v": 5,
+           "say": "Rule 1 still holds. The ideas that cost too much stay crossed out when rule 2 comes."
+          },
+          {
+           "v": 4,
+           "say": "Look down the column “extra step for customers?”. Does rule 2 cross anything out?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after all three",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Look at the column “keeps personal data?” for each idea that is still left."
+          },
+          {
+           "v": 4,
+           "say": "That is the number of ideas crossed out. The blank asks how many are left."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "rule",
+        "it crosses out",
+        "ideas left",
+        "number left"
+       ],
+       "rows": [
+        [
+         "1: at most $2,000",
+         "B, C",
+         "A, D, E, F",
+         "4"
+        ],
+        [
+         "2: no extra step",
+         "D",
+         "A, E, F",
+         "3"
+        ],
+        [
+         "3: no personal data",
+         "E",
+         "A, F",
+         "2"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for the number after rule 1, and one for the other two."
+    },
+    {
+     "say": "Whether the rules pick the best idea, and the part of the card that will",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The reason.** A constraint only says whether an idea is allowed. To choose between the ideas that are left, test each one against the evaluation criteria: does it meet the goal, is it quick to use, is its list right?",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the rules say which idea is the best",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "More than one idea obeys all three rules. Nothing in the rules puts one of them above the others."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the part of the card that will",
+         "o": [
+          "Problem statement",
+          "Constraints and limitations",
+          "Objectives and goals",
+          "Input specification",
+          "Output specification",
+          "Evaluation criteria"
+         ],
+         "a": [
+          5,
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "That part holds the three rules themselves, and they have said all that they can."
+          },
+          {
+           "v": 0,
+           "say": "The problem statement says what is wrong. It is the same for every idea."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Part 6, the evaluation criteria. Part 3 is taken as right too: the goal is the first thing that the criteria test."
+    },
+    {
+     "say": "With rule 1 cut to $200",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**What the team does next.** It goes back to the shop: no idea obeys all three rules now, so a rule has to give. Such as: raise the limit to $280, which idea A needs, or look for a new idea that costs less.",
+       "f": [
+        {
+         "k": "num",
+         "l": "ideas left",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "One idea costs less than $200. Check it against rules 2 and 3 as well."
+          },
+          {
+           "v": 2,
+           "say": "That was the answer with the limit at $2,000. Check each cost against $200."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Rules that leave no idea are a finding too: as it stands, the specification cannot be met."
+    }
+   ],
+   "tag": "the rules",
+   "keeps": "six ideas on the table"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The table of the three programmers",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "programmer 1, the last 24 hours: reports",
+         "a": 5,
+         "t": [
+          {
+           "v": 3,
+           "say": "For programmer 1, the 24 hours before 06:00 on Monday began at 06:00 on Sunday. Midnight does not cut them."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "programmer 1: trolleys",
+         "a": 9,
+         "t": [
+          {
+           "v": 6,
+           "say": "For programmer 1, the reports sent after midnight are inside the 24 hours too."
+          },
+          {
+           "v": 5,
+           "say": "For programmer 1, that is the number of reports. Add the trolleys that they count."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "programmer 2, today's date: reports",
+         "a": 2,
+         "t": [
+          {
+           "v": 5,
+           "say": "For programmer 2, today began at midnight. Some of the reports were sent before that."
+          },
+          {
+           "v": 3,
+           "say": "For programmer 2, today is Monday. Those reports were sent on Sunday."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "programmer 2: trolleys",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "For programmer 2, that is the number of reports. Add the trolleys that they count."
+          },
+          {
+           "v": 6,
+           "say": "For programmer 2, those are the trolleys reported on Sunday. Today is Monday."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "programmer 3, yesterday's date: reports",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "For programmer 3, yesterday was Sunday. Those reports were sent on Monday."
+          },
+          {
+           "v": 5,
+           "say": "For programmer 3, yesterday ended at midnight. Look at the times of the last reports."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "programmer 3: trolleys",
+         "a": 6,
+         "t": [
+          {
+           "v": 3,
+           "say": "For programmer 3, those are the trolleys reported on Monday. Yesterday was Sunday."
+          },
+          {
+           "v": 9,
+           "say": "For programmer 3, the list leaves out what was reported after midnight."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "programmer",
+        "reads “the last day” as",
+        "reports on the list",
+        "trolleys on the list"
+       ],
+       "rows": [
+        [
+         "1",
+         "the last 24 hours",
+         "5",
+         "9"
+        ],
+        [
+         "2",
+         "today's date",
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "yesterday's date",
+         "3",
+         "6"
+        ]
+       ]
+      }
+     ],
+     "why": "One line, three programs, three lists. Only programmer 1 sends the driver to all 9 trolleys.",
+     "rule": "One mark for programmer 1, and one for programmers 2 and 3."
+    },
+    {
+     "say": "The line, written so that it can be read in one way only",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A line with its hours.** Such as: “The driver's list at 06:00 shows every report sent in the 24 hours before 06:00.” A line earns the mark if it says at which hour the day starts and at which hour it ends: “since the van's last round at 08:00” does too."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the reader",
+   "keeps": "five reports and one morning"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The inputs that each output is made from",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "row 1: the total at each block",
+         "o": [
+          "none of the four",
+          "block",
+          "count",
+          "date",
+          "time",
+          "block and count",
+          "block and date",
+          "block and time",
+          "count and date",
+          "count and time",
+          "date and time",
+          "block, count and date",
+          "block, count and time",
+          "block, date and time",
+          "count, date and time",
+          "all four"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 1: the block says where. Which input says how many?"
+          },
+          {
+           "v": 2,
+           "say": "Row 1: the count says how many. The shop wants a total for each block."
+          },
+          {
+           "v": 11,
+           "say": "Row 1: the total at a block adds up all its days, so the date is not needed."
+          },
+          {
+           "v": 15,
+           "say": "Row 1: a total for each block is the same total, whatever the days and the hours of its reports."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 2: the trolleys on each day of the week",
+         "o": [
+          "none of the four",
+          "block",
+          "count",
+          "date",
+          "time",
+          "block and count",
+          "block and date",
+          "block and time",
+          "count and date",
+          "count and time",
+          "date and time",
+          "block, count and date",
+          "block, count and time",
+          "block, date and time",
+          "count, date and time",
+          "all four"
+         ],
+         "a": [
+          8
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "Row 2: the date gives the day of the week. Which input says how many trolleys?"
+          },
+          {
+           "v": 9,
+           "say": "Row 2: can you tell the day of the week from the time of a report? Which input can tell it?"
+          },
+          {
+           "v": 11,
+           "say": "Row 2: this output does not sort the trolleys by block."
+          },
+          {
+           "v": 14,
+           "say": "Row 2: a day of the week takes in all its hours, so the time is not needed."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "row 3: the hour with the most reports",
+         "o": [
+          "none of the four",
+          "block",
+          "count",
+          "date",
+          "time",
+          "block and count",
+          "block and date",
+          "block and time",
+          "count and date",
+          "count and time",
+          "date and time",
+          "block, count and date",
+          "block, count and time",
+          "block, date and time",
+          "count, date and time",
+          "all four"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 9,
+           "say": "Row 3 counts reports, not trolleys. A report is one report, whatever its count."
+          },
+          {
+           "v": 10,
+           "say": "Row 3: 07:00 is the same hour of the day on every date."
+          },
+          {
+           "v": 14,
+           "say": "Row 3 counts reports hour by hour. It needs neither the number of trolleys nor the day."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 4: the branch that each trolley came from",
+         "o": [
+          "none of the four",
+          "block",
+          "count",
+          "date",
+          "time",
+          "block and count",
+          "block and date",
+          "block and time",
+          "count and date",
+          "count and time",
+          "date and time",
+          "block, count and date",
+          "block, count and time",
+          "block, date and time",
+          "count, date and time",
+          "all four"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 4: `block` is the block of flats where the trolley stands. It does not say which branch of the shop owns the trolley."
+          },
+          {
+           "v": 15,
+           "say": "Row 4: read the four inputs again. Does any of them name a branch?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the shop wants",
+        "made from"
+       ],
+       "rows": [
+        [
+         "the total number of trolleys reported at each block",
+         "`block` and `count`"
+        ],
+        [
+         "the trolleys reported on each day of the week",
+         "`count` and `date`"
+        ],
+        [
+         "the hour of the day with the most reports",
+         "`time`"
+        ],
+        [
+         "the branch of the shop that each trolley came from",
+         "none of the four inputs"
+        ]
+       ],
+       "stack": true
+      }
+     ],
+     "why": "Work backwards from each output: what must the program be given to make it?",
+     "rule": "One mark for rows 1 and 2, and one for rows 3 and 4."
+    },
+    {
+     "say": "What the card needs for the row with no tick",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A fifth input.** Such as `branch`: the name of the branch that is printed on the trolley. A program can put out only what it was given, or what it can work out from that."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "the four inputs of the card"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Compare",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The average of the week, and a tick for each of the five lines",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the average of the week",
+         "a": 2,
+         "t": [
+          {
+           "v": 14,
+           "say": "That is the total of the week. Share it out over the 7 mornings."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 1: the average is at most 2",
+         "o": [
+          "met",
+          "not met",
+          "cannot tell"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Line 1: “at most 2” takes in 2 itself."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 2: the average is under 2",
+         "o": [
+          "met",
+          "not met",
+          "cannot tell"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 2: “under 2” leaves out 2 itself."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line 3: no morning has more than 2",
+         "o": [
+          "met",
+          "not met",
+          "cannot tell"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 3 is about every single morning, not about the average. Look at the weekend."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 4: fewer trolleys than before",
+         "o": [
+          "met",
+          "not met",
+          "cannot tell"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Line 4: the counts can tell. Before the trial the average was 6."
+          },
+          {
+           "v": 1,
+           "say": "Line 4: before the trial the average was 6. Compare it with this week."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 5: residents are happier",
+         "o": [
+          "met",
+          "not met",
+          "cannot tell"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 5: the counts say how many trolleys stood there. They do not say how anybody feels."
+          },
+          {
+           "v": 1,
+           "say": "Line 5: nobody has asked the residents, so the counts cannot say that they are less happy either."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "“It worked” means",
+        "with an average of 2"
+       ],
+       "rows": [
+        [
+         "The average at 07:00 is at most 2.",
+         "met"
+        ],
+        [
+         "The average at 07:00 is under 2.",
+         "not met"
+        ],
+        [
+         "No morning has more than 2 trolleys at 07:00.",
+         "not met: 3 on Saturday and on Sunday"
+        ],
+        [
+         "There are fewer trolleys than before.",
+         "met"
+        ],
+        [
+         "Residents are happier with their void deck.",
+         "the counts cannot tell"
+        ]
+       ]
+      }
+     ],
+     "why": "The same week passes one wording and fails the next. One word, “under” or “at most”, decides.",
+     "rule": "One mark for the average with lines 1 and 2, and one for lines 3 to 5."
+    },
+    {
+     "say": "With an average of 5: the line that is still met, and why it is a poor criterion",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why it is poor.** “Fewer” names no number, so a fall from 6 to 5 passes, although about five trolleys still stand in the way each morning. A criterion needs a target that somebody has chosen.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the line that is still met",
+         "a": 4,
+         "t": [
+          {
+           "v": 1,
+           "say": "Line 1 needs an average of at most 2. An average of 5 is far above it."
+          },
+          {
+           "v": 2,
+           "say": "Line 2 needs an average under 2, and 5 is not."
+          },
+          {
+           "v": 3,
+           "say": "With an average of 5, some morning has 5 trolleys or more. Line 3 allows 2."
+          },
+          {
+           "v": 5,
+           "say": "Line 5 cannot be judged from the counts, whatever the average is."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the wording",
+   "keeps": "one week of counts"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Translate",
+   "marks": 4,
+   "page": 4,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The row of the input specification",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "type",
+         "o": [
+          "text",
+          "whole number",
+          "decimal number",
+          "true or false"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Read the first lines of the question again: which kind of number does the sensor send?"
+          },
+          {
+           "v": 0,
+           "say": "The program must compare the load with the limit, so it needs a number."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "unit",
+         "o": [
+          "persons",
+          "kg",
+          "seconds",
+          "no unit"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The plate names persons too, but a sensor under the floor weighs. It cannot count heads."
+          },
+          {
+           "v": 2,
+           "say": "Seconds belong to the last column: how often the sensor sends."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "range: from",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "An empty lift has a load too. What does the sensor send then?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "range: to",
+         "a": 2000,
+         "t": [
+          {
+           "v": 885,
+           "say": "That is the limit on the plate. The range holds every value that the sensor can send, and the loads over the limit are the reason for the program."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "how often",
+         "o": [
+          "once a second",
+          "twice a second",
+          "each time the doors close",
+          "each time a button is pressed"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "The sensor does not wait for the doors. The question says how often it sends."
+          },
+          {
+           "v": 3,
+           "say": "Nobody presses anything for this input. The sensor sends by itself."
+          },
+          {
+           "v": 0,
+           "say": "Read the question again: how many times does the sensor send in one second?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "input",
+        "type",
+        "unit",
+        "range",
+        "how often"
+       ],
+       "rows": [
+        [
+         "`load`",
+         "whole number",
+         "kg",
+         "0 to 2,000",
+         "twice a second"
+        ]
+       ]
+      }
+     ],
+     "why": "Nobody types this input. It still needs a type, a unit and a range, so that the program knows what it may be sent.",
+     "rule": "One mark for the type and the unit, and one for the range and how often."
+    },
+    {
+     "say": "The three outputs",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Three outputs.** The buzzer sounds, the sign shows OVERLOAD, and the doors stay open. An output need not be words on a screen: a sound, a light and a door that does not close are outputs too."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Exactly 885 kg, and a reading of `-40`",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A reading below 0.** No load is below 0, so the sensor or its wire is faulty. The lift should not trust the reading: it stays where it is, keeps its doors open and reports a fault. A specification says what happens to a value outside the range.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "at exactly 885 kg the buzzer sounds",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "“Above 885 kg” leaves out 885 itself."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the setting",
+   "keeps": "inputs, outputs and their ranges"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 4,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The service charge, the GST and the total",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "service charge, in $",
+         "a": 8.64,
+         "d": "$8.64",
+         "t": [
+          {
+           "v": 95.04,
+           "say": "That is the food and the service charge together. The blank asks for the charge alone."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "GST to the nearest cent, in $",
+         "a": 8.55,
+         "d": "$8.55",
+         "t": [
+          {
+           "v": 7.78,
+           "say": "GST is charged on the food and the service charge together, not on the food alone."
+          },
+          {
+           "v": 8.56,
+           "say": "The GST has more than two decimal places. The third one decides which way the cents go."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "total, in $",
+         "a": 103.59,
+         "d": "$103.59",
+         "t": [
+          {
+           "v": 102.82,
+           "say": "That adds 9% of the food alone. The GST is worked out on the food and the service charge together."
+          },
+          {
+           "v": 95.04,
+           "say": "That is the food and the service charge. GST comes on top."
+          },
+          {
+           "v": 103.6,
+           "say": "This total holds a GST that was rounded the wrong way. Work the GST out to four decimal places first."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "10% of $86.40 is $8.64. The GST is 9% of $95.04, which is $8.5536: $8.55 to the nearest cent.",
+     "rule": "One mark for the service charge, and one for the GST and the total."
+    },
+    {
+     "say": "One share, four shares and the difference",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a share to the nearest cent, in $",
+         "a": 25.9,
+         "d": "$25.90",
+         "t": [
+          {
+           "v": 25.89,
+           "say": "A share is $25.8975. To the nearest cent, look at its third decimal place."
+          },
+          {
+           "v": 25.8975,
+           "say": "Nobody can pay a part of a cent. Round the share to two decimal places."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "four shares, in $",
+         "a": 103.6,
+         "d": "$103.60",
+         "t": [
+          {
+           "v": 103.59,
+           "say": "That is the bill. Multiply the rounded share by 4."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "too much, in cents",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Four rounded shares are not quite the bill. Take the bill away from them."
+          },
+          {
+           "v": 3,
+           "say": "That many cents are missing when each share is rounded down. Rounded to the nearest cent, the shares go over."
+          },
+          {
+           "v": 0.01,
+           "say": "The blank asks for cents, not for dollars."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The program did what its specification said, and the answer is still wrong by a cent. The specification never said what a share is when the total does not divide."
+    },
+    {
+     "say": "The line that says what happens to the cents that do not divide",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A rule for the cents that are left.** Such as: “Each share is rounded down to the cent, and the first person also pays the cents that are left.” With this bill: three shares of $25.89 and one of $25.92. Any rule earns the mark if it says who pays the difference, so that the shares add up to the total."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the setting",
+   "keeps": "what goes in and what comes out"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "A tick for each request, and why no program can meet request 1",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "request 1: make the koel stop calling",
+         "o": [
+          "a program can",
+          "a program cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Request 1: what would a program have to do to a bird in a tree? Think of what a program can put out."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "request 2: show the hours with the most reports",
+         "o": [
+          "a program can",
+          "a program cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Request 2: every report has a time. Counting reports hour by hour is work for a program."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "request 3: show which trees the reports come from",
+         "o": [
+          "a program can",
+          "a program cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Request 3: suppose each report says where the call was heard. Sorting reports by tree is work for a program."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Why not request 1.** A program takes data in and puts data out. It cannot act on a bird, and nothing that it shows makes a koel quiet. The koel is also protected by law."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Request 1, written as something that the town council needs to know",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A question that data can answer.** Such as: “From which trees near Blk B1 does the koel call, and at which hours?” The council can then prune those trees. The mark is for asking for facts and leaving the bird alone."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the problem",
+   "keeps": "what is wrong, and for whom"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 9,
+   "page": 5,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "A problem statement for the school",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What is wrong, with a number from the scenario.** Such as: “The timetable for the meeting day is drawn up by hand, which takes a clerk 3 days.” or “Last year 23 of the 180 parents waited more than 30 minutes between two meetings.”"
+      },
+      {
+       "pt": "**For whom, with no blame and no solution.** It says who has the problem: the parents, the clerk or the school. It does not blame the clerk, and it does not say “the school needs an app”."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Two constraints on any solution",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**One constraint from the scenario.** Such as: there is no money for new equipment. It must be ready before the meeting day on 21 May."
+      },
+      {
+       "pt": "**A second one.** Such as: it must work for parents who have no computer at home. Every meeting is 10 minutes long, between 14:00 and 18:00. A parent meets at most 4 teachers."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The inputs of one parent's booking, each with its type",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Inputs that a booking needs.** Such as: the child's name and class, the teachers chosen (up to 4), and the earliest and the latest time at which the parent can come."
+      },
+      {
+       "pt": "**A type for each.** Such as: text for a name, a list of text for the teachers, and a time in the form `HH:MM` for the earliest and the latest time."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "One output, and who reads it",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**An output with its reader.** Such as: a timetable of the parent's own meetings, for the parent. A list of each teacher's meetings in order of time, for the teacher. An output with no reader earns no mark."
+      }
+     ],
+     "p": "d"
+    },
+    {
+     "say": "Two evaluation criteria that can be measured",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**One criterion with a number.** Such as: no parent waits more than 30 minutes between two meetings. The timetable is ready within 1 hour of the last booking, where the clerk needed 3 days."
+      },
+      {
+       "pt": "**A second one, with a number too.** Such as: no teacher and no parent has two meetings at the same time. At least 9 of every 10 parents make their booking without help. “Easy to use” and “fast” earn no mark: nothing in them can be measured."
+      }
+     ],
+     "p": "e"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 4,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The idea that is hardest on him, and a constraint that keeps him in mind",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the idea of question 4",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "Idea D gives every customer the same extra step. Which idea treats this uncle as somebody who has done wrong?"
+          },
+          {
+           "v": 2,
+           "say": "Idea C films a void deck and counts trolleys. Which idea points a camera at the person?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**A constraint that keeps him in mind.** Such as: “A customer who cannot carry the shopping home may keep a trolley until 08:00 the next day.” or “No solution may shame a customer who brings the trolley back.”"
+      }
+     ],
+     "why": "He leaves the trolley at the void deck overnight and takes it back in the morning. Idea E would photograph him for it."
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The price of one trolley, the loss of a year, and why rule 1 stops where it does",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "for each trolley, more than $",
+         "a": 150,
+         "t": [
+          {
+           "v": 15,
+           "say": "Check the zeros: $150,000 shared out over 1,000 trolleys."
+          },
+          {
+           "v": 1500,
+           "say": "Check the zeros: there were about 1,000 trolleys."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the shop loses a year, more than $",
+         "a": 1800,
+         "t": [
+          {
+           "v": 150,
+           "say": "That is the price of one trolley. The shop loses 12 of them a year."
+          },
+          {
+           "v": 12500,
+           "say": "Multiply the price of one trolley by 12. The bill of the whole chain is not the bill of this shop."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Why the limit is $2,000.** A solution that costs more than the problem is not worth buying. The shop loses about $1,800 a year, so it will not pay much more than that in a year to stop the loss."
+      }
+     ],
+     "why": "$150,000 ÷ 1,000 = $150, and 12 × $150 = $1,800."
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Gostan",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "A line that each of the two specifications needed",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**For the registration.** A constraint for the customers who do nothing wrong. Such as: “A customer who returns a trolley has nothing extra to do.” That is rule 2 of the card."
+      },
+      {
+       "pt": "**For the wheels that lock.** A line about how long they must last, and where. Such as: “The sensors go on working outdoors, in rain and over kerbs, for at least 3 years.”"
+      }
+     ],
+     "why": "Both inventions solved the problem that was written down. Each failed on a line that nobody had written."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A problem statement says what the program should do.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A problem statement says what is wrong, how much and for whom. It names no solution. What a program should do comes later, in the goals, the inputs and the outputs."
+    }
+   ]
+  },
+  {
+   "say": "The constraints tell you which idea is the best.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The constraints only say which ideas are allowed. The evaluation criteria tell you which of those ideas is the best."
+    }
+   ]
+  },
+  {
+   "say": "“Easy to use” is a good evaluation criterion.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "“Easy to use” cannot be measured. A good criterion has a number and a way to measure it, such as: a new user sends a report in under 30 seconds."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.1.3",
+   "label": "Blk B2 #01-03 · Exceptions",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The part of a card that says how a count must look",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "part",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "Part 5 is about what comes out. “10 pax” was typed in."
+          },
+          {
+           "v": 2,
+           "say": "Part 2 fences in the whole solution. How one value must look when it goes in is said in another part."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Part 4, the input specification: a whole number, with its range. Then “10 pax” is refused before it can stop the program."
+    }
+   ]
+  },
+  {
+   "from": "B2.3.4",
+   "label": "Blk B2 #03-04 · Functions",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The parts of a card that the parameters and the return value of `plural` match",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "its parameters match part",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "What goes into a function is its input."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "its return value matches part",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "What a function returns comes out of it."
+          },
+          {
+           "v": 6,
+           "say": "Part 6 says how to judge a result. What the result is, and its type, is said in another part."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A function has a small specification of its own: what goes in, with its types, and what comes out."
+    }
+   ]
+  },
+  {
+   "from": "B2.4.1",
+   "label": "Blk B2 #04-01 · Big O",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The one of the five words that was not tested at the size of a town",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the word",
+         "o": [
+          "effective",
+          "efficient",
+          "accurate",
+          "usable",
+          "maintainable"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The app still signed people up, so it did its job. What went wrong was the time that it took."
+          },
+          {
+           "v": 3,
+           "say": "People could still work it without help. What went wrong was the time that it took."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Efficient: little time is wasted. A test with 8 households says nothing about the time for a town."
+    }
+   ]
+  }
+ ]
+}

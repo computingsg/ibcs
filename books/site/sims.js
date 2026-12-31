@@ -1,6 +1,8 @@
 // The printed code of Blk B2 floor 04, written again for the browser. The marking pages use it for "a row of
 // your own", the fresh questions use it for their answers, and the labs walk through its steps.
 // tools/check-site.js runs every function here against the printed Python, on rows and numbers of its own.
+// One flat without code is here too: the steps that Blk B1 #01-02 prints in words for loading a trolley. They are
+// checked against code/moving_model.py, the model that made the numbers of that flat's pages.
 (function (root) {
   'use strict';
   function words(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
@@ -148,6 +150,17 @@
     return { value: value, calls: calls };
   }
 
+  // ---------- B1.1.2: the steps for loading the trolley, printed in words in question 5 ----------
+  var TROLLEY = { plate: 120, boxes: [30, 50, 40, 60, 20, 70, 30, 40] }; // the plate, and the row of boxes at the lobby, in kg
+  function asTheyCome(row, plate) { // a box goes on if the load stays within the plate. Otherwise the trip is sent up, and a new trip starts with this box
+    var trips = [], trip = [], load = 0;
+    for (var i = 0; i < row.length; i++) {
+      if (load + row[i] <= plate) { trip.push(row[i]); load += row[i]; } else { trips.push(trip); trip = [row[i]]; load = row[i]; }
+    }
+    if (row.length) trips.push(trip);
+    return trips;
+  }
+
   var SIMS = {
     // for "a row of your own" on the marking pages
     swaps: function (row) { // the swaps that each sort makes on the row
@@ -166,6 +179,15 @@
     for (i = calls.length - 2; i >= 0; i--) back.push(Math.floor(calls[i] / 10) + back[back.length - 1]);
     return { x: String(x), says: back.join(', ') };
   };
+  SIMS.trolley = function (row) { // for "a loading of your own": the eight boxes of the row, in the order in which they go up
+    var up = function (a, b) { return a - b; }, want = TROLLEY.boxes.slice().sort(up), got = row.slice().sort(up);
+    if (got.length !== want.length || got.some(function (x, i) { return x !== want[i]; })) {
+      return { same: false, trips: 0, says: 'These are not the eight boxes of the row: ' + TROLLEY.boxes.slice(0, -1).join(', ') + ' and ' + TROLLEY.boxes[TROLLEY.boxes.length - 1] + ', each of them once' };
+    }
+    var trips = asTheyCome(row, TROLLEY.plate);
+    return { same: true, trips: trips.length, says: 'Loaded by the steps of question 5, your order goes up as ' + trips.map(function (t) { return t.join(' + '); }).join(', then ') + ': ' + words(trips.length, 'trip', 'trips') };
+  };
+  SIMS.steps = { asTheyCome: asTheyCome, trolley: TROLLEY };
   SIMS.sorts = { bubble: bubble, selection: selection, bubbleStop: bubbleStop, inOrder: inOrder };
   SIMS.count = { countDish: countDish, hasRepeat: hasRepeat, turns: turns, loop: loop };
   SIMS.search = { linear: linear, binary: binary };

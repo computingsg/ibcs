@@ -1,0 +1,2319 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B1.1.2",
+ "door": "B1-0102",
+ "block": "B1",
+ "floor": 1,
+ "flat": 2,
+ "title": "The four big ideas of computational thinking",
+ "level": "SL and HL",
+ "pages": 6,
+ "goals": [
+  "describe each of the four ideas, and name the idea at work",
+  "cut a job into parts, and find the parts that can go on side by side",
+  "choose what a model keeps for one question, and say what it leaves out",
+  "trace steps that need no asking, and find another way that works"
+ ],
+ "can": [
+  "name the idea at work",
+  "cut a job into parts",
+  "say what a model keeps",
+  "trace and improve steps"
+ ],
+ "marks": {
+  "stairs": 46,
+  "doors": 6,
+  "letters": 3,
+  "flat": 55
+ },
+ "next": "B1.1.3",
+ "agak": [
+  {
+   "say": "Can one more helper make a job no faster at all?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "Yes. When each part waits for the part before it, more hands change nothing. Questions 1 and 4."
+  },
+  {
+   "say": "Eight boxes fit on the trolley. Are eight boxes always one trip?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "No. Once the boxes have weights, the same eight boxes take 4 trips. Question 5."
+  },
+  {
+   "say": "Can a rod of 2.4 m ride in a lift that is 2.2 m high?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "Yes. Tilted from a bottom corner to the far top corner, the rod has 3.04 m of room. Question 7."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The trips, the minutes, the idea, and what the cousin forgot",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "trips",
+       "a": 9,
+       "t": [
+        {
+         "v": 8,
+         "say": "52 ÷ 6 is not a whole number. What happens to the boxes that are left over?"
+        },
+        {
+         "v": 7,
+         "say": "That is with the old trolley, which took 8 boxes. The smaller one takes 6."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "minutes",
+       "a": 45,
+       "t": [
+        {
+         "v": 40,
+         "say": "That is the time of the full trips. A trip that is not full takes its minutes too."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "the idea that lets two boxes count as the same",
+       "o": [
+        "decomposition",
+        "pattern recognition",
+        "abstraction",
+        "algorithmic design"
+       ],
+       "a": [
+        2
+       ],
+       "t": [
+        {
+         "v": 1,
+         "say": "Pattern recognition finds what repeats, such as the trips. Counting a box as 1 box does not find anything again."
+        },
+        {
+         "v": 0,
+         "say": "Decomposition cuts a job into parts. Here nothing is cut: something about each box is dropped."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pt": "**What the cousin forgot.** The last 4 boxes. The 8 full trips take 48 boxes, and a trip that is not full is still a trip."
+    }
+   ],
+   "why": "52 ÷ 6 gives 8 full trips and 4 boxes over, so 9 trips of 5 minutes."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Predict",
+   "marks": 4,
+   "page": 2,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The table: one person, and four people",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "The lorry: one person",
+         "a": 140,
+         "u": "minutes"
+        },
+        {
+         "k": "num",
+         "l": "The lorry: 4 people",
+         "a": 140,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 35,
+           "say": "For the lorry, each part waits for the part before it. Four people cannot be at four parts at once."
+          },
+          {
+           "v": 50,
+           "say": "For the lorry, that is the longest part alone. When may the next part start?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Unpacking: one person",
+         "a": 140,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 50,
+           "say": "For unpacking by one person, nothing goes on side by side. Add the four parts."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Unpacking: 4 people",
+         "a": 50,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 35,
+           "say": "For unpacking, each part is the work of one person, so the minutes cannot be shared out evenly. When does the last of the four finish?"
+          },
+          {
+           "v": 140,
+           "say": "For unpacking, no part waits. All four people can start at minute 0."
+          },
+          {
+           "v": 20,
+           "say": "For unpacking, that is when the first of the four finishes. The job is done when the last one is."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the job",
+        "one person",
+        "4 people"
+       ],
+       "rows": [
+        [
+         "The lorry",
+         "140 minutes",
+         "140 minutes"
+        ],
+        [
+         "Unpacking",
+         "140 minutes",
+         "50 minutes"
+        ]
+       ]
+      }
+     ],
+     "why": "Four people finish the unpacking sooner: it takes as long as its longest part, the kitchen. The lorry takes 140 minutes however many people come, because each part waits for the one before it."
+    },
+    {
+     "say": "The end of the sentence about more hands",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**They do not wait for each other.** More hands save time only then. Parts that wait must go one after another, however many people stand ready."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The part that two of the five should share",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the part",
+         "o": [
+          "kitchen",
+          "living room",
+          "bedroom",
+          "storeroom"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "The storeroom is done first of all. Finishing it sooner does not change when the whole job is done."
+          },
+          {
+           "v": 2,
+           "say": "The job is done when its longest part is done. Is the bedroom the longest?"
+          },
+          {
+           "v": 1,
+           "say": "Look for the part that the whole job waits for: the one that ends last."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The kitchen is the longest part, 50 minutes. If two people halve it to 25, the job ends with the bedroom, at minute 40."
+    }
+   ],
+   "tag": "the wait",
+   "keeps": "four parts and 140 minutes"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The job on two lists, and the job on no list",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "on two lists: job",
+         "a": 5,
+         "t": [
+          {
+           "v": 1,
+           "say": "Count how many times job 1 stands on the three lists."
+          },
+          {
+           "v": 9,
+           "say": "Job 9 stands on one list only. Tick the nine jobs off against the lists, one by one."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "on no list: job",
+         "a": 1,
+         "t": [
+          {
+           "v": 5,
+           "say": "Job 5 is on the lists. How many times?"
+          },
+          {
+           "v": 9,
+           "say": "Job 9 is on the list of the parents. Read the nine jobs again, word by word."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Job 5, “label every box”, is on the lists of the parents and of the cousins. Job 1, “collect the keys”, is on no list."
+    },
+    {
+     "say": "What goes wrong on the day with each of the two",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Both go wrong.** The job on two lists is done twice, or each side leaves it to the other and nobody does it. The job on no list is not done at all: nobody has the keys, so nobody gets into the new flat."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the bug",
+   "keeps": "the nine jobs of the move",
+   "bug": true
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The idea at work in each remark",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "remark 1: “You pack, we carry, Grandma unpacks.”",
+         "o": [
+          "decomposition",
+          "pattern recognition",
+          "abstraction",
+          "algorithmic design"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "Remark 1 gives no order and no steps. It says who takes which piece of the job."
+          },
+          {
+           "v": 2,
+           "say": "Remark 1 leaves no detail out. It shares the job out among three."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "remark 2: “Every trip is the same: load, up, unload, down.”",
+         "o": [
+          "decomposition",
+          "pattern recognition",
+          "abstraction",
+          "algorithmic design"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "Remark 2 does name four moves. Its point is in the words “the same”."
+          },
+          {
+           "v": 0,
+           "say": "Remark 2 does cut a trip into moves. Read its first four words again."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "remark 3: “For the lift, a box is a weight. I do not care what is inside.”",
+         "o": [
+          "decomposition",
+          "pattern recognition",
+          "abstraction",
+          "algorithmic design"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Remark 3 compares nothing. The speaker says which one fact about a box matters for the lift."
+          },
+          {
+           "v": 0,
+           "say": "Remark 3 cuts nothing into parts. The speaker says which one fact about a box matters for the lift."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "remark 4: “Heaviest first. If a box does not fit, it waits for the next trip.”",
+         "o": [
+          "decomposition",
+          "pattern recognition",
+          "abstraction",
+          "algorithmic design"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Remark 4 finds nothing that repeats. It says what to do, and what to do when a box does not fit."
+          },
+          {
+           "v": 2,
+           "say": "Remark 4 uses a model of a box, but it does more: it says what to do with each box."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "remark 5: “This is just like filling the shelves at the shop.”",
+         "o": [
+          "decomposition",
+          "pattern recognition",
+          "abstraction",
+          "algorithmic design"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Remark 5 does not say what to leave out. The speaker has seen this job before, in another place."
+          },
+          {
+           "v": 0,
+           "say": "Remark 5 cuts nothing into parts. The speaker has seen this job before, in another place."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "remark 6: “On my plan, the flat is four rectangles and a door.”",
+         "o": [
+          "decomposition",
+          "pattern recognition",
+          "abstraction",
+          "algorithmic design"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Remark 6 does show the flat room by room. Look at what a room has become on the plan."
+          },
+          {
+           "v": 1,
+           "say": "Remark 6 compares the flat with nothing. Look at how little of the flat is on the plan."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the remark",
+        "the idea at work"
+       ],
+       "rows": [
+        [
+         "“You pack, we carry, Grandma unpacks.”",
+         "decomposition"
+        ],
+        [
+         "“Every trip is the same: load, up, unload, down.”",
+         "pattern recognition"
+        ],
+        [
+         "“For the lift, a box is a weight. I do not care what is inside.”",
+         "abstraction"
+        ],
+        [
+         "“Heaviest first. If a box does not fit, it waits for the next trip.”",
+         "algorithmic design"
+        ],
+        [
+         "“This is just like filling the shelves at the shop.”",
+         "pattern recognition"
+        ],
+        [
+         "“On my plan, the flat is four rectangles and a door.”",
+         "abstraction"
+        ]
+       ],
+       "stack": true
+      }
+     ],
+     "why": "Remarks 2 and 5 are both pattern recognition: one finds what repeats inside the job, the other finds a job that is like this one.",
+     "rule": "One mark for remarks 1 to 3, and one for remarks 4 to 6."
+    },
+    {
+     "say": "Why the speaker of remark 4 needs the model of remark 3",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The steps work on weights.** “Heaviest” and “does not fit” can be decided only when a box is a weight, which is the model of remark 3. Steps are written for a model."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the idea",
+   "keeps": "the 40 boxes at the lobby"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 3,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "One person alone, and the minute at which each part ends",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "one person alone",
+         "a": 380,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 240,
+           "say": "That is the end of the move with enough hands. One person does the six parts one after another."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "A ends at minute",
+         "a": 60
+        },
+        {
+         "k": "num",
+         "l": "B ends at minute",
+         "a": 90,
+         "t": [
+          {
+           "v": 150,
+           "say": "B does not wait for A. With enough hands, somebody else packs the bedrooms from minute 0."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "C ends at minute",
+         "a": 30,
+         "t": [
+          {
+           "v": 120,
+           "say": "C waits for nothing. With enough hands, it starts at minute 0."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "D ends at minute",
+         "a": 80,
+         "t": [
+          {
+           "v": 50,
+           "say": "An arrow leads to D, so D cannot start at minute 0."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "E ends at minute",
+         "a": 160,
+         "t": [
+          {
+           "v": 130,
+           "say": "Two arrows lead to E. It starts only when both of those parts are done."
+          },
+          {
+           "v": 220,
+           "say": "A and B do not wait for each other, so with enough hands they are packed at the same time."
+          },
+          {
+           "v": 70,
+           "say": "E cannot start at minute 0: it waits for two parts."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "F ends at minute",
+         "a": 240,
+         "t": [
+          {
+           "v": 160,
+           "say": "F waits for D and for E. Which of the two is done later?"
+          },
+          {
+           "v": 300,
+           "say": "This adds A, B, E and F one after another. Somebody else can pack the kitchen while the bedrooms are packed."
+          },
+          {
+           "v": 380,
+           "say": "That is one person alone. With enough hands, parts that do not wait go on side by side."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "part",
+        "minutes",
+        "waits for",
+        "starts at minute",
+        "ends at minute"
+       ],
+       "rows": [
+        [
+         "A",
+         "60",
+         "nothing",
+         "0",
+         "60"
+        ],
+        [
+         "B",
+         "90",
+         "nothing",
+         "0",
+         "90"
+        ],
+        [
+         "C",
+         "30",
+         "nothing",
+         "0",
+         "30"
+        ],
+        [
+         "D",
+         "50",
+         "C",
+         "30",
+         "80"
+        ],
+        [
+         "E",
+         "70",
+         "A and B",
+         "90",
+         "160"
+        ],
+        [
+         "F",
+         "80",
+         "D and E",
+         "160",
+         "240"
+        ]
+       ]
+      }
+     ],
+     "why": "With enough hands the move takes 240 minutes: as long as its longest chain of waits, B, E and F.",
+     "rule": "One mark for one person alone with A, B and C, and one for D, E and F."
+    },
+    {
+     "say": "The end of the move with A halved, and with B halved",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "halve A: the move ends at minute",
+         "a": 240,
+         "t": [
+          {
+           "v": 210,
+           "say": "A is done 30 minutes sooner. Does E start any sooner? Look at the other arrow that leads to E."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "halve B: the move ends at minute",
+         "a": 210,
+         "t": [
+          {
+           "v": 195,
+           "say": "B is done 45 minutes sooner. E still waits for another part: when is that one done?"
+          },
+          {
+           "v": 240,
+           "say": "B is on the longest chain of waits. When B ends sooner, look at when E can start."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Halving A changes nothing: E still waits for B until minute 90. With B halved, E starts at minute 60, when A is done, and the move ends at minute 210."
+    },
+    {
+     "say": "B lost 45 minutes, and the move lost less",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why the move lost less.** With B at 45 minutes, E waits for A, which ends at minute 60. A faster part saves time only until another part becomes the one that everything waits for.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the move lost",
+         "a": 30,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 45,
+           "say": "That is what B lost. Take the new end of the move away from the old one."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the helper",
+   "keeps": "six parts and their waits"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Trace",
+   "marks": 5,
+   "page": 3,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The table, box by box, and the trips in all",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "box 3 (40 kg): fits?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Box 3: add its 40 kg to the load before it. Then read step 3 again, word by word: which sums does it let on?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "box 3: trips sent",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Box 3: the number of trips sent goes up only when step 4 runs. Did it run for this box?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "box 3: load after",
+         "a": 120,
+         "u": "kg",
+         "t": [
+          {
+           "v": 40,
+           "say": "Box 3: was the trolley empty when this box came? Look at the load before it."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "box 4 (60 kg): fits?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Box 4: add its 60 kg to the load before it, and compare the sum with the plate."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "box 4: trips sent",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Box 4: the number of trips sent goes up only when step 4 runs. Did it run for this box?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "box 4: load after",
+         "a": 60,
+         "u": "kg",
+         "t": [
+          {
+           "v": 180,
+           "say": "Box 4: compare this load with the plate. What do the steps do with a box that would take the load over it?"
+          },
+          {
+           "v": 0,
+           "say": "Box 4: the load after a box is never 0. The box itself is on the trolley."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "box 5 (20 kg): fits?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Box 5: add its 20 kg to the load before it, and compare the sum with the plate."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "box 5: trips sent",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Box 5: the number of trips sent goes up only when step 4 runs. Did it run for this box?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "box 5: load after",
+         "a": 80,
+         "u": "kg",
+         "t": [
+          {
+           "v": 20,
+           "say": "Box 5: was the trolley empty when this box came? Look at the load before it."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "box 6 (70 kg): fits?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Box 6: add its 70 kg to the load before it, and compare the sum with the plate."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "box 6: trips sent",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Box 6: the number of trips sent goes up only when step 4 runs. Did it run for this box?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "box 6: load after",
+         "a": 70,
+         "u": "kg",
+         "t": [
+          {
+           "v": 150,
+           "say": "Box 6: compare this load with the plate. What do the steps do with a box that would take the load over it?"
+          },
+          {
+           "v": 0,
+           "say": "Box 6: the load after a box is never 0. The box itself is on the trolley."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "box 7 (30 kg): fits?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Box 7: add its 30 kg to the load before it, and compare the sum with the plate."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "box 7: trips sent",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Box 7: the number of trips sent goes up only when step 4 runs. Did it run for this box?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "box 7: load after",
+         "a": 100,
+         "u": "kg",
+         "t": [
+          {
+           "v": 30,
+           "say": "Box 7: was the trolley empty when this box came? Look at the load before it."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "box 8 (40 kg): fits?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Box 8: add its 40 kg to the load before it, and compare the sum with the plate."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "box 8: trips sent",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Box 8: the number of trips sent goes up only when step 4 runs. Did it run for this box?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "box 8: load after",
+         "a": 40,
+         "u": "kg",
+         "t": [
+          {
+           "v": 140,
+           "say": "Box 8: compare this load with the plate. What do the steps do with a box that would take the load over it?"
+          },
+          {
+           "v": 0,
+           "say": "Box 8: the load after a box is never 0. The box itself is on the trolley."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "trips in all, with the last one",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "That is the number of trips sent while boxes were still in the row. Read the end of step 5."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "box",
+        "load before",
+        "fits?",
+        "trips sent",
+        "load after"
+       ],
+       "rows": [
+        [
+         "30",
+         "0",
+         "yes",
+         "0",
+         "30"
+        ],
+        [
+         "50",
+         "30",
+         "yes",
+         "0",
+         "80"
+        ],
+        [
+         "40",
+         "80",
+         "yes",
+         "0",
+         "120"
+        ],
+        [
+         "60",
+         "120",
+         "no",
+         "1",
+         "60"
+        ],
+        [
+         "20",
+         "60",
+         "yes",
+         "1",
+         "80"
+        ],
+        [
+         "70",
+         "80",
+         "no",
+         "2",
+         "70"
+        ],
+        [
+         "30",
+         "70",
+         "yes",
+         "2",
+         "100"
+        ],
+        [
+         "40",
+         "100",
+         "no",
+         "3",
+         "40"
+        ]
+       ]
+      }
+     ],
+     "why": "The load before a box is the load after the box above it, so the site does not ask for it.",
+     "rule": "One mark for boxes 3 and 4, one for boxes 5 and 6, and one for boxes 7 and 8 with the trips in all."
+    },
+    {
+     "say": "The rule of the worked example, and what its model of a box left out",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Its weight.** In the worked example every box was 1 box, so 8 boxes were 1 trip. For this trolley a box is a weight, and the same 8 boxes take 4 trips. A rule is only as good as its model.",
+       "f": [
+        {
+         "k": "num",
+         "l": "trips by the rule of the worked example",
+         "a": 1,
+         "t": [
+          {
+           "v": 4,
+           "say": "That is what the steps of this question give. The worked example only counted boxes: how many went on one trip?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The step that puts the fridge on, and the step that the cousins lack",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The step that is missing.** Such as: “If a box alone is over 120 kg, do not load it. Put it aside for the movers.” It must come before the box goes on, and it must say what happens to the box.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the step that puts it on the trolley",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Step 3 does its job: the fridge is too heavy, so its test fails. Follow the steps from there."
+          },
+          {
+           "v": 2,
+           "say": "Step 2 only takes the fridge from the row. Follow the steps from there."
+          },
+          {
+           "v": 5,
+           "say": "Step 5 only asks whether boxes are left. The fridge is on the trolley before that."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The steps test whether a box fits beside the load. They never test whether it fits at all, so step 4 starts a new trip with 150 kg on a plate for 120 kg."
+    }
+   ],
+   "tag": "the boxes",
+   "keeps": "the trolley and its steps"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The same eight boxes in three trips",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "own",
+         "l": "your eight weights in the order in which they go up, trip 1 first",
+         "n": 8,
+         "sim": "trolley",
+         "want": {
+          "same": true,
+          "trips": 3
+         },
+         "tell": "{says}.",
+         "a": [
+          "70",
+          "50",
+          "60",
+          "40",
+          "20",
+          "40",
+          "30",
+          "30"
+         ],
+         "d": "one that works: 70, 50, 60, 40, 20, 40, 30, 30"
+        }
+       ]
+      },
+      {
+       "pt": "**Every box goes up once, and no trip is over 120 kg.** Add up each of your trips to check. Such as: 70 + 50, then 60 + 40 + 20, then 40 + 30 + 30. Other answers are right too."
+      }
+     ],
+     "p": "a",
+     "why": "The site loads your eight boxes by the steps of question 5, in the order in which you typed them. The order is yours to choose: the steps never said that the row must stay as it came."
+    },
+    {
+     "say": "Whether two trips can ever be enough",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The reason, with numbers.** The eight boxes weigh 340 kg in all. Two trips carry at most 2 × 120 = 240 kg, so no order of the boxes does it in two.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "two trips can be enough",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Add up the weights of all eight boxes. How much can two trips carry at the most?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the order",
+   "keeps": "eight boxes and the plate"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 4,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "What each model says",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "curtain rod: model 1 says",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "For the rod, model 1 knows nothing of the day. It compares 2.4 m with the height of the lift."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "curtain rod: model 2 says",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "For the rod, model 2 does not look at the height. Which length of the lift does it keep?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "sofa: model 1 says",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "For the sofa, model 1 has one question: is 2.4 m more than the height of the lift?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "sofa: model 2 says",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "For the sofa, model 2 keeps one size only: 2.4 m. To this model, the sofa is as thin as the rod."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "model 1 says",
+        "model 2 says",
+        "on the day"
+       ],
+       "rows": [
+        [
+         "curtain rod",
+         "cannot",
+         "can",
+         "it rides"
+        ],
+        [
+         "sofa",
+         "cannot",
+         "can",
+         "it does not go in"
+        ]
+       ]
+      }
+     ],
+     "why": "Each model gives one answer for both things, because each sees only a length of 2.4 m."
+    },
+    {
+     "say": "The two answers that the day proved wrong, and what each model left out",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Model 1 left out** the width and the depth of the lift. It kept the height only, so it cannot see that a long thing may be tilted.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "model 1 was proved wrong",
+         "o": [
+          "for the curtain rod",
+          "for the sofa"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Model 1 says “cannot” for the sofa, and the sofa did not go in. Look at its other answer."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Model 2 left out** the width and the height of the thing. It took the sofa to be as thin as a line.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "model 2 was proved wrong",
+         "o": [
+          "for the curtain rod",
+          "for the sofa"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Model 2 says “can” for the rod, and the rod did ride. Compare its other answer with the day."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The model with the right answer for the sofa, and its reason",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Right answer, wrong reason.** Model 1 says that the sofa cannot go in because 2.4 m is more than the height of the lift. By the same reason the rod could not ride, and it did. The sofa stays out because it is also wide and tall.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the model with the right answer for the sofa",
+         "o": [
+          "model 1",
+          "model 2"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Model 2 says that the sofa can go in. On the day it did not."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "its reason is right",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Try the same reason on the curtain rod. What did the day show?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the model",
+   "keeps": "one lift, and 2.4 metres"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Translate",
+   "marks": 4,
+   "page": 4,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The four notes of #10-07",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the flat above",
+         "a": [
+          "#11-07",
+          "11-07"
+         ],
+         "d": "#11-07",
+         "t": [
+          {
+           "v": "#09-07",
+           "say": "The first number of a door is its floor. Is this flat higher up or lower down?"
+          },
+          {
+           "v": "09-07",
+           "say": "The first number of a door is its floor. Is this flat higher up or lower down?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the flat below",
+         "a": [
+          "#09-07",
+          "09-07"
+         ],
+         "d": "#09-07",
+         "t": [
+          {
+           "v": "#11-07",
+           "say": "Floors are numbered from the ground up. On which floor is this flat?"
+          },
+          {
+           "v": "11-07",
+           "say": "Floors are numbered from the ground up. On which floor is this flat?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "beside it: the flat before it in the row",
+         "a": [
+          "#10-06",
+          "10-06"
+         ],
+         "d": "#10-06",
+         "t": [
+          {
+           "v": "#10-08",
+           "say": "That flat comes after it in the row. The second number of a door counts along the row."
+          },
+          {
+           "v": "10-08",
+           "say": "That flat comes after it in the row. The second number of a door counts along the row."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "beside it: the flat after it in the row",
+         "a": [
+          "#10-08",
+          "10-08"
+         ],
+         "d": "#10-08",
+         "t": [
+          {
+           "v": "#10-06",
+           "say": "That flat comes before it in the row. Count along the row the other way."
+          },
+          {
+           "v": "10-06",
+           "say": "That flat comes before it in the row. Count along the row the other way."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "One floor up and one floor down with the same second number, and one step each way along the row: #11-07, #09-07, #10-06 and #10-08."
+    },
+    {
+     "say": "The rule for the flat on floor f, flat u",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "above it: floor",
+         "a": [
+          "f+1",
+          "1+f"
+         ],
+         "d": "f + 1",
+         "t": [
+          {
+           "v": "f-1",
+           "say": "That is the floor below it. Floors are numbered from the ground up."
+          },
+          {
+           "v": "f",
+           "say": "That is its own floor. The flat above is on another floor."
+          },
+          {
+           "v": "11",
+           "say": "That is right for #10-07 only. Write the floor with f, so that the rule works for every flat."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "above it: flat",
+         "a": [
+          "u"
+         ],
+         "d": "u",
+         "t": [
+          {
+           "v": "u+1",
+           "say": "The flat above stands right over this one, in the same place in its row."
+          },
+          {
+           "v": "7",
+           "say": "That is the place of #10-07 in its row. The rule must work for any flat u."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "beside it: the flat before it in the row",
+         "a": [
+          "u-1"
+         ],
+         "d": "u − 1",
+         "t": [
+          {
+           "v": "u+1",
+           "say": "That is the flat after it. This blank is for the flat before it in the row."
+          },
+          {
+           "v": "6",
+           "say": "That is the neighbour of #10-07. Write it with u."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "beside it: the flat after it in the row",
+         "a": [
+          "u+1",
+          "1+u"
+         ],
+         "d": "u + 1",
+         "t": [
+          {
+           "v": "u-1",
+           "say": "That is the flat before it. This blank is for the flat after it in the row."
+          },
+          {
+           "v": "8",
+           "say": "That number is right for #10-07 alone. Write it with u."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Above: floor f + 1, flat u. Below: floor f − 1, flat u. Beside: flats u − 1 and u + 1, on floor f."
+    },
+    {
+     "say": "At the edges of the block",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "notes that #12-08 writes",
+         "a": 2,
+         "t": [
+          {
+           "v": 4,
+           "say": "The rule gives four flats. Check each one: is there a floor 13, or a flat 9 in a row?"
+          },
+          {
+           "v": 3,
+           "say": "#12-08 is at the top of the block and at the end of its row. Check each of the four flats that the rule gives."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "flats in the block that write only two notes",
+         "a": 4,
+         "t": [
+          {
+           "v": 36,
+           "say": "That counts every flat at an edge of the block. Most of them still have three neighbours."
+          },
+          {
+           "v": 1,
+           "say": "#12-08 is one of them. Where else in the block does the rule point at nothing twice?"
+          },
+          {
+           "v": 2,
+           "say": "The top floor has two such flats. Look at the bottom floor as well."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Only the four corner flats write two notes: #01-01, #01-08, #12-01 and #12-08. A rule needs a line for its edges."
+    },
+    {
+     "say": "Another grid in which the same rule finds a neighbour",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Another grid.** Such as: the seats of a cinema, the desks of a classroom, the squares of a chessboard, the cells of a spreadsheet, the pixels of a picture. The mark is for rows and columns in which a neighbour is one step up, down, left or right."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "the setting",
+   "keeps": "a pattern, then a rule"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The job, worked out from its parts",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A barbecue at the park.** The pit, the charcoal and the chicken give it away. Any title that names a barbecue earns the mark."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The part that is missing under AFTER",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Clearing up.** Such as: put out the charcoal, clean the pit and take the rubbish away. A cut into parts is finished only when the parts together make the whole job."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The two parts of BEFORE THE DAY that cannot go on side by side",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The reason.** The chicken must be bought before it can be marinated, so one part waits for the other. Booking the pit waits for neither, so it can go on beside them.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the two parts",
+         "o": [
+          "book and buy",
+          "book and marinate",
+          "buy and marinate"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Booking the pit and buying the food need nothing from each other. Two people could do them on the same afternoon."
+          },
+          {
+           "v": 1,
+           "say": "The pit and the chicken do not meet before the day. Which part needs something that another part brings?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "parts with one job each"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Three places where a stranger must ask or guess",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Three places.** “A few times”: how many? “Agak-agak, up to the first joint of your finger”: how much water, and whose finger? “Until done”: how long, or how can anyone tell?"
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Steps for a stranger who cooks 2 cups",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A number in each step.** Such as: 1. Wash 2 cups of rice 3 times. 2. Add 3 cups of water.",
+       "f": [
+        {
+         "k": "num",
+         "l": "cups of water for 2 cups of rice",
+         "a": 3,
+         "t": [
+          {
+           "v": 1.5,
+           "say": "That is the water for one cup of rice. The stranger cooks 2 cups."
+          },
+          {
+           "v": 2,
+           "say": "Each cup of rice takes 1½ cups of water, not one."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**A test, and the steps in order.** Such as: 3. Heat until the water boils. 4. Turn the heat to low and cook for 12 minutes. “Until the water boils” is a test that a stranger can see."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The words of Grandma's that the rice cooker's test stands for",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "her words",
+         "o": [
+          "a few times",
+          "agak-agak",
+          "up to the first joint",
+          "until done"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The cooker does not measure the water that goes in. Its test is made at the other end of the cooking."
+          },
+          {
+           "v": 2,
+           "say": "The cooker does not measure the water that goes in. What does it do when the test is met?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The cooker turns a judgement into a test that a machine can make: is the pot hotter than boiling water?"
+    }
+   ],
+   "tag": "the reader",
+   "keeps": "steps for a pot of rice"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 9,
+   "page": 5,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "How decomposition could be used to plan this program",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What decomposition does here.** The job of the program is broken into smaller parts, and each part can be planned, written and tested by itself."
+      },
+      {
+       "pt": "**Parts that fit the scenario.** Such as: take in the sign-ups, check each one, make the teams, share the teams out over the 4 void decks, print a list for each team."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "A detail that a sign-up leaves out, and why this is an abstraction",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A detail that is left out.** Such as: the flat number, the exact age, the height, the job or the hobbies of a resident."
+      },
+      {
+       "pt": "**Why this is not a mistake.** The detail does not change which team a resident joins, so the sign-up is simpler and still answers the question. To put an adult in each team, the age group is enough."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "How pattern recognition could help, with the sign-ups of 3 years",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A pattern to look for.** Such as: the same residents sign up each year, some blocks send many more people than others, or a steady share of those who sign up do not come."
+      },
+      {
+       "pt": "**How it helps.** Such as: the program plans for the number that usually comes, sends more teams to the void decks that took longest, or keeps neighbours who came together in one team."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "An algorithm that makes teams of 6, with at least one adult in each",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The adults first.** Such as: 1. Split the sign-ups into adults and others. 2. Put one adult in each of the 20 teams."
+      },
+      {
+       "pt": "**Then the rest, with a step that repeats.** Such as: 3. Take the next resident from the list, and add this person to the first team that has fewer than 6 people. 4. Repeat step 3 until the list is empty."
+      },
+      {
+       "pt": "**The cases that do not fit.** Such as: say what happens when there are fewer than 20 adults, or when the number of sign-ups does not divide by 6."
+      }
+     ],
+     "p": "d"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "One more field for the label, and what the other one can do",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A choice with its reason.** Either field earns the mark if you say whose question it answers: the weight for the cousins who load the trolley, or “open tonight” for Grandma."
+      },
+      {
+       "pt": "**What the one who goes without can do.** Such as: the cousins weigh each box on a bathroom scale as they load, or Grandma puts a red sticker on the boxes for tonight. A label is a model for one question, and the other question needs its own way."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Compare",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "What the three customs share, and the two ideas that found it",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the two ideas",
+         "o": [
+          "decomposition and pattern recognition",
+          "decomposition and abstraction",
+          "decomposition and algorithmic design",
+          "pattern recognition and abstraction",
+          "pattern recognition and algorithmic design",
+          "abstraction and algorithmic design"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Nothing was cut into parts here. One of your two ideas is at work, and the other is not."
+          },
+          {
+           "v": 1,
+           "say": "Nothing was cut into parts. One of your two ideas is right: which idea looked across the three households?"
+          },
+          {
+           "v": 4,
+           "say": "No steps were written here. One of your two ideas is at work, and the other is not."
+          },
+          {
+           "v": 5,
+           "say": "No steps were written. One of your two ideas is right: which idea looked across the three households?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What is the same.** Each household does something at the door before it moves in, to wish for a good life in the new home. To see it, you look for what is alike in the three, and you leave out the pineapple, the milk and the prayer."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "A pattern or a proof, and what would settle it",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the finding is",
+         "o": [
+          "a pattern",
+          "a proof"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Twenty ways are not all the ways. What about the ways that the cousin did not try?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What would settle it.** A reason that covers every way at once, as in question 6(b): if the boxes weigh more than four trips can carry, five is the fewest. Or a search that tries every way, which a program can do for a short row."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "Decomposition means doing the parts one after another.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Decomposition means cutting a job into parts. Parts that do not wait for each other can go on side by side."
+    }
+   ]
+  },
+  {
+   "say": "The best model keeps every detail.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The best model keeps only what changes the answer to its question. A model with every detail is as hard to think about as the thing itself."
+    }
+   ]
+  },
+  {
+   "say": "An algorithm must be written in a programming language.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "An algorithm is a set of steps that need no asking. It can be written in plain words, as the steps for the trolley are, or drawn as a flowchart."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.3.3",
+   "label": "Blk B2 #03-03 · Loops",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The idea that finds the step that repeats",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the idea",
+         "o": [
+          "decomposition",
+          "pattern recognition",
+          "abstraction",
+          "algorithmic design"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "Writing the loop is algorithmic design. The question asks for the idea that notices the repeat first."
+          },
+          {
+           "v": 0,
+           "say": "Decomposition would cut the job into different parts. Here one step comes back again and again."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Pattern recognition finds what repeats. The loop then writes it once."
+    }
+   ]
+  },
+  {
+   "from": "B2.3.4",
+   "label": "Blk B2 #03-04 · Functions",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The idea at work when `plural` is called without reading its body",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the idea",
+         "o": [
+          "decomposition",
+          "pattern recognition",
+          "abstraction",
+          "algorithmic design"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Cutting a program into functions is decomposition. Here the point is what the caller need not know."
+          },
+          {
+           "v": 3,
+           "say": "The steps are inside the body, and the caller does not read them. Which idea lets the caller do without?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Abstraction: the caller keeps the name, the parameters and the return value, and leaves out the body."
+    }
+   ]
+  },
+  {
+   "from": "A2.3.3",
+   "label": "Blk A2 #03-03 · Packet switching",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The idea behind packets with numbers, and what the numbers tell the receiver",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**What the numbers tell.** The order in which to put the packets together again, and whether a packet is missing.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the idea",
+         "o": [
+          "decomposition",
+          "pattern recognition",
+          "abstraction",
+          "algorithmic design"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The receiver compares nothing. Look at what is done to the long message before it is sent."
+          },
+          {
+           "v": 2,
+           "say": "No detail of the message is left out: every part of it is sent."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

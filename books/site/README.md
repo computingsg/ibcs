@@ -3,7 +3,7 @@
 `../index.html` is the only page. `boot.js` runs first and hides the landing page when the address has `?u=`.
 `book.js` then draws either the landing page or the page of one flat or block party, from the files in `data/`.
 `book.css` is the look of the book on a screen. `sims.js` follows the printed sorts, searches and recursive
-functions step by step, `fresh.js` makes the fresh questions, and `labs.js` holds the labs. Nothing here is
+functions step by step, and loads the trolley of flat B1.1.2 by the steps on its page, `fresh.js` makes the fresh questions, and `labs.js` holds the labs. Nothing here is
 built: the files are served as they are.
 
 A flat's page has up to three views, as tabs under its title: `?u=B2.4.2` marks the book, `?u=B2.4.2&do=fresh`

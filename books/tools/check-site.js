@@ -17,6 +17,8 @@
    6. site/sims.js, the printed code written again for the browser, does what the printed Python does:
       tools/printed.py runs the printed lines themselves on rows, corridors and numbers made up here.
       Each example answer to "a row of your own" does what its blank asks for.
+      A flat without code prints its steps in words. There the model that made the numbers of its pages
+      stands in for the printed Python: code/moving_model.py for the trolley of B1.1.2.
    7. site/fresh.js, the fresh questions: every question of every kind is made here, one by one. Each must
       follow the plan of the question that it practises (landing, form and dial), keep to rules 4 and 5, and
       show the listings as the pages print them. The text boxes of one part have one width, so that a wider
@@ -406,6 +408,31 @@ if (SIMS.count.hasRepeat(g1.sheet).looks !== g1.worked.repeat_sheet || SIMS.coun
 { const t = SIMS.calls.plates(g5.tree.first[0], g5.tree.first[1]); if (t.calls !== g5.tree.calls) fail('site/sims.js: the tree of plates differs from the page'); }
 { const t = SIMS.calls.side(g5.tray.a, g5.tray.b); if (t.calls.length !== g5.tray.calls || !same(t.calls[1], g5.tray.second)) fail('site/sims.js: side(21, 15) differs from the page'); }
 console.log(`site/sims.js does what the printed Python does: ${work.rows.length} rows through three sorts, pass by pass and pair by pair; ${work.searches.length} searches by four listings; ${work.dishes.length} lists of dishes; ${work.turns.length + work.loops.length} runs of the loops; ${work.tiers.length + work.words.length} runs of the five functions that print; ${work.mores.length + work.sides.length + work.plates.length + work.chains.length} calls of the three that return a value`);
+// The trolley of flat B1.1.2 is loaded by steps that the page prints in words. code/moving_model.py made the numbers of
+// that page, so it stands in for the printed Python: box by box, the trip that each box rides on and the load after it.
+{
+  const g = read('typeset/gen/b1-0102.json');
+  if (!same(SIMS.steps.trolley, { plate: g.q5.plate, boxes: g.q5.row })) fail('site/sims.js: the plate and the boxes of the trolley are not those of the page of B1.1.2');
+  let s2 = 20261231;   // a seed of its own, so that the rows made up for the other sections stay as they were
+  const r2 = n => { s2 = (s2 * 1103515245 + 12345) % 2147483648; return Math.floor(s2 / 2147483648 * n); };
+  const loads = [[g.q5.row, g.q5.plate], [g.q5.row.concat([g.q5.fridge]), g.q5.plate], [[], g.q5.plate], [[g.q5.fridge], g.q5.plate]];
+  for (let i = 0; i < 600; i++) {   // weights in tens of kilograms; every fourth row has boxes that are too heavy for the plate, every fifth has another plate
+    const len = r2(11), row = [];
+    for (let j = 0; j < len; j++) row.push(10 * (1 + r2(i % 4 ? 12 : 16)));
+    loads.push([row, i % 5 ? g.q5.plate : 10 * (6 + r2(12))]);
+  }
+  const code = 'import json, sys\nsys.path.insert(0, sys.argv[1])\nimport moving_model as m\nout = []\nfor row, plate in json.load(sys.stdin):\n    rec, trips = m.as_they_come(row, plate)\n    out.append([trips, [r["sent"] for r in rec], [r["after"] for r in rec]])\nprint(json.dumps(out))\n';
+  let model;
+  try { model = JSON.parse(execFileSync('python3', ['-c', code, path.join(books, 'code')], { input: JSON.stringify(loads), encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['pipe', 'pipe', 'pipe'] })); }
+  catch (e) { fail('code/moving_model.py: ' + String(e.stderr || e.message).trim().split('\n').pop()); }
+  loads.forEach(([row, plate], i) => {
+    const trips = SIMS.steps.asTheyCome(row, plate), sent = [], after = [];
+    trips.forEach((trip, t) => { let load = 0; trip.forEach(box => { load += box; sent.push(t); after.push(load); }); });
+    if (!same([trips.length, sent, after], model[i])) fail('site/sims.js, the trolley with a plate of ' + plate + ' kg and the boxes ' + row.join(', ') + ': the page gives ' + JSON.stringify([trips.length, sent, after]) + ', and the model gives ' + JSON.stringify(model[i]));
+  });
+  if (SIMS.trolley(g.q5.row).trips !== 4 || SIMS.trolley(g.q5.row.slice(1)).same || SIMS.trolley(g.q5.row.map((x, i) => i ? x : x + 10)).same) fail('site/sims.js: the trolley does not tell the row of the page from another row');
+  console.log(`site/sims.js loads the trolley of B1.1.2 as code/moving_model.py does: ${loads.length} rows of boxes, trip by trip and load by load`);
+}
 
 // ---------- 7. the fresh questions ----------
 const FRESH = require(path.join(books, 'site', 'fresh.js'));

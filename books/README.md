@@ -6,9 +6,8 @@ estate, and a learner practises it by changing one thing at a time and by lookin
 points of view.
 
 **What exists today:** a blueprint of all 112 flats, the design of the pages, the booklets of the five
-floors of Blk B2 and of floor 01 of Blk B1, two typeset samples, and the pages on the site that mark the
-five floors of Blk B2. Every flat has fresh
-questions there as well, and floor 04 has two labs.
+floors of Blk B2 and of floor 01 of Blk B1, two typeset samples, and the pages on the site that mark all six. Every flat of Blk B2
+has fresh questions there as well, and its floor 04 has two labs.
 
 - [Blk B1, floor 01: Approaches](booklets/same-same-but-different-blk-b1-floor-01.pdf): 37 pages. Four flats
   (B1.1.1 writing a problem specification, B1.1.2 the four big ideas of computational thinking and B1.1.3
@@ -16,7 +15,7 @@ questions there as well, and floor 04 has two labs.
   that mixes them, a key plan for each of the five, and the same front and last pages. The flats and the
   party are 28 pages of practice, on one paper for both levels. No page of this floor prints code: its
   counts, tables and traces come from models in `code/`, and its flowcharts are drawn from charts written
-  as data. Its pages on the site are not open yet.
+  as data. Its pages on the site mark the book.
 - [Blk B2, floor 01: Fundamentals](booklets/same-same-but-different-blk-b2-floor-01.pdf): 35 pages. Four flats of
   six pages (B2.1.1 variables, data types and scope, B2.1.2 strings, B2.1.3 exceptions and B2.1.4 debugging),
   the block party that mixes them, a key plan for each of the five, and the same front and last pages as the
@@ -52,7 +51,8 @@ The QR code on a flat opens that flat's page on the site, such as
 [computing.sg/ibcs/books/?u=B2.4.2](https://computing.sg/ibcs/books/?u=B2.4.2). The learner types what is
 written in the book, and the page marks it: see [The site](#the-site). The five floors of Blk B2 are open,
 each with its flats and its block party: floors 01, 02 and 03 (four flats each), floor 04 (five flats) and
-floor 05 (one flat). Every flat also has fresh questions, and two flats of floor 04 have a lab.
+floor 05 (one flat). Every flat of Blk B2 also has fresh questions, and two flats of its floor 04 have a lab.
+Floor 01 of Blk B1 is open too, with its four flats and its block party.
 [computing.sg/ibcs/books/](https://computing.sg/ibcs/books/) takes a door code and lists the samples and each
 booklet whose pages on the site are live.
 
@@ -129,7 +129,7 @@ This needs Node, Python 3, a JDK, [Typst](https://typst.app) 0.15, curl and sha2
    and the same for a block party. It checks that every key plan takes one page, and prints how many
    millimetres are left at the foot of each page.
 6. `node books/tools/check-site.js` compares the site's marking data with the plans, and runs `site/sims.js`
-   against the printed Python.
+   against the printed Python, and its trolley of flat B1.1.2 against `code/moving_model.py`.
 
 Typst writes the time into every PDF, so the build ends with `python3 books/tools/keep-unchanged.py`: it puts
 back each sample and each booklet whose pages look the same as before.

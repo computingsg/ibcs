@@ -1,0 +1,1269 @@
+{
+ "v": 1,
+ "kind": "party",
+ "code": "B1.1",
+ "door": "B1-01",
+ "block": "B1",
+ "floor": 1,
+ "title": "Floor 01, all together",
+ "pages": 2,
+ "time": {
+  "sl": "30 minutes",
+  "hl": "30 minutes"
+ },
+ "marks": {
+  "sl": 20,
+  "hl": 0
+ },
+ "boxes": {
+  "sl": 130,
+  "all": 130
+ },
+ "flats": [
+  "B1.1.1",
+  "B1.1.2",
+  "B1.1.3",
+  "B1.1.4"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 1,
+   "from": [
+    "B1.1.4"
+   ],
+   "parts": [
+    {
+     "say": "Trace the wet-weather plan: one row for the start, then one row for every pass",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "row 1, before the loop: `booked` and `dry`",
+         "a": [
+          "48",
+          "0"
+         ],
+         "t": [
+          {
+           "v": [
+            "48",
+            "dry",
+            "1"
+           ],
+           "say": "In row 1 you have the row at the end of the first pass. One row comes before it, for the values that are set before the loop."
+          },
+          {
+           "v": [
+            "0",
+            "48"
+           ],
+           "say": "In row 1 two values have changed places. The columns are `booked`, `sky`, `dry`."
+          },
+          {
+           "v": [
+            "48"
+           ],
+           "say": "Row 1 has two values. Box 2 takes one in, and box 3 sets the other."
+          },
+          {
+           "v": [
+            "0"
+           ],
+           "say": "Row 1 has two values. Box 2 takes one in, and box 3 sets the other."
+          },
+          {
+           "v": [
+            "48",
+            "0",
+            "0"
+           ],
+           "say": "Row 1 comes before any look, so `sky` has no value yet. Type the two values that boxes 2 and 3 give."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B1.1.4"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "row 2: `booked`, `sky`, `dry`",
+         "a": [
+          "48",
+          "dry",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "dry",
+            "1"
+           ],
+           "say": "Every row holds every value. `booked` did not change in this pass, and row 2 still shows it."
+          },
+          {
+           "v": [
+            "48",
+            "1"
+           ],
+           "say": "Row 2 has three values. Type the look, dry or rain, between the other two."
+          },
+          {
+           "v": [
+            "48",
+            "1",
+            "dry"
+           ],
+           "say": "In row 2 two values have changed places. The columns are `booked`, `sky`, `dry`."
+          },
+          {
+           "v": [
+            "48",
+            "dry",
+            "0"
+           ],
+           "say": "In row 2 the look is dry, so box 6 says yes, and box 7 runs in this pass."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row 3: `booked`, `sky`, `dry`",
+         "a": [
+          "48",
+          "rain",
+          "0"
+         ],
+         "t": [
+          {
+           "v": [
+            "rain",
+            "0"
+           ],
+           "say": "Every row holds every value. `booked` did not change in this pass, and row 3 still shows it."
+          },
+          {
+           "v": [
+            "48",
+            "0"
+           ],
+           "say": "Row 3 has three values. Type the look, dry or rain, between the other two."
+          },
+          {
+           "v": [
+            "48",
+            "0",
+            "rain"
+           ],
+           "say": "In row 3 two values have changed places. The columns are `booked`, `sky`, `dry`."
+          },
+          {
+           "v": [
+            "48",
+            "rain",
+            "1"
+           ],
+           "say": "In row 3 the look is rain, so box 6 says no. Follow its arrow: which box does it lead to?"
+          },
+          {
+           "v": [
+            "48",
+            "rain",
+            "2"
+           ],
+           "say": "In row 3 the look is rain, so box 6 says no. Follow its arrow: which box does it lead to?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row 4: `booked`, `sky`, `dry`",
+         "a": [
+          "48",
+          "rain",
+          "0"
+         ],
+         "t": [
+          {
+           "v": [
+            "rain",
+            "0"
+           ],
+           "say": "Every row holds every value. `booked` did not change in this pass, and row 4 still shows it."
+          },
+          {
+           "v": [
+            "48",
+            "0"
+           ],
+           "say": "Row 4 has three values. Type the look, dry or rain, between the other two."
+          },
+          {
+           "v": [
+            "48",
+            "0",
+            "rain"
+           ],
+           "say": "In row 4 two values have changed places. The columns are `booked`, `sky`, `dry`."
+          },
+          {
+           "v": [
+            "48",
+            "rain",
+            "1"
+           ],
+           "say": "In row 4 the look is rain, so box 6 says no. Follow its arrow: which box does it lead to?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row 5: `booked`, `sky`, `dry`",
+         "a": [
+          "48",
+          "dry",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "dry",
+            "1"
+           ],
+           "say": "Every row holds every value. `booked` did not change in this pass, and row 5 still shows it."
+          },
+          {
+           "v": [
+            "48",
+            "1"
+           ],
+           "say": "Row 5 has three values. Type the look, dry or rain, between the other two."
+          },
+          {
+           "v": [
+            "48",
+            "1",
+            "dry"
+           ],
+           "say": "In row 5 two values have changed places. The columns are `booked`, `sky`, `dry`."
+          },
+          {
+           "v": [
+            "48",
+            "dry",
+            "0"
+           ],
+           "say": "In row 5 the look is dry, so box 6 says yes, and box 7 runs in this pass."
+          },
+          {
+           "v": [
+            "48",
+            "dry",
+            "2"
+           ],
+           "say": "`dry` is too high in row 5. Check the rows above: where does the arrow marked “no” lead from box 6?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row 6: `booked`, `sky`, `dry`",
+         "a": [
+          "48",
+          "dry",
+          "2"
+         ],
+         "t": [
+          {
+           "v": [
+            "dry",
+            "2"
+           ],
+           "say": "Every row holds every value. `booked` did not change in this pass, and row 6 still shows it."
+          },
+          {
+           "v": [
+            "48",
+            "2"
+           ],
+           "say": "Row 6 has three values. Type the look, dry or rain, between the other two."
+          },
+          {
+           "v": [
+            "48",
+            "2",
+            "dry"
+           ],
+           "say": "In row 6 two values have changed places. The columns are `booked`, `sky`, `dry`."
+          },
+          {
+           "v": [
+            "48",
+            "dry",
+            "1"
+           ],
+           "say": "In row 6 the look is dry, so box 6 says yes, and box 7 runs in this pass."
+          },
+          {
+           "v": [
+            "48",
+            "dry",
+            "3"
+           ],
+           "say": "`dry` is too high in row 6. Check the rows above: where does the arrow marked “no” lead from box 6?"
+          },
+          {
+           "v": [
+            "48",
+            "dry",
+            "2",
+            "court"
+           ],
+           "say": "Row 6 has three values. The OUTPUT has a blank of its own."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B1.1.4"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "OUTPUT",
+         "o": [
+          "court",
+          "void deck",
+          "put off"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Box 9 asks with `≥`. Read it as “at least”, and answer it with the last value of `dry` in your table."
+          },
+          {
+           "v": 2,
+           "say": "The plan writes “put off” only after two answers of no, at box 9 and at box 11. Box 9 asks with `≥`. Read it as “at least”, and answer it with the last value of `dry` in your table."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B1.1.4"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "booked",
+        "sky",
+        "dry",
+        "OUTPUT"
+       ],
+       "rows": [
+        [
+         "48",
+         "",
+         "0",
+         ""
+        ],
+        [
+         "48",
+         "dry",
+         "1",
+         ""
+        ],
+        [
+         "48",
+         "rain",
+         "0",
+         ""
+        ],
+        [
+         "48",
+         "rain",
+         "0",
+         ""
+        ],
+        [
+         "48",
+         "dry",
+         "1",
+         ""
+        ],
+        [
+         "48",
+         "dry",
+         "2",
+         "court"
+        ]
+       ]
+      }
+     ],
+     "why": "A look of rain sets `dry` back to 0, so only the dry looks in a row count. The last two looks are dry, so box 9 says yes."
+    },
+    {
+     "say": "The end of the trace",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "at the end `dry` is",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "That counts every dry look. Follow the arrow marked “no” from box 6: what does the box at its end do?"
+          },
+          {
+           "v": 1,
+           "say": "The last two looks are both dry. Box 7 runs in each of those passes."
+          },
+          {
+           "v": 0,
+           "say": "The last look is dry, so box 7 runs in the last pass."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "box 4 was asked",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "Box 4 is asked once more, when no look is left. That time the answer is no."
+          },
+          {
+           "v": 7,
+           "say": "Box 4 is asked once before each look, and once more when no look is left."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B1.1.4"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Five looks, so box 4 says yes five times and no once."
+    }
+   ]
+  },
+  {
+   "q": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 1,
+   "from": [
+    "B1.1.4",
+    "B1.1.1"
+   ],
+   "parts": [
+    {
+     "say": "The same evening in the flowchart and in the gecko's copy",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the flowchart ends with `dry` =",
+         "a": 0,
+         "t": [
+          {
+           "v": 3,
+           "say": "In the flowchart a look of rain leads to box 8. Follow the last two looks."
+          },
+          {
+           "v": 1,
+           "say": "The last look is rain. Follow the arrow marked “no” from box 6."
+          },
+          {
+           "v": 2,
+           "say": "The last look is rain. Follow the arrow marked “no” from box 6."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the flowchart: OUTPUT",
+         "o": [
+          "court",
+          "void deck",
+          "put off"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Box 11 asks whether the chairs fit at the void deck. How many are booked this Saturday?"
+          },
+          {
+           "v": 0,
+           "say": "Box 9 needs a count of at least 2 at the end. In the flowchart the last look has just run box 8."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B1.1.4"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the copy ends with `dry` =",
+         "a": 3,
+         "t": [
+          {
+           "v": 0,
+           "say": "The copy has lost box 8, so nothing sets the count back. A look of rain leaves it as it was."
+          },
+          {
+           "v": 5,
+           "say": "Only a dry look adds 1: box 7 runs when box 6 says yes."
+          },
+          {
+           "v": 2,
+           "say": "Count every dry look of this evening: in the copy none of them is set back."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "pick",
+         "l": "the copy: OUTPUT",
+         "o": [
+          "court",
+          "void deck",
+          "put off"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "In the copy the count is never set back, so box 9 sees every dry look of the evening."
+          },
+          {
+           "v": 1,
+           "say": "Answer box 9 first, with the count that the copy ends with."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "which breaks line",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line A says what counts as rain. The copy sends people to a place: which one, and under what sky at 19:00?"
+          },
+          {
+           "v": 1,
+           "say": "No chair goes to the void deck on that evening. Where does the copy send people, and under what sky at 19:00?"
+          },
+          {
+           "v": 2,
+           "say": "At the place that the copy chooses, nobody is turned away. Under what sky do they sit at 19:00?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B1.1.4",
+        "B1.1.1"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "`dry` after each look",
+        "OUTPUT"
+       ],
+       "rows": [
+        [
+         "the flowchart",
+         "1, 2, 3, 0, 0",
+         "put off"
+        ],
+        [
+         "the copy",
+         "1, 2, 3, 3, 3",
+         "court"
+        ]
+       ]
+      }
+     ],
+     "why": "The last two looks are rain. The copy still holds 3 from the first three looks, so it sends 72 chairs to the court in the rain."
+    },
+    {
+     "say": "Why the two tests did not show the fault",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**In neither test does a look of rain follow a dry look.** So whenever it rains the count is still 0, and box 8 has nothing to set back: with or without box 8 the count is the same. A test shows the fault only when rain comes after a dry look.",
+       "src": [
+        "B1.1.4"
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "the looks",
+        "`dry` in the flowchart",
+        "`dry` in the copy",
+        "OUTPUT of both"
+       ],
+       "rows": [
+        [
+         "test 1",
+         "rain, rain, dry, dry, dry",
+         "0, 0, 1, 2, 3",
+         "0, 0, 1, 2, 3",
+         "court"
+        ],
+        [
+         "test 2",
+         "rain, rain, rain, rain, rain",
+         "0, 0, 0, 0, 0",
+         "0, 0, 0, 0, 0",
+         "put off"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "What `dry` counts",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**In the flowchart: the dry looks in a row, up to the latest look. In the copy: every dry look so far, wherever it came.** The name is the same, and the meaning has changed.",
+       "src": [
+        "B1.1.4"
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ]
+  },
+  {
+   "q": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 2,
+   "from": [
+    "B1.1.3",
+    "B1.1.4",
+    "B1.1.1"
+   ],
+   "parts": [
+    {
+     "say": "The log, and what it can show",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "planned nights not in the log",
+         "a": 8,
+         "t": [
+          {
+           "v": 12,
+           "say": "That is the number of nights in the log. How many nights were planned?"
+          },
+          {
+           "v": 20,
+           "say": "That is the number of planned nights. Some of them are in the log."
+          },
+          {
+           "v": 32,
+           "say": "Take the nights in the log away from the planned nights."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B1.1.3"
+       ]
+      },
+      {
+       "pt": "**The flowchart sends the film to the court only when the last looks were dry**: box 9 needs `dry ≥ 2` at the end, so the looks at 18:30 and 19:00 were both dry. A night that was wet at 19:00 can never get into the log. The log shows how it is kept, not how often it rains.",
+       "src": [
+        "B1.1.4"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "20 planned nights less 12 in the log. Of the 8 that are missing, 5 were wet at 19:00."
+    },
+    {
+     "say": "The line that settles the drizzle, and its part of a problem specification",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Line B is about chairs. Which line says what the word “rain” means?"
+          },
+          {
+           "v": 2,
+           "say": "Line C is a promise to those who booked. Which line says what the word “rain” means?"
+          },
+          {
+           "v": 3,
+           "say": "Line D uses the word “rain”. Which line says what it means?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the part of a problem specification",
+         "o": [
+          "Problem statement",
+          "Constraints and limitations",
+          "Objectives and goals",
+          "Input specification",
+          "Output specification",
+          "Evaluation criteria"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The problem statement says what is wrong, for whom and how much. This line says how one value is found."
+          },
+          {
+           "v": 1,
+           "say": "A constraint is a limit of money, time, equipment or law. This line says what the value of `sky` may be, and how it is told."
+          },
+          {
+           "v": 2,
+           "say": "A goal says what the plan must reach. This line fixes the meaning of a value that the plan takes in."
+          },
+          {
+           "v": 4,
+           "say": "The plan writes a place. `sky` is a value that it takes in."
+          },
+          {
+           "v": 5,
+           "say": "A criterion says how to tell afterwards that the plan worked. This line fixes a meaning before the plan runs."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B1.1.1"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "`sky` is an input of the flowchart. The line says which values it may have, dry or rain, and how each is told, so two people give the same input."
+    }
+   ]
+  },
+  {
+   "q": 4,
+   "form": "Predict",
+   "marks": 4,
+   "page": 2,
+   "from": [
+    "B1.1.2",
+    "B1.1.1"
+   ],
+   "parts": [
+    {
+     "say": "One person alone, and enough hands",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "one person alone, in minutes",
+         "a": 70,
+         "t": [
+          {
+           "v": 40,
+           "say": "One person does one part at a time, so no two parts run side by side."
+          },
+          {
+           "v": 65,
+           "say": "Add up all five parts."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "with enough hands, in minutes",
+         "a": 40,
+         "t": [
+          {
+           "v": 70,
+           "say": "With enough hands, parts that do not wait for each other run side by side."
+          },
+          {
+           "v": 25,
+           "say": "The longest part is not the whole job. Parts that wait for each other make a chain: add along each chain, and the longest chain decides."
+          },
+          {
+           "v": 30,
+           "say": "The chain R, then S is not the longest. Add along the other chain too."
+          },
+          {
+           "v": 35,
+           "say": "T waits for Q, so it joins that chain."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B1.1.2"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "part",
+        "starts at minute",
+        "ends at minute"
+       ],
+       "rows": [
+        [
+         "P",
+         "0",
+         "20"
+        ],
+        [
+         "Q",
+         "20",
+         "35"
+        ],
+        [
+         "R",
+         "0",
+         "5"
+        ],
+        [
+         "S",
+         "5",
+         "30"
+        ],
+        [
+         "T",
+         "35",
+         "40"
+        ]
+       ]
+      }
+     ],
+     "why": "Alone: 20 + 15 + 5 + 25 + 5. With enough hands two chains run side by side, and the longer one decides: P, then Q, then T. From 19:00 that is 19:40, so the answer to the guess is no."
+    },
+    {
+     "say": "The longest part halved",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "with S halved the court is ready after, in minutes",
+         "a": 40,
+         "t": [
+          {
+           "v": 27.5,
+           "say": "A saving reaches the end only if the last part to end waits for the part that got faster. Does it wait for S?"
+          },
+          {
+           "v": 17.5,
+           "say": "That is when S is done. The court is ready when every part is done."
+          },
+          {
+           "v": 30,
+           "say": "Halve the minutes of S, then look at the other chain: when is it done?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B1.1.2"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "S is done at minute 17.5 now. The chain P, then Q, then T still ends at minute 40."
+    },
+    {
+     "say": "The part to halve, and the line of the card",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the part to halve",
+         "o": [
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "Halving S was tried in part (b). Which parts must all be done before the last part can end?"
+          },
+          {
+           "v": 1,
+           "say": "Halving Q helps. Another part of the same chain is longer, so half of it saves more."
+          },
+          {
+           "v": 4,
+           "say": "T takes 5 minutes, so half of it saves little. Look at the chain that T ends."
+          },
+          {
+           "v": 2,
+           "say": "R is not on the chain that ends last."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the court is then ready after, in minutes",
+         "a": 30,
+         "t": [
+          {
+           "v": 32.5,
+           "say": "That is with Q halved. Another part of the same chain is longer."
+          },
+          {
+           "v": 40,
+           "say": "Then nothing was saved. Halve a part that the last part to end waits for."
+          },
+          {
+           "v": 37.5,
+           "say": "That is with T halved. A longer part of the same chain saves more."
+          },
+          {
+           "v": 20,
+           "say": "Half of the part's minutes are saved, not all of them. Then check the other chain too: it must be done as well."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "so that line of the card is",
+         "o": [
+          "kept",
+          "broken"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Add your minutes to 19:00. “By 19:30” allows 19:30 itself."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B1.1.2",
+        "B1.1.1"
+       ]
+      },
+      {
+       "pt": "**Nothing on the longest chain waits for S.** The court is ready when P, then Q, then T are done, at minute 40. R and S are done by minute 30 anyway, so a faster S only ends earlier.",
+       "src": [
+        "B1.1.2"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "With P halved, P, then Q, then T take 10 + 15 + 5 = 30 minutes, and R, then S take 30 as well: ready at 19:30."
+    }
+   ]
+  },
+  {
+   "q": 5,
+   "form": "Exam style",
+   "marks": 5,
+   "page": 2,
+   "from": [
+    "B1.1.3",
+    "B1.1.2",
+    "B1.1.4",
+    "B1.1.1"
+   ],
+   "parts": [
+    {
+     "say": "Abstraction in the flowchart",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What the flowchart keeps or leaves out, named from this flowchart.** Such as: of each look it keeps one word, dry or rain. How hard it rains, the wind, the forecast and who booked are left out.",
+       "src": [
+        "B1.1.2"
+       ]
+      },
+      {
+       "pt": "**What that makes possible.** Such as: anybody can decide in the same way from five looks, with one count and two questions. A definition of abstraction alone earns no mark.",
+       "src": [
+        "B1.1.3"
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "A trace table of your own, and the output",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "your `dry` column, from top to bottom",
+         "a": [
+          "0",
+          "0",
+          "1",
+          "2",
+          "0",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "0",
+            "1",
+            "2",
+            "0",
+            "1"
+           ],
+           "say": "Your column starts at the end of the first pass. The top row is the one before the loop, with the value that box 3 sets."
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "1",
+            "2",
+            "0"
+           ],
+           "say": "A row is missing at the bottom. There are five looks, and every pass has its row."
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "1",
+            "2",
+            "2",
+            "3"
+           ],
+           "say": "Some values are too high. Follow the arrow marked “no” from box 6: what does the box at its end do?"
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "0",
+            "0",
+            "1",
+            "0"
+           ],
+           "say": "Box 6 asks whether the look is dry. Box 7 runs when the answer is yes."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "at the end `dry` is",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "That counts every dry look. Follow the arrow marked “no” from box 6."
+          },
+          {
+           "v": 2,
+           "say": "The fourth look is rain. What does that pass do to the count?"
+          },
+          {
+           "v": 0,
+           "say": "The last look is dry, so box 7 runs in the last pass."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B1.1.4"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "OUTPUT",
+         "o": [
+          "court",
+          "void deck",
+          "put off"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Box 11 asks with `≤`. Read it as “at most”: is the number of chairs booked at most that number?"
+          },
+          {
+           "v": 0,
+           "say": "Box 9 needs a count of at least 2 at the end. Check the last rows of your `dry` column."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B1.1.1"
+       ]
+      },
+      {
+       "pt": "**Your table has a column for each of `booked`, `sky` and `dry`, a place for the output, and a first row for the start.**",
+       "src": [
+        "B1.1.4"
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "booked",
+        "sky",
+        "dry",
+        "OUTPUT"
+       ],
+       "rows": [
+        [
+         "60",
+         "",
+         "0",
+         ""
+        ],
+        [
+         "60",
+         "rain",
+         "0",
+         ""
+        ],
+        [
+         "60",
+         "dry",
+         "1",
+         ""
+        ],
+        [
+         "60",
+         "dry",
+         "2",
+         ""
+        ],
+        [
+         "60",
+         "rain",
+         "0",
+         ""
+        ],
+        [
+         "60",
+         "dry",
+         "1",
+         "void deck"
+        ]
+       ]
+      }
+     ],
+     "why": "Box 9 says no, because the count is 1. Box 11 says yes, because 60 is at most 60."
+    }
+   ]
+  }
+ ]
+}
