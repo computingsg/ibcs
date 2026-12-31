@@ -4766,7 +4766,7 @@
   [3, 4, 5, 6, 8, 12, 24, 48].forEach(function (h) { CALLS4.push([1, h]); });
   [4, 5, 6, 7, 8].forEach(function (l) { CALLS4.push([l, 1]); });
   [[1, 1], [2, 3], [2, 6], [2, 12], [3, 2], [3, 4], [3, 24], [4, 2], [4, 8], [5, 3], [5, 12], [6, 2], [6, 5]].forEach(function (c) { CALLS4.push(c); });
-  var LINE3_IN = ['the first call of `plural` only', 'the second call of `plural` only', 'both calls of `plural`', 'neither call of `plural`'];
+  var LINE3_IN = ['the first call of plural only', 'the second call of plural only', 'both calls of plural', 'neither call of plural'];   // options are plain text: a backtick would show
   var WORDS4 = ['"lift"', '"hour"', '"lifts"', '"hours"'];
   kind('B2.3.4', {
     id: 'call', q: 1, land: 1, form: 'Trace', tag: 'the call', keeps: 'the two functions of the first page', list: CALLS4,

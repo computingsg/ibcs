@@ -5,9 +5,9 @@ Plans and sample pages for a workbook series that goes with this site. The worki
 estate, and a learner practises it by changing one thing at a time and by looking at it from other people's
 points of view.
 
-**What exists today:** a blueprint of all 112 flats, the design of the pages, the booklets of four floors,
-two typeset samples, and the pages on the site that mark all four. Floors 01, 02 and 04 have fresh
-questions there as well, and floor 04 has two labs.
+**What exists today:** a blueprint of all 112 flats, the design of the pages, the booklets of the five
+floors of Blk B2, two typeset samples, and the pages on the site that mark all five. Floors 01 to 04 have
+fresh questions there as well, and floor 04 has two labs.
 
 - [Blk B2, floor 01: Fundamentals](booklets/same-same-but-different-blk-b2-floor-01.pdf): 35 pages. Four flats of
   six pages (B2.1.1 variables, data types and scope, B2.1.2 strings, B2.1.3 exceptions and B2.1.4 debugging),
@@ -30,6 +30,11 @@ questions there as well, and floor 04 has two labs.
   B2.4.5 tracing recursive algorithms, the last two HL only), the block party that mixes them, a key plan for
   the teacher for each of the six, and a page on how the booklet was made. The flats and the party are 36
   pages of practice. It is set for printing on both sides: every flat starts on a left-hand page.
+- [Blk B2, floor 05: Files](booklets/same-same-but-different-blk-b2-floor-05.pdf): 14 pages. One flat of six
+  pages (B2.5.1 reading and writing files), a block party, a key plan for each of the two, and the same front
+  and last pages. A floor with one flat has nothing to mix, so this party is the mixed review of the whole
+  block: its questions draw on all five floors, with 19 marks for both levels and 6 more for HL. Its pages
+  on the site mark the book.
 - [Linear and binary search](sample/same-same-but-different-sample-pages.pdf) (B2.4.2): twelve pages. A flat of
   eight pages with code in Python and Java, the opener of its block, a guide to the estate and the teacher's key plan.
 - [Polling or interrupts?](sample/same-same-but-different-sample-flat-a1-0304.pdf) (A1.3.4): five pages. A flat of
@@ -37,9 +42,10 @@ questions there as well, and floor 04 has two labs.
 
 The QR code on a flat opens that flat's page on the site, such as
 [computing.sg/ibcs/books/?u=B2.4.2](https://computing.sg/ibcs/books/?u=B2.4.2). The learner types what is
-written in the book, and the page marks it: see [The site](#the-site). Four floors of Blk B2 are open, each
-with its flats and its block party: floors 01, 02 and 03 (four flats each) and floor 04 (five flats).
-The flats of all four floors also have fresh questions, and two flats of floor 04 have a lab.
+written in the book, and the page marks it: see [The site](#the-site). The five floors of Blk B2 are open,
+each with its flats and its block party: floors 01, 02 and 03 (four flats each), floor 04 (five flats) and
+floor 05 (one flat). The flats of floors 01 to 04 also have fresh questions, and two flats of floor 04 have
+a lab.
 [computing.sg/ibcs/books/](https://computing.sg/ibcs/books/) takes a door code and lists the samples and each
 booklet whose pages on the site are live.
 
@@ -153,7 +159,9 @@ the door code, types what is in the book and presses Check.
   nudge and not a lock: the data files are public, and anyone can read them.
 - **Double confirm.** The page adds up the marks by landing, and sets them against the flat's "I can" lines.
   A flat's window lights when its stairs are marked. A block party says which flat each mark came from, and
-  the window of a flat lights there only when every mark from that flat is won.
+  the window of a flat lights there only when every mark from that flat is won. The party of a top floor with
+  one flat mixes the whole block (floor 05 of Blk B2): it has a window for each floor in place of one for
+  each flat, and a floor's window lights when every mark from the flats of that floor is won.
 - **Fresh questions.** A flat's page has a second tab, "Fresh questions". Each kind follows one question of
   the stairs whose answer the page can mark: the same idea with new values, and the same landing, form and
   dial as in the plan. The page makes a question from its number alone, so No. 7 of a kind is the same

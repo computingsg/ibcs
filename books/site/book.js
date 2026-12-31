@@ -87,6 +87,17 @@
     return null;
   }
   function unitHref(code) { return '?u=' + code; }
+  // A top floor with one flat has nothing to mix: its block party is the mixed review of the whole block.
+  function wholeParty(code) {
+    var p = parts(code), here = 0, above = false;
+    INDEX.flats.forEach(function (f) {
+      var q = parts(f[0]);
+      if (q.block !== p.block) return;
+      if (q.floor === p.floor) here++; else if (q.floor > p.floor) above = true;
+    });
+    return here === 1 && !above;
+  }
+  function partyName(code) { var p = parts(code); return wholeParty(code) ? 'Blk ' + p.block + ', all together' : 'Floor ' + two(p.floor) + ', all together'; }
   function today(ts) {
     var d = new Date(ts);
     return d.getDate() + ' ' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()] + ' ' + d.getFullYear();
@@ -780,7 +791,7 @@
       var nf = flatOf(nx);
       add(nextBox, [plate(address(nx), true), openFlat(nx) ? link(unitHref(nx), nf[2]) : el('strong', '', nf[2]), nf[3] ? [' ', el('span', 'hl', 'HL')] : null]);
     } else {
-      add(nextBox, [el('span', 'mini', 'BLOCK PARTY'), ' ', openParty(nx) ? link(unitHref(nx), 'Floor ' + two(np.floor) + ', all together') : el('strong', '', 'Floor ' + two(np.floor) + ', all together')]);
+      add(nextBox, [el('span', 'mini', 'BLOCK PARTY'), ' ', openParty(nx) ? link(unitHref(nx), partyName(nx)) : el('strong', '', partyName(nx))]);
     }
     add(dc, nextBox);
     if (d.bye && d.bye.length) add(dc, drawItem(unit('bye', { parts: d.bye }, simpleHead('The question at the foot of the last page. No marks.'))));
@@ -914,8 +925,16 @@
     var tallies = [];
     var floorCode = d.code;
     root.className = 'wrap blk-' + d.block;
-    document.title = 'Block party, floor ' + two(d.floor) + ' · Workbook';
+    document.title = 'Block party, ' + (d.whole ? 'Blk ' + d.block : 'floor ' + two(d.floor)) + ' · Workbook';
     var sl = d.questions.filter(function (q) { return !q.hl; }), hl = d.questions.filter(function (q) { return q.hl; });
+    // The windows: one for each flat of the floor. A party that mixes the whole block has one for each floor.
+    var units = [];
+    d.flats.forEach(function (code) {
+      var n = parts(code).floor;
+      if (!d.whole) units.push({ code: code, has: function (c) { return c === code; } });
+      else if (!units.some(function (u) { return u.floor === n; })) units.push({ floor: n, has: function (c) { return parts(c).floor === n; } });
+    });
+    var place = d.whole ? 'floor' : 'flat';
 
     function stateOf(q) { return fs.items['q' + q.q] || {}; }
     function stamp() { if (sl.every(function (q) { return itemDone(q, stateOf(q)); })) { if (!fs.done) fs.done = Date.now(); } else delete fs.done; }
@@ -943,15 +962,15 @@
       });
       return t;
     }
-    // what the marks say about one flat: the marks that came from it, and how many of them are won.
+    // what the marks say about one window: the marks that came from its flat or its floor, and how many of them are won.
     // A question for HL counts only once it is marked, so that an SL learner can light every SL window.
-    function ofFlat(code) {
+    function ofUnit(u) {
       var r = { max: 0, got: 0, open: 0, lost: [], later: [] };
       d.questions.forEach(function (q) {
         var st = stateOf(q), dn = itemDone(q, st), lostHere = false, here = 0;
         q.parts.forEach(function (part, pi) {
           part.mk.forEach(function (mk, mi) {
-            if (mk.src.indexOf(code) < 0) return;
+            if (!mk.src.some(u.has)) return;
             here++;
             if (q.hl && !dn) return;
             r.max++;
@@ -968,14 +987,14 @@
     // the head
     add(root, el('p', 'crumbs', [link('./', 'Workbook'), ' › Blk ' + d.block + ' › Floor ' + two(d.floor) + ': ' + INDEX.floors[floorCode]]));
     add(root, el('div', 'fhead', [plate('#' + two(d.floor), false), el('div', '', [
-      el('p', 'over', 'Blk ' + d.block + ' · ' + INDEX.blocks[d.block] + ' · the block party'),
-      el('h1', '', ['Floor ' + two(d.floor), el('i', 'vh', ', '), el('span', '', 'all together')]),
+      el('p', 'over', 'Blk ' + d.block + ' · ' + INDEX.blocks[d.block] + (d.whole ? ' · floors ' + two(units[0].floor) + ' to ' + two(units[units.length - 1].floor) : '') + ' · the block party'),
+      el('h1', '', [d.whole ? 'Blk ' + d.block : 'Floor ' + two(d.floor), el('i', 'vh', ', '), el('span', '', 'all together')]),
       el('p', 'meta', [el('span', 'mini', d.code), (d.time.sl === d.time.hl ? d.time.sl : 'SL ' + d.time.sl + ', HL ' + d.time.hl) + ' · ' + d.pages + ' pages in the book · ', el('span', 'nb', 'door code ' + d.door)])
     ])]));
     add(root, el('div', 'how', [el('h2', '', 'Mark your party'), el('ol', '', [
       el('li', '', 'First add up your boxes with a thick edge. The page in your book says what they should make.'),
       el('li', '', ['Then type what you wrote and press ', el('strong', '', 'Check'), '. After a check you may see the answers.']),
-el('li', '', 'A marked question says which flat each mark came from. A window lights when every mark from that flat is yours.' + (hl.length ? ' The HL question counts once you have marked it.' : ''))
+      el('li', '', 'A marked question says which flat each mark came from. A window lights when every mark from that ' + place + ' is yours.' + (hl.length ? ' The HL question counts once you have marked it.' : ''))
     ]), d.zero ? el('p', '', ['As in your book, a zero has a stroke on this page: ', el('code', '', '0'), ' The letter O has none: ', el('code', '', 'O')]) : null,
     el('p', 'soft', 'Your answers and marks stay in this browser. They are not sent anywhere.')]));
     if (d.zero) root.classList.add('zero');
@@ -994,7 +1013,7 @@ el('li', '', 'A marked question says which flat each mark came from. A window li
       add(root, sec);
       return sec;
     }
-    var qs = room('questions', 'The party', 'questions from the whole floor', 'No question says which flat it is from. Working that out is part of the question.',
+    var qs = room('questions', 'The party', d.whole ? 'questions from the whole block' : 'questions from the whole floor', 'No question says which flat it is from. Working that out is part of the question.',
       function () { var t = total(sl); return t.got + '/' + t.max; }, 'Questions');
     sl.forEach(function (q) { add(qs, drawItem(unit(q))); });
     if (hl.length) {
@@ -1002,8 +1021,8 @@ el('li', '', 'A marked question says which flat each mark came from. A window li
       hl.forEach(function (q) { add(hs, drawItem(unit(q))); });
     }
 
-    // Double confirm: the marks, and a window for each flat
-    var dc = room('confirm', 'Double confirm', 'which flat to visit again');
+    // Double confirm: the marks, and a window for each flat (for each floor, when the party mixes the whole block)
+    var dc = room('confirm', 'Double confirm', 'which ' + place + ' to visit again');
     var board = el('div', 'confirm party');
     add(dc, board);
     tallies.push(function () {
@@ -1017,23 +1036,31 @@ el('li', '', 'A marked question says which flat each mark came from. A window li
       if (second) add(col, el('p', 'soft', second === 1 ? '1 more mark came on a second look. It is not counted above, but it counts for the windows.' : second + ' more marks came on a second look. They are not counted above, but they count for the windows.'));
       add(board, col);
       var wins = el('div', 'wins');
-      d.flats.forEach(function (code) {
-        var f = flatOf(code), r = ofFlat(code);
+      units.forEach(function (u) {
+        var r = ofUnit(u);
         var lit = r.max > 0 && r.got === r.max;
         var hlq = 'question' + (r.later.length > 1 ? 's ' : ' ') + r.later.join(', ');
-        var say = lit ? (r.later.length ? 'Every mark so far is yours. Colour its window. For HL, ' + hlq + ' has more.' : 'Every mark from this flat is yours. Colour its window.')
+        var say = lit ? (r.later.length ? 'Every mark so far is yours. Colour its window. For HL, ' + hlq + ' has more.' : 'Every mark from this ' + place + ' is yours. Colour its window.')
           : r.lost.length ? 'Visit again: question' + (r.lost.length > 1 ? 's ' : ' ') + r.lost.join(', ') + ' lost a mark that came from here.'
             : !r.max ? 'For HL: its marks are in ' + hlq + '.'
               : r.open === r.max ? 'Nothing marked yet.' : r.got + ' of ' + r.max + ' marks so far.';
         var card = el('a', 'win' + (lit ? ' lit' : r.lost.length ? ' again' : ''));
-        card.href = unitHref(code);
-        add(card, [windowSvg(lit, lit ? 'A lit window' : 'A dark window'), plate(address(code), true), el('span', 't', [f[2], f[3] ? [' ', el('span', 'hl', 'HL')] : null]), el('span', 's', say)]);
+        if (u.code) {
+          var f = flatOf(u.code);
+          card.href = unitHref(u.code);
+          add(card, [windowSvg(lit, lit ? 'A lit window' : 'A dark window'), plate(address(u.code), true), el('span', 't', [f[2], f[3] ? [' ', el('span', 'hl', 'HL')] : null]), el('span', 's', say)]);
+        } else {   // a floor: its window opens the floor's own party, or the one flat of this floor
+          var fl = d.block + '.' + u.floor;
+          card.href = u.floor === d.floor ? unitHref(d.flats.filter(u.has)[0]) : openParty(fl) ? unitHref(fl) : './';
+          add(card, [windowSvg(lit, lit ? 'A lit window' : 'A dark window'), plate('#' + two(u.floor), true), el('span', 't', INDEX.floors[fl]), el('span', 's', say)]);
+        }
         add(wins, card);
       });
       add(board, wins);
     });
-    var up = d.block + '.' + (d.floor + 1);
+    var up = d.block + '.' + (d.floor + 1), ids = Object.keys(INDEX.blocks), along = ids[ids.indexOf(d.block) + 1];
     if (INDEX.floors[up]) add(dc, el('div', 'next', [el('span', 'n', 'One floor up'), el('strong', '', 'Floor ' + two(d.floor + 1) + ': ' + INDEX.floors[up])]));
+    else if (along) add(dc, el('div', 'next', [el('span', 'n', 'Next block along'), el('strong', '', 'Blk ' + along + ': ' + INDEX.blocks[along])]));
     var wipe = el('button', 'btn link', 'Clear my marks for this party');
     wipe.type = 'button';
     wipe.addEventListener('click', function () {
@@ -1041,7 +1068,7 @@ el('li', '', 'A marked question says which flat each mark came from. A window li
       wipe.setAttribute('data-sure', '1');
       wipe.textContent = 'Press again to clear every mark of this party';
     });
-    add(dc, el('div', 'sidebyside', [el('span', '', ['The lessons for this floor: ', link('../lesson.html?q=' + floorCode, floorCode + ' on Mira\'s Code Quest')]), wipe]));
+    add(dc, el('div', 'sidebyside', [el('span', '', ['The lessons for ' + (d.whole ? 'floor ' + two(d.floor) : 'this floor') + ': ', link('../lesson.html?q=' + floorCode, floorCode + ' on Mira\'s Code Quest')]), wipe]));
     tallies.forEach(function (t) { t(); });
     if (location.hash) { var at = document.getElementById(location.hash.slice(1)); if (at) at.scrollIntoView(); }
   }
@@ -1115,8 +1142,8 @@ el('li', '', 'A marked question says which flat each mark came from. A window li
           var a2 = el('a', 'ucard party');
           a2.href = unitHref(k);
           var ps = mem.flats[party.door] || {};
-          add(a2, [windowSvg(!!ps.done, ps.done ? 'A lit window: marked' : 'A dark window: not marked yet'), el('span', 'mini', 'BLOCK PARTY'), el('span', 't', 'Floor ' + two(p.floor) + ', all together'),
-            el('span', 's', ps.done ? 'Marked on ' + today(ps.done) : 'mixed questions from the whole floor')]);
+          add(a2, [windowSvg(!!ps.done, ps.done ? 'A lit window: marked' : 'A dark window: not marked yet'), el('span', 'mini', 'BLOCK PARTY'), el('span', 't', partyName(k)),
+            el('span', 's', ps.done ? 'Marked on ' + today(ps.done) : wholeParty(k) ? 'mixed questions from the whole block' : 'mixed questions from the whole floor')]);
           add(grid, a2);
         }
         add(panel, grid);

@@ -1,7 +1,7 @@
 """The answers to the fresh questions of site/fresh.js, worked out again from the printed code.
 
 site/fresh.js makes each question from its number. It takes its answers from site/sims.js (floor 04) or from a
-few lines of JavaScript beside each kind (floors 01, 02 and 03). For each question it
+few lines of JavaScript beside each kind (floors 01, 02, 03 and 05). For each question it
 also gives a "spec": the few facts that set the question, such as a corridor and a target. answers(spec) returns
 what each blank of that question should hold, in the order of the blanks, and tools/check-site.js compares the
 two. Nothing here reads fresh.js or sims.js. Every answer comes from running the lines that the pages print
@@ -17,18 +17,24 @@ A blank's answer is a number, the words of the right choice, a list of items, or
     {"set": [...]}               a row of items in any order
 """
 import ast
+import contextlib
 import functools
 import itertools
 import json
 import math
+import os
 import random
 import re
 import sys
+import tempfile
 import traceback
 import types
 
 import printed
-from printed import C1, C2, C3, C4, D1, D2, D3, D4, G1, G2, G3, G4, G5, H1, H2, H3, H4
+from printed import C1, C2, C3, C4, D1, D2, D3, D4, E1, G1, G2, G3, G4, G5, H1, H2, H3, H4
+
+sys.path.insert(0, str(printed.books / 'code'))
+import run_files   # a program that leaves a writer open must end as a program does: it is run by itself
 
 BIG_O = {'same': 'O(1)', 'add': 'O(log n)', 'double': 'O(n)', 'four': 'O(n²)'}
 GROW = {'same': 'stay the same', 'add': 'go up by a fixed amount', 'double': 'double', 'four': 'grow 4 times'}
@@ -2034,7 +2040,7 @@ def call_34(spec):
     starts = [i for i, line in enumerate(run['ran']) if line == 2]          # line 2 is the first line that runs in each call of plural
     assert len(starts) == 2, run['ran']
     in3 = [run['ran'][i + 1] == 3 for i in starts]
-    where = {(True, False): 'the first call of `plural` only', (False, True): 'the second call of `plural` only', (True, True): 'both calls of `plural`', (False, False): 'neither call of `plural`'}[tuple(in3)]
+    where = {(True, False): 'the first call of plural only', (False, True): 'the second call of plural only', (True, True): 'both calls of plural', (False, False): 'neither call of plural'}[tuple(in3)]
     return [whole['names']['lifts'], whole['names']['hours'], said(whole['value']),
             first['names']['n'], '"%s"' % first['names']['word'], said(first['value']),
             second['names']['n'], '"%s"' % second['names']['word'], said(second['value']), where]
@@ -2338,6 +2344,368 @@ def caller_34(spec):
     return [end['names']['block'], blocks[time - 1], said(end['names']['text'], True), printed_so_far, [str(n) for n in told], run['names']['block'], two]
 
 
+# ----------------------------------------------------------------------------- B2.5.1
+# Programs that read and write files. Each one runs in an empty folder of its own, on real files.
+EMPTY_51 = ['empty', 'nothing', '""', "''"]
+HOLDS_51 = ['a line end: "\\n"', 'the empty text: ""', 'null: no text at all']
+JAVA_NAME_51 = {'FileNotFoundError': 'FileNotFoundException', 'ValueError': 'NumberFormatException'}   # for a file that is not there, and for text that spells no number
+
+
+@contextlib.contextmanager
+def folder(files):
+    """An empty folder with these files in it, as the place where a program runs."""
+    here = os.getcwd()
+    with tempfile.TemporaryDirectory() as base:
+        for name, text in files.items():
+            with open(os.path.join(base, name), 'w', newline='') as f:
+                f.write(text)
+        os.chdir(base)
+        try:
+            yield
+        finally:
+            os.chdir(here)
+
+
+def on_files(lines, files, edits=(), limit=None):
+    """Lines that are a whole program, run in a folder of its own that holds these files: what printed.script gives,
+    and under 'files' the text of each file afterwards. A reader that a stopped program left open is closed."""
+    with folder(files):
+        out = printed.script(lines, edits, limit)
+        for value in out['names'].values():
+            if hasattr(value, 'close') and not value.closed:
+                assert not value.writable(), 'a writer was left open: run this program with run_files.run_python'
+                value.close()
+        out['files'] = {}
+        for name in sorted(os.listdir('.')):
+            with open(name, newline='') as f:
+                out['files'][name] = f.read()
+    return out
+
+
+def as_held(text):
+    """What a file holds, as the pages write it: \\n for a line end, and "empty" for no characters."""
+    return dict(text=[text.replace('\n', '\\n')] if text else EMPTY_51)
+
+
+def java_line(line):
+    """What Java's readLine gives where Python's readline gives this: no line end, and None (null) at the end."""
+    return None if line == '' else line[:-1] if line.endswith('\n') else line
+
+
+def reads(text, calls):
+    """What Python's readline gives, call by call, on a file with this text."""
+    with folder({'f.txt': text}):
+        with open('f.txt', newline='') as f:
+            return [f.readline() for _ in range(calls)]
+
+
+def count_51(spec):
+    text, rows = '%d\n' % spec['start'], []
+    for _ in range(2):
+        out = on_files(E1['py_count'], {'count.txt': text})
+        assert out['error'] is None and len(out['says']) == 1
+        text = out['files']['count.txt']
+        rows.append((int(out['says'][0].split()[-1]), text))
+    line = reads(rows[0][1], 1)[0]          # what `text` holds on morning 2
+    return [rows[0][0], as_held(rows[0][1]), len(rows[0][1]), rows[1][0], as_held(rows[1][1]), len(rows[1][1]), len(line), len(java_line(line))]
+
+
+def note_51(mode, writes, holds):
+    lines = ['writer = open("note.txt", "%s")' % mode] + ['writer.write("%s")' % w.replace('\n', '\\n') for w in writes] + ['writer.close()']
+    out = on_files(lines, {'note.txt': holds})
+    assert out['error'] is None
+    return out['files']['note.txt']
+
+
+def mode_51(spec):
+    old, new = spec['holds'] + '\n', spec['writes'] + '\n'
+    four = [note_51('w', [new], old), note_51('a', [new], old), note_51('w', [], old), note_51('a', [], old)]
+    fifth = note_51('a', [spec['writes']] * spec['times'], four[spec['after'] - 1])
+    return [as_held(t) for t in four] + [len(fifth.splitlines())]
+
+
+def append_51(spec):
+    def mornings(edits):
+        text, says = '%d\n' % spec['start'], []
+        for _ in range(spec['mornings']):
+            out = on_files(E1['py_count'], {'count.txt': text}, edits)
+            assert out['error'] is None
+            text = out['files']['count.txt']
+            says.append(int(out['says'][0].split()[-1]))
+        return text.splitlines(), says
+    gecko, said = mornings([['"w"', '"a"']])
+    worked, shown = mornings(())
+    return [len(gecko), int(gecko[0]), int(gecko[-1]), said[-1], shown[-1], len(worked)]
+
+
+def line_of(lines, holds, inside=None):
+    """The number of the one printed line that holds these words. inside: True for a line that is set in, False for one that is not."""
+    found = [i + 1 for i, row in enumerate(lines) if holds in row and (inside is None or row.startswith(' ') == inside)]
+    assert len(found) == 1, (holds, found)
+    return found[0]
+
+
+def greet_51(spec):
+    rows, py = spec['lines'], E1['py_mornings']
+    text = ''.join(row + '\n' for row in rows)
+    out = on_files(py, {'chat.txt': text})
+    first, again, test, body, adds = line_of(py, 'reader.readline()', False), line_of(py, 'reader.readline()', True), line_of(py, 'while '), line_of(py, 'if '), line_of(py, 'count = count + 1')
+    counts, tests, count, ran = [], [], 0, out['ran']
+    for i, n in enumerate(ran):
+        if n in (first, again):
+            if tests:
+                counts.append(count)
+            assert ran[i + 1] == test
+            tests.append(ran[i + 2] == body)      # after the test, the body runs or the loop is left
+        elif n == adds:
+            count += 1
+    counts.append(count)
+    assert out['says'] == [str(count)] and rows.count('') == 1
+    blank = rows.index('')
+    gave = reads(text, len(tests))
+    assert gave[-1] == '' and all(g != '' for g in gave[:-1]) and tests == [g != '' for g in gave]
+    holds = lambda value: HOLDS_51[2] if value is None else HOLDS_51[1] if value == '' else HOLDS_51[0] if value == '\n' else None
+    return [strs(counts), 'true' if tests[blank] else 'false', 'true' if tests[-1] else 'false',
+            holds(gave[blank]), holds(gave[-1]), holds(java_line(gave[blank])), holds(java_line(gave[-1])), ran.count(body), len(tests)]
+
+
+def gecko_51(lines, what, java):
+    """The worked program after the gecko: a closing line is gone, or the writer is closed before it writes."""
+    end = ';' if java else ''
+    lines = list(lines)
+    if what == 'early':
+        a, b = line_of(lines, 'writer.write(') - 1, line_of(lines, 'writer.close()') - 1
+        assert b == a + 1
+        lines[a], lines[b] = lines[b], lines[a]
+    else:
+        lines.remove(what + '.close()' + end)
+    return lines
+
+
+def java_count(lines, text):
+    """A model of the worked program in Java: a writer keeps its text in memory until it is closed. It follows the
+    printed Java lines in their order, and returns what is printed, whether the program stops, and the file afterwards.
+    The model was compared with real runs of these programs in Java."""
+    said, got, count, kept, closed = [], None, None, None, False
+    for row in lines:
+        if row.startswith('BufferedReader') or row.startswith('new FileReader') or row.strip().startswith('new FileReader') or row == 'reader.close();':
+            continue
+        if row == 'String text = reader.readLine();':
+            got = java_line(text.split('\n')[0] + '\n' if text else '')
+        elif row == 'int count = Integer.parseInt(text) + 1;':
+            if got is None or not re.fullmatch(r'[+-]?[0-9]+', got):
+                return said, True, text
+            count = int(got) + 1
+        elif row == 'FileWriter writer = new FileWriter("count.txt");':
+            text, kept = '', ''
+        elif row == 'writer.write(count + "\\n");':
+            if closed:
+                return said, True, text
+            kept += '%d\n' % count
+        elif row == 'writer.close();':
+            text, kept, closed = text + kept, '', True
+        elif row == 'System.out.println("Good morning number " + count);':
+            said.append('Good morning number %d' % count)
+        else:
+            raise AssertionError(row)
+    return said, False, text
+
+
+def close_51(spec):
+    what, start = spec['gecko'], '%d\n' % spec['start']
+    py, jv = gecko_51(E1['py_count'], what, False), gecko_51(E1['jv_count'], what, True)
+    one = run_files.run_python(py, {'count.txt': start})
+    two = run_files.run_python(py, one['files'])
+    j_said, j_stops, j_file = java_count(jv, start)
+    j_next, j_stops_next, _ = java_count(jv, j_file)
+    assert j_said == one['out'] and j_stops == (one['stop'] is not None)      # one blank asks what the screen shows, for both languages
+    screen = one['out'][0] if one['out'] else 'an error and no greeting'
+    after = lambda said, stops: 'stops with an error' if stops else 'prints the count ' + said[0].split()[-1]
+    return [screen, len(one['files']['count.txt']), len(j_file), after(two['out'], two['stop'] is not None), after(j_next, j_stops_next)]
+
+
+YEAR_51 = ''.join('06:00 #09-04: Good morning number %d\n' % n for n in range(1, 366))
+STEPS_51 = {   # each step as a few lines of Python, and the files that are there before
+    'read-missing': (['reader = open("chat.txt", "r")', 'reader.close()'], {}),
+    'add-missing': (['writer = open("chat.txt", "a")', 'writer.close()'], {}),
+    'write-missing': (['writer = open("chat.txt", "w")', 'writer.close()'], {}),
+    'read-at-end': (['reader = open("chat.txt", "r")', 'line = reader.readline()', 'line = reader.readline()', 'reader.close()'], {'chat.txt': 'ok\n'}),
+    'read-empty': (['reader = open("chat.txt", "r")', 'line = reader.readline()', 'reader.close()'], {'chat.txt': ''}),
+    'read-closed': (['reader = open("chat.txt", "r")', 'reader.close()', 'line = reader.readline()'], {'chat.txt': 'ok\n'}),
+    'write-closed': (['writer = open("chat.txt", "a")', 'writer.close()', 'writer.write("hi\\n")'], {'chat.txt': 'ok\n'}),
+    'open-w-full': (['writer = open("chat.txt", "w")', 'writer.close()'], {'chat.txt': YEAR_51}),
+    'open-a-full': (['writer = open("chat.txt", "a")', 'writer.close()'], {'chat.txt': YEAR_51}),
+    'open-r-empty': (['reader = open("chat.txt", "r")', 'reader.close()'], {'chat.txt': ''}),
+    'close-twice': (['reader = open("chat.txt", "r")', 'reader.close()', 'reader.close()'], {'chat.txt': 'ok\n'}),
+    'int-blank': (['reader = open("chat.txt", "r")', 'line = reader.readline()', 'reader.close()', 'number = int(line)'], {'chat.txt': '\nok\n'}),
+    'int-word': (['reader = open("chat.txt", "r")', 'line = reader.readline()', 'reader.close()', 'number = int(line)'], {'chat.txt': 'ten\n'}),
+}
+
+
+def steps_51(spec):
+    def step(name):
+        lines, files = STEPS_51[name]
+        return on_files(lines, files)['error']
+    assert spec['name'] not in spec['steps']        # the last part must not say what a row does
+    ticks = ['it stops' if step(name) else 'it runs' for name in spec['steps']]
+    f = spec['file']
+    old = ''.join('line %d\n' % n for n in range(f['lines']))
+    out = on_files(['writer = open("chat.txt", "%s")' % f['mode']] + ['writer.write("new\\n")'] * f['writes'] + ['writer.close()'], {'chat.txt': old})
+    error = step(spec['name'])
+    return ticks + [len(out['files']['chat.txt'].splitlines()), dict(text=[error, JAVA_NAME_51[error]])]
+
+
+def scanner_lines(text):
+    """A model of Java's Scanner: the lines that nextLine gives while hasNextLine is true. Compared with real runs in Java."""
+    if text == '':
+        return []
+    return (text[:-1] if text.endswith('\n') else text).split('\n')
+
+
+def loops_51(spec):
+    text, py = spec['text'], E1['py_mornings']
+    visits = on_files(E1['py_for'], {'chat.txt': text})
+    n = int(visits['says'][0])
+    assert visits['error'] is None and n == len(scanner_lines(text)) == len(text.splitlines())
+    ran = on_files(py, {'chat.txt': text})['ran']
+    first, again, body = line_of(py, 'reader.readline()', False), line_of(py, 'reader.readline()', True), line_of(py, 'if ')
+    asks = ran.count(first) + ran.count(again)
+    lost = on_files(py[:again - 1] + py[again:], {'chat.txt': text}, limit=3000)
+    if lost['error'] == 'TooLong':
+        loop = 'never ends'
+    else:
+        assert lost['error'] is None and body not in lost['ran']
+        loop = 'never starts'
+    scanner = 'never ends' if scanner_lines(text) else 'never starts'      # without nextLine nothing is used up, so hasNextLine never changes
+    return [n, asks, loop, scanner]
+
+
+@functools.lru_cache(maxsize=None)
+def packets_program():
+    """The program of question 8 with its gaps filled: the one filling, of those tried, that prints what the page prints."""
+    file = ''.join(row + '\n' for row in E1['packets']['lines'])
+    wanted, found = '%d %d' % (E1['packets']['total'], E1['packets']['skipped']), []
+    for a, b, c in itertools.product(['line != ""', 'line == ""', 'line != "\\n"', 'True'], ['int(line)', 'float(line)', 'line', 'len(line)'], ['reader.readline()', 'line', 'reader.read()']):
+        lines = [row.replace('__A__', a).replace('__B__', b).replace('__C__', c) for row in E1['py_packets']]
+        out = on_files(lines, {'packet.txt': file}, limit=400)
+        if out['error'] is None and out['says'] == [wanted]:
+            found.append(lines)
+    assert len(found) == 1, len(found)
+    return tuple(found[0])
+
+
+def amounts_51(spec):
+    rows, py = spec['lines'], list(packets_program())
+    # Python and Java must agree on every line: Java takes digits alone, with a sign in front at most
+    for row in rows:
+        try:
+            int(row + '\n')
+            whole = True
+        except ValueError:
+            whole = False
+        assert whole == bool(re.fullmatch(r'[+-]?[0-9]+', row)), row
+    out = on_files(py, {'packet.txt': ''.join(row + '\n' for row in rows)})
+    first, again, tries, skips = line_of(py, 'reader.readline()', False), line_of(py, 'reader.readline()', True), line_of(py, 'try:'), line_of(py, 'skipped = skipped + 1')
+    at, skipped = 0, []
+    for n in out['ran']:
+        if n == tries:
+            at += 1
+        elif n == skips:
+            skipped.append(at)
+    total, count = out['says'][0].split()
+    assert out['error'] is None and int(count) == len(skipped)
+    return [int(total), int(count), strs(skipped), out['ran'].count(first) + out['ran'].count(again)]
+
+
+DAYS_51 = dict(day=1, week=7, month=365.25 / 12, year=365.25)
+
+
+def digits_51(spec):
+    start, options = spec['start'], spec['options']
+    size = lambda n: len(on_files(E1['py_count'], {'count.txt': '%d\n' % (n - 1)})['files']['count.txt'])     # the characters in the file once it holds n
+    wanted = len('%d\n' % start) + spec['more']
+    target = start + 1
+    while len('%d\n' % target) < wanted:          # a count and its line end, as line 6 writes them
+        target += 1
+    assert size(target) == wanted and size(target - 1) == wanted - 1 and size(start + 1) in (wanted - spec['more'], wanted - spec['more'] + 1)
+    mornings = target - start
+    days = lambda option: int(option.split()[0]) * DAYS_51[option.split()[1].rstrip('s')]
+    off = sorted((abs(math.log(mornings / days(o))), o) for o in options)
+    assert off[1][0] > 2.5 * off[0][0] and off[1][0] - off[0][0] > 1, off        # the nearest must be the nearest by far
+    return [target, mornings, off[0][1]]
+
+
+def say_forms(name, f, v):
+    """The lines of code that say a sentence: the Python forms, the Java forms, and a test that a Python form does what the sentence asks."""
+    both = lambda code: [code] if '"' not in code else [code, code.replace('"', "'")]
+    java = lambda code, kind=None: [code, code[:-1]] + ([kind + ' ' + code, kind + ' ' + code[:-1]] if kind else [])
+
+    def opened(form, mode):
+        space = {}
+        exec(form, space)
+        if mode == 'r':
+            got = space['reader'].readline()
+            space['reader'].close()
+            return got == 'a\n'
+        space['writer'].write('x\n')
+        space['writer'].close()
+        with open(f, newline='') as file:
+            return file.read() == ('x\n' if mode == 'w' else 'a\nb\nx\n')
+
+    def written(form, value, wanted):
+        space = {'writer': open(f, 'w', newline=''), v: value}
+        exec(form, space)
+        space['writer'].close()
+        with open(f, newline='') as file:
+            return file.read() == wanted
+
+    def closed(form, who):
+        space = {who: open(f, 'r' if who == 'reader' else 'a')}
+        exec(form, space)
+        return space[who].closed
+
+    def read(form):
+        space = {'reader': open(f, newline='')}
+        space['reader'].readline()
+        exec(form, space)
+        space['reader'].close()
+        return space[v] == 'b\n'
+
+    if name == 'openRead':
+        return both('reader = open("%s", "r")' % f) + both('reader = open("%s")' % f), java('reader = new BufferedReader(new FileReader("%s"));' % f, 'BufferedReader'), lambda form: opened(form, 'r')
+    if name == 'openWrite':
+        return both('writer = open("%s", "w")' % f), java('writer = new FileWriter("%s");' % f, 'FileWriter') + java('writer = new FileWriter("%s", false);' % f, 'FileWriter'), lambda form: opened(form, 'w')
+    if name == 'openAdd':
+        return both('writer = open("%s", "a")' % f), java('writer = new FileWriter("%s", true);' % f, 'FileWriter'), lambda form: opened(form, 'a')
+    if name == 'read':
+        return ['%s = reader.readline()' % v], java('%s = reader.readLine();' % v, 'String'), read
+    if name == 'writeNumber':
+        return both('writer.write(str(%s) + "\\n")' % v) + both('writer.write(f"{%s}\\n")' % v), ['writer.write(%s + "\\n");' % v], lambda form: written(form, 7, '7\n')   # without its semicolon the Java would be Python that stops
+    if name == 'writeText':
+        return both('writer.write(%s + "\\n")' % v) + both('writer.write(f"{%s}\\n")' % v) + both('writer.write(str(%s) + "\\n")' % v), ['writer.write(%s + "\\n");' % v], lambda form: written(form, 'ok', 'ok\n')
+    if name in ('closeWriter', 'closeReader'):
+        who = 'writer' if name == 'closeWriter' else 'reader'
+        return [who + '.close()'], [who + '.close();'], lambda form: closed(form, who)
+    raise AssertionError(name)
+
+
+def say_51(spec):
+    out = []
+    for name, f, v in spec['lines']:
+        py, java, proves = say_forms(name, f, v)
+        for form in py:
+            with folder({f: 'a\nb\n'}):
+                assert proves(form), form
+        seen, forms = set(), []
+        for form in py + java:
+            key = form.lower().replace(' ', '')
+            if key not in seen:
+                seen.add(key)
+                forms.append(form)
+        out.append(dict(text=forms))
+    return out
+
+
 KINDS = {
     'B2.1.1/ops': ops, 'B2.1.1/assign': assign, 'B2.1.1/shadow': shadow, 'B2.1.1/cents': cents, 'B2.1.1/battery': battery, 'B2.1.1/gostan': gostan_11,
     'B2.1.2/slice': slice_12, 'B2.1.2/find': find_12, 'B2.1.2/bot': bot, 'B2.1.2/nomark': nomark, 'B2.1.2/keep': keep, 'B2.1.2/gostan': gostan_12,
@@ -2364,6 +2732,8 @@ KINDS = {
     'B2.4.4/where': where_4, 'B2.4.4/pile': pile, 'B2.4.4/size': size_4, 'B2.4.4/first': first, 'B2.4.4/order': order, 'B2.4.4/echo': echo,
     'B2.4.5/trips': trips, 'B2.4.5/sums': sums, 'B2.4.5/size': size_5, 'B2.4.5/need': need, 'B2.4.5/gostan': gostan_5,
     'B2.4.5/side': side, 'B2.4.5/tree': tree,
+    'B2.5.1/count': count_51, 'B2.5.1/mode': mode_51, 'B2.5.1/append': append_51, 'B2.5.1/greet': greet_51, 'B2.5.1/close': close_51,
+    'B2.5.1/steps': steps_51, 'B2.5.1/loops': loops_51, 'B2.5.1/amounts': amounts_51, 'B2.5.1/digits': digits_51, 'B2.5.1/say': say_51,
 }
 
 

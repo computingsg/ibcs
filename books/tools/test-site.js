@@ -8,12 +8,15 @@
 // It serves the repository from a port of its own and types into the real pages. With SSBD_LIVE it opens the
 // address given there, and passes over console messages about the visit counters, which a test machine may not reach.
 // For each flat and each party it checks that
-//   1. the answers in the data file, typed in, earn full marks, light the window and are still there after a reload
+//   1. the answers in the data file, typed in, earn full marks, light the window and are still there after a reload.
+//      Marked like that, with every table and model showing, the page fits a phone: nothing is wider than the
+//      screen at 320 and 390 px, and no code in a table is cut inside a word
 //   2. every trap (a wrong answer that the data file expects) brings up its own hint
 //   3. a row that the learner makes up is run by the page with the printed code
 //   4. wrong answers earn nothing, and no answer shows before the learner asks for it
 // A flat's window lights when its stairs are marked, whatever the marks: the book says "mark your work, then colour
-// your window". A party's window lights only when the marks from that flat are won.
+// your window". A party's window lights only when the marks from that flat are won. A party that mixes a whole
+// block has a window for each floor in place of one for each flat.
 // For a party it also checks that
 //   5. a mark lost in one flat's part leaves that flat's window dark and the other windows lit
 //   6. a mark won on a second look lights the window but is not counted in the marks
@@ -197,6 +200,49 @@ async function trapsAndWrongs(page, items, count) {
   }
 }
 
+// two measures of a narrow screen, taken inside the page
+// what reaches past the right edge of the screen (a box that scrolls inside itself does not count)
+const TOO_WIDE = () => {
+  const w = document.documentElement.clientWidth, out = [];
+  if (document.documentElement.scrollWidth > w) out.push('the page is ' + document.documentElement.scrollWidth + ' px wide');
+  document.querySelectorAll('body *').forEach(e => {
+    const r = e.getBoundingClientRect();
+    if (!r.width || r.right <= w + 1) return;
+    for (let a = e.parentElement; a; a = a.parentElement) if (getComputedStyle(a).overflowX !== 'visible') return;
+    out.push(e.tagName.toLowerCase() + (e.className ? '.' + String(e.className).split(' ').join('.') : '') + ' reaches ' + Math.round(r.right) + ' px');
+  });
+  return out.slice(0, 5);
+};
+// code in a table that is cut inside a word: a table of long code must stack its rows (TABLE's "stack")
+const CODE_CUT = () => {
+  const out = [];
+  document.querySelectorAll('table.t td code').forEach(c => {
+    const node = c.firstChild;
+    if (!node || node.nodeType !== 3 || !c.getClientRects().length) return;
+    const re = /\S+/g;
+    for (let m; (m = re.exec(node.textContent));) {
+      const r = document.createRange();
+      r.setStart(node, m.index); r.setEnd(node, m.index + m[0].length);
+      if (new Set([...r.getClientRects()].map(q => Math.round(q.top))).size > 1) { out.push(m[0]); break; }
+    }
+  });
+  return out;
+};
+// a page with every answer, table and model showing, at the two widths of a phone. The test "phone" opens pages
+// that are not marked yet, so it cannot see what a marked question shows.
+async function narrow(page, name) {
+  const size = page.viewportSize();
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.waitForTimeout(120);
+    const wide = await page.evaluate(TOO_WIDE);
+    if (wide.length) throw new Error(name + ': marked, at ' + width + ' px, the page is wider than the screen: ' + wide.join(' · '));
+    const cut = await page.evaluate(CODE_CUT);
+    if (cut.length) throw new Error(name + ': marked, at ' + width + ' px, code in a table is cut inside a word: ' + cut.slice(0, 6).join(' · '));
+  }
+  await page.setViewportSize(size);
+}
+
 (async () => {
   const server = await serve();
   // SSBD_LIVE=https://computing.sg/ibcs/books/ runs the same tests on the pages that are live
@@ -230,6 +276,7 @@ async function trapsAndWrongs(page, items, count) {
     if (!(await page.locator('#confirm .chop:not(.off)').count())) throw new Error(code + ': no stamp');
     const cans = await page.locator('#confirm table.t').nth(1).locator('tbody tr td:last-child').allInnerTexts();
     if (cans.length !== data.can.length || cans.some(c => c !== 'can teach it')) throw new Error(code + ': the "I can" rows say ' + cans.join(', '));
+    await narrow(page, code);
     await page.reload({ waitUntil: 'networkidle' });
     if ((await cellOf(page, 'The stairs', 2)) !== want.stairs + ' of ' + want.stairs || !(await page.locator('#confirm .window.lit').count())) throw new Error(code + ': the marks were lost on a reload');
     await page.goto(base, { waitUntil: 'networkidle' });
@@ -251,6 +298,9 @@ async function trapsAndWrongs(page, items, count) {
     const data = JSON.parse(fs.readFileSync(path.join(DATA, door.toLowerCase() + '.json'), 'utf8'));
     const sl = data.questions.filter(q => !q.hl), hl = data.questions.filter(q => q.hl);
     const slRow = 'Questions ' + sl[0].q + ' to ' + sl[sl.length - 1].q, hlRow = 'for HL';
+    // the windows: one for each flat of the floor, or one for each floor when the party mixes the whole block
+    const floorOf = c => c.split('.').slice(0, 2).join('.');
+    const units = data.whole ? [...new Set(data.flats.map(floorOf))].map(fl => ({ name: 'floor ' + fl, has: c => floorOf(c) === fl })) : data.flats.map(c => ({ name: c, has: x => x === c }));
     const wins = async page => page.locator('.wins .win').evaluateAll(list => list.map(w => ({ lit: w.classList.contains('lit'), again: w.classList.contains('again'), says: w.querySelector('.s').textContent })));
     const all = async (page, spoil) => { for (const q of data.questions) await answer(page, 'q' + q.q, q, spoil && spoil.q === q.q ? spoil : null); };
 
@@ -260,7 +310,10 @@ async function trapsAndWrongs(page, items, count) {
     if ((await cellOf(page, slRow, 2)) !== data.marks.sl + ' of ' + data.marks.sl) throw new Error(code + ': SL marks show ' + await cellOf(page, slRow, 2));
     if (hl.length && (await cellOf(page, hlRow, 2)) !== data.marks.hl + ' of ' + data.marks.hl) throw new Error(code + ': HL marks show ' + await cellOf(page, hlRow, 2));
     let w = await wins(page);
-    if (w.length !== data.flats.length || w.some(x => !x.lit)) throw new Error(code + ': not every window lit: ' + JSON.stringify(w));
+    if (w.length !== units.length || w.some(x => !x.lit)) throw new Error(code + ': not every window lit: ' + JSON.stringify(w));
+    const head = (await page.locator('.fhead h1').textContent()).replace(/\s+/g, ' ').trim(), headWant = data.whole ? 'Blk ' + data.block + ', all together' : 'Floor ' + String(data.floor).padStart(2, '0') + ', all together';
+    if (head !== headWant) throw new Error(code + ': the page is headed "' + head + '", not "' + headWant + '"');
+    await narrow(page, code);
     for (const q of data.questions) {
       const from = await page.locator(sel('q' + q.q) + ' .camefrom .doorlink').evaluateAll(list => list.map(a => a.getAttribute('href')));
       if (from.join() !== q.from.map(c => '?u=' + c).join()) throw new Error(code + ' q' + q.q + ': came from ' + from.join());
@@ -282,12 +335,13 @@ async function trapsAndWrongs(page, items, count) {
     if (!(await page.locator('.ucard.party .window.lit').count())) throw new Error(code + ': the landing page does not show the party as marked');
     await page.context().close();
 
-    // 5. one flat at a time loses one mark: only that flat's window stays dark
+    // 5. one flat at a time (one floor at a time, in a party of the whole block) loses one mark: only its window stays dark
     let dark = 0;
-    for (const flatCode of data.flats) {
+    for (const unit of units) {
+      const flatCode = unit.name;
       let spoil = null;
       data.questions.forEach(q => q.parts.forEach((p, pi) => p.mk.forEach((mk, mi) => {
-        if (spoil || mk.src.length !== 1 || mk.src[0] !== flatCode) return;
+        if (spoil || !mk.src.every(unit.has)) return;
         if (mk.f && mk.f.some(f => !f.guess)) spoil = { q: q.q, key: pi + '.' + mi, how: 'shown' };
         else if (mk.pt && !mk.f) spoil = { q: q.q, key: pi + '.' + mi, how: 'unticked' };
       })));
@@ -295,8 +349,9 @@ async function trapsAndWrongs(page, items, count) {
       page = await open('?u=' + code);
       await all(page, spoil);
       w = await wins(page);
-      data.flats.forEach((c, i) => {
-        if (c === flatCode) { if (w[i].lit || !w[i].again || w[i].says.indexOf('question ' + spoil.q) < 0) throw new Error(code + ': ' + c + ' should ask for a visit after question ' + spoil.q + ': ' + JSON.stringify(w[i])); }
+      units.forEach((u, i) => {
+        const c = u.name;
+        if (u === unit) { if (w[i].lit || !w[i].again || w[i].says.indexOf('question ' + spoil.q) < 0) throw new Error(code + ': ' + c + ' should ask for a visit after question ' + spoil.q + ': ' + JSON.stringify(w[i])); }
         else if (!w[i].lit) throw new Error(code + ': ' + c + ' went dark when ' + flatCode + ' lost a mark');
       });
       dark++;
@@ -321,8 +376,9 @@ async function trapsAndWrongs(page, items, count) {
       page = await open('?u=' + code);
       for (const q of sl) await answer(page, 'q' + q.q, q);
       w = await wins(page);
-      data.flats.forEach((c, i) => {
-        const inSl = sl.some(q => q.parts.some(p => p.mk.some(mk => mk.src.includes(c))));
+      units.forEach((u, i) => {
+        const c = u.name;
+        const inSl = sl.some(q => q.parts.some(p => p.mk.some(mk => mk.src.some(u.has))));
         if (inSl && !w[i].lit) throw new Error(code + ': with the SL questions right, the window of ' + c + ' stays dark: ' + w[i].says);
         if (!inSl && (w[i].lit || !/^For HL/.test(w[i].says))) throw new Error(code + ': ' + c + ' has no SL marks and says: ' + w[i].says);
       });
@@ -711,33 +767,9 @@ async function trapsAndWrongs(page, items, count) {
         await page.waitForTimeout(150);
         const lab = /^\?u=[^&]+$/.test(list[i]) && await page.evaluate(() => !!(window.SSBD_LABS && window.SSBD_LABS[new URLSearchParams(location.search).get('u')]));
         if (lab) list.push(list[i] + '&do=lab');
-        const wide = await page.evaluate(() => {
-          const w = document.documentElement.clientWidth, out = [];
-          if (document.documentElement.scrollWidth > w) out.push('the page is ' + document.documentElement.scrollWidth + ' px wide');
-          document.querySelectorAll('body *').forEach(e => {
-            const r = e.getBoundingClientRect();
-            if (!r.width || r.right <= w + 1) return;
-            for (let a = e.parentElement; a; a = a.parentElement) if (getComputedStyle(a).overflowX !== 'visible') return;   // it scrolls inside its own box
-            out.push(e.tagName.toLowerCase() + (e.className ? '.' + String(e.className).split(' ').join('.') : '') + ' reaches ' + Math.round(r.right) + ' px');
-          });
-          return out.slice(0, 5);
-        });
+        const wide = await page.evaluate(TOO_WIDE);
         if (wide.length) throw new Error('phone: at ' + width + ' px, "' + (list[i] || 'the landing page') + '" is wider than the screen: ' + wide.join(' · '));
-        // code in a table is not cut inside a word: a table of long code stacks its rows (TABLE's "stack")
-        const cut = await page.evaluate(() => {
-          const out = [];
-          document.querySelectorAll('table.t td code').forEach(c => {
-            const node = c.firstChild;
-            if (!node || node.nodeType !== 3 || !c.getClientRects().length) return;
-            const re = /\S+/g;
-            for (let m; (m = re.exec(node.textContent));) {
-              const r = document.createRange();
-              r.setStart(node, m.index); r.setEnd(node, m.index + m[0].length);
-              if (new Set([...r.getClientRects()].map(q => Math.round(q.top))).size > 1) { out.push(m[0]); break; }
-            }
-          });
-          return out;
-        });
+        const cut = await page.evaluate(CODE_CUT);
         if (cut.length) cuts.push(width + ' px, "' + (list[i] || 'the landing page') + '": ' + cut.slice(0, 4).join(' · '));
         count++;
         await page.context().close();

@@ -1,0 +1,1262 @@
+{
+ "v": 1,
+ "kind": "party",
+ "code": "B2.5",
+ "door": "B2-05",
+ "block": "B2",
+ "floor": 5,
+ "title": "Blk B2, all together",
+ "pages": 2,
+ "time": {
+  "sl": "30 minutes",
+  "hl": "40 minutes"
+ },
+ "marks": {
+  "sl": 19,
+  "hl": 6
+ },
+ "boxes": {
+  "sl": 533,
+  "all": 546
+ },
+ "flats": [
+  "B2.1.1",
+  "B2.1.2",
+  "B2.1.3",
+  "B2.1.4",
+  "B2.2.1",
+  "B2.2.2",
+  "B2.2.3",
+  "B2.2.4",
+  "B2.3.1",
+  "B2.3.2",
+  "B2.3.3",
+  "B2.3.4",
+  "B2.4.1",
+  "B2.4.2",
+  "B2.4.3",
+  "B2.4.4",
+  "B2.4.5",
+  "B2.5.1"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "form": "Trace",
+   "marks": 5,
+   "page": 1,
+   "from": [
+    "B2.5.1",
+    "B2.1.2",
+    "B2.2.2",
+    "B2.3.3"
+   ],
+   "parts": [
+    {
+     "say": "The five empty rows of the table",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the column `cut`, rows 2 to 6",
+         "a": [
+          "01",
+          "04",
+          "12",
+          "03",
+          "04"
+         ],
+         "d": "01, 04, 12, 03, 04",
+         "t": [
+          {
+           "v": [
+            "1",
+            "4",
+            "12",
+            "3",
+            "4"
+           ],
+           "say": "A slice gives text, with its zero: `\"01\"` and not the number 1."
+          },
+          {
+           "v": [
+            "01-",
+            "04-",
+            "12-",
+            "03-",
+            "04-"
+           ],
+           "say": "`line[1:3]` stops before index 3. It takes two characters."
+          },
+          {
+           "v": [
+            "#0",
+            "#0",
+            "#1",
+            "#0",
+            "#0"
+           ],
+           "say": "`line[1:3]` starts at index 1, so it leaves out the `#`."
+          },
+          {
+           "v": [
+            "#01",
+            "#04",
+            "#12",
+            "#03",
+            "#04"
+           ],
+           "say": "`line[1:3]` starts at index 1, so it leaves out the `#`."
+          },
+          {
+           "v": [
+            "0",
+            "3",
+            "11",
+            "2",
+            "3"
+           ],
+           "say": "That is the column `index`. `cut` holds the two characters of the slice, as text."
+          },
+          {
+           "v": [
+            "09",
+            "01",
+            "04",
+            "12",
+            "03",
+            "04"
+           ],
+           "say": "The first row is filled in already. Give the five rows below it."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.1.2"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the column `index`, rows 2 to 6",
+         "a": [
+          "0",
+          "3",
+          "11",
+          "2",
+          "3"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "4",
+            "12",
+            "3",
+            "4"
+           ],
+           "say": "The program takes 1 off the floor: floor 1 has index 0, and floor 12 has index 11."
+          },
+          {
+           "v": [
+            "01",
+            "04",
+            "12",
+            "03",
+            "04"
+           ],
+           "say": "That is the column `cut`. `index` is a number: the floor less 1."
+          },
+          {
+           "v": [
+            "2",
+            "5",
+            "13",
+            "4",
+            "5"
+           ],
+           "say": "The program takes 1 off the floor. It does not add 1."
+          },
+          {
+           "v": [
+            "8",
+            "0",
+            "3",
+            "11",
+            "2",
+            "3"
+           ],
+           "say": "The first row is filled in already. Give the five rows below it."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.2.2"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "`capsule.txt`, line by line",
+        "`cut`",
+        "`index`"
+       ],
+       "rows": [
+        [
+         "`#09-04: Good morning, future!`",
+         "`\"09\"`",
+         "8"
+        ],
+        [
+         "`#01-07: Void deck still noisy?`",
+         "`\"01\"`",
+         "0"
+        ],
+        [
+         "`#04-08: I won the rice. Twice.`",
+         "`\"04\"`",
+         "3"
+        ],
+        [
+         "`#12-02: Is the lift still slow?`",
+         "`\"12\"`",
+         "11"
+        ],
+        [
+         "`#03-09: Who took my left slipper?`",
+         "`\"03\"`",
+         "2"
+        ],
+        [
+         "`#04-06: Bingo night was the best`",
+         "`\"04\"`",
+         "3"
+        ]
+       ]
+      }
+     ],
+     "why": "`line[1:3]` takes the two digits of the floor, as text. The list starts at index 0, so the program takes 1 off."
+    },
+    {
+     "say": "What the program outputs",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the first number, `homes[3]`",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Index 3 is the fourth count of the list: floor 4, which wrote two lines. Floor 3 wrote one."
+          },
+          {
+           "v": 6,
+           "say": "Each pass of the loop adds 1 to one count. No count gets all six lines."
+          },
+          {
+           "v": 0,
+           "say": "Index 3 is the fourth count of the list: floor 4, which wrote two lines. Floor 3 wrote one."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "the second number, `homes[8]`",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Index 8 is the ninth count of the list: floor 9, which wrote one line. Floor 8 wrote none."
+          },
+          {
+           "v": 2,
+           "say": "Floor 9 wrote one line, #09-04. The two lines of floor 4 are in `homes[3]`."
+          },
+          {
+           "v": 6,
+           "say": "Each pass of the loop adds 1 to one count. No count gets all six lines."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B2.3.3"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Floor 4 wrote two lines and floor 9 wrote one."
+    },
+    {
+     "say": "The reads of the program",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "it asks for a line",
+         "a": 7,
+         "u": "times",
+         "t": [
+          {
+           "v": 6,
+           "say": "The read that finds the end of the file is a read too: six lines, and one more."
+          },
+          {
+           "v": 8,
+           "say": "The reading line before the loop runs once, and the one in the loop six times."
+          },
+          {
+           "v": 2,
+           "say": "Two lines of the program read, but the one inside the loop runs once in every pass."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B2.5.1"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Six times it gets a line, and once more it gets the end of the file."
+    },
+    {
+     "say": "The gecko deletes `- 1`",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why.** The list has 12 counts, at indexes 0 to 11. Without `- 1`, floor 12 asks for index 12, which does not exist.",
+       "f": [
+        {
+         "k": "text",
+         "l": "the door whose line stops the program",
+         "a": [
+          "#12-02",
+          "12-02"
+         ],
+         "d": "#12-02",
+         "t": [
+          {
+           "v": "#09-04",
+           "say": "Nothing stops there. Index 9 exists, so the count of floor 10 goes up without a word."
+          },
+          {
+           "v": "09-04",
+           "say": "Nothing stops there. Index 9 exists, so the count of floor 10 goes up without a word."
+          },
+          {
+           "v": "#04-06",
+           "say": "That is the last line of the file. The program stops two lines before it reaches that line."
+          },
+          {
+           "v": "12",
+           "say": "Write the door as the file does, such as `#04-08`."
+          },
+          {
+           "v": "#12",
+           "say": "Write the door as the file does, such as `#04-08`."
+          }
+         ],
+         "w": "long"
+        }
+       ],
+       "src": [
+        "B2.2.2"
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "Python stops with `IndexError: list index out of range`, and Java with an `ArrayIndexOutOfBoundsException`. The three lines before it did not stop the program: they raised the counts of the wrong floors."
+    }
+   ]
+  },
+  {
+   "q": 2,
+   "form": "Exam style",
+   "marks": 6,
+   "page": 1,
+   "from": [
+    "B2.5.1",
+    "B2.3.4",
+    "B2.1.2",
+    "B2.3.2"
+   ],
+   "parts": [
+    {
+     "say": "With the six lines of question 1",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`has(\"#04-08\")` returns",
+         "o": [
+          "true",
+          "false"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The third line of the file begins with `#04-08`."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`has(\"#08-04\")` returns",
+         "o": [
+          "true",
+          "false"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "No line begins with `#08-04`. Its digits are those of #04-08 the other way round, and text is compared character by character."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.1.2"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Python writes them `True` and `False`."
+    },
+    {
+     "say": "The function `has(door)`",
+     "m": 5,
+     "mk": [
+      {
+       "pt": "**The file.** It opens `capsule.txt` to read, and closes it on every way out of the function.",
+       "src": [
+        "B2.5.1"
+       ]
+      },
+      {
+       "pt": "**The loop.** It loops to the end of the file: a test for the end, and a read inside the loop.",
+       "src": [
+        "B2.5.1"
+       ]
+      },
+      {
+       "pt": "**The start of the line.** It takes the first six characters of the line (a slice from 0 to 6, `substring(0, 6)` or `startsWith`) and compares them with `door`. In Java with `equals`, not `==`.",
+       "src": [
+        "B2.1.2"
+       ]
+      },
+      {
+       "pt": "**The test.** It remembers or returns true when a line matches, and the answer does not change back on a later line.",
+       "src": [
+        "B2.3.2"
+       ]
+      },
+      {
+       "pt": "**The return.** It returns true or false, and does not print it. It returns false when no line matches, and for an empty file.",
+       "src": [
+        "B2.3.4"
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "def has(door):",
+        "    found = False",
+        "    reader = open(\"capsule.txt\", \"r\")",
+        "    line = reader.readline()",
+        "    while line != \"\":",
+        "        if line[0:6] == door:",
+        "            found = True",
+        "        line = reader.readline()",
+        "    reader.close()",
+        "    return found"
+       ],
+       "cap": "A model answer in Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "static boolean has(String door) throws IOException {",
+        "    boolean found = false;",
+        "    BufferedReader reader = new BufferedReader(",
+        "            new FileReader(\"capsule.txt\"));",
+        "    String line = reader.readLine();",
+        "    while (line != null) {",
+        "        if (line.substring(0, 6).equals(door)) {",
+        "            found = true;",
+        "        }",
+        "        line = reader.readLine();",
+        "    }",
+        "    reader.close();",
+        "    return found;",
+        "}"
+       ],
+       "cap": "The same in Java"
+      },
+      {
+       "t": "p",
+       "x": "A `return` of true from inside the loop is right too, if the reader is closed first. So is `line.startswith(door)` in Python, and `line.startsWith(door)` in Java."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "q": 3,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 2,
+   "from": [
+    "B2.5.1",
+    "B2.1.4"
+   ],
+   "parts": [
+    {
+     "say": "Change (a): `\"a\"` becomes `\"w\"`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "change (a): the first door in the file",
+         "a": [
+          "#04-06",
+          "04-06"
+         ],
+         "d": "#04-06",
+         "t": [
+          {
+           "v": "#09-04",
+           "say": "The second household opened the file to write, and that erased the line of #09-04. Each household erases the lines before it."
+          },
+          {
+           "v": "09-04",
+           "say": "The second household opened the file to write, and that erased the line of #09-04. Each household erases the lines before it."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "change (a): line ends in the file",
+         "a": 1,
+         "t": [
+          {
+           "v": 6,
+           "say": "With `\"w\"`, each household empties the file before it writes. Only the last line is left."
+          },
+          {
+           "v": 0,
+           "say": "The line that is left still ends with its line end."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "seq",
+         "l": "change (a): question 1 outputs",
+         "a": [
+          "1",
+          "0"
+         ],
+         "d": "1 0",
+         "t": [
+          {
+           "v": [
+            "2",
+            "1"
+           ],
+           "say": "That is the output for the file of question 1. After change (a) only the line of #04-06 is left."
+          },
+          {
+           "v": [
+            "0",
+            "0"
+           ],
+           "say": "The line of #04-06 is left, so floor 4 has one line."
+          },
+          {
+           "v": [
+            "1",
+            "1"
+           ],
+           "say": "The line of #09-04 was erased, so floor 9 has no line."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.5.1"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The file holds one line: the last household's."
+    },
+    {
+     "say": "Change (b): `+ \"\\n\"` is deleted",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "change (b): the first door in the file",
+         "a": [
+          "#09-04",
+          "09-04"
+         ],
+         "d": "#09-04",
+         "t": [
+          {
+           "v": "#04-06",
+           "say": "Change (b) erases nothing. The first household's text still stands first."
+          },
+          {
+           "v": "04-06",
+           "say": "Change (b) erases nothing. The first household's text still stands first."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "change (b): line ends in the file",
+         "a": 0,
+         "t": [
+          {
+           "v": 6,
+           "say": "`write` starts no new line by itself. With the line end deleted, all six messages stand on one line."
+          },
+          {
+           "v": 1,
+           "say": "No line end is written at all, not even after the last message."
+          },
+          {
+           "v": 5,
+           "say": "`write` starts no new line by itself. With the line end deleted, all six messages stand on one line."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "seq",
+         "l": "change (b): question 1 outputs",
+         "a": [
+          "0",
+          "1"
+         ],
+         "d": "0 1",
+         "t": [
+          {
+           "v": [
+            "2",
+            "1"
+           ],
+           "say": "The file is one long line now, and the program takes the floor from the start of a line."
+          },
+          {
+           "v": [
+            "0",
+            "0"
+           ],
+           "say": "The one long line still starts with `#09-04`, so floor 9 gets a count."
+          },
+          {
+           "v": [
+            "1",
+            "0"
+           ],
+           "say": "That is the output after change (a)."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.5.1"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The file holds all six messages on one line, which starts with `#09-04`."
+    },
+    {
+     "say": "After which change all six messages can still be read, and what is gone after the other",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "all six can still be read after change",
+         "o": [
+          "(a)",
+          "(b)"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "After change (a) the file looks right: one clean line. But five messages are gone. No error message appeared after either change."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.1.4"
+       ]
+      },
+      {
+       "pt": "**What is gone, and why.** After change (a) the five earlier lines are gone. Opening to write empties the file each time, so only the last line is left.",
+       "src": [
+        "B2.5.1"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "After change (b) every message is still in the file, in one long line."
+    }
+   ]
+  },
+  {
+   "q": 4,
+   "form": "Compare",
+   "marks": 4,
+   "page": 2,
+   "from": [
+    "B2.5.1",
+    "B2.4.1",
+    "B2.4.2",
+    "B2.4.3",
+    "B2.1.2"
+   ],
+   "parts": [
+    {
+     "say": "At most, the steps for the questions alone",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "way 1: 1 question",
+         "a": 512,
+         "t": [
+          {
+           "v": 256,
+           "say": "That is the middle case. At most, the door is in the last line or in no line. Then every one of the 512 lines is read."
+          },
+          {
+           "v": 1,
+           "say": "That is the best case. At most, the door is in the last line or in no line. Then every one of the 512 lines is read."
+          },
+          {
+           "v": 511,
+           "say": "At most, the door is in the last line or in no line. Then every one of the 512 lines is read."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "way 1: 100 questions",
+         "a": 51200,
+         "t": [
+          {
+           "v": 512,
+           "say": "Each of the 100 questions starts again from the top of the file."
+          },
+          {
+           "v": 25600,
+           "say": "That is the middle case. At most, the door is in the last line or in no line. Then every one of the 512 lines is read."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "way 1: 1,000 questions",
+         "a": 512000,
+         "t": [
+          {
+           "v": 512,
+           "say": "Each of the 1,000 questions starts again from the top of the file."
+          },
+          {
+           "v": 256000,
+           "say": "That is the middle case. At most, the door is in the last line or in no line. Then every one of the 512 lines is read."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.5.1"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "way 2: 1 question",
+         "a": 10,
+         "t": [
+          {
+           "v": 9,
+           "say": "A binary search halves the list at each read. 512 is 2 to the power 9, and nine halvings leave one item, which must still be read."
+          },
+          {
+           "v": 512,
+           "say": "A binary search does not read every item. It halves the list at each read."
+          },
+          {
+           "v": 256,
+           "say": "One read halves the list. The search goes on until one item is left."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "way 2: 100 questions",
+         "a": 1000,
+         "t": [
+          {
+           "v": 900,
+           "say": "A binary search halves the list at each read. 512 is 2 to the power 9, and nine halvings leave one item, which must still be read."
+          },
+          {
+           "v": 10,
+           "say": "The list is sorted once, but each of the 100 questions needs a search of its own."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "way 2: 1,000 questions",
+         "a": 10000,
+         "t": [
+          {
+           "v": 9000,
+           "say": "A binary search halves the list at each read. 512 is 2 to the power 9, and nine halvings leave one item, which must still be read."
+          },
+          {
+           "v": 10,
+           "say": "The list is sorted once, but each of the 1,000 questions needs a search of its own."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.4.2"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Way 1 reads all 512 lines when the door is in the last line or in no line. A binary search of 512 items reads 10 at most.",
+     "rule": "One mark for each way."
+    },
+    {
+     "say": "With the steps of getting ready counted too",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "for 100 questions, fewer steps in all",
+         "o": [
+          "way 1",
+          "way 2"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The sort must be paid for first: 131,328 + 1,000 steps is more than 51,200."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "for 1,000 questions, fewer steps in all",
+         "o": [
+          "way 1",
+          "way 2"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Way 1 takes 512,000 steps. Way 2 takes 131,328 + 10,000."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.4.1",
+        "B2.4.3"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Way 1: 51,200 and 512,000 steps. Way 2: 132,328 and 141,328. For this file, sorting first pays from 262 questions on."
+    },
+    {
+     "say": "Doors as text",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "as text, the one that sorts first",
+         "a": [
+          "#12-02",
+          "12-02"
+         ],
+         "d": "#12-02",
+         "t": [
+          {
+           "v": "#9-04",
+           "say": "Text is compared character by character, and the character `1` comes before the character `9`."
+          },
+          {
+           "v": "9-04",
+           "say": "Text is compared character by character, and the character `1` comes before the character `9`."
+          },
+          {
+           "v": "#09-04",
+           "say": "The question asks about `#9-04`, with one digit for the floor."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "so floor 9 writes its door as",
+         "a": [
+          "#09-04",
+          "09-04",
+          "09"
+         ],
+         "d": "#09-04",
+         "t": [
+          {
+           "v": "#9-04",
+           "say": "That is the door which sorts in the wrong place. Give the floor two digits."
+          },
+          {
+           "v": "9-04",
+           "say": "That is the door which sorts in the wrong place. Give the floor two digits."
+          },
+          {
+           "v": "#009-04",
+           "say": "Two digits are enough for a block of 12 floors."
+          }
+         ],
+         "w": "long"
+        }
+       ],
+       "src": [
+        "B2.1.2"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Text is compared character by character, and the character `1` comes before the character `9`. With two digits, the order as text is the order of the floors. The slice of question 1 needs the two digits as well."
+    }
+   ]
+  },
+  {
+   "q": 5,
+   "form": "Like that also can?",
+   "marks": 6,
+   "page": 2,
+   "from": [
+    "B2.4.4",
+    "B2.4.5",
+    "B2.2.3",
+    "B2.5.1"
+   ],
+   "parts": [
+    {
+     "say": "A file of three lines: what each call returns, and which returns first",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "call 4, which meets the end of the file, returns",
+         "a": 0,
+         "t": [
+          {
+           "v": 3,
+           "say": "Call 4 gets no line, so it is the call that returns 0."
+          },
+          {
+           "v": 1,
+           "say": "Call 4 gets no line. It returns 0 and adds nothing."
+          },
+          {
+           "v": 4,
+           "say": "Call 4 gets no line, so it is the call that returns 0."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.4.4"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "call 3 returns",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "The value of the base case is not the answer. Each call adds 1 to what the call after it returns."
+          },
+          {
+           "v": 3,
+           "say": "Call 3 read the last line: 1, and the 0 of call 4."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "call 2 returns",
+         "a": 2,
+         "t": [
+          {
+           "v": 0,
+           "say": "The value of the base case is not the answer. Each call adds 1 to what the call after it returns."
+          },
+          {
+           "v": 1,
+           "say": "Call 2 adds 1 to what call 3 returns."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "call 1 returns",
+         "a": 3,
+         "t": [
+          {
+           "v": 0,
+           "say": "The value of the base case is not the answer. Each call adds 1 to what the call after it returns."
+          },
+          {
+           "v": 4,
+           "say": "The file has three lines to count. The fourth call adds nothing."
+          },
+          {
+           "v": 1,
+           "say": "Call 1 adds 1 to what call 2 returns, which is 2."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the call that returns first",
+         "o": [
+          "call 1",
+          "call 2",
+          "call 3",
+          "call 4"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Each call waits for the call after it. So the calls return in the reverse of the order in which they were made."
+          },
+          {
+           "v": 1,
+           "say": "Each call waits for the call after it. So the calls return in the reverse of the order in which they were made."
+          },
+          {
+           "v": 2,
+           "say": "Each call waits for the call after it. So the calls return in the reverse of the order in which they were made."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B2.4.5"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The calls are made in the order 1, 2, 3, 4, and they return in the order 4, 3, 2, 1.",
+     "rule": "One mark for call 4, and one for the three other calls and the call that returns first."
+    },
+    {
+     "say": "For the six lines of question 1",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "calls in all",
+         "a": 7,
+         "t": [
+          {
+           "v": 6,
+           "say": "The call that meets the end of the file is a call too: six lines, and one more."
+          },
+          {
+           "v": 8,
+           "say": "One call for each of the six lines, and one that meets the end."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "calls that wait while the last call runs",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "The last call is running, not waiting."
+          },
+          {
+           "v": 0,
+           "say": "No call has returned yet when the last call runs. Each one waits for the call after it."
+          },
+          {
+           "v": 1,
+           "say": "Every earlier call waits, not only the one before the last."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B2.5.1",
+        "B2.2.3"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Each of the six earlier calls waits for the call after it."
+    },
+    {
+     "say": "Extra memory for a file of n lines, and why a long file stops `count`",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "a loop that counts: O( ... )",
+         "a": [
+          "1"
+         ],
+         "d": "1",
+         "t": [
+          {
+           "v": "n",
+           "say": "A loop keeps one line at a time, however long the file is."
+          },
+          {
+           "v": "0",
+           "say": "A fixed amount of memory is written O(1)."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "`count`: O( ... )",
+         "a": [
+          "n",
+          "n+1"
+         ],
+         "d": "n",
+         "t": [
+          {
+           "v": "1",
+           "say": "The function holds no list, but every call that waits takes memory. The waiting calls are the memory."
+          },
+          {
+           "v": "n^2",
+           "say": "Each line adds one waiting call, not n of them."
+          },
+          {
+           "v": "logn",
+           "say": "Nothing is halved here. Each line adds one waiting call."
+          }
+         ],
+         "w": "long"
+        }
+       ],
+       "src": [
+        "B2.4.5"
+       ]
+      },
+      {
+       "pt": "**Each line adds a call that must wait.** A file of n lines leaves a pile of n + 1 calls.",
+       "src": [
+        "B2.2.3"
+       ]
+      },
+      {
+       "pt": "**The pile has a limit.** Python stops at a depth of 1,000 calls, with `RecursionError`. Java stops when the memory for the pile is full, with `StackOverflowError`.",
+       "src": [
+        "B2.4.4"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "A loop keeps one line at a time. Java counted the 3,000 lines on the computer that made this page, and stopped on a file of 2,000,000 lines. How tall Java's pile can get depends on the machine."
+    }
+   ],
+   "hl": true
+  }
+ ],
+ "whole": true
+}

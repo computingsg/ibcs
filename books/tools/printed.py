@@ -1,4 +1,4 @@
-"""The printed listings of Blk B2 floors 01 to 04, run unchanged with counters around them.
+"""The printed listings of Blk B2, run unchanged with counters around them.
 
 check-site.js sends work on standard input as JSON and reads the results as JSON:
 
@@ -25,6 +25,7 @@ G1, G2, G3, G4, G5 = (gen(f'b2-040{i}') for i in range(1, 6))
 H1, H2, H3, H4 = (gen(f'b2-010{i}') for i in range(1, 5))
 D1, D2, D3, D4 = (gen(f'b2-020{i}') for i in range(1, 5))
 C1, C2, C3, C4 = (gen(f'b2-030{i}') for i in range(1, 5))
+E1 = gen('b2-0501')
 
 
 

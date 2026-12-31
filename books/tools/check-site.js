@@ -88,6 +88,8 @@ function field(where, f, guessOk) {
     count.picks++;
     if (!Array.isArray(f.o) || f.o.length < 2) fail(where + ': a choice needs two options or more');
     f.o.forEach(o => words(where + ' option', o));
+    // a browser shows an option as plain text, so a backtick would show as a backtick
+    f.o.forEach(o => { if (/`/.test(o)) fail(where + ': the option ' + JSON.stringify(o) + ' holds a backtick, and an option cannot show code'); });
     if (new Set(f.o).size !== f.o.length) fail(where + ': an option is there twice');
     if (!Array.isArray(f.a) || !f.a.length || f.a.some(i => !(i >= 0 && i < f.o.length))) fail(where + ': the answer is not one of the options');
     // the right option must not be the only long one: it would give the answer away
@@ -154,7 +156,7 @@ function item(where, it, marks, party) {
       if (mk.why) words(mat + ' working', mk.why);
       (mk.f || []).forEach((f, fi) => field(mat + ', blank ' + (fi + 1), f, p.m === 0));
       if (party) {
-        if (!Array.isArray(mk.src) || !mk.src.length || mk.src.some(c => !party.flats.includes(c))) fail(mat + ': it does not say which flat of the floor it came from');
+        if (!Array.isArray(mk.src) || !mk.src.length || mk.src.some(c => !party.flats.includes(c))) fail(mat + ': it does not say which flat of the ' + (party.whole ? 'block' : 'floor') + ' it came from');
       } else if (mk.src) fail(mat + ': only a party says where a mark came from');
     });
     sum += p.m;
@@ -208,10 +210,21 @@ for (const p of (index.parties || [])) {
   const file = p.door.toLowerCase();
   const d = read('site/data/' + file + '.json'), plan = read('blueprint/parties/' + file + '.json');
   const at = 'party ' + p.code;
-  const onFloor = flats.filter(f => f.code.startsWith(p.code + '.')).map(f => f.code);
+  const [pBlock, pFloor] = p.code.split('.');
+  const ofFloor = flats.filter(f => f.code.startsWith(p.code + '.')).map(f => f.code);
+  // a top floor with one flat has nothing to mix: its party is the mixed review of the whole block, with a window for each floor
+  const whole = ofFloor.length === 1 && !flats.some(f => f.block === pBlock && f.floor > +pFloor);
+  const onFloor = whole ? flats.filter(f => f.block === pBlock).map(f => f.code) : ofFloor;
   if (d.v !== 1 || d.kind !== 'party') fail(at + ': not a party of version 1');
-  if (!same(d.flats, onFloor) || !same(p.flats, onFloor)) fail(at + ': its flats are not the flats of the floor');
+  if (d.whole !== (whole ? true : undefined) || p.whole !== (whole ? true : undefined)) fail(at + ': whole is ' + JSON.stringify(d.whole) + ' in its data and ' + JSON.stringify(p.whole) + ' in the index, and the estate says ' + whole);
+  if (!same(d.flats, onFloor) || !same(p.flats, onFloor)) fail(at + ': its flats are not the flats of the ' + (whole ? 'block' : 'floor'));
   onFloor.forEach(c => { if (!index.open.some(o => o.code === c)) fail(at + ': flat ' + c + ' is not open, so its window could never be visited'); });
+  if (whole) {   // every floor of the block has a mark that comes from that floor alone, so that its window can go dark by itself
+    const floorOf = c => c.split('.').slice(0, 2).join('.');
+    [...new Set(onFloor.map(floorOf))].forEach(fl => {
+      if (!d.questions.some(q => q.parts.some(part => part.mk.some(mk => mk.src.every(c => floorOf(c) === fl))))) fail(at + ': no mark comes from floor ' + fl + ' alone');
+    });
+  }
   for (const [k, v] of [['code', plan.code], ['door', plan.door], ['title', plan.title], ['pages', plan.pages], ['time', plan.time], ['boxes', plan.box_totals]]) if (!same(d[k], v)) fail(at + ': ' + k + ' is ' + JSON.stringify(d[k]) + ', and the plan says ' + JSON.stringify(v));
   if (d.questions.length !== plan.questions.length) fail(at + ': ' + d.questions.length + ' questions, and the plan has ' + plan.questions.length);
   // a zero with a stroke, where the letter O and the zero meet: the plan says so, for the print and for the site

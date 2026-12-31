@@ -1,0 +1,2347 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B2.5.1",
+ "door": "B2-0501",
+ "block": "B2",
+ "floor": 5,
+ "flat": 1,
+ "title": "Reading and writing files",
+ "level": "SL and HL",
+ "pages": 6,
+ "goals": [
+  "open a text file to read, to write or to append, in Python and in Java",
+  "read a file line by line to its end, and tell a blank line from the end",
+  "write lines with their line ends, and say what a file holds afterwards",
+  "close every file, and say what goes wrong when a file is missing or left open"
+ ],
+ "can": [
+  "choose r, w or a",
+  "read to a file's end",
+  "write a line end",
+  "close what I opened"
+ ],
+ "marks": {
+  "stairs": 42,
+  "doors": 6,
+  "letters": 3,
+  "flat": 51
+ },
+ "next": "B2.5",
+ "agak": [
+  {
+   "say": "The bot opens the file to write the new count, and an error stops it before it writes. What the file holds now",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "the old count",
+        "the new count",
+        "nothing"
+       ],
+       "a": [
+        2
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "Opening to write emptied the file at once. Questions 5 and 6."
+  },
+  {
+   "say": "The bot calls `write` three times, each time with the two letters `ok`. Lines in the file",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 1,
+       "u": "lines",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "One line: `okokok`. `write` adds no line end by itself. Question 2."
+  },
+  {
+   "say": "A file has 5 lines. The bot reads it line by line and stops at its end. Times that it asks for a line",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 6,
+       "u": "times",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "Once for each line, and once more to find the end. Question 4."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The file holds `99` and a line end, and the bot runs once",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "characters in the file afterwards",
+       "a": 4,
+       "t": [
+        {
+         "v": 3,
+         "say": "`100` has three digits, and the line end is a character too."
+        },
+        {
+         "v": 5,
+         "say": "The file holds `100` and a line end: three digits and one more character."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "the screen shows `Good morning number`",
+       "a": 100,
+       "t": [
+        {
+         "v": 99,
+         "say": "The bot adds 1 before it writes and prints."
+        },
+        {
+         "v": 991,
+         "say": "The bot turns the text into a number first, then adds 1 to it."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "99 and a line end are 3 characters. 100 needs one more digit."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Predict",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The two empty rows of the table",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after morning 1: the screen shows `Good morning number`",
+         "a": 10,
+         "t": [
+          {
+           "v": 9,
+           "say": "The bot adds 1 to the count that it read, and prints the new count."
+          },
+          {
+           "v": 91,
+           "say": "The bot turns the text into a number first, then adds 1 to it."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "after morning 1: the file holds",
+         "a": [
+          "10\\n"
+         ],
+         "d": "10\\n",
+         "t": [
+          {
+           "v": "10",
+           "say": "The line end is a character of the file too. Write it as `\\n`."
+          },
+          {
+           "v": "9\\n10\\n",
+           "say": "Opening with `\"w\"` empties the file first, so only the new count is in it."
+          },
+          {
+           "v": "10/n",
+           "say": "A line end is written with a backslash: `\\n`."
+          },
+          {
+           "v": "9\\n",
+           "say": "The bot writes the new count back, with a line end."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "after morning 1: characters in the file",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "The count now has two digits. With the line end that makes 3."
+          },
+          {
+           "v": 5,
+           "say": "Opening with `\"w\"` empties the file first, so only the new count is in it."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after morning 2: the screen shows `Good morning number`",
+         "a": 11,
+         "t": [
+          {
+           "v": 10,
+           "say": "That was morning 1. The file now holds 10, and the bot adds 1."
+          },
+          {
+           "v": 101,
+           "say": "The bot turns the text into a number first, then adds 1 to it."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "after morning 2: the file holds",
+         "a": [
+          "11\\n"
+         ],
+         "d": "11\\n",
+         "t": [
+          {
+           "v": "11",
+           "say": "The line end is a character of the file too. Write it as `\\n`."
+          },
+          {
+           "v": "10\\n11\\n",
+           "say": "Opening with `\"w\"` empties the file first, so only the new count is in it."
+          },
+          {
+           "v": "9\\n10\\n11\\n",
+           "say": "Opening with `\"w\"` empties the file first, so only the new count is in it."
+          },
+          {
+           "v": "11/n",
+           "say": "A line end is written with a backslash: `\\n`."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "after morning 2: characters in the file",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Count the line end too: two digits and `\\n`."
+          },
+          {
+           "v": 4,
+           "say": "The count still has two digits. With the line end that makes 3."
+          },
+          {
+           "v": 6,
+           "say": "Opening with `\"w\"` empties the file first, so only the new count is in it."
+          },
+          {
+           "v": 8,
+           "say": "Opening with `\"w\"` empties the file first, so only the new count is in it."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "when",
+        "the screen shows",
+        "the file holds",
+        "characters in the file"
+       ],
+       "rows": [
+        [
+         "at the start",
+         "nothing yet",
+         "`9\\n`",
+         "2"
+        ],
+        [
+         "after morning 1",
+         "`Good morning number 10`",
+         "`10\\n`",
+         "3"
+        ],
+        [
+         "after morning 2",
+         "`Good morning number 11`",
+         "`11\\n`",
+         "3"
+        ]
+       ],
+       "stack": true
+      }
+     ],
+     "why": "The file grows from 2 characters to 3 on the first morning, and stays at 3."
+    },
+    {
+     "say": "On morning 2, the characters that `text` holds",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "in Python",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Python's `readline` gives the line end too: `\"10\\n\"`."
+          },
+          {
+           "v": 4,
+           "say": "On morning 2 the file holds `10` and a line end."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "in Java",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Java's `readLine` leaves the line end out: `\"10\"`."
+          },
+          {
+           "v": 4,
+           "say": "On morning 2 the file holds `10` and a line end, and Java leaves the line end out."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "On morning 2 the file holds `10` and a line end. Python's `readline` gives the line end too, and Java's `readLine` leaves it out."
+    }
+   ],
+   "tag": "the count",
+   "keeps": "the lines of the program"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "What the file holds after each program",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "program 1: `\"w\"`, then it writes `hi\\n`",
+         "a": [
+          "hi\\n"
+         ],
+         "d": "hi\\n",
+         "t": [
+          {
+           "v": "ok\\nhi\\n",
+           "say": "That is what `\"a\"` leaves. `\"w\"` empties the file first."
+          },
+          {
+           "v": "hi",
+           "say": "The program writes `hi` and a line end. A line end is written with a backslash: `\\n`."
+          },
+          {
+           "v": "hi/n",
+           "say": "A line end is written with a backslash: `\\n`."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "program 2: `\"a\"`, then it writes `hi\\n`",
+         "a": [
+          "ok\\nhi\\n"
+         ],
+         "d": "ok\\nhi\\n",
+         "t": [
+          {
+           "v": "hi\\n",
+           "say": "That is what `\"w\"` leaves. `\"a\"` keeps the old text and writes after its end."
+          },
+          {
+           "v": "okhi\\n",
+           "say": "The old text ends with a line end, so `hi` starts a new line."
+          },
+          {
+           "v": "hi\\nok\\n",
+           "say": "`\"a\"` writes after the end of the old text, not in front of it."
+          },
+          {
+           "v": "ok\\nhi",
+           "say": "The program writes a line end after `hi` as well."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "program 3: `\"w\"`, and it writes nothing",
+         "a": [
+          "empty",
+          "nothing",
+          "\"\"",
+          "''"
+         ],
+         "d": "empty",
+         "t": [
+          {
+           "v": "ok\\n",
+           "say": "Opening with `\"w\"` empties the file at once, even when nothing is written afterwards."
+          },
+          {
+           "v": "ok",
+           "say": "Opening with `\"w\"` empties the file at once, even when nothing is written afterwards."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "program 4: `\"a\"`, and it writes nothing",
+         "a": [
+          "ok\\n"
+         ],
+         "d": "ok\\n",
+         "t": [
+          {
+           "v": "empty",
+           "say": "Opening with `\"a\"` empties nothing. The old text stays."
+          },
+          {
+           "v": "ok",
+           "say": "The file still holds its line end. A line end is written with a backslash: `\\n`."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "program",
+        "it opens with",
+        "then it writes",
+        "the file holds, afterwards"
+       ],
+       "rows": [
+        [
+         "1",
+         "`\"w\"`",
+         "`hi\\n`",
+         "`hi\\n`"
+        ],
+        [
+         "2",
+         "`\"a\"`",
+         "`hi\\n`",
+         "`ok\\nhi\\n`"
+        ],
+        [
+         "3",
+         "`\"w\"`",
+         "nothing",
+         "empty"
+        ],
+        [
+         "4",
+         "`\"a\"`",
+         "nothing",
+         "`ok\\n`"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for programs 1 and 2, and one for programs 3 and 4."
+    },
+    {
+     "say": "After program 2, a fifth program adds `hi` three times, with no line end",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines in the file",
+         "a": 3,
+         "t": [
+          {
+           "v": 5,
+           "say": "`write` adds no line end by itself, so the three `hi` stand on one line: `hihihi`."
+          },
+          {
+           "v": 2,
+           "say": "The old text ended with a line end, so the new text starts a third line."
+          },
+          {
+           "v": 1,
+           "say": "Program 2 left two lines, `ok` and `hi`. The new text makes a third."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The file holds `ok`, `hi` and then `hihihi` on one line."
+    }
+   ],
+   "tag": "the mode",
+   "keeps": "a note of one line"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 2,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "After the three mornings",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines in the file",
+         "a": 4,
+         "t": [
+          {
+           "v": 1,
+           "say": "With `\"a\"` nothing is emptied. Each morning adds a line."
+          },
+          {
+           "v": 3,
+           "say": "The file held one line before the first morning, and each of the three mornings adds one."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the first line",
+         "a": 1402,
+         "t": [
+          {
+           "v": 1403,
+           "say": "Nothing in front of the first line ever changes. It is the oldest count."
+          },
+          {
+           "v": 1405,
+           "say": "Nothing in front of the first line ever changes. It is the oldest count."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the last line",
+         "a": 1403,
+         "t": [
+          {
+           "v": 1405,
+           "say": "Every morning the bot reads the first line, which is always `1402`. So it writes 1403 every time."
+          },
+          {
+           "v": 1404,
+           "say": "Every morning the bot reads the first line, which is always `1402`. So it writes 1403 every time."
+          },
+          {
+           "v": 1402,
+           "say": "The bot adds 1 to the count that it read, and writes the new count after the end."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The file holds `1402`, and then `1403` three times.",
+     "rule": "One mark for the number of lines, and one for the first and the last line."
+    },
+    {
+     "say": "On the third morning",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the screen shows `Good morning number`",
+         "a": 1403,
+         "t": [
+          {
+           "v": 1405,
+           "say": "Every morning the bot reads the first line, which is always `1402`. So it writes 1403 every time."
+          },
+          {
+           "v": 1404,
+           "say": "Every morning the bot reads the first line, which is always `1402`. So it writes 1403 every time."
+          },
+          {
+           "v": 1402,
+           "say": "The bot still adds 1 to the line that it reads."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The count is stuck at 1403, and the file grows by one line a day."
+    },
+    {
+     "say": "The line that the bot reads every morning, and why it is never the newest count",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The reason.** With `\"a\"`, each new count goes after the end of the file, so the newest count is the last line. Reading starts at the start of the file.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the line that it reads",
+         "o": [
+          "the first line",
+          "the last line"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Reading starts at the start of the file, so `readline` gives the first line."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "one letter",
+   "keeps": "every other line",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Trace",
+   "marks": 4,
+   "page": 3,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The four empty rows of the table",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "call 2, a blank line: the loop's test",
+         "o": [
+          "true",
+          "false"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "In call 2 the blank line is a line. The reader gives `\"\\n\"` in Python and `\"\"` in Java, which is not the sign for the end."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "call 2: `count` afterwards",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "In call 2 the blank line holds no greeting, so the count stays."
+          },
+          {
+           "v": 0,
+           "say": "Before call 2, call 1 met a greeting. The count is not 0 any more."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "call 3, the line that greets twice: the loop's test",
+         "o": [
+          "true",
+          "false"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "In call 3 a line is left, so the loop goes on."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "call 3: `count` afterwards",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "In call 3 the line greets twice, but the `if` asks only whether a greeting is in the line. It adds 1."
+          },
+          {
+           "v": 1,
+           "say": "In call 3 the line holds a greeting, so the count goes up by 1."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "call 4, the juice machine: the loop's test",
+         "o": [
+          "true",
+          "false"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "In call 4 a line is left, so the loop goes on. The `if` inside the loop is another test."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "call 4: `count` afterwards",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "In call 4 the line holds no greeting, so the count stays."
+          },
+          {
+           "v": 1,
+           "say": "In call 4 the count cannot go down. It was 2 after call 3."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "call 5, no line is left: the loop's test",
+         "o": [
+          "true",
+          "false"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In call 5 no line is left, so the reader gives `\"\"` in Python and `null` in Java. The test is false and the loop ends."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "call 5: `count` afterwards",
+         "a": 2,
+         "t": [
+          {
+           "v": 0,
+           "say": "In call 5 the loop ends, and the count keeps its value."
+          },
+          {
+           "v": 3,
+           "say": "In call 5 the body does not run, so the count stays."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "call",
+        "what it meets in the file",
+        "the loop's test",
+        "`count`, afterwards"
+       ],
+       "rows": [
+        [
+         "1",
+         "`06:00 #09-04: Good morning neighbours!`",
+         "true",
+         "1"
+        ],
+        [
+         "2",
+         "a blank line",
+         "true",
+         "1"
+        ],
+        [
+         "3",
+         "`06:05 #04-03: Good morning! Good morning!`",
+         "true",
+         "2"
+        ],
+        [
+         "4",
+         "`06:07 #03-01: Juice machine has no cups`",
+         "true",
+         "2"
+        ],
+        [
+         "5",
+         "no line is left",
+         "false",
+         "2"
+        ]
+       ],
+       "stack": true
+      }
+     ],
+     "rule": "One mark for calls 2 and 3, and one for calls 4 and 5."
+    },
+    {
+     "say": "What `line` holds, in your language",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "at the blank line, then after the last line",
+         "o": [
+          "\"\\n\", then \"\"",
+          "\"\", then null",
+          "\"\", then \"\"",
+          "\"\\n\", then null"
+         ],
+         "a": [
+          0,
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "A blank line and the end of the file are not the same thing. Python gives `\"\\n\"` for a blank line. Java gives `null` at the end."
+          },
+          {
+           "v": 3,
+           "say": "That mixes the two languages. Python: `\"\\n\"`, then `\"\"`. Java: `\"\"`, then `null`."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Python: `\"\\n\"`, then `\"\"`. Java: `\"\"`, then `null`. The loop's test must tell the two apart."
+    },
+    {
+     "say": "The loop on this file",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the body of the loop runs",
+         "a": 4,
+         "u": "times",
+         "t": [
+          {
+           "v": 3,
+           "say": "The blank line is a line too, and the body runs for it."
+          },
+          {
+           "v": 5,
+           "say": "The fifth call finds no line, so the body does not run for it."
+          },
+          {
+           "v": 2,
+           "say": "The body runs for every line, with a greeting or without. 2 is the count of greetings."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the program asks for a line",
+         "a": 5,
+         "u": "times",
+         "t": [
+          {
+           "v": 4,
+           "say": "One more call is needed to find the end of the file."
+          },
+          {
+           "v": 6,
+           "say": "Four calls give the four lines, and the fifth finds the end."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Four lines, and one more call that finds the end."
+    }
+   ],
+   "tag": "the file",
+   "keeps": "the loop that reads to the end"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The step of the picture that emptied Java's file",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "step",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Step 4 writes and closes. The file was empty before that."
+          },
+          {
+           "v": 1,
+           "say": "Opening to read changes nothing in the file."
+          },
+          {
+           "v": 2,
+           "say": "Reading changes nothing in the file."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Step 3, open to write: the file is emptied at once, before anything is written."
+    },
+    {
+     "say": "Where the new count was when the Java program ended",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**In memory, with the writer.** `write` hands the text to the writer, and the writer had not yet sent it to the file. \"In the buffer\", \"in RAM\" and \"in the program\" say the same."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "What the Java program does on the next morning, and why",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The reason.** The file is empty, so `readLine` finds no line and gives `null`, and `null` cannot be turned into a number.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "on the next morning it",
+         "o": [
+          "starts again from 1",
+          "prints the count 1404",
+          "stops with an error"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "No line of the program sets the count to 1. It tries to turn what it read into a number, and it read nothing."
+          },
+          {
+           "v": 1,
+           "say": "The count 1403 never reached the file. The file is empty."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Java says `NumberFormatException: Cannot parse null string`. In Python the count was saved only because Python closes open files when a program ends. A bot that runs all day never ends."
+    }
+   ],
+   "tag": "the close",
+   "keeps": "the worked program and its file"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 3,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "One tick in each of the five rows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "opening, to read, a file that is not there",
+         "o": [
+          "it runs",
+          "it stops"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "There is nothing to read, so both languages stop with an exception."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "opening, to add, a file that is not there",
+         "o": [
+          "it runs",
+          "it stops"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A file that is opened to write or to add is made when it is not there. It starts empty."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "reading a line when the place mark is at the end of the file",
+         "o": [
+          "it runs",
+          "it stops"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Reading at the end is no error. The reader gives `\"\"` in Python and `null` in Java, and that is how a loop knows when to stop."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "reading a line from a reader that has been closed",
+         "o": [
+          "it runs",
+          "it stops"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A closed reader cannot read. Python raises a `ValueError` and Java an `IOException`."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "opening, with `\"w\"`, a file that holds a year of chat",
+         "o": [
+          "it runs",
+          "it stops"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Nothing stops it and nothing warns. That is the danger."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the step",
+        "what happens"
+       ],
+       "rows": [
+        [
+         "opening, to read, a file that is not there",
+         "It stops: there is nothing to read."
+        ],
+        [
+         "opening, to add, a file that is not there",
+         "It runs, and makes an empty file."
+        ],
+        [
+         "reading a line when the place mark is at the end of the file",
+         "It runs: the reader gives `\"\"` in Python and `null` in Java."
+        ],
+        [
+         "reading a line from a reader that has been closed",
+         "It stops: `ValueError` in Python, `IOException` in Java."
+        ],
+        [
+         "opening, with `\"w\"`, a file that holds a year of chat",
+         "It runs. That is the danger: nothing warns, and the file is empty."
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for the first three rows, and one for the last two."
+    },
+    {
+     "say": "After the last step",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines of the year's chat that are left",
+         "a": 0,
+         "t": [
+          {
+           "v": 365,
+           "say": "Opening with `\"w\"` empties the file at once, whatever it held."
+          },
+          {
+           "v": 1,
+           "say": "Opening with `\"w\"` empties the file at once. Not even one line is left."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The file is empty, and no message said so."
+    },
+    {
+     "say": "The exception of the first row, in your language",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "its name",
+         "a": [
+          "filenotfounderror",
+          "filenotfoundexception"
+         ],
+         "d": "FileNotFoundError (Python) or FileNotFoundException (Java)",
+         "t": [
+          {
+           "v": "ioexception",
+           "say": "That is its family in Java. This one has a name of its own, which says what is missing."
+          },
+          {
+           "v": "oserror",
+           "say": "That is its family in Python. This one has a name of its own, which says what is missing."
+          },
+          {
+           "v": "ioerror",
+           "say": "That is an older name for its family in Python. This one has a name of its own, which says what is missing."
+          },
+          {
+           "v": "valueerror",
+           "say": "A `ValueError` is what a closed reader raises, in row 4. What is missing in row 1?"
+          },
+          {
+           "v": "filenotfound",
+           "say": "Nearly. The name ends in `Error` in Python and in `Exception` in Java."
+          },
+          {
+           "v": "nosuchfileexception",
+           "say": "That one comes from another Java class, `Files`. A `FileReader` throws a `FileNotFoundException`."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the step, and whether the file is there",
+   "keeps": "one small step at a time"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "For the `chat.txt` of question 4",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "each of the two programs prints",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "The blank line is a line, and both loops visit it."
+          },
+          {
+           "v": 5,
+           "say": "Neither loop runs its body at the end of the file."
+          },
+          {
+           "v": 2,
+           "say": "These two programs count lines, not greetings."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "All four lines are visited, the blank one too."
+    },
+    {
+     "say": "Question 4 loses the reading line inside its loop",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "now the loop",
+         "o": [
+          "runs once and stops",
+          "never ends",
+          "never starts"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Nothing changes `line` inside the loop now, so the test gives the same answer every time: true."
+          },
+          {
+           "v": 2,
+           "say": "The read before the loop still gives the first line, so the test is true."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "`line` keeps the first line for ever, so the test stays true. The count grows without end."
+    },
+    {
+     "say": "The loop that has no such line to lose",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "which of the three",
+         "o": [
+          "the while loop of question 4",
+          "Python's for loop",
+          "Java's Scanner loop"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "It has such a line: `reader.nextLine()`. Without it, `hasNextLine` stays true for ever."
+          },
+          {
+           "v": 0,
+           "say": "That is the loop that has just lost its line."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Python's `for` takes the next line by itself."
+    }
+   ],
+   "tag": "the loop",
+   "keeps": "a visit to every line"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 4,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "What stands in each gap, in your language",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "gap A: the test of the loop",
+         "a": [
+          "line!=\"\"",
+          "line!=''",
+          "line",
+          "len(line)>0",
+          "len(line)!=0",
+          "line!=null",
+          "null!=line"
+         ],
+         "d": "line != \"\" (Python) or line != null (Java)",
+         "t": [
+          {
+           "v": "line!=\"\\n\"",
+           "say": "That stops at the first blank line, which is `\"\\n\"`. The program would print `18 1`."
+          },
+          {
+           "v": "line==\"\"",
+           "say": "The loop must go on while a line is left. This test is true only at the end, so the program would print `0 0`."
+          },
+          {
+           "v": "!line.equals(\"\")",
+           "say": "In Java a blank line is `\"\"`, so this stops at the blank line and the program prints `18 1`. The end of the file is `null`."
+          },
+          {
+           "v": "true",
+           "say": "Then no test ever stops the loop."
+          },
+          {
+           "v": "line!=none",
+           "say": "Python's `readline` never gives `None`. At the end of the file it gives `\"\"`."
+          },
+          {
+           "v": "line!=\"\":",
+           "say": "The colon is printed already. Write the test only."
+          },
+          {
+           "v": "whileline!=\"\":",
+           "say": "The `while` and the colon are printed already. Write the test only."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "gap B: what is added to the total",
+         "a": [
+          "int(line)",
+          "int(line.strip())",
+          "integer.parseint(line)",
+          "integer.parseint(line.trim())",
+          "integer.valueof(line)"
+         ],
+         "d": "int(line) (Python) or Integer.parseInt(line) (Java)",
+         "t": [
+          {
+           "v": "line",
+           "say": "A line from a file is text. Turn it into a number before you add it."
+          },
+          {
+           "v": "float(line)",
+           "say": "The packets hold whole dollars. With `float` the program prints `24.0 3`."
+          },
+          {
+           "v": "int(reader.readline())",
+           "say": "That reads a new line and passes over the one that `line` holds. The program would print `14 1`."
+          },
+          {
+           "v": "integer.parseint(line);",
+           "say": "The semicolon is printed already. Write what stands in the gap only."
+          },
+          {
+           "v": "parseint(line)",
+           "say": "Say whose `parseInt`: `Integer.parseInt(line)`."
+          },
+          {
+           "v": "str(line)",
+           "say": "The line is text already. The total needs a number."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "gap C: what `line` gets next",
+         "a": [
+          "reader.readline()"
+         ],
+         "d": "reader.readline() (Python) or reader.readLine() (Java)",
+         "t": [
+          {
+           "v": "readline()",
+           "say": "Say whose line: the reader's."
+          },
+          {
+           "v": "reader.read()",
+           "say": "That reads all that is left of the file as one string, not one line."
+          },
+          {
+           "v": "line",
+           "say": "Then `line` never changes, and the loop never ends."
+          },
+          {
+           "v": "reader.nextline()",
+           "say": "That is the call of a `Scanner`. This reader is a `BufferedReader`: `readLine()`."
+          },
+          {
+           "v": "input()",
+           "say": "That waits for the keyboard. The lines come from the file, so ask the reader."
+          },
+          {
+           "v": "reader.readlines()",
+           "say": "With an s, that gives all the lines that are left, as a list. The loop needs one line."
+          },
+          {
+           "v": "reader.readline();",
+           "say": "The semicolon is printed already. Write what stands in the gap only."
+          },
+          {
+           "v": "reader.readline",
+           "say": "A call needs its brackets: `()`."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "A: the loop goes on until the reader gives the sign for the end, and not at a blank line. B: a line is text, so it is turned into a number. C: the next line is read inside the loop. In Python, `line` alone is right for A too, and `int(line.strip())` for B."
+    },
+    {
+     "say": "The three lines of the file that the program skips",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the lines skipped",
+         "o": [
+          "10, 8 and 6",
+          "$20 and ten, and it stops at the blank line",
+          "$20, the blank line and ten",
+          "the blank line, ten and 6"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Those three are the numbers. They add up to the total, 24."
+          },
+          {
+           "v": 1,
+           "say": "The loop does not stop at a blank line. It skips it: a blank line cannot be turned into a number either."
+          },
+          {
+           "v": 3,
+           "say": "`6` is a number, and it is added. `$20` is not: the sign in front cannot be turned into a number."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "None of the three can be turned into a whole number, so each raises the exception that the loop catches."
+    }
+   ],
+   "tag": "the lines",
+   "keeps": "a read before and in the loop"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The file holds 6 characters for the first time",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the count in the file",
+         "a": 10000,
+         "t": [
+          {
+           "v": 9999,
+           "say": "`9999` and a line end are 5 characters, as `1402` and a line end are. The count needs one more digit."
+          },
+          {
+           "v": 100000,
+           "say": "That count has six digits. With its line end the file would hold 7 characters."
+          },
+          {
+           "v": 1403,
+           "say": "`1403` and a line end are still 5 characters."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Five digits and a line end."
+    },
+    {
+     "say": "Starting from the file with `1402`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "mornings on which the bot has run",
+         "a": 8598,
+         "t": [
+          {
+           "v": 8599,
+           "say": "Each morning adds 1. From 1402 to 10000 is 10000 − 1402."
+          },
+          {
+           "v": 8597,
+           "say": "Each morning adds 1. From 1402 to 10000 is 10000 − 1402."
+          },
+          {
+           "v": 10000,
+           "say": "The file started at 1402, not at 0."
+          },
+          {
+           "v": 8600,
+           "say": "Work it out exactly: 10000 − 1402."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "10000 − 1402 = 8598."
+    },
+    {
+     "say": "At one greeting a day",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "nearer to",
+         "o": [
+          "2 years",
+          "20 years",
+          "200 years"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "2 years are about 730 mornings."
+          },
+          {
+           "v": 2,
+           "say": "200 years are about 73,000 mornings."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "8,598 mornings are about 23 and a half years."
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "the worked program"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Translate",
+   "marks": 3,
+   "page": 4,
+   "can": [
+    0,
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "One line of code for each sentence, in your language",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "open `chat.txt` to add at its end",
+         "a": [
+          "writer=open(\"chat.txt\",\"a\")",
+          "writer=open('chat.txt','a')",
+          "writer=newfilewriter(\"chat.txt\",true);",
+          "writer=newfilewriter(\"chat.txt\",true)",
+          "filewriterwriter=newfilewriter(\"chat.txt\",true);",
+          "filewriterwriter=newfilewriter(\"chat.txt\",true)"
+         ],
+         "d": "writer = open(\"chat.txt\", \"a\") (Python)",
+         "t": [
+          {
+           "v": "writer=open(\"chat.txt\",\"w\")",
+           "say": "`\"w\"` empties the chat. To add at its end, open it with `\"a\"`."
+          },
+          {
+           "v": "writer=newfilewriter(\"chat.txt\");",
+           "say": "Without `, true` the chat is emptied. To add at its end: `new FileWriter(\"chat.txt\", true)`."
+          },
+          {
+           "v": "open(\"chat.txt\",\"a\")",
+           "say": "Keep what `open` gives in `writer`. Without a name, nothing can write to the file."
+          },
+          {
+           "v": "writer=open(\"chat.txt\",\"r\")",
+           "say": "`\"r\"` opens the file to read. To add at its end, open it with `\"a\"`."
+          },
+          {
+           "v": "reader=open(\"chat.txt\",\"a\")",
+           "say": "A file that is opened to add is written to. Keep it in `writer`."
+          },
+          {
+           "v": "writer=open(chat.txt,\"a\")",
+           "say": "The name of the file is text, so it needs its quotes."
+          },
+          {
+           "v": "writer=open(\"chat.txt\",a)",
+           "say": "The mode is text, so it needs its quotes: `\"a\"`."
+          },
+          {
+           "v": "writer=open(\"chat.txt\",\"a+\")",
+           "say": "That opens the file to add and to read as well. The sentence asks only to add: `\"a\"`."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "read the next line into `line`",
+         "a": [
+          "line=reader.readline()",
+          "line=reader.readline();",
+          "stringline=reader.readline();"
+         ],
+         "d": "line = reader.readline() (Python)",
+         "t": [
+          {
+           "v": "reader.readline()",
+           "say": "Keep the line that the reader gives: `line = ...`"
+          },
+          {
+           "v": "reader.readline();",
+           "say": "Keep the line that the reader gives: `line = ...`"
+          },
+          {
+           "v": "line=reader.read()",
+           "say": "That reads all that is left of the file, not one line."
+          },
+          {
+           "v": "line=readline()",
+           "say": "Say whose line: the reader's."
+          },
+          {
+           "v": "line=reader.nextline();",
+           "say": "That is the call of a `Scanner`. This reader is a `BufferedReader`: `readLine()`."
+          },
+          {
+           "v": "line=input()",
+           "say": "That waits for the keyboard. The line comes from the file, so ask the reader."
+          },
+          {
+           "v": "line=reader.readlines()",
+           "say": "With an s, that gives all the lines that are left, as a list."
+          },
+          {
+           "v": "line=writer.readline()",
+           "say": "A writer cannot read. Ask the reader."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "write `count` and a line end",
+         "a": [
+          "writer.write(str(count)+\"\\n\")",
+          "writer.write(str(count)+'\\n')",
+          "writer.write(f\"{count}\\n\")",
+          "writer.write(f'{count}\\n')",
+          "writer.write(count+\"\\n\");",
+          "writer.write(count+\"\\n\")"
+         ],
+         "d": "writer.write(str(count) + \"\\n\") (Python)",
+         "t": [
+          {
+           "v": "writer.write(count)",
+           "say": "The line end is missing. In Python, `write` also takes text only: `str(count) + \"\\n\"`."
+          },
+          {
+           "v": "writer.write(str(count))",
+           "say": "The line end is missing: add `\"\\n\"`."
+          },
+          {
+           "v": "writer.write(\"count\\n\")",
+           "say": "In quotes, `count` is five letters and not the number that the variable holds."
+          },
+          {
+           "v": "print(count)",
+           "say": "That writes to the screen. The file needs `writer.write`."
+          },
+          {
+           "v": "writer.write(str(count)+\"/n\")",
+           "say": "A line end is written with a backslash: `\\n`."
+          },
+          {
+           "v": "writer.write(count+\"/n\")",
+           "say": "A line end is written with a backslash: `\\n`."
+          },
+          {
+           "v": "writer.write(str(count)+\\n)",
+           "say": "The line end is text, so it needs its quotes: `\"\\n\"`."
+          },
+          {
+           "v": "writer.write(count,\"\\n\")",
+           "say": "`write` takes one text. Join the two with `+`."
+          },
+          {
+           "v": "writer.write(str(count),\"\\n\")",
+           "say": "`write` takes one text. Join the two with `+`."
+          },
+          {
+           "v": "reader.write(str(count)+\"\\n\")",
+           "say": "A reader cannot write. Ask the writer."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "in words",
+        "Python",
+        "Java"
+       ],
+       "rows": [
+        [
+         "Open `chat.txt` to add at its end.",
+         "`writer = open(\"chat.txt\", \"a\")`",
+         "`writer = new FileWriter(\"chat.txt\", true);`"
+        ],
+        [
+         "Read the next line into `line`.",
+         "`line = reader.readline()`",
+         "`line = reader.readLine();`"
+        ],
+        [
+         "Write `count` and a line end.",
+         "`writer.write(str(count) + \"\\n\")`",
+         "`writer.write(count + \"\\n\");`"
+        ]
+       ],
+       "stack": true
+      }
+     ],
+     "why": "Java may also name the type: `FileWriter writer = ...` and `String line = ...` In Python, `write` needs text: `str(count)`. In Java, `count + \"\\n\"` is text already."
+    }
+   ],
+   "tag": "the notation",
+   "keeps": "open, read, write and close"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 8,
+   "page": 5,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The mode for adding a line, and what the other mode for writing would do",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the mode",
+         "o": [
+          "read",
+          "write",
+          "append"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Write mode empties the book every time it is opened."
+          },
+          {
+           "v": 0,
+           "say": "A file that is opened to read cannot be written to."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The other mode.** Write mode, `\"w\"`, empties the file when it is opened, so every earlier line of the book is lost."
+      }
+     ],
+     "p": "a",
+     "why": "Append is `\"a\"` in Python and `new FileWriter(\"late.txt\", true)` in Java."
+    },
+    {
+     "say": "Code that outputs the number of pupils of class 4A who were more than 10 minutes late",
+     "m": 5,
+     "mk": [
+      {
+       "pt": "**The file.** It opens `late.txt` to read, and closes it."
+      },
+      {
+       "pt": "**The loop.** It reads every line and stops at the end of the file."
+      },
+      {
+       "pt": "**The class.** It takes the class from the line and compares it with `\"4A\"` (in Java with `equals`)."
+      },
+      {
+       "pt": "**The minutes.** It takes the minutes, turns them into a number and tests `> 10`."
+      },
+      {
+       "pt": "**The count.** It counts the lines that pass both tests, and outputs the count."
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "reader = open(\"late.txt\", \"r\")",
+        "count = 0",
+        "line = reader.readline()",
+        "while line != \"\":",
+        "    if line[0:2] == \"4A\" and int(line[3:]) > 10:",
+        "        count = count + 1",
+        "    line = reader.readline()",
+        "reader.close()",
+        "print(count)"
+       ],
+       "cap": "Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "BufferedReader reader = new BufferedReader(new FileReader(\"late.txt\"));",
+        "int count = 0;",
+        "String line = reader.readLine();",
+        "while (line != null) {",
+        "    if (line.substring(0, 2).equals(\"4A\") && Integer.parseInt(line.substring(3)) > 10) {",
+        "        count = count + 1;",
+        "    }",
+        "    line = reader.readLine();",
+        "}",
+        "reader.close();",
+        "System.out.println(count);"
+       ],
+       "cap": "Java"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "reader = open(\"late.txt\", \"r\")",
+        "count = 0",
+        "for line in reader:",
+        "    parts = line.split(\" \")",
+        "    if parts[0] == \"4A\" and int(parts[1]) > 10:",
+        "        count = count + 1",
+        "reader.close()",
+        "print(count)"
+       ],
+       "cap": "Python, with `split`"
+      }
+     ],
+     "why": "With `>= 10` the code outputs 3 for the file shown, not 2. In Python, minutes that are compared as text stop the program with a `TypeError`. In Java, `==` in place of `equals` outputs 0: two strings with the same letters are still two objects."
+    },
+    {
+     "say": "When `late.txt` is empty",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "your code outputs",
+         "a": 0,
+         "t": [
+          {
+           "v": 2,
+           "say": "That is the output for the file shown. An empty file has no lines, so the loop never runs."
+          },
+          {
+           "v": 1,
+           "say": "The count starts at 0, and nothing adds to it."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The loop never runs, and the count starts at 0. If your code differs, follow it through."
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 2,
+   "page": 5,
+   "parts": [
+    {
+     "say": "Files that try to break the program of question 4",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "for an empty `chat.txt` it prints",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "The first read finds no line, so the body never runs and the count stays at 0."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "for one line, `Good morning`, with no line end, it prints",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "The line is read all the same. The reader gives what is left, up to the end of the file."
+          },
+          {
+           "v": 2,
+           "say": "The file holds one line, and one greeting."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**One more file, and what it tests.** For example: a greeting in small letters, `good morning`, which prints 0 and shows that capital letters count. A file whose first line is blank, where the loop must not stop. A very long file."
+      }
+     ],
+     "why": "An empty file and a last line with no line end are the two edges of the loop."
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "What the times in the chat tell, and a rule for its keeper",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**One thing that the times tell.** Such as: when a household wakes up or goes to sleep, the days on which nobody is at home, or who works at night."
+      },
+      {
+       "pt": "**A rule that a keeper could follow.** Such as: ask the block before the file is copied or sent to anyone. Delete lines that are older than a set time. Keep the file on the block's laptop only, and say who may open it."
+      }
+     ],
+     "why": "Nobody typed these facts. They can be read from the times all the same."
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The bot wants line 4,000 of the chat",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines that it must read first",
+         "a": 3999,
+         "t": [
+          {
+           "v": 4000,
+           "say": "Line 4,000 is the one that it wants. It must first read the lines before it."
+          },
+          {
+           "v": 0,
+           "say": "A reader cannot jump to a line. It starts at the start of the file."
+          },
+          {
+           "v": 4001,
+           "say": "It must read the lines before line 4,000: one fewer, not one more."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What you found out.** Such as: fast forward and guess, or the numbers of the tape counter."
+      }
+     ],
+     "why": "A text file has lines of different lengths and no list of where each line starts, so a reader cannot jump to a line."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "Opening a file with `\"w\"` adds the new text after the old text.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Opening a file with `\"w\"` empties it first. To add after the old text, open it with `\"a\"`."
+    }
+   ]
+  },
+  {
+   "say": "`write` starts a new line each time it is called.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "`write` adds no line end by itself. The next text follows on the same line unless a line end is written."
+    }
+   ]
+  },
+  {
+   "say": "The text is in the file as soon as `write` has run.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The text reaches the file when the writer is closed. Until then it may still be in memory."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.1.7",
+   "label": "Blk A1 #01-07 · Secondary storage",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The one that keeps what it holds when the laptop restarts",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "which of the two",
+         "o": [
+          "the variable in RAM",
+          "the file on the SSD"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "RAM holds what is in it only while the power is on."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Secondary storage keeps what it holds without power. RAM does not."
+    }
+   ]
+  },
+  {
+   "from": "B2.1.3",
+   "label": "#01-03 · Exceptions",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The part in which `reader.close()` must stand, so that it runs whatever happens",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the part",
+         "o": [
+          "try",
+          "except (Java: catch)",
+          "finally"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A line in the `try` part is passed over when a line above it raises the exception."
+          },
+          {
+           "v": 1,
+           "say": "That part runs only when the exception is raised. The close must run both times."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The `finally` part runs after the `try` part, with an exception or without."
+    }
+   ]
+  },
+  {
+   "from": "B2.4.2",
+   "label": "#04-02 · Binary search",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "Where the bot must put the lines before a binary search",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the lines go",
+         "o": [
+          "into a second file",
+          "into a list",
+          "into one long string"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A second file is read line by line too. The search must reach the middle item at once."
+          },
+          {
+           "v": 2,
+           "say": "The lines have different lengths, so the middle line cannot be found by its place in the string."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A list (an array) is held in memory, and it can be reached at any index."
+    }
+   ]
+  }
+ ]
+}

@@ -32,6 +32,9 @@ A flat, such as `b2-0402.json`:
 
 A block party, such as `b2-04.json`, has `questions` in place of the rooms. Each has `from` (the flats it draws
 on) and `hl` when it is for HL only. `boxes` gives what the boxes with a thick edge add up to, as printed.
+`flats` lists the flats that the party mixes: the flats of its floor. A top floor with one flat has nothing
+to mix, so its party mixes the whole block (`b2-05.json`): it has `whole: true`, `flats` lists every flat of
+the block, and the page draws a window for each floor in place of one for each flat.
 `zero: true` sets a zero with a stroke in code, in the boxes and in the answers, for pages where the letter O
 and the zero meet. It comes from `slashed_zero` in the party's plan, which the printed pages read as well.
 
@@ -63,7 +66,11 @@ A blank has a kind `k`, a label `l` and an answer `a`:
 guess before counting, which earns nothing. `box: true` is a box with a thick edge in a block party.
 
 Text may use `` `code` `` and `**bold**`, and bold may hold code. Nothing else is read as markup: the page
-builds every piece of text as a text node.
+builds every piece of text as a text node. An option of a `pick` is plain text, so it may not hold a backtick.
+
+A `table` block with `stack: true` stands each row as a small card on a narrow screen, cell under cell, with
+the column's head above each cell. Ask for it when a cell holds code that a narrow column would cut inside a
+word.
 
 ## Fresh questions
 
@@ -105,6 +112,11 @@ node books/tools/check-site.js              # the data against the plans; sims.j
 node books/tools/test-site.js               # every open page, the landing page and the keyboard, in a browser
 node books/tools/test-site.js B2.4 keys     # only the block party and the keyboard test
 node books/tools/test-site.js fresh labs    # only the fresh questions and the labs
-node books/tools/test-site.js phone         # every page at the width of a phone: nothing is wider than the screen
+node books/tools/test-site.js phone         # every page at the width of a phone, before any marking: nothing is wider than the screen
 SSBD_LIVE=https://computing.sg/ibcs/books/ node books/tools/test-site.js fresh B2.2.2   # the same test on the live pages
 ```
+
+The test of a flat or a block party types the stored answers and marks everything. With every answer, table
+and model showing, it then measures the page at 320 and 390 px: nothing may be wider than the screen, and no
+code in a table may be cut inside a word. The test `phone` opens pages that are not marked yet, so it cannot
+see what a marked question shows.
