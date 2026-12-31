@@ -42,6 +42,7 @@ sys.path.insert(0, str(printed.books / 'code'))
 import run_files   # a program that leaves a writer open must end as a program does: it is run by itself
 import trolley_model as TM   # the model of flat B1.1.1, which prints no code
 import moving_model as MM    # the model of flat B1.1.2, which prints no code either
+import report_page_model as RM   # the model of flat B1.1.3, which prints no code either
 
 BIG_O = {'same': 'O(1)', 'add': 'O(log n)', 'double': 'O(n)', 'four': 'O(n²)'}
 GROW = {'same': 'stay the same', 'add': 'go up by a fixed amount', 'double': 'double', 'four': 'grow 4 times'}
@@ -2975,6 +2976,176 @@ def grid_112(spec):
     return out + [len(MM.with_neighbours(3, floors, units)), len(MM.with_neighbours(4, floors, units))]
 
 
+# ----- B1.1.3: the flat prints no code. The model that made its pages (code/report_page_model.py) answers each question again -----
+T3 = json.loads((printed.books / 'typeset' / 'gen' / 'b1-0103.json').read_text(encoding='utf-8'))
+
+
+def among_113(flags, ids, one, more):
+    """One of the eight ways of choosing among three things, in the words of the page's choice."""
+    on = [i for i, flag in zip(ids, flags) if flag]
+    return 'none of them' if not on else 'all three' if len(on) == 3 else one + on[0] + ' only' if len(on) == 1 else more + ' and '.join(on)
+
+
+def ways_113(name):
+    """The six ways of typing a street that a question may use: 'Jalan Dua' gives Jalan Dua, jalan dua, JALAN DUA, Jln Dua, Jln. Dua, jln dua."""
+    word = name.split(' ')[1]
+    return ['Jalan ' + word, 'jalan ' + word.lower(), 'JALAN ' + word.upper(), 'Jln ' + word, 'Jln. ' + word, 'jln ' + word.lower()]
+
+
+def street_113(spec):
+    name, asked = spec['street'], spec['asked']
+    rows = [{'block': b, 'street': s, 'count': c} for b, s, c in spec['rows']]
+    other = [s for s in RM.STREETS.values() if s != name]
+    assert name in RM.STREETS.values() and len(other) == 1 and len(rows) == 7 and asked in (ways_113(name)[0], ways_113(name)[3]), spec
+    for r in rows:      # every resident typed the street of the block, in one of the six ways
+        assert r['block'] in RM.BLOCKS and 1 <= r['count'] <= 9 and r['street'] in ways_113(RM.street(r['block'])), r
+    assert [r['street'] for r in rows] != [r[1] for r in T3['q2']['rows']], 'the rows of the printed question'
+    found, meant = RM.exactly(rows, asked), len(RM.from_street(rows, name))
+    small = [dict(r, street=r['street'].lower()) for r in rows]      # the mend: capital letters and small letters are taken as the same
+    mended = RM.exactly(small, asked.lower())
+    assert 1 <= found < mended < meant < len(rows), 'each program finds more than the one before it, and none finds every report of the street'
+    twin = asked.replace(name.split(' ')[1], other[0].split(' ')[1])
+    assert RM.exactly(rows, twin) >= 1, 'a row of the other street is typed in the way of the search'
+    return [found, meant, len(RM.spellings(rows, name)), len(RM.spellings(rows, other[0])), mended, meant - mended]
+
+
+def shown_113(spec):
+    blocks = spec['blocks']
+    rules = ('sum', 'largest', 'latest')
+    assert len(blocks) == 2 and blocks[0]['block'] != blocks[1]['block'] and all(b['block'] in RM.BLOCKS for b in blocks), spec
+    assert all(1 <= len(b['reports']) <= 4 and all(1 <= c <= 9 for c in b['reports']) for b in blocks), spec
+    assert max(len(b['reports']) for b in blocks) >= 3 and blocks[0]['reports'] != blocks[1]['reports'], spec
+    assert not any(b['reports'] == p['reports'] for b in blocks for p in T3['q3']['blocks']), 'a row of the printed question'
+    out = [RM.shown(b['reports'], rule) for b in blocks for rule in rules]
+    fit = [RM.rules_that_fit([b]) for b in blocks] + [RM.rules_that_fit(blocks)]
+    assert fit[2] and 'latest' in fit[2] and 'sum' not in fit[2], 'the latest report fits both blocks, and adding them up does not'
+    return out + [among_113([rule in f for rule in rules], '123', 'rule ', 'rules ') for f in fit]
+
+
+def gate_113(spec):
+    most, minutes, script = spec['most'], spec['minutes'], spec['script']
+    log = [{'time': t, 'ticket': k, 'block': b, 'count': c} for t, k, b, c in spec['log']]
+    window, times = minutes * 60, [RM.seconds(r['time']) for r in log]
+    tickets = {r['ticket'] for r in log}
+    assert len(log) == 8 and most in (2, 3) and minutes in (5, 10, 15) and all(re.fullmatch(r'\d\d:\d\d:\d\d', r['time']) for r in log), spec
+    assert all(a < b for a, b in zip(times, times[1:])) and times[-1] < 24 * 3600, 'the log is in the order of time, on one evening'
+    assert script in tickets and 2 <= len(tickets) <= 3 and not tickets & {r['ticket'] for r in T3['q4']['log']}, 'a script and one or two residents, none with a ticket of the printed log'
+    assert all(re.fullmatch(r'[A-HJ-NP-Z][2-9][A-HJ-NP-Z][2-9]', k) for k in tickets) and len({k[0] for k in tickets}) == len(tickets), tickets
+    for i, r in enumerate(log):     # no report stands at the edge of the window, and a resident's report keeps well clear of it
+        for j in range(i):
+            if log[j]['ticket'] == r['ticket']:
+                apart = times[i] - times[j]
+                assert apart != window and (r['ticket'] == script or abs(apart - window) >= 20), (log[j], r)
+    assert all(r['block'] in RM.BLOCKS for r in log) and all(r['count'] == T3['count_high'] if r['ticket'] == script else 1 <= r['count'] <= 9 for r in log), spec
+    traced, strict = RM.gate(log, most, window), RM.gate(log, most - 1, window)
+    assert traced[0] == {'n': 1, 'accepted': True} and log[0]['ticket'] != script, 'report 1, which the page fills in, is a resident\'s first'
+    assert any(not t['accepted'] for t in traced) and [t['n'] for t in strict] == [t['n'] for t in traced]      # n counts refused reports too
+    def tally(trace):
+        return [sum(1 for r, t in zip(log, trace) if r['ticket'] == script and t['accepted']), sum(1 for r, t in zip(log, trace) if r['ticket'] != script and not t['accepted'])]
+    assert tally(strict)[0] < tally(traced)[0], 'the stricter gate stops more of the script'
+    return [t['n'] for t in traced[1:]] + ['yes' if t['accepted'] else 'no' for t in traced[1:]] + tally(traced) + tally(strict)
+
+
+def photos_113(spec):
+    def photo(row):
+        what, wheels, basket, orange, label = row
+        assert isinstance(what, str) and isinstance(wheels, int) and 0 <= wheels <= 4 and all(isinstance(x, bool) for x in (basket, orange, label)), row
+        return {'what': what, 'wheels': wheels, 'basket': basket, 'orange': orange, 'label': label}
+    practice, later = [photo(x) for x in spec['practice']], [photo(x) for x in spec['later']]
+    rules = sorted(RM.RULES)
+    assert rules == ['A', 'B', 'C'] and len(practice) == 6 and len(later) == 3, spec
+    assert all(p['label'] and p['wheels'] == 4 and p['basket'] and p['orange'] for p in practice[:3]), 'photos 1 to 3 are trolleys of the shop, each with its four wheels, its basket and its handle'
+    assert not any(p['label'] for p in practice[3:]) and len({p['what'] for p in practice[3:] + later}) == 6, 'photos 4 to 6 show other things, and no thing is shown twice'
+    assert all(p['label'] == ('trolley of the shop' in p['what']) for p in practice + later), 'the label goes with what the photo shows'
+    assert not {p['what'] for p in practice + later} & {p['what'] for p in T3['q5']['practice'][3:] + T3['q5']['later']} - {'a bicycle', 'a pram', 'a bicycle with a wire basket'}, 'few things of the printed question come again'
+    assert any(p['label'] for p in later) and not all(p['label'] for p in later), 'a trolley of the shop and another thing among the later photos'
+    fit = [rule for rule in rules if RM.right(rule, practice) == len(practice)]
+    assert 1 < len(fit) and all(RM.says(fit[0], p) == RM.says(rule, p) for rule in fit for p in practice), 'more than one rule fits all six, and in practice these rules never differ'
+    score = {rule: RM.right(rule, later) for rule in rules}
+    assert len({score[rule] for rule in fit}) == len(fit), 'the later photos tell them apart'
+    best, worst = max(fit, key=score.get), min(fit, key=score.get)
+    wrong = [RM.says(worst, p) != p['label'] for p in later]
+    return [among_113([rule in fit for rule in rules], 'ABC', '', '')] + [score[rule] for rule in rules] + ['rule ' + best, among_113(wrong, '789', 'photo ', 'photos ')]
+
+
+def round_113(spec):
+    counts, shop, start = spec['counts'], spec['shop_street'], spec['start']
+    van = {'load': spec['load'], 'next_block': spec['next_block'], 'change_street': spec['change_street']}
+    assert 5 <= len(counts) <= 6 and all(b in RM.BLOCKS and 1 <= n <= 9 for b, n in counts.items()) and len(set(counts.values())) == len(counts), 'five or six blocks, and no two with the same count'
+    assert list(counts) == [b for b in RM.BLOCKS if b in counts] and shop in RM.STREETS.values() and start == T3['q7']['start'], spec
+    assert van['change_street'] > van['next_block'] > 0 and van['load'] > 0, spec
+    on = [b for b in counts if RM.street(b) == shop]
+    assert len(on) >= 2 and len(counts) - len(on) >= 2, 'two blocks or more on each street'
+    printed_counts = {c['block']: c['count'] for c in T3['q7']['counts'] if c['count']}
+    assert counts != printed_counts, 'the morning of the printed question'
+    orders = [RM.most_first(counts), RM.street_by_street(counts, shop)]
+    rounds = [RM.round_of(o, start, shop, **van) for o in orders]
+    mins = [[(RM.seconds(c['at']) - RM.seconds(start)) // 60 for c in rnd] for rnd in rounds]
+    assert all(c['block'] == b for rnd, o in zip(rounds, orders) for c, b in zip(rnd, o)) and mins[0][-1] < 60, 'every block is cleared before 07:00'
+    changes = [RM.changes_of_street(o, shop) for o in orders]
+    assert orders[0] != orders[1] and changes[1] == 1 and changes[0] >= 2, 'round 2 changes street once, and round 1 more often'
+    top = orders[0][0]
+    assert top == max(counts, key=counts.get)
+    waits = mins[1][orders[1].index(top)] - mins[0][0]
+    assert waits >= 0 and (waits == 0) == (RM.street(top) == shop)
+    return [orders[0], [str(m) for m in mins[0]], orders[1], [str(m) for m in mins[1]], changes[0], changes[1], mins[0][-1] - mins[1][-1], waits]
+
+
+# Each fault of a fresh question 9 and the one part to open for it. The page holds its own copy of this list (FAULTS113 in site/fresh.js):
+# the two were typed apart, and a fault that the two lists send to different parts fails here.
+FAULTS_113 = {
+    'A Report screen': [
+        'The form takes a count of 0 and sends it.',
+        'After a tap on Send, the form gives no sign. Residents tap it again and again.',
+        'In sunlight, nobody can read the pale grey words of the form.',
+    ],
+    'B Photo check': [
+        'The driver finds a pram at Blk A2. Its photo passed as a trolley.',
+        "The shop's new trolleys have blue handles. Every report of one is refused.",
+        'A photo taken in heavy rain never passes, however clear the trolley is.',
+        "Another shop's green trolley is on the list. The driver may not take it.",
+    ],
+    'C Gate': [
+        'A cleaner reports four blocks in six minutes. The fourth report is refused, though every one is true.',
+        'A ticket is refused once. After that it is refused all week.',
+        'On Monday the chart shows 400 reports that one ticket sent within a minute.',
+        'The list shows 40 trolleys at each of five blocks. One ticket sent all five reports in ten seconds.',
+    ],
+    'D Tables': [
+        'One report is kept twice, so the chart counts it twice.',
+        'Every screen spells the street of Blk B1 to B4 as Jalan Dau.',
+        'A report passes the gate. It is never on the list, and the chart does not count it.',
+    ],
+    'E List': [
+        'The list adds up the reports of a block. The chart is right.',
+        'The list is ready only at 06:40, after the van has left.',
+        'The list leaves out every block with one trolley. The chart counts the reports of those blocks.',
+    ],
+    'F Chart': [
+        'The bars of the chart are right, but the names of the blocks under them are mixed up. The list is right.',
+        'On Monday the chart shows the week before last. The list is right every morning.',
+        'The chart leaves out the reports of Sunday. The tables hold them.',
+    ],
+}
+PART_OF_113 = {fault: part for part, faults in FAULTS_113.items() for fault in faults}
+assert len(PART_OF_113) == sum(len(f) for f in FAULTS_113.values()) == 20
+assert [p['letter'] + ' ' + p['part'] for p in T3['q9']['parts']] == list(FAULTS_113), 'the six parts of the printed question, in its order'
+assert not set(PART_OF_113) & set(T3['q9']['faults']), 'no fault of the printed question comes again'
+# what a fault may say, and what it may not: only a fault of the tables speaks of what is kept or of both screens, and no fault names the part that holds it, the two screens apart
+for _fault, _part in PART_OF_113.items():
+    _kept = 'is kept twice' in _fault or 'Every screen' in _fault or 'on the list, and the chart' in _fault      # what is kept, or what both screens show
+    assert _kept == (_part == 'D Tables'), _fault
+    assert not re.search(r'\b(gate|photo check|report screen|tables)\b', _fault.lower()) or _part in ('D Tables', 'F Chart') and ('passes the gate' in _fault or 'tables hold' in _fault), _fault
+
+
+def faults_113(spec):
+    faults = spec['faults']
+    assert len(faults) == 5 == len(set(faults)) and all(f in PART_OF_113 for f in faults), spec
+    parts = [PART_OF_113[f] for f in faults]
+    assert len(set(parts)) >= 4, 'five faults in four parts or more'
+    return parts
+
+
 KINDS = {
     'B2.1.1/ops': ops, 'B2.1.1/assign': assign, 'B2.1.1/shadow': shadow, 'B2.1.1/cents': cents, 'B2.1.1/battery': battery, 'B2.1.1/gostan': gostan_11,
     'B2.1.2/slice': slice_12, 'B2.1.2/find': find_12, 'B2.1.2/bot': bot, 'B2.1.2/nomark': nomark, 'B2.1.2/keep': keep, 'B2.1.2/gostan': gostan_12,
@@ -3006,6 +3177,7 @@ KINDS = {
     'B1.1.1/spread': spread_111, 'B1.1.1/lost': lost_111, 'B1.1.1/gate': gate_111, 'B1.1.1/rules': rules_111, 'B1.1.1/lastday': lastday_111,
     'B1.1.1/needs': needs_111, 'B1.1.1/done': done_111, 'B1.1.1/sensor': sensor_111, 'B1.1.1/bill': bill_111,
     'B1.1.2/plan': plan_112, 'B1.1.2/trips': trips_112, 'B1.1.2/grid': grid_112,
+    'B1.1.3/street': street_113, 'B1.1.3/shown': shown_113, 'B1.1.3/gate': gate_113, 'B1.1.3/photos': photos_113, 'B1.1.3/round': round_113, 'B1.1.3/faults': faults_113,
 }
 
 

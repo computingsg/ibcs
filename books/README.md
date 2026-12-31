@@ -7,7 +7,7 @@ points of view.
 
 **What exists today:** a blueprint of all 112 flats, the design of the pages, the booklets of the five
 floors of Blk B2 and of floor 01 of Blk B1, two typeset samples, and the pages on the site that mark all six. Every flat of Blk B2
-and the first two flats of Blk B1 have fresh questions there as well, and floor 04 of Blk B2 has two labs.
+and the first three flats of Blk B1 have fresh questions there as well, and floor 04 of Blk B2 has two labs.
 
 - [Blk B1, floor 01: Approaches](booklets/same-same-but-different-blk-b1-floor-01.pdf): 37 pages. Four flats
   (B1.1.1 writing a problem specification, B1.1.2 the four big ideas of computational thinking and B1.1.3
@@ -15,7 +15,7 @@ and the first two flats of Blk B1 have fresh questions there as well, and floor 
   that mixes them, a key plan for each of the five, and the same front and last pages. The flats and the
   party are 28 pages of practice, on one paper for both levels. No page of this floor prints code: its
   counts, tables and traces come from models in `code/`, and its flowcharts are drawn from charts written
-  as data. Its pages on the site mark the book. Its first two flats have fresh questions as well.
+  as data. Its pages on the site mark the book. Its first three flats have fresh questions as well.
 - [Blk B2, floor 01: Fundamentals](booklets/same-same-but-different-blk-b2-floor-01.pdf): 35 pages. Four flats of
   six pages (B2.1.1 variables, data types and scope, B2.1.2 strings, B2.1.3 exceptions and B2.1.4 debugging),
   the block party that mixes them, a key plan for each of the five, and the same front and last pages as the
@@ -52,7 +52,7 @@ The QR code on a flat opens that flat's page on the site, such as
 written in the book, and the page marks it: see [The site](#the-site). The five floors of Blk B2 are open,
 each with its flats and its block party: floors 01, 02 and 03 (four flats each), floor 04 (five flats) and
 floor 05 (one flat). Every flat of Blk B2 also has fresh questions, and two flats of its floor 04 have a lab.
-Floor 01 of Blk B1 is open too, with its four flats and its block party, and its first two flats have fresh questions.
+Floor 01 of Blk B1 is open too, with its four flats and its block party, and its first three flats have fresh questions.
 [computing.sg/ibcs/books/](https://computing.sg/ibcs/books/) takes a door code and lists the samples and each
 booklet whose pages on the site are live.
 
@@ -187,6 +187,11 @@ the door code, types what is in the book and presses Check.
   on its one stair. The other one is the exam-style question. One of its kinds asks for lines of code. Such a
   line is compared word by word, in Python and in Java: capital letters count, and so does a space between
   two words, inside quotes or inside a sign such as `!=`. Any other space does not.
+  Floor 01 of Blk B1 has 18 kinds and 1,080 questions, for 18 of the 33 questions on the stairs of its first
+  three flats: nine in B1.1.1, three in B1.1.2 and six in B1.1.3. These flats print no code, so a kind holds
+  a few lines that work out its answers, and the flat's model in `code/` works them out a second time. The
+  other 15 questions stay in the book: three are exam style, and some of the rest could get a kind later.
+  Flat B1.1.4 has no kinds: each of its questions turns on a flowchart, and the page does not draw one.
 - **Labs.** A flat may have a lab, where a learner does what the printed code does, one step at a time.
   In "the corridor" (B2.4.2) the doors are closed: tap the door that the search reads, then say what the code
   does next, on doors in order and on the same doors jumbled. In "rows of four" (B2.4.3) there is one tap for
