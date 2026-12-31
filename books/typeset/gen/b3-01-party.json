@@ -1,0 +1,158 @@
+{
+ "py_cart": [
+  "class Cart:",
+  "    sticks = 4",
+  "",
+  "    def __init__(self, colour, scoops):",
+  "        self.colour = colour",
+  "        self.__scoops = scoops",
+  "",
+  "    def spin(self):",
+  "        if self.__scoops > 0 and Cart.sticks > 0:",
+  "            self.__scoops -= 1",
+  "            Cart.sticks -= 1",
+  "",
+  "    def get_scoops(self):",
+  "        return self.__scoops"
+ ],
+ "jv_cart": [
+  "class Cart {",
+  "    public static int sticks = 4;",
+  "    public String colour;",
+  "    private int scoops;",
+  "",
+  "    public Cart(String colour, int scoops) {",
+  "        this.colour = colour;",
+  "        this.scoops = scoops;",
+  "    }",
+  "",
+  "    public void spin() {",
+  "        if (scoops > 0 && sticks > 0) {",
+  "            scoops--;",
+  "            sticks--;",
+  "        }",
+  "    }",
+  "",
+  "    public int getScoops() {",
+  "        return scoops;",
+  "    }",
+  "}"
+ ],
+ "box": {
+  "name": "Cart",
+  "abstract": false,
+  "attrs": [
+   {
+    "sign": "+",
+    "text": "sticks : int",
+    "static": true
+   },
+   {
+    "sign": "+",
+    "text": "colour : String",
+    "static": false
+   },
+   {
+    "sign": "-",
+    "text": "scoops : int",
+    "static": false
+   }
+  ],
+  "ops": [
+   {
+    "sign": "+",
+    "text": "Cart(colour : String, scoops : int)",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "spin() : void",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "getScoops() : int",
+    "static": false
+   }
+  ]
+ },
+ "cup": 4,
+ "py_night": [
+  "pink = Cart(\"pink\", 2)",
+  "blue = Cart(\"blue\", 3)",
+  "pink.spin()",
+  "blue.spin()",
+  "pink.spin()",
+  "pink.spin()",
+  "blue.spin()",
+  "blue.spin()"
+ ],
+ "jv_night": [
+  "Cart pink = new Cart(\"pink\", 2);",
+  "Cart blue = new Cart(\"blue\", 3);",
+  "pink.spin();",
+  "blue.spin();",
+  "pink.spin();",
+  "pink.spin();",
+  "blue.spin();",
+  "blue.spin();"
+ ],
+ "start": {
+  "pink": 2,
+  "blue": 3,
+  "sticks": 4
+ },
+ "calls": [
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "py_names": [
+  "blue = Cart(\"blue\", 9)",
+  "mine = blue",
+  "before = blue.get_scoops()",
+  "mine.spin()",
+  "print(blue.get_scoops())",
+  "print(before)"
+ ],
+ "jv_names": [
+  "Cart blue = new Cart(\"blue\", 9);",
+  "Cart mine = blue;",
+  "int before = blue.getScoops();",
+  "mine.spin();",
+  "System.out.println(blue.getScoops());",
+  "System.out.println(before);"
+ ],
+ "py_slip": [
+  "pink = Cart(\"pink\", 3)",
+  "pink.spin()",
+  "pink.colour = \"rose\"",
+  "Cart.sticks -= 1",
+  "pink.spin()",
+  "print(pink.get_scoops())"
+ ],
+ "jv_slip": [
+  "Cart pink = new Cart(\"pink\", 3);",
+  "pink.spin();",
+  "pink.colour = \"rose\";",
+  "Cart.sticks--;",
+  "pink.spin();",
+  "System.out.println(pink.getScoops());"
+ ],
+ "slip": {
+  "tub": 3,
+  "made": 3,
+  "prints": 1
+ },
+ "add": {
+  "sign": "+",
+  "text": "addSticks(n : int) : void",
+  "static": true
+ },
+ "add_py": "add_sticks",
+ "carts": 6,
+ "last_year": 300
+}

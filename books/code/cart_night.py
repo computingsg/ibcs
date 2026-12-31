@@ -1,0 +1,8 @@
+pink = Cart("pink", 2)
+blue = Cart("blue", 3)
+pink.spin()
+blue.spin()
+pink.spin()
+pink.spin()
+blue.spin()
+blue.spin()

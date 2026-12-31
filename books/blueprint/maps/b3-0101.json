@@ -1,0 +1,199 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. This plan holds no answers.",
+ "code": "B3.1.1",
+ "door": "B3-0101",
+ "title": "Why objects? Weighing up OOP",
+ "level": "SL and HL",
+ "kind": "design decision",
+ "has_code": true,
+ "pages": 4,
+ "time": "one lesson and one homework",
+ "before": [
+  "B2.2.2",
+  "B2.3.4"
+ ],
+ "goals": [
+  "say what an object is: what it remembers, and what it can do",
+  "read one job written twice: with lists and a function, and with a class",
+  "weigh what a class gives a program against what it costs",
+  "choose objects or a plain procedure for a job, and give the reason"
+ ],
+ "can": [
+  "say what an object is",
+  "read both programs",
+  "weigh gains and costs",
+  "choose, with a reason"
+ ],
+ "shown_as": [
+  "code",
+  "picture",
+  "table",
+  "words",
+  "numbers"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "where the job lives: function or method",
+   "keeps": "the job and the coin",
+   "marks": 4,
+   "setting": "the owner's first program for the row of coin machines: three lists of names, boxes and coins, weighed against one class"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "the program: lists or objects",
+   "keeps": "the three coins of the afternoon",
+   "marks": 4
+  },
+  {
+   "q": 3,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "the order of one list: `names`, sorted",
+   "keeps": "Program A and its report",
+   "marks": 4,
+   "bug": true,
+   "setting": "the owner sorts the list of names alone before the evening report on the coin boxes"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Zhng it",
+   "dial": "one more machine: the weigher",
+   "keeps": "both programs, the same row",
+   "marks": 4,
+   "setting": "a weighing machine joins the row of three lists, and one of its values is forgotten"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "one more value: the day of emptying",
+   "keeps": "both programs, three machines",
+   "marks": 4,
+   "setting": "every machine of the row must also remember the day its coin box was last emptied"
+  },
+  {
+   "q": 6,
+   "landing": 3,
+   "form": "Like that also can?",
+   "dial": "the notation: three lists to one card",
+   "keeps": "the cobbler and the shoes",
+   "marks": 3,
+   "setting": "a cobbler's three lists of shoes left for repair, turned into one card for each pair"
+  },
+  {
+   "q": 7,
+   "landing": 3,
+   "form": "Can or not?",
+   "dial": "the job: four of them, in two places",
+   "keeps": "the choice: objects or not",
+   "marks": 4,
+   "setting": "a cobbler's stall and a party's goodie bags: two jobs each, for objects or for a plain procedure"
+  },
+  {
+   "q": 8,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "the setting, the class and the wording",
+   "keeps": "the weighing",
+   "marks": 8,
+   "setting": "a school's house points in two lists, and a teacher who asks for a class"
+  }
+ ],
+ "doors": [
+  {
+   "door": 5,
+   "form": "Gostan",
+   "marks": 2
+  },
+  {
+   "door": 7,
+   "form": "Translate",
+   "marks": 2,
+   "setting": "Smalltalk at Xerox PARC in 1972: a program as little computers that send each other messages"
+  },
+  {
+   "door": 9,
+   "form": "Why like that?",
+   "marks": 2,
+   "setting": "a poster that says programs with classes are always easier to change"
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.3.4",
+   "as": "Functions",
+   "marks": 1
+  },
+  {
+   "from": "A3.2.4",
+   "as": "Rows of a table",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "a class makes a program shorter",
+   "caught_at": [
+    "Q1(c)"
+   ]
+  },
+  {
+   "believes": "parallel lists cannot come apart",
+   "caught_at": [
+    "Q3"
+   ]
+  },
+  {
+   "believes": "objects make every change easier",
+   "caught_at": [
+    "Q5"
+   ]
+  },
+  {
+   "believes": "every job needs a class",
+   "caught_at": [
+    "Q7",
+    "Q8(d)"
+   ]
+  },
+  {
+   "believes": "a class is one of its objects",
+   "caught_at": [
+    "worked example"
+   ]
+  }
+ ],
+ "settings": [
+  "the owner's first program for the row of coin machines: three lists of names, boxes and coins, weighed against one class",
+  "the owner sorts the list of names alone before the evening report on the coin boxes",
+  "a weighing machine joins the row of three lists, and one of its values is forgotten",
+  "every machine of the row must also remember the day its coin box was last emptied",
+  "a cobbler's stall and a party's goodie bags: two jobs each, for objects or for a plain procedure",
+  "a cobbler's three lists of shoes left for repair, turned into one card for each pair",
+  "a school's house points in two lists, and a teacher who asks for a class",
+  "Smalltalk at Xerox PARC in 1972: a program as little computers that send each other messages",
+  "a poster that says programs with classes are always easier to change",
+  "a riddle of the row: it remembers without a brain and does without hands"
+ ],
+ "built_on_the_site": "Lesson B3.1.1 on the site turns fifty pets with separate variables into one blueprint, lists what object-oriented programming gains and costs, has an object factory and a debate, and asks for the attributes and methods of an object in the room. Its story of the day is Simula. The flat takes the same weighing to a row of coin machines that is kept in three lists or in one class. It counts the lines and the changes of both programs, and goes on to a cobbler, to goodie bags and to house points. It tells of Smalltalk, and it repeats none of the site's activities: no pets, no factory and no debate.",
+ "facts": [
+  {
+   "claim": "Alan Kay called the design of Smalltalk object-oriented. He asked why a computer should not be divided into little computers, in place of data structures and procedures. Smalltalk is built from one kind of block that keeps its state and its process inside itself and is reached only by messages. Kay wrote the design of its first interpreter at Xerox PARC in 1972, and Dan Ingalls made it run within days.",
+   "source": "Alan C. Kay, The Early History of Smalltalk, ACM History of Programming Languages II, 1993",
+   "seen_at": "2027-01-01",
+   "url": "https://worrydream.com/EarlyHistoryOfSmalltalk/"
+  },
+  {
+   "claim": "Alan Kay received the A.M. Turing Award of 2003 for pioneering many of the ideas of object-oriented programming languages and for leading the team that developed Smalltalk.",
+   "source": "Association for Computing Machinery, A.M. Turing Award: Alan Kay",
+   "seen_at": "2027-01-01",
+   "url": "https://amturing.acm.org/award_recipient/kay_3972189"
+  }
+ ]
+}

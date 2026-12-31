@@ -1,0 +1,89 @@
+{
+ "note": "Written by code/make_b3_0101_data.py from the printed listings. Do not edit by hand.",
+ "py_a": [
+  "names = [\"rocket\", \"claw\", \"chair\"]",
+  "boxes = [40, 60, 50]",
+  "coins = [8, 12, 49]",
+  "",
+  "def insert_coin(i):",
+  "    coins[i] = coins[i] + 1",
+  "",
+  "insert_coin(0)"
+ ],
+ "jv_a": [
+  "static String[] names = {\"rocket\", \"claw\", \"chair\"};",
+  "static int[] boxes = {40, 60, 50};",
+  "static int[] coins = {8, 12, 49};",
+  "",
+  "static void insertCoin(int i) {",
+  "    coins[i] = coins[i] + 1;",
+  "}",
+  "",
+  "insertCoin(0);"
+ ],
+ "py_b": [
+  "rocket = CoinMachine(\"rocket\", 40, 8)",
+  "claw = CoinMachine(\"claw\", 60, 12)",
+  "chair = CoinMachine(\"chair\", 50, 49)",
+  "rocket.insert_coin()"
+ ],
+ "jv_b": [
+  "CoinMachine rocket = new CoinMachine(\"rocket\", 40, 8);",
+  "CoinMachine claw = new CoinMachine(\"claw\", 60, 12);",
+  "CoinMachine chair = new CoinMachine(\"chair\", 50, 49);",
+  "rocket.insertCoin();"
+ ],
+ "class_lines": {
+  "py": 7,
+  "jv": 13
+ },
+ "row": {
+  "names": [
+   "rocket",
+   "claw",
+   "chair"
+  ],
+  "boxes": [
+   40,
+   60,
+   50
+  ],
+  "coins": [
+   9,
+   12,
+   49
+  ]
+ },
+ "afternoon": {
+  "printed": [
+   {
+    "a": "insert_coin(2)",
+    "b": "chair.insert_coin()"
+   },
+   {
+    "a": "insert_coin(1)"
+   },
+   {
+    "b": "rocket.insert_coin()"
+   }
+  ],
+  "after_last": [
+   10,
+   13,
+   50
+  ]
+ },
+ "report": {
+  "sort_py": "names.sort()",
+  "sort_jv": "Arrays.sort(names);",
+  "lines": [
+   "chair 10 of 40",
+   "claw 13 of 60",
+   "rocket 50 of 50"
+  ]
+ },
+ "emptied": {
+  "class_py": 2,
+  "class_jv": 3
+ }
+}

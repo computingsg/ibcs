@@ -1,0 +1,209 @@
+{
+ "note": "The plan of one block party: the mixed review at the end of a floor. Its questions come from all the flats of the floor, in no order, and no question says which flat it comes from. typeset/flat.typ makes the title, the tags and the key from this plan. Text between backticks is set as code. This plan holds no answers.",
+ "code": "B3.1",
+ "door": "B3-01",
+ "title": "Two carts, one cup of sticks",
+ "pages": 2,
+ "has_code": true,
+ "time": {
+  "sl": "30 minutes",
+  "hl": "30 minutes"
+ },
+ "questions": [
+  {
+   "q": 1,
+   "form": "Trace",
+   "from": [
+    "B3.1.3",
+    "B3.1.4",
+    "B3.1.5"
+   ],
+   "sl": 5,
+   "hl": 0,
+   "boxes": {
+    "sl": 3,
+    "hl": 0
+   },
+   "mixes": "two carts and one cup, watched call by call",
+   "checks": "what a cart keeps, and what the class keeps for both"
+  },
+  {
+   "q": 2,
+   "form": "Predict",
+   "from": [
+    "B3.1.4",
+    "B3.1.5"
+   ],
+   "sl": 3,
+   "hl": 0,
+   "boxes": {
+    "sl": 2,
+    "hl": 0
+   },
+   "mixes": "a second name for a cart, and a number read too early",
+   "checks": "a name is not a cart, and a number read stays as read"
+  },
+  {
+   "q": 3,
+   "form": "Why like that?",
+   "from": [
+    "B3.1.1",
+    "B3.1.5"
+   ],
+   "sl": 3,
+   "hl": 0,
+   "boxes": {
+    "sl": 0,
+    "hl": 0
+   },
+   "mixes": "last year's lists, and this year's private attribute",
+   "checks": "where a fault can be, and what a class costs"
+  },
+  {
+   "q": 4,
+   "form": "Sabo",
+   "bug": true,
+   "from": [
+    "B3.1.2",
+    "B3.1.3",
+    "B3.1.5"
+   ],
+   "sl": 4,
+   "hl": 0,
+   "boxes": {
+    "sl": 1,
+    "hl": 0
+   },
+   "mixes": "the class box, and two lines that write from outside",
+   "checks": "two numbers that must change together"
+  },
+  {
+   "q": 5,
+   "form": "Exam style",
+   "from": [
+    "B3.1.2",
+    "B3.1.3",
+    "B3.1.4"
+   ],
+   "sl": 5,
+   "hl": 0,
+   "boxes": {
+    "sl": 2,
+    "hl": 0
+   },
+   "mixes": "an underlined line of the class box, turned into code",
+   "checks": "one value for the class, and who can be asked what"
+  }
+ ],
+ "box_totals": {
+  "sl": 32,
+  "all": 32
+ },
+ "met_again": [
+  {
+   "flat": "B3.1.3",
+   "believes": "each object has its own static copy",
+   "at": [
+    "Q1",
+    "Q5"
+   ]
+  },
+  {
+   "flat": "B3.1.3",
+   "believes": "static means that it cannot change",
+   "at": [
+    "Q1"
+   ]
+  },
+  {
+   "flat": "B3.1.4",
+   "believes": "a call changes every object",
+   "at": [
+    "Q1"
+   ]
+  },
+  {
+   "flat": "B3.1.5",
+   "believes": "a private attribute never changes",
+   "at": [
+    "Q1"
+   ]
+  },
+  {
+   "flat": "B3.1.4",
+   "believes": "a second name is a second object",
+   "at": [
+    "Q2"
+   ]
+  },
+  {
+   "flat": "B3.1.1",
+   "believes": "a class makes a program shorter",
+   "at": [
+    "Q3"
+   ]
+  },
+  {
+   "flat": "B3.1.5",
+   "believes": "private: nobody can learn the value",
+   "at": [
+    "Q3"
+   ]
+  },
+  {
+   "flat": "B3.1.2",
+   "believes": "an underline means important",
+   "at": [
+    "Q4",
+    "Q5"
+   ]
+  },
+  {
+   "flat": "B3.1.4",
+   "believes": "the class is one of the objects",
+   "at": [
+    "Q5"
+   ]
+  }
+ ],
+ "new_here": [
+  {
+   "believes": "a number read earlier follows the cart",
+   "at": [
+    "Q2"
+   ]
+  },
+  {
+   "believes": "a count can be put right by hand",
+   "at": [
+    "Q4"
+   ]
+  }
+ ],
+ "short": {
+  "B3.1.1": "Why objects",
+  "B3.1.2": "Class boxes",
+  "B3.1.3": "Static",
+  "B3.1.4": "Objects",
+  "B3.1.5": "Private"
+ },
+ "settings": [
+  "two candy floss carts at the block party, a pink one and a blue one: a tub of sugar for each cart, and one cup with the night's last four sticks for both",
+  "pink sugar that the committee renames rose in the middle of a program",
+  "last year's program for the two carts: two lists and 300 lines, all read after a tub's scoops jumped from 2 to 20"
+ ],
+ "facts": [
+  {
+   "claim": "In Python, a name with two leading underscores that is written inside a class is replaced by the name of the class with one underscore in front, followed by that name: __scoops in the class Cart becomes _Cart__scoops. The rule is there to prevent accidents, and such an attribute can still be read or changed from outside.",
+   "source": "The Python Tutorial, 9.6 Private Variables",
+   "url": "https://docs.python.org/3/tutorial/classes.html",
+   "seen_at": "2026-12-31"
+  },
+  {
+   "claim": "In Java, a member that is declared private can be accessed only in its own class.",
+   "source": "Oracle, The Java Tutorials: Controlling Access to Members of a Class",
+   "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html",
+   "seen_at": "2026-12-31"
+  }
+ ]
+}
