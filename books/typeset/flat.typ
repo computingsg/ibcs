@@ -170,7 +170,10 @@
 }
 #let door-no(f) = "#" + two-digit(f.floor) + "-" + two-digit(f.flat)
 // text from a plan: what stands between backticks is code
-#let tx(s) = s.split("`").enumerate().map(((i, p)) => if calc.odd(i) { raw(p) } else { p }).join()
+// A string of a plan, set as text: what stands between backticks is code, and a straight quote or apostrophe of the
+// words becomes the curly one that the pages use everywhere else. Code keeps its straight ones.
+#let curly(p) = p.replace(regex("(^|[\\s(\\[])\""), m => m.captures.at(0) + "\u{201C}").replace("\"", "\u{201D}").replace(regex("(^|[\\s(\\[])'"), m => m.captures.at(0) + "\u{2018}").replace("'", "\u{2019}")
+#let tx(s) = s.split("`").enumerate().map(((i, p)) => if calc.odd(i) { raw(p) } else { curly(p) }).join()
 #let landing-says = (
   (page: [two cases, one difference], plan: [contrast: two cases with one difference]),
   (page: [one dial moves, the rest stay], plan: [separation: one dial moves at a time]),
@@ -305,7 +308,7 @@
   // "I can ...": one row for each goal, in a few words
   let can-table(inset-y: 3.2pt, widths: (1fr, 12mm, 12mm, 19mm)) = table(columns: widths, align: (left + horizon, center + horizon, center + horizon, center + horizon), inset: (x: 3pt, y: inset-y),
     ..thead([I can], [not yet], [almost], [can teach it]),
-    ..map.can.map(x => (text(size: 9.2pt, x), tick-box, tick-box, tick-box)).flatten())
+    ..map.can.map(x => (text(size: 9.2pt, tx(x)), tick-box, tick-box, tick-box)).flatten())
   // the flat that comes next on this floor, or the block party at the end of the floor
   let next = flat-list.find(x => x.block == f.block and x.floor == f.floor and x.flat == f.flat + 1)
   // a top floor with one flat has nothing to mix, so its party is the mixed review of the whole block

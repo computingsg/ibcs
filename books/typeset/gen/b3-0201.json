@@ -1,0 +1,665 @@
+{
+ "py": {
+  "Machine": [
+   "class Machine:",
+   "    def __init__(self, label):",
+   "        self.__label = label",
+   "        self.__coins = 0",
+   "",
+   "    def insert_coin(self):",
+   "        self.__coins += 1",
+   "",
+   "    def press(self):",
+   "        return \"nothing\"",
+   "",
+   "    def get_label(self):",
+   "        return self.__label",
+   "",
+   "    def get_coins(self):",
+   "        return self.__coins"
+  ],
+  "Ride": [
+   "class Ride(Machine):",
+   "    def __init__(self, label, tune, seconds):",
+   "        super().__init__(label)",
+   "        self.__tune = tune",
+   "        self.__seconds = seconds",
+   "        self.__left = 0",
+   "",
+   "    def insert_coin(self):",
+   "        super().insert_coin()",
+   "        self.__left += self.__seconds",
+   "",
+   "    def press(self):",
+   "        if self.__left == 0:",
+   "            return \"no coin\"",
+   "        return self.__tune",
+   "",
+   "    def get_left(self):",
+   "        return self.__left"
+  ],
+  "Claw": [
+   "class Claw(Machine):",
+   "    def __init__(self, label, prizes):",
+   "        super().__init__(label)",
+   "        self.__prizes = prizes",
+   "        self.__plays = 0",
+   "",
+   "    def press(self):",
+   "        if self.__plays == self.get_coins():",
+   "            return \"no coin\"",
+   "        self.__plays += 1",
+   "        if self.__plays % 3 == 0 and self.__prizes > 0:",
+   "            self.__prizes -= 1",
+   "            return \"prize\"",
+   "        return \"slip\"",
+   "",
+   "    def get_prizes(self):",
+   "        return self.__prizes"
+  ]
+ },
+ "tags_claw": {
+  "1": 1,
+  "3": 2,
+  "8": 3,
+  "7": 4
+ },
+ "tags_ride": {
+  "9": 5
+ },
+ "in_java": [
+  [
+   "class Claw(Machine):",
+   "class Claw extends Machine {"
+  ],
+  [
+   "super().__init__(label)",
+   "super(label);"
+  ],
+  [
+   "self.get_coins()",
+   "getCoins()"
+  ],
+  [
+   "",
+   "@Override"
+  ],
+  [
+   "super().insert_coin()",
+   "super.insertCoin();"
+  ]
+ ],
+ "diagram": {
+  "rows": [
+   [
+    "Machine"
+   ],
+   [
+    "Ride",
+    "Claw"
+   ]
+  ],
+  "boxes": {
+   "Machine": {
+    "name": "Machine",
+    "abstract": false,
+    "attrs": [
+     {
+      "sign": "-",
+      "text": "label : String",
+      "static": false
+     },
+     {
+      "sign": "-",
+      "text": "coins : int",
+      "static": false
+     }
+    ],
+    "ops": [
+     {
+      "sign": "+",
+      "text": "insertCoin() : void",
+      "static": false
+     },
+     {
+      "sign": "+",
+      "text": "press() : String",
+      "static": false
+     },
+     {
+      "sign": "+",
+      "text": "getLabel() : String",
+      "static": false
+     },
+     {
+      "sign": "+",
+      "text": "getCoins() : int",
+      "static": false
+     }
+    ]
+   },
+   "Ride": {
+    "name": "Ride",
+    "abstract": false,
+    "attrs": [
+     {
+      "sign": "-",
+      "text": "tune : String",
+      "static": false
+     },
+     {
+      "sign": "-",
+      "text": "seconds : int",
+      "static": false
+     },
+     {
+      "sign": "-",
+      "text": "left : int",
+      "static": false
+     }
+    ],
+    "ops": [
+     {
+      "sign": "+",
+      "text": "insertCoin() : void",
+      "static": false
+     },
+     {
+      "sign": "+",
+      "text": "press() : String",
+      "static": false
+     },
+     {
+      "sign": "+",
+      "text": "getLeft() : int",
+      "static": false
+     }
+    ]
+   },
+   "Claw": {
+    "name": "Claw",
+    "abstract": false,
+    "attrs": [
+     {
+      "sign": "-",
+      "text": "prizes : int",
+      "static": false
+     },
+     {
+      "sign": "-",
+      "text": "plays : int",
+      "static": false
+     }
+    ],
+    "ops": [
+     {
+      "sign": "+",
+      "text": "press() : String",
+      "static": false
+     },
+     {
+      "sign": "+",
+      "text": "getPrizes() : int",
+      "static": false
+     }
+    ]
+   }
+  },
+  "links": [
+   {
+    "kind": "inherits",
+    "from": "Ride",
+    "to": "Machine"
+   },
+   {
+    "kind": "inherits",
+    "from": "Claw",
+    "to": "Machine"
+   }
+  ]
+ },
+ "one": {
+  "use": [
+   "claw = Claw(\"M2\", 8)",
+   "claw.insert_coin()",
+   "print(claw.get_coins(), claw.press(), claw.press())"
+  ],
+  "out": "1 slip no coin"
+ },
+ "two": {
+  "use": [
+   "rocket = Ride(\"M1\", \"Rasa Sayang\", 60)",
+   "rocket.insert_coin()",
+   "rocket.insert_coin()",
+   "print(rocket.get_coins(), rocket.get_left(), rocket.press())"
+  ],
+  "out": "2 120 Rasa Sayang"
+ },
+ "counts": {
+  "two": {
+   "py": [
+    52,
+    51
+   ],
+   "jv": [
+    76,
+    79
+   ]
+  },
+  "four": {
+   "py": [
+    101,
+    80
+   ],
+   "jv": [
+    148,
+    125
+   ]
+  }
+ },
+ "copies": {
+  "alone": 4,
+  "family": 1
+ },
+ "q1": {
+  "made": [
+   [
+    "plain",
+    "Machine(\"M0\")"
+   ],
+   [
+    "claw",
+    "Claw(\"M2\", 8)"
+   ],
+   [
+    "rocket",
+    "Ride(\"M1\", \"Rasa Sayang\", 60)"
+   ]
+  ],
+  "calls": [
+   "insert_coin()",
+   "press()",
+   "get_left()"
+  ]
+ },
+ "q2": {
+  "use": [
+   "plain = Machine(\"M0\")",
+   "claw = Claw(\"M2\", 8)",
+   "plain.insert_coin()",
+   "claw.insert_coin()",
+   "claw.insert_coin()",
+   "print(claw.press())"
+  ],
+  "held": {
+   "plain": [
+    "label",
+    "coins"
+   ],
+   "claw": [
+    "label",
+    "coins",
+    "prizes",
+    "plays"
+   ]
+  }
+ },
+ "q3": {
+  "names": [
+   "a",
+   "b",
+   "c"
+  ],
+  "asked": [
+   "Machine",
+   "Ride",
+   "Claw"
+  ],
+  "said": [
+   [
+    "yes",
+    "yes",
+    "no"
+   ],
+   [
+    "yes",
+    "no",
+    "no"
+   ],
+   [
+    "yes",
+    "no",
+    "yes"
+   ]
+  ],
+  "made": [
+   "Machine(\"M0\")",
+   "Claw(\"M2\", 8)",
+   "Ride(\"M1\", \"Rasa Sayang\", 60)"
+  ],
+  "java": "Claw c = new Machine(\"M0\");"
+ },
+ "q4": {
+  "line": 3,
+  "call": "super().__init__(label)",
+  "use": [
+   "rocket = Ride(\"M1\", \"Rasa Sayang\", 60)",
+   "print(rocket.press())",
+   "rocket.insert_coin()",
+   "print(rocket.get_left())"
+  ]
+ },
+ "q5": {
+  "line": 8,
+  "py": "if self.__plays == self.__coins:",
+  "jv": "if (plays == coins) {",
+  "use": [
+   "claw = Claw(\"M2\", 8)",
+   "claw.insert_coin()",
+   "print(claw.get_coins())",
+   "print(claw.press())"
+  ],
+  "longer": "_Claw__coins",
+  "java_says": "coins has private access in Machine"
+ },
+ "q6": {
+  "py": "self._coins",
+  "jv": "protected int coins",
+  "set_py": "claw._coins = 99",
+  "set_jv": "claw.coins = 99;"
+ },
+ "q7": {
+  "claw": "M2 1",
+  "pony": "M5 1 90"
+ },
+ "q8": {
+  "py": [
+   "class NightRide(Ride):",
+   "    def press(self):",
+   "        return super().press() + \" with lights\""
+  ],
+  "use": [
+   "boat = NightRide(\"M6\", \"Mo Li Hua\", 45)",
+   "print(boat.press())",
+   "boat.insert_coin()",
+   "print(boat.press())",
+   "print(boat.get_coins(), boat.get_left())"
+  ],
+  "jv_call": "super(label, tune, seconds);",
+  "jv_press": "return super.press() + \" with lights\";"
+ },
+ "q9": {
+  "jv": [
+   "class CoinPhone extends Machine {",
+   "    public CoinPhone(String label) {",
+   "        super(label);",
+   "    }",
+   "",
+   "    @Override",
+   "    public String press() {",
+   "        if (getCoins() == 0) {",
+   "            return \"no coin\";",
+   "        }",
+   "        return \"dial tone\";",
+   "    }",
+   "}"
+  ],
+  "lines": [
+   2,
+   4
+  ]
+ },
+ "q10": {
+  "py": "class Jukebox(Ride): pass",
+  "made": "Jukebox(\"M8\", \"Chan Mali Chan\", 180)",
+  "tune": "Chan Mali Chan",
+  "minutes": 3
+ },
+ "q11": {
+  "ting": [
+   "class TingXie(SpellingTest):",
+   "    def __init__(self, words, times):",
+   "        super().__init__(words)",
+   "        self.__times = times",
+   "",
+   "    def lines(self, answers):",
+   "        wrong = len(answers) - self.mark(answers)",
+   "        return wrong * self.__times"
+  ],
+  "use": [
+   "quiz = TingXie(words, 3)",
+   "quiz.lines(answers)"
+  ],
+  "quiz": {
+   "words": 10,
+   "right": 7,
+   "times": 3
+  },
+  "lines": {
+   "call": 7
+  },
+  "jv": "int wrong = answers.length - mark(answers);",
+  "private": "self.__words"
+ },
+ "q12": {
+  "py": "class FlagTin(Machine): pass",
+  "made": "FlagTin(\"T1\")",
+  "coins": 3
+ },
+ "q13": {
+  "diagram": {
+   "rows": [
+    [
+     "Machine"
+    ],
+    [
+     "Ride",
+     "Claw"
+    ]
+   ],
+   "boxes": {
+    "Machine": {
+     "name": "Machine",
+     "abstract": false,
+     "attrs": [],
+     "ops": [],
+     "bare": true
+    },
+    "Ride": {
+     "name": "Ride",
+     "abstract": false,
+     "attrs": [],
+     "ops": [],
+     "bare": true
+    },
+    "Claw": {
+     "name": "Claw",
+     "abstract": false,
+     "attrs": [],
+     "ops": [],
+     "bare": true
+    }
+   },
+   "links": [
+    {
+     "kind": "inherits",
+     "from": "Ride",
+     "to": "Machine"
+    },
+    {
+     "kind": "inherits",
+     "from": "Claw",
+     "to": "Machine"
+    }
+   ]
+  }
+ },
+ "q14": {
+  "diagram": {
+   "rows": [
+    [
+     "ToyMachine",
+     "Machine"
+    ]
+   ],
+   "boxes": {
+    "ToyMachine": {
+     "name": "ToyMachine",
+     "abstract": false,
+     "attrs": [
+      {
+       "sign": "-",
+       "text": "price : int",
+       "static": false
+      },
+      {
+       "sign": "-",
+       "text": "sold : int",
+       "static": false
+      }
+     ],
+     "ops": [
+      {
+       "sign": "+",
+       "text": "ToyMachine(label : String, price : int)",
+       "static": false
+      },
+      {
+       "sign": "+",
+       "text": "press() : String",
+       "static": false
+      },
+      {
+       "sign": "+",
+       "text": "getSold() : int",
+       "static": false
+      }
+     ]
+    },
+    "Machine": {
+     "name": "Machine",
+     "abstract": false,
+     "attrs": [
+      {
+       "sign": "-",
+       "text": "label : String",
+       "static": false
+      },
+      {
+       "sign": "-",
+       "text": "coins : int",
+       "static": false
+      }
+     ],
+     "ops": [
+      {
+       "sign": "+",
+       "text": "Machine(label : String)",
+       "static": false
+      },
+      {
+       "sign": "+",
+       "text": "insertCoin() : void",
+       "static": false
+      },
+      {
+       "sign": "+",
+       "text": "press() : String",
+       "static": false
+      },
+      {
+       "sign": "+",
+       "text": "getLabel() : String",
+       "static": false
+      },
+      {
+       "sign": "+",
+       "text": "getCoins() : int",
+       "static": false
+      }
+     ]
+    }
+   },
+   "links": [
+    {
+     "kind": "inherits",
+     "from": "ToyMachine",
+     "to": "Machine"
+    }
+   ]
+  },
+  "toy": {
+   "price": 2,
+   "word": "capsule",
+   "label": "M9"
+  }
+ },
+ "d1": {
+  "made": [
+   "print(\"machine made\")",
+   "print(\"claw made\")"
+  ]
+ },
+ "d2": {
+  "diagram": {
+   "rows": [
+    [
+     "Chair",
+     "Machine"
+    ]
+   ],
+   "boxes": {
+    "Chair": {
+     "name": "Chair",
+     "abstract": false,
+     "attrs": [
+      {
+       "sign": "-",
+       "text": "minutes : int",
+       "static": false
+      }
+     ],
+     "ops": [
+      {
+       "sign": "+",
+       "text": "Chair(label : String, minutes : int)",
+       "static": false
+      },
+      {
+       "sign": "+",
+       "text": "press() : String",
+       "static": false
+      },
+      {
+       "sign": "+",
+       "text": "getMinutes() : int",
+       "static": false
+      }
+     ]
+    },
+    "Machine": {
+     "name": "Machine",
+     "abstract": false,
+     "attrs": [],
+     "ops": [],
+     "bare": true
+    }
+   },
+   "links": [
+    {
+     "kind": "inherits",
+     "from": "Chair",
+     "to": "Machine"
+    }
+   ]
+  },
+  "chair": {
+   "word": "kneads",
+   "none": "no coin",
+   "rows": 10
+  }
+ },
+ "d7": {
+  "simula": "Glyph Class Char (c);"
+ }
+}

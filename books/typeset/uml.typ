@@ -14,6 +14,8 @@
 //             and the words in braces for a diagram drawn by hand. The fonts of the book have no italic, so the kit
 //             slants the upright letters.)
 //   keyword   a word for guillemets above the name, such as "interface"
+//   bare      true for a box with its name only. UML lets a diagram leave the two other parts out, and then the box
+//             says nothing about the members of the class. A box drawn with empty parts would say that it has none.
 //
 // Several classes on one diagram: `class-diagram`, further down, with the arrow of inheritance, an association,
 // aggregation and composition.
@@ -58,6 +60,7 @@
   let sign-w = 3.3mm
   let letter-w = if letters { 5.2mm } else { 0mm }
   let widest = calc.max(0pt, ..members.filter(printed).map(e => measure(uml-words(e.m, size)).width))
+  let bare = d.at("bare", default: false)
   let gaps = members.any(e => not printed(e)) or d.name == none
   let w = if width != auto { width } else {
     calc.max(widest + sign-w + letter-w + 2 * pad-x + 1.2mm, if name == none { 0pt } else { measure(name).width + 2 * pad-x + 5mm }, if gaps { 52mm } else { 30mm })
@@ -77,8 +80,10 @@
   block(width: w, breakable: false, stroke: 0.8pt + ink, radius: 2.2pt, clip: true, {
     block(width: 100%, above: 0pt, below: 0pt, fill: if name == none { white } else { c.deep }, inset: (x: pad-x, y: 1.3mm),
       if name == none { box(width: 100%, height: write - 1.6mm, stroke: write-on) } else { align(center, name) })
-    part(members.slice(0, attrs.len()), 0)
-    part(members.slice(attrs.len()), attrs.len())
+    if not bare {
+      part(members.slice(0, attrs.len()), 0)
+      part(members.slice(attrs.len()), attrs.len())
+    }
   })
 }
 

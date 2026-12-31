@@ -392,6 +392,12 @@ def line(member):
     return member['sign'] + ' ' + member['text']
 
 
+def name_only(name, abstract=False):
+    """A box with its name only, for a class whose members a diagram leaves out. `bare` tells the kit to draw no
+    other part: UML lets a diagram do so, and the box then says nothing about the members of the class."""
+    return {'name': name, 'abstract': abstract, 'attrs': [], 'ops': [], 'bare': True}
+
+
 # ---------- several classes of one listing ----------
 def ancestors(designs, name):
     """The parents of a class, nearest first, as far as the listing prints them: ['Machine'] for Claw."""
