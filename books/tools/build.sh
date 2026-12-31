@@ -32,6 +32,9 @@ python3 code/make_b2_0501_data.py       # flat B2.5.1: the count, the chat and t
 python3 code/make_b2_05_party_data.py   # the block party of B2.5, the mixed review of the whole block: the time capsule and its listings, in both languages
 python3 code/make_b1_0101_data.py       # flat B1.1.1: the counts of trolleys, the reports, the ideas, the lift, the bill and the meeting day, each checked against its model
 python3 code/make_b1_0102_data.py       # flat B1.1.2: a move into the tenth floor: parts and their waits, the trolley's steps, two models of a lift and the block as a grid, each checked against its model
+python3 code/make_b1_0103_data.py       # flat B1.1.3: the trolley report page in five weeks: a first table, three rules for a count, a gate and its log, rules on photos, reports by the hour and two rounds, each checked against its model
+python3 code/flowchart_model.py         # the walker of flowcharts: its own checks
+python3 code/make_b1_0104_data.py       # flat B1.1.4: the charts of the poll, the count and the games, each walked by its model
 sh tools/get-fonts.sh                   # the open fonts, checked by checksum
 
 # The plans are read from blueprint/, so the root of every Typst run is the books folder.
@@ -51,7 +54,7 @@ build floor-b2-04 booklets/same-same-but-different-blk-b2-floor-04
 build floor-b2-05 booklets/same-same-but-different-blk-b2-floor-05
 
 # the pages against the plan: pages, questions, marks, doors, letters, and the block party
-node tools/check-pages.js typeset/sample.typ typeset/floor-b2-01.typ typeset/floor-b2-02.typ typeset/floor-b2-03.typ typeset/floor-b2-04.typ typeset/floor-b2-05.typ
+node tools/check-pages.js typeset/sample.typ typeset/floor-b2-01.typ typeset/floor-b2-02.typ typeset/floor-b2-03.typ typeset/floor-b2-04.typ typeset/floor-b2-05.typ typeset/floor-b1-01.typ
 
 # the site's marking data against the plans, and the sorts that the site runs against the printed Python
 node tools/check-site.js

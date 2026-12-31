@@ -334,7 +334,7 @@
     let nodot = box(width: 2.5mm, height: 2.5mm, radius: 50%, stroke: 0.4pt + rule-grey)
     blk.update(f.block)
     grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + horizon, left + horizon),
-      [#head((block: f.block, tile: "BLK " + f.block, left: ("TEACHER'S GUIDE",), code: no, title: "Key plan", tab: true))#plan-here((t: "key", code: code))#plate([KEY PLAN], size: 26pt)],
+      [#head((block: f.block, tile: "BLK " + f.block, left: ("TEACHER’S GUIDE",), code: no, title: "Key plan", tab: true))#plan-here((t: "key", code: code))#plate([KEY PLAN], size: 26pt)],
       {
         cond([FOR TEACHERS#sep;BLK #f.block #no#sep#upper(f.title)], weight: 600, size: 7.8pt, fill: c.deep, track: 0.1em)
         v(-7pt)
@@ -502,7 +502,7 @@
     let lines = (x, y) => (bottom: 0.5pt + rule-grey, top: if y == 0 { 0.8pt + ink })
     blk.update(block-id)
     grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + horizon, left + horizon),
-      [#head((block: block-id, tile: "BLK " + block-id, left: ("TEACHER'S GUIDE",), code: "PARTY", title: "Key plan", tab: true))#plan-here((t: "key", code: code))#plate([KEY PLAN], size: 26pt)],
+      [#head((block: block-id, tile: "BLK " + block-id, left: ("TEACHER’S GUIDE",), code: "PARTY", title: "Key plan", tab: true))#plan-here((t: "key", code: code))#plate([KEY PLAN], size: 26pt)],
       {
         cond([FOR TEACHERS#sep;BLK #block-id#sep;FLOOR #two-digit(floor)#sep#upper(floor-name)#sep;THE BLOCK PARTY], weight: 600, size: 7.8pt, fill: c.deep, track: 0.1em)
         v(-7pt)

@@ -1,0 +1,1906 @@
+{
+ "households": 96,
+ "floors": 12,
+ "flats_on_a_floor": 8,
+ "schemes": {
+  "A": "Sunrise",
+  "B": "Sea Breeze",
+  "C": "Garden",
+  "D": "Purple Again"
+ },
+ "needed": 72,
+ "charts": {
+  "one": {
+   "alt": "A flowchart for one form. It asks three questions in a row. A form that passes all three is counted. A form that fails one is set aside.",
+   "n": {
+    "1": [
+     0,
+     0,
+     "end",
+     "START"
+    ],
+    "2": [
+     0,
+     1,
+     "io",
+     "INPUT unit, ticks"
+    ],
+    "3": [
+     0,
+     2,
+     "ask",
+     "unit in Blk B1 ?"
+    ],
+    "4": [
+     0,
+     3,
+     "ask",
+     "unit on the list ?"
+    ],
+    "5": [
+     0,
+     4,
+     "ask",
+     "ticks = 1 ?"
+    ],
+    "6": [
+     0,
+     5,
+     "box",
+     "write unit on the list"
+    ],
+    "7": [
+     0,
+     6,
+     "io",
+     "OUTPUT \"count it\""
+    ],
+    "8": [
+     4.1,
+     6,
+     "io",
+     "OUTPUT \"set aside\""
+    ],
+    "9": [
+     0,
+     7,
+     "end",
+     "END"
+    ]
+   },
+   "e": [
+    [
+     "1",
+     "2",
+     ""
+    ],
+    [
+     "2",
+     "3",
+     ""
+    ],
+    [
+     "3",
+     "4",
+     "yes"
+    ],
+    [
+     "3",
+     "8",
+     "no",
+     {
+      "via": [
+       [
+        4.1,
+        2
+       ]
+      ]
+     }
+    ],
+    [
+     "4",
+     "5",
+     "no"
+    ],
+    [
+     "4",
+     "8",
+     "yes",
+     {
+      "join": [
+       4.1,
+       3
+      ]
+     }
+    ],
+    [
+     "5",
+     "6",
+     "yes"
+    ],
+    [
+     "5",
+     "8",
+     "no",
+     {
+      "join": [
+       4.1,
+       4
+      ]
+     }
+    ],
+    [
+     "6",
+     "7",
+     ""
+    ],
+    [
+     "7",
+     "9",
+     ""
+    ],
+    [
+     "8",
+     "9",
+     "",
+     {
+      "via": [
+       [
+        4.1,
+        7
+       ]
+      ]
+     }
+    ]
+   ],
+   "run": {
+    "3": "IN_BLOCK(unit) ?",
+    "4": "ON_LIST(unit) ?",
+    "6": "WRITE(unit)"
+   }
+  },
+  "count": {
+   "alt": "A flowchart with a loop. While a form is left it takes the form, adds 1 to forms, and adds 1 to votes when the choice is A. Then it writes votes and forms.",
+   "n": {
+    "1": [
+     0,
+     0,
+     "end",
+     "START"
+    ],
+    "2": [
+     0,
+     1,
+     "box",
+     "forms ← 0"
+    ],
+    "3": [
+     0,
+     2,
+     "box",
+     "votes ← 0"
+    ],
+    "4": [
+     0,
+     3,
+     "ask",
+     "a form is left ?"
+    ],
+    "5": [
+     0,
+     4,
+     "io",
+     "INPUT choice"
+    ],
+    "6": [
+     0,
+     5,
+     "box",
+     "forms ← forms + 1"
+    ],
+    "7": [
+     0,
+     6,
+     "ask",
+     "choice = \"A\" ?"
+    ],
+    "8": [
+     0,
+     7,
+     "box",
+     "votes ← votes + 1"
+    ],
+    "9": [
+     4.6,
+     3,
+     "io",
+     "OUTPUT votes, forms"
+    ],
+    "10": [
+     4.6,
+     4,
+     "end",
+     "END"
+    ]
+   },
+   "e": [
+    [
+     "1",
+     "2",
+     ""
+    ],
+    [
+     "2",
+     "3",
+     ""
+    ],
+    [
+     "3",
+     "4",
+     ""
+    ],
+    [
+     "4",
+     "5",
+     "yes"
+    ],
+    [
+     "4",
+     "9",
+     "no"
+    ],
+    [
+     "5",
+     "6",
+     ""
+    ],
+    [
+     "6",
+     "7",
+     ""
+    ],
+    [
+     "7",
+     "8",
+     "yes"
+    ],
+    [
+     "7",
+     "4",
+     "no",
+     {
+      "join": [
+       -2.25,
+       6
+      ]
+     }
+    ],
+    [
+     "8",
+     "4",
+     "",
+     {
+      "via": [
+       [
+        0,
+        7.5
+       ],
+       [
+        -2.25,
+        7.5
+       ],
+       [
+        -2.25,
+        2.5
+       ]
+      ],
+      "join": [
+       0,
+       2.5
+      ]
+     }
+    ],
+    [
+     "9",
+     "10",
+     ""
+    ]
+   ],
+   "run": {
+    "4": "MORE() ?"
+   },
+   "gap": {
+    "2": 4.8
+   }
+  },
+  "x": {
+   "n": {
+    "1": [
+     0,
+     0,
+     "end",
+     "START"
+    ],
+    "2": [
+     0,
+     1,
+     "io",
+     "INPUT support"
+    ],
+    "3": [
+     0,
+     2,
+     "ask",
+     "support ≥ 72 ?"
+    ],
+    "4": [
+     0,
+     3,
+     "io",
+     "OUTPUT \"pass\""
+    ],
+    "5": [
+     3.1,
+     3,
+     "io",
+     "OUTPUT \"fail\""
+    ],
+    "6": [
+     0,
+     4,
+     "end",
+     "END"
+    ]
+   },
+   "e": [
+    [
+     "1",
+     "2",
+     ""
+    ],
+    [
+     "2",
+     "3",
+     ""
+    ],
+    [
+     "3",
+     "4",
+     "yes"
+    ],
+    [
+     "3",
+     "5",
+     "no",
+     {
+      "via": [
+       [
+        3.1,
+        2
+       ]
+      ]
+     }
+    ],
+    [
+     "4",
+     "6",
+     ""
+    ],
+    [
+     "5",
+     "6",
+     "",
+     {
+      "via": [
+       [
+        3.1,
+        4
+       ]
+      ]
+     }
+    ]
+   ],
+   "alt": "Chart X. It asks: support ≥ 72? Yes goes down to the output pass. No goes to the side, to the output fail."
+  },
+  "y": {
+   "n": {
+    "1": [
+     0,
+     0,
+     "end",
+     "START"
+    ],
+    "2": [
+     0,
+     1,
+     "io",
+     "INPUT support"
+    ],
+    "3": [
+     0,
+     2,
+     "ask",
+     "support < 72 ?"
+    ],
+    "4": [
+     0,
+     3,
+     "io",
+     "OUTPUT \"fail\""
+    ],
+    "5": [
+     3.1,
+     3,
+     "io",
+     "OUTPUT \"pass\""
+    ],
+    "6": [
+     0,
+     4,
+     "end",
+     "END"
+    ]
+   },
+   "e": [
+    [
+     "1",
+     "2",
+     ""
+    ],
+    [
+     "2",
+     "3",
+     ""
+    ],
+    [
+     "3",
+     "4",
+     "yes"
+    ],
+    [
+     "3",
+     "5",
+     "no",
+     {
+      "via": [
+       [
+        3.1,
+        2
+       ]
+      ]
+     }
+    ],
+    [
+     "4",
+     "6",
+     ""
+    ],
+    [
+     "5",
+     "6",
+     "",
+     {
+      "via": [
+       [
+        3.1,
+        4
+       ]
+      ]
+     }
+    ]
+   ],
+   "alt": "Chart Y. It asks: support < 72? Yes goes down to the output fail. No goes to the side, to the output pass."
+  },
+  "stamp": {
+   "alt": "Chart P. n starts at 0. While n < 3, it adds 1 to n and then writes n.",
+   "n": {
+    "1": [
+     0,
+     0,
+     "end",
+     "START"
+    ],
+    "2": [
+     0,
+     1,
+     "box",
+     "n ← 0"
+    ],
+    "3": [
+     0,
+     2,
+     "ask",
+     "n < 3 ?"
+    ],
+    "4": [
+     0,
+     3,
+     "box",
+     "n ← n + 1"
+    ],
+    "5": [
+     0,
+     4,
+     "io",
+     "OUTPUT n"
+    ],
+    "6": [
+     2.6,
+     2,
+     "end",
+     "END"
+    ]
+   },
+   "e": [
+    [
+     "1",
+     "2",
+     ""
+    ],
+    [
+     "2",
+     "3",
+     ""
+    ],
+    [
+     "3",
+     "4",
+     "yes"
+    ],
+    [
+     "3",
+     "6",
+     "no"
+    ],
+    [
+     "4",
+     "5",
+     ""
+    ],
+    [
+     "5",
+     "3",
+     "",
+     {
+      "via": [
+       [
+        0,
+        4.5
+       ],
+       [
+        -1.55,
+        4.5
+       ],
+       [
+        -1.55,
+        1.5
+       ]
+      ],
+      "join": [
+       0,
+       1.5
+      ]
+     }
+    ]
+   ],
+   "gap": {
+    "1": 4.8
+   }
+  },
+  "s": {
+   "alt": "Chart S. It takes left. While left > 0 it writes a slip and takes 1 from left.",
+   "n": {
+    "1": [
+     0,
+     0,
+     "end",
+     "START"
+    ],
+    "2": [
+     0,
+     1,
+     "io",
+     "INPUT left"
+    ],
+    "3": [
+     0,
+     2,
+     "ask",
+     "left > 0 ?"
+    ],
+    "4": [
+     0,
+     3,
+     "io",
+     "OUTPUT \"slip\""
+    ],
+    "5": [
+     0,
+     4,
+     "box",
+     "left ← left − 1"
+    ],
+    "6": [
+     2.9,
+     2,
+     "end",
+     "END"
+    ]
+   },
+   "e": [
+    [
+     "1",
+     "2",
+     ""
+    ],
+    [
+     "2",
+     "3",
+     ""
+    ],
+    [
+     "3",
+     "4",
+     "yes"
+    ],
+    [
+     "3",
+     "6",
+     "no"
+    ],
+    [
+     "4",
+     "5",
+     ""
+    ],
+    [
+     "5",
+     "3",
+     "",
+     {
+      "via": [
+       [
+        0,
+        4.5
+       ],
+       [
+        -1.9,
+        4.5
+       ],
+       [
+        -1.9,
+        1.5
+       ]
+      ],
+      "join": [
+       0,
+       1.5
+      ]
+     }
+    ]
+   ],
+   "gap": {
+    "1": 4.8
+   }
+  },
+  "t": {
+   "alt": "Chart T. It takes left. It writes a slip and takes 1 from left. Then it asks: left > 0? Yes goes back up to write the next slip.",
+   "n": {
+    "1": [
+     0,
+     0,
+     "end",
+     "START"
+    ],
+    "2": [
+     0,
+     1,
+     "io",
+     "INPUT left"
+    ],
+    "3": [
+     0,
+     2,
+     "io",
+     "OUTPUT \"slip\""
+    ],
+    "4": [
+     0,
+     3,
+     "box",
+     "left ← left − 1"
+    ],
+    "5": [
+     0,
+     4,
+     "ask",
+     "left > 0 ?"
+    ],
+    "6": [
+     2.9,
+     4,
+     "end",
+     "END"
+    ]
+   },
+   "e": [
+    [
+     "1",
+     "2",
+     ""
+    ],
+    [
+     "2",
+     "3",
+     ""
+    ],
+    [
+     "3",
+     "4",
+     ""
+    ],
+    [
+     "4",
+     "5",
+     ""
+    ],
+    [
+     "5",
+     "6",
+     "no"
+    ],
+    [
+     "5",
+     "3",
+     "yes",
+     {
+      "via": [
+       [
+        0,
+        4.7
+       ],
+       [
+        -1.9,
+        4.7
+       ],
+       [
+        -1.9,
+        1.5
+       ]
+      ],
+      "join": [
+       0,
+       1.5
+      ]
+     }
+    ]
+   ],
+   "gap": {
+    "1": 4.8
+   }
+  },
+  "best": {
+   "alt": "A flowchart that takes four counts, one for each scheme. It keeps the largest count so far in best and the number of its scheme in winner.",
+   "n": {
+    "1": [
+     0,
+     0,
+     "end",
+     "START"
+    ],
+    "2": [
+     0,
+     1,
+     "box",
+     "best ← 0\ni ← 1"
+    ],
+    "3": [
+     0,
+     2,
+     "ask",
+     "i ≤ 4 ?"
+    ],
+    "4": [
+     0,
+     3,
+     "io",
+     "INPUT count"
+    ],
+    "5": [
+     0,
+     4,
+     "ask",
+     "count > best ?"
+    ],
+    "6": [
+     0,
+     5,
+     "box",
+     "best ← count\nwinner ← i"
+    ],
+    "7": [
+     0,
+     6,
+     "box",
+     "i ← i + 1"
+    ],
+    "8": [
+     3.7,
+     2,
+     "io",
+     "OUTPUT winner, best"
+    ],
+    "9": [
+     3.7,
+     3,
+     "end",
+     "END"
+    ]
+   },
+   "e": [
+    [
+     "1",
+     "2",
+     ""
+    ],
+    [
+     "2",
+     "3",
+     ""
+    ],
+    [
+     "3",
+     "4",
+     "yes"
+    ],
+    [
+     "3",
+     "8",
+     "no"
+    ],
+    [
+     "4",
+     "5",
+     ""
+    ],
+    [
+     "5",
+     "6",
+     "yes"
+    ],
+    [
+     "5",
+     "7",
+     "no",
+     {
+      "via": [
+       [
+        1.95,
+        4
+       ],
+       [
+        1.95,
+        5.5
+       ]
+      ],
+      "join": [
+       0,
+       5.5
+      ]
+     }
+    ],
+    [
+     "6",
+     "7",
+     ""
+    ],
+    [
+     "7",
+     "3",
+     "",
+     {
+      "via": [
+       [
+        0,
+        6.5
+       ],
+       [
+        -2.0,
+        6.5
+       ],
+       [
+        -2.0,
+        1.5
+       ]
+      ],
+      "join": [
+       0,
+       1.5
+      ]
+     }
+    ],
+    [
+     "8",
+     "9",
+     ""
+    ]
+   ],
+   "gap": {
+    "1": 4.8,
+    "5": 4.6
+   }
+  },
+  "chairs": {
+   "alt": "A flowchart for musical chairs. While players is not 1, it takes 1 from players and adds 1 to rounds. Then it writes rounds.",
+   "n": {
+    "1": [
+     0,
+     0,
+     "end",
+     "START"
+    ],
+    "2": [
+     0,
+     1,
+     "io",
+     "INPUT players"
+    ],
+    "3": [
+     0,
+     2,
+     "box",
+     "rounds ← 0"
+    ],
+    "4": [
+     0,
+     3,
+     "ask",
+     "players ≠ 1 ?"
+    ],
+    "5": [
+     0,
+     4,
+     "box",
+     "players ← players − 1"
+    ],
+    "6": [
+     0,
+     5,
+     "box",
+     "rounds ← rounds + 1"
+    ],
+    "7": [
+     0,
+     6,
+     "io",
+     "OUTPUT rounds"
+    ],
+    "8": [
+     0,
+     7,
+     "end",
+     "END"
+    ]
+   },
+   "e": [
+    [
+     "1",
+     "2",
+     ""
+    ],
+    [
+     "2",
+     "3",
+     ""
+    ],
+    [
+     "3",
+     "4",
+     ""
+    ],
+    [
+     "4",
+     "5",
+     "yes"
+    ],
+    [
+     "4",
+     "7",
+     "no",
+     {
+      "via": [
+       [
+        2.6,
+        3
+       ],
+       [
+        2.6,
+        6
+       ]
+      ]
+     }
+    ],
+    [
+     "5",
+     "6",
+     ""
+    ],
+    [
+     "6",
+     "4",
+     "",
+     {
+      "via": [
+       [
+        0,
+        5.5
+       ],
+       [
+        -2.35,
+        5.5
+       ],
+       [
+        -2.35,
+        2.5
+       ]
+      ],
+      "join": [
+       0,
+       2.5
+      ]
+     }
+    ],
+    [
+     "7",
+     "8",
+     ""
+    ]
+   ],
+   "gap": {
+    "2": 4.8,
+    "5": 4.4
+   }
+  },
+  "wolf": {
+   "alt": "A flowchart for a game. It adds each call to steps. A call of 0 ends the game with the output run. When steps reaches 20 the game ends with the output tag.",
+   "n": {
+    "1": [
+     0,
+     0,
+     "end",
+     "START"
+    ],
+    "2": [
+     0,
+     1,
+     "box",
+     "steps ← 0"
+    ],
+    "3": [
+     0,
+     2,
+     "io",
+     "INPUT call"
+    ],
+    "4": [
+     0,
+     3,
+     "ask",
+     "call = 0 ?"
+    ],
+    "5": [
+     0,
+     4,
+     "box",
+     "steps ← steps + call"
+    ],
+    "6": [
+     0,
+     5,
+     "ask",
+     "steps ≥ 20 ?"
+    ],
+    "7": [
+     3.6,
+     3,
+     "io",
+     "OUTPUT \"run\""
+    ],
+    "8": [
+     3.6,
+     5,
+     "io",
+     "OUTPUT \"tag\""
+    ],
+    "9": [
+     3.6,
+     6,
+     "end",
+     "END"
+    ]
+   },
+   "e": [
+    [
+     "1",
+     "2",
+     ""
+    ],
+    [
+     "2",
+     "3",
+     ""
+    ],
+    [
+     "3",
+     "4",
+     ""
+    ],
+    [
+     "4",
+     "7",
+     "yes"
+    ],
+    [
+     "4",
+     "5",
+     "no"
+    ],
+    [
+     "5",
+     "6",
+     ""
+    ],
+    [
+     "6",
+     "8",
+     "yes"
+    ],
+    [
+     "6",
+     "3",
+     "no",
+     {
+      "via": [
+       [
+        0,
+        6
+       ],
+       [
+        -2.25,
+        6
+       ],
+       [
+        -2.25,
+        1.5
+       ]
+      ],
+      "join": [
+       0,
+       1.5
+      ]
+     }
+    ],
+    [
+     "7",
+     "9",
+     "",
+     {
+      "via": [
+       [
+        5.3,
+        3
+       ],
+       [
+        5.3,
+        6
+       ]
+      ]
+     }
+    ],
+    [
+     "8",
+     "9",
+     ""
+    ]
+   ],
+   "gap": {
+    "1": 4.8
+   }
+  },
+  "ice": {
+   "alt": "A flowchart for one player of ice and water. A touch from the catcher sets state to ice. A touch from a friend sets it to water. Circles marked A lead back to the input. Any other touch ends the game with the output of state.",
+   "n": {
+    "1": [
+     0,
+     0,
+     "end",
+     "START"
+    ],
+    "2": [
+     0,
+     1,
+     "box",
+     "state ← \"water\""
+    ],
+    "A1": [
+     0,
+     2,
+     "dot",
+     "A"
+    ],
+    "3": [
+     0,
+     3,
+     "io",
+     "INPUT touch"
+    ],
+    "4": [
+     0,
+     4,
+     "ask",
+     "touch = \"catcher\" ?"
+    ],
+    "5": [
+     0,
+     5,
+     "ask",
+     "touch = \"friend\" ?"
+    ],
+    "6": [
+     0,
+     6,
+     "io",
+     "OUTPUT state"
+    ],
+    "7": [
+     0,
+     7,
+     "end",
+     "END"
+    ],
+    "8": [
+     4.5,
+     4,
+     "box",
+     "state ← \"ice\""
+    ],
+    "9": [
+     4.5,
+     5,
+     "box",
+     "state ← \"water\""
+    ],
+    "A2": [
+     6.75,
+     4,
+     "dot",
+     "A"
+    ],
+    "A3": [
+     6.75,
+     5,
+     "dot",
+     "A"
+    ]
+   },
+   "e": [
+    [
+     "1",
+     "2",
+     ""
+    ],
+    [
+     "2",
+     "A1",
+     ""
+    ],
+    [
+     "A1",
+     "3",
+     ""
+    ],
+    [
+     "3",
+     "4",
+     ""
+    ],
+    [
+     "4",
+     "8",
+     "yes"
+    ],
+    [
+     "4",
+     "5",
+     "no"
+    ],
+    [
+     "5",
+     "9",
+     "yes"
+    ],
+    [
+     "5",
+     "6",
+     "no"
+    ],
+    [
+     "6",
+     "7",
+     ""
+    ],
+    [
+     "8",
+     "A2",
+     ""
+    ],
+    [
+     "9",
+     "A3",
+     ""
+    ]
+   ]
+  },
+  "game": {
+   "alt": "A flowchart for one game of badminton. Each rally adds a point to A or to B. Three questions decide whether the game is over. Then it writes both scores.",
+   "n": {
+    "1": [
+     0,
+     0,
+     "end",
+     "START"
+    ],
+    "2": [
+     0,
+     1,
+     "io",
+     "INPUT a, b"
+    ],
+    "3": [
+     0,
+     2,
+     "io",
+     "INPUT rally"
+    ],
+    "4": [
+     0,
+     3,
+     "ask",
+     "rally = \"A\" ?"
+    ],
+    "5": [
+     0,
+     4,
+     "box",
+     "a ← a + 1"
+    ],
+    "6": [
+     2.4,
+     4,
+     "box",
+     "b ← b + 1"
+    ],
+    "7": [
+     0,
+     5,
+     "ask",
+     "a = 21 or b = 21 ?"
+    ],
+    "8": [
+     0,
+     6,
+     "ask",
+     "a ≥ 15 or b ≥ 15 ?"
+    ],
+    "9": [
+     0,
+     7,
+     "ask",
+     "a − b ≥ 2 or\nb − a ≥ 2 ?"
+    ],
+    "10": [
+     4.0,
+     7,
+     "io",
+     "OUTPUT a, b"
+    ],
+    "11": [
+     4.0,
+     8,
+     "end",
+     "END"
+    ]
+   },
+   "e": [
+    [
+     "1",
+     "2",
+     ""
+    ],
+    [
+     "2",
+     "3",
+     ""
+    ],
+    [
+     "3",
+     "4",
+     ""
+    ],
+    [
+     "4",
+     "5",
+     "yes"
+    ],
+    [
+     "4",
+     "6",
+     "no",
+     {
+      "via": [
+       [
+        2.4,
+        3
+       ]
+      ]
+     }
+    ],
+    [
+     "5",
+     "7",
+     ""
+    ],
+    [
+     "6",
+     "7",
+     "",
+     {
+      "via": [
+       [
+        2.4,
+        4.5
+       ]
+      ],
+      "join": [
+       0,
+       4.5
+      ]
+     }
+    ],
+    [
+     "7",
+     "10",
+     "yes",
+     {
+      "via": [
+       [
+        4.0,
+        5
+       ]
+      ]
+     }
+    ],
+    [
+     "7",
+     "8",
+     "no"
+    ],
+    [
+     "8",
+     "9",
+     "yes"
+    ],
+    [
+     "8",
+     "3",
+     "no",
+     {
+      "join": [
+       -2.5,
+       6
+      ]
+     }
+    ],
+    [
+     "9",
+     "10",
+     "yes"
+    ],
+    [
+     "9",
+     "3",
+     "no",
+     {
+      "via": [
+       [
+        0,
+        8
+       ],
+       [
+        -2.5,
+        8
+       ],
+       [
+        -2.5,
+        1.5
+       ]
+      ],
+      "join": [
+       0,
+       1.5
+      ]
+     }
+    ],
+    [
+     "10",
+     "11",
+     ""
+    ]
+   ],
+   "gap": {
+    "1": 4.8,
+    "4": 4.6
+   }
+  },
+  "fold": {
+   "alt": "A flowchart. n starts at 1. While n < 20, n is doubled. Then it writes n.",
+   "n": {
+    "1": [
+     0,
+     0,
+     "end",
+     "START"
+    ],
+    "2": [
+     0,
+     1,
+     "box",
+     "n ← 1"
+    ],
+    "3": [
+     0,
+     2,
+     "ask",
+     "n < 20 ?"
+    ],
+    "4": [
+     0,
+     3,
+     "box",
+     "n ← n × 2"
+    ],
+    "5": [
+     2.9,
+     2,
+     "io",
+     "OUTPUT n"
+    ],
+    "6": [
+     2.9,
+     3,
+     "end",
+     "END"
+    ]
+   },
+   "e": [
+    [
+     "1",
+     "2",
+     ""
+    ],
+    [
+     "2",
+     "3",
+     ""
+    ],
+    [
+     "3",
+     "4",
+     "yes"
+    ],
+    [
+     "3",
+     "5",
+     "no"
+    ],
+    [
+     "4",
+     "3",
+     "",
+     {
+      "via": [
+       [
+        0,
+        3.5
+       ],
+       [
+        -1.5,
+        3.5
+       ],
+       [
+        -1.5,
+        1.5
+       ]
+      ],
+      "join": [
+       0,
+       1.5
+      ]
+     }
+    ],
+    [
+     "5",
+     "6",
+     ""
+    ]
+   ],
+   "gap": {
+    "1": 4.8
+   }
+  }
+ },
+ "worked_one": [
+  {
+   "unit": "#04-06",
+   "ticks": 1,
+   "path": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "9"
+   ],
+   "out": "count it"
+  },
+  {
+   "unit": "#13-02",
+   "ticks": 1,
+   "path": [
+    "1",
+    "2",
+    "3",
+    "8",
+    "9"
+   ],
+   "out": "set aside"
+  },
+  {
+   "unit": "#04-06",
+   "ticks": 1,
+   "path": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "8",
+    "9"
+   ],
+   "out": "set aside"
+  }
+ ],
+ "turn_one": [
+  {
+   "unit": "#09-01",
+   "ticks": 4
+  },
+  {
+   "unit": "#09-01",
+   "ticks": 1
+  }
+ ],
+ "worked_two": {
+  "pile": [
+   "C",
+   "A",
+   "A",
+   "D",
+   "A"
+  ],
+  "heads": [
+   "choice",
+   "forms",
+   "votes",
+   "OUTPUT"
+  ],
+  "rows": [
+   [
+    "",
+    "0",
+    "0",
+    ""
+   ],
+   [
+    "C",
+    "1",
+    "0",
+    ""
+   ],
+   [
+    "A",
+    "2",
+    "1",
+    ""
+   ],
+   [
+    "A",
+    "3",
+    "2",
+    ""
+   ],
+   [
+    "D",
+    "4",
+    "2",
+    ""
+   ],
+   [
+    "A",
+    "5",
+    "3",
+    "3, 5"
+   ]
+  ],
+  "asked": 6,
+  "out": "3, 5"
+ },
+ "turn_two": {
+  "pile": [
+   "D",
+   "A",
+   "D",
+   "D"
+  ]
+ },
+ "q1": {
+  "pile": [
+   "A",
+   "D",
+   "A",
+   "A",
+   "C"
+  ],
+  "rows": 6
+ },
+ "q2": {
+  "tries": [
+   71,
+   72,
+   73
+  ]
+ },
+ "q4": {
+  "first": 4
+ },
+ "q5": {
+  "tries": [
+   3,
+   0
+  ]
+ },
+ "q6": {
+  "pile": [
+   "B",
+   "A",
+   "A",
+   "C",
+   "D",
+   "A"
+  ],
+  "rows": 7
+ },
+ "q7": {
+  "out": "3, 4",
+  "first": "C",
+  "forms": 4,
+  "cannot": "5, 4",
+  "pair": "1, 2"
+ },
+ "q8": {
+  "pile": [
+   "A",
+   "A",
+   "C"
+  ],
+  "says": "0, 3",
+  "hides": [
+   "C",
+   "B",
+   "D"
+  ]
+ },
+ "q9": {
+  "votes": 3,
+  "forms": 6
+ },
+ "q10": {
+  "counts": [
+   31,
+   22,
+   31,
+   9
+  ],
+  "heads": [
+   "i",
+   "count",
+   "best",
+   "winner",
+   "OUTPUT"
+  ],
+  "rows": 5
+ },
+ "q11": {
+  "trace": 4,
+  "predict": 30,
+  "never": 0
+ },
+ "q12": {
+  "far": 20,
+  "calls": [
+   [
+    3,
+    7,
+    5,
+    0
+   ],
+   [
+    6,
+    9,
+    5,
+    0
+   ]
+  ],
+  "before": [
+   4,
+   8,
+   2
+  ],
+  "close": [
+   8,
+   3
+  ]
+ },
+ "q13": {
+  "steps": {
+   "1": "A player starts as water.",
+   "2": "Take the next touch.",
+   "5": "If not, the game has ended. Say the state and stop."
+  }
+ },
+ "q14": {
+  "score": [
+   14,
+   13
+  ],
+  "rallies": [
+   "B",
+   "A",
+   "B",
+   "B",
+   "B"
+  ],
+  "heads": [
+   "rally",
+   "a",
+   "b",
+   "OUTPUT"
+  ],
+  "rows": 6,
+  "level": [
+   20,
+   20
+  ]
+ },
+ "door10": {
+  "candidate": [
+   "1",
+   "2",
+   "4",
+   "8",
+   "16"
+  ],
+  "limit": 20
+ }
+}
