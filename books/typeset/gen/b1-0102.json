@@ -1,0 +1,200 @@
+{
+ "home": "#10-07",
+ "home_floor": 10,
+ "home_unit": 7,
+ "floors": 12,
+ "units": 8,
+ "flats": 96,
+ "worked": {
+  "boxes": 40,
+  "a_trip": 8,
+  "minutes": 5,
+  "trips": 5,
+  "time": 25
+ },
+ "turn": {
+  "boxes": 52,
+  "a_trip": 6
+ },
+ "q1": {
+  "row": [
+   {
+    "part": "load",
+    "minutes": 50
+   },
+   {
+    "part": "drive",
+    "minutes": 30
+   },
+   {
+    "part": "unload",
+    "minutes": 40
+   },
+   {
+    "part": "return",
+    "minutes": 20
+   }
+  ],
+  "side": [
+   {
+    "part": "kitchen",
+    "minutes": 50
+   },
+   {
+    "part": "living room",
+    "minutes": 30
+   },
+   {
+    "part": "bedroom",
+    "minutes": 40
+   },
+   {
+    "part": "storeroom",
+    "minutes": 20
+   }
+  ],
+  "people": 4
+ },
+ "q2": {
+  "jobs": [
+   "collect the keys",
+   "hire the movers",
+   "pack the kitchen",
+   "pack the bedrooms",
+   "label every box",
+   "clean the new flat",
+   "carry the boxes up",
+   "set up the beds",
+   "return the old keys"
+  ],
+  "lists": [
+   {
+    "who": "The parents",
+    "jobs": [
+     "hire the movers",
+     "pack the kitchen",
+     "label every box",
+     "return the old keys"
+    ]
+   },
+   {
+    "who": "The cousins",
+    "jobs": [
+     "pack the bedrooms",
+     "label every box",
+     "clean the new flat",
+     "set up the beds"
+    ]
+   },
+   {
+    "who": "The movers",
+    "jobs": [
+     "carry the boxes up"
+    ]
+   }
+  ]
+ },
+ "q3": [
+  "“You pack, we carry, Grandma unpacks.”",
+  "“Every trip is the same: load, up, unload, down.”",
+  "“For the lift, a box is a weight. I do not care what is inside.”",
+  "“Heaviest first. If a box does not fit, it waits for the next trip.”",
+  "“This is just like filling the shelves at the shop.”",
+  "“On my plan, the flat is four rectangles and a door.”"
+ ],
+ "q4": [
+  {
+   "letter": "A",
+   "part": "pack the kitchen",
+   "minutes": 60,
+   "waits": []
+  },
+  {
+   "letter": "B",
+   "part": "pack the bedrooms",
+   "minutes": 90,
+   "waits": []
+  },
+  {
+   "letter": "C",
+   "part": "collect the keys",
+   "minutes": 30,
+   "waits": []
+  },
+  {
+   "letter": "D",
+   "part": "clean the new flat",
+   "minutes": 50,
+   "waits": [
+    "C"
+   ]
+  },
+  {
+   "letter": "E",
+   "part": "carry down and drive",
+   "minutes": 70,
+   "waits": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "letter": "F",
+   "part": "carry up",
+   "minutes": 80,
+   "waits": [
+    "D",
+    "E"
+   ]
+  }
+ ],
+ "q5": {
+  "plate": 120,
+  "row": [
+   30,
+   50,
+   40,
+   60,
+   20,
+   70,
+   30,
+   40
+  ],
+  "fridge": 150,
+  "shown": [
+   {
+    "box": 30,
+    "before": 0,
+    "fits": "yes",
+    "sent": 0,
+    "after": 30
+   },
+   {
+    "box": 50,
+    "before": 30,
+    "fits": "yes",
+    "sent": 0,
+    "after": 80
+   }
+  ]
+ },
+ "q7": {
+  "wide": "1.6",
+  "deep": "1.35",
+  "high": "2.2",
+  "line": "3.04",
+  "length": "2.4"
+ },
+ "q10": {
+  "cups": 2,
+  "washes": 3,
+  "water_for_a_cup": "1½",
+  "minutes": 12
+ },
+ "q11": {
+  "sign_ups": 120,
+  "team": 6,
+  "void_decks": 4,
+  "years": 3
+ }
+}
