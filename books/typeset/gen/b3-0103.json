@@ -1,0 +1,239 @@
+{
+ "py_chair": [
+  "class Chair:",
+  "    minutes = 5",
+  "    sessions = 0",
+  "",
+  "    def __init__(self):",
+  "        self.coins = 0",
+  "        self.left = 0",
+  "",
+  "    def insert_coin(self):",
+  "        self.coins = self.coins + 1",
+  "        self.left = self.left + Chair.minutes",
+  "        Chair.sessions = Chair.sessions + 1",
+  "",
+  "    @staticmethod",
+  "    def buys(n):",
+  "        return n * Chair.minutes",
+  "",
+  "print(Chair.buys(4))",
+  "chair1 = Chair()",
+  "chair2 = Chair()",
+  "chair1.insert_coin()",
+  "chair1.insert_coin()",
+  "chair2.insert_coin()",
+  "print(Chair.sessions)"
+ ],
+ "jv_chair": [
+  "class Chair {",
+  "    static int minutes = 5;",
+  "    static int sessions = 0;",
+  "    int coins;",
+  "    int left;",
+  "",
+  "    Chair() {",
+  "        coins = 0;",
+  "        left = 0;",
+  "    }",
+  "",
+  "    void insertCoin() {",
+  "        coins = coins + 1;",
+  "        left = left + minutes;",
+  "        sessions = sessions + 1;",
+  "    }",
+  "",
+  "    static int buys(int n) {",
+  "        return n * minutes;",
+  "    }",
+  "}",
+  "",
+  "System.out.println(Chair.buys(4));",
+  "Chair chair1 = new Chair();",
+  "Chair chair2 = new Chair();",
+  "chair1.insertCoin();",
+  "chair1.insertCoin();",
+  "chair2.insertCoin();",
+  "System.out.println(Chair.sessions);"
+ ],
+ "tags_py": {
+  "2": 1,
+  "6": 2,
+  "14": 3
+ },
+ "tags_jv": {
+  "2": 1,
+  "4": 2,
+  "18": 3
+ },
+ "prints": [
+  "20",
+  "3"
+ ],
+ "after": {
+  "cls": [
+   [
+    "minutes",
+    "5"
+   ],
+   [
+    "sessions",
+    "3"
+   ]
+  ],
+  "chair1": [
+   [
+    "coins",
+    "2"
+   ],
+   [
+    "left",
+    "10"
+   ]
+  ],
+  "chair2": [
+   [
+    "coins",
+    "1"
+   ],
+   [
+    "left",
+    "5"
+   ]
+  ]
+ },
+ "first_call": "Chair.buys(4)",
+ "q1": {
+  "rows": [
+   {
+    "py": "chair3 = Chair()",
+    "jv": "Chair chair3 = new Chair();"
+   },
+   {
+    "py": "chair3.insert_coin()",
+    "jv": "chair3.insertCoin();"
+   },
+   {
+    "py": "chair1.insert_coin()",
+    "jv": "chair1.insertCoin();"
+   },
+   {
+    "py": "chair3.insert_coin()",
+    "jv": "chair3.insertCoin();"
+   }
+  ],
+  "start": [
+   "10",
+   "5",
+   "3"
+  ]
+ },
+ "q2": {
+  "start": [
+   "10",
+   "5"
+  ],
+  "a": "Chair.minutes = 4",
+  "b": "chair1.left = 3"
+ },
+ "q4": {
+  "py": "self.sessions = self.sessions + 1",
+  "jv": "this.sessions = this.sessions + 1;",
+  "java": "3 3 3"
+ },
+ "q5": {
+  "line": "chair1.minutes = 3",
+  "java": [
+   "3",
+   "3",
+   "3"
+  ]
+ },
+ "py_method": [
+  "    @staticmethod",
+  "    def time_left():",
+  "        return self.left"
+ ],
+ "jv_method": [
+  "    static int timeLeft() {",
+  "        return left;",
+  "    }"
+ ],
+ "call": "Chair.time_left()",
+ "python_says": "NameError: name 'self' is not defined",
+ "py_bib": [
+  "class Bib:",
+  "    next_number = 1",
+  "",
+  "    def __init__(self):",
+  "        self.number = Bib.next_number",
+  "        Bib.next_number = Bib.next_number + 1"
+ ],
+ "jv_bib": [
+  "class Bib {",
+  "    static int nextNumber = 1;",
+  "    int number;",
+  "",
+  "    Bib() {",
+  "        number = nextNumber;",
+  "        nextNumber = nextNumber + 1;",
+  "    }",
+  "}"
+ ],
+ "bibs": [
+  "first",
+  "second",
+  "third"
+ ],
+ "screen": "7 9",
+ "q9": {
+  "made": 5,
+  "boys": 30,
+  "last": "30",
+  "reset_py": "Bib.next_number = 1",
+  "reset_jv": "Bib.nextNumber = 1;"
+ },
+ "py_turn": [
+  "class Turn:",
+  "    LIMIT = 8",
+  "    inside = 0",
+  "",
+  "    def __init__(self):",
+  "        self.left = 0",
+  "",
+  "    def enter(self):",
+  "        if Turn.inside < Turn.LIMIT:",
+  "            Turn.inside = Turn.inside + 1",
+  "            self.left = 5",
+  "",
+  "    @staticmethod",
+  "    def room():",
+  "        return Turn.LIMIT - Turn.inside"
+ ],
+ "jv_turn": [
+  "class Turn {",
+  "    static final int LIMIT = 8;",
+  "    static int inside = 0;",
+  "    int left;",
+  "",
+  "    Turn() {",
+  "        left = 0;",
+  "    }",
+  "",
+  "    void enter() {",
+  "        if (inside < LIMIT) {",
+  "            inside = inside + 1;",
+  "            left = 5;",
+  "        }",
+  "    }",
+  "",
+  "    static int room() {",
+  "        return LIMIT - inside;",
+  "    }",
+  "}"
+ ],
+ "limit": 8,
+ "children": 10,
+ "turn": 5,
+ "java_says": "non-static variable left cannot be referenced from a static context"
+}

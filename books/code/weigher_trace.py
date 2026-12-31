@@ -1,0 +1,5 @@
+a = Weigher(50)
+b = Weigher(2)
+a.insert_coin()
+print(b.weigh(6400))
+print(a.weigh(6400))

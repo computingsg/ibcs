@@ -1,0 +1,260 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. This plan holds no answers.",
+ "code": "B3.1.3",
+ "door": "B3-0103",
+ "title": "Static vs instance members",
+ "level": "SL and HL",
+ "kind": "concept",
+ "has_code": true,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": [
+  "B3.1.1",
+  "B3.1.2",
+  "B2.1.1"
+ ],
+ "goals": [
+  "trace what the class keeps and what each object keeps",
+  "write static attributes and methods, in Python and in Java",
+  "choose static or instance for a new member, with a reason"
+ ],
+ "can": [
+  "trace both kinds",
+  "write static members",
+  "choose, with a reason"
+ ],
+ "shown_as": [
+  "picture",
+  "code",
+  "table",
+  "words",
+  "numbers"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "the object: which chair takes the coin",
+   "keeps": "the class `Chair`",
+   "marks": 3,
+   "setting": "a row of massage chairs outside the mama shop: one notice for all, and a display of minutes left and a coin box on each chair"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Predict",
+   "dial": "what is set: the class's copy, or a chair's",
+   "keeps": "the two chairs of the example",
+   "marks": 3
+  },
+  {
+   "q": 3,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "where `left` lives: now in the class",
+   "keeps": "the statements of the example",
+   "marks": 3,
+   "setting": "a helper who moves the minutes left into the class to save memory, so that the whole row shares one clock"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "the counting line: `self` in front",
+   "keeps": "the rest of the class",
+   "marks": 3,
+   "bug": true
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "the name before the dot: `chair1`",
+   "keeps": "the class, in both languages",
+   "marks": 3
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Translate",
+   "dial": "the language: Python or Java",
+   "keeps": "what each member is",
+   "marks": 3
+  },
+  {
+   "q": 7,
+   "landing": 2,
+   "form": "Why like that?",
+   "dial": "the method: static, and it wants `left`",
+   "keeps": "the class and its chairs",
+   "marks": 3
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Trace",
+   "dial": "the setting: bibs for a race",
+   "tag": "the setting",
+   "keeps": "one copy, and own copies",
+   "marks": 3,
+   "setting": "cross-country bibs given out at a table: the class remembers the next number, and each runner keeps one"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Gostan",
+   "dial": "the direction: from the screen back",
+   "keeps": "the class `Bib`",
+   "marks": 3
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Can or not?",
+   "dial": "the borderline case: same for every car",
+   "keeps": "the test: own copy, or one?",
+   "marks": 3,
+   "setting": "an ERP gantry, and a classmate who says that its charge is the same for every car and so must be static"
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "several dials at once: limit, count, method",
+   "keeps": "static against instance",
+   "marks": 9,
+   "setting": "a bouncy castle at the estate's party: turns of five minutes, eight children at a time, and the father of the last child in the queue"
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Trace",
+   "marks": 2
+  },
+  {
+   "door": 5,
+   "form": "Can or not?",
+   "marks": 2,
+   "setting": "a second row of massage chairs at Blk 12, where a coin must buy three minutes"
+  },
+  {
+   "door": 6,
+   "form": "Zhng it",
+   "marks": 2,
+   "setting": "a technician who tests one chair at one minute a coin, goes home, and leaves the rate that way"
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.1.1",
+   "as": "Scope",
+   "marks": 1
+  },
+  {
+   "from": "B3.1.2",
+   "as": "Class diagrams",
+   "marks": 1
+  },
+  {
+   "from": "B2.2.1",
+   "as": "The word static",
+   "marks": 1
+  },
+  {
+   "from": "B2.3.4",
+   "as": "Functions",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "each object has its own static copy",
+   "caught_at": [
+    "worked example",
+    "Q2(a)",
+    "Q11(a)"
+   ]
+  },
+  {
+   "believes": "`Chair.minutes = 4` changes one chair",
+   "caught_at": [
+    "Q2"
+   ]
+  },
+  {
+   "believes": "a copy follows the class's value",
+   "caught_at": [
+    "Q2(a)",
+    "Q8",
+    "Q9(c)"
+   ]
+  },
+  {
+   "believes": "`left` can be static, to save memory",
+   "caught_at": [
+    "Q3"
+   ]
+  },
+  {
+   "believes": "one chair's count is the row's count",
+   "caught_at": [
+    "Q1(b)",
+    "Q4"
+   ]
+  },
+  {
+   "believes": "a chair can set its own `minutes`",
+   "caught_at": [
+    "Q5"
+   ]
+  },
+  {
+   "believes": "static means that it cannot change",
+   "caught_at": [
+    "Q6(b)",
+    "Q11(d)",
+    "letter B2.2.1"
+   ]
+  },
+  {
+   "believes": "a static method can read `self.left`",
+   "caught_at": [
+    "Q7",
+    "Q11(c)"
+   ]
+  },
+  {
+   "believes": "the same for every car means static",
+   "caught_at": [
+    "Q10"
+   ]
+  }
+ ],
+ "settings": [
+  "a row of massage chairs outside the mama shop: one notice for all, and a display of minutes left and a coin box on each chair",
+  "a helper who moves the minutes left into the class to save memory, so that the whole row shares one clock",
+  "cross-country bibs given out at a table: the class remembers the next number, and each runner keeps one",
+  "an ERP gantry, and a classmate who says that its charge is the same for every car and so must be static",
+  "a bouncy castle at the estate's party: turns of five minutes, eight children at a time, and the father of the last child in the queue",
+  "a second row of massage chairs at Blk 12, where a coin must buy three minutes",
+  "a technician who tests one chair at one minute a coin, goes home, and leaves the rate that way",
+  "own or shared: a three-second game for two with things at school"
+ ],
+ "built_on_the_site": "Lesson B3.1.3 on the site counts pets on a village noticeboard, sets instance and static members side by side in a table, adds a static method to the count, and sorts six members into two bins with one test: does each object need its own copy? The flat points to that test and repeats none of the examples. Its rate, its count, its bibs and its castle are its own, and so are its two traps, where Python and Java part ways.",
+ "facts": [
+  {
+   "claim": "The charge of Electronic Road Pricing differs from gantry to gantry and by the time of day. During peak hours it can change every half hour, and the rates are reviewed every quarter.",
+   "source": "Land Transport Authority, OneMotoring: Electronic Road Pricing",
+   "seen_at": "2026-12-31",
+   "url": "https://onemotoring.lta.gov.sg/content/onemotoring/home/driving/ERP/ERP.html"
+  },
+  {
+   "claim": "In the table of ERP rates for passenger cars from 2 January 2026, one row of a weekday morning (7.35 am to 7.55 am) shows $3.00 at one gantry and $1.00 at another.",
+   "source": "Land Transport Authority, ERP rate table for passenger cars, 2 January 2026",
+   "seen_at": "2026-12-31",
+   "url": "https://onemotoring.lta.gov.sg/content/dam/onemotoring/Driving/ERP/ERP_rates_tables/Cars%2002012026.pdf"
+  }
+ ]
+}

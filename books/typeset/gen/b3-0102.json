@@ -1,0 +1,312 @@
+{
+ "py_class": [
+  "class Weigher:",
+  "    def __init__(self, tickets):",
+  "        self.coins = 0",
+  "        self.tickets = tickets",
+  "        self.paid = False",
+  "",
+  "    def insert_coin(self):",
+  "        self.coins += 1",
+  "        self.paid = True",
+  "",
+  "    def weigh(self, grams):",
+  "        if not self.paid or self.tickets == 0:",
+  "            return \"No ticket\"",
+  "        self.paid = False",
+  "        self.tickets -= 1",
+  "        return str(grams) + \" g\""
+ ],
+ "jv_class": [
+  "class Weigher {",
+  "    int coins = 0;",
+  "    int tickets;",
+  "    boolean paid = false;",
+  "",
+  "    Weigher(int tickets) {",
+  "        this.tickets = tickets;",
+  "    }",
+  "",
+  "    void insertCoin() {",
+  "        coins++;",
+  "        paid = true;",
+  "    }",
+  "",
+  "    String weigh(int grams) {",
+  "        if (!paid || tickets == 0) {",
+  "            return \"No ticket\";",
+  "        }",
+  "        paid = false;",
+  "        tickets--;",
+  "        return grams + \" g\";",
+  "    }",
+  "}"
+ ],
+ "py_use": [
+  "a = Weigher(50)",
+  "a.insert_coin()",
+  "print(a.weigh(6400))"
+ ],
+ "jv_use": [
+  "Weigher a = new Weigher(50);",
+  "a.insertCoin();",
+  "System.out.println(a.weigh(6400));"
+ ],
+ "use_prints": [
+  "6400 g"
+ ],
+ "a_after": [
+  [
+   "coins",
+   "1"
+  ],
+  [
+   "tickets",
+   "49"
+  ],
+  [
+   "paid",
+   "false"
+  ]
+ ],
+ "tags": {
+  "python": {
+   "1": 1,
+   "3": 2,
+   "2": 3,
+   "7": 4,
+   "11": 4
+  },
+  "java": {
+   "1": 1,
+   "2": 2,
+   "6": 3,
+   "10": 4,
+   "15": 4
+  }
+ },
+ "box": {
+  "name": "Weigher",
+  "abstract": false,
+  "attrs": [
+   {
+    "sign": "+",
+    "text": "coins : int",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "tickets : int",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "paid : boolean",
+    "static": false
+   }
+  ],
+  "ops": [
+   {
+    "sign": "+",
+    "text": "Weigher(tickets : int)",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "insertCoin() : void",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "weigh(grams : int) : String",
+    "static": false
+   }
+  ]
+ },
+ "attr_names": [
+  "coins",
+  "tickets",
+  "paid"
+ ],
+ "py_trace": [
+  "a = Weigher(50)",
+  "b = Weigher(2)",
+  "a.insert_coin()",
+  "print(b.weigh(6400))",
+  "print(a.weigh(6400))"
+ ],
+ "jv_trace": [
+  "Weigher a = new Weigher(50);",
+  "Weigher b = new Weigher(2);",
+  "a.insertCoin();",
+  "System.out.println(b.weigh(6400));",
+  "System.out.println(a.weigh(6400));"
+ ],
+ "py_coins": [
+  "a = Weigher(50)",
+  "a.insert_coin()",
+  "a.insert_coin()",
+  "print(a.weigh(6400))",
+  "print(a.weigh(5900))",
+  "print(a.coins, a.tickets)"
+ ],
+ "jv_coins": [
+  "Weigher a = new Weigher(50);",
+  "a.insertCoin();",
+  "a.insertCoin();",
+  "System.out.println(a.weigh(6400));",
+  "System.out.println(a.weigh(5900));",
+  "System.out.println(a.coins + \" \" + a.tickets);"
+ ],
+ "hurried": {
+  "name": "Weigher",
+  "abstract": false,
+  "attrs": [
+   {
+    "sign": "+",
+    "text": "coins = 1",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "int tickets",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "paid : boolean",
+    "static": false
+   }
+  ],
+  "ops": [
+   {
+    "sign": "+",
+    "text": "Weigher(tickets : int) : void",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "insertCoin : void",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "weigh(grams : int) : String",
+    "static": false
+   }
+  ]
+ },
+ "signs": {
+  "name": "Weigher",
+  "abstract": false,
+  "attrs": [
+   {
+    "sign": "-",
+    "text": "coins : int",
+    "static": false
+   },
+   {
+    "sign": "#",
+    "text": "tickets : int",
+    "static": false
+   },
+   {
+    "sign": "-",
+    "text": "paid : boolean",
+    "static": false
+   }
+  ],
+  "ops": [
+   {
+    "sign": "+",
+    "text": "Weigher(tickets : int)",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "insertCoin() : void",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "weigh(grams : int) : String",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "getCoins() : int",
+    "static": false
+   },
+   {
+    "sign": "-",
+    "text": "printTicket(text : String) : void",
+    "static": false
+   }
+  ]
+ },
+ "pairs": [
+  [
+   {
+    "sign": "+",
+    "text": "weigh(grams : int) : String",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "weigh(grams : String) : int",
+    "static": false
+   }
+  ],
+  [
+   {
+    "sign": "+",
+    "text": "tickets : int",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "tickets() : int",
+    "static": false
+   }
+  ],
+  [
+   {
+    "sign": "+",
+    "text": "coins : int",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "coins : int",
+    "static": true
+   }
+  ]
+ ],
+ "new_lines": [
+  {
+   "sign": "+",
+   "text": "isEmpty() : boolean",
+   "static": false
+  },
+  {
+   "sign": "+",
+   "text": "refill(more : int) : void",
+   "static": false
+  }
+ ],
+ "heavy_java": "boolean isHeavy(int grams, int limit) {",
+ "py_stepper": [
+  "class Stepper:",
+  "    def __init__(self):",
+  "        self.steps = 0",
+  "",
+  "    def step(self):",
+  "        self.steps += 1",
+  "",
+  "    def reached(self, target):",
+  "        return self.steps >= target",
+  "",
+  "    def board(self):",
+  "        return \"Steps: \" + str(self.steps)"
+ ]
+}

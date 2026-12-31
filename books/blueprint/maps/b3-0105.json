@@ -1,0 +1,283 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. This plan holds no answers.",
+ "code": "B3.1.5",
+ "door": "B3-0105",
+ "title": "Encapsulation and information hiding",
+ "level": "SL and HL",
+ "kind": "concept",
+ "has_code": true,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": [
+  "B3.1.4",
+  "B3.1.2"
+ ],
+ "goals": [
+  "say what encapsulation is, and point to it in a class",
+  "make attributes private, and say what each language then refuses",
+  "write a getter, and a method that tests before it changes an attribute",
+  "say what information hiding is, and change the inside of a class"
+ ],
+ "can": [
+  "explain encapsulation",
+  "write private members",
+  "refuse a bad change",
+  "say what hiding allows"
+ ],
+ "shown_as": [
+  "picture",
+  "class box",
+  "code",
+  "table",
+  "words"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Predict",
+   "dial": "who asks: four places for one read",
+   "keeps": "the attribute and its class",
+   "marks": 3
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "the calls: coins and plays in turn",
+   "keeps": "the class as printed",
+   "marks": 4,
+   "setting": "a claw that grips firmly on every third play, and a box of prizes that can run empty while coins still go in"
+  },
+  {
+   "q": 3,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "the attribute: three, side by side",
+   "keeps": "the class and its methods",
+   "marks": 3
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "the attributes: open, then private",
+   "keeps": "the gecko's program",
+   "marks": 4,
+   "bug": true,
+   "setting": "a gecko that wants a prize for no coin, and writes one line of its own before it plays"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Zhng it",
+   "dial": "a new method: refill, with two tests",
+   "keeps": "every other method",
+   "marks": 4,
+   "setting": "a technician who refills the claw machine, whose box holds at most ten prizes"
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Translate",
+   "dial": "the form: words, class box, code",
+   "keeps": "the member that is meant",
+   "marks": 4
+  },
+  {
+   "q": 7,
+   "landing": 2,
+   "form": "Compare",
+   "dial": "the inside: a number or a list",
+   "keeps": "every public method",
+   "marks": 4,
+   "setting": "a technician who swaps the count of prizes for a list of names, behind the same public methods"
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Can or not?",
+   "dial": "the setting: a report book",
+   "keeps": "private, with a getter",
+   "marks": 3,
+   "setting": "a school report book that goes home with a mark of 49 and comes back signed"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Gostan",
+   "dial": "the direction: from results to the inside",
+   "keeps": "public methods only",
+   "marks": 3,
+   "setting": "a phone's screen time limit, set by a parent with a code, and a child who sees only what each call gives"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Why like that?",
+   "dial": "the setting: a hot tap that locks",
+   "keeps": "a change by a method only",
+   "marks": 2,
+   "setting": "a water dispenser whose hot tap locks itself again after every cup"
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "everything: a new class, exam wording",
+   "keeps": "the two ideas of the flat",
+   "marks": 8,
+   "setting": "a suggestion box at the estate's office: anybody may post a slip, and only the count is public"
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 2,
+   "setting": "Python's longer name for a private attribute, typed from outside the class"
+  },
+  {
+   "door": 6,
+   "form": "Can or not?",
+   "marks": 2,
+   "setting": "the service manual of a claw machine: its owner sets the grip and the share of the takings paid back as prizes"
+  },
+  {
+   "door": 7,
+   "form": "Like that also can?",
+   "marks": 2,
+   "setting": "Parnas's paper of 1972, which splits one program into modules in two ways"
+  }
+ ],
+ "letters": [
+  {
+   "from": "B3.1.4",
+   "as": "Objects",
+   "marks": 1
+  },
+  {
+   "from": "B2.2.3",
+   "as": "Stacks",
+   "marks": 1
+  },
+  {
+   "from": "A2.1.5",
+   "as": "Layers",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "private belongs to one object",
+   "caught_at": [
+    "Q1(b)"
+   ]
+  },
+  {
+   "believes": "a private attribute never changes",
+   "caught_at": [
+    "Q2(a)",
+    "Q3"
+   ]
+  },
+  {
+   "believes": "a getter makes an attribute public",
+   "caught_at": [
+    "Q3",
+    "Q8(a)"
+   ]
+  },
+  {
+   "believes": "private: nobody can learn the value",
+   "caught_at": [
+    "Q9(a)"
+   ]
+  },
+  {
+   "believes": "a write from outside changes it",
+   "caught_at": [
+    "Q4"
+   ]
+  },
+  {
+   "believes": "Java stops at the line, like Python",
+   "caught_at": [
+    "worked example",
+    "Q4"
+   ]
+  },
+  {
+   "believes": "every attribute needs a setter",
+   "caught_at": [
+    "Q5(b)",
+    "Q8(b)"
+   ]
+  },
+  {
+   "believes": "hiding data and hiding a design: same",
+   "caught_at": [
+    "Q7(c)",
+    "Q11(c)"
+   ]
+  },
+  {
+   "believes": "private makes a program faster",
+   "caught_at": [
+    "Q10(b)"
+   ]
+  },
+  {
+   "believes": "private hides the code from people",
+   "caught_at": [
+    "Q10(b)"
+   ]
+  }
+ ],
+ "settings": [
+  "the claw machine outside the mama shop: prizes behind glass, a coin slot, a joystick and a button",
+  "a claw that grips firmly on every third play, and a box of prizes that can run empty while coins still go in",
+  "a gecko that wants a prize for no coin, and writes one line of its own before it plays",
+  "a technician who refills the claw machine, whose box holds at most ten prizes",
+  "a technician who swaps the count of prizes for a list of names, behind the same public methods",
+  "a school report book that goes home with a mark of 49 and comes back signed",
+  "a phone's screen time limit, set by a parent with a code, and a child who sees only what each call gives",
+  "a water dispenser whose hot tap locks itself again after every cup",
+  "a suggestion box at the estate's office: anybody may post a slip, and only the count is public",
+  "Python's longer name for a private attribute, typed from outside the class",
+  "the service manual of a claw machine: its owner sets the grip and the share of the takings paid back as prizes",
+  "Parnas's paper of 1972, which splits one program into modules in two ways",
+  "the members of a class written for a friend, each with a sign: a thing with one value that nobody should change freely",
+  "a sticker on the glass of the claw machine that asks players not to shake or sweet-talk it",
+  "a duck and a frog added at the end of the claw machine's list of names",
+  "a web page that stays the same when the copper cable under the road is replaced by fibre",
+  "a notice on the claw machine from a management that only calls play()"
+ ],
+ "built_on_the_site": "Lesson B3.1.5 on the site tells of a player who sets a pet's happiness to 9999999, sets the access levels of Java and Python in a table, locks a bank account behind a getter and a deposit that refuses, lists what encapsulation gains and asks how it is like privacy in real life. The flat takes the same ideas to a claw machine with its prizes behind glass, shows what each language does at the glass, changes the inside of the machine behind the same public methods, and repeats none of the site's activities.",
+ "facts": [
+  {
+   "claim": "In Python, a name with two leading underscores that is written inside a class is replaced by the name of the class with one underscore in front, followed by that name: __prizes in the class Claw becomes _Claw__prizes. The rule is there to prevent accidents, and such an attribute can still be read or changed from outside.",
+   "source": "The Python Tutorial, 9.6 Private Variables",
+   "seen_at": "2026-12-31",
+   "url": "https://docs.python.org/3/tutorial/classes.html"
+  },
+  {
+   "claim": "In Java, a member that is declared private can be accessed only in its own class.",
+   "source": "Oracle, The Java Tutorials: Controlling Access to Members of a Class",
+   "seen_at": "2026-12-31",
+   "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html"
+  },
+  {
+   "claim": "The service manual of one crane machine lists settings that its owner can change. Among them are the strongest power of the claw, its weakest power, and the percentage of the money taken that the machine pays out as prizes.",
+   "source": "I.C.E. Inc., CX1700X Crane Service Manual, Revision G, 22 June 2015, pages 7 and 14",
+   "seen_at": "2026-12-31",
+   "url": "https://www.betson.com/wp-content/uploads/wpallimport/files/service-manuals/grab-n-win-60-merchandiser-crane-ice-service-manual.pdf"
+  },
+  {
+   "claim": "In December 1972 D. L. Parnas compared two ways to split one program, an index of key words, into modules: by the steps of the work, and so that each module hides one design decision from the others. He called the second criterion information hiding, and advised starting from the decisions that are likely to change.",
+   "source": "D. L. Parnas, On the Criteria To Be Used in Decomposing Systems into Modules, Communications of the ACM 15(12), December 1972, pages 1053 to 1058",
+   "seen_at": "2026-12-31",
+   "url": "https://doi.org/10.1145/361598.361623"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+a = Weigher(50)
+a.insert_coin()
+a.insert_coin()
+print(a.weigh(6400))
+print(a.weigh(5900))
+print(a.coins, a.tickets)

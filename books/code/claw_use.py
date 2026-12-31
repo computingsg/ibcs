@@ -1,0 +1,7 @@
+claw = Claw(2)
+claw.insert_coin()
+print(claw.play())
+print(claw.play())
+print(claw.get_coins())
+print(claw.get_prizes())
+print(claw.__prizes)

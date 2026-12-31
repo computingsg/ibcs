@@ -1,0 +1,521 @@
+{
+ "py_claw": [
+  "class Claw:",
+  "    def __init__(self, prizes):",
+  "        self.__prizes = prizes",
+  "        self.__coins = 0",
+  "        self.__plays = 0",
+  "",
+  "    def insert_coin(self):",
+  "        self.__coins += 1",
+  "",
+  "    def play(self):",
+  "        if self.__plays == self.__coins:",
+  "            return \"no coin\"",
+  "        self.__plays += 1",
+  "        firm = self.__plays % 3 == 0",
+  "        if firm and self.__prizes > 0:",
+  "            self.__prizes -= 1",
+  "            return \"prize\"",
+  "        return \"slip\"",
+  "",
+  "    def get_prizes(self):",
+  "        return self.__prizes",
+  "",
+  "    def get_coins(self):",
+  "        return self.__coins"
+ ],
+ "jv_claw": [
+  "class Claw {",
+  "    private int prizes;",
+  "    private int coins = 0;",
+  "    private int plays = 0;",
+  "",
+  "    public Claw(int prizes) {",
+  "        this.prizes = prizes;",
+  "    }",
+  "",
+  "    public void insertCoin() {",
+  "        coins++;",
+  "    }",
+  "",
+  "    public String play() {",
+  "        if (plays == coins) {",
+  "            return \"no coin\";",
+  "        }",
+  "        plays++;",
+  "        boolean firm = plays % 3 == 0;",
+  "        if (firm && prizes > 0) {",
+  "            prizes--;",
+  "            return \"prize\";",
+  "        }",
+  "        return \"slip\";",
+  "    }",
+  "",
+  "    public int getPrizes() {",
+  "        return prizes;",
+  "    }",
+  "",
+  "    public int getCoins() {",
+  "        return coins;",
+  "    }",
+  "}"
+ ],
+ "tags_py": {
+  "3": 1,
+  "11": 2,
+  "15": 3,
+  "20": 4
+ },
+ "tags_jv": {
+  "2": 1,
+  "15": 2,
+  "20": 3,
+  "27": 4
+ },
+ "private_py": [
+  3,
+  4,
+  5
+ ],
+ "private_jv": [
+  2,
+  3,
+  4
+ ],
+ "places": [
+  "the attributes",
+  "a play needs a coin",
+  "a prize must be left",
+  "a getter"
+ ],
+ "box": {
+  "name": "Claw",
+  "abstract": false,
+  "attrs": [
+   {
+    "sign": "-",
+    "text": "prizes : int",
+    "static": false
+   },
+   {
+    "sign": "-",
+    "text": "coins : int",
+    "static": false
+   },
+   {
+    "sign": "-",
+    "text": "plays : int",
+    "static": false
+   }
+  ],
+  "ops": [
+   {
+    "sign": "+",
+    "text": "Claw(prizes : int)",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "insertCoin() : void",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "play() : String",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "getPrizes() : int",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "getCoins() : int",
+    "static": false
+   }
+  ]
+ },
+ "py_use": [
+  "claw = Claw(2)",
+  "claw.insert_coin()",
+  "print(claw.play())",
+  "print(claw.play())",
+  "print(claw.get_coins())",
+  "print(claw.get_prizes())",
+  "print(claw.__prizes)"
+ ],
+ "jv_use": [
+  "Claw claw = new Claw(2);",
+  "claw.insertCoin();",
+  "System.out.println(claw.play());",
+  "System.out.println(claw.play());",
+  "System.out.println(claw.getCoins());",
+  "System.out.println(claw.getPrizes());",
+  "System.out.println(claw.prizes);"
+ ],
+ "use": {
+  "out": [
+   "slip",
+   "no coin",
+   "1",
+   "2"
+  ],
+  "stop": "AttributeError: 'Claw' object has no attribute '__prizes'",
+  "refusal": "prizes has private access in Claw",
+  "glass": 7,
+  "mangled": "_Claw__prizes",
+  "starts": 2
+ },
+ "more": {
+  "py": [
+   "def more_than(self, other):",
+   "return self.__prizes > other.__prizes"
+  ],
+  "jv": [
+   "public boolean moreThan(Claw other) {",
+   "return prizes > other.prizes;",
+   "}"
+  ]
+ },
+ "trace": {
+  "prizes": 1,
+  "steps": [
+   "a coin goes in",
+   "a play",
+   "a play",
+   "two coins go in",
+   "a play",
+   "a play"
+  ],
+  "given": [
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    1
+   ]
+  ],
+  "more": 3
+ },
+ "gecko": {
+  "py": [
+   "claw = Claw(2)",
+   "claw.__plays = 2",
+   "print(claw.play())",
+   "print(claw.get_coins())"
+  ],
+  "jv": [
+   "Claw claw = new Claw(2);",
+   "claw.plays = 2;",
+   "System.out.println(claw.play());",
+   "System.out.println(claw.getCoins());"
+  ],
+  "cheat": 2,
+  "line": 2
+ },
+ "refill": {
+  "start": 2,
+  "room": 10,
+  "tries": [
+   5,
+   -3,
+   4
+  ],
+  "gives": [
+   7,
+   7,
+   7
+  ]
+ },
+ "translate": {
+  "prizes_box": {
+   "sign": "-",
+   "text": "prizes : int",
+   "static": false
+  },
+  "coins_py": "def get_coins(self):",
+  "coins_jv": "public int getCoins() {"
+ },
+ "inside": [
+  {
+   "what": "the constructor",
+   "py": "self.__box = [\"bear\"] * prizes",
+   "jv": "box.add(\"bear\");"
+  },
+  {
+   "what": "a prize is left",
+   "py": "len(self.__box) > 0",
+   "jv": "box.size() > 0"
+  },
+  {
+   "what": "a prize drops",
+   "py": "self.__box.pop()",
+   "jv": "box.remove(box.size() - 1);"
+  },
+  {
+   "what": "the getter returns",
+   "py": "len(self.__box)",
+   "jv": "box.size()"
+  }
+ ],
+ "names_box": {
+  "name": "Claw",
+  "abstract": false,
+  "attrs": [
+   {
+    "sign": "-",
+    "text": "box : ArrayList<String>",
+    "static": false
+   },
+   {
+    "sign": "-",
+    "text": "coins : int",
+    "static": false
+   },
+   {
+    "sign": "-",
+    "text": "plays : int",
+    "static": false
+   }
+  ],
+  "ops": [
+   {
+    "sign": "+",
+    "text": "Claw(prizes : int)",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "insertCoin() : void",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "play() : String",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "getPrizes() : int",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "getCoins() : int",
+    "static": false
+   }
+  ]
+ },
+ "book": {
+  "box": {
+   "name": "ReportBook",
+   "abstract": false,
+   "attrs": [
+    {
+     "sign": "-",
+     "text": "mark : int",
+     "static": false
+    },
+    {
+     "sign": "-",
+     "text": "signed : boolean",
+     "static": false
+    }
+   ],
+   "ops": [
+    {
+     "sign": "+",
+     "text": "ReportBook(mark : int)",
+     "static": false
+    },
+    {
+     "sign": "+",
+     "text": "getMark() : int",
+     "static": false
+    },
+    {
+     "sign": "+",
+     "text": "sign() : void",
+     "static": false
+    },
+    {
+     "sign": "+",
+     "text": "isSigned() : boolean",
+     "static": false
+    }
+   ]
+  },
+  "mark": 49,
+  "wish": 94
+ },
+ "screen": {
+  "box": {
+   "name": "ScreenTime",
+   "abstract": false,
+   "attrs": [
+    {
+     "sign": "-",
+     "text": "limit : int",
+     "static": false
+    },
+    {
+     "sign": "-",
+     "text": "used : int",
+     "static": false
+    },
+    {
+     "sign": "-",
+     "text": "code : int",
+     "static": false
+    }
+   ],
+   "ops": [
+    {
+     "sign": "+",
+     "text": "ScreenTime(limit : int, code : int)",
+     "static": false
+    },
+    {
+     "sign": "+",
+     "text": "use(minutes : int) : int",
+     "static": false
+    },
+    {
+     "sign": "+",
+     "text": "setLimit(code : int, limit : int) : void",
+     "static": false
+    }
+   ]
+  },
+  "log": [
+   {
+    "step": 1,
+    "py": "use(30)",
+    "jv": "use(30)",
+    "gives": "30"
+   },
+   {
+    "step": 2,
+    "py": "use(30)",
+    "jv": "use(30)",
+    "gives": "30"
+   },
+   {
+    "step": 3,
+    "py": "use(30)",
+    "jv": "use(30)",
+    "gives": "15"
+   },
+   {
+    "step": 4,
+    "py": "use(10)",
+    "jv": "use(10)",
+    "gives": "0"
+   },
+   {
+    "step": 5,
+    "py": "set_limit(1234, 120)",
+    "jv": "setLimit(1234, 120)",
+    "gives": null
+   },
+   {
+    "step": 6,
+    "py": "use(10)",
+    "jv": "use(10)",
+    "gives": "0"
+   },
+   {
+    "step": 7,
+    "py": "set_limit(2580, 120)",
+    "jv": "setLimit(2580, 120)",
+    "gives": null
+   },
+   {
+    "step": 8,
+    "py": "use(60)",
+    "jv": "use(60)",
+    "gives": "45"
+   }
+  ]
+ },
+ "tap": {
+  "box": {
+   "name": "Dispenser",
+   "abstract": false,
+   "attrs": [
+    {
+     "sign": "-",
+     "text": "unlocked : boolean",
+     "static": false
+    },
+    {
+     "sign": "-",
+     "text": "cups : int",
+     "static": false
+    }
+   ],
+   "ops": [
+    {
+     "sign": "+",
+     "text": "Dispenser()",
+     "static": false
+    },
+    {
+     "sign": "+",
+     "text": "pressSafety() : void",
+     "static": false
+    },
+    {
+     "sign": "+",
+     "text": "hot() : String",
+     "static": false
+    },
+    {
+     "sign": "+",
+     "text": "getCups() : int",
+     "static": false
+    }
+   ]
+  }
+ },
+ "slips": {
+  "box": {
+   "name": "SuggestionBox",
+   "abstract": false,
+   "attrs": [
+    {
+     "sign": "-",
+     "text": "slips : ArrayList<String>",
+     "static": false
+    }
+   ],
+   "ops": [
+    {
+     "sign": "+",
+     "text": "SuggestionBox()",
+     "static": false
+    },
+    {
+     "sign": "+",
+     "text": "post(slip : String) : boolean",
+     "static": false
+    },
+    {
+     "sign": "+",
+     "text": "count() : int",
+     "static": false
+    }
+   ]
+  },
+  "max": 100,
+  "good": "More bins at the void deck, please.",
+  "long": 101,
+  "counted": 1
+ }
+}

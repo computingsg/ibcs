@@ -37,6 +37,10 @@ python3 code/flowchart_model.py         # the walker of flowcharts: its own chec
 python3 code/make_b1_0104_data.py       # flat B1.1.4: the charts of the poll, the count and the games, each walked by its model
 python3 code/movie_night_model.py       # the wet-weather plan of the movie night: its own checks
 python3 code/make_b1_01_party_data.py   # the block party of B1.1: the chart of the movie night walked by its model, the log and the parts of the set-up
+python3 code/make_b3_0102_data.py       # flat B3.1.2: the weighing machine in both languages and its class box read off the code, the boxes and lines of the questions, the stepper
+python3 code/make_b3_0103_data.py       # flat B3.1.3: the row of chairs in both languages, each change of the questions run in both, and the two changes where they differ
+python3 code/make_b3_0104_data.py       # flat B3.1.4: the class Ride in both languages with its class box, the worked morning, and the listings and given numbers of the questions
+python3 code/make_b3_0105_data.py       # flat B3.1.5: the claw machine with private attributes, what each language does at the glass, a second inside, and four small classes, in both languages
 sh tools/get-fonts.sh                   # the open fonts, checked by checksum
 
 # The plans are read from blueprint/, so the root of every Typst run is the books folder.

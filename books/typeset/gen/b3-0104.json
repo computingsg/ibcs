@@ -1,0 +1,641 @@
+{
+ "rides": [
+  {
+   "name": "rocket",
+   "tune": "Rasa Sayang",
+   "seconds": 60,
+   "shape": "the rocket"
+  },
+  {
+   "name": "pony",
+   "tune": "Ikan Kekek",
+   "seconds": 90,
+   "shape": "the pony"
+  },
+  {
+   "name": "boat",
+   "tune": "Mo Li Hua",
+   "seconds": 45,
+   "shape": "the bumboat"
+  }
+ ],
+ "py_class": [
+  "class Ride:",
+  "    def __init__(self, tune, seconds):",
+  "        self.tune = tune",
+  "        self.seconds = seconds",
+  "        self.left = 0",
+  "        self.coins = 0",
+  "",
+  "    def insert_coin(self):",
+  "        self.coins = self.coins + 1",
+  "        self.left = self.left + self.seconds",
+  "",
+  "    def tick(self, passed):",
+  "        self.left = self.left - passed",
+  "        if self.left < 0:",
+  "            self.left = 0",
+  "",
+  "    def is_running(self):",
+  "        return self.left > 0"
+ ],
+ "jv_class": [
+  "class Ride {",
+  "    String tune;",
+  "    int seconds;",
+  "    int left;",
+  "    int coins;",
+  "",
+  "    Ride(String tune, int seconds) {",
+  "        this.tune = tune;",
+  "        this.seconds = seconds;",
+  "        left = 0;",
+  "        coins = 0;",
+  "    }",
+  "",
+  "    void insertCoin() {",
+  "        coins = coins + 1;",
+  "        left = left + seconds;",
+  "    }",
+  "",
+  "    void tick(int passed) {",
+  "        left = left - passed;",
+  "        if (left < 0) {",
+  "            left = 0;",
+  "        }",
+  "    }",
+  "",
+  "    boolean isRunning() {",
+  "        return left > 0;",
+  "    }",
+  "}"
+ ],
+ "box": {
+  "name": "Ride",
+  "abstract": false,
+  "attrs": [
+   {
+    "sign": "+",
+    "text": "tune : String",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "seconds : int",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "left : int",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "coins : int",
+    "static": false
+   }
+  ],
+  "ops": [
+   {
+    "sign": "+",
+    "text": "Ride(tune : String, seconds : int)",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "insertCoin() : void",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "tick(passed : int) : void",
+    "static": false
+   },
+   {
+    "sign": "+",
+    "text": "isRunning() : boolean",
+    "static": false
+   }
+  ]
+ },
+ "tags_py": {
+  "ctor": 2,
+  "own": 5,
+  "does": 8,
+  "tells": 17
+ },
+ "tags_jv": {
+  "ctor": 7,
+  "own": 10,
+  "does": 14,
+  "tells": 26
+ },
+ "java_lines": {
+  "fields": [
+   2,
+   5
+  ],
+  "this": [
+   8,
+   9
+  ],
+  "plain": 10,
+  "floor": [
+   21,
+   23
+  ]
+ },
+ "make": {
+  "rocket": "rocket = Ride(\"Rasa Sayang\", 60)",
+  "pony": "pony = Ride(\"Ikan Kekek\", 90)",
+  "boat": "boat = Ride(\"Mo Li Hua\", 45)"
+ },
+ "make_java": {
+  "rocket": "Ride rocket = new Ride(\"Rasa Sayang\", 60);",
+  "pony": "Ride pony = new Ride(\"Ikan Kekek\", 90);",
+  "boat": "Ride boat = new Ride(\"Mo Li Hua\", 45);"
+ },
+ "morning": [
+  {
+   "says": "rocket = Ride(\"Rasa Sayang\", 60)",
+   "on": "rocket",
+   "rocket": [
+    0,
+    0
+   ],
+   "pony": null
+  },
+  {
+   "says": "pony = Ride(\"Ikan Kekek\", 90)",
+   "on": "pony",
+   "rocket": [
+    0,
+    0
+   ],
+   "pony": [
+    0,
+    0
+   ]
+  },
+  {
+   "says": "rocket.insert_coin()",
+   "on": "rocket",
+   "rocket": [
+    60,
+    1
+   ],
+   "pony": [
+    0,
+    0
+   ]
+  },
+  {
+   "says": "rocket.tick(20)",
+   "on": "rocket",
+   "rocket": [
+    40,
+    1
+   ],
+   "pony": [
+    0,
+    0
+   ]
+  },
+  {
+   "says": "pony.tick(20)",
+   "on": "pony",
+   "rocket": [
+    40,
+    1
+   ],
+   "pony": [
+    0,
+    0
+   ]
+  },
+  {
+   "says": "pony.insert_coin()",
+   "on": "pony",
+   "rocket": [
+    40,
+    1
+   ],
+   "pony": [
+    90,
+    1
+   ]
+  },
+  {
+   "says": "rocket.insert_coin()",
+   "on": "rocket",
+   "rocket": [
+    100,
+    2
+   ],
+   "pony": [
+    90,
+    1
+   ]
+  },
+  {
+   "says": "rocket.tick(95)",
+   "on": "rocket",
+   "rocket": [
+    5,
+    2
+   ],
+   "pony": [
+    90,
+    1
+   ]
+  },
+  {
+   "says": "pony.tick(95)",
+   "on": "pony",
+   "rocket": [
+    5,
+    2
+   ],
+   "pony": [
+    0,
+    1
+   ]
+  }
+ ],
+ "morning_ends": {
+  "rocket": [
+   "\"Rasa Sayang\"",
+   "60",
+   "5",
+   "2"
+  ],
+  "pony": [
+   "\"Ikan Kekek\"",
+   "90",
+   "0",
+   "1"
+  ]
+ },
+ "turn": {
+  "make": "boat = Ride(\"Mo Li Hua\", 45)",
+  "calls": [
+   "boat.insert_coin()",
+   "boat.insert_coin()",
+   "boat.tick(100)"
+  ]
+ },
+ "q1": [
+  "rocket.insert_coin()",
+  "pony.insert_coin()",
+  "rocket.tick(25)",
+  "rocket.insert_coin()"
+ ],
+ "q2": {
+  "calls": [
+   "pony.insert_coin()",
+   "pony.tick(30)",
+   "pony.is_running()"
+  ],
+  "left": 90,
+  "nothing": "None"
+ },
+ "q3": [
+  "print(boat.coins)",
+  "print(Ride.coins)",
+  "boat.insert_coin()",
+  "Ride.insert_coin()"
+ ],
+ "q4": {
+  "a": [
+   "pony.insert_coin()",
+   "pony.tick(100)",
+   "pony.insert_coin()"
+  ],
+  "b": [
+   "pony.insert_coin()",
+   "pony.insert_coin()",
+   "pony.tick(100)"
+  ],
+  "last": "print(pony.left, pony.coins)",
+  "last_java": "System.out.println(pony.left + \" \" + pony.coins);"
+ },
+ "q5": {
+  "rows": [
+   "____.insert_coin()",
+   "rocket.insert_coin()",
+   "____.tick(50)",
+   "____.insert_coin()"
+  ],
+  "ends": {
+   "rocket": [
+    120,
+    2
+   ],
+   "pony": [
+    40,
+    1
+   ],
+   "boat": [
+    0,
+    0
+   ]
+  }
+ },
+ "q6": {
+  "coins": 512,
+  "tune": "Suriram",
+  "seconds": 45,
+  "name": "old",
+  "last_py": "return self",
+  "last_jv": "return this;"
+ },
+ "q7": {
+  "header": "def tick(self, passed):",
+  "call": "boat.tick(20)",
+  "wrong": "boat.tick(boat, 20)"
+ },
+ "q8": {
+  "py": [
+   "    def insert_coin(self):",
+   "        self.coins = self.coins + 1",
+   "        left = self.left + self.seconds"
+  ],
+  "py_from": 8,
+  "jv": [
+   "    Ride(String tune, int seconds) {",
+   "        tune = tune;",
+   "        seconds = seconds;",
+   "        left = 0;",
+   "        coins = 0;",
+   "    }"
+  ],
+  "jv_from": 7,
+  "use": [
+   "rocket = Ride(\"Rasa Sayang\", 60)",
+   "rocket.insert_coin()",
+   "print(rocket.left, rocket.coins)"
+  ],
+  "use_java": [
+   "Ride rocket = new Ride(\"Rasa Sayang\", 60);",
+   "rocket.insertCoin();",
+   "System.out.println(rocket.left + \" \" + rocket.coins);"
+  ],
+  "shown": "0 1"
+ },
+ "q9": {
+  "box": {
+   "name": "Betta",
+   "abstract": false,
+   "attrs": [
+    {
+     "sign": "+",
+     "text": "colour : String",
+     "static": false
+    },
+    {
+     "sign": "+",
+     "text": "months : int",
+     "static": false
+    }
+   ],
+   "ops": [
+    {
+     "sign": "+",
+     "text": "Betta(colour : String, months : int)",
+     "static": false
+    },
+    {
+     "sign": "+",
+     "text": "grow() : void",
+     "static": false
+    }
+   ]
+  },
+  "py": [
+   "a = Betta(\"red\", 4)",
+   "b = Betta(\"red\", 4)",
+   "a.grow()",
+   "print(a.months, b.months)"
+  ]
+ },
+ "q10": {
+  "py": [
+   "favourite = rocket",
+   "favourite.insert_coin()",
+   "favourite = boat",
+   "favourite.insert_coin()",
+   "favourite.insert_coin()"
+  ],
+  "java_first": "Ride favourite = rocket;",
+  "java_third": "favourite = boat;"
+ },
+ "q11": {
+  "py_class": [
+   "class Pail:",
+   "    def __init__(self, fish):",
+   "        self.fish = fish",
+   "",
+   "    def pour_into(self, other):",
+   "        other.fish = other.fish + self.fish",
+   "        self.fish = 0"
+  ],
+  "calls": [
+   "red = Pail(3)",
+   "blue = Pail(5)",
+   "red.pour_into(blue)"
+  ],
+  "itself": "red.pour_into(red)",
+  "java_header": "void pourInto(Pail other)"
+ },
+ "q12": {
+  "noon": {
+   "rocket": [
+    40,
+    3
+   ],
+   "pony": [
+    0,
+    6
+   ],
+   "boat": [
+    25,
+    2
+   ]
+  },
+  "py_total": [
+   "row = [rocket, pony, boat]",
+   "total = 0",
+   "for ride in row:",
+   "    total = total + ride.coins",
+   "print(total)"
+  ],
+  "py_best": [
+   "best = row[0]",
+   "for ride in row:",
+   "    if ride.coins > best.coins:",
+   "        best = ____",
+   "print(best.tune)"
+  ],
+  "remove": "row.remove(pony)",
+  "java_row": "Ride[] row = {rocket, pony, boat};",
+  "java_for": "for (Ride ride : row)"
+ },
+ "q13": {
+  "jv": [
+   "class Betta {",
+   "    String colour;",
+   "    int months;",
+   "",
+   "    Betta(String colour, int months) {",
+   "        this.colour = colour;",
+   "        this.months = months;",
+   "    }",
+   "",
+   "    void grow() {",
+   "        months = months + 1;",
+   "    }",
+   "}"
+  ],
+  "from": 5,
+  "to": 12,
+  "fields": [
+   "String colour;",
+   "int months;"
+  ],
+  "rows": [
+   5,
+   7,
+   10,
+   11
+  ]
+ },
+ "q14": {
+  "box": {
+   "name": "Gasing",
+   "abstract": false,
+   "attrs": [
+    {
+     "sign": "+",
+     "text": "colour : String",
+     "static": false
+    },
+    {
+     "sign": "+",
+     "text": "best : int",
+     "static": false
+    },
+    {
+     "sign": "+",
+     "text": "tries : int",
+     "static": false
+    }
+   ],
+   "ops": [
+    {
+     "sign": "+",
+     "text": "Gasing(colour : String)",
+     "static": false
+    },
+    {
+     "sign": "+",
+     "text": "spin(seconds : int) : void",
+     "static": false
+    },
+    {
+     "sign": "+",
+     "text": "beats(other : Gasing) : boolean",
+     "static": false
+    }
+   ]
+  },
+  "design": {
+   "name": "Gasing",
+   "parent": null,
+   "interfaces": [],
+   "abstract": false,
+   "late": [],
+   "attrs": [
+    {
+     "name": "colour",
+     "type": "String",
+     "sign": "+",
+     "static": false
+    },
+    {
+     "name": "best",
+     "type": "int",
+     "sign": "+",
+     "static": false
+    },
+    {
+     "name": "tries",
+     "type": "int",
+     "sign": "+",
+     "static": false
+    }
+   ],
+   "ops": [
+    {
+     "name": "Gasing",
+     "ctor": true,
+     "params": [
+      [
+       "colour",
+       "String"
+      ]
+     ],
+     "returns": null,
+     "sign": "+",
+     "static": false,
+     "abstract": false
+    },
+    {
+     "name": "spin",
+     "ctor": false,
+     "params": [
+      [
+       "seconds",
+       "int"
+      ]
+     ],
+     "returns": "void",
+     "sign": "+",
+     "static": false,
+     "abstract": false
+    },
+    {
+     "name": "beats",
+     "ctor": false,
+     "params": [
+      [
+       "other",
+       "Gasing"
+      ]
+     ],
+     "returns": "boolean",
+     "sign": "+",
+     "static": false,
+     "abstract": false
+    }
+   ]
+  },
+  "first": 48,
+  "then": [
+   75,
+   61
+  ],
+  "blue": 62
+ },
+ "door3": {
+  "free": "rocket.tick(-1000)"
+ },
+ "door10": {
+  "py": [
+   "def __init__(self):",
+   "    self.tune = \"Rasa Sayang\"",
+   "    self.seconds = 60",
+   "    self.left = 0",
+   "    self.coins = 0"
+  ]
+ }
+}
