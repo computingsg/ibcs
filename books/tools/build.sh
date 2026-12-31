@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the two samples and the booklets of Blk B2, floors 01 to 05, from their sources.
+# Builds the two samples and the booklets of Blk B2, floors 01 to 05, and of Blk B1, floor 01, from their sources.
 #   sh books/tools/build.sh
 # Needs: Node, Python 3, a JDK (for the Java run), Typst 0.15, curl and sha256sum.
 set -e
@@ -35,6 +35,8 @@ python3 code/make_b1_0102_data.py       # flat B1.1.2: a move into the tenth flo
 python3 code/make_b1_0103_data.py       # flat B1.1.3: the trolley report page in five weeks: a first table, three rules for a count, a gate and its log, rules on photos, reports by the hour and two rounds, each checked against its model
 python3 code/flowchart_model.py         # the walker of flowcharts: its own checks
 python3 code/make_b1_0104_data.py       # flat B1.1.4: the charts of the poll, the count and the games, each walked by its model
+python3 code/movie_night_model.py       # the wet-weather plan of the movie night: its own checks
+python3 code/make_b1_01_party_data.py   # the block party of B1.1: the chart of the movie night walked by its model, the log and the parts of the set-up
 sh tools/get-fonts.sh                   # the open fonts, checked by checksum
 
 # The plans are read from blueprint/, so the root of every Typst run is the books folder.
@@ -52,6 +54,7 @@ build floor-b2-02 booklets/same-same-but-different-blk-b2-floor-02
 build floor-b2-03 booklets/same-same-but-different-blk-b2-floor-03
 build floor-b2-04 booklets/same-same-but-different-blk-b2-floor-04
 build floor-b2-05 booklets/same-same-but-different-blk-b2-floor-05
+build floor-b1-01 booklets/same-same-but-different-blk-b1-floor-01
 
 # the pages against the plan: pages, questions, marks, doors, letters, and the block party
 node tools/check-pages.js typeset/sample.typ typeset/floor-b2-01.typ typeset/floor-b2-02.typ typeset/floor-b2-03.typ typeset/floor-b2-04.typ typeset/floor-b2-05.typ typeset/floor-b1-01.typ

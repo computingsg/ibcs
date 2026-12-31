@@ -130,7 +130,7 @@ Every row holds every value, also a value that the pass left alone. An output go
   The five forms of the worked example are counted again, in another order: #pile(D.q1.pile).
   #part("a", m: 1)[Before you trace: will the output be the same? Give your reason. #ln(1)]
   #part("b", m: 1)[Trace it. Write the #k("votes") column from top to bottom: #h(1mm) #range(D.q1.rows).map(i => blank(w: 7.5mm)).join(h(1.5mm))]
-  #part("c", m: 1)[One column has the same numbers in both tables, row for row. Which column? #blank(w: 22mm)]
+  #part("c", m: 1)[One variable has the same values in both tables, row for row. Which variable? #blank(w: 22mm)]
 ]
 
 #page-end()

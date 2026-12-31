@@ -6,9 +6,17 @@ estate, and a learner practises it by changing one thing at a time and by lookin
 points of view.
 
 **What exists today:** a blueprint of all 112 flats, the design of the pages, the booklets of the five
-floors of Blk B2, two typeset samples, and the pages on the site that mark all five. Every flat has fresh
+floors of Blk B2 and of floor 01 of Blk B1, two typeset samples, and the pages on the site that mark the
+five floors of Blk B2. Every flat has fresh
 questions there as well, and floor 04 has two labs.
 
+- [Blk B1, floor 01: Approaches](booklets/same-same-but-different-blk-b1-floor-01.pdf): 37 pages. Four flats
+  (B1.1.1 writing a problem specification, B1.1.2 the four big ideas of computational thinking and B1.1.3
+  computational thinking in action in six pages each, B1.1.4 tracing flowcharts in eight), the block party
+  that mixes them, a key plan for each of the five, and the same front and last pages. The flats and the
+  party are 28 pages of practice, on one paper for both levels. No page of this floor prints code: its
+  counts, tables and traces come from models in `code/`, and its flowcharts are drawn from charts written
+  as data. Its pages on the site are not open yet.
 - [Blk B2, floor 01: Fundamentals](booklets/same-same-but-different-blk-b2-floor-01.pdf): 35 pages. Four flats of
   six pages (B2.1.1 variables, data types and scope, B2.1.2 strings, B2.1.3 exceptions and B2.1.4 debugging),
   the block party that mixes them, a key plan for each of the five, and the same front and last pages as the
@@ -107,7 +115,10 @@ This needs Node, Python 3, a JDK, [Typst](https://typst.app) 0.15, curl and sha2
    flat B2.1.4 also step by step, as a debugger shows them. `make_b2_01_party_data.py` runs the listings of
    that floor's party. `make_b2_0201_data.py` to `make_b2_0204_data.py` and `make_b2_02_party_data.py` do the
    same for floor 02, and `make_b2_0301_data.py` to `make_b2_0304_data.py` and `make_b2_03_party_data.py` for
-   floor 03. None of these scripts states an answer: each checks only what the pages give, and
+   floor 03. `make_b1_0101_data.py` to `make_b1_0104_data.py` and `make_b1_01_party_data.py` work out what the
+   pages of floor 01 of Blk B1 print. That floor has no code, so each script asks a model in `code/`:
+   `trolley_model.py`, `moving_model.py`, `report_page_model.py`, `flowchart_model.py` (it walks a chart box
+   by box) and `movie_night_model.py`. None of these scripts states an answer: each checks only what the pages give, and
    that Java does what Python does.
 3. `sh books/tools/get-fonts.sh` downloads the open fonts and checks each file.
 4. Typst sets the pages. `typeset/flat.typ` reads a flat's plan and makes the opener, the tags and marks of

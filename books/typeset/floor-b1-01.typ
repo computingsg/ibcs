@@ -1,25 +1,20 @@
 // Blk B1, floor 01: Approaches. The booklet of the floor: the cover, the block, the guide to a flat, the
 // flats in order, the block party, the key plans for the teacher and a page about the making.
 // Every flat starts on a left-hand page, so that its pages face each other in pairs.
-//
-// NOT WHOLE YET. It holds flats #01-01 and #01-02. Flats #01-03 and #01-04 and the block party go in at the
-// lines marked LATER: take the two slashes and the word away, and go through the lines marked WHEN WHOLE.
-// The flats stand in order and the key plans come after them, so nothing that is added moves a page of
-// flats #01-01 and #01-02. Until then the cover's directory prints "?" for the pages that are not here.
 #import "front.typ": *
 #import "flats/b1-0101.typ" as f1
 #import "flats/b1-0102.typ" as f2
 #import "flats/b1-0103.typ" as f3
 #import "flats/b1-0104.typ" as f4
-// LATER #import "parties/b1-01.typ" as party
-// WHEN WHOLE: the foot says "no code" only if flat #01-04 and the party print none either.
+#import "parties/b1-01.typ" as party
+// No flat of this floor and no page of its party prints code, so the foot and the cover say so.
 #show: pages-of.with(foot: [Blk B1, floor 01#sep;no code], title: "Blk B1, floor 01: Approaches", bound: true)
 #let c = blocks.B1
 #let small-print = [Written for the IB Diploma Programme computer science course, first assessment 2027. This work has been developed independently from and is not endorsed by the International Baccalaureate (IB). Text and pictures: CC BY-NC-SA 4.0, computing.sg. People and data are invented.]
 
-// WHEN WHOLE: all four flats, and with-party: true. The cover counts its pages of practice from these two lines.
+// The cover counts its pages of practice from these two lines.
 #let here = ("B1.1.1", "B1.1.2", "B1.1.3", "B1.1.4")
-#let with-party = false
+#let with-party = true
 #let of-block = flat-list.filter(x => x.block == "B1")
 #let practice = of-block.filter(x => x.code in here).map(x => x.pages).sum() + if with-party { 2 } else { 0 }
 #assert(of-block.len() == 4 and of-block.all(x => not x.hl) and estate.find(b => b.id == "B1").floors.len() == 1, message: "the cover and the block page say: one floor, four flats, each for SL and HL")
@@ -40,17 +35,49 @@
   place(top + left, dx: 10.8mm, line(angle: 90deg, length: 1.8mm, stroke: 0.6pt + ink))
   place(bottom + left, dx: 1.5mm, dy: -1.7mm, scale(60%, reflow: true, f2.label-pic("KITCHEN", "3 of 9", "FRAGILE")))
 })
+// a line from one point of a drawing to another, in millimetres from its top left corner
+#let seg(x1, y1, x2, y2, s) = place(top + left, line(start: (x1 * 1mm, y1 * 1mm), end: (x2 * 1mm, y2 * 1mm), stroke: s))
+// a trolley of the shop, with the orange handle that one rule of flat #01-03 looks for
+#let trolley = box(width: 21mm, height: 15.5mm, {
+  let wire = 0.45pt + ink
+  place(top + left, polygon(fill: white, stroke: 0.8pt + ink, (3.6mm, 3.4mm), (19.6mm, 3.4mm), (17.8mm, 10.6mm), (6mm, 10.6mm)))
+  for t in (0.2, 0.4, 0.6, 0.8) { seg(3.6 + 16 * t, 3.4, 6 + 11.8 * t, 10.6, wire) }
+  for y in (5.8, 8.2) { seg(3.6 + (y - 3.4) / 7.2 * 2.4, y, 19.6 - (y - 3.4) / 7.2 * 1.8, y, wire) }
+  seg(6, 10.6, 5.6, 12.7, 0.8pt + ink)
+  seg(17.8, 10.6, 17.6, 12.7, 0.8pt + ink)
+  seg(5, 12.7, 18.4, 12.7, 0.8pt + ink)
+  place(top + left, dx: 5.2mm, dy: 13mm, circle(radius: 1.2mm, fill: white, stroke: 0.8pt + ink))
+  place(top + left, dx: 15.8mm, dy: 13mm, circle(radius: 1.2mm, fill: white, stroke: 0.8pt + ink))
+  seg(0.5, 1.7, 3.8, 3.4, (paint: c.main, thickness: 2pt, cap: "round"))
+})
+// three symbols of a flowchart, one on another: flat #01-04 traces charts made of these
+#let totem = box(width: 17.4mm, height: 17.2mm, {
+  let edge = 0.8pt + ink
+  let head(x, y, turn) = place(top + left, dx: x * 1mm, dy: y * 1mm, rotate(turn, origin: top + left, polygon(fill: ink, (0mm, 0mm), (-0.75mm, -1.3mm), (0.75mm, -1.3mm))))
+  place(top + left, dx: 3mm, rect(width: 9mm, height: 3.2mm, radius: 1.6mm, fill: ink))
+  seg(7.5, 3.2, 7.5, 5.1, edge)
+  head(7.5, 5.3, 0deg)
+  place(top + left, polygon(fill: c.tint, stroke: edge, (7.5mm, 5.3mm), (14mm, 8.4mm), (7.5mm, 11.5mm), (1mm, 8.4mm)))
+  place(top + left, dx: 1mm, dy: 5.3mm, box(width: 13mm, height: 6.2mm, align(center + horizon, text(font: "Fira Mono", weight: 700, size: 7pt, [?]))))
+  seg(7.5, 11.5, 7.5, 13.3, edge)
+  head(7.5, 13.5, 0deg)
+  place(top + left, polygon(fill: white, stroke: edge, (3.6mm, 13.5mm), (13.2mm, 13.5mm), (11.6mm, 16.8mm), (2mm, 16.8mm)))
+  seg(14, 8.4, 16.6, 8.4, edge)
+  seg(16.6, 8.4, 16.6, 15.1, edge)
+  seg(16.6, 15.1, 12.7, 15.1, edge)
+  head(12.5, 15.1, 90deg)
+})
 #let props = (
   chart,
   carton,
-  // LATER something from flat #01-03,
-  // LATER something from flat #01-04,
+  trolley,
+  totem,
 )
 
 #floor-cover("B1.1",
   tagline: [The same idea, asked in many different ways.],
   props: props,
-  gecko: (139mm, 9.4mm, 104deg),
+  gecko: (139mm, 9.4mm, 104deg), languages: none,
   notice-body: [*To the resident who wrote “LIFT TOO SLOW” on the wall:* slow by how many seconds, on which floor, at what time of day? Bring us a number, and we will bring a technician.],
   facts: (([#practice pages], [of practice, with room to write]), ([SL and HL], [every flat is for both]), ([Checked], [each number is worked out by a program])),
   small: [Booklet for Blk B1, floor 01, 31 December 2026. #small-print])
@@ -68,8 +95,7 @@
 // the words that this floor uses and the estate's list does not have
 // The page holds 21 words on 7 rows: the estate's 15 and six of the floor. One more row runs on to a second page, and
 // then every flat starts on a right-hand page. A word and its meaning must fit on one line of its column.
-// LATER the words of flats #01-03 and #01-04. They take the place of words that their own pages explain where they
-// are used: "++" (question 9 of #01-01), "gotong royong" (question 11 of #01-02) and "ong lai" (door 8 of #01-02).
+// Flats #01-03 and #01-04 and the party use no word that the estate's list or their own pages do not explain.
 #guide-page("B1", floor-words: (
   ("++", [on a menu: charges to add]), ("auntie, uncle", [any older adult]), ("gotong royong", [a job done together]),
   ("ong lai", [pineapple (Hokkien)]), ("pax", [persons, on a booking form]), ("void deck", [the open ground floor of a block])))
@@ -82,8 +108,8 @@
 #f3.pages
 #pagebreak()
 #f4.pages
-// LATER #pagebreak()
-// LATER #party.pages
+#pagebreak()
+#party.pages
 #pagebreak()
 #f1.key
 #pagebreak()
@@ -92,15 +118,13 @@
 #f3.key
 #pagebreak()
 #f4.key
-// LATER #pagebreak()
-// LATER #party.key
+#pagebreak()
+#party.key
 
 #pagebreak()
-// WHEN WHOLE: the intro becomes "The whole of floor 01 in Blk B1: four flats, the block party that mixes them, and a
-// key plan for each." The checks and the facts then name what flats #01-03 and #01-04 and the party add.
 #about-page("B1",
   kicker: [HOW THIS BOOKLET WAS MADE],
-  intro: [The first two flats of floor 01 in Blk B1, and a key plan for each.],
-  checks: [These flats print no code. Every count, total, time and table on their pages was worked out by a program from the scenario that the page gives: the trolleys at the void deck, the reports, the bill, the parts of the move, the trips of the trolley and the lift. The programs are in the folder `code` of the book's repository. A second run works out every answer that can be counted.],
-  facts: [Each key plan names the sources of the facts in its flat, under Sources. The counts of trolleys, the reports, the six ideas, the bill, the meeting day, the household and its boxes, the plans, the lists and the gotong royong are invented.],
+  intro: [The whole of floor 01 in Blk B1: four flats, the block party that mixes them, and a key plan for each.],
+  checks: [These pages print no code. Every count, total, time, table and trace on them was worked out by a program from the scenario that the page gives, and a program walks every flowchart box by box for each input on the page. The programs are in the folder `code` of the book's repository. A second run works out every answer that can be counted or traced, and checks that the pages do not give it away.],
+  facts: [Each key plan names the sources of the facts on its pages. The estate, its trolleys and reports, the bill, the household and its boxes, the report page, the poll on the paint, the movie night and its log are invented.],
   made: [Typeset with Typst on 31 December 2026.])

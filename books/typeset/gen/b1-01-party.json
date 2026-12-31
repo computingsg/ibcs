@@ -1,0 +1,374 @@
+{
+ "chart": {
+  "alt": "A flowchart. It takes the number of chairs booked and sets dry to 0. While a look is left it takes the look: a dry look adds 1 to dry, and any other look sets dry to 0. After the looks it asks two questions and writes one of three places: court, void deck or put off.",
+  "n": {
+   "1": [
+    0,
+    0,
+    "end",
+    "START"
+   ],
+   "2": [
+    0,
+    1,
+    "io",
+    "INPUT booked"
+   ],
+   "3": [
+    0,
+    2,
+    "box",
+    "dry ← 0"
+   ],
+   "4": [
+    0,
+    3,
+    "ask",
+    "a look is left ?"
+   ],
+   "5": [
+    0,
+    4,
+    "io",
+    "INPUT sky"
+   ],
+   "6": [
+    0,
+    5,
+    "ask",
+    "sky = \"dry\" ?"
+   ],
+   "7": [
+    0,
+    6,
+    "box",
+    "dry ← dry + 1"
+   ],
+   "8": [
+    3.2,
+    6,
+    "box",
+    "dry ← 0"
+   ],
+   "9": [
+    0,
+    8,
+    "ask",
+    "dry ≥ 2 ?"
+   ],
+   "10": [
+    4.1,
+    8,
+    "io",
+    "OUTPUT \"court\""
+   ],
+   "11": [
+    0,
+    9,
+    "ask",
+    "booked ≤ 60 ?"
+   ],
+   "12": [
+    4.1,
+    9,
+    "io",
+    "OUTPUT \"void deck\""
+   ],
+   "13": [
+    0,
+    10,
+    "io",
+    "OUTPUT \"put off\""
+   ],
+   "14": [
+    0,
+    11,
+    "end",
+    "END"
+   ]
+  },
+  "e": [
+   [
+    "1",
+    "2",
+    ""
+   ],
+   [
+    "2",
+    "3",
+    ""
+   ],
+   [
+    "3",
+    "4",
+    ""
+   ],
+   [
+    "4",
+    "5",
+    "yes"
+   ],
+   [
+    "4",
+    "9",
+    "no",
+    {
+     "via": [
+      [
+       5.2,
+       3
+      ],
+      [
+       5.2,
+       7.5
+      ],
+      [
+       0,
+       7.5
+      ]
+     ]
+    }
+   ],
+   [
+    "5",
+    "6",
+    ""
+   ],
+   [
+    "6",
+    "7",
+    "yes"
+   ],
+   [
+    "6",
+    "8",
+    "no",
+    {
+     "via": [
+      [
+       3.2,
+       5
+      ]
+     ]
+    }
+   ],
+   [
+    "7",
+    "4",
+    "",
+    {
+     "via": [
+      [
+       0,
+       6.5
+      ],
+      [
+       -2.2,
+       6.5
+      ],
+      [
+       -2.2,
+       2.5
+      ]
+     ],
+     "join": [
+      0,
+      2.5
+     ]
+    }
+   ],
+   [
+    "8",
+    "4",
+    "",
+    {
+     "via": [
+      [
+       3.2,
+       6.5
+      ]
+     ],
+     "join": [
+      0,
+      6.5
+     ]
+    }
+   ],
+   [
+    "9",
+    "10",
+    "yes"
+   ],
+   [
+    "9",
+    "11",
+    "no"
+   ],
+   [
+    "10",
+    "14",
+    "",
+    {
+     "via": [
+      [
+       6.4,
+       8
+      ],
+      [
+       6.4,
+       11
+      ]
+     ]
+    }
+   ],
+   [
+    "11",
+    "12",
+    "yes"
+   ],
+   [
+    "11",
+    "13",
+    "no"
+   ],
+   [
+    "12",
+    "14",
+    "",
+    {
+     "join": [
+      6.4,
+      9
+     ]
+    }
+   ],
+   [
+    "13",
+    "14",
+    ""
+   ]
+  ],
+  "run": {
+   "4": "MORE() ?"
+  },
+  "gap": {
+   "2": 4.8,
+   "6": 3.6,
+   "7": 3.6
+  }
+ },
+ "names": [
+  "booked",
+  "sky",
+  "dry"
+ ],
+ "looks_at": [
+  "17:00",
+  "17:30",
+  "18:00",
+  "18:30",
+  "19:00"
+ ],
+ "deck": 60,
+ "film": "19:30",
+ "paper_seconds": 10,
+ "argued": 35,
+ "q1": {
+  "booked": 48,
+  "looks": [
+   "dry",
+   "rain",
+   "rain",
+   "dry",
+   "dry"
+  ]
+ },
+ "q2": {
+  "booked": 72,
+  "looks": [
+   "dry",
+   "dry",
+   "dry",
+   "rain",
+   "rain"
+  ],
+  "lost": "8",
+  "from": "6",
+  "to": "4",
+  "tests": [
+   [
+    "rain",
+    "rain",
+    "dry",
+    "dry",
+    "dry"
+   ],
+   [
+    "rain",
+    "rain",
+    "rain",
+    "rain",
+    "rain"
+   ]
+  ]
+ },
+ "q3": {
+  "planned": 20,
+  "kept": 12,
+  "years": 2,
+  "last_look": "19:00"
+ },
+ "q4": {
+  "start": "19:00",
+  "by": "19:30",
+  "parts": [
+   {
+    "part": "P",
+    "job": "carry the chairs from the store",
+    "minutes": 20,
+    "after": []
+   },
+   {
+    "part": "Q",
+    "job": "set out the chairs in rows",
+    "minutes": 15,
+    "after": [
+     "P"
+    ]
+   },
+   {
+    "part": "R",
+    "job": "put up the screen",
+    "minutes": 5,
+    "after": []
+   },
+   {
+    "part": "S",
+    "job": "set up projector and sound",
+    "minutes": 25,
+    "after": [
+     "R"
+    ]
+   },
+   {
+    "part": "T",
+    "job": "lay the mats for the children",
+    "minutes": 5,
+    "after": [
+     "Q"
+    ]
+   }
+  ],
+  "member": "S"
+ },
+ "q5": {
+  "booked": 60,
+  "looks": [
+   "rain",
+   "dry",
+   "dry",
+   "rain",
+   "dry"
+  ]
+ }
+}

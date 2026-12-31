@@ -298,10 +298,10 @@ Your question: an app that you both use, and one thing that it does. Your answer
 
 #page-end()
 #sec([Knock next door], [other points of view], note: [The same page looks different from each flat. Knock on at least two doors.])
-#K(1)[The program of question 5 can work another way: it keeps practice photos, counts the features that a new photo shares with each, and copies the label of the photo with the most. It has kept three. A new photo arrives: #D.door1.new.wheels wheels, a wire basket, a handle that is not orange.][#grid(columns: (81mm, 1fr), column-gutter: 5mm, align: (left + top, left + top),
+#K(1)[The program of question 5 can work another way: it keeps practice photos, counts the features in which a new photo is the same as each, and copies the label of the photo with the most. It has kept three. A new photo arrives: #D.door1.new.wheels wheels, a wire basket, a handle that is not orange.][#grid(columns: (81mm, 1fr), column-gutter: 5mm, align: (left + top, left + top),
   {
     set text(size: 9.2pt)
-    ruled((1fr, 12mm, 13mm, 14mm, 11mm, 14mm), ([kept photo], [wheels], [wire basket], [orange handle], [label], [shared]),
+    ruled((1fr, 12mm, 13mm, 14mm, 11mm, 14mm), ([kept photo], [wheels], [wire basket], [orange handle], [label], [same]),
       D.door1.stored.map(p => ([#p.what.split(" ").slice(0, 2).join(" ")], [#p.wheels], [#p.basket], [#p.orange], [#p.label], [])).flatten(), row-h: 4.7mm)
   },
   [Fill in the last column. For this photo the program's steps do not say what to do. Why not, and what should they say? #lines(1, gap: 6.6mm)])]

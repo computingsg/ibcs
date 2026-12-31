@@ -252,7 +252,7 @@
   stroke: (x, y) => (bottom: 0.5pt + rule-grey),
   text(size: 13.4pt)[Read the middle door, then throw half away.], text(size: 8.8pt)[*Fira Sans* #h(3pt) the reading text, at 10.2 point],
   cond([LANDING 2 #h(5pt)·#h(5pt) CHANGES: THE SIZE OF THE LIST], weight: 700, size: 11pt, track: 0.07em), text(size: 8.8pt)[*Fira Sans Condensed* #h(3pt) labels, tags and tables],
-  [#xcond([\#04-02], size: 30pt)#h(9pt)#xcond([B2], size: 30pt, fill: c.deep)#h(9pt)#xcond([0123456789], size: 30pt, weight: 600)], text(size: 8.8pt)[*Fira Sans Extra Condensed* #h(3pt) door plates and block numbers],
+  [#xcond([\#04-02], size: 30pt)#h(9pt)#xcond(block-id, size: 30pt, fill: c.deep)#h(9pt)#xcond([0123456789], size: 30pt, weight: 600)], text(size: 8.8pt)[*Fira Sans Extra Condensed* #h(3pt) door plates and block numbers],
   text(font: "Fira Mono", size: 11.5pt)[mid = (low + high) \/\/ 2 #h(8pt) != #h(4pt) <= #h(4pt) >= #h(4pt) ->], text(size: 8.8pt)[*Fira Mono* #h(3pt) code. No joined-up symbols, so `!=` prints the way you type it],
   hand(size: 15pt)[too small: go right #h(8pt) 12 #h(8pt) found!], text(size: 8.8pt)[*Shantell Sans* #h(3pt) worked answers, in pen blue])
 #v(-1mm)
@@ -302,7 +302,8 @@
 // ---------- the cover of a floor's booklet: the corridor with one door for each flat, and the directory ----------
 // props: one small drawing for each flat, to stand beside its door. short: a short name for each flat.
 // The page numbers of the directory are read from the records that the flats, the party and the key plans leave.
-#let floor-cover(code, tagline: none, props: (), gecko: none, notice-title: [Lift notice], notice-body: none, facts: (), small: none) = context {
+// languages: the languages that the floor prints, or none for a floor without code.
+#let floor-cover(code, tagline: none, props: (), gecko: none, notice-title: [Lift notice], notice-body: none, facts: (), small: none, languages: [PYTHON AND JAVA]) = context {
   let (block-id, floor-no) = code.split(".")
   let floor = int(floor-no)
   let c = blocks.at(block-id)
@@ -330,7 +331,7 @@
   box(width: W, height: band - 21mm, {
     // the number of the block, painted large on the wall as on a real block
     place(top + right, dx: 4mm, dy: -9mm, text(font: "Fira Sans", stretch: 50%, weight: 900, size: 150pt, fill: c.main.transparentize(52%), block-id))
-    place(top + left, cond([A WORKBOOK FOR COMPUTER SCIENCE#sep;PYTHON AND JAVA#sep;SL AND HL], weight: 600, size: 8.6pt, fill: white, track: 0.14em))
+    place(top + left, cond([A WORKBOOK FOR COMPUTER SCIENCE#if languages != none [#sep#languages]#sep;SL AND HL], weight: 600, size: 8.6pt, fill: white, track: 0.14em))
     place(top + left, dy: 8mm, { set par(leading: 0.3em); text(weight: 800, size: 47pt, fill: white, tracking: -0.015em)[Same Same \ But Different] })
     place(top + left, dy: 45.5mm, text(size: 13pt, weight: 500, fill: white, tagline))
     place(bottom + left, dy: -7mm, grid(columns: (auto, auto, auto), column-gutter: 3mm, align: left + horizon,
