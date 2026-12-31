@@ -61,9 +61,10 @@ build floor-b2-03 booklets/same-same-but-different-blk-b2-floor-03
 build floor-b2-04 booklets/same-same-but-different-blk-b2-floor-04
 build floor-b2-05 booklets/same-same-but-different-blk-b2-floor-05
 build floor-b1-01 booklets/same-same-but-different-blk-b1-floor-01
+build floor-b3-01 booklets/same-same-but-different-blk-b3-floor-01
 
 # the pages against the plan: pages, questions, marks, doors, letters, and the block party
-node tools/check-pages.js typeset/sample.typ typeset/floor-b2-01.typ typeset/floor-b2-02.typ typeset/floor-b2-03.typ typeset/floor-b2-04.typ typeset/floor-b2-05.typ typeset/floor-b1-01.typ
+node tools/check-pages.js typeset/sample.typ typeset/floor-b2-01.typ typeset/floor-b2-02.typ typeset/floor-b2-03.typ typeset/floor-b2-04.typ typeset/floor-b2-05.typ typeset/floor-b1-01.typ typeset/floor-b3-01.typ
 
 # the site's marking data against the plans, and the sorts that the site runs against the printed Python
 node tools/check-site.js

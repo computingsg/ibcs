@@ -8,7 +8,8 @@
 #let is-here(here, code) = if type(here) == array { here.contains(code) } else { here == code }
 
 // ---------- the opener of a block: its question, its drawing, the house rules, the directory and the estate ----------
-#let block-opener(block-id, kicker: none, question: none, what-for: none, lift: none, here: none, done: (), gecko: none, small: none) = [
+// title-size: a smaller size for a block whose name is too long for one line at 31pt
+#let block-opener(block-id, kicker: none, question: none, what-for: none, lift: none, here: none, done: (), gecko: none, small: none, title-size: 31pt) = [
 #let E = estate
 #let B = E.find(b => b.id == block-id)
 #let c = blocks.at(block-id)
@@ -23,8 +24,8 @@
     v(1mm)
     cond(kicker, weight: 600, size: 8pt, fill: c.deep, track: 0.09em)
     v(-5.5pt)
-    text(weight: 700, size: 31pt, tracking: -0.01em, B.title)
-    v(-12.5pt)
+    text(weight: 700, size: title-size, tracking: -0.01em, B.title)
+    v(-12.5pt * (title-size / 31pt))
     block(width: 118mm, text(size: 12pt, weight: 500, question))
   })
 
