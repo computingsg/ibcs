@@ -156,8 +156,48 @@
 
   // ---------- marking ----------
   var NEARLY = 'Nearly. Here the capital letters and the spaces count. Check each one.';
+  var NEARLY_CODE = 'Nearly. In code the capital letters count. Check each one.';
+  var NEARLY_SPACE = 'Nearly. Check the spaces. They count between two words, inside quotes, and inside a sign such as !=.';
   var LANDING_SAYS = ['two cases, one difference', 'one dial moves, the rest stay', 'the same idea in a new place', 'several things change at once, as in an exam'];
 
+  // A typed line of code is compared token by token. Capital letters count. A space counts only where it parts two
+  // tokens that would run together without it (two words, or two signs that would make one, as in "- -") and inside quotes.
+  var CODE_SIGNS = ['>>>=', '**=', '//=', '<<=', '>>=', '>>>', '...', '==', '!=', '<=', '>=', '+=', '-=', '*=', '/=', '%=', '&=', '|=', '^=', '&&', '||', '++', '--', '**', '//', '<<', '>>', '->', '::', ':='];
+  function codeTokens(t) {
+    var out = [], i = 0, c, j, k, sign;
+    t = String(t);
+    while (i < t.length) {
+      c = t.charAt(i);
+      if (/\s/.test(c)) { i += 1; continue; }
+      if (c === '"' || c === "'") {                                  // text in quotes is one token, kept as it is typed
+        j = i + 1;
+        while (j < t.length && t.charAt(j) !== c) j += t.charAt(j) === '\\' ? 2 : 1;
+        out.push(t.slice(i, j + 1)); i = j + 1; continue;
+      }
+      if (/[A-Za-z0-9_]/.test(c)) {                                  // a word or a number
+        j = i;
+        while (j < t.length && /[A-Za-z0-9_]/.test(t.charAt(j))) j += 1;
+        if (!/^(f|r|b|u|fr|rf|br|rb)$/i.test(t.slice(i, j)) || (t.charAt(j) !== '"' && t.charAt(j) !== "'")) { out.push(t.slice(i, j)); i = j; continue; }
+        c = t.charAt(j);                                             // Python's f"..." is one token: no space may follow the f
+        k = j + 1;
+        while (k < t.length && t.charAt(k) !== c) k += t.charAt(k) === '\\' ? 2 : 1;
+        out.push(t.slice(i, k + 1)); i = k + 1; continue;
+      }
+      sign = c;
+      for (k = 0; k < CODE_SIGNS.length; k += 1) if (t.substr(i, CODE_SIGNS[k].length) === CODE_SIGNS[k]) { sign = CODE_SIGNS[k]; break; }
+      out.push(sign); i += sign.length;
+    }
+    return out;
+  }
+  function codeForm(t) {                                             // the tokens, with a space only where two would run together
+    var out = '', last = '', toks = codeTokens(t), i, two;
+    for (i = 0; i < toks.length; i += 1) {
+      two = last === '' ? null : codeTokens(last + toks[i]);
+      out += (two && !(two.length === 2 && two[0] === last && two[1] === toks[i]) ? ' ' : '') + toks[i];
+      last = toks[i];
+    }
+    return out;
+  }
   function loose(t) { return t.toLowerCase().replace(/\s+/g, '').replace(/[×·]/g, '*').replace(/²/g, '^2').replace(/\u2212/g, '-').replace(/÷/g, '/'); }
   function norm(f, raw) { // what the learner typed, in the form that the answers are kept in
     var t = String(raw == null ? '' : raw).trim().replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'"); // a phone types curly quotes
@@ -167,6 +207,7 @@
       return /^-?\d+(\.\d+)?$/.test(t) ? parseFloat(t) : NaN;
     }
     if (f.k === 'pick') return parseInt(t, 10);
+    if (f.k === 'text' && f.code) return codeForm(t);              // a line of code: capital letters count, and so do the spaces that code needs
     if (f.k === 'text' && f.exact) return t.replace(/\s+/g, ' '); // capital letters and spaces count: a run of spaces is one space
     if (f.k === 'text') return loose(t);
     // seq, own: a row may be typed as a program shows a list, with brackets round it and quotes round each item
@@ -194,6 +235,9 @@
     var hint = null;
     if (!ok) (f.t || []).forEach(function (t) { if (f.set ? same(sorted(t.v), sorted(v)) : same(t.v, v)) hint = t.say; });
     if (!ok && !hint && f.exact && f.a.some(function (a) { return loose(a) === loose(v); })) hint = NEARLY;
+    if (!ok && !hint && f.code && f.a.some(function (a) { return a.toLowerCase() === v.toLowerCase(); })) hint = NEARLY_CODE;   // only capital letters differ
+    if (!ok && !hint && f.code && f.a.some(function (a) { return a.replace(/\s+/g, '') === v.replace(/\s+/g, ''); })) hint = NEARLY_SPACE;   // only spaces differ
+    if (!ok && !hint && f.code) (f.t || []).forEach(function (t) { if (!hint && loose(t.v) === loose(v)) hint = t.say; });   // a trap of a line of code is also met without its capital letters
     return { ok: ok, hint: hint };
   }
   // a row that the learner made up: the page runs the printed code on it and says what happened
@@ -430,15 +474,16 @@
     listings = listings.filter(function (x) { return document.documentElement.contains(x.node); });
     listings.forEach(function (x) { x.set(lang); });
   }
-  function listing(lines, mark, from) {
+  function listing(lines, mark, from, file) {
     var ol = el('ol');
     if (from) ol.style.counterReset = 'ln ' + (from - 1);
     lines.forEach(function (line, i) { add(ol, el('li', mark && mark.indexOf(i + 1) >= 0 ? 'new' : '', line || ' ')); });
-    return el('div', 'listing', ol);
+    return el('div', file ? 'listing file' : 'listing', ol);
   }
   function codeBlock(b) {
     var holder = el('div', 'code2');
     if (b.lang === 'text') return add(holder, el('div', 'listing screen', b.lines.map(function (line) { return el('div', '', line || ' '); })));   // what a screen shows: no line numbers
+    if (b.lang === 'file') return add(holder, listing(b.lines, b.mark, b.from, true));   // what a file holds, line by line: the numbers are those of its lines
     if (!b.java) return add(holder, listing(b.lines, b.mark, b.from));
     var bar = el('div', 'langs');
     bar.setAttribute('role', 'group');

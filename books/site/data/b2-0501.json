@@ -1241,7 +1241,7 @@
      "why": "The file is empty, and no message said so."
     },
     {
-     "say": "The exception of the first row, in your language",
+     "say": "The exception for a file that is not there, in your language",
      "m": 1,
      "mk": [
       {
@@ -1269,7 +1269,7 @@
           },
           {
            "v": "valueerror",
-           "say": "A `ValueError` is what a closed reader raises, in row 4. What is missing in row 1?"
+           "say": "A `ValueError` is for a value that cannot be used. Here a file is missing, and the name of the exception says so."
           },
           {
            "v": "filenotfound",
@@ -1433,6 +1433,7 @@
           "null!=line"
          ],
          "d": "line != \"\" (Python) or line != null (Java)",
+         "code": true,
          "t": [
           {
            "v": "line!=\"\\n\"",
@@ -1447,11 +1448,11 @@
            "say": "In Java a blank line is `\"\"`, so this stops at the blank line and the program prints `18 1`. The end of the file is `null`."
           },
           {
-           "v": "true",
+           "v": "True",
            "say": "Then no test ever stops the loop."
           },
           {
-           "v": "line!=none",
+           "v": "line!=None",
            "say": "Python's `readline` never gives `None`. At the end of the file it gives `\"\"`."
           },
           {
@@ -1459,7 +1460,7 @@
            "say": "The colon is printed already. Write the test only."
           },
           {
-           "v": "whileline!=\"\":",
+           "v": "while line!=\"\":",
            "say": "The `while` and the colon are printed already. Write the test only."
           }
          ],
@@ -1475,11 +1476,12 @@
          "a": [
           "int(line)",
           "int(line.strip())",
-          "integer.parseint(line)",
-          "integer.parseint(line.trim())",
-          "integer.valueof(line)"
+          "Integer.parseInt(line)",
+          "Integer.parseInt(line.trim())",
+          "Integer.valueOf(line)"
          ],
          "d": "int(line) (Python) or Integer.parseInt(line) (Java)",
+         "code": true,
          "t": [
           {
            "v": "line",
@@ -1494,11 +1496,11 @@
            "say": "That reads a new line and passes over the one that `line` holds. The program would print `14 1`."
           },
           {
-           "v": "integer.parseint(line);",
+           "v": "Integer.parseInt(line);",
            "say": "The semicolon is printed already. Write what stands in the gap only."
           },
           {
-           "v": "parseint(line)",
+           "v": "parseInt(line)",
            "say": "Say whose `parseInt`: `Integer.parseInt(line)`."
           },
           {
@@ -1516,9 +1518,11 @@
          "k": "text",
          "l": "gap C: what `line` gets next",
          "a": [
-          "reader.readline()"
+          "reader.readline()",
+          "reader.readLine()"
          ],
          "d": "reader.readline() (Python) or reader.readLine() (Java)",
+         "code": true,
          "t": [
           {
            "v": "readline()",
@@ -1533,7 +1537,7 @@
            "say": "Then `line` never changes, and the loop never ends."
           },
           {
-           "v": "reader.nextline()",
+           "v": "reader.nextLine()",
            "say": "That is the call of a `Scanner`. This reader is a `BufferedReader`: `readLine()`."
           },
           {
@@ -1546,6 +1550,10 @@
           },
           {
            "v": "reader.readline();",
+           "say": "The semicolon is printed already. Write what stands in the gap only."
+          },
+          {
+           "v": "reader.readLine();",
            "say": "The semicolon is printed already. Write what stands in the gap only."
           },
           {
@@ -1742,19 +1750,18 @@
          "a": [
           "writer=open(\"chat.txt\",\"a\")",
           "writer=open('chat.txt','a')",
-          "writer=newfilewriter(\"chat.txt\",true);",
-          "writer=newfilewriter(\"chat.txt\",true)",
-          "filewriterwriter=newfilewriter(\"chat.txt\",true);",
-          "filewriterwriter=newfilewriter(\"chat.txt\",true)"
+          "writer=new FileWriter(\"chat.txt\",true);",
+          "FileWriter writer=new FileWriter(\"chat.txt\",true);"
          ],
-         "d": "writer = open(\"chat.txt\", \"a\") (Python)",
+         "d": "writer = open(\"chat.txt\", \"a\") (Python) or writer = new FileWriter(\"chat.txt\", true); (Java)",
+         "code": true,
          "t": [
           {
            "v": "writer=open(\"chat.txt\",\"w\")",
            "say": "`\"w\"` empties the chat. To add at its end, open it with `\"a\"`."
           },
           {
-           "v": "writer=newfilewriter(\"chat.txt\");",
+           "v": "writer=new FileWriter(\"chat.txt\");",
            "say": "Without `, true` the chat is emptied. To add at its end: `new FileWriter(\"chat.txt\", true)`."
           },
           {
@@ -1780,6 +1787,14 @@
           {
            "v": "writer=open(\"chat.txt\",\"a+\")",
            "say": "That opens the file to add and to read as well. The sentence asks only to add: `\"a\"`."
+          },
+          {
+           "v": "writer=new FileWriter(\"chat.txt\",true)",
+           "say": "A line of Java ends with a semicolon."
+          },
+          {
+           "v": "FileWriter writer=new FileWriter(\"chat.txt\",true)",
+           "say": "A line of Java ends with a semicolon."
           }
          ],
          "w": "wide"
@@ -1793,17 +1808,34 @@
          "l": "read the next line into `line`",
          "a": [
           "line=reader.readline()",
-          "line=reader.readline();",
-          "stringline=reader.readline();"
+          "line=reader.readLine();",
+          "String line=reader.readLine();"
          ],
-         "d": "line = reader.readline() (Python)",
+         "d": "line = reader.readline() (Python) or line = reader.readLine(); (Java)",
+         "code": true,
          "t": [
+          {
+           "v": "line=reader.readLine()",
+           "say": "Python spells this call `readline`, with a small l. A line of Java ends with a semicolon."
+          },
+          {
+           "v": "line=reader.readline();",
+           "say": "Java spells this call `readLine`, with a capital L. Python needs no semicolon."
+          },
+          {
+           "v": "String line=reader.readline();",
+           "say": "Java spells this call `readLine`, with a capital L."
+          },
+          {
+           "v": "String line=reader.readLine()",
+           "say": "A line of Java ends with a semicolon."
+          },
           {
            "v": "reader.readline()",
            "say": "Keep the line that the reader gives: `line = ...`"
           },
           {
-           "v": "reader.readline();",
+           "v": "reader.readLine();",
            "say": "Keep the line that the reader gives: `line = ...`"
           },
           {
@@ -1815,7 +1847,7 @@
            "say": "Say whose line: the reader's."
           },
           {
-           "v": "line=reader.nextline();",
+           "v": "line=reader.nextLine();",
            "say": "That is the call of a `Scanner`. This reader is a `BufferedReader`: `readLine()`."
           },
           {
@@ -1845,14 +1877,30 @@
           "writer.write(str(count)+'\\n')",
           "writer.write(f\"{count}\\n\")",
           "writer.write(f'{count}\\n')",
-          "writer.write(count+\"\\n\");",
-          "writer.write(count+\"\\n\")"
+          "writer.write(count+\"\\n\");"
          ],
-         "d": "writer.write(str(count) + \"\\n\") (Python)",
+         "d": "writer.write(str(count) + \"\\n\") (Python) or writer.write(count + \"\\n\"); (Java)",
+         "code": true,
          "t": [
           {
+           "v": "writer.write(count+'\\n');",
+           "say": "In Java, `'\\n'` in single quotes is one character, and a number plus a character is a number. Use double quotes: `\"\\n\"`."
+          },
+          {
+           "v": "writer.write(count+\"\\n\")",
+           "say": "In Python, `write` takes text only, so the number needs `str( )`. A line of Java ends with a semicolon."
+          },
+          {
+           "v": "writer.write(count+'\\n')",
+           "say": "In Python, `write` takes text only, so the number needs `str( )`. A line of Java ends with a semicolon."
+          },
+          {
+           "v": "writer.write(str(count)+\"\\n\");",
+           "say": "Java has no `str( )`: it joins a number to text by itself. Python needs no semicolon."
+          },
+          {
            "v": "writer.write(count)",
-           "say": "The line end is missing. In Python, `write` also takes text only: `str(count) + \"\\n\"`."
+           "say": "The line end is missing. And `write` takes text: in Python `str(count) + \"\\n\"`, in Java `count + \"\\n\"`."
           },
           {
            "v": "writer.write(str(count))",
@@ -1924,7 +1972,7 @@
        "stack": true
       }
      ],
-     "why": "Java may also name the type: `FileWriter writer = ...` and `String line = ...` In Python, `write` needs text: `str(count)`. In Java, `count + \"\\n\"` is text already."
+     "why": "Java may also name the type: `FileWriter writer = ...` and `String line = ...` In Python, `write` needs text: `str(count)`. In Java, `count + \"\\n\"` is text already. Capital letters count, as in a program, and a line of Java ends with its semicolon."
     }
    ],
    "tag": "the notation",

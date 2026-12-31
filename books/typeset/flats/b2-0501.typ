@@ -185,7 +185,7 @@ The count lives in `count.txt`, a file of one line. Each morning the bot reads t
   })
   #part("a", m: 2)[Tick one box in each row.]
   #part("b", m: 1)[After the last step, how many lines of the year's chat are left? #blank(w: 9mm)]
-  #part("c", m: 1)[Name the exception of the first row, in your language. #blank(w: 52mm)]
+  #part("c", m: 1)[Name the exception for a file that is not there, in your language. #blank(w: 46mm)]
 ]
 
 #page-end()

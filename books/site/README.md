@@ -58,7 +58,7 @@ A blank has a kind `k`, a label `l` and an answer `a`:
 | --- | --- | --- |
 | `num` | A number | `lo` and `hi` for a range that is accepted, `also` for more ranges, `u` for a unit, `d` for how to show it |
 | `pick` | The indexes of the right options | `o`, the options |
-| `text` | The spellings that are accepted | Spaces and capital letters are ignored, unless `exact: true`: then both count, and an answer that differs only in them brings up a hint. The box is as wide as the longest answer that is expected, right or wrong. `w` (`long` or `wide`) sets the width where the boxes of one question would still differ with their answers, and so give something away |
+| `text` | The spellings that are accepted | Spaces and capital letters are ignored, unless `exact: true`: then both count, and an answer that differs only in them brings up a hint. `code: true` is for a line of code, which is compared token by token (`codeForm` in `book.js`): capital letters count, and a space counts only between two words, inside quotes and inside a sign such as `!=`. The answers and traps are stored in that form, with a space only where two tokens would run together. A line that differs only in its capital letters brings up a hint, one that differs only in its spaces brings up another, and a trap is also met without its capital letters and spaces. `site/fresh.js` holds the same lines of code as `book.js` for this, and `tools/check-site.js` fails if the two differ, or if a stored line has two words run together. The box is as wide as the longest answer that is expected, right or wrong. `w` (`long` or `wide`) sets the width where the boxes of one question would still differ with their answers, and so give something away |
 | `seq` | A row of items, in order | Typed with spaces or commas between them. Capital letters are ignored, and so are brackets round the row and quotes round an item, so `["red", "blue"]` is read as `red blue`. With `set: true` the order does not count |
 | `own` | An example of a right row | The learner makes up a row. `sim` names a function in `sims.js`, which runs the printed code on it. `want` is what must come out, and `tell` is the sentence that reports it |
 
@@ -81,7 +81,8 @@ questions it has (`of`). `FRESH.make(code, id, n)` makes question `n` of a kind:
 - `stem` is a list of blocks, drawn before the parts. A code block may carry `fold` (the listing is folded
   away until it is asked for), `java` (the same listing in Java, behind a switch) and `from` (the number of
   its first line, for a piece of a longer listing). A code block with `lang: "text"` is what a screen shows,
-  such as an error message: it has no line numbers. A table cell may hold lines of code one under the other,
+  such as an error message: it has no line numbers. One with `lang: "file"` is what a file holds: the numbers are
+  those of its lines, and a long line goes on in the next line. A table cell may hold lines of code one under the other,
   with a line break between them. A `row` block draws its
   `cells` in boxes: `what` is `doors`, `items` (a list with the index under each item, in narrower boxes when it
   has more than 18 items), `chars` (a string on a ruler: one character in each box, a grey

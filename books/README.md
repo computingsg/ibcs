@@ -6,8 +6,8 @@ estate, and a learner practises it by changing one thing at a time and by lookin
 points of view.
 
 **What exists today:** a blueprint of all 112 flats, the design of the pages, the booklets of the five
-floors of Blk B2, two typeset samples, and the pages on the site that mark all five. Floors 01 to 04 have
-fresh questions there as well, and floor 04 has two labs.
+floors of Blk B2, two typeset samples, and the pages on the site that mark all five. Every flat has fresh
+questions there as well, and floor 04 has two labs.
 
 - [Blk B2, floor 01: Fundamentals](booklets/same-same-but-different-blk-b2-floor-01.pdf): 35 pages. Four flats of
   six pages (B2.1.1 variables, data types and scope, B2.1.2 strings, B2.1.3 exceptions and B2.1.4 debugging),
@@ -34,7 +34,7 @@ fresh questions there as well, and floor 04 has two labs.
   pages (B2.5.1 reading and writing files), a block party, a key plan for each of the two, and the same front
   and last pages. A floor with one flat has nothing to mix, so this party is the mixed review of the whole
   block: its questions draw on all five floors, with 19 marks for both levels and 6 more for HL. Its pages
-  on the site mark the book.
+  on the site mark the book. Its flat has fresh questions as well.
 - [Linear and binary search](sample/same-same-but-different-sample-pages.pdf) (B2.4.2): twelve pages. A flat of
   eight pages with code in Python and Java, the opener of its block, a guide to the estate and the teacher's key plan.
 - [Polling or interrupts?](sample/same-same-but-different-sample-flat-a1-0304.pdf) (A1.3.4): five pages. A flat of
@@ -44,8 +44,7 @@ The QR code on a flat opens that flat's page on the site, such as
 [computing.sg/ibcs/books/?u=B2.4.2](https://computing.sg/ibcs/books/?u=B2.4.2). The learner types what is
 written in the book, and the page marks it: see [The site](#the-site). The five floors of Blk B2 are open,
 each with its flats and its block party: floors 01, 02 and 03 (four flats each), floor 04 (five flats) and
-floor 05 (one flat). The flats of floors 01 to 04 also have fresh questions, and two flats of floor 04 have
-a lab.
+floor 05 (one flat). Every flat also has fresh questions, and two flats of floor 04 have a lab.
 [computing.sg/ibcs/books/](https://computing.sg/ibcs/books/) takes a door code and lists the samples and each
 booklet whose pages on the site are live.
 
@@ -173,7 +172,10 @@ the door code, types what is in the book and presses Check.
   kinds and 2,101 questions, for 31 of the 44 questions on its four stairs. Of the other 13, eight turn on an
   answer in words, four ask for a line of Java, which can be typed in several ways, and one could get a kind later. Floor 03 has
   43 kinds and 2,177 questions, for 43 of the 47 questions on its four stairs. The other four are the
-  exam-style questions of the four flats.
+  exam-style questions of the four flats. Floor 05 has 10 kinds and 260 questions, for 10 of the 11 questions
+  on its one stair. The other one is the exam-style question. One of its kinds asks for lines of code. Such a
+  line is compared word by word, in Python and in Java: capital letters count, and so does a space between
+  two words, inside quotes or inside a sign such as `!=`. Any other space does not.
 - **Labs.** A flat may have a lab, where a learner does what the printed code does, one step at a time.
   In "the corridor" (B2.4.2) the doors are closed: tap the door that the search reads, then say what the code
   does next, on doors in order and on the same doors jumbled. In "rows of four" (B2.4.3) there is one tap for

@@ -73,6 +73,28 @@ const straight = s => String(s).trim().replace(/[\u201c\u201d]/g, '"').replace(/
 const pageText = s => straight(s).toLowerCase().replace(/\s+/g, '').replace(/[×·]/g, '*').replace(/²/g, '^2').replace(/\u2212/g, '-').replace(/÷/g, '/');
 // a blank with exact: true keeps capital letters and single spaces
 const pageExact = s => straight(s).replace(/\s+/g, ' ');
+// a blank with code: true is a line of code, compared token by token: capital letters count, and a space counts where it parts
+// two tokens or stands inside quotes. site/book.js and site/fresh.js each hold the lines that do it, and they must not differ.
+const codeLines = file => {
+  const m = /\n( *var CODE_SIGNS = [\s\S]*?\n  function codeForm\(t\) \{[\s\S]*?\n  \})\n/.exec(fs.readFileSync(path.join(books, 'site', file), 'utf8'));
+  if (!m) fail('site/' + file + ': the lines that give a typed line of code its form are missing');
+  return m[1];
+};
+if (codeLines('book.js') !== codeLines('fresh.js')) fail('site/book.js and site/fresh.js differ in the lines that give a typed line of code its form');
+const pageCode = s => require(path.join(books, 'site', 'fresh.js')).codeForm(straight(s));
+// A line of code that is stored with two words run together, such as "Stringline", is one that no learner could type rightly.
+// A word of an answer or a trap must not be made of two or more words that the shown answer or the two languages have.
+const CODE_WORDS = ['String', 'int', 'new', 'while', 'if', 'elif', 'else', 'for', 'in', 'return', 'def', 'not', 'and', 'or', 'import', 'from', 'static', 'void', 'public', 'boolean', 'double', 'char',
+  'FileWriter', 'BufferedReader', 'FileReader', 'Scanner', 'print', 'range', 'len', 'str', 'float', 'open', 'true', 'false', 'True', 'False', 'None', 'null'];
+const CODE_ONE_WORD = new Set(['println', 'readline', 'readlines', 'hasNextLine', 'nextLine', 'nextInt', 'parseInt', 'valueOf', 'readLine', 'newline', 'popleft', 'isdigit', 'endswith', 'startswith']);   // words that only look joined
+const wordsOfCode = line => require(path.join(books, 'site', 'fresh.js')).codeTokens(line).filter(t => /^[A-Za-z0-9_]+$/.test(t));
+function runTogether(word, pieces) {
+  if (pieces.has(word) || CODE_ONE_WORD.has(word)) return false;
+  const can = [true];
+  for (let i = 1; i <= word.length; i++) can[i] = [...pieces].some(p => p.length >= 2 && p.length <= i && can[i - p.length] && word.slice(i - p.length, i) === p);
+  return can[word.length];
+}
+const formOf = f => f.exact ? pageExact : f.code ? pageCode : pageText;
 const pageItem = s => typeof s === 'string' && s !== '' && !/[\s,;\u2212]/.test(s);
 function field(where, f, guessOk) {
   count.blanks++;
@@ -97,8 +119,18 @@ function field(where, f, guessOk) {
     if (f.o.length >= 3 && others.length && Math.min(...f.a.map(i => len[i])) >= 12 && Math.min(...f.a.map(i => len[i])) > 1.3 * Math.max(...others)) fail(where + ': the right option stands out as the longest: ' + JSON.stringify(f.o));
   } else if (f.k === 'text') {
     if (!Array.isArray(f.a) || !f.a.length) fail(where + ': no answer');
-    const form = f.exact ? pageExact : pageText;
+    const form = formOf(f);
     if (f.exact != null && f.exact !== true) fail(where + ': exact is true or left out');
+    if (f.code != null && f.code !== true) fail(where + ': code is true or left out');
+    if (f.code && f.exact) fail(where + ': a blank is exact or code, not both');
+    if (f.code && !f.d) fail(where + ': a line of code needs words for its answer, with the spaces that the page does not keep');
+    if (f.code) (f.t || []).forEach(t => { if (form(t.v) !== t.v) fail(where + ': the page could never match the trap "' + t.v + '". Store it as "' + form(t.v) + '"'); });
+    if (f.code) {
+      const pieces = new Set(CODE_WORDS.concat(wordsOfCode(f.d)));
+      f.a.concat((f.t || []).map(t => t.v)).forEach(line => wordsOfCode(line).forEach(w => {
+        if (runTogether(w, pieces)) fail(where + ': in the line "' + line + '" the words of "' + w + '" run together. A space between two words counts, so store them apart. If it is one word, add it to CODE_ONE_WORD in this script');
+      }));
+    }
     if (f.w != null && f.w !== 'long' && f.w !== 'wide') fail(where + ': w is long, wide or left out');
     f.a.forEach(a => { words(where + ' answer', a, true); if (form(a) !== a) fail(where + ': the page could never match the answer "' + a + '". Store it as "' + form(a) + '"'); });
     if (f.exact && !f.a.some(a => pageText(a) !== a)) fail(where + ': exact is set, but no answer has a capital letter or a space');
@@ -119,7 +151,7 @@ function field(where, f, guessOk) {
     words(where + ' trap ' + i, t.say);
     if (f.k === 'num' && (t.v === f.a || (f.lo != null && f.lo <= t.v && t.v <= f.hi) || (f.also || []).some(r => r[0] <= t.v && t.v <= r[1]))) fail(where + ': the trap ' + t.v + ' is a right answer');
     if (f.k === 'pick' && (f.a.includes(t.v) || !(t.v >= 0 && t.v < f.o.length))) fail(where + ': the trap ' + t.v + ' is not a wrong option');
-    if (f.k === 'text' && (f.a.includes(t.v) || (f.exact ? pageExact : pageText)(t.v) !== t.v)) fail(where + ': the trap "' + t.v + '" is a right answer, or the page could never match it');
+    if (f.k === 'text' && (f.a.includes(t.v) || formOf(f)(t.v) !== t.v)) fail(where + ': the trap "' + t.v + '" is a right answer, or the page could never match it');
     if (f.k === 'seq' && (!Array.isArray(t.v) || t.v.some(x => !pageItem(x)) || same(t.v.map(norm), f.a.map(norm)) || (f.set && same(t.v.map(norm).sort(), f.a.map(norm).sort())))) fail(where + ': the trap ' + JSON.stringify(t.v) + ' is the right answer, or the page could never match it');
     if (f.k === 'num' && typeof t.v !== 'number') fail(where + ': the trap ' + JSON.stringify(t.v) + ' is not a number');
     if (f.k === 'own') fail(where + ': a row of the learner\'s own takes no traps');
@@ -130,7 +162,7 @@ function block(where, b) {
   if (b.t === 'p') words(where, b.x);
   else if (b.t === 'grid') { if (!b.rows.length || b.rows.some(r => r.length !== b.rows[0].length || /[^#.]/.test(r))) fail(where + ': a grid that is not a rectangle of # and .'); }
   else if (b.t === 'table') { b.head.forEach(h => h && words(where + ' head', h)); b.rows.forEach(r => { if (r.length !== b.head.length) fail(where + ': a row of ' + r.length + ' cells under ' + b.head.length + ' heads'); r.forEach(c => c && c.split('\n').forEach(line => words(where + ' cell', line))); }); }
-  else if (b.t === 'code') { if (!['python', 'java', 'text'].includes(b.lang)) fail(where + ': code in "' + b.lang + '"'); b.lines.forEach(l => words(where + ' code', l, true)); (b.mark || []).forEach(n => { if (!(n >= 1 && n <= b.lines.length)) fail(where + ': a marked line that is not there'); }); }
+  else if (b.t === 'code') { if (!['python', 'java', 'text', 'file'].includes(b.lang)) fail(where + ': code in "' + b.lang + '"'); b.lines.forEach(l => words(where + ' code', l, true)); (b.mark || []).forEach(n => { if (!(n >= 1 && n <= b.lines.length)) fail(where + ': a marked line that is not there'); }); }
   else if (b.t === 'ul') b.items.forEach(x => words(where + ' item', x));
   else fail(where + ': a block of kind "' + b.t + '"');
 }
@@ -383,6 +415,7 @@ const marking = Object.assign({}, count);   // what sections 2 to 4 counted, bef
   const [h1, h2, h3, h4] = [1, 2, 3, 4].map(n => read('typeset/gen/b2-010' + n + '.json'));
   const [d1, d2, d3, d4] = [1, 2, 3, 4].map(n => read('typeset/gen/b2-020' + n + '.json'));
   const [c1, c2, c3, c4] = [1, 2, 3, 4].map(n => read('typeset/gen/b2-030' + n + '.json'));
+  const e1 = read('typeset/gen/b2-0501.json');
   const pages = {
     py: { tally: h1.py_tally, early: h1.py_early, battery: h1.py_battery, mark: h2.py_mark, careful: h3.py_careful, outside: h3.py_outside, sweets: h3.py_sweets,
       way_1: h3.py_way_1, way_2: h3.py_way_2, highest: h4.py_zero, prints: h4.py_prints,
@@ -391,10 +424,11 @@ const marking = Object.assign({}, count);   // what sections 2 to 4 counted, bef
       juice: c1.py_juice, juice_count: c1.py_count,
       situps: c2.py_situps, situps_long: c2.py_long, station: c2.py_station, nested_a: c2.py_nested_a, nested_b: c2.py_nested_b, monday: c2.py_monday,
       letters: c3.py_letters, wafers: c3.py_count, toast: c3.py_toast, moulds: c3.py_moulds, half: c3.py_half, garland_a: c3.py_garland_a, garland_b: c3.py_garland_b, yusheng: c3.py_yusheng,
+      count: e1.py_count, mornings: e1.py_mornings, lines_for: e1.py_for, packets: e1.py_packets,
       notices: c4.py_notices, says: c4.py_says, cousin_1: c4.py_cousin_1, cousin_2: c4.py_cousin_2, fog_typed: c4.py_fog_typed, fog_once: c4.py_fog_once, post: c4.py_post,
       count_dish: g1.py_count, has_repeat: g1.py_repeat, linear_search: g2.lin, binary_search: g2.py, bubble_sort: g3.py_bubble, selection_sort: g3.py_selection, bubble_sort_stop: g3.py_stop,
       lunch: g4.py_lunch, off: g4.py_off, back: g4.py_back, echo: g4.py_echo, wash: g4.py_wash, more: g5.py_more, side: g5.py_side, plates: g5.py_plates },
-    jv: { juice: c1.jv_juice, situps: c2.jv_situps, station: c2.jv_station, letters: c3.jv_letters, wafers: c3.jv_count, toast: c3.jv_toast, notices: c4.jv_notices, has_repeat: g1.jv_repeat, linear_search: g2.jlin, binary_search: g2.jv, bubble_sort: g3.jv_bubble, selection_sort: g3.jv_selection, bubble_sort_stop: g3.jv_stop, lunch: g4.jv_lunch, wash: g4.jv_wash, more: g5.jv_more }
+    jv: { count: e1.jv_count, mornings: e1.jv_mornings, lines_for: e1.jv_scanner, packets: e1.jv_packets, juice: c1.jv_juice, situps: c2.jv_situps, station: c2.jv_station, letters: c3.jv_letters, wafers: c3.jv_count, toast: c3.jv_toast, notices: c4.jv_notices, has_repeat: g1.jv_repeat, linear_search: g2.jlin, binary_search: g2.jv, bubble_sort: g3.jv_bubble, selection_sort: g3.jv_selection, bubble_sort_stop: g3.jv_stop, lunch: g4.jv_lunch, wash: g4.jv_wash, more: g5.jv_more }
   };
   for (const lang of ['py', 'jv']) {
     if (!same(Object.keys(FRESH.code[lang]).sort(), Object.keys(pages[lang]).sort())) fail('site/fresh.js: its ' + lang + ' listings are ' + Object.keys(FRESH.code[lang]).sort().join(', ') + ', and this script knows ' + Object.keys(pages[lang]).sort().join(', '));
@@ -466,7 +500,18 @@ for (const code of FRESH.flats()) {
         (p.show || []).forEach(b => { if (b.t === 'row' || (b.t === 'code' && (b.fold || b.java))) fail(at + ', part ' + (pi + 1) + ': the working shows plain blocks only'); });
       });
       item(at, q);
-      strings(q, []).forEach(t => { if (/undefined|NaN|\[object|null|Infinity/.test(t.replace(/= null;/g, ''))) fail(at + ': the text "' + t + '" has a hole in it'); });   // Java's own "= null;" is no hole
+      // a hole is a value that was never filled in. Java's own null is no hole: in a listing, in a choice, in a typed answer, and in code within a sentence
+      const javas = new Set();
+      const listed = b => { if (b.t === 'code') b.lines.concat(b.java ? b.java.lines : []).forEach(l => javas.add(l)); };
+      q.stem.forEach(listed);
+      q.parts.forEach(p => {
+        (p.show || []).forEach(listed);
+        p.mk.forEach(mk => mk.f.forEach(f => { if (f.k === 'pick') f.o.forEach(o => javas.add(o)); if (f.k === 'text') f.a.concat(f.d ? [f.d] : [], (f.t || []).map(t => t.v)).forEach(a => javas.add(a)); }));
+      });
+      strings(q, []).forEach(t => {
+        const hole = javas.has(t) ? /undefined|NaN|\[object|Infinity/ : /undefined|NaN|\[object|null|Infinity/;
+        if (hole.test(t.replace(/= null;/g, '').replace(/`[^`]*`/g, code => code.replace(/null/g, '')))) fail(at + ': the text "' + t + '" has a hole in it');
+      });
       const fields = [];
       q.parts.forEach(p => p.mk.forEach(mk => mk.f.forEach(f => fields.push(f))));
       asked.push({ at, fields, spec: q.spec });
@@ -490,8 +535,8 @@ for (const code of FRESH.flats()) {
       else if (Array.isArray(w)) { if (f.k !== 'seq' || f.set || !same(f.a, w)) no(); }
       else if (w.set) { if (f.k !== 'seq' || !f.set || !same(f.a.slice().sort(), w.set.map(String).sort())) no(); }   // a row whose order does not count
       else if (w.text) {   // every form of the answer that the page takes, and whether capital letters and spaces count
-        const form = w.exact ? pageExact : pageText;
-        if (f.k !== 'text' || !!f.exact !== !!w.exact || !same(f.a.slice().sort(), w.text.map(form).sort())) no();
+        const form = w.exact ? pageExact : w.code ? pageCode : pageText;
+        if (f.k !== 'text' || !!f.exact !== !!w.exact || !!f.code !== !!w.code || !same(f.a.slice().sort(), w.text.map(form).sort())) no();
       }
       else if (w.range) {
         if (f.k !== 'num' || f.lo !== w.range[0] || f.hi !== w.range[1] || !f.d || f.also) no();

@@ -228,6 +228,9 @@ html.on-flat #home { display: none; }
 .listing li.new { background: var(--tint); box-shadow: inset 3px 0 0 var(--deep); }
 .listing.screen { background: #17171c; color: #eceaf1; }   /* what a screen shows, such as an error message: dark in both modes */
 .listing.screen div { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 4ch; text-indent: -4ch; }   /* a long line goes on in the next line, set in so that it reads as one line */
+.listing.file { background: var(--card); border-style: dashed; }   /* what a file holds: paper, not code. A long line goes on below, set in past the line numbers */
+.listing.file li { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 2.3rem; text-indent: -2.3rem; }
+.listing.file li::before { text-indent: 0; }
 .tbl { overflow-x: auto; max-width: 100%; }
 table.t { border-collapse: collapse; font-size: 0.95rem; }
 table.t th { font: 700 0.8rem/1.3 var(--cond); letter-spacing: 0.04em; text-align: left; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); padding: 0.3rem 0.6rem; white-space: nowrap; }

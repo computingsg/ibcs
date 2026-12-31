@@ -73,8 +73,13 @@ const wrong = f => f.k === 'pick' ? String(f.o.findIndex((o, i) => !f.a.includes
 const trapText = (f, t) => Array.isArray(t.v) ? t.v.join(' ') : String(t.v);
 // the words that the page shows for a text of the data: as rich() in site/book.js reads it, code first and then bold
 const plain = s => String(s).split(/(`[^`]+`|\*\*[^*]+\*\*)/).map(bit => /^`[^`]+`$/.test(bit) ? bit.slice(1, -1) : /^\*\*[^*]+\*\*$/.test(bit) ? bit.slice(2, -2).replace(/`/g, '') : bit).join('');
-const exactSays = c => (c.lists ? ' · ' + c.lists + (c.lists === 1 ? ' row' : ' rows') + ' typed as a list, with brackets and quotes: right' : '') + (c.nearly ? ' · ' + c.nearly + (c.nearly === 1 ? ' answer' : ' answers') + ' without capitals and spaces: nearly' : '') + (c.curly ? ' · ' + c.curly + (c.curly === 1 ? ' answer' : ' answers') + ' in curly quotes: right' : '');
+const exactSays = c => (c.lists ? ' · ' + c.lists + (c.lists === 1 ? ' row' : ' rows') + ' typed as a list, with brackets and quotes: right' : '') + (c.nearly ? ' · ' + c.nearly + (c.nearly === 1 ? ' answer' : ' answers') + ' without capitals and spaces: nearly' : '') + (c.curly ? ' · ' + c.curly + (c.curly === 1 ? ' answer' : ' answers') + ' in curly quotes: right' : '') +
+  (c.codes ? ' · ' + c.codes + (c.codes === 1 ? ' line' : ' lines') + ' of code in small letters: nearly' : '') + (c.lows ? ' · ' + c.lows + (c.lows === 1 ? ' trap' : ' traps') + ' of a line of code in small letters: its hint' : '') + (c.spaced ? ' · ' + c.spaced + (c.spaced === 1 ? ' line' : ' lines') + ' of code with other spaces: right' : '') +
+  (c.joined ? ' · ' + c.joined + ' with two words run together: wrong' : '') + (c.split ? ' · ' + c.split + ' with a space inside a sign: wrong' : '') + (c.quoted ? ' · ' + c.quoted + ' with a space put inside quotes: wrong' : '');
 const NEARLY = 'Nearly. Here the capital letters and the spaces count. Check each one.';   // as in site/book.js
+const NEARLY_CODE = 'Nearly. In code the capital letters count. Check each one.';              // as in site/book.js
+const NEARLY_SPACE = 'Nearly. Check the spaces. They count between two words, inside quotes, and inside a sign such as !=.';   // as in site/book.js
+const QUOTED = /("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/;   // text in quotes, for split()
 const fieldsOf = item => { const out = []; item.parts.forEach((p, pi) => p.mk.forEach((mk, mi) => (mk.f || []).forEach((f, fi) => out.push({ fk: pi + '.' + mi + '.' + fi, key: pi + '.' + mi, f, mk })))); return out; };
 const sel = id => '[id="' + id + '"]';
 
@@ -154,6 +159,60 @@ async function trapsAndWrongs(page, items, count) {
         if (!hints.includes(NEARLY)) throw new Error(id + ' ' + x.fk + ': "' + near + '" did not bring up the hint for capital letters and spaces: ' + JSON.stringify(hints));
         count.nearly++;
         await again();
+      }
+      // a line of code is compared token by token: capital letters count, and a space counts between two words, inside
+      // quotes and inside a sign such as !=. A right line in small letters is "nearly", and a trap in small letters
+      // still brings its hint, unless small letters make it a right line
+      if (x.f.code) {
+        const taken = v => x.f.a.includes(v) || (x.f.t || []).some(t => t.v === v);
+        const near = x.f.a.map(a => a.toLowerCase()).find(v => !taken(v));
+        if (near) {
+          for (const y of all) await type(page, id, y, right(y.f));
+          await type(page, id, x, near);
+          await page.locator(sel(id) + ' .btn.check').click();
+          const hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
+          if (!hints.includes(NEARLY_CODE)) throw new Error(id + ' ' + x.fk + ': "' + near + '" did not bring up the hint for capital letters in code: ' + JSON.stringify(hints));
+          count.codes = (count.codes || 0) + 1;
+          await again();
+        }
+        const low = (x.f.t || []).map(t => t.v.toLowerCase()).find(v => !taken(v) && !x.f.a.some(a => a.toLowerCase() === v));
+        if (low) {
+          const first = x.f.t.find(t => t.v.toLowerCase() === low);
+          for (const y of all) await type(page, id, y, right(y.f));
+          await type(page, id, x, low);
+          await page.locator(sel(id) + ' .btn.check').click();
+          const hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
+          if (!hints.includes(plain(first.say))) throw new Error(id + ' ' + x.fk + ': the trap "' + low + '" in small letters did not bring up its hint: ' + JSON.stringify(hints));
+          count.lows = (count.lows || 0) + 1;
+          await again();
+        }
+        // with spaces that code allows, round its brackets, commas, dots and semicolons, a right line is still right
+        const outside = (line, change) => line.split(QUOTED).map((bit, i) => i % 2 ? bit : change(bit)).join('');   // the parts of a line that are not in quotes
+        const spaced = outside(x.f.a[0], bit => bit.replace(/([(),;.\[\]])/g, ' $1 '));
+        for (const y of all) await type(page, id, y, right(y.f));
+        await type(page, id, x, spaced);
+        await page.locator(sel(id) + ' .btn.check').click();
+        if (await page.locator(sel(id) + ' .fld.no').count()) throw new Error(id + ' ' + x.fk + ': the line "' + spaced + '" with other spaces was marked wrong');
+        count.spaced = (count.spaced || 0) + 1;
+        await page.locator(sel(id) + ' .btn.link').click();
+        // a space that code needs, taken out: two words run together. A space that code forbids, put in: inside a sign,
+        // and inside quotes. Each is wrong, and the page says that only the spaces differ
+        const once = (line, find, put) => { let done = false; return outside(line, bit => done ? bit : bit.replace(find, m => { done = true; return put(m); })); };
+        const tries = [
+          ['joined', x.f.a.map(a => once(a, / /, () => '')).find((v, i) => v !== x.f.a[i])],
+          ['split', x.f.a.map(a => once(a, /[!=<>+\-*\/%]=/, m => m[0] + ' ' + m[1])).find((v, i) => v !== x.f.a[i])],
+          ['quoted', x.f.a.map(a => a.replace(/(["'])([^"'\\ ]{2,})\1/, (m, q, inside) => q + inside[0] + ' ' + inside.slice(1) + q)).find((v, i) => v !== x.f.a[i])]];
+        for (const [what, wrong] of tries) {
+          if (!wrong || taken(wrong)) continue;
+          for (const y of all) await type(page, id, y, right(y.f));
+          await type(page, id, x, wrong);
+          await page.locator(sel(id) + ' .btn.check').click();
+          if (!(await page.locator(sel(id) + ' .fld.no').count())) throw new Error(id + ' ' + x.fk + ': the line "' + wrong + '" was marked right, and its spaces are not those of code (' + what + ')');
+          const hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
+          if (!hints.includes(NEARLY_SPACE)) throw new Error(id + ' ' + x.fk + ': "' + wrong + '" did not bring up the hint for spaces in code: ' + JSON.stringify(hints));
+          count[what] = (count[what] || 0) + 1;
+          await again();
+        }
       }
       const quoted = x.f.a.find(a => /["']/.test(a));
       if (quoted) {
@@ -520,7 +579,7 @@ async function narrow(page, name) {
     const kinds = FRESH.kinds(code);
     if (!kinds.length) return;
     const data = JSON.parse(fs.readFileSync(path.join(DATA, door.toLowerCase() + '.json'), 'utf8'));
-    const count = { questions: 0, blanks: 0, traps: 0, owns: 0, wrongs: 0 };
+    const count = { questions: 0, blanks: 0, traps: 0, owns: 0, wrongs: 0, nearly: 0, curly: 0 };
     let page = await open('?u=' + code + '&do=fresh');
     const tabs = await page.locator('nav.views a').evaluateAll(list => list.map(a => [a.textContent, a.getAttribute('aria-current'), a.getAttribute('href')]));
     if (tabs[0][0] !== 'Mark my book' || tabs[0][2] !== '?u=' + code || tabs[1][0] !== 'Fresh questions' || tabs[1][1] !== 'page') throw new Error(code + ' fresh: the tabs are ' + JSON.stringify(tabs));
@@ -585,7 +644,7 @@ async function narrow(page, name) {
         if (await folds.count() && !(await folds.first().evaluate(d => d.open))) await folds.first().locator('summary').click();
         await page.locator('.code2 .lang', { hasText: name }).locator('visible=true').first().click();
       };
-      const isJava = t => /^(static |public |int |String |boolean |double )/.test(t) || /;\s*$/.test(t);   // a method or a statement of Java, never a first line of Python
+      const isJava = t => /^(static |public |int |String |boolean |double |BufferedReader |FileWriter |Scanner )/.test(t) || /;\s*$/.test(t);   // a method or a statement of Java, never a first line of Python
       const python = await starts();
       if (python.some(isJava)) throw new Error(code + ' fresh: a listing starts in Java: ' + python.join('|'));
       await press('Java');
@@ -609,7 +668,7 @@ async function narrow(page, name) {
     await page.waitForSelector('#k-' + k.id);
     if (!/do=fresh/.test(page.url()) || !(await page.locator('#k-' + k.id).isVisible())) throw new Error(code + ': the link did not open the fresh questions');
     await page.context().close();
-    console.log(code + '  fresh: ' + kinds.length + ' kinds · ' + count.questions + ' questions answered in full, ' + count.blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' wrong, then shown, no marks');
+    console.log(code + '  fresh: ' + kinds.length + ' kinds · ' + count.questions + ' questions answered in full, ' + count.blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' wrong, then shown, no marks' + exactSays(count));
   }
 
   // ---------- the labs ----------

@@ -14,6 +14,8 @@ A blank's answer is a number, the words of the right choice, a list of items, or
     {"own": {...}}               what the example row of the blank must give
     {"text": [...], "exact": b}  every way of typing the answer that the page takes, and whether capital letters
                                  and spaces count
+    {"text": [...], "code": True}  every way of typing a line of code, written as a programmer would. The page compares
+                                 such a line token by token, and tools/check-site.js puts these lines into its form
     {"set": [...]}               a row of items in any order
 """
 import ast
@@ -2638,7 +2640,7 @@ def digits_51(spec):
 def say_forms(name, f, v):
     """The lines of code that say a sentence: the Python forms, the Java forms, and a test that a Python form does what the sentence asks."""
     both = lambda code: [code] if '"' not in code else [code, code.replace('"', "'")]
-    java = lambda code, kind=None: [code, code[:-1]] + ([kind + ' ' + code, kind + ' ' + code[:-1]] if kind else [])
+    java = lambda code, kind=None: [code] + ([kind + ' ' + code] if kind else [])     # a line of Java ends with its semicolon. Its type may stand in front
 
     def opened(form, mode):
         space = {}
@@ -2682,7 +2684,8 @@ def say_forms(name, f, v):
     if name == 'writeNumber':
         return both('writer.write(str(%s) + "\\n")' % v) + both('writer.write(f"{%s}\\n")' % v), ['writer.write(%s + "\\n");' % v], lambda form: written(form, 7, '7\n')   # without its semicolon the Java would be Python that stops
     if name == 'writeText':
-        return both('writer.write(%s + "\\n")' % v) + both('writer.write(f"{%s}\\n")' % v) + both('writer.write(str(%s) + "\\n")' % v), ['writer.write(%s + "\\n");' % v], lambda form: written(form, 'ok', 'ok\n')
+        # in Java a text plus the character '\n' is a text too, so single quotes do for the line end there
+        return both('writer.write(%s + "\\n")' % v) + both('writer.write(f"{%s}\\n")' % v) + both('writer.write(str(%s) + "\\n")' % v), ['writer.write(%s + "\\n");' % v, "writer.write(%s + '\\n');" % v], lambda form: written(form, 'ok', 'ok\n')
     if name in ('closeWriter', 'closeReader'):
         who = 'writer' if name == 'closeWriter' else 'reader'
         return [who + '.close()'], [who + '.close();'], lambda form: closed(form, who)
@@ -2696,13 +2699,9 @@ def say_51(spec):
         for form in py:
             with folder({f: 'a\nb\n'}):
                 assert proves(form), form
-        seen, forms = set(), []
-        for form in py + java:
-            key = form.lower().replace(' ', '')
-            if key not in seen:
-                seen.add(key)
-                forms.append(form)
-        out.append(dict(text=forms))
+        forms = py + java
+        assert len({form.replace(' ', '') for form in forms}) == len(forms), forms     # the page drops the spaces and keeps the capital letters
+        out.append(dict(text=forms, code=True))
     return out
 
 
