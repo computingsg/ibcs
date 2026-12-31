@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the two samples and the booklets of Blk B2, floors 01 to 04, from their sources.
+# Builds the two samples and the booklets of Blk B2, floors 01 to 05, from their sources.
 #   sh books/tools/build.sh
 # Needs: Node, Python 3, a JDK (for the Java run), Typst 0.15, curl and sha256sum.
 set -e
@@ -29,6 +29,7 @@ python3 code/make_b2_0404_data.py       # flat B2.4.4: runs the printed recursio
 python3 code/make_b2_0405_data.py       # flat B2.4.5: runs the printed functions and keeps every call and its return
 python3 code/make_b2_04_party_data.py   # the block party of B2.4: the trails, the rows and the listings of the mixed review
 python3 code/make_b2_0501_data.py       # flat B2.5.1: the count, the chat and the packets as files, each program in a folder of its own, in both languages
+python3 code/make_b2_05_party_data.py   # the block party of B2.5, the mixed review of the whole block: the time capsule and its listings, in both languages
 sh tools/get-fonts.sh                   # the open fonts, checked by checksum
 
 # The plans are read from blueprint/, so the root of every Typst run is the books folder.
@@ -45,9 +46,10 @@ build floor-b2-01 booklets/same-same-but-different-blk-b2-floor-01
 build floor-b2-02 booklets/same-same-but-different-blk-b2-floor-02
 build floor-b2-03 booklets/same-same-but-different-blk-b2-floor-03
 build floor-b2-04 booklets/same-same-but-different-blk-b2-floor-04
+build floor-b2-05 booklets/same-same-but-different-blk-b2-floor-05
 
 # the pages against the plan: pages, questions, marks, doors, letters, and the block party
-node tools/check-pages.js typeset/sample.typ typeset/floor-b2-01.typ typeset/floor-b2-02.typ typeset/floor-b2-03.typ typeset/floor-b2-04.typ
+node tools/check-pages.js typeset/sample.typ typeset/floor-b2-01.typ typeset/floor-b2-02.typ typeset/floor-b2-03.typ typeset/floor-b2-04.typ typeset/floor-b2-05.typ
 
 # the site's marking data against the plans, and the sorts that the site runs against the printed Python
 node tools/check-site.js

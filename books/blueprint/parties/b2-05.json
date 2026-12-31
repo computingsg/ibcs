@@ -1,0 +1,188 @@
+{
+ "note": "The plan of one block party. Floor 05 of Blk B2 has one flat, so its party is the mixed review of the whole block: the questions come from the flats of all five floors, in no order, and no question says which flat it comes from. typeset/flat.typ makes the title, the tags and the key from this plan. Text between backticks is set as code. This plan holds no answers.",
+ "code": "B2.5",
+ "door": "B2-05",
+ "title": "Blk B2, all together",
+ "pages": 2,
+ "has_code": true,
+ "time": {
+  "sl": "30 minutes",
+  "hl": "40 minutes"
+ },
+ "questions": [
+  {
+   "q": 1,
+   "form": "Trace",
+   "from": [
+    "B2.5.1",
+    "B2.1.2",
+    "B2.2.2",
+    "B2.3.3"
+   ],
+   "sl": 5,
+   "hl": 0,
+   "boxes": {
+    "sl": 3,
+    "hl": 0
+   },
+   "mixes": "a file read to its end, a slice, a list of counts",
+   "checks": "which count each line raises, and how many reads"
+  },
+  {
+   "q": 2,
+   "form": "Exam style",
+   "from": [
+    "B2.5.1",
+    "B2.3.4",
+    "B2.1.2",
+    "B2.3.2"
+   ],
+   "sl": 6,
+   "hl": 0,
+   "boxes": {
+    "sl": 0,
+    "hl": 0
+   },
+   "mixes": "a function that reads a file and returns true or false",
+   "checks": "a loop to the end, a test on a slice, a value returned"
+  },
+  {
+   "q": 3,
+   "form": "Sabo",
+   "bug": true,
+   "from": [
+    "B2.5.1",
+    "B2.1.4"
+   ],
+   "sl": 4,
+   "hl": 0,
+   "boxes": {
+    "sl": 2,
+    "hl": 0
+   },
+   "mixes": "the lines that add a line, changed twice",
+   "checks": "what each change leaves in the file, with no error"
+  },
+  {
+   "q": 4,
+   "form": "Compare",
+   "from": [
+    "B2.5.1",
+    "B2.4.1",
+    "B2.4.2",
+    "B2.4.3",
+    "B2.1.2"
+   ],
+   "sl": 4,
+   "hl": 0,
+   "boxes": {
+    "sl": 2,
+    "hl": 0
+   },
+   "mixes": "a search in the file, or a sort and a binary search",
+   "checks": "the steps of each way, and when a sort pays"
+  },
+  {
+   "q": 5,
+   "form": "Like that also can?",
+   "from": [
+    "B2.4.4",
+    "B2.4.5",
+    "B2.2.3",
+    "B2.5.1"
+   ],
+   "sl": 0,
+   "hl": 6,
+   "boxes": {
+    "sl": 0,
+    "hl": 2
+   },
+   "mixes": "a count of lines by a function that calls itself",
+   "checks": "what each call returns, and what waiting calls cost"
+  }
+ ],
+ "box_totals": {
+  "sl": 533,
+  "all": 546
+ },
+ "met_again": [
+  {
+   "flat": "B2.2.2",
+   "believes": "the last index is the length",
+   "at": [
+    "Q1"
+   ]
+  },
+  {
+   "flat": "B2.5.1",
+   "believes": "a file of n lines is read n times",
+   "at": [
+    "Q1"
+   ]
+  },
+  {
+   "flat": "B2.3.4",
+   "believes": "print and return do the same job",
+   "at": [
+    "Q2"
+   ]
+  },
+  {
+   "flat": "B2.5.1",
+   "believes": "w adds to what the file holds",
+   "at": [
+    "Q3"
+   ]
+  },
+  {
+   "flat": "B2.1.4",
+   "believes": "no error message means no bug",
+   "at": [
+    "Q3"
+   ]
+  },
+  {
+   "flat": "B2.4.2",
+   "believes": "Binary search is always better.",
+   "at": [
+    "Q4"
+   ]
+  },
+  {
+   "flat": "B2.4.5",
+   "believes": "The base case's value is the answer.",
+   "at": [
+    "Q5"
+   ]
+  }
+ ],
+ "new_here": [
+  {
+   "believes": "sorted as text is sorted as numbers",
+   "at": [
+    "Q4"
+   ]
+  },
+  {
+   "believes": "a call that waits costs nothing",
+   "at": [
+    "Q5"
+   ]
+  }
+ ],
+ "settings": [
+  "a time capsule that is a file: one line from every household, to be opened when the block is 50",
+  "a program that counts the lines from each floor and reads no message",
+  "the gecko's two changes to the three lines that add a household's line",
+  "ten years on, the whole estate in one file, and residents who ask if their door is in it",
+  "a rule of one line for each household, and a function that says if a door has written",
+  "a cousin who counts the lines of the capsule with a function that calls itself"
+ ],
+ "facts": [
+  {
+   "claim": "Python stops a recursion at a depth of 1,000 unless the limit is changed, and raises RecursionError.",
+   "source": "Python documentation, sys.setrecursionlimit",
+   "url": "https://docs.python.org/3/library/sys.html#sys.setrecursionlimit"
+  }
+ ]
+}

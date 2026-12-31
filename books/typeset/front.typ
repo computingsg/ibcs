@@ -374,7 +374,7 @@
     block(width: 100%, inset: (x: 9pt, y: 3pt), above: 0pt,
       table(columns: (17mm, 1fr, 25mm, 17mm, 15mm), inset: (x: 0pt, y: 3.3pt), stroke: (x, y) => (bottom: if y < flats.len() + 1 { 0.5pt + rule-grey }),
         ..flats.map(f => row("flat", f.code, miniplate(door-no(f)), text(weight: 600, size: 10.6pt, f.title), if f.hl [#hl-tag #h(1pt) HL only] else [SL and HL], [#f.pages pages])).flatten(),
-        ..row("party", code, miniplate[PARTY], [#text(weight: 600, size: 10.6pt)[The block party] #h(3pt) #text(size: 9pt, fill: soft-ink)[the whole floor, mixed]], [SL and HL], [2 pages]),
+        ..row("party", code, miniplate[PARTY], [#text(weight: 600, size: 10.6pt)[The block party] #h(3pt) #text(size: 9pt, fill: soft-ink)[#if flats.len() == 1 and flat-list.all(x => x.block != block-id or x.floor <= floor) [the whole block, mixed] else [the whole floor, mixed]]], [SL and HL], [2 pages]),
         ..row("key", flats.first().code, miniplate[KEY], [#text(weight: 600, size: 10.6pt)[Key plans] #h(3pt) #text(size: 9pt, fill: soft-ink)[for the teacher: how each question is built]], [], [#(flats.len() + 1) pages])))
   })
   // ----- a notice, three facts and the small print -----

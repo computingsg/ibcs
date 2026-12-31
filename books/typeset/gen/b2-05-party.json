@@ -1,0 +1,86 @@
+{
+ "floors": 12,
+ "capsule": [
+  "#09-04: Good morning, future!",
+  "#01-07: Void deck still noisy?",
+  "#04-08: I won the rice. Twice.",
+  "#12-02: Is the lift still slow?",
+  "#03-09: Who took my left slipper?",
+  "#04-06: Bingo night was the best"
+ ],
+ "py_main": [
+  "homes = [0] * 12",
+  "reader = open(\"capsule.txt\", \"r\")",
+  "line = reader.readline()",
+  "while line != \"\":",
+  "    cut = line[1:3]",
+  "    index = int(cut) - 1",
+  "    homes[index] = homes[index] + 1",
+  "    line = reader.readline()",
+  "reader.close()",
+  "print(homes[3], homes[8])"
+ ],
+ "jv_main": [
+  "int[] homes = new int[12];",
+  "BufferedReader reader = new BufferedReader(",
+  "        new FileReader(\"capsule.txt\"));",
+  "String line = reader.readLine();",
+  "while (line != null) {",
+  "    String cut = line.substring(1, 3);",
+  "    int index = Integer.parseInt(cut) - 1;",
+  "    homes[index] = homes[index] + 1;",
+  "    line = reader.readLine();",
+  "}",
+  "reader.close();",
+  "System.out.println(homes[3] + \" \" + homes[8]);"
+ ],
+ "py_add": [
+  "writer = open(\"capsule.txt\", \"a\")",
+  "writer.write(door + \": \" + words + \"\\n\")",
+  "writer.close()"
+ ],
+ "jv_add": [
+  "FileWriter writer =",
+  "        new FileWriter(\"capsule.txt\", true);",
+  "writer.write(door + \": \" + words + \"\\n\");",
+  "writer.close();"
+ ],
+ "py_count": [
+  "def count(reader):",
+  "    line = reader.readline()",
+  "    if line == \"\":",
+  "        return 0",
+  "    return 1 + count(reader)"
+ ],
+ "jv_count": [
+  "static int count(BufferedReader reader)",
+  "        throws IOException {",
+  "    String line = reader.readLine();",
+  "    if (line == null) { return 0; }",
+  "    return 1 + count(reader);",
+  "}"
+ ],
+ "first_row": {
+  "door": "#09-04",
+  "cut": "09",
+  "index": 8
+ },
+ "estate": {
+  "lines": 512,
+  "many": [
+   100,
+   1000
+  ],
+  "sort": 130816,
+  "ready": 131328
+ },
+ "asked": [
+  "#04-08",
+  "#08-04"
+ ],
+ "deep": {
+  "short": 3,
+  "long": 3000
+ },
+ "python": "3.13"
+}
