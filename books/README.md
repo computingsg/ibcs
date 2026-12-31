@@ -7,7 +7,7 @@ points of view.
 
 **What exists today:** a blueprint of all 112 flats, the design of the pages, the booklets of the five
 floors of Blk B2 and of floor 01 of Blk B1, two typeset samples, and the pages on the site that mark all six. Every flat of Blk B2
-has fresh questions there as well, and its floor 04 has two labs.
+and the first two flats of Blk B1 have fresh questions there as well, and floor 04 of Blk B2 has two labs.
 
 - [Blk B1, floor 01: Approaches](booklets/same-same-but-different-blk-b1-floor-01.pdf): 37 pages. Four flats
   (B1.1.1 writing a problem specification, B1.1.2 the four big ideas of computational thinking and B1.1.3
@@ -15,7 +15,7 @@ has fresh questions there as well, and its floor 04 has two labs.
   that mixes them, a key plan for each of the five, and the same front and last pages. The flats and the
   party are 28 pages of practice, on one paper for both levels. No page of this floor prints code: its
   counts, tables and traces come from models in `code/`, and its flowcharts are drawn from charts written
-  as data. Its pages on the site mark the book.
+  as data. Its pages on the site mark the book. Its first two flats have fresh questions as well.
 - [Blk B2, floor 01: Fundamentals](booklets/same-same-but-different-blk-b2-floor-01.pdf): 35 pages. Four flats of
   six pages (B2.1.1 variables, data types and scope, B2.1.2 strings, B2.1.3 exceptions and B2.1.4 debugging),
   the block party that mixes them, a key plan for each of the five, and the same front and last pages as the
@@ -52,7 +52,7 @@ The QR code on a flat opens that flat's page on the site, such as
 written in the book, and the page marks it: see [The site](#the-site). The five floors of Blk B2 are open,
 each with its flats and its block party: floors 01, 02 and 03 (four flats each), floor 04 (five flats) and
 floor 05 (one flat). Every flat of Blk B2 also has fresh questions, and two flats of its floor 04 have a lab.
-Floor 01 of Blk B1 is open too, with its four flats and its block party.
+Floor 01 of Blk B1 is open too, with its four flats and its block party, and its first two flats have fresh questions.
 [computing.sg/ibcs/books/](https://computing.sg/ibcs/books/) takes a door code and lists the samples and each
 booklet whose pages on the site are live.
 
@@ -244,7 +244,7 @@ turned into the two lines that the book prints for it, and those lines are run. 
 blank. The check also compares the listings that the page
 shows, in Python and in Java, with the printed ones, and each kind's landing, form and dial with the plan of
 its question. It refuses a part whose text boxes differ in width, because a wider box would say which answer is
-the long one: `sameWidth` in `fresh.js` gives them one width. In the browser test, the answers of `fresh.js`
+the long one: `sameWidth` in `fresh.js` gives them one width. Every number box has one width, whatever its answer. In the browser test, the answers of `fresh.js`
 must earn every mark, every trap must bring up its hint, and each lab is walked to the end by a script that
 works out the steps for itself.
 

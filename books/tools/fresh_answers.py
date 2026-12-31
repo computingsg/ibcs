@@ -5,7 +5,8 @@ few lines of JavaScript beside each kind (floors 01, 02, 03 and 05). For each qu
 also gives a "spec": the few facts that set the question, such as a corridor and a target. answers(spec) returns
 what each blank of that question should hold, in the order of the blanks, and tools/check-site.js compares the
 two. Nothing here reads fresh.js or sims.js. Every answer comes from running the lines that the pages print
-(tools/printed.py), or the lines that the question itself shows.
+(tools/printed.py), or the lines that the question itself shows. A flat of Blk B1 prints no code: there the model
+that the flat's pages were made from (books/code) answers the question again.
 
 A blank's answer is a number, the words of the right choice, a list of items, or one of:
     {"range": [lo, hi]}          any number from lo to hi is right
@@ -20,6 +21,7 @@ A blank's answer is a number, the words of the right choice, a list of items, or
 """
 import ast
 import contextlib
+import datetime
 import functools
 import itertools
 import json
@@ -31,12 +33,15 @@ import sys
 import tempfile
 import traceback
 import types
+from fractions import Fraction
 
 import printed
 from printed import C1, C2, C3, C4, D1, D2, D3, D4, E1, G1, G2, G3, G4, G5, H1, H2, H3, H4
 
 sys.path.insert(0, str(printed.books / 'code'))
 import run_files   # a program that leaves a writer open must end as a program does: it is run by itself
+import trolley_model as TM   # the model of flat B1.1.1, which prints no code
+import moving_model as MM    # the model of flat B1.1.2, which prints no code either
 
 BIG_O = {'same': 'O(1)', 'add': 'O(log n)', 'double': 'O(n)', 'four': 'O(n²)'}
 GROW = {'same': 'stay the same', 'add': 'go up by a fixed amount', 'double': 'double', 'four': 'grow 4 times'}
@@ -2705,6 +2710,271 @@ def say_51(spec):
     return out
 
 
+# ---------- Blk B1, flat B1.1.1: the flat prints no code. Its model, code/trolley_model.py, stands in for the printed Python ----------
+T1 = json.loads((printed.books / 'typeset' / 'gen' / 'b1-0101.json').read_text(encoding='utf-8'))
+WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+INPUTS_111 = ['block', 'count', 'date', 'time']
+
+
+def spread_111(spec):
+    blocks, rows = spec['blocks'], spec['rows']
+    assert len(blocks) == 2 and blocks[0] != blocks[1] and all(b in TM.BLOCKS and b != 'B1' for b in blocks), spec
+    assert all(len(row) == 7 and min(row) >= 0 for row in rows) and rows != [T1['q1']['B3'], T1['q1']['B4']], spec
+    sums = [TM.summary(row) for row in rows]
+    assert sums[0]['total'] == sums[1]['total'] and isinstance(sums[0]['average'], int), spec      # one average for both blocks, and a whole one
+    out = []
+    for s in sums:
+        out += [s['total'], s['average'], s['most'], s['none']]
+    largest = max(s['most'] for s in sums)                      # one early van: the largest count of the table, which must stand alone
+    places = [(b, day) for b, row in enumerate(rows) for day, c in enumerate(row) if c == largest]
+    assert len(places) == 1, spec
+    out += ['Blk ' + blocks[places[0][0]], WEEK[places[0][1]]]
+    s = sums[blocks.index(spec['says'])]
+    return out + [s['none'], s['most']]
+
+
+MONTHS_111 = 'January|February|March|April|May|June|July|August|September|October|November|December'
+UNITS_111 = {'trolleys', 'trolley', 'taps', 'seconds', 'minutes', 'residents', 'dollars', 'of'}      # "9 of every 10": the unit comes behind the second number
+
+
+def lost_piece(part, text):
+    """What a line of a card has lost, read from the line itself: a word in place of a number that could be counted,
+    a number with no unit behind it, a word in place of a day, or an output that names no reader."""
+    t = re.sub(r'\b\d{2}:\d{2}\b', 'TIME', text)                                     # a time of day is no count
+    t = re.sub(r'\b(\d{1,2} )?(%s) \d{4}\b' % MONTHS_111, 'DATE', t)                  # and neither is a date
+    found = []
+    if part == 'Output' and not text.startswith('For the '):
+        found.append('a reader')
+    if re.search(r'\b(soon|before long|one day|some day|from time to time)\b', t, re.I):
+        found.append('a date')
+    if re.search(r'(?<!at )\b(most|few|many)\b', t):          # “at most 3” is a number, and “most trolleys” is not
+        found.append('a number')
+    for m in re.finditer(r'(?<![\w$])\d[\d,]*', t):
+        word = re.match(r'\s+([A-Za-z]+)', t[m.end():])
+        if not word or word.group(1) not in UNITS_111:
+            found.append('a unit')
+    assert len(found) <= 1, (text, found)
+    return found[0] if found else 'nothing'
+
+
+def lost_111(spec):
+    parts = [part for part, text in spec['lines']]
+    order = ['Goal', 'Constraint', 'Output', 'Criterion']
+    assert len(parts) == 5 and set(parts) == set(order) and parts == sorted(parts, key=order.index), spec      # five lines, in the order of the card
+    return [lost_piece(part, text) for part, text in spec['lines']]
+
+
+def gate_111(spec):
+    good = dict(zip(INPUTS_111, T1['reports'][0]))             # report 1 of the printed question, which the program accepts
+    assert TM.refused(T1['reports'][0]) is None and len(spec['reports']) == 6
+    out = []
+    for report in spec['reports']:
+        why = TM.refused(report)
+        if why is not None:                                     # one input only breaks the card: with that one mended, the report is accepted
+            mended = [good[k] if k == why else v for k, v in zip(INPUTS_111, report)]
+            assert TM.refused(mended) is None, report
+        out.append('accepted' if why is None else 'refused: ' + why)
+    return out
+
+
+def rules_111(spec):
+    ideas = [dict(idea, cost=cost) for idea, cost in zip(T1['ideas'], spec['costs'])]
+    assert len(ideas) == 6 and sorted(spec['order']) == ['data', 'money', 'step'], spec
+    for idea, row in zip(ideas, spec['table']):                 # the table of the question is the table of the page, with new costs
+        yes = {True: 'yes', False: 'no'}
+        assert row == [idea['letter'], idea['idea'].replace('’', "'"), '$' + format(idea['cost'], ','), yes[idea['extra_step']], yes[idea['personal_data']]], row
+    def left(rules, limit):
+        return TM.left(ideas, limit=limit if 'money' in rules else None, no_extra_step='step' in rules, no_personal_data='data' in rules)
+    stages = [left(spec['order'][:n], spec['limit']) for n in (1, 2, 3)]
+    assert spec['changed'] != spec['limit'] and stages[2]
+    return [len(stages[0]), len(stages[1]), len(stages[2]), {'set': stages[2]}, len(left(spec['order'], spec['changed']))]
+
+
+def lastday_111(spec):
+    now = datetime.datetime.fromisoformat(spec['now'])
+    assert now.strftime('%H:%M') == '06:00' and WEEK[now.weekday()] == spec['today'], spec
+    reports = []
+    for when, count, shown in spec['reports']:
+        sent = datetime.datetime.fromisoformat(when)
+        assert shown == WEEK[sent.weekday()] + ' ' + sent.strftime('%H:%M'), (when, shown)      # the day that the table names is the day of the date
+        assert sent < now and sent.strftime('%H:%M') not in ('06:00', '00:00') and count >= 1, when
+        reports.append({'when': when, 'count': count})
+    assert [r['when'] for r in reports] == sorted(r['when'] for r in reports) and len(reports) in (5, 6), spec
+    out = []
+    for reading in ('24 hours', 'today', 'yesterday'):
+        on = TM.on_the_list(reports, spec['now'], reading)
+        out += [len(on), sum(r['count'] for r in on)]
+    return out
+
+
+def tally_111(pairs):
+    out = {}
+    for key, n in pairs:
+        out[key] = out.get(key, 0) + n
+    return sorted(out.items())
+
+
+def top_111(pairs):
+    tally = tally_111(pairs)
+    return [key for key, n in tally if n == max(m for key, m in tally)]
+
+
+# What the shop wants, and a program that makes it from a table of reports (block, count, date, time). None: no program can
+WANTS_111 = {
+    'blocktotal': ('the total number of trolleys reported at each block', lambda rs: tally_111((b, c) for b, c, d, t in rs)),
+    'weekday': ('the trolleys reported on each day of the week', lambda rs: tally_111((datetime.date.fromisoformat(d).weekday(), c) for b, c, d, t in rs)),
+    'busyhour': ('the hour of the day with the most reports', lambda rs: top_111((t[:2], 1) for b, c, d, t in rs)),
+    'perdate': ('the number of reports sent on each date', lambda rs: tally_111((d, 1) for b, c, d, t in rs)),
+    'busyblock': ('the block with the most reports', lambda rs: top_111((b, 1) for b, c, d, t in rs)),
+    'largest': ('the largest count in a single report', lambda rs: max(c for b, c, d, t in rs)),
+    'early': ('the total number of trolleys reported at each block before 07:00', lambda rs: tally_111((b, c) for b, c, d, t in rs if t < '07:00')),
+    'late': ('the number of reports sent after 22:00 on each date', lambda rs: tally_111((d, 1) for b, c, d, t in rs if t > '22:00')),
+    'latest': ('for each block, the date and the time of its latest report', lambda rs: sorted((block, max((d, t) for b, c, d, t in rs if b == block)) for block in {r[0] for r in rs})),
+    'blockdate': ('the total number of trolleys reported at each block on each date', lambda rs: tally_111(((b, d), c) for b, c, d, t in rs)),
+    'hourly': ('the number of trolleys reported in each hour of the day', lambda rs: tally_111((t[:2], c) for b, c, d, t in rs)),
+    'full': ('every report with a count above 20, shown in full', lambda rs: sorted(r for r in rs if r[1] > 20)),
+    'branch': ('the branch of the shop that each trolley came from', None),
+    'sender': ('the name of the person who sent each report', None),
+    'owned': ('the number of trolleys that the shop owns', None),
+    'reason': ('the reason why each trolley was left at the block', None),
+}
+TABLE_111 = [('B1', 6, '2026-11-02', '06:55'), ('A1', 25, '2026-11-08', '07:02'), ('A3', 12, '2026-11-03', '19:05'), ('B1', 3, '2026-11-03', '22:40'),
+             ('B2', 2, '2026-11-04', '06:10'), ('A1', 30, '2026-11-04', '23:15'), ('B4', 1, '2026-11-08', '13:30'), ('A3', 21, '2026-11-02', '06:20')]
+OTHER_111 = [['A1', 'A2', 'B3', 'B4'], [1, 5, 20, 21, 40], ['2026-11-01', '2026-11-05', '2026-11-09', '2026-12-25'], ['05:30', '06:59', '07:00', '13:15', '22:00', '22:01', '23:40']]
+
+
+def needed_111(make):
+    """The inputs that an output is made from. An input is needed when a change in that input alone, in one report,
+    can change the output. The output is made from a table of reports and from the table with one value changed."""
+    if make is None:
+        return []
+    base, needed = make(TABLE_111), []
+    for col, name in enumerate(INPUTS_111):
+        changes = False
+        for row in range(len(TABLE_111)):
+            for value in OTHER_111[col]:
+                table = list(TABLE_111)
+                table[row] = table[row][:col] + (value,) + table[row][col + 1:]
+                changes = changes or make(table) != base
+        if changes:
+            needed.append(name)
+    return needed
+
+
+def needs_111(spec):
+    out = []
+    assert len(spec['wants']) == 4 and len({name for name, say in spec['wants']}) == 4, spec
+    for name, say in spec['wants']:
+        words, make = WANTS_111[name]
+        assert words == say, (name, say)                        # the question asks for the output that this program makes
+        needed = needed_111(make)
+        out.append('none of the four' if not needed else 'all four' if len(needed) == 4 else needed[0] if len(needed) == 1 else ', '.join(needed[:-1]) + ' and ' + needed[-1])
+    return out
+
+
+FEEL_111 = ['Residents are happier with their void deck.', 'The driver likes the new list.', 'The shop is pleased with the trial.']
+MODEL_WORDS_111 = {'The average at 07:00 is at most 2.': 'at most 2 on average', 'The average at 07:00 is under 2.': 'under 2 on average', 'No morning has more than 2 trolleys at 07:00.': 'no morning above 2',
+                   'There are fewer trolleys than before.': 'fewer than before', 'Residents are happier with their void deck.': 'residents are happier'}
+
+
+def met_111(text, counts, before):
+    """Whether a week of counts meets one wording of "it worked": True, False, or None when the counts cannot tell."""
+    average = Fraction(sum(counts), len(counts))
+    tests = [
+        (r'The average at 07:00 is at most (\d+)\.', lambda n: average <= n),
+        (r'The average at 07:00 is under (\d+)\.', lambda n: average < n),
+        (r'No morning has more than (\d+) trolleys? at 07:00\.', lambda n: max(counts) <= n),
+        (r'There are fewer trolleys than before\.', lambda: average < before),
+        (r'The average at 07:00 is less than half of the average before\.', lambda: average < Fraction(before, 2)),
+        (r'At least (\d+) mornings? ha(?:s|ve) no trolley at 07:00\.', lambda n: counts.count(0) >= n),
+        (r'The total of the week is under (\d+) trolleys\.', lambda n: sum(counts) < n),
+        (r'At least (\d+) of the 7 mornings have (\d+) trolleys? or fewer at 07:00\.', lambda m, n: sum(1 for c in counts if c <= n) >= m),
+    ]
+    for pattern, test in tests:
+        m = re.fullmatch(pattern, text)
+        if m:
+            return test(*[int(x) for x in m.groups()])
+    assert text in FEEL_111, text
+    return None
+
+
+def done_111(spec):
+    counts, before, lines = spec['counts'], spec['before'], spec['lines']
+    assert len(counts) == 7 and min(counts) >= 0 and len(lines) == 5 and len(set(lines)) == 5 and not (counts == T1['trial'] and before == 6), spec
+    average = Fraction(sum(counts), 7)
+    assert average.denominator == 1, spec
+    words = {True: 'met', False: 'not met', None: 'cannot tell'}
+    out = [int(average)]
+    for text in lines:
+        verdict = words[met_111(text, counts, before)]
+        if text in MODEL_WORDS_111:                              # the five wordings of the printed question: the model of the flat must agree
+            assert TM.verdict(counts, MODEL_WORDS_111[text], before) == verdict, text
+        out.append(verdict)
+    assert spec['ask'] and spec['ask'] == [n + 1 for n, text in enumerate(lines) if text.startswith('The average at 07:00 is at most') or text.startswith('The average at 07:00 is under')], spec
+    for n in spec['ask']:                                        # the largest total of a week that still meets the line: a week is seven counts, here one large and six of 0
+        out.append(max(total for total in range(7 * 60) if met_111(lines[n - 1], [total, 0, 0, 0, 0, 0, 0], before)))
+    return out
+
+
+def sensor_111(spec):
+    limit, top = spec['limit'], spec['top']
+    assert (spec['persons'], limit) != (T1['lift']['persons'], T1['lift']['limit']) and 0 < limit < top and len(spec['readings']) == 5, spec
+    often = {1: 'once a second', 2: 'twice a second', 4: 'four times a second', 10: 'ten times a second'}
+    row = ['whole number', 'kg', 0, top, often[spec['rate']]] if spec['row'] == 'load' else ['whole number', 'no unit', 1, spec['storeys'], 'each time a button is pressed']
+    assert spec['row'] in ('load', 'floor') and limit in spec['readings'] and all(r <= top for r in spec['readings']), spec      # the model knows no reading above the range
+    does = {'go': 'no buzzer', 'overload': 'the buzzer sounds', 'fault': 'outside the range'}
+    return row + [does[TM.lift(reading, limit)] for reading in spec['readings']]
+
+
+def bill_111(spec):
+    people = spec['people']
+    assert (spec['food'], people) != (T1['bill']['food'], T1['bill']['people']) and re.fullmatch(r'\d+\.\d0', spec['food']), spec
+    bill = TM.bill(spec['food'], T1['bill']['service'], T1['bill']['gst'])
+    shares = TM.shares(bill['total'], people)
+    over = shares['over']                                        # cents: above 0 when the rounded shares are more than the bill
+    return [float(bill['service']), float(bill['gst']), float(bill['total']), float(shares['near']), float(shares['near_sum']),
+            'too much' if over > 0 else 'too little' if over < 0 else 'neither', abs(over)]
+
+
+# ----- B1.1.2: the flat prints no code. The model that made its pages (code/moving_model.py) answers each question again -----
+def plan_112(spec):
+    parts = {p: spec['mins'][p] for p in 'ABCDEF'}
+    waits = {p: list(w) for p, w in spec['waits'].items()}
+    assert all(m > 0 and m % 10 == 0 for m in parts.values()) and len(spec['halve']) == 2, spec
+    done, end = MM.finish(parts, waits), MM.together(parts, waits)
+    out = [MM.alone(parts)] + [done[p] for p in 'ABCDEF']
+    out += [MM.together(MM.halved(parts, p), waits) for p in spec['halve']]
+    late, delay = spec['late'], 0
+    assert late not in spec['halve'], spec                     # or the last part would say that halving it changes nothing
+    while MM.together({**parts, late: parts[late] + delay + 10}, waits) == end:
+        delay += 10
+    assert delay > 0 and MM.together({**parts, late: parts[late] + delay + 1}, waits) > end, spec   # one minute more, and the job ends later
+    return out + [delay]
+
+
+def trips_112(spec):
+    row, plate = spec['row'], spec['plate']
+    assert len(row) == 8 and all(0 < box <= plate for box in row), spec
+    records, trips = MM.as_they_come(row, plate)
+    out = []
+    for record in records[2:]:
+        out += ['yes' if record['fits'] else 'no', record['sent'], record['after']]
+    return out + [trips]
+
+
+def grid_112(spec):
+    floors, units = spec['floors'], spec['units']
+    floor, unit = spec['flat']
+    near = MM.neighbours(floor, unit, floors, units)
+    assert len(near) == 4, spec                                # the first flat is inside the block
+    above, below = [n for n in near if n[0] == 'above'][0], [n for n in near if n[0] == 'below'][0]
+    beside = sorted(n[2] for n in near if n[0] == 'beside')
+    assert above[2] == unit and below[2] == unit and all(n[1] == floor for n in near if n[0] == 'beside'), spec
+    out = [above[1], below[1], beside[0], beside[1]]
+    out += [len(MM.neighbours(f, u, floors, units)) for f, u in spec['edge']]
+    return out + [len(MM.with_neighbours(3, floors, units)), len(MM.with_neighbours(4, floors, units))]
+
+
 KINDS = {
     'B2.1.1/ops': ops, 'B2.1.1/assign': assign, 'B2.1.1/shadow': shadow, 'B2.1.1/cents': cents, 'B2.1.1/battery': battery, 'B2.1.1/gostan': gostan_11,
     'B2.1.2/slice': slice_12, 'B2.1.2/find': find_12, 'B2.1.2/bot': bot, 'B2.1.2/nomark': nomark, 'B2.1.2/keep': keep, 'B2.1.2/gostan': gostan_12,
@@ -2733,6 +3003,9 @@ KINDS = {
     'B2.4.5/side': side, 'B2.4.5/tree': tree,
     'B2.5.1/count': count_51, 'B2.5.1/mode': mode_51, 'B2.5.1/append': append_51, 'B2.5.1/greet': greet_51, 'B2.5.1/close': close_51,
     'B2.5.1/steps': steps_51, 'B2.5.1/loops': loops_51, 'B2.5.1/amounts': amounts_51, 'B2.5.1/digits': digits_51, 'B2.5.1/say': say_51,
+    'B1.1.1/spread': spread_111, 'B1.1.1/lost': lost_111, 'B1.1.1/gate': gate_111, 'B1.1.1/rules': rules_111, 'B1.1.1/lastday': lastday_111,
+    'B1.1.1/needs': needs_111, 'B1.1.1/done': done_111, 'B1.1.1/sensor': sensor_111, 'B1.1.1/bill': bill_111,
+    'B1.1.2/plan': plan_112, 'B1.1.2/trips': trips_112, 'B1.1.2/grid': grid_112,
 }
 
 

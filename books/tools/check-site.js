@@ -11,7 +11,8 @@
       the marks, the boxes with a thick edge, and what the boxes add up to (the totals printed on the page).
    4. Every blank can be marked: a kind that the page knows, an answer of the right shape, and traps that
       are wrong answers. In a choice, the right option does not stand out as the longest. A width that is
-      set for a text box is one that the page knows.
+      set for a text box is one that the page knows. Every number box has one width, whatever its answer,
+      so a number has at most 8 characters.
    5. The words follow the rules of the pages: no long dashes, no double spaces, only the two marks that
       the page can draw.
    6. site/sims.js, the printed code written again for the browser, does what the printed Python does:
@@ -106,6 +107,7 @@ function field(where, f, guessOk) {
   if (f.guess && !guessOk) fail(where + ': a guess where marks are given');
   if (f.k === 'num') {
     if (typeof f.a !== 'number') fail(where + ': the answer is not a number');
+    if (String(f.a).length > 8) fail(where + ': the answer ' + f.a + ' has more than 8 characters. Every number box has one width, and a longer answer would not show whole');
     if ((f.lo != null || f.hi != null) && !(f.lo <= f.a && f.a <= f.hi)) fail(where + ': the answer ' + f.a + ' is outside ' + f.lo + ' to ' + f.hi);
     if (f.also && (f.lo == null || !f.d || !Array.isArray(f.also) || f.also.some(r => !(Array.isArray(r) && r.length === 2 && r[0] <= r[1] && (r[1] < f.lo || r[0] > f.hi))))) fail(where + ': the other runs of right answers need a first run, words for the answer, and no overlap');
   } else if (f.k === 'pick') {

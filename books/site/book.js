@@ -36,16 +36,20 @@
   function rich(s) {
     var f = document.createDocumentFragment();
     var code = function (x) { return el('code', x.length <= 18 ? 'whole' : '', x.slice(1, -1)); }; // a short piece of code is not broken at its spaces
+    var plain = function (to, x) { // a door such as #03-02 is not broken at its hyphen
+      x.split(/(#\d\d-\d{2,3})/).forEach(function (y, i) { if (y) to.appendChild(i % 2 ? el('span', 'nb', y) : document.createTextNode(y)); });
+    };
     String(s).split(/(`[^`]+`|\*\*[^*]+\*\*)/).forEach(function (bit) {
       if (!bit) return;
       if (bit.charAt(0) === '`') f.appendChild(code(bit));
       else if (bit.slice(0, 2) === '**') { // bold, which may hold code
         var b = el('strong');
         bit.slice(2, -2).split(/(`[^`]+`)/).forEach(function (x) {
-          if (x) b.appendChild(x.charAt(0) === '`' ? code(x) : document.createTextNode(x));
+          if (!x) return;
+          if (x.charAt(0) === '`') b.appendChild(code(x)); else plain(b, x);
         });
         f.appendChild(b);
-      } else f.appendChild(document.createTextNode(bit));
+      } else plain(f, bit);
     });
     return f;
   }
@@ -412,7 +416,7 @@
       input.autocomplete = 'off';
       input.setAttribute('autocapitalize', 'off');
       input.spellcheck = false;
-      if (f.k === 'num') { input.inputMode = signed(u.item) ? 'text' : 'decimal'; if (String(f.a).length > 5) input.className = 'long'; }
+      if (f.k === 'num') input.inputMode = signed(u.item) ? 'text' : 'decimal';   // one width for every number: a longer box would say that its answer is a long one
       if (f.k === 'seq' || f.k === 'own') input.className = 'wide';
       if (f.k === 'text') { // room for the longest answer that is expected, right or wrong, so that the width does not give the answer away
         var most = Math.max.apply(null, f.a.concat(f.d ? [f.d] : [], (f.t || []).map(function (t) { return String(t.v); })).map(function (a) { return a.length; }));
