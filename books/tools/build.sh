@@ -30,6 +30,7 @@ python3 code/make_b2_0405_data.py       # flat B2.4.5: runs the printed function
 python3 code/make_b2_04_party_data.py   # the block party of B2.4: the trails, the rows and the listings of the mixed review
 python3 code/make_b2_0501_data.py       # flat B2.5.1: the count, the chat and the packets as files, each program in a folder of its own, in both languages
 python3 code/make_b2_05_party_data.py   # the block party of B2.5, the mixed review of the whole block: the time capsule and its listings, in both languages
+python3 code/make_b1_0101_data.py       # flat B1.1.1: the counts of trolleys, the reports, the ideas, the lift, the bill and the meeting day, each checked against its model
 sh tools/get-fonts.sh                   # the open fonts, checked by checksum
 
 # The plans are read from blueprint/, so the root of every Typst run is the books folder.
