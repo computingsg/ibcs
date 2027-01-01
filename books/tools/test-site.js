@@ -30,6 +30,8 @@
 //      nothing for wrong answers; three right in a row are counted; the place is kept over a reload; the numbers
 //      go round; a listing opens and changes between Python and Java on the whole page
 //   9. a marked question of the stairs links to the fresh questions of its kind
+// With "cases" it types what tools/cases.json holds for questions whose marking was mended: right answers in more
+// than one form, a common slip and an edge. The page must turn down the blanks that the file names, and no other.
 // With "labs" it walks both labs to the end, with wrong taps on the way, and compares what the page says with
 // what the searches and sorts do.
 // With "uml" it draws every class box that the pages of Blk B3 print, and objects, names with arrows and single
@@ -80,7 +82,8 @@ const wrong = f => f.k === 'pick' ? String(f.o.findIndex((o, i) => !f.a.includes
 const trapText = (f, t) => Array.isArray(t.v) ? t.v.join(' ') : String(t.v);
 // the words that the page shows for a text of the data: as rich() in site/book.js reads it, code first and then bold
 const plain = s => String(s).split(/(`[^`]+`|\*\*[^*]+\*\*)/).map(bit => /^`[^`]+`$/.test(bit) ? bit.slice(1, -1) : /^\*\*[^*]+\*\*$/.test(bit) ? bit.slice(2, -2).replace(/`/g, '') : bit).join('');
-const exactSays = c => (c.lists ? ' · ' + c.lists + (c.lists === 1 ? ' row' : ' rows') + ' typed as a list, with brackets and quotes: right' : '') + (c.nearly ? ' · ' + c.nearly + (c.nearly === 1 ? ' answer' : ' answers') + ' without capitals and spaces: nearly' : '') + (c.curly ? ' · ' + c.curly + (c.curly === 1 ? ' answer' : ' answers') + ' in curly quotes: right' : '') +
+const exactSays = c => (c.others ? ' · ' + c.others + ' other right ' + (c.others === 1 ? 'row' : 'rows') : '') + (c.commas ? ' · ' + c.commas + ' numbers with a comma in the wrong place, or with spaces for commas' : '') +
+  (c.steps ? ' · ' + c.steps + ' numbers at, between and outside the steps of a range' : '') + (c.mixed ? ' · ' + c.mixed + ' programs in two languages: the gap that changes the language is turned down' : '') + (c.lists ? ' · ' + c.lists + (c.lists === 1 ? ' row' : ' rows') + ' typed as a list, with brackets and quotes: right' : '') + (c.nearly ? ' · ' + c.nearly + (c.nearly === 1 ? ' answer' : ' answers') + ' without capitals and spaces: nearly' : '') + (c.curly ? ' · ' + c.curly + (c.curly === 1 ? ' answer' : ' answers') + ' in curly quotes: right' : '') +
   (c.codes ? ' · ' + c.codes + (c.codes === 1 ? ' line' : ' lines') + ' of code in small letters: nearly' : '') + (c.lows ? ' · ' + c.lows + (c.lows === 1 ? ' trap' : ' traps') + ' of a line of code in small letters: its hint' : '') + (c.spaced ? ' · ' + c.spaced + (c.spaced === 1 ? ' line' : ' lines') + ' of code with other spaces: right' : '') +
   (c.joined ? ' · ' + c.joined + ' with two words run together: wrong' : '') + (c.split ? ' · ' + c.split + ' with a space inside a sign: wrong' : '') + (c.quoted ? ' · ' + c.quoted + ' with a space put inside quotes: wrong' : '') +
   (c.umlSpaced ? ' · ' + c.umlSpaced + ' lines of a class box with other spaces round colons, or with none: right' : '') + (c.umlWrong ? ' · ' + c.umlWrong + ' with a space inside a name, as words that are no line, or as a trap with a real minus sign or a dash for its minus: wrong, each with its hint' : '');
@@ -89,6 +92,14 @@ const NEARLY_CODE = 'Nearly. In code the capital letters count. Check each one.'
 const NEARLY_SPACE = 'Nearly. Check the spaces. They count between two words, inside quotes, and inside a sign such as !=.';   // as in site/book.js
 const NEARLY_UML = 'Nearly. In a class box the capital letters count. Check each one.';   // as in site/book.js, for a typed line of a class box
 const NEARLY_UML_SPACE = 'Nearly. Check the spaces: a space inside a name or a type cuts it in two.';   // as in site/book.js
+const WHOLE = 'The answer here is a whole number.';   // as in site/book.js
+const COMMAS = 'Check the commas. One stands before each group of three digits, as in 1,250. You may leave them out.';   // as in site/book.js
+const MIXED = {   // as in site/book.js
+  p: 'That is Java, and the rest of your program is in Python. One program is written in one language.',
+  j: 'That is Python, and the rest of your program is in Java. One program is written in one language.'
+};
+// a right form of a gap in one language: p (Python), j (Java) or b (right in both)
+const formIn = (f, letter) => f.k === 'num' ? Object.keys(f.in).find(v => f.in[v] === letter) : f.a[f.in.indexOf(letter)];
 const QUOTED = /("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/;   // text in quotes, for split()
 const fieldsOf = item => { const out = []; item.parts.forEach((p, pi) => p.mk.forEach((mk, mi) => (mk.f || []).forEach((f, fi) => out.push({ fk: pi + '.' + mi + '.' + fi, key: pi + '.' + mi, f, mk })))); return out; };
 const sel = id => '[id="' + id + '"]';
@@ -271,6 +282,70 @@ async function trapsAndWrongs(page, items, count) {
       if (await page.locator(sel(id) + ' .fld.no').count()) throw new Error(id + ' ' + x.fk + ': the row typed as a list was marked wrong');
       count.lists = (count.lists || 0) + 1;
       await page.locator(sel(id) + ' .btn.link').click();
+    }
+    // a row with more than one right answer: each of them earns the mark
+    for (const x of all) for (const row of (x.f.or || [])) {
+      for (const y of all) await type(page, id, y, right(y.f));
+      await type(page, id, x, row.join(', '));
+      await page.locator(sel(id) + ' .btn.check').click();
+      if (await page.locator(sel(id) + ' .fld.no').count()) throw new Error(id + ' ' + x.fk + ': the other right row ' + row.join(', ') + ' was marked wrong');
+      count.others = (count.others || 0) + 1;
+      await page.locator(sel(id) + ' .btn.link').click();
+    }
+    // numbers. A comma in the wrong place is refused, and the page says where commas stand. A space in place of the comma is
+    // right. Where whole things are counted, and on a display that goes up in steps, both ends of a range are right, a
+    // number between two steps is refused with its hint, and so is the next step outside the range
+    const numbers = all.filter(x => x.f.k === 'num');
+    const tryOne = async (x, v, ok, hint, what) => {
+      for (const y of all) await type(page, id, y, right(y.f));
+      await type(page, id, x, v);
+      await page.locator(sel(id) + ' .btn.check').click();
+      const no = await page.locator(sel(id) + ' .fld.no').count(), hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
+      if (ok && no) throw new Error(id + ' ' + x.fk + ': "' + v + '" was marked wrong (' + what + ')');
+      if (!ok && !no) throw new Error(id + ' ' + x.fk + ': "' + v + '" was marked right (' + what + ')');
+      if (!ok && hint && !hints.includes(hint)) throw new Error(id + ' ' + x.fk + ': "' + v + '" did not bring up its hint (' + what + '): ' + JSON.stringify(hints));
+      if (ok) await page.locator(sel(id) + ' .btn.link').click(); else await again();
+    };
+    const long = numbers.find(x => /^\d{2,}$/.test(String(x.f.a))), thousands = numbers.find(x => /^\d{4,}$/.test(String(x.f.a)) && !x.f.in);
+    if (long) { await tryOne(long, String(long.f.a).replace(/(\d)$/, ',$1'), false, COMMAS, 'a comma in the wrong place'); count.commas = (count.commas || 0) + 1; }
+    if (thousands) { await tryOne(thousands, commas(thousands.f.a).replace(/,/g, ' '), true, null, 'spaces in place of its commas'); count.commas = (count.commas || 0) + 1; }
+    for (const x of numbers) if (x.f.step) {
+      const f = x.f, runs = (f.lo != null ? [[f.lo, f.hi]] : [[f.a, f.a]]).concat(f.also || []), isRight = v => runs.some(r => r[0] <= v && v <= r[1]);
+      const say = v => { const t = (f.t || []).find(y => y.v === v); return t ? plain(t.say) : null; }, tidy = v => String(Math.round(v * 1e6) / 1e6);
+      for (const [lo, hi] of runs) {
+        if (hi > lo || runs.length === 1) { const v = +tidy(lo + f.step / 2); await tryOne(x, String(v), false, say(v) || plain(f.stepsay || WHOLE), 'a number between two steps'); count.steps = (count.steps || 0) + 1; }
+        for (const end of [lo, hi]) if (Math.abs(end) < 1e7 && !f.in) { await tryOne(x, String(end), true, null, 'an end of the range'); count.steps++; }
+        for (const out of [lo - f.step, hi + f.step]) { const v = +tidy(out); if (!isRight(v) && Math.abs(v) < 1e7) { await tryOne(x, String(v), false, say(v), 'one step outside the range'); count.steps++; } }
+      }
+    }
+    // gaps that belong to one program. All in Java is right, as all in Python is. With one gap in the other language, the
+    // gaps that most of the program agrees with are right, and the page says of the other one that it changes the language
+    const programs = {};
+    all.forEach(x => { if (x.f.prog != null) (programs[x.f.prog] = programs[x.f.prog] || []).push(x); });
+    for (const name of Object.keys(programs)) {
+      const gaps = programs[name], rest = all.filter(y => !gaps.includes(y));
+      for (const y of rest) await type(page, id, y, right(y.f));
+      for (const x of gaps) await type(page, id, x, formIn(x.f, 'j') || formIn(x.f, 'b'));
+      await page.locator(sel(id) + ' .btn.check').click();
+      if (await page.locator(sel(id) + ' .fld.no').count()) throw new Error(id + ': the program "' + name + '" all in Java was marked wrong');
+      await page.locator(sel(id) + ' .btn.link').click();
+      for (const odd of gaps) for (const [main, other] of [['p', 'j'], ['j', 'p']]) {
+        if (!formIn(odd.f, other)) continue;
+        const letters = gaps.map(x => x === odd ? other : formIn(x.f, main) ? main : 'b');
+        if (!letters.includes(main)) continue;
+        const n = l => letters.filter(y => y === l).length, kept = n('p') === n('j') ? letters.find(l => l !== 'b') : n('p') > n('j') ? 'p' : 'j';
+        const wrong = gaps.filter((x, i) => letters[i] !== 'b' && letters[i] !== kept);
+        for (const y of rest) await type(page, id, y, right(y.f));
+        for (let i = 0; i < gaps.length; i++) await type(page, id, gaps[i], formIn(gaps[i].f, letters[i]));
+        await page.locator(sel(id) + ' .btn.check').click();
+        const no = await page.locator(sel(id) + ' .fld.no [data-fk]').evaluateAll(l => l.map(e => e.getAttribute('data-fk'))), hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
+        if (no.join() !== wrong.map(x => x.fk).join()) throw new Error(id + ': in the program "' + name + '" with ' + letters.join('') + ' the page turned down ' + (no.join() || 'nothing') + ', not ' + wrong.map(x => x.fk).join());
+        if (!hints.includes(plain((wrong[0].f.mix || MIXED)[kept]))) throw new Error(id + ': in the program "' + name + '" with ' + letters.join('') + ' the page did not say which language the rest is in: ' + JSON.stringify(hints));
+        count.mixed = (count.mixed || 0) + 1;
+        await page.locator(sel(id) + ' .btn.show').click();
+        if ((await page.locator(sel(id) + ' .fld.no [data-fk]').evaluateAll(l => l.map(e => e.getAttribute('data-fk')))).join() !== wrong.map(x => x.fk).join()) throw new Error(id + ': with the answers shown, the gap in the other language is not the one marked wrong');
+        await page.locator(sel(id) + ' .btn.link').click();
+      }
     }
     for (const x of all) if (x.f.k === 'own') {
       for (const y of all) await type(page, id, y, right(y.f));
@@ -1340,8 +1415,36 @@ async function narrow(page, name) {
       ' px or more · ' + count.slides + ' of ' + count.views + ' views slide in their frames, and the keyboard slides them · least contrast ' + count.contrast.toFixed(1) + ' to 1');
   }
 
+  // ---------- typed cases for questions whose marking was mended ----------
+  async function cases() {
+    const list = JSON.parse(fs.readFileSync(path.join(__dirname, 'cases.json'), 'utf8')).cases;
+    let runs = 0;
+    for (const c of list) {
+      const unit = (INDEX.open.concat(INDEX.parties || [])).find(o => o.code === c.at);
+      if (!unit) throw new Error('cases: ' + c.at + ' is not open');
+      const item = itemsOf(JSON.parse(fs.readFileSync(path.join(DATA, unit.door.toLowerCase() + '.json'), 'utf8'))).find(x => x[0] === c.item);
+      if (!item) throw new Error('cases: ' + c.at + ' has no ' + c.item);
+      const all = fieldsOf(item[1]), page = await open('?u=' + c.at), id = c.item;
+      if (await page.locator(sel(id) + '.done').count()) throw new Error('cases: ' + c.at + ' ' + id + ' is marked before anything is typed');
+      for (const run of c.runs) {
+        const where = c.at + ' ' + id + ', ' + run.is + ' (' + Object.values(run.type).join(' · ') + ')';
+        for (const fk of Object.keys(run.type).concat(run.wrong || [])) if (!all.some(x => x.fk === fk)) throw new Error(where + ': there is no blank ' + fk);
+        for (const x of all) await type(page, id, x, run.type[x.fk] != null ? run.type[x.fk] : right(x.f));
+        await page.locator(sel(id) + ' .btn.check').click();
+        const no = await page.locator(sel(id) + ' .fld.no [data-fk]').evaluateAll(l => l.map(e => e.getAttribute('data-fk'))), hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
+        if (no.join() !== (run.wrong || []).join()) throw new Error(where + ': the page turned down ' + (no.join() || 'nothing') + ', not ' + ((run.wrong || []).join() || 'nothing'));
+        if (run.hint && !hints.includes(plain(run.hint))) throw new Error(where + ': its hint did not show: ' + JSON.stringify(hints));
+        if (no.length) await page.locator(sel(id) + ' .btn.show').click();
+        await page.locator(sel(id) + ' .btn.link').click();
+        runs++;
+      }
+      await page.context().close();
+    }
+    console.log('cases     ' + runs + ' answers typed in ' + list.length + ' questions: each is taken or turned down as tools/cases.json says');
+  }
+
   const asked = process.argv.slice(2).map(a => a.toUpperCase());
-  const ALONE = ['FRESH', 'LABS', 'PHONE', 'UML'];                     // these ask for that test alone ("fresh" for all flats or for the ones named)
+  const ALONE = ['FRESH', 'LABS', 'PHONE', 'UML', 'CASES'];                     // these ask for that test alone ("fresh" for all flats or for the ones named)
   const only = ALONE.some(a => asked.includes(a));
   const named = asked.filter(a => !ALONE.includes(a));
   const wanted = code => only ? false : !asked.length || asked.includes(code);
@@ -1350,6 +1453,7 @@ async function narrow(page, name) {
     if (asked.includes('LABS') || !asked.length) await labs();
     if (asked.includes('PHONE') || !asked.length) await phone();
     if (asked.includes('UML') || !asked.length) await umlKit();
+    if (asked.includes('CASES') || !asked.length) await cases();
     for (const o of INDEX.open) if (wanted(o.code)) await flat(o.code, o.door);
     for (const p of (INDEX.parties || [])) if (wanted(p.code)) await party(p.code, p.door);
     if (wanted('HOME')) await home();

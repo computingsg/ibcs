@@ -66,7 +66,7 @@ const listed = index.open.map(o => o.door.toLowerCase() + '.json').concat((index
 if (!same(dataFiles, listed)) fail('site/data holds ' + dataFiles.join(', ') + ' and index.json opens ' + listed.join(', '));
 
 // ---------- 4 and 5. blanks and words ----------
-const count = { blanks: 0, points: 0, traps: 0, owns: 0, picks: 0, umlLines: 0, umlBlocks: 0, classes: 0, objects: 0, names: 0, lines: 0, diagrams: 0 };
+const count = { steps: 0, rows: 0, progs: 0, blanks: 0, points: 0, traps: 0, owns: 0, picks: 0, umlLines: 0, umlBlocks: 0, classes: 0, objects: 0, names: 0, lines: 0, diagrams: 0 };
 function words(where, text, code) {
   if (typeof text !== 'string') fail(where + ': not text');
   if (/[\u2013\u2014]/.test(text)) fail(where + ': a long dash in "' + text + '"');
@@ -119,6 +119,17 @@ function field(where, f, guessOk) {
     if (String(f.a).length > 8) fail(where + ': the answer ' + f.a + ' has more than 8 characters. Every number box has one width, and a longer answer would not show whole');
     if ((f.lo != null || f.hi != null) && !(f.lo <= f.a && f.a <= f.hi)) fail(where + ': the answer ' + f.a + ' is outside ' + f.lo + ' to ' + f.hi);
     if (f.also && (f.lo == null || !f.d || !Array.isArray(f.also) || f.also.some(r => !(Array.isArray(r) && r.length === 2 && r[0] <= r[1] && (r[1] < f.lo || r[0] > f.hi))))) fail(where + ': the other runs of right answers need a first run, words for the answer, and no overlap');
+    const runs = f.lo != null ? [[f.lo, f.hi]].concat(f.also || []) : [[f.a, f.a]];
+    if (f.about != null && (f.about !== true || f.lo == null || f.step)) fail(where + ': about is true or left out, and it stands on a range that has no step');
+    if (runs.some(r => r[0] < r[1]) && !f.step && !f.about) fail(where + ': a range of right numbers says its step (1 where things are counted), or that it is an estimate ("about")');
+    if (f.step != null) {
+      const on = v => Math.abs(v / f.step - Math.round(v / f.step)) < 1e-6;
+      if (!(f.step > 0)) fail(where + ': the step is a number above 0');
+      if (!on(f.a) || runs.some(r => !on(r[0]) || !on(r[1]))) fail(where + ': the answer, or an end of its range, is not on the step ' + f.step);
+      if ((f.step === 1) === !!f.stepsay) fail(where + ': a step other than 1 needs words for a number between two steps (stepsay), and the step 1 has its own');
+      if (f.stepsay) words(where + ' step', f.stepsay);
+      count.steps++;
+    }
   } else if (f.k === 'pick') {
     count.picks++;
     if (!Array.isArray(f.o) || f.o.length < 2) fail(where + ': a choice needs two options or more');
@@ -158,6 +169,11 @@ function field(where, f, guessOk) {
   } else if (f.k === 'seq') {
     if (!Array.isArray(f.a) || !f.a.length || f.a.some(a => !pageItem(a))) fail(where + ': the answer is not a row of items that the page can match');
     if (f.set != null && f.set !== true) fail(where + ': set is true or left out');
+    if (f.or) {
+      if (!Array.isArray(f.or) || !f.or.length || f.set || !f.d) fail(where + ': the other right rows need words for the answer that say when each is right, and a row whose order counts');
+      f.or.forEach(row => { if (!Array.isArray(row) || !row.length || row.some(x => !pageItem(x)) || same(row.map(norm), f.a.map(norm))) fail(where + ': the other right row ' + JSON.stringify(row) + ' is the first one again, or the page could never match it'); });
+      count.rows += f.or.length;
+    }
   } else if (f.k === 'own') {
     count.owns++;
     if (typeof SIMS[f.sim] !== 'function') fail(where + ': site/sims.js has no "' + f.sim + '"');
@@ -167,13 +183,22 @@ function field(where, f, guessOk) {
     (f.tell.match(/\{(\w+)\}/g) || []).forEach(m => { if (!(m.slice(1, -1) in out)) fail(where + ': "' + f.sim + '" gives no ' + m); });
     words(where + ' tell', f.tell);
   } else fail(where + ': a blank of kind "' + f.k + '"');
+  if ((f.prog != null) !== (f.in != null)) fail(where + ': a gap of a program has its name (prog) and the language of each right form (in)');
+  if (f.prog != null) {
+    const letters = f.k === 'text' && typeof f.in === 'string' ? f.in.split('') : f.k === 'num' && f.step === 1 || f.k === 'num' && f.lo === f.hi ? Object.values(f.in) : null;
+    if (!letters || letters.some(x => !'pjb'.includes(x)) || letters.length !== (f.k === 'text' ? f.a.length : [[f.lo, f.hi]].concat(f.also || []).reduce((n, r) => n + r[1] - r[0] + 1, 0))) fail(where + ': "in" has one letter for each right form: p, j or b');
+    if (f.k === 'num' && Object.keys(f.in).some(v => !((f.lo <= +v && +v <= f.hi) || (f.also || []).some(r => r[0] <= +v && +v <= r[1])))) fail(where + ': "in" names a number that is not right');
+    if (!letters.some(x => x !== 'j') || !letters.some(x => x !== 'p')) fail(where + ': a gap of a program needs a right form in each language');
+    if ((f.k === 'text' ? letters[0] : f.in[String(f.a)]) === 'j') fail(where + ': the first right form of a gap is Python, or right in both');
+    if (f.mix) { if (!same(Object.keys(f.mix).sort(), ['j', 'p'])) fail(where + ': mix has a sentence for p and one for j'); words(where + ' mix', f.mix.p); words(where + ' mix', f.mix.j); }
+  }
   (f.t || []).forEach((t, i) => {
     count.traps++;
     words(where + ' trap ' + i, t.say);
     if (f.k === 'num' && (t.v === f.a || (f.lo != null && f.lo <= t.v && t.v <= f.hi) || (f.also || []).some(r => r[0] <= t.v && t.v <= r[1]))) fail(where + ': the trap ' + t.v + ' is a right answer');
     if (f.k === 'pick' && (f.a.includes(t.v) || !(t.v >= 0 && t.v < f.o.length))) fail(where + ': the trap ' + t.v + ' is not a wrong option');
     if (f.k === 'text' && (f.a.includes(t.v) || formOf(f)(t.v) !== t.v)) fail(where + ': the trap "' + t.v + '" is a right answer, or the page could never match it');
-    if (f.k === 'seq' && (!Array.isArray(t.v) || t.v.some(x => !pageItem(x)) || same(t.v.map(norm), f.a.map(norm)) || (f.set && same(t.v.map(norm).sort(), f.a.map(norm).sort())))) fail(where + ': the trap ' + JSON.stringify(t.v) + ' is the right answer, or the page could never match it');
+    if (f.k === 'seq' && (!Array.isArray(t.v) || t.v.some(x => !pageItem(x)) || [f.a].concat(f.or || []).some(row => same(t.v.map(norm), row.map(norm))) || (f.set && same(t.v.map(norm).sort(), f.a.map(norm).sort())))) fail(where + ': the trap ' + JSON.stringify(t.v) + ' is the right answer, or the page could never match it');
     if (f.k === 'num' && typeof t.v !== 'number') fail(where + ': the trap ' + JSON.stringify(t.v) + ' is not a number');
     if (f.k === 'own') fail(where + ': a row of the learner\'s own takes no traps');
   });
@@ -231,6 +256,14 @@ function item(where, it, marks, party) {
     });
     sum += p.m;
   });
+  // Gaps of one program are in one language. A question with two gaps or more that take both languages says so of each: the gap
+  // belongs to a program (prog), or it stands alone (alone), such as one line for each of three sentences
+  const gaps = [].concat(...it.parts.map(p => [].concat(...p.mk.map(mk => mk.f || [])))), names = {};
+  gaps.forEach(f => { if (f.prog != null) (names[f.prog] = names[f.prog] || []).push(f); });
+  Object.keys(names).forEach(n => { count.progs++; if (names[n].length < 2) fail(where + ': the program "' + n + '" has one gap only, so there is nothing to keep in one language'); });
+  const both = gaps.filter(f => f.prog != null || (/Python/.test(f.d || '') && /Java/.test(f.d || '')));
+  gaps.forEach(f => { if (f.alone != null && (f.alone !== true || f.prog != null)) fail(where + ': alone is true or left out, and a gap of a program does not stand alone'); });
+  if (both.length > 1) both.forEach(f => { if (f.prog == null && !f.alone) fail(where + ', "' + f.l + '": it takes Python and Java, as another gap of this question does. Say that they belong to one program (prog and in), or that each stands alone (alone: true)'); });
   if (marks != null && sum !== marks) fail(where + ': the parts carry ' + sum + ' marks, not ' + marks);
   return sum;
 }

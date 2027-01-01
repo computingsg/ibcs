@@ -445,7 +445,7 @@
           part('The second sheet is ' + f + ' times longer. The work is', [[num('about', f * f, [
             [f, 'That is how the work of an O(n) loop grows. Divide your second count by your first.'],
             [2 * f, 'Divide your second count by your first.']
-          ], { lo: f * f, hi: Math.ceil(ratio * 100) / 100, u: 'times more', d: 'about ' + f * f })]],
+          ], { lo: f * f, hi: Math.ceil(ratio * 100) / 100, about: true, u: 'times more', d: 'about ' + f * f })]],
             { why: nf(c2) + ' ÷ ' + nf(c1) + ' is about ' + ratio.toFixed(1) + '. For O(n²), ' + f + ' times the dishes means about ' + f + ' × ' + f + ' = ' + f * f + ' times the work.' })]
       };
     }
@@ -470,7 +470,7 @@
     else {
       why = 'Each time n doubles, the steps grow about 4 times: O(n²). For n = ' + nf(next) + ': about 4 × ' + nf(last) + ' = ' + nf(4 * last) + (p.half ? '. The exact count is ' + nf(next) + ' × ' + nf(next - 1) + ' ÷ 2 = ' + nf(exact) + '.' : '.');
       wrong = [[2 * last, 'The steps grew about 4 times each time n doubled, not 2 times.'], [last * last, 'Squared would be O(2ⁿ). Here the steps grow about 4 times.']];
-      if (p.half) more = { lo: 4 * last, hi: exact, d: 'about ' + nf(4 * last) };
+      if (p.half) more = { lo: 4 * last, hi: exact, step: 1, d: 'about ' + nf(4 * last) };   // steps are counted, so only a whole number is right
     }
     var growWrong = { one: [], log: [['double', 'From ' + nf(v[0]) + ' to ' + nf(v[1]) + ' is not double. Subtract instead of dividing: the same amount is added each time.'], ['stay the same', 'The steps do change: by the same small amount each time.']],
       line: [['grow 4 times', nf(v[1]) + ' ÷ ' + nf(v[0]) + ' is 2, not 4.'], ['go up by a fixed amount', 'From ' + nf(v[0]) + ' to ' + nf(v[1]) + ' adds ' + nf(v[1] - v[0]) + ', and the next doubling adds ' + nf(v[2] - v[1]) + '. The amount is not fixed.']],
@@ -787,7 +787,7 @@
           : st.act === 'right' ? ', and it went right, so the target is bigger' : ', and it went left, so the target is smaller');
       }).join('; ');
       var options = ['bigger than ' + items[first], 'smaller than ' + items[first]], bigger = target > items[first];
-      var range2 = found ? null : { lo: mine[0], hi: mine[1], d: runsSay(runs) };
+      var range2 = found ? null : { lo: mine[0], hi: mine[1], step: 1, d: runsSay(runs) };
       if (others.length) range2.also = others;
       return {
         spec: { items: items, reads: res.reads, returned: res.index },
@@ -5944,7 +5944,7 @@
       var set = SETS51[(n - 1) % SETS51.length], file = FILES51[(n - 1 + Math.floor((n - 1) / SETS51.length)) % FILES51.length], number = r.pick(NUMBERS51), texts = r.sample(TEXTS51, 2);
       var name = function (what) { return what === 'writeNumber' ? number : what === 'read' ? texts[0] : texts[1]; };   // the line that is read and the text that is written have names of their own
       var lines = set.map(function (what) { return SAY51[what](file, name(what)); });
-      var blanks = sameWidth(lines.map(function (s) { return typedCode(s.say, s.forms, (s.last || []).concat(either51(s.wrong)), s.py + ' (Python) or ' + s.jv + ' (Java)'); }));
+      var blanks = sameWidth(lines.map(function (s) { var f = typedCode(s.say, s.forms, (s.last || []).concat(either51(s.wrong)), s.py + ' (Python) or ' + s.jv + ' (Java)'); f.alone = true; return f; }));   // each sentence is a line of its own, not one program
       return {
         spec: { lines: set.map(function (what) { return [what, file, name(what)]; }) },
         stem: [P('Write one line of code for each sentence, in your language. A reader is kept in `reader` and a writer in `writer`, as in the worked program. In Java the reader is a `BufferedReader` and the writer a `FileWriter`. Capital letters count, as they do in a program. Extra spaces do not.')],

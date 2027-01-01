@@ -209,8 +209,9 @@
     var t = String(raw == null ? '' : raw).trim().replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'"); // a phone types curly quotes
     if (t === '') return null;
     if (f.k === 'num') {
-      t = t.replace(/[\s,]/g, '').replace(/[\u2212\u2013\u2014]/g, '-');   // a minus sign, or the dash that a phone's keyboard may put for it
-      return /^-?\d+(\.\d+)?$/.test(t) ? parseFloat(t) : NaN;
+      t = t.replace(/[\u2212\u2013\u2014]/g, '-').replace(/^-\s+/, '-');   // a minus sign, or the dash that a phone's keyboard may put for it
+      // a comma, or a space, may stand before each group of three digits, and nowhere else: 1,250 is a number, and 12,50 and 1 2 are not
+      return /^-?(\d+|\d{1,3}(,\d{3})+|\d{1,3}(\s\d{3})+)?(\.\d+)?$/.test(t) && /\d/.test(t) ? parseFloat(t.replace(/[\s,]/g, '')) : NaN;
     }
     if (f.k === 'pick') return parseInt(t, 10);
     if (f.k === 'text' && f.code) return codeForm(f.uml && window.SSBD_UML ? window.SSBD_UML.plain(t) : t);   // a line of code, or of a class box (uml): capital letters count, and so do the spaces that code needs
@@ -225,27 +226,59 @@
     if (Array.isArray(a)) return Array.isArray(b) && a.length === b.length && a.every(function (x, i) { return String(x).toLowerCase() === String(b[i]).toLowerCase(); });
     return a === b;
   }
+  var WHOLE = 'The answer here is a whole number.';
+  var COMMAS = 'Check the commas. One stands before each group of three digits, as in 1,250. You may leave them out.';
   function sorted(row) { // a row whose order does not count: capital letters must not change the order
     return row.map(function (x) { return String(x).toLowerCase(); }).sort();
   }
+  // Where things are counted only whole numbers are right (step 1), and a display with two places shows hundredths (step 0.01)
+  function onStep(f, v) { var n = v / f.step; return Math.abs(n - Math.round(n)) < 1e-6; }
   function judge(f, raw) { // { ok, hint }
-    var v = norm(f, raw), ok = false;
+    var v = norm(f, raw), ok = false, hint = null;
     if (v === null) return { blank: true };
     if (f.k === 'num') {
-      if (isNaN(v)) return { ok: false, hint: 'Type a number only, such as ' + (f.a > 999 ? '1,250' : '12') + '.' };
+      if (isNaN(v)) return { ok: false, hint: String(raw).indexOf(',') >= 0 ? COMMAS : 'Type a number only, such as 12.' };
       ok = f.lo != null ? (v >= f.lo && v <= f.hi) || (f.also || []).some(function (run) { return v >= run[0] && v <= run[1]; }) : v === f.a;
+      if (f.step && !onStep(f, v)) { ok = false; hint = f.stepsay || WHOLE; }
     } else if (f.k === 'pick') ok = f.a.indexOf(v) >= 0;
     else if (f.k === 'text') ok = f.a.indexOf(v) >= 0;
     else if (f.k === 'own') return judgeOwn(f, v);
-    else ok = f.set ? same(sorted(v), sorted(f.a)) : same(v, f.a);
-    var hint = null;
+    else ok = f.set ? same(sorted(v), sorted(f.a)) : [f.a].concat(f.or || []).some(function (row) { return same(v, row); });   // "or": other rows that are right too
     if (!ok) (f.t || []).forEach(function (t) { if (f.set ? same(sorted(t.v), sorted(v)) : same(t.v, v)) hint = t.say; });
     if (!ok && !hint && f.exact && f.a.some(function (a) { return loose(a) === loose(v); })) hint = NEARLY;
     if (!ok && !hint && f.code && f.a.some(function (a) { return a.toLowerCase() === v.toLowerCase(); })) hint = f.uml ? NEARLY_UML : NEARLY_CODE;   // only capital letters differ
     if (!ok && !hint && f.code && f.a.some(function (a) { return a.replace(/\s+/g, '') === v.replace(/\s+/g, ''); })) hint = f.uml ? NEARLY_UML_SPACE : NEARLY_SPACE;   // only spaces differ
     if (!ok && !hint && f.code) (f.t || []).forEach(function (t) { if (!hint && loose(t.v) === loose(v)) hint = t.say; });   // a trap of a line of code is also met without its capital letters
     if (!ok && !hint && f.uml && window.SSBD_UML && !window.SSBD_UML.parse(String(raw))) hint = window.SSBD_UML.NOT_A_LINE;   // not a line of a class box at all: say how a line reads
+    if (!ok && !hint && f.k === 'seq' && /\d,\d{3}(?!\d)/.test(String(raw)) && f.a.some(function (x) { return /^-?\d{4,}$/.test(x); })) hint = 'In a row, type a long number without its comma: 5000, not 5,000.';
     return { ok: ok, hint: hint };
+  }
+  // Gaps that belong to one program are one answer, so they are in one language. "prog" names the program. "in" says of each right
+  // form whether it is Python (p), Java (j) or right in both (b). The language is that of a gap that has its mark already, and
+  // else the one that most of the right gaps are in, or the first of them. A gap in the other language is not yet right.
+  var MIXED = {
+    p: 'That is Java, and the rest of your program is in Python. One program is written in one language.',
+    j: 'That is Python, and the rest of your program is in Java. One program is written in one language.'
+  };
+  function langOf(f, raw) {
+    var v = norm(f, raw), l = f.k === 'num' ? f['in'][String(v)] : f['in'].charAt(f.a.indexOf(v));
+    return l === 'p' || l === 'j' ? l : '';
+  }
+  function judgeItem(item, st) { // what the page says of every blank of a question: { the blank's key: { ok, hint } }
+    var out = {}, progs = {};
+    item.parts.forEach(function (p, pi) { p.mk.forEach(function (mk, mi) { (mk.f || []).forEach(function (f, fi) {
+      var key = pi + '.' + mi, fk = key + '.' + fi, raw = st.v && st.v[fk] != null ? st.v[fk] : '', had = st.st ? st.st[key] : '';
+      out[fk] = judge(f, raw);
+      var l = f.prog && out[fk].ok ? langOf(f, raw) : '';
+      if (!l) return;
+      var g = progs[f.prog] || (progs[f.prog] = { kept: '', first: l, p: [], j: [] });
+      if (had === 'r' || had === 'f') g.kept = g.kept || l; else g[l].push([fk, f.mix || MIXED]);
+    }); }); });
+    Object.keys(progs).forEach(function (name) {
+      var g = progs[name], main = g.kept || (g.p.length === g.j.length ? g.first : g.p.length > g.j.length ? 'p' : 'j');
+      g[main === 'p' ? 'j' : 'p'].forEach(function (x) { out[x[0]] = { ok: false, hint: x[1][main] }; });
+    });
+    return out;
   }
   // a row that the learner made up: the page runs the printed code on it and says what happened
   function judgeOwn(f, v) {
@@ -453,7 +486,7 @@
     var verdict = el('span', 'verdict');
     if (fs) {
       input.disabled = true;
-      var j = judge(f, raw);
+      var j = fs === 's' ? judgeItem(u.item, u.state())[fk] : judge(f, raw);
       if (fs === 'g') {
         add(row, el('span', 'ans hand', (f.k === 'num' ? 'the count: ' : 'the answer: ') + answerOf(f)));
       } else if (j.ok) {
@@ -675,10 +708,11 @@
     if (!st.bad) st.bad = {};
     st.last = {};
     st.checks = (st.checks || 0) + 1;
+    var all = judgeItem(u.item, st);
     autoKeys(u.item).forEach(function (k) {
       var key = k[0], mk = k[1];
       if (st.st[key]) return;
-      var res = mk.f.map(function (f, fi) { return judge(f, st.v ? st.v[key + '.' + fi] : ''); });
+      var res = mk.f.map(function (f, fi) { return all[key + '.' + fi]; });
       if (res.some(function (r) { return r.blank; })) { blank++; res.forEach(function (r, fi) { if (!r.blank && !isGuess(mk)) st.last[key + '.' + fi] = r; }); return; }
       if (isGuess(mk)) { st.st[key] = 'g'; return; }
       res.forEach(function (r, fi) { st.last[key + '.' + fi] = r; });

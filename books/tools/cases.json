@@ -1,0 +1,258 @@
+{
+ "note": "What a learner may type in questions whose marking was mended: right answers in more than one form, a common slip and an edge. node tools/test-site.js cases types each of them on the page. Blanks that a run does not name get their stored answer. wrong: the blanks that the page must turn down.",
+ "cases": [
+  {
+   "at": "B2.4.2",
+   "item": "q14",
+   "about": "the trace belongs to the function that the learner wrote, and a middle may be rounded up",
+   "runs": [
+    {
+     "type": {
+      "1.0.0": "3, 5, 4",
+      "1.1.0": "4"
+     },
+     "is": "an ordinary right answer"
+    },
+    {
+     "type": {
+      "1.0.0": "4",
+      "1.1.0": "4"
+     },
+     "is": "another right answer: the upper middle"
+    },
+    {
+     "type": {
+      "1.0.0": "3 5"
+     },
+     "is": "a common slip: the search stops too early",
+     "wrong": [
+      "1.0.0"
+     ],
+     "hint": "At index 5 stands 3001. Has the search found 2996 yet?"
+    },
+    {
+     "type": {
+      "1.0.0": "3, 5, 4, 4"
+     },
+     "is": "an edge: one step too many",
+     "wrong": [
+      "1.0.0"
+     ],
+     "hint": "The loop ends as soon as the target is found."
+    }
+   ]
+  },
+  {
+   "at": "B2.5.1",
+   "item": "q8",
+   "about": "three gaps of one program, in one language",
+   "runs": [
+    {
+     "type": {
+      "0.0.0": "line != \"\"",
+      "0.1.0": "int(line)",
+      "0.2.0": "reader.readline()"
+     },
+     "is": "an ordinary right answer: all in Python"
+    },
+    {
+     "type": {
+      "0.0.0": "line != null",
+      "0.1.0": "Integer.parseInt(line)",
+      "0.2.0": "reader.readLine()"
+     },
+     "is": "another right answer: all in Java"
+    },
+    {
+     "type": {
+      "0.0.0": "line != null",
+      "0.1.0": "int(line)",
+      "0.2.0": "reader.readLine()"
+     },
+     "is": "a program that no language can run",
+     "wrong": [
+      "0.1.0"
+     ],
+     "hint": "That is Python, and the rest of your program is in Java. One program is written in one language."
+    },
+    {
+     "type": {
+      "0.0.0": "line",
+      "0.1.0": "int(line.strip())",
+      "0.2.0": "reader.readLine()"
+     },
+     "is": "an edge: one capital letter makes it Java",
+     "wrong": [
+      "0.2.0"
+     ],
+     "hint": "That is Java, and the rest of your program is in Python. One program is written in one language."
+    }
+   ]
+  },
+  {
+   "at": "B2.4.5",
+   "item": "q8",
+   "about": "cans are counted, so only whole numbers are right",
+   "runs": [
+    {
+     "type": {
+      "0.1.0": "112"
+     },
+     "is": "an ordinary right answer"
+    },
+    {
+     "type": {
+      "0.1.0": "110"
+     },
+     "is": "an edge: the smallest"
+    },
+    {
+     "type": {
+      "0.1.0": "117"
+     },
+     "is": "an edge: the largest"
+    },
+    {
+     "type": {
+      "0.1.0": "110.5"
+     },
+     "is": "half a can",
+     "wrong": [
+      "0.1.0"
+     ],
+     "hint": "The answer here is a whole number."
+    },
+    {
+     "type": {
+      "0.1.0": "109"
+     },
+     "is": "one too few",
+     "wrong": [
+      "0.1.0"
+     ]
+    },
+    {
+     "type": {
+      "0.1.0": "118"
+     },
+     "is": "one too many",
+     "wrong": [
+      "0.1.0"
+     ]
+    },
+    {
+     "type": {
+      "0.1.0": "1,10"
+     },
+     "is": "a comma in the wrong place",
+     "wrong": [
+      "0.1.0"
+     ],
+     "hint": "Check the commas. One stands before each group of three digits, as in 1,250. You may leave them out."
+    }
+   ]
+  },
+  {
+   "at": "B2.4.2",
+   "item": "d5",
+   "about": "the longest log is one exact number",
+   "runs": [
+    {
+     "type": {
+      "0.1.0": "1048575"
+     },
+     "is": "an ordinary right answer"
+    },
+    {
+     "type": {
+      "0.1.0": "1,048,575"
+     },
+     "is": "the same number with its commas"
+    },
+    {
+     "type": {
+      "0.1.0": "1000000"
+     },
+     "is": "a log that keeps the promise and is not the longest",
+     "wrong": [
+      "0.1.0"
+     ],
+     "hint": "A log of 1,000,000 lines keeps the promise. Is it the longest that does?"
+    },
+    {
+     "type": {
+      "0.1.0": "1048576"
+     },
+     "is": "an edge: one line too many",
+     "wrong": [
+      "0.1.0"
+     ],
+     "hint": "With 1,048,576 lines the worst case is 21 reads. One line fewer, and 20 are enough."
+    },
+    {
+     "type": {
+      "0.1.0": "10,48,575"
+     },
+     "is": "commas in the wrong places",
+     "wrong": [
+      "0.1.0"
+     ],
+     "hint": "Check the commas. One stands before each group of three digits, as in 1,250. You may leave them out."
+    }
+   ]
+  },
+  {
+   "at": "B2.3.2",
+   "item": "q2",
+   "about": "a stopwatch that shows hundredths",
+   "runs": [
+    {
+     "type": {
+      "1.0.1": "10.25"
+     },
+     "is": "an ordinary right answer"
+    },
+    {
+     "type": {
+      "1.0.1": "10.21"
+     },
+     "is": "an edge: the smallest"
+    },
+    {
+     "type": {
+      "1.0.1": "10.29"
+     },
+     "is": "an edge: the largest"
+    },
+    {
+     "type": {
+      "1.0.1": "10.255"
+     },
+     "is": "a time that the stopwatch cannot show",
+     "wrong": [
+      "1.0.1"
+     ],
+     "hint": "The stopwatch shows hundredths: two places after the point, and no more."
+    },
+    {
+     "type": {
+      "1.0.1": "10.2"
+     },
+     "is": "a time that both tests mark in the same way",
+     "wrong": [
+      "1.0.1"
+     ]
+    },
+    {
+     "type": {
+      "1.0.1": "10.3"
+     },
+     "is": "the other end",
+     "wrong": [
+      "1.0.1"
+     ]
+    }
+   ]
+  }
+ ]
+}

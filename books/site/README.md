@@ -56,10 +56,10 @@ A blank has a kind `k`, a label `l` and an answer `a`:
 
 | `k` | The answer `a` | Also |
 | --- | --- | --- |
-| `num` | A number | `lo` and `hi` for a range that is accepted, `also` for more ranges, `u` for a unit, `d` for how to show it. Every number box has one width, so that a longer box does not say that its answer is a long one: an answer has at most 8 characters |
+| `num` | A number | `lo` and `hi` for a range that is accepted, `also` for more ranges, `u` for a unit, `d` for how to show it. Every number box has one width, so that a longer box does not say that its answer is a long one: an answer has at most 8 characters. A range says which of its numbers are right: `step: 1` takes whole numbers only, another `step` comes with `stepsay`, the hint for a number between two steps, and `about: true` is for an estimate, where every number of the range is right. A comma counts only where it stands before three digits |
 | `pick` | The indexes of the right options | `o`, the options |
 | `text` | The spellings that are accepted | Spaces and capital letters are ignored, unless `exact: true`: then both count, and an answer that differs only in them brings up a hint. `code: true` is for a line of code, which is compared token by token (`codeForm` in `book.js`): capital letters count, and a space counts only between two words, inside quotes and inside a sign such as `!=`. The answers and traps are stored in that form, with a space only where two tokens would run together. A line that differs only in its capital letters brings up a hint, one that differs only in its spaces brings up another, and a trap is also met without its capital letters and spaces. `site/fresh.js` holds the same lines of code as `book.js` for this, and `tools/check-site.js` fails if the two differ, or if a stored line has two words run together. With `uml: true` as well, the line is a line of a class box: a minus sign of any kind is read as the keyboard's, the two hints speak of a class box, a typed line that is not in the notation at all brings up a hint that says how a line reads (`parse` in `uml.js`), every stored answer must be a line that `parse` reads, and the box has the width `w: "line"`, one width for every line. The box is as wide as the longest answer that is expected, right or wrong. `w` (`long` or `wide`) sets the width where the boxes of one question would still differ with their answers, and so give something away |
-| `seq` | A row of items, in order | Typed with spaces or commas between them. Capital letters are ignored, and so are brackets round the row and quotes round an item, so `["red", "blue"]` is read as `red blue`. With `set: true` the order does not count |
+| `seq` | A row of items, in order | Typed with spaces or commas between them. Capital letters are ignored, and so are brackets round the row and quotes round an item, so `["red", "blue"]` is read as `red blue`. With `set: true` the order does not count. `or` holds other rows that are right too, for a question whose own code may be written in more than one way, and then `d` says in words when each is right |
 | `own` | An example of a right row | The learner makes up a row. `sim` names a function in `sims.js`, which runs the printed code on it. `want` is what must come out, and `tell` is the sentence that reports it |
 
 `t` lists traps: wrong answers that we expect, each with the hint that it brings up. `guess: true` marks a
@@ -67,6 +67,14 @@ guess before counting, which earns nothing. `box: true` is a box with a thick ed
 
 Text may use `` `code` `` and `**bold**`, and bold may hold code. Nothing else is read as markup: the page
 builds every piece of text as a text node. An option of a `pick` is plain text, so it may not hold a backtick.
+
+Some questions leave gaps in one program that a learner may write in Python or in Java. Such gaps carry
+`prog`, a name for the program, and `in`, which says for each accepted form whether it is Python (`p`), Java
+(`j`) or both (`b`). The gaps of one `prog` must be in one language: the one of the gaps that already have
+their mark, or else the one that most of the right gaps are in. A gap in the other language loses its mark
+and brings up a hint that says so, which `mix` may put in other words. A gap that takes both languages and
+stands alone says `alone: true`. `tools/check-site.js` fails when a question has two or more gaps that take
+both languages and do not say which of the two they are.
 
 A `table` block with `stack: true` stands each row as a small card on a narrow screen, cell under cell, with
 the column's head above each cell. Ask for it when a cell holds code that a narrow column would cut inside a

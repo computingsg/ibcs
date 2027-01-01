@@ -1179,7 +1179,7 @@
       },
       {
        "t": "p",
-       "x": "In Java the head is `static int seatOf(int[] numbers, int target)`, and the rest follows the binary search on page 2."
+       "x": "In Java the head is `static int seatOf(int[] numbers, int target)`, and the rest follows the binary search of the worked example."
       }
      ]
     },
@@ -1197,6 +1197,12 @@
           "5",
           "4"
          ],
+         "or": [
+          [
+           "4"
+          ]
+         ],
+         "d": "3, 5, 4, or 4 alone when your middle is rounded up",
          "t": [
           {
            "v": [
@@ -1204,7 +1210,29 @@
             "3001",
             "2996"
            ],
-           "say": "Those are the numbers that were read. `mid` is an index: 3, then 5, then 4."
+           "say": "Those are the numbers that were read. `mid` is an index, so write where each one stands."
+          },
+          {
+           "v": [
+            "2996"
+           ],
+           "say": "That is the number that was read. `mid` is an index, so write where it stands."
+          },
+          {
+           "v": [
+            "3",
+            "5"
+           ],
+           "say": "At index 5 stands 3001. Has the search found 2996 yet?"
+          },
+          {
+           "v": [
+            "3",
+            "5",
+            "4",
+            "4"
+           ],
+           "say": "The loop ends as soon as the target is found."
           }
          ]
         }
@@ -1264,8 +1292,13 @@
          "found: return 4"
         ]
        ]
+      },
+      {
+       "t": "p",
+       "x": "That is the trace when `mid` is rounded down, as in the worked example. If your function rounds `mid` up, or starts with `high` at 8, one past the end, it reads index 4 first and finds 2996 at once. Both are right searches."
       }
-     ]
+     ],
+     "rule": "One mark for the trace of your own function, and one for the value that it returns."
     },
     {
      "say": "One change, to count the numbers below 3000",
@@ -1407,7 +1440,7 @@
    "page": 7,
    "parts": [
     {
-     "say": "How long can the log be before the promise breaks?",
+     "say": "The longest log that still keeps the promise",
      "m": 2,
      "mk": [
       {
@@ -1416,7 +1449,17 @@
          "k": "num",
          "l": "linear search",
          "a": 20,
-         "u": "lines"
+         "u": "lines",
+         "t": [
+          {
+           "v": 21,
+           "say": "With 21 lines the worst case is 21 reads, and the clerk has time for 20."
+          },
+          {
+           "v": 19,
+           "say": "That keeps the promise. Is one line more still safe?"
+          }
+         ]
         }
        ]
       },
@@ -1426,21 +1469,34 @@
          "k": "num",
          "l": "binary search",
          "a": 1048575,
-         "lo": 1000000,
-         "hi": 1048575,
          "u": "lines",
-         "d": "1,048,575, about a million",
          "t": [
           {
            "v": 1048576,
-           "say": "With 1,048,576 lines the worst case is 21 reads. The longest log that 20 reads can handle has one line fewer."
+           "say": "With 1,048,576 lines the worst case is 21 reads. One line fewer, and 20 are enough."
+          },
+          {
+           "v": 1000000,
+           "say": "A log of 1,000,000 lines keeps the promise. Is it the longest that does?"
+          },
+          {
+           "v": 524288,
+           "say": "That log keeps the promise. Can 20 reads handle a longer one?"
+          },
+          {
+           "v": 524287,
+           "say": "That log needs at most 19 reads. What can one read more do?"
+          },
+          {
+           "v": 20,
+           "say": "That is the answer for linear search. Each read of a binary search throws half the log away."
           }
          ]
         }
        ]
       }
      ],
-     "why": "Twenty reads can halve a log of 1,048,575 lines down to one line: 2²⁰ is 1,048,576."
+     "why": "One read settles a log of 1 line, two reads 3 lines, three reads 7: each read more doubles the length and adds 1. Twenty reads settle 2²⁰ − 1 = 1,048,575 lines, and a log of 1,048,576 lines can need 21."
     }
    ]
   },
@@ -1559,6 +1615,7 @@
          "a": 138.75,
          "lo": 138,
          "hi": 139,
+         "about": true,
          "u": "hours",
          "d": "138.75, so about 139"
         }
