@@ -1,0 +1,1476 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A1.1.9",
+ "door": "A1-0109",
+ "block": "A1",
+ "floor": 1,
+ "flat": 9,
+ "title": "Cloud services: SaaS, PaaS and IaaS",
+ "level": "SL and HL",
+ "pages": 4,
+ "at": [
+  38,
+  41
+ ],
+ "goals": [
+  "say who looks after each layer in IaaS, PaaS and SaaS",
+  "weigh more control against the work that comes with it",
+  "work out what a busy hour costs, rented or bought",
+  "choose a model for a job, and defend it with facts from the job"
+ ],
+ "can": [
+  "say who looks after what",
+  "weigh control and work",
+  "work out the rent",
+  "defend a choice"
+ ],
+ "marks": {
+  "stairs": 28,
+  "doors": 6,
+  "letters": 3,
+  "flat": 37
+ },
+ "next": "A1.1",
+ "agak": [
+  {
+   "say": "You rent a bare court",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: how many of the four are your job",
+       "a": 3,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "The company looks after the court with its power and water. The tents, the games and the guest list are left."
+  },
+  {
+   "say": "You rent a court with tents, chairs and sound",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: how many of the four are your job",
+       "a": 2,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "The games and the guest list are left."
+  },
+  {
+   "say": "A company runs the whole morning",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: how many of the four are your job",
+       "a": 1,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "The guest list is left. No company can know who is coming."
+  }
+ ],
+ "turn": [
+  {
+   "say": "A court with tents and sound",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "a loudspeaker dies: the job of",
+       "o": [
+        "you",
+        "the company"
+       ],
+       "a": [
+        1
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "The loudspeaker: find its layer in the worked example. Who has it in the third column?"
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "nobody can follow the rules of a game: the job of",
+       "o": [
+        "you",
+        "the company"
+       ],
+       "a": [
+        0
+       ],
+       "t": [
+        {
+         "v": 1,
+         "say": "The rules: find their layer in the worked example. Who has it in the third column?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The sound comes with this court. The games do not."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 39,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Who does the last four jobs",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "2: the security updates",
+         "o": [
+          "Y on both",
+          "Y on IaaS, C on PaaS",
+          "C on IaaS, Y on PaaS",
+          "C on both"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The updates: find the operating system in the worked example. Who looks after it on PaaS?"
+          },
+          {
+           "v": 2,
+           "say": "The updates: on which of the two does the company look after more layers?"
+          },
+          {
+           "v": 3,
+           "say": "The updates: find the operating system in the worked example. Who looks after it on IaaS?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "3: a mistake in the program",
+         "o": [
+          "Y on both",
+          "Y on IaaS, C on PaaS",
+          "C on IaaS, Y on PaaS",
+          "C on both"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The mistake: whose program is it? Does PaaS change that?"
+          },
+          {
+           "v": 2,
+           "say": "The mistake: whose program is it? Does IaaS change that?"
+          },
+          {
+           "v": 3,
+           "say": "The mistake: who wrote the program?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "4: more servers for the rush",
+         "o": [
+          "Y on both",
+          "Y on IaaS, C on PaaS",
+          "C on IaaS, Y on PaaS",
+          "C on both"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The rush: PaaS is a place that runs your code. Who sees to it that the place is big enough?"
+          },
+          {
+           "v": 2,
+           "say": "The rush: on which of the two does the company look after more layers?"
+          },
+          {
+           "v": 3,
+           "say": "The rush: IaaS rents you servers. Who says how many you need?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "5: who may read the phone numbers",
+         "o": [
+          "Y on both",
+          "Y on IaaS, C on PaaS",
+          "C on IaaS, Y on PaaS",
+          "C on both"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The phone numbers: they are part of the guest list. Who has that layer in each column?"
+          },
+          {
+           "v": 2,
+           "say": "The phone numbers: they are part of the guest list. Who has that layer in each column?"
+          },
+          {
+           "v": 3,
+           "say": "The phone numbers: they are part of the guest list. Who has that layer in each column?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the job",
+        "its layer",
+        "on IaaS",
+        "on PaaS"
+       ],
+       "rows": [
+        [
+         "swap a broken disk",
+         "servers",
+         "C",
+         "C"
+        ],
+        [
+         "the security updates",
+         "operating system",
+         "Y",
+         "C"
+        ],
+        [
+         "a mistake in the program",
+         "application",
+         "Y",
+         "Y"
+        ],
+        [
+         "more servers for the rush",
+         "the place that runs the code",
+         "Y",
+         "C"
+        ],
+        [
+         "who may read the phone numbers",
+         "data",
+         "Y",
+         "Y"
+        ]
+       ]
+      }
+     ],
+     "why": "On IaaS you can write a rule that starts servers by itself. It is still you who must write it.",
+     "rule": "One mark for rows 2 and 3, and one for rows 4 and 5.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "What somebody must know for IaaS",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "How to look after an operating system: set it up, keep it up to date and keep it safe. “Run a server” is fine. To program is not enough: you can all do that already."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the model",
+   "keeps": "the page and its five jobs"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 39,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "What you can do",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "1: a page tonight without a program",
+         "o": [
+          "with both",
+          "on PaaS only",
+          "on SaaS only",
+          "with neither"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 1: who writes the program of a page that runs on PaaS?"
+          },
+          {
+           "v": 1,
+           "say": "Row 1: who writes the program of a page that runs on PaaS?"
+          },
+          {
+           "v": 3,
+           "say": "Row 1: what is already there when you open a ready-made form?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "2: change the questions",
+         "o": [
+          "with both",
+          "on PaaS only",
+          "on SaaS only",
+          "with neither"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 2: when you make a form, who types the questions?"
+          },
+          {
+           "v": 2,
+           "say": "Row 2: whose program is the page on PaaS?"
+          },
+          {
+           "v": 3,
+           "say": "Row 2: when you make a form, who types the questions?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "3: a rule of your own",
+         "o": [
+          "with both",
+          "on PaaS only",
+          "on SaaS only",
+          "with neither"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 3: a form does what its maker thought of. Has the maker thought of your tent?"
+          },
+          {
+           "v": 2,
+           "say": "Row 3: which of the two is your own program?"
+          },
+          {
+           "v": 3,
+           "say": "Row 3: which of the two is your own program?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "4: a setting deep in the operating system",
+         "o": [
+          "with both",
+          "on PaaS only",
+          "on SaaS only",
+          "with neither"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 4: find the operating system in the worked example. Who has it on PaaS, and who on SaaS?"
+          },
+          {
+           "v": 1,
+           "say": "Row 4: find the operating system in the worked example. Who has it on PaaS, and who on SaaS?"
+          },
+          {
+           "v": 2,
+           "say": "Row 4: find the operating system in the worked example. Who has it on PaaS, and who on SaaS?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for rows 1 and 2, and one for rows 3 and 4."
+    },
+    {
+     "say": "More control, and its price",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "You have to write the program of the page yourself, and mend it when it fails.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "more control with",
+         "o": [
+          "PaaS",
+          "SaaS"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "With which of the two can you add a rule of your own?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the model",
+   "keeps": "the page and the committee"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Predict",
+   "marks": 4,
+   "page": 39,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The week with one busy hour",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the first hour: servers",
+         "a": 8,
+         "t": [
+          {
+           "v": 7,
+           "say": "The first hour: how many people can 7 servers serve?"
+          },
+          {
+           "v": 80,
+           "say": "The first hour: check the zeros of 4,000 ÷ 500."
+          },
+          {
+           "v": 0.125,
+           "say": "The first hour: divide the people by the 500 that one server can serve."
+          },
+          {
+           "v": 1,
+           "say": "The first hour: how many people can one server serve?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the first hour: hours × servers",
+         "a": 8,
+         "t": [
+          {
+           "v": 9,
+           "say": "The first hour: multiply, do not add."
+          },
+          {
+           "v": 4000,
+           "say": "The first hour: count servers here, not people."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "every other hour: servers",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Every other hour: what do the 40 people see when no server runs?"
+          },
+          {
+           "v": 0.08,
+           "say": "Every other hour: you cannot rent a part of a server here."
+          },
+          {
+           "v": 8,
+           "say": "Every other hour: how many people are there at once now?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "every other hour: hours × servers",
+         "a": 167,
+         "t": [
+          {
+           "v": 168,
+           "say": "Every other hour: the first hour has a row of its own."
+          },
+          {
+           "v": 13.36,
+           "say": "Every other hour: you cannot rent a part of a server here."
+          },
+          {
+           "v": 1336,
+           "say": "Every other hour: how many servers do 40 people need?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the rent for the week, in dollars",
+         "a": 70,
+         "t": [
+          {
+           "v": 175,
+           "say": "That is how many hours of a server you pay for. What does one of them cost?"
+          },
+          {
+           "v": 3.2,
+           "say": "That is the first hour alone."
+          },
+          {
+           "v": 66.8,
+           "say": "That is every hour but the first."
+          },
+          {
+           "v": 67.2,
+           "say": "That is one server for the whole week. What does the first hour need?"
+          },
+          {
+           "v": 537.6,
+           "say": "Do all the servers run for the whole week?"
+          },
+          {
+           "v": 437.5,
+           "say": "Multiply by the $0.40. Do not divide by it."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "hours",
+        "servers",
+        "hours × servers"
+       ],
+       "rows": [
+        [
+         "the first hour",
+         "1",
+         "4,000 ÷ 500 = 8",
+         "8"
+        ],
+        [
+         "every other hour",
+         "167",
+         "1",
+         "167"
+        ]
+       ]
+      }
+     ],
+     "why": "8 + 167 = 175, and 175 × $0.40 = $70.",
+     "rule": "One mark for the four numbers of the table, and one for the rent."
+    },
+    {
+     "say": "The spare servers are forgotten",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the week, in dollars",
+         "a": 537.6,
+         "d": "537.60",
+         "t": [
+          {
+           "v": 70,
+           "say": "The spare servers still run. Who pays for them?"
+          },
+          {
+           "v": 467.6,
+           "say": "That is what the spare servers add. What does the whole week cost?"
+          },
+          {
+           "v": 534.4,
+           "say": "That leaves out the first hour."
+          },
+          {
+           "v": 1344,
+           "say": "That is how many hours of a server you pay for. What does one of them cost?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "8 servers × 168 hours × $0.40 = $537.60."
+    },
+    {
+     "say": "To own the servers",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "servers to buy",
+         "a": 8,
+         "t": [
+          {
+           "v": 1,
+           "say": "To buy: how many servers does the busiest hour need?"
+          },
+          {
+           "v": 9,
+           "say": "To buy: how many servers does the busiest hour need?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "their price, in dollars",
+         "a": 16000,
+         "t": [
+          {
+           "v": 2000,
+           "say": "The price: that is one server."
+          },
+          {
+           "v": 18000,
+           "say": "The price: how many servers does the busiest hour need?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "idle after the first hour",
+         "a": 7,
+         "t": [
+          {
+           "v": 8,
+           "say": "Idle: who serves the 40 people?"
+          },
+          {
+           "v": 1,
+           "say": "Idle: that is how many still have work."
+          },
+          {
+           "v": 0,
+           "say": "Idle: how many servers do 40 people need?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "8 × $2,000 = $16,000. One server is enough for the 40 people."
+    }
+   ],
+   "tag": "the scale",
+   "keeps": "one server and its two prices"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 39,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "A fact that makes each choice right",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**PaaS.** For example: somebody there can write programs, but nobody can look after a server. Or: the page has a rule that no ready-made form has, and nobody wants to spend time on servers."
+      },
+      {
+       "pt": "**IaaS.** For example: the page needs special software that must be installed on the server itself. Or: somebody there looks after servers for a living and wants to set up everything."
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for each choice. Any fact about the estate or its page is right if it makes this model better than the other two. “It is cheaper” earns nothing without the fact behind it, and “it has a programmer” alone fits IaaS and PaaS.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The programmer moves away",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A ready-made form does only what its maker thought of, so the estate loses the rules of its own. Or it stays with PaaS, and loses money or time until it has a new programmer.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "it should choose",
+         "o": [
+          "IaaS",
+          "PaaS again",
+          "SaaS"
+         ],
+         "a": [
+          2,
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Who would look after the operating system now?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      1,
+      3
+     ]
+    }
+   ],
+   "tag": "who decides",
+   "keeps": "one page, three right choices"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Translate",
+   "marks": 2,
+   "page": 40,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The six rows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "1: you pay for the hours",
+         "o": [
+          "the court only",
+          "the cloud only",
+          "both"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 1: read the first of the three facts again."
+          },
+          {
+           "v": 1,
+           "say": "Row 1: the court is rented for one morning. What would two mornings cost?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "2: ten more in ten minutes",
+         "o": [
+          "the court only",
+          "the cloud only",
+          "both"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 2: where would ten more courts come from in ten minutes?"
+          },
+          {
+           "v": 2,
+           "say": "Row 2: where would ten more courts come from in ten minutes?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "3: strangers whom you never see",
+         "o": [
+          "the court only",
+          "the cloud only",
+          "both"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 3: what would you see if strangers used your court at the same time?"
+          },
+          {
+           "v": 2,
+           "say": "Row 3: what would you see if strangers used your court at the same time?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "4: locked out when you do not pay",
+         "o": [
+          "the court only",
+          "the cloud only",
+          "both"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 4: what does a cloud company do when nobody pays?"
+          },
+          {
+           "v": 1,
+           "say": "Row 4: who holds the key of a rented court?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "5: no internet, no way in",
+         "o": [
+          "the court only",
+          "the cloud only",
+          "both"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 5: how do you reach the court, and how the cloud?"
+          },
+          {
+           "v": 2,
+           "say": "Row 5: how do you reach the court, and how the cloud?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "6: walk in and touch it",
+         "o": [
+          "the court only",
+          "the cloud only",
+          "both"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 6: where do the computers of the cloud stand? Read the first of the three facts again."
+          },
+          {
+           "v": 2,
+           "say": "Row 6: where do the computers of the cloud stand? Read the first of the three facts again."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for rows 1 to 3, and one for rows 4 to 6."
+    }
+   ],
+   "tag": "from the game to the machine",
+   "keeps": "paying for what you use"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 40,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Three true stories",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "1: where the cars had been",
+         "o": [
+          "the firm that rents",
+          "the cloud company"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The cars: whose database was it, and who chose its settings?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "2: the stolen passwords",
+         "o": [
+          "the firm that rents",
+          "the cloud company"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The passwords: whose were they?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "3: the fire",
+         "o": [
+          "the firm that rents",
+          "the cloud company"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The fire: can a firm that rents servers walk into that building?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for stories 1 and 2, and one for story 3."
+    },
+    {
+     "say": "The story that proves the manager wrong",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The thieves came in with the firms’ own passwords, and the firms had not asked for a second step. Who may log in is the customer’s job, with SaaS too. The cars fit as well: their maker had chosen the wrong setting.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the story",
+         "o": [
+          "the cars",
+          "the stolen passwords",
+          "the fire"
+         ],
+         "a": [
+          0,
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Did the fire show anybody’s data to a stranger?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "what went wrong, and where",
+   "keeps": "two who share the work"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 40,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "What some customers had paid for",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A copy of their service and its data in a second data centre, ready to take over. “A backup” alone is weak: it saves the data, but it does not bring a service back the same morning."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The fund that was deleted",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Why it did not help.** Both copies hung on the same account, so one mistake deleted both."
+      },
+      {
+       "pt": "**What would have.** A backup that is kept apart from the account, for example with another company. The fund had such backups, and they helped to bring it back after more than a week."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the risk",
+   "keeps": "what was paid for"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 7,
+   "page": 40,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The model",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the service model",
+         "o": [
+          "IaaS",
+          "PaaS",
+          "SaaS"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "With IaaS the group looks after one more layer. Which one?"
+          },
+          {
+           "v": 2,
+           "say": "With SaaS, who wrote the app?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The app after a storm",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What the service does.** It starts more servers when many reports come in. Or: it runs the app in more than one data centre."
+      },
+      {
+       "pt": "**What follows for the app.** 2,000 reports in an hour are still answered, and after the storm the servers are given back. Or: when one data centre fails in the storm, the app runs on in another."
+      }
+     ],
+     "p": "b",
+     "rule": "One mark for what the service does, and one for what follows from it.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "IaaS for the software that names animals",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**A strength, for this group.** For example: with IaaS it controls the operating system, so it can install this software."
+      },
+      {
+       "pt": "**A limit, for this group.** For example: somebody must set up, update and guard the operating system. The group has one programmer, and this takes time from the app."
+      },
+      {
+       "pt": "**One more point, for or against.** For example: the group itself must see to more servers after a storm, which may come at night. Or: when the programmer is ill, nobody can mend the server. Or: on most days there are 20 photos, and a person can name 20 animals."
+      },
+      {
+       "pt": "**A judgement that follows from your points.** For example: the app stays on PaaS, and only the naming of the animals runs on a rented server, or a ready-made service does it."
+      }
+     ],
+     "p": "c",
+     "rule": "One mark for each of the four. Another judgement is right too, if your own points lead to it.",
+     "can": [
+      1,
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 5,
+   "form": "Compare",
+   "marks": 2,
+   "page": 41,
+   "parts": [
+    {
+     "say": "Servers of its own",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "months",
+         "a": 4.4,
+         "lo": 4,
+         "hi": 5,
+         "about": true,
+         "d": "about 4.4",
+         "t": [
+          {
+           "v": 0.37,
+           "say": "That is in years."
+          },
+          {
+           "v": 0.4,
+           "say": "That is in years."
+          },
+          {
+           "v": 6.5,
+           "say": "That divides by the new bill. How much less does the company pay in a month?"
+          },
+          {
+           "v": 2.6,
+           "say": "That divides by the old bill. How much less does the company pay in a month?"
+          },
+          {
+           "v": 2.7,
+           "say": "Divide the price of the servers by what is saved, not the other way round."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "This company needs about the same number of servers at every hour, so its own are never idle. The page of question 3 is busy for one hour, and after that seven of eight servers would have no work."
+      }
+     ],
+     "why": "$1.9 million less in a year is about $158,000 in a month, and $700,000 ÷ $158,000 is about 4.4."
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 41,
+   "parts": [
+    {
+     "say": "Water for the cloud",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Who gains, and who pays.** People and firms everywhere who use the cloud gain, and so do the cloud companies and the people in Johor who find work there. Those who share the water and the power with the data centres pay, and so do those who live beside the building sites."
+      },
+      {
+       "pt": "**What would be fairer.** Any idea that says who does or pays what. For example: the data centres cool with recycled water, or pay more for water so that new pipes can be laid for everybody."
+      }
+     ],
+     "rule": "One mark for somebody who gains and somebody who pays, and one for a fairer idea."
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 41,
+   "parts": [
+    {
+     "say": "The missing mark",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Why only 1.** “Distinguish” asks how two things differ. The answer says nothing about SaaS."
+      },
+      {
+       "pt": "**The sentence.** With SaaS, the provider looks after all of this, the app too, and you only use it, with your own data and settings."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The cloud has no computers.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The cloud is made of computers in data centres, which you reach over the internet."
+    }
+   ]
+  },
+  {
+   "say": "More control is always better.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "More control brings more work. It is better only for somebody who needs it and can do the work."
+    }
+   ]
+  },
+  {
+   "say": "Renting is always cheaper.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Renting is cheaper when the load goes up and down. For the same load day and night, buying can cost less."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B1.1.2",
+   "label": "Blk B1 #01-02 · The big ideas",
+   "marks": 1,
+   "page": 41,
+   "parts": [
+    {
+     "say": "More and more is hidden",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the big idea",
+         "o": [
+          "abstraction",
+          "algorithmic design",
+          "decomposition",
+          "pattern recognition"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "That cuts a problem into parts. Here nothing is cut."
+          },
+          {
+           "v": 3,
+           "say": "That finds what is alike. Here something is left out."
+          },
+          {
+           "v": 1,
+           "say": "That makes the steps of a solution. Here something is left out."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "What you do not need to know is hidden from you."
+    }
+   ]
+  },
+  {
+   "from": "A2.4.4",
+   "label": "Blk A2 #04-04 · Keys and certificates",
+   "marks": 2,
+   "page": 41,
+   "parts": [
+    {
+     "say": "The guest list on its way",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "what hides it",
+         "a": [
+          "encryption",
+          "encryptingit",
+          "encrypting",
+          "encrypted",
+          "encrypt",
+          "encryptit",
+          "itisencrypted",
+          "https",
+          "tls",
+          "ssl",
+          "ssl/tls",
+          "tls/ssl",
+          "httpsencryption",
+          "tlsencryption"
+         ],
+         "d": "encryption",
+         "t": [
+          {
+           "v": "password",
+           "say": "A password opens an account. What turns the list into signs that nobody can read?"
+          },
+          {
+           "v": "apassword",
+           "say": "A password opens an account. What turns the list into signs that nobody can read?"
+          },
+          {
+           "v": "firewall",
+           "say": "A firewall stops messages at a door. What hides the words inside a message?"
+          },
+          {
+           "v": "afirewall",
+           "say": "A firewall stops messages at a door. What hides the words inside a message?"
+          },
+          {
+           "v": "certificate",
+           "say": "A certificate says who is at the other end. What hides the list?"
+          },
+          {
+           "v": "acertificate",
+           "say": "A certificate says who is at the other end. What hides the list?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The cloud company, or anybody there who has the key. Nobody there can read it if you encrypt the list yourself before you send it."
+      }
+     ],
+     "rule": "One mark for what hides it, and one for who can read it."
+    }
+   ]
+  }
+ ]
+}

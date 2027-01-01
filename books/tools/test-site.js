@@ -39,6 +39,9 @@
 // must show what its data says: every line, sign, underline, blank, letter and arrow. Its words are 12 px or more,
 // and a picture that is wider than its place slides in its frame, which the keyboard can then reach.
 // A marked flat or party that shows class diagrams in its model answers gets the same look at each of them.
+// With "gates" it draws circuits, gates, truth tables, Karnaugh maps and human gates through site/gates.js in the same
+// way, and compares each picture with its data. Then it puts a question with such pictures and a typed expression on
+// the page of a flat: right answers in words and in signs, a slip, a missing gate, too many gates and a trap.
 // With "phone" it opens every page, every set of fresh questions and every lab at the width of a small phone
 // (320 px) and of a common one (390 px), and checks that nothing makes the page wider than the screen. A row or
 // a table that is too wide must scroll inside its own box.
@@ -55,6 +58,7 @@ const SIMS = require(path.join(ROOT, 'books', 'site', 'sims.js'));
 const FRESH = require(path.join(__dirname, 'fresh-all.js'));
 const CHART = require(path.join(ROOT, 'books', 'site', 'chart.js'));
 const UML = require(path.join(ROOT, 'books', 'site', 'uml.js'));
+const GATES = require(path.join(ROOT, 'books', 'site', 'gates.js'));
 const INDEX = JSON.parse(fs.readFileSync(path.join(DATA, 'index.json'), 'utf8'));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8' };
 
@@ -86,6 +90,7 @@ const exactSays = c => (c.others ? ' · ' + c.others + ' other right ' + (c.othe
   (c.steps ? ' · ' + c.steps + ' numbers at, between and outside the steps of a range' : '') + (c.mixed ? ' · ' + c.mixed + ' programs in two languages: the gap that changes the language is turned down' : '') + (c.lists ? ' · ' + c.lists + (c.lists === 1 ? ' row' : ' rows') + ' typed as a list, with brackets and quotes: right' : '') + (c.nearly ? ' · ' + c.nearly + (c.nearly === 1 ? ' answer' : ' answers') + ' without capitals and spaces: nearly' : '') + (c.curly ? ' · ' + c.curly + (c.curly === 1 ? ' answer' : ' answers') + ' in curly quotes: right' : '') +
   (c.codes ? ' · ' + c.codes + (c.codes === 1 ? ' line' : ' lines') + ' of code in small letters: nearly' : '') + (c.lows ? ' · ' + c.lows + (c.lows === 1 ? ' trap' : ' traps') + ' of a line of code in small letters: its hint' : '') + (c.spaced ? ' · ' + c.spaced + (c.spaced === 1 ? ' line' : ' lines') + ' of code with other spaces: right' : '') +
   (c.joined ? ' · ' + c.joined + ' with two words run together: wrong' : '') + (c.split ? ' · ' + c.split + ' with a space inside a sign: wrong' : '') + (c.quoted ? ' · ' + c.quoted + ' with a space put inside quotes: wrong' : '') +
+  (c.logic ? ' · ' + c.logic + ' expressions in small letters, in signs and with a gate left out, and columns of truth tables typed in one go, with a wrong digit and with one too few' : '') +
   (c.umlSpaced ? ' · ' + c.umlSpaced + ' lines of a class box with other spaces round colons, or with none: right' : '') + (c.umlWrong ? ' · ' + c.umlWrong + ' with a space inside a name, as words that are no line, or as a trap with a real minus sign or a dash for its minus: wrong, each with its hint' : '');
 const NEARLY = 'Nearly. Here the capital letters and the spaces count. Check each one.';   // as in site/book.js
 const NEARLY_CODE = 'Nearly. In code the capital letters count. Check each one.';              // as in site/book.js
@@ -103,6 +108,8 @@ const formIn = (f, letter) => f.k === 'num' ? Object.keys(f.in).find(v => f.in[v
 const QUOTED = /("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/;   // text in quotes, for split()
 const fieldsOf = item => { const out = []; item.parts.forEach((p, pi) => p.mk.forEach((mk, mi) => (mk.f || []).forEach((f, fi) => out.push({ fk: pi + '.' + mi + '.' + fi, key: pi + '.' + mi, f, mk })))); return out; };
 const sel = id => '[id="' + id + '"]';
+// an expression in the signs of algebra, as a learner may type it: A AND NOT B is A \u00b7 \u00acB
+const inSigns = a => a.replace(/\bNOT /g, '\u00ac').replace(/\bXOR\b/g, '\u2295').replace(/ AND /g, ' \u00b7 ').replace(/ OR /g, ' + ');
 
 function itemsOf(data) {
   if (data.kind === 'party') return data.questions.map(q => ['q' + q.q, q]);
@@ -180,6 +187,19 @@ async function trapsAndWrongs(page, items, count) {
         if (!hints.includes(NEARLY)) throw new Error(id + ' ' + x.fk + ': "' + near + '" did not bring up the hint for capital letters and spaces: ' + JSON.stringify(hints));
         count.nearly++;
         await again();
+      }
+      // a typed expression of logic is judged by its truth table: words in small letters and the signs of algebra are
+      // right too, and a place where a gate is missing is named
+      if (x.f.bool) {
+        for (const [v, ok] of [[x.f.a[0].toLowerCase(), true], [inSigns(x.f.a[0]), true], [x.f.bool.vars.charAt(0) + ' ' + x.f.bool.vars.slice(-1), false]]) {
+          for (const y of all) await type(page, id, y, right(y.f));
+          await type(page, id, x, v);
+          await page.locator(sel(id) + ' .btn.check').click();
+          const no = await page.locator(sel(id) + ' .fld.no').count(), hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
+          if (ok ? no : !no || !hints.some(t => t.includes('Is a gate missing?'))) throw new Error(id + ' ' + x.fk + ': the expression "' + v + '" is ' + (no ? 'turned down' : 'taken') + ': ' + JSON.stringify(hints));
+          count.logic = (count.logic || 0) + 1;
+          if (no) await again(); else await page.locator(sel(id) + ' .btn.link').click();
+        }
       }
       // a line of code is compared token by token: capital letters count, and a space counts between two words, inside
       // quotes and inside a sign such as !=. A right line in small letters is "nearly", and a trap in small letters
@@ -282,6 +302,19 @@ async function trapsAndWrongs(page, items, count) {
       if (await page.locator(sel(id) + ' .fld.no').count()) throw new Error(id + ' ' + x.fk + ': the row typed as a list was marked wrong');
       count.lists = (count.lists || 0) + 1;
       await page.locator(sel(id) + ' .btn.link').click();
+    }
+    // a column of a truth table: typed in one go it is right; with one wrong digit, or one too few, the page says so
+    for (const x of all) if (x.f.bits) {
+      const a = x.f.a.join(''), flip = (a[0] === '0' ? '1' : '0') + a.slice(1), trap = (x.f.t || []).some(t => t.v.join('') === flip);
+      for (const [v, ok, hint] of [[a, true], [flip, false, trap ? '' : '1 of the ' + a.length + ' rows is not right yet.'], [a.slice(1), false, 'Type one digit, 0 or 1, for each of the ' + a.length + ' rows']]) {
+        for (const y of all) await type(page, id, y, right(y.f));
+        await type(page, id, x, v);
+        await page.locator(sel(id) + ' .btn.check').click();
+        const no = await page.locator(sel(id) + ' .fld.no').count(), hints = (await page.locator(sel(id) + ' .hints li').allInnerTexts()).join(' ');
+        if (ok ? no : !no || !hints.includes(hint)) throw new Error(id + ' ' + x.fk + ': the column "' + v + '" is ' + (no ? 'turned down' : 'taken') + ', with the hint "' + hints + '"');
+        count.logic = (count.logic || 0) + 1;
+        if (no) await again(); else await page.locator(sel(id) + ' .btn.link').click();
+      }
     }
     // a row with more than one right answer: each of them earns the mark
     for (const x of all) for (const row of (x.f.or || [])) {
@@ -652,11 +685,85 @@ async function umlSlides(page, where) {
   return n;
 }
 
+// ---------- circuits, truth tables, Karnaugh maps and human gates (site/gates.js) ----------
+// what each picture shows: its words, how many marks of each kind, the size of its words, and how it sits in its frame
+const LOGIC_SHOWN = where => [...document.querySelectorAll(where + ' .g1')].map(fig => {
+  const frame = fig.querySelector('.fcpic'), svg = frame.querySelector('svg'), slide = fig.querySelector('.fcslide'), n = c => frame.querySelectorAll(c).length;
+  const px = svg ? svg.getBoundingClientRect().width / svg.viewBox.baseVal.width : 1, box = svg && svg.viewBox.baseVal;
+  const texts = svg ? [...svg.querySelectorAll('text')].map(t => t.textContent) : [];
+  const out = svg ? [...svg.querySelectorAll('text, rect, circle, path, line')].filter(e => { const b = e.getBBox(), up = e.closest('g[transform]') ? e.closest('g[transform]').transform.baseVal[0].matrix.f : 0; return b.x < -0.35 || b.y + up < -0.35 || b.x + b.width > box.width + 0.35 || b.y + up + b.height > box.height + 0.35; }).map(e => e.getAttribute('class') + ' ' + (e.textContent || '')) : [];
+  return { table: !svg, texts, out, heads: [...frame.querySelectorAll('th')].map(t => t.firstChild.textContent), cells: [...frame.querySelectorAll('tbody tr')].map(r => [...r.children].map(c => c.classList.contains('gap') ? '' : c.textContent)), marked: n('tr.on'),
+    wires: n('.g-wire'), live: n('.g-wire.on'), bodies: n('.g-body'), none: n('.g-none'), dots: n('.g-dot'), ones: n('.g-v1'), zeros: n('.g-v0'), ask: n('.g-ask'), cuts: n('.g-cut'), groups: new Set([...frame.querySelectorAll('.g-group')].map(e => e.getAttribute('class'))).size, up: n('.g-up'), down: n('.g-down'), looks: n('.g-look'),
+    least: svg ? Math.min(...[...svg.querySelectorAll('text')].map(t => parseFloat(t.getAttribute('font-size')) * px)) : Math.min(...[...frame.querySelectorAll('th, td, small')].map(t => parseFloat(getComputedStyle(t).fontSize))),
+    frame: frame.clientWidth, needs: frame.scrollWidth, slides: fig.classList.contains('slides'), says: slide && getComputedStyle(slide).display !== 'none', tab: frame.tabIndex, role: svg ? svg.getAttribute('role') : 'table', name: (svg || frame).getAttribute('aria-label') || '', words: [...fig.querySelectorAll('.fcwords li')].map(l => l.textContent) };
+});
+// a picture that is wider than its frame slides, can be reached with the keyboard and says so; its words are 9 px or more
+function logicFits(g, where) {
+  const wide = g.needs > g.frame + 1;
+  if (wide !== g.slides || wide !== g.says || (wide && g.tab !== 0)) throw new Error(where + ': ' + (wide ? 'it is wider than its frame (' + g.needs + ' px in ' + g.frame + ') and does not slide' : 'it fits its frame and says that it slides'));
+  if (g.least < 8.95) throw new Error(where + ': its smallest words are ' + g.least.toFixed(1) + ' px');
+  if (g.out.length) throw new Error(where + ': cut off at the edge: ' + g.out.join(' · '));
+  if (!g.table && (g.role !== 'img' || !g.name || !g.words.length)) throw new Error(where + ': the picture has no name, or is not given in words');
+  return wide;
+}
+// a picture against its data
+function logicSame(it, g, where) {
+  const no = what => { throw new Error(where + ': ' + what + ': ' + JSON.stringify({ texts: g.texts, wires: g.wires, bodies: g.bodies, ones: g.ones, zeros: g.zeros, ask: g.ask }).slice(0, 500)); };
+  const times = (list, x) => list.filter(y => y === x).length, size = o => Object.keys(o || {}).length;
+  if (it.p !== 'truth' && JSON.stringify(g.words) !== JSON.stringify(GATES.inWords(it))) no('the words under the picture are not those of its data');
+  if (it.p === 'circuit') {
+    const p = GATES.place(it), of = s => it.values && s in it.values ? it.values[s] : it.values && Object.keys(it.out).filter(q => it.out[q] === s && q in it.values).map(q => it.values[q])[0], wires = Object.keys(p.wires);
+    const asked = s => (it.ask || []).some(w => w === s || it.out[w] === s), cut = s => s in (it.broken || {}), chip = wires.filter(s => of(s) != null && !asked(s) && !cut(s));
+    it.in.concat(Object.keys(it.out)).forEach(v => { if (!times(g.texts, v)) no('the letter ' + v + ' is missing'); });
+    Object.values(it.names || {}).concat(Object.values(it.hide || {}).filter(Boolean)).forEach(v => { if (!times(g.texts, v)) no('the letter ' + v + ' is missing'); });
+    if (g.wires !== wires.reduce((n, s) => n + p.wires[s].length, 0) || g.dots !== p.dots.length) no('the wires or the dots');
+    if (g.live !== (it.live ? wires.filter(s => of(s) === 1).reduce((n, s) => n + p.wires[s].length, 0) : 0)) no('the wires that carry a 1');
+    if (g.ones !== chip.filter(s => of(s) === 1).length || g.zeros !== chip.filter(s => of(s) === 0).length) no('the values on the wires');
+    if (g.ask !== wires.filter(s => asked(s) || cut(s)).length || g.cuts !== 2 * size(it.broken)) no('the boxes to fill in, or the broken wires');
+    if (g.none !== Object.values(it.hide || {}).filter(x => x === '').length) no('the gates left out');
+    const shown = Object.keys(it.g).filter(n => !(n in (it.hide || {}))), round = shown.filter(n => /^N|^XN/.test(it.g[n][0])).length;
+    if (g.bodies !== shown.length + round + size(it.hide)) no('the shapes of the gates');
+    if (it.named) shown.forEach(n => { if (times(g.texts, it.g[n][0]) !== shown.filter(m => it.g[m][0] === it.g[n][0]).length) no('the names in the gates'); });
+  } else if (it.p === 'map') {
+    const all = [].concat(...it.cells), digits = g.texts.filter(t => /^[01]$/.test(t));
+    if (!it.blank && !it.numbers && !(it.groups || []).length && digits.length !== all.length + it.rows.concat(it.cols).filter(l => l.length === 1).length) no('the cells');
+    if (g.groups !== (it.groups || []).length) no('the groups');
+    if (it.numbers) all.forEach(c => { if (!times(g.texts, String(c[0]))) no('the numbers of the rows'); });
+    if (JSON.stringify(g.texts.slice(0, 2 + it.cols.length + it.rows.length)) !== JSON.stringify([it.side.join(''), it.top.join('')].concat(it.cols, it.rows))) no('the labels');
+  } else if (it.p === 'truth') {
+    const heads = it.in.concat(it.cols), gap = (r, i) => (i >= it.in.length && (it.blank === 'all' || (it.blank || []).includes(heads[i]))) || (it.cells || []).some(c => c[0] === r && c[1] === heads[i]);
+    if (JSON.stringify(g.heads) !== JSON.stringify(it.split === 2 ? heads.concat(heads) : heads)) no('the heads');
+    if (JSON.stringify(g.cells) !== JSON.stringify(it.rows.map((r, j) => r.map((v, i) => gap(j, i) ? '' : String(v))))) no('the cells');
+    if (g.marked !== (it.mark || []).length) no('the marked rows');
+  } else if (it.p === 'players') {
+    if (g.up !== it.row.filter(q => q.flag === 1).length || g.down !== it.row.filter(q => q.flag === 0).length || g.ask !== it.row.filter(q => q.flag == null).length) no('the flags');
+    if (g.looks !== it.row.reduce((n, q) => n + (q.sees || []).length, 0)) no('who watches whom');
+    it.row.forEach(q => { if (!times(g.texts, q.name) || (q.card && !times(g.texts, q.card))) no('the player ' + q.name); });
+  } else if (it.p === 'gate') {
+    if (g.bodies !== (/^N|^XN/.test(it.kind) ? 2 : 1) || g.ones + g.zeros !== size(it.values) || (it.named ? !times(g.texts, it.kind) : times(g.texts, it.kind))) no('the gate');
+  }
+}
+
+// every picture of logic that a marked item shows in its model answers, against the data
+async function logicMarked(page, items, name) {
+  let n = 0;
+  for (const [id, item] of items) {
+    const want = [].concat(...item.parts.map(p => [].concat(...(p.show || []).filter(b => b.t === 'gates').map(b => b.items))));
+    if (!want.length) continue;
+    const got = await page.evaluate(LOGIC_SHOWN, sel(id));
+    if (got.length !== want.length) throw new Error(name + ' ' + id + ': ' + got.length + ' pictures of logic drawn for ' + want.length);
+    want.forEach((it, i) => { const where = name + ' ' + id + ', picture of logic ' + (i + 1); logicSame(it, got[i], where); logicFits(got[i], where); });
+    n += want.length;
+  }
+  return n;
+}
+
 // a page with every answer, table and model showing, at the two widths of a phone. The test "phone" opens pages
 // that are not marked yet, so it cannot see what a marked question shows.
 async function narrow(page, name) {
   const size = page.viewportSize();
   const pictures = await page.locator('.um1').count();   // class diagrams in the model answers: a third width, and a look at each
+  const logic = await page.locator('.g1').count();       // circuits, truth tables and maps
   for (const width of pictures ? [320, 360, 390] : [320, 390]) {
     await page.setViewportSize({ width, height: 800 });
     await page.waitForTimeout(120);
@@ -664,6 +771,7 @@ async function narrow(page, name) {
     if (wide.length) throw new Error(name + ': marked, at ' + width + ' px, the page is wider than the screen: ' + wide.join(' · '));
     const cut = await page.evaluate(CODE_CUT);
     if (cut.length) throw new Error(name + ': marked, at ' + width + ' px, code in a table is cut inside a word: ' + cut.slice(0, 6).join(' · '));
+    if (logic) (await page.evaluate(LOGIC_SHOWN, 'body')).forEach((g, i) => logicFits(g, name + ': marked, at ' + width + ' px, picture of logic ' + (i + 1)));
     if (pictures) {
       (await page.evaluate(UML_SHOWN, 'body')).forEach((g, i) => umlFits(g, name + ': marked, at ' + width + ' px, class diagram ' + (i + 1)));
       if (width === 320) await umlSlides(page, name + ': marked, at 320 px');
@@ -772,7 +880,7 @@ async function narrow(page, name) {
     if (cans.length !== data.can.length || cans.some(c => c !== 'ready for a new example')) throw new Error(code + ': the "I can" rows say ' + cans.join(', '));
     await onPaper(page, data, code);
     await waysOn(page, data, code);
-    const diagrams = await umlsMarked(page, itemsOf(data), code);
+    const diagrams = await umlsMarked(page, itemsOf(data), code), logic = await logicMarked(page, itemsOf(data), code);
     await narrow(page, code);
     await page.reload({ waitUntil: 'networkidle' });
     if ((await cellOf(page, 'The stairs', 2)) !== want.stairs + ' of ' + want.stairs || !(await page.locator('#confirm .window.lit').count())) throw new Error(code + ': the marks were lost on a reload');
@@ -791,7 +899,7 @@ async function narrow(page, name) {
     await page.context().close();
     const blanks = itemsOf(data).reduce((n, x) => n + fieldsOf(x[1]).length, 0);
     console.log(code + '  full marks ' + rows.map(r => r[1]).join(' + ') + ' · ' + blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' items wrong, then shown, no marks' + exactSays(count) +
-      (diagrams ? ' · ' + diagrams + ' class diagrams in the model answers: as the data says, words of 12 px or more at 320, 360 and 390 px' : ''));
+      (diagrams ? ' · ' + diagrams + ' class diagrams in the model answers: as the data says, words of 12 px or more at 320, 360 and 390 px' : '') + (logic ? ' · ' + logic + ' pictures of logic in the model answers: as the data says, words of 9 px or more at 320, 360 and 390 px' : ''));
   }
 
   // ---------- a block party ----------
@@ -812,6 +920,7 @@ async function narrow(page, name) {
     let page = await open('?u=' + code);
     await all(page);
     await umlsMarked(page, itemsOf(data), code);   // class diagrams in the model answers, as the data says
+    await logicMarked(page, itemsOf(data), code);  // and pictures of logic
     if ((await cellOf(page, slRow, 2)) !== marks.sl + ' of ' + marks.sl) throw new Error(code + ': SL marks show ' + await cellOf(page, slRow, 2));
     if (hl.length && (await cellOf(page, hlRow, 2)) !== marks.hl + ' of ' + marks.hl) throw new Error(code + ': HL marks show ' + await cellOf(page, hlRow, 2));
     let w = await wins(page);
@@ -1033,7 +1142,7 @@ async function narrow(page, name) {
 
   // ---------- the flowcharts of a page ----------
   // what each figure shows: its name, how the picture names itself, the size of its words on the screen, and its frame
-  const CHARTS_SHOWN = scope => Array.from((scope ? document.querySelector(scope) : document).querySelectorAll('figure.fc1')).map(f => {
+  const CHARTS_SHOWN = scope => Array.from((scope ? document.querySelector(scope) : document).querySelectorAll('figure.fc1:not(.g1)')).map(f => {
     const svg = f.querySelector('.fcpic svg.fc'), frame = f.querySelector('.fcpic'), words = f.querySelector('details.fold.fcwords'), cap = f.querySelector('figcaption.fctag'), hint = f.querySelector('.fcslide');
     const w = svg && svg.querySelector('text.fc-w'), wide = svg ? svg.getBoundingClientRect().width : 0;
     return { cap: cap ? cap.textContent : '', label: svg ? svg.getAttribute('aria-label') : null, role: svg ? svg.getAttribute('role') : null,
@@ -1117,11 +1226,20 @@ async function narrow(page, name) {
         want.forEach((it, i) => { umlSame(it, got[i], at + ' No. ' + n + ', class diagram ' + (i + 1)); umlFits(got[i], at + ' No. ' + n + ', class diagram ' + (i + 1)); });
         count.diagrams = (count.diagrams || 0) + want.length;
       };
+      // the same for every circuit, gate, truth table and Karnaugh map
+      const logic = async (q, n) => {
+        const want = [].concat(...q.stem.filter(b => b.t === 'gates').map(b => b.items));
+        if (!want.length) return;
+        const got = await page.evaluate(LOGIC_SHOWN, box + ' .stem'), where = at + ' No. ' + n + ', picture of logic ';
+        if (got.length !== want.length) throw new Error(at + ' No. ' + n + ': ' + got.length + ' pictures of logic drawn for ' + want.length);
+        want.forEach((it, i) => { logicSame(it, got[i], where + (i + 1)); logicFits(got[i], where + (i + 1)); });
+        count.logicDrawn = (count.logicDrawn || 0) + want.length;
+      };
       // No. 1: the answers of site/fresh.js earn every mark
       if ((await no()) !== 'No. 1 of ' + k.of) throw new Error(at + ': it starts at ' + await no());
       let q = FRESH.make(code, k.id, 1);
       await charts(q, 1);
-      await diagrams(q, 1);
+      await diagrams(q, 1); await logic(q, 1);
       const words = async () => (await page.locator(box + ' .stem, ' + box + ' .phead, ' + box + ' .fld > span:first-child').allInnerTexts()).join(' | ');
       const first = await words();
       await full(q, 1);
@@ -1201,7 +1319,7 @@ async function narrow(page, name) {
     await page.waitForSelector('#k-' + k.id);
     if (!/do=fresh/.test(page.url()) || !(await page.locator('#k-' + k.id).isVisible())) throw new Error(code + ': the link did not open the fresh questions');
     await page.context().close();
-    console.log(code + '  fresh: ' + kinds.length + ' kinds · ' + count.questions + ' questions answered in full, ' + count.blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' wrong, then shown, no marks' + (count.charts ? ' · ' + count.charts + ' flowcharts drawn, each with the same chart in words' : '') + exactSays(count));
+    console.log(code + '  fresh: ' + kinds.length + ' kinds · ' + count.questions + ' questions answered in full, ' + count.blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' wrong, then shown, no marks' + (count.charts ? ' · ' + count.charts + ' flowcharts drawn, each with the same chart in words' : '') + (count.logicDrawn ? ' · ' + count.logicDrawn + ' pictures of logic as their data has them' : '') + exactSays(count));
   }
 
   // ---------- the labs ----------
@@ -1370,7 +1488,7 @@ async function narrow(page, name) {
           if (!chartFits(drawn[c], at)) continue;
           charts.slide++;
           // a frame that slides shows the rest of its chart when it is moved, with the keyboard too
-          const frame = page.locator('figure.fc1 .fcpic').nth(c);
+          const frame = page.locator('figure.fc1:not(.g1) .fcpic').nth(c);
           await frame.focus();
           await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight');
           await page.waitForTimeout(350);
@@ -1533,8 +1651,117 @@ async function narrow(page, name) {
     console.log('cases     ' + runs + ' answers typed in ' + list.length + ' questions: each is taken or turned down as tools/cases.json says');
   }
 
+  // ---------- "gates": the pictures of logic ----------
+  function logicSamples() {
+    const of = (x, more) => Object.assign({ p: 'circuit' }, GATES.circuit(x), more || {}), t3 = GATES.circuit('(A AND B) OR NOT C');
+    const map = (v, on, more) => Object.assign({ p: 'map' }, GATES.kmap(v, on), { groups: GATES.best(v, on)[0].map(cells => ({ cells })) }, more || {});
+    const table = (v, cols, more) => Object.assign({ p: 'truth' }, GATES.table(v, cols), more || {});
+    const all = [
+      [of('(A AND B) OR NOT C'), of('(A AND B) OR NOT C', { names: { 1: 'P', 2: 'R' }, ask: ['1', '2', 'Q'], cap: 'Boxes' })],
+      [of('(A AND B) OR NOT C', { values: GATES.run(t3, { A: 1, B: 1, C: 1 }), live: true }), of('(A AND B) OR NOT C', { values: { A: 1, B: 0, C: 1, 1: 0 }, ask: ['1', 'Q'], names: { 1: 'P' }, cap: 'Worked by hand' })],
+      [of('(A AND B) OR NOT C', { hide: { 1: 'X', 3: '' } }), of('(A AND B) OR NOT C', { broken: { 2: 0 }, names: { 2: 'R' } }), of('(A AND B) OR NOT C', { words: { A: 'the lid is shut', C: 'door open', Q: 'pump runs' } })],
+      [of('(A XOR B) XNOR (C NOR D)', { named: true }), of('NOT (A AND B) AND (A OR B)', { named: true, shapes: true }), of('(A AND NOT B AND C) OR (NOT A AND B) OR (B AND C)')],
+      [{ p: 'circuit', in: ['A', 'B', 'C'], g: { 1: ['XOR', 'A', 'B'], 2: ['XOR', '1', 'C'], 3: ['AND', '1', 'C'], 4: ['AND', 'A', 'B'], 5: ['OR', '3', '4'] }, out: { S: '2', T: '5' } }, { p: 'circuit', in: ['A'], g: { 1: ['NAND', 'A', 'A'] }, out: { Q: '1' }, layout: { spots: false } }],
+      ['NOT', 'AND', 'OR', 'NAND', 'NOR', 'XOR', 'XNOR'].map((kind, i) => ({ p: 'gate', kind, cap: 'Shape ' + 'ABCDEFG'[i] })), [{ p: 'gate', kind: 'AND', ins: ['A', 'B', 'C', 'D'], named: true }, { p: 'gate', kind: 'NOR', values: { A: 1, B: 0, Q: 0 } }],
+      [table('ABC', [['P', 'A AND B'], ['Q', '(A AND B) OR NOT C']], { blank: ['Q'], mark: [3, 4] }), table('AB', [['NOT A', 'NOT A'], ['NOT A AND B', 'NOT A AND B']], { cells: [[2, 'NOT A']], words: { A: 'lid', B: 'tank' } }), table('ABCD', [['Q', '(A AND B) OR (C AND D)']], { split: 2 })],
+      [map('AB', [1, 2, 3]), map('ABC', [0, 2, 4, 6, 7]), map('ABC', [0, 1, 5], { blank: true, numbers: true, groups: [] }), map('ABC', [1, 6], { groups: [] })], [map('ABCD', [0, 2, 5, 7, 8, 10, 12, 13, 15]), map('ABCD', [1, 3, 4, 5, 6, 7, 9, 11, 12, 14])],
+      [{ p: 'players', row: [{ name: 'A', flag: 1 }, { name: 'B', flag: 0 }, { name: 'P', sees: ['A', 'B'], card: 'AND', flag: 0 }, { name: 'C', flag: 1 }, { name: 'Q', sees: ['P', 'C'], card: 'OR', flag: null }] }, { p: 'players', row: [{ name: 'A', flag: 0 }, { name: 'P', sees: ['A'], card: '', flag: 1 }] }]];
+    // and every circuit and map that the pages of the floor print
+    const dir = path.join(ROOT, 'books', 'typeset', 'gen'), printed = [];
+    const walk = x => {
+      if (Array.isArray(x)) { x.forEach(walk); return; }
+      if (!x || typeof x !== 'object') return;
+      if (x.g && x.out && x.at && x.at.wires) { const it = Object.assign({ p: 'circuit' }, x); delete it.at; printed.push(it); return; }
+      if (x.side && x.top && x.cells && x.groups) { printed.push(Object.assign({ p: 'map' }, x)); return; }
+      Object.keys(x).forEach(k => walk(x[k]));
+    };
+    fs.readdirSync(dir).filter(f => /^a1-02.*\.json$/.test(f)).sort().forEach(f => walk(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))));
+    for (let i = 0; i < printed.length; i += 2) all.push(printed.slice(i, i + 2));
+    return { blocks: all.map(items => ({ t: 'gates', items })), printed: printed.length };
+  }
+  // the least contrast between the words and lines of the pictures and what lies behind them
+  const LOGIC_CONTRAST = () => {
+    const lum = c => { const v = c.match(/[\d.]+/g).map(Number).slice(0, 3).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+    const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }, out = [];
+    document.querySelectorAll('.g1 .fcpic').forEach(f => {
+      const card = getComputedStyle(f).backgroundColor, chip = f.querySelector('.g-v1');
+      f.querySelectorAll('svg text').forEach(t => out.push(ratio(getComputedStyle(t).fill, t.classList.contains('g-t1') ? getComputedStyle(chip).fill : card)));
+      f.querySelectorAll('.g-wire, .g-body, .g-group, .g-look, .g-limb, .g-ask').forEach(l => out.push(ratio(getComputedStyle(l).stroke, card)));
+      f.querySelectorAll('th, td, small').forEach(t => { let a = t; while (a && /rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(a).backgroundColor)) a = a.parentElement; out.push(ratio(getComputedStyle(t).color, getComputedStyle(a).backgroundColor)); });
+    });
+    return Math.min(...out);
+  };
+  async function logicKit() {
+    const { blocks, printed } = logicSamples(), count = { pictures: 0, views: 0, slides: 0, least: 99, contrast: 99, typed: 0 };
+    blocks.forEach((b, i) => { try { GATES.check(b); } catch (e) { throw new Error('gates: sample ' + (i + 1) + ' is not a block that site/gates.js draws: ' + e.message); } });
+    for (const scheme of ['light', 'dark']) {
+      const page = await open('', { colorScheme: scheme });
+      await page.evaluate(list => {
+        const wrap = document.querySelector('.wrap');
+        wrap.textContent = '';
+        wrap.className = 'wrap blk-A1';
+        const watch = new ResizeObserver(l => l.forEach(x => { const e = x.target, on = e.scrollWidth > e.clientWidth + 1; if (on) e.tabIndex = 0; else e.removeAttribute('tabindex'); e.parentNode.classList.toggle('slides', on); }));
+        list.forEach((block, i) => {
+          const q = document.createElement('div'), stem = document.createElement('div'), box = document.createElement('div');
+          q.className = 'q'; q.id = 'kit-' + i; stem.className = 'stem';
+          box.appendChild(window.SSBD_GATES.draw(block, f => watch.observe(f))); stem.appendChild(box); q.appendChild(stem); wrap.appendChild(q);
+        });
+      }, blocks);
+      for (const width of [900, 390, 360, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.waitForTimeout(150);
+        const wide = await page.evaluate(TOO_WIDE);
+        if (wide.length) throw new Error('gates: ' + scheme + ', at ' + width + ' px, the page is wider than the screen: ' + wide.join(' · '));
+        for (let i = 0; i < blocks.length; i++) {
+          const got = await page.evaluate(LOGIC_SHOWN, sel('kit-' + i));
+          if (got.length !== blocks[i].items.length) throw new Error('gates: sample ' + (i + 1) + ': ' + got.length + ' pictures drawn for ' + blocks[i].items.length);
+          blocks[i].items.forEach((it, k) => {
+            const where = 'gates: ' + scheme + ', at ' + width + ' px, sample ' + (i + 1) + ', picture ' + (k + 1);
+            logicSame(it, got[k], where);
+            if (logicFits(got[k], where)) count.slides++;
+            count.least = Math.min(count.least, got[k].least); count.views++;
+            if (width === 900 && scheme === 'light') count.pictures++;
+          });
+        }
+        count.contrast = Math.min(count.contrast, await page.evaluate(LOGIC_CONTRAST));
+      }
+      await page.context().close();
+    }
+    if (count.contrast < 4.5) throw new Error('gates: the least contrast of words and lines is ' + count.contrast.toFixed(2) + ' to 1');
+    if (!count.slides) throw new Error('gates: no picture of the kit slides, so the sliding was not tried');
+    // a question with a typed expression and pictures in its model answer, in place of the first question of a flat
+    const first = INDEX.open.find(o => o.code === 'B1.1.1') || INDEX.open[0], file = 'site/data/' + first.door.toLowerCase() + '.json';
+    const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'books', file), 'utf8')), q = data.stairs[0], id = 'q' + q.q;
+    const f = { k: 'text', l: 'the expression for Q', a: ['A AND (B OR C)'], bool: { vars: 'ABC', most: 2 }, w: 'wide', t: [{ v: 'A AND B AND C', say: 'That asks for both of them at once.' }] };
+    const col = { k: 'seq', l: 'the column Q', a: GATES.column(f.a[0], 'ABC').map(String), bits: true, t: [{ v: GATES.column('A AND B AND C', 'ABC').map(String), say: 'That is the column of A AND B AND C.' }] };
+    q.parts = [{ say: 'The simplest expression and its column', m: 2, p: 'a', mk: [{ f: [f] }, { f: [col] }], show: [{ t: 'gates', items: [Object.assign({ p: 'circuit', cap: 'The circuit' }, GATES.circuit(f.a[0])), Object.assign({ p: 'truth' }, GATES.table('ABC', [['Q', f.a[0]]]))] }], why: 'A stands alone, and one of the other two is enough.' }];
+    const page = await browser.newPage();
+    page.on('pageerror', e => errors.push('gates: pageerror: ' + e.message));
+    await page.route('**/' + file + '*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(data) }));
+    await page.goto(base + '?u=' + first.code, { waitUntil: 'networkidle' });
+    const box = page.locator(sel(id) + ' [data-fk="0.0.0"]'), digits = page.locator(sel(id) + ' [data-fk="0.1.0"]'), all = col.a.join('');
+    for (const [typed, ok, hint, row] of [['A AND (B OR C)', true], ['a and (c or b)', true], ['A \u00b7 (B + C)', true], ['(B+C)A', true], ['(A AND B) OR (A AND C)', false, 'It can be done with fewer.'], ['A AND B OR C', false, 'Test one row: with A = 0, B = 0 and C = 1, yours gives 1. It should give 0.'],
+      ['C AND B AND A', false, f.t[0].say], ['A AND (B OR C', false, 'A bracket is not closed.'], ['A AND (B C)', false, 'Is a gate missing?'], ['A AND D', false, '"D" is neither an input nor a gate.'],
+      [f.a[0], true, '', all], [f.a[0], true, '', col.a.join(' ')], [f.a[0], false, '1 of the 8 rows is not right yet.', '1' + all.slice(1)], [f.a[0], false, 'Type one digit, 0 or 1, for each of the 8 rows', all.slice(1)], [f.a[0], false, 'That is the column of A AND B AND C.', '00000001']]) {
+      await box.fill(typed);
+      await digits.fill(row || all);
+      await page.locator(sel(id) + ' .btn.check').click();
+      const no = await page.locator(sel(id) + ' .fld.no').count(), hints = (await page.locator(sel(id) + ' .hints li').allInnerTexts()).join(' ');
+      if (ok ? no : !no || !hints.includes(hint)) throw new Error('gates: "' + typed + '" with the column ' + (row || all) + ' is ' + (no ? 'turned down' : 'taken') + ', with the hint "' + hints + '"');
+      count.typed++;
+      if (ok) {
+        const got = await page.evaluate(LOGIC_SHOWN, sel(id));
+        if (got.length !== 2 || !got[1].table || got[1].cells.length !== 8) throw new Error('gates: the model answer shows ' + got.length + ' pictures of logic in place of 2');
+        logicSame(q.parts[0].show[0].items[0], got[0], 'gates: the model answer');
+      } else await page.locator(sel(id) + ' .btn.show').click();
+      await page.locator(sel(id) + ' .btn.link').click();
+    }
+    await page.context().close();
+    console.log('gates     ' + count.pictures + ' pictures and tables of logic (' + printed + ' of them as the pages print them), each against its data, in light and dark at 900, 390, 360 and 320 px: ' + count.views + ' views, ' + count.slides + ' slide in their frame, the smallest words are ' + count.least.toFixed(1) + ' px, the least contrast is ' + count.contrast.toFixed(1) + ' to 1; ' + count.typed + ' answers typed into a question, expressions and columns of a truth table');
+  }
+
   const asked = process.argv.slice(2).map(a => a.toUpperCase());
-  const ALONE = ['FRESH', 'LABS', 'PHONE', 'UML', 'CASES', 'GOALS'];            // these ask for that test alone ("fresh" and "goals" for all flats or for the ones named)
+  const ALONE = ['FRESH', 'LABS', 'PHONE', 'UML', 'GATES', 'CASES', 'GOALS'];            // these ask for that test alone ("fresh" and "goals" for all flats or for the ones named)
   const only = ALONE.some(a => asked.includes(a));
   const named = asked.filter(a => !ALONE.includes(a));
   const wanted = code => only ? false : !asked.length || asked.includes(code);
@@ -1543,6 +1770,7 @@ async function narrow(page, name) {
     if (asked.includes('LABS') || !asked.length) await labs();
     if (asked.includes('PHONE') || !asked.length) await phone();
     if (asked.includes('UML') || !asked.length) await umlKit();
+    if (asked.includes('GATES') || !asked.length) await logicKit();
     if (asked.includes('CASES') || !asked.length) await cases();
     for (const o of INDEX.open) if (asked.includes('GOALS') ? !named.length || named.includes(o.code) : !asked.length) await goals(o.code, o.door);
     for (const o of INDEX.open) if (wanted(o.code)) await flat(o.code, o.door);

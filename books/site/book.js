@@ -236,12 +236,14 @@
       return /^-?(\d+|\d{1,3}(,\d{3})+|\d{1,3}(\s\d{3})+)?(\.\d+)?$/.test(t) && /\d/.test(t) ? parseFloat(t.replace(/[\s,]/g, '')) : NaN;
     }
     if (f.k === 'pick') return parseInt(t, 10);
+    if (f.k === 'text' && f.bool) return window.SSBD_GATES ? window.SSBD_GATES.typed(f, t) : loose(t);   // an expression of logic: in words, however it was typed
     if (f.k === 'text' && f.code) return codeForm(f.uml && window.SSBD_UML ? window.SSBD_UML.plain(t) : t);   // a line of code, or of a class box (uml): capital letters count, and so do the spaces that code needs
     if (f.k === 'text' && f.exact) return t.replace(/\s+/g, ' '); // capital letters and spaces count: a run of spaces is one space
     if (f.k === 'text') return loose(t);
     // seq, own: a row may be typed as a program shows a list, with brackets round it and quotes round each item
     t = t.toLowerCase().replace(/\u2212/g, '-');
     if (/^[\[({].*[\])}]$/.test(t)) t = t.slice(1, -1);
+    if (f.bits && /^[01\s,;]+$/.test(t)) return t.replace(/[^01]/g, '').split('');   // a column of a truth table, with or without spaces
     return t.split(/[\s,;]+/).filter(Boolean).map(function (x) { var q = /^(["'])(.+)\1$/.exec(x); return q ? q[2] : x; });
   }
   function same(a, b) {
@@ -255,9 +257,16 @@
   }
   // Where things are counted only whole numbers are right (step 1), and a display with two places shows hundredths (step 0.01)
   function onStep(f, v) { var n = v / f.step; return Math.abs(n - Math.round(n)) < 1e-6; }
+  // a column of a truth table: how many rows are not right, and never which ones, because 0 and 1 are the only two answers
+  function bitsHint(a, v) {
+    var n = a.filter(function (x, i) { return x !== v[i]; }).length;
+    if (v.length !== a.length || v.some(function (x) { return x !== '0' && x !== '1'; })) return 'Type one digit, 0 or 1, for each of the ' + a.length + ' rows, from the top row down.';
+    return n + ' of the ' + a.length + ' rows ' + (n === 1 ? 'is' : 'are') + ' not right yet.';
+  }
   function judge(f, raw) { // { ok, hint }
     var v = norm(f, raw), ok = false, hint = null;
     if (v === null) return { blank: true };
+    if (f.bool && window.SSBD_GATES) return window.SSBD_GATES.judgeTyped(f, raw);   // any expression with the same truth table is right
     if (f.k === 'num') {
       if (isNaN(v)) return { ok: false, hint: String(raw).indexOf(',') >= 0 ? COMMAS : 'Type a number only, such as 12.' };
       ok = f.lo != null ? (v >= f.lo && v <= f.hi) || (f.also || []).some(function (run) { return v >= run[0] && v <= run[1]; }) : v === f.a;
@@ -267,6 +276,7 @@
     else if (f.k === 'own') return judgeOwn(f, v);
     else ok = f.set ? same(sorted(v), sorted(f.a)) : [f.a].concat(f.or || []).some(function (row) { return same(v, row); });   // "or": other rows that are right too
     if (!ok) (f.t || []).forEach(function (t) { if (f.set ? same(sorted(t.v), sorted(v)) : same(t.v, v)) hint = t.say; });
+    if (!ok && !hint && f.bits) hint = bitsHint(f.a, v);
     if (!ok && !hint && f.exact && f.a.some(function (a) { return loose(a) === loose(v); })) hint = NEARLY;
     if (!ok && !hint && f.code && f.a.some(function (a) { return a.toLowerCase() === v.toLowerCase(); })) hint = f.uml ? NEARLY_UML : NEARLY_CODE;   // only capital letters differ
     if (!ok && !hint && f.code && f.a.some(function (a) { return a.replace(/\s+/g, '') === v.replace(/\s+/g, ''); })) hint = f.uml ? NEARLY_UML_SPACE : NEARLY_SPACE;   // only spaces differ
@@ -630,6 +640,8 @@
     } else if (b.t === 'uml') {
       box.className = 'umwrap';
       add(box, umls(b));
+    } else if (b.t === 'gates') {   // circuits, truth tables, Karnaugh maps, human gates: site/gates.js draws them
+      add(box, window.SSBD_GATES ? window.SSBD_GATES.draw(b, watchFrame) : el('p', 'hand', 'The picture did not load. Load the page again.'));
     }
     return box;
   }
@@ -645,6 +657,7 @@
   var frames = window.ResizeObserver ? new window.ResizeObserver(function (list) {
     list.forEach(function (e) { if (e.target.isConnected) slides(e.target); else frames.unobserve(e.target); });   // a question that was replaced takes its frames with it
   }) : null;
+  function watchFrame(frame) { if (frames) frames.observe(frame); else frame.tabIndex = 0; }
   function flowcharts(b) {
     var CH = window.SSBD_CHART, row = el('div', 'fcs');
     b.charts.forEach(function (c) {
@@ -654,7 +667,7 @@
       frame.setAttribute('aria-label', (c.cap || 'The flowchart') + ', as a picture');
       add(fig, frame);
       add(fig, el('p', 'fcslide', 'Slide the chart sideways to see the rest of it.'));
-      if (frames) frames.observe(frame); else frame.tabIndex = 0;
+      watchFrame(frame);
       var words = el('details', 'fold fcwords');
       add(words, el('summary', '', c.cap ? c.cap + ' in words' : 'The chart in words'));
       add(words, el('ol', '', CH.inWords(c.d).map(function (line) { return el('li', '', line); })));
@@ -890,7 +903,7 @@
 
     // the doors
     if (d.doors.length) {
-      var dr = room('doors', 'Knock next door', 'other points of view', 'Mark the doors that you knocked on. The book asks for at least two.',
+      var dr = room('doors', 'Knock next door', 'other points of view', 'Mark the doors that you knocked on. The book asks for at least ' + (d.pages === 4 ? 'one.' : 'two.'),
         function () { var t = total(d.doors, 'd', dId, true); return t.n ? t.got + '/' + t.max : ''; }, 'Doors');
       d.doors.forEach(function (x) {
         var who = INDEX.doors[x.door - 1];

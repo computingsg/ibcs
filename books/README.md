@@ -6,10 +6,18 @@ estate, and a learner practises it by changing one thing at a time and by lookin
 points of view.
 
 **What exists today:** a blueprint of all 112 flats, the design of the pages, the booklets of the five
-floors of Blk B2, of floor 01 of Blk B1 and of both floors of Blk B3, two typeset samples, and the pages on
-the site that mark them all. Every flat of Blk B1, Blk B2 and Blk B3 has fresh questions there as well, and
+floors of Blk B2, of floor 01 of Blk B1, of both floors of Blk B3 and of floor 01 of Blk A1, two typeset
+samples, and the pages on the site that mark them all. Every flat of Blk B1, Blk B2 and Blk B3 has fresh questions there as well, and
 floor 04 of Blk B2 has two labs.
 
+- [Blk A1, floor 01: Hardware](booklets/same-same-but-different-blk-a1-floor-01.pdf): 54 pages. Nine flats: A1.1.1
+  the CPU, A1.1.2 the GPU, A1.1.3 CPU against GPU (HL), A1.1.4 primary memory, A1.1.5 the fetch, decode and
+  execute cycle, A1.1.7 secondary storage, A1.1.8 compression and A1.1.9 cloud services in four pages each, and
+  A1.1.6 pipelining (HL) in six. Then the block party that mixes them, a key plan for each of the ten, and the
+  same front and last pages. The flats and the party are 40 pages of practice. No page of this floor prints
+  code. Its home is a telematch, a morning of team games in which every game is a part of a computer, played by
+  people. Each game is a small model in `code/` (such as `court_cpu.py`, the computer of the hard court), and
+  the numbers on the pages come from running it. Its pages on the site mark the book.
 - [Blk B1, floor 01: Approaches](booklets/same-same-but-different-blk-b1-floor-01.pdf): 37 pages. Four flats
   (B1.1.1 writing a problem specification, B1.1.2 the four big ideas of computational thinking and B1.1.3
   computational thinking in action in six pages each, B1.1.4 tracing flowcharts in eight), the block party
@@ -70,6 +78,7 @@ each with its flats and its block party: floors 01, 02 and 03 (four flats each),
 floor 05 (one flat). Every flat of Blk B2 also has fresh questions, and two flats of its floor 04 have a lab.
 Floor 01 of Blk B1 is open too, with its four flats and its block party, and every flat has fresh questions.
 Both floors of Blk B3 are open, each with its five flats and its block party, and every flat has fresh questions.
+Floor 01 of Blk A1 is open with its nine flats and its block party.
 [computing.sg/ibcs/books/](https://computing.sg/ibcs/books/) takes a door code and lists the samples and each
 booklet whose pages on the site are live.
 

@@ -1,0 +1,1978 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A1.1.5",
+ "door": "A1-0105",
+ "block": "A1",
+ "floor": 1,
+ "flat": 5,
+ "title": "The fetch, decode and execute cycle",
+ "level": "SL and HL",
+ "pages": 4,
+ "at": [
+  20,
+  23
+ ],
+ "goals": [
+  "trace a program through the registers, one instruction at a time",
+  "describe what each bus carries in each stage",
+  "predict what goes wrong when the cycle is broken",
+  "explain how one memory can hold instructions and data"
+ ],
+ "can": [
+  "trace a program",
+  "say what each bus carries",
+  "predict a broken cycle",
+  "explain the shared memory"
+ ],
+ "marks": {
+  "stairs": 30,
+  "doors": 5,
+  "letters": 3,
+  "flat": 38
+ },
+ "next": "A1.1.6",
+ "agak": [
+  {
+   "say": "Trips to and from the pails",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 9,
+       "u": "trips",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "Five cards and four numbers: each of them needs one trip. `HALT` needs no number."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The boards that change twice for a card",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "seq",
+       "l": "the two boards",
+       "a": [
+        "MAR",
+        "MDR"
+       ],
+       "set": true,
+       "t": [
+        {
+         "v": [
+          "PC",
+          "IR"
+         ],
+         "say": "Look along one row of the table. Which two heads stand under FETCH and under EXECUTE?"
+        },
+        {
+         "v": [
+          "PC",
+          "MAR"
+         ],
+         "say": "PC changes once for each card, in the fetch stage."
+        },
+        {
+         "v": [
+          "IR",
+          "MDR"
+         ],
+         "say": "IR takes the card once. Which board takes a second address?"
+        },
+        {
+         "v": [
+          "MDR",
+          "AC"
+         ],
+         "say": "AC changes only in the execute stage."
+        },
+        {
+         "v": [
+          "MAR",
+          "AC"
+         ],
+         "say": "AC changes only in the execute stage."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "In the fetch stage, MAR holds the address of the card and MDR takes the card. In the execute stage, MAR holds the address of the number and MDR takes the number."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 21,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The boards after each card",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`ADD 8`: PC",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "PC held 4 before this card was fetched. What does PC do in each fetch?"
+          },
+          {
+           "v": 8,
+           "say": "Pail 8 holds the number. PC holds the pail of the next card."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`ADD 8`: MAR",
+         "a": 8,
+         "t": [
+          {
+           "v": 4,
+           "say": "MAR held 4 while the card was fetched. Which pail does `ADD 8` read after that?"
+          },
+          {
+           "v": 9,
+           "say": "That pail belongs to the next card."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`ADD 8`: MDR",
+         "a": 37,
+         "t": [
+          {
+           "v": 74,
+           "say": "That is the sum. What came back from pail 8?"
+          },
+          {
+           "v": 16,
+           "say": "That number is in pail 9."
+          },
+          {
+           "v": 0,
+           "say": "Reading a number copies it. Pail 8 still holds it."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`ADD 8`: AC",
+         "a": 74,
+         "t": [
+          {
+           "v": 37,
+           "say": "That was on AC before this card. What does `ADD 8` do to it?"
+          },
+          {
+           "v": 45,
+           "say": "`ADD 8` adds the number in pail 8, not the number 8."
+          },
+          {
+           "v": 53,
+           "say": "You added the number in pail 9. Which pail does the card name?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`SUB 9`: PC",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "PC held 5 before this card was fetched. What does PC do in each fetch?"
+          },
+          {
+           "v": 9,
+           "say": "Pail 9 holds the number. PC holds the pail of the next card."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`SUB 9`: MAR",
+         "a": 9,
+         "t": [
+          {
+           "v": 5,
+           "say": "MAR held 5 while the card was fetched. Which pail does `SUB 9` read after that?"
+          },
+          {
+           "v": 8,
+           "say": "That was for the card before."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`SUB 9`: MDR",
+         "a": 16,
+         "t": [
+          {
+           "v": 58,
+           "say": "That is the result. What came back from pail 9?"
+          },
+          {
+           "v": 9,
+           "say": "That is the number of the pail. What is in it?"
+          },
+          {
+           "v": 37,
+           "say": "That number is in pail 8."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`SUB 9`: AC",
+         "a": 58,
+         "t": [
+          {
+           "v": 21,
+           "say": "The joker counts the points twice. What was on AC before this card?"
+          },
+          {
+           "v": 65,
+           "say": "`SUB 9` takes away the number in pail 9, not the number 9."
+          },
+          {
+           "v": 90,
+           "say": "`SUB` takes away."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`STORE 11`: PC",
+         "a": 7,
+         "t": [
+          {
+           "v": 6,
+           "say": "PC held 6 before this card was fetched. What does PC do in each fetch?"
+          },
+          {
+           "v": 11,
+           "say": "Pail 11 is for the score. PC holds the pail of the next card."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`STORE 11`: MAR",
+         "a": 11,
+         "t": [
+          {
+           "v": 6,
+           "say": "MAR held 6 while the card was fetched. Which pail does `STORE 11` write to?"
+          },
+          {
+           "v": 9,
+           "say": "That was for the card before."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`STORE 11`: MDR",
+         "a": 58,
+         "t": [
+          {
+           "v": 16,
+           "say": "That came back with `SUB 9`. What goes out to pail 11?"
+          },
+          {
+           "v": 11,
+           "say": "That is the number of the pail. What goes into it?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`STORE 11`: AC",
+         "a": 58,
+         "t": [
+          {
+           "v": 0,
+           "say": "`STORE` copies the number. What stays on AC?"
+          },
+          {
+           "v": 11,
+           "say": "That is the number of a pail."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`HALT`: PC",
+         "a": 8,
+         "t": [
+          {
+           "v": 7,
+           "say": "`HALT` is fetched like every other card. What does PC do in each fetch?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`HALT`: MAR",
+         "a": 7,
+         "t": [
+          {
+           "v": 11,
+           "say": "`HALT` is in a pail too. Which pail did the crew read to get it?"
+          },
+          {
+           "v": 8,
+           "say": "That is the pail after it. Where did `HALT` come from?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`HALT`: MDR",
+         "a": [
+          "halt"
+         ],
+         "d": "HALT",
+         "t": [
+          {
+           "v": "58",
+           "say": "Something has come back from a pail since then. What was in pail 7?"
+          },
+          {
+           "v": "7",
+           "say": "That is the number of the pail. What was in it?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`HALT`: AC",
+         "a": 58,
+         "t": [
+          {
+           "v": 0,
+           "say": "The crew stops. Does anybody wipe AC?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the card",
+        "PC",
+        "MAR",
+        "MDR",
+        "AC"
+       ],
+       "rows": [
+        [
+         "LOAD 8",
+         "4",
+         "8",
+         "37",
+         "37"
+        ],
+        [
+         "ADD 8",
+         "5",
+         "8",
+         "37",
+         "74"
+        ],
+        [
+         "SUB 9",
+         "6",
+         "9",
+         "16",
+         "58"
+        ],
+        [
+         "STORE 11",
+         "7",
+         "11",
+         "58",
+         "58"
+        ],
+        [
+         "HALT",
+         "8",
+         "7",
+         "HALT",
+         "58"
+        ]
+       ]
+      }
+     ],
+     "why": "`ADD 8` reads pail 8 a second time, and it still holds 37: reading copies. Every card passes through MAR and MDR, `HALT` too."
+    }
+   ],
+   "tag": "one card",
+   "keeps": "the boards and the three stages"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 21,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Two orders of the same five cards",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "P: AC after two cards",
+         "a": 71,
+         "t": [
+          {
+           "v": 28,
+           "say": "That is order Q. Which card comes second in order P?"
+          },
+          {
+           "v": 46,
+           "say": "That is after one card."
+          },
+          {
+           "v": 53,
+           "say": "That is after three cards."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "P: AC at the end",
+         "a": 53,
+         "t": [
+          {
+           "v": 71,
+           "say": "There is one more sum after the second card. Which one?"
+          },
+          {
+           "v": 28,
+           "say": "The points for the cheer count in this order too."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "P: pail 11 at the end",
+         "a": 53,
+         "t": [
+          {
+           "v": 71,
+           "say": "What is on AC when `STORE 11` is carried out?"
+          },
+          {
+           "v": 28,
+           "say": "What is on AC when `STORE 11` is carried out?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Q: AC after two cards",
+         "a": 28,
+         "t": [
+          {
+           "v": 71,
+           "say": "That is order P. Which card comes second in order Q?"
+          },
+          {
+           "v": 46,
+           "say": "That is after one card."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Q: AC at the end",
+         "a": 53,
+         "t": [
+          {
+           "v": 28,
+           "say": "The crew goes on after `STORE 11`. Which card comes next?"
+          },
+          {
+           "v": 71,
+           "say": "Follow the five cards one by one. What does `SUB 9` do?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Q: pail 11 at the end",
+         "a": 28,
+         "t": [
+          {
+           "v": 53,
+           "say": "What was on AC when `STORE 11` was carried out?"
+          },
+          {
+           "v": 46,
+           "say": "What was on AC when `STORE 11` was carried out?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The order that the crew must not use",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It stores the score before the points for the cheer are added. Pail 11 then holds 28, not 53.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the order",
+         "o": [
+          "P",
+          "Q"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare pail 11 in the two rows. Which order leaves the right score there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the order of the same five cards",
+   "keeps": "the cards and all the numbers"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 21,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The gecko’s two rules",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "“stay as you are”: second card on IR",
+         "a": [
+          "load8"
+         ],
+         "d": "LOAD 8",
+         "t": [
+          {
+           "v": "sub9",
+           "say": "PC still shows 3. Which card does the crew fetch?"
+          },
+          {
+           "v": "add10",
+           "say": "That card is in pail 5. Where does PC point?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "“stay as you are”: AC after this card",
+         "a": 46,
+         "t": [
+          {
+           "v": 92,
+           "say": "`LOAD` copies a number to AC. It does not add."
+          },
+          {
+           "v": 28,
+           "say": "That needs the card in pail 4. Does the crew ever fetch it?"
+          },
+          {
+           "v": 71,
+           "say": "That needs the card in pail 5. Does the crew ever fetch it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "“stay as you are”: does the crew ever stop?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which card stops a crew, and which pail is it in?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "“go up by 2”: second card on IR",
+         "a": [
+          "add10"
+         ],
+         "d": "ADD 10",
+         "t": [
+          {
+           "v": "sub9",
+           "say": "PC goes from 3 to 5. Which card is in pail 5?"
+          },
+          {
+           "v": "load8",
+           "say": "That was the first card. Where does PC point after it?"
+          },
+          {
+           "v": "store11",
+           "say": "PC goes from 3 to 5. Which card is in pail 5?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "“go up by 2”: AC after this card",
+         "a": 71,
+         "t": [
+          {
+           "v": 28,
+           "say": "That needs the card in pail 4. Does the crew fetch it?"
+          },
+          {
+           "v": 53,
+           "say": "That needs the card in pail 4. Does the crew fetch it?"
+          },
+          {
+           "v": 46,
+           "say": "That is after the first card."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "“go up by 2”: does the crew ever stop?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "PC shows 3, then 5, then 7. Which card is in pail 7?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Pail 11 after ten minutes",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "`STORE 11` is in pail 6, and neither rule ever brings PC there.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "“stay as you are”: pail 11 holds",
+         "o": [
+          "nothing",
+          "46",
+          "53"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "That is on AC. Which card copies AC to pail 11?"
+          },
+          {
+           "v": 2,
+           "say": "That is the right score. Which card copies AC to pail 11?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "“go up by 2”: pail 11 holds",
+         "o": [
+          "nothing",
+          "71",
+          "53"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "That is on AC. Does the crew fetch the card that copies it?"
+          },
+          {
+           "v": 2,
+           "say": "That is the right score. Which card copies AC to pail 11?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the rule for PC",
+   "keeps": "the five cards and the numbers",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 21,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Where the crew gets stuck",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "pails 5 and 10: IR shows",
+         "a": [
+          "25"
+         ],
+         "d": "25",
+         "t": [
+          {
+           "v": "add10",
+           "say": "That card is in pail 10 now. What is in pail 5?"
+          },
+          {
+           "v": "sub9",
+           "say": "The crew can carry this card out. What does it fetch after it?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "pick",
+         "l": "pails 5 and 10: stuck in this stage",
+         "o": [
+          "fetch",
+          "decode",
+          "execute"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The runners bring back whatever is in the pail, and it goes on IR."
+          },
+          {
+           "v": 2,
+           "say": "Can the caller say what to do with it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "pails 5 and 10: pail 11 holds",
+         "o": [
+          "nothing",
+          "28",
+          "53"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "That is on AC. Has `STORE 11` been carried out?"
+          },
+          {
+           "v": 2,
+           "say": "Has `STORE 11` been carried out?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "pails 5 and 9: IR shows",
+         "a": [
+          "sub9"
+         ],
+         "d": "SUB 9",
+         "t": [
+          {
+           "v": "18",
+           "say": "The 18 is in pail 5 now. Does the crew get that far?"
+          },
+          {
+           "v": "add10",
+           "say": "That card is in pail 9 now. Which card sends the runners to pail 9?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "pick",
+         "l": "pails 5 and 9: stuck in this stage",
+         "o": [
+          "fetch",
+          "decode",
+          "execute"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "`SUB 9` is still in pail 4, and the crew can fetch it."
+          },
+          {
+           "v": 1,
+           "say": "The caller can read `SUB 9`. What comes back from pail 9?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "pails 5 and 9: pail 11 holds",
+         "o": [
+          "nothing",
+          "28",
+          "53"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Can the calculator take the slip from pail 9 away from 46?"
+          },
+          {
+           "v": 2,
+           "say": "Has `STORE 11` been carried out?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`HALT` is lost: IR shows",
+         "a": [
+          "12"
+         ],
+         "d": "12",
+         "t": [
+          {
+           "v": "halt",
+           "say": "The card is lost. What is in pail 7 now?"
+          },
+          {
+           "v": "store11",
+           "say": "The crew can carry this card out. What does it fetch after it?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "pick",
+         "l": "`HALT` is lost: stuck in this stage",
+         "o": [
+          "fetch",
+          "decode",
+          "execute"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The runners bring back whatever is in the pail, and it goes on IR."
+          },
+          {
+           "v": 2,
+           "say": "Can the caller say what to do with it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`HALT` is lost: pail 11 holds",
+         "o": [
+          "nothing",
+          "28",
+          "53"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Pail 6 comes before pail 7. What did its card do?"
+          },
+          {
+           "v": 1,
+           "say": "`ADD 10` is in its right pail. Has it been carried out?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "what has happened",
+        "IR shows",
+        "stuck in",
+        "in pail 11"
+       ],
+       "rows": [
+        [
+         "pails 5 and 10",
+         "25",
+         "decode",
+         "nothing"
+        ],
+        [
+         "pails 5 and 9",
+         "SUB 9",
+         "execute",
+         "nothing"
+        ],
+        [
+         "`HALT` is lost",
+         "12",
+         "decode",
+         "53"
+        ]
+       ]
+      }
+     ],
+     "why": "A number in place of a card stops the crew in the decode stage. A card in place of a number stops it in the execute stage. People notice the difference. To a CPU, both are only bits."
+    }
+   ],
+   "tag": "where the cards are",
+   "keeps": "the crew and its rules"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 21,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The two boards to write down",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "your board with the smaller number",
+         "o": [
+          "PC",
+          "MAR",
+          "MDR",
+          "IR",
+          "AC"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What does the crew need, to go on with the right card?"
+          },
+          {
+           "v": 2,
+           "say": "The 18 has been taken away already."
+          },
+          {
+           "v": 3,
+           "say": "`SUB 9` is done. What tells the crew which card comes next?"
+          },
+          {
+           "v": 4,
+           "say": "AC has the larger number of the two."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "it shows",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "`SUB 9` was in pail 4, and it is done. Which pail comes next?"
+          },
+          {
+           "v": 9,
+           "say": "That is on MAR."
+          },
+          {
+           "v": 3,
+           "say": "The crew does not begin again. Which pail comes next?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "your board with the larger number",
+         "o": [
+          "PC",
+          "MAR",
+          "MDR",
+          "IR",
+          "AC"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "The 18 has been taken away already."
+          },
+          {
+           "v": 0,
+           "say": "PC has the smaller number of the two."
+          },
+          {
+           "v": 1,
+           "say": "Pail 9 has been read already."
+          },
+          {
+           "v": 3,
+           "say": "`SUB 9` is done. Which board holds its result?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "it shows",
+         "a": 28,
+         "t": [
+          {
+           "v": 46,
+           "say": "That was on AC before `SUB 9`."
+          },
+          {
+           "v": 18,
+           "say": "That is on MDR."
+          },
+          {
+           "v": 53,
+           "say": "`ADD 10` has not been carried out yet."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Why the other three can be wiped",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The next fetch fills MAR, MDR and IR again, before anybody uses what was on them."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the number of programs",
+   "keeps": "the program for team A3"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 22,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The instructions behind the first two rows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the instruction at address 20",
+         "a": [
+          "load40"
+         ],
+         "d": "LOAD 40",
+         "t": [
+          {
+           "v": "load21460",
+           "say": "An instruction names an address. Which register shows it?"
+          },
+          {
+           "v": "load43",
+           "say": "MAR shows 43 before this instruction. What does it show after it?"
+          },
+          {
+           "v": "add40",
+           "say": "7350 and 21460 make 28810. What does AC show?"
+          },
+          {
+           "v": "store40",
+           "say": "`STORE` leaves AC as it is. Has AC changed?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the instruction at address 21",
+         "a": [
+          "sub41"
+         ],
+         "d": "SUB 41",
+         "t": [
+          {
+           "v": "load41",
+           "say": "After a `LOAD`, AC and MDR show the same number. Do they here?"
+          },
+          {
+           "v": "add41",
+           "say": "Has AC gone up or down?"
+          },
+          {
+           "v": "sub13280",
+           "say": "An instruction names an address. Which register shows it?"
+          },
+          {
+           "v": "store41",
+           "say": "`STORE` leaves AC as it is. Has AC changed?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The last row, and its two signals",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the other instruction that fits",
+         "a": [
+          "load42"
+         ],
+         "d": "LOAD 42",
+         "t": [
+          {
+           "v": "store42",
+           "say": "That is the one that the question names."
+          },
+          {
+           "v": "add42",
+           "say": "8180 and 8180 make 16360."
+          },
+          {
+           "v": "sub42",
+           "say": "That leaves 0 in the AC."
+          },
+          {
+           "v": "load8180",
+           "say": "An instruction names an address. Which register shows it?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the signal for `STORE 42`",
+         "o": [
+          "read",
+          "write",
+          "load",
+          "store"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does `STORE` take a number out of memory, or put one in?"
+          },
+          {
+           "v": 3,
+           "say": "That is the instruction. What does the control bus tell memory to do?"
+          },
+          {
+           "v": 2,
+           "say": "That is an instruction. What does the control bus tell memory to do?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the signal for the other instruction",
+         "o": [
+          "read",
+          "write",
+          "load",
+          "store"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Does this instruction change memory?"
+          },
+          {
+           "v": 2,
+           "say": "That is the instruction. What does the control bus tell memory to do?"
+          },
+          {
+           "v": 3,
+           "say": "That is an instruction. What does the control bus tell memory to do?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The four registers look the same after both. Only the signal on the control bus tells them apart.",
+     "can": [
+      0,
+      1
+     ]
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "LOAD, ADD, SUB and STORE"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 22,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Three instructions of different lengths",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "add 5: begins at address",
+         "a": 203,
+         "t": [
+          {
+           "v": 201,
+           "say": "The first instruction has three bytes. Which three addresses does it fill?"
+          },
+          {
+           "v": 202,
+           "say": "That is the last byte of the first instruction."
+          },
+          {
+           "v": 505,
+           "say": "That is a sum with the operand. Where in memory does this instruction stand?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "add 5: PC after its fetch",
+         "a": 205,
+         "t": [
+          {
+           "v": 204,
+           "say": "How many bytes does this instruction have?"
+          },
+          {
+           "v": 206,
+           "say": "How many bytes does this instruction have?"
+          },
+          {
+           "v": 208,
+           "say": "PC goes up by the bytes of the instruction, not by the 5 that it adds."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "store the result: begins at address",
+         "a": 205,
+         "t": [
+          {
+           "v": 204,
+           "say": "The instruction before it has two bytes. Which two addresses does it fill?"
+          },
+          {
+           "v": 206,
+           "say": "The instruction before it has two bytes. Which two addresses does it fill?"
+          },
+          {
+           "v": 500,
+           "say": "That is where the result goes. Where does the instruction itself stand?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "store the result: PC after its fetch",
+         "a": 208,
+         "t": [
+          {
+           "v": 206,
+           "say": "How many bytes does this instruction have?"
+          },
+          {
+           "v": 207,
+           "say": "How many bytes does this instruction have?"
+          },
+          {
+           "v": 500,
+           "say": "That is where the result goes. Where does the next instruction begin?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "How much PC goes up",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "By the number of bytes of the instruction that was fetched."
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "With the rule of the crew",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the CPU would decode",
+         "o": [
+          "the second opcode",
+          "part of the first operand",
+          "the first opcode once more",
+          "the number 5"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That is at address 203. Where does PC point, if it goes up by 1 from 200?"
+          },
+          {
+           "v": 2,
+           "say": "That is at address 200. Where does PC point, if it goes up by 1?"
+          },
+          {
+           "v": 3,
+           "say": "That is at address 204. Where does PC point, if it goes up by 1 from 200?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "PC would hold 201. That byte is part of the address 500, and nothing in it says so: the CPU would take it for an opcode.",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "from the game to the machine",
+   "keeps": "fetch, then count up"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 7,
+   "page": 22,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "After the next fetch",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "PC",
+         "a": 62,
+         "t": [
+          {
+           "v": 61,
+           "say": "PC shows 61 before this fetch. What does it do in the fetch stage?"
+          },
+          {
+           "v": 81,
+           "say": "That is the address of a number. PC holds the address of the next instruction."
+          },
+          {
+           "v": 60,
+           "say": "That instruction has been carried out already."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "IR",
+         "a": [
+          "add81"
+         ],
+         "d": "ADD 81",
+         "t": [
+          {
+           "v": "load80",
+           "say": "That one has been carried out. Which instruction does PC point to?"
+          },
+          {
+           "v": "sub82",
+           "say": "PC shows 61 in the diagram. Which instruction is at address 61?"
+          },
+          {
+           "v": "61",
+           "say": "That is an address. IR holds the instruction that was found there."
+          },
+          {
+           "v": "7",
+           "say": "That number is read later, in the execute stage."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "How the result is written to memory",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Address bus.** The address 80 is copied from the IR to the MAR, and goes out on the address bus."
+      },
+      {
+       "pt": "**Data bus.** The result in the AC, 14, is copied to the MDR, and goes out on the data bus."
+      },
+      {
+       "pt": "**Control bus.** The control unit sends a write signal on the control bus, and memory stores the number at address 80."
+      }
+     ],
+     "p": "b",
+     "why": "The new count takes the place of the old one: 18 + 7 − 11 = 14.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Reads and writes of the four instructions",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "reads",
+         "a": 7,
+         "t": [
+          {
+           "v": 3,
+           "say": "The instructions are in memory too. How do they get to the CPU?"
+          },
+          {
+           "v": 4,
+           "say": "Those are the instructions. Do some of them read a number as well?"
+          },
+          {
+           "v": 8,
+           "say": "Follow the four instructions one by one. Which places do they read?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "writes",
+         "a": 1,
+         "t": [
+          {
+           "v": 4,
+           "say": "Which of the four instructions changes memory?"
+          },
+          {
+           "v": 0,
+           "say": "Where does the new count go?"
+          },
+          {
+           "v": 2,
+           "say": "Which of the four instructions changes memory?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Each instruction is read once, and `LOAD`, `ADD` and `SUB` each read one number: 4 + 3 = 7.",
+     "can": [
+      1,
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 23,
+   "parts": [
+    {
+     "say": "The text that was carried out",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "In memory, instructions and text are both only bits. The CPU carries out whatever the PC points to."
+      }
+     ]
+    },
+    {
+     "say": "The stage of the check",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the stage",
+         "o": [
+          "fetch",
+          "decode",
+          "execute"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The mark belongs to a place in memory. In which stage does the CPU go to that place for an instruction?"
+          },
+          {
+           "v": 2,
+           "say": "By then the harm is done. In which stage does the CPU go to memory for an instruction?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 23,
+   "parts": [
+    {
+     "say": "Your marks, and one more point",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "marks for student 1",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Go through the list. Which point does the answer name, with its register or its bus?"
+          },
+          {
+           "v": 2,
+           "say": "Go through the list. Which points does the answer name, with their registers or buses?"
+          },
+          {
+           "v": 4,
+           "say": "The answer is long. Which points of the list are in it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "marks for student 2",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Go through the list once more. Which points are not in the answer?"
+          },
+          {
+           "v": 2,
+           "say": "The answer has three sentences. What does each of them earn?"
+          },
+          {
+           "v": 1,
+           "say": "Go through the list again. Each point that the answer names earns a mark."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "One of these: the address is sent along the address bus; the control unit sends a read signal on the control bus; the PC is incremented."
+      }
+     ],
+     "why": "Student 1 names no register and no bus, and the last sentence is about the decode stage."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The PC goes up after the execute stage.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The PC goes up in the fetch stage, before the instruction is decoded."
+    }
+   ]
+  },
+  {
+   "say": "Each instruction needs one trip to memory.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Most instructions need two trips: one for the instruction and one for its data. HALT needs one."
+    }
+   ]
+  },
+  {
+   "say": "Instructions and data need two memories.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "In the von Neumann design, instructions and data share one memory."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.3.3",
+   "label": "Blk B2 #03-03 · Loops",
+   "marks": 1,
+   "page": 23,
+   "parts": [
+    {
+     "say": "A loop goes back",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the PC",
+         "o": [
+          "goes up by 1, as always",
+          "gets that instruction’s address",
+          "goes down by 1 until it is there",
+          "stays as it is until the loop ends"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Then the CPU would go on with the instruction after the loop."
+          },
+          {
+           "v": 2,
+           "say": "Does the CPU have to walk back, or can it write any address into the PC?"
+          },
+          {
+           "v": 3,
+           "say": "Then the CPU would fetch the same instruction again and again."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "It does not simply go up. This is how a loop, and an `if`, change what comes next."
+    }
+   ]
+  },
+  {
+   "from": "B2.1.4",
+   "label": "Blk B2 #01-04 · Debugging",
+   "marks": 2,
+   "page": 23,
+   "parts": [
+    {
+     "say": "Five faults, two kinds of error",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "like a logic error",
+         "o": [
+          "PC stays as it is",
+          "PC goes up by 2",
+          "pails 5 and 10 change places",
+          "pails 5 and 9 change places",
+          "HALT is lost"
+         ],
+         "a": [
+          0,
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Does the crew play on with this fault, or does it get stuck in the middle?"
+          },
+          {
+           "v": 3,
+           "say": "Does the crew play on with this fault, or does it get stuck in the middle?"
+          },
+          {
+           "v": 4,
+           "say": "Does the crew play on with this fault, or does it get stuck in the middle?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "like a runtime error",
+         "o": [
+          "PC stays as it is",
+          "PC goes up by 2",
+          "pails 5 and 10 change places",
+          "pails 5 and 9 change places",
+          "HALT is lost"
+         ],
+         "a": [
+          2,
+          3,
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does anybody get stuck with this fault, or does the crew play on?"
+          },
+          {
+           "v": 1,
+           "say": "Does anybody get stuck with this fault, or does the crew play on?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "With the gecko’s rules no message comes, and the result is wrong. In question 4 the crew is stopped in the middle of its run."
+    }
+   ]
+  }
+ ],
+ "sl": {
+  "code": "A1.1",
+  "from": 1,
+  "to": 5
+ }
+}

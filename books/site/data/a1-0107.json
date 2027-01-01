@@ -1,0 +1,1832 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A1.1.7",
+ "door": "A1-0107",
+ "block": "A1",
+ "floor": 1,
+ "flat": 7,
+ "title": "Secondary storage: where data sleeps",
+ "level": "SL and HL",
+ "pages": 4,
+ "at": [
+  30,
+  33
+ ],
+ "goals": [
+  "explain how an HDD, an SSD and an optical disc keep data",
+  "work out the time, the room and the cost of a job",
+  "say what can go wrong, and how to keep a second copy",
+  "choose storage for a job, with reasons that come from the job"
+ ],
+ "can": [
+  "explain how data is kept",
+  "work out time and cost",
+  "say what can go wrong",
+  "choose, with a reason"
+ ],
+ "marks": {
+  "stairs": 28,
+  "doors": 6,
+  "letters": 3,
+  "flat": 37
+ },
+ "next": "A1.1.8",
+ "agak": [
+  {
+   "say": "The ring, with the letters side by side",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: done at whistle",
+       "a": 5,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "Player 2 is at the gate at whistle 2, and the next three follow at once."
+  },
+  {
+   "say": "The ring, with the letters here and there",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: done at whistle",
+       "a": 20,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "F at whistle 6, I at 10, L at 15 and M at 20."
+  },
+  {
+   "say": "The ring stands still",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: done at whistle",
+       "a": 4,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "One card at each whistle, and nobody has to come round."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Players 3, 8, 1 and 6",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "the ring: done at whistle",
+       "a": 14,
+       "t": [
+        {
+         "v": 6,
+         "say": "Player 6 is at the gate at whistle 6. Has the reader got F, I and L by then?"
+        },
+        {
+         "v": 22,
+         "say": "Player 1 comes straight after player 8. It does not need a whole new turn."
+        },
+        {
+         "v": 20,
+         "say": "That is the worked example. The letters are with other players now."
+        },
+        {
+         "v": 13,
+         "say": "Player 1 is at the gate at whistle 1. Count on from there."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "the row: done at whistle",
+       "a": 4,
+       "t": [
+        {
+         "v": 14,
+         "say": "Does anybody in the row have to come round?"
+        },
+        {
+         "v": 6,
+         "say": "Count the letters, not the players."
+        },
+        {
+         "v": 1,
+         "say": "The reader sees one card at each whistle."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The ring: F at whistle 3, I at 8, L at 9 and M at 14. The row: a letter at every whistle."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 31,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The sums for the program",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "HDD: waiting",
+         "a": 40,
+         "u": "s",
+         "t": [
+          {
+           "v": 0.01,
+           "say": "HDD: that is one wait. To how many places must it go?"
+          },
+          {
+           "v": 4,
+           "say": "HDD: check the decimal point: 4,000 × 0.01."
+          },
+          {
+           "v": 400,
+           "say": "HDD: check the decimal point: 4,000 × 0.01."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "HDD: reading",
+         "a": 1.6,
+         "u": "s",
+         "t": [
+          {
+           "v": 0.625,
+           "say": "HDD: divide the megabytes by the speed, not the speed by the megabytes."
+          },
+          {
+           "v": 25000,
+           "say": "HDD: divide the megabytes by the speed."
+          },
+          {
+           "v": 32,
+           "say": "HDD: that is the film. How many megabytes has the program?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "HDD: total",
+         "a": 41.6,
+         "u": "s",
+         "t": [
+          {
+           "v": 1.61,
+           "say": "HDD: the program has more than one place."
+          },
+          {
+           "v": 38.4,
+           "say": "HDD: first it waits and then it reads. Add the two times."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "SSD: waiting",
+         "a": 0.4,
+         "u": "s",
+         "t": [
+          {
+           "v": 0.0001,
+           "say": "SSD: that is one wait. To how many places must it go?"
+          },
+          {
+           "v": 4,
+           "say": "SSD: check the decimal point: 4,000 × 0.0001."
+          },
+          {
+           "v": 0.04,
+           "say": "SSD: check the decimal point: 4,000 × 0.0001."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "SSD: reading",
+         "a": 0.4,
+         "u": "s",
+         "t": [
+          {
+           "v": 2.5,
+           "say": "SSD: divide the megabytes by the speed, not the speed by the megabytes."
+          },
+          {
+           "v": 8,
+           "say": "SSD: that is the film. How many megabytes has the program?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "SSD: total",
+         "a": 0.8,
+         "u": "s",
+         "t": [
+          {
+           "v": 0.4001,
+           "say": "SSD: the program has more than one place."
+          },
+          {
+           "v": 0.16,
+           "say": "SSD: add the two times. Do not multiply them."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the program",
+        "waiting",
+        "reading",
+        "total"
+       ],
+       "rows": [
+        [
+         "HDD",
+         "4,000 × 0.01 = 40 s",
+         "200 ÷ 125 = 1.6 s",
+         "41.6 s"
+        ],
+        [
+         "SSD",
+         "4,000 × 0.0001 = 0.4 s",
+         "200 ÷ 500 = 0.4 s",
+         "0.8 s"
+        ]
+       ]
+      }
+     ],
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Why the two jobs differ so much",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The program has 4,000 places, and the hard disk waits at each one: 40 of its 41.6 seconds are waiting. The film has one place, so only the speed of the data counts there.",
+       "f": [
+        {
+         "k": "num",
+         "l": "times as fast with the program",
+         "a": 52,
+         "t": [
+          {
+           "v": 4,
+           "say": "That is the film. Divide the two totals of the program."
+          },
+          {
+           "v": 100,
+           "say": "Each wait is 100 times shorter. Now divide the two totals."
+          },
+          {
+           "v": 40.8,
+           "say": "That is how many seconds are saved. How many times does the one fit into the other?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "41.6 ÷ 0.8 = 52.",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "the job",
+   "keeps": "two laptops: an HDD and an SSD"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 31,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "When the film may be lost",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a fall while the film is playing",
+         "o": [
+          "in none of them",
+          "on the HDD only",
+          "on the SSD only",
+          "on the HDD and on one of each",
+          "in all three cases"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The fall: what turns inside the HDD while the film is playing?"
+          },
+          {
+           "v": 2,
+           "say": "The fall: which of the two drives has parts that move?"
+          },
+          {
+           "v": 3,
+           "say": "The fall: in “one of each” there is a copy on the SSD. What does the fall do to that copy?"
+          },
+          {
+           "v": 4,
+           "say": "The fall: which of the two drives has parts that move?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a month in the cupboard with no power",
+         "o": [
+          "in none of them",
+          "on the HDD only",
+          "on the SSD only",
+          "on the HDD and on one of each",
+          "in all three cases"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The cupboard: read the first of the three facts again."
+          },
+          {
+           "v": 2,
+           "say": "The cupboard: read the first of the three facts again."
+          },
+          {
+           "v": 3,
+           "say": "The cupboard: read the first of the three facts again."
+          },
+          {
+           "v": 4,
+           "say": "The cupboard: read the first of the three facts again."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the bag is left behind on a bus",
+         "o": [
+          "in none of them",
+          "on the HDD only",
+          "on the SSD only",
+          "on the HDD and on one of each",
+          "in all three cases"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The bus: where is the bag now, and what is in it?"
+          },
+          {
+           "v": 1,
+           "say": "The bus: where is the bag now, and what is in it?"
+          },
+          {
+           "v": 2,
+           "say": "The bus: where is the bag now, and what is in it?"
+          },
+          {
+           "v": 3,
+           "say": "The bus: where is the bag now, and what is in it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a virus while everything is plugged in",
+         "o": [
+          "in none of them",
+          "on the HDD only",
+          "on the SSD only",
+          "on the HDD and on one of each",
+          "in all three cases"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The virus: it changes files. Does it matter what the files are kept on?"
+          },
+          {
+           "v": 1,
+           "say": "The virus: it changes files. Does it matter what the files are kept on?"
+          },
+          {
+           "v": 2,
+           "say": "The virus: it changes files. Does it matter what the files are kept on?"
+          },
+          {
+           "v": 3,
+           "say": "The virus: it changes files. Does it matter what the files are kept on?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "the HDD",
+        "the SSD",
+        "one of each"
+       ],
+       "rows": [
+        [
+         "a fall while the film is playing",
+         "lost",
+         "safe",
+         "safe"
+        ],
+        [
+         "a month with no power",
+         "safe",
+         "safe",
+         "safe"
+        ],
+        [
+         "left behind on a bus",
+         "lost",
+         "lost",
+         "lost"
+        ],
+        [
+         "a virus while plugged in",
+         "lost",
+         "lost",
+         "lost"
+        ]
+       ]
+      }
+     ],
+     "why": "Two kinds of drive save the film from a fall. They do not help when both copies are in the same place at the same time.",
+     "rule": "One mark for rows 1 and 2, and one for rows 3 and 4."
+    },
+    {
+     "say": "Where the second copy is kept",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "In another place, **and** not plugged in. The place saves it from the bus, and the empty socket saves it from the virus. The mark needs both halves."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the accident",
+   "keeps": "the film, carried in three ways"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Predict",
+   "marks": 4,
+   "page": 31,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The table",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "one film",
+         "a": 600,
+         "u": "GB",
+         "t": [
+          {
+           "v": 200,
+           "say": "That is one camera. How many cameras film?"
+          },
+          {
+           "v": 150,
+           "say": "That is one hour. How long do the cameras film?"
+          },
+          {
+           "v": 50,
+           "say": "That is one camera in one hour."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "B: how many",
+         "a": 1,
+         "t": [
+          {
+           "v": 0.6,
+           "say": "B: devices are sold whole."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "B: minutes",
+         "a": 20,
+         "t": [
+          {
+           "v": 1200,
+           "say": "B: that is in seconds."
+          },
+          {
+           "v": 80,
+           "say": "B: that is the time of A. Which of the two is faster?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "B: dollars",
+         "a": 150
+        },
+        {
+         "k": "num",
+         "l": "C: how many",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "C: how much do two of them hold?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "C: minutes",
+         "a": 100,
+         "t": [
+          {
+           "v": 6000,
+           "say": "C: that is in seconds."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "C: dollars",
+         "a": 90,
+         "t": [
+          {
+           "v": 30,
+           "say": "C: that is the price of one."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "D: how many",
+         "a": 24,
+         "t": [
+          {
+           "v": 25,
+           "say": "D: that is the room of one disc. How many discs hold the film?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "D: minutes",
+         "a": 400,
+         "t": [
+          {
+           "v": 24000,
+           "say": "D: that is in seconds."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "D: dollars",
+         "a": 36,
+         "t": [
+          {
+           "v": 1.5,
+           "say": "D: that is the price of one."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "ten films, A: dollars",
+         "a": 300,
+         "t": [
+          {
+           "v": 1000,
+           "say": "A: one disk has room for more than one film. How many disks hold all ten?"
+          },
+          {
+           "v": 400,
+           "say": "A: a film may be split over two disks, so no room is left empty."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "ten films, B: dollars",
+         "a": 900,
+         "t": [
+          {
+           "v": 1500,
+           "say": "B: a film may be split over two drives, so no room is left empty."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "ten films, C: dollars",
+         "a": 720,
+         "t": [
+          {
+           "v": 900,
+           "say": "C: a drive may hold the end of one film and the start of the next."
+          },
+          {
+           "v": 690,
+           "say": "C: how much do 23 of them hold?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "ten films, D: dollars",
+         "a": 360,
+         "t": [
+          {
+           "v": 36,
+           "say": "D: that is one film."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "how many",
+        "minutes",
+        "dollars",
+        "ten films"
+       ],
+       "rows": [
+        [
+         "A",
+         "1",
+         "80",
+         "$100",
+         "$300"
+        ],
+        [
+         "B",
+         "1",
+         "20",
+         "$150",
+         "$900"
+        ],
+        [
+         "C",
+         "3",
+         "100",
+         "$90",
+         "$720"
+        ],
+        [
+         "D",
+         "24",
+         "400",
+         "$36",
+         "$360"
+        ]
+       ]
+      }
+     ],
+     "why": "3 × 4 × 50 = 600 GB. Ten films are 6,000 GB: 3 of A, 6 of B, 24 of C or 240 of D.",
+     "rule": "One mark for this year’s film, with its size, and one for the prices of ten films."
+    },
+    {
+     "say": "One film or ten",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "cheapest for one film",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "One film: read the dollars in your table again."
+          },
+          {
+           "v": 1,
+           "say": "One film: read the dollars in your table again."
+          },
+          {
+           "v": 2,
+           "say": "One film: read the dollars in your table again."
+          },
+          {
+           "v": 4,
+           "say": "One film: what does a NAS cost?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "cheapest for ten films",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Ten films: read the last column of your table again."
+          },
+          {
+           "v": 2,
+           "say": "Ten films: read the last column of your table again."
+          },
+          {
+           "v": 3,
+           "say": "Ten films: read the last column of your table again."
+          },
+          {
+           "v": 4,
+           "say": "Ten films: a NAS of 4 TB cannot hold 6 TB, and two cost $1,200."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Devices are sold whole. One film uses less than a third of A, and the committee pays for all of it. Ten films fill three of A to the last GB, so it pays for no empty room."
+      }
+     ],
+     "p": "b",
+     "why": "On a full disk A a GB costs 5 cents, and on D it costs 6 cents."
+    }
+   ],
+   "tag": "the scale",
+   "keeps": "the price list"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 31,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "A letter and its gain, for three people",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The editor.** B has no moving part, so the bumps of the bus do no harm, and it is four times as fast. C has no moving part either, and three of them cost less than A.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the editor",
+         "o": [
+          "B",
+          "C",
+          "D",
+          "E"
+         ],
+         "a": [
+          0,
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "The editor: can a film be cut while it lies on 24 discs?"
+          },
+          {
+           "v": 3,
+           "say": "The editor: a NAS needs its network. Where is the editor?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The treasurer.** D costs $36, not $100, and has no motor that can stick in ten years. A drive that writes the discs costs extra, which is a fair catch. C costs $90 and has no moving part.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the treasurer",
+         "o": [
+          "B",
+          "C",
+          "D",
+          "E"
+         ],
+         "a": [
+          2,
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The treasurer: compare its price with A. What does this person have little of?"
+          },
+          {
+           "v": 3,
+           "say": "The treasurer: compare its price with A. What does this person have little of?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The four members.** E lets all four laptops reach the same film over the network at the same time. B is right too, for its speed, but the members must pass it round.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the four members",
+         "o": [
+          "B",
+          "C",
+          "D",
+          "E"
+         ],
+         "a": [
+          3,
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The four members: when each has a copy on flash drives, which copy is the newest?"
+          },
+          {
+           "v": 2,
+           "say": "The four members: how do four laptops reach one pile of discs?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for each person, and it is for the gain: tick it if yours is true and comes from the job. More than one letter can be right, and the letter alone earns nothing."
+    }
+   ],
+   "tag": "who decides, and for what",
+   "keeps": "the price list, and A as a start"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 32,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The five rows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "1: you may have to wait",
+         "o": [
+          "the ring only",
+          "a hard disk only",
+          "both",
+          "neither"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 1: a platter turns too. What does its head wait for?"
+          },
+          {
+           "v": 1,
+           "say": "Row 1: what happens in the ring between F and I?"
+          },
+          {
+           "v": 3,
+           "say": "Row 1: count the empty whistles in the worked example."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "2: reading leaves the data",
+         "o": [
+          "the ring only",
+          "a hard disk only",
+          "both",
+          "neither"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 2: is a file gone from a hard disk after you open it?"
+          },
+          {
+           "v": 1,
+           "say": "Row 2: does the player give the card away?"
+          },
+          {
+           "v": 3,
+           "say": "Row 2: can the reader read the same card again, one turn later?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "3: everyone goes home, or the power goes off",
+         "o": [
+          "the ring only",
+          "a hard disk only",
+          "both",
+          "neither"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Row 3: read the first of the three facts again."
+          },
+          {
+           "v": 1,
+           "say": "Row 3: read the first of the three facts again."
+          },
+          {
+           "v": 3,
+           "say": "Row 3: who holds the letters when the players have gone home?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "4: one turn in about a hundredth of a second",
+         "o": [
+          "the ring only",
+          "a hard disk only",
+          "both",
+          "neither"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 4: how long do eight players need for one turn?"
+          },
+          {
+           "v": 2,
+           "say": "Row 4: how long do eight players need for one turn?"
+          },
+          {
+           "v": 3,
+           "say": "Row 4: a platter turns about 90 times a second. How long is one turn?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "5: a bump while it turns",
+         "o": [
+          "the ring only",
+          "a hard disk only",
+          "both",
+          "neither"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 5: what did the fall do in question 2?"
+          },
+          {
+           "v": 1,
+           "say": "Row 5: what happens to the cards when a player is knocked over?"
+          },
+          {
+           "v": 3,
+           "say": "Row 5: what did the fall do in question 2?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for rows 1 to 3, and one for rows 4 and 5."
+    }
+   ],
+   "tag": "from the game to the machine",
+   "keeps": "the ring and a hard disk"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 32,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Four machines",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the desktop computer",
+         "o": [
+          "HDD (magnetic)",
+          "SSD (flash)",
+          "eMMC (flash)",
+          "optical disc"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The desktop computer: which kind has a motor that hums?"
+          },
+          {
+           "v": 2,
+           "say": "The desktop computer: which kind has a motor that hums?"
+          },
+          {
+           "v": 3,
+           "say": "The desktop computer: its files were inside it, not in a tray. What clicks after a fall?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the karaoke player",
+         "o": [
+          "HDD (magnetic)",
+          "SSD (flash)",
+          "eMMC (flash)",
+          "optical disc"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The karaoke player: what do you lay in a tray?"
+          },
+          {
+           "v": 1,
+           "say": "The karaoke player: what do you lay in a tray?"
+          },
+          {
+           "v": 2,
+           "say": "The karaoke player: what do you lay in a tray?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the tablet",
+         "o": [
+          "HDD (magnetic)",
+          "SSD (flash)",
+          "eMMC (flash)",
+          "optical disc"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The tablet: can a shop swap an SSD? Read the third of the three facts again."
+          },
+          {
+           "v": 0,
+           "say": "The tablet: which kind is soldered to the main board?"
+          },
+          {
+           "v": 3,
+           "say": "The tablet: where would the disc go in?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the laptop",
+         "o": [
+          "HDD (magnetic)",
+          "SSD (flash)",
+          "eMMC (flash)",
+          "optical disc"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "The laptop: can something that is soldered come out with one screw?"
+          },
+          {
+           "v": 0,
+           "say": "The laptop: it is silent."
+          },
+          {
+           "v": 3,
+           "say": "The laptop: a drive came out with one screw. Is there a tray?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for rows 1 and 2, and one for rows 3 and 4.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Something else for the videos, and its catch",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Any pair that fits a tablet earns the mark. For example: a memory card, if there is a slot for it, but it is small and easy to lose. A flash drive in the socket, but it sticks out. A NAS, but only where its network reaches. Storage on the internet, but it needs a connection."
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "four kinds of storage"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 32,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "One filling of the card",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "hours",
+         "a": 16,
+         "t": [
+          {
+           "v": 1024,
+           "say": "Divide the room of the card by the GB of one hour."
+          },
+          {
+           "v": 6.4,
+           "say": "Divide by the GB of one hour, not by the hours on the road."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "128 ÷ 8 = 16.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The life of the card",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "days",
+         "a": 800,
+         "t": [
+          {
+           "v": 16000,
+           "say": "That is in hours on the road. How many of them are in a day?"
+          },
+          {
+           "v": 1000,
+           "say": "That is how often the card can be filled. One filling takes less than a day."
+          },
+          {
+           "v": 667,
+           "say": "That is for 24 hours a day. How long is the taxi on the road?"
+          },
+          {
+           "v": 666,
+           "say": "That is for 24 hours a day. How long is the taxi on the road?"
+          },
+          {
+           "v": 50,
+           "say": "That is how many days 1,000 hours last. Each filling takes longer than an hour."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "1,000 fillings of 16 hours are 16,000 hours, and 16,000 ÷ 20 = 800.",
+     "can": [
+      1,
+      2
+     ]
+    },
+    {
+     "say": "Why not a hard disk",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It has moving parts, and the taxi shakes it all day. A bump while it turns can lose the film. Its size, its motor or its weight is a true reason too."
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "how often one place is written",
+   "keeps": "flash memory"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 7,
+   "page": 32,
+   "can": [
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The least capacity",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "at least",
+         "a": 480,
+         "u": "GB",
+         "t": [
+          {
+           "v": 8,
+           "say": "That is one day. How many days is nobody there?"
+          },
+          {
+           "v": 0.48,
+           "say": "That is right in TB. Type it in GB."
+          },
+          {
+           "v": 7.5,
+           "say": "Each day adds 8 GB. Multiply, do not divide."
+          },
+          {
+           "v": 68,
+           "say": "Each day adds 8 GB. Multiply, do not add."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "60 × 8 = 480.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "A type for the recorder, and two reasons",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the type",
+         "o": [
+          "an HDD",
+          "an SSD",
+          "a memory card or other flash memory",
+          "an optical disc",
+          "a NAS"
+         ],
+         "a": [
+          1,
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "It has the room. What does its motor do to the battery, and to the sound?"
+          },
+          {
+           "v": 3,
+           "say": "How many discs of 25 GB hold your answer to (a), and who changes them?"
+          },
+          {
+           "v": 4,
+           "say": "Where is the network, and where does the power come from?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**One reason from the scenario.** For example: it has no motor, so it takes little from the battery. Or: no part moves, so nothing can stick in 60 days when nobody can reach it."
+      },
+      {
+       "pt": "**A second reason.** For example: it is silent, and the recorder is there to listen. Or: it is small, so it fits into a small watertight case. Or: it stands the knocks on the way up."
+      }
+     ],
+     "p": "b",
+     "why": "“It is fast” is true, but it earns nothing here: 8 GB a day is slow.",
+     "rule": "One mark for the type, and one for each of two reasons. More than one type is right.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "A NAS with hard disks for 30 TB and three teams",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**One strength, for this archive.** For example: all three teams reach the same recordings over the network. Or: hard disks are the cheapest way to keep 30 TB. Or: two disks inside can hold the same files, so one broken disk loses nothing."
+      },
+      {
+       "pt": "**One limit, for this archive.** For example: the network and the waits of the disks set the speed, above all when three teams read at once. Or: it is one box in one place, so a fire or a virus can take everything."
+      },
+      {
+       "pt": "**A judgement that follows from your points.** For example: it suits this archive, because recordings are read in long runs and the teams must share them, as long as a second copy is kept in another place."
+      }
+     ],
+     "p": "c",
+     "rule": "One mark for each of the three. The other judgement is right too, if your own points lead to it.",
+     "can": [
+      2,
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 4,
+   "form": "Predict",
+   "marks": 2,
+   "page": 33,
+   "parts": [
+    {
+     "say": "A phone with 24 GB free",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "minutes of 4K",
+         "a": 141,
+         "lo": 141,
+         "hi": 141.2,
+         "about": true,
+         "d": "141",
+         "t": [
+          {
+           "v": 142,
+           "say": "Does the last minute still fit?"
+          },
+          {
+           "v": 144,
+           "say": "This flat counts 1 GB as 1,000 MB, as its price list says."
+          },
+          {
+           "v": 0.141,
+           "say": "Turn the GB into MB first."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "minutes of full HD",
+         "a": 400,
+         "t": [
+          {
+           "v": 409,
+           "say": "This flat counts 1 GB as 1,000 MB, as its price list says."
+          },
+          {
+           "v": 410,
+           "say": "This flat counts 1 GB as 1,000 MB, as its price list says."
+          },
+          {
+           "v": 0.4,
+           "say": "Turn the GB into MB first."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Any advice that gets the whole morning is right. For example: film in full HD, because the morning is 240 minutes and 400 fit. Or film in 4K and move the files to another device before minute 141. Or film the best games in 4K and the rest in full HD, if the sum fits."
+      }
+     ],
+     "why": "24,000 ÷ 170 is a little more than 141, and 24,000 ÷ 60 = 400."
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Compare",
+   "marks": 2,
+   "page": 33,
+   "parts": [
+    {
+     "say": "The time of the editor",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "wages with A, in dollars",
+         "a": 40,
+         "t": [
+          {
+           "v": 2400,
+           "say": "The wage is for an hour, and the time is in minutes."
+          },
+          {
+           "v": 30,
+           "say": "That is one hour. How long does A take?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "wages with B, in dollars",
+         "a": 10,
+         "t": [
+          {
+           "v": 600,
+           "say": "The wage is for an hour, and the time is in minutes."
+          },
+          {
+           "v": 30,
+           "say": "That is one hour. How long does B take?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "copies",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Is what one copy saves as much as what B costs more?"
+          },
+          {
+           "v": 5,
+           "say": "B still costs wages. How much does each copy save?"
+          },
+          {
+           "v": 1.25,
+           "say": "B costs wages too. How much does each copy save?"
+          },
+          {
+           "v": 1.67,
+           "say": "After how many whole copies is the money back?"
+          },
+          {
+           "v": 15,
+           "say": "The two drives differ by $50, not by $450."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "80 minutes cost $40 and 20 minutes cost $10, so each copy saves $30. Two copies save $60, which is more than $50."
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 33,
+   "parts": [
+    {
+     "say": "The film of 1998",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "compact discs",
+         "a": 858,
+         "lo": 857,
+         "hi": 858,
+         "step": 1,
+         "d": "857 or 858",
+         "t": [
+          {
+           "v": 420,
+           "say": "Divide the film by the room of one disc."
+          },
+          {
+           "v": 86,
+           "say": "Check the decimal point: one disc holds 0.7 GB."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Find a drive that reads the disc now, and copy the film to a newer kind of storage, with a second copy. In ten years fewer drives can read it, and the disc is ten years older. Another plan is right too, if it acts now and says why."
+      }
+     ],
+     "why": "600 ÷ 0.7 is a little more than 857, so the last part needs one more disc."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "An SSD is always the better choice.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Each kind is better for some jobs. A hard disk costs less for each GB, so it suits a large archive that is read in long runs."
+    }
+   ]
+  },
+  {
+   "say": "Non-volatile means safe for ever.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Non-volatile means that it keeps data with no power. It can still be lost, broken, stolen, worn out or scrambled by a virus."
+    }
+   ]
+  },
+  {
+   "say": "A NAS is a kind of disk.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A NAS is a box that holds disks and shares them over a network."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.5.1",
+   "label": "Blk B2 #05-01 · Files",
+   "marks": 2,
+   "page": 33,
+   "parts": [
+    {
+     "say": "The power fails at 11.40",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The names were in RAM only, and RAM is volatile.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "of this morning’s names, lost",
+         "o": [
+          "no name",
+          "the last name",
+          "every name"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Where are the names before noon?"
+          },
+          {
+           "v": 1,
+           "say": "When does the program write to the file?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Write each name to the file as it comes in. Writing the file every few minutes is right too: then only a few names can be lost."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A2",
+   "label": "Blk A2 · Networks",
+   "marks": 1,
+   "page": 33,
+   "parts": [
+    {
+     "say": "Megabits and megabytes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "which is faster",
+         "o": [
+          "the network",
+          "the hard disk",
+          "neither"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "One of them counts bits, and the other counts bytes. How many bits are in a byte?"
+          },
+          {
+           "v": 1,
+           "say": "One of them counts bits, and the other counts bytes. How many bits are in a byte?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A byte has 8 bits, and 1,000 megabits ÷ 8 = 125 megabytes. They are the same."
+    }
+   ]
+  }
+ ]
+}

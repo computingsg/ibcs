@@ -1,0 +1,1381 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A1.1.2",
+ "door": "A1-0102",
+ "block": "A1",
+ "floor": 1,
+ "flat": 2,
+ "title": "The GPU: a stadium full of tiny painters",
+ "level": "SL and HL",
+ "pages": 4,
+ "at": [
+  8,
+  11
+ ],
+ "goals": [
+  "describe what a GPU is, and what it does for a computer",
+  "test a job: does any item have to wait for another?",
+  "count the time that many workers save, and say when they save none",
+  "explain why graphics, machine learning and simulation suit a GPU"
+ ],
+ "can": [
+  "describe a GPU",
+  "test a job for waiting",
+  "count the time saved",
+  "explain three uses"
+ ],
+ "marks": {
+  "stairs": 27,
+  "doors": 4,
+  "letters": 3,
+  "flat": 34
+ },
+ "next": "A1.1.3",
+ "agak": [
+  {
+   "say": "The line of 240 flags",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "done first",
+       "o": [
+        "the champion",
+        "the forty"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "The forty need 6 whistles, and the champion needs 48."
+  },
+  {
+   "say": "The tower of 24 boxes",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "done first",
+       "o": [
+        "the champion",
+        "the forty"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "The champion needs 5 whistles. The forty need 24, because only one box can go up at each whistle."
+  }
+ ],
+ "turn": [
+  {
+   "say": "80 wet chairs",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "whistles: the champion",
+       "a": 16,
+       "t": [
+        {
+         "v": 80,
+         "say": "The champion does five steps at every whistle."
+        },
+        {
+         "v": 2,
+         "say": "That is for the forty."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "whistles: the forty",
+       "a": 2,
+       "t": [
+        {
+         "v": 80,
+         "say": "Does a chair have to wait for another chair?"
+        },
+        {
+         "v": 16,
+         "say": "That is for the champion."
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "this job is like",
+       "o": [
+        "the flags",
+        "the tower"
+       ],
+       "a": [
+        0
+       ],
+       "t": [
+        {
+         "v": 1,
+         "say": "In the tower, a box waits for the box under it. What does a wet chair wait for?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "80 ÷ 5 = 16 and 80 ÷ 40 = 2. Each chair can be wiped by itself."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 9,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The row for rule B",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "whistles: the champion",
+         "a": 48,
+         "t": [
+          {
+           "v": 240,
+           "say": "The champion pegs five flags at a whistle, one after another."
+          },
+          {
+           "v": 6,
+           "say": "That is for the forty, with rule A."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "whistles: the forty",
+         "a": 240,
+         "t": [
+          {
+           "v": 6,
+           "say": "With rule B, a child must see the flag on the left first. Is it there yet?"
+          },
+          {
+           "v": 40,
+           "say": "Count the flags that go up at one whistle. How many flags are there in all?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "children who wait, at each whistle",
+         "a": 39,
+         "t": [
+          {
+           "v": 0,
+           "say": "With rule B, how many flags can go up at the same whistle?"
+          },
+          {
+           "v": 40,
+           "say": "One child can always peg the next flag."
+          },
+          {
+           "v": 1,
+           "say": "That is the child who works. How many are left?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "whistles: the champion",
+        "whistles: the forty",
+        "children who wait, at each whistle"
+       ],
+       "rows": [
+        [
+         "rule A",
+         "48",
+         "6",
+         "0"
+        ],
+        [
+         "rule B",
+         "48",
+         "240",
+         "39"
+        ]
+       ]
+      }
+     ],
+     "why": "With rule B, one flag goes up at each whistle. The champion pegs one flag after another in any case, so nothing changes for her.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The rule for the forty, and why",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why:** with this rule, no flag has to wait for another flag. So all forty can peg at every whistle.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the rule",
+         "o": [
+          "A",
+          "B"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Look at your table. Which rule takes the forty fewer whistles?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "what a flag waits for",
+   "keeps": "the line, and both teams"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 9,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The wall of 3 rows of 8 boxes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "whistles: the champion",
+         "a": 5,
+         "t": [
+          {
+           "v": 4.8,
+           "say": "A whistle that has begun counts as a whole one."
+          },
+          {
+           "v": 3,
+           "say": "That is for the forty. The champion stacks five boxes at a whistle."
+          },
+          {
+           "v": 24,
+           "say": "The champion stacks five boxes at a whistle."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "whistles: the forty",
+         "a": 3,
+         "t": [
+          {
+           "v": 24,
+           "say": "How many boxes can go up at the first whistle?"
+          },
+          {
+           "v": 1,
+           "say": "A box of the second row needs the box under it first."
+          },
+          {
+           "v": 8,
+           "say": "That is the number of boxes in a row. How many rows are there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "At each whistle, the forty put up a whole row."
+    },
+    {
+     "say": "The wall that takes the forty 2 whistles",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows",
+         "a": 2,
+         "t": [
+          {
+           "v": 12,
+           "say": "A wall of 12 rows takes 12 whistles."
+          },
+          {
+           "v": 3,
+           "say": "That wall takes 3 whistles."
+          },
+          {
+           "v": 1,
+           "say": "Then no box waits for another, and one whistle is enough."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "boxes in each row",
+         "a": 12,
+         "t": [
+          {
+           "v": 2,
+           "say": "How many rows go up in 2 whistles? Then share out the 24 boxes."
+          },
+          {
+           "v": 8,
+           "say": "2 rows of 8 are 16 boxes. The wall has 24."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "One whistle for each row: 2 rows, and 24 ÷ 2 = 12 boxes in each."
+    },
+    {
+     "say": "What sets the time of the forty",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the number of",
+         "o": [
+          "boxes",
+          "rows",
+          "children"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Both walls have 24 boxes. Do they take the same time?"
+          },
+          {
+           "v": 2,
+           "say": "The same forty children build both walls. Do they take the same time?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the shape",
+   "keeps": "the 24 boxes, and both teams"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 9,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The table",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "240 flags, 100 children",
+         "a": 3,
+         "t": [
+          {
+           "v": 2.4,
+           "say": "A whistle that has begun counts as a whole one."
+          },
+          {
+           "v": 2,
+           "say": "2 whistles peg 200 flags. What about the other 40?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "240 flags, 240 children",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "The children must peg at least once."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "240 flags, 480 children",
+         "a": 1,
+         "t": [
+          {
+           "v": 0.5,
+           "say": "A whistle cannot be cut in half."
+          },
+          {
+           "v": 0,
+           "say": "The children must peg at least once."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "tower of 24, 100 children",
+         "a": 24,
+         "t": [
+          {
+           "v": 1,
+           "say": "Which box can go up at the first whistle?"
+          },
+          {
+           "v": 10,
+           "say": "How many of the 100 children can add a box at one whistle?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "tower of 24, 240 children",
+         "a": 24,
+         "t": [
+          {
+           "v": 1,
+           "say": "Which box can go up at the first whistle?"
+          },
+          {
+           "v": 4,
+           "say": "How many of the 240 children can add a box at one whistle?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "tower of 24, 480 children",
+         "a": 24,
+         "t": [
+          {
+           "v": 1,
+           "say": "Which box can go up at the first whistle?"
+          },
+          {
+           "v": 2,
+           "say": "How many of the 480 children can add a box at one whistle?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "number of children",
+        "40",
+        "100",
+        "240",
+        "480"
+       ],
+       "rows": [
+        [
+         "240 flags, each in its own place",
+         "6",
+         "3",
+         "1",
+         "1"
+        ],
+        [
+         "a tower of 24 boxes",
+         "24",
+         "24",
+         "24",
+         "24"
+        ]
+       ]
+      }
+     ],
+     "why": "240 ÷ 100 = 2.4, so the flags take 3 whistles. At the tower, one child works and all the others wait."
+    },
+    {
+     "say": "The smallest number of children with the shortest time for the flags",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "children",
+         "a": 240,
+         "t": [
+          {
+           "v": 480,
+           "say": "Does the step from 240 to 480 children save a whistle?"
+          },
+          {
+           "v": 100,
+           "say": "With 100 children, the flags still take 3 whistles."
+          },
+          {
+           "v": 239,
+           "say": "Then the last flag needs a second whistle."
+          },
+          {
+           "v": 120,
+           "say": "That gives 2 whistles. Can it be fewer?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "With 240 children, every flag has a child of its own, and one whistle is enough."
+    }
+   ],
+   "tag": "how many children",
+   "keeps": "the flags and the tower"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 9,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The 64 score cards, in pairs",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "cards on the table before each whistle",
+         "a": [
+          "64",
+          "32",
+          "16",
+          "8",
+          "4",
+          "2"
+         ],
+         "t": [
+          {
+           "v": [
+            "64",
+            "32",
+            "16",
+            "8",
+            "4",
+            "2",
+            "1"
+           ],
+           "say": "When one card is left, the total is known. Nobody needs another whistle."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "sums done at each whistle",
+         "a": [
+          "32",
+          "16",
+          "8",
+          "4",
+          "2",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "32",
+            "16",
+            "8",
+            "4",
+            "2",
+            "1",
+            "0"
+           ],
+           "say": "Stop at the whistle that leaves one card."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "whistles",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "When one card is left, the total is known."
+          },
+          {
+           "v": 8,
+           "say": "The table has more columns than you need. Stop when one card is left."
+          },
+          {
+           "v": 32,
+           "say": "That is the number of sums at the first whistle."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "sums in all",
+         "a": 63,
+         "t": [
+          {
+           "v": 64,
+           "say": "Each sum turns two cards into one. How many sums take you from 64 cards to 1?"
+          },
+          {
+           "v": 32,
+           "say": "That is the first whistle alone. Add up the second row of your table."
+          },
+          {
+           "v": 126,
+           "say": "Add up the sums, not the cards."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "whistle",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "rows": [
+        [
+         "cards on the table before it",
+         "64",
+         "32",
+         "16",
+         "8",
+         "4",
+         "2"
+        ],
+        [
+         "sums done at this whistle",
+         "32",
+         "16",
+         "8",
+         "4",
+         "2",
+         "1"
+        ]
+       ]
+      }
+     ],
+     "why": "One child, card after card, does 63 sums as well. The pairs save no sums. They save waiting.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Three ways to add 8,000 numbers",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "CPU, one by one",
+         "o": [
+          "170",
+          "422",
+          "2,854"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Here one core does all the work. Which is faster: one core of a CPU, or one small core of a GPU?"
+          },
+          {
+           "v": 0,
+           "say": "Which way lets many cores work at the same time?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "GPU, one by one",
+         "o": [
+          "170",
+          "422",
+          "2,854"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Here one core does all the work. Which is slower: one core of a CPU, or one small core of a GPU?"
+          },
+          {
+           "v": 0,
+           "say": "One by one, how many of its cores can work?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the same GPU, in pairs",
+         "o": [
+          "170",
+          "422",
+          "2,854"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which way lets many cores work at the same time?"
+          },
+          {
+           "v": 2,
+           "say": "That is the longest of the three times."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "One by one, a GPU uses one of its small cores, and that is the slowest way. In pairs it uses many, and that is the fastest. This GPU was sold in 2008.",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "the method",
+   "keeps": "the cards and their total"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 10,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The colours of a screen in one second",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "million colours",
+         "a": 120,
+         "t": [
+          {
+           "v": 2,
+           "say": "Each of the 2 million pixels gets a new colour 60 times a second."
+          },
+          {
+           "v": 60,
+           "say": "That is for one million pixels."
+          },
+          {
+           "v": 120000000,
+           "say": "The word million stands after the box."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "million children",
+         "a": 120,
+         "t": [
+          {
+           "v": 2,
+           "say": "One child works out one colour in a second. How many colours are there in a second?"
+          },
+          {
+           "v": 120000000,
+           "say": "The word million stands after the box."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "2 million × 60 = 120 million."
+    },
+    {
+     "say": "Everyone in Singapore",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "times over",
+         "a": 20,
+         "t": [
+          {
+           "v": 720,
+           "say": "Divide the children that you need by the people that there are."
+          },
+          {
+           "v": 114,
+           "say": "Divide. Do not subtract."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "120 million ÷ 6 million = 20."
+    },
+    {
+     "say": "One small core of the GPU",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "colours in a second",
+         "a": 30000,
+         "t": [
+          {
+           "v": 3000,
+           "say": "Count the zeros again: 120,000,000 ÷ 4,000."
+          },
+          {
+           "v": 300000,
+           "say": "Count the zeros again: 120,000,000 ÷ 4,000."
+          },
+          {
+           "v": 0.03,
+           "say": "That is in millions. Type the whole number."
+          },
+          {
+           "v": 30,
+           "say": "That is in thousands. Type the whole number."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "120,000,000 ÷ 4,000 = 30,000. A small core is slow beside a core of a CPU, and very fast beside a child."
+    }
+   ],
+   "tag": "from the game to the machine",
+   "keeps": "one worker, one pixel at a time"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 10,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Three jobs: the item, what it waits for, and can or not",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**One password, scrambled again and again.** One item is one scramble. The scramble before it must be finished first.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "one password, scrambled 600,000 times",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What does the second scramble start from?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**A list of a million passwords.** One item is one password of the list. Nothing must be finished before it.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "a list of a million passwords",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Does the second password of the list need a result of the first?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Grids of numbers.** One item is one number of the new grid. Nothing must be finished before it.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "two grids of numbers",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Does one number of the new grid need another number of the new grid?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The same scramble stands in two rows. For one password it is a chain. For a million passwords there are a million chains, and each core can take one."
+    }
+   ],
+   "tag": "the job, and what one item of it is",
+   "keeps": "the test: does an item wait?"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 10,
+   "can": [
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The squares of one minute",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Each square needs only the water of the minute before, and that is known for the whole map. So no square waits for another square of the same minute."
+      }
+     ],
+     "p": "a",
+     "can": [
+      1,
+      3
+     ]
+    },
+    {
+     "say": "A forecast for one hour",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why:** each minute starts from the new map, and that is the result of the minute before. So the minutes must follow one another.",
+       "f": [
+        {
+         "k": "num",
+         "l": "rounds, at least",
+         "a": 60,
+         "t": [
+          {
+           "v": 1,
+           "say": "Can the second minute be worked out before the first?"
+          },
+          {
+           "v": 3600,
+           "say": "One round moves the water forward by one minute, not by one second."
+          },
+          {
+           "v": 300000,
+           "say": "That is the number of squares. They can be shared out."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "how far you look",
+   "keeps": "the same step for every square"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 6,
+   "page": 10,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The role of a GPU",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "It does the same calculation on many items at the same time, in parallel, on thousands of small cores."
+      },
+      {
+       "pt": "It takes such work over from the CPU, for example graphics rendering, machine learning or simulation."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Why a GPU suits the training",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Training is the same multiplications and additions, done on very large grids of numbers."
+      },
+      {
+       "pt": "These calculations do not wait for each other, so thousands of cores can do them at the same time."
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The waiting times",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Each waiting time needs the one before it, so they must be worked out one after another."
+      },
+      {
+       "pt": "So only one core works while the others wait, and a core of a GPU is slower than a core of a CPU."
+      }
+     ],
+     "p": "c",
+     "why": "Another good second point: the queue is short, so a CPU works it out at once and there is nothing to save.",
+     "can": [
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 4,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 11,
+   "parts": [
+    {
+     "say": "Why the app does not take longer",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The video must move.** About 30 frames come every second. If a frame is late, the picture jumps or falls behind the voice."
+      },
+      {
+       "pt": "**The time for a frame is fixed.** A slow laptop can do less in that time, so the app gives it a smaller calculation."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Compare",
+   "marks": 2,
+   "page": 11,
+   "parts": [
+    {
+     "say": "Two ways to sell a card that runs short",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**To the fastest click.** Somebody who gains: a reseller with a bot, or a miner who watches the shop all day. Somebody who loses: a student who saved for one card, or a person at work when the sale opens."
+      },
+      {
+       "pt": "**By lottery.** Somebody who gains: an ordinary buyer, who now has the same chance as anybody. Somebody who loses: a reseller who wanted many, or an editor who needs a card this week and is not drawn."
+      }
+     ],
+     "why": "Your own pair earns the mark if the way of selling is the reason that one gains and the other loses."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A GPU is a faster kind of CPU.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A GPU has many cores that are slower than those of a CPU. It is faster only when the work can be shared out."
+    }
+   ]
+  },
+  {
+   "say": "A GPU is only for pictures and games.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A GPU also trains neural networks and runs simulations: any work with the same calculation on many items."
+    }
+   ]
+  },
+  {
+   "say": "Ten times the cores, one tenth of the time.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Ten times the cores take a tenth of the time only when no item waits for another. A chain takes as long as before."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.1.1",
+   "label": "#01-01 · The CPU crew",
+   "marks": 1,
+   "page": 11,
+   "parts": [
+    {
+     "say": "A goal, and the net",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "decides that it is a goal",
+         "o": [
+          "the CPU",
+          "the GPU"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The rules of the game are one decision after another. Which of the two is made for that?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "draws the net",
+         "o": [
+          "the CPU",
+          "the GPU"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Here the same small sum is done for very many pixels. Which of the two is made for that?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A game needs both. The CPU runs the rules, and the GPU works out the picture."
+    }
+   ]
+  },
+  {
+   "from": "B2.3.3",
+   "label": "Blk B2 #03-03 · Loops",
+   "marks": 2,
+   "page": 11,
+   "parts": [
+    {
+     "say": "Two loops through an array",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the loop that a GPU can share out",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "In loop 2, can place 5 be worked out before place 4?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "what makes the other loop wait",
+         "a": [
+          "row[i-1]",
+          "row[i-1]*2",
+          "[i-1]",
+          "i-1"
+         ],
+         "d": "row[i - 1]",
+         "code": true,
+         "t": [
+          {
+           "v": "row[i]",
+           "say": "That is the place that the loop fills. Which place does it read?"
+          },
+          {
+           "v": "old[i]",
+           "say": "That is in loop 1."
+          },
+          {
+           "v": "row[i]=row[i-1]*2",
+           "say": "Copy only the part that names an earlier place."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "why": "Loop 1 reads from old and writes into new, so any place can come first. Loop 2 reads the place that it filled one step before."
+    }
+   ]
+  }
+ ],
+ "sl": {
+  "code": "A1.1",
+  "from": 1,
+  "to": 5
+ }
+}

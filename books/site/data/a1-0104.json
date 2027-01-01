@@ -1,0 +1,1777 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A1.1.4",
+ "door": "A1-0104",
+ "block": "A1",
+ "floor": 1,
+ "flat": 4,
+ "title": "Primary memory: registers, cache, RAM and ROM",
+ "level": "SL and HL",
+ "pages": 4,
+ "at": [
+  16,
+  19
+ ],
+ "goals": [
+  "say what registers, cache, RAM and ROM are each for",
+  "follow requests through a cache, and count the hits and misses",
+  "say which kinds of memory lose their contents when the power goes",
+  "explain how the CPU saves time with a small, fast memory close to it"
+ ],
+ "can": [
+  "name each memory's job",
+  "count hits and misses",
+  "say what loses its data",
+  "say why a cache helps"
+ ],
+ "marks": {
+  "stairs": 25,
+  "doors": 7,
+  "letters": 3,
+  "flat": 35
+ },
+ "next": "A1.1.5",
+ "agak": [
+  {
+   "say": "The round with nothing but your hands",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 60,
+       "u": "seconds",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "Six calls, and a run of 10 seconds for each: 6 × 10 = 60."
+  },
+  {
+   "say": "The same round with a pouch of three pockets",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 46,
+       "u": "seconds",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "Two of the six calls are hits. The worked example shows each call."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The seventh call, cap",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "hit or miss",
+       "o": [
+        "hit",
+        "miss"
+       ],
+       "a": [
+        1
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "Which three things are in the pouch after the sixth call?"
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "goes back to the table",
+       "o": [
+        "ball",
+        "cap",
+        "rope",
+        "spoon"
+       ],
+       "a": [
+        2
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "Ball was the call just before this one."
+        },
+        {
+         "v": 1,
+         "say": "Cap is the thing that has just come."
+        },
+        {
+         "v": 3,
+         "say": "Two of the three things have had no call since they came. Which of the two came first?"
+        }
+       ]
+      },
+      {
+       "k": "seq",
+       "l": "in the pouch now, from the top",
+       "a": [
+        "cap",
+        "ball",
+        "spoon"
+       ],
+       "t": [
+        {
+         "v": [
+          "ball",
+          "spoon",
+          "cap"
+         ],
+         "say": "The latest call goes into the top pocket."
+        },
+        {
+         "v": [
+          "spoon",
+          "ball",
+          "cap"
+         ],
+         "say": "Write the top pocket first."
+        },
+        {
+         "v": [
+          "cap",
+          "spoon",
+          "ball"
+         ],
+         "say": "The others keep their order. Which of them was called last?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "seconds for this call",
+       "a": 11,
+       "t": [
+        {
+         "v": 10,
+         "say": "You look in the pouch first, and that takes time as well."
+        },
+        {
+         "v": 1,
+         "say": "That is the time of a hit."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "seconds for the round",
+       "a": 57,
+       "t": [
+        {
+         "v": 56,
+         "say": "You look in the pouch first, and that takes time as well."
+        },
+        {
+         "v": 47,
+         "say": "That adds the time of a hit."
+        },
+        {
+         "v": 67,
+         "say": "The first six calls took 46 seconds."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "After the sixth call the pouch holds ball, spoon and rope, so cap is a miss. Rope has gone longest without a call."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 17,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Both rounds, call by call",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "round 1: H or M for the eight calls",
+         "a": [
+          "M",
+          "M",
+          "H",
+          "H",
+          "M",
+          "M",
+          "H",
+          "H"
+         ],
+         "t": [
+          {
+           "v": [
+            "M",
+            "M",
+            "M",
+            "M",
+            "M",
+            "M",
+            "M",
+            "M"
+           ],
+           "say": "Look at the third call. What is in the pouch just before it?"
+          },
+          {
+           "v": [
+            "M",
+            "M",
+            "H",
+            "H",
+            "H",
+            "H",
+            "H",
+            "H"
+           ],
+           "say": "Ball and fan have not been called before the fifth call."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "round 1: in the pouch at the end, from the top",
+         "a": [
+          "f",
+          "b",
+          "r"
+         ],
+         "t": [
+          {
+           "v": [
+            "r",
+            "b",
+            "f"
+           ],
+           "say": "Round 1: write the top pocket first."
+          },
+          {
+           "v": [
+            "b",
+            "f",
+            "r"
+           ],
+           "say": "Round 1: which of the two was called last?"
+          },
+          {
+           "v": [
+            "f",
+            "b",
+            "c"
+           ],
+           "say": "Something went back when the fan first came. Which thing had gone longest without a call?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "round 2: H or M for the eight calls",
+         "a": [
+          "M",
+          "M",
+          "M",
+          "M",
+          "M",
+          "M",
+          "M",
+          "M"
+         ],
+         "t": [
+          {
+           "v": [
+            "M",
+            "M",
+            "M",
+            "M",
+            "H",
+            "H",
+            "H",
+            "H"
+           ],
+           "say": "Something went back at the fourth call. Is it the thing that the fifth call needs?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "round 2: in the pouch at the end, from the top",
+         "a": [
+          "f",
+          "b",
+          "r"
+         ],
+         "t": [
+          {
+           "v": [
+            "r",
+            "b",
+            "f"
+           ],
+           "say": "Round 2: write the top pocket first."
+          },
+          {
+           "v": [
+            "f",
+            "b",
+            "c"
+           ],
+           "say": "Round 2: three things are called after the last cap."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "round 1",
+        "c",
+        "r",
+        "c",
+        "r",
+        "b",
+        "f",
+        "b",
+        "f"
+       ],
+       "rows": [
+        [
+         "top",
+         "c",
+         "r",
+         "c",
+         "r",
+         "b",
+         "f",
+         "b",
+         "f"
+        ],
+        [
+         "middle",
+         "",
+         "c",
+         "r",
+         "c",
+         "r",
+         "b",
+         "f",
+         "b"
+        ],
+        [
+         "bottom",
+         "",
+         "",
+         "",
+         "",
+         "c",
+         "r",
+         "r",
+         "r"
+        ],
+        [
+         "hit or miss",
+         "M",
+         "M",
+         "H",
+         "H",
+         "M",
+         "M",
+         "H",
+         "H"
+        ]
+       ]
+      },
+      {
+       "t": "table",
+       "head": [
+        "round 2",
+        "c",
+        "r",
+        "b",
+        "f",
+        "c",
+        "r",
+        "b",
+        "f"
+       ],
+       "rows": [
+        [
+         "top",
+         "c",
+         "r",
+         "b",
+         "f",
+         "c",
+         "r",
+         "b",
+         "f"
+        ],
+        [
+         "middle",
+         "",
+         "c",
+         "r",
+         "b",
+         "f",
+         "c",
+         "r",
+         "b"
+        ],
+        [
+         "bottom",
+         "",
+         "",
+         "c",
+         "r",
+         "b",
+         "f",
+         "c",
+         "r"
+        ],
+        [
+         "hit or miss",
+         "M",
+         "M",
+         "M",
+         "M",
+         "M",
+         "M",
+         "M",
+         "M"
+        ]
+       ]
+      }
+     ],
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The two times, and what the order does",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "round 1, seconds",
+         "a": 48,
+         "t": [
+          {
+           "v": 44,
+           "say": "At a miss you look first and then run, so a miss takes 11 seconds."
+          },
+          {
+           "v": 88,
+           "say": "Some calls of round 1 are hits. How long does a hit take?"
+          },
+          {
+           "v": 40,
+           "say": "That counts the runs. A look takes time at every call."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "round 2, seconds",
+         "a": 88,
+         "t": [
+          {
+           "v": 80,
+           "say": "That counts the runs. A look takes time at every call."
+          },
+          {
+           "v": 48,
+           "say": "How many of the eight calls are hits?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "In round 1 a thing is called again soon, while it is still in the pouch. In round 2 three other things are called first, and they push it out."
+      }
+     ],
+     "p": "b",
+     "why": "Round 1 has 4 hits and 4 misses: 4 × 1 + 4 × 11 = 48. Round 2 has 8 misses: 8 × 11 = 88.",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the order of the calls",
+   "keeps": "the eight calls and the pouch"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 17,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The three rows for RAM and ROM",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "RAM: a running program can write there",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Where does a running program keep its data?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "ROM: a running program can write there",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What do the three letters of ROM stand for?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "RAM: in it when the power comes on",
+         "o": [
+          "nothing",
+          "the first instructions",
+          "the last program's data"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "The computer was switched off for the night. What does RAM keep without power?"
+          },
+          {
+           "v": 1,
+           "say": "Which of the two memories keeps its contents all night?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "ROM: in it when the power comes on",
+         "o": [
+          "nothing",
+          "the first instructions",
+          "the last program's data"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does ROM need power to keep its contents?"
+          },
+          {
+           "v": 2,
+           "say": "Can a running program write to ROM?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "RAM is",
+         "o": [
+          "volatile",
+          "non-volatile"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What happens to RAM when the power goes?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "ROM is",
+         "o": [
+          "volatile",
+          "non-volatile"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What happens to ROM when the power goes?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "RAM",
+        "ROM"
+       ],
+       "rows": [
+        [
+         "Can a running program write new data there?",
+         "yes",
+         "no"
+        ],
+        [
+         "What is in it when the power comes on?",
+         "nothing",
+         "the first instructions"
+        ],
+        [
+         "Volatile or non-volatile?",
+         "volatile",
+         "non-volatile"
+        ]
+       ]
+      }
+     ],
+     "can": [
+      0,
+      2
+     ]
+    }
+   ],
+   "tag": "the kind of memory",
+   "keeps": "one computer, off and on again"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 17,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Round 2 with six ways to carry things",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "hits, 2 pockets",
+         "a": 0,
+         "t": [
+          {
+           "v": 4,
+           "say": "2 pockets: follow the fifth call. Is its thing still in the pouch?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "hits, 3 pockets",
+         "a": 0,
+         "t": [
+          {
+           "v": 4,
+           "say": "3 pockets: follow the fifth call. Is its thing still in the pouch?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "hits, 4 pockets",
+         "a": 4,
+         "t": [
+          {
+           "v": 8,
+           "say": "4 pockets: the pouch is empty at the start. What happens at the first four calls?"
+          },
+          {
+           "v": 0,
+           "say": "4 pockets: how many different things does the round call? Do they all fit?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "hits, 5 pockets",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "5 pockets: count the calls that find their thing, not the pockets."
+          },
+          {
+           "v": 8,
+           "say": "5 pockets: the pouch is empty at the start. What happens at the first four calls?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "hits, the bag",
+         "a": 4,
+         "t": [
+          {
+           "v": 8,
+           "say": "The bag: it is empty at the start. What happens at the first four calls?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "seconds, no pouch",
+         "a": 80,
+         "t": [
+          {
+           "v": 88,
+           "say": "With no pouch there is nothing to look through."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "seconds, 2 pockets",
+         "a": 88,
+         "t": [
+          {
+           "v": 80,
+           "say": "2 pockets: a look takes time at every call."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "seconds, 3 pockets",
+         "a": 88,
+         "t": [
+          {
+           "v": 80,
+           "say": "3 pockets: a look takes time at every call."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "seconds, 4 pockets",
+         "a": 48,
+         "t": [
+          {
+           "v": 44,
+           "say": "4 pockets: at a miss you look first and then run."
+          },
+          {
+           "v": 40,
+           "say": "4 pockets: a look takes time at every call."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "seconds, 5 pockets",
+         "a": 48,
+         "t": [
+          {
+           "v": 44,
+           "say": "5 pockets: at a miss you look first and then run."
+          },
+          {
+           "v": 40,
+           "say": "5 pockets: a look takes time at every call."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "seconds, the bag",
+         "a": 72,
+         "t": [
+          {
+           "v": 48,
+           "say": "The bag: how long does one look through it take?"
+          },
+          {
+           "v": 32,
+           "say": "The bag: it is empty at the start."
+          },
+          {
+           "v": 56,
+           "say": "The bag: that is the time of the four misses. How long do the four hits take?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "no pouch",
+        "2",
+        "3",
+        "4",
+        "5",
+        "the bag"
+       ],
+       "rows": [
+        [
+         "hits",
+         "",
+         "0",
+         "0",
+         "4",
+         "4",
+         "4"
+        ],
+        [
+         "seconds",
+         "80",
+         "88",
+         "88",
+         "48",
+         "48",
+         "72"
+        ]
+       ]
+      }
+     ],
+     "why": "With the bag, a miss takes 4 + 10 = 14 seconds and a hit takes 4: 4 × 14 + 4 × 4 = 72.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "No pouch, 2 pockets and 3 pockets",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The small pouches never give a hit in this round, so each call costs a look and still a run.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "2 or 3 pockets, beside no pouch",
+         "o": [
+          "faster",
+          "as fast",
+          "slower"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the seconds of the three columns again."
+          },
+          {
+           "v": 1,
+           "say": "Read the seconds of the three columns again."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the number of pockets",
+   "keeps": "the calls of round 2"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 2,
+   "page": 17,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The telematch without its painted notice",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The card was packed away with everything else on the table, so nobody can read how to begin."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The computer without its first instructions in ROM",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "RAM is volatile. It is empty when the power comes on, so there is no instruction for the CPU to fetch.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the computer",
+         "o": [
+          "can start",
+          "cannot start"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What is in RAM after a night without power?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "where the first steps are kept",
+   "keeps": "the steps themselves",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Translate",
+   "marks": 2,
+   "page": 18,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The four rows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "used a moment ago, and close at hand",
+         "o": [
+          "the game only",
+          "a cache only",
+          "both"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What does the cache of a CPU keep?"
+          },
+          {
+           "v": 1,
+           "say": "Which thing is in the top pocket after each call?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "its old place is empty",
+         "o": [
+          "the game only",
+          "a cache only",
+          "both"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Does a copy empty the place that it came from?"
+          },
+          {
+           "v": 2,
+           "say": "Does a copy empty the place that it came from?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the very first call can be a hit",
+         "o": [
+          "the game only",
+          "a cache only",
+          "both"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In which of the two can a thing arrive before anybody calls it?"
+          },
+          {
+           "v": 2,
+           "say": "Where are all the things of the game before the first call?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "when it is full, something has to leave",
+         "o": [
+          "the game only",
+          "a cache only",
+          "both"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A cache has a fixed size too."
+          },
+          {
+           "v": 1,
+           "say": "What happened in the worked example when the spoon came?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A cache takes a copy, so RAM still has the value. It may also bring a value as the neighbour of an earlier one, before the first request for it.",
+     "rule": "One mark for rows 1 and 2, and one for rows 3 and 4."
+    }
+   ],
+   "tag": "from the game to the machine",
+   "keeps": "a small place near, a big one far"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 18,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The same new RAM in two laptops",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Essays: 5 GB already fits in 8 GB, so nothing is kept on the SSD.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "essays: the new RAM ... make it faster",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How much of the 8 GB is free while this student works?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Videos: 13 GB does not fit in 8 GB, so part of it is kept on the slower SSD. All of it fits in 16 GB.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "videos: the new RAM ... make it faster",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Where are the gigabytes that do not fit in 8 GB?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "tag": "how much of the RAM is in use",
+   "keeps": "the laptop and the 8 GB more"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 18,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The last column and the two totals",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "L1",
+         "a": 90,
+         "u": "ns",
+         "t": [
+          {
+           "v": 91,
+           "say": "L1: multiply the time for one value by how many there are."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "L2",
+         "a": 18,
+         "u": "ns",
+         "t": [
+          {
+           "v": 9,
+           "say": "L2: multiply the time for one value by how many there are."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "L3",
+         "a": 30,
+         "u": "ns",
+         "t": [
+          {
+           "v": 13,
+           "say": "L3: multiply the time for one value by how many there are."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "RAM",
+         "a": 80,
+         "u": "ns",
+         "t": [
+          {
+           "v": 81,
+           "say": "RAM: multiply the time for one value by how many there are."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "all 100 values",
+         "a": 218,
+         "u": "ns",
+         "t": [
+          {
+           "v": 94,
+           "say": "That is one value from each place. How many of each are there?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "if all came from RAM",
+         "a": 8000,
+         "u": "ns",
+         "t": [
+          {
+           "v": 80,
+           "say": "That is one value. There are 100 of them."
+          },
+          {
+           "v": 800,
+           "say": "There are 100 values, at 80 ns each."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "90 + 18 + 30 + 80 = 218, and 100 × 80 = 8,000. With the cache the values come about 37 times as fast.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Three levels, and not one large L1",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "One of these: a large memory takes longer to answer than a small one, so one large L1 would be slower than L1 is now. Such fast memory takes much room on the chip. It costs more for each byte."
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "where a value is found",
+   "keeps": "one chip and its 100 requests"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 6,
+   "page": 18,
+   "can": [
+    0,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The value that the processor works on now",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the processor holds it in",
+         "a": [
+          "aregister",
+          "register",
+          "registers",
+          "theregisters",
+          "itsregisters",
+          "oneofitsregisters",
+          "inaregister",
+          "inregisters",
+          "intheregisters",
+          "initsregisters",
+          "theregister",
+          "accumulator",
+          "theaccumulator",
+          "ac",
+          "theac",
+          "mdr",
+          "themdr",
+          "memorydataregister",
+          "thememorydataregister"
+         ],
+         "d": "a register",
+         "t": [
+          {
+           "v": "cache",
+           "say": "That is where the value waits close by. Where is it while the CPU works on it?"
+          },
+          {
+           "v": "thecache",
+           "say": "That is where the value waits close by. Where is it while the CPU works on it?"
+          },
+          {
+           "v": "incache",
+           "say": "That is where the value waits close by. Where is it while the CPU works on it?"
+          },
+          {
+           "v": "inthecache",
+           "say": "That is where the value waits close by. Where is it while the CPU works on it?"
+          },
+          {
+           "v": "l1",
+           "say": "That is where the value waits close by. Where is it while the CPU works on it?"
+          },
+          {
+           "v": "l1cache",
+           "say": "That is where the value waits close by. Where is it while the CPU works on it?"
+          },
+          {
+           "v": "cachememory",
+           "say": "That is where the value waits close by. Where is it while the CPU works on it?"
+          },
+          {
+           "v": "ram",
+           "say": "The value is copied from there before the processor can work on it. Where does it go?"
+          },
+          {
+           "v": "theram",
+           "say": "The value is copied from there before the processor can work on it. Where does it go?"
+          },
+          {
+           "v": "inram",
+           "say": "The value is copied from there before the processor can work on it. Where does it go?"
+          },
+          {
+           "v": "rom",
+           "say": "The value is copied from there before the processor can work on it. Where does it go?"
+          },
+          {
+           "v": "therom",
+           "say": "The value is copied from there before the processor can work on it. Where does it go?"
+          },
+          {
+           "v": "inrom",
+           "say": "The value is copied from there before the processor can work on it. Where does it go?"
+          },
+          {
+           "v": "mainmemory",
+           "say": "The value is copied from there before the processor can work on it. Where does it go?"
+          },
+          {
+           "v": "memory",
+           "say": "The value is copied from there before the processor can work on it. Where does it go?"
+          },
+          {
+           "v": "alu",
+           "say": "The ALU does the sum. Where is the value that it takes?"
+          },
+          {
+           "v": "thealu",
+           "say": "The ALU does the sum. Where is the value that it takes?"
+          },
+          {
+           "v": "inthealu",
+           "say": "The ALU does the sum. Where is the value that it takes?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "What is left the next day",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The tune is gone, because RAM is volatile."
+      },
+      {
+       "pt": "The sounds of the ten instruments are still there, because ROM is non-volatile."
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The cache while a key is held down",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "The first time, the values are not in the cache. That is a cache miss, and they come from the slower memory."
+      },
+      {
+       "pt": "A copy of them is kept in the cache, so the next time each one is a cache hit."
+      },
+      {
+       "pt": "A hit is much faster, so the processor waits less and the sound goes on without a break."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 19,
+   "parts": [
+    {
+     "say": "Two walks or one through 1,000 marks",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "plan A, marks from RAM",
+         "a": 2000,
+         "t": [
+          {
+           "v": 1000,
+           "say": "When the second walk begins, is the first mark still in the cache?"
+          },
+          {
+           "v": 1900,
+           "say": "The last 100 marks are in the cache. But the second walk begins with the first mark, and each mark that comes pushes one out."
+          },
+          {
+           "v": 1100,
+           "say": "The cache has room for 100 marks. How many of the 1,000 does the first walk bring from RAM?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "plan B, marks from RAM",
+         "a": 1000,
+         "t": [
+          {
+           "v": 2000,
+           "say": "Plan B uses each mark twice, one time right after the other. Where is it the second time?"
+          },
+          {
+           "v": 900,
+           "say": "The cache is empty at the start."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "plan A, room for all",
+         "a": 1000,
+         "t": [
+          {
+           "v": 2000,
+           "say": "Where are the marks when the second walk begins?"
+          },
+          {
+           "v": 0,
+           "say": "The cache is empty at the start."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "With room for 100, no mark is still in the cache when the second walk comes to it. Plan B uses each mark for both jobs while it is there."
+    }
+   ]
+  },
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 2,
+   "page": 19,
+   "parts": [
+    {
+     "say": "Six requests that all miss",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "different values that you need",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Three values all fit in the cache. What happens at the fourth request?"
+          },
+          {
+           "v": 6,
+           "say": "Can a value come back after it has been pushed out?"
+          },
+          {
+           "v": 5,
+           "say": "When the fifth request comes, which value has just been pushed out?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Your six requests go through four values in turn, and then start again with the first two. For example: 1, 2, 3, 4, 1, 2."
+      }
+     ],
+     "why": "The fourth value pushes out the first one. From the fifth request on, each one asks for the value that has just gone."
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Translate",
+   "marks": 2,
+   "page": 19,
+   "parts": [
+    {
+     "say": "A cache at home",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A small place close at hand, and the big place that fills it.** For example: a shoe rack by the door, filled from the cupboard. It holds the pairs of this week."
+      },
+      {
+       "pt": "**What goes back when it is full, and why that one.** For example: the pair that nobody has worn for longest."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The cache is where my files are saved.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Files are saved in secondary storage. The cache holds copies of what the CPU used last, and loses them when the power goes."
+    }
+   ]
+  },
+  {
+   "say": "A bigger cache is always better.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A bigger cache gives more hits but takes longer to look through. Above the size that the work needs it brings nothing."
+    }
+   ]
+  },
+  {
+   "say": "The CPU works on a value while it is in RAM.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The CPU works on a value while it is in a register. The value is first copied there from the cache or from RAM."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.2.2",
+   "label": "Blk B2 #02-02 · Arrays and lists",
+   "marks": 2,
+   "page": 19,
+   "parts": [
+    {
+     "say": "A square array, read along its rows and down its columns",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "program A, misses",
+         "a": 4,
+         "t": [
+          {
+           "v": 16,
+           "say": "A miss brings a whole row. What happens at the next three values?"
+          },
+          {
+           "v": 1,
+           "say": "The cache has room for one row. The array has four."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "program B, misses",
+         "a": 16,
+         "t": [
+          {
+           "v": 4,
+           "say": "The next value down a column is in another row. Is that row in the cache?"
+          },
+          {
+           "v": 12,
+           "say": "The cache has room for one row only. Which row is in it when the second column begins?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Program A misses once for each row: 4. Program B changes row at every step, so all 16 values miss."
+    }
+   ]
+  },
+  {
+   "from": "A2",
+   "label": "Blk A2 · Networks",
+   "marks": 1,
+   "page": 19,
+   "parts": [
+    {
+     "say": "A hit in a browser, and a hit in the CPU",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the browser saves a trip to",
+         "o": [
+          "RAM",
+          "the registers",
+          "the web server"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Where did the web page come from the first time?"
+          },
+          {
+           "v": 1,
+           "say": "Where did the web page come from the first time?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the CPU's cache saves a trip to",
+         "o": [
+          "RAM",
+          "the registers",
+          "the web server"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Where does the CPU go when its cache has no copy?"
+          },
+          {
+           "v": 1,
+           "say": "The registers are closer than the cache. Where does the CPU go when its cache has no copy?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

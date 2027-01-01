@@ -1,0 +1,1626 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A1.1.1",
+ "door": "A1-0101",
+ "block": "A1",
+ "floor": 1,
+ "flat": 1,
+ "title": "The CPU crew: components, registers and buses",
+ "level": "SL and HL",
+ "pages": 4,
+ "at": [
+  4,
+  7
+ ],
+ "goals": [
+  "name the parts of a CPU and say what each one does",
+  "follow an instruction or a number between memory and the registers",
+  "say what stops when one part is missing or in the wrong place",
+  "explain what extra cores and a co-processor can and cannot do"
+ ],
+ "can": [
+  "name each part and its job",
+  "follow a number around",
+  "say what a missing part stops",
+  "explain cores, co-processors"
+ ],
+ "marks": {
+  "stairs": 27,
+  "doors": 4,
+  "letters": 3,
+  "flat": 34
+ },
+ "next": "A1.1.2",
+ "agak": [
+  {
+   "say": "Boards that change while one card is fetched",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 4,
+       "u": "of the 5 boards",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "MAR, MDR and IR each take something, and PC counts up. AC keeps what it has."
+  },
+  {
+   "say": "Slips that are carried",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 3,
+       "u": "slips",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "The address goes out with the word \"read\", and a copy of the card comes back."
+  }
+ ],
+ "turn": [
+  {
+   "say": "LOAD 12 carried out",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "MAR shows",
+       "a": 12,
+       "t": [
+        {
+         "v": 4,
+         "say": "MAR showed 4 while the card was fetched. Where is the number that LOAD needs?"
+        },
+        {
+         "v": 32,
+         "say": "That is the number itself. MAR holds the number of a pail."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "MDR shows",
+       "a": 32,
+       "t": [
+        {
+         "v": 12,
+         "say": "That is the number of the pail. What comes back from it?"
+        },
+        {
+         "v": 9,
+         "say": "That number is in pail 13."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "AC shows",
+       "a": 32,
+       "t": [
+        {
+         "v": 12,
+         "say": "LOAD copies the number in the pail, not the number of the pail."
+        },
+        {
+         "v": 23,
+         "say": "Nothing has been taken away yet. That card comes next."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The 12 on the card is the number of a pail. The number in that pail comes back to MDR, and AC takes a copy of it."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 2,
+   "page": 5,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Photos 2 and 3",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "photo 2: PC",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "The fetch is over. What does the holder of PC do at the end of a fetch?"
+          },
+          {
+           "v": 13,
+           "say": "PC holds the number of a pail with a card in it. Which card comes next?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "photo 2: MAR",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "PC has counted up since. Did anybody copy PC to MAR again?"
+          },
+          {
+           "v": 13,
+           "say": "The crew has not read the card yet."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "photo 3: MAR",
+         "a": 13,
+         "t": [
+          {
+           "v": 5,
+           "say": "SUB 13 needs the number in a pail. Which pail?"
+          },
+          {
+           "v": 9,
+           "say": "That is what is in the pail. MAR holds the number of the pail."
+          },
+          {
+           "v": 12,
+           "say": "That pail is for STORE 12."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "photo 3: MDR",
+         "a": 9,
+         "t": [
+          {
+           "v": 13,
+           "say": "That is the number of the pail. What comes back from it?"
+          },
+          {
+           "v": 23,
+           "say": "That is the result. Which board holds the result?"
+          },
+          {
+           "v": 32,
+           "say": "That is the number of eggs that AC had before this card."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "photo 3: AC",
+         "a": 23,
+         "t": [
+          {
+           "v": 41,
+           "say": "SUB takes away."
+          },
+          {
+           "v": 32,
+           "say": "The number in pail 13 has been taken away from it."
+          },
+          {
+           "v": 9,
+           "say": "That came back from the pail. What is left after it is taken away?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "PC",
+        "MAR",
+        "MDR",
+        "AC"
+       ],
+       "rows": [
+        [
+         "photo 2",
+         "6",
+         "5",
+         "",
+         ""
+        ],
+        [
+         "photo 3",
+         "",
+         "13",
+         "9",
+         "23"
+        ]
+       ]
+      }
+     ],
+     "why": "At the end of a fetch, PC counts up and MAR keeps the address that was used. Then 13 goes to MAR, 9 comes back to MDR, and 32 − 9 = 23 goes on AC."
+    }
+   ],
+   "tag": "the moment",
+   "keeps": "one card, SUB 13"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 2,
+   "page": 5,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The same 12 in two lanes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "in the address lane, 12 is",
+         "o": [
+          "the number of a pail",
+          "a number such as 12 eggs",
+          "the 12th card"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What do the runners in the address lane carry to the pails?"
+          },
+          {
+           "v": 2,
+           "say": "Cards have no numbers of their own. Pails do."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "in the data lane, 12 is",
+         "o": [
+          "the number of a pail",
+          "a number such as 12 eggs",
+          "the 12th card"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The pail has been found by then. What travels in the data lane?"
+          },
+          {
+           "v": 2,
+           "say": "Cards have no numbers of their own. Pails do."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The slip that says 40",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "There are only 16 pails, 0 to 15, so 40 cannot be an address.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the lane",
+         "o": [
+          "the address lane",
+          "the data lane",
+          "the control lane"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many pails are there?"
+          },
+          {
+           "v": 2,
+           "say": "The control lane carries words, such as \"read\", and the whistle."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the lane in which the same slip runs",
+   "keeps": "the slip and its number"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The cards that still work",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "with the calculator gone",
+         "o": [
+          "all four",
+          "LOAD 12, STORE 12 and HALT",
+          "LOAD 12 and STORE 12",
+          "SUB 13 and HALT",
+          "HALT",
+          "none of them"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which card needs a sum?"
+          },
+          {
+           "v": 5,
+           "say": "The fetch needs no sum. Which cards need one?"
+          },
+          {
+           "v": 2,
+           "say": "What does HALT need?"
+          },
+          {
+           "v": 3,
+           "say": "Which of the four cards needs a sum?"
+          },
+          {
+           "v": 4,
+           "say": "Do LOAD and STORE need a sum?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "with the holder of MDR gone",
+         "o": [
+          "all four",
+          "LOAD 12, STORE 12 and HALT",
+          "LOAD 12 and STORE 12",
+          "SUB 13 and HALT",
+          "HALT",
+          "none of them"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How does a card get from its pail to the crew?"
+          },
+          {
+           "v": 4,
+           "say": "HALT needs to be fetched first. Through which board does a card arrive?"
+          },
+          {
+           "v": 1,
+           "say": "Before a card can be carried out, it has to be fetched. Through which board does it arrive?"
+          },
+          {
+           "v": 3,
+           "say": "Before a card can be carried out, it has to be fetched."
+          },
+          {
+           "v": 2,
+           "say": "Before a card can be carried out, it has to be fetched."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Every card arrives through MDR, so without its holder nothing can be fetched."
+    },
+    {
+     "say": "Who is gone when only HALT works",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "LOAD puts a number on AC, SUB changes it and STORE copies it. HALT does not use AC.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "who is gone",
+         "o": [
+          "the caller",
+          "the calculator",
+          "the holder of PC",
+          "the holder of MAR",
+          "the holder of MDR",
+          "the holder of IR",
+          "the holder of AC"
+         ],
+         "a": [
+          6
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Can a card be fetched without the caller?"
+          },
+          {
+           "v": 1,
+           "say": "Then LOAD and STORE could still be carried out."
+          },
+          {
+           "v": 2,
+           "say": "Can a card be fetched without PC?"
+          },
+          {
+           "v": 3,
+           "say": "Can a card be fetched without MAR?"
+          },
+          {
+           "v": 4,
+           "say": "Can a card be fetched without MDR?"
+          },
+          {
+           "v": 5,
+           "say": "Can a card be fetched without IR?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "remove a part",
+   "keeps": "the cards and the other players",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 2,
+   "page": 5,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The three trips with the signs swapped",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "address to the pails",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The address now runs in a lane that goes both ways. Can it reach the pails there?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "number from MDR to a pail",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "This slip now runs in the lane that goes only to the pails. Is that the way it has to go?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "card from a pail to MDR",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "This slip has to come back. Does its new lane go that way?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The cards of a new game",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The first card can never come back from its pail to MDR, so not even one card is fetched.",
+       "f": [
+        {
+         "k": "num",
+         "l": "how many of the four cards are carried out",
+         "a": 0,
+         "t": [
+          {
+           "v": 4,
+           "say": "The first card is in pail 4. How does it get to MDR?"
+          },
+          {
+           "v": 1,
+           "say": "The first card has to come to MDR before anybody can carry it out. Which lane brings it?"
+          },
+          {
+           "v": 3,
+           "say": "How does the first card get to MDR?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "swap a part",
+   "keeps": "the crew, the cards, the pails"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The crew, the CPU, or both",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "wonder whether an instruction makes sense",
+         "o": [
+          "the crew only",
+          "a CPU only",
+          "both"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A CPU carries out every instruction that it is given. Who can wonder?"
+          },
+          {
+           "v": 2,
+           "say": "A CPU carries out every instruction that it is given."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "send a whole number at once, each bit on a wire of its own",
+         "o": [
+          "the crew only",
+          "a CPU only",
+          "both"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What is a bus made of?"
+          },
+          {
+           "v": 2,
+           "say": "A runner carries one slip. What does a bus have for each bit?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "read a place without emptying it",
+         "o": [
+          "the crew only",
+          "a CPU only",
+          "both"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does a CPU wipe an address when it reads it?"
+          },
+          {
+           "v": 1,
+           "say": "Look at the worked example. Is the card still in its pail?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "keep instructions and numbers in the same place",
+         "o": [
+          "the crew only",
+          "a CPU only",
+          "both"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What does primary memory hold?"
+          },
+          {
+           "v": 1,
+           "say": "What is in pail 4, and what is in pail 12?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "remember the old number after a board has changed",
+         "o": [
+          "the crew only",
+          "a CPU only",
+          "both"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "When a register takes a new value, where is the old one?"
+          },
+          {
+           "v": 2,
+           "say": "When a register takes a new value, where is the old one?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "start more than a billion steps in a second",
+         "o": [
+          "the crew only",
+          "a CPU only",
+          "both"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many times does the whistle blow in a second?"
+          },
+          {
+           "v": 2,
+           "say": "How many times does the whistle blow in a second?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A new value in a register writes over the old one. People can still remember it.",
+     "rule": "One mark for the first two rows, one for the next two and one for the last two, down the left side and then the right."
+    }
+   ],
+   "tag": "from the game to the machine",
+   "keeps": "the parts and their jobs"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 6,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The register with new numbers",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the register",
+         "o": [
+          "PC",
+          "IR",
+          "AC"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "IR holds an instruction after it has been fetched. Which register says where to fetch it from?"
+          },
+          {
+           "v": 2,
+           "say": "AC holds results. Which register says where to fetch the next instruction?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The instructions on good chips that had to change",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The instructions that name an address in the moved code, such as a jump to it."
+      },
+      {
+       "pt": "They would send the computer to the old place, where that code is no longer good."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the address of the code",
+   "keeps": "the registers and their jobs"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "What a core has for itself",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "control unit",
+         "o": [
+          "E",
+          "S"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A core is a whole crew. Does a crew borrow its caller?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "PC",
+         "o": [
+          "E",
+          "S"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Can two cores be at two places in two programs at once?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "ALU",
+         "o": [
+          "E",
+          "S"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Can two cores do two sums at the same time?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "main memory (RAM)",
+         "o": [
+          "E",
+          "S"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The chip has eight cores, but how many sets of RAM does the phone have?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The best part of the chip for each job",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "drawing the next picture of a game",
+         "o": [
+          "one of the eight cores",
+          "the GPU",
+          "the neural engine"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A core can do it. Which part is built for pictures?"
+          },
+          {
+           "v": 2,
+           "say": "Which part is built for pictures?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "finding a face in a photo",
+         "o": [
+          "one of the eight cores",
+          "the GPU",
+          "the neural engine"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which part is built for jobs that a program learns from examples?"
+          },
+          {
+           "v": 1,
+           "say": "Which part is built for jobs that a program learns from examples?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "adding up a bill",
+         "o": [
+          "one of the eight cores",
+          "the GPU",
+          "the neural engine"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "It is one short sum in an ordinary program. Which part runs ordinary programs?"
+          },
+          {
+           "v": 2,
+           "say": "It is one short sum in an ordinary program. Which part runs ordinary programs?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "One long sum on eight cores",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**No sooner.** It takes about as long as on one core.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "eight cores finish it",
+         "o": [
+          "much sooner",
+          "no sooner",
+          "later"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which core can begin step 5 before step 4 is done?"
+          },
+          {
+           "v": 2,
+           "say": "One core can do the whole sum, as before."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Each step has to wait for the answer of the step before, so only one core can work at a time and the others wait."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "scale it up",
+   "keeps": "what a core is made of"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 8,
+   "page": 6,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The parts A, B and C",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "A",
+         "a": [
+          "controlunit",
+          "cu",
+          "controlunit(cu)",
+          "thecontrolunit"
+         ],
+         "d": "control unit (CU)",
+         "t": [
+          {
+           "v": "alu",
+           "say": "This part is not the one that does the sums. Which part decodes each instruction?"
+          },
+          {
+           "v": "registers",
+           "say": "The registers are the five boxes with a dark strip."
+          },
+          {
+           "v": "cpu",
+           "say": "The CPU is the whole box. What is this part inside it?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "B",
+         "a": [
+          "arithmeticlogicunit",
+          "alu",
+          "arithmeticlogicunit(alu)",
+          "thealu",
+          "arithmeticandlogicunit"
+         ],
+         "d": "arithmetic logic unit (ALU)",
+         "t": [
+          {
+           "v": "cu",
+           "say": "Which part does the sums?"
+          },
+          {
+           "v": "controlunit",
+           "say": "Which part does the sums?"
+          },
+          {
+           "v": "ac",
+           "say": "The accumulator is drawn beside it. Which part works out the numbers for it?"
+          },
+          {
+           "v": "accumulator",
+           "say": "The accumulator is drawn beside it. Which part works out the numbers for it?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "C",
+         "a": [
+          "databus",
+          "thedatabus"
+         ],
+         "d": "data bus",
+         "t": [
+          {
+           "v": "addressbus",
+           "say": "The address bus goes one way. Look at the heads of this arrow."
+          },
+          {
+           "v": "controlbus",
+           "say": "The control bus is drawn at the top."
+          },
+          {
+           "v": "data",
+           "say": "Name the part: which bus?"
+          },
+          {
+           "v": "bus",
+           "say": "Which of the three buses?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "ADD 31, step by step",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "The address 31 in the instruction is copied from the IR to the MAR. It goes out on the address bus.",
+       "f": [
+        {
+         "k": "num",
+         "l": "MAR now holds",
+         "a": 31,
+         "t": [
+          {
+           "v": 20,
+           "say": "That is the address of the instruction. Where is the number that it adds?"
+          },
+          {
+           "v": 26,
+           "say": "That is the number at the address. What goes to the MAR?"
+          },
+          {
+           "v": 30,
+           "say": "That is the address of the fare, and the fare is in the AC already."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The number at that address comes back on the data bus to the MDR.",
+       "f": [
+        {
+         "k": "num",
+         "l": "MDR now holds",
+         "a": 26,
+         "t": [
+          {
+           "v": 1046,
+           "say": "The fare is in the AC already. What does the ADD need from memory?"
+          },
+          {
+           "v": 31,
+           "say": "That is the address. What is at that address?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The ALU adds the two numbers, and the result goes into the AC.",
+       "f": [
+        {
+         "k": "num",
+         "l": "AC now holds",
+         "a": 1072,
+         "t": [
+          {
+           "v": 1046,
+           "say": "That was the fare before the ADD."
+          },
+          {
+           "v": 26,
+           "say": "That is the number that was added."
+          },
+          {
+           "v": 1020,
+           "say": "The instruction is ADD, not SUB."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The control bus in this instruction",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "It carries the signal to read from the control unit to primary memory."
+      },
+      {
+       "pt": "So the memory puts the number at address 31 on the data bus."
+      },
+      {
+       "pt": "It carries the pulses of the clock, which keep the steps in time."
+      }
+     ],
+     "p": "c",
+     "rule": "Any two of these three earn the two marks.",
+     "can": [
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Gostan",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "Runners abreast, and wires",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "runners for 32 pails",
+         "a": 5,
+         "t": [
+          {
+           "v": 32,
+           "say": "Each runner gives one of two signs. How many signs can five runners make together?"
+          },
+          {
+           "v": 8,
+           "say": "Four flags name 16 pails. One more flag doubles that."
+          },
+          {
+           "v": 6,
+           "say": "Six flags can name 64 pails."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "runners for 1,024 pails",
+         "a": 10,
+         "t": [
+          {
+           "v": 1024,
+           "say": "Each runner gives one of two signs. Together they give many more."
+          },
+          {
+           "v": 64,
+           "say": "Start from 4 flags for 16 pails, and double the pails with each flag."
+          },
+          {
+           "v": 9,
+           "say": "Nine flags name 512 pails."
+          },
+          {
+           "v": 11,
+           "say": "Eleven flags name 2,048 pails."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "places that 16 wires can reach",
+         "a": 65536,
+         "t": [
+          {
+           "v": 32,
+           "say": "Each wire carries a 1 or a 0, so each wire doubles the number of places."
+          },
+          {
+           "v": 256,
+           "say": "That is what 8 wires can reach."
+          },
+          {
+           "v": 1024,
+           "say": "That is what 10 wires can reach."
+          },
+          {
+           "v": 65535,
+           "say": "That is the highest address. Address 0 is a place too."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Each flag or wire doubles the number of places: 2, 4, 8, 16, 32 and so on."
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Compare",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "The parts of a computer called a computer",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the calculating machine",
+         "o": [
+          "the control unit",
+          "the ALU",
+          "the program counter",
+          "the instruction register",
+          "the accumulator",
+          "the address register",
+          "the data register"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "The machine works the sum out. Which part of a CPU does that?"
+          },
+          {
+           "v": 0,
+           "say": "The machine waits until somebody uses it. Which part works the sums out?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the result so far, on her worksheet",
+         "o": [
+          "the control unit",
+          "the ALU",
+          "the program counter",
+          "the instruction register",
+          "the accumulator",
+          "the address register",
+          "the data register"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 6,
+           "say": "Which register keeps the result while the next step is done?"
+          },
+          {
+           "v": 1,
+           "say": "The worksheet keeps the number. It does not work it out."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the woman",
+         "o": [
+          "the control unit",
+          "the ALU",
+          "the program counter",
+          "the instruction register",
+          "the accumulator",
+          "the address register",
+          "the data register"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "She reads each step and sees that it is done. Who does the sums?"
+          },
+          {
+           "v": 3,
+           "say": "The IR only holds the step. Who reads it and acts on it?"
+          },
+          {
+           "v": 2,
+           "say": "PC only shows where the next step is."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "In 1935 a computer was a person with a job. The parts of the job became the parts of the machine."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The program counter holds the next instruction.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The program counter holds the address of the next instruction."
+    }
+   ]
+  },
+  {
+   "say": "The control unit does the sums.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The ALU does the sums. The control unit decodes each instruction and signals to the other parts."
+    }
+   ]
+  },
+  {
+   "say": "With eight cores, every job takes an eighth of the time.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Eight cores help only with a job that splits into parts that can run at the same time."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.1.1",
+   "label": "Blk B2 #01-01 · Variables",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "Three cards for one line of code",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "eggs has its new value after the card",
+         "o": [
+          "LOAD",
+          "SUB",
+          "STORE"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "LOAD copies the old value to AC. Has pail 12 changed?"
+          },
+          {
+           "v": 1,
+           "say": "SUB changes AC. Where does the variable eggs live?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "just before that, the new value is only in the",
+         "o": [
+          "AC",
+          "MAR",
+          "MDR",
+          "PC",
+          "pail 12"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "That is where the variable gets its new value, and it happens with the last card."
+          },
+          {
+           "v": 2,
+           "say": "STORE copies the value to MDR. Where is it before STORE begins?"
+          },
+          {
+           "v": 1,
+           "say": "MAR holds the number of a pail."
+          },
+          {
+           "v": 3,
+           "say": "PC holds the number of the next card."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Until STORE, the variable still holds 32, though the sum is done."
+    }
+   ]
+  },
+  {
+   "from": "A1.1.4",
+   "label": "#01-04 · Primary memory",
+   "marks": 1,
+   "page": 7,
+   "parts": [
+    {
+     "say": "Why a CPU copies a number to a register first",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "One of these: the ALU works on numbers in registers. Registers are inside the CPU, and reaching them is much faster than reaching primary memory."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

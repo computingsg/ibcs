@@ -9,7 +9,9 @@
 
 // ---------- the opener of a block: its question, its drawing, the house rules, the directory and the estate ----------
 // title-size: a smaller size for a block whose name is too long for one line at 31pt
-#let block-opener(block-id, kicker: none, question: none, what-for: none, lift: none, here: none, done: (), gecko: none, small: none, title-size: 31pt) = [
+// floor-columns: the widths of the directory's columns, one for each floor, for a block whose floors differ much in size
+// small-gap: the room above the small print, which closes up on a full page
+#let block-opener(block-id, kicker: none, question: none, what-for: none, lift: none, here: none, done: (), gecko: none, small: none, title-size: 31pt, floor-columns: (1fr,) * 5, small-gap: -1mm) = [
 #let E = estate
 #let B = E.find(b => b.id == block-id)
 #let c = blocks.at(block-id)
@@ -51,7 +53,7 @@
       #set enum(numbering: n => text(weight: 700, fill: c.deep, str(n)))
       + Guess before you read on. #box[Agak-agak] costs nothing.
       + Take the stairs in order. Each landing changes one more thing.
-      + Knock on at least two doors. Neighbours see what you miss.
+      + Knock on a door or two. Neighbours see what you miss.
       + Double confirm on the site. All ticked? Light up your window.
     ]
     v(3.6mm)
@@ -67,7 +69,7 @@
   block(width: 100%, fill: ink, inset: (x: 8pt, y: 4pt), below: 0pt,
     grid(columns: (1fr, auto), cond([DIRECTORY], weight: 700, size: 8.6pt, fill: white, track: 0.14em), cond([FLOOR · FLAT · WHAT YOU LEARN THERE], weight: 500, size: 7pt, fill: white, track: 0.1em)))
   block(width: 100%, inset: (x: 7pt, top: 6pt, bottom: 5pt), above: 0pt,
-    grid(columns: (1fr,) * 5, column-gutter: 5mm,
+    grid(columns: floor-columns, column-gutter: 5mm,
       ..B.floors.enumerate().map(((k, f)) => {
         set par(leading: 0.42em)
         block(below: 0.55em, stroke: (bottom: 0.8pt + c.deep), inset: (bottom: 2.5pt), width: 100%)[#xcond("0" + str(k + 1), size: 13pt, fill: c.deep)#h(4pt)#cond(floor-names.at(f.id), weight: 700, size: 8.2pt)]
@@ -88,12 +90,13 @@
     text(size: 8.7pt)[Eight blocks, 25 floors and 112 flats: one flat for every idea in the course. A flat's number is its place in the syllabus, so \#04-02 in Blk B2 is B2.4.2.]
   },
   grid(columns: 8, column-gutter: 1.7mm, align: bottom, ..E.map(b => small-block(b, here: b.id == block-id))))
-#v(-1mm)
+#v(small-gap)
 #text(size: 6.4pt, fill: soft-ink, small)
 ]
 
 // ---------- the guide to a flat: the rooms, the stairs, the tags, the doors and the estate words ----------
-#let guide-page(block-id, floor-words: ()) = [
+// code: false for a floor that prints no code: three tags, the worked example and the door code are then told without it
+#let guide-page(block-id, floor-words: (), code: true) = [
 #let c = blocks.at(block-id)
 #estate-head(block-id, "HOW IT WORKS")
 #bookmark(1, "How a flat works")
@@ -123,7 +126,7 @@
   block(width: 100%, stroke: 2pt + ink, radius: 1pt, clip: true, table(columns: (1fr,) * 4, rows: (14.4mm,) * 4, stroke: 0.6pt + ink, inset: 0pt, align: left + top,
     room(1, [After this flat], [you can ...], [Tick each line at the end.]),
     room(2, [Agak-agak], [guess first], [Two minutes, no marks.]),
-    table.cell(colspan: 2, room(3, [Like this], [a worked example], [First in pictures, then in code, with the steps numbered.])),
+    table.cell(colspan: 2, room(3, [Like this], [a worked example], if code [First in pictures, then in code, with the steps numbered.] else [First as a game, then as a computer does it, step by step.])),
     room(4, [Die die must know], [the facts to keep], [Three at most.]),
     table.cell(colspan: 2, fill: c.tint, room(5, [Same same but different], [the stairs: four landings of questions], [The biggest room. Most of your time goes here.])),
     room(6, [Jio a friend], [set your own question], [Swap books and mark.]),
@@ -164,12 +167,12 @@
     sec([What a question asks], [the tag above it])
     grid(columns: (31mm, 1fr), row-gutter: 1.9mm, column-gutter: 2mm, align: (left + horizon, left + horizon),
       ..(
-        ("Trace", [follow the code by hand, row by row]),
+        ("Trace", if code [follow the code by hand, row by row] else [follow it by hand, row by row]),
         ("Predict", [say what will happen, then check]),
         ("Compare", [put two things side by side]),
         ("Sabo", [break it on purpose, then say why it broke]),
-        ("Zhng it", [change working code so that it does more]),
-        ("Translate", [move between Python, Java and pictures]),
+        ("Zhng it", if code [change working code so that it does more] else [change what works so that it does more]),
+        ("Translate", if code [move between Python, Java and pictures] else [move between words, pictures and tables]),
         ("Gostan", [work backwards from the answer]),
         ("Why like that?", [give the reason]),
         ("Can or not?", [decide, and defend your decision]),
@@ -204,7 +207,7 @@
     v(1.4mm)
     block(width: 100%, stroke: 0.8pt + ink, radius: 3pt, inset: (x: 7pt, y: 6pt), {
       set par(leading: 0.5em)
-      text(size: 8.7pt)[*On the site.* Each flat has a door code, such as #text(font: "Fira Mono", weight: 700, size: 8.2pt)[B2-0402]. Key it in at #link("https://computing.sg/ibcs/books/")[computing.sg/ibcs/books] for the answers, fresh questions of each kind and the labs.]
+      text(size: 8.7pt)[*On the site.* Each flat has a door code, such as #text(font: "Fira Mono", weight: 700, size: 8.2pt, if code [B2-0402] else [#block-id\-0104]). Key it in at #link("https://computing.sg/ibcs/books/")[computing.sg/ibcs/books] for the answers, fresh questions of each kind and the labs.]
     })
   })
 
@@ -343,7 +346,9 @@
       pad(left: 2mm, text(weight: 700, size: 25pt, fill: white, tracking: -0.01em, floor-names.at(code)))))
   })
   // ----- the corridor: a door for each flat, with something of that flat beside it -----
-  let dw = 19mm
+  // more than six doors leave no room between them: they are narrower and stand open, and the thing of each flat is in its doorway
+  let many = flats.len() > 6
+  let dw = if many { 16.6mm } else { 19mm }
   let dh = 40mm
   let pitch = (W - 4mm) / flats.len()
   box(width: W, height: wall-h, {
@@ -356,20 +361,27 @@
         (0mm, 0mm), (fw - 1mm, 0mm), ((fw - 1mm) / 2, 4.2mm)))
     }
     for (k, f) in flats.enumerate() {
-      let x = 2mm + k * pitch
+      let x = 2mm + k * pitch + if many { (pitch - dw) / 2 } else { 0mm }
       place(bottom + left, dx: x, rect(width: dw, height: dh, fill: c.tint, stroke: 1.2pt + ink, radius: (top: 2pt)))
-      place(bottom + left, dx: x + 1.7mm, dy: -1.7mm, rect(width: dw - 3.4mm, height: dh - 3.4mm, stroke: 0.55pt + c.deep, radius: 1pt))
-      place(bottom + left, dx: x, dy: -dh + 10.2mm, box(width: dw, align(center, miniplate(door-no(f)))))
-      place(bottom + left, dx: x + dw - 4.1mm, dy: -dh * 0.44, circle(radius: 1mm, fill: ink))
-      if f.hl { place(bottom + left, dx: x + dw - 5.2mm, dy: -dh + 1.6mm, hl-tag) }
+      if many {
+        place(bottom + left, dx: x + 1.2mm, rect(width: dw - 2.4mm, height: dh - 9.8mm, fill: lit.lighten(64%), stroke: 0.9pt + ink))
+        place(bottom + left, dx: x, dy: -dh + 8.5mm, box(width: dw, align(center, miniplate(door-no(f)))))
+        if f.hl { place(bottom + left, dx: x + dw - 5mm, dy: -dh + 3.5mm, hl-tag) }
+        if k < props.len() { place(bottom + left, dx: x + 1.2mm, dy: -0.5mm, box(width: dw - 2.4mm, height: dh - 10.4mm, align(center + bottom, props.at(k)))) }
+      } else {
+        place(bottom + left, dx: x + 1.7mm, dy: -1.7mm, rect(width: dw - 3.4mm, height: dh - 3.4mm, stroke: 0.55pt + c.deep, radius: 1pt))
+        place(bottom + left, dx: x, dy: -dh + 10.2mm, box(width: dw, align(center, miniplate(door-no(f)))))
+        place(bottom + left, dx: x + dw - 4.1mm, dy: -dh * 0.44, circle(radius: 1mm, fill: ink))
+        if f.hl { place(bottom + left, dx: x + dw - 5.2mm, dy: -dh + 1.6mm, hl-tag) }
+        if k < props.len() { place(bottom + left, dx: x + dw + 1.2mm, box(width: pitch - dw - 2mm, height: dh, align(center + bottom, props.at(k)))) }
+      }
       // the doormat
       place(bottom + left, dx: x + 1.5mm, dy: 2.6mm, rect(width: dw - 3mm, height: 1.6mm, radius: 0.6mm, fill: wall-dark, stroke: 0.5pt + concrete))
-      if k < props.len() { place(bottom + left, dx: x + dw + 1.2mm, box(width: pitch - dw - 2mm, height: dh, align(center + bottom, props.at(k)))) }
     }
     if gecko != none { place(top + left, dx: gecko.at(0), dy: gecko.at(1), cicak(h: 9.4mm, turn: gecko.at(2), fill: c.deep)) }
   })
   // ----- the directory -----
-  v(9mm)
+  v(if many { 6.5mm } else { 9mm })
   let row(kind, code, tile, title, level, size) = (
     align(left + horizon, to(kind, code, tile)), align(left + horizon, to(kind, code, title)), align(left + horizon, text(size: 8.6pt, fill: soft-ink, level)),
     align(right + horizon, text(size: 8.6pt, fill: soft-ink, size)), align(right + horizon, to(kind, code, lift(page-of(kind, code)))))
@@ -377,7 +389,7 @@
     block(width: 100%, fill: ink, inset: (x: 9pt, y: 4.6pt), below: 0pt,
       grid(columns: (1fr, auto), cond([DIRECTORY#sep;FLOOR #two-digit(floor)], weight: 700, size: 9pt, fill: white, track: 0.14em), cond([TAKE THE LIFT TO THE PAGE], weight: 500, size: 7.2pt, fill: white, track: 0.1em)))
     block(width: 100%, inset: (x: 9pt, y: 3pt), above: 0pt,
-      table(columns: (17mm, 1fr, 25mm, 17mm, 15mm), inset: (x: 0pt, y: 3.3pt), stroke: (x, y) => (bottom: if y < flats.len() + 1 { 0.5pt + rule-grey }),
+      table(columns: (17mm, 1fr, 25mm, 17mm, 15mm), inset: (x: 0pt, y: if many { 2.1pt } else { 3.3pt }), stroke: (x, y) => (bottom: if y < flats.len() + 1 { 0.5pt + rule-grey }),
         ..flats.map(f => row("flat", f.code, miniplate(door-no(f)), text(weight: 600, size: 10.6pt, f.title), if f.hl [#hl-tag #h(1pt) HL only] else [SL and HL], [#f.pages pages])).flatten(),
         ..row("party", code, miniplate[PARTY], [#text(weight: 600, size: 10.6pt)[The block party] #h(3pt) #text(size: 9pt, fill: soft-ink)[#if flats.len() == 1 and flat-list.all(x => x.block != block-id or x.floor <= floor) [the whole block, mixed] else [the whole floor, mixed]]], if hl-floor [#hl-tag #h(1pt) HL only] else [SL and HL], [2 pages]),
         ..row("key", flats.first().code, miniplate[KEY], [#text(weight: 600, size: 10.6pt)[Key plans] #h(3pt) #text(size: 9pt, fill: soft-ink)[for the teacher: how each question is built]], [], [#(flats.len() + 1) pages])))

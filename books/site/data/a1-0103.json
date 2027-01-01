@@ -1,0 +1,1557 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A1.1.3",
+ "door": "A1-0103",
+ "block": "A1",
+ "floor": 1,
+ "flat": 3,
+ "title": "CPU vs GPU: two very different brains",
+ "level": "HL only",
+ "pages": 4,
+ "at": [
+  12,
+  15
+ ],
+ "goals": [
+  "compare how a CPU and a GPU are built, and what each is built for",
+  "tell latency from throughput, and power from energy",
+  "find the size of a job at which the GPU overtakes the CPU",
+  "choose a processor for a job, and explain how the two work together"
+ ],
+ "can": [
+  "compare the two designs",
+  "say which number matters",
+  "say when a GPU overtakes",
+  "explain their teamwork"
+ ],
+ "marks": {
+  "stairs": 29,
+  "doors": 4,
+  "letters": 3,
+  "flat": 36
+ },
+ "next": "A1.1.4",
+ "agak": [
+  {
+   "say": "One visitor, one stamp",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "the faster team",
+       "o": [
+        "the champions",
+        "the eighty"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "A champion needs 1 second. The eighty need 60 seconds of briefing and 5 seconds for the stamp."
+  },
+  {
+   "say": "The size of the job at which the teams tie",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "wristbands, about",
+       "a": 320,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "For 320 wristbands, both teams need 80 seconds."
+  }
+ ],
+ "turn": [
+  {
+   "say": "1,600 wristbands",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "seconds: the champions",
+       "a": 400,
+       "t": [
+        {
+         "v": 1600,
+         "say": "All four of them work at the same time."
+        },
+        {
+         "v": 160,
+         "say": "That is for the eighty."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "seconds: the eighty",
+       "a": 160,
+       "t": [
+        {
+         "v": 100,
+         "say": "Do the eighty begin at once?"
+        },
+        {
+         "v": 400,
+         "say": "That is for the champions."
+        },
+        {
+         "v": 80,
+         "say": "That is for 320 wristbands."
+        },
+        {
+         "v": 20,
+         "say": "That is the number of rounds. How long is a round, and what comes before the first one?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "1,600 ÷ 4 = 400. For the eighty, 1,600 ÷ 80 = 20 rounds, and 60 + 20 × 5 = 160."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 2,
+   "page": 13,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The two jobs of the bank",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "one card payment: what matters",
+         "o": [
+          "latency",
+          "throughput"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "One shopper waits. Does it help that many other payments are done in the same second?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "one card payment: which processor",
+         "o": [
+          "the CPU",
+          "the GPU"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which team would you take for one stamp?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "90 million payments: what matters",
+         "o": [
+          "latency",
+          "throughput"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does anybody wait for the first of the 90 million results?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "90 million payments: which processor",
+         "o": [
+          "the CPU",
+          "the GPU"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "It is one formula for every payment. Which team would you take for thousands of stamps?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The check is a chain of different decisions for one person who waits. The formula is the same step on millions of items, and only the end of the whole job counts.",
+     "can": [
+      1,
+      3
+     ]
+    }
+   ],
+   "tag": "how many payments",
+   "keeps": "the bank, and its computer"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Predict",
+   "marks": 3,
+   "page": 13,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The last row: the eighty, not briefed",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "4 wristbands",
+         "a": 5,
+         "t": [
+          {
+           "v": 65,
+           "say": "Nobody briefs them this time."
+          },
+          {
+           "v": 1,
+           "say": "That is for the champions. How long is one whistle?"
+          },
+          {
+           "v": 0.25,
+           "say": "A whistle is as long for one child as for eighty."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "20 wristbands",
+         "a": 5,
+         "t": [
+          {
+           "v": 65,
+           "say": "Nobody briefs them this time."
+          },
+          {
+           "v": 1.25,
+           "say": "A whistle is as long for one child as for eighty."
+          },
+          {
+           "v": 25,
+           "say": "All the wristbands of a round are stamped on the same whistle."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "80 wristbands",
+         "a": 5,
+         "t": [
+          {
+           "v": 65,
+           "say": "Nobody briefs them this time."
+          },
+          {
+           "v": 20,
+           "say": "That is for the champions."
+          },
+          {
+           "v": 400,
+           "say": "All the wristbands of a round are stamped on the same whistle."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "4,000 wristbands",
+         "a": 250,
+         "t": [
+          {
+           "v": 310,
+           "say": "Nobody briefs them this time."
+          },
+          {
+           "v": 50,
+           "say": "That is the number of rounds. How long is each round?"
+          },
+          {
+           "v": 5,
+           "say": "How many rounds of 80 are there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "wristbands",
+        "4",
+        "20",
+        "80",
+        "4,000"
+       ],
+       "rows": [
+        [
+         "seconds: the champions",
+         "1",
+         "5",
+         "20",
+         "1,000"
+        ],
+        [
+         "seconds: the eighty, not briefed",
+         "5",
+         "5",
+         "5",
+         "250"
+        ]
+       ]
+      }
+     ],
+     "why": "Up to 80 wristbands are one round, and a round is 5 seconds. 4,000 wristbands are 50 rounds."
+    },
+    {
+     "say": "The new tie",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "wristbands",
+         "a": 20,
+         "lo": 17,
+         "hi": 20,
+         "step": 1,
+         "d": "20 (17, 18 and 19 are ties as well)",
+         "t": [
+          {
+           "v": 320,
+           "say": "That is the tie with the briefing."
+          },
+          {
+           "v": 5,
+           "say": "The rows hold seconds. The box asks for wristbands."
+          },
+          {
+           "v": 80,
+           "say": "Compare the two rows under 80."
+          },
+          {
+           "v": 4,
+           "say": "Compare the two rows under 4."
+          },
+          {
+           "v": 16,
+           "say": "How long do the champions need for 16 wristbands?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The champions need 5 seconds for 20 wristbands, and so do the eighty. The same is true for 17, 18 and 19."
+    },
+    {
+     "say": "A phone with one shared memory",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The data need not be copied to a memory of the GPU's own. So the GPU can begin sooner, and it overtakes the CPU at a smaller job."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the briefing",
+   "keeps": "both teams, and their pace"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 13,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The table: 800 wristbands",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "two kinds: seconds of the eighty",
+         "a": 160,
+         "t": [
+          {
+           "v": 110,
+           "say": "How many calls does one round need now?"
+          },
+          {
+           "v": 100,
+           "say": "Do the eighty still need their briefing?"
+          },
+          {
+           "v": 220,
+           "say": "How often are they briefed?"
+          },
+          {
+           "v": 55,
+           "say": "Does a round become shorter when half of the children wait?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "four kinds: seconds of the eighty",
+         "a": 260,
+         "t": [
+          {
+           "v": 110,
+           "say": "How many calls does one round need now?"
+          },
+          {
+           "v": 200,
+           "say": "Do the eighty still need their briefing?"
+          },
+          {
+           "v": 440,
+           "say": "How often are they briefed?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "two kinds: children who wait",
+         "a": 40,
+         "t": [
+          {
+           "v": 0,
+           "say": "What do the children with hearts do at \"Stars!\"?"
+          },
+          {
+           "v": 80,
+           "say": "Does nobody have a star?"
+          },
+          {
+           "v": 2,
+           "say": "Count the children, not the kinds."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "four kinds: children who wait",
+         "a": 60,
+         "t": [
+          {
+           "v": 20,
+           "say": "These are the children who stamp. How many are left?"
+          },
+          {
+           "v": 40,
+           "say": "That is for two kinds."
+          },
+          {
+           "v": 0,
+           "say": "What do the children with another kind do?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "kinds of stamp",
+        "one",
+        "two",
+        "four"
+       ],
+       "rows": [
+        [
+         "seconds: the champions",
+         "200",
+         "200",
+         "200"
+        ],
+        [
+         "seconds: the eighty",
+         "110",
+         "160",
+         "260"
+        ],
+        [
+         "children who wait at each whistle",
+         "0",
+         "40",
+         "60"
+        ]
+       ]
+      }
+     ],
+     "why": "800 wristbands are 10 rounds. With two kinds, a round has two calls of 5 seconds: 60 + 10 × 2 × 5 = 160. With four kinds: 60 + 10 × 4 × 5 = 260."
+    },
+    {
+     "say": "When the champions win",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "kinds of stamp, or more",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Compare the two rows of seconds under \"two\"."
+          },
+          {
+           "v": 4,
+           "say": "Could fewer kinds be enough? Work out the number between two and four."
+          },
+          {
+           "v": 1,
+           "say": "Compare the two rows of seconds under \"one\"."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Three kinds take the eighty 60 + 10 × 3 × 5 = 210 seconds, and the champions still need 200."
+    },
+    {
+     "say": "The statement that makes some cores wait",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "kind of statement",
+         "a": [
+          "if",
+          "anif",
+          "ifs",
+          "ifstatement",
+          "anifstatement",
+          "ifstatements",
+          "if-statement",
+          "anif-statement",
+          "ifelse",
+          "if-else",
+          "if/else",
+          "if...else",
+          "ifelsestatement",
+          "if-elsestatement",
+          "anif-elsestatement",
+          "selection",
+          "aselection",
+          "selectionstatement",
+          "aselectionstatement",
+          "selectionstatements",
+          "branch",
+          "abranch",
+          "branches",
+          "branching",
+          "branchstatement",
+          "abranchstatement",
+          "branchingstatement",
+          "condition",
+          "acondition",
+          "conditional",
+          "aconditional",
+          "conditionalstatement",
+          "aconditionalstatement",
+          "conditionalstatements",
+          "conditionstatement",
+          "switch",
+          "aswitch",
+          "switchstatement",
+          "decision",
+          "adecision",
+          "match"
+         ],
+         "d": "an if statement (selection)",
+         "t": [
+          {
+           "v": "loop",
+           "say": "In a loop, all the cores can repeat the same step. Where do two cores go different ways?"
+          },
+          {
+           "v": "aloop",
+           "say": "In a loop, all the cores can repeat the same step. Where do two cores go different ways?"
+          },
+          {
+           "v": "for",
+           "say": "In a loop, all the cores can repeat the same step. Where do two cores go different ways?"
+          },
+          {
+           "v": "while",
+           "say": "In a loop, all the cores can repeat the same step. Where do two cores go different ways?"
+          },
+          {
+           "v": "iteration",
+           "say": "In a loop, all the cores can repeat the same step. Where do two cores go different ways?"
+          },
+          {
+           "v": "input",
+           "say": "Think of \"stars for players, hearts for helpers\". How would a program choose between them?"
+          },
+          {
+           "v": "print",
+           "say": "Think of \"stars for players, hearts for helpers\". How would a program choose between them?"
+          },
+          {
+           "v": "wait",
+           "say": "A program does not ask them to wait. Which statement gives some cores one step and the others another?"
+          },
+          {
+           "v": "assignment",
+           "say": "Every core can store a value at the same time. Where do two cores go different ways?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The cores of a group do the same step at the same time. When some of them need the if part and some the else part, the group does one part after the other, and each time the others wait."
+    }
+   ],
+   "tag": "the kinds of stamp",
+   "keeps": "800 wristbands, both teams"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 13,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The empty cells",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "640 wristbands: raisins of the eighty",
+         "a": 800,
+         "t": [
+          {
+           "v": 640,
+           "say": "That is for the champions."
+          },
+          {
+           "v": 400,
+           "say": "How many raisins do the eighty eat in one second?"
+          },
+          {
+           "v": 320,
+           "say": "Do they eat during the briefing too?"
+          },
+          {
+           "v": 100,
+           "say": "That is the number of seconds."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "4,000 wristbands: raisins of the champions",
+         "a": 4000,
+         "t": [
+          {
+           "v": 1000,
+           "say": "That is the number of seconds."
+          },
+          {
+           "v": 8000,
+           "say": "How many raisins do the champions eat in one second?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "4,000 wristbands: raisins of the eighty",
+         "a": 2480,
+         "t": [
+          {
+           "v": 310,
+           "say": "That is the number of seconds."
+          },
+          {
+           "v": 1240,
+           "say": "How many raisins do the eighty eat in one second?"
+          },
+          {
+           "v": 2000,
+           "say": "Do they eat during the briefing too?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "wristbands",
+        "seconds: the champions",
+        "seconds: the eighty",
+        "raisins: the champions",
+        "raisins: the eighty"
+       ],
+       "rows": [
+        [
+         "640",
+         "160",
+         "100",
+         "640",
+         "800"
+        ],
+        [
+         "4,000",
+         "1,000",
+         "310",
+         "4,000",
+         "2,480"
+        ]
+       ]
+      }
+     ],
+     "why": "Seconds × raisins a second: 100 × 8 = 800, 1,000 × 4 = 4,000 and 310 × 8 = 2,480.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Both sides of the decision, for 640 wristbands",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Choose the champions if** the raisins are short, or if nobody is in a hurry: they eat 640, and the eighty 800."
+      },
+      {
+       "pt": "**Choose the eighty if** the stamps are needed soon: they are done after 100 seconds, and the champions after 160."
+      }
+     ],
+     "p": "a",
+     "why": "Another reason is as good if it is a need that somebody can have, and if it goes with the numbers of the table.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "More power, and still less energy",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "When the job has so many equal items that the GPU is done much sooner. Energy is power multiplied by time: more power, but for a much shorter time."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "what you save",
+   "keeps": "both teams, and one stamp"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 14,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The four rows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "one item takes as long as a full round",
+         "o": [
+          "eighty only",
+          "GPU only",
+          "both"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A group of cores does one step together. Is the step shorter when only one core has an item?"
+          },
+          {
+           "v": 1,
+           "say": "One child has a wristband and 79 have none. How long is the whistle?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a worker who waits can help somebody else",
+         "o": [
+          "eighty only",
+          "GPU only",
+          "both"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Can a core leave its group?"
+          },
+          {
+           "v": 2,
+           "say": "Can a core leave its group?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "millions of items every second",
+         "o": [
+          "eighty only",
+          "GPU only",
+          "both"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many stamps do the eighty do in one second?"
+          },
+          {
+           "v": 2,
+           "say": "How many stamps do the eighty do in one second?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the orders come from somebody else",
+         "o": [
+          "eighty only",
+          "GPU only",
+          "both"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Who sends the GPU its commands?"
+          },
+          {
+           "v": 1,
+           "say": "Who calls \"Stamp!\"?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A group of cores needs the same time for one item as for a full group, and so do the eighty. They do 16 stamps a second. A child can walk over to another stall, but a core stays in step with its group.",
+     "rule": "One mark for rows 1 and 2, and one for rows 3 and 4."
+    }
+   ],
+   "tag": "from the game to the machine",
+   "keeps": "many workers, one order"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 14,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The pictures a second with one new part",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the city: with a new CPU",
+         "a": 80,
+         "t": [
+          {
+           "v": 12.5,
+           "say": "That is milliseconds for one picture. How many pictures fit in a second?"
+          },
+          {
+           "v": 100,
+           "say": "The new CPU needs 12.5 ms and the GPU 10 ms. Which one is the slower?"
+          },
+          {
+           "v": 40,
+           "say": "That is the pace with the old CPU."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the city: with a new GPU",
+         "a": 40,
+         "t": [
+          {
+           "v": 200,
+           "say": "Does a picture need only the GPU?"
+          },
+          {
+           "v": 80,
+           "say": "Which part is the slower one here? Is it the new one?"
+          },
+          {
+           "v": 25,
+           "say": "That is milliseconds for one picture. How many pictures fit in a second?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the race: with a new CPU",
+         "a": 50,
+         "t": [
+          {
+           "v": 400,
+           "say": "Does a picture need only the CPU?"
+          },
+          {
+           "v": 100,
+           "say": "Which part is the slower one here? Is it the new one?"
+          },
+          {
+           "v": 20,
+           "say": "That is milliseconds for one picture. How many pictures fit in a second?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the race: with a new GPU",
+         "a": 100,
+         "t": [
+          {
+           "v": 10,
+           "say": "That is milliseconds for one picture. How many pictures fit in a second?"
+          },
+          {
+           "v": 200,
+           "say": "Which part is the slower one now?"
+          },
+          {
+           "v": 50,
+           "say": "That is the pace with the old GPU."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "game",
+        "now",
+        "with a new CPU",
+        "with a new GPU"
+       ],
+       "rows": [
+        [
+         "a city",
+         "40",
+         "80",
+         "40"
+        ],
+        [
+         "a car race in the rain",
+         "50",
+         "50",
+         "100"
+        ]
+       ]
+      }
+     ],
+     "why": "Divide 1,000 ms by the time of the slower part. In the city that is the CPU, with 25 ms and then 12.5 ms. In the race it is the GPU, with 20 ms and then 10 ms."
+    },
+    {
+     "say": "Your advice, with a reason",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Either part, with a reason from the table. **A new CPU:** then both games show at least 50 pictures a second. **A new GPU:** then the race shows 100, and the city still shows 40."
+      }
+     ],
+     "p": "a"
+    }
+   ],
+   "tag": "which part is new",
+   "keeps": "the two games"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 14,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The seconds for each word",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "card A",
+         "a": 0.22,
+         "t": [
+          {
+           "v": 0.03,
+           "say": "Does the whole model fit in the memory of card A?"
+          },
+          {
+           "v": 0.02,
+           "say": "That is the part in the memory of the card. Where does the rest come from?"
+          },
+          {
+           "v": 0.2,
+           "say": "That is the part that comes from RAM. What about the part on the card?"
+          },
+          {
+           "v": 0.6,
+           "say": "That is the whole model from RAM. How much of it is on the card?"
+          }
+         ]
+        }
+       ],
+       "why": "8 ÷ 400 + 4 ÷ 20 = 0.02 + 0.2 = 0.22."
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "card B",
+         "a": 0.03,
+         "t": [
+          {
+           "v": 0.04,
+           "say": "Does the card read its whole memory, or the model?"
+          },
+          {
+           "v": 0.6,
+           "say": "That is the whole model from RAM. How much of it is on the card?"
+          },
+          {
+           "v": 0.3,
+           "say": "Check the decimal point: 12 ÷ 400."
+          },
+          {
+           "v": 0.22,
+           "say": "That is for card A."
+          }
+         ]
+        }
+       ],
+       "why": "The whole model is on the card: 12 ÷ 400 = 0.03."
+      }
+     ]
+    },
+    {
+     "say": "Why more cores do not help card A",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "They wait for data. 4 GB come from RAM for every word, and that takes 0.2 of the 0.22 seconds."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What saves a CPU core many trips to RAM",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "a CPU core has",
+         "a": [
+          "cache",
+          "acache",
+          "caches",
+          "largecache",
+          "alargecache",
+          "largecaches",
+          "largercache",
+          "alargercache",
+          "largercaches",
+          "bigcache",
+          "abigcache",
+          "bigcaches",
+          "biggercache",
+          "abiggercache",
+          "cachememory",
+          "itscache",
+          "itsowncache",
+          "itscaches",
+          "itsowncaches",
+          "morecache",
+          "alotofcache",
+          "lotsofcache",
+          "muchcache",
+          "l1cache",
+          "l2cache",
+          "l3cache",
+          "al1cache",
+          "al2cache",
+          "al3cache",
+          "anl1cache",
+          "anl2cache",
+          "anl3cache",
+          "acpucache",
+          "cpucache",
+          "levelsofcache",
+          "threelevelsofcache"
+         ],
+         "d": "a cache",
+         "t": [
+          {
+           "v": "ram",
+           "say": "RAM is where the data comes from. What lies between it and the core?"
+          },
+          {
+           "v": "moreram",
+           "say": "RAM is where the data comes from. What lies between it and the core?"
+          },
+          {
+           "v": "register",
+           "say": "A register holds one value. What keeps copies of many?"
+          },
+          {
+           "v": "registers",
+           "say": "Registers hold a few values. What keeps copies of many?"
+          },
+          {
+           "v": "rom",
+           "say": "ROM holds the first instructions. What keeps copies of the data that is used often?"
+          },
+          {
+           "v": "ssd",
+           "say": "An SSD is further away than RAM. What lies closer?"
+          },
+          {
+           "v": "clockspeed",
+           "say": "A faster clock does not bring the data any closer."
+          },
+          {
+           "v": "highclockspeed",
+           "say": "A faster clock does not bring the data any closer."
+          },
+          {
+           "v": "ahighclockspeed",
+           "say": "A faster clock does not bring the data any closer."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the room on the card",
+   "keeps": "the program, and the price"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 7,
+   "page": 14,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The core architecture of a CPU and that of a GPU",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The CPU’s side.** A few powerful cores, and each can do different steps by itself."
+      },
+      {
+       "pt": "**The GPU’s side of the same point.** Hundreds or thousands of simple cores, in groups that do the same step at the same time."
+      }
+     ],
+     "p": "a",
+     "why": "Another good pair: a CPU core has large caches, whereas the many cores of a GPU share little cache and rely on a memory with a high bandwidth.",
+     "rule": "One mark for each chip, on the same point. “Few cores” on one side and “a fast memory” on the other do not match.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Why the CPU works out the pedestrians",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "What a pedestrian does next is a chain of decisions. It depends on what the learner does, and it differs from one pedestrian to the next."
+      },
+      {
+       "pt": "A CPU core does such varied, sequential work fast, whereas the cores of a GPU group would wait for each other at every decision."
+      }
+     ],
+     "p": "b",
+     "why": "Another good second point: the street must react at once, and a CPU has a low latency.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The CPU and the GPU on one picture",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**They divide the tasks.** The CPU works out where everything in the street is, and the GPU works out the colours of the pixels on the three screens."
+      },
+      {
+       "pt": "**They share the data.** The positions and shapes go from RAM to the memory of the GPU, or they lie in a memory that both can use."
+      },
+      {
+       "pt": "**They keep in step.** The CPU sends the commands for each picture and the GPU reports when it is done, so 60 pictures are ready every second."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 5,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 15,
+   "parts": [
+    {
+     "say": "The rewriting, and your decision",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "runs until it is paid back",
+         "a": 750,
+         "t": [
+          {
+           "v": 6000,
+           "say": "That is the price of the rewriting, in dollars. How much does one run save?"
+          },
+          {
+           "v": 667,
+           "say": "Does a run on the GPU cost nothing?"
+          },
+          {
+           "v": 666.67,
+           "say": "Does a run on the GPU cost nothing?"
+          },
+          {
+           "v": 250,
+           "say": "How many weeks does the rewriting take?"
+          },
+          {
+           "v": 600,
+           "say": "What does one run save? Subtract the two prices."
+          }
+         ]
+        }
+       ],
+       "why": "3 weeks × $2,000 = $6,000. Each run saves $9 − $1 = $8, and 6,000 ÷ 8 = 750."
+      },
+      {
+       "pt": "A decision, with a reason that uses the time until it is paid back, or the time that is saved each night. **Yes:** at one run a night it is paid back in about two years, and the company will plan for longer than that. **No:** in two years there will be another GPU, and another price."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 15,
+   "parts": [
+    {
+     "say": "Two questions about the two numbers",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "A question whose answer could change a number. For example: were the programs for both chips tuned with the same care?"
+      },
+      {
+       "pt": "A second one. For example: which CPU and which GPU were they, and did they cost about the same? Who chose the programs? Was the time for copying the data counted?"
+      }
+     ],
+     "why": "The engineers wrote that many earlier tests had set a tuned program for the GPU against an untuned one for the CPU. But they worked for a maker of CPUs, so their own choice of programs is worth a question too."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The chip with more cores is faster.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "More cores help only when the work can be shared out, and when the data reaches them in time. One varied job is faster on a few powerful cores."
+    }
+   ]
+  },
+  {
+   "say": "A GPU takes more power, so it wastes energy.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Power is not energy. For a large job of equal items, a GPU can be done so much sooner that it uses less energy in all."
+    }
+   ]
+  },
+  {
+   "say": "With a good GPU, a computer needs no CPU.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The CPU runs the program, and sends the GPU its data and commands. A GPU does not run a computer by itself."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.4.1",
+   "label": "Blk B2 #04-01 · Big O",
+   "marks": 2,
+   "page": 15,
+   "parts": [
+    {
+     "say": "Ten times the input of an O(n²) program",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "CPU: seconds",
+         "a": 100,
+         "t": [
+          {
+           "v": 10,
+           "say": "The program is O(n²). Is ten times the input only ten times the work?"
+          },
+          {
+           "v": 20,
+           "say": "Square the ten. Do not double it."
+          },
+          {
+           "v": 1,
+           "say": "That is for the small input."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "GPU: seconds",
+         "a": 1,
+         "t": [
+          {
+           "v": 0.1,
+           "say": "The program is O(n²). Is ten times the input only ten times the work?"
+          },
+          {
+           "v": 0.01,
+           "say": "That is for the small input."
+          },
+          {
+           "v": 0.2,
+           "say": "Square the ten. Do not double it."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "what the GPU has not changed",
+         "o": [
+          "the Big O",
+          "the seconds",
+          "the throughput"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare the two times for the small input."
+          },
+          {
+           "v": 2,
+           "say": "Which of the two does more steps in a second?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "10 × 10 = 100 times the work, on either chip. The GPU is 100 times as fast at both sizes, and both times still grow as n²."
+    }
+   ]
+  },
+  {
+   "from": "A1.1.2",
+   "label": "#01-02 · The GPU",
+   "marks": 1,
+   "page": 15,
+   "parts": [
+    {
+     "say": "Frames that are stored as changes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "like",
+         "o": [
+          "flags",
+          "a tower"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Can you get the fifth frame back before the fourth?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Each frame needs the one before it, so the frames must come back one after another."
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

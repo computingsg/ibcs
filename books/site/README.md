@@ -3,7 +3,7 @@
 `../index.html` is the only page. `boot.js` runs first and hides the landing page when the address has `?u=`.
 `book.js` then draws either the landing page or the page of one flat or block party, from the files in `data/`.
 `book.css` is the look of the book on a screen. `sims.js` follows the printed sorts, searches and recursive
-functions step by step, and loads the trolley of flat B1.1.2 by the steps on its page, `chart.js` walks a flowchart and draws it, `uml.js` draws the class boxes of Blk B3 and reads a typed line of one, `fresh.js` makes the fresh questions, and `labs.js` holds the labs. Nothing here is
+functions step by step, and loads the trolley of flat B1.1.2 by the steps on its page, `chart.js` walks a flowchart and draws it, `uml.js` draws the class boxes of Blk B3 and reads a typed line of one, `gates.js` draws circuits, truth tables and Karnaugh maps and judges a typed expression of logic, `fresh.js` makes the fresh questions, and `labs.js` holds the labs. Nothing here is
 built: the files are served as they are.
 
 A flat's page has up to three views, as tabs under its title: `?u=B2.4.2` marks the book, `?u=B2.4.2&do=fresh`
@@ -62,8 +62,8 @@ A blank has a kind `k`, a label `l` and an answer `a`:
 | --- | --- | --- |
 | `num` | A number | `lo` and `hi` for a range that is accepted, `also` for more ranges, `u` for a unit, `d` for how to show it. Every number box has one width, so that a longer box does not say that its answer is a long one: an answer has at most 8 characters. A range says which of its numbers are right: `step: 1` takes whole numbers only, another `step` comes with `stepsay`, the hint for a number between two steps, and `about: true` is for an estimate, where every number of the range is right. A comma counts only where it stands before three digits |
 | `pick` | The indexes of the right options | `o`, the options |
-| `text` | The spellings that are accepted | Spaces and capital letters are ignored, unless `exact: true`: then both count, and an answer that differs only in them brings up a hint. `code: true` is for a line of code, which is compared token by token (`codeForm` in `book.js`): capital letters count, and a space counts only between two words, inside quotes and inside a sign such as `!=`. The answers and traps are stored in that form, with a space only where two tokens would run together. A line that differs only in its capital letters brings up a hint, one that differs only in its spaces brings up another, and a trap is also met without its capital letters and spaces. `site/fresh.js` holds the same lines of code as `book.js` for this, and `tools/check-site.js` fails if the two differ, or if a stored line has two words run together. With `uml: true` as well, the line is a line of a class box: a minus sign of any kind is read as the keyboard's, the two hints speak of a class box, a typed line that is not in the notation at all brings up a hint that says how a line reads (`parse` in `uml.js`), every stored answer must be a line that `parse` reads, and the box has the width `w: "line"`, one width for every line. The box is as wide as the longest answer that is expected, right or wrong. `w` (`long` or `wide`) sets the width where the boxes of one question would still differ with their answers, and so give something away |
-| `seq` | A row of items, in order | Typed with spaces or commas between them. Capital letters are ignored, and so are brackets round the row and quotes round an item, so `["red", "blue"]` is read as `red blue`. With `set: true` the order does not count. `or` holds other rows that are right too, for a question whose own code may be written in more than one way, and then `d` says in words when each is right |
+| `text` | The spellings that are accepted | Spaces and capital letters are ignored, unless `exact: true`: then both count, and an answer that differs only in them brings up a hint. `code: true` is for a line of code, which is compared token by token (`codeForm` in `book.js`): capital letters count, and a space counts only between two words, inside quotes and inside a sign such as `!=`. The answers and traps are stored in that form, with a space only where two tokens would run together. A line that differs only in its capital letters brings up a hint, one that differs only in its spaces brings up another, and a trap is also met without its capital letters and spaces. `site/fresh.js` holds the same lines of code as `book.js` for this, and `tools/check-site.js` fails if the two differ, or if a stored line has two words run together. With `uml: true` as well, the line is a line of a class box: a minus sign of any kind is read as the keyboard's, the two hints speak of a class box, a typed line that is not in the notation at all brings up a hint that says how a line reads (`parse` in `uml.js`), every stored answer must be a line that `parse` reads, and the box has the width `w: "line"`, one width for every line. The box is as wide as the longest answer that is expected, right or wrong. `w` (`long` or `wide`) sets the width where the boxes of one question would still differ with their answers, and so give something away. With `bool: { vars: "ABC", most: 2, only: ["NAND"] }` the line is an expression of logic in the words of the exam, and `judgeTyped` in `gates.js` takes every expression with the same truth table: `a` holds one such expression in words, `vars` its inputs, `most` the largest number of gates that earns the mark, `only` the gates that may be used. Small letters and the signs of algebra (`·`, `+`, `¬`, `⊕`, an overline typed as `'`) are read too. A trap is met by its truth table, so one trap stands for every way to write it. Without a trap the hint names a row to test, says that it can be done with fewer gates, or says where the expression cannot be read. Every such box has the width `w: "wide"` |
+| `seq` | A row of items, in order | Typed with spaces or commas between them. Capital letters are ignored, and so are brackets round the row and quotes round an item, so `["red", "blue"]` is read as `red blue`. With `set: true` the order does not count. `or` holds other rows that are right too, for a question whose own code may be written in more than one way, and then `d` says in words when each is right. `bits: true` is for a column of a truth table, from the top row down: the digits may be typed in one go, as in `10111011`, and the hint counts the rows that are not right without naming them |
 | `own` | An example of a right row | The learner makes up a row. `sim` names a function in `sims.js`, which runs the printed code on it. `want` is what must come out, and `tell` is the sentence that reports it |
 
 `t` lists traps: wrong answers that we expect, each with the hint that it brings up. `guess: true` marks a
@@ -159,6 +159,27 @@ questions it has (`of`). `FRESH.make(code, id, n)` makes question `n` of a kind:
   Machine: Claw is a kind of Machine."). `reading: false` keeps the meaning back, for a stem that asks for
   it. A sheet whose question asks the learner to draw a diagram marks it by points to tick, and shows the
   model diagram in `show` after the learner asks.
+- A `gates` block draws logic, in a model answer (`show`) or in a stem: `items` is a list, and `gates.js` draws each
+  from the data that `code/logic_model.py` gives. `{ p: "circuit", in, g, out }` is a circuit: `in` names the inputs,
+  `g` holds each gate under its number as `["AND", "A", "1"]`, the kind and then the wires that lead in, and `out`
+  says which wire each output takes. The script lays it out as the printed page does (`place`), so the data holds no
+  positions. Its options go by the names of the wires, an inner wire having the number of its gate: `values` (a 0 or a 1
+  on a wire), `live: true` (the wires that carry a 1 are thick), `ask` (a box to write in), `names` (a letter for an
+  inner wire), `hide` (a letter, or `""` for an empty box, in place of a gate), `broken` (a wire that is stuck at 0 or
+  1), `words` (what an input or an output stands for), `named: true` (the name inside each gate), `layout` (what
+  `picture()` was told about columns and room) and `shapes: true`, which makes the words under the picture tell the
+  shape of each gate and not its name, for a stem that asks for the name.
+  `{ p: "gate", kind, ins, out, named, values }` is one gate. Its words tell the shape unless it is `named`.
+  `{ p: "truth", in, cols, rows, blank, cells, mark, split, words }` is a truth table, and a screen reader reads it as a
+  table: `blank` names columns to leave empty or is `"all"`, `cells` leaves single cells empty (`[row, head]`), `mark`
+  tints rows, and `split: 2` sets 16 rows in two halves. `{ p: "map", side, top, rows, cols, cells, groups, blank,
+  numbers }` is a Karnaugh map: each cell is `[row number, value]`, and each group lists its `cells` by row number, so
+  the script works out the boxes and the open sides of a group that goes over an edge. `{ p: "players", row }` is a row
+  of human gates: each has a `name`, a `flag` (1, 0 or `null` for a flag that is asked for), and a gate also `sees`, the
+  names it watches, and a `card`. Any picture may have a `cap`.
+  A circuit, a map, a gate or a row of players is an SVG with a name, and the same thing stands in words in a fold under
+  it, where a learner asks for it and a screen reader finds it. Drawings follow the scale of the flowcharts: 5.2 px to
+  the millimetre, no less than 3.65, and a picture that is still too wide slides sideways in its frame.
 - `parts` are parts as above, with blanks only. A question that needs a point to be ticked stays in the book.
 - `spec` is the question as plain data: the row, the target, the changed line. It is all that
   `tools/fresh_answers.py` is given when it answers the question again.
@@ -181,11 +202,12 @@ computing.sg sites share one origin, so the key has its own prefix and holds not
 ## Tests
 
 ```sh
-node books/tools/check-site.js              # the data against the plans; sims.js and fresh.js against the printed Python; chart.js against the model of a flowchart; uml.js against the class boxes of the pages
+node books/tools/check-site.js              # the data against the plans; sims.js and fresh.js against the printed Python; chart.js against the model of a flowchart; uml.js against the class boxes of the pages; gates.js against the model of logic
 node books/tools/test-site.js               # every open page, the landing page and the keyboard, in a browser
 node books/tools/test-site.js B2.4 keys     # only the block party and the keyboard test
 node books/tools/test-site.js fresh labs    # only the fresh questions and the labs
 node books/tools/test-site.js uml           # the class boxes, objects, arrows and diagrams of several classes of uml.js, light and dark, at 900, 390, 360 and 320 px
+node books/tools/test-site.js gates         # the circuits, gates, truth tables, Karnaugh maps and human gates of gates.js, in the same way, and expressions typed into a question
 node books/tools/test-site.js phone         # every page at the width of a phone, before any marking: nothing is wider than the screen
 node books/tools/test-site.js cases         # the answers in tools/cases.json, typed one by one: each must be taken or turned down as the file says
 node books/tools/test-site.js goals B2.4.2  # the "I can" rows when one blank of each question is right only at the second check, and when that is so in one question of three

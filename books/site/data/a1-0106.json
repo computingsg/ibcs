@@ -1,0 +1,3871 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A1.1.6",
+ "door": "A1-0106",
+ "block": "A1",
+ "floor": 1,
+ "flat": 6,
+ "title": "Pipelining in multi-core processors",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  24,
+  29
+ ],
+ "goals": [
+  "follow instructions through the stages of a pipeline, cycle by cycle",
+  "work out the cycles with an overlap and without one",
+  "explain what makes a pipeline wait or throw work away",
+  "describe how cores, each with a pipeline of its own, work in parallel"
+ ],
+ "can": [
+  "fill in a pipeline grid",
+  "count the cycles",
+  "explain a stall",
+  "describe cores at work"
+ ],
+ "marks": {
+  "stairs": 50,
+  "doors": 8,
+  "letters": 3,
+  "flat": 61
+ },
+ "next": "A1.1.7",
+ "agak": [
+  {
+   "say": "Team A, one bucket at a time",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: done at whistle",
+       "a": 24,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "Six buckets of 4 whistles each: 6 × 4 = 24."
+  },
+  {
+   "say": "Team B, a bucket at every whistle",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: done at whistle",
+       "a": 9,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "The first needs 4 whistles, and the other five add one each: 4 + 5 = 9."
+  },
+  {
+   "say": "One bucket of team B",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: whistles",
+       "a": 4,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "Read along a row of the grid: F, R, P, C."
+  }
+ ],
+ "turn": [
+  {
+   "say": "A round of eight buckets",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "one at a time: done at whistle",
+       "a": 32,
+       "t": [
+        {
+         "v": 24,
+         "say": "One at a time: that is the round of six."
+        },
+        {
+         "v": 12,
+         "say": "One at a time: multiply, do not add."
+        },
+        {
+         "v": 8,
+         "say": "How many whistles does each bucket need?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "overlapped: done at whistle",
+       "a": 11,
+       "t": [
+        {
+         "v": 9,
+         "say": "Overlapped: that is the round of six."
+        },
+        {
+         "v": 12,
+         "say": "Overlapped: the first bucket needs 4 whistles. How many come after it?"
+        },
+        {
+         "v": 8,
+         "say": "Overlapped: at which whistle is the first bucket done?"
+        },
+        {
+         "v": 10,
+         "say": "Overlapped: the first bucket needs 4 whistles. How many come after it?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "at whistle 6, the card of bucket",
+       "a": 5,
+       "t": [
+        {
+         "v": 6,
+         "say": "Which bucket is at the tap at whistle 6?"
+        },
+        {
+         "v": 4,
+         "say": "At which whistle was bucket 4 filled?"
+        },
+        {
+         "v": 3,
+         "say": "That bucket goes onto the board at whistle 6."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "8 × 4 = 32, and 4 + 7 = 11. A card is read one whistle after its bucket is filled."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 25,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Both grids. For a bucket, type the whistle of each of its letters, in the order of the stations.",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "your lane, bucket 2",
+         "a": [
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         "t": [
+          {
+           "v": [
+            "5",
+            "6",
+            "7",
+            "8"
+           ],
+           "say": "Your lane: which bucket stands at the tap at whistle 2?"
+          },
+          {
+           "v": [
+            "1",
+            "2",
+            "3",
+            "4"
+           ],
+           "say": "Your lane: one tap fills one bucket at a whistle."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "your lane, bucket 4",
+         "a": [
+          "4",
+          "5",
+          "6",
+          "7"
+         ],
+         "t": [
+          {
+           "v": [
+            "13",
+            "14",
+            "15",
+            "16"
+           ],
+           "say": "Your lane: which bucket stands at the tap at whistle 4?"
+          },
+          {
+           "v": [
+            "1",
+            "2",
+            "3",
+            "4"
+           ],
+           "say": "Your lane: one tap fills one bucket at a whistle."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "your lane: bucket 4 is done at whistle",
+         "a": 7,
+         "t": [
+          {
+           "v": 16,
+           "say": "Your lane: that is one bucket at a time."
+          },
+          {
+           "v": 8,
+           "say": "Your lane: bucket 1 is done at whistle 4. How many come after it?"
+          },
+          {
+           "v": 4,
+           "say": "Your lane: that is bucket 1."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "their lane, bucket 2",
+         "a": [
+          "2",
+          "3",
+          "4"
+         ],
+         "t": [
+          {
+           "v": [
+            "4",
+            "5",
+            "6"
+           ],
+           "say": "Their lane: which bucket stands at the first station at whistle 2?"
+          },
+          {
+           "v": [
+            "2",
+            "3",
+            "4",
+            "5"
+           ],
+           "say": "Their lane has three stations."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "their lane, bucket 4",
+         "a": [
+          "4",
+          "5",
+          "6"
+         ],
+         "t": [
+          {
+           "v": [
+            "10",
+            "11",
+            "12"
+           ],
+           "say": "Their lane: which bucket stands at the first station at whistle 4?"
+          },
+          {
+           "v": [
+            "4",
+            "5",
+            "6",
+            "7"
+           ],
+           "say": "Their lane has three stations."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "their lane: bucket 4 is done at whistle",
+         "a": 6,
+         "t": [
+          {
+           "v": 12,
+           "say": "Their lane: that is one bucket at a time."
+          },
+          {
+           "v": 7,
+           "say": "Their lane: bucket 1 is done at whistle 3. How many come after it?"
+          },
+          {
+           "v": 3,
+           "say": "Their lane: that is bucket 1."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "your lane",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+       ],
+       "rows": [
+        [
+         "bucket 1",
+         "F",
+         "R",
+         "P",
+         "C",
+         "",
+         "",
+         ""
+        ],
+        [
+         "bucket 2",
+         "",
+         "F",
+         "R",
+         "P",
+         "C",
+         "",
+         ""
+        ],
+        [
+         "bucket 3",
+         "",
+         "",
+         "F",
+         "R",
+         "P",
+         "C",
+         ""
+        ],
+        [
+         "bucket 4",
+         "",
+         "",
+         "",
+         "F",
+         "R",
+         "P",
+         "C"
+        ]
+       ]
+      },
+      {
+       "t": "table",
+       "head": [
+        "their lane",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "rows": [
+        [
+         "bucket 1",
+         "R",
+         "P",
+         "C",
+         "",
+         "",
+         ""
+        ],
+        [
+         "bucket 2",
+         "",
+         "R",
+         "P",
+         "C",
+         "",
+         ""
+        ],
+        [
+         "bucket 3",
+         "",
+         "",
+         "R",
+         "P",
+         "C",
+         ""
+        ],
+        [
+         "bucket 4",
+         "",
+         "",
+         "",
+         "R",
+         "P",
+         "C"
+        ]
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "One more station for each bucket, and not four more whistles for the round",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The buckets overlap. While one bucket is at the extra station, the others are at theirs, so the extra whistle counts only once."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the stations",
+   "keeps": "four buckets, a whistle each"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Predict",
+   "marks": 4,
+   "page": 25,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The table for 1, 9 and 117 buckets",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "1 bucket, one at a time",
+         "a": 4,
+         "t": [
+          {
+           "v": 1,
+           "say": "1 bucket: how many stations does it go through?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "1 bucket, overlapped",
+         "a": 4,
+         "t": [
+          {
+           "v": 1,
+           "say": "1 bucket: how many stations does it go through?"
+          },
+          {
+           "v": 5,
+           "say": "1 bucket: how many come after it?"
+          },
+          {
+           "v": 3,
+           "say": "1 bucket: how many stations does it go through?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "9 buckets, one at a time",
+         "a": 36,
+         "t": [
+          {
+           "v": 13,
+           "say": "9 buckets, one at a time: multiply, do not add."
+          },
+          {
+           "v": 9,
+           "say": "9 buckets: how many whistles does each one need?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "9 buckets, overlapped",
+         "a": 12,
+         "t": [
+          {
+           "v": 13,
+           "say": "9 buckets, overlapped: the first one needs 4 whistles. How many come after it?"
+          },
+          {
+           "v": 9,
+           "say": "9 buckets, overlapped: at which whistle is the first one done?"
+          },
+          {
+           "v": 36,
+           "say": "9 buckets, overlapped: does bucket 2 wait until bucket 1 is done?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "117 buckets, one at a time",
+         "a": 468,
+         "t": [
+          {
+           "v": 121,
+           "say": "117 buckets, one at a time: multiply, do not add."
+          },
+          {
+           "v": 117,
+           "say": "117 buckets: how many whistles does each one need?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "117 buckets, overlapped",
+         "a": 120,
+         "t": [
+          {
+           "v": 121,
+           "say": "117 buckets, overlapped: the first one needs 4 whistles. How many come after it?"
+          },
+          {
+           "v": 117,
+           "say": "117 buckets, overlapped: at which whistle is the first one done?"
+          },
+          {
+           "v": 468,
+           "say": "117 buckets, overlapped: does bucket 2 wait until bucket 1 is done?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "1 bucket: how many times as fast",
+         "a": 1,
+         "t": [
+          {
+           "v": 4,
+           "say": "1 bucket: divide the two numbers above it."
+          },
+          {
+           "v": 0,
+           "say": "1 bucket: if both take the same time, one is once as fast as the other."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "9 buckets: how many times as fast",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "9 buckets: divide the two numbers above it."
+          },
+          {
+           "v": 24,
+           "say": "9 buckets: divide, do not subtract."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "117 buckets: how many times as fast",
+         "a": 3.9,
+         "t": [
+          {
+           "v": 4,
+           "say": "117 buckets: divide the two numbers above it, and do not round."
+          },
+          {
+           "v": 348,
+           "say": "117 buckets: divide, do not subtract."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "buckets in the round",
+        "1",
+        "3",
+        "9",
+        "117"
+       ],
+       "rows": [
+        [
+         "whistles, one at a time",
+         "4",
+         "12",
+         "36",
+         "468"
+        ],
+        [
+         "whistles, overlapped",
+         "4",
+         "6",
+         "12",
+         "120"
+        ],
+        [
+         "how many times as fast",
+         "1",
+         "2",
+         "3",
+         "3.9"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for the whistles, and one for the last row."
+    },
+    {
+     "say": "Buckets done in 100 whistles",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "one at a time",
+         "a": 25,
+         "t": [
+          {
+           "v": 400,
+           "say": "One at a time: does a bucket take one whistle, or more?"
+          },
+          {
+           "v": 100,
+           "say": "One at a time: how many whistles does each bucket take up?"
+          },
+          {
+           "v": 24,
+           "say": "One at a time: is a bucket done at whistle 100 itself?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "overlapped",
+         "a": 97,
+         "t": [
+          {
+           "v": 100,
+           "say": "Overlapped: at which whistle is the first bucket done?"
+          },
+          {
+           "v": 96,
+           "say": "Overlapped: is a bucket done at whistle 4 itself?"
+          },
+          {
+           "v": 103,
+           "say": "Overlapped: that is how long 100 buckets take. How many are done by whistle 100?"
+          },
+          {
+           "v": 25,
+           "say": "Overlapped: how many buckets are done at each whistle, once the first one is done?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "100 ÷ 4 = 25. Overlapped, one is done at whistle 4 and at every whistle after it: 100 − 3 = 97."
+    },
+    {
+     "say": "Exactly four times as fast",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Three whistles pass before the first bucket is done, and they never go away: n buckets take n + 3 whistles, and not n.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "can the overlap be exactly four times as fast?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Work it out for a million buckets, and do not round."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the number of buckets",
+   "keeps": "four stations, and no waits"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 25,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Round 2. Type the whistles of F, R, P and C, and leave out the dots.",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "bucket 2",
+         "a": [
+          "2",
+          "5",
+          "6",
+          "7"
+         ],
+         "t": [
+          {
+           "v": [
+            "2",
+            "3",
+            "4",
+            "5"
+           ],
+           "say": "Bucket 2: which mark does its card need, and when is it on the board?"
+          },
+          {
+           "v": [
+            "2",
+            "4",
+            "5",
+            "6"
+           ],
+           "say": "Bucket 2: the mark must be on the board at an earlier whistle."
+          },
+          {
+           "v": [
+            "2",
+            "6",
+            "7",
+            "8"
+           ],
+           "say": "Bucket 2: at which whistle does the mark of bucket 1 go on the board?"
+          },
+          {
+           "v": [
+            "5",
+            "6",
+            "7",
+            "8"
+           ],
+           "say": "Bucket 2: the tap is free at whistle 2. Where does the bucket wait?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "bucket 3",
+         "a": [
+          "5",
+          "6",
+          "7",
+          "8"
+         ],
+         "t": [
+          {
+           "v": [
+            "3",
+            "4",
+            "5",
+            "6"
+           ],
+           "say": "Bucket 3: which bucket stands at the tap at whistle 3?"
+          },
+          {
+           "v": [
+            "3",
+            "6",
+            "7",
+            "8"
+           ],
+           "say": "Bucket 3: which bucket stands at the tap at whistle 3?"
+          },
+          {
+           "v": [
+            "6",
+            "7",
+            "8",
+            "9"
+           ],
+           "say": "Bucket 3: the tap is free as soon as bucket 2 goes to the reading station. Which whistle is that?"
+          },
+          {
+           "v": [
+            "4",
+            "6",
+            "7",
+            "8"
+           ],
+           "say": "Bucket 3: which bucket stands at the tap at whistle 4?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "round 2",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ],
+       "rows": [
+        [
+         "bucket 1",
+         "F",
+         "R",
+         "P",
+         "C",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "bucket 2",
+         "",
+         "F",
+         "·",
+         "·",
+         "R",
+         "P",
+         "C",
+         ""
+        ],
+        [
+         "bucket 3",
+         "",
+         "",
+         "",
+         "",
+         "F",
+         "R",
+         "P",
+         "C"
+        ]
+       ]
+      }
+     ],
+     "why": "The mark of bucket 1 goes on the board at whistle 4, so card 2 can be read at whistle 5.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Bucket 3 in round 2",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Bucket 2 waits at the tap and blocks it. Bucket 3 cannot be filled before bucket 2 has left."
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The same card on bucket 3",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "whistles that it waits",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Bucket 3 is filled at whistle 3. When can its card be read?"
+          },
+          {
+           "v": 0,
+           "say": "At which whistle does the mark of bucket 1 go on the board?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "done at whistle",
+         "a": 7,
+         "t": [
+          {
+           "v": 6,
+           "say": "That is without a wait."
+          },
+          {
+           "v": 8,
+           "say": "Count on from the whistle at which its card is read."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "round 3",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+       ],
+       "rows": [
+        [
+         "bucket 1",
+         "F",
+         "R",
+         "P",
+         "C",
+         "",
+         "",
+         ""
+        ],
+        [
+         "bucket 2",
+         "",
+         "F",
+         "R",
+         "P",
+         "C",
+         "",
+         ""
+        ],
+        [
+         "bucket 3",
+         "",
+         "",
+         "F",
+         "·",
+         "R",
+         "P",
+         "C"
+        ]
+       ]
+      }
+     ],
+     "why": "Bucket 2 is already between them, so bucket 3 waits one whistle less than bucket 2 did.",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "one card",
+   "keeps": "three buckets, four stations"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 5,
+   "page": 26,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The wall. Type the whistles of F, R, P, P and C, and leave out the dots.",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "bucket 2",
+         "a": [
+          "2",
+          "3",
+          "5",
+          "6",
+          "7"
+         ],
+         "t": [
+          {
+           "v": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+           ],
+           "say": "Bucket 2: which bucket stands at the wall at whistle 4?"
+          },
+          {
+           "v": [
+            "2",
+            "4",
+            "5",
+            "6",
+            "7"
+           ],
+           "say": "Bucket 2: is the reading station busy at whistle 3?"
+          },
+          {
+           "v": [
+            "2",
+            "3",
+            "5",
+            "6"
+           ],
+           "say": "Bucket 2: type five numbers, because P stands there twice."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "bucket 3",
+         "a": [
+          "3",
+          "5",
+          "7",
+          "8",
+          "9"
+         ],
+         "t": [
+          {
+           "v": [
+            "3",
+            "4",
+            "7",
+            "8",
+            "9"
+           ],
+           "say": "Bucket 3: which bucket stands at the reading station at whistle 4?"
+          },
+          {
+           "v": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+           ],
+           "say": "Bucket 3: follow bucket 2 first. When does it leave the reading station?"
+          },
+          {
+           "v": [
+            "4",
+            "5",
+            "7",
+            "8",
+            "9"
+           ],
+           "say": "Bucket 3: is the tap free at whistle 3?"
+          },
+          {
+           "v": [
+            "3",
+            "6",
+            "7",
+            "8",
+            "9"
+           ],
+           "say": "Bucket 3: when does bucket 2 leave the reading station?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "bucket 4",
+         "a": [
+          "5",
+          "7",
+          "9",
+          "10",
+          "11"
+         ],
+         "t": [
+          {
+           "v": [
+            "5",
+            "6",
+            "9",
+            "10",
+            "11"
+           ],
+           "say": "Bucket 4: which bucket stands at the reading station at whistle 6?"
+          },
+          {
+           "v": [
+            "4",
+            "7",
+            "9",
+            "10",
+            "11"
+           ],
+           "say": "Bucket 4: which bucket stands at the tap at whistle 4?"
+          },
+          {
+           "v": [
+            "4",
+            "5",
+            "9",
+            "10",
+            "11"
+           ],
+           "say": "Bucket 4: which bucket stands at the tap at whistle 4?"
+          },
+          {
+           "v": [
+            "5",
+            "8",
+            "9",
+            "10",
+            "11"
+           ],
+           "say": "Bucket 4: when does bucket 3 leave the reading station?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "whistle",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+       ],
+       "rows": [
+        [
+         "bucket 1",
+         "F",
+         "R",
+         "P",
+         "P",
+         "C",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "bucket 2",
+         "",
+         "F",
+         "R",
+         "·",
+         "P",
+         "P",
+         "C",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "bucket 3",
+         "",
+         "",
+         "F",
+         "·",
+         "R",
+         "·",
+         "P",
+         "P",
+         "C",
+         "",
+         ""
+        ],
+        [
+         "bucket 4",
+         "",
+         "",
+         "",
+         "",
+         "F",
+         "·",
+         "R",
+         "·",
+         "P",
+         "P",
+         "C"
+        ]
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The new pace",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "one bucket every ... whistles",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Look at the C of each row. How far apart are they?"
+          },
+          {
+           "v": 5,
+           "say": "That is one bucket, from the tap to the board. How far apart do two of them end?"
+          },
+          {
+           "v": 4,
+           "say": "Look at the C of each row. How far apart are they?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the station that sets the pace",
+         "o": [
+          "fill",
+          "read",
+          "pour",
+          "chalk"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which station takes longest?"
+          },
+          {
+           "v": 1,
+           "say": "Which station takes longest?"
+          },
+          {
+           "v": 3,
+           "say": "Which station takes longest?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The buckets end at whistles 5, 7, 9 and 11.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "One more player",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the new player goes to",
+         "o": [
+          "the tap",
+          "the wall"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Two buckets are then filled at once. Where do they wait next?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "done at whistle",
+         "a": 8,
+         "t": [
+          {
+           "v": 11,
+           "say": "Play the round again with the new player. Is there a better place?"
+          },
+          {
+           "v": 7,
+           "say": "The new player gives room for two buckets. Does a bucket pass the wall any faster?"
+          },
+          {
+           "v": 10,
+           "say": "Play the round again, whistle by whistle. Does any bucket still wait?"
+          },
+          {
+           "v": 9,
+           "say": "Play the round again, whistle by whistle. Does any bucket still wait?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "two players at the wall",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ],
+       "rows": [
+        [
+         "bucket 1",
+         "F",
+         "R",
+         "P",
+         "P",
+         "C",
+         "",
+         "",
+         ""
+        ],
+        [
+         "bucket 2",
+         "",
+         "F",
+         "R",
+         "P",
+         "P",
+         "C",
+         "",
+         ""
+        ],
+        [
+         "bucket 3",
+         "",
+         "",
+         "F",
+         "R",
+         "P",
+         "P",
+         "C",
+         ""
+        ],
+        [
+         "bucket 4",
+         "",
+         "",
+         "",
+         "F",
+         "R",
+         "P",
+         "P",
+         "C"
+        ]
+       ]
+      }
+     ],
+     "why": "With room for two at the wall, no bucket waits. At the tap, the new player only makes a longer queue, and the round still ends at whistle 11.",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "one station",
+   "keeps": "four buckets in a line"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 26,
+   "can": [
+    0,
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The four rows. Type the whistle of each letter, and of the cross.",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "red 3: F, R and the cross",
+         "a": [
+          "3",
+          "4",
+          "5"
+         ],
+         "t": [
+          {
+           "v": [
+            "3",
+            "4",
+            "5",
+            "6"
+           ],
+           "say": "Red 3: what do the players know after red 2 is poured?"
+          },
+          {
+           "v": [
+            "3",
+            "4"
+           ],
+           "say": "Red 3: type the whistle of its cross as well."
+          },
+          {
+           "v": [
+            "3",
+            "4",
+            "6"
+           ],
+           "say": "Red 3: the cross stands right after the last letter."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "red 4: F and the cross",
+         "a": [
+          "4",
+          "5"
+         ],
+         "t": [
+          {
+           "v": [
+            "4",
+            "5",
+            "6",
+            "7"
+           ],
+           "say": "Red 4: what do the players know after red 2 is poured?"
+          },
+          {
+           "v": [
+            "4"
+           ],
+           "say": "Red 4: type the whistle of its cross as well."
+          },
+          {
+           "v": [
+            "4",
+            "5",
+            "6"
+           ],
+           "say": "Red 4: at which whistle do the players know that the tub is full?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "blue 1: F, R, P and C",
+         "a": [
+          "5",
+          "6",
+          "7",
+          "8"
+         ],
+         "t": [
+          {
+           "v": [
+            "4",
+            "5",
+            "6",
+            "7"
+           ],
+           "say": "Blue 1: does anybody know at whistle 4 that the blue line is wanted?"
+          },
+          {
+           "v": [
+            "3",
+            "4",
+            "5",
+            "6"
+           ],
+           "say": "Blue 1: does anybody know at whistle 3 that the blue line is wanted?"
+          },
+          {
+           "v": [
+            "6",
+            "7",
+            "8",
+            "9"
+           ],
+           "say": "Blue 1: at which whistle is red 2 poured? It is filled at the next one."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "blue 2: F, R, P and C",
+         "a": [
+          "6",
+          "7",
+          "8",
+          "9"
+         ],
+         "t": [
+          {
+           "v": [
+            "5",
+            "6",
+            "7",
+            "8"
+           ],
+           "say": "Blue 2: which bucket stands at the tap at whistle 5?"
+          },
+          {
+           "v": [
+            "7",
+            "8",
+            "9",
+            "10"
+           ],
+           "say": "Blue 2: count on from blue 1."
+          },
+          {
+           "v": [
+            "4",
+            "5",
+            "6",
+            "7"
+           ],
+           "say": "Blue 2: count on from blue 1."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "whistle",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+       ],
+       "rows": [
+        [
+         "red 1",
+         "F",
+         "R",
+         "P",
+         "C",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "red 2",
+         "",
+         "F",
+         "R",
+         "P",
+         "C",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "red 3",
+         "",
+         "",
+         "F",
+         "R",
+         "×",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "red 4",
+         "",
+         "",
+         "",
+         "F",
+         "×",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "blue 1",
+         "",
+         "",
+         "",
+         "",
+         "F",
+         "R",
+         "P",
+         "C",
+         ""
+        ],
+        [
+         "blue 2",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "F",
+         "R",
+         "P",
+         "C"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for the two red rows, and one for the two blue rows.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "When four buckets are done",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "with the card: whistle",
+         "a": 9,
+         "t": [
+          {
+           "v": 8,
+           "say": "With the card: count the buckets that are done by then."
+          },
+          {
+           "v": 7,
+           "say": "With the card: which four buckets are done, and when is the last of them?"
+          },
+          {
+           "v": 10,
+           "say": "With the card: look for the last C in your grid."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "without the card: whistle",
+         "a": 7,
+         "t": [
+          {
+           "v": 9,
+           "say": "Without the card, is any bucket poured out?"
+          },
+          {
+           "v": 8,
+           "say": "Without the card: the first one needs 4 whistles. How many come after it?"
+          },
+          {
+           "v": 16,
+           "say": "Without the card: that is one bucket at a time."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The card when the tub is not full",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The red buckets behind red 2 are the right ones, so none is poured out.",
+       "f": [
+        {
+         "k": "num",
+         "l": "whistles that the card costs then",
+         "a": 0,
+         "t": [
+          {
+           "v": 2,
+           "say": "Which buckets are wanted after red 2 this time, and where are they already?"
+          },
+          {
+           "v": 1,
+           "say": "Which buckets are wanted after red 2 this time, and where are they already?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "the line",
+   "keeps": "four stations, a whistle each",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 26,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "An order for the six buckets",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "your order",
+         "a": [
+          "1",
+          "4",
+          "3",
+          "2",
+          "5",
+          "6"
+         ],
+         "or": [
+          [
+           "1",
+           "3",
+           "4",
+           "2",
+           "6",
+           "5"
+          ],
+          [
+           "1",
+           "3",
+           "4",
+           "6",
+           "2",
+           "5"
+          ],
+          [
+           "1",
+           "4",
+           "3",
+           "2",
+           "6",
+           "5"
+          ],
+          [
+           "1",
+           "4",
+           "3",
+           "6",
+           "2",
+           "5"
+          ],
+          [
+           "1",
+           "4",
+           "3",
+           "6",
+           "5",
+           "2"
+          ],
+          [
+           "1",
+           "4",
+           "6",
+           "2",
+           "3",
+           "5"
+          ],
+          [
+           "1",
+           "4",
+           "6",
+           "2",
+           "5",
+           "3"
+          ],
+          [
+           "1",
+           "4",
+           "6",
+           "3",
+           "2",
+           "5"
+          ],
+          [
+           "1",
+           "4",
+           "6",
+           "3",
+           "5",
+           "2"
+          ],
+          [
+           "1",
+           "6",
+           "4",
+           "2",
+           "3",
+           "5"
+          ],
+          [
+           "1",
+           "6",
+           "4",
+           "3",
+           "2",
+           "5"
+          ],
+          [
+           "3",
+           "1",
+           "4",
+           "6",
+           "2",
+           "5"
+          ],
+          [
+           "3",
+           "4",
+           "1",
+           "6",
+           "5",
+           "2"
+          ],
+          [
+           "4",
+           "1",
+           "3",
+           "5",
+           "2",
+           "6"
+          ],
+          [
+           "4",
+           "1",
+           "3",
+           "5",
+           "6",
+           "2"
+          ],
+          [
+           "4",
+           "1",
+           "3",
+           "6",
+           "2",
+           "5"
+          ],
+          [
+           "4",
+           "1",
+           "3",
+           "6",
+           "5",
+           "2"
+          ],
+          [
+           "4",
+           "1",
+           "6",
+           "3",
+           "2",
+           "5"
+          ],
+          [
+           "4",
+           "1",
+           "6",
+           "3",
+           "5",
+           "2"
+          ],
+          [
+           "4",
+           "1",
+           "6",
+           "5",
+           "2",
+           "3"
+          ],
+          [
+           "4",
+           "1",
+           "6",
+           "5",
+           "3",
+           "2"
+          ],
+          [
+           "4",
+           "3",
+           "1",
+           "5",
+           "6",
+           "2"
+          ],
+          [
+           "4",
+           "3",
+           "1",
+           "6",
+           "5",
+           "2"
+          ],
+          [
+           "4",
+           "6",
+           "1",
+           "3",
+           "5",
+           "2"
+          ],
+          [
+           "4",
+           "6",
+           "1",
+           "5",
+           "3",
+           "2"
+          ],
+          [
+           "6",
+           "1",
+           "4",
+           "3",
+           "2",
+           "5"
+          ],
+          [
+           "6",
+           "4",
+           "1",
+           "3",
+           "5",
+           "2"
+          ]
+         ],
+         "d": "28 orders do it. One of them is 1, 4, 3, 2, 5, 6.",
+         "t": [
+          {
+           "v": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+           ],
+           "say": "That is the order as it stands. Which buckets need no mark, and where could they help?"
+          },
+          {
+           "v": [
+            "1",
+            "3",
+            "2",
+            "4",
+            "6",
+            "5"
+           ],
+           "say": "Play your order, whistle by whistle. Does bucket 2 still wait, or bucket 5?"
+          },
+          {
+           "v": [
+            "1",
+            "4",
+            "2",
+            "5",
+            "3",
+            "6"
+           ],
+           "say": "Play your order, whistle by whistle. Does bucket 2 still wait, or bucket 5?"
+          },
+          {
+           "v": [
+            "3",
+            "6",
+            "1",
+            "4",
+            "2",
+            "5"
+           ],
+           "say": "Play your order, whistle by whistle. Does bucket 2 still wait, or bucket 5?"
+          },
+          {
+           "v": [
+            "1",
+            "3",
+            "2",
+            "6",
+            "4",
+            "5"
+           ],
+           "say": "Play your order, whistle by whistle. Does bucket 2 still wait, or bucket 5?"
+          },
+          {
+           "v": [
+            "1",
+            "3",
+            "2",
+            "4",
+            "5",
+            "6"
+           ],
+           "say": "Play your order, whistle by whistle. Does bucket 2 still wait, or bucket 5?"
+          },
+          {
+           "v": [
+            "1",
+            "4",
+            "2",
+            "3",
+            "5",
+            "6"
+           ],
+           "say": "Play your order, whistle by whistle. Does bucket 2 still wait, or bucket 5?"
+          },
+          {
+           "v": [
+            "1",
+            "3",
+            "6",
+            "2",
+            "4",
+            "5"
+           ],
+           "say": "Play your order, whistle by whistle. Does bucket 2 still wait, or bucket 5?"
+          },
+          {
+           "v": [
+            "1",
+            "6",
+            "3",
+            "2",
+            "4",
+            "5"
+           ],
+           "say": "Play your order, whistle by whistle. Does bucket 2 still wait, or bucket 5?"
+          },
+          {
+           "v": [
+            "3",
+            "6",
+            "1",
+            "2",
+            "4",
+            "5"
+           ],
+           "say": "Play your order, whistle by whistle. Does bucket 2 still wait, or bucket 5?"
+          },
+          {
+           "v": [
+            "4",
+            "3",
+            "6",
+            "5",
+            "1",
+            "2"
+           ],
+           "say": "Play your order, whistle by whistle. Does bucket 2 still wait, or bucket 5?"
+          },
+          {
+           "v": [
+            "4",
+            "6",
+            "3",
+            "5",
+            "1",
+            "2"
+           ],
+           "say": "Play your order, whistle by whistle. Does bucket 2 still wait, or bucket 5?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "There are 28 orders that end at whistle 9."
+    },
+    {
+     "say": "No bucket waits",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "at least this many others between the two",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Put one between them and play the round. Does the second one still wait?"
+          },
+          {
+           "v": 3,
+           "say": "That works. Would fewer do as well?"
+          },
+          {
+           "v": 4,
+           "say": "That works. Would fewer do as well?"
+          },
+          {
+           "v": 0,
+           "say": "That is the order as it stands."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The mark goes on the board 3 whistles after the tap, and the card can be read one whistle later. Two others fill the gap."
+    },
+    {
+     "say": "Three buckets",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the best order",
+         "a": [
+          "1",
+          "3",
+          "2"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "2",
+            "3"
+           ],
+           "say": "Which bucket could stand between 1 and 2?"
+          },
+          {
+           "v": [
+            "3",
+            "1",
+            "2"
+           ],
+           "say": "Which bucket could stand between 1 and 2?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "it ends at whistle",
+         "a": 7,
+         "t": [
+          {
+           "v": 6,
+           "say": "Only one bucket can stand between 1 and 2. Does 2 still wait?"
+          },
+          {
+           "v": 8,
+           "say": "Which bucket could stand between 1 and 2?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "whistle",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+       ],
+       "rows": [
+        [
+         "bucket 1",
+         "F",
+         "R",
+         "P",
+         "C",
+         "",
+         "",
+         ""
+        ],
+        [
+         "bucket 3",
+         "",
+         "F",
+         "R",
+         "P",
+         "C",
+         "",
+         ""
+        ],
+        [
+         "bucket 2",
+         "",
+         "",
+         "F",
+         "·",
+         "R",
+         "P",
+         "C"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "tag": "the order",
+   "keeps": "the buckets and their cards"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 5,
+   "page": 26,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The last column",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "A: all done at whistle",
+         "a": 9,
+         "t": [
+          {
+           "v": 18,
+           "say": "A: the two lanes work at the same time. Do not add them."
+          },
+          {
+           "v": 10,
+           "say": "A: the first of the six needs 4 whistles. How many come after it?"
+          },
+          {
+           "v": 6,
+           "say": "A: at which whistle is the first bucket of a lane done?"
+          },
+          {
+           "v": 7.5,
+           "say": "A: how long does a lane need for six buckets?"
+          },
+          {
+           "v": 8,
+           "say": "A: the first of the six needs 4 whistles. How many come after it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "B: all done at whistle",
+         "a": 12,
+         "t": [
+          {
+           "v": 6,
+           "say": "B: that is the short lane. Is the other one done too?"
+          },
+          {
+           "v": 9,
+           "say": "B: look at the longer lane. When is its last bucket done?"
+          },
+          {
+           "v": 18,
+           "say": "B: the two lanes work at the same time. Do not add them."
+          },
+          {
+           "v": 13,
+           "say": "B: the first of the nine needs 4 whistles. How many come after it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "C: all done at whistle",
+         "a": 15,
+         "t": [
+          {
+           "v": 9,
+           "say": "C: how many buckets can the tap fill at one whistle?"
+          },
+          {
+           "v": 12,
+           "say": "C: at that whistle the last bucket is filled. Is it done?"
+          },
+          {
+           "v": 16,
+           "say": "C: the last bucket is filled at whistle 12. How many stations are left for it?"
+          },
+          {
+           "v": 18,
+           "say": "C: the two lanes work at the same time. Do not add them."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "A: 4 + 5 = 9. B: the longer lane needs 4 + 8 = 12. C: the tap fills one bucket a whistle, so the last one is filled at whistle 12 and done at 15."
+    },
+    {
+     "say": "Half the time",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "halves the time",
+         "o": [
+          "only A",
+          "A and B",
+          "all three of them",
+          "none of them"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How long does one lane take, and what is half of that?"
+          },
+          {
+           "v": 1,
+           "say": "How long does one lane take, and what is half of that?"
+          },
+          {
+           "v": 2,
+           "say": "How long does one lane take, and what is half of that?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Half of 15 is 7.5. Each lane must fill its own stations first, so even A needs 9."
+    },
+    {
+     "say": "A second lane that gains nothing",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Both lanes wait for the one tap. It fills one bucket a whistle, as it did for one lane.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "which one",
+         "o": [
+          "A",
+          "B",
+          "C"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare the three times with the time of one lane."
+          },
+          {
+           "v": 1,
+           "say": "Compare the three times with the time of one lane."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the lanes",
+   "keeps": "twelve buckets in all"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Compare",
+   "marks": 3,
+   "page": 27,
+   "can": [
+    0,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "An instruction that is thrown away",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It is not lost. It is still in memory, and it can be fetched again when it is needed."
+      }
+     ],
+     "p": "a",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "A stage with nothing to do",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It helps nobody: each stage can do only its own work. It stays empty for that cycle."
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A processor with four cores",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Each core is a lane of its own, with all four stages. Four cores are four lanes."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "from the game to the machine",
+   "keeps": "stages, and one signal for all"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Translate",
+   "marks": 5,
+   "page": 27,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Who uses whose result",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the four numbers, in the order of the sentence",
+         "a": [
+          "2",
+          "1",
+          "4",
+          "3"
+         ],
+         "or": [
+          [
+           "4",
+           "3",
+           "2",
+           "1"
+          ]
+         ],
+         "d": "2 uses a result of 1, and 4 uses a result of 3",
+         "t": [
+          {
+           "v": [
+            "1",
+            "2",
+            "3",
+            "4"
+           ],
+           "say": "In each pair, which one makes the result, and which one uses it?"
+          },
+          {
+           "v": [
+            "3",
+            "4",
+            "1",
+            "2"
+           ],
+           "say": "In each pair, which one makes the result, and which one uses it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Instruction 1 makes R1, and 2 uses it. Instruction 3 makes R6, and 4 uses it.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The order as it stands. Type the cycles of F, D, E and W, and leave out the dots.",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "instruction 2",
+         "a": [
+          "2",
+          "5",
+          "6",
+          "7"
+         ],
+         "t": [
+          {
+           "v": [
+            "2",
+            "3",
+            "4",
+            "5"
+           ],
+           "say": "Instruction 2: which registers does it use, and when is the last of them written back?"
+          },
+          {
+           "v": [
+            "2",
+            "4",
+            "5",
+            "6"
+           ],
+           "say": "Instruction 2: the result must be written back in an earlier cycle."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "instruction 3",
+         "a": [
+          "5",
+          "6",
+          "7",
+          "8"
+         ],
+         "t": [
+          {
+           "v": [
+            "3",
+            "4",
+            "5",
+            "6"
+           ],
+           "say": "Instruction 3: which instruction is in the fetch stage in cycle 3?"
+          },
+          {
+           "v": [
+            "3",
+            "6",
+            "7",
+            "8"
+           ],
+           "say": "Instruction 3: which instruction is in the fetch stage in cycle 3?"
+          },
+          {
+           "v": [
+            "6",
+            "7",
+            "8",
+            "9"
+           ],
+           "say": "Instruction 3: in which cycle does instruction 2 leave the fetch stage?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "instruction 4",
+         "a": [
+          "6",
+          "9",
+          "10",
+          "11"
+         ],
+         "t": [
+          {
+           "v": [
+            "6",
+            "7",
+            "8",
+            "9"
+           ],
+           "say": "Instruction 4: which register does it use, and when is it written back?"
+          },
+          {
+           "v": [
+            "6",
+            "8",
+            "9",
+            "10"
+           ],
+           "say": "Instruction 4: the result must be written back in an earlier cycle."
+          },
+          {
+           "v": [
+            "4",
+            "5",
+            "6",
+            "7"
+           ],
+           "say": "Instruction 4: which instruction is in the fetch stage in cycle 4?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "all four are finished in cycle",
+         "a": 11,
+         "t": [
+          {
+           "v": 7,
+           "say": "That is without a stall."
+          },
+          {
+           "v": 16,
+           "say": "That is one at a time."
+          },
+          {
+           "v": 9,
+           "say": "How many of the four have to wait for a result?"
+          },
+          {
+           "v": 10,
+           "say": "A result can be used in the cycle after it is written back."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+       ],
+       "rows": [
+        [
+         "1",
+         "F",
+         "D",
+         "E",
+         "W",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "2",
+         "",
+         "F",
+         "·",
+         "·",
+         "D",
+         "E",
+         "W",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "3",
+         "",
+         "",
+         "",
+         "",
+         "F",
+         "D",
+         "E",
+         "W",
+         "",
+         "",
+         ""
+        ],
+        [
+         "4",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "F",
+         "·",
+         "·",
+         "D",
+         "E",
+         "W"
+        ]
+       ],
+       "cap": "a row for each instruction, a column for each clock cycle"
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A better order. Count the rows of your new grid from the top.",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the new order of the four",
+         "a": [
+          "1",
+          "3",
+          "2",
+          "4"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "2",
+            "4",
+            "3"
+           ],
+           "say": "Which result does instruction 4 use?"
+          },
+          {
+           "v": [
+            "2",
+            "1",
+            "3",
+            "4"
+           ],
+           "say": "Which result does instruction 2 use?"
+          },
+          {
+           "v": [
+            "1",
+            "2",
+            "3",
+            "4"
+           ],
+           "say": "That is the order as it stands."
+          },
+          {
+           "v": [
+            "1",
+            "4",
+            "3",
+            "2"
+           ],
+           "say": "Which result does instruction 4 use?"
+          },
+          {
+           "v": [
+            "3",
+            "2",
+            "1",
+            "4"
+           ],
+           "say": "Which result does instruction 2 use?"
+          },
+          {
+           "v": [
+            "4",
+            "2",
+            "3",
+            "1"
+           ],
+           "say": "Which result does instruction 4 use?"
+          },
+          {
+           "v": [
+            "3",
+            "4",
+            "1",
+            "2"
+           ],
+           "say": "That keeps every result, but each one that uses a result still stands right behind it."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "third row: cycles of F, D, E and W",
+         "a": [
+          "3",
+          "5",
+          "6",
+          "7"
+         ],
+         "t": [
+          {
+           "v": [
+            "3",
+            "4",
+            "5",
+            "6"
+           ],
+           "say": "Third row: when is the result that it uses written back?"
+          },
+          {
+           "v": [
+            "3",
+            "6",
+            "7",
+            "8"
+           ],
+           "say": "Third row: when is the result that it uses written back?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "last row: cycles of F, D, E and W",
+         "a": [
+          "5",
+          "6",
+          "7",
+          "8"
+         ],
+         "t": [
+          {
+           "v": [
+            "4",
+            "5",
+            "6",
+            "7"
+           ],
+           "say": "Last row: which instruction is in the fetch stage in cycle 4?"
+          },
+          {
+           "v": [
+            "4",
+            "6",
+            "7",
+            "8"
+           ],
+           "say": "Last row: which instruction is in the fetch stage in cycle 4?"
+          },
+          {
+           "v": [
+            "5",
+            "7",
+            "8",
+            "9"
+           ],
+           "say": "Last row: when is the result that it uses written back?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "all four finish in cycle",
+         "a": 8,
+         "t": [
+          {
+           "v": 7,
+           "say": "Does any of them still wait?"
+          },
+          {
+           "v": 11,
+           "say": "That is the order as it stands."
+          },
+          {
+           "v": 9,
+           "say": "Read the last W in your new grid."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ],
+       "rows": [
+        [
+         "1",
+         "F",
+         "D",
+         "E",
+         "W",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "3",
+         "",
+         "F",
+         "D",
+         "E",
+         "W",
+         "",
+         "",
+         ""
+        ],
+        [
+         "2",
+         "",
+         "",
+         "F",
+         "·",
+         "D",
+         "E",
+         "W",
+         ""
+        ],
+        [
+         "4",
+         "",
+         "",
+         "",
+         "",
+         "F",
+         "D",
+         "E",
+         "W"
+        ]
+       ],
+       "cap": "a row for each instruction, a column for each clock cycle"
+      }
+     ],
+     "why": "Only the swap of 2 and 3 keeps every result. One cycle of waiting is left.",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "the setting",
+   "keeps": "four stages, and waits"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 5,
+   "page": 27,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The table, row by row",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "no pipeline: one instruction takes",
+         "a": 2,
+         "u": "ns",
+         "t": [
+          {
+           "v": 0.5,
+           "say": "No pipeline: that is one cycle. How many does an instruction need?"
+          },
+          {
+           "v": 8,
+           "say": "No pipeline: one cycle takes half a nanosecond. What do four take?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "no pipeline: finished in a second",
+         "a": 0.5,
+         "u": "billion",
+         "t": [
+          {
+           "v": 2,
+           "say": "No pipeline: that is cycles. How many cycles does each instruction take up?"
+          },
+          {
+           "v": 8,
+           "say": "No pipeline: divide the cycles by 4, do not multiply."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a pipeline: one instruction takes",
+         "a": 2,
+         "u": "ns",
+         "t": [
+          {
+           "v": 0.5,
+           "say": "A pipeline: does an instruction skip any of its four stages?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a pipeline: finished in a second",
+         "a": 2,
+         "u": "billion",
+         "t": [
+          {
+           "v": 0.5,
+           "say": "A pipeline: how many are finished in every cycle, at best?"
+          },
+          {
+           "v": 8,
+           "say": "A pipeline: how many are finished in every cycle, at best?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "four cores: one instruction takes",
+         "a": 2,
+         "u": "ns",
+         "t": [
+          {
+           "v": 0.5,
+           "say": "Four cores: does one instruction run on all four at once?"
+          },
+          {
+           "v": 8,
+           "say": "Four cores: does one instruction go from core to core?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "four cores: finished in a second",
+         "a": 8,
+         "u": "billion",
+         "t": [
+          {
+           "v": 2,
+           "say": "Four cores: how many pipelines work at the same time?"
+          },
+          {
+           "v": 0.5,
+           "say": "Four cores: how many pipelines work at the same time?"
+          },
+          {
+           "v": 32,
+           "say": "Four cores: how many can one core finish in every cycle, at best?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "An instruction needs four cycles of 0.5 ns every time. What changes is how many of them are on their way at once.",
+     "can": [
+      1,
+      3
+     ]
+    },
+    {
+     "say": "The advertisement",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "For example: “Our pipeline finishes up to four times as many instructions in the same time.” The mark is for more instructions in the same time, and for no instruction that is faster."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "A program with one thread",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "One thread runs on one core at a time. The other three cores have nothing of this program to do.",
+       "f": [
+        {
+         "k": "num",
+         "l": "billion a second, at best",
+         "a": 2,
+         "t": [
+          {
+           "v": 8,
+           "say": "How many of the four cores can this program use at once?"
+          },
+          {
+           "v": 0.5,
+           "say": "The core still has its pipeline."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the clock",
+   "keeps": "four stages to an instruction"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 9,
+   "page": 28,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Pipelining in a core",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The stages of different instructions overlap: while one is executed, the next is decoded and another is fetched."
+      },
+      {
+       "pt": "So at best one instruction is finished in every clock cycle, although each still takes four."
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The table",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Each instruction starts one cycle after the one before it, so no stage holds two of them in the same cycle.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the third instruction is finished in cycle",
+         "a": 6,
+         "t": [
+          {
+           "v": 12,
+           "say": "Does your second instruction wait until the first one is finished?"
+          },
+          {
+           "v": 7,
+           "say": "The first one needs 4 cycles. How many come after it?"
+          },
+          {
+           "v": 4,
+           "say": "That is the first one."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Each one goes through the four stages in order: fetch, decode, execute, write-back."
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "clock cycle",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "rows": [
+        [
+         "instruction 1",
+         "F",
+         "D",
+         "E",
+         "W",
+         "",
+         ""
+        ],
+        [
+         "instruction 2",
+         "",
+         "F",
+         "D",
+         "E",
+         "W",
+         ""
+        ],
+        [
+         "instruction 3",
+         "",
+         "",
+         "F",
+         "D",
+         "E",
+         "W"
+        ]
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A branch",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "At a branch the core does not know yet which instruction comes next, so those already fetched may be the wrong ones."
+      },
+      {
+       "pt": "They are thrown away, and the pipeline fills again. For some cycles no instruction is finished."
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Four cores and a film",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "The cores run different threads or processes, such as one for the pictures and one for the sound."
+      },
+      {
+       "pt": "They work at the same time and do not wait for one another’s stages: each core has its own pipeline, so up to four instructions can be finished in one cycle."
+      },
+      {
+       "pt": "They share the RAM, so they must coordinate when they need the same data."
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Predict",
+   "marks": 2,
+   "page": 28,
+   "parts": [
+    {
+     "say": "One clock for four stages",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "shortest cycle",
+         "a": 300,
+         "u": "ps",
+         "t": [
+          {
+           "v": 100,
+           "say": "Which stages would not be finished in time?"
+          },
+          {
+           "v": 850,
+           "say": "All four stages work at the same time. Which one needs the longest?"
+          },
+          {
+           "v": 212.5,
+           "say": "Would every stage be finished in time?"
+          },
+          {
+           "v": 250,
+           "say": "Would every stage be finished in time?"
+          },
+          {
+           "v": 200,
+           "say": "Would every stage be finished in time?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "one instruction takes",
+         "a": 1200,
+         "u": "ps",
+         "t": [
+          {
+           "v": 850,
+           "say": "Each stage gets a whole cycle, even if it needs less."
+          },
+          {
+           "v": 300,
+           "say": "That is one cycle. How many does an instruction go through?"
+          },
+          {
+           "v": 1.2,
+           "say": "That is right in ns. Type it in ps."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Make the longest stage shorter. For example, cut it into two stages. Work on any other stage changes nothing."
+      }
+     ],
+     "why": "The slowest stage sets the cycle: 300 ps. Four cycles are 4 × 300 = 1,200 ps."
+    }
+   ]
+  },
+  {
+   "door": 3,
+   "form": "Gostan",
+   "marks": 2,
+   "page": 29,
+   "parts": [
+    {
+     "say": "Two cores and one count. In the order, type AR for “A reads”, BW for “B writes”, and so on.",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "your order",
+         "a": [
+          "AR",
+          "BR",
+          "AW",
+          "BW"
+         ],
+         "or": [
+          [
+           "AR",
+           "BR",
+           "BW",
+           "AW"
+          ],
+          [
+           "BR",
+           "AR",
+           "AW",
+           "BW"
+          ],
+          [
+           "BR",
+           "AR",
+           "BW",
+           "AW"
+          ]
+         ],
+         "d": "A reads, B reads, A writes, B writes. Any order is right in which both cores read before either writes.",
+         "t": [
+          {
+           "v": [
+            "AR",
+            "AW",
+            "BR",
+            "BW"
+           ],
+           "say": "Which count does B read in your order?"
+          },
+          {
+           "v": [
+            "BR",
+            "BW",
+            "AR",
+            "AW"
+           ],
+           "say": "Which count does A read in your order?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "While one core reads, adds and writes, the other one waits. Any rule that lets the second core read only the new count is right."
+      }
+     ],
+     "why": "Both cores read 41, and both write 42. One visitor is not counted."
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 29,
+   "parts": [
+    {
+     "say": "The health screening",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "people an hour, at best",
+         "a": 10,
+         "t": [
+          {
+           "v": 4,
+           "say": "That is one person at a time, from the first station to the last."
+          },
+          {
+           "v": 30,
+           "say": "Which station holds the others back?"
+          },
+          {
+           "v": 20,
+           "say": "Which station holds the others back?"
+          },
+          {
+           "v": 15,
+           "say": "Which station holds the others back?"
+          },
+          {
+           "v": 60,
+           "say": "Which station holds the others back?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the new helper goes to",
+         "o": [
+          "register",
+          "height and weight",
+          "blood test",
+          "doctor"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Where does the queue stand?"
+          },
+          {
+           "v": 1,
+           "say": "Where does the queue stand?"
+          },
+          {
+           "v": 3,
+           "say": "Where does the queue stand?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "people an hour then",
+         "a": 15,
+         "t": [
+          {
+           "v": 20,
+           "say": "With the new helper, which station is the slowest now?"
+          },
+          {
+           "v": 10,
+           "say": "Does the new helper stand where the queue is?"
+          },
+          {
+           "v": 30,
+           "say": "With the new helper, which station is the slowest now?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The blood test takes 6 minutes, so 60 ÷ 6 = 10 people an hour. Two helpers there take one person every 3 minutes. Now the doctor is the slowest: 60 ÷ 4 = 15."
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 29,
+   "parts": [
+    {
+     "say": "The chips of 2004 and 2006",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**One reason.** For example: with 14 stages, fewer instructions are thrown away when a branch goes the other way."
+      },
+      {
+       "pt": "**A second reason.** For example: two cores work on two threads at the same time. Or: each stage does more work in a cycle. Or: a slower clock makes less heat, and that leaves room for a second core."
+      }
+     ],
+     "rule": "One mark for each of two reasons. “The clock was slower” alone is not a reason."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A pipeline puts several instructions into one stage.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Each stage holds one instruction at a time. Several instructions are in the pipeline, each in a stage of its own."
+    }
+   ]
+  },
+  {
+   "say": "During a stall, the clock stops.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The clock goes on. The stage that waits does no useful work in that cycle."
+    }
+   ]
+  },
+  {
+   "say": "The more stages, the faster the processor.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "More stages make each stage shorter, so the clock can be faster. But after a branch, more instructions are thrown away."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.3.2",
+   "label": "Blk B2 #03-02 · Selection",
+   "marks": 1,
+   "page": 29,
+   "parts": [
+    {
+     "say": "Two loops, each with an `if`",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The core can nearly always be right about what comes next, so it seldom throws instructions away.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "kinder to a pipeline",
+         "o": [
+          "the one that is nearly always true",
+          "the one that is true at random"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "How often could a core guess right what comes next?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B1.1.2",
+   "label": "Blk B1 #01-02 · The four big ideas",
+   "marks": 1,
+   "page": 29,
+   "parts": [
+    {
+     "say": "In a row, or side by side",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the stages of one instruction",
+         "o": [
+          "in a row",
+          "side by side"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Can an instruction be executed before it is decoded?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the threads on four cores",
+         "o": [
+          "in a row",
+          "side by side"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does one core wait until another core has finished?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A1.1.1",
+   "label": "#01-01 · The CPU crew",
+   "marks": 1,
+   "page": 29,
+   "parts": [
+    {
+     "say": "What `SUB 13` waits for",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "For the value that `LOAD 12` puts into the accumulator. `SUB 13` subtracts from that value."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

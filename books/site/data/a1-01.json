@@ -1,0 +1,944 @@
+{
+ "v": 1,
+ "kind": "party",
+ "code": "A1.1",
+ "door": "A1-01",
+ "block": "A1",
+ "floor": 1,
+ "title": "Live from the hard court",
+ "pages": 2,
+ "at": [
+  42,
+  43
+ ],
+ "time": {
+  "sl": "30 minutes",
+  "hl": "40 minutes"
+ },
+ "marks": {
+  "sl": 20,
+  "hl": 6
+ },
+ "boxes": {
+  "sl": 40434,
+  "all": 40524
+ },
+ "flats": [
+  "A1.1.1",
+  "A1.1.2",
+  "A1.1.3",
+  "A1.1.4",
+  "A1.1.5",
+  "A1.1.6",
+  "A1.1.7",
+  "A1.1.8",
+  "A1.1.9"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "form": "Translate",
+   "marks": 4,
+   "page": 42,
+   "from": [
+    "A1.1.1",
+    "A1.1.4",
+    "A1.1.7",
+    "A1.1.9"
+   ],
+   "parts": [
+    {
+     "say": "The letter of the place that holds each of these",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the address of the next instruction",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "RAM holds the instruction itself. Which place in the CPU holds the address of the next one?"
+          },
+          {
+           "v": 1,
+           "say": "The cache keeps copies. Which place in the CPU holds the address of the next instruction?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the sum that the ALU just worked out",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The ALU puts a result in one small place inside the CPU. A cache keeps copies."
+          },
+          {
+           "v": 2,
+           "say": "A result gets to RAM only when an instruction stores it there."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.1.1"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the whole program that is running",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "The SSD holds the file. Before a program runs, it is copied to a faster place."
+          },
+          {
+           "v": 1,
+           "say": "A cache is too small for a whole program."
+          },
+          {
+           "v": 3,
+           "say": "ROM holds only what the laptop needs to start."
+          },
+          {
+           "v": 0,
+           "say": "Registers hold a few values each, not a program."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the first instructions after switch-on",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "RAM is empty when the power comes on."
+          },
+          {
+           "v": 4,
+           "say": "Which chip tells the CPU how to start, before it can read a file?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "copies of what the CPU used just now",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Registers hold the values that the CPU works on at this moment. Which place keeps copies?"
+          },
+          {
+           "v": 2,
+           "say": "The copies were taken from RAM. Where are they kept, nearer to the CPU?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.1.4"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "last year’s film, still on the laptop",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "RAM forgets when the laptop is switched off, and this film is a year old."
+          },
+          {
+           "v": 5,
+           "say": "This film is still on the laptop."
+          },
+          {
+           "v": 3,
+           "say": "Nobody saves a film to ROM."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the picture that a phone asks for next",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "A phone never asks the laptop. Follow the arrows back from the phones."
+          },
+          {
+           "v": 4,
+           "say": "A phone never asks the laptop. Follow the arrows back from the phones."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.1.7",
+        "A1.1.9"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "One mark for the two registers, one for the three kinds of primary memory, one for the film and the picture."
+    },
+    {
+     "say": "The places in the laptop that lose all that they hold",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "letters",
+         "a": [
+          "A",
+          "B",
+          "C"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "C"
+           ],
+           "say": "RAM is one of them. Which two places inside the CPU need power as well?"
+          },
+          {
+           "v": [
+            "A",
+            "B"
+           ],
+           "say": "Those two are right. Does RAM keep its contents without power?"
+          },
+          {
+           "v": [
+            "B",
+            "C"
+           ],
+           "say": "Those two are right. What happens to the registers without power?"
+          },
+          {
+           "v": [
+            "A",
+            "C"
+           ],
+           "say": "Those two are right. A cache is no place to save a file. Does it keep anything without power?"
+          },
+          {
+           "v": [
+            "A",
+            "B",
+            "C",
+            "E"
+           ],
+           "say": "The film of last year has been switched off many times, and it is still there."
+          },
+          {
+           "v": [
+            "A",
+            "B",
+            "C",
+            "D"
+           ],
+           "say": "ROM must still hold the first instructions when the power comes back."
+          },
+          {
+           "v": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+           ],
+           "say": "Two of the five keep their contents without power."
+          },
+          {
+           "v": [
+            "A",
+            "B",
+            "C",
+            "F"
+           ],
+           "say": "The rented servers are not in the laptop, and their power is on."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.1.4"
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ]
+  },
+  {
+   "q": 2,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 42,
+   "from": [
+    "A1.1.2",
+    "A1.1.8"
+   ],
+   "parts": [
+    {
+     "say": "The blocks of one frame, and the cores that keep up",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "blocks in one frame",
+         "a": 32400,
+         "t": [
+          {
+           "v": 2073600,
+           "say": "Those are the pixels. A block holds 8 by 8 of them."
+          },
+          {
+           "v": 240,
+           "say": "That is the number of blocks in one row. How many rows are there?"
+          },
+          {
+           "v": 375,
+           "say": "Multiply the blocks across by the blocks down."
+          },
+          {
+           "v": 259200,
+           "say": "A block is 8 pixels wide and 8 pixels high."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A1.1.2"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "cores, at least",
+         "a": 810,
+         "t": [
+          {
+           "v": 32400,
+           "say": "One core does more than one block before the next frame comes. How many blocks does it do in 40 ms?"
+          },
+          {
+           "v": 1296,
+           "say": "There are 25 frames in a second. How many milliseconds does the GPU have for one frame?"
+          },
+          {
+           "v": 1296000,
+           "say": "More time means fewer cores. Divide by the 40 blocks that one core does in 40 ms."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A1.1.2"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "1,920 ÷ 8 = 240 and 1,080 ÷ 8 = 135, so a frame has 240 × 135 = 32,400 blocks. One core does 40 blocks in 40 ms, and 32,400 ÷ 40 = 810."
+    },
+    {
+     "say": "Why the next 25 frames cannot be compressed all at once",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Each frame needs the compressed frame before it**, so it cannot start until that one is done. The frames must go one after another. This is right too: in a live film, the next 25 frames have not been filmed yet.",
+       "src": [
+        "A1.1.2",
+        "A1.1.8"
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ]
+  },
+  {
+   "q": 3,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 42,
+   "from": [
+    "A1.1.8"
+   ],
+   "parts": [
+    {
+     "say": "The raw frames that go through the line in a minute",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "raw frames a minute",
+         "a": 24,
+         "t": [
+          {
+           "v": 600,
+           "say": "The line carries 20 million bits in a second, and one raw frame is 50 million. How long does one frame take?"
+          },
+          {
+           "v": 2.5,
+           "say": "That is the number of seconds that one frame takes. How many fit in a minute?"
+          },
+          {
+           "v": 0.4,
+           "say": "That is the number of frames in a second. The question asks for a minute."
+          },
+          {
+           "v": 1200,
+           "say": "That is the number of millions of bits in a minute. One frame takes 50 of them."
+          },
+          {
+           "v": 1500,
+           "say": "The camera takes that many. Does the line carry them all?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A1.1.8"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "In a minute the line carries 60 × 20 = 1,200 million bits, and 1,200 ÷ 50 = 24. The camera takes 1,500."
+    },
+    {
+     "say": "What the grandmother sees",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A picture that stands still.** Each one stays for 2.5 seconds, and the film falls further and further behind. “A sharper film” alone earns nothing.",
+       "src": [
+        "A1.1.8"
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Why no app can bring the detail back",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The compression is lossy.** The laptop throws this detail away before it sends the film, so it is not in what reaches the phone. “The line is too thin” alone earns nothing.",
+       "src": [
+        "A1.1.8"
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ]
+  },
+  {
+   "q": 4,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 43,
+   "from": [
+    "A1.1.7",
+    "A1.1.9"
+   ],
+   "parts": [
+    {
+     "say": "The size of the film, and the smallest disc that holds it",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "MB",
+         "a": 7200,
+         "t": [
+          {
+           "v": 57600,
+           "say": "That is the number of millions of bits. Eight bits are one byte."
+          },
+          {
+           "v": 120,
+           "say": "An hour has 3,600 seconds."
+          },
+          {
+           "v": 960,
+           "say": "An hour has 3,600 seconds, and eight bits are one byte."
+          },
+          {
+           "v": 1800,
+           "say": "That is one hour of film. The telematch takes four."
+          },
+          {
+           "v": 460800,
+           "say": "Divide by 8: a byte is larger than a bit."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A1.1.7"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the smallest disc that holds it",
+         "o": [
+          "CD",
+          "DVD",
+          "Blu-ray"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A DVD holds 4,700 MB. Is that enough?"
+          },
+          {
+           "v": 0,
+           "say": "A CD holds 700 MB. Is that enough?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.1.7"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "4 × 3,600 = 14,400 seconds, and 14,400 × 4 million = 57,600 million bits. Divided by 8, that is 7,200 million bytes, or 7,200 MB."
+    },
+    {
+     "say": "The two plans, each with its reason",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**It leaves one copy**, on servers that are only rented. After a mistake, or when the page is closed, the film is gone. To look after the data is still the job of the customer. “Can, if a second copy is made first” earns the mark on paper.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "wipe it off the laptop",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many copies are left then, and who looks after them?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.1.7",
+        "A1.1.9"
+       ]
+      },
+      {
+       "pt": "**Rented servers come and go as they are needed.** The committee adds them for the morning, gives them back after, and pays only for what it uses.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "rent more servers for one morning",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What does a company do with servers that it rents out by the hour?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.1.9"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "One mark for each plan: the word and its reason. The word alone earns nothing."
+    }
+   ]
+  },
+  {
+   "q": 5,
+   "form": "Exam style",
+   "marks": 6,
+   "page": 43,
+   "from": [
+    "A1.1.1",
+    "A1.1.4",
+    "A1.1.5",
+    "A1.1.9"
+   ],
+   "parts": [
+    {
+     "say": "What the two buses do when the CPU reads a pixel",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The address bus** carries the address of the pixel from the CPU to RAM.",
+       "src": [
+        "A1.1.1"
+       ]
+      },
+      {
+       "pt": "**The data bus** carries the colour of the pixel back from RAM to the CPU.",
+       "src": [
+        "A1.1.5"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The address leaves from MAR and the colour arrives in MDR. The marks do not need those two names."
+    },
+    {
+     "say": "How the cache makes the later reads faster",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A copy stays.** The first read comes from RAM, and a copy of the pixel is kept in the cache.",
+       "src": [
+        "A1.1.4"
+       ]
+      },
+      {
+       "pt": "**The next reads find it there.** The cache is much faster than RAM.",
+       "src": [
+        "A1.1.4"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "“Cache is fast” alone earns one mark."
+    },
+    {
+     "say": "Why the committee rents servers",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The need against the line, in numbers.** 300 phones × 4 million = 1,200 million bits a second. The line carries 20 million, which is enough for 5 phones.",
+       "src": [
+        "A1.1.9"
+       ]
+      },
+      {
+       "pt": "**One copy goes up, and the rented servers send the 300.** The committee pays for them only while it needs them.",
+       "src": [
+        "A1.1.9"
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ]
+  },
+  {
+   "q": 6,
+   "form": "Predict",
+   "marks": 6,
+   "page": 43,
+   "from": [
+    "A1.1.3",
+    "A1.1.6"
+   ],
+   "parts": [
+    {
+     "say": "Frames a second",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "with the GPU, one after the other",
+         "a": 20,
+         "t": [
+          {
+           "v": 26.3,
+           "say": "The copying takes time too: 12 ms there and back."
+          },
+          {
+           "v": 50,
+           "say": "That is the number of milliseconds for one frame. How many frames fit in 1,000 ms?"
+          },
+          {
+           "v": 12.5,
+           "say": "That is the CPU alone. Add up the steps in the row of the GPU."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A1.1.3"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the CPU alone, with the overlap",
+         "a": 20,
+         "t": [
+          {
+           "v": 37.5,
+           "say": "With the overlap, a frame comes out each time the slowest step is done. Which step is that, and how long does it take?"
+          },
+          {
+           "v": 12.5,
+           "say": "With the overlap, the next frame does not wait for the whole laptop."
+          },
+          {
+           "v": 50,
+           "say": "That is the number of milliseconds of the slowest step. How many of them fit in 1,000 ms?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "with the GPU and the overlap",
+         "a": 50,
+         "t": [
+          {
+           "v": 60,
+           "say": "With the overlap, a frame comes out each time the slowest step is done. Which step is that, and how long does it take?"
+          },
+          {
+           "v": 66.7,
+           "say": "Compressing takes 12 + 8 ms, and that is the slowest step."
+          },
+          {
+           "v": 20,
+           "say": "The steps overlap here, so a frame comes out more often than one in 50 ms."
+          },
+          {
+           "v": 125,
+           "say": "The copying belongs to the same step: 12 + 8 ms."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A1.1.6"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "GPU, one after the other: 15 + 20 + 15 = 50 ms for a frame, and 1,000 ÷ 50 = 20. With the overlap the slowest step sets the pace: 1,000 ÷ 50 = 20 and 1,000 ÷ 20 = 50. So one of the four ways keeps up with the 25 frames of the camera."
+    },
+    {
+     "say": "What improves",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the overlap",
+         "o": [
+          "latency only",
+          "throughput only",
+          "both",
+          "neither"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "One frame still goes through all three steps. Does it get through them any sooner?"
+          },
+          {
+           "v": 0,
+           "say": "One frame still goes through all three steps. What changes is how often a frame comes out."
+          },
+          {
+           "v": 3,
+           "say": "Compare the two numbers in the row of the CPU."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.1.6"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the GPU",
+         "o": [
+          "latency only",
+          "throughput only",
+          "both",
+          "neither"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Add up the three steps for one frame, with and without the GPU."
+          },
+          {
+           "v": 0,
+           "say": "Compare the two numbers in the column without the overlap."
+          },
+          {
+           "v": 3,
+           "say": "Add up the three steps for one frame, with and without the GPU."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.1.3"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "One frame takes 80 ms with the CPU alone and 50 ms with the GPU. The overlap makes no step shorter."
+    },
+    {
+     "say": "Whether to buy the GPU with twice as many cores",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**No: 50 is already more than 25.** With the overlap the laptop does 50 frames a second, and the camera sends 25.",
+       "src": [
+        "A1.1.3",
+        "A1.1.6"
+       ]
+      },
+      {
+       "pt": "**A second number that shows how little changes.** The copying still takes 12 ms, so the step falls only from 20 to 16 ms. Or: 62.5 frames a second, which no camera sends here. Or: without the overlap it gives 21.7, which is still too slow.",
+       "src": [
+        "A1.1.3"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "“Yes, it is faster” earns nothing."
+    }
+   ],
+   "hl": true
+  }
+ ]
+}

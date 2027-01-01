@@ -1,0 +1,1830 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A1.1.8",
+ "door": "A1-0108",
+ "block": "A1",
+ "floor": 1,
+ "flat": 8,
+ "title": "Compression: packing a suitcase smartly",
+ "level": "SL and HL",
+ "pages": 4,
+ "at": [
+  34,
+  37
+ ],
+ "goals": [
+  "compress a row of values with run-length encoding, and get it back",
+  "say when run-length encoding makes the data longer, and why",
+  "explain how transform coding saves space, and what is lost for good",
+  "choose lossy or lossless for a job, with a reason from the job"
+ ],
+ "can": [
+  "encode and decode runs",
+  "say when runs cost more",
+  "explain transform coding",
+  "choose, with a reason"
+ ],
+ "marks": {
+  "stairs": 29,
+  "doors": 6,
+  "letters": 3,
+  "flat": 38
+ },
+ "next": "A1.1.9",
+ "agak": [
+  {
+   "say": "The twelve caps",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 6,
+       "u": "shouts",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "`4R5W3B`: three runs, and each takes a count and a cap."
+  },
+  {
+   "say": "What to leave out of the rope",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Differences that are too small to see from far away. The worked example leaves out every step below 2."
+    }
+   ],
+   "p": "b"
+  }
+ ],
+ "turn": [
+  {
+   "say": "Eight caps, and the hands at 9 and 5",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "text",
+       "l": "the call",
+       "a": [
+        "1w6b1r"
+       ],
+       "d": "1W6B1R",
+       "t": [
+        {
+         "v": "w6br",
+         "say": "Every run has a count, also a run of 1."
+        },
+        {
+         "v": "wbbbbbbr",
+         "say": "That is one by one. Call the count of each run, then its cap."
+        },
+        {
+         "v": "w1b6r1",
+         "say": "The count comes first, then the cap."
+        }
+       ],
+       "w": "long"
+      },
+      {
+       "k": "num",
+       "l": "shouts",
+       "a": 6,
+       "t": [
+        {
+         "v": 8,
+         "say": "That is one by one."
+        },
+        {
+         "v": 3,
+         "say": "That is the number of runs. Each run takes two shouts."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "the average",
+       "a": 7,
+       "t": [
+        {
+         "v": 14,
+         "say": "Add the two marks, and then halve the sum."
+        },
+        {
+         "v": 4,
+         "say": "That is how far one hand is from the other."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "the step",
+       "a": 2,
+       "t": [
+        {
+         "v": 4,
+         "say": "That is from hand to hand. A step goes from the average to one hand."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 35,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The two empty rows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "RRRWWWRRRWWW: runs",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "There are two colours, but a run ends wherever the cap changes."
+          },
+          {
+           "v": 3,
+           "say": "That is the length of one run. How many runs are there?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "its shouts, as runs",
+         "a": 8,
+         "t": [
+          {
+           "v": 4,
+           "say": "Each run takes two shouts: its count and its cap."
+          },
+          {
+           "v": 16,
+           "say": "Count the runs again, and take two shouts for each."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "how many away from 12",
+         "a": 4,
+         "t": [
+          {
+           "v": 8,
+           "say": "That is the number of shouts. How far is it from 12?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "fewer or more",
+         "o": [
+          "fewer",
+          "more"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare the shouts for the runs with 12."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "RWRWRWRWRWRW: runs",
+         "a": 12,
+         "t": [
+          {
+           "v": 2,
+           "say": "There are two colours, but a run ends wherever the cap changes."
+          },
+          {
+           "v": 6,
+           "say": "Count the white runs as well as the red ones."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "its shouts, as runs",
+         "a": 24,
+         "t": [
+          {
+           "v": 12,
+           "say": "Each run takes two shouts, also a run of one cap."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "how many away from 12",
+         "a": 12,
+         "t": [
+          {
+           "v": 24,
+           "say": "That is the number of shouts. How far is it from 12?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "fewer or more",
+         "o": [
+          "fewer",
+          "more"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare the shouts for the runs with 12."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the row",
+        "runs",
+        "shouts",
+        "against 12"
+       ],
+       "rows": [
+        [
+         "RRRRRRWWWWWW",
+         "2",
+         "4",
+         "8 fewer"
+        ],
+        [
+         "RRRWWWRRRWWW",
+         "4",
+         "8",
+         "4 fewer"
+        ],
+        [
+         "RWRWRWRWRWRW",
+         "12",
+         "24",
+         "12 more"
+        ]
+       ]
+      }
+     ],
+     "why": "The caps are the same in all three rows. Only their order decides how many runs there are."
+    },
+    {
+     "say": "Twelve caps, and exactly 12 shouts",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "runs",
+         "a": 6,
+         "t": [
+          {
+           "v": 12,
+           "say": "Twelve runs take 24 shouts."
+          },
+          {
+           "v": 4,
+           "say": "Four runs take 8 shouts."
+          },
+          {
+           "v": 2,
+           "say": "Two runs take 4 shouts."
+          },
+          {
+           "v": 3,
+           "say": "Three runs take 6 shouts."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Each run takes 2 shouts, and 12 ÷ 2 = 6. With more than 6 runs, this row grows."
+    }
+   ],
+   "tag": "the order of the caps",
+   "keeps": "six red caps and six white"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 35,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The white cap in two places",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the white cap is third: the call",
+         "a": [
+          "2r1w5r"
+         ],
+         "d": "2R1W5R",
+         "t": [
+          {
+           "v": "2rw5r",
+           "say": "Every run has a count, also a run of 1."
+          },
+          {
+           "v": "rrwrrrrr",
+           "say": "That is one by one. Call each run: its count, then its cap."
+          },
+          {
+           "v": "7r1w",
+           "say": "The red caps do not all stand side by side."
+          },
+          {
+           "v": "2r1w6r",
+           "say": "The row has eight caps. Count them in your call."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "its shouts",
+         "a": 6,
+         "t": [
+          {
+           "v": 8,
+           "say": "That is one by one."
+          },
+          {
+           "v": 3,
+           "say": "That is the number of runs. Each takes two shouts."
+          },
+          {
+           "v": 5,
+           "say": "The white cap needs its count as well."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the white cap is last: the call",
+         "a": [
+          "7r1w"
+         ],
+         "d": "7R1W",
+         "t": [
+          {
+           "v": "7rw",
+           "say": "Every run has a count, also a run of 1."
+          },
+          {
+           "v": "rrrrrrrw",
+           "say": "That is one by one. Call each run: its count, then its cap."
+          },
+          {
+           "v": "8r1w",
+           "say": "The row has eight caps. Count them in your call."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "its shouts",
+         "a": 4,
+         "t": [
+          {
+           "v": 8,
+           "say": "That is one by one."
+          },
+          {
+           "v": 2,
+           "say": "That is the number of runs. Each takes two shouts."
+          },
+          {
+           "v": 3,
+           "say": "The white cap needs its count as well."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the row",
+        "the call",
+        "shouts"
+       ],
+       "rows": [
+        [
+         "RRWRRRRR",
+         "2R1W5R",
+         "6"
+        ],
+        [
+         "RRRRRRRW",
+         "7R1W",
+         "4"
+        ]
+       ]
+      }
+     ],
+     "why": "In the middle, one cap cuts the long run in two. At the end, it only adds one run.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The photo of a white wall",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Neighbouring pixels are hardly ever equal, so nearly every pixel is a run of its own and needs a count as well.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the file",
+         "o": [
+          "shrinks a lot",
+          "shrinks a little",
+          "does not shrink"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "To the eye the wall is one colour. To RLE, two values that differ by 1 are not equal."
+          },
+          {
+           "v": 1,
+           "say": "How long are the runs, when each pixel differs from the next?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "With a count for nearly every pixel, the file may even grow.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "one cap in a long run",
+   "keeps": "a row of eight caps",
+   "bug": true
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 35,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "White caps in one run",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a run of 1",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "That is one by one. As a run, it needs its count too."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a run of 2",
+         "a": 2,
+         "t": [
+          {
+           "v": 4,
+           "say": "A run has one count and one cap, however long it is."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a run of 9",
+         "a": 2,
+         "t": [
+          {
+           "v": 9,
+           "say": "That is one by one."
+          },
+          {
+           "v": 18,
+           "say": "A run has one count and one cap, however long it is."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a run of 12",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "A count stops at 9, so one digit cannot say 12."
+          },
+          {
+           "v": 3,
+           "say": "After a digit, the far team reads a letter. It cannot hear 1 and 2 as twelve."
+          },
+          {
+           "v": 12,
+           "say": "That is one by one."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a run of 24",
+         "a": 6,
+         "t": [
+          {
+           "v": 2,
+           "say": "A count stops at 9, so one digit cannot say 24."
+          },
+          {
+           "v": 3,
+           "say": "After a digit, the far team reads a letter. It cannot hear 2 and 4 as twenty-four."
+          },
+          {
+           "v": 4,
+           "say": "Two calls reach 18 caps at most."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "caps in the run",
+        "the call",
+        "shouts"
+       ],
+       "rows": [
+        [
+         "1",
+         "1W",
+         "2"
+        ],
+        [
+         "2",
+         "2W",
+         "2"
+        ],
+        [
+         "3",
+         "3W",
+         "2"
+        ],
+        [
+         "9",
+         "9W",
+         "2"
+        ],
+        [
+         "12",
+         "9W3W",
+         "4"
+        ],
+        [
+         "24",
+         "9W9W6W",
+         "6"
+        ]
+       ]
+      }
+     ],
+     "why": "A run of 1 costs more as a run, and a run of 2 costs the same.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "600 white pixels, with a count of at most 255",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "pairs",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Two pairs reach 510 pixels."
+          },
+          {
+           "v": 1,
+           "say": "A count stops at 255."
+          },
+          {
+           "v": 4,
+           "say": "The last pair does not have to be full. How many pixels do three pairs reach?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "255 + 255 + 90 = 600.",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "edge cases",
+   "keeps": "one colour, a count and a cap"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Trace",
+   "marks": 4,
+   "page": 35,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Averages and steps",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the four averages",
+         "a": [
+          "5",
+          "5",
+          "5",
+          "3"
+         ],
+         "t": [
+          {
+           "v": [
+            "10",
+            "10",
+            "10",
+            "6"
+           ],
+           "say": "Add the two marks, and then halve the sum."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "the four steps",
+         "a": [
+          "0",
+          "1",
+          "4",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "0",
+            "2",
+            "8",
+            "2"
+           ],
+           "say": "That is from hand to hand. A step goes from the average to one hand."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "pair",
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "rows": [
+        [
+         "hands",
+         "5 5",
+         "6 4",
+         "9 1",
+         "4 2"
+        ],
+        [
+         "average",
+         "5",
+         "5",
+         "5",
+         "3"
+        ],
+        [
+         "step",
+         "0",
+         "1",
+         "4",
+         "1"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The three rules",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "all but 0: shouts",
+         "a": 10,
+         "t": [
+          {
+           "v": 12,
+           "say": "A step of 0 is not called."
+          },
+          {
+           "v": 7,
+           "say": "A step that you call takes 2 shouts."
+          },
+          {
+           "v": 6,
+           "say": "Count the four averages as well."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "2 or more: shouts",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "A step that you call takes 2 shouts."
+          },
+          {
+           "v": 2,
+           "say": "Count the four averages as well."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "none: shouts",
+         "a": 4,
+         "t": [
+          {
+           "v": 0,
+           "say": "The averages are still called."
+          },
+          {
+           "v": 8,
+           "say": "That is one by one."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "all but 0: marks off",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Every step above 0 is called, so the far team can work out both hands of each pair."
+          },
+          {
+           "v": 4,
+           "say": "The step of pair 3 is called, so the far team can work out both hands."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "2 or more: marks off",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "A step of 2 would be called. What is the largest step that is not?"
+          },
+          {
+           "v": 0,
+           "say": "Look at pairs 2 and 4. Are their steps called?"
+          },
+          {
+           "v": 4,
+           "say": "The step of pair 3 is called."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "none: marks off",
+         "a": 4,
+         "t": [
+          {
+           "v": 8,
+           "say": "The far team puts both hands of pair 3 on the average. How far is that from each of your hands?"
+          },
+          {
+           "v": 1,
+           "say": "Which pair has the largest step?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "steps that you call",
+        "the call",
+        "shouts",
+        "most a hand is off"
+       ],
+       "rows": [
+        [
+         "all but 0",
+         "5 5 5 3, then 2 1, 3 4, 4 1",
+         "10",
+         "0"
+        ],
+        [
+         "2 or more",
+         "5 5 5 3, then 3 4",
+         "6",
+         "1"
+        ],
+        [
+         "none",
+         "5 5 5 3",
+         "4",
+         "4"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Where the saving comes from",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "With every step but 0 called, the rope takes 10 shouts, which is more than 8. So the change by itself saves nothing.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the saving comes from",
+         "o": [
+          "the change to averages and steps",
+          "the steps that you leave out"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Look at the first row of your table. Nothing is left out there but the 0."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The change makes it easy to see which numbers matter little. Leaving them out is what saves shouts, and what loses detail."
+    }
+   ],
+   "tag": "one line of the method",
+   "keeps": "one rope, in pairs"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 36,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The far team's rope",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "pair 2",
+         "a": [
+          "9",
+          "3"
+         ],
+         "t": [
+          {
+           "v": [
+            "3",
+            "9"
+           ],
+           "say": "In a pair, the first hand is the one above the average."
+          },
+          {
+           "v": [
+            "6",
+            "6"
+           ],
+           "say": "For pair 2 the far team also hears a step."
+          },
+          {
+           "v": [
+            "9",
+            "6"
+           ],
+           "say": "The second hand is the same step below the average."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "pairs 1, 3 and 4",
+         "a": [
+          "6",
+          "6",
+          "2",
+          "2",
+          "7",
+          "7"
+         ],
+         "t": [
+          {
+           "v": [
+            "6",
+            "2",
+            "7"
+           ],
+           "say": "Each pair has two hands."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "pair",
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "rows": [
+        [
+         "average",
+         "6",
+         "6",
+         "2",
+         "7"
+        ],
+        [
+         "step heard",
+         "none",
+         "3",
+         "none",
+         "none"
+        ],
+        [
+         "hands",
+         "6 6",
+         "9 3",
+         "2 2",
+         "7 7"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your own first pair",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "a pair that it may have been",
+         "a": [
+          "7",
+          "5"
+         ],
+         "or": [
+          [
+           "5",
+           "7"
+          ]
+         ],
+         "d": "7 5 or 5 7",
+         "t": [
+          {
+           "v": [
+            "6",
+            "6"
+           ],
+           "say": "The question rules this pair out."
+          },
+          {
+           "v": [
+            "8",
+            "4"
+           ],
+           "say": "The step of this pair is 2, so you would have called it."
+          },
+          {
+           "v": [
+            "4",
+            "8"
+           ],
+           "say": "The step of this pair is 2, so you would have called it."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Both have the average 6 and a step that is too small to be called."
+    },
+    {
+     "say": "Back to your own rope",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "More than one rope gives this call, and nothing in the call says which one was yours.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "a program",
+         "o": [
+          "can do it",
+          "cannot do it"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "You have just found another first pair with the same call."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "27 different ropes give this call. That is what lossy means: the small steps are gone for good."
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "averages, steps, the rule for steps"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 36,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Runs of 1, 2 and 3 pixels",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "1 pixel, one by one",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "The colour of one pixel takes 3 bytes."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "2 pixels, one by one",
+         "a": 6,
+         "t": [
+          {
+           "v": 2,
+           "say": "The colour of one pixel takes 3 bytes."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "3 pixels, one by one",
+         "a": 9,
+         "t": [
+          {
+           "v": 3,
+           "say": "The colour of one pixel takes 3 bytes."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "1 pixel, as a run",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "The count takes 1 byte, and the colour takes 3."
+          },
+          {
+           "v": 3,
+           "say": "The count takes a byte as well."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "2 pixels, as a run",
+         "a": 4,
+         "t": [
+          {
+           "v": 8,
+           "say": "A run stores one count and one colour, however long it is."
+          },
+          {
+           "v": 7,
+           "say": "A run stores its colour once."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "3 pixels, as a run",
+         "a": 4,
+         "t": [
+          {
+           "v": 12,
+           "say": "A run stores one count and one colour, however long it is."
+          },
+          {
+           "v": 10,
+           "say": "A run stores its colour once."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "pixels in one run",
+        "1",
+        "2",
+        "3"
+       ],
+       "rows": [
+        [
+         "bytes, one by one",
+         "3",
+         "6",
+         "9"
+        ],
+        [
+         "bytes, as a run",
+         "4",
+         "4",
+         "4"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "From which length a run saves",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "on the court, caps",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "A run of 2 caps takes 2 shouts, the same as one by one."
+          },
+          {
+           "v": 1,
+           "say": "A run of 1 cap takes 2 shouts."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "in this picture, pixels",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Look at a run of 2 pixels in your table."
+          },
+          {
+           "v": 1,
+           "say": "A run of 1 pixel takes 4 bytes, and one by one it takes 3."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "A count is cheap beside a colour of 3 bytes. On the court, a count costs as much as a cap."
+    },
+    {
+     "say": "900 pixels with no two neighbours alike",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bytes, one by one",
+         "a": 2700,
+         "t": [
+          {
+           "v": 900,
+           "say": "Each pixel takes 3 bytes."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "bytes, in runs",
+         "a": 3600,
+         "t": [
+          {
+           "v": 1800,
+           "say": "The colour takes 3 bytes, not 1."
+          },
+          {
+           "v": 900,
+           "say": "That is the number of runs. Each takes a count and a colour."
+          },
+          {
+           "v": 2700,
+           "say": "Each of the 900 runs has a count as well."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "900 × 3 = 2,700 and 900 × 4 = 3,600. This picture grows by a third."
+    }
+   ],
+   "tag": "from the game to the machine",
+   "keeps": "runs, each with a count"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 36,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The copy of the plan",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The sizes of two rooms are gone. Nobody can get them back from the copy.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the copy is",
+         "o": [
+          "lossless",
+          "lossy"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does the exact original come back from this copy?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Why a sharp copy can be worse than a blurred one",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "A blurred number warns the reader, who then asks or looks at the original."
+      },
+      {
+       "pt": "A sharp wrong number looks right. So people use it: they build, buy or pay by it."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "what a small change means",
+   "keeps": "a copy that is only near enough"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 6,
+   "page": 36,
+   "can": [
+    0,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "RLE on one row of the rain map",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Neighbouring pixels of the same colour are taken together as a run."
+      },
+      {
+       "pt": "Each run is stored once, as a count and the colour."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Transform coding on the photo",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The pixel values are changed into another form, such as frequencies, which keeps the broad shape and the fine detail apart."
+      },
+      {
+       "pt": "Fine detail that people hardly notice is dropped or stored roughly, so there is less to store."
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Why the rain map should stay lossless",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What the map is for.** Each colour has a meaning, such as how hard it rains. A lossy copy can change a colour or blur the edge between two."
+      },
+      {
+       "pt": "**What the map is like.** Six flat colours make long runs, so the lossless file is small already and there is little to gain."
+      }
+     ],
+     "p": "c",
+     "why": "“The quality goes down” earns nothing by itself. Take each reason from the map.",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 6,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 37,
+   "parts": [
+    {
+     "say": "The neighbour who signs",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "Fingers and face are the words of this call, and their fine detail is what the app drops. The one who talks is still heard.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "who loses more",
+         "o": [
+          "the one who talks",
+          "the one who signs"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What still works on that call when the picture is rough?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Drop** some of the pictures in each second, or the detail of the background."
+      },
+      {
+       "pt": "**Keep** the hands and the face sharp."
+      }
+     ],
+     "why": "The people in the study were asked about video for phones with slow links. Where the bits go matters as much as how many there are."
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 37,
+   "parts": [
+    {
+     "say": "The promise, tested on 16 files",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "shorter files in all",
+         "a": 14,
+         "t": [
+          {
+           "v": 7,
+           "say": "Count the files of 3 bits again. Each bit doubles the number of files."
+          },
+          {
+           "v": 12,
+           "say": "Add the files of 1 bit as well."
+          },
+          {
+           "v": 16,
+           "say": "Those are the files of 4 bits. How many files are shorter?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "files that get none",
+         "a": 2,
+         "t": [
+          {
+           "v": 0,
+           "say": "Count your shorter files. Are there 16 of them?"
+          },
+          {
+           "v": 1,
+           "say": "Take the number of shorter files from 16."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "can the promise be true?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What happens to the files that get no shorter one?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Patterns.** In real files the same words, letters or values come back again and again. Files of random bits have none."
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "shorter files",
+        "which",
+        "how many"
+       ],
+       "rows": [
+        [
+         "of 3 bits",
+         "000 001 010 011 100 101 110 111",
+         "8"
+        ],
+        [
+         "of 2 bits",
+         "00 01 10 11",
+         "4"
+        ],
+        [
+         "of 1 bit",
+         "0 1",
+         "2"
+        ]
+       ]
+      }
+     ],
+     "why": "If one short file stood for two files, it could not be turned back into both. So two of the 16 cannot get shorter."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The smallest file is always the best one.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The best file is the smallest one that still does its job."
+    }
+   ]
+  },
+  {
+   "say": "A JPEG saved as a PNG gets its detail back.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The PNG keeps exactly what the JPEG had. The dropped detail is not in either."
+    }
+   ]
+  },
+  {
+   "say": "If a copy looks sharp, nothing was lost.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A copy can look sharp and still have lost detail, or show a wrong number."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.1.2",
+   "label": "Blk B2 #01-02 · Strings",
+   "marks": 1,
+   "page": 37,
+   "parts": [
+    {
+     "say": "The counts in the string `\"4R5W3B\"`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "their indexes",
+         "a": [
+          "0",
+          "2",
+          "4"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "3",
+            "5"
+           ],
+           "say": "The first character of a string has the index 0."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "added up, the number of",
+         "o": [
+          "shouts in the call",
+          "runs in the row",
+          "caps in the row"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The call takes 6 shouts. What is 4 + 5 + 3?"
+          },
+          {
+           "v": 1,
+           "say": "There are 3 runs. What is 4 + 5 + 3?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A2.3.2",
+   "label": "Blk A2 #03-02 · Transmission media",
+   "marks": 2,
+   "page": 37,
+   "parts": [
+    {
+     "say": "A photo on a link of 24 million bits a second",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the photo of 6 MB",
+         "a": 2,
+         "u": "s",
+         "t": [
+          {
+           "v": 0.25,
+           "say": "Change the megabytes into bits first."
+          },
+          {
+           "v": 48,
+           "say": "That is its size in millions of bits. The link carries 24 million of them in a second."
+          },
+          {
+           "v": 4,
+           "say": "The link carries bits, and the size is in bytes. Change it first."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "its JPEG of 0.6 MB",
+         "a": 0.2,
+         "u": "s",
+         "t": [
+          {
+           "v": 0.025,
+           "say": "Change the megabytes into bits first."
+          },
+          {
+           "v": 4.8,
+           "say": "That is its size in millions of bits. The link carries 24 million of them in a second."
+          },
+          {
+           "v": 20,
+           "say": "The JPEG is ten times smaller than the photo, so it arrives sooner."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "6 × 8 = 48 million bits, and 48 ÷ 24 = 2. The JPEG is a tenth of the size and takes a tenth of the time."
+    }
+   ]
+  }
+ ]
+}

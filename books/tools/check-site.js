@@ -34,6 +34,11 @@
       is tried on every class box that the pages print: it reads each line back as code/uml_model.py wrote it.
       A diagram of several classes (rows of boxes with lines between them) is one that site/uml.js can draw,
       with its rows and its lines said in sentences: every diagram that the pages print is tried.
+   9. site/gates.js, the logic of Blk A1 floor 02: a block of type "gates" is one that the page can draw, said in
+      words too. A typed expression (a text blank with bool) has one width, every answer that it takes is the same
+      function of its inputs, within the gates that are allowed, and every trap is another function. The script
+      works out circuits, drawings and Karnaugh maps as code/logic_model.py does, and it places every circuit
+      that the pages print as the printed page has it.
    It stops with an error at the first difference. */
 'use strict';
 const fs = require('fs');
@@ -45,6 +50,7 @@ const fail = message => { console.error('FAILED: ' + message); process.exit(1); 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const SIMS = require(path.join(books, 'site', 'sims.js'));
 const UML = require(path.join(books, 'site', 'uml.js'));
+const GATES = require(path.join(books, 'site', 'gates.js'));
 
 const index = read('site/data/index.json');
 const flats = read('blueprint/flats.json').flats;
@@ -68,7 +74,7 @@ const listed = index.open.map(o => o.door.toLowerCase() + '.json').concat((index
 if (!same(dataFiles, listed)) fail('site/data holds ' + dataFiles.join(', ') + ' and index.json opens ' + listed.join(', '));
 
 // ---------- 4 and 5. blanks and words ----------
-const count = { steps: 0, rows: 0, progs: 0, blanks: 0, points: 0, traps: 0, owns: 0, picks: 0, umlLines: 0, umlBlocks: 0, classes: 0, objects: 0, names: 0, lines: 0, diagrams: 0 };
+const count = { steps: 0, rows: 0, progs: 0, blanks: 0, points: 0, traps: 0, owns: 0, picks: 0, umlLines: 0, umlBlocks: 0, classes: 0, objects: 0, names: 0, lines: 0, diagrams: 0, logicBlocks: 0, logicPictures: 0, expressions: 0 };
 function words(where, text, code) {
   if (typeof text !== 'string') fail(where + ': not text');
   if (/[\u2013\u2014]/.test(text)) fail(where + ': a long dash in "' + text + '"');
@@ -108,7 +114,7 @@ function runTogether(word, pieces) {
 }
 // a blank with code: true and uml: true is a line of a class box: a minus sign of any kind is the keyboard's, then as code
 const pageUml = s => pageCode(UML.plain(s));
-const formOf = f => f.exact ? pageExact : f.code ? (f.uml ? pageUml : pageCode) : pageText;
+const formOf = f => f.bool ? t => GATES.typed(f, t) : f.exact ? pageExact : f.code ? (f.uml ? pageUml : pageCode) : pageText;
 const pageItem = s => typeof s === 'string' && s !== '' && !/[\s,;\u2212]/.test(s);
 function field(where, f, guessOk) {
   count.blanks++;
@@ -164,6 +170,7 @@ function field(where, f, guessOk) {
       if (f.w !== 'line') fail(where + ': every line of a class box is typed into a box of one width, w: "line", so that the width says nothing about the line');
       f.a.concat([f.d]).forEach(a => { if (!UML.parse(a)) fail(where + ': "' + a + '" is taken as a right answer, and site/uml.js does not read it as a line of a class box'); });
     }
+    if (f.bool) expression(where, f);
     if (f.w != null && f.w !== 'long' && f.w !== 'wide' && f.w !== 'line') fail(where + ': w is long, wide, line or left out');
     if (f.w === 'line' && !f.uml) fail(where + ': the width "line" is for a line of a class box');
     f.a.forEach(a => { words(where + ' answer', a, true); if (form(a) !== a) fail(where + ': the page could never match the answer "' + a + '". Store it as "' + form(a) + '"'); });
@@ -171,6 +178,7 @@ function field(where, f, guessOk) {
   } else if (f.k === 'seq') {
     if (!Array.isArray(f.a) || !f.a.length || f.a.some(a => !pageItem(a))) fail(where + ': the answer is not a row of items that the page can match');
     if (f.set != null && f.set !== true) fail(where + ': set is true or left out');
+    if (f.bits != null && (f.bits !== true || f.set || f.or || ![2, 4, 8, 16].includes(f.a.length) || [f.a].concat((f.t || []).map(t => t.v)).some(row => row.some(x => x !== '0' && x !== '1')))) fail(where + ': bits is for a column of a truth table: 2, 4, 8 or 16 digits, each 0 or 1, in the order of the rows');
     if (f.or) {
       if (!Array.isArray(f.or) || !f.or.length || f.set || !f.d) fail(where + ': the other right rows need words for the answer that say when each is right, and a row whose order counts');
       f.or.forEach(row => { if (!Array.isArray(row) || !row.length || row.some(x => !pageItem(x)) || same(row.map(norm), f.a.map(norm))) fail(where + ': the other right row ' + JSON.stringify(row) + ' is the first one again, or the page could never match it'); });
@@ -213,7 +221,40 @@ function block(where, b) {
   else if (b.t === 'code') { if (!['python', 'java', 'text', 'file'].includes(b.lang)) fail(where + ': code in "' + b.lang + '"'); b.lines.forEach(l => words(where + ' code', l, true)); (b.mark || []).forEach(n => { if (!(n >= 1 && n <= b.lines.length)) fail(where + ': a marked line that is not there'); }); }
   else if (b.t === 'ul') b.items.forEach(x => words(where + ' item', x));
   else if (b.t === 'uml') umlBlock(where, b);
+  else if (b.t === 'gates') logicBlock(where, b);
   else fail(where + ': a block of kind "' + b.t + '"');
+}
+// a typed expression of logic: judged by its truth table, so the answers and the traps are tried as the page tries them
+function expression(where, f) {
+  const b = f.bool, allowed = ['vars', 'most', 'only'];
+  count.expressions++;
+  if (f.code || f.exact || f.uml) fail(where + ': an expression is bool and nothing else');
+  if (Object.keys(b).some(k => !allowed.includes(k)) || !/^[A-Z]{1,4}$/.test(b.vars)) fail(where + ': bool takes vars (one to four letters), most and only');
+  if (b.most != null && !(Number.isInteger(b.most) && b.most >= 0)) fail(where + ': most is a whole number of gates');
+  if (b.only && (!Array.isArray(b.only) || !b.only.length)) fail(where + ': only is a list of gates');
+  if (f.w !== 'wide') fail(where + ': every expression is typed into a box of one width, w: "wide", so that the width says nothing about it');
+  f.a.forEach(a => { const said = GATES.judgeTyped(f, a); if (!said.ok) fail(where + ': the page would turn down its own answer "' + a + '": ' + said.hint); });
+  (f.t || []).forEach(t => {
+    let read = true;
+    try { GATES.read(t.v, b.vars.split('')); } catch (e) { read = false; }
+    if (!read || GATES.same(t.v, f.a[0], b.vars)) fail(where + ': the trap "' + t.v + '" cannot be read, or it is right in every row');
+    if (f.t.some(u => u !== t && GATES.same(u.v, t.v, b.vars))) fail(where + ': the trap "' + t.v + '" has the same truth table as another one, so one of them would never show');
+  });
+}
+// a block of circuits, gates, truth tables, Karnaugh maps or human gates: one that site/gates.js can draw, with a name
+// and with its content in sentences for a reader who cannot see it. A truth table is a table, and is read as one
+function logicBlock(where, b) {
+  try { GATES.check(b); } catch (e) { fail(where + ': ' + e.message); }
+  b.items.forEach((it, i) => {
+    const at = where + ', picture ' + (i + 1);
+    if (it.cap) words(at + ' label', it.cap);
+    words(at + ' name', GATES.label(it));
+    GATES.inWords(it).forEach(line => words(at + ' in words', line));
+    if (it.p !== 'truth' && !GATES.inWords(it).length) fail(at + ': the picture is not said in words');
+    Object.keys(it.words || {}).forEach(w => words(at + ' words', it.words[w]));
+    count.logicPictures++;
+  });
+  count.logicBlocks++;
 }
 // a block of class boxes, object boxes, names with their objects, single lines, or diagrams of several classes: one
 // that site/uml.js can draw, with a name for a screen reader, and the arrows or the lines between boxes in sentences
@@ -759,6 +800,53 @@ const CHART = require(path.join(books, 'site', 'chart.js'));
   console.log(`site/uml.js draws the class boxes that the pages print and reads their lines as code/uml_model.py writes them: ${seen.lines} lines of ${seen.boxes} boxes in ${seen.files} flats of Blk B3, and ${seen.refused} planted mistakes refused · ${seen.diagrams} diagrams of several classes with ${seen.links} lines between their boxes`);
 }
 
+// ---------- 9. site/gates.js against code/logic_model.py and the printed pages ----------
+{
+  const want = JSON.parse(execFileSync('python3', [path.join(books, 'code', 'logic_model.py'), '--site'], { encoding: 'utf8', maxBuffer: 1 << 26 }));
+  const whole = v => Math.floor(v * 100 + 0.5), row = v => v.map(whole).join(' '), named = o => Object.keys(o).sort().map(k => k + ':' + row(o[k])).join(',');
+  const line = p => [row([p.w, p.h]), named(p.in), named(p.out), Object.keys(p.g).sort().map(n => n + ':' + p.g[n].kind + p.g[n].n + ' ' + row([p.g[n].x, p.g[n].y, p.g[n].w, p.g[n].h])).join(','),
+    Object.keys(p.wires).sort().map(s => s + ':' + p.wires[s].map(q => row([].concat(q[0], q[1]))).sort().join('/')).join(','), p.dots.map(row).sort().join('/'), p.cross.map(row).sort().join('/'), named(p.spots)].join(';');
+  want.circuits.forEach(([c, drawn]) => { if (line(GATES.place(c)) !== drawn) fail('site/gates.js places the circuit ' + GATES.words(GATES.treeOf(c, 'Q')) + ' in another way than code/logic_model.py'); });
+  want.maps.forEach(x => {
+    const m = GATES.kmap(x.in, x.on), got = { map: m, best: GATES.best(x.in, x.on), simplest: GATES.simplest(x.in, x.on).map(GATES.words), large: GATES.groupsOf(x.in, x.on), judge: GATES.judge(x.in, x.on, x.groups).map(f => [f.what, f.group, f.cells]), pieces: x.groups.filter(g => GATES.termOf(x.in, g)).map(g => GATES.pieces(m, g)) };
+    Object.keys(got).forEach(k => { if (!same(got[k], x[k])) fail('site/gates.js, map of ' + x.in + ' with 1 in the rows ' + x.on.join(', ') + ': ' + k + ' is ' + JSON.stringify(got[k]) + ' and the model has ' + JSON.stringify(x[k])); });
+  });
+  want.texts.forEach(([t, out, n]) => { let got; try { got = GATES.words(GATES.read(t, 'ABCD')); } catch (e) { got = 'NO: ' + e.message; } if (got !== out || (n !== null && GATES.gates(GATES.read(t, 'ABCD')) !== n)) fail('site/gates.js reads "' + t + '" as "' + got + '", and the model as "' + out + '"'); });
+  // what the pages print: a circuit that stands in typeset/gen with its places (at), and a map with its groups (parts)
+  const seen = { circuits: 0, maps: 0 };
+  const walk = (x, at) => {
+    if (Array.isArray(x)) { x.forEach((v, i) => walk(v, at + '[' + i + ']')); return; }
+    if (!x || typeof x !== 'object') return;
+    if (x.g && x.out && x.at && x.at.wires) {
+      const it = Object.assign({ p: 'circuit' }, x); delete it.at;
+      try { GATES.check({ t: 'gates', items: [it] }); } catch (e) { fail('typeset/gen/' + at + ': ' + e.message); }
+      if (line(GATES.place(it)) !== line(x.at)) fail('typeset/gen/' + at + ': the page prints this circuit in another way than the site draws it');
+      seen.circuits++;
+      return;
+    }
+    if (x.side && x.top && x.cells && x.groups) {
+      x.groups.forEach(g => { if (!same(GATES.pieces(x, g.cells), g.parts)) fail('typeset/gen/' + at + ': the group of the cells ' + g.cells.join(', ') + ' is drawn in another way on the site'); });
+      seen.maps++;
+      return;
+    }
+    Object.keys(x).forEach(k => walk(x[k], at + '.' + k));
+  };
+  fs.readdirSync(path.join(books, 'typeset', 'gen')).filter(f => /^a1-02.*\.json$/.test(f)).forEach(f => walk(read('typeset/gen/' + f), f.replace('.json', '')));
+  // data that is not sound is refused
+  const ok = { p: 'circuit', in: ['A', 'B'], g: { 1: ['AND', 'A', 'B'] }, out: { Q: '1' } };
+  [[{}, 'a block without items'], [{ items: [{ p: 'lamp' }] }, 'a kind that is not known'], [{ items: [Object.assign({}, ok, { g: { 1: ['AND', 'A', '2'], 2: ['NOT', '1'] } })] }, 'a circuit that runs in a ring'],
+    [{ items: [Object.assign({}, ok, { g: { 1: ['NOT', 'A', 'B'] } })] }, 'a NOT gate with two inputs'], [{ items: [Object.assign({}, ok, { in: ['A', 'B', 'C'] })] }, 'an input that leads nowhere'], [{ items: [Object.assign({}, ok, { ask: ['P'] })] }, 'a box on a wire that is not there'],
+    [{ items: [Object.assign({}, ok, { values: { A: 2 } })] }, 'a value that is not 0 or 1'], [{ items: [{ p: 'truth', in: ['A'], cols: ['Q'], rows: [[1, 0], [0, 1]] }] }, 'a truth table out of order'],
+    [{ items: [Object.assign({ p: 'map', groups: [{ cells: [0, 3] }] }, GATES.kmap('AB', [0, 3]))] }, 'a group that is not one block'], [{ items: [Object.assign({ p: 'map' }, GATES.kmap('ABC', [0]), { cols: ['00', '01', '10', '11'] })] }, 'a map in the wrong order'],
+    [{ items: [{ p: 'players', row: [{ name: 'P', sees: ['A'], flag: 1 }] }] }, 'a player who watches nobody']].forEach(([b, what]) => {
+    let refused = false;
+    try { GATES.check(Object.assign({ t: 'gates' }, b)); } catch (e) { refused = true; }
+    if (!refused) fail('site/gates.js takes ' + what + ' for a picture that it can draw');
+  });
+  GATES.check({ t: 'gates', items: [ok] });
+  console.log(`site/gates.js works as code/logic_model.py does: ${want.circuits.length} circuits placed alike, ${want.maps.length} Karnaugh maps grouped and judged alike, ${want.texts.length} texts read alike; the pages print ${seen.circuits} circuits and ${seen.maps} maps that the site draws in the same way`);
+}
+
 // ---------- 7. the fresh questions ----------
 const FRESH = require(path.join(__dirname, 'fresh-all.js'));
 const marking = Object.assign({}, count);   // what sections 2 to 4 counted, before the fresh questions add theirs
@@ -959,4 +1047,5 @@ for (const code of FRESH.flats().filter(c => !ONLY.length || ONLY.includes(c))) 
 }
 console.log(`site/fresh.js agrees with the printed code: ${freshCount.questions} fresh questions of ${freshCount.kinds} kinds in ${freshCount.flats} flats, ${freshCount.blanks} blanks (${freshCount.own} rows of the learner's own), each answered again by tools/fresh_answers.py`);
 console.log(`All the site's data agrees with the plans: ${index.open.length} flats, ${(index.parties || []).length} ${(index.parties || []).length === 1 ? 'party' : 'parties'}, ${marking.blanks} blanks (${marking.picks} choices, ${marking.owns} rows of the learner's own), ${marking.points} points, ${marking.traps} traps.` +
-  (count.umlBlocks ? ` Class diagrams: ${count.umlBlocks} blocks (${count.classes} class boxes, ${count.objects} objects, ${count.names} pictures of names and objects, ${count.lines} single lines, ${count.diagrams} diagrams of several classes), and ${count.umlLines} typed lines of a class box.` : ''));
+  (count.umlBlocks ? ` Class diagrams: ${count.umlBlocks} blocks (${count.classes} class boxes, ${count.objects} objects, ${count.names} pictures of names and objects, ${count.lines} single lines, ${count.diagrams} diagrams of several classes), and ${count.umlLines} typed lines of a class box.` : '') +
+  (count.logicBlocks || count.expressions ? ` Logic: ${count.logicPictures} pictures and tables in ${count.logicBlocks} blocks, and ${count.expressions} typed expressions.` : ''));

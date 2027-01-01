@@ -440,6 +440,10 @@
   } else {
     range(flats.len()).map(i => { let f = flats.at(i); (plate: door-no(f), head: two-digit(f.flat), short: p.short.at(f.code), hl: f.hl, at: (i,), teaches: f.title.split(":").first()) })
   }
+  // with more than six units the columns of the key plan are narrower, so that the names beside them keep their room
+  let many = units.len() > 6
+  // a total of five figures is printed with its comma
+  let total(n) = if type(n) == int and n >= 10000 { str(calc.quo(n, 1000)) + "," + ("00" + str(calc.rem(n, 1000))).slice(-3) } else { n }
   let qs = p.questions
   let sum(key) = qs.fold(0, (n, x) => n + x.at(key))
   // a floor whose flats are all HL only has no question for SL: its party is one paper, for HL
@@ -532,7 +536,7 @@
         ..qs.map(x => ([*#x.q*], form(x.form), tx(x.mixes), tx(x.checks), plates(x.from), ..if one-paper or hl-paper { ([#(x.sl + x.hl)],) } else { (if x.sl > 0 [#x.sl] else [], if x.hl > 0 [#x.hl] else []) })).flatten())
     }
     v(-1.5mm)
-    align(right, text(size: 8.8pt)[#if hl-paper [HL only *#sum("hl") marks*, about #p.time.hl #h(5pt)·#h(5pt) boxes with a thick edge: *#p.box_totals.all*] else if one-paper [SL and HL *#sum("sl") marks*, about #p.time.sl #h(5pt)·#h(5pt) boxes with a thick edge: *#p.box_totals.sl*] else [SL *#sum("sl") marks*, about #p.time.sl #h(5pt)·#h(5pt) HL *#(sum("sl") + sum("hl")) marks*, about #p.time.hl #h(5pt)·#h(5pt) boxes with a thick edge: *#p.box_totals.sl* for SL, *#p.box_totals.all* for HL]])
+    align(right, text(size: 8.8pt)[#if hl-paper [HL only *#sum("hl") marks*, about #p.time.hl #h(5pt)·#h(5pt) boxes with a thick edge: *#total(p.box_totals.all)*] else if one-paper [SL and HL *#sum("sl") marks*, about #p.time.sl #h(5pt)·#h(5pt) boxes with a thick edge: *#total(p.box_totals.sl)*] else [SL *#sum("sl") marks*, about #p.time.sl #h(5pt)·#h(5pt) HL *#(sum("sl") + sum("hl")) marks*, about #p.time.hl #h(5pt)·#h(5pt) boxes with a thick edge: *#total(p.box_totals.sl)* for SL, *#total(p.box_totals.all)* for HL]])
     grid(columns: (1fr, 1fr), column-gutter: 8mm, align: (left + top, left + top),
       {
         sec(if whole [The block] else [The floor], if whole [what each floor holds] else [what each flat holds])
@@ -543,7 +547,7 @@
           ..units.map(u => (miniplate(u.plate), [#u.teaches#if u.hl and not hl-paper [ #hl-tag]], [#u.at.fold(0, (n, i) => n + pool.at(i).pages)], [#u.at.fold(0, (n, i) => n + marks-of(maps.at(i)))])).flatten(),
           miniplate[PARTY], [the mixed review], [#p.pages], [#(sum("sl") + sum("hl"))])
         sec([Knock next door], if whole [the ten doors in this block] else [the ten doors on this floor])
-        table(columns: (1fr,) + (9mm,) * units.len(), align: (left + horizon,) + (center + horizon,) * units.len(), inset: (x: 4pt, y: 2.1pt), stroke: lines,
+        table(columns: (1fr,) + (if many { 5.5mm } else { 9mm },) * units.len(), align: (left + horizon,) + (center + horizon,) * units.len(), inset: (x, y) => (x: if many and x > 0 { 1pt } else { 4pt }, y: 2.1pt), stroke: lines,
           ..thead([who lives there], ..units.map(u => [#u.head])),
           ..registers.doors.enumerate().map(((i, d)) => ([#miniplate("#" + two-digit(i + 1)) #h(2pt) #d.who],
             ..units.map(u => if u.at.any(k => maps.at(k).doors.any(x => x.door == i + 1)) { dot } else { nodot }))).flatten())
@@ -552,7 +556,7 @@
         sec([The forms], [how often each kind is asked])
         set text(size: 8.6pt)
         set par(leading: 0.45em)
-        table(columns: (1fr,) + (8.4mm,) * units.len() + (11mm,), align: (left + horizon,) + (center + horizon,) * (units.len() + 1), inset: (x: 4pt, y: 2.1pt), stroke: lines,
+        table(columns: (1fr,) + (if many { 5.1mm } else { 8.4mm },) * units.len() + (if many { 9mm } else { 11mm },), align: (left + horizon,) + (center + horizon,) * (units.len() + 1), inset: (x, y) => (x: if many and x > 0 { 1pt } else { 4pt }, y: 2.1pt), stroke: lines,
           ..thead(if whole [on floor] else [in flat], ..units.map(u => [#u.head]), [party]),
           ..registers.forms.map(fm => {
             let count(list) = list.filter(x => x.form == fm.name).len()

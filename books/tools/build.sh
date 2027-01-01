@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the two samples and the booklets of Blk B2, floors 01 to 05, of Blk B1, floor 01, and of Blk B3, floors 01 and 02, from their sources.
+# Builds the two samples and the booklets of Blk A1, floor 01, of Blk B1, floor 01, of Blk B2, floors 01 to 05, and of Blk B3, floors 01 and 02, from their sources.
 #   sh books/tools/build.sh
 # Needs: Node, Python 3, a JDK (for the Java run), Typst 0.15, curl and sha256sum.
 set -e
@@ -16,6 +16,7 @@ python3 code/make_a1_0106_data.py       # flat A1.1.6: the rounds of the water r
 python3 code/make_a1_0107_data.py       # flat A1.1.7: the ring and the row of players, two jobs on two devices, the price list, a card that wears out, each checked against film_store.py
 python3 code/make_a1_0108_data.py       # flat A1.1.8: the rows of caps and their calls in runs, the ropes in averages and steps, and the numbers of the questions, from shout.py
 python3 code/make_a1_0109_data.py       # flat A1.1.9: who looks after each layer when a court or a computer is rented, and the week of a page with one busy hour, from rent.py
+python3 code/make_a1_01_party_data.py   # the block party of A1.1: the frames, the line from the tent, the discs and the three steps in the laptop, each checked against live_show.py
 python3 code/make_a1_0304_data.py       # checks the numbers of flat A1.3.4 against its model
 python3 code/make_b2_0101_data.py       # flat B2.1.1: runs the printed listings in Python and in Java
 python3 code/make_b2_0102_data.py       # flat B2.1.2: runs the printed listings and cuts the lines of the chat
@@ -70,6 +71,7 @@ build sample-a1 sample/same-same-but-different-sample-flat-a1-0304
 
 # The booklet of a floor: cover, block page, guide, every flat, the block party, the key plans.
 mkdir -p booklets
+build floor-a1-01 booklets/same-same-but-different-blk-a1-floor-01
 build floor-b2-01 booklets/same-same-but-different-blk-b2-floor-01
 build floor-b2-02 booklets/same-same-but-different-blk-b2-floor-02
 build floor-b2-03 booklets/same-same-but-different-blk-b2-floor-03
@@ -80,7 +82,7 @@ build floor-b3-01 booklets/same-same-but-different-blk-b3-floor-01
 build floor-b3-02 booklets/same-same-but-different-blk-b3-floor-02
 
 # the pages against the plan: pages, questions, marks, doors, letters, and the block party
-node tools/check-pages.js typeset/sample.typ typeset/sample-a1.typ typeset/floor-b2-01.typ typeset/floor-b2-02.typ typeset/floor-b2-03.typ typeset/floor-b2-04.typ typeset/floor-b2-05.typ typeset/floor-b1-01.typ typeset/floor-b3-01.typ typeset/floor-b3-02.typ
+node tools/check-pages.js typeset/sample.typ typeset/sample-a1.typ typeset/floor-a1-01.typ typeset/floor-b2-01.typ typeset/floor-b2-02.typ typeset/floor-b2-03.typ typeset/floor-b2-04.typ typeset/floor-b2-05.typ typeset/floor-b1-01.typ typeset/floor-b3-01.typ typeset/floor-b3-02.typ
 
 # the site's marking data against the plans, and the sorts that the site runs against the printed Python
 node tools/check-site.js
