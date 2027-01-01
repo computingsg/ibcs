@@ -138,6 +138,7 @@ for (const file of maps) {
        A top floor with one flat has nothing to mix: its party is the mixed review of the whole block. Its questions
        may draw on any flat of the block, and they draw on that one flat and on every floor.
        (A first floor with one flat, as in Blk A3, is not decided: its party has no plan yet.)
+       A floor whose flats are all HL only has a party for HL: one paper, with no question and no boxes for SL.
        A plan holds no answers. tools/check-site.js adds up the boxes with a thick edge in the site's data and
        compares them with box_totals here. */
 const partyDir = path.join(books, 'blueprint', 'parties');
@@ -154,6 +155,7 @@ for (const file of partyFiles) {
   must(p.pages === 2, at + 'a block party has two pages');
   const whole = floor.length === 1 && !flats.some((f) => f.block === block && f.floor > +floorNo);
   const pool = whole ? flats.filter((f) => f.block === block) : floor;
+  const hlPaper = pool.every((f) => f.hl);
   const storeys = [...new Set(pool.map((f) => f.floor))];
   const floorMaps = new Map();
   for (const f of pool) {
@@ -176,7 +178,8 @@ for (const file of partyFiles) {
   }
   const firstHl = qs.findIndex((q) => q.sl === 0);
   must(firstHl === -1 || qs.slice(firstHl).every((q) => q.sl === 0), at + 'the questions for SL come first');
-  must(qs.some((q) => q.sl > 0), at + 'a party has questions for SL');
+  if (hlPaper) must(qs.every((q) => q.sl === 0), at + 'a floor of HL flats has no question for SL');
+  else must(qs.some((q) => q.sl > 0), at + 'a party has questions for SL');
   if (pool.some((f) => f.hl)) must(qs.some((q) => q.hl > 0), at + `a ${whole ? 'block' : 'floor'} with HL flats needs a question for HL`);
   for (const f of floor) must(qs.some((q) => q.from.includes(f.code)), at + `no question draws on flat ${f.code}`);
   if (whole) for (const n of storeys) must(qs.some((q) => q.from.some((c) => (pool.find((f) => f.code === c) || {}).floor === n)), at + `no question draws on floor ${n} of the block`);
@@ -190,8 +193,8 @@ for (const file of partyFiles) {
   must(p.time.hl === minutes(slMarks + hlMarks), at + `${slMarks + hlMarks} marks for HL take ${minutes(slMarks + hlMarks)}`);
   // the self-check: enough boxes that their total gives no answer away
   const boxes = (key) => qs.reduce((n, q) => n + q.boxes[key], 0);
-  must(boxes('sl') >= 4, at + 'SL needs at least four boxes with a thick edge');
-  must(Number.isInteger(p.box_totals.sl) && Number.isInteger(p.box_totals.all) && p.box_totals.sl > 0 && (boxes('hl') === 0 ? p.box_totals.all === p.box_totals.sl : p.box_totals.all > p.box_totals.sl),
+  must(boxes(hlPaper ? 'hl' : 'sl') >= 4, at + `${hlPaper ? 'HL' : 'SL'} needs at least four boxes with a thick edge`);
+  must(Number.isInteger(p.box_totals.sl) && Number.isInteger(p.box_totals.all) && (hlPaper ? p.box_totals.sl === 0 : p.box_totals.sl > 0) && (boxes('hl') === 0 ? p.box_totals.all === p.box_totals.sl : p.box_totals.all > p.box_totals.sl),
     at + 'the totals of the boxes are missing');
   // wrong ideas that come back are wrong ideas of that flat, word for word
   const here = (c) => { const q = /^Q(\d+)$/.exec(c); return q && +q[1] >= 1 && +q[1] <= qs.length; };

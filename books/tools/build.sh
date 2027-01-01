@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the two samples and the booklets of Blk B2, floors 01 to 05, and of Blk B1, floor 01, from their sources.
+# Builds the two samples and the booklets of Blk B2, floors 01 to 05, of Blk B1, floor 01, and of Blk B3, floors 01 and 02, from their sources.
 #   sh books/tools/build.sh
 # Needs: Node, Python 3, a JDK (for the Java run), Typst 0.15, curl and sha256sum.
 set -e
@@ -48,6 +48,7 @@ python3 code/make_b3_0202_data.py       # flat B3.2.2: the technician's round in
 python3 code/make_b3_0203_data.py       # flat B3.2.3: the abstract Machine in both languages with the family diagram, what each language refuses and when, four compiler messages, the sticker machine, the money boxes and the interface of the torch
 python3 code/make_b3_0204_data.py       # flat B3.2.4: a coin box in every machine, machines in a row, and six small worlds, in Python and Java
 python3 code/make_b3_0205_data.py       # flat B3.2.5: the ledger, the workshop and the claw's watchers with their diagram, the worked runs and the runs of the questions in both languages, and the count of lines of the program in the Relak corner
+python3 code/make_b3_02_party_data.py   # the block party of B3.2: the diagram of next year, the last night watched line by line and three evenings of closing time, in both languages
 sh tools/get-fonts.sh                   # the open fonts, checked by checksum
 
 # The plans are read from blueprint/, so the root of every Typst run is the books folder.
@@ -67,9 +68,10 @@ build floor-b2-04 booklets/same-same-but-different-blk-b2-floor-04
 build floor-b2-05 booklets/same-same-but-different-blk-b2-floor-05
 build floor-b1-01 booklets/same-same-but-different-blk-b1-floor-01
 build floor-b3-01 booklets/same-same-but-different-blk-b3-floor-01
+build floor-b3-02 booklets/same-same-but-different-blk-b3-floor-02
 
 # the pages against the plan: pages, questions, marks, doors, letters, and the block party
-node tools/check-pages.js typeset/sample.typ typeset/floor-b2-01.typ typeset/floor-b2-02.typ typeset/floor-b2-03.typ typeset/floor-b2-04.typ typeset/floor-b2-05.typ typeset/floor-b1-01.typ typeset/floor-b3-01.typ
+node tools/check-pages.js typeset/sample.typ typeset/floor-b2-01.typ typeset/floor-b2-02.typ typeset/floor-b2-03.typ typeset/floor-b2-04.typ typeset/floor-b2-05.typ typeset/floor-b1-01.typ typeset/floor-b3-01.typ typeset/floor-b3-02.typ
 
 # the site's marking data against the plans, and the sorts that the site runs against the printed Python
 node tools/check-site.js

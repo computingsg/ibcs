@@ -1,0 +1,217 @@
+{
+ "diagram": {
+  "rows": [
+   [
+    "Row",
+    "Machine",
+    "CoinBox"
+   ],
+   [
+    "Ride",
+    "Claw",
+    "Chair",
+    "Weigher",
+    "Roll"
+   ]
+  ],
+  "boxes": {
+   "Row": {
+    "name": "Row",
+    "abstract": false,
+    "attrs": [],
+    "ops": [],
+    "bare": true
+   },
+   "Machine": {
+    "name": "Machine",
+    "abstract": true,
+    "attrs": [],
+    "ops": [],
+    "bare": true
+   },
+   "CoinBox": {
+    "name": "CoinBox",
+    "abstract": false,
+    "attrs": [],
+    "ops": [],
+    "bare": true
+   },
+   "Ride": {
+    "name": "Ride",
+    "abstract": false,
+    "attrs": [],
+    "ops": [],
+    "bare": true
+   },
+   "Claw": {
+    "name": "Claw",
+    "abstract": false,
+    "attrs": [],
+    "ops": [],
+    "bare": true
+   },
+   "Chair": {
+    "name": "Chair",
+    "abstract": false,
+    "attrs": [],
+    "ops": [],
+    "bare": true
+   },
+   "Weigher": {
+    "name": "Weigher",
+    "abstract": false,
+    "attrs": [],
+    "ops": [],
+    "bare": true
+   },
+   "Roll": {
+    "name": "Roll",
+    "abstract": false,
+    "attrs": [],
+    "ops": [],
+    "bare": true
+   }
+  },
+  "links": [
+   {
+    "kind": "association",
+    "from": "Row",
+    "to": "Machine",
+    "mult": [
+     null,
+     "0..*"
+    ],
+    "label": "A"
+   },
+   {
+    "kind": "composition",
+    "from": "Machine",
+    "to": "CoinBox",
+    "mult": [
+     null,
+     "1"
+    ]
+   },
+   {
+    "kind": "association",
+    "from": "Ride",
+    "to": "Machine",
+    "to-at": 0.5,
+    "from-at": 0.5,
+    "bend": 0.52
+   },
+   {
+    "kind": "association",
+    "from": "Claw",
+    "to": "Machine",
+    "to-at": 0.5,
+    "from-at": 0.5,
+    "bend": 0.52
+   },
+   {
+    "kind": "association",
+    "from": "Chair",
+    "to": "Machine",
+    "to-at": 0.5,
+    "from-at": 0.5,
+    "bend": 0.52
+   },
+   {
+    "kind": "association",
+    "from": "Weigher",
+    "to": "Machine",
+    "to-at": 0.5,
+    "from-at": 0.5,
+    "bend": 0.52,
+    "label": "B"
+   },
+   {
+    "kind": "association",
+    "from": "Weigher",
+    "to": "Roll",
+    "mult": [
+     null,
+     "1"
+    ],
+    "label": "C"
+   }
+  ]
+ },
+ "night": [
+  "row = Row()",
+  "claw = Workshop.build(\"claw\", \"M2\")",
+  "chair = Workshop.build(\"chair\", \"M3\")",
+  "row.add(claw)",
+  "row.add(chair)",
+  "row.add(Workshop.build(\"ride\", \"M1\"))",
+  "chair.insert_coin()",
+  "Ledger.get().write(row.collect())",
+  "claw.insert_coin()",
+  "chair.insert_coin()",
+  "chair.insert_coin()",
+  "row.remove(chair)",
+  "lorry = Row()",
+  "lorry.add(chair)",
+  "Ledger.get().write(row.collect())",
+  "Ledger.get().write(lorry.collect())"
+ ],
+ "in_java": [
+  "Row row = new Row();",
+  "chair.insertCoin();",
+  "Machine claw = Workshop.build(\"claw\", \"M2\");"
+ ],
+ "sheet": [
+  "Row",
+  "Ride",
+  "Claw",
+  "Chair",
+  "plain",
+  "CoinBox",
+  "Workshop",
+  "Ledger"
+ ],
+ "rows": [
+  8,
+  11,
+  14,
+  15,
+  16
+ ],
+ "first": [
+  0,
+  0,
+  1
+ ],
+ "last_coin": 11,
+ "handed": 16,
+ "py_close": [
+  "def close_day(self):",
+  "    book = Ledger.get()",
+  "    for m in self.__machines:",
+  "        book.write(m.get_coins())",
+  "    return book.get_total()"
+ ],
+ "jv_close": "book.write(m.getCoins());",
+ "evenings": [
+  5,
+  4,
+  6
+ ],
+ "evening_one": {
+  "should": 5,
+  "says": 5
+ },
+ "ideas": [
+  "abstract class",
+  "aggregation",
+  "composition",
+  "factory",
+  "inheritance",
+  "observer",
+  "overloading",
+  "overriding",
+  "singleton"
+ ],
+ "word": "weigher",
+ "tickets": 50
+}

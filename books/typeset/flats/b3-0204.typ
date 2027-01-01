@@ -184,7 +184,7 @@
       {
         part("a", m: 1)[Line 3 prints #blank(w: 7mm) #blank(w: 14mm)]
         part("b", m: 1)[No line calls `remove()`. Line #blank(w: 7mm) emptied the row: `mine` is the row’s own #blank(w: 16mm).]
-        part("c", m: 2)[What should a safe `labels()` hand out, and why can line 2 then do no harm? #lines(2, gap: 6.2mm)]
+        part("c", m: 2)[What should a safe `labels()` hand out, and why can the gecko then do no harm? #lines(2, gap: 6.2mm)]
       }))
 ]
 #Q(5, parts: true)[
@@ -200,7 +200,7 @@
       },
       {
         part("a", m: 1)[Line #D.q5.use.len() prints #blank(w: 7mm) #blank(w: 7mm)]
-        part("b", m: 1)[One statement outside the classes can now take every coin: #blank(w: 34mm)]
+        part("b", m: 1)[One statement can now take every coin and ask no machine: #blank(w: 34mm)]
         part("c", m: 1)[Between `Machine` and `CoinBox`, the diagram now needs a #h(1mm) #tick-box #h(1mm) filled #h(2mm) #tick-box #h(1mm) hollow #h(1mm) diamond.]
         part("d", m: 1)[Like that also can? One thing that the collector can do now and could not do before: #lines(1, gap: 6.4mm)]
       }))

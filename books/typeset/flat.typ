@@ -440,7 +440,9 @@
   }
   let qs = p.questions
   let sum(key) = qs.fold(0, (n, x) => n + x.at(key))
-  let sl-last = qs.filter(x => x.sl > 0).last().q
+  // a floor whose flats are all HL only has no question for SL: its party is one paper, for HL
+  let hl-paper = qs.all(x => x.sl == 0)
+  let sl-last = if hl-paper { none } else { qs.filter(x => x.sl > 0).last().q }
   // a floor with no HL flat has no question for HL only: its party is one paper for both levels
   let one-paper = qs.all(x => x.hl == 0)
   let hl-only = box(fill: ink, radius: 1.6pt, inset: (x: 3.6pt, y: 1.5pt), baseline: 16%, cond([HL ONLY], weight: 700, size: 6.9pt, fill: white, track: 0.07em))
@@ -465,7 +467,7 @@
         v(-7pt)
         text(weight: 700, size: 23pt, tracking: -0.01em, p.title)
         v(-10pt)
-        [#miniplate(p.door) #h(3pt) #cond([#if one-paper [SL and HL: #qs.len() questions, about #p.time.sl] else [SL: questions 1 to #sl-last, about #p.time.sl#sep;HL: all #qs.len(), about #p.time.hl]#sep#if p.has_code [Python and Java] else [no code]], weight: 500, size: 8.4pt, fill: soft-ink, track: 0.02em)]
+        [#miniplate(p.door) #h(3pt) #cond([#if hl-paper [HL only: #qs.len() questions, about #p.time.hl] else if one-paper [SL and HL: #qs.len() questions, about #p.time.sl] else [SL: questions 1 to #sl-last, about #p.time.sl#sep;HL: all #qs.len(), about #p.time.hl]#sep#if p.has_code [Python and Java] else [no code]], weight: 500, size: 8.4pt, fill: soft-ink, track: 0.02em)]
       })
     v(-1.5mm)
     bunting
@@ -475,7 +477,7 @@
   let Q(n, body, parts: true) = {
     let m = qs.at(n - 1)
     qn.update(n - 1)
-    q(f: m.form, m: if parts { none } else { m.sl + m.hl }, bug: m.at("bug", default: false), tail: if m.sl == 0 { hl-only } else { none },
+    q(f: m.form, m: if parts { none } else { m.sl + m.hl }, bug: m.at("bug", default: false), tail: if m.sl == 0 and not hl-paper { hl-only } else { none },
       [#plan((t: "q", party: code, q: n, marks: m.sl + m.hl, own: not parts))#body])
   }
   let party-pages(body) = {
@@ -490,7 +492,7 @@
       window(u.plate, w: w, h: h)
       v(-2.4mm)
       set par(leading: 0.4em)
-      text(font: "Fira Sans", stretch: 75%, size: 7.4pt, fill: soft-ink)[#u.short#if u.hl [ #hl-tag]]
+      text(font: "Fira Sans", stretch: 75%, size: 7.4pt, fill: soft-ink)[#u.short#if u.hl and not hl-paper [ #hl-tag]]
     }))
   let qr(width: 13.5mm) = image("art/qr-" + file + ".svg", width: width, alt: "QR code that opens the answers of this block party")
   // the first flat of the next floor up
@@ -522,13 +524,13 @@
     {
       set text(size: 8.8pt)
       set par(leading: 0.45em)
-      table(columns: (8mm, 33mm, 1fr, 1.08fr, 27mm) + if one-paper { (13mm,) } else { (9mm, 9mm) }, align: (center + horizon, left + horizon, left + horizon, left + horizon, left + horizon, center + horizon, center + horizon), inset: (x: 4pt, y: 3.4pt),
+      table(columns: (8mm, 33mm, 1fr, 1.08fr, 27mm) + if one-paper or hl-paper { (13mm,) } else { (9mm, 9mm) }, align: (center + horizon, left + horizon, left + horizon, left + horizon, left + horizon, center + horizon, center + horizon), inset: (x: 4pt, y: 3.4pt),
         stroke: lines,
-        ..thead([Q], [the learner must], [what is mixed], [what it checks], [it draws on], ..if one-paper { ([marks],) } else { ([SL], [HL]) }),
-        ..qs.map(x => ([*#x.q*], form(x.form), tx(x.mixes), tx(x.checks), plates(x.from), ..if one-paper { ([#x.sl],) } else { (if x.sl > 0 [#x.sl] else [], if x.hl > 0 [#x.hl] else []) })).flatten())
+        ..thead([Q], [the learner must], [what is mixed], [what it checks], [it draws on], ..if one-paper or hl-paper { ([marks],) } else { ([SL], [HL]) }),
+        ..qs.map(x => ([*#x.q*], form(x.form), tx(x.mixes), tx(x.checks), plates(x.from), ..if one-paper or hl-paper { ([#(x.sl + x.hl)],) } else { (if x.sl > 0 [#x.sl] else [], if x.hl > 0 [#x.hl] else []) })).flatten())
     }
     v(-1.5mm)
-    align(right, text(size: 8.8pt)[#if one-paper [SL and HL *#sum("sl") marks*, about #p.time.sl #h(5pt)·#h(5pt) boxes with a thick edge: *#p.box_totals.sl*] else [SL *#sum("sl") marks*, about #p.time.sl #h(5pt)·#h(5pt) HL *#(sum("sl") + sum("hl")) marks*, about #p.time.hl #h(5pt)·#h(5pt) boxes with a thick edge: *#p.box_totals.sl* for SL, *#p.box_totals.all* for HL]])
+    align(right, text(size: 8.8pt)[#if hl-paper [HL only *#sum("hl") marks*, about #p.time.hl #h(5pt)·#h(5pt) boxes with a thick edge: *#p.box_totals.all*] else if one-paper [SL and HL *#sum("sl") marks*, about #p.time.sl #h(5pt)·#h(5pt) boxes with a thick edge: *#p.box_totals.sl*] else [SL *#sum("sl") marks*, about #p.time.sl #h(5pt)·#h(5pt) HL *#(sum("sl") + sum("hl")) marks*, about #p.time.hl #h(5pt)·#h(5pt) boxes with a thick edge: *#p.box_totals.sl* for SL, *#p.box_totals.all* for HL]])
     grid(columns: (1fr, 1fr), column-gutter: 8mm, align: (left + top, left + top),
       {
         sec(if whole [The block] else [The floor], if whole [what each floor holds] else [what each flat holds])
@@ -536,7 +538,7 @@
         set par(leading: 0.45em)
         table(columns: (if whole { 16mm } else { 13mm }, 1fr, 10mm, 11mm), align: (left + horizon, left + horizon, center + horizon, center + horizon), inset: (x: 4pt, y: 2.8pt), stroke: lines,
           ..thead(if whole [floor] else [flat], [what it teaches], [pages], [marks]),
-          ..units.map(u => (miniplate(u.plate), [#u.teaches#if u.hl [ #hl-tag]], [#u.at.fold(0, (n, i) => n + pool.at(i).pages)], [#u.at.fold(0, (n, i) => n + marks-of(maps.at(i)))])).flatten(),
+          ..units.map(u => (miniplate(u.plate), [#u.teaches#if u.hl and not hl-paper [ #hl-tag]], [#u.at.fold(0, (n, i) => n + pool.at(i).pages)], [#u.at.fold(0, (n, i) => n + marks-of(maps.at(i)))])).flatten(),
           miniplate[PARTY], [the mixed review], [#p.pages], [#(sum("sl") + sum("hl"))])
         sec([Knock next door], if whole [the ten doors in this block] else [the ten doors on this floor])
         table(columns: (1fr,) + (9mm,) * units.len(), align: (left + horizon,) + (center + horizon,) * units.len(), inset: (x: 4pt, y: 2.1pt), stroke: lines,
@@ -574,6 +576,6 @@
     body
   }
 
-  (P: p + (colour: c, flats: flats, maps: maps, whole: whole, units: units, sl: sum("sl"), hl: sum("hl"), one-paper: one-paper), kp: kp, title-block: title-block, Q: Q, party-pages: party-pages,
+  (P: p + (colour: c, flats: flats, maps: maps, whole: whole, units: units, sl: sum("sl"), hl: sum("hl"), one-paper: one-paper, hl-paper: hl-paper), kp: kp, title-block: title-block, Q: Q, party-pages: party-pages,
     windows: windows, qr: qr, next-floor: next-floor, key: key, hl-only: hl-only)
 }

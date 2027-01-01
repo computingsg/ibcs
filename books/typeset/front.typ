@@ -222,10 +222,10 @@
     ..floor-words,
   ).sorted(key: x => x.at(0))
   let rows = calc.ceil(words.len() / 3)
-  // with the words of a floor there are more rows, so the rows sit a little closer
+  // with the words of a floor there are more rows, so the rows sit a little closer: the page holds eight, which is 24 words
   let more = floor-words.len() > 0
   grid(columns: if more { (0.93fr, 1fr, 1.19fr) } else { (0.92fr, 1fr, 1.2fr) }, column-gutter: if more { 5mm } else { 6mm },
-    row-gutter: if more { 1.75mm } else { 1.9mm },
+    row-gutter: if rows > 7 { 1.5mm } else if more { 1.75mm } else { 1.9mm },
     ..range(rows).map(r => range(3).map(k => { let i = k * rows + r; if i < words.len() { w(..words.at(i)) } else { [] } })).flatten())
 })
 ]
@@ -309,6 +309,7 @@
   let floor = int(floor-no)
   let c = blocks.at(block-id)
   let flats = flat-list.filter(x => x.block == block-id and x.floor == floor)
+  let hl-floor = flats.all(f => f.hl)          // every flat is HL only, so the party is too
   let records = query(<plan>)
   let page-of(kind, code) = {
     let r = records.find(x => x.value.t == kind and x.value.code == code)
@@ -332,7 +333,7 @@
   box(width: W, height: band - 21mm, {
     // the number of the block, painted large on the wall as on a real block
     place(top + right, dx: 4mm, dy: -9mm, text(font: "Fira Sans", stretch: 50%, weight: 900, size: 150pt, fill: c.main.transparentize(52%), block-id))
-    place(top + left, cond([A WORKBOOK FOR COMPUTER SCIENCE#if languages != none [#sep#languages]#sep;SL AND HL], weight: 600, size: 8.6pt, fill: white, track: 0.14em))
+    place(top + left, cond([A WORKBOOK FOR COMPUTER SCIENCE#if languages != none [#sep#languages]#sep;#if hl-floor [HL ONLY] else [SL AND HL]], weight: 600, size: 8.6pt, fill: white, track: 0.14em))
     place(top + left, dy: 8mm, { set par(leading: 0.3em); text(weight: 800, size: 47pt, fill: white, tracking: -0.015em)[Same Same \ But Different] })
     place(top + left, dy: 45.5mm, text(size: 13pt, weight: 500, fill: white, tagline))
     place(bottom + left, dy: -7mm, grid(columns: (auto, auto, auto), column-gutter: 3mm, align: left + horizon,
@@ -376,7 +377,7 @@
     block(width: 100%, inset: (x: 9pt, y: 3pt), above: 0pt,
       table(columns: (17mm, 1fr, 25mm, 17mm, 15mm), inset: (x: 0pt, y: 3.3pt), stroke: (x, y) => (bottom: if y < flats.len() + 1 { 0.5pt + rule-grey }),
         ..flats.map(f => row("flat", f.code, miniplate(door-no(f)), text(weight: 600, size: 10.6pt, f.title), if f.hl [#hl-tag #h(1pt) HL only] else [SL and HL], [#f.pages pages])).flatten(),
-        ..row("party", code, miniplate[PARTY], [#text(weight: 600, size: 10.6pt)[The block party] #h(3pt) #text(size: 9pt, fill: soft-ink)[#if flats.len() == 1 and flat-list.all(x => x.block != block-id or x.floor <= floor) [the whole block, mixed] else [the whole floor, mixed]]], [SL and HL], [2 pages]),
+        ..row("party", code, miniplate[PARTY], [#text(weight: 600, size: 10.6pt)[The block party] #h(3pt) #text(size: 9pt, fill: soft-ink)[#if flats.len() == 1 and flat-list.all(x => x.block != block-id or x.floor <= floor) [the whole block, mixed] else [the whole floor, mixed]]], if hl-floor [#hl-tag #h(1pt) HL only] else [SL and HL], [2 pages]),
         ..row("key", flats.first().code, miniplate[KEY], [#text(weight: 600, size: 10.6pt)[Key plans] #h(3pt) #text(size: 9pt, fill: soft-ink)[for the teacher: how each question is built]], [], [#(flats.len() + 1) pages])))
   })
   // ----- a notice, three facts and the small print -----
