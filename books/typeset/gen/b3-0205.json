@@ -1,0 +1,406 @@
+{
+ "py": {
+  "Ledger": [
+   "class Ledger:",
+   "    __only = None",
+   "",
+   "    def __init__(self):",
+   "        self.__total = 0",
+   "",
+   "    @staticmethod",
+   "    def get():",
+   "        if Ledger.__only is None:",
+   "            Ledger.__only = Ledger()",
+   "        return Ledger.__only",
+   "",
+   "    def write(self, coins):",
+   "        self.__total += coins",
+   "",
+   "    def get_total(self):",
+   "        return self.__total"
+  ],
+  "Workshop": [
+   "class Workshop:",
+   "    @staticmethod",
+   "    def build(kind, label):",
+   "        if kind == \"ride\":",
+   "            return Ride(label, \"Rasa Sayang\", 60)",
+   "        if kind == \"claw\":",
+   "            return Claw(label, 8)",
+   "        if kind == \"chair\":",
+   "            return Chair(label, 5)",
+   "        return None"
+  ],
+  "watchers": [
+   "class Phone:",
+   "    def __init__(self, owner):",
+   "        self.__owner = owner",
+   "",
+   "    def update(self, label, news):",
+   "        print(self.__owner + \": \" + label + \" \" + news)",
+   "",
+   "class Sign:",
+   "    def __init__(self):",
+   "        self.__shown = 0",
+   "",
+   "    def update(self, label, news):",
+   "        self.__shown += 1",
+   "        print(\"sign \" + str(self.__shown) + \": \" + label + \" is \" + news)"
+  ],
+  "machine_new": [
+   "    def subscribe(self, watcher):",
+   "        self.__watchers.append(watcher)",
+   "",
+   "    def announce(self, news):",
+   "        for w in self.__watchers:",
+   "            w.update(self.__label, news)"
+  ],
+  "claw_press": [
+   "    def press(self):",
+   "        if self.__plays == self.get_coins():",
+   "            return \"no coin\"",
+   "        self.__plays += 1",
+   "        if self.__plays % 3 == 0 and self.__prizes > 0:",
+   "            self.__prizes -= 1",
+   "            if self.__prizes == 0:",
+   "                self.announce(\"empty\")",
+   "            return \"prize\"",
+   "        return \"slip\""
+  ]
+ },
+ "starts": {
+  "machine_new": 20,
+  "claw_press": 7
+ },
+ "tags": {
+  "ledger": {
+   "2": 1,
+   "9": 2,
+   "11": 3
+  },
+  "workshop": {
+   "3": 4,
+   "10": 5
+  },
+  "machine": {
+   "20": 1,
+   "24": 2
+  },
+  "press": {
+   "14": 3
+  },
+  "watchers": {
+   "5": 4
+  }
+ },
+ "list_line": "self.__watchers = []",
+ "lines_of": {
+  "Ledger": [
+   17,
+   22
+  ],
+  "Workshop": [
+   10,
+   14
+  ],
+  "Phone": [
+   6,
+   12
+  ],
+  "Sign": [
+   7,
+   12
+  ]
+ },
+ "in_java": [
+  [
+   "",
+   "private Ledger() {"
+  ],
+  [
+   "if kind == \"ride\":",
+   "if (kind.equals(\"ride\")) {"
+  ],
+  [
+   "",
+   "interface Watcher {"
+  ],
+  [
+   "class Phone:",
+   "class Phone implements Watcher {"
+  ],
+  [
+   "self.__watchers = []",
+   "private ArrayList<Watcher> watchers = new ArrayList<>();"
+  ]
+ ],
+ "diagram": {
+  "rows": [
+   [
+    "Machine",
+    "Watcher"
+   ],
+   [
+    "Claw",
+    "Phone",
+    "Sign"
+   ]
+  ],
+  "boxes": {
+   "Machine": {
+    "name": "Machine",
+    "abstract": true,
+    "attrs": [],
+    "ops": [],
+    "bare": true
+   },
+   "Watcher": {
+    "name": "Watcher",
+    "abstract": false,
+    "attrs": [],
+    "ops": [
+     {
+      "sign": "+",
+      "text": "update(label : String, news : String) : void",
+      "static": false
+     }
+    ],
+    "keyword": "interface"
+   },
+   "Claw": {
+    "name": "Claw",
+    "abstract": false,
+    "attrs": [],
+    "ops": [],
+    "bare": true
+   },
+   "Phone": {
+    "name": "Phone",
+    "abstract": false,
+    "attrs": [],
+    "ops": [],
+    "bare": true
+   },
+   "Sign": {
+    "name": "Sign",
+    "abstract": false,
+    "attrs": [],
+    "ops": [],
+    "bare": true
+   }
+  },
+  "links": [
+   {
+    "kind": "aggregation",
+    "from": "Machine",
+    "to": "Watcher",
+    "mult": [
+     "0..*",
+     "0..*"
+    ],
+    "label": "tells"
+   },
+   {
+    "kind": "inherits",
+    "from": "Claw",
+    "to": "Machine"
+   },
+   {
+    "kind": "implements",
+    "from": "Phone",
+    "to": "Watcher"
+   },
+   {
+    "kind": "implements",
+    "from": "Sign",
+    "to": "Watcher"
+   }
+  ]
+ },
+ "one": {
+  "use": [
+   "Ledger.get().write(3)",
+   "Ledger.get().write(4)",
+   "print(Ledger.get().get_total())"
+  ],
+  "out": "7"
+ },
+ "two": {
+  "use": [
+   "m = Workshop.build(\"chair\", \"M3\")",
+   "m.insert_coin()",
+   "print(m.get_label(), m.press())"
+  ],
+  "out": "M3 kneads"
+ },
+ "three": {
+  "use": [
+   "claw = Claw(\"M2\", 1)",
+   "claw.subscribe(Phone(\"technician\"))",
+   "claw.subscribe(Sign())",
+   "for i in range(3):",
+   "    claw.insert_coin()",
+   "print(claw.press(), claw.press())",
+   "print(claw.press())"
+  ],
+  "out": [
+   "slip slip",
+   "technician: M2 empty",
+   "sign 1: M2 is empty",
+   "prize"
+  ]
+ },
+ "q1": {
+  "use": [
+   "print(\"shop opens\")",
+   "Ledger.get().write(3)",
+   "Ledger.get().write(4)",
+   "print(Ledger.get().get_total())"
+  ],
+  "new_line": "print(\"new book\")"
+ },
+ "q2": {
+  "use": [
+   "Ledger.get().write(3)",
+   "mine = Ledger()",
+   "mine.write(4)",
+   "print(Ledger.get().get_total(), mine.get_total())"
+  ],
+  "java": "Ledger mine = new Ledger();"
+ },
+ "q3": {
+  "use": [
+   "order = [\"claw\", \"ride\", \"chair\"]",
+   "number = 20",
+   "for kind in order:",
+   "    m = Workshop.build(kind, \"M\" + str(number))",
+   "    m.insert_coin()",
+   "    print(m.get_label(), m.press())",
+   "    number += 1"
+  ]
+ },
+ "q4": {
+  "rows": [
+   [
+    "def __init__(self, label, prizes, phone):",
+    "def __init__(self, label, prizes):"
+   ],
+   [
+    "self.__phone = phone",
+    "self.__watchers = []"
+   ],
+   [
+    "self.__phone.update(self.get_label(), \"empty\")",
+    "self.announce(\"empty\")"
+   ]
+  ]
+ },
+ "q5": {
+  "get": [
+   "    @staticmethod",
+   "    def get():",
+   "        Ledger.__only = Ledger()",
+   "        return Ledger.__only"
+  ],
+  "start": 7
+ },
+ "q6": {
+  "use": [
+   "m = Workshop.build(\"clwa\", \"M23\")",
+   "print(\"built\")",
+   "print(m.press())"
+  ],
+  "python_says": "'NoneType' object has no attribute 'press'",
+  "java_says": "NullPointerException"
+ },
+ "q7": {
+  "py": [
+   "class Tally:",
+   "    def __init__(self):",
+   "        self.__count = 0",
+   "",
+   "    def update(self, label, news):",
+   "        self.__count += 1",
+   "",
+   "    def get_count(self):",
+   "        return self.__count"
+  ],
+  "jv": [
+   "class Tally ________ Watcher {",
+   "    private int count = 0;",
+   "",
+   "    ________",
+   "    public void update(________, String news) {",
+   "        count++;",
+   "    }",
+   "",
+   "    public int getCount() {",
+   "        return count;",
+   "    }",
+   "}"
+  ]
+ },
+ "q8": {
+  "screen": [
+   "slip slip",
+   "prize",
+   "slip slip",
+   "sign 1: M2 is empty",
+   "technician: M2 empty",
+   "prize"
+  ],
+  "use": [
+   "claw = Claw(\"M2\", ________)",
+   "claw.subscribe(________)",
+   "claw.subscribe(________)",
+   "for i in range(6):",
+   "    claw.insert_coin()",
+   "for i in range(2):",
+   "    print(claw.press(), claw.press())",
+   "    print(claw.press())"
+  ]
+ },
+ "q10": {
+  "a": "cake = Stall.make(\"peanut\")",
+  "b": "cake = Peanut()",
+  "customers": 40
+ },
+ "q13": {
+  "use": [
+   "phone = Phone(\"owner\")",
+   "row = [Workshop.build(\"claw\", \"M25\"),",
+   "       Workshop.build(\"chair\", \"M26\")]",
+   "for m in row:",
+   "    m.subscribe(phone)",
+   "for i in range(24):",
+   "    row[0].insert_coin()",
+   "    row[0].press()",
+   "row[1].insert_coin()",
+   "for m in row:",
+   "    Ledger.get().write(m.get_coins())",
+   "print(Ledger.get().get_total())"
+  ]
+ },
+ "d2": {
+  "word": "pony",
+  "tune": "Ikan Kekek",
+  "seconds": 90,
+  "label": "M27"
+ },
+ "d3": {
+  "use": [
+   "claw = Claw(\"M2\", 8)",
+   "claw.subscribe(Phone(\"technician\"))",
+   "claw.subscribe(Chair(\"M3\", 5))",
+   "print(\"subscribed\")",
+   "claw.announce(\"jammed\")"
+  ]
+ },
+ "letter": {
+  "hours": 12
+ },
+ "relak": {
+  "lines": 31,
+  "says": "Good morning"
+ }
+}

@@ -1,0 +1,639 @@
+{
+ "py": {
+  "CoinBox": [
+   "class CoinBox:",
+   "    def __init__(self):",
+   "        self.__coins = 0",
+   "",
+   "    def drop(self):",
+   "        self.__coins += 1",
+   "",
+   "    def count(self):",
+   "        return self.__coins",
+   "",
+   "    def empty(self):",
+   "        taken = self.__coins",
+   "        self.__coins = 0",
+   "        return taken"
+  ],
+  "Machine": [
+   "class Machine(ABC):",
+   "    def __init__(self, label):",
+   "        self.__label = label",
+   "        self.__coins = 0",
+   "        self.__box = CoinBox()",
+   "",
+   "    def insert_coin(self):",
+   "        self.__coins += 1",
+   "        self.__box.drop()",
+   "",
+   "    @abstractmethod",
+   "    def press(self):",
+   "        pass",
+   "",
+   "    def get_label(self):",
+   "        return self.__label",
+   "",
+   "    def get_coins(self):",
+   "        return self.__coins",
+   "",
+   "    def collect(self):",
+   "        return self.__box.empty()"
+  ],
+  "Row": [
+   "class Row:",
+   "    def __init__(self):",
+   "        self.__machines = []",
+   "",
+   "    def add(self, machine):",
+   "        self.__machines.append(machine)",
+   "",
+   "    def remove(self, machine):",
+   "        self.__machines.remove(machine)",
+   "",
+   "    def size(self):",
+   "        return len(self.__machines)",
+   "",
+   "    def collect(self):",
+   "        total = 0",
+   "        for m in self.__machines:",
+   "            total += m.collect()",
+   "        return total"
+  ]
+ },
+ "machine_parts": [
+  {
+   "start": 2,
+   "lines": [
+    "    def __init__(self, label):",
+    "        self.__label = label",
+    "        self.__coins = 0",
+    "        self.__box = CoinBox()"
+   ]
+  },
+  {
+   "start": 7,
+   "lines": [
+    "    def insert_coin(self):",
+    "        self.__coins += 1",
+    "        self.__box.drop()"
+   ]
+  },
+  {
+   "start": 21,
+   "lines": [
+    "    def collect(self):",
+    "        return self.__box.empty()"
+   ]
+  }
+ ],
+ "tags": {
+  "5": 1,
+  "9": 2,
+  "21": 3
+ },
+ "changed": {
+  "makes": 5,
+  "drops": 9,
+  "collect": 21
+ },
+ "in_java": [
+  [
+   "self.__box = CoinBox()",
+   "private CoinBox box = new CoinBox();"
+  ],
+  [
+   "self.__machines = []",
+   "private ArrayList<Machine> machines = new ArrayList<>();"
+  ],
+  [
+   "self.__machines.append(machine)",
+   "machines.add(machine);"
+  ],
+  [
+   "for m in self.__machines:",
+   "for (Machine m : machines) {"
+  ]
+ ],
+ "diagram": {
+  "rows": [
+   [
+    "Row",
+    "Machine",
+    "CoinBox"
+   ],
+   [
+    "Ride",
+    "Claw"
+   ]
+  ],
+  "boxes": {
+   "Row": {
+    "name": "Row",
+    "abstract": false,
+    "attrs": [],
+    "ops": [],
+    "bare": true
+   },
+   "Machine": {
+    "name": "Machine",
+    "abstract": true,
+    "attrs": [],
+    "ops": [],
+    "bare": true
+   },
+   "CoinBox": {
+    "name": "CoinBox",
+    "abstract": false,
+    "attrs": [],
+    "ops": [],
+    "bare": true
+   },
+   "Ride": {
+    "name": "Ride",
+    "abstract": false,
+    "attrs": [],
+    "ops": [],
+    "bare": true
+   },
+   "Claw": {
+    "name": "Claw",
+    "abstract": false,
+    "attrs": [],
+    "ops": [],
+    "bare": true
+   }
+  },
+  "links": [
+   {
+    "kind": "aggregation",
+    "from": "Row",
+    "to": "Machine",
+    "mult": [
+     "0..1",
+     "0..*"
+    ]
+   },
+   {
+    "kind": "composition",
+    "from": "Machine",
+    "to": "CoinBox",
+    "mult": [
+     "1",
+     "1"
+    ]
+   },
+   {
+    "kind": "inherits",
+    "from": "Ride",
+    "to": "Machine"
+   },
+   {
+    "kind": "inherits",
+    "from": "Claw",
+    "to": "Machine"
+   }
+  ]
+ },
+ "row_tags": {
+  "6": 4,
+  "17": 5
+ },
+ "one": {
+  "use": [
+   "claw = Claw(\"M2\", 8)",
+   "claw.insert_coin()",
+   "claw.insert_coin()",
+   "claw.insert_coin()",
+   "print(claw.collect(), claw.collect(), claw.get_coins())"
+  ],
+  "out": "3 0 3"
+ },
+ "two": {
+  "use": [
+   "rocket = Ride(\"M1\", \"Rasa Sayang\", 60)",
+   "claw = Claw(\"M2\", 8)",
+   "row = Row()",
+   "row.add(rocket)",
+   "row.add(claw)",
+   "rocket.insert_coin()",
+   "rocket.insert_coin()",
+   "claw.insert_coin()",
+   "print(row.size(), row.collect(), row.collect())",
+   "print(rocket.get_coins(), claw.get_coins())",
+   "print(claw.press())"
+  ],
+  "out": [
+   "2 3 0",
+   "2 1",
+   "slip"
+  ],
+  "setup": 8
+ },
+ "q2": {
+  "use": [
+   "other = Row()",
+   "row.remove(rocket)",
+   "other.add(rocket)",
+   "print(row.size(), other.size())",
+   "print(row.collect(), other.collect())",
+   "row.remove(claw)",
+   "print(row.size(), row.collect())",
+   "print(claw.get_coins(), claw.collect())"
+  ],
+  "lines": {
+   "moves": [
+    2,
+    3
+   ],
+   "goes": 6,
+   "prints": [
+    4,
+    5,
+    7,
+    8
+   ]
+  }
+ },
+ "q3": {
+  "use": [
+   "claw = Claw(\"M2\", 8)",
+   "row = Row()",
+   "other = Row()",
+   "row.add(claw)",
+   "other.add(claw)",
+   "claw.insert_coin()",
+   "print(row.size(), other.size())",
+   "print(row.collect(), other.collect())",
+   "del row",
+   "print(other.size(), claw.press())"
+  ],
+  "made": 5,
+  "gone": 9,
+  "jv": "row = null;",
+  "prints": [
+   7,
+   8,
+   10
+  ]
+ },
+ "q4": {
+  "py": [
+   "    def get_machines(self):",
+   "        return self.__machines"
+  ],
+  "jv": [
+   "public ArrayList<Machine> getMachines() {",
+   "return machines;"
+  ],
+  "use": [
+   "mine = row.get_machines()",
+   "mine.clear()",
+   "print(row.size(), claw.get_label())"
+  ]
+ },
+ "q5": {
+  "py": [
+   "    def set_box(self, box):",
+   "        self.__box = box"
+  ],
+  "jv": [
+   "public void setBox(CoinBox box) {",
+   "this.box = box;"
+  ],
+  "use": [
+   "spare = CoinBox()",
+   "rocket.set_box(spare)",
+   "claw.set_box(spare)",
+   "rocket.insert_coin()",
+   "claw.insert_coin()",
+   "print(rocket.collect(), claw.collect())"
+  ],
+  "lines": [
+   2,
+   3
+  ]
+ },
+ "q6": {
+  "drops": 3
+ },
+ "q7": {
+  "py": [
+   "class Chatterbox:",
+   "    def __init__(self):",
+   "        self.__flaps = []",
+   "        for i in range(8):",
+   "            self.__flaps.append(Flap())"
+  ],
+  "jv": [
+   "for (int i = 0; i < 8; i++) {",
+   "flaps.add(new Flap());"
+  ],
+  "diagram": {
+   "rows": [
+    [
+     "Chatterbox",
+     "Flap"
+    ]
+   ],
+   "boxes": {
+    "Flap": {
+     "name": "Flap",
+     "abstract": false,
+     "attrs": [
+      {
+       "sign": "-",
+       "text": "fortune : String",
+       "static": false
+      }
+     ],
+     "ops": [
+      {
+       "sign": "+",
+       "text": "Flap()",
+       "static": false
+      },
+      {
+       "sign": "+",
+       "text": "write(fortune : String) : void",
+       "static": false
+      },
+      {
+       "sign": "+",
+       "text": "lift() : String",
+       "static": false
+      }
+     ]
+    },
+    "Chatterbox": {
+     "name": "Chatterbox",
+     "abstract": false,
+     "attrs": [
+      {
+       "sign": "-",
+       "text": "flaps : ArrayList<Flap>",
+       "static": false
+      }
+     ],
+     "ops": [
+      {
+       "sign": "+",
+       "text": "Chatterbox()",
+       "static": false
+      },
+      {
+       "sign": "+",
+       "text": "write(number : int, fortune : String) : void",
+       "static": false
+      },
+      {
+       "sign": "+",
+       "text": "lift(number : int) : String",
+       "static": false
+      }
+     ]
+    }
+   },
+   "links": [
+    {
+     "kind": "association",
+     "from": "Chatterbox",
+     "to": "Flap",
+     "draw": "none"
+    }
+   ]
+  },
+  "flaps": 8,
+  "unwritten": "ask again"
+ },
+ "q8": {
+  "lamps": [
+   "a",
+   "b",
+   "c"
+  ],
+  "steps": [
+   "b.light()",
+   "a.light()",
+   "c.light()"
+  ],
+  "gives": [
+   0,
+   1,
+   2
+  ]
+ },
+ "q10": {
+  "py": [
+   "class Spectacles:",
+   "    def __init__(self, colour, left, right):",
+   "        self.__frame = Frame(colour)",
+   "        self.__left = Lens(left)",
+   "        self.__right = Lens(right)"
+  ],
+  "jv": "frame = new Frame(colour);",
+  "diagram": {
+   "rows": [
+    [
+     "Frame",
+     "Spectacles",
+     "Lens"
+    ]
+   ],
+   "boxes": {
+    "Frame": {
+     "name": "Frame",
+     "abstract": false,
+     "attrs": [],
+     "ops": [],
+     "bare": true
+    },
+    "Spectacles": {
+     "name": "Spectacles",
+     "abstract": false,
+     "attrs": [],
+     "ops": [],
+     "bare": true
+    },
+    "Lens": {
+     "name": "Lens",
+     "abstract": false,
+     "attrs": [],
+     "ops": [],
+     "bare": true
+    }
+   },
+   "links": [
+    {
+     "kind": "composition",
+     "from": "Spectacles",
+     "to": "Frame",
+     "mult": [
+      "1",
+      "1"
+     ]
+    },
+    {
+     "kind": "composition",
+     "from": "Spectacles",
+     "to": "Lens",
+     "mult": [
+      "1",
+      "2"
+     ]
+    }
+   ]
+  },
+  "pair": {
+   "colour": "black",
+   "left": 350,
+   "right": 400
+  },
+  "later": {
+   "left": 400,
+   "right": 450
+  },
+  "use": [
+   "frame = Frame(\"black\")",
+   "first = Spectacles(frame, 350, 400)",
+   "today = Spectacles(frame, 400, 450)"
+  ]
+ },
+ "q11": {
+  "diagram": {
+   "rows": [
+    [
+     "PencilCase",
+     "Compartment",
+     "Pencil"
+    ]
+   ],
+   "boxes": {
+    "Pencil": {
+     "name": "Pencil",
+     "abstract": false,
+     "attrs": [
+      {
+       "sign": "-",
+       "text": "owner : String",
+       "static": false
+      }
+     ],
+     "ops": [
+      {
+       "sign": "+",
+       "text": "Pencil(owner : String)",
+       "static": false
+      },
+      {
+       "sign": "+",
+       "text": "getOwner() : String",
+       "static": false
+      }
+     ]
+    },
+    "Compartment": {
+     "name": "Compartment",
+     "abstract": false,
+     "attrs": [
+      {
+       "sign": "-",
+       "text": "pencils : ArrayList<Pencil>",
+       "static": false
+      }
+     ],
+     "ops": [
+      {
+       "sign": "+",
+       "text": "Compartment()",
+       "static": false
+      },
+      {
+       "sign": "+",
+       "text": "put(pencil : Pencil) : void",
+       "static": false
+      },
+      {
+       "sign": "+",
+       "text": "take(pencil : Pencil) : void",
+       "static": false
+      },
+      {
+       "sign": "+",
+       "text": "count() : int",
+       "static": false
+      }
+     ]
+    },
+    "PencilCase": {
+     "name": "PencilCase",
+     "abstract": false,
+     "attrs": [
+      {
+       "sign": "-",
+       "text": "compartments : ArrayList<Compartment>",
+       "static": false
+      }
+     ],
+     "ops": [
+      {
+       "sign": "+",
+       "text": "PencilCase()",
+       "static": false
+      },
+      {
+       "sign": "+",
+       "text": "put(pencil : Pencil, number : int) : void",
+       "static": false
+      },
+      {
+       "sign": "+",
+       "text": "count() : int",
+       "static": false
+      }
+     ]
+    }
+   },
+   "links": [
+    {
+     "kind": "association",
+     "from": "PencilCase",
+     "to": "Compartment",
+     "mult": [
+      "1",
+      "3"
+     ]
+    },
+    {
+     "kind": "association",
+     "from": "Compartment",
+     "to": "Pencil",
+     "mult": [
+      "0..1",
+      "0..*"
+     ]
+    }
+   ]
+  },
+  "compartments": 3
+ },
+ "d1": {
+  "use": [
+   "rocket = Ride(\"M1\", \"Rasa Sayang\", 60)",
+   "claw = Claw(\"M2\", 8)",
+   "row = Row()",
+   "row.add(rocket)",
+   "row.add(claw)",
+   "rocket.insert_coin()",
+   "rocket.insert_coin()",
+   "claw.insert_coin()",
+   "row.collect()",
+   "rocket.insert_coin()"
+  ],
+  "setup": 8
+ },
+ "d5": {
+  "coins": 5,
+  "before": 2
+ }
+}

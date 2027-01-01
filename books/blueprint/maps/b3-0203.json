@@ -1,0 +1,331 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. This plan holds no answers.",
+ "code": "B3.2.3",
+ "door": "B3-0203",
+ "title": "Abstraction and abstract classes",
+ "level": "HL only",
+ "kind": "concept",
+ "has_code": true,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": [
+  "B3.2.1",
+  "B3.2.2"
+ ],
+ "goals": [
+  "say what an abstract class is for, and what it still holds",
+  "predict what each language refuses, and when it says so",
+  "write an abstract class, and a child that can be built",
+  "tell abstraction from hiding, and a class from an interface"
+ ],
+ "can": [
+  "explain an abstract class",
+  "say what is refused, and when",
+  "write a child that can be built",
+  "tell four words apart"
+ ],
+ "shown_as": [
+  "code",
+  "class diagram",
+  "table",
+  "compiler messages",
+  "words"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "the parent: plain, or abstract",
+   "keeps": "the six statements",
+   "marks": 3,
+   "setting": "six statements on a massage chair and a plain machine, run with the plain parent and with the abstract one"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Can or not?",
+   "dial": "what a line does with `Machine`",
+   "keeps": "the abstract class",
+   "marks": 3,
+   "setting": "five things that a line may do with the abstract class of the coin machines"
+  },
+  {
+   "q": 3,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "the object that `m` names",
+   "keeps": "the three calls of the round",
+   "marks": 4,
+   "setting": "the morning round of the rocket, the claw and the chair, read call by call with the abstract parent"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "the child: it leaves `press()` out",
+   "keeps": "the abstract parent",
+   "marks": 3,
+   "setting": "an apprentice's first class: a sticker machine with 40 stickers, labelled M12, that says nothing about its button"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "the mark that the gecko rubs out",
+   "keeps": "three statements on M0",
+   "marks": 3,
+   "bug": true,
+   "setting": "the gecko rubs out one mark of the Python listing, puts it back and rubs out another"
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Gostan",
+   "dial": "the direction: message to mistake",
+   "keeps": "Java, one mistake at a time",
+   "marks": 4,
+   "setting": "four messages of the Java compiler on the technician's screen, and five things that somebody did"
+  },
+  {
+   "q": 7,
+   "landing": 2,
+   "form": "Zhng it",
+   "dial": "the child: now with its `press()`",
+   "keeps": "the sticker machine",
+   "marks": 4,
+   "setting": "the sticker machine gets its button: no coin, or one sticker less"
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Translate",
+   "dial": "the language: Python to Java",
+   "keeps": "what each line says",
+   "marks": 4,
+   "setting": "money boxes: a clay tabung that is smashed, a plastic pig with a stopper, a biscuit tin with a slit"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Why like that?",
+   "dial": "the word: idea, tool, or hiding",
+   "keeps": "one car wash",
+   "marks": 3,
+   "setting": "a car wash: one button for the driver, and a coin box that only the attendant opens"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Like that also can?",
+   "dial": "the promise: a parent, or a list",
+   "keeps": "one call, `press()`",
+   "marks": 3,
+   "setting": "the technician's torch joins the list of things that she presses on her round"
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "everything: a new family, exam words",
+   "keeps": "the ideas of the flat",
+   "marks": 8,
+   "setting": "three kinds of money box in one program for a family's savings, and a tin that gives up one coin at a time"
+  }
+ ],
+ "doors": [
+  {
+   "door": 5,
+   "form": "Compare",
+   "marks": 2,
+   "setting": "a forgotten button that reached the row and cost a customer a dollar, and who finds the same mistake now"
+  },
+  {
+   "door": 6,
+   "form": "Predict",
+   "marks": 2,
+   "setting": "three other shops that wrote kinds of their own from the technician's file, and a second abstract method"
+  },
+  {
+   "door": 8,
+   "form": "Why like that?",
+   "marks": 2,
+   "setting": "a notice on the PE board, \"Ball game today\", that turns out to be football or hantam bola"
+  }
+ ],
+ "letters": [
+  {
+   "from": "B3.2.2",
+   "as": "Polymorphism",
+   "marks": 1
+  },
+  {
+   "from": "B3.1.5",
+   "as": "Information hiding",
+   "marks": 1
+  },
+  {
+   "from": "B1.1.2",
+   "as": "Abstraction",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "an abstract class is empty",
+   "caught_at": [
+    "worked example",
+    "Q2(a)",
+    "Q11(b)"
+   ]
+  },
+  {
+   "believes": "an abstract class has no constructor",
+   "caught_at": [
+    "Q2(a)",
+    "Q3(b)"
+   ]
+  },
+  {
+   "believes": "no name can have an abstract type",
+   "caught_at": [
+    "Q2(a)",
+    "Q2(b)"
+   ]
+  },
+  {
+   "believes": "Python refuses the class, like Java",
+   "caught_at": [
+    "worked example",
+    "Q1(b)",
+    "Q4(b)"
+   ]
+  },
+  {
+   "believes": "`@abstractmethod` alone is enough",
+   "caught_at": [
+    "Q5(a)",
+    "Q5(c)"
+   ]
+  },
+  {
+   "believes": "every child of it is abstract too",
+   "caught_at": [
+    "worked example",
+    "Q4(c)",
+    "Q7"
+   ]
+  },
+  {
+   "believes": "an abstract method never has lines",
+   "caught_at": [
+    "Q6"
+   ]
+  },
+  {
+   "believes": "abstraction is the abstract class",
+   "caught_at": [
+    "Q9(b)"
+   ]
+  },
+  {
+   "believes": "abstraction means hiding data",
+   "caught_at": [
+    "Q9(a)",
+    "Q9(c)",
+    "letter B1.1.2"
+   ]
+  },
+  {
+   "believes": "an interface is an abstract class",
+   "caught_at": [
+    "Q10(c)"
+   ]
+  }
+ ],
+ "settings": [
+  "a plain machine of no kind, M0, whose button gave \"nothing\" for a dollar, and the technician who makes the class abstract",
+  "six statements on a massage chair and a plain machine, run with the plain parent and with the abstract one",
+  "five things that a line may do with the abstract class of the coin machines",
+  "the morning round of the rocket, the claw and the chair, read call by call with the abstract parent",
+  "an apprentice's first class: a sticker machine with 40 stickers, labelled M12, that says nothing about its button",
+  "the gecko rubs out one mark of the Python listing, puts it back and rubs out another",
+  "four messages of the Java compiler on the technician's screen, and five things that somebody did",
+  "the sticker machine gets its button: no coin, or one sticker less",
+  "money boxes: a clay tabung that is smashed, a plastic pig with a stopper, a biscuit tin with a slit",
+  "a car wash: one button for the driver, and a coin box that only the attendant opens",
+  "the technician's torch joins the list of things that she presses on her round",
+  "three kinds of money box in one program for a family's savings, and a tin that gives up one coin at a time",
+  "a forgotten button that reached the row and cost a customer a dollar, and who finds the same mistake now",
+  "three other shops that wrote kinds of their own from the technician's file, and a second abstract method",
+  "a notice on the PE board, \"Ball game today\", that turns out to be football or hantam bola"
+ ],
+ "built_on_the_site": "Lesson B3.2.3 on the site builds game characters: an abstract `Character` leaves `move()` to a knight and a wizard, a code lab adds a slime, a quiz asks why the parent is abstract, and a steering wheel stands for the idea. The flat takes the same ideas to the coin machines outside the mama shop and does not repeat the site's examples: it asks what each language refuses and when, lets a child forget its method, reads the compiler's messages backwards, tells abstraction from encapsulation at a car wash, and meets one interface.",
+ "facts": [
+  {
+   "claim": "A class that derives from ABC cannot be instantiated unless all of its abstract methods are overridden. The decorator abstractmethod has this effect only in a class whose metaclass is ABCMeta, which deriving from ABC gives.",
+   "source": "Python documentation: abc",
+   "seen_at": "2027-01-01",
+   "url": "https://docs.python.org/3/library/abc.html",
+   "note": "Question 5 rests on the second sentence: the decorator without ABC stops nothing."
+  },
+  {
+   "claim": "Unlike Java abstract methods, Python abstract methods may have an implementation, and the class that overrides one can call it through super().",
+   "source": "Python documentation: abc",
+   "seen_at": "2027-01-01",
+   "url": "https://docs.python.org/3/library/abc.html",
+   "note": "The note under question 6 says this, and the teacher's page offers it to learners who fly."
+  },
+  {
+   "claim": "An abstract class is a class that is declared abstract. It may or may not include abstract methods. It cannot be instantiated, but it can be subclassed. An abstract method is declared without an implementation: without braces, and followed by a semicolon.",
+   "source": "The Java Tutorials: Abstract Methods and Classes",
+   "seen_at": "2027-01-01",
+   "url": "https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html"
+  },
+  {
+   "claim": "A class that includes abstract methods must itself be declared abstract. A subclass that does not implement all the abstract methods of its parent must also be declared abstract.",
+   "source": "The Java Tutorials: Abstract Methods and Classes",
+   "seen_at": "2027-01-01",
+   "url": "https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html"
+  },
+  {
+   "claim": "With an abstract class you can declare fields that are not static and final, and define public, protected and private concrete methods. A class can extend only one class, and it can implement any number of interfaces.",
+   "source": "The Java Tutorials: Abstract Methods and Classes",
+   "seen_at": "2027-01-01",
+   "url": "https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html"
+  },
+  {
+   "claim": "A Java interface can contain only constants, method signatures, default methods, static methods and nested types. Method bodies exist only for default methods and static methods. Interfaces cannot be instantiated.",
+   "source": "The Java Tutorials: Interfaces",
+   "seen_at": "2027-01-01",
+   "url": "https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html",
+   "note": "So the pages never say that an interface can hold no code. Question 10 asks what `Pressable` holds."
+  },
+  {
+   "claim": "In a UML class diagram the name of an abstract class is shown in italics. An abstract classifier can also be shown with the keyword {abstract} after or below the name.",
+   "source": "uml-diagrams.org: UML Class",
+   "seen_at": "2027-01-01",
+   "url": "https://www.uml-diagrams.org/class.html",
+   "note": "The diagrams of this flat use both marks. They mark the abstract method in the same way, which this source does not describe."
+  },
+  {
+   "claim": "Hantam bola means hitting with a ball in Malay. A thrower tries to hit the other players with a ball, and a player who is hit becomes the thrower.",
+   "source": "Remember Singapore: Our Favourite Games of Yesteryears",
+   "seen_at": "2027-01-01",
+   "url": "https://remembersingapore.org/2018/01/27/traditional-games-of-yesteryears/",
+   "note": "Little Day Out, \"How To Play: Hantam Bola Or Poison Ball\", says the same."
+  },
+  {
+   "claim": "Some money boxes have no opening for taking the coins out, so their owner must smash them. Many modern ones have a plug underneath.",
+   "source": "Wikipedia: Piggy bank",
+   "seen_at": "2027-01-01",
+   "url": "https://en.wikipedia.org/wiki/Piggy_bank"
+  },
+  {
+   "claim": "Tabung is a Malay word for a money box. A list of 34 well-loved kinds names a biscuit tin (tabung tin biskut) and a ceramic one (tabung seramik).",
+   "source": "SAYS: Ingat Lagi Tak Tabung-Tabung Legend Ni?",
+   "seen_at": "2027-01-01",
+   "url": "https://says.com/my/seismik/popular/gambar-masih-ingat-lagi-tak-tabung-tabung-legend-ni-korang-punya-yang-mana"
+  }
+ ]
+}

@@ -1,0 +1,312 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. This plan holds no answers.",
+ "code": "B3.2.4",
+ "door": "B3-0204",
+ "title": "Composition and aggregation",
+ "level": "HL only",
+ "kind": "design decision",
+ "has_code": true,
+ "pages": 6,
+ "time": "three lessons and one homework",
+ "before": [
+  "B3.2.1",
+  "B3.1.4",
+  "B3.1.2"
+ ],
+ "goals": [
+  "tell composition from aggregation: who makes the part?",
+  "draw both: a diamond at the whole, a number at each end",
+  "trace what happens to the parts when a whole moves or goes",
+  "choose has-a or is-a for a new thing, and say what it costs"
+ ],
+ "can": [
+  "tell the two kinds of has-a apart",
+  "draw diamonds and numbers",
+  "trace what goes with a whole",
+  "choose has-a or is-a"
+ ],
+ "shown_as": [
+  "code",
+  "class diagram",
+  "object boxes",
+  "table",
+  "words"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "the statement: one makes, one hands in",
+   "keeps": "the classes as printed",
+   "marks": 3
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "the week: a move, then the scrap dealer",
+   "keeps": "the coins that went in",
+   "marks": 4,
+   "setting": "one week at the row outside the mama shop: the rocket moves to the other shop's row, and the claw goes to the scrap dealer"
+  },
+  {
+   "q": 3,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "the scale: one claw in two rows",
+   "keeps": "the claw and its coin",
+   "marks": 3,
+   "setting": "a claw that stands where two shops meet, and both owners add it to their rows"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "the risk: a getter hands out the list",
+   "keeps": "the row and its machines",
+   "marks": 4,
+   "bug": true,
+   "setting": "a gecko that empties the row without calling one of its methods, through a list that a getter handed out"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Like that also can?",
+   "dial": "who decides: the box is handed in",
+   "keeps": "the coins and who collects",
+   "marks": 4,
+   "setting": "a coin box that slides out, so that the collector can swap a full box for an empty one"
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Why like that?",
+   "dial": "what is gained: has-a against is-a",
+   "keeps": "what a machine does",
+   "marks": 3
+  },
+  {
+   "q": 7,
+   "landing": 3,
+   "form": "Translate",
+   "dial": "the place: a toy of folded paper",
+   "keeps": "parts made inside the whole",
+   "marks": 4,
+   "setting": "a paper chatterbox with a fortune under each of its 8 flaps"
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Gostan",
+   "dial": "from the answers back to the lamps",
+   "keeps": "parts handed to the whole",
+   "marks": 3,
+   "setting": "a kolam at the doorstep for Deepavali, and three oil lamps of which two stand on it"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Can or not?",
+   "dial": "the rule: what the code lets pass",
+   "keeps": "the two kinds of has-a",
+   "marks": 3,
+   "setting": "the technician's key ring, and what the code allows that a real ring does not"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Zhng it",
+   "dial": "what the program is for: an optician",
+   "keeps": "lenses made for one pair",
+   "marks": 4,
+   "setting": "an optician's program: a customer keeps her frame and gets new lenses"
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "everything: two relations, exam wording",
+   "keeps": "the two tests of the flat",
+   "marks": 8,
+   "setting": "a pencil case with 3 sewn-in compartments, and pencils that classmates lent"
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Trace",
+   "marks": 2,
+   "setting": "an engineer who opens both machines after a collection and one more coin"
+  },
+  {
+   "door": 5,
+   "form": "Predict",
+   "marks": 2,
+   "setting": "a boss who counts what was lost when the claw left for scrap with coins inside"
+  },
+  {
+   "door": 9,
+   "form": "Can or not?",
+   "marks": 2,
+   "setting": "a thinker who asks who keeps the promise of a filled diamond"
+  }
+ ],
+ "letters": [
+  {
+   "from": "B3.2.1",
+   "as": "Is-a",
+   "marks": 1
+  },
+  {
+   "from": "B3.1.4",
+   "as": "Two names, one object",
+   "marks": 1
+  },
+  {
+   "from": "B2.2.2",
+   "as": "Lists",
+   "marks": 1
+  },
+  {
+   "from": "A3.2.2",
+   "as": "Entity relationship diagrams",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "every has-a is composition",
+   "caught_at": [
+    "worked example",
+    "Q5(c)"
+   ]
+  },
+  {
+   "believes": "the diamond goes at the part",
+   "caught_at": [
+    "Q7(a)",
+    "Q11(b)"
+   ]
+  },
+  {
+   "believes": "a row keeps copies of its machines",
+   "caught_at": [
+    "Q3(b)",
+    "Q8(b)"
+   ]
+  },
+  {
+   "believes": "parts handed in go with the whole",
+   "caught_at": [
+    "Q2(b)",
+    "Q3(c)",
+    "Q8(c)"
+   ]
+  },
+  {
+   "believes": "a list of parts means aggregation",
+   "caught_at": [
+    "Q7(c)"
+   ]
+  },
+  {
+   "believes": "a getter does no harm",
+   "caught_at": [
+    "Q4(b)"
+   ]
+  },
+  {
+   "believes": "the language guards a composition",
+   "caught_at": [
+    "Q5(a)",
+    "Q5(b)"
+   ]
+  },
+  {
+   "believes": "inheritance is how to reuse code",
+   "caught_at": [
+    "Q6(b)",
+    "Q6(c)"
+   ]
+  }
+ ],
+ "settings": [
+  "one week at the row outside the mama shop: the rocket moves to the other shop's row, and the claw goes to the scrap dealer",
+  "a claw that stands where two shops meet, and both owners add it to their rows",
+  "a gecko that empties the row without calling one of its methods, through a list that a getter handed out",
+  "a coin box that slides out, so that the collector can swap a full box for an empty one",
+  "a paper chatterbox with a fortune under each of its 8 flaps",
+  "a kolam at the doorstep for Deepavali, and three oil lamps of which two stand on it",
+  "the technician's key ring, and what the code allows that a real ring does not",
+  "an optician's program: a customer keeps her frame and gets new lenses",
+  "a pencil case with 3 sewn-in compartments, and pencils that classmates lent",
+  "a thing at home with one part that was made with it and one part that was put in",
+  "a notice at the mama shop on what may leave: machines, coin boxes, coins and the gecko",
+  "an engineer who opens both machines after a collection and one more coin",
+  "a boss who counts what was lost when the claw left for scrap with coins inside",
+  "a thinker who asks who keeps the promise of a filled diamond"
+ ],
+ "built_on_the_site": "Lesson B3.2.4 on the site builds a school that makes its classrooms and is handed its teachers, sets composition beside aggregation in a table, shows the two diamonds and sorts six pairs of things by the lifetime of the part. The flat takes the same ideas to the row of coin machines outside the mama shop and does not repeat the site's examples: it asks who makes a part and who else can reach it, traces what goes with a machine when it moves or is scrapped, lets one machine stand in two rows, hands a coin box in from outside, and weighs has-a against is-a. The list of watchers waits for #02-05.",
+ "facts": [
+  {
+   "claim": "In UML, composite aggregation is drawn as an association with a filled black diamond at the end of the whole. A part can be included in at most one composite at a time, and if a composite is deleted its parts are normally deleted with it.",
+   "source": "uml-diagrams.org: Composition",
+   "seen_at": "2027-01-01",
+   "url": "https://www.uml-diagrams.org/composition.html",
+   "note": "The page adds that a part can be removed from a composite before the composite is deleted. Door 9 rests on the first two sentences."
+  },
+  {
+   "claim": "In UML, shared aggregation is drawn as an association with a hollow diamond at the end of the whole. It is the weak form, in which a part is independent of the whole. Only one end of a line may carry a diamond.",
+   "source": "uml-diagrams.org: Aggregation",
+   "seen_at": "2027-01-01",
+   "url": "https://www.uml-diagrams.org/aggregation.html"
+  },
+  {
+   "claim": "In Python, objects are never explicitly destroyed. When they become unreachable they may be garbage-collected.",
+   "source": "Python documentation: Data model",
+   "seen_at": "2027-01-01",
+   "url": "https://docs.python.org/3/reference/datamodel.html"
+  },
+  {
+   "claim": "In Python, deleting a name with del removes the binding of that name. Trying to delete an unbound name raises a NameError.",
+   "source": "Python documentation: The del statement",
+   "seen_at": "2027-01-01",
+   "url": "https://docs.python.org/3/reference/simple_stmts.html",
+   "note": "So del takes away a name, not an object: questions 3 and 8 and door 5 rest on this."
+  },
+  {
+   "claim": "The Java runtime deletes objects when it determines that they are no longer being used. An object is eligible for garbage collection when there are no more references to it, and a reference can be dropped by setting the variable to null.",
+   "source": "The Java Tutorials: Using Objects",
+   "seen_at": "2027-01-01",
+   "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/usingobject.html"
+  },
+  {
+   "claim": "A paper fortune teller is a piece of origami. On its inside are eight flaps, each concealing a message. Chatterbox is one of its other names.",
+   "source": "Wikipedia: Paper fortune teller",
+   "seen_at": "2027-01-01",
+   "url": "https://en.wikipedia.org/wiki/Paper_fortune_teller",
+   "note": "Question 7 calls it a paper chatterbox and gives it 8 flaps."
+  },
+  {
+   "claim": "A kolam is a drawing made most often at the front entrance of a house, traditionally with white rice flour. The art is also practised in Singapore.",
+   "source": "Wikipedia: Kolam",
+   "seen_at": "2027-01-01",
+   "url": "https://en.wikipedia.org/wiki/Kolam",
+   "note": "The article marks its list of countries as needing a citation. Question 8 says only that a kolam is drawn at the doorstep with rice flour."
+  },
+  {
+   "claim": "Deepavali (Diwali) is the Hindu festival of lights. Celebrants light their homes with oil lamps, and doorways are decorated with designs made from rice flour.",
+   "source": "Wikipedia: Diwali",
+   "seen_at": "2027-01-01",
+   "url": "https://en.wikipedia.org/wiki/Diwali"
+  },
+  {
+   "claim": "In a study of 12 primary schools in Singapore, the share of pupils with myopia fell from 37.7% in 2004 to 29.3% in 2017.",
+   "source": "Ministry of Health, Singapore: Myopia-related eye disorders (written answer, 11 May 2021)",
+   "seen_at": "2027-01-01",
+   "url": "https://www.moh.gov.sg/newsroom/myopia-related-eye-disorders/",
+   "note": "Question 10 says that about 3 in 10 primary school pupils in that study were short-sighted in 2017."
+  }
+ ]
+}

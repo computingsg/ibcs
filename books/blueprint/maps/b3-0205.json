@@ -1,0 +1,346 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. This plan holds no answers.",
+ "code": "B3.2.5",
+ "door": "B3-0205",
+ "title": "Design patterns: singleton, factory, observer",
+ "level": "HL only",
+ "kind": "design decision",
+ "has_code": true,
+ "pages": 8,
+ "time": "three lessons and one homework",
+ "before": [
+  "B3.2.3",
+  "B3.2.2",
+  "B3.1.3"
+ ],
+ "goals": [
+  "trace code that uses a singleton, a factory and an observer",
+  "write and extend each pattern, in Python and in Java",
+  "name the pattern that fits a need, or say that none is needed",
+  "evaluate a pattern for a case: what it gives and what it costs"
+ ],
+ "can": [
+  "trace the three patterns",
+  "write and extend them",
+  "choose a pattern, or none",
+  "evaluate a pattern for a case"
+ ],
+ "shown_as": [
+  "code",
+  "class diagram",
+  "table",
+  "words"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "the call of `get()`: first, then later",
+   "keeps": "the class `Ledger`",
+   "marks": 3,
+   "setting": "a line in the ledger's constructor that prints when the one book is made"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Can or not?",
+   "dial": "who makes the book: `Ledger()` outside",
+   "keeps": "the amounts 3 and 4",
+   "marks": 3,
+   "setting": "a part-time helper who makes a book of his own for the day's takings"
+  },
+  {
+   "q": 3,
+   "landing": 1,
+   "form": "Predict",
+   "dial": "the word on the form: three kinds",
+   "keeps": "the caller’s seven lines",
+   "marks": 3,
+   "setting": "an order form with three words, and new machines labelled from M20"
+  },
+  {
+   "q": 4,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "how the claw reaches a watcher",
+   "keeps": "the phone and its `update`",
+   "marks": 3,
+   "setting": "last month's claw, which named the technician's phone in its own lines"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "`get()`: one line is taken out",
+   "keeps": "the three statements",
+   "marks": 3,
+   "setting": "a helper who tidies get() and takes one line out",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "the word: a slip of the pen",
+   "keeps": "the workshop, unchanged",
+   "marks": 3,
+   "setting": "a slip on the order form: clwa for claw"
+  },
+  {
+   "q": 7,
+   "landing": 2,
+   "form": "Translate",
+   "dial": "the language: Python to Java",
+   "keeps": "what the tally does",
+   "marks": 4,
+   "setting": "a tally that counts how often the claws run empty, shared by two claws"
+  },
+  {
+   "q": 8,
+   "landing": 2,
+   "form": "Gostan",
+   "dial": "from the screen back to the caller",
+   "keeps": "the classes, unchanged",
+   "marks": 3,
+   "setting": "six lines on the technician's screen, and the caller's lines with three gaps"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Zhng it",
+   "dial": "the place: one TV remote at home",
+   "keeps": "the shape of `Ledger`",
+   "marks": 4,
+   "setting": "the one TV remote at home, which everybody presses"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Like that also can?",
+   "dial": "who builds the cake: stall or customer",
+   "keeps": "the word `peanut`",
+   "marks": 3,
+   "setting": "a kueh tutu stall where a customer says peanut or coconut, and a classmate who wants to build her own cake"
+  },
+  {
+   "q": 11,
+   "landing": 3,
+   "form": "Why like that?",
+   "dial": "the place: a school at a fire drill",
+   "keeps": "one news, many doers",
+   "marks": 3,
+   "setting": "a fire drill: one alarm, and the classroom, the laboratory and the canteen each do their own"
+  },
+  {
+   "q": 12,
+   "landing": 3,
+   "form": "Can or not?",
+   "dial": "the need: five, and not all need one",
+   "keeps": "the three patterns",
+   "marks": 3,
+   "setting": "five needs to sort: the one clock of the exam hall, a hire form for the block party, residents told when the lift works again, a ride that counts its plays, two claws with their own prizes"
+  },
+  {
+   "q": 13,
+   "landing": 4,
+   "form": "Trace",
+   "dial": "three patterns in one program",
+   "keeps": "every class, unchanged",
+   "marks": 4,
+   "setting": "closing time: a claw and a chair from the workshop, the owner's phone, and the day's coins written into the book"
+  },
+  {
+   "q": 14,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "a new place, and all three patterns",
+   "keeps": "describe, construct, evaluate",
+   "marks": 10,
+   "setting": "a prawning pond that rents rods by the hour: one board of the rods that are out, hourly and night rods, a screen and a phone told when time is up"
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Zhng it",
+   "marks": 2,
+   "setting": "the order form gains the word pony, for a ride that plays Ikan Kekek"
+  },
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 2,
+   "setting": "a tester who slips a massage chair into the claw's list of watchers"
+  },
+  {
+   "door": 6,
+   "form": "Can or not?",
+   "marks": 3,
+   "setting": "a night owl wins the last prize at three in the morning, and the technician's phone rings"
+  },
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 2,
+   "setting": "four authors who gave 23 patterns their names in 1994, after an architect's book of 1977 on towns and buildings"
+  },
+  {
+   "door": 10,
+   "form": "Exam style",
+   "marks": 3,
+   "setting": "two sample answers that evaluate the singleton for the shop's ledger, to be marked"
+  }
+ ],
+ "letters": [
+  {
+   "from": "B3.1.3",
+   "as": "Static members",
+   "marks": 1
+  },
+  {
+   "from": "B3.2.2",
+   "as": "Polymorphism",
+   "marks": 1
+  },
+  {
+   "from": "B3.2.3",
+   "as": "Abstract classes",
+   "marks": 1
+  },
+  {
+   "from": "A1.3.4",
+   "as": "Polling or interrupts?",
+   "marks": 2
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "everything in a singleton is static",
+   "caught_at": [
+    "letter B3.1.3"
+   ]
+  },
+  {
+   "believes": "the one object is made at the start",
+   "caught_at": [
+    "Q1(a)",
+    "Q1(b)"
+   ]
+  },
+  {
+   "believes": "Python stops a second object",
+   "caught_at": [
+    "Q2(a)",
+    "Q2(b)"
+   ]
+  },
+  {
+   "believes": "one shared object costs nothing",
+   "caught_at": [
+    "Q9(b)"
+   ]
+  },
+  {
+   "believes": "a factory makes classes",
+   "caught_at": [
+    "Q3(b)"
+   ]
+  },
+  {
+   "believes": "the caller still names the child",
+   "caught_at": [
+    "Q3(c)",
+    "Q10(b)"
+   ]
+  },
+  {
+   "believes": "the claw knows its watchers’ classes",
+   "caught_at": [
+    "Q4(c)"
+   ]
+  },
+  {
+   "believes": "watchers keep asking the claw",
+   "caught_at": [
+    "letter A1.3.4",
+    "Q14(d)"
+   ]
+  },
+  {
+   "believes": "a pattern is code to copy",
+   "caught_at": [
+    "Q9(a)",
+    "Q11(a)"
+   ]
+  },
+  {
+   "believes": "more patterns, a better program",
+   "caught_at": [
+    "Q12(a)",
+    "Q12(b)"
+   ]
+  }
+ ],
+ "settings": [
+  "the row grows: one book for all the takings, an order form whose words become machines, and a claw that tells whoever asked when its last prize has gone",
+  "a line in the ledger's constructor that prints when the one book is made",
+  "a part-time helper who makes a book of his own for the day's takings",
+  "an order form with three words, and new machines labelled from M20",
+  "last month's claw, which named the technician's phone in its own lines",
+  "a helper who tidies get() and takes one line out",
+  "a slip on the order form: clwa for claw",
+  "a tally that counts how often the claws run empty, shared by two claws",
+  "six lines on the technician's screen, and the caller's lines with three gaps",
+  "the one TV remote at home, which everybody presses",
+  "a kueh tutu stall where a customer says peanut or coconut, and a classmate who wants to build her own cake",
+  "a fire drill: one alarm, and the classroom, the laboratory and the canteen each do their own",
+  "five needs to sort: the one clock of the exam hall, a hire form for the block party, residents told when the lift works again, a ride that counts its plays, two claws with their own prizes",
+  "closing time: a claw and a chair from the workshop, the owner's phone, and the day's coins written into the book",
+  "a prawning pond that rents rods by the hour: one board of the rods that are out, hourly and night rods, a screen and a phone told when time is up",
+  "the order form gains the word pony, for a ride that plays Ikan Kekek",
+  "a tester who slips a massage chair into the claw's list of watchers",
+  "a night owl wins the last prize at three in the morning, and the technician's phone rings",
+  "four authors who gave 23 patterns their names in 1994, after an architect's book of 1977 on towns and buildings",
+  "two sample answers that evaluate the singleton for the shop's ledger, to be marked",
+  "the homework corner of the whiteboard: look after every period, or be told",
+  "a need at school or at home that fits one pattern, written without the pattern's name",
+  "a keen helper who greets the first customer through a singleton, a factory and an observer: 31 lines for two words"
+ ],
+ "built_on_the_site": "Lesson B3.2.5 on the site introduces the three patterns with a card each, a code lab with a settings object, a maker of vehicles and a scoreboard, and a matching exercise. The flat takes the same patterns to the coin machines outside the mama shop and does not repeat the site's examples: its singleton hands out its one object through a static method that reads the same in Python and in Java (the lesson's Python uses __new__), its factory returns the parent type, and its watchers are objects with update() (the lesson passes functions). It adds what each language can and cannot enforce, what each pattern costs, when no pattern is needed, and the exam's describe, construct and evaluate.",
+ "facts": [
+  {
+   "claim": "Design Patterns: Elements of Reusable Object-Oriented Software, by Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides, was published in 1994. It describes 23 design patterns in three groups: creational, structural and behavioral. Singleton and Factory Method are creational patterns, and Observer is a behavioral pattern.",
+   "source": "Wikipedia: Design Patterns",
+   "seen_at": "2027-01-01",
+   "url": "https://en.wikipedia.org/wiki/Design_Patterns"
+  },
+  {
+   "claim": "Patterns began as an idea in architecture, with Christopher Alexander's A Pattern Language of 1977. In 1987 Kent Beck and Ward Cunningham began to apply patterns to programming. A design pattern is not a structure to copy into source code: it is a description of, and a template for, a way to solve a kind of problem.",
+   "source": "Wikipedia: Software design pattern",
+   "seen_at": "2027-01-01",
+   "url": "https://en.wikipedia.org/wiki/Software_design_pattern",
+   "note": "Door 7 tells this story and asks why a pattern is not code to copy."
+  },
+  {
+   "claim": "A Pattern Language: Towns, Buildings, Construction (1977), by Christopher Alexander, Sara Ishikawa and Murray Silverstein with others, describes 253 patterns for towns and buildings.",
+   "source": "Wikipedia: A Pattern Language",
+   "seen_at": "2027-01-01",
+   "url": "https://en.wikipedia.org/wiki/A_Pattern_Language"
+  },
+  {
+   "claim": "A simple factory is a class with one creation method that holds a large conditional and picks the class to build from the method's parameters. The Factory Method pattern relies on inheritance: subclasses decide which object is made.",
+   "source": "Refactoring.Guru: Factory comparison",
+   "seen_at": "2027-01-01",
+   "url": "https://refactoring.guru/design-patterns/factory-comparison",
+   "note": "The flat's Workshop.build is a simple factory in this sense. The pages call it a factory and never say that it is the Factory Method of the book of 1994: the key plan tells the teacher so."
+  },
+  {
+   "claim": "In Python, a class whose metaclass derives from ABCMeta cannot be instantiated unless all of its abstract methods and properties are overridden.",
+   "source": "Python documentation: abc",
+   "seen_at": "2027-01-01",
+   "url": "https://docs.python.org/3/library/abc.html",
+   "note": "The letter from #02-03 rests on this, and on the run of both languages."
+  }
+ ]
+}

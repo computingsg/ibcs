@@ -1,0 +1,265 @@
+{
+ "plain": "plain = Machine(\"M0\")",
+ "round": {
+  "py": [
+   "row = [rocket, claw, chair]",
+   "for m in row:",
+   "    m.insert_coin()",
+   "    print(m.get_label(), m.press())"
+  ],
+  "jv": [
+   "Machine[] row = {rocket, claw, chair};",
+   "for (Machine m : row) {",
+   "    m.insertCoin();",
+   "    System.out.println(m.getLabel() + \" \" + m.press());",
+   "}"
+  ],
+  "turns": [
+   [
+    "rocket",
+    "Ride",
+    "Ride",
+    "Ride",
+    "M1 Rasa Sayang"
+   ],
+   [
+    "claw",
+    "Claw",
+    "Machine",
+    "Claw",
+    "M2 slip"
+   ],
+   [
+    "chair",
+    "Chair",
+    "Machine",
+    "Chair",
+    "M3 kneads"
+   ]
+  ],
+  "own": {
+   "Ride": [
+    "getLeft"
+   ],
+   "Claw": [
+    "getPrizes"
+   ],
+   "Chair": [
+    "getMinutes"
+   ]
+  }
+ },
+ "we2": {
+  "jv": [
+   "public void insertCoin() {",
+   "    coins++;",
+   "}",
+   "",
+   "public void insertCoin(int n) {",
+   "    coins += n;",
+   "}"
+  ],
+  "py": [
+   "def insert_coin(self, n=1):",
+   "    self.__coins += n"
+  ],
+  "use": [
+   "claw.insert_coin()",
+   "claw.insert_coin(3)",
+   "print(claw.get_coins())"
+  ],
+  "use_jv": [
+   "claw.insertCoin();",
+   "claw.insertCoin(3);"
+  ],
+  "out": "4",
+  "three": 3
+ },
+ "q1": {
+  "row": "row = [chair, plain, claw, claw]",
+  "turns": 4
+ },
+ "q2": {
+  "claw": [
+   "M2 slip",
+   "M2 prize"
+  ],
+  "labels": [
+   "M1",
+   "M2"
+  ],
+  "round": [
+   "Rasa Sayang",
+   "slip"
+  ],
+  "seconds": 60
+ },
+ "q3": {
+  "py": [
+   "m = Claw(\"M2\", 8)",
+   "m.insert_coin()",
+   "print(m.press())",
+   "m = Machine(\"M0\")",
+   "m.insert_coin()",
+   "print(m.press())"
+  ],
+  "jv": [
+   "Machine m = new Claw(\"M2\", 8);",
+   "m.insertCoin();",
+   "System.out.println(m.press());",
+   "m = new Machine(\"M0\");",
+   "m.insertCoin();",
+   "System.out.println(m.press());"
+  ]
+ },
+ "q4": {
+  "py": [
+   "def try_out(self):",
+   "    self.insert_coin()",
+   "    return self.__label + \": \" + self.press()"
+  ],
+  "jv": [
+   "public String tryOut() {",
+   "    insertCoin();",
+   "    return label + \": \" + press();",
+   "}"
+  ]
+ },
+ "q5": {
+  "row": "row = [claw, rocket, chair]",
+  "ask": "print(m.get_prizes())",
+  "py_says": "'Ride' object has no attribute 'get_prizes'",
+  "jv_says": "cannot find symbol",
+  "cast": "System.out.println(((Claw) m).getPrizes());",
+  "cast_says": "class Ride cannot be cast to class Claw",
+  "test": "if isinstance(m, Claw):",
+  "test_jv": "if (m instanceof Claw)"
+ },
+ "q6": {
+  "py": [
+   "def insert_coin(self):",
+   "    self.__coins += 1",
+   "",
+   "def insert_coin(self, n):",
+   "    self.__coins += n"
+  ],
+  "use": [
+   "m = Machine(\"M0\")",
+   "m.insert_coin(3)",
+   "print(m.get_coins())",
+   "m.insert_coin()",
+   "print(m.get_coins())"
+  ],
+  "py_says": "missing 1 required positional argument: 'n'"
+ },
+ "q7": {
+  "line": "M3 nothing"
+ },
+ "q8": {
+  "py": [
+   "class Torch:",
+   "    def press(self):",
+   "        return \"light\""
+  ],
+  "jv": [
+   "class Torch {",
+   "    public String press() {",
+   "        return \"light\";",
+   "    }",
+   "}"
+  ],
+  "row": "row = [rocket, claw, torch]",
+  "loop": [
+   "for m in row:",
+   "    print(m.press())"
+  ],
+  "jv_says": "incompatible types: Torch cannot be converted to Machine"
+ },
+ "q10": {
+  "py": [
+   "class GreetingCard:",
+   "    def greet(self, name=\"friend\"):",
+   "        return \"Best wishes, \" + name",
+   "",
+   "class RayaCard(GreetingCard):",
+   "    def greet(self, name=\"friend\"):",
+   "        return \"Selamat Hari Raya, \" + name"
+  ],
+  "jv_methods": [
+   "greet()",
+   "greet(String name)"
+  ],
+  "jv_first": "return greet(\"friend\");",
+  "jv_second": "return \"Best wishes, \" + name;"
+ },
+ "q11": {
+  "diagram": {
+   "rows": [
+    [
+     "Machine"
+    ],
+    [
+     "Dryer"
+    ]
+   ],
+   "boxes": {
+    "Dryer": {
+     "name": "Dryer",
+     "abstract": false,
+     "attrs": [
+      {
+       "sign": "-",
+       "text": "hot : boolean",
+       "static": false
+      }
+     ],
+     "ops": [
+      {
+       "sign": "+",
+       "text": "Dryer(label : String)",
+       "static": false
+      },
+      {
+       "sign": "+",
+       "text": "press() : String",
+       "static": false
+      }
+     ]
+    },
+    "Machine": {
+     "name": "Machine",
+     "abstract": false,
+     "attrs": [],
+     "ops": [],
+     "bare": true
+    }
+   },
+   "links": [
+    {
+     "kind": "inherits",
+     "from": "Dryer",
+     "to": "Machine"
+    }
+   ]
+  },
+  "dryer": {
+   "label": "M10",
+   "made": "dryer = Dryer(\"M10\")",
+   "none": "no coin",
+   "words": [
+    "hot",
+    "cool"
+   ],
+   "row": "row = [dryer, claw, dryer]"
+  }
+ },
+ "d3": {
+  "jv": "rocket.insertCoin(3);",
+  "py": "rocket.insert_coin(3)",
+  "three": 3
+ },
+ "letters": {
+  "too_many": "m.insert_coin(3)",
+  "remove": "row.remove(claw)"
+ }
+}

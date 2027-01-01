@@ -44,6 +44,10 @@ python3 code/make_b3_0104_data.py       # flat B3.1.4: the class Ride in both la
 python3 code/make_b3_0105_data.py       # flat B3.1.5: the claw machine with private attributes, what each language does at the glass, a second inside, and four small classes, in both languages
 python3 code/make_b3_01_party_data.py   # the block party of B3.1: the candy floss carts in both languages with their class box, the night watched line by line, and what the five questions give
 python3 code/make_b3_0201_data.py       # flat B3.2.1: the family of Machine, Claw and Ride with its diagram, the runs of the changed lines in both languages, the counts of lines, and the small classes of the questions
+python3 code/make_b3_0202_data.py       # flat B3.2.2: the technician's round in both languages, the two methods of one name, what each language does with the changed lines, the torch, the greeting cards and the class box of the hair dryer
+python3 code/make_b3_0203_data.py       # flat B3.2.3: the abstract Machine in both languages with the family diagram, what each language refuses and when, four compiler messages, the sticker machine, the money boxes and the interface of the torch
+python3 code/make_b3_0204_data.py       # flat B3.2.4: a coin box in every machine, machines in a row, and six small worlds, in Python and Java
+python3 code/make_b3_0205_data.py       # flat B3.2.5: the ledger, the workshop and the claw's watchers with their diagram, the worked runs and the runs of the questions in both languages, and the count of lines of the program in the Relak corner
 sh tools/get-fonts.sh                   # the open fonts, checked by checksum
 
 # The plans are read from blueprint/, so the root of every Typst run is the books folder.

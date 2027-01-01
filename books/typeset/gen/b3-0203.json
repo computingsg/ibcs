@@ -1,0 +1,403 @@
+{
+ "py_machine": [
+  "from abc import ABC, abstractmethod",
+  "",
+  "class Machine(ABC):",
+  "    def __init__(self, label):",
+  "        self.__label = label",
+  "        self.__coins = 0",
+  "",
+  "    def insert_coin(self):",
+  "        self.__coins += 1",
+  "",
+  "    @abstractmethod",
+  "    def press(self):",
+  "        pass",
+  "",
+  "    def get_label(self):",
+  "        return self.__label",
+  "",
+  "    def get_coins(self):",
+  "        return self.__coins"
+ ],
+ "jv_machine": [
+  "abstract class Machine {",
+  "    private String label;",
+  "    private int coins = 0;",
+  "",
+  "    public Machine(String label) {",
+  "        this.label = label;",
+  "    }",
+  "",
+  "    public void insertCoin() {",
+  "        coins++;",
+  "    }",
+  "",
+  "    public abstract String press();",
+  "",
+  "    public String getLabel() {",
+  "        return label;",
+  "    }",
+  "",
+  "    public int getCoins() {",
+  "        return coins;",
+  "    }",
+  "}"
+ ],
+ "tags_py": {
+  "3": 1,
+  "11": 2
+ },
+ "tags_jv": {
+  "1": 1,
+  "13": 2
+ },
+ "marks_py": [
+  3,
+  11,
+  12,
+  13
+ ],
+ "marks_jv": [
+  1,
+  13
+ ],
+ "diagram": {
+  "rows": [
+   [
+    "Machine"
+   ],
+   [
+    "Ride",
+    "Claw",
+    "Chair"
+   ]
+  ],
+  "links": [
+   {
+    "kind": "inherits",
+    "from": "Ride",
+    "to": "Machine"
+   },
+   {
+    "kind": "inherits",
+    "from": "Claw",
+    "to": "Machine"
+   },
+   {
+    "kind": "inherits",
+    "from": "Chair",
+    "to": "Machine"
+   }
+  ],
+  "boxes": {
+   "Machine": {
+    "name": "Machine",
+    "abstract": true,
+    "attrs": [
+     {
+      "sign": "-",
+      "text": "label : String",
+      "static": false
+     },
+     {
+      "sign": "-",
+      "text": "coins : int",
+      "static": false
+     }
+    ],
+    "ops": [
+     {
+      "sign": "+",
+      "text": "insertCoin() : void",
+      "static": false
+     },
+     {
+      "sign": "+",
+      "text": "press() : String",
+      "static": false,
+      "abstract": true
+     },
+     {
+      "sign": "+",
+      "text": "getLabel() : String",
+      "static": false
+     },
+     {
+      "sign": "+",
+      "text": "getCoins() : int",
+      "static": false
+     }
+    ]
+   },
+   "Ride": {
+    "name": "Ride",
+    "abstract": false,
+    "attrs": [],
+    "ops": [],
+    "bare": true
+   },
+   "Claw": {
+    "name": "Claw",
+    "abstract": false,
+    "attrs": [],
+    "ops": [],
+    "bare": true
+   },
+   "Chair": {
+    "name": "Chair",
+    "abstract": false,
+    "attrs": [],
+    "ops": [],
+    "bare": true
+   }
+  }
+ },
+ "run": {
+  "py": [
+   "claw = Claw(\"M2\", 8)",
+   "claw.insert_coin()",
+   "print(claw.press())",
+   "plain = Machine(\"M0\")",
+   "plain.insert_coin()",
+   "print(plain.press())"
+  ],
+  "jv": [
+   "Claw claw = new Claw(\"M2\", 8);",
+   "claw.insertCoin();",
+   "System.out.println(claw.press());",
+   "Machine plain = new Machine(\"M0\");",
+   "plain.insertCoin();",
+   "System.out.println(plain.press());"
+  ],
+  "out": [
+   "slip"
+  ],
+  "before": [
+   "slip",
+   "nothing"
+  ],
+  "line": 4,
+  "stop": "TypeError: Can't instantiate abstract class Machine",
+  "refusal": "Machine is abstract; cannot be instantiated"
+ },
+ "q1": {
+  "py": [
+   "chair = Chair(\"M3\", 5)",
+   "chair.insert_coin()",
+   "print(chair.get_coins())",
+   "plain = Machine(\"M0\")",
+   "plain.insert_coin()",
+   "print(plain.get_coins(), chair.get_coins())"
+  ],
+  "line": 4,
+  "jv_line": "Machine plain = new Machine(\"M0\");"
+ },
+ "q3": {
+  "calls": [
+   "insert_coin()",
+   "get_label()",
+   "press()"
+  ],
+  "kinds": [
+   "Ride",
+   "Claw",
+   "Chair"
+  ],
+  "writes": {
+   "Ride": [
+    "insert_coin",
+    "press",
+    "get_left"
+   ],
+   "Claw": [
+    "press",
+    "get_prizes"
+   ],
+   "Chair": [
+    "press",
+    "get_minutes"
+   ]
+  },
+  "made": {
+   "Ride": "Ride(\"M1\", \"Rasa Sayang\", 60)",
+   "Claw": "Claw(\"M2\", 8)",
+   "Chair": "Chair(\"M3\", 5)"
+  }
+ },
+ "q4": {
+  "py": [
+   "class StickerMachine(Machine):",
+   "    def __init__(self, label, stickers):",
+   "        super().__init__(label)",
+   "        self.__stickers = stickers"
+  ],
+  "use": [
+   "print(\"class ready\")",
+   "m = StickerMachine(\"M12\", 40)",
+   "print(m.press())"
+  ],
+  "start": 6,
+  "stock": 40
+ },
+ "q5": {
+  "use": [
+   "plain = Machine(\"M0\")",
+   "plain.insert_coin()",
+   "print(plain.get_coins(), plain.press())"
+  ],
+  "gecko": {
+   "line": 3,
+   "was": "class Machine(ABC):",
+   "now": "class Machine:",
+   "mark": 11,
+   "java_line": 1
+  }
+ },
+ "q6": {
+  "messages": [
+   "StickerMachine is not abstract and does not override abstract method press() in Machine",
+   "missing method body, or declare abstract",
+   "Machine is abstract; cannot be instantiated",
+   "abstract methods cannot have a body"
+  ]
+ },
+ "q7": {
+  "stock": 40,
+  "none": "no coin",
+  "word": "sticker"
+ },
+ "q8": {
+  "rows": [
+   [
+    "class MoneyBox(ABC):"
+   ],
+   [
+    "@abstractmethod",
+    "def open(self):",
+    "pass"
+   ],
+   [
+    "class Pig(MoneyBox):"
+   ],
+   [
+    "def open(self):"
+   ]
+  ]
+ },
+ "q10": {
+  "torch": [
+   "class Torch:",
+   "    def press(self):",
+   "        return \"light\""
+  ],
+  "use": [
+   "things = [Claw(\"M2\", 8), Torch()]",
+   "for t in things:",
+   "    print(t.press())"
+  ],
+  "out": [
+   "no coin",
+   "light"
+  ],
+  "pressable": [
+   "interface Pressable {",
+   "    String press();",
+   "}"
+  ],
+  "keeps": [
+   "abstract class Machine implements Pressable {",
+   "class Torch implements Pressable {"
+  ],
+  "list": "Pressable[] things = {new Claw(\"M2\", 8), new Torch()};",
+  "refused": "things[0].getCoins()"
+ },
+ "q11": {
+  "diagram": {
+   "rows": [
+    [
+     "MoneyBox"
+    ],
+    [
+     "Tabung",
+     "Pig",
+     "Tin"
+    ]
+   ],
+   "boxes": {
+    "MoneyBox": {
+     "name": "MoneyBox",
+     "abstract": true,
+     "attrs": [
+      {
+       "sign": "-",
+       "text": "coins : int",
+       "static": false
+      }
+     ],
+     "ops": [
+      {
+       "sign": "+",
+       "text": "drop() : void",
+       "static": false
+      },
+      {
+       "sign": "+",
+       "text": "getCoins() : int",
+       "static": false
+      },
+      {
+       "sign": "+",
+       "text": "take(n : int) : void",
+       "static": false
+      },
+      {
+       "sign": "+",
+       "text": "open() : int",
+       "static": false,
+       "abstract": true
+      }
+     ]
+    },
+    "Tabung": {
+     "name": "Tabung",
+     "abstract": false,
+     "attrs": [],
+     "ops": [],
+     "bare": true
+    },
+    "Pig": {
+     "name": "Pig",
+     "abstract": false,
+     "attrs": [],
+     "ops": [],
+     "bare": true
+    },
+    "Tin": {
+     "name": "Tin",
+     "abstract": false,
+     "attrs": [],
+     "ops": [],
+     "bare": true
+    }
+   },
+   "links": [
+    {
+     "kind": "inherits",
+     "from": "Tabung",
+     "to": "MoneyBox"
+    },
+    {
+     "kind": "inherits",
+     "from": "Pig",
+     "to": "MoneyBox"
+    },
+    {
+     "kind": "inherits",
+     "from": "Tin",
+     "to": "MoneyBox"
+    }
+   ]
+  }
+ }
+}
