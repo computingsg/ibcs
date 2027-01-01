@@ -452,6 +452,76 @@ table.gt tr.on td { background: var(--tint); }
 .lang:last-child { border-radius: 0 4px 4px 0; }
 .lang[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: var(--card); }
 
+/* ---------- networks (site/network.js): maps, ladders of messages, labels, bits and letterboxes in millimetres, as
+   typeset/network.typ prints them, in the frames of the flowcharts. Nothing is told by its colour alone: the way that is
+   taken is thick, radio is dashed, a tunnel is a pipe, a prefix is shaded with lines ---------- */
+.n-fw { fill: var(--card); }
+.n-ft { fill: var(--tint); }
+.n-fd { fill: var(--deep); }
+.n-fi { fill: var(--ink); }
+.n-f0 { fill: none; }
+.n-lt, .n-lm, .n-lb { stroke: var(--ink); stroke-width: 0.194; stroke-linecap: round; stroke-linejoin: round; }
+.n-lm { stroke-width: 0.318; }
+.n-lb { stroke-width: 0.564; }
+.n-wire, .n-pipe, .n-cross, .n-round, .n-brace, .n-tear { fill: none; stroke: var(--ink); }
+.n-wire { stroke-width: 0.39; stroke-linecap: round; stroke-linejoin: round; }
+.n-wire.on { stroke: var(--deep); stroke-width: 0.99; }
+.n-wire.radio { stroke-dasharray: 0.92 0.92; stroke-linecap: butt; }
+.n-wire.radio.on { stroke-dasharray: 1.76 1.55; }
+.n-pipe { stroke-width: 3.2; }
+.n-pipe.in { stroke: var(--tint); stroke-width: 2.56; }
+.n-pipe.in.on { stroke: var(--main); }
+.n-pipe.mid { stroke-width: 0.32; stroke-dasharray: 1.06 0.7; }
+.n-head { fill: var(--ink); }
+.n-head.on, .n-head.tick { fill: var(--deep); }
+.n-cross { stroke-width: 0.56; stroke-linecap: round; }
+.n-cross.back { stroke: var(--card); stroke-width: 1.55; }
+.n-cross.big { stroke-width: 0.78; }
+.n-back { fill: var(--card); }
+.n-zone { fill: var(--pale); stroke: var(--soft); stroke-width: 0.25; }
+.n-zone.other { fill: none; stroke: var(--ink); stroke-dasharray: 1.06 0.85; }
+.n-round { stroke: var(--deep); stroke-width: 0.7; }
+.n-ring { fill: var(--card); stroke: var(--ink); stroke-width: 0.32; }
+.n-ring.dark { fill: var(--ink); }
+.n-dot { fill: var(--tint); stroke: var(--ink); stroke-width: 0.35; }
+.n-dot.open { fill: var(--card); }
+.n-dot.blank { fill: var(--card); stroke-dasharray: 0.85 0.67; }
+.n-ask { fill: var(--card); stroke: var(--ink); stroke-width: 0.32; }
+.n-rule { stroke: var(--ink); stroke-width: 0.25; }
+.n-band { fill: var(--pale); }
+.n-hair { stroke: var(--soft); stroke-width: 0.2; stroke-dasharray: 0.35 0.56; }
+.n-stem { stroke: var(--ink); stroke-width: 0.46; }
+.n-arrow { stroke: var(--ink); stroke-width: 0.42; stroke-linecap: round; }
+.n-arrow.tick { stroke: var(--deep); stroke-dasharray: 1.06 0.7; stroke-linecap: butt; }
+.n-brace { stroke-width: 0.35; }
+.n-tear { stroke-width: 0.32; }
+.n-part { stroke: var(--ink); stroke-width: 0.35; }
+.n-part.white { fill: var(--card); }
+.n-part.tint { fill: var(--tint); }
+.n-part.pale { fill: var(--pale); }
+.n-part.edge { fill: none; stroke-width: 0.85; }
+.n-part.edge.small { stroke-width: 0.53; }
+.n-cell { fill: var(--card); stroke: var(--ink); stroke-width: 0.22; }
+.n-cell.on { fill: var(--deep); }
+.n-shade { stroke: var(--ink); stroke-width: 0.22; }
+.n-hatch { stroke: var(--deep); stroke-opacity: 0.45; stroke-width: 0.18; }
+.n-edge { stroke: var(--ink); stroke-width: 0.92; }
+.n-wall { fill: var(--rule); stroke: var(--ink); stroke-width: 0.3; }
+.n-slot { fill: var(--ink); }
+.n-slot.on { fill: var(--on-deep); }
+.n-name, .n-note, .n-title { font-family: var(--cond); font-weight: 700; fill: var(--ink); }
+.n-note { fill: var(--soft); }
+.n-title { fill: var(--deep); }
+.n-let { font-family: var(--sans); font-weight: 700; fill: var(--ink); }
+.n-let.thin { font-family: var(--cond); }
+.n-let.light { fill: var(--on-deep); }
+.n-let.dark { fill: var(--card); }
+.n-msg, .n-number { font-family: var(--sans); fill: var(--ink); }
+.n-number.on { font-weight: 700; fill: var(--on-deep); }
+.n-weight { font-family: var(--sans); fill: var(--soft); }
+.n-addr, .n-bit { font-family: var(--mono); fill: var(--ink); }
+.n-hand { font-family: var(--hand); font-weight: 500; fill: var(--pen); }
+
 /* ---------- the labs ---------- */
 .ctrl { display: flex; flex-wrap: wrap; align-items: center; margin: 0 0 0.7rem; }
 .seg { display: inline-flex; align-items: center; margin: 0 1rem 0.5rem 0; }

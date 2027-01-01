@@ -4,12 +4,14 @@ check-site.js sends work on standard input as JSON and reads the results as JSON
 
     python3 books/tools/printed.py sims     what each printed function does on inputs that check-site.js makes up
     python3 books/tools/printed.py fresh    the answers to the fresh questions of site/fresh.js (see fresh_answers.py)
+    python3 books/tools/printed.py addresses    what Python's own library makes of the addresses that somebody may type
 
 No algorithm is written again here. Every result comes from running the lines that the pages print, which are
 kept in typeset/gen/*.json. A change to a printed line is named as an edit: (line number, old text, new text).
 """
 import collections
 import copy
+import ipaddress
 import json
 import pathlib
 import sys
@@ -375,6 +377,26 @@ def sims(work):
     return out
 
 
+def addresses(work):
+    """What Python's own library makes of typed addresses, for the blanks of site/network.js. v6: the short and the full form
+    of an address of version 6. v4: one of version 4. nets: the first and the last address of a network. None where the text
+    is not right."""
+    def six(text):
+        x = ipaddress.IPv6Address(text)
+        pairs = [int.from_bytes(x.packed[i:i + 2], 'big') for i in range(0, 16, 2)]
+        # newer versions of Python write ::ffff:192.0.2.7 for an address of version 4 inside one of version 6, and older ones do not
+        return ['::ffff:%x:%x' % tuple(pairs[6:]) if x.ipv4_mapped else x.compressed, ':'.join('%04x' % p for p in pairs)]
+
+    def read(make, text):
+        try:
+            return make(text)
+        except ValueError:
+            return None
+    return {'v6': [read(six, t) for t in work['v6']],
+            'v4': [read(lambda t: str(ipaddress.IPv4Address(t)), t) for t in work['v4']],
+            'nets': [read(lambda t: [str(ipaddress.IPv4Network(t)[0]), str(ipaddress.IPv4Network(t)[-1])], t) for t in work['nets']]}
+
+
 if __name__ == '__main__':
     mode = sys.argv[1] if len(sys.argv) > 1 else ''
     work = json.load(sys.stdin)
@@ -392,5 +414,7 @@ if __name__ == '__main__':
                 sys.exit('question %d of the list, of kind %s, could not be answered again (%s: %s). Its spec: %s'
                          % (number, spec.get('k'), type(error).__name__, str(error)[:200], json.dumps(spec)[:400]))
         print(json.dumps(out))
+    elif mode == 'addresses':
+        print(json.dumps(addresses(work)))
     else:
-        sys.exit('say "sims" or "fresh"')
+        sys.exit('say "sims", "fresh" or "addresses"')

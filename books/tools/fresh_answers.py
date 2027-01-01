@@ -20,6 +20,10 @@ A blank's answer is a number, the words of the right choice, a list of items, or
     {"set": [...]}               a row of items in any order
     {"rule": [0, 1, 1, 1], "vars": "AB", "most": 1}    a typed rule of logic: what it gives in each row of the truth table
                                  of these inputs, the most gates that it may take, and with "only" the kinds of gate
+    {"v6": "2001:db8::7", "form": "short"}    an address of version 6 in its shortest form, and the form that is asked
+                                 for: short, full, or no "form" where every right one is taken
+    {"v4": [["192.0.2.65", "192.0.2.126"]], "not": [...]}    the addresses of version 4 that are right, as runs from one
+                                 to another, and those of them that other devices have
 """
 import ast
 import contextlib

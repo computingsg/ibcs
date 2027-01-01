@@ -44,6 +44,13 @@
       function of its inputs, within the gates that are allowed, and every trap is another function. The script
       works out circuits, drawings and Karnaugh maps as code/logic_model.py does, and it places every circuit
       that the pages print as the printed page has it.
+  10. site/network.js, the networks of Blk 2: a block of type "network" is one that the page can draw, said in words
+      too, with no answer to a blank in its data. The script has the shapes of typeset/art/network.json. It gives every
+      picture of tools/network-samples.json the size that typeset/network.typ gives it, and it turns down the planted
+      faults with the same sentences (tools/network-sizes.json holds what the printed half says). Every picture of this
+      kind in the data of the printed pages is one that the site can draw too. A blank for an address (a text blank with
+      v4 or v6) takes its own answer, names an address that is set aside for examples or a private one, and shows the hint
+      of each of its traps. The page reads some thousands of typed addresses, right and wrong, as Python's library does.
    It stops with an error at the first difference. */
 'use strict';
 const fs = require('fs');
@@ -56,6 +63,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const SIMS = require(path.join(books, 'site', 'sims.js'));
 const UML = require(path.join(books, 'site', 'uml.js'));
 const GATES = require(path.join(books, 'site', 'gates.js'));
+const NETWORK = require(path.join(books, 'site', 'network.js'));
 
 const index = read('site/data/index.json');
 const flats = read('blueprint/flats.json').flats;
@@ -82,7 +90,7 @@ const listed = index.open.map(o => o.door.toLowerCase() + '.json').concat((index
 if (!same(dataFiles, listed)) fail('site/data holds ' + dataFiles.join(', ') + ' and index.json opens ' + listed.join(', '));
 
 // ---------- 4 and 5. blanks and words ----------
-const count = { steps: 0, rows: 0, progs: 0, blanks: 0, points: 0, traps: 0, owns: 0, picks: 0, umlLines: 0, umlBlocks: 0, classes: 0, objects: 0, names: 0, lines: 0, diagrams: 0, logicBlocks: 0, logicPictures: 0, expressions: 0 };
+const count = { steps: 0, rows: 0, progs: 0, blanks: 0, points: 0, traps: 0, owns: 0, picks: 0, umlLines: 0, umlBlocks: 0, classes: 0, objects: 0, names: 0, lines: 0, diagrams: 0, logicBlocks: 0, logicPictures: 0, expressions: 0, networkBlocks: 0, networkPictures: 0, typedAddresses: 0 };
 // An address that a text names is one of the estate, and no text has an address of the first booklets. Blk 12 or Blk 204A in a
 // story is somebody's home, and not a place of the estate
 const ADDRESSES = new Set([...index.flats.map(f => f[0]), ...Object.keys(floors)].map(P.address)), stale = new Map();
@@ -127,7 +135,7 @@ function runTogether(word, pieces) {
 }
 // a blank with code: true and uml: true is a line of a class box: a minus sign of any kind is the keyboard's, then as code
 const pageUml = s => pageCode(UML.plain(s));
-const formOf = f => f.bool ? t => GATES.typed(f, t) : f.exact ? pageExact : f.code ? (f.uml ? pageUml : pageCode) : pageText;
+const formOf = f => f.bool ? t => GATES.typed(f, t) : f.v4 || f.v6 ? t => /\//.test(t) ? t : NETWORK.typed(f, t) : f.exact ? pageExact : f.code ? (f.uml ? pageUml : pageCode) : pageText;
 const pageItem = s => typeof s === 'string' && s !== '' && !/[\s,;\u2212]/.test(s);
 function field(where, f, guessOk) {
   count.blanks++;
@@ -184,6 +192,7 @@ function field(where, f, guessOk) {
       f.a.concat([f.d]).forEach(a => { if (!UML.parse(a)) fail(where + ': "' + a + '" is taken as a right answer, and site/uml.js does not read it as a line of a class box'); });
     }
     if (f.bool) expression(where, f);
+    if (f.v4 != null || f.v6 != null) { const bad = addressFault(f); if (bad) fail(where + ': ' + bad); count.typedAddresses++; }
     if (f.w != null && f.w !== 'long' && f.w !== 'wide' && f.w !== 'line') fail(where + ': w is long, wide, line or left out');
     if (f.w === 'line' && !f.uml) fail(where + ': the width "line" is for a line of a class box');
     f.a.forEach(a => { words(where + ' answer', a, true); if (form(a) !== a) fail(where + ': the page could never match the answer "' + a + '". Store it as "' + form(a) + '"'); });
@@ -235,6 +244,7 @@ function block(where, b) {
   else if (b.t === 'ul') b.items.forEach(x => words(where + ' item', x));
   else if (b.t === 'uml') umlBlock(where, b);
   else if (b.t === 'gates') logicBlock(where, b);
+  else if (b.t === 'network') networkBlock(where, b);
   else fail(where + ': a block of kind "' + b.t + '"');
 }
 // a typed expression of logic: judged by its truth table, so the answers and the traps are tried as the page tries them
@@ -254,6 +264,35 @@ function expression(where, f) {
     if (f.t.some(u => u !== t && GATES.same(u.v, t.v, b.vars))) fail(where + ': the trap "' + t.v + '" has the same truth table as another one, so one of them would never show');
   });
 }
+// a blank for an address of a network, judged by site/network.js: what is wrong with it, or nothing. The addresses are those
+// that stand for nobody: the ones set aside for examples, and the private ones
+const NOBODY4 = ['10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', '192.0.2.0/24', '198.51.100.0/24', '203.0.113.0/24', '127.0.0.0/8', '169.254.0.0/16'];
+const nobody6 = g => (g[0] === 0x2001 && g[1] === 0xdb8) || (g[0] & 0xffc0) === 0xfe80 || (g[0] & 0xfe00) === 0xfc00 || g.slice(0, 7).every(x => x === 0) && g[7] < 2;
+function addressFault(f) {
+  const only = Object.keys(f).find(k => !['k', 'l', 'a', 'd', 't', 'u', 'v4', 'v6', 'guess', 'box'].includes(k));
+  if (f.k !== 'text' || only || (f.v4 != null) === (f.v6 != null)) return 'a blank for an address is a text with v4 or v6, and it takes no ' + (only || 'second version');
+  if (f.v6 != null && ![true, 'short', 'full'].includes(f.v6)) return 'v6 is true, "short" or "full"';
+  const o = f.v4, inside = (a, nets) => { const v = NETWORK.net4(a + '/32')[0]; return nets.some(n => NETWORK.net4(n)[0] <= v && v <= NETWORK.net4(n)[1]); };
+  if (!Array.isArray(f.a) || f.a.length !== 1) return 'one address is stored as the answer, and the page finds its other forms';
+  try {
+    if (f.v6 ? !nobody6(NETWORK.read6(f.a[0])) : !inside(f.a[0], NOBODY4)) return 'the address ' + f.a[0] + ' may belong to somebody. Take one that is set aside for examples, or a private one';
+    if (f.v4 && o !== true) {
+      if (typeof o !== 'object' || Object.keys(o).some(k => !['in', 'host', 'not'].includes(k)) || !o.in) return 'v4 is true, or it takes in (a network, or a list of them), host and not';
+      const nets = [].concat(o.in), ends = nets.map(NETWORK.net4).sort((x, y) => x[0] - y[0]);
+      if (ends.some((r, i) => i && r[0] <= ends[i - 1][1])) return 'two of the networks hold the same addresses';
+      if (nets.some(n => !inside(n.split('/')[0], NOBODY4))) return 'a network that may belong to somebody';
+      if (o.host != null && o.host !== true) return 'host is true or left out';
+      if (o.host && ends.some(r => r[1] - r[0] < 3)) return 'a network of ' + (ends[0][1] - ends[0][0] + 1) + ' addresses has none for a device';
+      if (!f.d) return 'more than one address is right, so the answer needs words that say which (d)';
+      const free = Object.assign({}, f, { v4: Object.assign({}, o, { not: [] }) });
+      if (o.not && (!Array.isArray(o.not) || !o.not.length || o.not.some(a => NETWORK.typed(f, a) !== a || !NETWORK.judgeTyped(free, a).ok))) return 'not is a list of addresses that would else be right';
+    }
+    const said = NETWORK.judgeTyped(f, f.a[0]);
+    if (!said.ok) return 'the page would turn down its own answer ' + f.a[0] + ': ' + said.hint;
+    for (const t of f.t || []) if (NETWORK.caught(f, t) === null) return 'the hint of the trap ' + t.v + ' would never show: it is a right answer, or another hint comes first';
+  } catch (e) { return e.message; }
+  return '';
+}
 // a block of circuits, gates, truth tables, Karnaugh maps or human gates: one that site/gates.js can draw, with a name
 // and with its content in sentences for a reader who cannot see it. A truth table is a table, and is read as one
 function logicBlock(where, b) {
@@ -268,6 +307,20 @@ function logicBlock(where, b) {
     count.logicPictures++;
   });
   count.logicBlocks++;
+}
+// a block of maps, ladders of messages, labels, bits or letterboxes: one that site/network.js can draw, with a name and with
+// its content in sentences for a reader who cannot see it
+function networkPicture(at, it) {
+  try { NETWORK.check({ t: 'network', items: [it] }); } catch (e) { fail(at + ': ' + e.message); }
+  if (it.cap) words(at + ' label', it.cap);
+  words(at + ' name', NETWORK.label(it));
+  if (!NETWORK.inWords(it).length) fail(at + ': the picture is not said in words');
+  NETWORK.inWords(it).forEach(line => words(at + ' in words', line));
+}
+function networkBlock(where, b) {
+  if (!Array.isArray(b.items) || !b.items.length) fail(where + ': a block of networks without items');
+  b.items.forEach((it, i) => { networkPicture(where + ', picture ' + (i + 1), it); count.networkPictures++; });
+  count.networkBlocks++;
 }
 // a block of class boxes, object boxes, names with their objects, single lines, or diagrams of several classes: one
 // that site/uml.js can draw, with a name for a screen reader, and the arrows or the lines between boxes in sentences
@@ -928,6 +981,93 @@ const CHART = require(path.join(books, 'site', 'chart.js'));
   console.log(`site/gates.js works as code/logic_model.py does: ${want.circuits.length} circuits placed alike, ${want.maps.length} Karnaugh maps grouped and judged alike, ${want.texts.length} texts read alike; the pages print ${seen.circuits} circuits and ${seen.maps} maps that the site draws in the same way`);
 }
 
+// ---------- 10. site/network.js against typeset/network.typ and the printed pages ----------
+{
+  const { about, ...shapes } = read('typeset/art/network.json'), { samples, faults } = read('tools/network-samples.json'), printed = read('tools/network-sizes.json');
+  const names = Object.keys(shapes), other = names.concat(Object.keys(NETWORK.SHAPES)).find(k => !same(shapes[k], NETWORK.SHAPES[k]));
+  if (other || !about) fail('site/network.js draws the shape "' + other + '" in another way than typeset/art/network.json');
+  if (!same(Object.keys(printed.sizes), Object.keys(samples)) || !same(Object.keys(printed.flaws), Object.keys(faults)) || printed.sound !== 0) fail('tools/network-sizes.json does not belong to these samples: write it again as tools/network-sizes.typ says');
+  Object.keys(samples).forEach(k => {
+    networkPicture('tools/network-samples.json, ' + k, samples[k]);
+    if (!same(NETWORK.size(samples[k]), printed.sizes[k])) fail('site/network.js makes the picture "' + k + '" ' + NETWORK.size(samples[k]).join(' x ') + ' mm, and typeset/network.typ ' + printed.sizes[k].join(' x '));
+  });
+  Object.keys(faults).forEach(k => {
+    if (!printed.flaws[k].length || !same(NETWORK.flaws(faults[k]), printed.flaws[k])) fail('site/network.js finds other flaws in "' + k + '" than typeset/network.typ: ' + NETWORK.flaws(faults[k]).join('; ') + ' / ' + printed.flaws[k].join('; '));
+  });
+  // what the pages print: a dictionary of this kind in typeset/gen is one that the site draws too, and holds no answer to its blanks
+  const isPicture = {
+    net: x => x.nodes && typeof x.nodes === 'object' && Object.values(x.nodes).length && Object.values(x.nodes).every(n => n && Array.isArray(n.at)),
+    ladder: x => Array.isArray(x.who) && Array.isArray(x.steps),
+    wrap: x => Array.isArray(x.layers) && x.layers.length && x.layers.every(l => l && typeof l === 'object' && ('name' in l || 'ask' in l)),
+    bits: x => Number.isInteger(x.n) && Array.isArray(x.rows) && x.rows.length && x.rows.every(r => r && ('value' in r) !== ('bits' in r)),
+    nest: x => Number.isInteger(x.n) && Number.isInteger(x.high) && Array.isArray(x.parts)
+  };
+  let drawn = 0;
+  const walk = (x, at) => {
+    if (Array.isArray(x)) { x.forEach((v, i) => walk(v, at + '[' + i + ']')); return; }
+    if (!x || typeof x !== 'object') return;
+    const p = Object.keys(isPicture).find(k => isPicture[k](x));
+    if (!p) { Object.keys(x).forEach(k => walk(x[k], at + '.' + k)); return; }
+    // a page may say only in its own file that labels stand as a bar
+    const tries = (p === 'wrap' && !x.style ? ['nest', 'bar'] : [x.style]).map(style => Object.assign({ p }, x, style ? { style } : {})), said = tries.map(it => { try { NETWORK.check({ t: 'network', items: [it] }); return ''; } catch (e) { return e.message; } });
+    if (said.every(Boolean)) fail('typeset/gen/' + at + ': the site cannot draw this picture: ' + said[0]);
+    drawn++;
+  };
+  fs.readdirSync(path.join(books, 'typeset', 'gen')).filter(f => /^a2-.*\.json$/.test(f)).forEach(f => walk(read('typeset/gen/' + f), f.replace('.json', '')));
+  // data that is not sound is refused
+  const two = { A: { at: [0, 0], in: 'A' }, B: { at: [20, 0], in: 'B' } }, map = more => Object.assign({ p: 'net', nodes: two, links: [{ a: 'A', b: 'B' }] }, more), steps = more => Object.assign({ p: 'ladder', who: ['A', 'B'], steps: [{ from: 0, to: 1, say: 'one' }] }, more);
+  const sound = [map({}), steps({}), { p: 'wrap', layers: [{ name: 'IP' }, { name: 'data' }] }, { p: 'bits', n: 6, prefix: 2, rows: [{ value: 45 }] }, { p: 'nest', n: 16, high: 4, parts: [[0, 4], [4, 12]] }];
+  sound.forEach((it, i) => networkPicture('a picture of a network, sound ' + (i + 1), it));
+  [[{ p: 'lamp' }, 'a kind that is not known'], [map({ answer: 3 }), 'an option that is not known'], [map({ nodes: Object.assign({}, two, { C: { at: [40, 0], kind: 'hub' } }) }), 'a shape that is not there'], [map({ links: [{ a: 'A', b: 'C' }] }), 'a line to a node that is not there'],
+    [map({ nodes: { A: two.A, B: { at: [20, 0], kind: 'router', name: 'router', ask: 'name' } } }), 'a blank with its answer beside it'], [map({ links: [{ a: 'A', b: 'B', say: '4', ask: true }] }), 'a box on a line with its answer beside it'], [map({ zones: [{ name: 'at home', around: ['C'] }] }), 'a frame round a node that is not there'],
+    [map({ nodes: { A: two.A, B: { at: [5, 0], in: 'B' } } }), 'two nodes on each other'], [steps({ who: ['A', 'B', 'C', 'D', 'E'] }), 'a ladder of five'], [steps({ steps: [{ from: 0, to: 0, say: 'one' }] }), 'a message from a line to itself'], [steps({ steps: [{ from: 0, to: 1, say: 'one', ask: true }] }), 'an open message with its words'],
+    [{ p: 'wrap', layers: [{ name: 'IP', bytes: 20, ask: 'bytes' }, { name: 'data' }] }, 'a blank size with its answer'], [{ p: 'wrap', style: 'bar', scale: true, layers: [{ name: 'IP' }, { name: 'data', bytes: 60 }] }, 'a bar to scale with a part of no size'],
+    [{ p: 'bits', n: 6, rows: [{ value: 64 }] }, 'a number that needs seven bits'], [{ p: 'bits', n: 32, rows: [{ value: '192.0.2' }] }, 'an address of three numbers'], [{ p: 'bits', n: 6, rows: [{ value: 45 }], names: ['one', 'two'] }, 'two sides without a prefix'],
+    [{ p: 'nest', n: 16, high: 4, parts: [[2, 4]] }, 'a part that is no rectangle'], [{ p: 'nest', n: 16, high: 4, mark: [16] }, 'a letterbox that is not there']].forEach(([it, what]) => {
+    let refused = false;
+    try { NETWORK.check({ t: 'network', items: [it] }); } catch (e) { refused = true; }
+    if (!refused) fail('site/network.js takes ' + what + ' for a picture that it can draw');
+  });
+  // typed addresses: read as Python's own library reads them, in every form that is right and in many that are not
+  const pick = list => list[rnd(list.length)], texts = { v6: ['::', '::1', '1::', '1:2:3:4:5:6:7::', '::2:3:4:5:6:7:8', '1:2:3:4::5:6:7:8', '::ffff:192.0.2.7', '2001:db8::192.0.2', '1:2:3:4:5:6:192.0.2.7', '1:2:3:4:5:6:7:192.0.2.7', '::192.0.2.07'], v4: ['0.0.0.0', '255.255.255.255', '1.2.3', '1.2.3.4.5', '192.0.2.007', '192.0.2.256'], nets: [] };
+  for (let i = 0; i < 700; i++) {
+    const g = Array.from({ length: 8 }, () => rnd(3) ? 0 : rnd(4) ? rnd(65536) : rnd(16)), zeros = g.map((x, k) => k).filter(k => !g[k]);
+    let t = g.map(x => pick([v => v, v => v, v => v.padStart(4, '0'), v => v.toUpperCase()])(x.toString(16)));
+    if (zeros.length && rnd(5)) { const from = pick(zeros); let to = from; while (to < 8 && !g[to] && (to === from || rnd(4))) to++; t = t.slice(0, from).join(':') + '::' + t.slice(to).join(':'); } else t = t.join(':');
+    texts.v6.push(t);
+    const at = rnd(t.length + 1);
+    texts.v6.push(pick([() => t.slice(0, at) + t.slice(at + 1), () => t.slice(0, at) + pick(['0', ':', 'f', '.', 'g']) + t.slice(at)])());   // one sign lost, or one too many
+    const a = [0, 0, 0, 0].map(() => pick([0, 1, rnd(256), 255])), v = a.join('.'), p = rnd(v.length + 1), n = rnd(33);
+    texts.v4.push(v, pick([() => v.slice(0, p) + v.slice(p + 1), () => v.slice(0, p) + pick(['0', '.', '9']) + v.slice(p)])());
+    texts.nets.push(v + '/' + n, NETWORK.runs4({ v4: { in: '0.0.0.0/' + n } })[0][rnd(2)].split('.').map((x, k) => a[k] & (n >= 8 * k + 8 ? 255 : n <= 8 * k ? 0 : 256 - Math.pow(2, 8 * k + 8 - n))).join('.') + '/' + n);
+  }
+  const want = python('addresses', texts), mine = (read, text) => { try { return read(text); } catch (e) { return null; } };
+  const said = { v6: texts.v6.map(t => mine(x => { const g = NETWORK.read6(x); return [NETWORK.short6(g), NETWORK.full6(g)]; }, t)), v4: texts.v4.map(t => mine(x => NETWORK.read4(x).join('.'), t)), nets: texts.nets.map(t => mine(x => NETWORK.runs4({ v4: { in: x } })[0], t)) };
+  Object.keys(texts).forEach(k => { const i = texts[k].findIndex((t, i) => !same(said[k][i], want[k][i])); if (i >= 0) fail('site/network.js reads "' + texts[k][i] + '" as ' + JSON.stringify(said[k][i]) + ', and Python as ' + JSON.stringify(want[k][i])); });
+  // a blank for an address takes what is right, names what is wrong, and is refused when its data are not sound
+  const typed = more => Object.assign({ k: 'text', l: 'the address' }, more), host = more => typed(Object.assign({ a: ['192.0.2.70'], d: 'any from 192.0.2.66 to 192.0.2.126', v4: { in: '192.0.2.64/26', host: true, not: ['192.0.2.65'] }, t: [{ v: '192.0.2.128/26', say: 'That is the next network.' }, { v: '192.0.2.130', say: 'This one is taken out of the next network.' }] }, more));
+  const six = (v6, a) => typed({ a: [a], v6 }), home = typed({ a: ['192.168.9.4'], d: 'any private one', v4: { in: ['10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16'] } });
+  const tries = [[six(true, '2001:db8::7'), { '2001:0DB8:0:0::0007': '', '2001:db8::8': 'yours is `2001:0db8:0000:0000:0000:0000:0000:0008`', '2001:db8::7::': 'only once', '2001:db8:7': 'Yours has three', '2001:db8::7/64': 'without the /', '2001:dbg::7': '"g" is not one', '192.0.2.7': 'form of an address of version 4' }],
+    [six('short', '2001:db8::1:0:0:1'), { '2001:db8:0:0:1::1': '', '2001:DB8::1:0:0:1': '', '2001:db8::1:0:0:0001': 'a shorter way to write it', '2001:db8:0:0:1:0:0:1': 'a shorter way to write it', '2001:db8::1:0:1': 'group by group' }],
+    [six('full', '2001:0db8:0000:0000:0000:0000:0000:0007'), { '2001:0DB8:0000:0000:0000:0000:0000:0007': '', '2001:db8::7': 'eight groups of four digits', '2001:db8::8': 'That is another address' }],
+    [host({}), { '192.0.2.66': '', '192.0.2.126': '', '192.0.2.64': 'the name of the network itself', '192.0.2.127': 'reaches every device', '192.0.2.65': 'has that address already', '192.0.2.129': 'That is the next network.', '192.0.2.130': 'This one is taken out', '192.0.2.63': 'outside the network', '192.0.2.070': 'begins with a zero', '192.0.2.300': 'up to 255', '192.0.2': 'Yours has three', '192.0..70': 'missing beside a dot', '192,0,2,70': '"," is neither', '192.0.2.70/26': 'without the /', '2001:db8::7': 'form of an address of version 6' }],
+    [home, { '10.0.0.1': '', '172.31.0.9': '', '172.32.0.9': 'none of the networks', '8.8.8.8': 'none of the networks' }], [typed({ a: ['192.0.2.70'], v4: true }), { ' 192.0.2. 70 ': '', '192.0.2.71': null }]];
+  const before = Object.assign({}, count);   // these blanks are not the site's, so they are not counted
+  let judged = 0;
+  tries.forEach(([f, list]) => {
+    field('a blank for an address, ' + JSON.stringify(f.v4 || f.v6), f);
+    Object.keys(list).forEach(t => { const r = NETWORK.judgeTyped(f, t), hint = list[t]; judged++; if (r.ok !== (hint === '') || (hint ? !String(r.hint).includes(hint) : r.hint !== null)) fail('site/network.js says of "' + t + '" for ' + f.a[0] + ': ' + JSON.stringify(r)); });
+  });
+  Object.assign(count, before);
+  [[typed({ a: ['2001:db8::7'] }), 'no version'], [six('shortest', '2001:db8::7'), 'a form that is not known'], [typed({ a: ['2001:db8::7'], v6: true, w: 'wide' }), 'a width of its own'], [six(true, '2606:4700::7'), 'an address of somebody'], [six('full', '2001:db8::7'), 'a short answer where the full one is asked for'],
+    [typed({ a: ['2001:db8::7'], v6: true, t: [{ v: '2001:db8::7', say: 'No.' }] }), 'a trap that is right'], [typed({ a: ['192.0.2.70', '192.0.2.71'], v4: true }), 'two answers'], [host({ a: ['192.0.2.64'] }), 'the name of the network as the answer'], [host({ a: ['192.0.2.65'] }), 'an answer that somebody has'],
+    [host({ d: null }), 'an answer that does not say which others are right'], [host({ v4: { in: '192.0.2.70/26' } }), 'a network with a 1 behind its prefix'], [host({ v4: { in: '192.0.2.70/31', host: true } }), 'a network without room for a device'], [host({ v4: { in: '8.8.8.0/24' } }), 'a network of somebody'],
+    [host({ v4: { in: ['192.0.2.0/24', '192.0.2.64/26'] } }), 'two networks on each other'], [host({ v4: { in: '192.0.2.64/26', not: ['192.0.2.1'] } }), 'an address taken that would not be right'], [host({ t: [{ v: '192.0.2.64/27', say: 'No.' }] }), 'a trap inside the network'],
+    [host({ t: [{ v: '192.0.2.0/24', say: 'No.' }, { v: '192.0.2.128/26', say: 'Never.' }] }), 'a trap behind a wider one']].forEach(([f, what]) => { if (!addressFault(f)) fail('tools/check-site.js lets pass a blank for an address with ' + what); });
+  console.log(`site/network.js reads ${texts.v6.length} addresses of version 6, ${texts.v4.length} of version 4 and ${texts.nets.length} networks as Python does (${[].concat(want.v6, want.v4, want.nets).filter(x => x === null).length} of them are not right in either), and judges ${judged} typed ones`);
+  console.log(`site/network.js draws as typeset/network.typ does: ${names.length} shapes, ${Object.keys(samples).length} pictures of one size in both, and the same flaws found in ${Object.keys(faults).length} planted faults; the pages print ${drawn} pictures of networks that the site can draw`);
+}
+
 // ---------- 7. the fresh questions ----------
 const FRESH = require(path.join(__dirname, 'fresh-all.js'));
 const marking = Object.assign({}, count);   // what sections 2 to 4 counted, before the fresh questions add theirs
@@ -1110,6 +1250,8 @@ for (const code of FRESH.flats().filter(c => !ONLY.length || ONLY.includes(c))) 
         const b = f.bool || { vars: '' };
         if (f.k !== 'text' || b.vars !== w.vars || !same(GATES.column(f.a[0], b.vars), w.rule) || b.most !== w.most || !same(b.only, w.only)) no();
       }
+      else if (w.v6) { if (f.k !== 'text' || f.v6 !== (w.form || true) || NETWORK.typed({ v6: true }, f.a[0]) !== w.v6) no(); }   // an address of version 6 in its shortest form, and the form that is asked for
+      else if (w.v4) { if (f.k !== 'text' || !f.v4 || !same(NETWORK.runs4(f), w.v4) || !same(f.v4.not || [], w.not || [])) no(); }   // the runs of addresses of version 4 that are right, and those that others have
       else if (w.text) {   // every form of the answer that the page takes, and whether capital letters and spaces count
         const form = w.exact ? pageExact : w.code ? pageCode : pageText;
         if (f.k !== 'text' || !!f.exact !== !!w.exact || !!f.code !== !!w.code || !same(f.a.slice().sort(), w.text.map(form).sort())) no();
@@ -1134,4 +1276,5 @@ if (stale.size) fail(stale.size + ' texts name a place that the estate does not 
 console.log(`site/fresh.js agrees with the printed code: ${freshCount.questions} fresh questions of ${freshCount.kinds} kinds in ${freshCount.flats} units, ${freshCount.blanks} blanks (${freshCount.own} rows of the learner's own), each answered again by tools/fresh_answers.py`);
 console.log(`All the site's data agrees with the plans: ${index.open.length} units, ${(index.parties || []).length} problem sets, ${marking.blanks} blanks (${marking.picks} choices, ${marking.owns} rows of the learner's own), ${marking.points} points, ${marking.traps} traps.` +
   (count.umlBlocks ? ` Class diagrams: ${count.umlBlocks} blocks (${count.classes} class boxes, ${count.objects} objects, ${count.names} pictures of names and objects, ${count.lines} single lines, ${count.diagrams} diagrams of several classes), and ${count.umlLines} typed lines of a class box.` : '') +
-  (count.logicBlocks || count.expressions ? ` Logic: ${count.logicPictures} pictures and tables in ${count.logicBlocks} blocks, and ${count.expressions} typed expressions.` : ''));
+  (count.logicBlocks || count.expressions ? ` Logic: ${count.logicPictures} pictures and tables in ${count.logicBlocks} blocks, and ${count.expressions} typed expressions.` : '') +
+  (count.networkBlocks || count.typedAddresses ? ` Networks: ${count.networkPictures} pictures in ${count.networkBlocks} blocks, and ${count.typedAddresses} blanks for an address.` : ''));

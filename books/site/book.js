@@ -219,6 +219,7 @@
     }
     if (f.k === 'pick') return parseInt(t, 10);
     if (f.k === 'text' && f.bool) return window.SSBD_GATES ? window.SSBD_GATES.typed(f, t) : loose(t);   // an expression of logic: in words, however it was typed
+    if (f.k === 'text' && (f.v4 || f.v6)) return window.SSBD_NETWORK ? window.SSBD_NETWORK.typed(f, t) : loose(t);   // an address of a network: in one form, however it was typed
     if (f.k === 'text' && f.code) return codeForm(f.uml && window.SSBD_UML ? window.SSBD_UML.plain(t) : t);   // a line of code, or of a class box (uml): capital letters count, and so do the spaces that code needs
     if (f.k === 'text' && f.exact) return t.replace(/\s+/g, ' '); // capital letters and spaces count: a run of spaces is one space
     if (f.k === 'text') return loose(t);
@@ -249,6 +250,7 @@
     var v = norm(f, raw), ok = false, hint = null;
     if (v === null) return { blank: true };
     if (f.bool && window.SSBD_GATES) return window.SSBD_GATES.judgeTyped(f, raw);   // any expression with the same truth table is right
+    if ((f.v4 || f.v6) && window.SSBD_NETWORK) return window.SSBD_NETWORK.judgeTyped(f, raw);   // an address is compared by its value
     if (f.k === 'num') {
       if (isNaN(v)) return { ok: false, hint: String(raw).indexOf(',') >= 0 ? COMMAS : 'Type a number only, such as 12.' };
       ok = f.lo != null ? (v >= f.lo && v <= f.hi) || (f.also || []).some(function (run) { return v >= run[0] && v <= run[1]; }) : v === f.a;
@@ -489,7 +491,8 @@
       if (f.k === 'seq' || f.k === 'own') input.className = 'wide';
       if (f.k === 'text') { // room for the longest answer that is expected, right or wrong, so that the width does not give the answer away
         var most = Math.max.apply(null, f.a.concat(f.d ? [f.d] : [], (f.t || []).map(function (t) { return String(t.v); })).map(function (a) { return a.length; }));
-        if (f.w) input.className = f.bool ? f.w + ' logic' : f.w;   // the data sets the width where boxes of one question would still differ
+        if (f.v4 || f.v6) input.className = f.v6 ? 'line' : 'long';   // one width for every address of a version, with room for the longest
+        else if (f.w) input.className = f.bool ? f.w + ' logic' : f.w;   // the data sets the width where boxes of one question would still differ
         else if (most > 16) input.className = 'wide'; else if (most > 9) input.className = 'long';
       }
       input.value = raw;
@@ -624,6 +627,8 @@
       add(box, umls(b));
     } else if (b.t === 'gates') {   // circuits, truth tables, Karnaugh maps, human gates: site/gates.js draws them
       add(box, window.SSBD_GATES ? window.SSBD_GATES.draw(b, watchFrame) : el('p', 'hand', 'The picture did not load. Load the page again.'));
+    } else if (b.t === 'network') {   // maps of networks, ladders of messages, labels, bits, letterboxes: site/network.js draws them
+      add(box, window.SSBD_NETWORK ? window.SSBD_NETWORK.draw(b, watchFrame) : el('p', 'hand', 'The picture did not load. Load the page again.'));
     }
     return box;
   }

@@ -49,6 +49,10 @@
 // With "gates" it draws circuits, gates, truth tables, Karnaugh maps and human gates through site/gates.js in the same
 // way, and compares each picture with its data. Then it puts a question with such pictures and a typed expression on
 // the page of a unit: right answers in words and in signs, a slip, a missing gate, too many gates and a trap.
+// With "network" it draws the maps, ladders of messages, labels, bits and letterboxes of tools/network-samples.json, and
+// those that the pages print, through site/network.js in the same way: each against its data, no word on another word or
+// past the edge. Then it puts such a picture into the model answer of a question, and into another question blanks for an
+// address: of version 6 in every right form, the shortest and the full one, and of version 4 inside a network.
 // With "phone" it opens every page, every set of fresh questions and every lab at the width of a small phone
 // (320 px) and of a common one (390 px), and checks that nothing makes the page wider than the screen. A row or
 // a table that is too wide must scroll inside its own box.
@@ -66,6 +70,7 @@ const FRESH = require(path.join(__dirname, 'fresh-all.js'));
 const CHART = require(path.join(ROOT, 'books', 'site', 'chart.js'));
 const UML = require(path.join(ROOT, 'books', 'site', 'uml.js'));
 const GATES = require(path.join(ROOT, 'books', 'site', 'gates.js'));
+const NETWORK = require(path.join(ROOT, 'books', 'site', 'network.js'));
 const INDEX = JSON.parse(fs.readFileSync(path.join(DATA, 'index.json'), 'utf8'));
 const PLACES = JSON.parse(fs.readFileSync(path.join(ROOT, 'books', 'blueprint', 'places.json'), 'utf8'));
 
@@ -108,14 +113,14 @@ function serve() {
 const commas = n => { const s = String(n).split('.'); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return s.join('.'); };
 const right = f => f.k === 'num' ? commas(f.a) : f.k === 'pick' ? String(f.a[0]) : f.k === 'text' ? f.a[0] : f.a.join(', ');
 const wrong = f => f.k === 'pick' ? String(f.o.findIndex((o, i) => !f.a.includes(i))) : f.k === 'num' ? '987654321' : 'zzz';
-const trapText = (f, t) => Array.isArray(t.v) ? t.v.join(' ') : String(t.v);
+const trapText = (f, t) => Array.isArray(t.v) ? t.v.join(' ') : f.v4 ? NETWORK.caught(f, t) : String(t.v);   // a trap of an address may be a whole network: one address of it
 // the words that the page shows for a text of the data: as rich() in site/book.js reads it, code first and then bold
 const plain = s => String(s).split(/(`[^`]+`|\*\*[^*]+\*\*)/).map(bit => /^`[^`]+`$/.test(bit) ? bit.slice(1, -1) : /^\*\*[^*]+\*\*$/.test(bit) ? bit.slice(2, -2).replace(/`/g, '') : bit).join('');
 const exactSays = c => (c.others ? ' · ' + c.others + ' other right ' + (c.others === 1 ? 'row' : 'rows') : '') + (c.commas ? ' · ' + c.commas + ' numbers with a comma in the wrong place, or with spaces for commas' : '') +
   (c.steps ? ' · ' + c.steps + ' numbers at, between and outside the steps of a range' : '') + (c.mixed ? ' · ' + c.mixed + ' programs in two languages: the gap that changes the language is turned down' : '') + (c.lists ? ' · ' + c.lists + (c.lists === 1 ? ' row' : ' rows') + ' typed as a list, with brackets and quotes: right' : '') + (c.nearly ? ' · ' + c.nearly + (c.nearly === 1 ? ' answer' : ' answers') + ' without capitals and spaces: nearly' : '') + (c.curly ? ' · ' + c.curly + (c.curly === 1 ? ' answer' : ' answers') + ' in curly quotes: right' : '') +
   (c.codes ? ' · ' + c.codes + (c.codes === 1 ? ' line' : ' lines') + ' of code in small letters: nearly' : '') + (c.lows ? ' · ' + c.lows + (c.lows === 1 ? ' trap' : ' traps') + ' of a line of code in small letters: its hint' : '') + (c.spaced ? ' · ' + c.spaced + (c.spaced === 1 ? ' line' : ' lines') + ' of code with other spaces: right' : '') +
   (c.joined ? ' · ' + c.joined + ' with two words run together: wrong' : '') + (c.split ? ' · ' + c.split + ' with a space inside a sign: wrong' : '') + (c.quoted ? ' · ' + c.quoted + ' with a space put inside quotes: wrong' : '') +
-  (c.logic ? ' · ' + c.logic + ' expressions in small letters, in signs and with a gate left out, and columns of truth tables typed in one go, with a wrong digit and with one too few' : '') +
+  (c.logic ? ' · ' + c.logic + ' expressions in small letters, in signs and with a gate left out, and columns of truth tables typed in one go, with a wrong digit and with one too few' : '') + (c.addresses ? ' · ' + c.addresses + ' addresses of a network in other forms, at the ends of what is right and beyond' : '') +
   (c.umlSpaced ? ' · ' + c.umlSpaced + ' lines of a class box with other spaces round colons, or with none: right' : '') + (c.umlWrong ? ' · ' + c.umlWrong + ' with a space inside a name, as words that are no line, or as a trap with a real minus sign or a dash for its minus: wrong, each with its hint' : '');
 const NEARLY = 'Nearly. Here the capital letters and the spaces count. Check each one.';   // as in site/book.js
 const NEARLY_CODE = 'Nearly. In code the capital letters count. Check each one.';              // as in site/book.js
@@ -135,6 +140,18 @@ const fieldsOf = item => { const out = []; item.parts.forEach((p, pi) => p.mk.fo
 const sel = id => '[id="' + id + '"]';
 // an expression in the signs of algebra, as a learner may type it: A AND NOT B is A \u00b7 \u00acB
 const inSigns = a => a.replace(/\bNOT /g, '\u00ac').replace(/\bXOR\b/g, '\u2295').replace(/ AND /g, ' \u00b7 ').replace(/ OR /g, ' + ');
+
+// other ways to type an address of a network, each with a part of its hint, or '' where it is right, or true where it only has to be turned down
+function addressForms(f) {
+  const a = f.a[0], alone = [a + '/24', 'without the /'];
+  if (f.v6) {
+    const g = NETWORK.read6(a), full = NETWORK.full6(g), short = NETWORK.short6(g);
+    return [[a.toUpperCase(), ''], alone].concat(full === short ? [] : f.v6 === 'full' ? [[short, 'eight groups of four digits']] : [[full.toUpperCase(), f.v6 === 'short' ? 'a shorter way to write it' : '']]);
+  }
+  if (f.v4 === true) return [[a.replace('.', ' . '), ''], alone];
+  const ends = NETWORK.runs4(f), next = (v, by) => { const p = v.split('.'); p[3] = +p[3] + by; return p.join('.'); };
+  return [alone].concat(...ends.map(([from, to]) => [from, to].map(v => [v, (f.v4.not || []).includes(v) ? true : '']).concat(f.v4.host ? [[next(from, -1), true], [next(to, 1), true]] : [])));
+}
 
 function itemsOf(data) {
   if (data.kind === 'party') return data.questions.map(q => ['q' + q.q, q]);
@@ -225,6 +242,16 @@ async function trapsAndWrongs(page, items, count) {
           count.logic = (count.logic || 0) + 1;
           if (no) await again(); else await page.locator(sel(id) + ' .btn.link').click();
         }
+      }
+      // an address of a network is judged by its value
+      if (x.f.v4 || x.f.v6) for (const [v, hint] of addressForms(x.f)) {
+        for (const y of all) await type(page, id, y, right(y.f));
+        await type(page, id, x, v);
+        await page.locator(sel(id) + ' .btn.check').click();
+        const no = await page.locator(sel(id) + ' .fld.no').count(), hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
+        if (hint === '' ? no : !no || (hint !== true && !hints.some(t => t.includes(hint)))) throw new Error(id + ' ' + x.fk + ': the address "' + v + '" is ' + (no ? 'turned down' : 'taken') + ': ' + JSON.stringify(hints));
+        count.addresses = (count.addresses || 0) + 1;
+        if (no) await again(); else await page.locator(sel(id) + ' .btn.link').click();
       }
       // a line of code is compared token by token: capital letters count, and a space counts between two words, inside
       // quotes and inside a sign such as !=. A right line in small letters is "nearly", and a trap in small letters
@@ -769,6 +796,80 @@ function logicSame(it, g, where) {
   }
 }
 
+// ---------- maps of networks, ladders, labels, bits and letterboxes (site/network.js) ----------
+// what each picture shows: its words and where they stand in mm, how many marks of each kind, and how it sits in its frame
+const NETWORK_SHOWN = where => [...document.querySelectorAll(where + ' .n1')].map(fig => {
+  const frame = fig.querySelector('.fcpic'), svg = frame.querySelector('svg'), slide = fig.querySelector('.fcslide'), box = svg.viewBox.baseVal, all = svg.getBoundingClientRect(), px = all.width / box.width;
+  const mm = e => { const b = e.getBoundingClientRect(); return [(b.left - all.left) / px, (b.top - all.top) / px, (b.right - all.left) / px, (b.bottom - all.top) / px]; };
+  const marks = [...svg.querySelectorAll('text, rect, circle, path, line')].filter(e => !e.closest('defs')), texts = marks.filter(e => e.tagName === 'text'), count = {};
+  marks.forEach(e => e.getAttribute('class').split(' ').forEach((c, i, l) => { const k = i ? l[0] + '.' + c : c; count[k] = (count[k] || 0) + 1; }));
+  // the room of a word: its width, and the height of its capitals. Words along an arrow are turned, and the script itself keeps them clear
+  const rooms = texts.filter(t => !t.hasAttribute('transform')).map(t => { const b = mm(t), size = +t.getAttribute('font-size'), y = +t.getAttribute('y') - box.y; return [t.textContent, b[0], y - 0.69 * size, b[2], y]; }), met = [];
+  rooms.forEach((a, i) => rooms.slice(i + 1).forEach(b => { if (a[1] + 0.15 < b[3] && b[1] + 0.15 < a[3] && a[2] + 0.1 < b[4] && b[2] + 0.1 < a[4]) met.push(a[0] + ' on ' + b[0]); }));
+  return { texts: texts.map(t => t.textContent), count, met, out: marks.filter(e => { const b = mm(e); return b[0] < -0.3 || b[1] < -0.3 || b[2] > box.width + 0.3 || b[3] > box.height + 0.3; }).map(e => e.getAttribute('class') + ' ' + e.textContent), table: false,
+    least: Math.min(99, ...texts.map(t => parseFloat(t.getAttribute('font-size')) * px)), size: [box.width, box.height], frame: frame.clientWidth, needs: frame.scrollWidth, slides: fig.classList.contains('slides'), says: getComputedStyle(slide).display !== 'none', tab: frame.tabIndex,
+    role: svg.getAttribute('role'), name: svg.getAttribute('aria-label') || '', words: [...fig.querySelectorAll('.fcwords li')].map(l => l.textContent) };
+});
+// a picture against its data
+function networkSame(it, g, where) {
+  const no = what => { throw new Error(where + ': ' + what + ': ' + JSON.stringify({ texts: g.texts, count: g.count }).slice(0, 700)); };
+  const n = c => g.count[c] || 0, is = (c, want, what) => { if (n(c) !== want) no(what + ', ' + n(c) + ' in place of ' + want); }, list = v => v == null || v === false ? [] : Array.isArray(v) ? v : [v], asks = (o, w) => list(o.ask).includes(w);
+  const sum = (a, f) => a.reduce((t, x) => t + f(x), 0), left = g.texts.slice(), take = (x, what) => { const i = left.indexOf(String(x)); if (i < 0) no(what + ' "' + x + '" is missing'); left.splice(i, 1); };
+  if (JSON.stringify(g.words) !== JSON.stringify(NETWORK.inWords(it))) no('the words under the picture are not those of its data');
+  if (NETWORK.size(it).some((v, i) => Math.abs(v + 0.8 - g.size[i]) > 0.06)) no('its size');
+  if (g.met.length) no('words lie on each other (' + g.met.join(', ') + ')');
+  if (it.p === 'net') {
+    const nodes = Object.values(it.nodes), links = (it.links || []).filter(l => !l.hide), zones = it.zones || [];
+    nodes.forEach(x => { ['name', 'sub', 'in', 'mark'].forEach(k => { if (x[k] != null && x[k] !== '') take(x[k], 'the word'); }); });
+    links.forEach(l => { if ('mark' in l) take(l.mark, 'the letter'); if (l.say != null && l.say !== '') take(l.say, 'the word on a line'); });
+    zones.forEach(z => { if (z.name) take(z.name, 'the name of a frame'); });
+    is('n-wire', links.filter(l => l.kind !== 'tunnel').length, 'the lines'); is('n-pipe.mid', links.filter(l => l.kind === 'tunnel').length, 'the tunnels'); is('n-wire.radio', links.filter(l => l.kind === 'radio').length, 'the dashed lines'); is('n-wire.on', links.filter(l => l.on && l.kind !== 'tunnel').length, 'the thick lines');
+    is('n-head', sum(links, l => l.arrow === 'both' ? 2 : l.arrow ? 1 : 0), 'the arrowheads'); is('n-cross', links.filter(l => l.cut).length + 2 * nodes.filter(x => x.off).length, 'the crosses'); is('n-round', nodes.filter(x => x.on).length, 'the thick lines round a node');
+    is('n-ring', nodes.concat(links).filter(x => 'mark' in x).length, 'the letters in circles'); is('n-ask', links.filter(l => l.ask === true).length + nodes.filter(x => asks(x, 'in') && !['dot', 'blank'].includes(x.kind || 'dot')).length, 'the boxes to fill in');
+    is('n-rule', sum(nodes, x => asks(x, 'name') + asks(x, 'sub')), 'the lines to write on'); is('n-zone', zones.length, 'the frames'); is('n-zone.other', zones.filter(z => z.kind === 'other').length, 'the dashed frames'); is('n-dot', nodes.filter(x => ['dot', 'blank'].includes(x.kind || 'dot')).length, 'the circles');
+  } else if (it.p === 'ladder') {
+    const last = it.who.length - 1, sent = it.steps.filter(s => 'from' in s && !s.hide), ways = s => s.to === 'all' && s.from > 0 && s.from < last ? 2 : 1, notes = it.steps.filter(s => 'wait' in s || 'note' in s);
+    it.who.forEach(w => { if (typeof w === 'string' || w.name) take(w.name || w, 'the name'); if (w.in != null) take(w.in, 'the word'); });
+    it.steps.filter(s => !s.hide).forEach(s => { if (s.say) take(s.say, 'the words'); if ('mark' in s) take(s.mark, 'the letter'); });
+    (it.clock || []).forEach(c => take(c[1], 'the time'));
+    is('n-stem', it.who.length, 'the upright lines'); is('n-arrow', sum(sent, s => ways(s) * (s.kind === 'sealed' ? 2 : 1)), 'the arrows'); is('n-arrow.tick', sum(sent.filter(s => s.kind === 'tick'), ways), 'the dashed arrows'); is('n-cross', sent.filter(s => s.lost).length, 'the crosses');
+    is('n-head', sum(sent, s => s.lost ? 0 : s.to === 'all' ? last : 1), 'the arrowheads'); is('n-brace', it.steps.filter(s => 'wait' in s).length, 'the brackets'); is('n-band', it.steps.filter(s => 'band' in s).length, 'the fields'); is('n-hair', (it.clock || []).length, 'the lines of the clock');
+    is('n-ask', sent.concat(notes).filter(s => s.ask === true).length, 'the boxes to fill in'); is('n-dot.open', it.who.filter(w => w.ask === true).length, 'the names left open'); is('n-ring', sent.filter(s => 'mark' in s).length, 'the letters in circles');
+  } else if (it.p === 'wrap') {
+    const style = it.style || 'nest', k = it.layers.length, tails = it.layers.filter(l => l.tail).length, seen = i => style === 'steps' ? i + 1 : 1;
+    it.layers.forEach((l, i) => { for (let j = 0; j < seen(i); j++) { if (l.name) take(l.name, 'the name'); if (l.say) take(l.say, 'the words'); } });
+    if (style === 'nest') it.layers.filter(l => l.bytes).forEach(l => take(l.bytes === 1 ? '1 byte' : l.bytes.toLocaleString('en-US') + ' bytes', 'the size'));
+    is('n-part', style === 'steps' ? k * (k + 1) / 2 + sum(it.layers, l => l.tail ? it.layers.indexOf(l) + 1 : 0) : k + (style === 'bar' ? tails : 0), 'the parts');
+    is('n-tear', style === 'nest' || it.scale ? 0 : 2 * (style === 'steps' ? k : 1), 'the tear'); is('n-rule', sum(it.layers, l => style === 'steps' ? (asks(l, 'name') + asks(l, 'say')) * (it.layers.indexOf(l) + 1) + asks(l, 'bytes') : list(l.ask).length), 'the lines to write on');
+  } else if (it.p === 'bits') {
+    const p = it.prefix || 0, gap = (r, i) => r.ask === 'all' || (r.ask === 'prefix' && i < p) || (r.ask === 'rest' && i >= p) || (Array.isArray(r.ask) && r.ask.includes(i)), open = r => [...Array(it.n).keys()].filter(i => gap(r, i)).length;
+    it.rows.forEach(r => { if (r.name) take(r.name, 'the name'); }); list(it.names).forEach(x => { if (x) take(x, 'the name of a side'); });
+    is('n-cell', it.n * it.rows.length, 'the cells'); is('n-cell.open', sum(it.rows, open), 'the empty cells'); is('n-edge', p ? it.rows.length : 0, 'the thick lines'); is('n-shade', sum(it.rows, r => [...Array(p).keys()].filter(i => !gap(r, i)).length), 'the shaded cells');
+    is('n-ask', sum(it.rows, r => r['ask-number'] === true ? (it.n === 32 ? 4 : 1) : list(r['ask-number']).length), 'the boxes to fill in'); is('n-weight', it.weights ? it.n : 0, 'the values over the cells');
+    const fours = it.n === 32 ? it.rows.filter(r => r.number === true || r['ask-number'] === true || list(r['ask-number']).length) : [];
+    is('n-bit', sum(it.rows.filter(r => !r.pen), r => it.n - open(r)) + sum(fours, r => 7 - (r['ask-number'] === true ? 4 : list(r['ask-number']).length)), 'the digits'); is('n-hand', sum(it.rows.filter(r => r.pen), r => it.n - open(r)), 'the digits in pen');
+  } else {
+    const edge = v => (it.parts || []).some(q => v === q[0] || v === q[0] + q[1] - 1), all = [...Array(it.n).keys()].map(i => i + (it.first || 0)), how = it.numbers || 'all';
+    is('n-cell', it.n, 'the letterboxes'); is('n-cell.on', list(it.mark).length, 'the filled ones'); is('n-part.edge', (it.parts || []).length, 'the thick edges');
+    const want = it.small ? [] : all.filter(v => !list(it.ask).includes(v) && (list(it.mark).includes(v) || how === 'all' || (Array.isArray(how) ? how.includes(v) : how === 'ends' && edge(v)))).map(String);
+    if (JSON.stringify(g.texts) !== JSON.stringify(want)) no('the numbers');
+  }
+  if (['net', 'ladder'].includes(it.p) && left.length) no('words that are not in the data: ' + left.join(', '));
+}
+// every picture of a network that a marked item shows in its model answers, against the data
+async function networksMarked(page, items, name) {
+  let n = 0;
+  for (const [id, item] of items) {
+    const want = [].concat(...item.parts.map(p => [].concat(...(p.show || []).filter(b => b.t === 'network').map(b => b.items))));
+    if (!want.length) continue;
+    const got = await page.evaluate(NETWORK_SHOWN, sel(id));
+    if (got.length !== want.length) throw new Error(name + ' ' + id + ': ' + got.length + ' pictures of networks drawn for ' + want.length);
+    want.forEach((it, i) => { const where = name + ' ' + id + ', picture of a network ' + (i + 1); networkSame(it, got[i], where); logicFits(got[i], where); });
+    n += want.length;
+  }
+  return n;
+}
+
 // every picture of logic that a marked item shows in its model answers, against the data
 async function logicMarked(page, items, name) {
   let n = 0;
@@ -789,6 +890,7 @@ async function narrow(page, name) {
   const size = page.viewportSize();
   const pictures = await page.locator('.um1').count();   // class diagrams in the model answers: a third width, and a look at each
   const logic = await page.locator('.g1').count();       // circuits, truth tables and maps
+  const networks = await page.locator('.n1').count();    // maps of networks, ladders, labels, bits and letterboxes
   for (const width of pictures ? [320, 360, 390] : [320, 390]) {
     await page.setViewportSize({ width, height: 800 });
     await page.waitForTimeout(120);
@@ -797,6 +899,7 @@ async function narrow(page, name) {
     const cut = await page.evaluate(CODE_CUT);
     if (cut.length) throw new Error(name + ': marked, at ' + width + ' px, code in a table is cut inside a word: ' + cut.slice(0, 6).join(' · '));
     if (logic) (await page.evaluate(LOGIC_SHOWN, 'body')).forEach((g, i) => logicFits(g, name + ': marked, at ' + width + ' px, picture of logic ' + (i + 1)));
+    if (networks) (await page.evaluate(NETWORK_SHOWN, 'body')).forEach((g, i) => logicFits(g, name + ': marked, at ' + width + ' px, picture of a network ' + (i + 1)));
     if (pictures) {
       (await page.evaluate(UML_SHOWN, 'body')).forEach((g, i) => umlFits(g, name + ': marked, at ' + width + ' px, class diagram ' + (i + 1)));
       if (width === 320) await umlSlides(page, name + ': marked, at 320 px');
@@ -926,7 +1029,7 @@ async function narrow(page, name) {
     await place(page, data, code);
     await onPaper(page, data, code);
     await waysOn(page, data, code);
-    const diagrams = await umlsMarked(page, itemsOf(data), code), logic = await logicMarked(page, itemsOf(data), code);
+    const diagrams = await umlsMarked(page, itemsOf(data), code), logic = await logicMarked(page, itemsOf(data), code), networks = await networksMarked(page, itemsOf(data), code);
     await narrow(page, code);
     await page.reload({ waitUntil: 'networkidle' });
     if ((await cellOf(page, 'The stairs', 2)) !== want.stairs + ' of ' + want.stairs || !(await page.locator('#confirm .window.lit').count())) throw new Error(code + ': the marks were lost on a reload');
@@ -945,7 +1048,8 @@ async function narrow(page, name) {
     await page.context().close();
     const blanks = itemsOf(data).reduce((n, x) => n + fieldsOf(x[1]).length, 0);
     console.log(code + '  full marks ' + rows.map(r => r[1]).join(' + ') + ' · ' + blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' items wrong, then shown, no marks' + exactSays(count) +
-      (diagrams ? ' · ' + diagrams + ' class diagrams in the model answers: as the data says, words of 12 px or more at 320, 360 and 390 px' : '') + (logic ? ' · ' + logic + ' pictures of logic in the model answers: as the data says, words of 9 px or more at 320, 360 and 390 px' : ''));
+      (diagrams ? ' · ' + diagrams + ' class diagrams in the model answers: as the data says, words of 12 px or more at 320, 360 and 390 px' : '') + (logic ? ' · ' + logic + ' pictures of logic in the model answers: as the data says, words of 9 px or more at 320, 360 and 390 px' : '') +
+      (networks ? ' · ' + networks + ' pictures of networks in the model answers, in the same way' : ''));
   }
 
   // ---------- a problem set ----------
@@ -966,6 +1070,7 @@ async function narrow(page, name) {
     await all(page);
     await umlsMarked(page, itemsOf(data), code);   // class diagrams in the model answers, as the data says
     await logicMarked(page, itemsOf(data), code);  // and pictures of logic
+    await networksMarked(page, itemsOf(data), code);  // and of networks
     if ((await cellOf(page, slRow, 2)) !== marks.sl + ' of ' + marks.sl) throw new Error(code + ': SL marks show ' + await cellOf(page, slRow, 2));
     if (hl.length && (await cellOf(page, hlRow, 2)) !== marks.hl + ' of ' + marks.hl) throw new Error(code + ': HL marks show ' + await cellOf(page, hlRow, 2));
     let w = await wins(page);
@@ -1355,11 +1460,20 @@ async function narrow(page, name) {
         want.forEach((it, i) => { logicSame(it, got[i], where + (i + 1)); logicFits(got[i], where + (i + 1)); });
         count.logicDrawn = (count.logicDrawn || 0) + want.length;
       };
+      // and for every picture of a network
+      const networks = async (q, n) => {
+        const want = [].concat(...q.stem.filter(b => b.t === 'network').map(b => b.items));
+        if (!want.length) return;
+        const got = await page.evaluate(NETWORK_SHOWN, box + ' .stem'), where = at + ' No. ' + n + ', picture of a network ';
+        if (got.length !== want.length) throw new Error(at + ' No. ' + n + ': ' + got.length + ' pictures of networks drawn for ' + want.length);
+        want.forEach((it, i) => { networkSame(it, got[i], where + (i + 1)); logicFits(got[i], where + (i + 1)); });
+        count.networksDrawn = (count.networksDrawn || 0) + want.length;
+      };
       // No. 1: the answers of site/fresh.js earn every mark
       if ((await no()) !== 'No. 1 of ' + k.of) throw new Error(at + ': it starts at ' + await no());
       let q = FRESH.make(code, k.id, 1);
       await charts(q, 1);
-      await diagrams(q, 1); await logic(q, 1);
+      await diagrams(q, 1); await logic(q, 1); await networks(q, 1);
       const words = async () => (await page.locator(box + ' .stem, ' + box + ' .phead, ' + box + ' .fld > span:first-child').allInnerTexts()).join(' | ');
       const first = await words();
       await full(q, 1);
@@ -1439,7 +1553,7 @@ async function narrow(page, name) {
     await page.waitForSelector('#k-' + k.id);
     if (!/do=fresh/.test(page.url()) || !(await page.locator('#k-' + k.id).isVisible())) throw new Error(code + ': the link did not open the fresh questions');
     await page.context().close();
-    console.log(code + '  fresh: ' + kinds.length + ' kinds · ' + count.questions + ' questions answered in full, ' + count.blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' wrong, then shown, no marks' + (count.charts ? ' · ' + count.charts + ' flowcharts drawn, each with the same chart in words' : '') + (count.logicDrawn ? ' · ' + count.logicDrawn + ' pictures of logic as their data has them' : '') + exactSays(count));
+    console.log(code + '  fresh: ' + kinds.length + ' kinds · ' + count.questions + ' questions answered in full, ' + count.blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' wrong, then shown, no marks' + (count.charts ? ' · ' + count.charts + ' flowcharts drawn, each with the same chart in words' : '') + (count.logicDrawn ? ' · ' + count.logicDrawn + ' pictures of logic as their data has them' : '') + (count.networksDrawn ? ' · ' + count.networksDrawn + ' pictures of networks as their data has them' : '') + exactSays(count));
   }
 
   // ---------- the labs ----------
@@ -1880,8 +1994,124 @@ async function narrow(page, name) {
     console.log('gates     ' + count.pictures + ' pictures and tables of logic (' + printed + ' of them as the pages print them), each against its data, in light and dark at 900, 390, 360 and 320 px: ' + count.views + ' views, ' + count.slides + ' slide in their frame, the smallest words are ' + count.least.toFixed(1) + ' px, the least contrast is ' + count.contrast.toFixed(1) + ' to 1; ' + count.typed + ' answers typed into a question, expressions and columns of a truth table');
   }
 
+  // ---------- "network": the pictures of networks ----------
+  // every sample of the kit, and every picture of this kind that the pages of Blk 2 print
+  function networkSamples() {
+    const all = Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, 'books', 'tools', 'network-samples.json'), 'utf8')).samples), dir = path.join(ROOT, 'books', 'typeset', 'gen'), printed = [];
+    const kind = { nodes: 'net', who: 'ladder', layers: 'wrap', rows: 'bits', parts: 'nest' };
+    const walk = x => {
+      if (Array.isArray(x)) { x.forEach(walk); return; }
+      if (!x || typeof x !== 'object') return;
+      for (const k of Object.keys(kind)) for (const style of kind[k] === 'wrap' && k in x && !x.style ? ['nest', 'bar'] : [null]) {
+        const it = Object.assign({ p: kind[k] }, x, style ? { style } : {});
+        if (k in x) try { NETWORK.check({ t: 'network', items: [it] }); printed.push(it); return; } catch (e) { /* not a picture, or not in this style: tools/check-site.js says which pictures cannot be drawn */ }
+      }
+      Object.keys(x).forEach(k => walk(x[k]));
+    };
+    fs.readdirSync(dir).filter(f => /^a2-.*\.json$/.test(f)).sort().forEach(f => walk(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))));
+    return { blocks: all.concat(printed).map((it, i) => ({ t: 'network', items: [i % 3 ? it : Object.assign({ cap: 'Picture ' + (i + 1) }, it)] })), printed: printed.length };
+  }
+  // the least contrast between the words and lines of the pictures and what lies behind them
+  const NETWORK_CONTRAST = () => {
+    const lum = c => { const v = c.match(/[\d.]+/g).map(Number).slice(0, 3).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+    const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }, out = [];
+    document.querySelectorAll('.n1 .fcpic').forEach(f => {
+      const svg = f.querySelector('svg'), card = getComputedStyle(f).backgroundColor, marks = [...svg.querySelectorAll('text, rect, circle, path, line')].filter(e => !e.closest('defs')), p = svg.createSVGPoint();
+      // a word against the last thing that was painted under its middle
+      marks.forEach((t, i) => {
+        if (t.tagName !== 'text') return;
+        const b = t.getBBox(); p.x = b.x + b.width / 2; p.y = b.y + b.height / 2;
+        const q = t.transform.baseVal.length ? p.matrixTransform(t.transform.baseVal[0].matrix) : p, under = marks.slice(0, i).filter(e => e.tagName !== 'text' && e.tagName !== 'line' && /^rgb/.test(getComputedStyle(e).fill) && e.isPointInFill(q)).pop();
+        out.push([ratio(getComputedStyle(t).fill, under ? getComputedStyle(under).fill : card), t.getAttribute('class') + ' ' + t.textContent]);
+      });
+      svg.querySelectorAll('.n-wire, .n-pipe.mid, .n-arrow, .n-stem, .n-ask, .n-rule, .n-cross:not(.back), .n-brace, .n-round, .n-part, .n-cell, .n-edge, .n-ring, .n-dot, .n-zone').forEach(l => out.push([ratio(getComputedStyle(l).stroke, card), l.getAttribute('class')]));
+    });
+    return out.sort((a, b) => a[0] - b[0])[0];
+  };
+  async function networkKit() {
+    const { blocks, printed } = networkSamples(), count = { pictures: 0, views: 0, slides: 0, least: 99, contrast: [99, ''] };
+    for (const scheme of ['light', 'dark']) {
+      const page = await open('', { colorScheme: scheme });
+      await page.evaluate(list => {
+        const wrap = document.querySelector('.wrap');
+        wrap.textContent = '';
+        wrap.className = 'wrap blk-2';
+        const watch = new ResizeObserver(l => l.forEach(x => { const e = x.target, on = e.scrollWidth > e.clientWidth + 1; if (on) e.tabIndex = 0; else e.removeAttribute('tabindex'); e.parentNode.classList.toggle('slides', on); }));
+        list.forEach((block, i) => {
+          const q = document.createElement('div'), stem = document.createElement('div'), box = document.createElement('div');
+          q.className = 'q'; q.id = 'kit-' + i; stem.className = 'stem';
+          box.appendChild(window.SSBD_NETWORK.draw(block, f => watch.observe(f))); stem.appendChild(box); q.appendChild(stem); wrap.appendChild(q);
+        });
+      }, blocks);
+      await page.evaluate(() => document.fonts.ready);
+      for (const width of [900, 390, 360, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.waitForTimeout(150);
+        const wide = await page.evaluate(TOO_WIDE);
+        if (wide.length) throw new Error('network: ' + scheme + ', at ' + width + ' px, the page is wider than the screen: ' + wide.join(' \u00b7 '));
+        for (let i = 0; i < blocks.length; i++) {
+          const got = await page.evaluate(NETWORK_SHOWN, sel('kit-' + i)), where = 'network: ' + scheme + ', at ' + width + ' px, picture ' + (i + 1);
+          if (got.length !== 1) throw new Error(where + ': it is not drawn');
+          networkSame(blocks[i].items[0], got[0], where);
+          if (logicFits(got[0], where)) count.slides++;
+          count.least = Math.min(count.least, got[0].least); count.views++;
+          if (width === 900 && scheme === 'light') count.pictures++;
+        }
+        const c = await page.evaluate(NETWORK_CONTRAST);
+        if (c[0] < count.contrast[0]) count.contrast = c;
+      }
+      await page.context().close();
+    }
+    if (count.contrast[0] < 4.5) throw new Error('network: the least contrast of words and lines is ' + count.contrast[0].toFixed(2) + ' to 1, for ' + count.contrast[1]);
+    if (!count.slides) throw new Error('network: no picture of the kit slides, so the sliding was not tried');
+    // a picture of each kind in the model answer of a question, in place of the first question of a unit
+    const first = INDEX.open[0], file = 'site/data/' + first.door.toLowerCase() + '.json', data = JSON.parse(fs.readFileSync(path.join(ROOT, 'books', file), 'utf8')), q = data.stairs[0], id = 'q' + q.q;
+    const items = ['net', 'ladder', 'wrap', 'bits', 'nest'].map(p => blocks.map(b => b.items[0]).find(it => it.p === p));
+    q.parts = [{ say: 'The number of cards', m: 1, p: 'a', mk: [{ f: [{ k: 'num', l: 'cards', a: 6 }] }], show: [{ t: 'network', items }], why: 'Card 3 goes twice.' }];
+    const page = await browser.newPage();
+    page.on('pageerror', e => errors.push('network: pageerror: ' + e.message));
+    await page.route('**/' + file + '*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(data) }));
+    await page.goto(base + '?u=' + first.code, { waitUntil: 'networkidle' });
+    await page.locator(sel(id) + ' [data-fk="0.0.0"]').fill('6');
+    await page.locator(sel(id) + ' .btn.check').click();
+    const got = await page.evaluate(NETWORK_SHOWN, sel(id));
+    if (got.length !== items.length) throw new Error('network: the model answer shows ' + got.length + ' pictures in place of ' + items.length);
+    items.forEach((it, i) => { networkSame(it, got[i], 'network: the model answer, picture ' + (i + 1)); logicFits(got[i], 'network: the model answer, picture ' + (i + 1)); });
+    await page.context().close();
+    // blanks that take an address, in place of the same question: every form that is right, and a hint for each that is not
+    const typed = [{ k: 'text', l: 'the shortest way', a: ['2001:db8::7'], v6: 'short', t: [{ v: '2001:db8::70', say: 'Look at the last group again. A zero behind a digit counts.' }] }, { k: 'text', l: 'in full', a: ['2001:0db8:0000:0000:0000:0000:0000:0007'], v6: 'full' },
+      { k: 'text', l: 'any way', a: ['2001:db8:5::1'], v6: true }, { k: 'text', l: 'an address for the printer', a: ['192.0.2.70'], d: 'any from 192.0.2.66 to 192.0.2.126, such as 192.0.2.70', v4: { in: '192.0.2.64/26', host: true, not: ['192.0.2.65'] }, t: [{ v: '192.0.2.128/26', say: 'That is the next network.' }] }];
+    q.parts = [{ say: 'The addresses', m: 4, p: 'a', mk: typed.map(f => ({ f: [f] })), why: 'The prefix says which bits stay.' }];
+    const second = await browser.newPage();
+    second.on('pageerror', e => errors.push('network: pageerror: ' + e.message));
+    await second.route('**/' + file + '*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(data) }));
+    await second.goto(base + '?u=' + first.code, { waitUntil: 'networkidle' });
+    await second.evaluate(() => document.fonts.ready);
+    const boxes = typed.map((f, i) => second.locator(sel(id) + ' [data-fk="0.' + i + '.0"]'));
+    for (const [i, text, hint] of [[0, '2001:DB8::7', ''], [0, '2001:0db8::7', 'That is the right address, and there is a shorter way to write it.'], [0, '2001:db8::0070', typed[0].t[0].say], [0, '2001:db8::7::', 'An address may have :: only once.'], [0, '2001:db8:7', 'Yours has three, and no :: to stand for the others.'],
+      [1, '2001:0DB8:0000:0000:0000:0000:0000:0007', ''], [1, '2001:db8::7', 'Written out in full, it has eight groups of four digits.'], [2, '2001:0db8:0005:0000:0000:0000:0000:0001', ''], [2, '2001:db8:5:0::1', ''], [2, '2001:db8:50::1', 'yours is 2001:0db8:0050:0000:0000:0000:0000:0001. Check it group by group.'],
+      [3, '192.0.2.126', ''], [3, ' 192.0.2.66 ', ''], [3, '192.0.2.64', 'the name of the network itself'], [3, '192.0.2.127', 'reaches every device in it at once'], [3, '192.0.2.65', 'Another device has that address already.'], [3, '192.0.2.191', 'That is the next network.'], [3, '192.0.2.1', 'outside the network'], [3, '192.0.2.070', 'begins with a zero']]) {
+      for (let k = 0; k < typed.length; k++) await boxes[k].fill(k === i ? text : typed[k].a[0]);
+      const seen = await boxes[i].evaluate(e => [e.scrollWidth - e.clientWidth, Math.round(e.getBoundingClientRect().width)]);
+      if (seen[0] > 1) throw new Error('network: the box of ' + seen[1] + ' px does not show the whole of ' + text);
+      await second.locator(sel(id) + ' .btn.check').click();
+      const no = await second.locator(sel(id) + ' .fld.no').count(), hints = (await second.locator(sel(id) + ' .hints li').allInnerTexts()).join(' ');
+      if (hint ? no !== 1 || !hints.includes(hint) : no) throw new Error('network: the address "' + text + '" is ' + (no ? 'turned down' : 'taken') + ', with the hint "' + hints + '"');
+      count.typed = (count.typed || 0) + 1;
+      if (/^yours is/.test(hint)) for (const width of [360, 320, 1000]) {   // the longest hint, with an address of 39 signs
+        await second.setViewportSize({ width, height: 900 });
+        const wide = await second.evaluate(TOO_WIDE);
+        if (wide.length) throw new Error('network: with the hint for ' + text + ', at ' + width + ' px, the page is wider than the screen: ' + wide.join(' \u00b7 '));
+      }
+      if (no) await second.locator(sel(id) + ' .btn.show').click();
+      await second.locator(sel(id) + ' .btn.link').click();
+    }
+    await second.context().close();
+    console.log('network   ' + count.pictures + ' pictures of networks (' + printed + ' of them as the pages print them), each against its data, in light and dark at 900, 390, 360 and 320 px: ' + count.views + ' views, ' + count.slides + ' slide in their frame, the smallest words are ' + count.least.toFixed(1) + ' px, the least contrast is ' + count.contrast[0].toFixed(1) + ' to 1 (' + count.contrast[1].trim() + '); ' + items.length + ' pictures in a model answer; ' + count.typed + ' addresses typed into a question');
+  }
+
   const asked = process.argv.slice(2).map(a => a.toUpperCase());
-  const ALONE = ['FRESH', 'LABS', 'PHONE', 'UML', 'GATES', 'CASES', 'GOALS'];            // these ask for that test alone ("fresh" and "goals" for all units or for the ones named)
+  const ALONE = ['FRESH', 'LABS', 'PHONE', 'UML', 'GATES', 'NETWORK', 'CASES', 'GOALS'];            // these ask for that test alone ("fresh" and "goals" for all units or for the ones named)
   const only = ALONE.some(a => asked.includes(a));
   const named = asked.filter(a => !ALONE.includes(a));
   const wanted = code => only ? false : !asked.length || asked.includes(code);
@@ -1891,6 +2121,7 @@ async function narrow(page, name) {
     if (asked.includes('PHONE') || !asked.length) await phone();
     if (asked.includes('UML') || !asked.length) await umlKit();
     if (asked.includes('GATES') || !asked.length) await logicKit();
+    if (asked.includes('NETWORK') || !asked.length) await networkKit();
     if (asked.includes('CASES') || !asked.length) await cases();
     for (const o of INDEX.open) if (asked.includes('GOALS') ? !named.length || named.includes(o.code) : !asked.length) await goals(o.code, o.door);
     for (const o of INDEX.open) if (wanted(o.code)) await flat(o.code, o.door);
