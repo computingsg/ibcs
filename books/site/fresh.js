@@ -1,4 +1,5 @@
-/* Fresh questions for the flats of Blk B2 floors 01 to 04.
+/* Fresh questions for the flats of Blk B2 and Blk B1, and the kit from which the flats of Blk B3 make theirs in a script
+   of their own (site/fresh/b3-0101.js and so on).
    Each kind follows one question of a flat's stairs: the same form and the same dial, with new values.
    A question is made from its number alone, so "No. 7" of a kind is the same question for everyone, and
    tools/check-site.js can check every one of them before the page is published. The answers of floor 04 come
@@ -285,16 +286,17 @@
     return { lines: out, mark: mark.sort(function (a, b) { return a - b; }) };
   }
   // name: a printed listing. more: { cap, fold: true to keep it closed until asked for, edits, java: the same edits in the Java, mark }
-  function CODE(name, more) {
+  function CODE(name, more) { return listing(name, PY[name], JV[name], more); }
+  function listing(name, pyLines, jvLines, more) {
     more = more || {};
-    var py = edited(PY[name], more.edits);
+    var py = edited(pyLines, more.edits);
     var b = { t: 'code', lang: 'python', lines: py.lines };
     var mark = more.mark || py.mark;
     if (mark.length) b.mark = mark;
     if (more.cap) b.cap = more.cap;
     if (more.fold) b.fold = more.fold === true ? 'The code, as the book prints it: `' + name + '`' : more.fold;
-    if (JV[name] && (!more.edits || more.java)) {
-      var jv = edited(JV[name], more.java), jmark = more.jmark || (more.mark ? [] : jv.mark);
+    if (jvLines && (!more.edits || more.java)) {
+      var jv = edited(jvLines, more.java), jmark = more.jmark || (more.mark ? [] : jv.mark);
       b.java = { lines: jv.lines };
       if (jmark.length) b.java.mark = jmark;
     }
@@ -8215,6 +8217,28 @@
 
   // ===== more kinds above this line =====
 
+  // ---------- a flat with a script of its own ----------
+  // The kinds of Blk B3 stand in site/fresh/<door>.js, one script for each flat, and a page loads only its own. Such a
+  // script is a function of this kit: (function (kinds) { ... })(function (K) { K.kind('B3.1.1', { ... }); }).
+  var OWN = {};   // the listings of such a flat: { py: { name: lines }, jv: { name: lines } }
+  // A typed line counts as on the stairs: a line of Java with or without its semicolon, and a head with or without its brace or colon
+  function spare(forms) {
+    var out = [];
+    forms.forEach(function (f) { [f, f.replace(/\s*[;{:]\s*$/, '')].forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); }); });
+    return out;
+  }
+  var KIT = {
+    kind: kind, part: part, num: num, pick: pick, seq: seq, text: text, words: words, said: said, held: held, sameWidth: sameWidth,
+    typedCode: function (l, forms, wrong, shown) { return typedCode(l, spare(forms), wrong, shown); },
+    P: P, TABLE: TABLE, ROW: ROW, LINES: LINES, nf: nf, many: many, list: list, sum: sum, range: range, sorted: sorted, sameList: sameList,
+    // a typed line of a class box: a line of code in the notation of the diagram. Its boxes have one width
+    typedLine: function (l, forms, wrong, shown) { var f = typedCode(l, forms, wrong, shown); f.uml = true; f.w = 'line'; return f; },
+    UML: function (items, cap) { var b = { t: 'uml', items: items }; if (cap) b.cap = cap; return b; },   // pictures as site/uml.js draws them
+    edited: edited,
+    // the listings that this flat prints, by the names that they have in typeset/gen without "py_" and "jv_". Gives back CODE for them
+    listings: function (code, py, jv) { OWN[code] = { py: py, jv: jv || {} }; return function (name, more) { return listing(name, py[name], (jv || {})[name], more); }; }
+  };
+
   var FRESH = {
     kinds: function (code) { // what the page shows of each kind before a question is made
       return (KINDS[code] || []).map(function (k) {
@@ -8225,8 +8249,8 @@
     flats: function () { return Object.keys(KINDS); },
     codeForm: codeForm, codeTokens: codeTokens,   // for tools/check-site.js
     make: make,
-    code: { py: PY, jv: JV },
-    dishes: DISHES
+    code: { py: PY, jv: JV }, own: OWN,
+    dishes: DISHES, kit: KIT
   };
   if (node) module.exports = FRESH; else root.SSBD_FRESH = FRESH;
 })(typeof window !== 'undefined' ? window : this);

@@ -53,10 +53,17 @@
     });
     return f;
   }
-  // a table cell that holds lines of code, one under the other: its text has a line break between the lines
+  // a table cell that holds lines of code, one under the other: its text has a line break between the lines.
+  // In a narrow column a call goes on in the next line after its bracket, or after a dot when the bracket holds nothing, and not inside a name
   function cellText(s) {
     var f = document.createDocumentFragment();
     String(s).split('\n').forEach(function (line, i) { if (i) f.appendChild(el('br')); f.appendChild(rich(line)); });
+    [].forEach.call(f.querySelectorAll('code:not(.whole)'), function (c) {
+      var t = c.textContent, bits = t.replace(/\((?!\))/.test(t) ? /\((?!\))/g : /\.(?=[A-Za-z_])/g, '$&\u200b').split('\u200b');
+      if (bits.length < 2) return;
+      c.textContent = '';
+      bits.forEach(function (bit, i) { if (i) c.appendChild(el('wbr')); c.appendChild(document.createTextNode(bit)); });
+    });
     return f;
   }
   function num(n) {
@@ -1384,6 +1391,16 @@
     s.setAttribute('data-goatcounter', 'https://ibcssg.goatcounter.com/count');
     document.head.appendChild(s);
   }
+  // some flats keep their fresh questions in a script of their own. Without it the page still marks the book
+  function ownKinds(f) {
+    if (!f.fresh || !window.SSBD_FRESH) return Promise.resolve();
+    return new Promise(function (done) {
+      var s = document.createElement('script');
+      s.src = 'site/fresh/' + f.door.toLowerCase() + '.js' + (V ? '?v=' + V : '');
+      s.onload = s.onerror = function () { done(); };
+      document.head.appendChild(s);
+    });
+  }
   function start() {
     loadStore();
     countVisit();
@@ -1404,7 +1421,8 @@
         homeEl.insertBefore(note, homeEl.children[2] || null);
         return null;
       }
-      return getJSON('site/data/' + f.door.toLowerCase() + '.json').then(function (d) {
+      return Promise.all([getJSON('site/data/' + f.door.toLowerCase() + '.json'), ownKinds(f)]).then(function (got) {
+        var d = got[0];
         homeEl.hidden = true;
         unitEl.hidden = false;
         if (d.kind === 'party') partyPage(unitEl, d); else flatPage(unitEl, d, view === 'fresh' || view === 'lab' ? view : '');

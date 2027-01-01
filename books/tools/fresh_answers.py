@@ -24,10 +24,12 @@ import contextlib
 import copy
 import datetime
 import functools
+import importlib.util
 import itertools
 import json
 import math
 import os
+import pathlib
 import random
 import re
 import sys
@@ -3442,6 +3444,27 @@ KINDS = {
     'B1.1.4/order': order_114, 'B1.1.4/rule': rule_114, 'B1.1.4/stamp': stamp_114, 'B1.1.4/out': out_114, 'B1.1.4/slips': slips_114, 'B1.1.4/pile': pile_114,
     'B1.1.4/back': back_114, 'B1.1.4/joins': joins_114, 'B1.1.4/best': best_114, 'B1.1.4/chairs': chairs_114, 'B1.1.4/wolf': wolf_114,
 }
+
+
+# A flat whose fresh questions stand in a script of their own (site/fresh/b3-0101.js) has its answers in a file of
+# its own too: tools/fresh/b3_0101.py, with a dictionary KINDS as above. A typed line of code counts there as on the
+# stairs: a line of Java with or without its semicolon, and a head with or without its brace or colon
+def spared(kind):
+    def answer(spec):
+        out = kind(spec)
+        for blank in out:
+            if isinstance(blank, dict) and blank.get('code'):
+                blank['text'] = list(dict.fromkeys(x for form in blank['text'] for x in (form, re.sub(r'\s*[;{:]\s*$', '', form))))
+        return out
+    return answer
+
+
+for own in sorted((pathlib.Path(__file__).resolve().parent / 'fresh').glob('[a-d][0-9]_[0-9][0-9][0-9][0-9].py')):
+    made = importlib.util.spec_from_file_location('fresh_' + own.stem, own)
+    module = importlib.util.module_from_spec(made)
+    made.loader.exec_module(module)
+    assert not set(module.KINDS) & set(KINDS), own.name
+    KINDS.update({name: spared(kind) for name, kind in module.KINDS.items()})
 
 
 def answers(spec):

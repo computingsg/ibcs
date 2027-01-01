@@ -52,7 +52,7 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');           // the site's root: the workbook is served at /books/
 const DATA = path.join(ROOT, 'books', 'site', 'data');
 const SIMS = require(path.join(ROOT, 'books', 'site', 'sims.js'));
-const FRESH = require(path.join(ROOT, 'books', 'site', 'fresh.js'));
+const FRESH = require(path.join(__dirname, 'fresh-all.js'));
 const CHART = require(path.join(ROOT, 'books', 'site', 'chart.js'));
 const UML = require(path.join(ROOT, 'books', 'site', 'uml.js'));
 const INDEX = JSON.parse(fs.readFileSync(path.join(DATA, 'index.json'), 'utf8'));
@@ -390,14 +390,16 @@ const TOO_WIDE = () => {
 const CODE_CUT = () => {
   const out = [];
   document.querySelectorAll('table.t td code').forEach(c => {
-    const node = c.firstChild;
-    if (!node || node.nodeType !== 3 || !c.getClientRects().length) return;
-    const re = /\S+/g;
-    for (let m; (m = re.exec(node.textContent));) {
-      const r = document.createRange();
-      r.setStart(node, m.index); r.setEnd(node, m.index + m[0].length);
-      if (new Set([...r.getClientRects()].map(q => Math.round(q.top))).size > 1) { out.push(m[0]); break; }
-    }
+    if (!c.getClientRects().length) return;
+    [...c.childNodes].filter(node => node.nodeType === 3).some(node => {   // site/book.js gives a long call places where it may go on in the next line: after its bracket, or after a dot
+      const re = /\S+/g;
+      for (let m; (m = re.exec(node.textContent));) {
+        const r = document.createRange();
+        r.setStart(node, m.index); r.setEnd(node, m.index + m[0].length);
+        if (new Set([...r.getClientRects()].map(q => Math.round(q.top))).size > 1) { out.push(c.textContent); return true; }
+      }
+      return false;
+    });
   });
   return out;
 };
@@ -1059,6 +1061,16 @@ async function narrow(page, name) {
     if (!kinds.length) return;
     const data = JSON.parse(fs.readFileSync(path.join(DATA, door.toLowerCase() + '.json'), 'utf8'));
     const count = { questions: 0, blanks: 0, traps: 0, owns: 0, wrongs: 0, nearly: 0, curly: 0, charts: 0 };
+    // a flat with a script of its own: when that script does not load, the page still marks the book, with no second tab
+    if (INDEX.open.find(o => o.code === code).fresh) {
+      const ctx = await browser.newContext({ viewport: { width: 900, height: 1000 } }), lost = await ctx.newPage(), said = [];
+      lost.on('pageerror', e => said.push(e.message));
+      await lost.route('**/site/fresh/*.js*', r => r.abort());
+      await lost.goto(base + '?u=' + code + '&do=fresh', { waitUntil: 'networkidle' });
+      const left = [await lost.locator('nav.views a').count(), await lost.locator('section.kind').count(), await lost.locator('#confirm').count(), await lost.locator('.btn.check').count()];
+      if (said.length || left[0] > 1 || left[1] || left[2] !== 1 || !left[3]) throw new Error(code + ': without its fresh questions the page shows ' + JSON.stringify(left) + ' ' + said.join(' | '));
+      await ctx.close();
+    }
     let page = await open('?u=' + code + '&do=fresh');
     const tabs = await page.locator('nav.views a').evaluateAll(list => list.map(a => [a.textContent, a.getAttribute('aria-current'), a.getAttribute('href')]));
     if (tabs[0][0] !== 'Mark my book' || tabs[0][2] !== '?u=' + code || tabs[1][0] !== 'Fresh questions' || tabs[1][1] !== 'page') throw new Error(code + ' fresh: the tabs are ' + JSON.stringify(tabs));
@@ -1165,7 +1177,7 @@ async function narrow(page, name) {
         if (await folds.count() && !(await folds.first().evaluate(d => d.open))) await folds.first().locator('summary').click();
         await page.locator('.code2 .lang', { hasText: name }).locator('visible=true').first().click();
       };
-      const isJava = t => /^(static |public |int |String |boolean |double |BufferedReader |FileWriter |Scanner )/.test(t) || /;\s*$/.test(t);   // a method or a statement of Java, never a first line of Python
+      const isJava = t => /^(static |public |int |String |boolean |double |BufferedReader |FileWriter |Scanner )/.test(t) || /[;{]\s*$/.test(t);   // a method, a class or a statement of Java, never a first line of Python
       const python = await starts();
       if (python.some(isJava)) throw new Error(code + ' fresh: a listing starts in Java: ' + python.join('|'));
       await press('Java');

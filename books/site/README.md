@@ -86,6 +86,17 @@ word.
 
 ## Fresh questions
 
+The kinds of Blk B1 and Blk B2 stand in `fresh.js`. From Blk B3 on, each flat has a script of its own,
+`fresh/<door>.js`, such as `fresh/b3-0101.js`. The index marks the flat with `fresh: true`, and `book.js` loads the script with
+the flat's page alone. If it does not load, the page still marks the book, with no second tab. Such a script is a
+function of the kit that `fresh.js` gives out (`FRESH.kit`): `kit.kind(code, kind)` adds a kind, and
+`kit.listings(code, python, java)` takes the listings that the kinds show and gives back `CODE(name, more)`. Each
+listing has the name of the page data in `typeset/gen/<door>.json`: `class` is `py_class` and `jv_class`, `q8` is the `py`
+and the `jv` of `q8`, `Ride` is `Ride` of its `py` and `jv`, and `b3-01-party/cart` is a listing of another page.
+`check-site.js` compares them with print. A typed line of code counts there as on the stairs: a line of Java with or
+without its semicolon, and a head with or without its brace or colon (`kit.typedCode`). `tools/fresh-all.js` loads
+every script for the checks, and the second answers stand in `tools/fresh/b3_0101.py`.
+
 `fresh.js` has no data file. `FRESH.kinds(code)` lists a flat's kinds, each with the question of the stairs
 that it follows (`q`, and `p` when it follows one part), its landing, form, `tag` and `keeps`, and how many
 questions it has (`of`). `FRESH.make(code, id, n)` makes question `n` of a kind: `{ n, of, spec, stem, parts }`.

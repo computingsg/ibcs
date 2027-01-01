@@ -26,6 +26,8 @@
       box does not say which answer is the long one. Then tools/fresh_answers.py answers each question again by
       running the printed Python, and the two sets of answers must agree, blank by blank: numbers, choices,
       rows, and every way of typing a text that the page takes.
+      A flat of Blk B3 has its kinds in site/fresh/<door>.js and its second answers in tools/fresh/. Its listings are
+      compared with the page data by name. With a code, such as "B3.1.1", only the questions of that flat are checked.
    8. site/uml.js, the class boxes of Blk B3: a block of type "uml" in a model answer or in the stem of a fresh
       question is one that the page can draw. A typed line of a class box (a text blank with code and uml) has
       one width, and every answer that it takes is a line of the notation, as site/uml.js reads it. That reader
@@ -758,7 +760,7 @@ const CHART = require(path.join(books, 'site', 'chart.js'));
 }
 
 // ---------- 7. the fresh questions ----------
-const FRESH = require(path.join(books, 'site', 'fresh.js'));
+const FRESH = require(path.join(__dirname, 'fresh-all.js'));
 const marking = Object.assign({}, count);   // what sections 2 to 4 counted, before the fresh questions add theirs
 {
   const g3 = read('typeset/gen/b2-0403.json');
@@ -783,6 +785,19 @@ const marking = Object.assign({}, count);   // what sections 2 to 4 counted, bef
   for (const lang of ['py', 'jv']) {
     if (!same(Object.keys(FRESH.code[lang]).sort(), Object.keys(pages[lang]).sort())) fail('site/fresh.js: its ' + lang + ' listings are ' + Object.keys(FRESH.code[lang]).sort().join(', ') + ', and this script knows ' + Object.keys(pages[lang]).sort().join(', '));
     for (const name of Object.keys(pages[lang])) if (!same(FRESH.code[lang][name], pages[lang][name])) fail('site/fresh.js: the listing ' + name + ' (' + lang + ') is not the one that the page prints');
+  }
+  // a flat with a script of its own: its listings have the names of typeset/gen without "py_" and "jv_", and the index says that the page must load it
+  const openDoors = index.open.filter(o => o.fresh).map(o => o.door.toLowerCase()).sort();
+  if (!same(openDoors, FRESH.doors)) fail('site/fresh/ has a script for ' + (FRESH.doors.join(', ') || 'no flat') + ', and the index names ' + (openDoors.join(', ') || 'none'));
+  for (const door of FRESH.doors) {
+    const o = index.open.find(x => x.door.toLowerCase() === door), own = FRESH.own[o.code], gen = read('typeset/gen/' + door + '.json');
+    if (!own || !FRESH.kinds(o.code).length) fail('site/fresh/' + door + '.js gives no listings or no kinds for ' + o.code);
+    // "class" is py_class and jv_class of the unit's page data, "q8" is its q8 (py and jv), "Ride" is Ride of its py and jv. "b3-01-party/cart" is a listing of another page
+    for (const lang of ['py', 'jv']) for (const name of Object.keys(own[lang])) {
+      const other = name.includes('/'), data = other ? read('typeset/gen/' + name.split('/')[0] + '.json') : gen, n = other ? name.split('/')[1] : name;
+      const printed = [data[lang + '_' + n], (data[n] || {})[lang], lang === 'jv' && (data[n] || {}).java, (data[lang] || {})[n]].filter(Array.isArray);
+      if (printed.length !== 1 || !same(own[lang][name], printed[0])) fail('site/fresh/' + door + '.js: the listing ' + name + ' (' + lang + ') is not one that the page prints');
+    }
   }
   FRESH.dishes.forEach(d => { if (!g1.sheet.includes(d) && !g1.changed.includes(d)) fail('site/fresh.js: the dish "' + d + '" is on no printed sheet of B2.4.1'); });
 }
@@ -842,7 +857,8 @@ function boxWidth(f) {
 }
 const freshCount = { flats: 0, kinds: 0, questions: 0, blanks: 0, own: 0 };
 const asked = [];   // { at, fields, spec }
-for (const code of FRESH.flats()) {
+const ONLY = process.argv.slice(2);   // node tools/check-site.js B3.1.1 checks the fresh questions of that flat alone, while it is being written
+for (const code of FRESH.flats().filter(c => !ONLY.length || ONLY.includes(c))) {
   const o = index.open.find(x => x.code === code);
   if (!o) fail('site/fresh.js: flat ' + code + ' is not open');
   const map = read('blueprint/maps/' + o.door.toLowerCase() + '.json'), ids = new Set();
