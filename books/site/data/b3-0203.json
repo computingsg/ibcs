@@ -1,0 +1,2342 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B3.2.3",
+ "door": "B3-0203",
+ "block": "B3",
+ "floor": 2,
+ "flat": 3,
+ "title": "Abstraction and abstract classes",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  18,
+  23
+ ],
+ "goals": [
+  "say what an abstract class is for, and what it still holds",
+  "predict what each language refuses, and when it says so",
+  "write an abstract class, and a child that can be built",
+  "tell abstraction from hiding, and a class from an interface"
+ ],
+ "can": [
+  "explain an abstract class",
+  "say what is refused, and when",
+  "write a child that can be built",
+  "tell four words apart"
+ ],
+ "marks": {
+  "stairs": 42,
+  "doors": 6,
+  "letters": 3,
+  "flat": 51
+ },
+ "next": "B3.2.4",
+ "agak": [
+  {
+   "say": "How many of the four methods of `Machine` lose their lines",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 1,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "Only `press()` loses its lines. The first \"Like this\" shows it."
+  },
+  {
+   "say": "Whether a claw still gets `insert_coin()` from `Machine`",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "The claw writes no `insert_coin()` of its own, and the one of `Machine` still runs for it. Line 2 of the second \"Like this\" calls it."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Line 4 moves up to line 1: the lines that each language prints",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "lines that Python prints before it stops",
+       "a": 0,
+       "t": [
+        {
+         "v": 1,
+         "say": "The line that Python refuses now stands first. Which prints stand before it?"
+        },
+        {
+         "v": 2,
+         "say": "Python stops at the line that it refuses. Does it run the lines after it?"
+        },
+        {
+         "v": 3,
+         "say": "Python stops at the line that it refuses. Does it run the lines after it?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "lines that Java prints",
+       "a": 0,
+       "t": [
+        {
+         "v": 1,
+         "say": "Read the sentence about Java under the second \"Like this\". Does moving a line change what the compiler finds?"
+        },
+        {
+         "v": 2,
+         "say": "Read the sentence about Java under the second \"Like this\". Does moving a line change what the compiler finds?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Python now stops at its first line, before anything is printed. Java prints nothing, as before: it does not compile."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 19,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "What the screen shows in each of the three runs",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`Machine` is plain",
+         "o": [
+          "a dash",
+          "1",
+          "1 and then 1 1",
+          "1 and then 2 2"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A plain `Machine` can be built, as in flat #02-01. Does anything stop these six statements?"
+          },
+          {
+           "v": 1,
+           "say": "With the plain `Machine`, line 4 builds a machine and the program goes on. Which line prints after it?"
+          },
+          {
+           "v": 3,
+           "say": "Each object counts its own coins. How many coins went into the chair, and how many into the plain machine?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`Machine` is abstract, in Python",
+         "o": [
+          "a dash",
+          "1",
+          "1 and then 1 1",
+          "1 and then 2 2"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In the second \"Like this\", line 4 was a line of the same kind. What stood on the screen in Python when it stopped?"
+          },
+          {
+           "v": 2,
+           "say": "Python stops at the line that it refuses. Is line 6 before that line, or after it?"
+          },
+          {
+           "v": 3,
+           "say": "Python stops at the line that it refuses. Is line 6 before that line, or after it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`Machine` is abstract, in Java",
+         "o": [
+          "a dash",
+          "1",
+          "1 and then 1 1",
+          "1 and then 2 2"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "In the second \"Like this\", line 4 was a line of the same kind. How many lines did Java show there, and why?"
+          },
+          {
+           "v": 2,
+           "say": "No plain machine can be built from the abstract `Machine`, in either language. What did Java do with such a line in the second \"Like this\"?"
+          },
+          {
+           "v": 3,
+           "say": "No plain machine can be built from the abstract `Machine`, in either language. What did Java do with such a line in the second \"Like this\"?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Python runs lines 1 to 3 and stops when line 4 runs. Java reads the whole program before it runs any of it, and refuses to compile.",
+     "rule": "One mark for the first two rows, and one for the row of Java."
+    },
+    {
+     "say": "The language that refuses line 4 before line 1 has run",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it refuses before line 1 has run",
+         "o": [
+          "Python",
+          "Java"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "One of the two reads the whole program before it runs any line. The second \"Like this\" says how far each language got."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the parent",
+   "keeps": "the six statements"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 19,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "What a line may still do with the abstract `Machine`",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "A: builds an object of `Machine`",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the first of the three facts of \"Die die must know\"."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "B: calls `get_label()` on a chair",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A chair object is built from `Chair`, not from `Machine`. Whose lines does it run for a method that `Chair` does not write?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "C: calls the constructor of `Machine` from the constructor of `Claw`",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Read the third of the three facts of \"Die die must know\": what can an abstract class hold? And who sets the label of a claw?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "D: calls `press()` on every machine of a list",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The loop meets objects of the three kinds only. Does any of them lack a `press()`?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "E: gives the type `Machine` to a name for a claw",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The line builds a claw, and no plain machine. Read the second sentence of the first fact of \"Die die must know\"."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Only building an object is refused. The lines of `Machine` run for every kind (B), its constructor runs for every kind (C), the list trusts its promise of `press()` (D), and its name is a type (E).",
+     "rule": "One mark for rows A, B and C, and one for rows D and E.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Two rows that use `Machine` itself",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "your two rows",
+         "o": [
+          "A and B",
+          "A and C",
+          "A and D",
+          "A and E",
+          "B and C",
+          "B and D",
+          "B and E",
+          "C and D",
+          "C and E",
+          "D and E"
+         ],
+         "a": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A row uses `Machine` only if a line can do it. Check your two rows against your ticks in (a)."
+          },
+          {
+           "v": 1,
+           "say": "A row uses `Machine` only if a line can do it. Check your two rows against your ticks in (a)."
+          },
+          {
+           "v": 2,
+           "say": "A row uses `Machine` only if a line can do it. Check your two rows against your ticks in (a)."
+          },
+          {
+           "v": 3,
+           "say": "A row uses `Machine` only if a line can do it. Check your two rows against your ticks in (a)."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Any two of B, C, D and E earn the mark. So an abstract class is in use all the time: only a plain object of it is refused.",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "what a line does with `Machine`",
+   "keeps": "the abstract class"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 20,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The class whose lines run first, for each empty cell",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`m.insert_coin()` when `m` names the rocket",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The question asks whose lines run first. Read the sentence above the table: does this kind write the method itself?"
+          },
+          {
+           "v": 2,
+           "say": "Which class is this object made from? Only that class and its parent count."
+          },
+          {
+           "v": 3,
+           "say": "Which class is this object made from? Only that class and its parent count."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`m.insert_coin()` when `m` names the claw",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which class is this object made from? Only that class and its parent count."
+          },
+          {
+           "v": 2,
+           "say": "The sentence above the table says which methods each kind writes itself. Is this method one of them for this kind?"
+          },
+          {
+           "v": 3,
+           "say": "Which class is this object made from? Only that class and its parent count."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`m.insert_coin()` when `m` names the chair",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which class is this object made from? Only that class and its parent count."
+          },
+          {
+           "v": 2,
+           "say": "Which class is this object made from? Only that class and its parent count."
+          },
+          {
+           "v": 3,
+           "say": "The sentence above the table says which methods each kind writes itself. Is this method one of them for this kind?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`m.get_label()` when `m` names the rocket",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The sentence above the table says which methods each kind writes itself. Is this method one of them for this kind?"
+          },
+          {
+           "v": 2,
+           "say": "Which class is this object made from? Only that class and its parent count."
+          },
+          {
+           "v": 3,
+           "say": "Which class is this object made from? Only that class and its parent count."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`m.get_label()` when `m` names the chair",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which class is this object made from? Only that class and its parent count."
+          },
+          {
+           "v": 2,
+           "say": "Which class is this object made from? Only that class and its parent count."
+          },
+          {
+           "v": 3,
+           "say": "The sentence above the table says which methods each kind writes itself. Is this method one of them for this kind?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`m.press()` when `m` names the rocket",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The question asks whose lines run first. Read the sentence above the table: does this kind write the method itself?"
+          },
+          {
+           "v": 2,
+           "say": "Which class is this object made from? Only that class and its parent count."
+          },
+          {
+           "v": 3,
+           "say": "Which class is this object made from? Only that class and its parent count."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`m.press()` when `m` names the claw",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The question asks whose lines run first. Read the sentence above the table: does this kind write the method itself?"
+          },
+          {
+           "v": 1,
+           "say": "Which class is this object made from? Only that class and its parent count."
+          },
+          {
+           "v": 3,
+           "say": "Which class is this object made from? Only that class and its parent count."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`m.press()` when `m` names the chair",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The question asks whose lines run first. Read the sentence above the table: does this kind write the method itself?"
+          },
+          {
+           "v": 1,
+           "say": "Which class is this object made from? Only that class and its parent count."
+          },
+          {
+           "v": 2,
+           "say": "Which class is this object made from? Only that class and its parent count."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "`m` names",
+        "`m.insert_coin()`",
+        "`m.get_label()`",
+        "`m.press()`"
+       ],
+       "rows": [
+        [
+         "the rocket, a `Ride`",
+         "Ride",
+         "Machine",
+         "Ride"
+        ],
+        [
+         "the claw, a `Claw`",
+         "Machine",
+         "Machine",
+         "Claw"
+        ],
+        [
+         "the chair, a `Chair`",
+         "Machine",
+         "Machine",
+         "Chair"
+        ]
+       ],
+       "cap": "The table, filled in",
+       "stack": true
+      }
+     ],
+     "why": "For the rocket, `m.insert_coin()` begins in `Ride`, which then calls the one of `Machine`.",
+     "rule": "One mark for the five cells of `m.insert_coin()` and `m.get_label()`, and one for the three cells of `m.press()`."
+    },
+    {
+     "say": "How often lines of `Machine` run in the whole round",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "times that lines of `Machine` run for the call `m.press()`",
+         "a": 0,
+         "t": [
+          {
+           "v": 3,
+           "say": "Three machines are pressed. Does the `press()` of any kind call the one of `Machine`?"
+          },
+          {
+           "v": 1,
+           "say": "Which of the three kinds leaves its `press()` to `Machine`, or calls that one from its own?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "times that the constructor of `Machine` runs",
+         "a": 3,
+         "t": [
+          {
+           "v": 0,
+           "say": "No plain machine is built, true. What does the first line of the constructor of each kind call?"
+          },
+          {
+           "v": 1,
+           "say": "That constructor runs once for each object whose own constructor calls it. Which constructors of the round do that?"
+          },
+          {
+           "v": 4,
+           "say": "Each object runs that constructor once, when it is built. Does the round build a plain machine too?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "No lines of `Machine` run for `press()`: it has none in Java and only `pass` in Python, and no kind calls it. Each kind's constructor calls the constructor of `Machine` once."
+    }
+   ],
+   "tag": "the object that `m` names",
+   "keeps": "the three calls of the round"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 20,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "What the screen shows first",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "first the screen shows",
+         "a": [
+          "classready",
+          "\"classready\"",
+          "'classready'"
+         ],
+         "d": "class ready",
+         "t": [
+          {
+           "v": "nothing",
+           "say": "Python reads lines 1 to 4 and goes on: part (b) says that it does not stop at line 1. Which line comes next?"
+          },
+          {
+           "v": "-",
+           "say": "Python reads lines 1 to 4 and goes on: part (b) says that it does not stop at line 1. Which line comes next?"
+          },
+          {
+           "v": "error",
+           "say": "Python reads lines 1 to 4 and goes on: part (b) says that it does not stop at line 1. Which line comes next?"
+          },
+          {
+           "v": "typeerror",
+           "say": "Python reads lines 1 to 4 and goes on: part (b) says that it does not stop at line 1. Which line comes next?"
+          },
+          {
+           "v": "anerror",
+           "say": "Python reads lines 1 to 4 and goes on: part (b) says that it does not stop at line 1. Which line comes next?"
+          },
+          {
+           "v": "nocoin",
+           "say": "Line 8 would print what the button says. Does the program get that far? And which line prints before it?"
+          },
+          {
+           "v": "\"nocoin\"",
+           "say": "Line 8 would print what the button says. Does the program get that far? And which line prints before it?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The line at which it stops, and why not at line 1",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why not at line 1:** Python accepts the class. It looks for unwritten abstract methods only when an object is built.",
+       "f": [
+        {
+         "k": "num",
+         "l": "it stops at line",
+         "a": 7,
+         "t": [
+          {
+           "v": 8,
+           "say": "Line 8 presses the button of `m`. Is there an `m` by then?"
+          },
+          {
+           "v": 6,
+           "say": "Line 6 only prints. Which line after it asks Python for something that it refuses?"
+          },
+          {
+           "v": 1,
+           "say": "The question says that it is not line 1. Which later line asks for an object?"
+          },
+          {
+           "v": 4,
+           "say": "Lines 1 to 4 are the class itself. Which later line asks for an object?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Java is stricter here. Its compiler refuses the class itself: `StickerMachine is not abstract and does not override abstract method press() in Machine`.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The abstract class that the message of Python names",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the message names",
+         "a": [
+          "stickermachine",
+          "classstickermachine"
+         ],
+         "d": "StickerMachine",
+         "t": [
+          {
+           "v": "machine",
+           "say": "No line here builds a plain `Machine`. Which class does the program try to build, and which method has that class left unwritten?"
+          },
+          {
+           "v": "abc",
+           "say": "`ABC` comes from the library of Python, and `Machine` builds on it. The message names the class that the program tries to build."
+          },
+          {
+           "v": "m",
+           "say": "`m` would be the name of the object. From which class is that object to be made?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Python says: `TypeError: Can't instantiate abstract class StickerMachine without an implementation for abstract method 'press'`. `StickerMachine` inherits an abstract `press()` and does not write it, so Python treats it as abstract too.",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "the child",
+   "keeps": "the abstract parent"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 20,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "What the last statement prints, with five characters gone from line 3",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the last statement prints",
+         "a": [
+          "1 None"
+         ],
+         "d": "1 None",
+         "exact": true,
+         "t": [
+          {
+           "v": "1 nothing",
+           "say": "This `press()` is the one of the listing in \"Like this\", and its only line is `pass`. What does a method give back when it has no return line?"
+          },
+          {
+           "v": "1 \"nothing\"",
+           "say": "This `press()` is the one of the listing in \"Like this\", and its only line is `pass`. What does a method give back when it has no return line?"
+          },
+          {
+           "v": "1 pass",
+           "say": "`pass` is not a value: it stands where a line must stand. What does a method give back when it has no return line?"
+          },
+          {
+           "v": "1, None",
+           "say": "Nearly. What does `print` put between two values?"
+          },
+          {
+           "v": "1,None",
+           "say": "Nearly. What does `print` put between two values?"
+          },
+          {
+           "v": "0 None",
+           "say": "One coin goes in before the print. What does `get_coins()` give then?"
+          },
+          {
+           "v": "1",
+           "say": "The print shows two values. The second is what `press()` gives back: read lines 12 and 13 of the class."
+          },
+          {
+           "v": "None",
+           "say": "The print shows two values. The first comes from `get_coins()`."
+          },
+          {
+           "v": "error",
+           "say": "The question says that the statements run to the end. So the plain machine is built. What does its `press()` give back?"
+          },
+          {
+           "v": "Error",
+           "say": "The question says that the statements run to the end. So the plain machine is built. What does its `press()` give back?"
+          },
+          {
+           "v": "TypeError",
+           "say": "The question says that the statements run to the end. So the plain machine is built. What does its `press()` give back?"
+          },
+          {
+           "v": "an error",
+           "say": "The question says that the statements run to the end. So the plain machine is built. What does its `press()` give back?"
+          },
+          {
+           "v": "nothing",
+           "say": "The question says that the statements run to the end. So the plain machine is built. What does its `press()` give back?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Without `(ABC)` the mark `@abstractmethod` protects nothing: the plain machine is built, takes a coin, and its `press()` runs `pass` and gives `None`."
+    },
+    {
+     "say": "Whether the first statement stops the program, with line 11 gone",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the first statement stops the program",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Without line 11, `press()` is a method like the others, with one line. Is any abstract method left in the class?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "With `(ABC)` and no abstract method, Python builds the machine too."
+    },
+    {
+     "say": "What Python needs, both together, to refuse a plain machine",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "in line 3",
+         "a": [
+          "(ABC)",
+          "ABC"
+         ],
+         "d": "(ABC)",
+         "code": true,
+         "t": [
+          {
+           "v": "@abstractmethod",
+           "say": "That mark stands in line 11. Which five characters did the gecko rub out of line 3?"
+          },
+          {
+           "v": "class Machine(ABC):",
+           "say": "That is the whole of line 3. Which five characters did the gecko rub out of line 3?"
+          },
+          {
+           "v": "(ABC):",
+           "say": "Nearly. The colon stays. Which five characters did the gecko rub out of line 3?"
+          },
+          {
+           "v": "Machine(ABC)",
+           "say": "Nearly. Which five characters did the gecko rub out of line 3?"
+          },
+          {
+           "v": "abstract",
+           "say": "That is the word of Java. Which five characters did the gecko rub out of line 3?"
+          },
+          {
+           "v": "from abc import ABC,abstractmethod",
+           "say": "Line 1 only brings the two names in. Which five characters did the gecko rub out of line 3?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "in line 11",
+         "a": [
+          "@abstractmethod"
+         ],
+         "d": "@abstractmethod",
+         "code": true,
+         "t": [
+          {
+           "v": "abstractmethod",
+           "say": "Nearly. In line 11 the word has a sign in front of it."
+          },
+          {
+           "v": "(ABC)",
+           "say": "That stands in line 3. What stands in line 11 of the class?"
+          },
+          {
+           "v": "ABC",
+           "say": "That stands in line 3. What stands in line 11 of the class?"
+          },
+          {
+           "v": "@abstract",
+           "say": "Nearly. Read line 11 of the listing for the whole word."
+          },
+          {
+           "v": "abstract",
+           "say": "That is the word of Java. What stands in line 11 of the Python listing?"
+          },
+          {
+           "v": "pass",
+           "say": "`pass` stands in line 13, where a line must stand. What stands in line 11, above the head of `press()`?"
+          },
+          {
+           "v": "@Override",
+           "say": "That line is Java's, and it asks for a check. What stands in line 11 of the Python listing?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Java refuses a plain machine as soon as the class is marked abstract. The word `abstract` in line 1 of its listing is enough."
+    }
+   ],
+   "tag": "the mark that the gecko rubs out",
+   "keeps": "three statements on M0",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 20,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The change that each message of the compiler answers",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "message 1",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The message names a class, and a method that the class \"does not override\". Which change leaves a child without a method?"
+          },
+          {
+           "v": 1,
+           "say": "The message names a class, and a method that the class \"does not override\". Which change leaves a child without a method?"
+          },
+          {
+           "v": 2,
+           "say": "The message names a class, and a method that the class \"does not override\". Which change leaves a child without a method?"
+          },
+          {
+           "v": 4,
+           "say": "The message names a class, and a method that the class \"does not override\". Which change leaves a child without a method?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "message 2",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The message offers two ways to mend a head: give it a body, or declare it abstract. Which change leaves a head that has neither?"
+          },
+          {
+           "v": 1,
+           "say": "The message offers two ways to mend a head: give it a body, or declare it abstract. Which change leaves a head that has neither?"
+          },
+          {
+           "v": 2,
+           "say": "The message offers two ways to mend a head: give it a body, or declare it abstract. Which change leaves a head that has neither?"
+          },
+          {
+           "v": 3,
+           "say": "The message offers two ways to mend a head: give it a body, or declare it abstract. Which change leaves a head that has neither?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "message 3",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The exam word \"instantiate\" means \"build an object\". Which change builds one?"
+          },
+          {
+           "v": 2,
+           "say": "The exam word \"instantiate\" means \"build an object\". Which change builds one?"
+          },
+          {
+           "v": 3,
+           "say": "The exam word \"instantiate\" means \"build an object\". Which change builds one?"
+          },
+          {
+           "v": 4,
+           "say": "The exam word \"instantiate\" means \"build an object\". Which change builds one?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "message 4",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The message is about a method that has the word `abstract` and a body as well. Which change makes one?"
+          },
+          {
+           "v": 2,
+           "say": "The message is about a method that has the word `abstract` and a body as well. Which change makes one?"
+          },
+          {
+           "v": 3,
+           "say": "The message is about a method that has the word `abstract` and a body as well. Which change makes one?"
+          },
+          {
+           "v": 4,
+           "say": "The message is about a method that has the word `abstract` and a body as well. Which change makes one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "message",
+        "the compiler says",
+        "the change"
+       ],
+       "rows": [
+        [
+         "1",
+         "`StickerMachine is not abstract and does not override abstract method press() in Machine`",
+         "D: `StickerMachine`, a child of `Machine`, has no `press()`."
+        ],
+        [
+         "2",
+         "`missing method body, or declare abstract`",
+         "E: The head of `press()` in `Machine` loses the word `abstract`."
+        ],
+        [
+         "3",
+         "`Machine is abstract; cannot be instantiated`",
+         "A: A statement builds an object of `Machine`."
+        ],
+        [
+         "4",
+         "`abstract methods cannot have a body`",
+         "B: `press()` of `Machine` keeps the word `abstract` and gets a body."
+        ]
+       ],
+       "stack": true
+      }
+     ],
+     "why": "The letter left over is C. Without `@Override` the claw still replaces `press()`: the line only asks the compiler to check. The program compiles, and the claw says slip."
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "Java, one mistake at a time"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 21,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "`press()` for `StickerMachine`, written",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**The head** of `press()`, as the kinds of the flat write it."
+      },
+      {
+       "pt": "**The test for no coin** goes through `get_coins()`, because `coins` is private to `Machine`. Java writes `getCoins()`."
+      },
+      {
+       "pt": "**With no coin:** `\"no coin\"` returned and nothing else done in that case."
+      },
+      {
+       "pt": "**Otherwise:** one sticker less and `\"sticker\"` returned."
+      }
+     ],
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "    def press(self):",
+        "        if self.get_coins() == 0:",
+        "            return \"no coin\"",
+        "        self.__stickers -= 1",
+        "        return \"sticker\""
+       ],
+       "cap": "A model answer in Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "    @Override",
+        "    public String press() {",
+        "        if (getCoins() == 0) {",
+        "            return \"no coin\";",
+        "        }",
+        "        stickers--;",
+        "        return \"sticker\";",
+        "    }"
+       ],
+       "cap": "The same in Java"
+      },
+      {
+       "t": "p",
+       "x": "`@Override` is not needed for a mark. A method that also stops at 0 stickers earns the marks too."
+      }
+     ],
+     "why": "With 40 stickers and no coin the button says `\"no coin\"`. After one coin it says `\"sticker\"`, and 39 are left."
+    }
+   ],
+   "tag": "the child",
+   "keeps": "the sticker machine"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Translate",
+   "marks": 4,
+   "page": 21,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Four rows of the money boxes, written in Java",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "\"No plain money box can be built.\"",
+         "a": [
+          "abstract class MoneyBox{",
+          "abstract class MoneyBox",
+          "public abstract class MoneyBox{",
+          "public abstract class MoneyBox"
+         ],
+         "d": "abstract class MoneyBox {",
+         "code": true,
+         "t": [
+          {
+           "v": "class MoneyBox{",
+           "say": "This head lets a program build a plain money box. Which word does Java put in front, where Python writes `(ABC)`?"
+          },
+          {
+           "v": "class MoneyBox(ABC){",
+           "say": "That is how Python writes it. Java puts one word in front of `class`."
+          },
+          {
+           "v": "class MoneyBox extends ABC{",
+           "say": "Java has no class `ABC`. It puts one word in front of `class`."
+          },
+          {
+           "v": "abstract MoneyBox{",
+           "say": "Nearly. Java still needs the word that every head of a class has."
+          },
+          {
+           "v": "class abstract MoneyBox{",
+           "say": "Nearly. Which of the two words stands first in line 1 of the Java listing of \"Like this\"?"
+          },
+          {
+           "v": "abstract class MoneyBox:",
+           "say": "That colon is Python's. What opens the body of a class in Java?"
+          },
+          {
+           "v": "abstract class MoneyBox{}",
+           "say": "Nearly. More lines follow, so the closing brace does not stand in this line."
+          },
+          {
+           "v": "interface MoneyBox{",
+           "say": "A money box keeps its coins, and an interface keeps nothing. Which word makes a class that nobody can build?"
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "\"Each kind opens in its own way. Opening gives back the number of coins.\"",
+         "a": [
+          "public abstract int open();",
+          "abstract public int open();",
+          "abstract int open();"
+         ],
+         "d": "public abstract int open();",
+         "code": true,
+         "t": [
+          {
+           "v": "public int open();",
+           "say": "Without one more word, Java expects a body here. Which word says that each kind writes the method?"
+          },
+          {
+           "v": "int open();",
+           "say": "Without one more word, Java expects a body here. Which word says that each kind writes the method?"
+          },
+          {
+           "v": "public abstract int open(){",
+           "say": "In Java an abstract method has no body. What ends its head?"
+          },
+          {
+           "v": "abstract int open(){",
+           "say": "In Java an abstract method has no body. What ends its head?"
+          },
+          {
+           "v": "public abstract int open()",
+           "say": "Nearly. In Java a head without a body ends with a sign."
+          },
+          {
+           "v": "abstract int open()",
+           "say": "Nearly. In Java a head without a body ends with a sign."
+          },
+          {
+           "v": "public abstract void open();",
+           "say": "Opening gives back the number of coins. Which type is that?"
+          },
+          {
+           "v": "public abstract String open();",
+           "say": "Opening gives back the number of coins. Which type is that?"
+          },
+          {
+           "v": "public abstract open();",
+           "say": "In Java a head names the type that the method gives back. Opening gives back the number of coins. Which type is that?"
+          },
+          {
+           "v": "public abstract int open(self);",
+           "say": "Java has no `self` in the brackets."
+          },
+          {
+           "v": "@abstractmethod public int open();",
+           "say": "That mark is Python's. Java writes one word inside the head."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "\"A pig is a kind of money box.\"",
+         "a": [
+          "class Pig extends MoneyBox{",
+          "class Pig extends MoneyBox",
+          "public class Pig extends MoneyBox{",
+          "public class Pig extends MoneyBox"
+         ],
+         "d": "class Pig extends MoneyBox {",
+         "code": true,
+         "t": [
+          {
+           "v": "class Pig(MoneyBox){",
+           "say": "That is how Python names the parent. Which word does Java write between the two names?"
+          },
+          {
+           "v": "class Pig implements MoneyBox{",
+           "say": "That word is for an interface, and `MoneyBox` is a class. Which word names a parent class?"
+          },
+          {
+           "v": "class MoneyBox extends Pig{",
+           "say": "In Java the child stands first. Which of the two is a kind of the other?"
+          },
+          {
+           "v": "abstract class Pig extends MoneyBox{",
+           "say": "A pig is a real money box: a program builds one and drops coins into it. Which word forbids that?"
+          },
+          {
+           "v": "class Pig extends MoneyBox:",
+           "say": "That colon is Python's. What opens the body of a class in Java?"
+          },
+          {
+           "v": "class Pig extends MoneyBox{}",
+           "say": "Nearly. More lines follow, so the closing brace does not stand in this line."
+          },
+          {
+           "v": "class Pig inherits MoneyBox{",
+           "say": "Nearly. Java has another word for \"is a child of\". The Java listings of flat #02-01 show it."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "\"The pig says how it opens. Java is asked to check it against the parent's.\" Line 1",
+         "a": [
+          "@Override"
+         ],
+         "d": "@Override",
+         "code": true,
+         "t": [
+          {
+           "v": "Override",
+           "say": "Nearly. The line starts with a sign."
+          },
+          {
+           "v": "@Overrides",
+           "say": "Nearly. Check the spelling in a Java listing of flat #02-01."
+          },
+          {
+           "v": "@abstractmethod",
+           "say": "That mark is Python's, and the pig does write the method. Which line asks the compiler for a check?"
+          },
+          {
+           "v": "@Override public int open(){",
+           "say": "That is both lines in one. Write the first line here and the second in the next box."
+          },
+          {
+           "v": "public int open(){",
+           "say": "That is the second line. Which line asks the compiler for a check?"
+          }
+         ],
+         "w": "wide"
+        },
+        {
+         "k": "text",
+         "l": "Line 2",
+         "a": [
+          "public int open(){",
+          "public int open()"
+         ],
+         "d": "public int open() {",
+         "code": true,
+         "t": [
+          {
+           "v": "public abstract int open(){",
+           "say": "The pig says how it opens, so its method has a body. Which word must go?"
+          },
+          {
+           "v": "public abstract int open();",
+           "say": "The pig says how it opens, so its method has a body. Which word must go, and what opens a body?"
+          },
+          {
+           "v": "public int open();",
+           "say": "The pig says how it opens. What stands after the head of a method that has a body?"
+          },
+          {
+           "v": "public void open(){",
+           "say": "Opening gives back the number of coins. Which type is that?"
+          },
+          {
+           "v": "public String open(){",
+           "say": "Opening gives back the number of coins. Which type is that?"
+          },
+          {
+           "v": "int open(){",
+           "say": "Nearly. Compare with the heads of the methods in the Java listing of \"Like this\". With which word do they all begin?"
+          },
+          {
+           "v": "public int open(){}",
+           "say": "Nearly. More lines follow, so the closing brace does not stand in this line."
+          },
+          {
+           "v": "public int open(self){",
+           "say": "Java has no `self` in the brackets."
+          },
+          {
+           "v": "def open(self):",
+           "say": "That is the Python of the row. Java names the type that comes back, and has no `self`."
+          },
+          {
+           "v": "@Override",
+           "say": "That is the first line. Which head follows it?"
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "abstract class MoneyBox {",
+        "    private int coins = 0;",
+        "",
+        "    public void drop() {",
+        "        coins++;",
+        "    }",
+        "",
+        "    public int getCoins() {",
+        "        return coins;",
+        "    }",
+        "",
+        "    public void take(int n) {",
+        "        coins -= n;",
+        "    }",
+        "",
+        "    public abstract int open();",
+        "}",
+        "",
+        "class Pig extends MoneyBox {",
+        "    @Override",
+        "    public int open() {",
+        "        int n = getCoins();",
+        "        take(n);",
+        "        return n;",
+        "    }",
+        "}"
+       ],
+       "cap": "The two classes in Java, whole"
+      }
+     ],
+     "why": "A line without its brace earns the mark too. So does a head with `public` in front of `class`, and so does `abstract int open();`. The pig's head needs its `public`: a method that is public in the parent stays public in the child."
+    }
+   ],
+   "tag": "the language",
+   "keeps": "what each line says"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 21,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Abstraction: what the wash keeps for the driver, and what it leaves out",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**It keeps** the one button, WASH (what the driver needs: press it and the car is washed). **It leaves out** the brushes, the foam and the water, and the order of their turns."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "One reason why the car wash is not an abstract class",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**One reason:** an abstract class is a class in a program: no object of it can be built, and it leaves methods for its children to write. The car wash is a real thing with no child classes. It shows abstraction, the idea. One clear reason of this kind earns the mark."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The idea behind each sentence",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "\"One button stands for the whole wash.\"",
+         "o": [
+          "abstraction",
+          "encapsulation"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Nothing is locked away in this sentence: one button stands in for many steps. Which idea leaves detail out?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "\"Only the attendant's key reaches the coins.\"",
+         "o": [
+          "abstraction",
+          "encapsulation"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "This sentence is about who may reach the coins. Which idea keeps data where only some can reach it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The third line of Lobang puts the two ideas side by side."
+    }
+   ],
+   "tag": "the word",
+   "keeps": "one car wash"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 21,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Why `Torch` is not made a child of `Machine`",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A torch is not a machine:** it takes no coins and has no label. As a child it would get `insert_coin()`, `get_coins()` and `get_label()`, which mean nothing for a torch."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Why Java refuses `things[0].getCoins()`",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The name `things[0]` has the type `Pressable`,** and `Pressable` promises `press()` only. Java checks a call against the type of the name, before the program runs."
+      }
+     ],
+     "p": "b",
+     "why": "The compiler says `cannot find symbol`. Python has no such check: `things[0].get_coins()` runs there and gives 0."
+    },
+    {
+     "say": "What `Pressable` holds",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`Pressable` holds",
+         "o": [
+          "attributes",
+          "methods with lines",
+          "heads of methods"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the three lines of `Pressable`. Is any of them a value that an object keeps?"
+          },
+          {
+           "v": 1,
+           "say": "Read line 2 of `Pressable`. What stands after its brackets: a body, or a sign that ends the line?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The page asks what `Pressable` holds, not what an interface may hold: a Java interface may also have constants and default methods."
+    }
+   ],
+   "tag": "the promise",
+   "keeps": "one call, `press()`"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 8,
+   "page": 22,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "What `{abstract}` tells a programmer about `MoneyBox`",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**No object of `MoneyBox` can be instantiated.** Only its subclasses can."
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "diagram",
+         "rows": [
+          [
+           "MoneyBox"
+          ],
+          [
+           "Tabung",
+           "Pig",
+           "Tin"
+          ]
+         ],
+         "boxes": {
+          "MoneyBox": {
+           "name": "MoneyBox",
+           "abstract": true,
+           "attrs": [
+            {
+             "sign": "-",
+             "text": "coins : int",
+             "static": false
+            }
+           ],
+           "ops": [
+            {
+             "sign": "+",
+             "text": "drop() : void",
+             "static": false
+            },
+            {
+             "sign": "+",
+             "text": "getCoins() : int",
+             "static": false
+            },
+            {
+             "sign": "+",
+             "text": "take(n : int) : void",
+             "static": false
+            },
+            {
+             "sign": "+",
+             "text": "open() : int",
+             "static": false,
+             "abstract": true
+            }
+           ]
+          },
+          "Tabung": {
+           "name": "Tabung",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "Pig": {
+           "name": "Pig",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "Tin": {
+           "name": "Tin",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          }
+         },
+         "links": [
+          {
+           "kind": "inherits",
+           "from": "Tabung",
+           "to": "MoneyBox"
+          },
+          {
+           "kind": "inherits",
+           "from": "Pig",
+           "to": "MoneyBox"
+          },
+          {
+           "kind": "inherits",
+           "from": "Tin",
+           "to": "MoneyBox"
+          }
+         ],
+         "cap": "The diagram of the question"
+        }
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Why `open()` is abstract and `drop()` is not",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**`drop()`:** every kind takes a coin in the same way, so `drop()` is written once in `MoneyBox` and every subclass inherits it."
+      },
+      {
+       "pt": "**`open()`:** each kind opens in its own way, so `MoneyBox` cannot say how: it declares `open()`, and each subclass must implement it."
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The class `Tin`, constructed",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**A subclass:** `Tin` is a subclass of `MoneyBox` with a method `open()`."
+      },
+      {
+       "pt": "**An empty tin** is found through `getCoins()` and returns 0. Python writes `get_coins()`."
+      },
+      {
+       "pt": "**Otherwise** `take(1)` is called and 1 is returned."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "class Tin(MoneyBox):",
+        "    def open(self):",
+        "        if self.get_coins() == 0:",
+        "            return 0",
+        "        self.take(1)",
+        "        return 1"
+       ],
+       "cap": "A model answer in Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "class Tin extends MoneyBox {",
+        "    @Override",
+        "    public int open() {",
+        "        if (getCoins() == 0) {",
+        "            return 0;",
+        "        }",
+        "        take(1);",
+        "        return 1;",
+        "    }",
+        "}"
+       ],
+       "cap": "The same in Java"
+      },
+      {
+       "t": "p",
+       "x": "No mark for a step that reads or changes `coins` directly: it is private to `MoneyBox`."
+      }
+     ],
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Why every call of `open()` finds a method to run",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Every object in the list** was instantiated from `Tabung`, `Pig` or `Tin`. None of these could be instantiated without implementing `open()`."
+      },
+      {
+       "pt": "**When the call runs,** the object's own class supplies the method: polymorphism, or dynamic binding."
+      }
+     ],
+     "p": "d",
+     "why": "A run with four boxes of each kind and two coins in each: the twelve calls of `open()` give back 20 coins, and not one call fails.",
+     "can": [
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 5,
+   "form": "Compare",
+   "marks": 2,
+   "page": 22,
+   "parts": [
+    {
+     "say": "Who finds the forgotten button each time, and one price of the abstract way",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Who finds it each time:** with the plain `Machine` a customer found the mistake, at the shop, and it cost a dollar and some trust. With the abstract `Machine` the programmer finds it at the desk: in Python when a test builds the object, in Java when the program is compiled."
+      },
+      {
+       "pt": "**One price:** every kind must write `press()`, even one with little to say. Another price earns the mark too: a program that built a plain `Machine` no longer runs."
+      }
+     ],
+     "why": "Question 4 shows the second case: Python stops where the program builds the sticker machine without its button, and Java does not compile the class."
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Predict",
+   "marks": 2,
+   "page": 23,
+   "parts": [
+    {
+     "say": "What a second abstract method does to the eleven kinds, and what she could write instead",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What happens:** all eleven kinds stop. In Python none of them can be built any more, and in Java none of them compiles."
+      },
+      {
+       "pt": "**What she could write:** a finished `refund()` in `Machine`: every old kind inherits it, and a kind may replace it."
+      }
+     ],
+     "why": "For a claw, Python says `TypeError: Can't instantiate abstract class Claw without an implementation for abstract method 'refund'`, and the compiler of Java says `Claw is not abstract and does not override abstract method refund() in Machine`. She should have asked the three shops first."
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 23,
+   "parts": [
+    {
+     "say": "An abstract class, explained with the notice \"Ball game today\"",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The likeness:** nobody plays \"a ball game\", only a kind of it, and yet the notice tells everybody what all ball games share (come to the court, bring shoes)."
+      },
+      {
+       "pt": "**One thing more:** an abstract class has more than the notice: attributes, a constructor and finished methods that every kind gets. One of the three earns the mark."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "An abstract class is an empty class.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "An abstract class can hold attributes, a constructor and finished methods. `Machine` holds two attributes, a constructor and three finished methods."
+    }
+   ]
+  },
+  {
+   "say": "Abstraction is another word for hiding data.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Abstraction leaves out detail that does not matter here. Hiding data behind methods is encapsulation."
+    }
+   ]
+  },
+  {
+   "say": "Every child of an abstract class is abstract too.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A child is abstract only while it leaves an abstract method unwritten. `Ride`, `Claw` and `Chair` write `press()`, and objects of them are built."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B3.2.2",
+   "label": "#02-02 · Polymorphism",
+   "marks": 1,
+   "page": 23,
+   "parts": [
+    {
+     "say": "What chooses the `press()` that runs, and when",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "chosen by the class of the",
+         "a": [
+          "object",
+          "instance"
+         ],
+         "d": "object",
+         "t": [
+          {
+           "v": "name",
+           "say": "The name `m` stands for a rocket, then a claw, then a chair, and the line stays the same. What does `m` name each time?"
+          },
+          {
+           "v": "variable",
+           "say": "The name `m` stands for a rocket, then a claw, then a chair, and the line stays the same. What does `m` name each time?"
+          },
+          {
+           "v": "m",
+           "say": "The name `m` stands for a rocket, then a claw, then a chair, and the line stays the same. What does `m` name each time?"
+          },
+          {
+           "v": "list",
+           "say": "The list holds three things of three classes. Which one of them answers in each turn of the loop?"
+          },
+          {
+           "v": "row",
+           "say": "The list holds three things of three classes. Which one of them answers in each turn of the loop?"
+          },
+          {
+           "v": "machine",
+           "say": "Nearly: `Machine` is also the name of the parent class, so the word can mislead. What is built from a class?"
+          },
+          {
+           "v": "parent",
+           "say": "The parent only promises a `press()`. Who has the lines that run?"
+          },
+          {
+           "v": "class",
+           "say": "Read the gap again: \"the class of the …\". Whose class?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "when the line",
+         "a": [
+          "runs",
+          "isrun",
+          "isrunning",
+          "executes",
+          "isexecuted",
+          "isexecuting"
+         ],
+         "d": "runs",
+         "t": [
+          {
+           "v": "compiles",
+           "say": "When the program is compiled, nobody knows yet which machine `m` will name. When is that known?"
+          },
+          {
+           "v": "iscompiled",
+           "say": "When the program is compiled, nobody knows yet which machine `m` will name. When is that known?"
+          },
+          {
+           "v": "iswritten",
+           "say": "When the program is compiled, nobody knows yet which machine `m` will name. When is that known?"
+          },
+          {
+           "v": "iscalled",
+           "say": "Nearly. Say when that is: while the program is compiled, or later?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "One call, and the object's own class chooses the method when the line runs."
+    }
+   ]
+  },
+  {
+   "from": "B3.1.5",
+   "label": "#01-05 · Information hiding",
+   "marks": 1,
+   "page": 23,
+   "parts": [
+    {
+     "say": "The call that gives `press()` of `Chair` the number of coins",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the call",
+         "a": [
+          "self.get_coins()",
+          "getCoins()",
+          "this.getCoins()",
+          "super().get_coins()",
+          "super.getCoins()",
+          "getCoins();",
+          "this.getCoins();",
+          "super.getCoins();"
+         ],
+         "d": "self.get_coins()",
+         "code": true,
+         "t": [
+          {
+           "v": "self.__coins",
+           "say": "The attribute is private to `Machine`, so a line of `Chair` cannot name it. Which method of `Machine` gives the number?"
+          },
+          {
+           "v": "self.coins",
+           "say": "The attribute is private to `Machine`, so a line of `Chair` cannot name it. Which method of `Machine` gives the number?"
+          },
+          {
+           "v": "coins",
+           "say": "The attribute is private to `Machine`, so a line of `Chair` cannot name it. Which method of `Machine` gives the number?"
+          },
+          {
+           "v": "__coins",
+           "say": "The attribute is private to `Machine`, so a line of `Chair` cannot name it. Which method of `Machine` gives the number?"
+          },
+          {
+           "v": "this.coins",
+           "say": "The attribute is private to `Machine`, so a line of `Chair` cannot name it. Which method of `Machine` gives the number?"
+          },
+          {
+           "v": "get_coins()",
+           "say": "Nearly. In Python a method of the same object is called through `self`."
+          },
+          {
+           "v": "self.getCoins()",
+           "say": "That mixes the two languages. Python writes the name with an underscore, and Java needs no `self`."
+          },
+          {
+           "v": "self.get_coins",
+           "say": "Nearly. A call needs its brackets."
+          },
+          {
+           "v": "getCoins",
+           "say": "Nearly. A call needs its brackets."
+          },
+          {
+           "v": "Machine.get_coins()",
+           "say": "The call goes to this chair, not to the class. Through which word does a Python method reach its own object?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "why": "In Java: `getCoins()`. The listings of `Chair` in flat #02-01 write this call in their `press()`."
+    }
+   ]
+  },
+  {
+   "from": "B1.1.2",
+   "label": "Blk B1 #01-02 · Abstraction",
+   "marks": 1,
+   "page": 23,
+   "parts": [
+    {
+     "say": "One thing about a claw that the model of the round leaves out",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**One detail of the claw that the question does not need:** its prizes, the number of plays, how it decides between slip and prize."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

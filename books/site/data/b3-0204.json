@@ -1,0 +1,2721 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B3.2.4",
+ "door": "B3-0204",
+ "block": "B3",
+ "floor": 2,
+ "flat": 4,
+ "title": "Composition and aggregation",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  24,
+  29
+ ],
+ "goals": [
+  "tell composition from aggregation: who makes the part?",
+  "draw both: a diamond at the whole, a number at each end",
+  "trace what happens to the parts when a whole moves or goes",
+  "choose has-a or is-a for a new thing, and say what it costs"
+ ],
+ "can": [
+  "tell the two kinds of has-a apart",
+  "draw diamonds and numbers",
+  "trace what goes with a whole",
+  "choose has-a or is-a"
+ ],
+ "marks": {
+  "stairs": 43,
+  "doors": 6,
+  "letters": 4,
+  "flat": 53
+ },
+ "next": "B3.2.5",
+ "agak": [
+  {
+   "say": "The claw goes to the scrap dealer. Does its coin box go with it?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "The coin box was made inside the claw and nothing else holds it, so it goes with the claw. The table of the third worked example shows it."
+  },
+  {
+   "say": "The shop gives up its row. Do the machines go with the row?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "The machines were handed to the row, so they stay and can join another row. The table of the third worked example shows it."
+  }
+ ],
+ "turn": [
+  {
+   "say": "A second claw joins the row",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "coin boxes that the program now holds",
+       "a": 3,
+       "t": [
+        {
+         "v": 2,
+         "say": "Every machine makes a coin box as it is made. How many machines has the program made, with the new claw?"
+        },
+        {
+         "v": 1,
+         "say": "The rocket and the first claw made a box each when they were made. What did the new claw add?"
+        },
+        {
+         "v": 4,
+         "say": "Read the constructor of `Row`. Does a row make a coin box?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "coin boxes in the list of the row",
+       "a": 0,
+       "t": [
+        {
+         "v": 3,
+         "say": "The list of the row holds what `add()` was handed. Was a coin box ever handed to it?"
+        },
+        {
+         "v": 2,
+         "say": "The list of the row holds what `add()` was handed. Was a coin box ever handed to it?"
+        },
+        {
+         "v": 1,
+         "say": "The list of the row holds what `add()` was handed. Was a coin box ever handed to it?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Three machines were made, and each made its own coin box. The list of the row holds the three machines and no box: no code outside a machine has a box to hand over."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 25,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The objects that `claw = Claw(\"M2\", 8)` now makes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "objects that the statement makes",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "That was the count in flat #02-01. Follow the constructor of `Machine` in this flat to its last line."
+          },
+          {
+           "v": 3,
+           "say": "The lines of `Machine` run on the claw object itself, so the claw and its machine part are one object. Count again."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the objects are",
+         "o": [
+          "a claw and a machine",
+          "a claw and a coin box",
+          "a claw and a row",
+          "a row and a coin box"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The lines of `Machine` run on the claw object itself, as in flat #02-01. Which line of its constructor calls another constructor?"
+          },
+          {
+           "v": 2,
+           "say": "No row is named in this statement. Which constructors run when a claw is made?"
+          },
+          {
+           "v": 3,
+           "say": "No row is named in this statement. Which constructors run when a claw is made?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The constructor of `Machine` runs for the claw, and its line 5 makes a coin box."
+    },
+    {
+     "say": "The objects that `row.add(claw)` makes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "objects that the statement makes",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Read `add()` in the listing of `Row`. Does one of its lines call a constructor?"
+          },
+          {
+           "v": 2,
+           "say": "Read `add()` in the listing of `Row`. Does one of its lines call a constructor?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "`add()` appends the claw that it is handed to the list of the row. It calls no constructor."
+    },
+    {
+     "say": "A name for the claw's coin box",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "for the claw's coin box the program holds",
+         "o": [
+          "the name box",
+          "the name claw",
+          "no name"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "`__box` is an attribute inside the machine, and it is private. Which statement outside the classes would give the box a name?"
+          },
+          {
+           "v": 1,
+           "say": "`claw` refers to the claw object. Does any statement outside the classes refer to the box?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Only the claw itself refers to its box."
+    }
+   ],
+   "tag": "the statement",
+   "keeps": "the classes as printed"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 25,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "After the rocket has moved: lines 4 and 5",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "line 4 prints",
+         "a": [
+          "1",
+          "1"
+         ],
+         "d": "1 1",
+         "t": [
+          {
+           "v": [
+            "2",
+            "1"
+           ],
+           "say": "Line 2 took the rocket off `row` before line 3 handed it to the other row. Count the machines of `row` again."
+          },
+          {
+           "v": [
+            "2",
+            "0"
+           ],
+           "say": "Lines 2 and 3 have run before this line. What did each of them do to its row?"
+          },
+          {
+           "v": [
+            "1",
+            "0"
+           ],
+           "say": "Line 3 handed the rocket to the other row. What does the list of that row hold now?"
+          },
+          {
+           "v": [
+            "1",
+            "2"
+           ],
+           "say": "This line prints two sizes. How many machines stand in each list after lines 2 and 3?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "line 5 prints",
+         "a": [
+          "1",
+          "2"
+         ],
+         "d": "1 2",
+         "t": [
+          {
+           "v": [
+            "3",
+            "0"
+           ],
+           "say": "The rocket stands in the other row now. Whose boxes can `row` still ask?"
+          },
+          {
+           "v": [
+            "2",
+            "1"
+           ],
+           "say": "Two coins went into the rocket and one into the claw. In which row does each machine stand at this line?"
+          },
+          {
+           "v": [
+            "1",
+            "0"
+           ],
+           "say": "Nobody collected from the rocket before it moved. Where are its two coins now?"
+          },
+          {
+           "v": [
+            "1",
+            "1"
+           ],
+           "say": "This line collects. How many coins lie in the box of each machine, and which row asks which machine?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "After lines 2 and 3 each row holds one machine. The claw took one coin and the rocket two, and each row collects from the box of its own machine."
+    },
+    {
+     "say": "After the claw has left: lines 7 and 8",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "line 7 prints",
+         "a": [
+          "0",
+          "0"
+         ],
+         "d": "0 0",
+         "t": [
+          {
+           "v": [
+            "0",
+            "1"
+           ],
+           "say": "Line 5 has emptied the box of the claw already, and the claw has left the row. Whom can the row still ask?"
+          },
+          {
+           "v": [
+            "1",
+            "0"
+           ],
+           "say": "The rocket left at line 2 and the claw at line 6. What is left in the list?"
+          },
+          {
+           "v": [
+            "1",
+            "1"
+           ],
+           "say": "The claw left the row at line 6, after line 5 had emptied its box. What can the row still count, and whom can it ask?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "line 8 prints",
+         "a": [
+          "1",
+          "0"
+         ],
+         "d": "1 0",
+         "t": [
+          {
+           "v": [
+            "1",
+            "1"
+           ],
+           "say": "One of the two is a meter, and the other is a box. What did line 5 do to the box of the claw?"
+          },
+          {
+           "v": [
+            "0",
+            "0"
+           ],
+           "say": "`collect()` empties the box and never touches the meter. What did the meter of the claw count this week?"
+          },
+          {
+           "v": [
+            "0",
+            "1"
+           ],
+           "say": "One of the two is a meter that only goes up, and the other is a box that was emptied at line 5. Which is which?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Line 6 leaves the row empty: no machine, and nothing to collect. The meter of the claw still shows its coin, and its box was emptied at line 5."
+    },
+    {
+     "say": "Why the rocket's coins went to the other shop",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The box is inside the machine,** or: it goes where its machine goes."
+      }
+     ],
+     "p": "c",
+     "why": "The coin box is part of the rocket (composition): it was made inside and stays inside, so the coins moved with the machine."
+    }
+   ],
+   "tag": "the week",
+   "keeps": "the coins that went in"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 26,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The claw objects, and the sizes of the two rows",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`Claw` objects that lines 1 to 5 make",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Lines 4 and 5 hand the same name to two rows. Does `add()` call a constructor?"
+          },
+          {
+           "v": 0,
+           "say": "Line 1 calls the constructor of `Claw`. How many times is it called in these five lines?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "line 7 prints",
+         "a": [
+          "1",
+          "1"
+         ],
+         "d": "1 1",
+         "t": [
+          {
+           "v": [
+            "1",
+            "0"
+           ],
+           "say": "Line 5 takes nothing away from the first row: only `remove()` does that. What does each list hold?"
+          },
+          {
+           "v": [
+            "0",
+            "1"
+           ],
+           "say": "Line 5 takes nothing away from the first row: only `remove()` does that. What does each list hold?"
+          },
+          {
+           "v": [
+            "2",
+            "2"
+           ],
+           "say": "Each row counts the items of its own list. How many times was `add()` called on each row?"
+          },
+          {
+           "v": [
+            "2",
+            "1"
+           ],
+           "say": "Each row counts the items of its own list. How many times was `add()` called on each row?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Line 1 makes the one claw. Lines 4 and 5 hand that same object to two rows, so each row holds one machine."
+    },
+    {
+     "say": "Both rows collect",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "line 8 prints",
+         "a": [
+          "1",
+          "0"
+         ],
+         "d": "1 0",
+         "t": [
+          {
+           "v": [
+            "1",
+            "1"
+           ],
+           "say": "The first row has asked by then. What does `collect()` do to the box of every machine that a row asks?"
+          },
+          {
+           "v": [
+            "0",
+            "1"
+           ],
+           "say": "The values of a print are worked out from left to right. Which row asks the claw first?"
+          },
+          {
+           "v": [
+            "0",
+            "0"
+           ],
+           "say": "One coin went in at line 6, and nobody has collected yet. Who gets it?"
+          },
+          {
+           "v": [
+            "2",
+            "0"
+           ],
+           "say": "One coin went in at line 6. Can the first row collect more than that?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The one coin is collected once, through the first row."
+    },
+    {
+     "say": "After the first row has gone",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "line 10 prints",
+         "a": [
+          "1",
+          "slip"
+         ],
+         "d": "1 slip",
+         "t": [
+          {
+           "v": [
+            "0",
+            "slip"
+           ],
+           "say": "Line 9 removes the first row. Which row does line 10 ask for its size, and what does the list of that row hold?"
+          },
+          {
+           "v": [
+            "1",
+            "error"
+           ],
+           "say": "The claw was made outside the rows and only handed to them. What happens to a part that was handed in, when its whole goes?"
+          },
+          {
+           "v": [
+            "0",
+            "error"
+           ],
+           "say": "The claw was made outside the rows and only handed to them. What happens to a part that was handed in, when its whole goes?"
+          },
+          {
+           "v": [
+            "error"
+           ],
+           "say": "The claw was made outside the rows and only handed to them. What happens to a part that was handed in, when its whole goes?"
+          },
+          {
+           "v": [
+            "1",
+            "nothing"
+           ],
+           "say": "The claw took a coin at line 6, and nobody has pressed its button yet. What does a claw return then? The second worked example has such a press."
+          },
+          {
+           "v": [
+            "1",
+            "no",
+            "coin"
+           ],
+           "say": "The claw took a coin at line 6, and nobody has pressed its button yet. What does a claw return then? The second worked example has such a press."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The claw is still in the other row, and still plays."
+    }
+   ],
+   "tag": "the scale",
+   "keeps": "the claw and its coin"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 26,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "What the gecko prints",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "line 3 prints",
+         "a": [
+          "0",
+          "M2"
+         ],
+         "d": "0 M2",
+         "t": [
+          {
+           "v": [
+            "2",
+            "M2"
+           ],
+           "say": "Read the getter: what exactly does it return? Then follow what the gecko does with `mine`."
+          },
+          {
+           "v": [
+            "1",
+            "M2"
+           ],
+           "say": "Read the getter: what exactly does it return? Then follow what the gecko does with `mine`."
+          },
+          {
+           "v": [
+            "0",
+            "error"
+           ],
+           "say": "The gecko changed what the row holds. The claw object was not touched, and the name `claw` still refers to it. What is its label?"
+          },
+          {
+           "v": [
+            "error"
+           ],
+           "say": "No line stops here. Read the getter: what exactly does it return? Then follow what the gecko does with `mine`."
+          },
+          {
+           "v": [
+            "0",
+            "M1"
+           ],
+           "say": "Line 3 asks the claw for its label, and not the rocket."
+          },
+          {
+           "v": [
+            "2",
+            "M1"
+           ],
+           "say": "Line 3 asks the claw for its label, and not the rocket. Then read the getter: what exactly does it return?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The row holds no machine any more, so its size is 0. The claw itself was not touched: its label is still `M2`."
+    },
+    {
+     "say": "The line that emptied the row, and what `mine` is",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the line that emptied the row",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Line 1 only gives a second name to something. Which line changes it?"
+          },
+          {
+           "v": 3,
+           "say": "Line 3 only asks and prints. Which line changes something?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`mine` is the row's own",
+         "a": [
+          "list",
+          "listofmachines",
+          "machineslist",
+          "machinelist",
+          "arraylist",
+          "listobject",
+          "privatelist",
+          "listofthemachines",
+          "listofitsmachines",
+          "__machines",
+          "self.__machines"
+         ],
+         "d": "list",
+         "t": [
+          {
+           "v": "machines",
+           "say": "The machines are the row's own too. `mine` is one object that holds them all: what kind of object is it?"
+          },
+          {
+           "v": "copy",
+           "say": "The gecko changed it, and the row lost its machines. Read the getter again: what kind of object does it return?"
+          },
+          {
+           "v": "attribute",
+           "say": "Yes, it is what the attribute refers to. What kind of object is that?"
+          },
+          {
+           "v": "row",
+           "say": "The row is the object that the getter was called on. What does the getter return?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "`mine = row.get_machines()` gives a second name to the list of the row itself, so `mine.clear()` empties the row without a call of `remove()`."
+    },
+    {
+     "say": "A safe `labels()`, and why the gecko can then do no harm",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A new list of the labels** (or of copies): strings, and not the list of the row itself."
+      },
+      {
+       "pt": "**Clearing it does not change the list of the row:** line 2 empties the new list only."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "    def labels(self):",
+        "        names = []",
+        "        for m in self.__machines:",
+        "            names.append(m.get_label())",
+        "        return names"
+       ],
+       "cap": "A safe `labels()` in Python, inside `Row`"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "    public ArrayList<String> labels() {",
+        "        ArrayList<String> names = new ArrayList<>();",
+        "        for (Machine m : machines) {",
+        "            names.add(m.getLabel());",
+        "        }",
+        "        return names;",
+        "    }"
+       ],
+       "cap": "The same in Java"
+      }
+     ],
+     "why": "A new list that holds only the labels (strings). Line 2 then empties that new list, and the list of the row is untouched. With `mine = row.labels()` in line 1, the three lines print `2 M2`."
+    }
+   ],
+   "tag": "the risk",
+   "keeps": "the row and its machines",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 26,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "One box in two machines",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "line 6 prints",
+         "a": [
+          "2",
+          "0"
+         ],
+         "d": "2 0",
+         "t": [
+          {
+           "v": [
+            "1",
+            "1"
+           ],
+           "say": "Lines 2 and 3 fit one box into both machines. Into which box does each coin drop?"
+          },
+          {
+           "v": [
+            "2",
+            "2"
+           ],
+           "say": "`collect()` empties the box as it takes the coins. What is left when the claw asks?"
+          },
+          {
+           "v": [
+            "0",
+            "2"
+           ],
+           "say": "The values of a print are worked out from left to right. Which machine asks the box first?"
+          },
+          {
+           "v": [
+            "1",
+            "0"
+           ],
+           "say": "Both coins dropped into one box. Which box does the rocket ask?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Both coins drop into the one box. The rocket asks first and takes both, and the claw then finds the box empty.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "One statement outside the classes that takes every coin and asks no machine",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the statement",
+         "a": [
+          "spare.empty()",
+          "spare.empty();",
+          "print(spare.empty())",
+          "System.out.println(spare.empty());"
+         ],
+         "d": "spare.empty()",
+         "code": true,
+         "t": [
+          {
+           "v": "rocket.collect()",
+           "say": "That statement does take both coins now, and it asks a machine to do it. The setter opened a way that asks no machine: which name outside the classes refers to the box?"
+          },
+          {
+           "v": "claw.collect()",
+           "say": "That statement does take both coins now, and it asks a machine to do it. The setter opened a way that asks no machine: which name outside the classes refers to the box?"
+          },
+          {
+           "v": "rocket.collect();",
+           "say": "That statement does take both coins now, and it asks a machine to do it. The setter opened a way that asks no machine: which name outside the classes refers to the box?"
+          },
+          {
+           "v": "claw.collect();",
+           "say": "That statement does take both coins now, and it asks a machine to do it. The setter opened a way that asks no machine: which name outside the classes refers to the box?"
+          },
+          {
+           "v": "spare.count()",
+           "say": "`count()` only reads the number. Which method of `CoinBox` takes the coins out?"
+          },
+          {
+           "v": "spare.drop()",
+           "say": "`drop()` puts a coin in. Which method of `CoinBox` takes the coins out?"
+          },
+          {
+           "v": "spare.collect()",
+           "say": "`collect()` is a method of `Machine`, and `spare` is a coin box. Read the listing of `CoinBox`."
+          },
+          {
+           "v": "box.empty()",
+           "say": "`box` is the parameter inside `set_box`. Under which name does the program outside the classes know that box?"
+          },
+          {
+           "v": "self.__box.empty()",
+           "say": "A private attribute cannot be named outside its class. The slip left a name outside that refers to the same box: which?"
+          },
+          {
+           "v": "rocket.empty()",
+           "say": "With these classes a machine has no `empty()`: only a coin box has. Which name outside the classes refers to the box?"
+          },
+          {
+           "v": "claw.empty()",
+           "say": "With these classes a machine has no `empty()`: only a coin box has. Which name outside the classes refers to the box?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "`spare` is a name outside the classes for the box that both machines use, so the coins can be taken without asking a machine. In Java: `spare.empty();`",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The diamond between `Machine` and `CoinBox` now",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the diagram now needs a diamond that is",
+         "o": [
+          "filled",
+          "hollow"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A filled diamond says that the whole makes its part and hands it to nobody. Does that still hold with `set_box`?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The box is handed in, and other code holds it too.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "One thing that the collector can do now",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Any true gain,** such as swapping a full box for an empty one, or taking a box out."
+      }
+     ],
+     "p": "d",
+     "why": "Swap a full box for an empty one (take a box out, or fit another box) without opening the machine.",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "who decides",
+   "keeps": "the coins and who collects"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 26,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The test of flat #02-01",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "a machine is a kind of",
+         "a": [
+          "coinbox",
+          "acoinbox",
+          "box",
+          "abox"
+         ],
+         "d": "coin box",
+         "t": [
+          {
+           "v": "machine",
+           "say": "The test names the child first and its parent last. Which class would be the parent of `Machine` in the plan of the classmate?"
+          },
+          {
+           "v": "amachine",
+           "say": "The test names the child first and its parent last. Which class would be the parent of `Machine` in the plan of the classmate?"
+          },
+          {
+           "v": "claw",
+           "say": "The test names the child first and its parent last. Which class would be the parent of `Machine` in the plan of the classmate?"
+          },
+          {
+           "v": "aclaw",
+           "say": "The test names the child first and its parent last. Which class would be the parent of `Machine` in the plan of the classmate?"
+          },
+          {
+           "v": "ride",
+           "say": "The test names the child first and its parent last. Which class would be the parent of `Machine` in the plan of the classmate?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the sentence is",
+         "o": [
+          "true",
+          "not true"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Say your sentence aloud. Is the first really a kind of the second, or does it have one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "A machine has a coin box. It is not a kind of coin box, so the plan fails the test."
+    },
+    {
+     "say": "After three calls of `claw.drop()`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`claw.get_coins()` gives",
+         "a": 0,
+         "t": [
+          {
+           "v": 3,
+           "say": "Which method adds 1 to the meter of a machine? Does `drop()` of `CoinBox` run it?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`claw.collect()` gives",
+         "a": 3,
+         "t": [
+          {
+           "v": 0,
+           "say": "In this plan a machine is its own coin box. What did each call of `drop()` do to the coins of that box?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "As a child of `CoinBox`, a claw has `drop()` as a public method. Three calls put three coins into the box, and the meter stays at 0: only `insert_coin()` moves it."
+    },
+    {
+     "say": "What `Machine` can decide when it has a box",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**`Machine` chooses what the outside can do with the box.** A child cannot hide the methods of its parent."
+      }
+     ],
+     "p": "c",
+     "why": "Which methods of the box code outside may call. With has-a the outside reaches the box only through `insert_coin()` and `collect()`. A child hands out every public method of its parent."
+    }
+   ],
+   "tag": "what is gained",
+   "keeps": "what a machine does"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Translate",
+   "marks": 4,
+   "page": 27,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The line between `Chatterbox` and `Flap`, drawn",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A filled diamond** on the line, at `Chatterbox`."
+      },
+      {
+       "pt": "**The two numbers:** `1` at `Chatterbox` and `8` at `Flap`."
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "diagram",
+         "rows": [
+          [
+           "Chatterbox",
+           "Flap"
+          ]
+         ],
+         "boxes": {
+          "Chatterbox": {
+           "name": "Chatterbox",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "Flap": {
+           "name": "Flap",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          }
+         },
+         "links": [
+          {
+           "kind": "composition",
+           "mult": [
+            "1",
+            "8"
+           ],
+           "from": "Chatterbox",
+           "to": "Flap"
+          }
+         ],
+         "cap": "The line with its diamond and its two numbers"
+        }
+       ]
+      }
+     ],
+     "why": "The chatterbox makes its flaps itself and hands them to nobody: composition, with the diamond at the whole. One chatterbox has 8 flaps, and each flap belongs to 1 chatterbox.",
+     "rule": "Tick each point that your diagram shows. Then compare it with the diagram below.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The flaps that `toy = Chatterbox()` makes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`Flap` objects that it makes",
+         "a": 8,
+         "t": [
+          {
+           "v": 1,
+           "say": "The line that makes a flap stands inside a loop. How many times does the loop run?"
+          },
+          {
+           "v": 0,
+           "say": "The constructor of `Chatterbox` runs as the toy is made. What does it do inside its loop?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "flaps that code outside has a name for",
+         "a": 0,
+         "t": [
+          {
+           "v": 8,
+           "say": "The flaps are kept in a private list, and the statement outside names only the toy. Does any name outside refer to a flap?"
+          },
+          {
+           "v": 1,
+           "say": "The name `toy` refers to the chatterbox. Does any name outside refer to a flap?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The loop runs 8 times, and each turn makes a flap. The statement outside names only the toy.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Composition or aggregation: what settles it",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the line of the listing that settles it",
+         "a": 5,
+         "lo": 4,
+         "hi": 5,
+         "step": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "Line 3 makes an empty list, and a row has such a line too. Which line shows where the flaps come from?"
+          },
+          {
+           "v": 2,
+           "say": "Line 2 only opens the constructor. Which line shows where the flaps come from?"
+          },
+          {
+           "v": 1,
+           "say": "Line 1 only names the class. Which line shows where the flaps come from?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the flaps are",
+         "o": [
+          "handed in from outside the toy",
+          "made inside the chatterbox",
+          "kept together in a private list",
+          "copies of the first flap"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the constructor. Does it take a flap as a parameter?"
+          },
+          {
+           "v": 2,
+           "say": "A row keeps its machines in a private list too, so the list cannot settle it. Where do the flaps come from?"
+          },
+          {
+           "v": 3,
+           "say": "Each turn of the loop calls the constructor of `Flap` again. Who calls it: code outside, or the chatterbox?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The flaps are made inside the chatterbox (in its constructor), and handed to nobody. A list can hold parts of either kind. Line 4, the loop round that line, earns the mark too.",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "the place",
+   "keeps": "parts made inside the whole"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 27,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The two lamps on the kolam",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "on the kolam",
+         "a": [
+          "a",
+          "c"
+         ],
+         "set": true,
+         "d": "a and c",
+         "t": [
+          {
+           "v": [
+            "a",
+            "b"
+           ],
+           "say": "Step 1 lights `b`, and the answer of the kolam stays at 0. What does that say about `b`?"
+          },
+          {
+           "v": [
+            "b",
+            "c"
+           ],
+           "say": "Step 1 lights `b`, and the answer of the kolam stays at 0. What does that say about `b`?"
+          },
+          {
+           "v": [
+            "a",
+            "b",
+            "c"
+           ],
+           "say": "Two lamps were placed. Step 1 lights a lamp and the count does not move: what does that say about that lamp?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Step 1 lights `b` and the count stays at 0, so `b` is not on the kolam. Steps 2 and 3 each add 1.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "What the kolam holds",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the kolam holds",
+         "o": [
+          "the lamp itself",
+          "a copy"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A copy would still be unlit after step 2. Which object did `a.light()` change, and who else sees the change?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Step 2 changed the lamp through the name `a`, and the count of the kolam moved: the name and the kolam refer to one lamp.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "After the kolam is swept away",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lamps that still burn",
+         "a": 3,
+         "t": [
+          {
+           "v": 0,
+           "say": "The lamps were handed to the kolam, and the names `a`, `b` and `c` still refer to them. Does sweeping the kolam put a lamp out?"
+          },
+          {
+           "v": 2,
+           "say": "Count every lamp that was lit in the three steps, on the kolam or off it."
+          },
+          {
+           "v": 1,
+           "say": "Count every lamp that was lit in the three steps, on the kolam or off it."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The lamps were handed in, so they stay when the kolam goes.",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "from the answers back to the lamps",
+   "keeps": "parts handed to the whole"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 27,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "What a program can do with public methods alone",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "A: hang one `Key` object on two rings at the same time",
+         "o": [
+          "it can",
+          "it cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A ring is handed its keys, as a row is handed its machines. Question 3 handed one claw to two rows: did `add()` refuse?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "B: keep a `Key` object that hangs on no ring",
+         "o": [
+          "it can",
+          "it cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Who makes a key: the ring, or the program outside? What does the program still hold after `remove(key)`?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "C: make a `Chatterbox` of question 7 with seven flaps",
+         "o": [
+          "it can",
+          "it cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the constructor of `Chatterbox`: does it take a number? Which public method would take a flap away?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A and B: the ring is handed its keys, so a key can hang on two rings, or on none. C: the constructor of `Chatterbox` takes no number, and no public method takes a flap away.",
+     "rule": "One mark for rows A and B together, and one for row C. On paper: both marks for all three rows, and one mark for two.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The numbers on the line between `KeyRing` and `Key`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "at `KeyRing`",
+         "a": [
+          "0..1"
+         ],
+         "d": "0..1",
+         "t": [
+          {
+           "v": "1",
+           "say": "A key may also hang on no ring. How does the third worked example write \"none or one\"?"
+          },
+          {
+           "v": "0or1",
+           "say": "Nearly. How does the third worked example write \"none or one\"?"
+          },
+          {
+           "v": "0-1",
+           "say": "Nearly. How does the third worked example write \"none or one\"?"
+          },
+          {
+           "v": "0,1",
+           "say": "Nearly. How does the third worked example write \"none or one\"?"
+          },
+          {
+           "v": "0/1",
+           "say": "Nearly. How does the third worked example write \"none or one\"?"
+          },
+          {
+           "v": "0to1",
+           "say": "Nearly. How does the third worked example write \"none or one\"?"
+          },
+          {
+           "v": "0..*",
+           "say": "That end says on how many rings one key hangs. The sentence says: one ring or none."
+          },
+          {
+           "v": "*",
+           "say": "That end says on how many rings one key hangs. The sentence says: one ring or none."
+          },
+          {
+           "v": "1..*",
+           "say": "That end says on how many rings one key hangs. The sentence says: one ring or none."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "at `Key`",
+         "a": [
+          "0..*",
+          "*"
+         ],
+         "d": "0..*",
+         "t": [
+          {
+           "v": "0..1",
+           "say": "That end says how many keys one ring holds. Is it one at most?"
+          },
+          {
+           "v": "1",
+           "say": "That end says how many keys one ring holds. Is it always exactly one?"
+          },
+          {
+           "v": "1..*",
+           "say": "A ring can be empty. How does the third worked example write \"any number\"?"
+          },
+          {
+           "v": "0..n",
+           "say": "Nearly. How does the third worked example write \"any number\"?"
+          },
+          {
+           "v": "n",
+           "say": "Nearly. How does the third worked example write \"any number\"?"
+          },
+          {
+           "v": "0..many",
+           "say": "Nearly. How does the third worked example write \"any number\"?"
+          },
+          {
+           "v": "many",
+           "say": "Nearly. How does the third worked example write \"any number\"?"
+          },
+          {
+           "v": "0..m",
+           "say": "Nearly. How does the third worked example write \"any number\"?"
+          },
+          {
+           "v": "0-*",
+           "say": "Nearly. How does the third worked example write \"any number\"?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A key hangs on no ring or on one: `0..1`. A ring holds any number of keys: `0..*`. The diagram says what is meant, and row A shows that the code lets more pass.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the rule",
+   "keeps": "the two kinds of has-a"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 27,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The two lines that change when `frame` is handed in",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the head of the constructor",
+         "a": [
+          "def __init__(self,frame,left,right):",
+          "public Spectacles(Frame frame,int left,int right){",
+          "public Spectacles(Frame frame,int left,int right)",
+          "Spectacles(Frame frame,int left,int right){",
+          "Spectacles(Frame frame,int left,int right)"
+         ],
+         "d": "def __init__(self, frame, left, right):",
+         "code": true,
+         "t": [
+          {
+           "v": "def __init__(self,colour,left,right):",
+           "say": "That is the head of the first design. What must come in now, in place of the colour?"
+          },
+          {
+           "v": "public Spectacles(String colour,int left,int right){",
+           "say": "That is the head of the first design. What must come in now, in place of the colour?"
+          },
+          {
+           "v": "public Spectacles(String colour,int left,int right)",
+           "say": "That is the head of the first design. What must come in now, in place of the colour?"
+          },
+          {
+           "v": "def __init__(self,frame,left,right)",
+           "say": "Nearly. The head of a method in Python ends with a colon."
+          },
+          {
+           "v": "def __init__(self,frame):",
+           "say": "The two lenses are still made inside, from two numbers. Which parameters do they need?"
+          },
+          {
+           "v": "public Spectacles(Frame frame){",
+           "say": "The two lenses are still made inside, from two numbers. Which parameters do they need?"
+          },
+          {
+           "v": "def __init__(self,frame,colour,left,right):",
+           "say": "The frame that comes in has its colour already. Which parameter is not needed now?"
+          },
+          {
+           "v": "def __init__(self,colour,frame,left,right):",
+           "say": "The frame that comes in has its colour already. Which parameter is not needed now?"
+          },
+          {
+           "v": "def __init__(frame,left,right):",
+           "say": "A method of a Python class takes the object itself as its first parameter. Which word is missing?"
+          },
+          {
+           "v": "public Spectacles(String frame,int left,int right){",
+           "say": "A frame is an object of the class `Frame`, and not a string. Which type does the parameter need?"
+          }
+         ],
+         "in": "pjjjj",
+         "prog": "the constructor"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the line that keeps the frame",
+         "a": [
+          "self.__frame=frame",
+          "this.frame=frame;"
+         ],
+         "d": "self.__frame = frame",
+         "code": true,
+         "t": [
+          {
+           "v": "self.__frame=Frame(colour)",
+           "say": "That is the line of the first design: the pair still makes its own frame. What should the attribute refer to now?"
+          },
+          {
+           "v": "frame=new Frame(colour);",
+           "say": "That is the line of the first design: the pair still makes its own frame. What should the attribute refer to now?"
+          },
+          {
+           "v": "this.frame=new Frame(colour);",
+           "say": "That is the line of the first design: the pair still makes its own frame. What should the attribute refer to now?"
+          },
+          {
+           "v": "self.__frame=Frame(frame)",
+           "say": "That makes a new frame out of the one that came in. The customer keeps her frame: what should the attribute refer to?"
+          },
+          {
+           "v": "self.frame=frame",
+           "say": "Nearly. The attributes of this class are private, and its other methods ask for the frame by its private name."
+          },
+          {
+           "v": "frame=frame",
+           "say": "Both names in this line mean the parameter, so the object keeps nothing. How does a method name an attribute of its own object?"
+          },
+          {
+           "v": "frame=frame;",
+           "say": "In Java both names in this line mean the parameter, so the attribute never gets the frame. Which word in front names the attribute of this object?"
+          },
+          {
+           "v": "this.frame=frame",
+           "say": "Nearly. A statement in Java ends with a semicolon."
+          }
+         ],
+         "in": "pj",
+         "prog": "the constructor"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "class Spectacles:",
+        "    def __init__(self, frame, left, right):",
+        "        self.__frame = frame",
+        "        self.__left = Lens(left)",
+        "        self.__right = Lens(right)"
+       ],
+       "cap": "The constructor after the change",
+       "mark": [
+        2,
+        3
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "    public Spectacles(Frame frame, int left, int right) {",
+        "        this.frame = frame;",
+        "        this.left = new Lens(left);",
+        "        this.right = new Lens(right);",
+        "    }"
+       ],
+       "cap": "The same in Java",
+       "mark": [
+        1,
+        2
+       ]
+      }
+     ],
+     "why": "The frame comes in as a parameter, and the attribute refers to that same frame. The two lenses are still made inside.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The diamond that is now wrong, and the right one",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A hollow diamond at `Spectacles`,** on the line to `Frame`, in place of the filled one."
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "diagram",
+         "rows": [
+          [
+           "Frame",
+           "Spectacles",
+           "Lens"
+          ]
+         ],
+         "boxes": {
+          "Frame": {
+           "name": "Frame",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "Spectacles": {
+           "name": "Spectacles",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "Lens": {
+           "name": "Lens",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          }
+         },
+         "links": [
+          {
+           "kind": "aggregation",
+           "from": "Spectacles",
+           "to": "Frame",
+           "mult": [
+            "1",
+            "1"
+           ]
+          },
+          {
+           "kind": "composition",
+           "from": "Spectacles",
+           "to": "Lens",
+           "mult": [
+            "1",
+            "2"
+           ]
+          }
+         ],
+         "cap": "The diagram after the change"
+        }
+       ]
+      }
+     ],
+     "why": "The filled diamond between `Spectacles` and `Frame` is crossed out, and a hollow diamond is drawn at `Spectacles`. The diamond of the lenses stays filled. The question asks for the diamond only, so the numbers stay as printed.",
+     "rule": "Tick the point if your diagram shows it. Then compare it with the diagram below.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "One customer, two pairs: the objects that are made",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`Frame` objects",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Both pairs are handed the same name. Which statement calls the constructor of `Frame`?"
+          },
+          {
+           "v": 0,
+           "say": "Line 1 of the run calls a constructor. Which one?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`Lens` objects",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "Each pair still makes its own two lenses. How many pairs do the three lines make?"
+          },
+          {
+           "v": 0,
+           "say": "The constructor of `Spectacles` still makes lenses inside. How many in each call?"
+          },
+          {
+           "v": 3,
+           "say": "Each pair still makes its own two lenses. How many pairs do the three lines make?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Line 1 makes the one frame, and both pairs are handed it. Each of the two pairs makes its own two lenses.",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "what the program is for",
+   "keeps": "lenses made for one pair"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 8,
+   "page": 28,
+   "can": [
+    0,
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "One difference between composition and aggregation, said of the pencil case",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What is true of the compartments** (composition): the case makes them itself, no other object holds them, or they go when the case goes."
+      },
+      {
+       "pt": "**What is true of a pencil instead** (aggregation), on the same point: it is made outside, its owner has it too, or it stays when the case goes."
+      }
+     ],
+     "p": "a",
+     "rule": "The question asks for one difference, so one point of comparison is enough. Say it of both sides: the compartments and the pencils.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The diamond of each line, drawn",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A filled diamond at `PencilCase`,** on the line to `Compartment`."
+      },
+      {
+       "pt": "**A hollow diamond at `Compartment`,** on the line to `Pencil`."
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "diagram",
+         "rows": [
+          [
+           "PencilCase",
+           "Compartment",
+           "Pencil"
+          ]
+         ],
+         "boxes": {
+          "PencilCase": {
+           "name": "PencilCase",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "Compartment": {
+           "name": "Compartment",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "Pencil": {
+           "name": "Pencil",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          }
+         },
+         "links": [
+          {
+           "kind": "composition",
+           "from": "PencilCase",
+           "to": "Compartment",
+           "mult": [
+            "1",
+            "3"
+           ]
+          },
+          {
+           "kind": "aggregation",
+           "from": "Compartment",
+           "to": "Pencil",
+           "mult": [
+            "0..1",
+            "0..*"
+           ]
+          }
+         ],
+         "cap": "The two diamonds"
+        }
+       ]
+      }
+     ],
+     "why": "The case makes its compartments itself, so the diamond at `PencilCase` is filled. A compartment is handed its pencils, so the diamond at `Compartment` is hollow.",
+     "rule": "Tick each point that your diagram shows. Then compare it with the diagram below.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The constructor of `PencilCase` and its method `put`",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The constructor makes 3 compartments** and keeps them."
+      },
+      {
+       "pt": "**`put` takes both parameters:** the pencil and the number."
+      },
+      {
+       "pt": "**`put` asks the compartment at `number - 1`** to take the pencil."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "class PencilCase:",
+        "    def __init__(self):",
+        "        self.__compartments = []",
+        "        for i in range(3):",
+        "            self.__compartments.append(Compartment())",
+        "",
+        "    def put(self, pencil, number):",
+        "        self.__compartments[number - 1].put(pencil)",
+        "",
+        "    def count(self):",
+        "        total = 0",
+        "        for c in self.__compartments:",
+        "            total += c.count()",
+        "        return total"
+       ],
+       "cap": "The whole class in Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "class PencilCase {",
+        "    private ArrayList<Compartment> compartments = new ArrayList<>();",
+        "",
+        "    public PencilCase() {",
+        "        for (int i = 0; i < 3; i++) {",
+        "            compartments.add(new Compartment());",
+        "        }",
+        "    }",
+        "",
+        "    public void put(Pencil pencil, int number) {",
+        "        compartments.get(number - 1).put(pencil);",
+        "    }",
+        "",
+        "    public int count() {",
+        "        int total = 0;",
+        "        for (Compartment c : compartments) {",
+        "            total += c.count();",
+        "        }",
+        "        return total;",
+        "    }",
+        "}"
+       ],
+       "cap": "The same in Java"
+      }
+     ],
+     "why": "The question asks for the constructor and for `put`. `count()` is shown so that the class is whole.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "When the case is thrown away",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Both halves:** the compartments go with the case, and the lent pencil stays."
+      }
+     ],
+     "p": "d",
+     "why": "The compartments go with the case: nothing else refers to them, so they can be collected. The lent pencil stays, because the classmate still has a name for it.",
+     "can": [
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Trace",
+   "marks": 2,
+   "page": 28,
+   "parts": [
+    {
+     "say": "What the engineer finds, and whose lines ran",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the rocket: `coins`",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "This is the meter, and a collection never changes a meter. How many coins went into this machine in all?"
+          },
+          {
+           "v": 2,
+           "say": "The collection is not the end of the program. Count every coin that goes into the rocket."
+          },
+          {
+           "v": 0,
+           "say": "This is the meter, and a collection never changes a meter. How many coins went into this machine in all?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the coin box of the rocket: `coins`",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "`row.collect()` emptied this box after the second coin. What dropped in after that?"
+          },
+          {
+           "v": 0,
+           "say": "Which statement runs after the collection, and where does its coin drop?"
+          },
+          {
+           "v": 2,
+           "say": "`row.collect()` emptied this box after the second coin. What dropped in after that?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the claw: `coins`",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "This is the meter, and a collection never changes a meter. How many coins went into this machine in all?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the coin box of the claw: `coins`",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "The row asked every machine in its list. What did this box hold after that, and did a coin come later?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the three classes, in the order in which their lines ran",
+         "a": [
+          "Row",
+          "Machine",
+          "CoinBox"
+         ],
+         "d": "Row, Machine, CoinBox",
+         "t": [
+          {
+           "v": [
+            "CoinBox",
+            "Machine",
+            "Row"
+           ],
+           "say": "The call is made on the row. Whose `collect()` runs first, and whom does its loop ask?"
+          },
+          {
+           "v": [
+            "Row",
+            "CoinBox",
+            "Machine"
+           ],
+           "say": "A row holds machines, and no boxes. Whom does its loop ask?"
+          },
+          {
+           "v": [
+            "Row",
+            "Ride",
+            "CoinBox"
+           ],
+           "say": "`Ride` and `Claw` do not write `collect()`. In which class are the lines that a rocket runs for it?"
+          },
+          {
+           "v": [
+            "Row",
+            "Claw",
+            "CoinBox"
+           ],
+           "say": "`Ride` and `Claw` do not write `collect()`. In which class are the lines that a claw runs for it?"
+          },
+          {
+           "v": [
+            "Row",
+            "Machine",
+            "Coin",
+            "Box"
+           ],
+           "say": "Write the name of each class as its listing does, in one word."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A meter only goes up: 3 and 1. `row.collect()` emptied both boxes, and one more coin then dropped into the box of the rocket. The row asks each machine, and each machine asks its own box."
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Predict",
+   "marks": 2,
+   "page": 29,
+   "parts": [
+    {
+     "say": "The coins that left with the claw",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "coins lost",
+         "a": 3,
+         "t": [
+          {
+           "v": 5,
+           "say": "The owner collected once, after coin 2. Which coins were still in the box on Friday?"
+          },
+          {
+           "v": 2,
+           "say": "Those two coins were collected. How many came after them?"
+          },
+          {
+           "v": 0,
+           "say": "Coins went in after the only collection of the week. Where were they on Friday?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "one statement that would have saved them",
+         "a": [
+          "claw.collect()",
+          "row.collect()",
+          "claw.collect();",
+          "row.collect();",
+          "print(claw.collect())",
+          "print(row.collect())",
+          "System.out.println(claw.collect());",
+          "System.out.println(row.collect());"
+         ],
+         "d": "claw.collect()",
+         "code": true,
+         "t": [
+          {
+           "v": "row.remove(claw)",
+           "say": "That is the last statement itself: it takes the claw off the row and leaves the coins in the box. Which method of a machine takes the coins out of its box?"
+          },
+          {
+           "v": "claw.empty()",
+           "say": "`empty()` is a method of the box, and a claw is not a box. Which method of a machine asks its box?"
+          },
+          {
+           "v": "claw.get_coins()",
+           "say": "That reads the meter and takes nothing out of the box. Which method of a machine takes the coins out of its box?"
+          },
+          {
+           "v": "box.empty()",
+           "say": "No name outside the classes refers to the box. Which object can ask the box for its coins?"
+          },
+          {
+           "v": "claw.insert_coin()",
+           "say": "That puts one more coin in. Which method of a machine takes the coins out of its box?"
+          },
+          {
+           "v": "row.add(claw)",
+           "say": "The claw stands in the row already. Which method of a machine takes the coins out of its box?"
+          },
+          {
+           "v": "del claw",
+           "say": "That removes the last name of the claw, and the coins go with it. Which statement takes them out first?"
+          },
+          {
+           "v": "collect()",
+           "say": "Nearly. A method is called on an object: who is asked to collect?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Five coins went in and two were collected, so three lay in the box when the claw left. A collection just before `row.remove(claw)` saves them: `claw.collect()`, or `row.collect()` while the claw still stands in the row."
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 29,
+   "parts": [
+    {
+     "say": "Who keeps the promise of a filled diamond",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the box is made",
+         "o": [
+          "inside the machine",
+          "outside, and handed in",
+          "by the row"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Read line 5 of `Machine`. Who calls the constructor of `CoinBox`?"
+          },
+          {
+           "v": 2,
+           "say": "Read the listing of `Row`. Does any line of it name a coin box?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "no method",
+         "o": [
+          "hands the box out",
+          "empties the box",
+          "counts the coins"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "`collect()` asks the box to empty itself. The promise is about who can reach the box. What does no method of `Machine` do with the box itself?"
+          },
+          {
+           "v": 2,
+           "say": "`get_coins()` counts them. The promise is about who can reach the box. What does no method of `Machine` do with the box itself?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Python or Java complains about `get_box()`",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A getter that returns an attribute is an ordinary method. Which rule of Python or of Java would it break?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "so the promise is kept by",
+         "o": [
+          "the language",
+          "the programmers",
+          "the diagram",
+          "the coin box"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Did Python or Java stop the classmate from adding `get_box()`? Who decides which methods `Machine` has?"
+          },
+          {
+           "v": 2,
+           "say": "A diagram only records the promise. Who must keep such a method out of `Machine`?"
+          },
+          {
+           "v": 3,
+           "say": "A coin box cannot tell who holds it. Who decides which methods `Machine` has?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The box is made inside the machine (in its constructor; Java: where the attribute is declared), and no method hands the box out (returns it, or takes another one). Neither language complains about `get_box()`, so the promise is kept by the programmers who write `Machine`, and not by the language.",
+     "rule": "One mark for the two things that keep the promise, and one for the last two blanks."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "Every \"has\" is composition.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A \"has\" is composition only when the whole makes the part and hands it to nobody. A row has machines by aggregation."
+    }
+   ]
+  },
+  {
+   "say": "The diamond is drawn at the part.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The diamond is drawn at the whole."
+    }
+   ]
+  },
+  {
+   "say": "A row keeps copies of its machines.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A row keeps the machines themselves: its list holds the objects that were handed in, and no copies."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B3.2.1",
+   "label": "#02-01 · Is-a",
+   "marks": 1,
+   "page": 29,
+   "parts": [
+    {
+     "say": "A claw, a machine and a coin box",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a claw and a machine: a claw",
+         "o": [
+          "is a kind of",
+          "has a"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Read the head of `Claw`. Does a claw keep a machine, or is it one?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a claw and a coin box: a claw",
+         "o": [
+          "is a kind of",
+          "has a"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "`Claw` has one parent, and it is not `CoinBox`. Which class makes a coin box and keeps it, and how does a claw come by that line?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "`Claw` is a child of `Machine`, and `Machine` makes a coin box and keeps it. A claw has a box because it is a kind of machine."
+    }
+   ]
+  },
+  {
+   "from": "B3.1.4",
+   "label": "#01-04 · Two names, one object",
+   "marks": 1,
+   "page": 29,
+   "parts": [
+    {
+     "say": "After `spare = claw` and `row.add(spare)`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "new `Claw` objects made",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "`spare = claw` gives an object a second name. Does it call a constructor? Does `add()`?"
+          },
+          {
+           "v": 2,
+           "say": "`spare = claw` gives an object a second name. Does it call a constructor? Does `add()`?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "`spare = claw` gives the same object a second name, and `add()` appends that object. No constructor is called."
+    }
+   ]
+  },
+  {
+   "from": "B2.2.2",
+   "label": "Blk B2 #02-02 · Lists",
+   "marks": 1,
+   "page": 29,
+   "parts": [
+    {
+     "say": "The list of the row after `row.remove(claw)`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the index of the chair",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "A list closes the gap when an item is removed. Where does the chair stand then, counting from 0?"
+          },
+          {
+           "v": 3,
+           "say": "Indexes count from 0, and the list closes the gap. Where does the chair stand now?"
+          },
+          {
+           "v": 0,
+           "say": "The rocket still stands in front of the chair. Count from 0."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The list closes the gap: the rocket stays at index 0, and the chair moves up to index 1."
+    }
+   ]
+  },
+  {
+   "from": "A3.2.2",
+   "label": "Blk A3 #02-02 · Entity relationship diagrams",
+   "marks": 1,
+   "page": 29,
+   "parts": [
+    {
+     "say": "One claw in two rows, as a database would say it",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "then the relationship is",
+         "a": [
+          "many-to-many",
+          "manytomany",
+          "many:many",
+          "m:n",
+          "n:m",
+          "m:m",
+          "n:n",
+          "*:*"
+         ],
+         "d": "many-to-many",
+         "t": [
+          {
+           "v": "one-to-many",
+           "say": "One-to-many lets a machine stand in one row only. In question 3 that no longer holds: what does the end of the machine say now?"
+          },
+          {
+           "v": "onetomany",
+           "say": "One-to-many lets a machine stand in one row only. In question 3 that no longer holds: what does the end of the machine say now?"
+          },
+          {
+           "v": "1:n",
+           "say": "One-to-many lets a machine stand in one row only. In question 3 that no longer holds: what does the end of the machine say now?"
+          },
+          {
+           "v": "1:m",
+           "say": "One-to-many lets a machine stand in one row only. In question 3 that no longer holds: what does the end of the machine say now?"
+          },
+          {
+           "v": "many-to-one",
+           "say": "That is one-to-many read from the other end. Now a machine can stand in several rows as well: what does each end say?"
+          },
+          {
+           "v": "manytoone",
+           "say": "That is one-to-many read from the other end. Now a machine can stand in several rows as well: what does each end say?"
+          },
+          {
+           "v": "one-to-one",
+           "say": "How many machines can one row hold, and in how many rows did the claw stand in question 3? What does each end say?"
+          },
+          {
+           "v": "onetoone",
+           "say": "How many machines can one row hold, and in how many rows did the claw stand in question 3? What does each end say?"
+          },
+          {
+           "v": "1:1",
+           "say": "How many machines can one row hold, and in how many rows did the claw stand in question 3? What does each end say?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "One row has many machines, and now one machine stands in many rows."
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

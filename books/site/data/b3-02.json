@@ -1,0 +1,1432 @@
+{
+ "v": 1,
+ "kind": "party",
+ "code": "B3.2",
+ "door": "B3-02",
+ "block": "B3",
+ "floor": 2,
+ "title": "Stocktake night",
+ "pages": 2,
+ "at": [
+  38,
+  39
+ ],
+ "time": {
+  "sl": "0 minutes",
+  "hl": "35 minutes"
+ },
+ "marks": {
+  "sl": 0,
+  "hl": 24
+ },
+ "boxes": {
+  "sl": 0,
+  "all": 83
+ },
+ "flats": [
+  "B3.2.1",
+  "B3.2.2",
+  "B3.2.3",
+  "B3.2.4",
+  "B3.2.5"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "form": "Translate",
+   "marks": 3,
+   "page": 38,
+   "from": [
+    "B3.2.1",
+    "B3.2.4"
+   ],
+   "parts": [
+    {
+     "say": "The mark of each line, and the end where it stands",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line A: the mark",
+         "o": [
+          "a hollow triangle",
+          "a hollow diamond",
+          "a filled diamond"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That mark says that one class is a kind of the other. Read the note again. Does it say so?"
+          },
+          {
+           "v": 2,
+           "say": "Read note A again. Who made the machines?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line A: it stands at",
+         "o": [
+          "Row",
+          "Machine"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Every mark stands at one end of its line: at the whole, or at the parent. Which of these two classes is that?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B3.2.4"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line B: the mark",
+         "o": [
+          "a hollow triangle",
+          "a hollow diamond",
+          "a filled diamond"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A diamond says that one class has the other. Read the note again. Does it say so?"
+          },
+          {
+           "v": 2,
+           "say": "A diamond says that one class has the other. Read the note again. Does it say so?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line B: it stands at",
+         "o": [
+          "Machine",
+          "Weigher"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Every mark stands at one end of its line: at the whole, or at the parent. Which of these two classes is that?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B3.2.1"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line C: the mark",
+         "o": [
+          "a hollow triangle",
+          "a hollow diamond",
+          "a filled diamond"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That mark says that one class is a kind of the other. Read the note again. Does it say so?"
+          },
+          {
+           "v": 1,
+           "say": "Read note C again. Who else could hold that roll?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line C: it stands at",
+         "o": [
+          "Weigher",
+          "Roll"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Every mark stands at one end of its line: at the whole, or at the parent. Which of these two classes is that?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B3.2.4"
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "diagram",
+         "rows": [
+          [
+           "Row",
+           "Machine",
+           "CoinBox"
+          ],
+          [
+           "Ride",
+           "Claw",
+           "Chair",
+           "Weigher",
+           "Roll"
+          ]
+         ],
+         "boxes": {
+          "Row": {
+           "name": "Row",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "Machine": {
+           "name": "Machine",
+           "abstract": true,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "CoinBox": {
+           "name": "CoinBox",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "Ride": {
+           "name": "Ride",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "Claw": {
+           "name": "Claw",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "Chair": {
+           "name": "Chair",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "Weigher": {
+           "name": "Weigher",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "Roll": {
+           "name": "Roll",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          }
+         },
+         "links": [
+          {
+           "kind": "aggregation",
+           "from": "Row",
+           "to": "Machine",
+           "mult": [
+            null,
+            "0..*"
+           ]
+          },
+          {
+           "kind": "composition",
+           "from": "Machine",
+           "to": "CoinBox",
+           "mult": [
+            null,
+            "1"
+           ]
+          },
+          {
+           "kind": "inherits",
+           "from": "Ride",
+           "to": "Machine",
+           "to-at": 0.5,
+           "from-at": 0.5,
+           "bend": 0.52
+          },
+          {
+           "kind": "inherits",
+           "from": "Claw",
+           "to": "Machine",
+           "to-at": 0.5,
+           "from-at": 0.5,
+           "bend": 0.52
+          },
+          {
+           "kind": "inherits",
+           "from": "Chair",
+           "to": "Machine",
+           "to-at": 0.5,
+           "from-at": 0.5,
+           "bend": 0.52
+          },
+          {
+           "kind": "inherits",
+           "from": "Weigher",
+           "to": "Machine",
+           "to-at": 0.5,
+           "from-at": 0.5,
+           "bend": 0.52
+          },
+          {
+           "kind": "composition",
+           "from": "Weigher",
+           "to": "Roll",
+           "mult": [
+            null,
+            "1"
+           ]
+          }
+         ],
+         "cap": "The diagram with its three marks"
+        }
+       ]
+      }
+     ],
+     "why": "The machines are handed to the row, so its diamond is hollow. A weigher makes its own roll, and nothing else holds it, so that diamond is filled. The triangle stands at the parent.",
+     "rule": "One mark for each line: the right mark at the right end. One triangle where the four lines meet is enough, and a triangle on each line is fine too."
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 2,
+   "form": "Predict",
+   "marks": 4,
+   "page": 38,
+   "from": [
+    "B3.2.1",
+    "B3.2.3",
+    "B3.2.4",
+    "B3.2.5"
+   ],
+   "parts": [
+    {
+     "say": "The objects of each class that the program makes",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`Row`",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "The story says that the lorry is a row too. Count the calls of `Row()`."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`Ride`",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the whole of every line, also what stands inside the brackets."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`Claw`",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Read what the calls of `Workshop.build` give back."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`Chair`",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Read what the calls of `Workshop.build` give back."
+          },
+          {
+           "v": 2,
+           "say": "The chair changes rows. Is it built a second time?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B3.2.5"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "plain `Machine`",
+         "a": 0,
+         "t": [
+          {
+           "v": 3,
+           "say": "Each machine is one object, of the class that built it. Do not count it twice."
+          },
+          {
+           "v": 1,
+           "say": "Can a program make an object of an abstract class?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`CoinBox`",
+         "a": 3,
+         "t": [
+          {
+           "v": 0,
+           "say": "The coins of line 7 drop into something. Who makes it?"
+          },
+          {
+           "v": 1,
+           "say": "Each machine counts its own coins."
+          },
+          {
+           "v": 2,
+           "say": "Count the machines again: one is built inside the brackets of another call."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "`Workshop`",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "`Workshop` stands before a dot. Is an object of it ever made?"
+          },
+          {
+           "v": 3,
+           "say": "`Workshop` stands before a dot. Is an object of it ever made?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`Ledger`",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "`get()` is called three times. What does it give back the second time?"
+          },
+          {
+           "v": 0,
+           "say": "Three lines write into the book. So there is one, and some line made it."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B3.2.3",
+        "B3.2.4",
+        "B3.2.5"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "class",
+        "objects"
+       ],
+       "rows": [
+        [
+         "`Row`",
+         "2"
+        ],
+        [
+         "`Ride`",
+         "1"
+        ],
+        [
+         "`Claw`",
+         "1"
+        ],
+        [
+         "`Chair`",
+         "1"
+        ],
+        [
+         "plain Machine",
+         "0"
+        ],
+        [
+         "`CoinBox`",
+         "3"
+        ],
+        [
+         "`Workshop`",
+         "0"
+        ],
+        [
+         "`Ledger`",
+         "1"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for the four classes on the left of the sheet, and one for the four on the right."
+    },
+    {
+     "say": "When the `Ledger` object is made",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "while this line runs",
+         "a": 8,
+         "t": [
+          {
+           "v": 1,
+           "say": "The book is made when a line asks for it. Which line asks first?"
+          },
+          {
+           "v": 15,
+           "say": "That line asks for the book too. Is it the first line that does?"
+          },
+          {
+           "v": 16,
+           "say": "That line asks for the book too. Is it the first line that does?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B3.2.5"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Line 8 is the first that calls `Ledger.get()`. The object does not exist before that."
+    },
+    {
+     "say": "Which class makes the coin boxes, and when",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**`Machine` makes them, whenever a machine is built.** Its constructor makes one box for each machine, in lines 2, 3 and 6. “The workshop” earns nothing: it makes machines, and no line of it makes a box.",
+       "src": [
+        "B3.2.1",
+        "B3.2.4"
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 3,
+   "form": "Trace",
+   "marks": 3,
+   "page": 38,
+   "from": [
+    "B3.2.4",
+    "B3.2.5"
+   ],
+   "parts": [
+    {
+     "say": "The table: the three numbers after each line",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "after line 11: claw’s box, chair’s box, book",
+         "a": [
+          "1",
+          "2",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "3",
+            "1"
+           ],
+           "say": "Line 8 collected a coin from the chair. Is that coin still in its box?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after line 14: claw’s box",
+         "a": 1
+        },
+        {
+         "k": "num",
+         "l": "after line 14: chair’s box",
+         "a": 2,
+         "t": [
+          {
+           "v": 0,
+           "say": "The chair changed rows. Did any line empty its box on the way?"
+          },
+          {
+           "v": 3,
+           "say": "Line 8 collected a coin from the chair. Is that coin still in its box?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "after line 14: book",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "Only `write(n)` changes the book. Does any line from 9 to 14 write?"
+          },
+          {
+           "v": 4,
+           "say": "Only `write(n)` changes the book. Does any line from 9 to 14 write?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B3.2.4"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after line 15: claw’s box",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "`collect()` does two jobs. Read what it does to the box."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after line 15: chair’s box",
+         "a": 2,
+         "t": [
+          {
+           "v": 0,
+           "say": "Read line 12 again. Which machines does `row` still hold at line 15?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after line 15: book",
+         "a": 2,
+         "t": [
+          {
+           "v": 4,
+           "say": "Read line 12 again. Which machines does `row` still hold at line 15?"
+          },
+          {
+           "v": 1,
+           "say": "Line 15 writes into the book. How many coins did the row give?"
+          },
+          {
+           "v": 3,
+           "say": "`collect()` returns what is in the box at that moment. Which coins are in it?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "seq",
+         "l": "after line 16: claw’s box, chair’s box, book",
+         "a": [
+          "0",
+          "0",
+          "4"
+         ],
+         "t": [
+          {
+           "v": [
+            "0",
+            "0",
+            "5"
+           ],
+           "say": "`collect()` returns what is in the box at that moment. Which coins are in it?"
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "2"
+           ],
+           "say": "The chair changed rows. Did any line empty its box on the way?"
+          },
+          {
+           "v": [
+            "0",
+            "2",
+            "4"
+           ],
+           "say": "`collect()` does two jobs. Read what it does to the box."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B3.2.4",
+        "B3.2.5"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "after line",
+        "coins in the claw’s box",
+        "coins in the chair’s box",
+        "total in the book"
+       ],
+       "rows": [
+        [
+         "8",
+         "0",
+         "0",
+         "1"
+        ],
+        [
+         "11",
+         "1",
+         "2",
+         "1"
+        ],
+        [
+         "14",
+         "1",
+         "2",
+         "1"
+        ],
+        [
+         "15",
+         "0",
+         "2",
+         "2"
+        ],
+        [
+         "16",
+         "0",
+         "0",
+         "4"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for the rows after lines 11 and 14, and one for the rows after lines 15 and 16."
+    },
+    {
+     "say": "The sum of every row from line 11 on, and why it never changes",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**No new coin goes in after line 11.** The last lines only move coins: `collect()` takes them out of a box, and `write()` puts the same number into the book.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the sum",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Add the three numbers of one row: two boxes and the book."
+          },
+          {
+           "v": 1,
+           "say": "That is the sum after line 8. Which coins went in after it?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B3.2.5"
+       ]
+      }
+     ],
+     "p": "b",
+     "rule": "The mark is for the reason together with the sum. The number alone earns nothing."
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 4,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 39,
+   "from": [
+    "B3.2.4",
+    "B3.2.5"
+   ],
+   "parts": [
+    {
+     "say": "The last two rows of the table",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "should say, after evening 2",
+         "a": 9,
+         "t": [
+          {
+           "v": 4,
+           "say": "The book adds each evening to what it holds already."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "should say, after evening 3",
+         "a": 15,
+         "t": [
+          {
+           "v": 6,
+           "say": "The book adds each evening to what it holds already."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B3.2.5"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "says, after evening 2",
+         "a": 14,
+         "t": [
+          {
+           "v": 9,
+           "say": "The book adds each evening to what it holds already. The gecko’s method writes what the meter says. What does the meter say after that evening?"
+          },
+          {
+           "v": 13,
+           "say": "The gecko’s method writes what the meter says. What does the meter say after that evening?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "says, after evening 3",
+         "a": 29,
+         "t": [
+          {
+           "v": 15,
+           "say": "The book adds each evening to what it holds already. The gecko’s method writes what the meter says. What does the meter say after that evening?"
+          },
+          {
+           "v": 20,
+           "say": "The gecko’s method writes what the meter says. What does the meter say after that evening?"
+          },
+          {
+           "v": 24,
+           "say": "Add the third evening to what the book said after the second."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B3.2.4",
+        "B3.2.5"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "after evening",
+        "1",
+        "2",
+        "3"
+       ],
+       "rows": [
+        [
+         "coins that went in",
+         "5",
+         "4",
+         "6"
+        ],
+        [
+         "the meter",
+         "5",
+         "9",
+         "15"
+        ],
+        [
+         "total the book should say",
+         "5",
+         "9",
+         "15"
+        ],
+        [
+         "total the book says",
+         "5",
+         "14",
+         "29"
+        ]
+       ]
+      }
+     ],
+     "why": "The meter says 5, then 9, then 15. The gecko’s method adds all three numbers to the book, so the coins of the first evening are counted three times."
+    },
+    {
+     "say": "The faulty line, written right",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 4",
+         "a": [
+          "book.write(m.collect())",
+          "book.write(m.collect());"
+         ],
+         "d": "Python: book.write(m.collect()) · Java: book.write(m.collect());",
+         "code": true,
+         "t": [
+          {
+           "v": "book.write(m.get_coins())",
+           "say": "That is the line as the gecko left it."
+          },
+          {
+           "v": "book.write(m.getCoins());",
+           "say": "That is the line as the gecko left it."
+          },
+          {
+           "v": "m.collect()",
+           "say": "The coins must still go into the book. Keep the rest of the line."
+          },
+          {
+           "v": "m.collect();",
+           "say": "The coins must still go into the book. Keep the rest of the line."
+          },
+          {
+           "v": "collect()",
+           "say": "Whose coins, and where do they go? Write the whole line."
+          },
+          {
+           "v": "book.write(collect())",
+           "say": "The loop takes one machine at a time. What is the machine called inside the loop?"
+          },
+          {
+           "v": "book.write(collect());",
+           "say": "The loop takes one machine at a time. What is the machine called inside the loop?"
+          },
+          {
+           "v": "book.write(row.collect())",
+           "say": "The loop takes one machine at a time. What is the machine called inside the loop?"
+          },
+          {
+           "v": "book.write(row.collect());",
+           "say": "The loop takes one machine at a time. What is the machine called inside the loop?"
+          },
+          {
+           "v": "book.write(self.collect())",
+           "say": "The loop takes one machine at a time. What is the machine called inside the loop?"
+          },
+          {
+           "v": "book.write(this.collect());",
+           "say": "The loop takes one machine at a time. What is the machine called inside the loop?"
+          },
+          {
+           "v": "book.write(claw.collect())",
+           "say": "The loop takes one machine at a time. What is the machine called inside the loop?"
+          },
+          {
+           "v": "book.write(claw.collect());",
+           "say": "The loop takes one machine at a time. What is the machine called inside the loop?"
+          },
+          {
+           "v": "book.write(m.collect)",
+           "say": "A call needs its brackets, even when they are empty."
+          }
+         ],
+         "w": "wide"
+        }
+       ],
+       "src": [
+        "B3.2.4"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "`collect()` gives the coins of that evening and empties the box for the next one."
+    },
+    {
+     "say": "Why the method looked right after the first evening",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**On the first evening the meter and the box hold the same number.** Both say 5, because the box was never emptied before. “It was only one day” earns nothing without the reason.",
+       "src": [
+        "B3.2.4"
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 5,
+   "form": "Compare",
+   "marks": 4,
+   "page": 39,
+   "from": [
+    "B3.2.1",
+    "B3.2.2",
+    "B3.2.4",
+    "B3.2.5"
+   ],
+   "parts": [
+    {
+     "say": "The number of the idea that each person describes",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the rocket’s maker",
+         "a": 8,
+         "t": [
+          {
+           "v": 7,
+           "say": "Count the methods for a coin that a ride runs: one, or two side by side?"
+          },
+          {
+           "v": 5,
+           "say": "Read the second sentence. Does the ride use what it was given?"
+          },
+          {
+           "v": 1,
+           "say": "The way that the ride was given works, and it has lines of its own. Could an abstract method give it that?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "a Java fan",
+         "a": 7,
+         "t": [
+          {
+           "v": 8,
+           "say": "Does one of the two methods take the place of the other?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B3.2.2"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the scrap dealer",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Was that box ever outside the chair?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "the next shop’s owner",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Read the second sentence. What happened to the machines when the row went?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B3.2.4"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the owner",
+         "a": 9,
+         "t": [
+          {
+           "v": 4,
+           "say": "Does asking build something new each time?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "the helper",
+         "a": 4,
+         "t": [
+          {
+           "v": 9,
+           "say": "Does the same form always bring back the same machine?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B3.2.5"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the chair’s maker",
+         "a": 5,
+         "t": [
+          {
+           "v": 8,
+           "say": "Did the chair’s maker write a method for the coin?"
+          },
+          {
+           "v": 1,
+           "say": "An abstract method has no lines to run. Whose lines does the chair run?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the technician",
+         "a": 6,
+         "t": [
+          {
+           "v": 4,
+           "say": "Is anything built here? Who calls whom?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B3.2.1",
+        "B3.2.5"
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "who",
+        "the idea"
+       ],
+       "rows": [
+        [
+         "The rocket’s maker",
+         "8 overriding"
+        ],
+        [
+         "The owner",
+         "9 singleton"
+        ],
+        [
+         "The scrap dealer",
+         "3 composition"
+        ],
+        [
+         "A Java fan",
+         "7 overloading"
+        ],
+        [
+         "The technician",
+         "6 observer"
+        ],
+        [
+         "The next shop’s owner",
+         "2 aggregation"
+        ],
+        [
+         "The chair’s maker",
+         "5 inheritance"
+        ],
+        [
+         "The helper",
+         "4 factory"
+        ]
+       ]
+      }
+     ],
+     "why": "Abstract class is left over.",
+     "rule": "One mark for each pair of boxes that stand side by side here, when both are right."
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 6,
+   "form": "Exam style",
+   "marks": 6,
+   "page": 39,
+   "from": [
+    "B3.2.1",
+    "B3.2.2",
+    "B3.2.3",
+    "B3.2.4",
+    "B3.2.5"
+   ],
+   "parts": [
+    {
+     "say": "The constructor of `Weigher`",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**It calls the parent’s constructor with the label.** Python: `super().__init__(label)`. Java: `super(label);`.",
+       "src": [
+        "B3.2.1"
+       ]
+      },
+      {
+       "pt": "**It makes a `Roll` with the number of tickets and keeps it in an attribute.** An attribute that is not private still earns the mark. A roll that is handed in as a parameter does not.",
+       "src": [
+        "B3.2.4"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "def __init__(self, label, tickets):",
+        "    super().__init__(label)",
+        "    self.__roll = Roll(tickets)"
+       ],
+       "cap": "Python, inside the class"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "private Roll roll;",
+        "public Weigher(String label, int tickets) {",
+        "    super(label);",
+        "    roll = new Roll(tickets);",
+        "}"
+       ],
+       "cap": "Java, inside the class"
+      }
+     ],
+     "why": "The parent’s constructor does not run by itself when a child has one of its own. Without the call, the first coin stops the Python program with an `AttributeError`, and the Java class does not compile."
+    },
+    {
+     "say": "The line that `build` runs for the word `weigher`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the line",
+         "a": [
+          "return Weigher(label,50)",
+          "return new Weigher(label,50);",
+          "return Weigher(label,50);"
+         ],
+         "d": "Python: return Weigher(label, 50) · Java: return new Weigher(label, 50);",
+         "code": true,
+         "t": [
+          {
+           "v": "Weigher(label,50)",
+           "say": "`build` must hand the new machine back to whoever asked."
+          },
+          {
+           "v": "new Weigher(label,50);",
+           "say": "`build` must hand the new machine back to whoever asked."
+          },
+          {
+           "v": "return new Weigher(label,50)",
+           "say": "Nearly. A Java statement ends with a semicolon."
+          },
+          {
+           "v": "return Weigher(50,label)",
+           "say": "The constructor of part (a) takes the label first, and then the number of tickets."
+          },
+          {
+           "v": "return new Weigher(50,label);",
+           "say": "The constructor of part (a) takes the label first, and then the number of tickets."
+          },
+          {
+           "v": "return Weigher(\"M4\",50)",
+           "say": "The form gives the label. `build` has it as a parameter."
+          },
+          {
+           "v": "return new Weigher(\"M4\",50);",
+           "say": "The form gives the label. `build` has it as a parameter."
+          },
+          {
+           "v": "return Weigher(\"weigher\",50)",
+           "say": "That is the word on the form. What does the constructor take first?"
+          },
+          {
+           "v": "return new Weigher(\"weigher\",50);",
+           "say": "That is the word on the form. What does the constructor take first?"
+          },
+          {
+           "v": "return Weigher(label)",
+           "say": "The new roll needs its number of tickets."
+          },
+          {
+           "v": "return new Weigher(label);",
+           "say": "The new roll needs its number of tickets."
+          },
+          {
+           "v": "return Weigher(label,tickets)",
+           "say": "`build` has no such parameter. How many tickets does each new roll have?"
+          },
+          {
+           "v": "return new Weigher(label,tickets);",
+           "say": "`build` has no such parameter. How many tickets does each new roll have?"
+          },
+          {
+           "v": "return Roll(50)",
+           "say": "The form asks for a weigher. The weigher makes its roll itself."
+          },
+          {
+           "v": "return new Roll(50);",
+           "say": "The form asks for a weigher. The weigher makes its roll itself."
+          },
+          {
+           "v": "return Machine(label,50)",
+           "say": "`Machine` is abstract. Which class can be built?"
+          },
+          {
+           "v": "return new Machine(label,50);",
+           "say": "`Machine` is abstract. Which class can be built?"
+          }
+         ],
+         "w": "wide"
+        }
+       ],
+       "src": [
+        "B3.2.5"
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Why the loop does not change, and why it never meets a machine without a `press()`",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The object decides.** The loop calls `press()` on each machine, and the object itself decides which `press()` runs.",
+       "src": [
+        "B3.2.2"
+       ]
+      },
+      {
+       "pt": "**A weigher is a `Machine` with a `press()` of its own**, so the same call works for it. “It inherits `press()`” earns nothing: it writes its own.",
+       "src": [
+        "B3.2.2"
+       ]
+      },
+      {
+       "pt": "**`press()` is abstract in `Machine`.** A child that does not write it cannot be made into an object, so no such machine can be in the row.",
+       "src": [
+        "B3.2.3"
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "hl": true
+  }
+ ]
+}

@@ -1,0 +1,3494 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B3.2.5",
+ "door": "B3-0205",
+ "block": "B3",
+ "floor": 2,
+ "flat": 5,
+ "title": "Design patterns: singleton, factory, observer",
+ "level": "HL only",
+ "pages": 8,
+ "at": [
+  30,
+  37
+ ],
+ "goals": [
+  "trace code that uses a singleton, a factory and an observer",
+  "write and extend each pattern, in Python and in Java",
+  "name the pattern that fits a need, or say that none is needed",
+  "evaluate a pattern for a case: what it gives and what it costs"
+ ],
+ "can": [
+  "trace the three patterns",
+  "write and extend them",
+  "choose a pattern, or none",
+  "evaluate a pattern for a case"
+ ],
+ "marks": {
+  "stairs": 52,
+  "doors": 12,
+  "letters": 5,
+  "flat": 69
+ },
+ "next": "B3.2",
+ "agak": [
+  {
+   "say": "Five calls of `Ledger.get()`: the `Ledger` objects that are made",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "1",
+        "5",
+        "6"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "The first call makes the book, and the other four return it (remarks 2 and 3). Question 1 watches the book being made."
+  },
+  {
+   "say": "The form says \"chair\". Does the caller write the name `Chair`?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "The caller writes the word \"chair\" and holds a `Machine`. Only `build()` names `Chair` (remark 4)."
+  },
+  {
+   "say": "Can Python stop a helper from making a second book?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "Python has no private constructor, so `Ledger()` works anywhere. The pattern is an agreement there, and Java can enforce it (the note \"Java closes the door\"). Question 2 tries it."
+  }
+ ],
+ "turn": [],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 32,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The table: is `__only` still `None`, the books so far and the total",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "statement 2: `__only` is `None` at its start?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which statement is the first to call `get()`? Line 2 of `Ledger` shows what `__only` holds until then."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "statement 3: `__only` is `None` at its start?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Statement 2 has called `get()` by now. Read line 10 of `Ledger`: what does it do to `__only`?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "statement 4: `__only` is `None` at its start?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does any line of `write()` change `__only`? Read lines 13 and 14 of `Ledger`."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "statement 2: books so far",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "The last two columns show the end of the statement. What has line 10 of `Ledger` done by then?"
+          },
+          {
+           "v": 2,
+           "say": "A book is made only when line 9 of `Ledger` finds `None`. How often has that happened by the end of statement 2?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "statement 2: total",
+         "a": 3,
+         "t": [
+          {
+           "v": 0,
+           "say": "The last two columns show the end of the statement. What has `write(3)` done to the total by then?"
+          },
+          {
+           "v": 7,
+           "say": "Only statements 1 and 2 have run by the end of this row. How many coins have been written?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "statement 3: books so far",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Statement 3 calls `get()` again. What does line 9 of `Ledger` find this time?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "statement 3: total",
+         "a": 7,
+         "t": [
+          {
+           "v": 4,
+           "say": "Statement 3 calls `get()` before it writes. Which book does it get, and what does that book hold already?"
+          },
+          {
+           "v": 3,
+           "say": "Statement 3 has written its coins by the end of its row."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "statement 4: books so far",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Statement 4 calls `get()` again. What does line 9 of `Ledger` find this time?"
+          },
+          {
+           "v": 3,
+           "say": "A book is made only when line 9 of `Ledger` finds `None`. How often does that happen in the whole run?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "statement 4: total",
+         "a": 7,
+         "t": [
+          {
+           "v": 0,
+           "say": "Statement 4 asks for the total and prints it. Does asking change it?"
+          },
+          {
+           "v": 14,
+           "say": "Statement 4 asks for the total and prints it. Does asking change it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The book is made inside statement 2, at the first call of `get()`, and not when the program starts: \"shop opens\" is printed before \"new book\". Statement 4 prints the total and changes nothing, so its row repeats the row of statement 3."
+    },
+    {
+     "say": "Every line that the program prints, in order",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 1",
+         "a": [
+          "shopopens",
+          "\"shopopens\"",
+          "'shopopens'"
+         ],
+         "d": "shop opens",
+         "t": [
+          {
+           "v": "newbook",
+           "say": "Is the book made when the program starts, or at the first call of `get()`? Statement 1 runs before any call."
+          },
+          {
+           "v": "\"newbook\"",
+           "say": "Is the book made when the program starts, or at the first call of `get()`? Statement 1 runs before any call."
+          },
+          {
+           "v": "7",
+           "say": "The total is printed by the last statement. What does statement 1 print?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "line 2",
+         "a": [
+          "newbook",
+          "\"newbook\"",
+          "'newbook'"
+         ],
+         "d": "new book",
+         "t": [
+          {
+           "v": "shopopens",
+           "say": "Which statement prints that line, and how often does it run? What does the constructor print, and during which statement does it run?"
+          },
+          {
+           "v": "3",
+           "say": "No statement prints the total before statement 4. What does the constructor print, and during which statement does it run?"
+          },
+          {
+           "v": "7",
+           "say": "No statement prints the total before statement 4. What does the constructor print, and during which statement does it run?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "line 3",
+         "a": [
+          "7",
+          "\"7\"",
+          "'7'"
+         ],
+         "d": "7",
+         "t": [
+          {
+           "v": "newbook",
+           "say": "How often does line 9 of `Ledger` find `None` in this run? What does statement 4 print?"
+          },
+          {
+           "v": "3",
+           "say": "Which amounts are in the book when statement 4 asks for the total?"
+          },
+          {
+           "v": "4",
+           "say": "Which amounts are in the book when statement 4 asks for the total?"
+          },
+          {
+           "v": "34",
+           "say": "The book keeps a number, and `write` adds to it. What does statement 4 print?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the call of `get()`",
+   "keeps": "the class `Ledger`"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 32,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "What statement 4 prints in Python",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "statement 4 prints",
+         "a": [
+          "3",
+          "4"
+         ],
+         "d": "3 4",
+         "t": [
+          {
+           "v": [
+            "7",
+            "7"
+           ],
+           "say": "Statement 2 does not call `get()`. How many `Ledger` objects are there after it, and which one gets the 4 coins?"
+          },
+          {
+           "v": [
+            "7",
+            "4"
+           ],
+           "say": "The 4 coins go into the object that `mine` names. Is that the book that `Ledger.get()` returns?"
+          },
+          {
+           "v": [
+            "3",
+            "7"
+           ],
+           "say": "A new book starts at 0. Which statements write into the book that `mine` names?"
+          },
+          {
+           "v": [
+            "4",
+            "3"
+           ],
+           "say": "The first number is the total of the book that `Ledger.get()` returns, and the second is the total of the book that `mine` names."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "In Python the helper has a second book: 3 coins are in the shop's book and 4 in his.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Java, with `Ledger mine = new Ledger();`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Java",
+         "o": [
+          "compiles",
+          "does not compile"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the note \"Java closes the door\": what stands in front of the constructor of its `Ledger`?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Java refuses the line when it compiles, because the constructor is private: \"Ledger() has private access in Ledger\".",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The word in Java that decides part (b), and statement 2 as it should be",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the word in `Ledger`",
+         "a": [
+          "private",
+          "privateledger()",
+          "privateledger"
+         ],
+         "d": "private",
+         "t": [
+          {
+           "v": "static",
+           "say": "That word lets everybody call `get()` without an object. Which word in front of the constructor keeps other classes out?"
+          },
+          {
+           "v": "public",
+           "say": "A public constructor could be called from any class. Which word does the opposite?"
+          },
+          {
+           "v": "protected",
+           "say": "That word would still let a child class in. The note \"Java closes the door\" shows the word that `Ledger` uses."
+          },
+          {
+           "v": "final",
+           "say": "That word stops a value from changing. Which word in front of the constructor keeps other classes out?"
+          },
+          {
+           "v": "new",
+           "say": "That word is in the line of the helper. The question asks for a word inside the class `Ledger`."
+          }
+         ],
+         "w": "wide"
+        },
+        {
+         "k": "text",
+         "l": "statement 2 as it should be",
+         "a": [
+          "mine=Ledger.get()",
+          "Ledger mine=Ledger.get();",
+          "mine=Ledger.get();"
+         ],
+         "d": "mine = Ledger.get()",
+         "code": true,
+         "t": [
+          {
+           "v": "mine=Ledger()",
+           "say": "That is the statement as the helper wrote it. Which call hands out the one book?"
+          },
+          {
+           "v": "Ledger mine=new Ledger();",
+           "say": "That is the line that Java refuses. Which call hands out the one book?"
+          },
+          {
+           "v": "mine=Ledger",
+           "say": "That makes `mine` a second name for the class, and not for the book. Which call hands out the one book?"
+          },
+          {
+           "v": "mine=get()",
+           "say": "Nearly. `get` belongs to the class `Ledger`: the name of the class stands in front of it."
+          },
+          {
+           "v": "mine=Ledger.get",
+           "say": "Nearly. A call needs its brackets."
+          },
+          {
+           "v": "Ledger mine=Ledger.get()",
+           "say": "Nearly. A Java statement ends with a semicolon."
+          },
+          {
+           "v": "Ledger.get()",
+           "say": "That returns the book, and no name keeps it. Statement 3 still needs the name `mine`."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "With the mend both names reach one book, and statement 4 prints 7 7. In Java: `Ledger mine = Ledger.get();`",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "who makes the book",
+   "keeps": "the amounts 3 and 4"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Predict",
+   "marks": 3,
+   "page": 32,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The three lines that the seven lines print",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 1",
+         "a": [
+          "m20slip",
+          "\"m20slip\"",
+          "'m20slip'"
+         ],
+         "d": "M20 slip",
+         "t": [
+          {
+           "v": "m20prize",
+           "say": "A prize falls only at every third play of a claw. Which play is this one?"
+          },
+          {
+           "v": "m20nocoin",
+           "say": "Line 5 puts a coin in before line 6 presses."
+          },
+          {
+           "v": "m20rasasayang",
+           "say": "Read the list `order`: which word stands at this place, and what does `build` make of it?"
+          },
+          {
+           "v": "m20kneads",
+           "say": "Read the list `order`: which word stands at this place, and what does `build` make of it?"
+          },
+          {
+           "v": "slip",
+           "say": "Line 6 prints the label of the machine first, and then what the press returns."
+          },
+          {
+           "v": "m21slip",
+           "say": "The number starts at 20, and line 7 adds 1 after each machine. Which label does this machine get?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "line 2",
+         "a": [
+          "m21rasasayang",
+          "\"m21rasasayang\"",
+          "'m21rasasayang'"
+         ],
+         "d": "M21 Rasa Sayang",
+         "t": [
+          {
+           "v": "m21slip",
+           "say": "Read the list `order`: which word stands at this place, and what does `build` make of it?"
+          },
+          {
+           "v": "m21kneads",
+           "say": "Read the list `order`: which word stands at this place, and what does `build` make of it?"
+          },
+          {
+           "v": "m21nocoin",
+           "say": "Line 5 puts a coin in before line 6 presses."
+          },
+          {
+           "v": "m20rasasayang",
+           "say": "The number starts at 20, and line 7 adds 1 after each machine. Which label does this machine get?"
+          },
+          {
+           "v": "m22rasasayang",
+           "say": "The number starts at 20, and line 7 adds 1 after each machine. Which label does this machine get?"
+          },
+          {
+           "v": "rasasayang",
+           "say": "Line 6 prints the label of the machine first, and then what the press returns."
+          },
+          {
+           "v": "m2160",
+           "say": "The note under the listing says what a ride returns when a coin is in."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "line 3",
+         "a": [
+          "m22kneads",
+          "\"m22kneads\"",
+          "'m22kneads'"
+         ],
+         "d": "M22 kneads",
+         "t": [
+          {
+           "v": "m22slip",
+           "say": "Read the list `order`: which word stands at this place, and what does `build` make of it?"
+          },
+          {
+           "v": "m22rasasayang",
+           "say": "Read the list `order`: which word stands at this place, and what does `build` make of it?"
+          },
+          {
+           "v": "m22nocoin",
+           "say": "Line 5 puts a coin in before line 6 presses."
+          },
+          {
+           "v": "m23kneads",
+           "say": "The number starts at 20, and line 7 adds 1 after each machine. Which label does this machine get?"
+          },
+          {
+           "v": "m21kneads",
+           "say": "The number starts at 20, and line 7 adds 1 after each machine. Which label does this machine get?"
+          },
+          {
+           "v": "kneads",
+           "say": "Line 6 prints the label of the machine first, and then what the press returns."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The claw slips at its first play, the ride returns its tune and the chair kneads."
+    },
+    {
+     "say": "What `build` makes during the run",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "objects that `build` makes",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "The loop calls `build` once for each word of the form. Count the words."
+          },
+          {
+           "v": 0,
+           "say": "Each `return` of `build` that fits hands back a new machine. How often does the loop call `build`?"
+          },
+          {
+           "v": 7,
+           "say": "Count the calls of `build`, and not the lines of the program."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "classes that `build` makes",
+         "a": 0,
+         "t": [
+          {
+           "v": 3,
+           "say": "Were `Ride`, `Claw` and `Chair` written before the program ran, or does a line of `build` write them?"
+          },
+          {
+           "v": 1,
+           "say": "Were `Ride`, `Claw` and `Chair` written before the program ran, or does a line of `build` write them?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "`build()` makes one object at each call, of a class that is already written: a factory makes objects, not classes."
+    },
+    {
+     "say": "The names of the three kinds in the seven lines, and the type of `m` in Java",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "of the three names, the seven lines write",
+         "a": [
+          "none",
+          "0",
+          "zero",
+          "noneofthem",
+          "nothing",
+          "no"
+         ],
+         "d": "none",
+         "t": [
+          {
+           "v": "3",
+           "say": "Look for `Ride`, `Claw` and `Chair` in the seven lines, with their capital letters. A word in quotes is a text, and not the name of a class."
+          },
+          {
+           "v": "three",
+           "say": "Look for `Ride`, `Claw` and `Chair` in the seven lines, with their capital letters. A word in quotes is a text, and not the name of a class."
+          },
+          {
+           "v": "all",
+           "say": "Look for `Ride`, `Claw` and `Chair` in the seven lines, with their capital letters. A word in quotes is a text, and not the name of a class."
+          },
+          {
+           "v": "1",
+           "say": "Look for `Ride`, `Claw` and `Chair` in the seven lines, with their capital letters. A word in quotes is a text, and not the name of a class."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "in Java, the type of `m`",
+         "a": [
+          "Machine"
+         ],
+         "d": "Machine",
+         "code": true,
+         "t": [
+          {
+           "v": "Claw",
+           "say": "The loop holds a claw, then a ride, then a chair in `m`. Which one type can name all three?"
+          },
+          {
+           "v": "Ride",
+           "say": "The loop holds a claw, then a ride, then a chair in `m`. Which one type can name all three?"
+          },
+          {
+           "v": "Chair",
+           "say": "The loop holds a claw, then a ride, then a chair in `m`. Which one type can name all three?"
+          },
+          {
+           "v": "Workshop",
+           "say": "`Workshop` is the class that builds. What kind of object does `build` hand back?"
+          },
+          {
+           "v": "String",
+           "say": "The word on the form is a `String`. What does `build` hand back for it?"
+          },
+          {
+           "v": "Object",
+           "say": "A name of that type could not be pressed: `Object` has no `press()`. Which class above the three kinds has one?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The caller writes words and the type `Machine` only. On paper, 0 earns the mark for \"none\"."
+    }
+   ],
+   "tag": "the word on the form",
+   "keeps": "the caller’s seven lines"
+  },
+  {
+   "q": 4,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 32,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Last month: the class that needed new lines for the sign",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "new lines in the class",
+         "o": [
+          "Machine",
+          "Claw",
+          "Phone",
+          "Sign"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Last month `Machine` kept no list. Whose constructor took the phone, in the column \"last month\"?"
+          },
+          {
+           "v": 2,
+           "say": "The phone only receives the news. Whose lines named the phone, and would have to name the sign too?"
+          },
+          {
+           "v": 3,
+           "say": "The sign only receives the news. Whose lines named the phone, and would have to name the sign too?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Last month every new listener meant a new parameter, a new attribute and a new call inside `Claw`.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Now: the one line that the caller gains",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the line of the caller",
+         "a": [
+          "claw.subscribe(Sign())",
+          "claw.subscribe(new Sign());",
+          "claw.subscribe(Sign());",
+          "claw.subscribe(sign)",
+          "claw.subscribe(sign);"
+         ],
+         "d": "claw.subscribe(Sign())",
+         "code": true,
+         "t": [
+          {
+           "v": "claw.subscribe(Sign)",
+           "say": "Nearly. That hands in the class. The list needs an object: how is a `Sign` object made?"
+          },
+          {
+           "v": "claw.subscribe(new Sign())",
+           "say": "Nearly. A Java statement ends with a semicolon."
+          },
+          {
+           "v": "subscribe(Sign())",
+           "say": "Whose list must the sign get on? That object stands in front of the call."
+          },
+          {
+           "v": "claw.announce(\"empty\")",
+           "say": "That line tells the watchers, and it stands inside `press()`. The caller puts the new watcher on the list. The worked run of the claw has such a line for each watcher."
+          },
+          {
+           "v": "claw.subscribe(Phone(\"technician\"))",
+           "say": "That line puts the phone on the list. Which watcher is the new one?"
+          },
+          {
+           "v": "Sign().subscribe(claw)",
+           "say": "The subject keeps the list. Which of the two objects has the method `subscribe`?"
+          },
+          {
+           "v": "claw.update(Sign())",
+           "say": "`update` is what a watcher does with the news. The caller puts the new watcher on the list. The worked run of the claw has such a line for each watcher."
+          },
+          {
+           "v": "claw.append(Sign())",
+           "say": "The list is private to `Machine`. The caller puts the new watcher on the list. The worked run of the claw has such a line for each watcher."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Now the claw calls `announce()`, `Machine` keeps the list, and a new listener costs the caller one line. Java writes `claw.subscribe(new Sign());` for it. The line with a sign object that was made before, under any name, earns the mark too.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "What `Claw` needs from every watcher now",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A method `update(label, news)`.** \"That it has update()\" and \"update\" alone earn the mark too."
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "how the claw reaches a watcher",
+   "keeps": "the phone and its `update`"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 33,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "What the program prints with the tidied `get()`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the program prints",
+         "a": 0,
+         "t": [
+          {
+           "v": 7,
+           "say": "Line 9 of the tidied `get()` runs at every call now. What does it put in place of the book that was kept?"
+          },
+          {
+           "v": 3,
+           "say": "The 3 coins went into a book. Is that the book which the third statement asks for its total?"
+          },
+          {
+           "v": 4,
+           "say": "The 4 coins went into a book. Is that the book which the third statement asks for its total?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Without the test every call of `get()` makes a new book and throws the last one away. The 3 goes into the first book and the 4 into the second, and the third call prints the total of a third, empty book."
+    },
+    {
+     "say": "The `Ledger` objects that are made, and where the 3 coins are now",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The 3 coins are** in the first book, which no name reaches any more. \"Lost\", \"in an old book\" and \"in a book that was replaced\" earn the mark too.",
+       "f": [
+        {
+         "k": "num",
+         "l": "`Ledger` objects that are made",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "Nothing keeps it to one book any more. How often do the three statements call `get()`?"
+          },
+          {
+           "v": 2,
+           "say": "Count the calls of `get()` in the three statements: the statement that prints calls it too."
+          },
+          {
+           "v": 0,
+           "say": "Line 9 of the tidied `get()` makes a book whenever it runs."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The line that the helper took out",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the line, in Python or Java",
+         "a": [
+          "if Ledger.__only is None:",
+          "if(only==null){",
+          "if(only==null)",
+          "if Ledger.__only==None:",
+          "if not Ledger.__only:",
+          "if(Ledger.only==null){",
+          "if(Ledger.only==null)"
+         ],
+         "d": "if Ledger.__only is None:",
+         "code": true,
+         "t": [
+          {
+           "v": "if Ledger.__only is None",
+           "say": "Nearly. In Python the line of an `if` ends with a colon."
+          },
+          {
+           "v": "if Ledger.__only==None",
+           "say": "Nearly. In Python the line of an `if` ends with a colon."
+          },
+          {
+           "v": "Ledger.__only=Ledger()",
+           "say": "That line is still there, as line 9 of the tidied listing. Compare the tidied listing with lines 7 to 11 of `Ledger` in the first \"Like this\"."
+          },
+          {
+           "v": "return Ledger.__only",
+           "say": "That line is still there, as the last line. Compare the tidied listing with lines 7 to 11 of `Ledger` in the first \"Like this\"."
+          },
+          {
+           "v": "@staticmethod",
+           "say": "That line is still there, as line 7. Compare the tidied listing with lines 7 to 11 of `Ledger` in the first \"Like this\"."
+          },
+          {
+           "v": "if Ledger.__only is not None:",
+           "say": "That test would make a book only when one is there already. Compare the tidied listing with lines 7 to 11 of `Ledger` in the first \"Like this\"."
+          },
+          {
+           "v": "if self.__only is None:",
+           "say": "A static method has no `self`. Through which name does `get()` reach the attribute?"
+          },
+          {
+           "v": "if __only is None:",
+           "say": "Nearly. Inside a method, a static attribute needs the name of its class in front."
+          },
+          {
+           "v": "if only==null{",
+           "say": "Nearly. In Java the test of an `if` stands in brackets."
+          }
+         ],
+         "w": "wide"
+        }
+       ],
+       "why": "Java writes `if (only == null) {` in its place. On paper the line said in words earns the mark too: the `if` that asks whether a book exists."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "`get()`",
+   "keeps": "the three statements",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 33,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "What the program prints before it stops",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "before it stops, the program prints",
+         "a": [
+          "built",
+          "\"built\"",
+          "'built'"
+         ],
+         "d": "built",
+         "t": [
+          {
+           "v": "nothing",
+           "say": "The program stops at statement 3. Which statements ran before it?"
+          },
+          {
+           "v": "slip",
+           "say": "The program stops at statement 3, before that line prints. Which statements ran before it?"
+          },
+          {
+           "v": "nocoin",
+           "say": "The program stops at statement 3, before that line prints. Which statements ran before it?"
+          },
+          {
+           "v": "none",
+           "say": "Statement 3 stops before it can print. What did the statement above it print?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The statement with the mistake, and what `build` gave back",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the statement with the mistake",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "Statement 3 is where the program stops, and it is written correctly. In which statement was the wrong word written?"
+          },
+          {
+           "v": 2,
+           "say": "Statement 2 only prints a word. In which statement was the word of the order form written?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "what `build` gave back",
+         "a": [
+          "none",
+          "null",
+          "nonetype"
+         ],
+         "d": "None (Java: null)",
+         "t": [
+          {
+           "v": "nothing",
+           "say": "Nearly. Each language has a word for \"no object\": remark 5 of the first \"Like this\" shows both."
+          },
+          {
+           "v": "claw",
+           "say": "Read the word on the form letter by letter, and then the last line of `build`."
+          },
+          {
+           "v": "aclaw",
+           "say": "Read the word on the form letter by letter, and then the last line of `build`."
+          },
+          {
+           "v": "error",
+           "say": "`build` ran to its end without an error. Read the word on the form letter by letter, and then the last line of `build`."
+          },
+          {
+           "v": "anerror",
+           "say": "`build` ran to its end without an error. Read the word on the form letter by letter, and then the last line of `build`."
+          },
+          {
+           "v": "clwa",
+           "say": "That is the word that went in. What comes out when no `if` of `build` fits?"
+          },
+          {
+           "v": "\"clwa\"",
+           "say": "That is the word that went in. What comes out when no `if` of `build` fits?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "`build()` does not know the word and returns `None`. Nothing goes wrong until statement 3 uses the missing machine, so the message points at a line that is correct. The mistake was made two statements before.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A test of what the caller got, before it presses",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "after `if`",
+         "a": [
+          "m is None:",
+          "if m is None:",
+          "m is None",
+          "if m is None",
+          "m==None:",
+          "if m==None:",
+          "m==None",
+          "if m==None",
+          "m is not None:",
+          "if m is not None:",
+          "m is not None",
+          "if m is not None",
+          "m!=None:",
+          "if m!=None:",
+          "m!=None",
+          "if m!=None",
+          "not m:",
+          "if not m:",
+          "not m",
+          "if not m",
+          "(m==null){",
+          "if(m==null){",
+          "(m==null)",
+          "if(m==null)",
+          "(m!=null){",
+          "if(m!=null){",
+          "(m!=null)",
+          "if(m!=null)"
+         ],
+         "d": "m is None:",
+         "code": true,
+         "t": [
+          {
+           "v": "m.press()",
+           "say": "That is the call that stops the program. The test comes before it: what did `build` hand back for a word that it does not know?"
+          },
+          {
+           "v": "m==\"clwa\":",
+           "say": "A caller cannot list every wrong word. What does `build` hand back for all of them?"
+          },
+          {
+           "v": "m is null:",
+           "say": "Python has a word of its own for \"no object\". Remark 5 of the first \"Like this\" shows it."
+          },
+          {
+           "v": "m is null",
+           "say": "Python has a word of its own for \"no object\". Remark 5 of the first \"Like this\" shows it."
+          },
+          {
+           "v": "m==null",
+           "say": "Nearly. In Java the test of an `if` stands in brackets."
+          },
+          {
+           "v": "m!=null",
+           "say": "Nearly. In Java the test of an `if` stands in brackets."
+          },
+          {
+           "v": "m=None:",
+           "say": "One equals sign gives `m` a new value. Which sign, or which word, compares two things?"
+          },
+          {
+           "v": "m=None",
+           "say": "One equals sign gives `m` a new value. Which sign, or which word, compares two things?"
+          },
+          {
+           "v": "kind==\"claw\":",
+           "say": "The caller tests what came back, and not the word that it sent."
+          }
+         ],
+         "w": "wide"
+        }
+       ],
+       "why": "Java writes `if (m == null) {` in its place. In Python `m == None` earns the mark too, and so does the test the other way round, `m is not None` or `m != null`, with the press inside it."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the word",
+   "keeps": "the workshop, unchanged"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Translate",
+   "marks": 4,
+   "page": 33,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The three gaps of the Java class `Tally`",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "gap 1, in the head of the class",
+         "a": [
+          "implements"
+         ],
+         "d": "implements",
+         "code": true,
+         "t": [
+          {
+           "v": "implements Watcher",
+           "say": "Nearly. The word after the gap is printed already."
+          },
+          {
+           "v": "extends",
+           "say": "That word names a parent class, and `Watcher` is an interface. The table of Java lines in the second \"Like this\" shows the head of `Phone`."
+          },
+          {
+           "v": "interface",
+           "say": "That word starts the list of methods itself. Which word does `Phone` use to promise them? The table of Java lines in the second \"Like this\" shows its head."
+          },
+          {
+           "v": "inherits",
+           "say": "Java has no such word. The table of Java lines in the second \"Like this\" shows the head of `Phone`."
+          },
+          {
+           "v": "is",
+           "say": "Java has a word for this promise. The table of Java lines in the second \"Like this\" shows the head of `Phone`."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "gap 2, the line above `update`",
+         "a": [
+          "@Override"
+         ],
+         "d": "@Override",
+         "code": true,
+         "t": [
+          {
+           "v": "Override",
+           "say": "Nearly. A note to the compiler starts with a sign of its own."
+          },
+          {
+           "v": "@staticmethod",
+           "say": "That is the note of Python for a static method, and `update` belongs to each tally. Which note asks Java to check a head against the interface?"
+          },
+          {
+           "v": "public",
+           "say": "That word stands in the next line already. This line is a note to the compiler about a method that is promised elsewhere."
+          },
+          {
+           "v": "static",
+           "say": "Each tally counts for itself, so `update` is not static. This line is a note to the compiler about a method that is promised elsewhere."
+          },
+          {
+           "v": "@Overrides",
+           "say": "Nearly. The note has no s at its end."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "gap 3, the first parameter of `update`",
+         "a": [
+          "String label",
+          "String l",
+          "String lbl",
+          "String name",
+          "String machine",
+          "String m",
+          "String id",
+          "String who",
+          "String sender",
+          "String source",
+          "String subject",
+          "String from",
+          "String x",
+          "String a",
+          "String s",
+          "String claw",
+          "String theLabel",
+          "String machineLabel",
+          "String text"
+         ],
+         "d": "String label",
+         "code": true,
+         "t": [
+          {
+           "v": "label",
+           "say": "Java wants the type in front of each parameter. Which type does the other parameter of `update` have?"
+          },
+          {
+           "v": "String",
+           "say": "Nearly. A parameter needs a name after its type."
+          },
+          {
+           "v": "int label",
+           "say": "The label is a text such as \"M2\". Which type holds a text?"
+          },
+          {
+           "v": "String news",
+           "say": "The other parameter has that name already, and Java refuses two parameters with one name."
+          },
+          {
+           "v": "self",
+           "say": "Java has no `self` in its list of parameters. What is the first value that `announce` hands to `update`?"
+          },
+          {
+           "v": "String label,",
+           "say": "Nearly. The comma is printed already."
+          },
+          {
+           "v": "String label,String news",
+           "say": "Nearly. The second parameter is printed already."
+          },
+          {
+           "v": "str label",
+           "say": "That is the name of the type in Python. What is it called in Java?"
+          }
+         ],
+         "w": "wide"
+        }
+       ],
+       "why": "On paper any name for the parameter earns the mark, with `String` in front of it. The page knows the usual names: with another name, count the mark yourself."
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "class Tally implements Watcher {",
+        "    private int count = 0;",
+        "",
+        "    @Override",
+        "    public void update(String label, String news) {",
+        "        count++;",
+        "    }",
+        "",
+        "    public int getCount() {",
+        "        return count;",
+        "    }",
+        "}"
+       ],
+       "cap": "The class with its gaps filled",
+       "mark": [
+        1,
+        4,
+        5
+       ]
+      },
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "diagram",
+         "rows": [
+          [
+           "Watcher"
+          ],
+          [
+           "Phone",
+           "Sign",
+           "Tally"
+          ]
+         ],
+         "boxes": {
+          "Watcher": {
+           "name": "Watcher",
+           "abstract": false,
+           "attrs": [],
+           "ops": [
+            {
+             "sign": "+",
+             "text": "update(label : String, news : String) : void",
+             "static": false
+            }
+           ],
+           "keyword": "interface"
+          },
+          "Phone": {
+           "name": "Phone",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "Sign": {
+           "name": "Sign",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "Tally": {
+           "name": "Tally",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          }
+         },
+         "links": [
+          {
+           "kind": "implements",
+           "from": "Phone",
+           "to": "Watcher"
+          },
+          {
+           "kind": "implements",
+           "from": "Sign",
+           "to": "Watcher"
+          },
+          {
+           "kind": "implements",
+           "from": "Tally",
+           "to": "Watcher"
+          }
+         ],
+         "cap": "Where the tally stands"
+        }
+       ]
+      }
+     ],
+     "why": "Without \"implements Watcher\" Java refuses `claw.subscribe(tally)`: a `Tally` is then not a `Watcher`. `@Override` is not needed to run: it asks the compiler to check that the head matches the interface."
+    },
+    {
+     "say": "One tally on two claws: its count, and how `update` tells the claws apart",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`tally.get_count()` gives",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "One tally is on the list of both claws. A claw announces when its last prize has gone, and not at every press. How often does that happen to each claw here?"
+          },
+          {
+           "v": 6,
+           "say": "A claw announces when its last prize has gone, and not at every press. How often does that happen to each claw here?"
+          },
+          {
+           "v": 3,
+           "say": "A claw announces when its last prize has gone, and not at every press. How often does that happen to each claw here?"
+          },
+          {
+           "v": 0,
+           "say": "Each claw holds one prize, and a prize falls at the third play. What does a claw do when its last prize has gone?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`update` tells them apart by its",
+         "a": [
+          "label",
+          "itslabel",
+          "thelabel",
+          "firstparameter",
+          "itsfirstparameter",
+          "thefirstparameter",
+          "firstvalue",
+          "firstargument",
+          "machine'slabel",
+          "machineslabel",
+          "themachine'slabel",
+          "label,itsfirstvalue",
+          "labelparameter",
+          "parameterlabel",
+          "stringlabel",
+          "labels",
+          "machinelabel",
+          "labelofthemachine",
+          "thelabelofthemachine",
+          "labeloftheclaw",
+          "thelabeloftheclaw",
+          "claw'slabel",
+          "theclaw'slabel"
+         ],
+         "d": "label, its first value",
+         "t": [
+          {
+           "v": "news",
+           "say": "Both claws send the same news, \"empty\". Which value differs from claw to claw?"
+          },
+          {
+           "v": "count",
+           "say": "The count belongs to the tally. Which value does each claw hand in about itself?"
+          },
+          {
+           "v": "self",
+           "say": "`self` is the tally, and there is one tally. Which value does each claw hand in about itself?"
+          },
+          {
+           "v": "name",
+           "say": "Nearly. What is the name of a machine called in these classes?"
+          },
+          {
+           "v": "secondparameter",
+           "say": "The second value is the news, and both claws send the same news."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Each claw gives away its one prize at its third press and announces once."
+    }
+   ],
+   "tag": "the language",
+   "keeps": "what the tally does"
+  },
+  {
+   "q": 8,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 33,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The three gaps of the caller",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "gap 1: the prizes of the claw",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "With one prize the notices would come with the third press. With which press do they come on the screen?"
+          },
+          {
+           "v": 3,
+           "say": "With three prizes the claw would not be empty after six presses. With which press do the notices come on the screen?"
+          },
+          {
+           "v": 6,
+           "say": "A prize falls only at every third play. How many of the six presses give one?"
+          },
+          {
+           "v": 8,
+           "say": "With eight prizes the claw would not be empty after six presses. With which press do the notices come on the screen?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "gap 2: the first to subscribe",
+         "a": [
+          "Sign()"
+         ],
+         "d": "Sign()",
+         "code": true,
+         "t": [
+          {
+           "v": "new Sign()",
+           "say": "Nearly. The listing is in Python, and `new` is a word of Java."
+          },
+          {
+           "v": "Phone(\"technician\")",
+           "say": "The first to subscribe is the first to be told. Whose line stands first of the two notices on the screen?"
+          },
+          {
+           "v": "Phone('technician')",
+           "say": "The first to subscribe is the first to be told. Whose line stands first of the two notices on the screen?"
+          },
+          {
+           "v": "Sign",
+           "say": "Nearly. The list needs an object, and the brackets after the name of the class make one."
+          },
+          {
+           "v": "Phone",
+           "say": "The first to subscribe is the first to be told. Whose line stands first of the two notices on the screen?"
+          },
+          {
+           "v": "Sign(\"technician\")",
+           "say": "Read the constructor of `Sign`: does it take a value?"
+          }
+         ],
+         "w": "wide"
+        },
+        {
+         "k": "text",
+         "l": "gap 3: the second to subscribe",
+         "a": [
+          "Phone(\"technician\")",
+          "Phone('technician')"
+         ],
+         "d": "Phone(\"technician\")",
+         "code": true,
+         "t": [
+          {
+           "v": "new Phone(\"technician\")",
+           "say": "Nearly. The listing is in Python, and `new` is a word of Java."
+          },
+          {
+           "v": "Sign()",
+           "say": "The last to subscribe is the last to be told. Whose line is the second notice on the screen?"
+          },
+          {
+           "v": "Phone()",
+           "say": "A phone prints the name of its owner in front of the news. Which name stands on the screen?"
+          },
+          {
+           "v": "Phone",
+           "say": "Nearly. The list needs an object, and the brackets after the name of the class make one."
+          },
+          {
+           "v": "Sign",
+           "say": "The last to subscribe is the last to be told. Whose line is the second notice on the screen?"
+          },
+          {
+           "v": "Phone(technician)",
+           "say": "Nearly. A text stands in quotes."
+          },
+          {
+           "v": "Phone(\"owner\")",
+           "say": "A phone prints what its constructor was given, in front of the news. Which word stands there on the screen?"
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "claw = Claw(\"M2\", 2)",
+        "claw.subscribe(Sign())",
+        "claw.subscribe(Phone(\"technician\"))",
+        "for i in range(6):",
+        "    claw.insert_coin()",
+        "for i in range(2):",
+        "    print(claw.press(), claw.press())",
+        "    print(claw.press())"
+       ],
+       "cap": "The caller with its gaps filled",
+       "mark": [
+        1,
+        2,
+        3
+       ]
+      }
+     ],
+     "why": "The notices come with the sixth press, so the claw held two prizes: a prize falls at every third play. The sign's line stands first, so the sign subscribed first. Of 32 ways to fill the gaps that were tried, only this one gives the screen.",
+     "rule": "One mark for gap 1, and one for gaps 2 and 3 together. On paper: both marks for all three gaps, and one mark for two of them."
+    },
+    {
+     "say": "For the last prize: when `press()` announced",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`press()` announced",
+         "o": [
+          "before it returned",
+          "after it returned"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The caller can print \"prize\" only when `press()` has returned it. Where do the two notices stand on the screen?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Both notices stand above the last \"prize\": `press()` announces, and only then returns the word that the caller prints."
+    }
+   ],
+   "tag": "from the screen back to the caller",
+   "keeps": "the classes, unchanged"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 34,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The static attribute of `Remote` and its method `get()`",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**A static attribute** for the one remote, which starts as `None` (Java: `private static`, `null`)."
+      },
+      {
+       "pt": "**`get()` is static,** and it makes a remote only when there is none yet."
+      },
+      {
+       "pt": "**`get()` keeps the new remote** in the static attribute and returns the one remote at every call. In Java the constructor is private."
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "class Remote:",
+        "    __only = None",
+        "",
+        "    def __init__(self):",
+        "        self.__channel = 1",
+        "",
+        "    @staticmethod",
+        "    def get():",
+        "        if Remote.__only is None:",
+        "            Remote.__only = Remote()",
+        "        return Remote.__only",
+        "",
+        "    def press(self, n):",
+        "        self.__channel = n",
+        "",
+        "    def get_channel(self):",
+        "        return self.__channel"
+       ],
+       "cap": "The whole class in Python: the marked lines are the answer",
+       "mark": [
+        2,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "class Remote {",
+        "    private static Remote only = null;",
+        "    private int channel;",
+        "",
+        "    private Remote() {",
+        "        channel = 1;",
+        "    }",
+        "",
+        "    public static Remote get() {",
+        "        if (only == null) {",
+        "            only = new Remote();",
+        "        }",
+        "        return only;",
+        "    }",
+        "",
+        "    public void press(int n) {",
+        "        channel = n;",
+        "    }",
+        "",
+        "    public int getChannel() {",
+        "        return channel;",
+        "    }",
+        "}"
+       ],
+       "cap": "The same in Java",
+       "mark": [
+        2,
+        5,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Any name for the static attribute earns the marks. A Java answer with a public constructor earns at most 2. In Python, `Remote.__only = None` under the class is not accepted: the attribute must stand inside the class."
+      }
+     ],
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The channel after two presses, and whether the remote can say who pressed last",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`Remote.get().get_channel()` gives",
+         "a": 8,
+         "t": [
+          {
+           "v": 5,
+           "say": "Sister and brother press the same remote. Whose press came last?"
+          },
+          {
+           "v": 1,
+           "say": "The constructor ran once, at the first call of `get()`. What did each press do to the channel after that?"
+          },
+          {
+           "v": 13,
+           "say": "`press(n)` sets the channel to `n`. It does not add."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "can the remote say who pressed last?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "List what the remote keeps: its constructor sets one attribute. Is a name among its values?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "There is one remote, so the brother's press replaces the sister's channel. The remote keeps a channel and nothing else: shared by everybody, changed by anybody, and it cannot say by whom. That is the cost of one shared object.",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the place",
+   "keeps": "the shape of `Ledger`"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 34,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The line that names a kind of cake as a class",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the line",
+         "o": [
+          "A",
+          "B"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In line A the filling stands in quotes: it is a word that the stall reads. Which line writes the name of a class itself?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Next month, with `Peanut(grams)`: the lines of the 40 customers that change",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "if all are like A",
+         "a": 0,
+         "t": [
+          {
+           "v": 40,
+           "say": "Line A hands over a word. Who writes `Peanut(...)` then, and in how many places?"
+          },
+          {
+           "v": 1,
+           "say": "Where does the line that changes stand: with the customers, or inside the stall?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "if all are like B",
+         "a": 40,
+         "t": [
+          {
+           "v": 0,
+           "say": "Each line B builds the cake itself. What must it hand over from next month?"
+          },
+          {
+           "v": 1,
+           "say": "Every customer has a line of their own. How many customers are there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "With line A only `make()` names `Peanut`, so next month's change is made once, inside the stall. With line B each of the 40 lines builds the cake itself: Python stops at the first of them (a `TypeError` for the missing grams), and Java compiles none of them."
+    },
+    {
+     "say": "Like that also can? One point for line B, and one against it",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A true point for line B and a true point against it.** Any one true point on each side earns the mark."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "p",
+       "x": "**For line B:** It is shorter and direct: no `Stall` class is needed for two kinds of cake."
+      },
+      {
+       "t": "p",
+       "x": "**Also for line B:** A wrong name fails at that line (Java: when it compiles). A wrong word in line A gives `None`, which fails later."
+      },
+      {
+       "t": "p",
+       "x": "**Against line B:** Every customer's line names the class and how it is built, so a change to the constructor, or a new name, changes every such line."
+      }
+     ]
+    }
+   ],
+   "tag": "who builds the cake",
+   "keeps": "the word `peanut`"
+  },
+  {
+   "q": 11,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 34,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "At the drill: who plays the part of the claw, and who its watchers are",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Its watchers are** the classroom, the laboratory and the canteen. \"The people in them\" earns the mark too.",
+       "f": [
+        {
+         "k": "text",
+         "l": "the part of the claw is played by",
+         "a": [
+          "thealarm",
+          "alarm",
+          "theschool'salarm",
+          "theschoolsalarm",
+          "theschoolalarm",
+          "schoolalarm",
+          "thefirealarm",
+          "firealarm",
+          "thealarmbell",
+          "alarmbell",
+          "thebell",
+          "bell"
+         ],
+         "d": "the alarm",
+         "t": [
+          {
+           "v": "theschool",
+           "say": "The school is the place. Which one thing sends the news, and knows nothing of gas or stoves?"
+          },
+          {
+           "v": "school",
+           "say": "The school is the place. Which one thing sends the news, and knows nothing of gas or stoves?"
+          },
+          {
+           "v": "thefire",
+           "say": "A drill has no fire. Which one thing sends the news, and knows nothing of gas or stoves?"
+          },
+          {
+           "v": "fire",
+           "say": "A drill has no fire. Which one thing sends the news, and knows nothing of gas or stoves?"
+          },
+          {
+           "v": "theclassroom",
+           "say": "The classroom does something when the news comes. Which one thing sends the news, and knows nothing of gas or stoves?"
+          },
+          {
+           "v": "classroom",
+           "say": "The classroom does something when the news comes. Which one thing sends the news, and knows nothing of gas or stoves?"
+          },
+          {
+           "v": "theteacher",
+           "say": "No teacher is in the story. Which one thing sends the news, and knows nothing of gas or stoves?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The alarm is the subject: it sends one piece of news and knows nothing of what each place does with it.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "A library opens: what changes in the alarm, and what the library must do once",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The library must** subscribe: get on the alarm's list, which here means to listen for it. \"Join\", \"be wired to the alarm\" and \"learn what to do when it rings\" earn the mark too.",
+       "f": [
+        {
+         "k": "text",
+         "l": "what changes in the alarm",
+         "a": [
+          "nothing",
+          "none",
+          "no",
+          "nochange",
+          "nothingchanges",
+          "itdoesnotchange",
+          "nothingatall",
+          "0"
+         ],
+         "d": "nothing",
+         "t": [
+          {
+           "v": "itslist",
+           "say": "In the program the list gets one more entry. Which line of the subject must be written again for that?"
+          },
+          {
+           "v": "thelist",
+           "say": "In the program the list gets one more entry. Which line of the subject must be written again for that?"
+          },
+          {
+           "v": "anewline",
+           "say": "Think of the claw: did `Claw` get a new line when the sign came?"
+          },
+          {
+           "v": "everything",
+           "say": "Think of the claw: did `Claw` get a new line when the sign came?"
+          },
+          {
+           "v": "itssound",
+           "say": "The alarm sends the same news as before. Think of the claw: did `Claw` get a new line when the sign came?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "A new watcher changes nothing in the subject.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "`announce` tells its watchers one after another. And the alarm?",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**It tells all of them at the same moment.** \"Everybody hears it at once\" earns the mark too."
+      }
+     ],
+     "p": "c",
+     "why": "Here the picture stops fitting: a loop tells the first watcher first, and a bell reaches all at once.",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the place",
+   "keeps": "one news, many doers"
+  },
+  {
+   "q": 12,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 34,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Five needs: the pattern for each, or no pattern",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "An exam hall's one clock, read by every part of the program",
+         "o": [
+          "singleton",
+          "factory",
+          "observer",
+          "no pattern"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Nothing is built from a word here. How many clocks are there, and who must read it?"
+          },
+          {
+           "v": 2,
+           "say": "Nobody asked to be told: each part reads the clock when it wants. How many clocks must they share?"
+          },
+          {
+           "v": 3,
+           "say": "Every part of the program must reach the same clock object. Which pattern hands out one object to all?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "A hire form says `tent` or `fan`: build the right object",
+         "o": [
+          "singleton",
+          "factory",
+          "observer",
+          "no pattern"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A tent and a fan are two kinds of object, and there can be many of each. What must the program do with the word on the form?"
+          },
+          {
+           "v": 2,
+           "say": "Nobody waits for news here. A word comes in: what must come out?"
+          },
+          {
+           "v": 3,
+           "say": "At every hire a word must become an object of the right class. Which pattern keeps that choice in one method?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Residents who asked are told when the lift works again",
+         "o": [
+          "singleton",
+          "factory",
+          "observer",
+          "no pattern"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "There are many residents, and only some of them asked. What must happen to those who asked?"
+          },
+          {
+           "v": 1,
+           "say": "Nothing is built from a word here. Those who asked wait for news: who gives it to them?"
+          },
+          {
+           "v": 3,
+           "say": "The lift cannot know in advance who will ask. Which pattern keeps a list of those who want the news?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "The rocket ride counts its plays for the day",
+         "o": [
+          "singleton",
+          "factory",
+          "observer",
+          "no pattern"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Is this count shared by the whole program, or does it belong to one ride?"
+          },
+          {
+           "v": 1,
+           "say": "Nothing is built from a word here, and nobody waits for news. Where can one object keep a number of its own?"
+          },
+          {
+           "v": 2,
+           "say": "Nothing is built from a word here, and nobody waits for news. Where can one object keep a number of its own?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Two claws each keep their own number of prizes",
+         "o": [
+          "singleton",
+          "factory",
+          "observer",
+          "no pattern"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A singleton is one object for the whole program. How many numbers are kept here, and by how many objects?"
+          },
+          {
+           "v": 1,
+           "say": "Nothing is built from a word here, and nobody waits for news. Where can one object keep a number of its own?"
+          },
+          {
+           "v": 2,
+           "say": "Nothing is built from a word here, and nobody waits for news. Where can one object keep a number of its own?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "One clock that every part must share is a singleton. A word that must become the right object is a factory. Whoever asked must be told is an observer. A count that belongs to one object needs no pattern, and two objects with a number each are the opposite of a singleton.",
+     "rule": "One mark for rows 1 to 3, and one for rows 4 and 5. On paper: both marks for all five rows, and one mark for four."
+    },
+    {
+     "say": "When a need takes no pattern: what is enough for it",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**An attribute of the object:** the ride keeps its plays, and each claw keeps its own prizes. \"An instance variable\" and \"a private attribute with a getter\" earn the mark too."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the need",
+   "keeps": "the three patterns"
+  },
+  {
+   "q": 13,
+   "land": 4,
+   "form": "Trace",
+   "marks": 4,
+   "page": 35,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The first line on the screen, and the press of the claw during which it appears",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the first line on the screen",
+         "a": [
+          "owner:m25empty",
+          "\"owner:m25empty\"",
+          "'owner:m25empty'"
+         ],
+         "d": "owner: M25 empty",
+         "t": [
+          {
+           "v": "technician:m25empty",
+           "say": "Read line 1: whose phone is it?"
+          },
+          {
+           "v": "ownerm25empty",
+           "say": "Nearly. Read `update` of `Phone`: which sign stands behind the name?"
+          },
+          {
+           "v": "owner:m26empty",
+           "say": "Which machine of the row is the claw, and which is the chair?"
+          },
+          {
+           "v": "sign1:m25isempty",
+           "say": "Is a `Sign` made anywhere in this program?"
+          },
+          {
+           "v": "owner:m25isempty",
+           "say": "Nearly. Read `update` of `Phone`: how does a phone word its line?"
+          },
+          {
+           "v": "25",
+           "say": "Is that the first thing on the screen? What does a claw do when its last prize has gone?"
+          },
+          {
+           "v": "prize",
+           "say": "Line 8 presses and does not print what comes back. Which line of the classes prints during a press?"
+          },
+          {
+           "v": "slip",
+           "say": "Line 8 presses and does not print what comes back. Which line of the classes prints during a press?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "it appears during press",
+         "a": 24,
+         "t": [
+          {
+           "v": 8,
+           "say": "The workshop gives a claw 8 prizes, and a prize falls only at every third play. At which play does the last one fall?"
+          },
+          {
+           "v": 3,
+           "say": "The first prize falls at play 3, and the claw announces only when its last prize has gone. How many prizes does the workshop give a claw?"
+          },
+          {
+           "v": 1,
+           "say": "The first prize falls at play 3, and the claw announces only when its last prize has gone. How many prizes does the workshop give a claw?"
+          },
+          {
+           "v": 25,
+           "say": "The claw is pressed in the loop of lines 6 to 8. How often does that loop run?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The workshop builds a claw with 8 prizes. A prize falls at every third play, so the last one falls at play 24, and the claw announces once."
+    },
+    {
+     "say": "The lines that the phone prints for the chair, and why",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Because** no line of `Chair` calls `announce()`: a chair has no news to tell. \"The chair never announces\" and \"a chair cannot run empty\" earn the mark too.",
+       "f": [
+        {
+         "k": "num",
+         "l": "lines that the phone prints for the chair",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Being on a list is not enough. Which call must run before a watcher hears anything, and does a line of `Chair` make it?"
+          },
+          {
+           "v": 24,
+           "say": "Being on a list is not enough. Which call must run before a watcher hears anything, and does a line of `Chair` make it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Being on a list costs nothing and promises nothing: the chair has subscribers and never calls `announce()`."
+    },
+    {
+     "say": "The last line on the screen",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the last line on the screen",
+         "a": 25,
+         "t": [
+          {
+           "v": 24,
+           "say": "Is the claw the only machine that gets a coin? Read the lines after the loop of presses."
+          },
+          {
+           "v": 1,
+           "say": "Both machines write into one book. What does it hold after the coins of the claw and of the chair?"
+          },
+          {
+           "v": 8,
+           "say": "The book counts coins, and not prizes. How many coins went into each machine?"
+          },
+          {
+           "v": 0,
+           "say": "What does the last loop do with the coins of each machine, before the last line prints?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The book gets 24 coins from the claw and 1 from the chair."
+    },
+    {
+     "say": "One line number for each pattern",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "singleton",
+         "a": 11,
+         "lo": 11,
+         "hi": 12,
+         "step": 1,
+         "d": "11 or 12",
+         "t": [
+          {
+           "v": 2,
+           "say": "What does that line do? Look for a line that reaches the one book."
+          },
+          {
+           "v": 3,
+           "say": "What does that line do? Look for a line that reaches the one book."
+          },
+          {
+           "v": 5,
+           "say": "What does that line do? Look for a line that reaches the one book."
+          },
+          {
+           "v": 10,
+           "say": "Nearly. Line 10 only opens a loop. Which line reaches the one book?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "factory",
+         "a": 2,
+         "lo": 2,
+         "hi": 3,
+         "step": 1,
+         "d": "2 or 3",
+         "t": [
+          {
+           "v": 11,
+           "say": "What does that line do? Look for a line that hands a word to the workshop."
+          },
+          {
+           "v": 12,
+           "say": "What does that line do? Look for a line that hands a word to the workshop."
+          },
+          {
+           "v": 5,
+           "say": "What does that line do? Look for a line that hands a word to the workshop."
+          },
+          {
+           "v": 1,
+           "say": "Line 1 names the class itself. Look for a line that hands a word to the workshop."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "observer",
+         "a": 5,
+         "lo": 5,
+         "hi": 5,
+         "d": "5 (8 and 1 earn the mark too)",
+         "t": [
+          {
+           "v": 11,
+           "say": "What does that line do? Look for a line that puts a watcher on a list."
+          },
+          {
+           "v": 12,
+           "say": "What does that line do? Look for a line that puts a watcher on a list."
+          },
+          {
+           "v": 2,
+           "say": "What does that line do? Look for a line that puts a watcher on a list."
+          },
+          {
+           "v": 3,
+           "say": "What does that line do? Look for a line that puts a watcher on a list."
+          },
+          {
+           "v": 4,
+           "say": "Nearly. Line 4 only opens a loop. Which line puts a watcher on a list?"
+          }
+         ],
+         "also": [
+          [
+           1,
+           1
+          ],
+          [
+           8,
+           8
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "Lines 11 and 12 call `Ledger.get()`, lines 2 and 3 call `Workshop.build`, and line 5 subscribes. For the observer, line 8 (the press that announces) and line 1 (the watcher is made) earn the mark too."
+    }
+   ],
+   "tag": "three patterns in one program",
+   "keeps": "every class, unchanged"
+  },
+  {
+   "q": 14,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 10,
+   "page": 35,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "How the singleton pattern gives both parts of the program the same `Board` object, described",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The class `Board` keeps its one object** in a static attribute of the class."
+      },
+      {
+       "pt": "**A static method, such as `Board.get()`,** makes the object at its first call only, and returns that same object at every call."
+      },
+      {
+       "pt": "**Both parts of the program call that method** and never build a `Board` themselves. In Java the constructor is private, so they cannot."
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "One advantage of `Rods.build(kind)` for the rest of the program, outlined",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The rest of the program names no class of rod:** it passes a word and uses what comes back as a rod."
+      },
+      {
+       "pt": "**So a new kind of rod,** or a change in how a rod is built, changes `build()` only."
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "`time_up()` of `Rod`, constructed",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A loop** over the list of watchers."
+      },
+      {
+       "pt": "**The call of `update()` on each watcher,** with the rod's number and \"time up\"."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "def time_up(self):",
+        "    for w in self.__watchers:",
+        "        w.update(self.__number, \"time up\")"
+       ],
+       "cap": "A model answer in Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "public void timeUp() {",
+        "    for (Watcher w : watchers) {",
+        "        w.update(number, \"time up\");",
+        "    }",
+        "}"
+       ],
+       "cap": "The same in Java"
+      },
+      {
+       "t": "p",
+       "x": "Any name for the loop variable earns the marks, and so does a `for` loop with an index. In Java the type of the watchers may have any name."
+      }
+     ],
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The observer pattern against asking once a minute, evaluated for this pond",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**For the observer:** nobody asks in vain. A phone that asks once a minute asks 60 times in the hour and hears \"not yet\" 59 times, and it can still learn up to a minute late. The rod tells at the moment."
+      },
+      {
+       "pt": "**Against it:** the rod must keep a list, every watcher must have `update()` and must subscribe, and a phone that never subscribed hears nothing."
+      },
+      {
+       "pt": "**A judgement for the pond:** many rods, and one piece of news for each in an hour. Telling fits this better than asking, which grows with every rod and every phone."
+      }
+     ],
+     "p": "d",
+     "why": "A reasoned judgement for asking is accepted when it names a condition, such as a pond with two rods.",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 36,
+   "parts": [
+    {
+     "say": "The order form gains the word \"pony\": what `build` gains, and what the callers must change",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines of the callers that change",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "A caller hands over a word and gets a `Machine` back. Does any line of a caller name a class of machine?"
+          },
+          {
+           "v": 2,
+           "say": "A caller hands over a word and gets a `Machine` back. Does any line of a caller name a class of machine?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "must a caller know that two words build one class?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What does a caller do with the machine that comes back? Does any of it depend on the class behind the word?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The new lines** test for the word \"pony\" and return a `Ride` with the label, the tune and the seconds for a coin."
+      }
+     ],
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "if kind == \"pony\":",
+        "    return Ride(label, \"Ikan Kekek\", 90)"
+       ],
+       "cap": "What `build` gains in Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "if (kind.equals(\"pony\")) {",
+        "    return new Ride(label, \"Ikan Kekek\", 90);",
+        "}"
+       ],
+       "cap": "The same in Java"
+      }
+     ],
+     "why": "The lines go in front of the last `return`. The loop of question 3 runs unchanged with the new word and prints M27 Ikan Kekek. A caller holds a `Machine` and presses it: which class stands behind a word is the workshop's business."
+    }
+   ]
+  },
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 2,
+   "page": 36,
+   "parts": [
+    {
+     "say": "A massage chair on the list of the claw: what Python does, and what Java says",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "in Python, is \"subscribed\" printed?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Python puts any object on a list. At which statement does it first need the chair to have `update`?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "is the technician told before it stops?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "`announce` goes down the list from the front. Who subscribed first?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Why:** A `Chair` is not a `Watcher`: its class does not say \"implements Watcher\", and `subscribe()` takes a `Watcher`.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "in Java, statement 2",
+         "o": [
+          "compiles",
+          "does not compile"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The table of Java lines in the second \"Like this\" shows what the list holds. Is a `Chair` one of those?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "diagram",
+         "rows": [
+          [
+           "Machine",
+           "Watcher"
+          ],
+          [
+           "Chair",
+           "Phone"
+          ]
+         ],
+         "boxes": {
+          "Machine": {
+           "name": "Machine",
+           "abstract": true,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "Watcher": {
+           "name": "Watcher",
+           "abstract": false,
+           "attrs": [],
+           "ops": [
+            {
+             "sign": "+",
+             "text": "update(label : String, news : String) : void",
+             "static": false
+            }
+           ],
+           "keyword": "interface"
+          },
+          "Chair": {
+           "name": "Chair",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "Phone": {
+           "name": "Phone",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          }
+         },
+         "links": [
+          {
+           "kind": "aggregation",
+           "from": "Machine",
+           "to": "Watcher",
+           "mult": [
+            "0..*",
+            "0..*"
+           ],
+           "label": "tells"
+          },
+          {
+           "kind": "implements",
+           "from": "Phone",
+           "to": "Watcher"
+          },
+          {
+           "kind": "inherits",
+           "from": "Chair",
+           "to": "Machine"
+          }
+         ],
+         "cap": "Where the chair stands"
+        }
+       ]
+      }
+     ],
+     "why": "Python takes anything on the list and finds out at the moment of the call: the technician is told, and then the chair has no `update()`, so the program stops with an `AttributeError`. Java checks the kind when it compiles, and the mistake never runs."
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 36,
+   "parts": [
+    {
+     "say": "`unsubscribe(watcher)` for `Machine`, and who decided that the sign is told after the phone",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The head** of `unsubscribe`, with its parameter."
+      },
+      {
+       "pt": "**Its line** takes the watcher off the list."
+      },
+      {
+       "pt": "**Who decided:** the caller, by the order in which it subscribed the two."
+      }
+     ],
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "def unsubscribe(self, watcher):",
+        "    self.__watchers.remove(watcher)"
+       ],
+       "cap": "A model answer in Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "public void unsubscribe(Watcher watcher) {",
+        "    watchers.remove(watcher);",
+        "}"
+       ],
+       "cap": "The same in Java"
+      },
+      {
+       "t": "p",
+       "x": "A loop that builds a new list without the watcher earns the second mark too. \"Whoever wrote the subscribe lines\" and \"the order of the list\" earn the third."
+      }
+     ],
+     "why": "With the phone off the list only the sign is told. `announce()` goes down the list from the front, so the first to subscribe is the first to hear: with the two subscribe lines the other way round, the two notices change places."
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 36,
+   "parts": [
+    {
+     "say": "The lines that `Ledger` and your `Remote` share, and what the name \"singleton\" passes on",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "lines that the two classes share word for word",
+         "o": [
+          "all",
+          "some",
+          "none"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Find a line of `Ledger` that names the class. Does `Remote` have that line, word for word?"
+          },
+          {
+           "v": 2,
+           "say": "Compare the lines that name neither class, such as the line above `get()`."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The name passes on** the plan, and not the lines: one object, kept by the class and handed out by one static method. \"The idea\", \"the design\" and \"a way to solve the problem that both had\" earn the mark too."
+      }
+     ],
+     "why": "The two Python classes share 4 lines word for word, such as `@staticmethod` and `def get():`. Every line that names the class differs. A pattern is a named plan, and each program writes its own lines for it."
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Exam style",
+   "marks": 3,
+   "page": 36,
+   "parts": [
+    {
+     "say": "Two candidates evaluate the singleton: marks out of 4, and what B has and A lacks",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "marks for candidate A",
+         "a": 2,
+         "lo": 2,
+         "hi": 3,
+         "step": 1,
+         "d": "2 or 3",
+         "t": [
+          {
+           "v": 4,
+           "say": "Look in the answer for a gain, a cost and a judgement for this shop. The second exam tip of this flat asks for all three. Which of them does candidate A give?"
+          },
+          {
+           "v": 1,
+           "say": "What candidate A writes is true, and true points earn marks. Look in the answer for a gain, a cost and a judgement for this shop. The second exam tip of this flat asks for all three."
+          },
+          {
+           "v": 0,
+           "say": "What candidate A writes is true, and true points earn marks. Look in the answer for a gain, a cost and a judgement for this shop. The second exam tip of this flat asks for all three."
+          }
+         ]
+        }
+       ],
+       "why": "A at 2 or 3: three gains and no cost. On paper this mark also needs A below B."
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "marks for candidate B",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Look in the answer for a gain, a cost and a judgement for this shop. The second exam tip of this flat asks for all three. Is one of the three missing in the answer of B?"
+          },
+          {
+           "v": 2,
+           "say": "Look in the answer for a gain, a cost and a judgement for this shop. The second exam tip of this flat asks for all three. Is one of the three missing in the answer of B?"
+          },
+          {
+           "v": 1,
+           "say": "Look in the answer for a gain, a cost and a judgement for this shop. The second exam tip of this flat asks for all three. Is one of the three missing in the answer of B?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**B has** a cost, and a judgement that weighs it for this shop."
+      }
+     ],
+     "why": "Candidate A lists gains and calls the choice good without a reason against. Candidate B gives a gain that the shop needs, a cost, and a judgement for the case: the three things that \"evaluate\" asks for. An evaluation with one side only cannot earn full marks."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "In a singleton, every member is static.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "In a singleton only the attribute that keeps the one object and the method that hands it out are static. The rest belongs to the object: the total, `write()` and `get_total()`."
+    }
+   ]
+  },
+  {
+   "say": "A factory makes new classes while the program runs.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A factory makes objects of classes that are already written. It chooses the class."
+    }
+   ]
+  },
+  {
+   "say": "A subject must know the class of each of its watchers.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A subject knows only that each watcher has `update()`. It need not know their classes."
+    }
+   ]
+  },
+  {
+   "say": "A design pattern is a piece of code to copy into a program.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A design pattern is a named plan for a problem that keeps coming back. Each program writes its own code for it."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B3.1.3",
+   "label": "#01-03 · Static members",
+   "marks": 1,
+   "page": 37,
+   "parts": [
+    {
+     "say": "In `Ledger`: the method that can be called before any object exists, and who keeps `__only`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "can be called before any `Ledger` object exists",
+         "a": [
+          "get()",
+          "get",
+          "Ledger.get()",
+          "Ledger.get"
+         ],
+         "d": "get()",
+         "code": true,
+         "t": [
+          {
+           "v": "write()",
+           "say": "`write()` changes the total of one book, so it needs a book. Which of the two is static?"
+          },
+          {
+           "v": "write",
+           "say": "`write()` changes the total of one book, so it needs a book. Which of the two is static?"
+          },
+          {
+           "v": "Ledger.write()",
+           "say": "`write()` changes the total of one book, so it needs a book. Which of the two is static?"
+          },
+          {
+           "v": "__init__",
+           "say": "The constructor runs when an object is made, so it cannot come before every object. Which of the two methods in the question is static?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "`__only` is kept by the",
+         "a": [
+          "class",
+          "theclass",
+          "classledger",
+          "ledgerclass",
+          "theclassledger",
+          "theledgerclass"
+         ],
+         "d": "class",
+         "t": [
+          {
+           "v": "object",
+           "say": "The sentence ends with \"not by an object\". Remark 1 of the first \"Like this\" says who keeps a static attribute."
+          },
+          {
+           "v": "method",
+           "say": "A method keeps nothing after it returns. Remark 1 of the first \"Like this\" says who keeps a static attribute."
+          },
+          {
+           "v": "program",
+           "say": "Nearly. Which part of the program? Remark 1 of the first \"Like this\" says who keeps a static attribute."
+          },
+          {
+           "v": "ledger",
+           "say": "Nearly. A `Ledger` object, or the class `Ledger`? Say which."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "why": "`write()` needs an object, and `get()` is the way to the first one."
+    }
+   ]
+  },
+  {
+   "from": "B3.2.2",
+   "label": "#02-02 · Polymorphism",
+   "marks": 1,
+   "page": 37,
+   "parts": [
+    {
+     "say": "One line of `announce` printed in two ways: what chooses the lines that run, and when",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The class of the object that `w` names at that moment chooses,** while the program runs. \"The kind of watcher\" and \"the object, at run time\" earn the mark too."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B3.2.3",
+   "label": "#02-03 · Abstract classes",
+   "marks": 1,
+   "page": 37,
+   "parts": [
+    {
+     "say": "Why the workshop cannot end with `return Machine(label)`",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**`Machine` is abstract:** its `press()` has no lines, so no `Machine` object can be made. \"It is an abstract class\" earns the mark too."
+      }
+     ],
+     "why": "Python stops when that line runs (a `TypeError`), and Java refuses to compile the class."
+    }
+   ]
+  },
+  {
+   "from": "A1.3.4",
+   "label": "Blk A1 #03-04 · Polling or interrupts?",
+   "marks": 2,
+   "page": 37,
+   "parts": [
+    {
+     "say": "The homework corner and the monitor: the way of the observer, and a sign that asks every minute for 12 hours",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the way of the observer",
+         "o": [
+          "checking after every period",
+          "being told by the monitor"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In the observer pattern, who starts the message: the watcher, or the subject?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "it asks",
+         "a": 720,
+         "u": "times",
+         "t": [
+          {
+           "v": 12,
+           "say": "It asks once a minute. How many minutes are in 12 hours?"
+          },
+          {
+           "v": 60,
+           "say": "It asks once a minute. How many minutes are in 12 hours?"
+          },
+          {
+           "v": 719,
+           "say": "One of the answers is \"yes\". Is it counted among the questions?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "it hears \"no\"",
+         "a": 719,
+         "u": "times",
+         "t": [
+          {
+           "v": 720,
+           "say": "One of the answers is \"yes\". How many are left?"
+          },
+          {
+           "v": 1,
+           "say": "It hears \"yes\" once in the 12 hours. What does it hear every other time?"
+          },
+          {
+           "v": 0,
+           "say": "It hears \"yes\" once in the 12 hours. What does it hear every other time?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "12 hours of 60 minutes give 720 questions, and all but one hear \"no\"."
+    }
+   ]
+  }
+ ],
+ "hl": true,
+ "relak": [
+  {
+   "say": "The keen helper and his greeting: which problem of this flat did he have?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "the helper had",
+       "o": [
+        "one book that all must share",
+        "a word that must become the right object",
+        "somebody who must be told",
+        "none of the three"
+       ],
+       "a": [
+        3
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "The words never change, and no other part of a program needs them. Is there anything to share?"
+        },
+        {
+         "v": 1,
+         "say": "There is one kind of voice. Is there anything to choose?"
+        },
+        {
+         "v": 2,
+         "say": "There is one listener, and the greeting is said once, now. Is there anybody to tell later?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "One text that never changes, one kind of voice and one listener: nothing to share, nothing to choose and nobody to tell later. A pattern answers a problem, and without the problem it only adds lines."
+  }
+ ]
+}

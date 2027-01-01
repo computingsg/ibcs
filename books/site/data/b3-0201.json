@@ -1,0 +1,3421 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B3.2.1",
+ "door": "B3-0201",
+ "block": "B3",
+ "floor": 2,
+ "flat": 1,
+ "title": "Inheritance",
+ "level": "HL only",
+ "pages": 8,
+ "at": [
+  4,
+  11
+ ],
+ "goals": [
+  "say what a child class gets from its parent, replaces and adds",
+  "trace a call on a child object to the class whose lines run",
+  "write a child class that calls its parent’s constructor first",
+  "test two classes with “is a kind of”, and say what the gain is"
+ ],
+ "can": [
+  "read a family of classes",
+  "trace a child object",
+  "write a child class",
+  "test “is a kind of”"
+ ],
+ "marks": {
+  "stairs": 52,
+  "doors": 11,
+  "letters": 5,
+  "flat": 68
+ },
+ "next": "B3.2.2",
+ "agak": [
+  {
+   "say": "One coin goes into a claw machine. Its coins, when asked",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "0",
+        "1",
+        "an error"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "The claw object runs `insert_coin()` and `get_coins()` of `Machine`. The first worked example shows it."
+  },
+  {
+   "say": "`Ride` and `Claw` in Java, with the parent `Machine` added",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "more lines",
+        "fewer lines"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "76 lines become 79. Java needs a constructor in each child. In Python the two take 52 lines alone and 51 as a family. Question 14 asks what the family is for, if not for fewer lines."
+  },
+  {
+   "say": "Is a plain `Machine` object also a `Claw`?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "A claw is a kind of machine, and a plain machine is not a kind of claw. Question 3."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Whose lines run for the rocket, and the method of `Ride` that stands alone",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "`rocket.get_label()` runs the lines of",
+       "o": [
+        "Machine",
+        "Ride",
+        "Claw"
+       ],
+       "a": [
+        0
+       ],
+       "t": [
+        {
+         "v": 1,
+         "say": "Look for `get_label` in the listing of `Ride`. Python looks in the class of the object first. If the method is not written there, it looks in the parent."
+        },
+        {
+         "v": 2,
+         "say": "Which class is this object made from? Only that class and the classes above it count."
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "`rocket.press()` runs the lines of",
+       "o": [
+        "Machine",
+        "Ride",
+        "Claw"
+       ],
+       "a": [
+        1
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "`Ride` writes `press` again. Which version does a ride run?"
+        },
+        {
+         "v": 2,
+         "say": "Which class is this object made from? Only that class and the classes above it count."
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "l": "the method that neither replaces nor calls one of `Machine`",
+       "a": [
+        "get_left()",
+        "get_left",
+        "getLeft()",
+        "getLeft"
+       ],
+       "d": "get_left()",
+       "code": true,
+       "t": [
+        {
+         "v": "insert_coin()",
+         "say": "That one does both: it has the name of a method of `Machine`, and its first line calls that method."
+        },
+        {
+         "v": "insert_coin",
+         "say": "That one does both: it has the name of a method of `Machine`, and its first line calls that method."
+        },
+        {
+         "v": "press()",
+         "say": "`Machine` has a `press` too, so this one replaces it."
+        },
+        {
+         "v": "press",
+         "say": "`Machine` has a `press` too, so this one replaces it."
+        },
+        {
+         "v": "__init__()",
+         "say": "The constructor of `Ride` calls the constructor of `Machine` in its first line."
+        },
+        {
+         "v": "__init__",
+         "say": "The constructor of `Ride` calls the constructor of `Machine` in its first line."
+        },
+        {
+         "v": "get_label()",
+         "say": "That method is written in `Machine`. The question asks for a method that `Ride` writes."
+        },
+        {
+         "v": "get_coins()",
+         "say": "That method is written in `Machine`. The question asks for a method that `Ride` writes."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "`insert_coin()` and the constructor replace and call. `press()` replaces and does not call."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 6,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The class whose lines run first, or a cross",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`x.insert_coin()` when `x` is `plain`",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "a cross"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which class is this object made from? Only that class and the classes above it count."
+          },
+          {
+           "v": 2,
+           "say": "Which class is this object made from? Only that class and the classes above it count."
+          },
+          {
+           "v": 3,
+           "say": "A cross says that no class of this object has the method. Read the listing of its class, and then the class above it, if there is one."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`x.insert_coin()` when `x` is `claw`",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "a cross"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which class is this object made from? Only that class and the classes above it count."
+          },
+          {
+           "v": 2,
+           "say": "Look for `insert_coin` in the listing of `Claw`. Python looks in the class of the object first. If the method is not written there, it looks in the parent."
+          },
+          {
+           "v": 3,
+           "say": "A cross says that no class of this object has the method. Read the listing of its class, and then the class above it, if there is one."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`x.insert_coin()` when `x` is `rocket`",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "a cross"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the listing of the class of this object: does it write `insert_coin` again?"
+          },
+          {
+           "v": 2,
+           "say": "Which class is this object made from? Only that class and the classes above it count."
+          },
+          {
+           "v": 3,
+           "say": "A cross says that no class of this object has the method. Read the listing of its class, and then the class above it, if there is one."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`x.press()` when `x` is `plain`",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "a cross"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which class is this object made from? Only that class and the classes above it count."
+          },
+          {
+           "v": 2,
+           "say": "Which class is this object made from? Only that class and the classes above it count."
+          },
+          {
+           "v": 3,
+           "say": "A cross says that no class of this object has the method. Read the listing of its class, and then the class above it, if there is one."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`x.press()` when `x` is `claw`",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "a cross"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the listing of the class of this object: does it write `press` again?"
+          },
+          {
+           "v": 1,
+           "say": "Which class is this object made from? Only that class and the classes above it count."
+          },
+          {
+           "v": 3,
+           "say": "A cross says that no class of this object has the method. Read the listing of its class, and then the class above it, if there is one."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`x.press()` when `x` is `rocket`",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "a cross"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the listing of the class of this object: does it write `press` again?"
+          },
+          {
+           "v": 2,
+           "say": "Which class is this object made from? Only that class and the classes above it count."
+          },
+          {
+           "v": 3,
+           "say": "A cross says that no class of this object has the method. Read the listing of its class, and then the class above it, if there is one."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`x.get_left()` when `x` is `plain`",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "a cross"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which class writes `get_left`? Is this object made from that class, or from a child of it?"
+          },
+          {
+           "v": 1,
+           "say": "Which class writes `get_left`? Is this object made from that class, or from a child of it?"
+          },
+          {
+           "v": 2,
+           "say": "Which class writes `get_left`? Is this object made from that class, or from a child of it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`x.get_left()` when `x` is `claw`",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "a cross"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which class writes `get_left`? Is this object made from that class, or from a child of it?"
+          },
+          {
+           "v": 1,
+           "say": "Which class writes `get_left`? Is this object made from that class, or from a child of it?"
+          },
+          {
+           "v": 2,
+           "say": "Which class writes `get_left`? Is this object made from that class, or from a child of it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`x.get_left()` when `x` is `rocket`",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "a cross"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the listing of the class of this object: does it write `get_left` again?"
+          },
+          {
+           "v": 2,
+           "say": "Which class is this object made from? Only that class and the classes above it count."
+          },
+          {
+           "v": 3,
+           "say": "A cross says that no class of this object has the method. Read the listing of its class, and then the class above it, if there is one."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "A cross stands where no class of the object has the method: `get_left()` belongs to `Ride` only. Python stops there when it runs, and Java does not compile the call.",
+     "rule": "One mark for the six cells of `insert_coin()` and `press()`, and one for the three cells of `get_left()`."
+    },
+    {
+     "say": "The cell that calls the method of the same name in the parent",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the call",
+         "o": [
+          "insert_coin()",
+          "press()",
+          "get_left()"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The `press()` of a claw asks `get_coins()`, and the `press()` of a ride asks nothing of its parent. Which method has a line that starts with `super()`?"
+          },
+          {
+           "v": 2,
+           "say": "`Machine` has no method of that name. Which method has a line that starts with `super()`?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "when `x` is",
+         "o": [
+          "plain",
+          "claw",
+          "rocket"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A plain machine has no parent to call. Which class has a line that starts with `super()` inside a method?"
+          },
+          {
+           "v": 1,
+           "say": "Read the listing of `Claw`: outside the constructor, does a line start with `super()`?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "In (b), the claw's `press()` also calls a method of `Machine`, `get_coins()`, but that has another name."
+    }
+   ],
+   "tag": "the object before the dot",
+   "keeps": "the four calls"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 6,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The two objects after the coins and the press",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`plain`: `label`",
+         "a": [
+          "m0",
+          "\"m0\"",
+          "'m0'"
+         ],
+         "d": "\"M0\"",
+         "t": [
+          {
+           "v": "m2",
+           "say": "That is the label of the claw. Read the line that makes `plain`."
+          },
+          {
+           "v": "\"m2\"",
+           "say": "That is the label of the claw. Read the line that makes `plain`."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`plain`: `coins`",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Each object counts its own coins. Count the calls of `insert_coin()` on this object."
+          },
+          {
+           "v": 3,
+           "say": "Each object counts its own coins. Count the calls of `insert_coin()` on this object."
+          },
+          {
+           "v": 0,
+           "say": "Each object counts its own coins. Count the calls of `insert_coin()` on this object."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`claw`: `label`",
+         "a": [
+          "m2",
+          "\"m2\"",
+          "'m2'"
+         ],
+         "d": "\"M2\"",
+         "t": [
+          {
+           "v": "m0",
+           "say": "That is the label of the plain machine. Read the line that makes `claw`."
+          },
+          {
+           "v": "\"m0\"",
+           "say": "That is the label of the plain machine. Read the line that makes `claw`."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`claw`: `coins`",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Each object counts its own coins. Count the calls of `insert_coin()` on this object."
+          },
+          {
+           "v": 3,
+           "say": "Each object counts its own coins. Count the calls of `insert_coin()` on this object."
+          },
+          {
+           "v": 0,
+           "say": "A claw has no line that counts coins, and it counts them all the same. Whose lines run at `claw.insert_coin()`?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`claw`: `prizes`",
+         "a": 8,
+         "t": [
+          {
+           "v": 7,
+           "say": "A prize falls only at every third play. Which play is this one?"
+          },
+          {
+           "v": 0,
+           "say": "The line that makes `claw` hands in the number of prizes."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "`claw`: `plays`",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "One press ran while a coin was waiting. Read line 10 of `Claw`."
+          },
+          {
+           "v": 2,
+           "say": "Two coins went in. How many presses ran?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "object",
+         "name": "plain",
+         "cls": "Machine",
+         "rows": [
+          [
+           "label",
+           "\"M0\""
+          ],
+          [
+           "coins",
+           "1"
+          ]
+         ]
+        },
+        {
+         "k": "object",
+         "name": "claw",
+         "cls": "Claw",
+         "rows": [
+          [
+           "label",
+           "\"M2\""
+          ],
+          [
+           "coins",
+           "2"
+          ],
+          [
+           "prizes",
+           "8"
+          ],
+          [
+           "plays",
+           "1"
+          ]
+         ]
+        }
+       ],
+       "cap": "The two objects after the press"
+      }
+     ],
+     "why": "The press gives \"slip\": `plays` goes from 0 to 1, and no prize falls before the third play.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The attributes of `claw` that got their first value from a line of `Machine`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the attributes that you ringed",
+         "a": [
+          "label",
+          "coins"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "prizes",
+            "plays"
+           ],
+           "say": "Lines 4 and 5 of `Claw` set those two. Line 3 calls another constructor: what does that one set?"
+          },
+          {
+           "v": [
+            "label",
+            "coins",
+            "prizes",
+            "plays"
+           ],
+           "say": "Lines 4 and 5 of `Claw` set two of the four themselves. Ring only what a line of `Machine` set."
+          },
+          {
+           "v": [
+            "label"
+           ],
+           "say": "Line 3 of `Claw` calls the constructor of `Machine`. Read both lines of that constructor."
+          },
+          {
+           "v": [
+            "coins"
+           ],
+           "say": "Line 3 of `Claw` calls the constructor of `Machine`. Read both lines of that constructor."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "How many of the four attributes the lines of `Claw` can name, and what they call for the others",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**For the others** they call the getters: `get_label()` and `get_coins()` (Java: `getLabel()` and `getCoins()`).",
+       "f": [
+        {
+         "k": "num",
+         "l": "lines of `Claw` can name",
+         "a": 2,
+         "t": [
+          {
+           "v": 4,
+           "say": "All four are inside the object. Which of them are private to another class?"
+          },
+          {
+           "v": 0,
+           "say": "Lines 4 and 5 of `Claw` name attributes. Count them."
+          },
+          {
+           "v": 3,
+           "say": "Which class has the lines that set `label` and `coins`? An attribute with two underscores belongs to those lines."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "A claw object holds four values. Two of them were set by lines of `Machine`, and only lines of `Machine` can name them.",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "a parent object, a child object",
+   "keeps": "the coins that go in"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 6,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The class of each machine under the cloth",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "machine a",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "This row says yes twice. Which class is a kind of the other?"
+          },
+          {
+           "v": 2,
+           "say": "Read what machine a says to \"a Claw?\"."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "machine b",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Read what machine b says to \"a Ride?\"."
+          },
+          {
+           "v": 2,
+           "say": "Read what machine b says to \"a Claw?\"."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "machine c",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "This row says yes twice. Which class is a kind of the other?"
+          },
+          {
+           "v": 1,
+           "say": "Read what machine c says to \"a Ride?\"."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Why no machine can answer no, yes, no",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Every ride is a kind of machine.** So a machine that answers yes to \"a Ride?\" must answer yes to \"a Machine?\" too."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The cell of the table that says why Java refuses the line",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "row",
+         "o": [
+          "a",
+          "b",
+          "c"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The line makes a plain machine: `new Machine(\"M0\")`. Which row is the plain machine?"
+          },
+          {
+           "v": 2,
+           "say": "The line makes a plain machine: `new Machine(\"M0\")`. Which row is the plain machine?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "column",
+         "o": [
+          "a Machine?",
+          "a Ride?",
+          "a Claw?"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The variable `c` may hold only what is a `Claw`. Which question asks that?"
+          },
+          {
+           "v": 1,
+           "say": "The variable `c` may hold only what is a `Claw`. Which question asks that?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Row b is the plain machine: it is a `Machine` and not a `Claw`. A variable of the kind `Claw` can hold only what is a `Claw`, so Java refuses the plain machine there. The other way round works: `Machine m = new Claw(\"M2\", 8);`"
+    }
+   ],
+   "tag": "from the answers back to the class",
+   "keeps": "the three classes"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 6,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Where Python stops, and what it printed before that",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Python stops at statement",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "Python makes the ride without complaint: lines 4 to 6 of `Ride` still run. Which later statement needs something that was never made?"
+          },
+          {
+           "v": 2,
+           "say": "The `press()` of `Ride` uses only `left`, and line 6 still makes it. Which later statement needs something that was never made?"
+          },
+          {
+           "v": 4,
+           "say": "Read each statement before it. Does one of them need something that was never made?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "before that, it printed",
+         "a": [
+          "nocoin",
+          "\"nocoin\"",
+          "'nocoin'"
+         ],
+         "d": "no coin",
+         "t": [
+          {
+           "v": "rasasayang",
+           "say": "No coin has gone in when statement 2 runs. What does the `press()` of `Ride` give then?"
+          },
+          {
+           "v": "\"rasasayang\"",
+           "say": "No coin has gone in when statement 2 runs. What does the `press()` of `Ride` give then?"
+          },
+          {
+           "v": "nothing",
+           "say": "That is what the `press()` of `Machine` gives. Which class writes the `press()` that a ride runs?"
+          },
+          {
+           "v": "\"nothing\"",
+           "say": "That is what the `press()` of `Machine` gives. Which class writes the `press()` that a ride runs?"
+          },
+          {
+           "v": "0",
+           "say": "Which statements run to their end before the stop? Look at what each of them prints."
+          },
+          {
+           "v": "60",
+           "say": "Which statements run to their end before the stop? Look at what each of them prints."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The two attributes that were never made for `rocket`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "never made",
+         "a": [
+          "label",
+          "coins"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "tune",
+            "seconds"
+           ],
+           "say": "The constructor of `Ride` still sets what `Ride` adds. Which two attributes did the deleted line use to set up?"
+          },
+          {
+           "v": [
+            "tune",
+            "seconds",
+            "left"
+           ],
+           "say": "The constructor of `Ride` still sets what `Ride` adds. Which two attributes did the deleted line use to set up?"
+          },
+          {
+           "v": [
+            "left"
+           ],
+           "say": "The constructor of `Ride` still sets what `Ride` adds. Which two attributes did the deleted line use to set up?"
+          },
+          {
+           "v": [
+            "coins"
+           ],
+           "say": "That is one of the two. Read both lines of the constructor of `Machine`."
+          },
+          {
+           "v": [
+            "label"
+           ],
+           "say": "That is one of the two. Read both lines of the constructor of `Machine`."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "When Java finds the mistake, and what the constructor of `Machine` needs",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Java finds the mistake",
+         "o": [
+          "when the class is compiled",
+          "when statement 1 runs",
+          "when statement 3 runs"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Java checks every constructor before any statement runs. What does it look for when a child writes no call to its parent?"
+          },
+          {
+           "v": 2,
+           "say": "Java checks every constructor before any statement runs. What does it look for when a child writes no call to its parent?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "no line passes on the",
+         "a": [
+          "label",
+          "thelabel"
+         ],
+         "d": "label",
+         "t": [
+          {
+           "v": "coins",
+           "say": "The constructor of `Machine` starts the coins at 0 by itself. Which value must be handed in?"
+          },
+          {
+           "v": "tune",
+           "say": "The tune belongs to `Ride`. Read the first line of the constructor of `Machine`."
+          },
+          {
+           "v": "seconds",
+           "say": "The seconds belong to `Ride`. Read the first line of the constructor of `Machine`."
+          },
+          {
+           "v": "self",
+           "say": "Read the first line of the constructor of `Machine`: which name follows `self`?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Python makes the ride without complaint, and the first press works, because `press()` of `Ride` uses only `left`. The coin stops it: `insert_coin()` of `Machine` adds 1 to `coins`, and `coins` was never made. Java puts in a call `super()` without values when none is written, and `Machine` has no constructor without values, so the class does not compile.",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "the call to the parent’s constructor",
+   "keeps": "every other line of `Ride`"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 7,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The name under which a claw object keeps its coins",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the name",
+         "a": [
+          "_Machine__coins",
+          "self._Machine__coins",
+          "claw._Machine__coins"
+         ],
+         "d": "_Machine__coins",
+         "code": true,
+         "t": [
+          {
+           "v": "_Claw__coins",
+           "say": "That is the name that Python looked for and did not find. Which class has the line that sets the coins?"
+          },
+          {
+           "v": "self._Claw__coins",
+           "say": "That is the name that Python looked for and did not find. Which class has the line that sets the coins?"
+          },
+          {
+           "v": "__coins",
+           "say": "Inside a class, Python puts an underscore and the name of that class in front of a name with two underscores. In which class is the line that sets the coins?"
+          },
+          {
+           "v": "self.__coins",
+           "say": "Inside a class, Python puts an underscore and the name of that class in front of a name with two underscores. In which class is the line that sets the coins?"
+          },
+          {
+           "v": "coins",
+           "say": "Inside a class, Python puts an underscore and the name of that class in front of a name with two underscores. In which class is the line that sets the coins?"
+          },
+          {
+           "v": "_coins",
+           "say": "Inside a class, Python puts an underscore and the name of that class in front of a name with two underscores. In which class is the line that sets the coins?"
+          },
+          {
+           "v": "_Machine_coins",
+           "say": "Nearly. Count the underscores before `coins` in the name of the message."
+          },
+          {
+           "v": "Machine__coins",
+           "say": "Nearly. The name in the message starts with an underscore."
+          },
+          {
+           "v": "get_coins()",
+           "say": "That is the method that hands the value out. Under which name is the value kept in the object?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The class that writes `get_coins()`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`get_coins()` is written in the class",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Look for `get_coins` in the listing of `Claw`. Python looks in the class of the object first. If the method is not written there, it looks in the parent."
+          },
+          {
+           "v": 1,
+           "say": "Which class is this object made from? Only that class and the classes above it count."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "What an attribute is private to",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "an attribute is private to the",
+         "o": [
+          "class",
+          "object"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The coins are inside the claw object, and a line of `Claw` still may not name them. So is the wall round the object?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "and not to the",
+         "o": [
+          "class",
+          "object"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A line of `Machine` names the coins of any machine, and a line of `Claw` names them in no object. So what decides?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Inside a class, Python turns `__coins` into `_ClassName__coins`. In a line of `Claw` that is `_Claw__coins`, which no object has. The claw keeps its coins under `_Machine__coins`, the name that lines of `Machine` use. Java learners can read the answer to (a) off the message. The name earns the mark with or without `self` in front."
+    }
+   ],
+   "tag": "the getter becomes the attribute’s name",
+   "keeps": "the rest of `Claw`",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 7,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Who may name the attribute, with two underscores and with one",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "two underscores: a line of `Machine`",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The attribute is set by a line of `Machine`. May a class name what its own lines set?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "two underscores: a line of `Claw`",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Question 5 tried it. What did Python say at the first press?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "one underscore: a line of `Machine`",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The attribute is set by a line of `Machine`. May a class name what its own lines set?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "one underscore: a line of `Claw`",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Protected opens the member to one more group of classes. Which classes are they?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the column of two underscores, and one for the column of one underscore."
+    },
+    {
+     "say": "What the getter gives after the line of the shop",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`claw.get_coins()` gives",
+         "a": 99,
+         "t": [
+          {
+           "v": 0,
+           "say": "With one underscore, does anything keep a line outside the class from the attribute? The getter reads that same attribute."
+          },
+          {
+           "v": 1,
+           "say": "No coin goes in here. A line of the shop sets the attribute: does one underscore stop it?"
+          },
+          {
+           "v": 100,
+           "say": "The line sets the count. It does not add to it."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "One underscore is only a sign between Python programmers: any line can still name the attribute. Java's `protected` opens the member to child classes and to every class of the same package, so a line of the shop's program in the same file can set it too. With `private`, that line does not compile, and in Python `claw.__coins = 99` outside the class makes a new attribute and leaves the count of coins alone."
+    }
+   ],
+   "tag": "private becomes protected",
+   "keeps": "the attribute and who asks"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 7,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The class of `report()`, and its return line",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A return line that joins the label and the coins,** with a space between them.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the class of `report()`",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Written there, would a claw have the method too? Which class do all the kinds share?"
+          },
+          {
+           "v": 2,
+           "say": "Written there, would a ride have the method too? Which class do all the kinds share?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "def report(self):",
+        "    return self.__label + \" \" + str(self.__coins)"
+       ],
+       "cap": "The method in Python, inside its class"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "public String report() {",
+        "    return label + \" \" + coins;",
+        "}"
+       ],
+       "cap": "The same in Java"
+      }
+     ],
+     "why": "The getters in place of the attributes earn the mark too: `self.get_label() + \" \" + str(self.get_coins())`."
+    },
+    {
+     "say": "What the rocket reports after two coins",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`rocket.report()` gives",
+         "a": [
+          "m12",
+          "\"m12\"",
+          "'m12'"
+         ],
+         "d": "M1 2",
+         "t": [
+          {
+           "v": "m12120",
+           "say": "`Ride` is not touched, so it has no `report()` of its own. Whose line runs, and which two values does it join?"
+          },
+          {
+           "v": "m1120",
+           "say": "`Ride` is not touched, so it has no `report()` of its own. Whose line runs, and which two values does it join?"
+          },
+          {
+           "v": "m11",
+           "say": "Count the coins that went into the rocket."
+          },
+          {
+           "v": "m22",
+           "say": "The line starts with the label. Which label was the rocket made with?"
+          },
+          {
+           "v": "m21",
+           "say": "That is the line of the claw in the example. Which label was the rocket made with, and how many coins went in?"
+          },
+          {
+           "v": "error",
+           "say": "A method that is written in `Machine` is a method of every child. Does `Ride` need a line for it?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "`report()` for `Ride`, which ends with the seconds left",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The parent's `report()` is called:** `super().report()` in Python, `super.report()` in Java. The label and the coins are still joined by the line of `Machine`."
+      },
+      {
+       "pt": "**The seconds left are added** to what comes back, in a method of `Ride` with the same name, `report`."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "def report(self):",
+        "    return super().report() + \" \" + str(self.__left)"
+       ],
+       "cap": "The method in Python, inside `Ride`"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "@Override",
+        "public String report() {",
+        "    return super.report() + \" \" + left;",
+        "}"
+       ],
+       "cap": "The same in Java"
+      },
+      {
+       "t": "p",
+       "x": "Java without `@Override` earns the marks, and so does `get_left()` or `getLeft()` for the seconds."
+      }
+     ],
+     "why": "A method written in `Machine` is a method of every child at once: the rocket reports although `Ride` has no such line. In (c) a copy of the parent's line cannot run in `Ride`, because `label` and `coins` are private to `Machine`. A line with the getters runs, and it would have to change again each time the first part of the line changes."
+    }
+   ],
+   "tag": "one more method in the parent",
+   "keeps": "the children, untouched"
+  },
+  {
+   "q": 8,
+   "land": 2,
+   "form": "Trace",
+   "marks": 4,
+   "page": 7,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The constructor that statement 1 runs, and the one that it calls first",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "statement 1 runs the `__init__` of",
+         "o": [
+          "Machine",
+          "Ride",
+          "NightRide"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Read the three lines of `NightRide`: does it write `__init__`? Python looks in the class of the object first. If the method is not written there, it looks in the parent."
+          },
+          {
+           "v": 0,
+           "say": "Python goes up one class at a time. Which class stands directly above `NightRide`?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "which first calls that of",
+         "o": [
+          "Machine",
+          "Ride",
+          "NightRide"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Read line 3 of `Ride`: whose constructor does `super()` reach from there?"
+          },
+          {
+           "v": 2,
+           "say": "A constructor calls upwards. Which class stands above `Ride`?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The three lines that the run prints",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 1",
+         "a": [
+          "nocoinwithlights",
+          "\"nocoinwithlights\"",
+          "'nocoinwithlights'"
+         ],
+         "d": "no coin with lights",
+         "t": [
+          {
+           "v": "nocoin",
+           "say": "The `press()` of `NightRide` adds its words to whatever the `press()` of `Ride` gives. Which words are still to come?"
+          },
+          {
+           "v": "withlights",
+           "say": "The `press()` of `NightRide` adds its words to whatever the `press()` of `Ride` gives. What does that give here?"
+          },
+          {
+           "v": "molihuawithlights",
+           "say": "No coin has gone in when statement 2 runs. The `press()` of `NightRide` adds its words to whatever the `press()` of `Ride` gives. What does that give here?"
+          },
+          {
+           "v": "nothingwithlights",
+           "say": "Which class writes the `press()` that `super().press()` reaches from `NightRide`?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "line 2",
+         "a": [
+          "molihuawithlights",
+          "\"molihuawithlights\"",
+          "'molihuawithlights'"
+         ],
+         "d": "Mo Li Hua with lights",
+         "t": [
+          {
+           "v": "molihua",
+           "say": "The `press()` of `NightRide` adds its words to whatever the `press()` of `Ride` gives. Which words are still to come?"
+          },
+          {
+           "v": "nocoinwithlights",
+           "say": "Statement 3 put a coin in. The `press()` of `NightRide` adds its words to whatever the `press()` of `Ride` gives. What does that give here?"
+          },
+          {
+           "v": "rasasayangwithlights",
+           "say": "Read statement 1: which tune was the boat made with?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "line 3",
+         "a": [
+          "1",
+          "45"
+         ],
+         "d": "1 45",
+         "t": [
+          {
+           "v": [
+            "1",
+            "0"
+           ],
+           "say": "A press does not use the seconds up in these classes. What did the coin add?"
+          },
+          {
+           "v": [
+            "0",
+            "45"
+           ],
+           "say": "Whose lines count the coin when `Ride` writes `insert_coin` again? Read line 9 of `Ride`."
+          },
+          {
+           "v": [
+            "1",
+            "90"
+           ],
+           "say": "One coin went in. How many seconds does one coin add?"
+          },
+          {
+           "v": [
+            "0",
+            "0"
+           ],
+           "say": "Statement 3 put a coin in. Which lines ran then?"
+          },
+          {
+           "v": [
+            "45",
+            "1"
+           ],
+           "say": "Read statement 5: which of the two values is asked for first?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "rule": "One mark for lines 1 and 2, and one for line 3."
+    },
+    {
+     "say": "The classes whose lines statement 3 runs, in order",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "classes",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "`NightRide` writes one method only. Is it `insert_coin`?"
+          },
+          {
+           "v": 1,
+           "say": "Read line 9 of `Ride`: where does it send the coin next?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "in this order",
+         "a": [
+          "Ride",
+          "Machine"
+         ],
+         "t": [
+          {
+           "v": [
+            "Machine",
+            "Ride"
+           ],
+           "say": "Python starts at the class of the object and looks upwards. Which class does it reach first that writes `insert_coin`?"
+          },
+          {
+           "v": [
+            "NightRide",
+            "Ride",
+            "Machine"
+           ],
+           "say": "`NightRide` writes one method only. Is it `insert_coin`?"
+          },
+          {
+           "v": [
+            "NightRide",
+            "Ride"
+           ],
+           "say": "`NightRide` writes one method only. Is it `insert_coin`?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "`NightRide` writes one method. Everything else comes from `Ride`, and what `Ride` does not write comes from `Machine`. Before any coin, the parent's `press()` gives \"no coin\", and the night ride still adds its words: \"no coin with lights\". A press does not use the seconds up in these classes, so 45 are left."
+    }
+   ],
+   "tag": "a child of the child",
+   "keeps": "`Machine` and `Ride`"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Translate",
+   "marks": 4,
+   "page": 8,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The class `CoinPhone` in Python",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The head** names the parent in brackets.",
+       "f": [
+        {
+         "k": "text",
+         "l": "line 1",
+         "a": [
+          "class CoinPhone(Machine):"
+         ],
+         "d": "class CoinPhone(Machine):",
+         "code": true,
+         "t": [
+          {
+           "v": "class CoinPhone extends Machine:",
+           "say": "That is the word of Java. Where does Python put the name of the parent?"
+          },
+          {
+           "v": "class CoinPhone extends Machine{",
+           "say": "That is the head in Java. Where does Python put the name of the parent?"
+          },
+          {
+           "v": "class CoinPhone:",
+           "say": "A class with no parent in its head starts from nothing. Where does Python put the name of the parent?"
+          },
+          {
+           "v": "class Machine(CoinPhone):",
+           "say": "Python names the parent in brackets after the name of the child. Which of the two classes is the child here?"
+          },
+          {
+           "v": "class CoinPhone(Machine)",
+           "say": "Nearly. The head of a Python class ends with a colon."
+          },
+          {
+           "v": "class CoinPhone(Machine){",
+           "say": "Python ends a head with a colon, and uses no curly brackets."
+          },
+          {
+           "v": "class CoinPhone(self):",
+           "say": "`self` stands in the brackets of a method. What stands in the brackets of a class head?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**`press()`** takes `self`, and returns `\"no coin\"` or `\"dial tone\"`."
+      },
+      {
+       "pt": "**The coins are asked for** with `self.get_coins()`: the attribute is private to `Machine`."
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "class CoinPhone(Machine):",
+        "    def press(self):",
+        "        if self.get_coins() == 0:",
+        "            return \"no coin\"",
+        "        return \"dial tone\""
+       ],
+       "cap": "A model answer"
+      },
+      {
+       "t": "p",
+       "x": "A constructor that only calls `super().__init__(label)` earns the marks too: the class runs the same, and its three lines are not needed."
+      }
+     ],
+     "why": "A Python class without `__init__` uses the one of its parent, so lines 2 to 4 of the Java have no lines in the Python."
+    },
+    {
+     "say": "The Java without lines 2 to 4",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it then",
+         "o": [
+          "runs as before",
+          "refuses to compile",
+          "stops when a phone is made"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That is what Python does without a constructor. Java writes one that calls `super()` without values. Does `Machine` have a constructor without values?"
+          },
+          {
+           "v": 2,
+           "say": "Java checks the constructors before any statement runs. Does `Machine` have a constructor without values?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Java has no such rule for constructors with values: without lines 2 to 4 it puts in a constructor that calls `super()` without values, and `Machine` has none."
+    }
+   ],
+   "tag": "the language",
+   "keeps": "what the phone does"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 8,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The test sentence for the jukebox, and whether it is true",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "a jukebox is a kind of",
+         "a": [
+          "ride",
+          "aride"
+         ],
+         "d": "ride",
+         "t": [
+          {
+           "v": "machine",
+           "say": "That sentence tests another parent. Which class did the classmate write in the brackets?"
+          },
+          {
+           "v": "coinmachine",
+           "say": "That sentence tests another parent. Which class did the classmate write in the brackets?"
+          },
+          {
+           "v": "jukebox",
+           "say": "The test names the child first and then its parent. Which class stands in the brackets?"
+          },
+          {
+           "v": "tune",
+           "say": "The test names a class, not an attribute. Which class stands in the brackets?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the sentence is",
+         "o": [
+          "true",
+          "not true"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Sharing a coin and a tune is not the test. Does a jukebox do all that a ride does, such as carry a child?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What every jukebox gets on the day that `Ride` changes",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**`get_max_weight()` too:** a heaviest child for a jukebox, which carries nobody."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The better parent of `Jukebox`, and what it must then hold itself",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Its own** tune and `press()`, and its seconds, if it keeps them.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the better parent",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "no parent"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Part (a) tested that parent. What did the test say?"
+          },
+          {
+           "v": 2,
+           "say": "Say the test sentence with this parent. Is it true?"
+          },
+          {
+           "v": 3,
+           "say": "A jukebox takes a coin, and has a label and a button. Say the test sentence with each class of the family."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The one line works today because a jukebox and a ride happen to hold the same values. A jukebox is not a kind of ride, so every later change to `Ride` lands on the jukebox as well. As a child of `Machine` it keeps the label and the coins, and writes its own tune and `press()`."
+    }
+   ],
+   "tag": "the parent that was picked",
+   "keeps": "a coin and a tune"
+  },
+  {
+   "q": 11,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 8,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The lines that the pupil writes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`quiz.lines(answers)` gives",
+         "a": 9,
+         "t": [
+          {
+           "v": 21,
+           "say": "Only the wrong words are written again. How many of the 10 are wrong?"
+          },
+          {
+           "v": 3,
+           "say": "That is the number of wrong words. How many times is each one written?"
+          },
+          {
+           "v": 30,
+           "say": "Only the wrong words are written again. How many of the 10 are wrong?"
+          },
+          {
+           "v": 7,
+           "say": "That is what `mark()` gives. Read lines 7 and 8 for what happens next."
+          },
+          {
+           "v": 12,
+           "say": "The method gives the lines that are written after the test, 3 for each wrong word."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Three words are wrong, and each is written three more times: 9."
+    },
+    {
+     "say": "Two reasons to call `mark()` and not copy the loop of the parent",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A copy cannot run:** the loop names the words, and they are private to `SpellingTest`. Python stops, and Java does not compile."
+      },
+      {
+       "pt": "**One place to change:** when the rule for a right word changes, only `mark()` in `SpellingTest` is changed, and `TingXie` follows."
+      }
+     ],
+     "p": "b",
+     "why": "These earn the second mark too: two copies of one rule can drift apart, or the child need not know how the parent marks. \"Less typing\" alone earns no mark. The child calls `mark()` as if it were its own, because it is: a child object has every method of its parent."
+    }
+   ],
+   "tag": "the place",
+   "keeps": "a parent’s method, not copied"
+  },
+  {
+   "q": 12,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 8,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "What the tin gives when its button is pressed",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`tin.press()` gives",
+         "a": [
+          "nothing",
+          "\"nothing\"",
+          "'nothing'"
+         ],
+         "d": "\"nothing\"",
+         "t": [
+          {
+           "v": "error",
+           "say": "A child class has all that its parent has. Read the two listings again."
+          },
+          {
+           "v": "anerror",
+           "say": "A child class has all that its parent has. Read the two listings again."
+          },
+          {
+           "v": "nocoin",
+           "say": "That is what a ride or a claw gives. Which class writes the `press()` that a tin runs?"
+          },
+          {
+           "v": "\"nocoin\"",
+           "say": "That is what a ride or a claw gives. Which class writes the `press()` that a tin runs?"
+          },
+          {
+           "v": "none",
+           "say": "The method returns a text. Read its return line in `Machine`."
+          },
+          {
+           "v": "3",
+           "say": "That is what `get_coins()` gives. What does `press()` return for a machine that writes no `press` of its own?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Whether `FlagTin` can give up `press()`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`FlagTin`",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A child may add a method, and may write one again. Read the first of the three facts on the second page: what may it not do?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Whether a tin is a kind of coin machine, and what is better to write",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Better to write** a class of its own, without a parent: `class FlagTin:` with its own count of coins (Java: `class FlagTin {`).",
+       "f": [
+        {
+         "k": "pick",
+         "l": "is a tin a kind of coin machine?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A coin machine has a label, and a button that answers. Say the test sentence for the tin: does all of that fit?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "A child class has every method of its parent and cannot give one up. A tin with `press()` and a label fails the test \"a tin is a kind of coin machine\". Sharing an attribute is not a reason to inherit."
+    }
+   ],
+   "tag": "a thing with coins and no button",
+   "keeps": "the parent `Machine`"
+  },
+  {
+   "q": 13,
+   "land": 4,
+   "form": "Translate",
+   "marks": 3,
+   "page": 9,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The classes that the family needs next month, drawn",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**`CoinPhone`** has a box under `Machine`, with a line to `Machine` and the triangle at `Machine`."
+      },
+      {
+       "pt": "**`Jukebox`** has a box under `Machine`, and not under `Ride`, with its line and its triangle at `Machine`."
+      },
+      {
+       "pt": "**No box** for the second pony ride, and none for the flag day tin."
+      }
+     ],
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "diagram",
+         "rows": [
+          [
+           "Machine"
+          ],
+          [
+           "Ride",
+           "Claw",
+           "CoinPhone",
+           "Jukebox"
+          ]
+         ],
+         "boxes": {
+          "Machine": {
+           "name": "Machine",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "Ride": {
+           "name": "Ride",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "Claw": {
+           "name": "Claw",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "CoinPhone": {
+           "name": "CoinPhone",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "Jukebox": {
+           "name": "Jukebox",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          }
+         },
+         "links": [
+          {
+           "kind": "inherits",
+           "from": "Ride",
+           "to": "Machine"
+          },
+          {
+           "kind": "inherits",
+           "from": "Claw",
+           "to": "Machine"
+          },
+          {
+           "kind": "inherits",
+           "from": "CoinPhone",
+           "to": "Machine"
+          },
+          {
+           "kind": "inherits",
+           "from": "Jukebox",
+           "to": "Machine"
+          }
+         ],
+         "cap": "The family next month"
+        }
+       ]
+      }
+     ],
+     "why": "Question 10 settled the jukebox and question 12 the tin. A second pony ride is made by calling `Ride` once more. A triangle at the child's end loses 1 mark once.",
+     "rule": "Tick each point that your diagram shows. Then compare it with the diagram below.",
+     "can": [
+      0,
+      3
+     ]
+    }
+   ],
+   "tag": "words to a diagram",
+   "keeps": "the family so far"
+  },
+  {
+   "q": 14,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 10,
+   "page": 9,
+   "can": [
+    0,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Two methods that a `ToyMachine` object has and that `ToyMachine` does not define",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**One method of `Machine`** that `ToyMachine` does not write again: `insert_coin()`, `get_label()` or `get_coins()` (Java: `insertCoin()`, `getLabel()`, `getCoins()`)."
+      },
+      {
+       "pt": "**A second one** of those three. `press()` earns no mark: `ToyMachine` defines it again."
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "diagram",
+         "rows": [
+          [
+           "ToyMachine",
+           "Machine"
+          ]
+         ],
+         "boxes": {
+          "ToyMachine": {
+           "name": "ToyMachine",
+           "abstract": false,
+           "attrs": [
+            {
+             "sign": "-",
+             "text": "price : int",
+             "static": false
+            },
+            {
+             "sign": "-",
+             "text": "sold : int",
+             "static": false
+            }
+           ],
+           "ops": [
+            {
+             "sign": "+",
+             "text": "ToyMachine(label : String, price : int)",
+             "static": false
+            },
+            {
+             "sign": "+",
+             "text": "press() : String",
+             "static": false
+            },
+            {
+             "sign": "+",
+             "text": "getSold() : int",
+             "static": false
+            }
+           ]
+          },
+          "Machine": {
+           "name": "Machine",
+           "abstract": false,
+           "attrs": [
+            {
+             "sign": "-",
+             "text": "label : String",
+             "static": false
+            },
+            {
+             "sign": "-",
+             "text": "coins : int",
+             "static": false
+            }
+           ],
+           "ops": [
+            {
+             "sign": "+",
+             "text": "Machine(label : String)",
+             "static": false
+            },
+            {
+             "sign": "+",
+             "text": "insertCoin() : void",
+             "static": false
+            },
+            {
+             "sign": "+",
+             "text": "press() : String",
+             "static": false
+            },
+            {
+             "sign": "+",
+             "text": "getLabel() : String",
+             "static": false
+            },
+            {
+             "sign": "+",
+             "text": "getCoins() : int",
+             "static": false
+            }
+           ]
+          }
+         },
+         "links": [
+          {
+           "kind": "inherits",
+           "from": "ToyMachine",
+           "to": "Machine"
+          }
+         ],
+         "cap": "The diagram of the question"
+        }
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The class `ToyMachine`, constructed",
+     "m": 5,
+     "mk": [
+      {
+       "pt": "**The head** names `Machine` as the parent."
+      },
+      {
+       "pt": "**The constructor** calls the parent's constructor first, with the label."
+      },
+      {
+       "pt": "**`price` is kept and `sold` starts at 0,** both private."
+      },
+      {
+       "pt": "**`press()`** asks `get_coins()`, and tests the coins that are not used: coins − sold × price >= price."
+      },
+      {
+       "pt": "**On a sale** `sold` goes up by 1, both strings are returned, and `get_sold()` returns `sold`."
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "class ToyMachine(Machine):",
+        "    def __init__(self, label, price):",
+        "        super().__init__(label)",
+        "        self.__price = price",
+        "        self.__sold = 0",
+        "",
+        "    def press(self):",
+        "        if self.get_coins() - self.__sold * self.__price >= self.__price:",
+        "            self.__sold += 1",
+        "            return \"capsule\"",
+        "        return \"no coin\"",
+        "",
+        "    def get_sold(self):",
+        "        return self.__sold"
+       ],
+       "cap": "A model answer in Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "class ToyMachine extends Machine {",
+        "    private int price;",
+        "    private int sold;",
+        "",
+        "    public ToyMachine(String label, int price) {",
+        "        super(label);",
+        "        this.price = price;",
+        "        sold = 0;",
+        "    }",
+        "",
+        "    @Override",
+        "    public String press() {",
+        "        if (getCoins() - sold * price >= price) {",
+        "            sold++;",
+        "            return \"capsule\";",
+        "        }",
+        "        return \"no coin\";",
+        "    }",
+        "",
+        "    public int getSold() {",
+        "        return sold;",
+        "    }",
+        "}"
+       ],
+       "cap": "The same in Java"
+      },
+      {
+       "t": "p",
+       "x": "A count of the coins that are used up, kept as one more private attribute, earns the marks in place of sold × price. So does Java with `sold = 0` in the line of the attribute, and Java without `@Override`. A line that names `coins` or `__coins` of `Machine` loses the fourth mark."
+      }
+     ],
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "\"`Machine` was made to get a shorter program\", evaluated",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The numbers do not support it:** 52 lines become 51 in Python, and in Java 76 become 79, which is longer."
+      },
+      {
+       "pt": "**What `Machine` gives** is one place for what every machine has: the label, the coins and their methods are written once, so a change or a new method, such as `report()` in question 7, is made in one class and reaches every kind."
+      },
+      {
+       "pt": "**A judgement:** the statement is wrong about the purpose. A shorter program can follow when there are many kinds, but that is a side effect."
+      }
+     ],
+     "p": "c",
+     "why": "A learner may argue from the family of the page alone. With four kinds the Python listing goes from 101 lines to 80, a figure that is not on the page.",
+     "can": [
+      0,
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Predict",
+   "marks": 2,
+   "page": 10,
+   "parts": [
+    {
+     "say": "What is printed while a claw and a plain machine are made",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 1",
+         "a": [
+          "machinemade",
+          "\"machinemade\"",
+          "'machinemade'"
+         ],
+         "d": "machine made",
+         "t": [
+          {
+           "v": "clawmade",
+           "say": "The constructor of `Claw` calls the constructor of its parent before its own last line. Whose print is reached first?"
+          },
+          {
+           "v": "\"clawmade\"",
+           "say": "The constructor of `Claw` calls the constructor of its parent before its own last line. Whose print is reached first?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "line 2",
+         "a": [
+          "clawmade",
+          "\"clawmade\"",
+          "'clawmade'"
+         ],
+         "d": "claw made",
+         "t": [
+          {
+           "v": "machinemade",
+           "say": "Two constructors run while the claw is made, and each of them prints at its end. Which one is the last to finish?"
+          },
+          {
+           "v": "\"machinemade\"",
+           "say": "Two constructors run while the claw is made, and each of them prints at its end. Which one is the last to finish?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "line 3",
+         "a": [
+          "machinemade",
+          "\"machinemade\"",
+          "'machinemade'"
+         ],
+         "d": "machine made",
+         "t": [
+          {
+           "v": "clawmade",
+           "say": "The last statement makes a plain machine. Whose constructor runs for it?"
+          },
+          {
+           "v": "\"clawmade\"",
+           "say": "The last statement makes a plain machine. Whose constructor runs for it?"
+          },
+          {
+           "v": "nothing",
+           "say": "The last statement makes a plain machine. Does a constructor run for it?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "when line 1 appears, the claw already has its",
+         "a": [
+          "label",
+          "coins"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "prizes",
+            "plays"
+           ],
+           "say": "Lines 4 and 5 of `Claw` have not run yet when line 1 appears. What has run?"
+          },
+          {
+           "v": [
+            "label",
+            "coins",
+            "prizes",
+            "plays"
+           ],
+           "say": "Lines 4 and 5 of `Claw` have not run yet when line 1 appears. What has run?"
+          },
+          {
+           "v": [
+            "label"
+           ],
+           "say": "The print is the last line of the constructor of `Machine`. Which lines stand before it?"
+          },
+          {
+           "v": [
+            "coins"
+           ],
+           "say": "The print is the last line of the constructor of `Machine`. Which lines stand before it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The child's constructor calls the parent's first, so the parent's line prints first. At that moment the claw has what `Machine` sets, and its `prizes` and `plays` are still to come. In Java, `prizes` and `plays` exist with the value 0 before the child sets them."
+    }
+   ]
+  },
+  {
+   "door": 2,
+   "form": "Translate",
+   "marks": 3,
+   "page": 10,
+   "parts": [
+    {
+     "say": "The head of `Chair`, its attribute and its constructor, from the class box",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The head** names the parent `Machine`."
+      },
+      {
+       "pt": "**The first line of the constructor** calls the parent's constructor with the label."
+      },
+      {
+       "pt": "**The attribute `minutes`** is private, and gets its value in the constructor."
+      }
+     ],
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "diagram",
+         "rows": [
+          [
+           "Chair",
+           "Machine"
+          ]
+         ],
+         "boxes": {
+          "Chair": {
+           "name": "Chair",
+           "abstract": false,
+           "attrs": [
+            {
+             "sign": "-",
+             "text": "minutes : int",
+             "static": false
+            }
+           ],
+           "ops": [
+            {
+             "sign": "+",
+             "text": "Chair(label : String, minutes : int)",
+             "static": false
+            },
+            {
+             "sign": "+",
+             "text": "press() : String",
+             "static": false
+            },
+            {
+             "sign": "+",
+             "text": "getMinutes() : int",
+             "static": false
+            }
+           ]
+          },
+          "Machine": {
+           "name": "Machine",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          }
+         },
+         "links": [
+          {
+           "kind": "inherits",
+           "from": "Chair",
+           "to": "Machine"
+          }
+         ],
+         "cap": "The plan of the builder"
+        }
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "class Chair(Machine):",
+        "    def __init__(self, label, minutes):",
+        "        super().__init__(label)",
+        "        self.__minutes = minutes"
+       ],
+       "cap": "A model answer in Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "class Chair extends Machine {",
+        "    private int minutes;",
+        "    public Chair(String label, int minutes) {",
+        "        super(label);",
+        "        this.minutes = minutes;",
+        "    }",
+        "}"
+       ],
+       "cap": "The same in Java, with the brace that closes the class"
+      }
+     ],
+     "why": "The box shows two parameters for the constructor and one attribute of the chair. The label is not an attribute of `Chair`: it goes up to `Machine`."
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Gostan",
+   "marks": 2,
+   "page": 10,
+   "parts": [
+    {
+     "say": "The head of Simula in Python, and the head of the claw in Simula",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "that head in Python",
+         "a": [
+          "class Char(Glyph):"
+         ],
+         "d": "class Char(Glyph):",
+         "code": true,
+         "t": [
+          {
+           "v": "class Glyph(Char):",
+           "say": "In Simula the parent stands in front of the word `Class`. Which of the two names stands in front?"
+          },
+          {
+           "v": "class Char(Glyph)",
+           "say": "Nearly. The head of a Python class ends with a colon."
+          },
+          {
+           "v": "class Char(c):",
+           "say": "`c` is a value for the constructor. Which name stands for the parent?"
+          },
+          {
+           "v": "class Char(Glyph,c):",
+           "say": "In Python the values of the constructor do not stand in the head. What stands in the brackets?"
+          },
+          {
+           "v": "class Char extends Glyph:",
+           "say": "That is the word of Java. Where does Python put the name of the parent?"
+          },
+          {
+           "v": "class Char:",
+           "say": "A head with no parent starts from nothing. Which name stands in front of the word `Class` in Simula?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The head of the claw in Simula** has the parent in front: `Machine Class Claw (label, prizes);` The head without the values in brackets earns the mark too, and so does any spelling of the two values."
+      }
+     ],
+     "why": "In Simula the parent stands in front of the word `Class`. Python puts it in brackets after the child."
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Like that also can?",
+   "marks": 2,
+   "page": 10,
+   "parts": [
+    {
+     "say": "How far the picture of a family fits `class Claw(Machine)`",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "\"The child gets what the parent has.\"",
+         "o": [
+          "fits",
+          "misleads"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A claw object has a label and coins, and runs `insert_coin()`. Where do they come from?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "\"The parent then has it no more.\"",
+         "o": [
+          "fits",
+          "misleads"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "After `Claw` is written, can a plain `Machine` still count its coins?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "\"It passes on to the child's children.\"",
+         "o": [
+          "fits",
+          "misleads"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Question 8 has a child of a child. Whose `insert_coin()` and `get_coins()` does the bumboat run?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "\"A child is not a kind of its parent.\"",
+         "o": [
+          "fits",
+          "misleads"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Say the test sentence of this flat for a claw and a machine. Does the sentence about a daughter agree with it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A claw has what `Machine` has, and `Machine` keeps it: nothing is handed over. The night ride gets `Machine`'s methods through `Ride`. The family picture breaks down at the last line: a daughter is not a kind of mother, and a claw is a kind of machine.",
+     "rule": "One mark for the first two sentences, and one for the last two."
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 10,
+   "parts": [
+    {
+     "say": "A test that the card could fail",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Two statements that test the count:** a coin goes in, and then the count is asked for and printed."
+      },
+      {
+       "pt": "**A result that would show the card wrong:** 0, or an error."
+      }
+     ],
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "claw.insert_coin()",
+        "print(claw.get_coins())"
+       ],
+       "cap": "Two such statements"
+      },
+      {
+       "t": "p",
+       "x": "In Java: `claw.insertCoin();` and `System.out.println(claw.getCoins());` Any test that the card could fail earns the marks, with a result that would mean a fail."
+      }
+     ],
+     "why": "The test prints 1, so the card passes this test. A test that could not fail, such as only making a claw, shows nothing."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "`class Claw(Machine)` copies the lines of `Machine` into `Claw`.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "`class Claw(Machine)` names `Machine` as the parent. Nothing is copied: a claw object runs the lines of `Machine` themselves."
+    }
+   ]
+  },
+  {
+   "say": "The parent's constructor always runs by itself.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The child's constructor calls the parent's. Python runs the parent's by itself only when the child writes no constructor, and Java puts in a call without values, which fails when the parent needs a value."
+    }
+   ]
+  },
+  {
+   "say": "Two classes that share an attribute should be parent and child.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Two classes should be parent and child only when one is a kind of the other."
+    }
+   ]
+  },
+  {
+   "say": "Inheritance is there to make a program shorter.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Inheritance is there to keep what is common in one place, so that a change is made once."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B3.1.5",
+   "label": "#01-05 · Information hiding",
+   "marks": 1,
+   "page": 11,
+   "parts": [
+    {
+     "say": "The lines of `Claw` that change when `__coins` gets a new name inside `Machine`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines of `Claw` that change",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Which line of `Claw` would have to name the attribute? Read line 8: what does it ask for?"
+          },
+          {
+           "v": 2,
+           "say": "Which lines of `Claw` would have to name the attribute? Read line 8: what does it ask for?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "`Claw` never names the attribute, so a new name inside `Machine` changes no line of `Claw`."
+    }
+   ]
+  },
+  {
+   "from": "B3.1.4",
+   "label": "#01-04 · Objects",
+   "marks": 1,
+   "page": 11,
+   "parts": [
+    {
+     "say": "The objects that `claw = Claw(\"M2\", 8)` makes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "objects that it makes",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "The two values that `Machine` sets are kept in the claw object itself, as question 2 showed. Is there a second object for them?"
+          },
+          {
+           "v": 0,
+           "say": "The statement calls a constructor. What does a constructor make?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "One object, a claw, with four values. The lines of `Machine` run on that same object."
+    }
+   ]
+  },
+  {
+   "from": "B3.1.2",
+   "label": "#01-02 · Class boxes",
+   "marks": 1,
+   "page": 11,
+   "parts": [
+    {
+     "say": "The sign of a protected member in a class box",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "a protected member gets",
+         "a": [
+          "#"
+         ],
+         "d": "#",
+         "t": [
+          {
+           "v": "+",
+           "say": "That sign marks a public member. Flat #01-02 shows three signs."
+          },
+          {
+           "v": "-",
+           "say": "That sign marks a private member. Flat #01-02 shows three signs."
+          },
+          {
+           "v": "~",
+           "say": "That sign is not one of the three in flat #01-02."
+          },
+          {
+           "v": "_",
+           "say": "One underscore is how Python writes the name. Which sign stands before the member in a class box?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B1.1.2",
+   "label": "Blk B1 #01-02 · The four big ideas",
+   "marks": 2,
+   "page": 11,
+   "parts": [
+    {
+     "say": "The two big ideas at work when `Machine` was made",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the technician saw the same lines in every listing",
+         "o": [
+          "abstraction",
+          "algorithmic design",
+          "decomposition",
+          "pattern recognition"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Nothing is left out at this step. Lines that repeat from listing to listing are found. Which idea looks for what repeats?"
+          },
+          {
+           "v": 2,
+           "say": "No job is cut into parts at this step. Lines that repeat from listing to listing are found. Which idea looks for what repeats?"
+          },
+          {
+           "v": 1,
+           "say": "No steps are put in order at this step. Lines that repeat from listing to listing are found. Which idea looks for what repeats?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`Machine` keeps only what every machine has",
+         "o": [
+          "abstraction",
+          "algorithmic design",
+          "decomposition",
+          "pattern recognition"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "The finding is done by now. The parent keeps what all the kinds share and leaves the rest to each kind. Which idea leaves detail out?"
+          },
+          {
+           "v": 2,
+           "say": "No job is cut into parts here. The parent keeps what all the kinds share and leaves the rest to each kind. Which idea leaves detail out?"
+          },
+          {
+           "v": 1,
+           "say": "No steps are put in order here. The parent keeps what all the kinds share and leaves the rest to each kind. Which idea leaves detail out?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "On paper the two ideas earn their marks in either order."
+    }
+   ]
+  }
+ ],
+ "hl": true,
+ "relak": [
+  {
+   "say": "Who am I? Three of the family speak",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "\"I hold five values. My own class can name only three of them.\"",
+       "o": [
+        "a claw object",
+        "a ride object",
+        "the class Machine",
+        "the class Claw",
+        "the class NightRide"
+       ],
+       "a": [
+        1
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "Count the values of a claw object in question 2."
+        },
+        {
+         "v": 2,
+         "say": "A class holds no values of its own here. Which of the family is an object?"
+        },
+        {
+         "v": 3,
+         "say": "A class holds no values of its own here. Which of the family is an object?"
+        },
+        {
+         "v": 4,
+         "say": "A class holds no values of its own here. Which of the family is an object?"
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "\"Press my button and you get nothing. My children still cannot count a coin without me.\"",
+       "o": [
+        "a claw object",
+        "a ride object",
+        "the class Machine",
+        "the class Claw",
+        "the class NightRide"
+       ],
+       "a": [
+        2
+       ],
+       "t": [
+        {
+         "v": 3,
+         "say": "Which class returns \"nothing\" from `press()`?"
+        },
+        {
+         "v": 4,
+         "say": "Which class returns \"nothing\" from `press()`?"
+        },
+        {
+         "v": 0,
+         "say": "The speaker has children. Is it a class or an object?"
+        },
+        {
+         "v": 1,
+         "say": "The speaker has children. Is it a class or an object?"
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "\"I wrote one method. Two classes stand above me, one on top of the other.\"",
+       "o": [
+        "a claw object",
+        "a ride object",
+        "the class Machine",
+        "the class Claw",
+        "the class NightRide"
+       ],
+       "a": [
+        4
+       ],
+       "t": [
+        {
+         "v": 3,
+         "say": "Count the classes above `Claw`, and the methods that `Claw` writes."
+        },
+        {
+         "v": 2,
+         "say": "Is any class above `Machine`?"
+        },
+        {
+         "v": 0,
+         "say": "The speaker wrote a method. Is it a class or an object?"
+        },
+        {
+         "v": 1,
+         "say": "The speaker wrote a method. Is it a class or an object?"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "A riddle for the coin phone",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "An open task. One that works: \"I am one of the family, and my button gives no prize and no tune. After a coin I answer with a tone.\""
+    }
+   ]
+  }
+ ]
+}

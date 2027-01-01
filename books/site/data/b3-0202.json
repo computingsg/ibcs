@@ -1,0 +1,3122 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B3.2.2",
+ "door": "B3-0202",
+ "block": "B3",
+ "floor": 2,
+ "flat": 2,
+ "title": "Polymorphism",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  12,
+  17
+ ],
+ "goals": [
+  "trace one call to the method that each object runs",
+  "say what chooses the method: the object’s class, as the line runs",
+  "tell overriding from overloading, in Java and in Python",
+  "explain why a loop need not change when a new kind joins"
+ ],
+ "can": [
+  "trace one call, many objects",
+  "say what chooses the method",
+  "tell overriding from overloading",
+  "explain what a loop gains"
+ ],
+ "marks": {
+  "stairs": 42,
+  "doors": 8,
+  "letters": 4,
+  "flat": 54
+ },
+ "next": "B3.2.3",
+ "agak": [
+  {
+   "say": "The round says `m.press()` to a rocket ride, a claw machine and a massage chair. Methods named `press` that run",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "1",
+        "3",
+        "4"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "The `press()` of `Ride`, of `Claw` and of `Chair`. The table of the first worked example has a column for them."
+  },
+  {
+   "say": "A new kind of machine joins the row next month. Lines of the loop that must change",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "0",
+        "1",
+        "all"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "The new class writes its own `press()`, and only the row gets one more name. Question 11 brings such a kind."
+  },
+  {
+   "say": "A Java class gets two methods of one name: one takes no value, the other takes a number. How many of the two Java keeps",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "0",
+        "1",
+        "2"
+       ],
+       "a": [
+        2
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "Java keeps both and picks one by the arguments of each call. The second worked example calls the name overloaded."
+  }
+ ],
+ "turn": [
+  {
+   "say": "One round: the classes whose lines run, and what a second claw machine changes",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "classes whose lines `m.get_label()` runs",
+       "a": 1,
+       "t": [
+        {
+         "v": 3,
+         "say": "Three objects answer. In how many classes is `get_label` written? Read the listings of flat #02-01."
+        },
+        {
+         "v": 4,
+         "say": "Count the classes that write `get_label`, and not the classes of the family."
+        },
+        {
+         "v": 0,
+         "say": "Each machine gives its label, so some class holds the lines. Which?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "classes whose lines `m.press()` runs",
+       "a": 3,
+       "t": [
+        {
+         "v": 1,
+         "say": "The table of the example has a column for `m.press()`. Count the different classes in it."
+        },
+        {
+         "v": 4,
+         "say": "`Machine` writes a `press()` too. Does any object of this row run it?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "lines 2 to 4 that must change",
+       "a": 0,
+       "t": [
+        {
+         "v": 1,
+         "say": "The new claw needs a place in the row. Is the row made in one of lines 2 to 4?"
+        },
+        {
+         "v": 3,
+         "say": "Read lines 2 to 4. Does any of them name a machine or a kind?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Only line 1, the row, gets one more name. The loop does not change. `get_label()` is written once, in `Machine`. `press()` is written again in `Ride`, in `Claw` and in `Chair`."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 13,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The four turns of the round for `row = [chair, plain, claw, claw]`",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "turn 1: `m` names",
+         "o": [
+          "rocket",
+          "claw",
+          "chair",
+          "plain"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the row from the left. Which name stands at this place?"
+          },
+          {
+           "v": 1,
+           "say": "Read the row from the left. Which name stands at this place?"
+          },
+          {
+           "v": 3,
+           "say": "Read the row from the left. Which name stands at this place?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "turn 1: `m.press()` runs the lines of",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The card has a line for the class of this machine. Does it need the `press()` of `Machine`?"
+          },
+          {
+           "v": 1,
+           "say": "Which machine answered here, and which class is it made from? Only that class and its parent count."
+          },
+          {
+           "v": 2,
+           "say": "Which machine answered here, and which class is it made from? Only that class and its parent count."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "turn 1: line 4 prints",
+         "a": [
+          "m3kneads",
+          "\"m3kneads\"",
+          "'m3kneads'"
+         ],
+         "d": "M3 kneads",
+         "t": [
+          {
+           "v": "m3nocoin",
+           "say": "Line 3 of the loop runs before line 4. What has gone in by then?"
+          },
+          {
+           "v": "\"m3nocoin\"",
+           "say": "Line 3 of the loop runs before line 4. What has gone in by then?"
+          },
+          {
+           "v": "kneads",
+           "say": "Line 4 prints two things. What does `m.get_label()` give?"
+          },
+          {
+           "v": "\"kneads\"",
+           "say": "Line 4 prints two things. What does `m.get_label()` give?"
+          },
+          {
+           "v": "m3nothing",
+           "say": "Which line of the card gives that word? Read the card for the class of this object."
+          },
+          {
+           "v": "\"m3nothing\"",
+           "say": "Which line of the card gives that word? Read the card for the class of this object."
+          },
+          {
+           "v": "m3,kneads",
+           "say": "Nearly. What does `print` put between two values? Read a line of the table in the first worked example."
+          },
+          {
+           "v": "\"m3,kneads\"",
+           "say": "Nearly. What does `print` put between two values? Read a line of the table in the first worked example."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "pick",
+         "l": "turn 2: `m` names",
+         "o": [
+          "rocket",
+          "claw",
+          "chair",
+          "plain"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the row from the left. Which name stands at this place?"
+          },
+          {
+           "v": 1,
+           "say": "Read the row from the left. Which name stands at this place?"
+          },
+          {
+           "v": 2,
+           "say": "Read the row from the left. Which name stands at this place?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "turn 2: `m.press()` runs the lines of",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Read the statement that makes this object. Which class is called there?"
+          },
+          {
+           "v": 2,
+           "say": "Read the statement that makes this object. Which class is called there?"
+          },
+          {
+           "v": 3,
+           "say": "Read the statement that makes this object. Which class is called there?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "turn 2: line 4 prints",
+         "a": [
+          "m0nothing",
+          "\"m0nothing\"",
+          "'m0nothing'"
+         ],
+         "d": "M0 nothing",
+         "t": [
+          {
+           "v": "m0nocoin",
+           "say": "Read the card. Does the answer of this class depend on a coin?"
+          },
+          {
+           "v": "\"m0nocoin\"",
+           "say": "Read the card. Does the answer of this class depend on a coin?"
+          },
+          {
+           "v": "nothing",
+           "say": "Line 4 prints two things. What does `m.get_label()` give?"
+          },
+          {
+           "v": "\"nothing\"",
+           "say": "Line 4 prints two things. What does `m.get_label()` give?"
+          },
+          {
+           "v": "m0kneads",
+           "say": "Read the statement that makes this object. Which line of the card is its line?"
+          },
+          {
+           "v": "\"m0kneads\"",
+           "say": "Read the statement that makes this object. Which line of the card is its line?"
+          },
+          {
+           "v": "m0,nothing",
+           "say": "Nearly. What does `print` put between two values? Read a line of the table in the first worked example."
+          },
+          {
+           "v": "\"m0,nothing\"",
+           "say": "Nearly. What does `print` put between two values? Read a line of the table in the first worked example."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "turn 3: `m` names",
+         "o": [
+          "rocket",
+          "claw",
+          "chair",
+          "plain"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the row from the left. Which name stands at this place?"
+          },
+          {
+           "v": 2,
+           "say": "Read the row from the left. Which name stands at this place?"
+          },
+          {
+           "v": 3,
+           "say": "Read the row from the left. Which name stands at this place?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "turn 3: `m.press()` runs the lines of",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The card has a line for the class of this machine. Does it need the `press()` of `Machine`?"
+          },
+          {
+           "v": 1,
+           "say": "Which machine answered here, and which class is it made from? Only that class and its parent count."
+          },
+          {
+           "v": 3,
+           "say": "Which machine answered here, and which class is it made from? Only that class and its parent count."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "turn 3: line 4 prints",
+         "a": [
+          "m2slip",
+          "\"m2slip\"",
+          "'m2slip'"
+         ],
+         "d": "M2 slip",
+         "t": [
+          {
+           "v": "m2prize",
+           "say": "A prize falls at each third play. Which play of this machine is this one?"
+          },
+          {
+           "v": "\"m2prize\"",
+           "say": "A prize falls at each third play. Which play of this machine is this one?"
+          },
+          {
+           "v": "m2nocoin",
+           "say": "Line 3 of the loop runs before line 4. What has gone in by then?"
+          },
+          {
+           "v": "\"m2nocoin\"",
+           "say": "Line 3 of the loop runs before line 4. What has gone in by then?"
+          },
+          {
+           "v": "slip",
+           "say": "Line 4 prints two things. What does `m.get_label()` give?"
+          },
+          {
+           "v": "\"slip\"",
+           "say": "Line 4 prints two things. What does `m.get_label()` give?"
+          },
+          {
+           "v": "m2,slip",
+           "say": "Nearly. What does `print` put between two values? Read a line of the table in the first worked example."
+          },
+          {
+           "v": "\"m2,slip\"",
+           "say": "Nearly. What does `print` put between two values? Read a line of the table in the first worked example."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "pick",
+         "l": "turn 4: `m` names",
+         "o": [
+          "rocket",
+          "claw",
+          "chair",
+          "plain"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the row from the left. Which name stands at this place?"
+          },
+          {
+           "v": 2,
+           "say": "Read the row from the left. Which name stands at this place?"
+          },
+          {
+           "v": 3,
+           "say": "Read the row from the left. Which name stands at this place?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "turn 4: `m.press()` runs the lines of",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The card has a line for the class of this machine. Does it need the `press()` of `Machine`?"
+          },
+          {
+           "v": 1,
+           "say": "Which machine answered here, and which class is it made from? Only that class and its parent count."
+          },
+          {
+           "v": 3,
+           "say": "Which machine answered here, and which class is it made from? Only that class and its parent count."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "turn 4: line 4 prints",
+         "a": [
+          "m2slip",
+          "\"m2slip\"",
+          "'m2slip'"
+         ],
+         "d": "M2 slip",
+         "t": [
+          {
+           "v": "m2prize",
+           "say": "A prize falls at each third play. Which play of this machine is this one?"
+          },
+          {
+           "v": "\"m2prize\"",
+           "say": "A prize falls at each third play. Which play of this machine is this one?"
+          },
+          {
+           "v": "m2nocoin",
+           "say": "The loop drops a coin at every turn. How many coins has this machine had, and how many plays?"
+          },
+          {
+           "v": "\"m2nocoin\"",
+           "say": "The loop drops a coin at every turn. How many coins has this machine had, and how many plays?"
+          },
+          {
+           "v": "slip",
+           "say": "Line 4 prints two things. What does `m.get_label()` give?"
+          },
+          {
+           "v": "\"slip\"",
+           "say": "Line 4 prints two things. What does `m.get_label()` give?"
+          },
+          {
+           "v": "m2,slip",
+           "say": "Nearly. What does `print` put between two values? Read a line of the table in the first worked example."
+          },
+          {
+           "v": "\"m2,slip\"",
+           "say": "Nearly. What does `print` put between two values? Read a line of the table in the first worked example."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The row names the claw twice, so one object is pressed twice. Its second coin gives its second play, which also slips: the prize comes at each third play. The plain machine answers with the `press()` of `Machine` itself.",
+     "rule": "One mark for turns 1 and 2, and one for turns 3 and 4."
+    },
+    {
+     "say": "The objects that the round pressed, and the classes in which their `press()` methods stand",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "objects",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Four turns. Read the row again: does a name stand in it twice?"
+          },
+          {
+           "v": 2,
+           "say": "Count the different names in the row."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "classes",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Count the different classes in your table, and not the turns."
+          },
+          {
+           "v": 2,
+           "say": "The plain machine ran a `press()` too. Is its class in your count?"
+          },
+          {
+           "v": 1,
+           "say": "Read the third column of your table. How many different classes stand in it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the row",
+   "keeps": "the loop of the round"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 13,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The class that answered each time, and whether polymorphism is at work",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "row 1: the class that gave `slip`",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The card has a line for the class of this machine. Does it need the `press()` of `Machine`?"
+          },
+          {
+           "v": 1,
+           "say": "Which machine answered here, and which class is it made from? Only that class and its parent count."
+          },
+          {
+           "v": 3,
+           "say": "Which machine answered here, and which class is it made from? Only that class and its parent count."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 1: the class that gave `prize`",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The card has a line for the class of this machine. Does it need the `press()` of `Machine`?"
+          },
+          {
+           "v": 1,
+           "say": "Which machine answered here, and which class is it made from? Only that class and its parent count."
+          },
+          {
+           "v": 3,
+           "say": "Which machine answered here, and which class is it made from? Only that class and its parent count."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 1: polymorphism",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Two answers, and how many methods? Compare your two classes."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 2: the class that gave `M1`",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Look for `get_label` in the listing of that class in flat #02-01. If it is not written there, Python looks in the parent."
+          },
+          {
+           "v": 2,
+           "say": "Which machine answered here, and which class is it made from? Only that class and its parent count."
+          },
+          {
+           "v": 3,
+           "say": "Which machine answered here, and which class is it made from? Only that class and its parent count."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 2: the class that gave `M2`",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Look for `get_label` in the listing of that class in flat #02-01. If it is not written there, Python looks in the parent."
+          },
+          {
+           "v": 1,
+           "say": "Which machine answered here, and which class is it made from? Only that class and its parent count."
+          },
+          {
+           "v": 3,
+           "say": "Which machine answered here, and which class is it made from? Only that class and its parent count."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 2: polymorphism",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Two answers, and how many methods? Compare your two classes."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "row 3: the class that gave `Rasa Sayang`",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The card has a line for the class of this machine. Does it need the `press()` of `Machine`?"
+          },
+          {
+           "v": 2,
+           "say": "Which machine answered here, and which class is it made from? Only that class and its parent count."
+          },
+          {
+           "v": 3,
+           "say": "Which machine answered here, and which class is it made from? Only that class and its parent count."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 3: the class that gave `slip`",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The card has a line for the class of this machine. Does it need the `press()` of `Machine`?"
+          },
+          {
+           "v": 1,
+           "say": "Which machine answered here, and which class is it made from? Only that class and its parent count."
+          },
+          {
+           "v": 3,
+           "say": "Which machine answered here, and which class is it made from? Only that class and its parent count."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 3: polymorphism",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "One call, and how many methods? Compare your two classes."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 4: the class that gave 60 seconds",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The rocket got seconds from this call. Which class has a line that adds seconds?"
+          },
+          {
+           "v": 2,
+           "say": "Which machine answered here, and which class is it made from? Only that class and its parent count."
+          },
+          {
+           "v": 3,
+           "say": "Which machine answered here, and which class is it made from? Only that class and its parent count."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 4: the class that gave none",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Look for `insert_coin` in the listing of that class in flat #02-01. If it is not written there, Python looks in the parent."
+          },
+          {
+           "v": 1,
+           "say": "Which machine answered here, and which class is it made from? Only that class and its parent count."
+          },
+          {
+           "v": 3,
+           "say": "Which machine answered here, and which class is it made from? Only that class and its parent count."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 4: polymorphism",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "One call, and how many methods? Compare your two classes."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Row 1: one method, and the answer changed because the object changed (its count of plays). Row 2: one method of `Machine`, and the answers differ because the labels differ. Row 4: the rocket runs the method of `Ride`, and the claw runs the one that it inherits from `Machine`. That is polymorphism too.",
+     "rule": "One mark for rows 1 and 2, and one for rows 3 and 4."
+    },
+    {
+     "say": "What the answers must come from, for polymorphism",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The methods of different classes.** \"Different methods\", \"more than one class\" and \"methods that different classes wrote\" earn the mark too."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "example or non-example",
+   "keeps": "one call, two answers"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Predict",
+   "marks": 3,
+   "page": 13,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "What lines 3 and 6 print",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 3 prints",
+         "a": [
+          "slip",
+          "\"slip\"",
+          "'slip'"
+         ],
+         "d": "slip",
+         "t": [
+          {
+           "v": "nocoin",
+           "say": "Line 2 runs before line 3. What has gone in by then?"
+          },
+          {
+           "v": "\"nocoin\"",
+           "say": "Line 2 runs before line 3. What has gone in by then?"
+          },
+          {
+           "v": "prize",
+           "say": "The claw of line 1 is new. A prize falls at each third play. Which play of this machine is this one?"
+          },
+          {
+           "v": "\"prize\"",
+           "say": "The claw of line 1 is new. A prize falls at each third play. Which play of this machine is this one?"
+          },
+          {
+           "v": "nothing",
+           "say": "Which machine does `m` name at line 3? Read the card for its class."
+          },
+          {
+           "v": "\"nothing\"",
+           "say": "Which machine does `m` name at line 3? Read the card for its class."
+          },
+          {
+           "v": "m2slip",
+           "say": "Line 3 prints one thing only. Read what stands in its brackets."
+          },
+          {
+           "v": "\"m2slip\"",
+           "say": "Line 3 prints one thing only. Read what stands in its brackets."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "line 6 prints",
+         "a": [
+          "nothing",
+          "\"nothing\"",
+          "'nothing'"
+         ],
+         "d": "nothing",
+         "t": [
+          {
+           "v": "slip",
+           "say": "Read line 4. Which class is called there?"
+          },
+          {
+           "v": "\"slip\"",
+           "say": "Read line 4. Which class is called there?"
+          },
+          {
+           "v": "nocoin",
+           "say": "Read the card. Does the answer of this class depend on a coin?"
+          },
+          {
+           "v": "\"nocoin\"",
+           "say": "Read the card. Does the answer of this class depend on a coin?"
+          },
+          {
+           "v": "m0nothing",
+           "say": "Line 6 prints one thing only. Read what stands in its brackets."
+          },
+          {
+           "v": "\"m0nothing\"",
+           "say": "Line 6 prints one thing only. Read what stands in its brackets."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "What differs between lines 3 and 6",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "what differs",
+         "o": [
+          "the name",
+          "Java's type of the name",
+          "the object"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Both lines say `m`. Read line 4: what does it give the name?"
+          },
+          {
+           "v": 1,
+           "say": "Java declares `Machine m` once, in line 1, and line 4 does not declare it again. What does line 4 change?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Whether this is polymorphism, and the classes whose `press()` ran",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "no loop and no list: polymorphism",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "One call, `m.press()`, stands in lines 3 and 6. Count the classes whose `press()` ran."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "classes whose `press()` the two calls ran",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Read lines 1 and 4. Which class is called in each?"
+          },
+          {
+           "v": 3,
+           "say": "Count the classes that are called in the six lines."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The name `m` and, in Java, its type `Machine` are the same in both lines. Only the object changed, and with it the `press()` that ran: first the one of `Claw`, then the one of `Machine`. Polymorphism needs one call and objects of different classes. A loop is only where it is most useful.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the object",
+   "keeps": "the name `m` and the call"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 14,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "What `plain.try_out()` and `claw.try_out()` give",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`plain.try_out()` gives",
+         "a": [
+          "m0:nothing",
+          "\"m0:nothing\"",
+          "'m0:nothing'"
+         ],
+         "d": "M0: nothing",
+         "t": [
+          {
+           "v": "m0nothing",
+           "say": "Read line 3 of `try_out()`. What stands between the label and the answer of the press?"
+          },
+          {
+           "v": "\"m0nothing\"",
+           "say": "Read line 3 of `try_out()`. What stands between the label and the answer of the press?"
+          },
+          {
+           "v": "m0:nocoin",
+           "say": "Read the card. Does the answer of a plain `Machine` depend on a coin?"
+          },
+          {
+           "v": "\"m0:nocoin\"",
+           "say": "Read the card. Does the answer of a plain `Machine` depend on a coin?"
+          },
+          {
+           "v": "nothing",
+           "say": "Line 3 returns more than the answer of the press. What comes first?"
+          },
+          {
+           "v": "\"nothing\"",
+           "say": "Line 3 returns more than the answer of the press. What comes first?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "`claw.try_out()` gives",
+         "a": [
+          "m2:slip",
+          "\"m2:slip\"",
+          "'m2:slip'"
+         ],
+         "d": "M2: slip",
+         "t": [
+          {
+           "v": "m2slip",
+           "say": "Read line 3 of `try_out()`. What stands between the label and the answer of the press?"
+          },
+          {
+           "v": "\"m2slip\"",
+           "say": "Read line 3 of `try_out()`. What stands between the label and the answer of the press?"
+          },
+          {
+           "v": "m2:nothing",
+           "say": "Which line of the card gives that word? And which object runs line 3 here?"
+          },
+          {
+           "v": "\"m2:nothing\"",
+           "say": "Which line of the card gives that word? And which object runs line 3 here?"
+          },
+          {
+           "v": "m2:nocoin",
+           "say": "Line 2 of `try_out()` runs before line 3. What does it do?"
+          },
+          {
+           "v": "\"m2:nocoin\"",
+           "say": "Line 2 of `try_out()` runs before line 3. What does it do?"
+          },
+          {
+           "v": "m2:prize",
+           "say": "The claw is new. A prize falls at each third play. Which play of this machine is this one?"
+          },
+          {
+           "v": "\"m2:prize\"",
+           "say": "The claw is new. A prize falls at each third play. Which play of this machine is this one?"
+          },
+          {
+           "v": "slip",
+           "say": "Line 3 returns more than the answer of the press. What comes first?"
+          },
+          {
+           "v": "\"slip\"",
+           "say": "Line 3 returns more than the answer of the press. What comes first?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "For the rocket: the class whose lines line 2 runs first, and its seconds left after that",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line 2 first runs the lines of",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "`try_out()` stands in `Machine`, and `self` is the rocket here. Where does Python look first for `insert_coin`?"
+          },
+          {
+           "v": 2,
+           "say": "The object is the rocket. Only its class and the parent of that class count."
+          },
+          {
+           "v": 3,
+           "say": "The object is the rocket. Only its class and the parent of that class count."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "its seconds left after that",
+         "a": 60,
+         "t": [
+          {
+           "v": 0,
+           "say": "Seconds are added by a line of one `insert_coin`. In which class does that line stand, and did it run?"
+          },
+          {
+           "v": 120,
+           "say": "One coin went in. Read the last row of the table in question 2."
+          },
+          {
+           "v": 1,
+           "say": "That is the count of its coins. Which attribute holds the seconds left?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The `press()` that line 3 runs",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line 3 runs",
+         "o": [
+          "Machine's, where the line stands",
+          "the object's own"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare with what `claw.try_out()` gave in (a). Which class gives that word?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "`try_out()` stands in `Machine` only, and still its calls go to the object that runs it. For the rocket, `insert_coin()` is the one of `Ride`, which calls the parent's and adds 60 seconds, and `press()` is the one of `Ride`. Where a line stands does not pick the method.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the defining feature",
+   "keeps": "what chooses the method"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 14,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The lines that Python prints, and the turn in which it stops",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines that Python prints",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "A turn that runs to its end prints two lines now. The turn that stops may still print one."
+          },
+          {
+           "v": 4,
+           "say": "Two turns print here, and one of them stops before its end. Which of its lines has run by then?"
+          },
+          {
+           "v": 1,
+           "say": "The claw comes first in this row. How many lines does its turn print?"
+          },
+          {
+           "v": 6,
+           "say": "The loop does not reach its end. Which object of the row has no `get_prizes()`?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "it stops in turn",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Turn 1 presses the claw. Does a claw have `get_prizes()`?"
+          },
+          {
+           "v": 3,
+           "say": "Read the row from the left. Which is the first object with no `get_prizes()`?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The class that decides what a line may ask for through the name `m`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "only what this class has",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Java refuses even a row of claws only. Which type does Java's loop give the name `m`? Read line 2 of Java's round."
+          },
+          {
+           "v": 1,
+           "say": "Which type does Java's loop give the name `m`? Read line 2 of Java's round."
+          },
+          {
+           "v": 3,
+           "say": "Which type does Java's loop give the name `m`? Read line 2 of Java's round."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "What a cast changes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a cast changes",
+         "o": [
+          "the object that m names, into a claw",
+          "what the name may be asked"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "After the cast the program still stops at the ride. Would it stop there if the ride had become a claw?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "With the test above the fifth line: the turns in which the prizes are printed",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "turns, of the 3",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "The fifth line runs only when the test is true. For how many objects of this row is it true?"
+          },
+          {
+           "v": 2,
+           "say": "Count the claws in this row."
+          },
+          {
+           "v": 0,
+           "say": "Is any object of this row a `Claw`?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "Turn 1 prints \"M2 slip\" and \"8\". Turn 2 prints \"M1 Rasa Sayang\" and then stops: a ride has no `get_prizes()`. Python finds that out as the line runs. Java finds it out before: `m` has the type `Machine`, and `Machine` has no `getPrizes()`. The cast changes only what Java lets the name be asked. The object stays a ride, so the program stops in turn 2 all the same. The test in (d) lets the fifth line run for the claw only."
+    }
+   ],
+   "tag": "what is asked",
+   "keeps": "the row and the name `m`",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 14,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "What Python prints, and the statement at which it stops",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Python prints",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "Statement 2 hands in a number. Which `def` takes a number?"
+          },
+          {
+           "v": 0,
+           "say": "Statement 3 prints the coins. What went in at statement 2?"
+          },
+          {
+           "v": 4,
+           "say": "One line is printed before Python stops. What has gone in when statement 3 runs?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "it stops at statement",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "Statement 2 hands in one value. Read the message: is a value missing, or is there one too many?"
+          },
+          {
+           "v": 5,
+           "say": "Python stops at the call that it cannot make. Which statement calls without a value?"
+          },
+          {
+           "v": 3,
+           "say": "Statement 3 only prints. Which statement calls `insert_coin` without a value?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The methods named `insert_coin` in the class, and what the second `def` does to the first",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "methods named `insert_coin` in the class",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Read the end of Python's message in (a). If the class had both methods, would a call without a value fail?"
+          },
+          {
+           "v": 0,
+           "say": "Statement 2 worked, so a method answered it."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the second `def` does this to the first",
+         "a": [
+          "replaces",
+          "replaced",
+          "overwrites",
+          "takestheplaceof",
+          "replace",
+          "replacesit",
+          "hasreplaced",
+          "overwrite",
+          "overwrote",
+          "overwritesit",
+          "hasoverwritten",
+          "takesitsplace"
+         ],
+         "d": "replaces",
+         "t": [
+          {
+           "v": "overrides",
+           "say": "To override is what a child class does to a method of its parent. These two stand in one class. Which plain word fits?"
+          },
+          {
+           "v": "overloads",
+           "say": "Java overloads. Read the end of Python's message in (a). Is Python still using the first `def` there?"
+          },
+          {
+           "v": "follows",
+           "say": "It follows it on the page, yes. Read the end of Python's message in (a). Is Python still using the first `def` there?"
+          },
+          {
+           "v": "joins",
+           "say": "Read the end of Python's message in (a). Is Python still using the first `def` there?"
+          },
+          {
+           "v": "addsto",
+           "say": "Read the end of Python's message in (a). Is Python still using the first `def` there?"
+          },
+          {
+           "v": "deletes",
+           "say": "Nearly. Which word says that one thing comes in the place of another?"
+          },
+          {
+           "v": "removes",
+           "say": "Nearly. Which word says that one thing comes in the place of another?"
+          },
+          {
+           "v": "erases",
+           "say": "Nearly. Which word says that one thing comes in the place of another?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "What the same statements print in Java, with its two methods",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Java prints first",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "Statement 2 hands in the number 3. Which of Java's two methods takes a number?"
+          },
+          {
+           "v": 4,
+           "say": "Statement 3 prints before statement 4 runs."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "and then",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Statement 4 hands in no number. Which of Java's two methods takes no value, and what does it add?"
+          },
+          {
+           "v": 6,
+           "say": "Statement 4 hands in no number. Which of the two methods runs then?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "A `def` is a statement that binds a name. The second `def` binds `insert_coin` again, so the class has one method, the one with `n`. The call with 3 works. The call without a value has nothing for `n`. Java keeps both methods and picks by the arguments."
+    }
+   ],
+   "tag": "the level of detail",
+   "keeps": "the calls, with and without 3"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 14,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The class of the `press()` that answered",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the `press()` that answered stands in",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "Read the card. What does the `press()` of `Chair` give after a coin?"
+          },
+          {
+           "v": 1,
+           "say": "The machine is a chair. Only its class and the parent of that class count."
+          },
+          {
+           "v": 2,
+           "say": "The machine is a chair. Only its class and the parent of that class count."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The faulty line of `Chair`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the faulty line",
+         "a": [
+          "def pres(self):",
+          "def pess(self):",
+          "def prss(self):",
+          "def ress(self):",
+          "public String pres(){",
+          "public String pess(){",
+          "public String prss(){",
+          "public String ress(){",
+          "public String pess()",
+          "public String pres()",
+          "public String prss()",
+          "public String ress()",
+          "def pess(self)",
+          "def pres(self)",
+          "def prss(self)",
+          "def ress(self)"
+         ],
+         "d": "def pres(self):",
+         "code": true,
+         "t": [
+          {
+           "v": "def press(self):",
+           "say": "That line has every letter. Which letter can go missing so that `Chair` has no `press()` any more?"
+          },
+          {
+           "v": "def press(self)",
+           "say": "That line has every letter. Which letter can go missing so that `Chair` has no `press()` any more?"
+          },
+          {
+           "v": "public String press(){",
+           "say": "That line has every letter. Which letter can go missing so that `Chair` has no `press()` any more?"
+          },
+          {
+           "v": "public String press()",
+           "say": "That line has every letter. Which letter can go missing so that `Chair` has no `press()` any more?"
+          },
+          {
+           "v": "class Chair(Machine):",
+           "say": "That head has every letter. Which line of `Chair` decides whether the class has a method named `press`?"
+          },
+          {
+           "v": "return\"kneds\"",
+           "say": "Then the line of the round would read `M3 kneds`. Which line of `Chair` decides whether the class has a method named `press`?"
+          },
+          {
+           "v": "def pres():",
+           "say": "The method still takes `self`. Only one letter is lost."
+          },
+          {
+           "v": "pres",
+           "say": "Write the whole line, as it stands in the class."
+          },
+          {
+           "v": "pres()",
+           "say": "Write the whole line, as it stands in the class."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Any one letter of `press` may be the lost one: `def pess(self):`, `def prss(self):` and `def ress(self):` earn the mark too. So does the head in Java, `public String pres() {`. A missing colon or brace costs no mark. On paper, any name that is no longer `press` earns it.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "What Python said before the round ran, and what Java would have done",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Java would have refused to compile the class:** the method under `@Override` replaces none of the parent's.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "before the round ran, Python said",
+         "o": [
+          "nothing",
+          "a warning",
+          "an error message"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Python reads a `def` with a new name as one more method. Does it compare the name with the names in the parent?"
+          },
+          {
+           "v": 2,
+           "say": "The round ran and printed a line for the chair. Would it have run after an error message?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The card says that only a plain `Machine` answers \"nothing\". So the chair ran the `press()` of `Machine`, which means that `Chair` no longer has a method of that name. Python took the misspelt method as a new one. Java, asked by `@Override` to check, says: method does not override or implement a method from a supertype.",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "the loop and the coin",
+   "bug": true
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 15,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Python with the short loop: the lines that it prints, and the last one",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines that it prints",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "The short loop calls `press()` only. Does a torch have that method?"
+          },
+          {
+           "v": 0,
+           "say": "The short loop drops no coin. Does a machine still answer a press then?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the last line",
+         "a": [
+          "light",
+          "\"light\"",
+          "'light'"
+         ],
+         "d": "light",
+         "t": [
+          {
+           "v": "nocoin",
+           "say": "The last object of the row is no machine. Read the three lines of its class."
+          },
+          {
+           "v": "\"nocoin\"",
+           "say": "The last object of the row is no machine. Read the three lines of its class."
+          },
+          {
+           "v": "nothing",
+           "say": "The torch has no parent. Read the three lines of its class."
+          },
+          {
+           "v": "\"nothing\"",
+           "say": "The torch has no parent. Read the three lines of its class."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Python with the loop of the round: the lines that it prints, and what the torch lacks",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines that it prints",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "The loop of the round calls three methods. Does a torch have all three?"
+          },
+          {
+           "v": 0,
+           "say": "The two machines come first in the row. Do their turns run?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the torch has no",
+         "a": [
+          "insert_coin()",
+          "insert_coin",
+          "insertCoin()",
+          "insertCoin",
+          "insert_coin()method",
+          "method insert_coin()",
+          "method named insert_coin()",
+          "insert_coin method",
+          "method insert_coin",
+          "method named insert_coin",
+          "insertCoin()method",
+          "method insertCoin()",
+          "method named insertCoin()",
+          "insertCoin method",
+          "method insertCoin",
+          "method named insertCoin"
+         ],
+         "d": "insert_coin()",
+         "code": true,
+         "t": [
+          {
+           "v": "get_label()",
+           "say": "A torch has no such method, true. Python looks for a method as each line runs. Which call of the loop comes first in a turn?"
+          },
+          {
+           "v": "get_label",
+           "say": "A torch has no such method, true. Python looks for a method as each line runs. Which call of the loop comes first in a turn?"
+          },
+          {
+           "v": "press()",
+           "say": "Read the class `Torch`. Which method does it write?"
+          },
+          {
+           "v": "press",
+           "say": "Read the class `Torch`. Which method does it write?"
+          },
+          {
+           "v": "coin",
+           "say": "Nearly. Python looks for a method as each line runs. Which call of the loop comes first in a turn?"
+          },
+          {
+           "v": "label",
+           "say": "A torch has no label, true. Python looks for a method as each line runs. Which call of the loop comes first in a turn?"
+          },
+          {
+           "v": "parent",
+           "say": "No parent is asked for. Python looks for a method as each line runs. Which call of the loop comes first in a turn?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "What an object must be, to stand in Java's row",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A kind of `Machine`:** an object of `Machine` or of one of its child classes. \"A `Machine`\" earns the mark too."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "What Python asks of the object, and whether this is polymorphism",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Python asks only that the object has a method named `press`.**",
+       "f": [
+        {
+         "k": "pick",
+         "l": "a ride and a torch answer one call: polymorphism",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "One call, and the `press()` of two classes answers it. Is a shared parent among the needs that question 2 found?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "In (a) no coin goes in, so the two machines answer \"no coin\" and the torch answers \"light\": one call, the `press()` of three classes. Python looks for the method in the object as the line runs. Java checks the row before the run, and `Torch` is no kind of `Machine`. The loop of the round also needs `insert_coin()` and `get_label()`, which a torch does not have."
+    }
+   ],
+   "tag": "the borderline case",
+   "keeps": "the loop and the call"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Compare",
+   "marks": 3,
+   "page": 15,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The table: photo day and line dancing beside the round",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Photo day, who answers it:** each row of the class.",
+       "f": [
+        {
+         "k": "text",
+         "l": "photo day: the one call",
+         "a": [
+          "ready!",
+          "\"ready!\"",
+          "'ready!'",
+          "ready",
+          "\"ready\"",
+          "'ready'"
+         ],
+         "d": "\"ready!\"",
+         "t": [
+          {
+           "v": "stepright!",
+           "say": "That call belongs to the plaza. What does the photographer call?"
+          },
+          {
+           "v": "\"stepright!\"",
+           "say": "That call belongs to the plaza. What does the photographer call?"
+          },
+          {
+           "v": "stepright",
+           "say": "That call belongs to the plaza. What does the photographer call?"
+          },
+          {
+           "v": "\"stepright\"",
+           "say": "That call belongs to the plaza. What does the photographer call?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "photo day: ways of answering",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "One call. Look at what each row does when it comes."
+          },
+          {
+           "v": 2,
+           "say": "Count the rows of the photo, and what each of them does."
+          },
+          {
+           "v": 40,
+           "say": "That number belongs to the plaza. Count the rows of the photo."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Line dancing, who answers it:** each dancer.",
+       "f": [
+        {
+         "k": "text",
+         "l": "line dancing: the one call",
+         "a": [
+          "stepright!",
+          "\"stepright!\"",
+          "'stepright!'",
+          "stepright",
+          "\"stepright\"",
+          "'stepright'"
+         ],
+         "d": "\"step right!\"",
+         "t": [
+          {
+           "v": "ready!",
+           "say": "That call belongs to the photo. What does the leader of the dance call?"
+          },
+          {
+           "v": "\"ready!\"",
+           "say": "That call belongs to the photo. What does the leader of the dance call?"
+          },
+          {
+           "v": "ready",
+           "say": "That call belongs to the photo. What does the leader of the dance call?"
+          },
+          {
+           "v": "\"ready\"",
+           "say": "That call belongs to the photo. What does the leader of the dance call?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "line dancing: ways of answering",
+         "a": 1,
+         "t": [
+          {
+           "v": 40,
+           "say": "Forty dancers answer. How many different steps do they take?"
+          },
+          {
+           "v": 3,
+           "say": "That number belongs to the photo. How many different steps do the dancers take?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Photo day is polymorphism: one call, and each row answers in its own way. Line dancing is one method shared by all."
+    },
+    {
+     "say": "Which of the two is like `m.get_label()` in the round, and why",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**With a reason:** every dancer answers the call in the same way, as every machine answers `get_label()` with the one method of `Machine`.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "like `m.get_label()` in the round",
+         "o": [
+          "photo day",
+          "line dancing"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many classes answer `m.get_label()` in the round? In which of the two does everybody answer in one way?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the setting",
+   "keeps": "one call to many"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Translate",
+   "marks": 4,
+   "page": 15,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "`RayaCard`, written in Java",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The head** names the parent: `class RayaCard extends GreetingCard {`"
+      },
+      {
+       "pt": "**`greet(String name)`** is written again, with its line: `return \"Selamat Hari Raya, \" + name;` The mark does not need `@Override`."
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "class RayaCard extends GreetingCard {",
+        "    @Override",
+        "    public String greet(String name) {",
+        "        return \"Selamat Hari Raya, \" + name;",
+        "    }",
+        "}"
+       ],
+       "cap": "A model answer"
+      }
+     ]
+    },
+    {
+     "say": "What `new RayaCard().greet()` gives with your class",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "it gives",
+         "a": [
+          "selamathariraya,friend",
+          "\"selamathariraya,friend\"",
+          "'selamathariraya,friend'"
+         ],
+         "d": "Selamat Hari Raya, friend",
+         "t": [
+          {
+           "v": "bestwishes,friend",
+           "say": "The line of `greet()` calls `greet(\"friend\")` on the same object. From which class is that object made?"
+          },
+          {
+           "v": "\"bestwishes,friend\"",
+           "say": "The line of `greet()` calls `greet(\"friend\")` on the same object. From which class is that object made?"
+          },
+          {
+           "v": "selamatharirayafriend",
+           "say": "Nearly. Copy the text of the return line with its comma."
+          },
+          {
+           "v": "\"selamatharirayafriend\"",
+           "say": "Nearly. Copy the text of the return line with its comma."
+          },
+          {
+           "v": "selamathariraya,",
+           "say": "The method `greet()` hands on a name. Read its line."
+          },
+          {
+           "v": "\"selamathariraya,\"",
+           "say": "The method `greet()` hands on a name. Read its line."
+          },
+          {
+           "v": "selamathariraya",
+           "say": "The method `greet()` hands on a name. Read its line."
+          },
+          {
+           "v": "\"selamathariraya\"",
+           "say": "The method `greet()` hands on a name. Read its line."
+          },
+          {
+           "v": "selamathariraya,name",
+           "say": "The method `greet()` hands on a name. Read its line."
+          },
+          {
+           "v": "\"selamathariraya,name\"",
+           "say": "The method `greet()` hands on a name. Read its line."
+          },
+          {
+           "v": "anerror",
+           "say": "`RayaCard` inherits `greet()` from `GreetingCard`. What does its line call?"
+          },
+          {
+           "v": "\"anerror\"",
+           "say": "`RayaCard` inherits `greet()` from `GreetingCard`. What does its line call?"
+          },
+          {
+           "v": "error",
+           "say": "`RayaCard` inherits `greet()` from `GreetingCard`. What does its line call?"
+          },
+          {
+           "v": "\"error\"",
+           "say": "`RayaCard` inherits `greet()` from `GreetingCard`. What does its line call?"
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "How each of the two methods was picked",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Java picked `greet()` before the run, by the",
+         "o": [
+          "arguments",
+          "name",
+          "object",
+          "return type"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Before the run, Java reads only the text of the call. What can it see there?"
+          },
+          {
+           "v": 1,
+           "say": "The two methods of `GreetingCard` have one name and one return type. What differs between a call of the one and a call of the other?"
+          },
+          {
+           "v": 3,
+           "say": "The two methods of `GreetingCard` have one name and one return type. What differs between a call of the one and a call of the other?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the call inside it ran the lines of",
+         "o": [
+          "GreetingCard",
+          "RayaCard"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The line of `greet()` calls `greet(\"friend\")` on the same object. From which class is that object made?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "picked as the line ran, by the",
+         "o": [
+          "arguments",
+          "name",
+          "object",
+          "return type"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Both classes have a `greet(String name)`, and the call hands one text to it. What can differ as the line runs?"
+          },
+          {
+           "v": 1,
+           "say": "The method has one name in both classes. What can differ as the line runs?"
+          },
+          {
+           "v": 3,
+           "say": "Both methods return a `String`. What can differ as the line runs?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "`RayaCard` overrides only `greet(String name)`. It inherits `greet()`, whose line calls `greet(\"friend\")` on the same object, and that call runs the method of `RayaCard`. So one call shows both kinds: overloading picks `greet()` by the arguments before the run, and overriding picks the lines of `RayaCard` as the line runs."
+    }
+   ],
+   "tag": "the language",
+   "keeps": "both kinds of polymorphism"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 9,
+   "page": 16,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The subclass `Dryer`, constructed",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**The head** names the superclass `Machine`."
+      },
+      {
+       "pt": "**The constructor** passes the label to the superclass, and sets `hot` to false."
+      },
+      {
+       "pt": "**`press()` returns \"no coin\"** while no coin has gone in."
+      },
+      {
+       "pt": "**Each press after that changes `hot`,** and returns \"hot\" or \"cool\"."
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "uml",
+       "items": [
+        {
+         "k": "diagram",
+         "rows": [
+          [
+           "Machine"
+          ],
+          [
+           "Dryer"
+          ]
+         ],
+         "boxes": {
+          "Machine": {
+           "name": "Machine",
+           "abstract": false,
+           "attrs": [],
+           "ops": [],
+           "bare": true
+          },
+          "Dryer": {
+           "name": "Dryer",
+           "abstract": false,
+           "attrs": [
+            {
+             "sign": "-",
+             "text": "hot : boolean",
+             "static": false
+            }
+           ],
+           "ops": [
+            {
+             "sign": "+",
+             "text": "Dryer(label : String)",
+             "static": false
+            },
+            {
+             "sign": "+",
+             "text": "press() : String",
+             "static": false
+            }
+           ]
+          }
+         },
+         "links": [
+          {
+           "kind": "inherits",
+           "from": "Dryer",
+           "to": "Machine"
+          }
+         ],
+         "cap": "The diagram of the question"
+        }
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "class Dryer(Machine):",
+        "    def __init__(self, label):",
+        "        super().__init__(label)",
+        "        self.__hot = False",
+        "",
+        "    def press(self):",
+        "        if self.get_coins() == 0:",
+        "            return \"no coin\"",
+        "        self.__hot = not self.__hot",
+        "        if self.__hot:",
+        "            return \"hot\"",
+        "        return \"cool\""
+       ],
+       "cap": "A model answer in Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "class Dryer extends Machine {",
+        "    private boolean hot;",
+        "",
+        "    public Dryer(String label) {",
+        "        super(label);",
+        "        this.hot = false;",
+        "    }",
+        "",
+        "    @Override",
+        "    public String press() {",
+        "        if (getCoins() == 0) {",
+        "            return \"no coin\";",
+        "        }",
+        "        hot = !hot;",
+        "        if (hot) {",
+        "            return \"hot\";",
+        "        }",
+        "        return \"cool\";",
+        "    }",
+        "}"
+       ],
+       "cap": "The same in Java"
+      },
+      {
+       "t": "p",
+       "x": "Other ways to write (a) earn the marks when they run the same, such as a count of presses in place of the boolean."
+      }
+     ],
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The three lines that the round prints for `row = [dryer, claw, dryer]`",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 1",
+         "a": [
+          "m10hot",
+          "\"m10hot\"",
+          "'m10hot'"
+         ],
+         "d": "M10 hot",
+         "t": [
+          {
+           "v": "m10nocoin",
+           "say": "Line 3 of the loop runs before line 4. What has gone in by then?"
+          },
+          {
+           "v": "\"m10nocoin\"",
+           "say": "Line 3 of the loop runs before line 4. What has gone in by then?"
+          },
+          {
+           "v": "m10cool",
+           "say": "The dryer is new, and its coin has gone in. Which word does its first press give?"
+          },
+          {
+           "v": "\"m10cool\"",
+           "say": "The dryer is new, and its coin has gone in. Which word does its first press give?"
+          },
+          {
+           "v": "hot",
+           "say": "Line 4 prints two things. What does `m.get_label()` give?"
+          },
+          {
+           "v": "\"hot\"",
+           "say": "Line 4 prints two things. What does `m.get_label()` give?"
+          },
+          {
+           "v": "m10,hot",
+           "say": "Nearly. What does `print` put between two values? Read a line of the table in the first worked example."
+          },
+          {
+           "v": "\"m10,hot\"",
+           "say": "Nearly. What does `print` put between two values? Read a line of the table in the first worked example."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "line 2",
+         "a": [
+          "m2slip",
+          "\"m2slip\"",
+          "'m2slip'"
+         ],
+         "d": "M2 slip",
+         "t": [
+          {
+           "v": "m2prize",
+           "say": "The claw is new. A prize falls at each third play. Which play of this machine is this one?"
+          },
+          {
+           "v": "\"m2prize\"",
+           "say": "The claw is new. A prize falls at each third play. Which play of this machine is this one?"
+          },
+          {
+           "v": "m2nocoin",
+           "say": "Line 3 of the loop runs before line 4. What has gone in by then?"
+          },
+          {
+           "v": "\"m2nocoin\"",
+           "say": "Line 3 of the loop runs before line 4. What has gone in by then?"
+          },
+          {
+           "v": "slip",
+           "say": "Line 4 prints two things. What does `m.get_label()` give?"
+          },
+          {
+           "v": "\"slip\"",
+           "say": "Line 4 prints two things. What does `m.get_label()` give?"
+          },
+          {
+           "v": "m2,slip",
+           "say": "Nearly. What does `print` put between two values? Read a line of the table in the first worked example."
+          },
+          {
+           "v": "\"m2,slip\"",
+           "say": "Nearly. What does `print` put between two values? Read a line of the table in the first worked example."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 3",
+         "a": [
+          "m10cool",
+          "\"m10cool\"",
+          "'m10cool'"
+         ],
+         "d": "M10 cool",
+         "t": [
+          {
+           "v": "m10hot",
+           "say": "Read the row again. Is this the first press of this object?"
+          },
+          {
+           "v": "\"m10hot\"",
+           "say": "Read the row again. Is this the first press of this object?"
+          },
+          {
+           "v": "m10nocoin",
+           "say": "The loop drops a coin at every turn. Has this object had one?"
+          },
+          {
+           "v": "\"m10nocoin\"",
+           "say": "The loop drops a coin at every turn. Has this object had one?"
+          },
+          {
+           "v": "cool",
+           "say": "Line 4 prints two things. What does `m.get_label()` give?"
+          },
+          {
+           "v": "\"cool\"",
+           "say": "Line 4 prints two things. What does `m.get_label()` give?"
+          },
+          {
+           "v": "m10,cool",
+           "say": "Nearly. What does `print` put between two values? Read a line of the table in the first worked example."
+          },
+          {
+           "v": "\"m10,cool\"",
+           "say": "Nearly. What does `print` put between two values? Read a line of the table in the first worked example."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "In (b) the row names one dryer twice. One coin goes in at each turn, and the same object is pressed twice: \"hot\", then \"cool\". Two answers from one method are a matter of the object's state, as with the claw in question 2.",
+     "rule": "One mark for the first two lines, and one for the third.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "How the loop can press a dryer without a change",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**`Dryer` is a subclass of `Machine`,** so a dryer may stand in the row and be named by `m`."
+      },
+      {
+       "pt": "**`Dryer` overrides `press()`.**"
+      },
+      {
+       "pt": "**The call `m.press()` runs the method of the class of the object that `m` names,** chosen as the line runs (dynamic polymorphism), so the loop need not know the kind."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1,
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 16,
+   "parts": [
+    {
+     "say": "Three coins in one go: what Java does for the rocket, and why Python stops",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Java: coins of the rocket",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "Java picked the method by its argument, the 3. Which of the two methods of the second worked example takes a number?"
+          },
+          {
+           "v": 0,
+           "say": "Java picked the method by its argument, the 3. Which of the two methods of the second worked example takes a number?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Java: seconds left",
+         "a": 0,
+         "t": [
+          {
+           "v": 60,
+           "say": "Seconds are added by the `insertCoin()` that `Ride` writes. Is that the method that Java picked for a call with a number?"
+          },
+          {
+           "v": 180,
+           "say": "Seconds are added by the `insertCoin()` that `Ride` writes. Is that the method that Java picked for a call with a number?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the method that ran stands in the class",
+         "o": [
+          "Machine",
+          "Ride",
+          "Claw",
+          "Chair"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "`Ride` overrides only the method without a number. Where does Java find a method for a call with a number?"
+          },
+          {
+           "v": 2,
+           "say": "The object is the rocket. Only its class and the parent of that class count."
+          },
+          {
+           "v": 3,
+           "say": "The object is the rocket. Only its class and the parent of that class count."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Python stops because the `insert_coin` of `Ride` takes no number:** it has no place for a value."
+      }
+     ],
+     "why": "Java picks `insertCoin(int)` by the argument. `Ride` overrides only `insertCoin()`, so the method of `Machine` runs: three coins are counted and no second is added, and the ride then says \"no coin\". In Python the method of `Ride` replaces the parent's for every call, and it has no place for the 3."
+    }
+   ]
+  },
+  {
+   "door": 4,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 16,
+   "parts": [
+    {
+     "say": "The new commands for the dryer, and what every new class must keep the same",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "new commands that he had to learn",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "He starts the round and reads its lines. Did the way to start it change when the dryer joined?"
+          },
+          {
+           "v": 2,
+           "say": "He starts the round and reads its lines. Did the way to start it change when the dryer joined?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The name of the method, `press()`,** with nothing to pass in and a text as its answer, in a class that is a kind of `Machine`. The name alone earns the mark."
+      }
+     ],
+     "why": "The user sees one command for every kind. That holds only while every new class keeps to what the parent promises."
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 17,
+   "parts": [
+    {
+     "say": "The marks that the answer earns, and a better answer",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "marks earned, of 3",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the three points of the scheme again. Does the answer state one of them?"
+          },
+          {
+           "v": 2,
+           "say": "The answer says that one call is used for every machine. Does it say what runs, or what decides?"
+          },
+          {
+           "v": 3,
+           "say": "The answer says that one call is used for every machine. Does it say what runs, or what decides?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Your answer adds** that the call runs different methods."
+      },
+      {
+       "pt": "**It also adds** that the class of the object decides which."
+      }
+     ],
+     "show": [
+      {
+       "t": "p",
+       "x": "A better answer: \"Polymorphism is when one call, such as `m.press()`, runs different methods: the class of the object that gets the call decides which.\""
+      }
+     ],
+     "why": "The candidate states the one call and nothing else."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "Polymorphism means that a child class inherits the methods of its parent.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "That is inheritance. Polymorphism means that one call runs different methods, and the class of each object picks its own."
+    }
+   ]
+  },
+  {
+   "say": "The type of the name decides which `press()` runs.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The object that the name names decides which `press()` runs. In Java the type of the name decides only what may be asked."
+    }
+   ]
+  },
+  {
+   "say": "A good loop asks each object for its kind before it calls a method.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A good loop calls the method and lets each object answer in its own way. It need not know the kinds."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B3.2.1",
+   "label": "#02-01 · Inheritance",
+   "marks": 1,
+   "page": 17,
+   "parts": [
+    {
+     "say": "Whether `Claw` overrides anything with `get_prizes()`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "does `Claw` override anything with it",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "To override is to write again a method that the parent has. Which method of `Machine` would this one write again?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "`Claw` adds `get_prizes()`. To override is to write again a method that the parent has."
+    }
+   ]
+  },
+  {
+   "from": "B3.1.3",
+   "label": "#01-03 · Static members",
+   "marks": 1,
+   "page": 17,
+   "parts": [
+    {
+     "say": "When the method is picked, in static polymorphism",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the method is picked … the program runs",
+         "o": [
+          "before",
+          "while",
+          "after"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "That is the dynamic kind. Which kind does Java settle when it compiles the program?"
+          },
+          {
+           "v": 2,
+           "say": "A method must be picked by the time it is called. Which kind does Java settle when it compiles the program?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "\"Static\" here means at compile time."
+    }
+   ]
+  },
+  {
+   "from": "B2.2.2",
+   "label": "Blk B2 #02-02 · Lists",
+   "marks": 1,
+   "page": 17,
+   "parts": [
+    {
+     "say": "The index that holds the chair after `row.remove(claw)`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "index of the chair",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "A list leaves no gap. What happens to the items that stand after the one that is removed?"
+          },
+          {
+           "v": 0,
+           "say": "The rocket still stands first. Count from 0."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The list closes up, so the chair moves from index 2 to index 1."
+    }
+   ]
+  },
+  {
+   "from": "A1.4.1",
+   "label": "Blk A1 #04-01 · Compilers and interpreters",
+   "marks": 1,
+   "page": 17,
+   "parts": [
+    {
+     "say": "The language in which the lines above the call still run",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the lines above it still run in",
+         "o": [
+          "Python",
+          "Java"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Java's compiler reads the whole program before a line runs. What does it do when it meets a call that fits no method?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Python runs line by line and stops only at the call. Java's compiler reads the whole program first and refuses it, so no line runs."
+    }
+   ]
+  }
+ ],
+ "hl": true
+}
