@@ -624,7 +624,7 @@
       })); })));
       add(box, el('div', 'tbl', t));
     } else if (b.t === 'ul') {
-      add(box, el('ul', 'hand', b.items.map(function (x) { return el('li', '', rich(x)); })));
+      add(box, el('ul', plain ? 'stemp' : 'hand', b.items.map(function (x) { return el('li', '', rich(x)); })));
     } else if (b.t === 'chart') {
       add(box, flowcharts(b));
     } else if (b.t === 'uml') {

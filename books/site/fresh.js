@@ -203,7 +203,7 @@
   // forms: every way of typing the answer. strict: capital letters and spaces count, when the answer has any
   function words(l, forms, wrong, shown, strict) {
     var exact = !!strict && forms.some(function (a) { return loose(a) !== tidy(a); }), form = exact ? tidy : loose;
-    var f = text(l, forms.map(form), (wrong || []).map(function (w) { return w && w[0] === tidy(w[0]) ? [form(w[0]), w[1]] : null; }), String(shown).replace(/^-(?=\d)/, MINUS));
+    var f = text(l, forms.map(form), (wrong || []).map(function (w) { var v = w ? String(w[0]) : ''; return v && v === tidy(v) ? [form(v), w[1]] : null; }), String(shown).replace(/^-(?=\d)/, MINUS));
     if (exact) f.exact = true;
     return f;
   }

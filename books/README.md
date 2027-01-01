@@ -6,9 +6,9 @@ estate, and a learner practises it by changing one thing at a time and by lookin
 points of view.
 
 **What exists today:** a blueprint of all 112 flats, the design of the pages, the booklets of the five
-floors of Blk B2, of floor 01 of Blk B1 and of floor 01 of Blk B3, two typeset samples, and the pages on the
-site that mark all seven. Every flat of Blk B1 and Blk B2 has fresh questions there as well, and floor 04 of
-Blk B2 has two labs.
+floors of Blk B2, of floor 01 of Blk B1 and of both floors of Blk B3, two typeset samples, and the pages on
+the site that mark them all. Every flat of Blk B1, Blk B2 and Blk B3 has fresh questions there as well, and
+floor 04 of Blk B2 has two labs.
 
 - [Blk B1, floor 01: Approaches](booklets/same-same-but-different-blk-b1-floor-01.pdf): 37 pages. Four flats
   (B1.1.1 writing a problem specification, B1.1.2 the four big ideas of computational thinking and B1.1.3
@@ -50,7 +50,14 @@ Blk B2 has two labs.
   for each of the six, and the same front and last pages. The flats and the party are 32 pages of practice, on
   one paper for both levels. Every class is printed in Python and in Java, and its class box is read off the
   printed code by `code/uml_model.py`. Its pages on the site mark the book: they draw the class boxes and read
-  a typed line of one (`site/uml.js`).
+  a typed line of one (`site/uml.js`). All five of its flats have fresh questions as well.
+- [Blk B3, floor 02: Many classes](booklets/same-same-but-different-blk-b3-floor-02.pdf): 46 pages, all HL. Five
+  flats (B3.2.1 inheritance and B3.2.5 design patterns in eight pages each, B3.2.2 polymorphism, B3.2.3
+  abstract classes and B3.2.4 composition and aggregation in six each), the block party that mixes them, a key
+  plan for each of the six, and the same front and last pages. The flats and the party are 36 pages of practice.
+  The pages print each class in Python, and in Java the lines that differ. `code/b3_02_classes.py` holds all of
+  them in both languages, and the answers come from running them. Its pages on the site mark the book. All five
+  of its flats have fresh questions as well.
 - [Linear and binary search](sample/same-same-but-different-sample-pages.pdf) (B2.4.2): twelve pages. A flat of
   eight pages with code in Python and Java, the opener of its block, a guide to the estate and the teacher's key plan.
 - [Polling or interrupts?](sample/same-same-but-different-sample-flat-a1-0304.pdf) (A1.3.4): five pages. A flat of
@@ -62,7 +69,7 @@ written in the book, and the page marks it: see [The site](#the-site). The five 
 each with its flats and its block party: floors 01, 02 and 03 (four flats each), floor 04 (five flats) and
 floor 05 (one flat). Every flat of Blk B2 also has fresh questions, and two flats of its floor 04 have a lab.
 Floor 01 of Blk B1 is open too, with its four flats and its block party, and every flat has fresh questions.
-Floor 01 of Blk B3 is open with its five flats and its block party, and every flat has fresh questions.
+Both floors of Blk B3 are open, each with its five flats and its block party, and every flat has fresh questions.
 [computing.sg/ibcs/books/](https://computing.sg/ibcs/books/) takes a door code and lists the samples and each
 booklet whose pages on the site are live.
 
@@ -214,7 +221,10 @@ the door code, types what is in the book and presses Check.
   stairs: six in B3.1.1, seven in B3.1.2, seven in B3.1.3, eight in B3.1.4 and seven in B3.1.5. They ask for
   values after a row of calls, for the object behind a name, for a line of code or of a class box, and for the
   place where a program stops. Where Python and Java differ, a question asks for each. One kind of B3.1.3 sends
-  a third candy floss cart to the two carts of the floor's block party.
+  a third candy floss cart to the two carts of the floor's block party. Floor 02 has 35 kinds and 2,100
+  questions as well, seven kinds in each flat. They build new kinds of machine on the printed classes, and ask
+  which class's method runs, which line makes a class abstract, who keeps a part when the whole is thrown
+  away, and which pattern a program uses.
 - **Flowcharts on the page.** Every fresh question of flat B1.1.4 turns on a flowchart: the chart of the
   book fed something new, the same chart with one box, one test or one arrow changed, or two or three charts
   side by side. A chart is data: a place, a shape and its words for each box, and the arrows between them.
