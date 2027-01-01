@@ -178,7 +178,7 @@ function field(where, f, guessOk) {
   } else if (f.k === 'seq') {
     if (!Array.isArray(f.a) || !f.a.length || f.a.some(a => !pageItem(a))) fail(where + ': the answer is not a row of items that the page can match');
     if (f.set != null && f.set !== true) fail(where + ': set is true or left out');
-    if (f.bits != null && (f.bits !== true || f.set || f.or || ![2, 4, 8, 16].includes(f.a.length) || [f.a].concat((f.t || []).map(t => t.v)).some(row => row.some(x => x !== '0' && x !== '1')))) fail(where + ': bits is for a column of a truth table: 2, 4, 8 or 16 digits, each 0 or 1, in the order of the rows');
+    if (f.bits != null && ((f.bits !== true && f.bits !== 'cells') || f.set || f.or || ![2, 4, 8, 16].includes(f.a.length) || [f.a].concat((f.t || []).map(t => t.v)).some(row => row.some(x => x !== '0' && x !== '1')))) fail(where + ': bits is for a column of a truth table (true) or a row of a map ("cells"): 2, 4, 8 or 16 digits, each 0 or 1, in their order');
     if (f.or) {
       if (!Array.isArray(f.or) || !f.or.length || f.set || !f.d) fail(where + ': the other right rows need words for the answer that say when each is right, and a row whose order counts');
       f.or.forEach(row => { if (!Array.isArray(row) || !row.length || row.some(x => !pageItem(x)) || same(row.map(norm), f.a.map(norm))) fail(where + ': the other right row ' + JSON.stringify(row) + ' is the first one again, or the page could never match it'); });

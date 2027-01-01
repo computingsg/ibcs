@@ -305,8 +305,8 @@ async function trapsAndWrongs(page, items, count) {
     }
     // a column of a truth table: typed in one go it is right; with one wrong digit, or one too few, the page says so
     for (const x of all) if (x.f.bits) {
-      const a = x.f.a.join(''), flip = (a[0] === '0' ? '1' : '0') + a.slice(1), trap = (x.f.t || []).some(t => t.v.join('') === flip);
-      for (const [v, ok, hint] of [[a, true], [flip, false, trap ? '' : '1 of the ' + a.length + ' rows is not right yet.'], [a.slice(1), false, 'Type one digit, 0 or 1, for each of the ' + a.length + ' rows']]) {
+      const a = x.f.a.join(''), what = x.f.bits === 'cells' ? ' cells' : ' rows', flip = (a[0] === '0' ? '1' : '0') + a.slice(1), trap = (x.f.t || []).some(t => t.v.join('') === flip);
+      for (const [v, ok, hint] of [[a, true], [flip, false, trap ? '' : '1 of the ' + a.length + what + ' is not right yet.'], [a.slice(1), false, 'Type one digit, 0 or 1, for each of the ' + a.length + what]]) {
         for (const y of all) await type(page, id, y, right(y.f));
         await type(page, id, x, v);
         await page.locator(sel(id) + ' .btn.check').click();

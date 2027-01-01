@@ -17,6 +17,10 @@ python3 code/make_a1_0107_data.py       # flat A1.1.7: the ring and the row of p
 python3 code/make_a1_0108_data.py       # flat A1.1.8: the rows of caps and their calls in runs, the ropes in averages and steps, and the numbers of the questions, from shout.py
 python3 code/make_a1_0109_data.py       # flat A1.1.9: who looks after each layer when a court or a computer is rented, and the week of a page with one busy hour, from rent.py
 python3 code/make_a1_01_party_data.py   # the block party of A1.1: the frames, the line from the tent, the discs and the three steps in the laptop, each checked against live_show.py
+python3 code/make_a1_0201_data.py       # flat A1.2.1: rows of hands up and down, seen from both sides, counted, cut in fours and written as signs, from hands.py
+python3 code/make_a1_0202_data.py       # flat A1.2.2: one row of hands at four desks, the mats, the cheer and its samples, and the sizes of texts, pictures, sounds and videos, from desks.py
+python3 code/make_a1_0203_data.py       # flat A1.2.3: the seven gates on the court and in the circuits of the questions, each worked out by logic_model.py
+python3 code/make_a1_0204_data.py       # flat A1.2.4: the house rule of captain's ball as a table, a list of lines and a map, four helpers' groups, a circuit for a foul and the map of a car's screen, from logic_model.py
 python3 code/make_a1_0304_data.py       # checks the numbers of flat A1.3.4 against its model
 python3 code/make_b2_0101_data.py       # flat B2.1.1: runs the printed listings in Python and in Java
 python3 code/make_b2_0102_data.py       # flat B2.1.2: runs the printed listings and cuts the lines of the chat

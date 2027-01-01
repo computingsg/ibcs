@@ -219,8 +219,10 @@ def ones(x, inputs):
 
 def table(inputs, cols):
     """A truth table for the pages: {"in": ["A", "B"], "cols": [heads], "rows": [[0, 0, 1], ...]}.
-    cols: each (head, expression), or an expression, whose words are its head."""
-    cols = [c if isinstance(c, tuple) and len(c) == 2 and c[0] not in WORDS else (words(c), c) for c in cols]
+    cols: each (head, expression), or an expression, whose words are its head. A head may be the name of a gate."""
+    def headed(c):                           # ('NOT', 'A') is an expression. ('OR', 'A OR B') and ('NOT', 'NOT A') are a head with one
+        return isinstance(c, tuple) and len(c) == 2 and (c[0] != 'NOT' or isinstance(c[1], str) and len(c[1]) > 1)
+    cols = [c if headed(c) else (words(c), c) for c in cols]
     return {'in': list(inputs), 'cols': [h for h, _ in cols], 'rows': [[env[v] for v in inputs] + [value(x, env) for _, x in cols] for env in rows(inputs)]}
 
 

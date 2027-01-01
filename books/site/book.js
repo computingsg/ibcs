@@ -258,10 +258,10 @@
   // Where things are counted only whole numbers are right (step 1), and a display with two places shows hundredths (step 0.01)
   function onStep(f, v) { var n = v / f.step; return Math.abs(n - Math.round(n)) < 1e-6; }
   // a column of a truth table: how many rows are not right, and never which ones, because 0 and 1 are the only two answers
-  function bitsHint(a, v) {
-    var n = a.filter(function (x, i) { return x !== v[i]; }).length;
-    if (v.length !== a.length || v.some(function (x) { return x !== '0' && x !== '1'; })) return 'Type one digit, 0 or 1, for each of the ' + a.length + ' rows, from the top row down.';
-    return n + ' of the ' + a.length + ' rows ' + (n === 1 ? 'is' : 'are') + ' not right yet.';
+  function bitsHint(a, v, cells) { // cells: a row of a Karnaugh map, in place of a column of a truth table
+    var n = a.filter(function (x, i) { return x !== v[i]; }).length, what = cells ? 'cells' : 'rows';
+    if (v.length !== a.length || v.some(function (x) { return x !== '0' && x !== '1'; })) return 'Type one digit, 0 or 1, for each of the ' + a.length + ' ' + what + (cells ? ', from left to right.' : ', from the top row down.');
+    return n + ' of the ' + a.length + ' ' + what + ' ' + (n === 1 ? 'is' : 'are') + ' not right yet.';
   }
   function judge(f, raw) { // { ok, hint }
     var v = norm(f, raw), ok = false, hint = null;
@@ -276,7 +276,7 @@
     else if (f.k === 'own') return judgeOwn(f, v);
     else ok = f.set ? same(sorted(v), sorted(f.a)) : [f.a].concat(f.or || []).some(function (row) { return same(v, row); });   // "or": other rows that are right too
     if (!ok) (f.t || []).forEach(function (t) { if (f.set ? same(sorted(t.v), sorted(v)) : same(t.v, v)) hint = t.say; });
-    if (!ok && !hint && f.bits) hint = bitsHint(f.a, v);
+    if (!ok && !hint && f.bits) hint = bitsHint(f.a, v, f.bits === 'cells');
     if (!ok && !hint && f.exact && f.a.some(function (a) { return loose(a) === loose(v); })) hint = NEARLY;
     if (!ok && !hint && f.code && f.a.some(function (a) { return a.toLowerCase() === v.toLowerCase(); })) hint = f.uml ? NEARLY_UML : NEARLY_CODE;   // only capital letters differ
     if (!ok && !hint && f.code && f.a.some(function (a) { return a.replace(/\s+/g, '') === v.replace(/\s+/g, ''); })) hint = f.uml ? NEARLY_UML_SPACE : NEARLY_SPACE;   // only spaces differ
@@ -507,7 +507,7 @@
       if (f.k === 'seq' || f.k === 'own') input.className = 'wide';
       if (f.k === 'text') { // room for the longest answer that is expected, right or wrong, so that the width does not give the answer away
         var most = Math.max.apply(null, f.a.concat(f.d ? [f.d] : [], (f.t || []).map(function (t) { return String(t.v); })).map(function (a) { return a.length; }));
-        if (f.w) input.className = f.w;   // the data sets the width where boxes of one question would still differ
+        if (f.w) input.className = f.bool ? f.w + ' logic' : f.w;   // the data sets the width where boxes of one question would still differ
         else if (most > 16) input.className = 'wide'; else if (most > 9) input.className = 'long';
       }
       input.value = raw;
