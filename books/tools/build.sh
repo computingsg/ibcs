@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the two samples and the booklets of Blk A1, floor 01, of Blk B1, floor 01, of Blk B2, floors 01 to 05, and of Blk B3, floors 01 and 02, from their sources.
+# Builds the two samples and the booklets of Blk A1, floors 01 to 04, of Blk B1, floor 01, of Blk B2, floors 01 to 05, and of Blk B3, floors 01 and 02, from their sources.
 #   sh books/tools/build.sh
 # Needs: Node, Python 3, a JDK (for the Java run), Typst 0.15, curl and sha256sum.
 set -e
@@ -29,6 +29,10 @@ python3 code/make_a1_0303_data.py       # flat A1.3.3: the minutes of one game m
 python3 code/make_a1_0304_data.py       # checks the numbers of flat A1.3.4 against its model
 python3 code/make_a1_0305_data.py       # flat A1.3.5: two teams with tape and scissors in all four orders, three teams, four banners in two plans and the list of a phone, from banner_table.py
 python3 code/make_a1_0306_data.py       # flat A1.3.6: every walk of the game for the eleven questions and the curve of the dry cabinet, played by blind_walk.py
+python3 code/make_a1_0307_data.py       # flat A1.3.7: a beam that counts at the gate, one week in front of an alarm, and a garden with one probe for two beds, from helper_machines.py
+python3 code/make_a1_03_party_data.py   # the block party of A1.3: one core and three processes, two races between the looks at two buttons and one hour of a cool box, from last_hour.py
+python3 code/make_a1_0401_data.py       # flat A1.4.1: a page of five lines played in four ways, the strips and tables for the eleven questions, from rule_book.py
+python3 code/make_a1_04_party_data.py   # the block party of A1.4, the mixed review of the whole block: nine bytes of an old cartridge, the handheld and the phone, and the room of the game on both screens, from old_game.py
 python3 code/make_b2_0101_data.py       # flat B2.1.1: runs the printed listings in Python and in Java
 python3 code/make_b2_0102_data.py       # flat B2.1.2: runs the printed listings and cuts the lines of the chat
 python3 code/make_b2_0103_data.py       # flat B2.1.3: runs the printed listings to their end, or to the message that stops them
@@ -84,6 +88,8 @@ build sample-a1 sample/same-same-but-different-sample-flat-a1-0304
 mkdir -p booklets
 build floor-a1-01 booklets/same-same-but-different-blk-a1-floor-01
 build floor-a1-02 booklets/same-same-but-different-blk-a1-floor-02
+build floor-a1-03 booklets/same-same-but-different-blk-a1-floor-03
+build floor-a1-04 booklets/same-same-but-different-blk-a1-floor-04
 build floor-b2-01 booklets/same-same-but-different-blk-b2-floor-01
 build floor-b2-02 booklets/same-same-but-different-blk-b2-floor-02
 build floor-b2-03 booklets/same-same-but-different-blk-b2-floor-03
@@ -94,7 +100,7 @@ build floor-b3-01 booklets/same-same-but-different-blk-b3-floor-01
 build floor-b3-02 booklets/same-same-but-different-blk-b3-floor-02
 
 # the pages against the plan: pages, questions, marks, doors, letters, and the block party
-node tools/check-pages.js typeset/sample.typ typeset/sample-a1.typ typeset/floor-a1-01.typ typeset/floor-a1-02.typ typeset/floor-b2-01.typ typeset/floor-b2-02.typ typeset/floor-b2-03.typ typeset/floor-b2-04.typ typeset/floor-b2-05.typ typeset/floor-b1-01.typ typeset/floor-b3-01.typ typeset/floor-b3-02.typ
+node tools/check-pages.js typeset/sample.typ typeset/sample-a1.typ typeset/floor-a1-01.typ typeset/floor-a1-02.typ typeset/floor-a1-03.typ typeset/floor-a1-04.typ typeset/floor-b2-01.typ typeset/floor-b2-02.typ typeset/floor-b2-03.typ typeset/floor-b2-04.typ typeset/floor-b2-05.typ typeset/floor-b1-01.typ typeset/floor-b3-01.typ typeset/floor-b3-02.typ
 
 # the site's marking data against the plans, and the sorts that the site runs against the printed Python
 node tools/check-site.js

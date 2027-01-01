@@ -140,7 +140,13 @@ def check(name, file, floor=None, only=None):
 
 for name in dates:
     m = re.fullmatch(r'blk-([ab]\d)-floor-0(\d)', name)
-    if m:
+    if m and not (books / f'booklets/same-same-but-different-{name}.pdf').exists():
+        # a booklet whose pages are written and which is not out yet: then the site must not name it
+        if f'{name}.pdf' in html or f'{m[1].upper()}.{m[2]}' in index['booklets'] and index['booklets'][f'{m[1].upper()}.{m[2]}']['file'].startswith('booklets/'):
+            fault(name, 'is listed on the site, and there is no such file')
+        else:
+            print(f'{name}: written, and not out yet')
+    elif m:
         check(name, f'booklets/same-same-but-different-{name}.pdf', floor=f'{m[1].upper()}.{m[2]}')
     else:
         check(name, f'sample/same-same-but-different-{name}.pdf', only={'sample-pages': ['B2.4.2'], 'sample-flat-a1-0304': ['A1.3.4']}[name])

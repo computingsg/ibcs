@@ -434,7 +434,7 @@
   let units = if whole {
     pool.map(x => x.floor).dedup().map(n => {
       let at = range(pool.len()).filter(i => pool.at(i).floor == n)
-      (plate: "floor " + two-digit(n), head: two-digit(n), short: floor-names.at(block-id + "." + str(n)), hl: false, at: at,
+      (plate: "floor " + two-digit(n), head: two-digit(n), short: floor-names.at(block-id + "." + str(n)), hl: at.all(i => pool.at(i).hl), at: at,
         teaches: [#floor-names.at(block-id + "." + str(n)): #at.len() #if at.len() == 1 [flat] else [flats]])
     })
   } else {
@@ -442,8 +442,8 @@
   }
   // with more than six units the columns of the key plan are narrower, so that the names beside them keep their room
   let many = units.len() > 6
-  // a total of five figures is printed with its comma
-  let total(n) = if type(n) == int and n >= 10000 { str(calc.quo(n, 1000)) + "," + ("00" + str(calc.rem(n, 1000))).slice(-3) } else { n }
+  // a total of four figures or more is printed with its comma
+  let total(n) = if type(n) == int and n >= 1000 { str(calc.quo(n, 1000)) + "," + ("00" + str(calc.rem(n, 1000))).slice(-3) } else { n }
   let qs = p.questions
   let sum(key) = qs.fold(0, (n, x) => n + x.at(key))
   // a floor whose flats are all HL only has no question for SL: its party is one paper, for HL

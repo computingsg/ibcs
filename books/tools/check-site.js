@@ -377,9 +377,9 @@ for (const o of index.open) {
   const nextWant = last ? f.block + '.' + f.floor : f.block + '.' + f.floor + '.' + (f.flat + 1);   // the next flat, or the floor's party after its last flat
   if (d.next !== nextWant) fail(at + ': the next door is ' + d.next + ', not ' + nextWant);
   // the last flat for SL and HL, with a flat for HL only after it: an SL learner goes on with the SL questions of the review,
-  // if the floor has one. A sample flat stands on a floor that is not built
+  // if the site has its page. A sample flat stands on a floor whose review is not open yet
   const after = flats.find(x => x.code === nextWant), reviewPlan = 'blueprint/parties/' + f.block.toLowerCase() + '-' + String(f.floor).padStart(2, '0') + '.json';
-  const fork = !f.hl && after && after.hl && fs.existsSync(path.join(books, reviewPlan));
+  const fork = !f.hl && after && after.hl && (index.parties || []).some(p => p.code === f.block + '.' + f.floor);
   if (!!d.sl !== !!fork) fail(at + ': sl is ' + JSON.stringify(d.sl) + ', and the next flat is ' + (fork ? '' : 'not ') + 'the first for HL only');
   if (fork) {
     const review = read(reviewPlan), qs = review.questions.filter(q => q.sl).map(q => q.q);

@@ -314,7 +314,10 @@
   let floor = int(floor-no)
   let c = blocks.at(block-id)
   let flats = flat-list.filter(x => x.block == block-id and x.floor == floor)
-  let hl-floor = flats.all(f => f.hl)          // every flat is HL only, so the party is too
+  // A floor is for HL only when its flats and its party are. The one flat of floor 04 in Blk A1 is for HL only, and its
+  // party, the mixed review of the whole block, has questions for SL too
+  let plan = json("/blueprint/parties/" + lower(block-id) + "-" + two-digit(floor) + ".json")
+  let hl-floor = flats.all(f => f.hl) and plan.questions.all(q => q.sl == 0)
   let records = query(<plan>)
   let page-of(kind, code) = {
     let r = records.find(x => x.value.t == kind and x.value.code == code)

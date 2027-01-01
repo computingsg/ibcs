@@ -1,0 +1,91 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. This plan holds no answers.",
+ "code": "A1.4.1",
+ "door": "A1-0401",
+ "title": "Interpreters, compilers, JIT and bytecode",
+ "level": "HL only",
+ "kind": "design decision",
+ "has_code": true,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": ["A1.1.5", "A1.3.1"],
+ "goals": [
+  "play one page in four ways of translating, and count the time",
+  "say when each kind of mistake is found, and by whom",
+  "say which translation runs on which machine",
+  "choose a way of translating for a product, and defend it"
+ ],
+ "can": ["count what a way costs", "say when faults show", "say what runs where", "choose and defend"],
+ "shown_as": ["story", "row of cells", "table", "numbers", "code", "words"],
+ "questions": [
+  {"q": 1, "landing": 1, "form": "Trace", "dial": "the loop: ten potatoes, not three", "keeps": "the page and its four ways", "marks": 5, "setting": "each team now has ten potatoes to fetch, not three, and the ways are counted in place of drawn"},
+  {"q": 2, "landing": 1, "form": "Compare", "dial": "the number of games: 1, 10 or 20", "keeps": "three potatoes, ways A and B", "marks": 4, "setting": "a translator who writes a whole book of twelve pages for a potato run that is played once, ten times or twenty times"},
+  {"q": 3, "landing": 1, "form": "Sabo", "dial": "the faults: a page, a court, a word", "keeps": "three potatoes, ways A and B", "marks": 6, "bug": true, "setting": "a page that a gecko has spoiled, a court without spoons, and a line that says hand where the author meant spoon"},
+  {"q": 4, "landing": 2, "form": "Zhng it", "dial": "the page: one line changes each time", "keeps": "three potatoes, ways A and B", "marks": 5, "setting": "a week of 20 tries before the telematch, with one line of the page changed after every try, and then 50 teams on the day"},
+  {"q": 5, "landing": 2, "form": "Like that also can?", "dial": "the rule: when a card is written", "keeps": "say 2, write 5", "marks": 5, "setting": "a long page of rules with 40 lines that come once and 3 lines that come 200 times each"},
+  {"q": 6, "landing": 2, "form": "Gostan", "dial": "backwards: from the message to the way", "keeps": "the four ways", "marks": 4, "setting": "four messages after the telematch, from a helper without a voice to a court that looked things up all morning"},
+  {"q": 7, "landing": 2, "form": "Can or not?", "dial": "the helpers: they read Japanese only", "keeps": "the page, the drawings, the key", "marks": 6, "setting": "helpers in Osaka who read only Japanese, with a German page, an English page, drawings and two keys; then Bangkok"},
+  {"q": 8, "landing": 3, "form": "Translate", "dial": "from the game to the machine", "keeps": "ways A and B", "marks": 5, "setting": "three sentences that are true on the court, in a computer or in both, and one sentence about the translator to translate"},
+  {"q": 9, "landing": 3, "form": "Why like that?", "dial": "the evidence: a file that Python made", "keeps": "bytecode and its machine", "marks": 5, "setting": "a pupil's program in two files, and a folder with the name `__pycache__` that the pupil did not make"},
+  {"q": 10, "landing": 3, "form": "Predict", "dial": "the mistake: a bracket or a name", "keeps": "four lines, a mistake in line 3", "marks": 5, "setting": "a small program against nerves before an exam that tells its user when to breathe, in two versions with a mistake each"},
+  {"q": 11, "landing": 4, "form": "Exam style", "dial": "two products and three ways at once", "keeps": "nothing: this is the exam", "marks": 9, "setting": "an effects pedal for an electric guitar with one processor, and a phone app that sends new sounds to it"}
+ ],
+ "doors": [
+  {"door": 3, "form": "Sabo", "marks": 3, "setting": "a phone game that should save itself when the battery is at 3 percent, in a line with a misspelled name"},
+  {"door": 5, "form": "Compare", "marks": 3, "setting": "a program that takes 6 minutes to compile, ten programmers who wait for it, and an interpreted version that needs more servers"},
+  {"door": 7, "form": "Why like that?", "marks": 2, "setting": "home computers of the 1980s that started into a BASIC interpreter, and programs printed in magazines to type in"},
+  {"door": 9, "form": "Can or not?", "marks": 2, "setting": "a translator with a child in one of the teams, when nobody else on the committee reads German, and a compiler with a secret"}
+ ],
+ "letters": [
+  {"from": "B2.1.4", "as": "Debugging", "marks": 1},
+  {"from": "A1.1.5", "as": "How a CPU works", "marks": 1},
+  {"from": "B2.4.2", "as": "Binary search", "marks": 1}
+ ],
+ "wrong_ideas": [
+  {"believes": "an interpreter makes a file", "caught_at": ["Q8(a)", "Q8(b)"]},
+  {"believes": "a compiler is always the quicker way", "caught_at": ["Q2(c)", "Q4(a)"]},
+  {"believes": "JIT means: compile everything first", "caught_at": ["Q5(c)", "Q6(b)"]},
+  {"believes": "a compiled program runs anywhere", "caught_at": ["Q7(a)", "Q7(b)"]},
+  {"believes": "bytecode is machine code", "caught_at": ["Q7(b)", "Q9(a)"]},
+  {"believes": "Python is never compiled", "caught_at": ["Q9(d)", "Q10(b)"]},
+  {"believes": "a stored `.pyc` makes loops faster", "caught_at": ["Q9(b)"]},
+  {"believes": "no message from the compiler, no bug", "caught_at": ["Q3(c)", "letter B2.1.4"]},
+  {"believes": "an interpreter reads the whole file first", "caught_at": ["Q3(a)", "Q3(b)"]}
+ ],
+ "settings": [
+  "an old rule book in German and a potato run with a loop, played from four ways of translating: spoken, written, on cards and as drawings with a key",
+  "each team now has ten potatoes to fetch, not three, and the ways are counted in place of drawn",
+  "a translator who writes a whole book of twelve pages for a potato run that is played once, ten times or twenty times",
+  "a page that a gecko has spoiled, a court without spoons, and a line that says hand where the author meant spoon",
+  "a week of 20 tries before the telematch, with one line of the page changed after every try, and then 50 teams on the day",
+  "a long page of rules with 40 lines that come once and 3 lines that come 200 times each",
+  "four messages after the telematch, from a helper without a voice to a court that looked things up all morning",
+  "helpers in Osaka who read only Japanese, with a German page, an English page, drawings and two keys; then Bangkok",
+  "three sentences that are true on the court, in a computer or in both, and one sentence about the translator to translate",
+  "a pupil's program in two files, and a folder with the name `__pycache__` that the pupil did not make",
+  "a small program against nerves before an exam that tells its user when to breathe, in two versions with a mistake each",
+  "an effects pedal for an electric guitar with one processor, and a phone app that sends new sounds to it",
+  "a phone game that should save itself when the battery is at 3 percent, in a line with a misspelled name",
+  "a program that takes 6 minutes to compile, ten programmers who wait for it, and an interpreted version that needs more servers",
+  "home computers of the 1980s that started into a BASIC interpreter, and programs printed in magazines to type in",
+  "a translator with a child in one of the teams, when nobody else on the committee reads German, and a compiler with a secret",
+  "the longest word of a German rule book, for the whistle of the potato run's referee"
+ ],
+ "built_on_the_site": "Lesson A1.4.1 on the site sets a Python game that starts at once against a C++ game that has to be built, times a program, and sorts six jobs by the way of translating that suits them. The flat leaves those examples behind. One page of a German rule book is played in four ways, and the learner counts cells: a loop that gets longer, a book that is translated whole, three faults, a page that changes after every try, and the moment at which a card pays. Then come Osaka, a folder that Python makes, two versions of a program with a mistake each, and a pedal for a guitar.",
+ "facts": [
+  {"claim": "Telematch was a series made from a West German television show of games between towns. Many countries showed it, and Singapore did from 1972.", "source": "Wikipedia: Telematch", "seen_at": "2027-01-02", "url": "https://en.wikipedia.org/wiki/Telematch"},
+  {"claim": "In German egg-and-spoon races, small potatoes can take the place of the eggs.", "source": "Wikipedia (German): Eierlaufen", "seen_at": "2027-01-02", "url": "https://de.wikipedia.org/wiki/Eierlaufen"},
+  {"claim": "Python keeps the compiled version of an imported module in a folder named __pycache__, and does not store one for the file that is started. It compiles the module again when its source has changed. The stored file is loaded faster, and the program does not run any faster.", "source": "Python documentation: Modules", "seen_at": "2027-01-02", "url": "https://docs.python.org/3/tutorial/modules.html"},
+  {"claim": "Python source code is compiled into bytecode, which runs on a virtual machine. Bytecode is not expected to work in another virtual machine or to stay the same from one release to the next.", "source": "Python documentation: Glossary", "seen_at": "2027-01-02", "url": "https://docs.python.org/3/glossary.html"},
+  {"claim": "CPython has had an experimental JIT compiler since version 3.13. At the end of 2026 it is still switched off unless the user turns it on.", "source": "Python Enhancement Proposal 836", "seen_at": "2027-01-02", "url": "https://peps.python.org/pep-0836/"},
+  {"claim": "The Java compiler turns source files into class files with bytecodes, which are not native to a processor. The same class files run wherever there is a Java virtual machine, and some virtual machines compile the parts that are used often to native code while the program runs.", "source": "Oracle: About the Java Technology", "seen_at": "2027-01-02", "url": "https://docs.oracle.com/javase/tutorial/getStarted/intro/definition.html"},
+  {"claim": "The JavaScript engine V8 first compiles all code to bytecode and interprets it, and compiles parts of it to machine code while the program runs.", "source": "V8: Maglev", "seen_at": "2027-01-02", "url": "https://v8.dev/blog/maglev"},
+  {"claim": "A Go program is compiled for one pair of an operating system and a kind of processor.", "source": "Go: Installing from source", "seen_at": "2027-01-02", "url": "https://go.dev/doc/install/source"},
+  {"claim": "The tool make works out which parts of a large program need to be compiled again.", "source": "GNU make manual", "seen_at": "2027-01-02", "url": "https://ftp.gnu.org/old-gnu/Manuals/make/html_node/make_1.html"},
+  {"claim": "Android apps hold bytecode, and the phone compiles it with a tool of its own when the app is installed.", "source": "Android Open Source Project: Android runtime", "seen_at": "2027-01-02", "url": "https://source.android.com/docs/core/runtime"},
+  {"claim": "From the late 1970s to the early 1990s, magazines printed programs for home computers, most of them in BASIC, and readers typed them in. A BASIC program with a typing mistake usually stopped with an error at the wrong line. Mistakes in machine code were much harder to trace.", "source": "Wikipedia: Type-in program", "seen_at": "2027-01-02", "url": "https://en.wikipedia.org/wiki/Type-in_program"},
+    {"claim": "Practically every home computer of the 1980s had a BASIC interpreter built in, and waited for the user’s first line of BASIC as soon as it was switched on.", "source": "Wikipedia: BASIC interpreter", "seen_at": "2027-01-02", "url": "https://en.wikipedia.org/wiki/BASIC_interpreter"},
+  {"claim": "A compiler can be changed so that it puts a secret door into the programs that it compiles, with no trace in the source code.", "source": "Ken Thompson: Reflections on Trusting Trust (1984)", "seen_at": "2027-01-02", "url": "https://crysp.uwaterloo.ca/courses/cs458/F08-lectures/local/www.acm.org/classics/sep95/"},
+  {"claim": "Designers of digital instruments aim for a delay of 10 ms or less between the action of a musician and the sound. In a study, a steady 10 ms was judged like no delay, and 20 ms was judged worse.", "source": "Queen Mary University of London: Action-sound latency (2018)", "seen_at": "2027-01-02", "url": "https://qmro.qmul.ac.uk/xmlui/bitstream/handle/123456789/44614/Jack%20Action-sound%20Latency%202018%20Accepted.pdf?sequence=1"}
+ ]
+}
