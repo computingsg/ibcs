@@ -1,0 +1,87 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A1.1.6",
+ "door": "A1-0106",
+ "title": "Pipelining in multi-core processors",
+ "level": "HL only",
+ "kind": "system",
+ "has_code": false,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": ["A1.1.5", "A1.1.1"],
+ "goals": [
+  "follow instructions through the stages of a pipeline, cycle by cycle",
+  "work out the cycles with an overlap and without one",
+  "explain what makes a pipeline wait or throw work away",
+  "describe how cores, each with a pipeline of its own, work in parallel"
+ ],
+ "can": [
+  "fill in a pipeline grid",
+  "count the cycles",
+  "explain a stall",
+  "describe cores at work"
+ ],
+ "shown_as": ["picture", "table", "words", "numbers"],
+ "questions": [
+  {"q": 1, "landing": 1, "form": "Trace", "dial": "the stations: four, or three", "keeps": "four buckets, a whistle each", "marks": 3, "setting": "the lane of the youngest team, whose buckets are filled before the game: three stations in place of four"},
+  {"q": 2, "landing": 1, "form": "Predict", "dial": "the number of buckets: from 1 to 117", "keeps": "four stations, and no waits", "marks": 4, "setting": "one bucket, nine buckets or 117 through the same four stations, and how many are done in 100 whistles"},
+  {"q": 3, "landing": 1, "form": "Compare", "dial": "one card: it needs a mark first", "keeps": "three buckets, four stations", "marks": 4, "setting": "a card that says \"up to twice the mark of bucket 1\", and nobody can read it before that mark is on the board"},
+  {"q": 4, "landing": 2, "form": "Zhng it", "dial": "one station: it takes two whistles", "keeps": "four buckets in a line", "marks": 5, "setting": "a tub behind a low wall, so that pouring takes two whistles, and one more player who may join at the tap or at the wall"},
+  {"q": 5, "landing": 2, "form": "Sabo", "dial": "the line: one card can change it", "keeps": "four stations, a whistle each", "marks": 4, "bug": true, "setting": "a red line and a blue line of buckets, and a card hung by the gecko that sends the players to the blue line if a tub is full"},
+  {"q": 6, "landing": 2, "form": "Like that also can?", "dial": "the order: yours to choose", "keeps": "the buckets and their cards", "marks": 3, "setting": "six buckets in a line, two of which need the mark of the bucket just before them, sent in an order of your own"},
+  {"q": 7, "landing": 2, "form": "Can or not?", "dial": "the lanes: a second one joins", "keeps": "twelve buckets in all", "marks": 5, "setting": "twelve buckets shared by two lanes, with a tap each or with one tap for both"},
+  {"q": 8, "landing": 3, "form": "Compare", "dial": "from the game to the machine", "keeps": "stages, and one signal for all", "marks": 3, "setting": "three sentences about a core by students who still think of the water relay, each to be mended"},
+  {"q": 9, "landing": 3, "form": "Translate", "dial": "the setting: instructions in a core", "keeps": "four stages, and waits", "marks": 5, "setting": "four instructions with eight registers in a core of four stages, two of which wait for a result"},
+  {"q": 10, "landing": 3, "form": "Why like that?", "dial": "the clock: billions of cycles a second", "keeps": "four stages to an instruction", "marks": 5, "setting": "an advertisement for a processor of 2 GHz that promises four times the speed for every instruction"},
+  {"q": 11, "landing": 4, "form": "Exam style", "dial": "device, table and words, all at once", "keeps": "nothing: this is the exam", "marks": 9, "setting": "a smart television with four cores that plays a film: picture, sound, subtitles and menu"}
+ ],
+ "doors": [
+  {"door": 1, "form": "Predict", "marks": 2, "setting": "a new core whose four stages need 300, 200, 250 and 100 picoseconds of work, and one clock for all"},
+  {"door": 3, "form": "Gostan", "marks": 2, "setting": "a bird park with two gates, where two cores add their visitors to one count in RAM"},
+  {"door": 5, "form": "Zhng it", "marks": 2, "setting": "a health screening with four stations of 2, 3, 6 and 4 minutes, and one more helper to place"},
+  {"door": 7, "form": "Why like that?", "marks": 2, "setting": "a desktop chip of 2004 with 31 stages and a fast clock, and the chips of 2006 that replaced it with 14 stages and two cores"}
+ ],
+ "letters": [
+  {"from": "B2.3.2", "as": "Selection", "marks": 1},
+  {"from": "B1.1.2", "as": "The four big ideas", "marks": 1},
+  {"from": "A1.1.1", "as": "The CPU crew", "marks": 1}
+ ],
+ "wrong_ideas": [
+  {"believes": "the overlap makes each bucket faster", "caught_at": ["worked example", "Q10(b)"]},
+  {"believes": "one more whistle for each bucket", "caught_at": ["Q1(b)"]},
+  {"believes": "four stages, so four times as fast", "caught_at": ["Q2(c)"]},
+  {"believes": "a wait delays one bucket only", "caught_at": ["Q3(b)"]},
+  {"believes": "more hands help at any station", "caught_at": ["Q4(c)"]},
+  {"believes": "the next in line always runs next", "caught_at": ["Q5", "letter B2.3.2"]},
+  {"believes": "instructions must run as written", "caught_at": ["Q6", "Q9(c)"]},
+  {"believes": "twice the cores, twice the speed", "caught_at": ["Q7"]},
+  {"believes": "four cores speed up any program", "caught_at": ["Q10(c)"]}
+ ],
+ "settings": [
+  "the water relay at the telematch: a bucket is filled at the tap, its card is read, it is poured into the tub on the card, and the mark is chalked on a board, one whistle each",
+  "the lane of the youngest team, whose buckets are filled before the game: three stations in place of four",
+  "one bucket, nine buckets or 117 through the same four stations, and how many are done in 100 whistles",
+  "a card that says \"up to twice the mark of bucket 1\", and nobody can read it before that mark is on the board",
+  "a tub behind a low wall, so that pouring takes two whistles, and one more player who may join at the tap or at the wall",
+  "a red line and a blue line of buckets, and a card hung by the gecko that sends the players to the blue line if a tub is full",
+  "six buckets in a line, two of which need the mark of the bucket just before them, sent in an order of your own",
+  "twelve buckets shared by two lanes, with a tap each or with one tap for both",
+  "three sentences about a core by students who still think of the water relay, each to be mended",
+  "four instructions with eight registers in a core of four stages, two of which wait for a result",
+  "an advertisement for a processor of 2 GHz that promises four times the speed for every instruction",
+  "a smart television with four cores that plays a film: picture, sound, subtitles and menu",
+  "a new core whose four stages need 300, 200, 250 and 100 picoseconds of work, and one clock for all",
+  "a bird park with two gates, where two cores add their visitors to one count in RAM",
+  "a health screening with four stations of 2, 3, 6 and 4 minutes, and one more helper to place",
+  "a desktop chip of 2004 with 31 stages and a fast clock, and the chips of 2006 that replaced it with 14 stages and two cores",
+  "a line of chalk on the relay's board: bucket 7 waits for bucket 6, and bucket 6 waits for lunch"
+ ],
+ "built_on_the_site": "Lesson A1.1.6 on the site overlaps four steps of a canteen queue, compares five instructions with and without a pipeline, counts the cycles of ten, and asks for pipelines at home and in factories. The flat takes the same four stages to a relay of water buckets, drawn as a grid of buckets and whistles: three stations or four, one bucket or 117, a card that waits for a mark, a slow station, a line that changes, an order of the learner's own, and two lanes that share a tap. Then the same grid carries instructions in a core, a clock of 2 GHz and a television with four cores. It repeats none of the site's activities.",
+ "facts": [
+  {"claim": "Pipelining raises the number of instructions that finish in a given time. At best about one instruction finishes in each clock cycle. The time of a single instruction does not fall, and can rise a little.", "source": "Wikipedia: Instruction pipelining", "seen_at": "2027-01-01", "url": "https://en.wikipedia.org/wiki/Instruction_pipelining"},
+  {"claim": "An instruction that needs the result of an earlier one can make the pipeline stall, which leaves empty slots. A branch in the instructions often causes such a hazard.", "source": "Wikipedia: Instruction pipelining", "seen_at": "2027-01-01", "url": "https://en.wikipedia.org/wiki/Instruction_pipelining"},
+  {"claim": "The slowest stage of a pipeline sets its clock rate.", "source": "Cornell University, CS 3410: Pipelining", "seen_at": "2027-01-01", "url": "https://www.cs.cornell.edu/courses/cs3410/2019sp/schedule/slides/07-pipeline-pre-bw.pdf"},
+  {"claim": "The Prescott version of the Pentium 4 (2004) has a pipeline of 31 stages. Chips of this family reached 3.8 GHz in November 2004. Heat ended the plans for faster ones, and the Core microarchitecture replaced the family in July 2006.", "source": "Wikipedia: NetBurst", "seen_at": "2027-01-01", "url": "https://www.wikiwand.com/en/articles/NetBurst"},
+  {"claim": "The Core microarchitecture of 2006 has a pipeline of 14 stages, a dual-core design and lower clock rates than the chips before it.", "source": "Wikipedia: Intel Core (microarchitecture)", "seen_at": "2027-01-01", "url": "https://en.wikipedia.org/wiki/Intel_Core_(microarchitecture)"}
+ ]
+}

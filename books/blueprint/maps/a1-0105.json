@@ -1,0 +1,235 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. This plan holds no answers.",
+ "code": "A1.1.5",
+ "door": "A1-0105",
+ "title": "The fetch, decode and execute cycle",
+ "level": "SL and HL",
+ "kind": "procedure",
+ "has_code": false,
+ "pages": 4,
+ "time": "one lesson and one homework",
+ "before": [
+  "A1.1.1"
+ ],
+ "goals": [
+  "trace a program through the registers, one instruction at a time",
+  "describe what each bus carries in each stage",
+  "predict what goes wrong when the cycle is broken",
+  "explain how one memory can hold instructions and data"
+ ],
+ "can": [
+  "trace a program",
+  "say what each bus carries",
+  "predict a broken cycle",
+  "explain the shared memory"
+ ],
+ "shown_as": [
+  "picture",
+  "table",
+  "words",
+  "numbers"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "one card: the points are added twice",
+   "keeps": "the boards and the three stages",
+   "marks": 3,
+   "setting": "a team that plays its joker, so that its points count twice"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "the order of the same five cards",
+   "keeps": "the cards and all the numbers",
+   "marks": 3,
+   "setting": "the five cards, dropped and put back in two other orders"
+  },
+  {
+   "q": 3,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "the rule for PC: stay, or go up by 2",
+   "keeps": "the five cards and the numbers",
+   "marks": 3,
+   "setting": "a gecko that changes the rule on the board PC: stay, or go up by two",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "where the cards are: two swaps, one loss",
+   "keeps": "the crew and its rules",
+   "marks": 3,
+   "setting": "a gust of wind, a boy of six who puts cards back in the wrong pails, and a lucky draw ticket in place of HALT"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Why like that?",
+   "dial": "the number of programs: two, not one",
+   "keeps": "the program for team A3",
+   "marks": 3,
+   "setting": "a crew that is called away in the middle of its program to work out something else for the committee"
+  },
+  {
+   "q": 6,
+   "landing": 3,
+   "form": "Gostan",
+   "dial": "the direction: from the registers back",
+   "keeps": "LOAD, ADD, SUB and STORE",
+   "marks": 4,
+   "setting": "a weighbridge that weighs a rubbish truck on its way in and on its way out"
+  },
+  {
+   "q": 7,
+   "landing": 3,
+   "form": "Zhng it",
+   "dial": "from the game to the machine",
+   "keeps": "fetch, then count up",
+   "marks": 4,
+   "setting": "a graphing calculator whose instructions are one to four bytes long"
+  },
+  {
+   "q": 8,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "the count of bicycles, in exam words",
+   "keeps": "nothing: this is the exam",
+   "marks": 7,
+   "setting": "a docking station for shared bicycles that counts its bicycles"
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Why like that?",
+   "marks": 2,
+   "setting": "a program of 1988 that spread by sending machine instructions as text"
+  },
+  {
+   "door": 10,
+   "form": "Zhng it",
+   "marks": 3,
+   "setting": "two students' answers about the fetch stage, marked with a list of points"
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.3.3",
+   "as": "Loops",
+   "marks": 1
+  },
+  {
+   "from": "B2.1.4",
+   "as": "Debugging",
+   "marks": 2
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "only numbers travel, not instructions",
+   "caught_at": [
+    "worked example",
+    "Q8(c)"
+   ]
+  },
+  {
+   "believes": "MAR and MDR work only in the fetch",
+   "caught_at": [
+    "worked example",
+    "Q1"
+   ]
+  },
+  {
+   "believes": "reading a number uses it up",
+   "caught_at": [
+    "Q1"
+   ]
+  },
+  {
+   "believes": "a right number on AC is a saved one",
+   "caught_at": [
+    "Q2",
+    "Q3"
+   ]
+  },
+  {
+   "believes": "a run that stops is a correct run",
+   "caught_at": [
+    "Q3",
+    "letter B2.1.4"
+   ]
+  },
+  {
+   "believes": "all five registers must be saved",
+   "caught_at": [
+    "Q5"
+   ]
+  },
+  {
+   "believes": "PC always goes up by 1",
+   "caught_at": [
+    "Q7",
+    "letter B2.3.3"
+   ]
+  },
+  {
+   "believes": "the CPU can see which bits are data",
+   "caught_at": [
+    "Q7(c)"
+   ]
+  }
+ ],
+ "settings": [
+  "a team's score at the telematch, worked out by five cards: 46 points won, 18 lost for coming late, 25 for the best cheer",
+  "a team that plays its joker, so that its points count twice",
+  "the five cards, dropped and put back in two other orders",
+  "a gecko that changes the rule on the board PC: stay, or go up by two",
+  "a gust of wind, a boy of six who puts cards back in the wrong pails, and a lucky draw ticket in place of HALT",
+  "a crew that is called away in the middle of its program to work out something else for the committee",
+  "a weighbridge that weighs a rubbish truck on its way in and on its way out",
+  "a graphing calculator whose instructions are one to four bytes long",
+  "a docking station for shared bicycles that counts its bicycles",
+  "a program of 1988 that spread by sending machine instructions as text",
+  "two students' answers about the fetch stage, marked with a list of points",
+  "one second of a 3 GHz CPU at the pace of the crew"
+ ],
+ "built_on_the_site": "Lesson A1.1.5 on the site runs four cards that add two numbers, puts the cards of the fetch stage in order, and asks for an analogy. The flat plays a program of five cards on the court, breaks its cycle in five ways, and goes on to a weighbridge, a calculator and a docking station. It repeats none of the site's activities.",
+ "facts": [
+  {
+   "claim": "In an international version of the television show behind the telematch, each team could play a joker once, which doubled its score for that game (until 1978).",
+   "source": "Wikipedia: Jeux sans frontières",
+   "seen_at": "2027-01-01",
+   "url": "https://en.wikipedia.org/wiki/Jeux_sans_fronti%C3%A8res"
+  },
+  {
+   "claim": "At waste-to-energy plants in Singapore, refuse trucks are weighed on a weighbridge before and after they discharge their loads. The weights in question 6 are invented.",
+   "source": "NTU Earthlink: waste-to-energy plant",
+   "seen_at": "2027-01-01",
+   "url": "https://blogs.ntu.edu.sg/sao-earthlinkntu/?p=1207"
+  },
+  {
+   "claim": "The Z80 was released in 1976. Calculators of the TI-84 Plus type have a Z80. Loading from an address and storing to an address take 3 bytes each, adding a number takes 2, and no instruction has more than 4.",
+   "source": "Wikipedia: Zilog Z80; Z80 instruction set; TI-84 Plus series",
+   "seen_at": "2027-01-01",
+   "url": "https://en.wikipedia.org/wiki/Z80_instruction_set"
+  },
+  {
+   "claim": "The internet worm began on 2 November 1988 and spread to thousands of machines. It sent the finger service a string of 536 bytes, longer than the space kept for it. The string held machine instructions, and the return address was changed to point into it.",
+   "source": "E. H. Spafford, The Internet Worm: Crisis and Aftermath, Communications of the ACM, June 1989",
+   "seen_at": "2027-01-01",
+   "url": "https://pages.cs.wisc.edu/~remzi/Classes/736/Spring2000/Papers/internet-worm.pdf"
+  },
+  {
+   "claim": "An operating system can mark parts of memory as non-executable (the NX or execute-disable bit). The check happens when the processor fetches an instruction: a fetch from such a part causes a fault.",
+   "source": "Intel, Software Developer’s Manual, volume 3A, chapter 5: execute-disable bit",
+   "seen_at": "2027-01-01",
+   "url": "https://xem.github.io/minix86/manual/intel-x86-and-64-manual-vol3/o_fe12b1e2a880e0ce-185.html"
+  }
+ ]
+}
