@@ -255,5 +255,5 @@ The latest call goes into the top pocket, and the others keep their order below 
     ]
     kp([Jio a friend], [play it, before question 1])[Three envelopes are the pockets, and five things lie on a table across the room. Time a round with the pouch and without it. One calls, one plays, one counts the hits. Then swap.]
     kp([Two speeds], [same flat])[*More time:* play round 2 with real things, and say aloud what goes back. \ *Flying:* now what came in first goes back first. Play the worked example again. Which rule gives more hits?]
-    kp([Sources], [for the facts])[#text(size: 8.4pt, F.map.facts.map(x => x.source).filter(x => x != "this repository").dedup().map(tx).join([ #h(2pt)·#h(2pt) ]))]
+    kp([Sources], [for the facts])[#text(size: 8.4pt, F.map.facts.map(x => x.source).filter(x => x != "our own programs, on GitHub").dedup().map(tx).join([ #h(2pt)·#h(2pt) ]))]
   })

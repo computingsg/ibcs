@@ -1,0 +1,3903 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A1.2.4",
+ "door": "A1-0204",
+ "block": "A1",
+ "floor": 2,
+ "flat": 4,
+ "title": "Truth tables and simplifying logic",
+ "level": "SL and HL",
+ "pages": 6,
+ "at": [
+  20,
+  25
+ ],
+ "goals": [
+  "write a truth table for a rule with three or four inputs",
+  "simplify a rule with a Karnaugh map",
+  "shorten an expression with the laws of Boolean algebra",
+  "move between words, a table, an expression, a circuit and a map"
+ ],
+ "can": [
+  "fill in a truth table",
+  "group the 1s on a map",
+  "name the law in a step",
+  "turn a rule into logic"
+ ],
+ "marks": {
+  "stairs": 55,
+  "doors": 9,
+  "letters": 3,
+  "flat": 67
+ },
+ "next": "A1.2.5",
+ "agak": [
+  {
+   "say": "Cases that the referee can meet",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 8,
+       "u": "cases",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "Three inputs, and each is 0 or 1: 2 × 2 × 2 = 8."
+  },
+  {
+   "say": "Cases in which it is a point",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 5,
+       "u": "cases",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "The rows 001, 011, 101, 110 and 111."
+  },
+  {
+   "say": "A foot, but no clean catch",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "is it a point?",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "show": [
+    {
+     "t": "gates",
+     "items": [
+      {
+       "p": "truth",
+       "in": [
+        "C",
+        "S",
+        "F"
+       ],
+       "cols": [
+        "P",
+        "Q"
+       ],
+       "rows": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1,
+         0,
+         1
+        ],
+        [
+         0,
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         1,
+         1,
+         0,
+         1
+        ],
+        [
+         1,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0,
+         1
+        ],
+        [
+         1,
+         1,
+         0,
+         1,
+         1
+        ],
+        [
+         1,
+         1,
+         1,
+         1,
+         1
+        ]
+       ]
+      },
+      {
+       "p": "map",
+       "side": [
+        "C"
+       ],
+       "top": [
+        "S",
+        "F"
+       ],
+       "rows": [
+        "0",
+        "1"
+       ],
+       "cols": [
+        "00",
+        "01",
+        "11",
+        "10"
+       ],
+       "cells": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          3,
+          1
+         ],
+         [
+          2,
+          0
+         ]
+        ],
+        [
+         [
+          4,
+          0
+         ],
+         [
+          5,
+          1
+         ],
+         [
+          7,
+          1
+         ],
+         [
+          6,
+          1
+         ]
+        ]
+       ],
+       "groups": [
+        {
+         "cells": [
+          1,
+          3,
+          5,
+          7
+         ]
+        },
+        {
+         "cells": [
+          6,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The foot alone is enough: see the rows 001 and 011."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The neighbours of the cell 100",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "text",
+       "l": "above it",
+       "a": [
+        "000",
+        "0,0,0"
+       ],
+       "d": "000",
+       "t": [
+        {
+         "v": "100",
+         "say": "That is the cell itself. Above it, C is 0."
+        },
+        {
+         "v": "101",
+         "say": "Above it, C changes. S and F stay the same."
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "l": "beside it",
+       "a": [
+        "101",
+        "1,0,1"
+       ],
+       "d": "101",
+       "t": [
+        {
+         "v": "110",
+         "say": "That one is at the other end of the row. Beside it stands the label 01."
+        },
+        {
+         "v": "000",
+         "say": "That one is above it."
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "l": "at the other end of its row",
+       "a": [
+        "110",
+        "1,1,0"
+       ],
+       "d": "110",
+       "t": [
+        {
+         "v": "111",
+         "say": "The last label of a row is 10, not 11."
+        },
+        {
+         "v": "101",
+         "say": "That one is beside it."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Each of the three differs from 100 in one input only."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 21,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The column for reading 2",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "rows 000 to 011",
+         "a": [
+          "0",
+          "0",
+          "0",
+          "0"
+         ],
+         "bits": true,
+         "t": [
+          {
+           "v": [
+            "0",
+            "1",
+            "0",
+            "1"
+           ],
+           "say": "That is reading 1. In reading 2, C must be 1."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "rows 100 to 111",
+         "a": [
+          "0",
+          "1",
+          "1",
+          "1"
+         ],
+         "bits": true,
+         "t": [
+          {
+           "v": [
+            "0",
+            "0",
+            "0",
+            "1"
+           ],
+           "say": "One of S and F is enough in the bracket."
+          },
+          {
+           "v": [
+            "1",
+            "1",
+            "1",
+            "1"
+           ],
+           "say": "In the row 100, both S and F are 0."
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "1",
+            "1"
+           ],
+           "say": "In the row 101, C and F are 1. Work out the bracket first."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "truth",
+         "in": [
+          "C",
+          "S",
+          "F"
+         ],
+         "cols": [
+          "reading 1",
+          "reading 2"
+         ],
+         "rows": [
+          [
+           0,
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           0,
+           1,
+           1,
+           0
+          ],
+          [
+           0,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           1,
+           1,
+           0
+          ],
+          [
+           1,
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           1,
+           1
+          ],
+          [
+           1,
+           1,
+           0,
+           1,
+           1
+          ],
+          [
+           1,
+           1,
+           1,
+           1,
+           1
+          ]
+         ],
+         "mark": [
+          1,
+          3
+         ]
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for each half of the column.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Where the two readings differ",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "In both rows, a foot touched the ball and the catch was not clean.",
+       "f": [
+        {
+         "k": "num",
+         "l": "rows that differ",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare the two columns once more, row by row."
+          },
+          {
+           "v": 3,
+           "say": "Compare the two columns once more, row by row."
+          },
+          {
+           "v": 5,
+           "say": "Those are the rows in which reading 1 gives a 1."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Without brackets",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "C AND S OR F means",
+         "o": [
+          "reading 1",
+          "reading 2"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which of AND and OR goes first?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the one that goes first",
+         "o": [
+          "AND",
+          "OR"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "NOT goes first, then AND, then OR."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the place of one bracket",
+   "keeps": "the same three inputs"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 21,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The case that stands there twice",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the case",
+         "a": [
+          "110",
+          "1,1,0"
+         ],
+         "d": "110",
+         "t": [
+          {
+           "v": "100",
+           "say": "That one is missing."
+          },
+          {
+           "v": "011",
+           "say": "That one stands there once."
+          },
+          {
+           "v": "101",
+           "say": "That one stands there once."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "its right answer",
+         "o": [
+          "0",
+          "1"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "C and S are 1: a clean catch, and still on the chair."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The case that is missing",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the case",
+         "a": [
+          "100",
+          "1,0,0"
+         ],
+         "d": "100",
+         "t": [
+          {
+           "v": "110",
+           "say": "That one stands there twice."
+          },
+          {
+           "v": "1000",
+           "say": "Three inputs, so three digits."
+          },
+          {
+           "v": "111",
+           "say": "That one is the first in the list."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "its answer",
+         "o": [
+          "0",
+          "1"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The catch is clean, but the catcher is off the chair, and there was no foot."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Counting up in binary",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Each row is the number after the one above it. So every number from 000 to 111 comes up, and each comes up once."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "truth",
+         "in": [
+          "C",
+          "S",
+          "F"
+         ],
+         "cols": [
+          "Q"
+         ],
+         "rows": [
+          [
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           0,
+           1,
+           1
+          ],
+          [
+           0,
+           1,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           1,
+           1
+          ],
+          [
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           1
+          ],
+          [
+           1,
+           1,
+           0,
+           1
+          ],
+          [
+           1,
+           1,
+           1,
+           1
+          ]
+         ],
+         "mark": [
+          4,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "A rule with four inputs",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows",
+         "a": 16,
+         "t": [
+          {
+           "v": 8,
+           "say": "That is for three inputs. One more input doubles the rows."
+          },
+          {
+           "v": 4,
+           "say": "Each input doubles the number of rows."
+          },
+          {
+           "v": 15,
+           "say": "The last row is number 15, but the first is number 0."
+          },
+          {
+           "v": 32,
+           "say": "That is for five inputs."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the last row",
+         "a": [
+          "1111",
+          "1,1,1,1"
+         ],
+         "d": "1111",
+         "t": [
+          {
+           "v": "0111",
+           "say": "That is the last row in which the first input is 0."
+          },
+          {
+           "v": "10000",
+           "say": "Four inputs, so four digits."
+          },
+          {
+           "v": "1000",
+           "say": "Count on from there."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "the order of the rows",
+   "keeps": "the house rule",
+   "bug": true
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Trace",
+   "marks": 5,
+   "page": 21,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The three columns",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "X, from the top row down",
+         "a": [
+          "0",
+          "0",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+         ],
+         "bits": true,
+         "t": [
+          {
+           "v": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "1"
+           ],
+           "say": "This gate is OR: one of the two is enough."
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "1",
+            "1",
+            "1",
+            "1",
+            "0",
+            "0"
+           ],
+           "say": "With both at 1, OR gives 1 as well."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "Y, from the top row down",
+         "a": [
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0"
+         ],
+         "bits": true,
+         "t": [
+          {
+           "v": [
+            "0",
+            "1",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0",
+            "1"
+           ],
+           "say": "That is P itself. Y is NOT P."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "Q, from the top row down",
+         "a": [
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0"
+         ],
+         "bits": true,
+         "t": [
+          {
+           "v": [
+            "1",
+            "0",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+           ],
+           "say": "The last gate is AND: X and Y must both be 1."
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+           ],
+           "say": "That is X. Now do AND with Y."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "circuit",
+         "in": [
+          "H",
+          "W",
+          "P"
+         ],
+         "g": {
+          "1": [
+           "OR",
+           "H",
+           "W"
+          ],
+          "2": [
+           "NOT",
+           "P"
+          ],
+          "3": [
+           "AND",
+           "1",
+           "2"
+          ]
+         },
+         "out": {
+          "Q": "3"
+         },
+         "names": {
+          "1": "X",
+          "2": "Y"
+         }
+        },
+        {
+         "p": "truth",
+         "in": [
+          "H",
+          "W",
+          "P"
+         ],
+         "cols": [
+          "X",
+          "Y",
+          "Q"
+         ],
+         "rows": [
+          [
+           0,
+           0,
+           0,
+           0,
+           1,
+           0
+          ],
+          [
+           0,
+           0,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           0,
+           1,
+           1,
+           1
+          ],
+          [
+           0,
+           1,
+           1,
+           1,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           0,
+           1,
+           1,
+           1
+          ],
+          [
+           1,
+           0,
+           1,
+           1,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0,
+           1,
+           1,
+           1
+          ],
+          [
+           1,
+           1,
+           1,
+           1,
+           0,
+           0
+          ]
+         ],
+         "mark": [
+          5
+         ]
+        }
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The circuit as an expression",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "Q =",
+         "a": [
+          "(H OR W) AND NOT P"
+         ],
+         "w": "wide",
+         "bool": {
+          "vars": "HWP"
+         },
+         "t": [
+          {
+           "v": "H OR (W AND NOT P)",
+           "say": "In the circuit, the OR comes before the AND. Show that with brackets."
+          },
+          {
+           "v": "(H OR W) AND P",
+           "say": "The triangle with the small circle is a NOT."
+          },
+          {
+           "v": "(H AND W) AND NOT P",
+           "say": "The first gate has a curved back: it is OR."
+          },
+          {
+           "v": "H OR W",
+           "say": "P has a part in it too."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The row 101",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It is not a foul. The ball was held for over five seconds, but a defender pushed the thrower.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "Q in this row",
+         "o": [
+          "0",
+          "1"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "P is 1, so Y is 0."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the costume",
+   "keeps": "three inputs, eight rows"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 5,
+   "page": 22,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The map, row by row from left to right",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "row A = 0",
+         "a": [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         "bits": "cells",
+         "t": [
+          {
+           "v": [
+            "0",
+            "0",
+            "0",
+            "1"
+           ],
+           "say": "Look at the labels: 11 stands before 10."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row A = 1",
+         "a": [
+          "0",
+          "1",
+          "1",
+          "1"
+         ],
+         "bits": "cells",
+         "t": [
+          {
+           "v": [
+            "0",
+            "0",
+            "1",
+            "0"
+           ],
+           "say": "Two pulls are enough."
+          },
+          {
+           "v": [
+            "1",
+            "1",
+            "1",
+            "1"
+           ],
+           "say": "With the first pull alone, the match is not won."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The cell 111 makes a pair with each of its neighbours: 110, 101 and 011.",
+       "f": [
+        {
+         "k": "num",
+         "l": "groups",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "Four 1s, but they are not one block."
+          },
+          {
+           "v": 2,
+           "say": "Groups may overlap. Each 1 needs the largest group that it can have."
+          },
+          {
+           "v": 4,
+           "say": "No group of one is needed here."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "map",
+         "side": [
+          "A"
+         ],
+         "top": [
+          "B",
+          "C"
+         ],
+         "rows": [
+          "0",
+          "1"
+         ],
+         "cols": [
+          "00",
+          "01",
+          "11",
+          "10"
+         ],
+         "cells": [
+          [
+           [
+            0,
+            0
+           ],
+           [
+            1,
+            0
+           ],
+           [
+            3,
+            1
+           ],
+           [
+            2,
+            0
+           ]
+          ],
+          [
+           [
+            4,
+            0
+           ],
+           [
+            5,
+            1
+           ],
+           [
+            7,
+            1
+           ],
+           [
+            6,
+            1
+           ]
+          ]
+         ],
+         "groups": [
+          {
+           "cells": [
+            6,
+            7
+           ]
+          },
+          {
+           "cells": [
+            5,
+            7
+           ]
+          },
+          {
+           "cells": [
+            3,
+            7
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The rule",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "Q =",
+         "a": [
+          "(A AND B) OR (A AND C) OR (B AND C)"
+         ],
+         "w": "wide",
+         "bool": {
+          "vars": "ABC",
+          "most": 5
+         },
+         "t": [
+          {
+           "v": "A AND B AND C",
+           "say": "Two pulls are enough."
+          },
+          {
+           "v": "A OR B OR C",
+           "say": "One pull is not enough."
+          },
+          {
+           "v": "(A AND B) OR (B AND C)",
+           "say": "What if your team loses only the second pull?"
+          },
+          {
+           "v": "(A AND B) OR (A AND C)",
+           "say": "What if your team loses only the first pull?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The pull that is never pulled",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "In the group A AND B, C is 0 in one cell and 1 in the other, and Q is 1 in both."
+      },
+      {
+       "pt": "So C drops out. Whatever value it gets, the match is won."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the rule",
+   "keeps": "three inputs, one map"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 5,
+   "page": 22,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The group that is not allowed",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It holds a 0. Only three of its cells are 1, and a group holds 1, 2, 4 or 8 ones.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the helper",
+         "o": [
+          "helper 1",
+          "helper 2",
+          "helper 3",
+          "helper 4"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Three pairs of 1s: each is allowed."
+          },
+          {
+           "v": 1,
+           "say": "A group of one is allowed."
+          },
+          {
+           "v": 3,
+           "say": "Each of its groups holds 1s only. Count them: is the number allowed?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The simplest rule",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the helper",
+         "o": [
+          "helper 1",
+          "helper 2",
+          "helper 3",
+          "helper 4"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Three groups give three terms. Can it be done with two?"
+          },
+          {
+           "v": 1,
+           "say": "The group of one keeps all three inputs. Can it be larger?"
+          },
+          {
+           "v": 2,
+           "say": "One of its groups holds a 0."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "Q =",
+         "a": [
+          "(H AND R) OR NOT B"
+         ],
+         "w": "wide",
+         "bool": {
+          "vars": "HRB",
+          "most": 3
+         },
+         "t": [
+          {
+           "v": "(H AND R) OR B",
+           "say": "In the group of four, B is 0."
+          },
+          {
+           "v": "(H AND R) AND NOT B",
+           "say": "OR joins the groups."
+          },
+          {
+           "v": "H AND R",
+           "say": "Each group gives a term. One is missing."
+          },
+          {
+           "v": "NOT B",
+           "say": "Each group gives a term. One is missing."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "map",
+         "side": [
+          "H"
+         ],
+         "top": [
+          "R",
+          "B"
+         ],
+         "rows": [
+          "0",
+          "1"
+         ],
+         "cols": [
+          "00",
+          "01",
+          "11",
+          "10"
+         ],
+         "cells": [
+          [
+           [
+            0,
+            1
+           ],
+           [
+            1,
+            0
+           ],
+           [
+            3,
+            0
+           ],
+           [
+            2,
+            1
+           ]
+          ],
+          [
+           [
+            4,
+            1
+           ],
+           [
+            5,
+            0
+           ],
+           [
+            7,
+            1
+           ],
+           [
+            6,
+            1
+           ]
+          ]
+         ],
+         "groups": [
+          {
+           "cells": [
+            0,
+            2,
+            4,
+            6
+           ]
+          },
+          {
+           "cells": [
+            6,
+            7
+           ]
+          }
+         ],
+         "cap": "helper 4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "What the other two missed",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Helper 1: the left edge joins the right edge. The two columns of 1s are one group of four."
+      },
+      {
+       "pt": "Helper 2: groups may overlap. The single 1 can make a pair with the 1 beside it."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the groups on one map",
+   "keeps": "the same five 1s"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Like that also can?",
+   "marks": 5,
+   "page": 22,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The law in each step",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "= C AND (S OR NOT S)",
+         "o": [
+          "identity",
+          "null",
+          "inverse",
+          "idempotent",
+          "absorption",
+          "distributive"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "C stood in both brackets, and now it stands in front of one."
+          },
+          {
+           "v": 2,
+           "say": "That one comes next."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "= C AND 1",
+         "o": [
+          "identity",
+          "null",
+          "inverse",
+          "idempotent",
+          "absorption",
+          "distributive"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "S OR NOT S became 1. Which law has X OR NOT X?"
+          },
+          {
+           "v": 0,
+           "say": "That one comes next."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "= C",
+         "o": [
+          "identity",
+          "null",
+          "inverse",
+          "idempotent",
+          "absorption",
+          "distributive"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The null law is about X AND 0."
+          },
+          {
+           "v": 3,
+           "say": "That law is about X AND X."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The last line in six words or fewer",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Every clean catch is a point."
+      }
+     ],
+     "p": "b",
+     "why": "The chair has dropped out: S no longer stands in the rule."
+    },
+    {
+     "say": "F OR (F AND S)",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "F S in a row that proves the helper wrong",
+         "a": [
+          "10",
+          "1,0",
+          "01",
+          "0,1"
+         ],
+         "d": "10, or 01",
+         "t": [
+          {
+           "v": "00",
+           "say": "Both give 0 in that row."
+          },
+          {
+           "v": "11",
+           "say": "Both give 1 in that row."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the right answer",
+         "o": [
+          "F",
+          "S",
+          "0",
+          "1"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "That is what the helper wrote."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the law",
+         "o": [
+          "identity",
+          "null",
+          "inverse",
+          "idempotent",
+          "absorption",
+          "distributive"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "That law is about X OR X."
+          },
+          {
+           "v": 5,
+           "say": "Look for X OR (X AND Y)."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "truth",
+         "in": [
+          "F",
+          "S"
+         ],
+         "cols": [
+          "F AND S",
+          "F OR (F AND S)"
+         ],
+         "rows": [
+          [
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           0,
+           1
+          ],
+          [
+           1,
+           1,
+           1,
+           1
+          ]
+         ],
+         "mark": [
+          1,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "tag": "algebra in place of a map",
+   "keeps": "the same inputs"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 5,
+   "page": 23,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The whistle in the rule",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "Q =",
+         "a": [
+          "((C AND S) OR F) AND NOT W"
+         ],
+         "w": "wide",
+         "bool": {
+          "vars": "CSFW"
+         },
+         "t": [
+          {
+           "v": "(C AND S) OR (F AND NOT W)",
+           "say": "In this rule the whistle switches off only the foot."
+          },
+          {
+           "v": "((C AND S) OR F) AND W",
+           "say": "W is 1 after the whistle, and then nothing counts."
+          },
+          {
+           "v": "((C AND S) OR F) OR NOT W",
+           "say": "Without a whistle, that gives a point in every case."
+          },
+          {
+           "v": "(C AND S) OR F",
+           "say": "The whistle is missing."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The map, row by row from left to right",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "row CS = 00",
+         "a": [
+          "0",
+          "0",
+          "0",
+          "1"
+         ],
+         "bits": "cells",
+         "t": [
+          {
+           "v": [
+            "0",
+            "0",
+            "1",
+            "0"
+           ],
+           "say": "Look at the labels: 11 stands before 10."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row CS = 01",
+         "a": [
+          "0",
+          "0",
+          "0",
+          "1"
+         ],
+         "bits": "cells",
+         "t": [
+          {
+           "v": [
+            "0",
+            "0",
+            "1",
+            "0"
+           ],
+           "say": "A foot and no whistle: that is the last column."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row CS = 11",
+         "a": [
+          "1",
+          "0",
+          "0",
+          "1"
+         ],
+         "bits": "cells",
+         "t": [
+          {
+           "v": [
+            "1",
+            "0",
+            "1",
+            "0"
+           ],
+           "say": "A foot changes nothing here. What does a whistle do?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row CS = 10",
+         "a": [
+          "0",
+          "0",
+          "0",
+          "1"
+         ],
+         "bits": "cells",
+         "t": [
+          {
+           "v": [
+            "0",
+            "0",
+            "1",
+            "0"
+           ],
+           "say": "The third column is FW = 11, after the whistle."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The whole column 10 is one group. The other is a pair in the row 11, and it goes over the edge.",
+       "f": [
+        {
+         "k": "num",
+         "l": "cells in the larger group",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "Can it grow up or down?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "cells in the smaller group",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "The left edge joins the right edge."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "map",
+         "side": [
+          "C",
+          "S"
+         ],
+         "top": [
+          "F",
+          "W"
+         ],
+         "rows": [
+          "00",
+          "01",
+          "11",
+          "10"
+         ],
+         "cols": [
+          "00",
+          "01",
+          "11",
+          "10"
+         ],
+         "cells": [
+          [
+           [
+            0,
+            0
+           ],
+           [
+            1,
+            0
+           ],
+           [
+            3,
+            0
+           ],
+           [
+            2,
+            1
+           ]
+          ],
+          [
+           [
+            4,
+            0
+           ],
+           [
+            5,
+            0
+           ],
+           [
+            7,
+            0
+           ],
+           [
+            6,
+            1
+           ]
+          ],
+          [
+           [
+            12,
+            1
+           ],
+           [
+            13,
+            0
+           ],
+           [
+            15,
+            0
+           ],
+           [
+            14,
+            1
+           ]
+          ],
+          [
+           [
+            8,
+            0
+           ],
+           [
+            9,
+            0
+           ],
+           [
+            11,
+            0
+           ],
+           [
+            10,
+            1
+           ]
+          ]
+         ],
+         "groups": [
+          {
+           "cells": [
+            2,
+            6,
+            10,
+            14
+           ]
+          },
+          {
+           "cells": [
+            12,
+            14
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "A term for each group",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the larger group",
+         "a": [
+          "F AND NOT W"
+         ],
+         "w": "wide",
+         "bool": {
+          "vars": "CSFW",
+          "most": 2
+         },
+         "t": [
+          {
+           "v": "F",
+           "say": "W is 0 in all four cells."
+          },
+          {
+           "v": "F AND W",
+           "say": "The label is 10: F is 1, and W is 0."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the smaller group",
+         "a": [
+          "C AND S AND NOT W"
+         ],
+         "w": "wide",
+         "bool": {
+          "vars": "CSFW",
+          "most": 3
+         },
+         "t": [
+          {
+           "v": "C AND S",
+           "say": "W is 0 in both cells."
+          },
+          {
+           "v": "C AND S AND F AND NOT W",
+           "say": "F changes inside the pair."
+          },
+          {
+           "v": "C AND S AND NOT F AND NOT W",
+           "say": "F changes inside the pair."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "OR joins the two: Q = (F AND NOT W) OR (C AND S AND NOT W).",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "NOT W in both terms",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "OR gives a 1 as soon as one term is 1. So the whistle has to switch off each term."
+      }
+     ],
+     "p": "d",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "one more input, so 16 rows",
+   "keeps": "the house rule, plus one line"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Compare",
+   "marks": 3,
+   "page": 23,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The referee or the circuit",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "“I did not see that. Play on.”",
+         "o": [
+          "referee",
+          "circuit"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Can an input have no value at all?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "“I have an answer for every case, even for one that never happens.”",
+         "o": [
+          "referee",
+          "circuit"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Who has a whole truth table built in?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "“The foot came off the ball, so my answer has changed already.”",
+         "o": [
+          "referee",
+          "circuit"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Would a referee take the point back?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "“Once I see a foot, I stop looking at the chair.”",
+         "o": [
+          "referee",
+          "circuit"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Does a gate ever stop taking an input?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the first two, and one for the last two."
+    },
+    {
+     "say": "Nobody could see the catch",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Whether “not seen” counts as 0 or as 1. The circuit needs one of the two as the value of C."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the referee",
+   "keeps": "the house rule"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Translate",
+   "marks": 5,
+   "page": 23,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The fare rule as logic",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "Q =",
+         "a": [
+          "(S AND F) OR K"
+         ],
+         "w": "wide",
+         "bool": {
+          "vars": "SFK"
+         },
+         "t": [
+          {
+           "v": "S AND (F OR K)",
+           "say": "Then a child of 1.1 m with a card would have to pay."
+          },
+          {
+           "v": "S AND F AND K",
+           "say": "The card alone is enough."
+          },
+          {
+           "v": "S AND F",
+           "say": "The card is missing."
+          },
+          {
+           "v": "S OR F OR K",
+           "say": "A short child alone does not ride free without a card."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The boy of six",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "S F K",
+         "a": [
+          "010",
+          "0,1,0"
+         ],
+         "d": "010",
+         "t": [
+          {
+           "v": "110",
+           "say": "He is 1.1 m tall. Is that shorter than 0.9 m?"
+          },
+          {
+           "v": "000",
+           "say": "His father is with him, and pays."
+          },
+          {
+           "v": "011",
+           "say": "He has no card."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Q",
+         "o": [
+          "0",
+          "1"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "He is too tall for the first case, and has no card for the second."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The family should get a Child Concession Card for him. Until then, he pays a fare."
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "truth",
+         "in": [
+          "S",
+          "F",
+          "K"
+         ],
+         "cols": [
+          "Q"
+         ],
+         "rows": [
+          [
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           0,
+           1,
+           1
+          ],
+          [
+           0,
+           1,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           1,
+           1
+          ],
+          [
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           1
+          ],
+          [
+           1,
+           1,
+           0,
+           1
+          ],
+          [
+           1,
+           1,
+           1,
+           1
+          ]
+         ],
+         "mark": [
+          2
+         ]
+        }
+       ]
+      }
+     ],
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The row 111",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A truth table has a row for every combination of inputs. So the output is known if a small child with a card does come along."
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The same table in another costume",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the other rule",
+         "o": [
+          "the house rule for a point",
+          "the foul by the thrower",
+          "the tug of war",
+          "the fresh player"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare the eight answers, row by row."
+          },
+          {
+           "v": 2,
+           "say": "Compare the eight answers, row by row."
+          },
+          {
+           "v": 3,
+           "say": "Compare the eight answers, row by row."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "(C AND S) OR F and (S AND F) OR K have the same eight answers. The card stands where the foot stood: each is enough by itself.",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the setting",
+   "keeps": "the same truth table"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 23,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "From a group back to its term",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "group 1",
+         "a": [
+          "NOT R AND L"
+         ],
+         "w": "wide",
+         "bool": {
+          "vars": "RCL",
+          "most": 2
+         },
+         "t": [
+          {
+           "v": "L",
+           "say": "R is 0 in both cells."
+          },
+          {
+           "v": "R AND L",
+           "say": "R is 0 in both cells, so it needs a NOT."
+          },
+          {
+           "v": "NOT R AND C AND L",
+           "say": "C changes inside the group."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "group 2",
+         "a": [
+          "R AND C"
+         ],
+         "w": "wide",
+         "bool": {
+          "vars": "RCL",
+          "most": 1
+         },
+         "t": [
+          {
+           "v": "R",
+           "say": "C is 1 in both cells."
+          },
+          {
+           "v": "R AND C AND L",
+           "say": "L changes inside the group."
+          },
+          {
+           "v": "R AND L",
+           "say": "L changes inside the group. Which input stays at 1?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "group 3",
+         "a": [
+          "C AND L"
+         ],
+         "w": "wide",
+         "bool": {
+          "vars": "RCL",
+          "most": 1
+         },
+         "t": [
+          {
+           "v": "L",
+           "say": "C is 1 in both cells."
+          },
+          {
+           "v": "R AND C AND L",
+           "say": "R changes inside the group."
+          },
+          {
+           "v": "C",
+           "say": "L is 1 in both cells."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for groups 1 and 2, and one for group 3."
+    },
+    {
+     "say": "The group that is not needed",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Each of its two 1s is in another group already.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the group",
+         "o": [
+          "group 1",
+          "group 2",
+          "group 3"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Then no group would hold the cell 001."
+          },
+          {
+           "v": 1,
+           "say": "Then no group would hold the cell 110."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The rule for a dot",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "Q =",
+         "a": [
+          "(NOT R AND L) OR (R AND C)"
+         ],
+         "w": "wide",
+         "bool": {
+          "vars": "RCL",
+          "most": 4
+         },
+         "t": [
+          {
+           "v": "(R AND C) OR L",
+           "say": "Then the songs would show in reverse gear too."
+          },
+          {
+           "v": "(R AND L) OR (NOT R AND C)",
+           "say": "In reverse gear the screen shows the camera."
+          },
+          {
+           "v": "(R AND C) AND (NOT R AND L)",
+           "say": "R cannot be 1 and 0 at once. OR joins the groups."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "map",
+         "side": [
+          "R",
+          "C"
+         ],
+         "top": [
+          "L"
+         ],
+         "rows": [
+          "00",
+          "01",
+          "11",
+          "10"
+         ],
+         "cols": [
+          "0",
+          "1"
+         ],
+         "cells": [
+          [
+           [
+            0,
+            0
+           ],
+           [
+            1,
+            1
+           ]
+          ],
+          [
+           [
+            2,
+            0
+           ],
+           [
+            3,
+            1
+           ]
+          ],
+          [
+           [
+            6,
+            1
+           ],
+           [
+            7,
+            1
+           ]
+          ],
+          [
+           [
+            4,
+            0
+           ],
+           [
+            5,
+            0
+           ]
+          ]
+         ],
+         "groups": [
+          {
+           "cells": [
+            1,
+            3
+           ]
+          },
+          {
+           "cells": [
+            6,
+            7
+           ]
+          },
+          {
+           "cells": [
+            3,
+            7
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "tag": "the map",
+   "keeps": "three inputs"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 10,
+   "page": 24,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The truth table",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "Q in the rows 000 to 011",
+         "a": [
+          "0",
+          "0",
+          "0",
+          "0"
+         ],
+         "bits": true,
+         "t": [
+          {
+           "v": [
+            "1",
+            "1",
+            "0",
+            "1"
+           ],
+           "say": "Without charge, the lamp is never on."
+          },
+          {
+           "v": [
+            "1",
+            "1",
+            "0",
+            "0"
+           ],
+           "say": "Without charge, the lamp is never on."
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "0",
+            "1"
+           ],
+           "say": "Without charge, the test button does nothing."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "Q in the rows 100 to 111",
+         "a": [
+          "1",
+          "1",
+          "0",
+          "1"
+         ],
+         "bits": true,
+         "t": [
+          {
+           "v": [
+            "1",
+            "1",
+            "0",
+            "0"
+           ],
+           "say": "In the row 111, somebody presses the test button."
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "1",
+            "1"
+           ],
+           "say": "M is 1 when there is mains power."
+          },
+          {
+           "v": [
+            "1",
+            "0",
+            "0",
+            "1"
+           ],
+           "say": "In the row 101, the mains power has failed."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "All eight combinations of B, M and T, each once."
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "truth",
+         "in": [
+          "B",
+          "M",
+          "T"
+         ],
+         "cols": [
+          "Q"
+         ],
+         "rows": [
+          [
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           0,
+           1,
+           0
+          ],
+          [
+           0,
+           1,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           1,
+           0
+          ],
+          [
+           1,
+           0,
+           0,
+           1
+          ],
+          [
+           1,
+           0,
+           1,
+           1
+          ],
+          [
+           1,
+           1,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           1,
+           1
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The Karnaugh map",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the labels of the columns, from left to right",
+         "a": [
+          "00011110",
+          "00,01,11,10"
+         ],
+         "d": "00 01 11 10",
+         "t": [
+          {
+           "v": "00011011",
+           "say": "From 01 to 10 two inputs change. Neighbours may differ in one only."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "row B = 0",
+         "a": [
+          "0",
+          "0",
+          "0",
+          "0"
+         ],
+         "bits": "cells",
+         "t": [
+          {
+           "v": [
+            "1",
+            "1",
+            "0",
+            "0"
+           ],
+           "say": "Without charge, the lamp is never on."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row B = 1",
+         "a": [
+          "1",
+          "1",
+          "1",
+          "0"
+         ],
+         "bits": "cells",
+         "t": [
+          {
+           "v": [
+            "1",
+            "1",
+            "0",
+            "1"
+           ],
+           "say": "Look at the labels: 11 stands before 10."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "100 with 101, and 101 with 111. Three 1s in a line are not a group.",
+       "f": [
+        {
+         "k": "num",
+         "l": "groups",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Three is not a size for a group. Groups may overlap."
+          },
+          {
+           "v": 3,
+           "say": "Each 1 has a neighbour."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "map",
+         "side": [
+          "B"
+         ],
+         "top": [
+          "M",
+          "T"
+         ],
+         "rows": [
+          "0",
+          "1"
+         ],
+         "cols": [
+          "00",
+          "01",
+          "11",
+          "10"
+         ],
+         "cells": [
+          [
+           [
+            0,
+            0
+           ],
+           [
+            1,
+            0
+           ],
+           [
+            3,
+            0
+           ],
+           [
+            2,
+            0
+           ]
+          ],
+          [
+           [
+            4,
+            1
+           ],
+           [
+            5,
+            1
+           ],
+           [
+            7,
+            1
+           ],
+           [
+            6,
+            0
+           ]
+          ]
+         ],
+         "groups": [
+          {
+           "cells": [
+            4,
+            5
+           ]
+          },
+          {
+           "cells": [
+            5,
+            7
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The simplest expression",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "Q =",
+         "a": [
+          "(B AND NOT M) OR (B AND T)",
+          "B AND (NOT M OR T)"
+         ],
+         "w": "wide",
+         "bool": {
+          "vars": "BMT",
+          "most": 4
+         },
+         "d": "(B AND NOT M) OR (B AND T), or B AND (NOT M OR T)",
+         "t": [
+          {
+           "v": "B AND NOT M",
+           "say": "The test button is missing."
+          },
+          {
+           "v": "B AND T",
+           "say": "The lamp must also be on when the mains power fails."
+          },
+          {
+           "v": "NOT M OR T",
+           "say": "The battery is missing."
+          },
+          {
+           "v": "(B AND M) OR (B AND T)",
+           "say": "In the first pair, M is 0."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "At least one right term: B AND NOT M, or B AND T."
+      }
+     ],
+     "p": "c",
+     "rule": "One mark for one right term, and one for the whole expression.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Two expressions side by side",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Give each expression a column, with its value for every combination of the inputs."
+      },
+      {
+       "pt": "If the columns agree in every row, the two are equivalent. One row that differs shows that they are not."
+      }
+     ],
+     "p": "d",
+     "can": [
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 24,
+   "parts": [
+    {
+     "say": "Three rows that find four slips",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the row that shows C OR F",
+         "a": [
+          "100",
+          "1,0,0"
+         ],
+         "d": "100",
+         "t": [
+          {
+           "v": "000",
+           "say": "Both rules give 0 there."
+          },
+          {
+           "v": "101",
+           "say": "The foot gives a 1 in both rules there."
+          },
+          {
+           "v": "001",
+           "say": "The foot gives a 1 in both rules there."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the row that shows S OR F",
+         "a": [
+          "010",
+          "0,1,0"
+         ],
+         "d": "010",
+         "t": [
+          {
+           "v": "011",
+           "say": "The foot gives a 1 in both rules there."
+          },
+          {
+           "v": "110",
+           "say": "Both rules give 1 there."
+          },
+          {
+           "v": "000",
+           "say": "Both rules give 0 there."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "a row that shows both of the others",
+         "a": [
+          "001",
+          "0,0,1",
+          "011",
+          "0,1,1"
+         ],
+         "d": "001, or 011",
+         "t": [
+          {
+           "v": "101",
+           "say": "That row shows C AND S. But C AND (S OR F) gives a 1 there, and that is right."
+          },
+          {
+           "v": "111",
+           "say": "All the rules give 1 there."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows to be sure",
+         "a": 8,
+         "t": [
+          {
+           "v": 3,
+           "say": "Another slip could hide in the other rows."
+          },
+          {
+           "v": 4,
+           "say": "How many cases are there with three inputs?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the slip",
+        "the rows in which it gives a wrong answer"
+       ],
+       "rows": [
+        [
+         "C AND S",
+         "001, 011, 101"
+        ],
+        [
+         "C OR F",
+         "100"
+        ],
+        [
+         "S OR F",
+         "010"
+        ],
+        [
+         "C AND (S OR F)",
+         "001, 011"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Compare",
+   "marks": 3,
+   "page": 25,
+   "parts": [
+    {
+     "say": "Chips for an arcade game",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "chips for the long rule",
+         "a": 5,
+         "t": [
+          {
+           "v": 19,
+           "say": "That is the number of gates."
+          },
+          {
+           "v": 4,
+           "say": "One chip holds gates of one kind only. Work out the chips for NOT, for AND and for OR."
+          },
+          {
+           "v": 3,
+           "say": "That is for the AND gates alone."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "chips for the short rule",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "One chip holds gates of one kind only."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "For example: fewer gates use less power and give off less heat. Or: they take less room. Or: the answer comes sooner, because a signal goes through fewer gates."
+      }
+     ],
+     "why": "5 NOT gates fit on 1 chip, 10 AND gates need 3, and 4 OR gates fit on 1: 5 chips. The short rule has one AND and one OR."
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 25,
+   "parts": [
+    {
+     "say": "The examiner’s marks",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the labels",
+         "o": [
+          "0",
+          "1"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Read them from left to right. Where do two inputs change at once?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "each value under its label",
+         "o": [
+          "0",
+          "1"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare each cell with its row in the table. The label says which one."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "group 1 and its term",
+         "o": [
+          "0",
+          "1"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The four cells are 010, 011, 110 and 111. Which input is 1 in all of them?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "group 2 and its term",
+         "o": [
+          "0",
+          "1"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The cells are 101 and 110. How many inputs change between them?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the row with a wrong output",
+         "a": [
+          "100",
+          "1,0,0"
+         ],
+         "d": "100",
+         "t": [
+          {
+           "v": "101",
+           "say": "B OR A gives 1 there, and that is right."
+          },
+          {
+           "v": "000",
+           "say": "B OR A gives 0 there, and that is right."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "map",
+         "side": [
+          "A"
+         ],
+         "top": [
+          "B",
+          "C"
+         ],
+         "rows": [
+          "0",
+          "1"
+         ],
+         "cols": [
+          "00",
+          "01",
+          "11",
+          "10"
+         ],
+         "cells": [
+          [
+           [
+            0,
+            0
+           ],
+           [
+            1,
+            0
+           ],
+           [
+            3,
+            1
+           ],
+           [
+            2,
+            1
+           ]
+          ],
+          [
+           [
+            4,
+            0
+           ],
+           [
+            5,
+            1
+           ],
+           [
+            7,
+            1
+           ],
+           [
+            6,
+            1
+           ]
+          ]
+         ],
+         "groups": [
+          {
+           "cells": [
+            2,
+            3,
+            6,
+            7
+           ]
+          },
+          {
+           "cells": [
+            5,
+            7
+           ]
+          }
+         ],
+         "cap": "With the right labels: Q = B OR (A AND C)"
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for the first two parts, one for the two groups, and one for the row."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A group may hold any number of 1s.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A group holds 1, 2, 4 or 8 ones."
+    }
+   ]
+  },
+  {
+   "say": "A case that cannot happen needs no row.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A truth table has a row for every combination of inputs, also for one that cannot happen."
+    }
+   ]
+  },
+  {
+   "say": "Two rules that agree in one row are equivalent.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Two rules are equivalent if they agree in every row."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.3.2",
+   "label": "Blk B2 #03-02 · Selection",
+   "marks": 1,
+   "page": 25,
+   "parts": [
+    {
+     "say": "A shorter condition",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "if",
+         "a": [
+          "wet",
+          "wet:",
+          "(wet)",
+          "(wet):",
+          "ifwet",
+          "ifwet:",
+          "if(wet)",
+          "wet==true",
+          "(wet==true)",
+          "wetistrue"
+         ],
+         "d": "wet",
+         "t": [
+          {
+           "v": "late",
+           "say": "Whether it is late makes no difference."
+          },
+          {
+           "v": "wetandlate",
+           "say": "That leaves out the days that are wet and not late."
+          },
+          {
+           "v": "wetorlate",
+           "say": "A dry day that is late would count too."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "(W AND L) OR (W AND NOT L) = W. The laws work in a program as well."
+    }
+   ]
+  },
+  {
+   "from": "A1.2.3",
+   "label": "#02-03 · Logic gates",
+   "marks": 1,
+   "page": 25,
+   "parts": [
+    {
+     "say": "One gate for two 1s that are not neighbours",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the gate",
+         "o": [
+          "NAND",
+          "NOR",
+          "XOR",
+          "XNOR"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "That gives a 1 when the two differ."
+          },
+          {
+           "v": 1,
+           "say": "That gives a 1 only when both are 0."
+          },
+          {
+           "v": 0,
+           "say": "That gives a 0 when both are 1."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "truth",
+         "in": [
+          "A",
+          "B"
+         ],
+         "cols": [
+          "Q"
+         ],
+         "rows": [
+          [
+           0,
+           0,
+           1
+          ],
+          [
+           0,
+           1,
+           0
+          ],
+          [
+           1,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           1
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A3.3.2",
+   "label": "Blk A3 #03-02 · Querying two tables",
+   "marks": 1,
+   "page": 25,
+   "parts": [
+    {
+     "say": "AND and OR without brackets",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "in the result?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "AND goes before OR. What does guest = 1 do by itself?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "It means (block = 'A1' AND paid = 0) OR guest = 1, so a guest from any block is in the result."
+    }
+   ]
+  }
+ ]
+}

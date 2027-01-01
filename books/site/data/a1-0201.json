@@ -1,0 +1,3181 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A1.2.1",
+ "door": "A1-0201",
+ "block": "A1",
+ "floor": 2,
+ "flat": 1,
+ "title": "Binary and hexadecimal: the secret number codes",
+ "level": "SL and HL",
+ "pages": 6,
+ "at": [
+  4,
+  9
+ ],
+ "goals": [
+  "read a row of bits as a number, and write a number as a row of bits",
+  "turn binary into hexadecimal and back, four bits at a time",
+  "work out how many bits a job needs, and what the biggest number is",
+  "explain why people write hexadecimal, and why a computer has no need for it"
+ ],
+ "can": [
+  "read and write binary",
+  "convert to and from hex",
+  "count the bits I need",
+  "say who hex is for"
+ ],
+ "marks": {
+  "stairs": 52,
+  "doors": 6,
+  "letters": 3,
+  "flat": 61
+ },
+ "next": "A1.2.2",
+ "agak": [
+  {
+   "say": "The three helpers",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: team",
+       "a": 3,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "The middle hand and the right hand are up: 2 + 1 = 3."
+  },
+  {
+   "say": "Any score from 0 to 255",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: helpers",
+       "a": 8,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255."
+  },
+  {
+   "say": "Eight hands on the board",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: signs",
+       "a": 2,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "One sign for each four hands."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The row 0 1 0 1 1 0 1 0",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "points",
+       "a": 90,
+       "t": [
+        {
+         "v": 165,
+         "say": "Points: a hand that is up is 1, and a hand that is down counts nothing."
+        },
+        {
+         "v": 4,
+         "say": "Points: that is the number of hands. What is each of them worth?"
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "l": "the board",
+       "a": [
+        "5a"
+       ],
+       "d": "5A",
+       "t": [
+        {
+         "v": "510",
+         "say": "The board: the second four needs one sign, and not two."
+        },
+        {
+         "v": "a5",
+         "say": "The board: the four on the left stands first on the board."
+        },
+        {
+         "v": "90",
+         "say": "The board: that is the score in denary."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "64 + 16 + 8 + 2 = 90. The fours are 0101 and 1010."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The three empty rows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "1 0 0: team",
+         "a": 4,
+         "t": [
+          {
+           "v": 1,
+           "say": "1 0 0: for the teams, the biggest worth is on the left."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "1 1 0: team",
+         "a": 6,
+         "t": [
+          {
+           "v": 3,
+           "say": "1 1 0: for the teams, the biggest worth is on the left."
+          },
+          {
+           "v": 2,
+           "say": "1 1 0: that is the number of hands. What is each of them worth?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "0 1 0: team",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "0 1 0: that is the number of hands. What is that place worth?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "1 0 0: the guard sees",
+         "a": [
+          "001"
+         ],
+         "d": "001",
+         "t": [
+          {
+           "v": "100",
+           "say": "1 0 0: that is what the teams see. Turn the row round."
+          },
+          {
+           "v": "110",
+           "say": "1 0 0: a hand that is up is 1."
+          },
+          {
+           "v": "1",
+           "say": "1 0 0: keep the 0s in front. Each place has a hand of its own, also when it is down."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "1 0 0: adds up to",
+         "a": 1,
+         "t": [
+          {
+           "v": 4,
+           "say": "1 0 0, the sum: that is the team. What does the guard’s own row add up to?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "1 1 0: the guard sees",
+         "a": [
+          "011"
+         ],
+         "d": "011",
+         "t": [
+          {
+           "v": "110",
+           "say": "1 1 0: that is what the teams see. Turn the row round."
+          },
+          {
+           "v": "100",
+           "say": "1 1 0: a hand that is up is 1."
+          },
+          {
+           "v": "11",
+           "say": "1 1 0: keep the 0s in front. Each place has a hand of its own, also when it is down."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "1 1 0: adds up to",
+         "a": 3,
+         "t": [
+          {
+           "v": 6,
+           "say": "1 1 0, the sum: that is the team. What does the guard’s own row add up to?"
+          },
+          {
+           "v": 2,
+           "say": "1 1 0, the sum: that is the number of hands. What is each of them worth?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "0 1 0: the guard sees",
+         "a": [
+          "010"
+         ],
+         "d": "010",
+         "t": [
+          {
+           "v": "101",
+           "say": "0 1 0: a hand that is up is 1."
+          },
+          {
+           "v": "10",
+           "say": "0 1 0: keep the 0s in front. Each place has a hand of its own, also when it is down."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "0 1 0: adds up to",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "0 1 0, the sum: that is the number of hands. What is that place worth?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the teams see",
+        "team",
+        "the guard sees",
+        "adds up to"
+       ],
+       "rows": [
+        [
+         "1 0 0",
+         "4",
+         "0 0 1",
+         "1"
+        ],
+        [
+         "1 1 0",
+         "6",
+         "0 1 1",
+         "3"
+        ],
+        [
+         "0 1 0",
+         "2",
+         "0 1 0",
+         "2"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for the teams, and one for what the guard sees with its sums."
+    },
+    {
+     "say": "Right from both sides",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the four teams",
+         "a": [
+          "0",
+          "2",
+          "5",
+          "7"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "0",
+            "2",
+            "7"
+           ],
+           "say": "Those three are right. Write out all eight rows to find the fourth."
+          },
+          {
+           "v": [
+            "0",
+            "5",
+            "7"
+           ],
+           "say": "Those three are right. Write out all eight rows to find the fourth."
+          },
+          {
+           "v": [
+            "2",
+            "5",
+            "7"
+           ],
+           "say": "Those three are right. Write out all eight rows to find the fourth."
+          },
+          {
+           "v": [
+            "0",
+            "2",
+            "5"
+           ],
+           "say": "Those three are right. Write out all eight rows to find the fourth."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Their rows read the same from both ends: 000, 010, 101 and 111."
+    },
+    {
+     "say": "What the guard must know",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The worths start from the other end, so the guard reads the row from right to left.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "for the guard, the hand that is worth 4 stands",
+         "o": [
+          "on the left",
+          "in the middle",
+          "on the right"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That is where the teams see it."
+          },
+          {
+           "v": 1,
+           "say": "The middle stays the middle. Where does an end go?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the side",
+   "keeps": "three helpers, the same hands"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Predict",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The two empty columns",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "1 0 1, one more on the left",
+         "a": 5,
+         "t": [
+          {
+           "v": 10,
+           "say": "1 0 1, on the left: look at the old hands. Did their places change?"
+          },
+          {
+           "v": 13,
+           "say": "1 0 1, on the left: the new hand is down. What does it count?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "0 1 1, one more on the left",
+         "a": 3,
+         "t": [
+          {
+           "v": 6,
+           "say": "0 1 1, on the left: look at the old hands. Did their places change?"
+          },
+          {
+           "v": 11,
+           "say": "0 1 1, on the left: the new hand is down. What does it count?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "1 1 0, one more on the left",
+         "a": 6,
+         "t": [
+          {
+           "v": 12,
+           "say": "1 1 0, on the left: look at the old hands. Did their places change?"
+          },
+          {
+           "v": 14,
+           "say": "1 1 0, on the left: the new hand is down. What does it count?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "1 0 1, one more on the right",
+         "a": 10,
+         "t": [
+          {
+           "v": 5,
+           "say": "1 0 1, on the right: look at the old hands. On which places do they stand now?"
+          },
+          {
+           "v": 6,
+           "say": "1 0 1, on the right: the new hand is down. What does it count?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "0 1 1, one more on the right",
+         "a": 6,
+         "t": [
+          {
+           "v": 3,
+           "say": "0 1 1, on the right: look at the old hands. On which places do they stand now?"
+          },
+          {
+           "v": 4,
+           "say": "0 1 1, on the right: the new hand is down. What does it count?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "1 1 0, one more on the right",
+         "a": 12,
+         "t": [
+          {
+           "v": 6,
+           "say": "1 1 0, on the right: look at the old hands. On which places do they stand now?"
+          },
+          {
+           "v": 7,
+           "say": "1 1 0, on the right: the new hand is down. What does it count?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for each column."
+    },
+    {
+     "say": "The end where every number changes",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Every old hand moves to a place that is worth twice as much.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the new helper joins on",
+         "o": [
+          "the left",
+          "the right"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare the two columns with the number of the three helpers."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the number",
+         "o": [
+          "goes up by 5",
+          "goes up by 6",
+          "doubles"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That is true of one row. Try the other two."
+          },
+          {
+           "v": 1,
+           "say": "That is true of one row. Try the other two."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The new helper on the right, with the hand up",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "a row worth n becomes",
+         "a": [
+          "2n+1",
+          "1+2n",
+          "2*n+1",
+          "2xn+1",
+          "n*2+1",
+          "nx2+1",
+          "1+2*n",
+          "1+2xn",
+          "n+n+1",
+          "1+n+n",
+          "(2n)+1",
+          "(2*n)+1",
+          "2(n)+1"
+         ],
+         "d": "2n + 1",
+         "t": [
+          {
+           "v": "2n",
+           "say": "That is with the new hand down."
+          },
+          {
+           "v": "n+1",
+           "say": "The old hands moved as well."
+          },
+          {
+           "v": "2n+2",
+           "say": "What is the last place worth?"
+          },
+          {
+           "v": "2(n+1)",
+           "say": "The new hand counts once. What is its place worth?"
+          },
+          {
+           "v": "n2+1",
+           "say": "Write 2n for two times n."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The old hands count double, and the new hand adds 1."
+    }
+   ],
+   "tag": "the end",
+   "keeps": "the other three hands"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The rally from 7 to 11",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the row for 7",
+         "a": [
+          "0111"
+         ],
+         "d": "0111",
+         "t": [
+          {
+           "v": "1110",
+           "say": "For 7: is the biggest worth on the left?"
+          },
+          {
+           "v": "1000",
+           "say": "For 7: a hand that is up is 1."
+          },
+          {
+           "v": "111",
+           "say": "For 7: keep the 0s in front. Each place has a hand of its own, also when it is down."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the row for 8",
+         "a": [
+          "1000"
+         ],
+         "d": "1000",
+         "t": [
+          {
+           "v": "1111",
+           "say": "For 8: add up what those hands are worth."
+          },
+          {
+           "v": "0001",
+           "say": "For 8: is the biggest worth on the left?"
+          },
+          {
+           "v": "0111",
+           "say": "For 8: a hand that is up is 1."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the row for 9",
+         "a": [
+          "1001"
+         ],
+         "d": "1001",
+         "t": [
+          {
+           "v": "0110",
+           "say": "For 9: a hand that is up is 1."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the row for 10",
+         "a": [
+          "1010"
+         ],
+         "d": "1010",
+         "t": [
+          {
+           "v": "10",
+           "say": "For 10: the row shows which hands are up, and not the digits of the score."
+          },
+          {
+           "v": "0101",
+           "say": "For 10: is the biggest worth on the left?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the row for 11",
+         "a": [
+          "1011"
+         ],
+         "d": "1011",
+         "t": [
+          {
+           "v": "11",
+           "say": "For 11: the row shows which hands are up, and not the digits of the score."
+          },
+          {
+           "v": "1101",
+           "say": "For 11: is the biggest worth on the left?"
+          },
+          {
+           "v": "0100",
+           "say": "For 11: a hand that is up is 1."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the sign for 7",
+         "a": [
+          "7"
+         ],
+         "d": "7"
+        },
+        {
+         "k": "text",
+         "l": "the sign for 8",
+         "a": [
+          "8"
+         ],
+         "d": "8"
+        },
+        {
+         "k": "text",
+         "l": "the sign for 9",
+         "a": [
+          "9"
+         ],
+         "d": "9"
+        },
+        {
+         "k": "text",
+         "l": "the sign for 10",
+         "a": [
+          "a"
+         ],
+         "d": "A",
+         "t": [
+          {
+           "v": "10",
+           "say": "For 10: the board needs one sign for these four hands."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the sign for 11",
+         "a": [
+          "b"
+         ],
+         "d": "B",
+         "t": [
+          {
+           "v": "11",
+           "say": "For 11: the board needs one sign for these four hands."
+          },
+          {
+           "v": "a",
+           "say": "For 11: count the signs from 9 on."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "points",
+        "the row of hands",
+        "the sign"
+       ],
+       "rows": [
+        [
+         "6",
+         "0110",
+         "6"
+        ],
+        [
+         "7",
+         "0111",
+         "7"
+        ],
+        [
+         "8",
+         "1000",
+         "8"
+        ],
+        [
+         "9",
+         "1001",
+         "9"
+        ],
+        [
+         "10",
+         "1010",
+         "A"
+        ],
+        [
+         "11",
+         "1011",
+         "B"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for the rows, and one for the signs.",
+     "can": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "All four hands at once",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "from",
+         "a": 7,
+         "u": "points",
+         "t": [
+          {
+           "v": 6,
+           "say": "From: only one hand moves there."
+          },
+          {
+           "v": 8,
+           "say": "From: only one hand moves there."
+          },
+          {
+           "v": 9,
+           "say": "From: how many hands move there?"
+          },
+          {
+           "v": 10,
+           "say": "From: only one hand moves there."
+          },
+          {
+           "v": 15,
+           "say": "From: the rally of this question ends at 11."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "to",
+         "a": 8,
+         "u": "points",
+         "t": [
+          {
+           "v": 7,
+           "say": "To: how many hands move there?"
+          },
+          {
+           "v": 9,
+           "say": "To: how many hands move there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "0111 becomes 1000.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "One point more than 15",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the row of five",
+         "a": [
+          "10000"
+         ],
+         "d": "1 0000",
+         "t": [
+          {
+           "v": "11111",
+           "say": "The row: add up what those five hands are worth."
+          },
+          {
+           "v": "01111",
+           "say": "The row: that is still 15."
+          },
+          {
+           "v": "1111",
+           "say": "The row: that is still 15, with four helpers."
+          },
+          {
+           "v": "10001",
+           "say": "The row: add up what those hands are worth."
+          },
+          {
+           "v": "00001",
+           "say": "The row: is the biggest worth on the left?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the board",
+         "a": [
+          "10"
+         ],
+         "d": "10",
+         "t": [
+          {
+           "v": "g",
+           "say": "The board: F is the last sign. What does a row of five hands need on the board?"
+          },
+          {
+           "v": "16",
+           "say": "The board: that is the score in denary. Cut the row in fours."
+          },
+          {
+           "v": "f",
+           "say": "The board: F is 15."
+          },
+          {
+           "v": "f1",
+           "say": "The board: cut the row in fours from the right."
+          },
+          {
+           "v": "1f",
+           "say": "The board: cut the row in fours from the right."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The cut gives 1 and 0000, so the board says 10.",
+     "can": [
+      0,
+      1
+     ]
+    }
+   ],
+   "tag": "the value",
+   "keeps": "four helpers, one sign"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "More helpers",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "4 helpers: different rows",
+         "a": 16,
+         "t": [
+          {
+           "v": 9,
+           "say": "4 helpers: write out the rows and count them."
+          },
+          {
+           "v": 12,
+           "say": "4 helpers: is it four more rows for each helper?"
+          },
+          {
+           "v": 15,
+           "say": "4 helpers: count the row with no hands up as well."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "5 helpers: different rows",
+         "a": 32,
+         "t": [
+          {
+           "v": 10,
+           "say": "5 helpers: is it two rows for each helper?"
+          },
+          {
+           "v": 25,
+           "say": "5 helpers: the 2 is the number that is multiplied, and not the 5."
+          },
+          {
+           "v": 31,
+           "say": "5 helpers: count the row with no hands up as well."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "7 helpers: different rows",
+         "a": 128,
+         "t": [
+          {
+           "v": 14,
+           "say": "7 helpers: is it two rows for each helper?"
+          },
+          {
+           "v": 49,
+           "say": "7 helpers: the 2 is the number that is multiplied, and not the 7."
+          },
+          {
+           "v": 127,
+           "say": "7 helpers: count the row with no hands up as well."
+          },
+          {
+           "v": 64,
+           "say": "7 helpers: count the helpers again."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "8 helpers: different rows",
+         "a": 256,
+         "t": [
+          {
+           "v": 16,
+           "say": "8 helpers: is it two rows for each helper?"
+          },
+          {
+           "v": 64,
+           "say": "8 helpers: the 2 is the number that is multiplied, and not the 8."
+          },
+          {
+           "v": 255,
+           "say": "8 helpers: count the row with no hands up as well."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "4 helpers: the biggest number",
+         "a": 15,
+         "t": [
+          {
+           "v": 16,
+           "say": "4 helpers: the numbers start at 0. So what is the last one?"
+          },
+          {
+           "v": 8,
+           "say": "4 helpers: that is the worth of one hand. Put all the hands up."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "5 helpers: the biggest number",
+         "a": 31,
+         "t": [
+          {
+           "v": 32,
+           "say": "5 helpers: the numbers start at 0. So what is the last one?"
+          },
+          {
+           "v": 16,
+           "say": "5 helpers: that is the worth of one hand. Put all the hands up."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "7 helpers: the biggest number",
+         "a": 127,
+         "t": [
+          {
+           "v": 128,
+           "say": "7 helpers: the numbers start at 0. So what is the last one?"
+          },
+          {
+           "v": 64,
+           "say": "7 helpers: that is the worth of one hand. Put all the hands up."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "8 helpers: the biggest number",
+         "a": 255,
+         "t": [
+          {
+           "v": 256,
+           "say": "8 helpers: the numbers start at 0. So what is the last one?"
+          },
+          {
+           "v": 128,
+           "say": "8 helpers: that is the worth of one hand. Put all the hands up."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for each row of the table."
+    },
+    {
+     "say": "The fewest helpers",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "12 teams: helpers",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "12 teams: how many rows do three helpers have?"
+          },
+          {
+           "v": 12,
+           "say": "12 teams: one hand for each team would work. Do rows of hands need so many?"
+          },
+          {
+           "v": 5,
+           "say": "12 teams: that works. Would fewer do as well?"
+          },
+          {
+           "v": 6,
+           "say": "12 teams: that works. Would fewer do as well?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "100 children: helpers",
+         "a": 7,
+         "t": [
+          {
+           "v": 6,
+           "say": "100 children: how many rows do six helpers have?"
+          },
+          {
+           "v": 8,
+           "say": "100 children: that works. Would fewer do as well?"
+          },
+          {
+           "v": 10,
+           "say": "100 children: that works. Would fewer do as well?"
+          },
+          {
+           "v": 100,
+           "say": "100 children: one hand for each child would work. Do rows of hands need so many?"
+          },
+          {
+           "v": 50,
+           "say": "100 children: that works. Would fewer do as well?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Three helpers have 8 rows, and four have 16. Six have 64 rows, and seven have 128."
+    },
+    {
+     "say": "Twice as many",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Every old row can be used twice: once with the new hand down, and once with it up."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the width",
+   "keeps": "a row of its own for each"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The correct cut",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the board",
+         "a": [
+          "5b"
+         ],
+         "d": "5B",
+         "t": [
+          {
+           "v": "b3",
+           "say": "That is the wrong cut. At which end does the cut start?"
+          },
+          {
+           "v": "b5",
+           "say": "The group on the left stands first on the board."
+          },
+          {
+           "v": "511",
+           "say": "The second four needs one sign."
+          },
+          {
+           "v": "b6",
+           "say": "Where does the empty place go: in front, or behind?"
+          },
+          {
+           "v": "24",
+           "say": "A hand that is up is 1."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "points",
+         "a": 91,
+         "t": [
+          {
+           "v": 179,
+           "say": "That is what the board of the new scorer shows."
+          },
+          {
+           "v": 182,
+           "say": "The hand on the far right is worth 1."
+          },
+          {
+           "v": 5,
+           "say": "That is the number of hands. What is each of them worth?"
+          },
+          {
+           "v": 511,
+           "say": "The left sign counts sixteens."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the cut",
+        "101",
+        "1011"
+       ],
+       "rows": [
+        [
+         "the value",
+         "5",
+         "11"
+        ],
+        [
+         "the sign",
+         "5",
+         "B"
+        ]
+       ]
+      }
+     ],
+     "why": "5 × 16 + 11 = 91, and so is 64 + 16 + 8 + 2 + 1."
+    },
+    {
+     "say": "Too many points",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "points too many",
+         "a": 88,
+         "t": [
+          {
+           "v": 179,
+           "say": "That is the score that B3 shows. How far is it from the real one?"
+          },
+          {
+           "v": 91,
+           "say": "How much more than that does B3 show?"
+          },
+          {
+           "v": -88,
+           "say": "Type how many points too many."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "B3 is 11 × 16 + 3 = 179."
+    },
+    {
+     "say": "Eight helpers",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Eight hands are exactly two fours, so the cut falls at the same place from both ends."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the cut",
+   "keeps": "the seven hands",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The eight hands for 9D. Type 1 for a hand that is up, and 0 for a hand that is down.",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "from 128 to 16",
+         "a": [
+          "1001"
+         ],
+         "d": "1001",
+         "t": [
+          {
+           "v": "1010",
+           "say": "That is the sign after it."
+          },
+          {
+           "v": "0110",
+           "say": "A hand that is up is 1."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "from 8 to 1",
+         "a": [
+          "1101"
+         ],
+         "d": "1101",
+         "t": [
+          {
+           "v": "1100",
+           "say": "That is the sign before it."
+          },
+          {
+           "v": "1110",
+           "say": "That is the sign after it."
+          },
+          {
+           "v": "1011",
+           "say": "Is the biggest worth on the left?"
+          },
+          {
+           "v": "0010",
+           "say": "A hand that is up is 1."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The sign that the rain has washed off",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the missing sign",
+         "a": [
+          "4"
+         ],
+         "d": "4",
+         "t": [
+          {
+           "v": "8",
+           "say": "How big is that score?"
+          },
+          {
+           "v": "2",
+           "say": "How big is that score?"
+          },
+          {
+           "v": "1",
+           "say": "How big is that score?"
+          },
+          {
+           "v": "0",
+           "say": "How many hands are up in those two signs?"
+          },
+          {
+           "v": "3",
+           "say": "How many hands are up in those two signs?"
+          },
+          {
+           "v": "5",
+           "say": "How many hands are up in those two signs?"
+          },
+          {
+           "v": "6",
+           "say": "How many hands are up in those two signs?"
+          },
+          {
+           "v": "7",
+           "say": "How many hands are up in those two signs?"
+          },
+          {
+           "v": "9",
+           "say": "How many hands are up in those two signs?"
+          },
+          {
+           "v": "a",
+           "say": "How many hands are up in those two signs?"
+          },
+          {
+           "v": "b",
+           "say": "How many hands are up in those two signs?"
+          },
+          {
+           "v": "c",
+           "say": "How many hands are up in those two signs?"
+          },
+          {
+           "v": "d",
+           "say": "How many hands are up in those two signs?"
+          },
+          {
+           "v": "e",
+           "say": "How many hands are up in those two signs?"
+          },
+          {
+           "v": "f",
+           "say": "How many hands are up in those two signs?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the score",
+         "a": 76,
+         "t": [
+          {
+           "v": 140,
+           "say": "Is that below 100?"
+          },
+          {
+           "v": 44,
+           "say": "Is that above 50?"
+          },
+          {
+           "v": 28,
+           "say": "Is that above 50?"
+          },
+          {
+           "v": 16,
+           "say": "The left sign counts sixteens."
+          },
+          {
+           "v": 64,
+           "say": "Add what the second sign is worth."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "C is 1100, two hands. So the missing sign has one hand up: 1, 2, 4 or 8. The boards 1C, 2C, 4C and 8C show 28, 44, 76 and 140.",
+     "can": [
+      0,
+      1
+     ]
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "eight hands, two signs"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Translate",
+   "marks": 5,
+   "page": 6,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The eight gaps, line by line",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "94 in binary",
+         "a": [
+          "01011110"
+         ],
+         "d": "0101 1110",
+         "t": [
+          {
+           "v": "1011110",
+           "say": "94 in binary: the head of the column asks for 8 bits."
+          },
+          {
+           "v": "01111010",
+           "say": "94 in binary: is the biggest worth on the left?"
+          },
+          {
+           "v": "10100001",
+           "say": "94 in binary: a hand that is up is 1."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "94 in hexadecimal",
+         "a": [
+          "5e"
+         ],
+         "d": "5E",
+         "t": [
+          {
+           "v": "514",
+           "say": "94 in hexadecimal: the second four needs one sign."
+          },
+          {
+           "v": "e5",
+           "say": "94 in hexadecimal: the four on the left stands first."
+          },
+          {
+           "v": "94",
+           "say": "94 in hexadecimal: that is the denary number."
+          },
+          {
+           "v": "b6",
+           "say": "94 in hexadecimal: cut the row in fours from the right."
+          },
+          {
+           "v": "bc",
+           "say": "94 in hexadecimal: cut the row in fours from the right."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "1010 0011 in denary",
+         "a": 163,
+         "t": [
+          {
+           "v": 13,
+           "say": "1010 0011 in denary: the left four counts sixteens."
+          },
+          {
+           "v": 103,
+           "say": "1010 0011 in denary: the left four counts sixteens."
+          },
+          {
+           "v": 4,
+           "say": "1010 0011 in denary: that is the number of 1s. What is each of them worth?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "1010 0011 in hexadecimal",
+         "a": [
+          "a3"
+         ],
+         "d": "A3",
+         "t": [
+          {
+           "v": "103",
+           "say": "1010 0011 in hexadecimal: the first four needs one sign."
+          },
+          {
+           "v": "3a",
+           "say": "1010 0011 in hexadecimal: the four on the left stands first."
+          },
+          {
+           "v": "b3",
+           "say": "1010 0011 in hexadecimal: what is the first four worth?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "7C in denary",
+         "a": 124,
+         "t": [
+          {
+           "v": 19,
+           "say": "7C in denary: the left sign counts sixteens."
+          },
+          {
+           "v": 82,
+           "say": "7C in denary: the left sign counts sixteens, and not tens."
+          },
+          {
+           "v": 712,
+           "say": "7C in denary: the left sign counts sixteens."
+          },
+          {
+           "v": 199,
+           "say": "7C in denary: the left sign counts sixteens, and the right one counts ones."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "7C in binary",
+         "a": [
+          "01111100"
+         ],
+         "d": "0111 1100",
+         "t": [
+          {
+           "v": "1111100",
+           "say": "7C in binary: the head of the column asks for 8 bits."
+          },
+          {
+           "v": "00111110",
+           "say": "7C in binary: is the biggest worth on the left?"
+          },
+          {
+           "v": "10000011",
+           "say": "7C in binary: a hand that is up is 1."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "25 in denary",
+         "a": 37,
+         "t": [
+          {
+           "v": 25,
+           "say": "25 in denary: the 2 stands in the place of the sixteens."
+          },
+          {
+           "v": 7,
+           "say": "25 in denary: the left sign counts sixteens."
+          },
+          {
+           "v": 82,
+           "say": "25 in denary: the left sign counts sixteens, and the right one counts ones."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "25 in binary",
+         "a": [
+          "00100101"
+         ],
+         "d": "0010 0101",
+         "t": [
+          {
+           "v": "100101",
+           "say": "25 in binary: the head of the column asks for 8 bits."
+          },
+          {
+           "v": "00011001",
+           "say": "25 in binary: that reads the 25 as a denary number."
+          },
+          {
+           "v": "11001",
+           "say": "25 in binary: that reads the 25 as a denary number."
+          },
+          {
+           "v": "0010101",
+           "say": "25 in binary: write four bits for each sign."
+          },
+          {
+           "v": "10100100",
+           "say": "25 in binary: is the biggest worth on the left?"
+          },
+          {
+           "v": "11011010",
+           "say": "25 in binary: a hand that is up is 1."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "denary",
+        "binary",
+        "hexadecimal"
+       ],
+       "rows": [
+        [
+         "94",
+         "0101 1110",
+         "5E"
+        ],
+        [
+         "163",
+         "1010 0011",
+         "A3"
+        ],
+        [
+         "124",
+         "0111 1100",
+         "7C"
+        ],
+        [
+         "37",
+         "0010 0101",
+         "25"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for each line.",
+     "can": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "Three boards that say 10",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the scores in denary",
+         "a": [
+          "2",
+          "10",
+          "16"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "10",
+            "10",
+            "10"
+           ],
+           "say": "One of the boards is in denary. What is the left sign worth on the other two?"
+          },
+          {
+           "v": [
+            "1",
+            "10",
+            "16"
+           ],
+           "say": "Which place does the 1 stand on, on the board in binary?"
+          },
+          {
+           "v": [
+            "2",
+            "10",
+            "15"
+           ],
+           "say": "F is 15. What is the left sign worth on a board in hexadecimal?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The left place is worth 2, 10 or 16.",
+     "can": [
+      0,
+      1
+     ]
+    }
+   ],
+   "tag": "the base",
+   "keeps": "one number in each line"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 7,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Where each sentence is true",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "half-way leaves everybody in doubt",
+         "o": [
+          "the court",
+          "a computer",
+          "both",
+          "neither"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Half-way: a circuit takes every level as 0 or as 1."
+          },
+          {
+           "v": 2,
+           "say": "Half-way: a circuit takes every level as 0 or as 1."
+          },
+          {
+           "v": 3,
+           "say": "Half-way: picture a helper with a hand at the height of the shoulder."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "one more place, twice as many rows",
+         "o": [
+          "the court",
+          "a computer",
+          "both",
+          "neither"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "One more place: does the number of rows depend on what holds the 0s and 1s?"
+          },
+          {
+           "v": 1,
+           "say": "One more place: does the number of rows depend on what holds the 0s and 1s?"
+          },
+          {
+           "v": 3,
+           "say": "One more place: does the number of rows depend on what holds the 0s and 1s?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "millions of new rows in a second",
+         "o": [
+          "the court",
+          "a computer",
+          "both",
+          "neither"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Millions of rows: how long does a helper need to lift a hand?"
+          },
+          {
+           "v": 2,
+           "say": "Millions of rows: how long does a helper need to lift a hand?"
+          },
+          {
+           "v": 3,
+           "say": "Millions of rows: how fast does a wire change its level?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "adds with the signs A to F",
+         "o": [
+          "the court",
+          "a computer",
+          "both",
+          "neither"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The signs A to F: what is added: hands and levels, or the signs on a board?"
+          },
+          {
+           "v": 1,
+           "say": "The signs A to F: what is added: hands and levels, or the signs on a board?"
+          },
+          {
+           "v": 2,
+           "say": "The signs A to F: what is added: hands and levels, or the signs on a board?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the first two lines, and one for the last two.",
+     "can": [
+      2,
+      3
+     ]
+    },
+    {
+     "say": "Store everything in hexadecimal",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The memory holds only bits, and every sign is kept as four bits.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "can or not?",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What does one tiny cell hold?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "So nothing is saved. Only the line that people read or write gets shorter."
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "from the game to the machine",
+   "keeps": "two states in each place"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 5,
+   "page": 7,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "This remote",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the code, as one sign",
+         "a": [
+          "b"
+         ],
+         "d": "B",
+         "t": [
+          {
+           "v": "d",
+           "say": "Switch 1 has the biggest worth."
+          },
+          {
+           "v": "4",
+           "say": "A switch that is up is 1."
+          },
+          {
+           "v": "11",
+           "say": "Write it as one sign."
+          },
+          {
+           "v": "1011",
+           "say": "Those are the switches. Write them as one sign."
+          },
+          {
+           "v": "3",
+           "say": "That is the number of switches that are up."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The switches are 1, 0, 1, 1: 8 + 2 + 1 = 11.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "32 codes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "switches",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "How many codes do four switches have?"
+          },
+          {
+           "v": 32,
+           "say": "Does each code need a switch of its own?"
+          },
+          {
+           "v": 6,
+           "say": "That works. Would fewer do as well?"
+          },
+          {
+           "v": 8,
+           "say": "That works. Would fewer do as well?"
+          },
+          {
+           "v": 16,
+           "say": "Does a remote need so many?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Each new switch doubles the codes: 16 for four, 32 for five.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Two codes that are far enough from F and from 6",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "switch 1 is up: the code",
+         "a": [
+          "8",
+          "9",
+          "a",
+          "c"
+         ],
+         "d": "8, 9, A or C",
+         "t": [
+          {
+           "v": "f",
+           "say": "That is the code next door."
+          },
+          {
+           "v": "b",
+           "say": "Compare it with F, switch by switch. How many differ?"
+          },
+          {
+           "v": "d",
+           "say": "Compare it with F, switch by switch. How many differ?"
+          },
+          {
+           "v": "e",
+           "say": "Compare it with F, switch by switch. How many differ?"
+          },
+          {
+           "v": "0",
+           "say": "Switch 1 is up here. What is it worth?"
+          },
+          {
+           "v": "1",
+           "say": "Switch 1 is up here. What is it worth?"
+          },
+          {
+           "v": "2",
+           "say": "Switch 1 is up here. What is it worth?"
+          },
+          {
+           "v": "3",
+           "say": "Switch 1 is up here. What is it worth?"
+          },
+          {
+           "v": "4",
+           "say": "Switch 1 is up here. What is it worth?"
+          },
+          {
+           "v": "5",
+           "say": "Switch 1 is up here. What is it worth?"
+          },
+          {
+           "v": "7",
+           "say": "Switch 1 is up here. What is it worth?"
+          },
+          {
+           "v": "6",
+           "say": "That is the code upstairs."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "switch 1 is down: the code",
+         "a": [
+          "0",
+          "1",
+          "3",
+          "5"
+         ],
+         "d": "0, 1, 3 or 5",
+         "t": [
+          {
+           "v": "6",
+           "say": "That is the code upstairs."
+          },
+          {
+           "v": "2",
+           "say": "Compare it with 6, switch by switch. How many differ?"
+          },
+          {
+           "v": "4",
+           "say": "Compare it with 6, switch by switch. How many differ?"
+          },
+          {
+           "v": "7",
+           "say": "Compare it with 6, switch by switch. How many differ?"
+          },
+          {
+           "v": "f",
+           "say": "That is the code next door."
+          },
+          {
+           "v": "8",
+           "say": "Switch 1 is down here. Can the code be so big?"
+          },
+          {
+           "v": "9",
+           "say": "Switch 1 is down here. Can the code be so big?"
+          },
+          {
+           "v": "a",
+           "say": "Switch 1 is down here. Can the code be so big?"
+          },
+          {
+           "v": "b",
+           "say": "Switch 1 is down here. Can the code be so big?"
+          },
+          {
+           "v": "c",
+           "say": "Switch 1 is down here. Can the code be so big?"
+          },
+          {
+           "v": "d",
+           "say": "Switch 1 is down here. Can the code be so big?"
+          },
+          {
+           "v": "e",
+           "say": "Switch 1 is down here. Can the code be so big?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the code",
+        "its switches"
+       ],
+       "rows": [
+        [
+         "0",
+         "0 0 0 0"
+        ],
+        [
+         "1",
+         "0 0 0 1"
+        ],
+        [
+         "3",
+         "0 0 1 1"
+        ],
+        [
+         "5",
+         "0 1 0 1"
+        ],
+        [
+         "8",
+         "1 0 0 0"
+        ],
+        [
+         "9",
+         "1 0 0 1"
+        ],
+        [
+         "A",
+         "1 0 1 0"
+        ],
+        [
+         "C",
+         "1 1 0 0"
+        ]
+       ],
+       "cap": "the eight codes that differ from both in at least two switches"
+      }
+     ],
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The switches as they come from the factory",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Many people leave them like that. Then your remote also works a neighbour’s fan, and a neighbour’s remote works yours."
+      }
+     ],
+     "p": "d",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "the setting",
+   "keeps": "four places, and one sign"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 7,
+   "can": [
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The reader at the gym",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it turns round",
+         "o": [
+          "the order of the bytes",
+          "the two signs of each byte",
+          "every single bit"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Then 2E would become E2. Is that on the screen?"
+          },
+          {
+           "v": 2,
+           "say": "Then 03 would not stay 03. Is it still on the screen?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "It reads the four bytes from the other end. Inside a byte, nothing changes.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "One card, two numbers",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Two signs are exactly one byte. So every byte keeps its two signs, wherever it stands."
+      },
+      {
+       "pt": "A denary digit does not belong to one byte. So the new order gives a number that looks quite different."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1,
+      3
+     ]
+    },
+    {
+     "say": "The number in binary",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It is long, and a slip among so many 0s and 1s is easy to make and hard to see.",
+       "f": [
+        {
+         "k": "num",
+         "l": "signs",
+         "a": 32,
+         "t": [
+          {
+           "v": 8,
+           "say": "That is the number of signs in hexadecimal."
+          },
+          {
+           "v": 16,
+           "say": "How many bits does one sign stand for?"
+          },
+          {
+           "v": 4,
+           "say": "That is the number of bytes."
+          },
+          {
+           "v": 24,
+           "say": "How many bits does one sign stand for?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      2,
+      3
+     ]
+    }
+   ],
+   "tag": "the order",
+   "keeps": "the same card"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 10,
+   "page": 8,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The number of bits",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bits",
+         "a": 9,
+         "t": [
+          {
+           "v": 8,
+           "say": "What is the biggest number with that many bits?"
+          },
+          {
+           "v": 10,
+           "say": "That works. Would fewer do as well?"
+          },
+          {
+           "v": 16,
+           "say": "That works. Would fewer do as well?"
+          },
+          {
+           "v": 390,
+           "say": "Does each centimetre need a bit of its own?"
+          },
+          {
+           "v": 7,
+           "say": "What is the biggest number with that many bits?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Working.** With 8 bits the biggest number is 255, and that is too small. With 9 bits it is 511, and that is enough."
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the number, and one for working that shows why one bit fewer is not enough.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "178 cm in binary",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the worths that add up to 178",
+         "a": [
+          "128",
+          "32",
+          "16",
+          "2"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "128",
+            "50"
+           ],
+           "say": "The worths are 128, 64, 32 and so on. Split the 50 as well."
+          },
+          {
+           "v": [
+            "1",
+            "7",
+            "8"
+           ],
+           "say": "Those are the denary digits. Which worths add up to 178?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the bits that the gauge sends",
+         "a": [
+          "010110010"
+         ],
+         "d": "0 1011 0010",
+         "t": [
+          {
+           "v": "10110010",
+           "say": "Those bits are right. Does the gauge send every height with that many?"
+          },
+          {
+           "v": "0010110010",
+           "say": "Count the bits that you found in (a)."
+          },
+          {
+           "v": "000010110010",
+           "say": "Count the bits that you found in (a)."
+          },
+          {
+           "v": "010011010",
+           "say": "Is the biggest worth on the left?"
+          },
+          {
+           "v": "101001101",
+           "say": "A hand that is up is 1."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "rule": "One mark for the right 1s, and one for the right number of bits.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "13A in denary",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "what each of the three signs is worth",
+         "a": [
+          "256",
+          "48",
+          "10"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "3",
+            "10"
+           ],
+           "say": "What is each place worth?"
+          },
+          {
+           "v": [
+            "16",
+            "48",
+            "10"
+           ],
+           "say": "What is the place on the left worth?"
+          },
+          {
+           "v": [
+            "100",
+            "30",
+            "10"
+           ],
+           "say": "The places are not worth hundreds and tens here."
+          },
+          {
+           "v": [
+            "256",
+            "3",
+            "10"
+           ],
+           "say": "What is the place in the middle worth?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the height",
+         "a": 314,
+         "u": "cm",
+         "t": [
+          {
+           "v": 14,
+           "say": "That adds the signs. What is each place worth?"
+          },
+          {
+           "v": 140,
+           "say": "The places are not worth hundreds and tens here."
+          },
+          {
+           "v": 74,
+           "say": "What is the place on the left worth?"
+          },
+          {
+           "v": 269,
+           "say": "What is the place in the middle worth?"
+          },
+          {
+           "v": 1310,
+           "say": "What is each place worth?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "1 × 256 + 3 × 16 + 10 = 314.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Hexadecimal for the engineers",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "It is shorter: 3 signs in place of 9 bits. So people read it faster and slip less."
+      },
+      {
+       "pt": "Each sign stands for four bits, so they can turn it back into bits at once."
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The first bit is left out",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The first bit of 178 is 0, so its height stays right.",
+       "f": [
+        {
+         "k": "num",
+         "l": "178 cm becomes",
+         "a": 178,
+         "u": "cm",
+         "t": [
+          {
+           "v": 50,
+           "say": "Write 178 with the bits that the gauge sends. Which one is the first?"
+          },
+          {
+           "v": 89,
+           "say": "That leaves out the last bit."
+          },
+          {
+           "v": 78,
+           "say": "It is a bit that is left out, and not a denary digit."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The first bit of 390 is worth 256. Without it the height reads as 134 cm.",
+       "f": [
+        {
+         "k": "num",
+         "l": "390 cm becomes",
+         "a": 134,
+         "u": "cm",
+         "t": [
+          {
+           "v": 195,
+           "say": "That leaves out the last bit."
+          },
+          {
+           "v": 90,
+           "say": "It is a bit that is left out, and not a denary digit."
+          },
+          {
+           "v": 390,
+           "say": "Is the first bit of 390 a 1?"
+          },
+          {
+           "v": 255,
+           "say": "The bits that stay do not change. What is left without the first one?"
+          },
+          {
+           "v": 262,
+           "say": "What is the first bit worth?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "e",
+     "can": [
+      0,
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Predict",
+   "marks": 2,
+   "page": 8,
+   "parts": [
+    {
+     "say": "The number of the week",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the next number",
+         "a": 0,
+         "t": [
+          {
+           "v": 1024,
+           "say": "The next number: how many bits would that number need?"
+          },
+          {
+           "v": 1,
+           "say": "The next number: all ten bits were 1. What comes after that in ten bits?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "years too early, about",
+         "a": 20,
+         "lo": 19,
+         "hi": 20,
+         "about": true,
+         "d": "20 (19.6)",
+         "t": [
+          {
+           "v": 1024,
+           "say": "The years: that is the number of weeks."
+          },
+          {
+           "v": 85,
+           "say": "The years: a year has twelve months. How many weeks has it?"
+          },
+          {
+           "v": 146,
+           "say": "The years: divide by the weeks of a year, and not by the days of a week."
+          },
+          {
+           "v": 2.8,
+           "say": "The years: divide by the weeks of a year, and not by its days."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Send the receiver a made-up signal with week 1,023, and then with week 0. Look at the date that it shows."
+      }
+     ],
+     "why": "1,023 is ten 1s. One more needs an eleventh bit, and the signal has no room for it."
+    }
+   ]
+  },
+  {
+   "door": 4,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 9,
+   "parts": [
+    {
+     "say": "The code of the lamp",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "he reads ... for ..., and ... for ...",
+         "a": [
+          "I",
+          "1",
+          "O",
+          "0"
+         ],
+         "or": [
+          [
+           "O",
+           "0",
+           "I",
+           "1"
+          ]
+         ],
+         "d": "I for 1, and O for 0",
+         "t": [
+          {
+           "v": [
+            "1",
+            "I",
+            "0",
+            "O"
+           ],
+           "say": "Type first what he reads, and then what the code means."
+          },
+          {
+           "v": [
+            "0",
+            "O",
+            "1",
+            "I"
+           ],
+           "say": "Type first what he reads, and then what the code means."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "For example 8 and B, or 0 and D, which look alike. Or B and D, or C and E, which sound alike."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Translate",
+   "marks": 2,
+   "page": 9,
+   "parts": [
+    {
+     "say": "Katis and tahils",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "tahils",
+         "a": 43,
+         "t": [
+          {
+           "v": 31,
+           "say": "Tahils: how many tahils make one kati?"
+          },
+          {
+           "v": 13,
+           "say": "Tahils: how many tahils are in two katis?"
+          },
+          {
+           "v": 27,
+           "say": "Tahils: how many tahils are in two katis?"
+          },
+          {
+           "v": 211,
+           "say": "Tahils: how many tahils are in two katis?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "in two signs",
+         "a": [
+          "2b"
+         ],
+         "d": "2B",
+         "t": [
+          {
+           "v": "211",
+           "say": "In two signs: the tahils need one sign."
+          },
+          {
+           "v": "43",
+           "say": "In two signs: that is the number of tahils in denary."
+          },
+          {
+           "v": "b2",
+           "say": "In two signs: the katis stand first."
+          },
+          {
+           "v": "2.11",
+           "say": "In two signs: the tahils need one sign."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "10 tahils halve to 5, and then to 2.5. That is no whole number of tahils.",
+       "f": [
+        {
+         "k": "num",
+         "l": "1 kati can be halved",
+         "a": 4,
+         "u": "times",
+         "t": [
+          {
+           "v": 8,
+           "say": "That is the weight after the first time."
+          },
+          {
+           "v": 16,
+           "say": "That is the number of tahils."
+          },
+          {
+           "v": 5,
+           "say": "Count the cuts, and not the weights."
+          },
+          {
+           "v": 3,
+           "say": "Go on until 1 tahil is left."
+          },
+          {
+           "v": 2,
+           "say": "Go on until 1 tahil is left."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "2 × 16 + 11 = 43. And 16, 8, 4, 2, 1 are four cuts."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The longer row of bits is always the bigger number.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Zeros in front add nothing: 0011 is 3, and 100 is 4."
+    }
+   ]
+  },
+  {
+   "say": "F stands for 16.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "F stands for 15. Sixteen is written 10."
+    }
+   ]
+  },
+  {
+   "say": "A row of eight 1s is 256.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A row of eight 1s is 255. 256 is the number of different rows."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A2.3.1",
+   "label": "Blk A2 #03-01 · IP addresses",
+   "marks": 1,
+   "page": 9,
+   "parts": [
+    {
+     "say": "A part of an IPv4 address",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "With 8 bits the biggest number is 255. So no part can be 300."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.1.1",
+   "label": "Blk B2 #01-01 · Variables and types",
+   "marks": 1,
+   "page": 9,
+   "parts": [
+    {
+     "say": "What `0x1F + 1` shows",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "it shows",
+         "a": 32,
+         "t": [
+          {
+           "v": 26,
+           "say": "The left sign counts sixteens."
+          },
+          {
+           "v": 31,
+           "say": "And one more?"
+          },
+          {
+           "v": 17,
+           "say": "The left sign counts sixteens."
+          },
+          {
+           "v": 16,
+           "say": "`F` alone is 15. What is the 1 in front of it worth?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "`0x1F` is 16 + 15 = 31. Python and Java print whole numbers in denary."
+    }
+   ]
+  },
+  {
+   "from": "A1.1.8",
+   "label": "#01-08 · Compression",
+   "marks": 1,
+   "page": 9,
+   "parts": [
+    {
+     "say": "1,000 white pixels",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "runs",
+         "a": 4,
+         "t": [
+          {
+           "v": 1,
+           "say": "How far can one byte count?"
+          },
+          {
+           "v": 3,
+           "say": "How many pixels do three runs hold at most?"
+          },
+          {
+           "v": 125,
+           "say": "One byte has 8 bits. How far can it count?"
+          },
+          {
+           "v": 5,
+           "say": "The last run does not have to be full."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "255 + 255 + 255 + 235 = 1,000."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2462 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A1.2.3",
+ "door": "A1-0203",
+ "block": "A1",
+ "floor": 2,
+ "flat": 3,
+ "title": "Logic gates: tiny decision makers",
+ "level": "SL and HL",
+ "pages": 4,
+ "at": [
+  16,
+  19
+ ],
+ "goals": [
+  "give the output of each of the seven logic gates",
+  "tell two gates apart by the one case in which they differ",
+  "find the gate for a rule in words, on a court or in a device",
+  "explain what gates do in a CPU: decide, calculate and remember"
+ ],
+ "can": [
+  "know all seven gates",
+  "tell two gates apart",
+  "find the gate for a rule",
+  "say what gates do in a CPU"
+ ],
+ "marks": {
+  "stairs": 30,
+  "doors": 7,
+  "letters": 3,
+  "flat": 40
+ },
+ "next": "A1.2.4",
+ "agak": [
+  {
+   "say": "Bibs that lift the flag when A is down and B is up",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 4,
+       "u": "bibs",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "show": [
+    {
+     "t": "gates",
+     "items": [
+      {
+       "p": "players",
+       "row": [
+        {
+         "name": "A",
+         "flag": 0
+        },
+        {
+         "name": "B",
+         "flag": 1
+        },
+        {
+         "name": "Q",
+         "sees": [
+          "A",
+          "B"
+         ],
+         "card": "OR",
+         "flag": 1
+        }
+       ]
+      },
+      {
+       "p": "players",
+       "row": [
+        {
+         "name": "A",
+         "flag": 0
+        },
+        {
+         "name": "B",
+         "flag": 1
+        },
+        {
+         "name": "Q",
+         "sees": [
+          "A",
+          "B"
+         ],
+         "card": "AND",
+         "flag": 0
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "NOT, OR, NAND and XOR lift it."
+  },
+  {
+   "say": "Whistles that are always enough",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 3,
+       "u": "whistles",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "Each whistle cuts the bibs that are left in two groups: seven, at most four, two, one."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Both flags are down",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "seq",
+       "l": "the bibs that lift a flag now",
+       "a": [
+        "NOT",
+        "NAND",
+        "NOR",
+        "XNOR"
+       ],
+       "set": true,
+       "t": [
+        {
+         "v": [
+          "NAND",
+          "NOR",
+          "XNOR"
+         ],
+         "say": "NOT looks at A, and A is down."
+        },
+        {
+         "v": [
+          "NAND",
+          "NOR"
+         ],
+         "say": "There are four of them."
+        },
+        {
+         "v": [
+          "NOT",
+          "NAND",
+          "NOR"
+         ],
+         "say": "Look at XNOR as well: both flags are the same."
+        },
+        {
+         "v": [
+          "NOT",
+          "OR",
+          "NAND",
+          "XOR"
+         ],
+         "say": "Those lift a flag when A is down and B is up. Now both are down."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pt": "Each of their shapes ends in a small circle."
+    }
+   ],
+   "show": [
+    {
+     "t": "gates",
+     "items": [
+      {
+       "p": "gate",
+       "kind": "NOT",
+       "named": true,
+       "cap": "NOT"
+      },
+      {
+       "p": "gate",
+       "kind": "NAND",
+       "named": true,
+       "cap": "NAND"
+      },
+      {
+       "p": "gate",
+       "kind": "NOR",
+       "named": true,
+       "cap": "NOR"
+      },
+      {
+       "p": "gate",
+       "kind": "XNOR",
+       "named": true,
+       "cap": "XNOR"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Double confirm, on the last page: all seven gates from memory",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "seq",
+       "l": "NOT A",
+       "a": [
+        "1",
+        "1",
+        "0",
+        "0"
+       ],
+       "bits": true
+      },
+      {
+       "k": "seq",
+       "l": "AND",
+       "a": [
+        "0",
+        "0",
+        "0",
+        "1"
+       ],
+       "bits": true
+      },
+      {
+       "k": "seq",
+       "l": "OR",
+       "a": [
+        "0",
+        "1",
+        "1",
+        "1"
+       ],
+       "bits": true
+      },
+      {
+       "k": "seq",
+       "l": "NAND",
+       "a": [
+        "1",
+        "1",
+        "1",
+        "0"
+       ],
+       "bits": true
+      },
+      {
+       "k": "seq",
+       "l": "NOR",
+       "a": [
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       "bits": true
+      },
+      {
+       "k": "seq",
+       "l": "XOR",
+       "a": [
+        "0",
+        "1",
+        "1",
+        "0"
+       ],
+       "bits": true
+      },
+      {
+       "k": "seq",
+       "l": "XNOR",
+       "a": [
+        "1",
+        "0",
+        "0",
+        "1"
+       ],
+       "bits": true
+      }
+     ]
+    }
+   ],
+   "show": [
+    {
+     "t": "gates",
+     "items": [
+      {
+       "p": "truth",
+       "in": [
+        "A",
+        "B"
+       ],
+       "cols": [
+        "NOT A",
+        "AND",
+        "OR",
+        "NAND",
+        "NOR",
+        "XOR",
+        "XNOR"
+       ],
+       "rows": [
+        [
+         0,
+         0,
+         1,
+         0,
+         0,
+         1,
+         1,
+         0,
+         1
+        ],
+        [
+         0,
+         1,
+         1,
+         0,
+         1,
+         1,
+         0,
+         1,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0,
+         1,
+         1,
+         0,
+         1,
+         0
+        ],
+        [
+         1,
+         1,
+         0,
+         1,
+         1,
+         0,
+         0,
+         0,
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 17,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "OR and XOR",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the column OR",
+         "a": [
+          "0",
+          "1",
+          "1",
+          "1"
+         ],
+         "bits": true,
+         "t": [
+          {
+           "v": [
+            "0",
+            "1",
+            "1",
+            "0"
+           ],
+           "say": "That is XOR. Look at the last row: OR is 1 when at least one input is 1."
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "0",
+            "1"
+           ],
+           "say": "That is AND. OR is 1 when at least one input is 1."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the column XOR",
+         "a": [
+          "0",
+          "1",
+          "1",
+          "0"
+         ],
+         "bits": true,
+         "t": [
+          {
+           "v": [
+            "0",
+            "1",
+            "1",
+            "1"
+           ],
+           "say": "That is OR. Look at the last row: XOR is 1 when the inputs differ."
+          },
+          {
+           "v": [
+            "1",
+            "0",
+            "0",
+            "1"
+           ],
+           "say": "That is XNOR: 1 when the inputs are the same."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "truth",
+         "in": [
+          "A",
+          "B"
+         ],
+         "cols": [
+          "OR",
+          "XOR"
+         ],
+         "rows": [
+          [
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           1,
+           1
+          ],
+          [
+           1,
+           0,
+           1,
+           1
+          ],
+          [
+           1,
+           1,
+           1,
+           0
+          ]
+         ],
+         "mark": [
+          3
+         ]
+        }
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "One whistle for two bibs",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "A is",
+         "o": [
+          "up",
+          "down"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Find the row in which your two columns differ."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "B is",
+         "o": [
+          "up",
+          "down"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Find the row in which your two columns differ."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "With both flags up, OR lifts the flag and XOR does not. In the other three rows they do the same.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the bib",
+   "keeps": "two flags, up or down"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 17,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "NAND, and what the gecko made",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the column NAND",
+         "a": [
+          "1",
+          "1",
+          "1",
+          "0"
+         ],
+         "bits": true,
+         "t": [
+          {
+           "v": [
+            "0",
+            "0",
+            "0",
+            "1"
+           ],
+           "say": "That is AND. Now turn the result round."
+          },
+          {
+           "v": [
+            "1",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "That is 1 only when both are 0. NAND is 1 unless both are 1."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the gecko’s column",
+         "a": [
+          "1",
+          "0",
+          "0",
+          "0"
+         ],
+         "bits": true,
+         "t": [
+          {
+           "v": [
+            "1",
+            "1",
+            "1",
+            "0"
+           ],
+           "say": "That is NAND again. Turn each flag round first, and then do AND."
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "0",
+            "1"
+           ],
+           "say": "Turn each flag round first, and then do AND."
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "1",
+            "1"
+           ],
+           "say": "Do AND with the two flags that you turned round, not OR."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "truth",
+         "in": [
+          "A",
+          "B"
+         ],
+         "cols": [
+          "NAND",
+          "the gecko’s"
+         ],
+         "rows": [
+          [
+           0,
+           0,
+           1,
+           1
+          ],
+          [
+           0,
+           1,
+           1,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0
+          ],
+          [
+           1,
+           1,
+           0,
+           0
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The bib that it made",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the gecko made",
+         "o": [
+          "NOT",
+          "AND",
+          "OR",
+          "NAND",
+          "NOR",
+          "XOR",
+          "XNOR"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "Compare your two columns in the rows 0 1 and 1 0."
+          },
+          {
+           "v": 1,
+           "say": "Look at the first row of its column."
+          },
+          {
+           "v": 6,
+           "say": "Look at the last row of its column."
+          },
+          {
+           "v": 0,
+           "say": "NOT takes one input, and here there are two."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "“Not A and not B” is the same as “neither of the two”. So it matters where the NOT stands.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the place of the NOT",
+   "keeps": "the same AND, the same flags",
+   "bug": true
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 17,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Two bibs that fit each player",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "player 1",
+         "a": [
+          "OR",
+          "XOR"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "OR",
+            "OR",
+            "XOR"
+           ],
+           "say": "Type the two names only, with a space between them."
+          },
+          {
+           "v": [
+            "OR"
+           ],
+           "say": "The last whistle is missing. Which other bib fits the first three?"
+          },
+          {
+           "v": [
+            "XOR"
+           ],
+           "say": "The last whistle is missing. Which other bib fits the first three?"
+          },
+          {
+           "v": [
+            "OR",
+            "NAND"
+           ],
+           "say": "NAND lifts the flag for 0 0, and this player does not."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "player 2",
+         "a": [
+          "NOT",
+          "NOR"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "NOT",
+            "OR",
+            "NOR"
+           ],
+           "say": "Type the two names only, with a space between them."
+          },
+          {
+           "v": [
+            "NOR"
+           ],
+           "say": "One more bib fits. Its player looks at A only."
+          },
+          {
+           "v": [
+            "NOR",
+            "XNOR"
+           ],
+           "say": "XNOR lifts the flag for 1 1, and this player does not."
+          },
+          {
+           "v": [
+            "NOR",
+            "NAND"
+           ],
+           "say": "NAND lifts the flag for 1 0, and this player does not."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "player 3",
+         "a": [
+          "AND",
+          "XNOR"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "AND",
+            "OR",
+            "XNOR"
+           ],
+           "say": "Type the two names only, with a space between them."
+          },
+          {
+           "v": [
+            "AND"
+           ],
+           "say": "The first whistle is missing. Which other bib fits the last three?"
+          },
+          {
+           "v": [
+            "AND",
+            "OR"
+           ],
+           "say": "OR lifts the flag for 0 1, and this player does not."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the flags of A and B",
+        "0 0",
+        "0 1",
+        "1 0",
+        "1 1",
+        "the bib"
+       ],
+       "rows": [
+        [
+         "player 1",
+         "0",
+         "1",
+         "1",
+         "?",
+         "OR or XOR"
+        ],
+        [
+         "player 2",
+         "1",
+         "?",
+         "0",
+         "0",
+         "NOT or NOR"
+        ],
+        [
+         "player 3",
+         "?",
+         "0",
+         "0",
+         "1",
+         "AND or XNOR"
+        ]
+       ]
+      }
+     ],
+     "why": "The missing whistle is the only one in which the two bibs differ."
+    },
+    {
+     "say": "Why 0 1 after 1 0 tells nothing new",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "OR, NAND and XOR are left, and each of them lifts the flag for 0 1 as well. So none of them drops out."
+      }
+     ],
+     "p": "b",
+     "why": "These bibs treat A and B alike. Only NOT does not, and a NOT bib would have kept the flag down at 1 0."
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "two flags, seven bibs"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Translate",
+   "marks": 3,
+   "page": 17,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "“Uncle says” as two gates",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "out = S … D",
+         "o": [
+          "NOT",
+          "AND",
+          "OR",
+          "NAND",
+          "NOR",
+          "XOR",
+          "XNOR"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "He said it and you did it: then you are safe. OR gives 1 there."
+          },
+          {
+           "v": 1,
+           "say": "He said it and you did it: then you are safe."
+          },
+          {
+           "v": 6,
+           "say": "That gives 1 when S and D are the same."
+          },
+          {
+           "v": 3,
+           "say": "He said nothing and you did nothing: then you are safe. NAND gives 1 there."
+          },
+          {
+           "v": 0,
+           "say": "NOT takes one input, and here there are two."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "safe = S … D",
+         "o": [
+          "NOT",
+          "AND",
+          "OR",
+          "NAND",
+          "NOR",
+          "XOR",
+          "XNOR"
+         ],
+         "a": [
+          6
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "You are also safe when he did not say it and you did not do it."
+          },
+          {
+           "v": 5,
+           "say": "That gives 1 when S and D differ."
+          },
+          {
+           "v": 4,
+           "say": "You are also safe when he said it and you did it."
+          },
+          {
+           "v": 0,
+           "say": "NOT takes one input, and here there are two."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "truth",
+         "in": [
+          "S",
+          "D"
+         ],
+         "cols": [
+          "out",
+          "safe"
+         ],
+         "rows": [
+          [
+           0,
+           0,
+           0,
+           1
+          ],
+          [
+           0,
+           1,
+           1,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0
+          ],
+          [
+           1,
+           1,
+           0,
+           1
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The boy of six",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the gate",
+         "o": [
+          "NOT",
+          "AND",
+          "OR",
+          "NAND",
+          "NOR",
+          "XOR",
+          "XNOR"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 5,
+           "say": "This gate takes S alone, so it has one input."
+          },
+          {
+           "v": 1,
+           "say": "This gate takes S alone, so it has one input."
+          },
+          {
+           "v": 6,
+           "say": "This gate takes S alone, so it has one input."
+          },
+          {
+           "v": 2,
+           "say": "This gate takes S alone, so it has one input."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "D is always 1, so he is out when S is 0, and safe when S is 1."
+    }
+   ],
+   "tag": "the notation",
+   "keeps": "two inputs, one output"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Trace",
+   "marks": 3,
+   "page": 17,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "A player with a whistle, and a gate without one",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "player Q, moments 2 to 6",
+         "a": [
+          "1",
+          "1",
+          "0",
+          "0",
+          "0"
+         ],
+         "or": [
+          [
+           "11000"
+          ]
+         ],
+         "d": "1 1 0 0 0",
+         "t": [
+          {
+           "v": [
+            "1",
+            "0",
+            "0",
+            "1",
+            "0"
+           ],
+           "say": "That is what the gate does. Q looks again only at the whistle in moment 4."
+          },
+          {
+           "v": [
+            "1",
+            "1",
+            "0",
+            "1",
+            "0"
+           ],
+           "say": "After moment 4, Q holds the flag like that. There is no whistle in moment 5."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the output of the gate, moments 2 to 6",
+         "a": [
+          "1",
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         "or": [
+          [
+           "10010"
+          ]
+         ],
+         "d": "1 0 0 1 0",
+         "t": [
+          {
+           "v": [
+            "1",
+            "1",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "A gate does not wait for a whistle. Work out A AND B for every moment."
+          },
+          {
+           "v": [
+            "1",
+            "0",
+            "0",
+            "1",
+            "1"
+           ],
+           "say": "In moment 6, B is 0."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "moment",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "rows": [
+        [
+         "whistle",
+         "yes",
+         "",
+         "",
+         "yes",
+         "",
+         ""
+        ],
+        [
+         "A",
+         "1",
+         "1",
+         "0",
+         "0",
+         "1",
+         "1"
+        ],
+        [
+         "B",
+         "1",
+         "1",
+         "1",
+         "1",
+         "1",
+         "0"
+        ],
+        [
+         "player Q",
+         "1",
+         "1",
+         "1",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "the gate",
+         "1",
+         "1",
+         "0",
+         "0",
+         "1",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Gates in one tick",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "gates",
+         "a": 20,
+         "t": [
+          {
+           "v": 40,
+           "say": "A tick of this CPU takes 500 picoseconds, not 1,000."
+          },
+          {
+           "v": 475,
+           "say": "How many times does 25 fit into 500?"
+          },
+          {
+           "v": 12500,
+           "say": "How many times does 25 fit into 500?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "500 ÷ 25 = 20. The longest way through the gates must fit into one tick, so it sets a limit to the speed of the clock.",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "from the game to the machine",
+   "keeps": "an AND rule, two inputs"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 18,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "One rule, two designs",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "design 1",
+         "o": [
+          "NOT",
+          "AND",
+          "OR",
+          "NAND",
+          "NOR",
+          "XOR",
+          "XNOR"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "OR gives 1 when only one door is shut."
+          },
+          {
+           "v": 4,
+           "say": "Here 1 stands for a shut door, and both doors must be shut."
+          },
+          {
+           "v": 6,
+           "say": "XNOR also gives 1 when both doors are open."
+          },
+          {
+           "v": 0,
+           "say": "NOT takes one input, and here there are two."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "design 2",
+         "o": [
+          "NOT",
+          "AND",
+          "OR",
+          "NAND",
+          "NOR",
+          "XOR",
+          "XNOR"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "NAND also gives 1 when one door is open."
+          },
+          {
+           "v": 1,
+           "say": "Here 1 stands for an open door. AND gives 1 when both are open."
+          },
+          {
+           "v": 6,
+           "say": "XNOR also gives 1 when both doors are open."
+          },
+          {
+           "v": 0,
+           "say": "NOT takes one input, and here there are two."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "doors A and B",
+        "design 1 sends",
+        "design 2 sends",
+        "Q"
+       ],
+       "rows": [
+        [
+         "open, open",
+         "0 0",
+         "1 1",
+         "0"
+        ],
+        [
+         "open, shut",
+         "0 1",
+         "1 0",
+         "0"
+        ],
+        [
+         "shut, open",
+         "1 0",
+         "0 1",
+         "0"
+        ],
+        [
+         "shut, shut",
+         "1 1",
+         "0 0",
+         "1"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "A broken wire reads 0",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "In design 1, a 0 means “not shut”. So Q is 0 and the train stays.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the design to trust",
+         "o": [
+          "design 1",
+          "design 2"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What does a 0 tell the gate in design 2? Is that true of an open door with a broken wire?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "In design 2, the same 0 means “shut”. So the train could leave while that door is open."
+      }
+     ],
+     "p": "b",
+     "why": "A machine is fail-safe when a broken part leads to the safe state. Here, the safe state is a train that stays."
+    }
+   ],
+   "tag": "what a 1 means",
+   "keeps": "one rule: every door is shut"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 18,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The sign before and after the bell",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Q when you press the bell",
+         "o": [
+          "0",
+          "1"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "OR gives 1 when at least one input is 1, and B is 1."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Q when you let go",
+         "o": [
+          "0",
+          "1"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "B is 0 again. But what is on the other input?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "before",
+        "you press the bell",
+        "you let go"
+       ],
+       "rows": [
+        [
+         "B",
+         "0",
+         "1",
+         "0"
+        ],
+        [
+         "Q",
+         "0",
+         "1",
+         "1"
+        ]
+       ]
+      }
+     ],
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Why the sign stays lit",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Q is 1, and Q runs back to an input of its own gate. So one input is still 1 after B goes back to 0."
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "One more gate in the loop",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the gate",
+         "o": [
+          "NOT",
+          "AND",
+          "OR",
+          "NAND",
+          "NOR",
+          "XOR",
+          "XNOR"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "With the doors open, OR still lets Q through."
+          },
+          {
+           "v": 0,
+           "say": "This gate takes both Q and D, so it has two inputs."
+          },
+          {
+           "v": 6,
+           "say": "With Q = 0 and the doors open, XNOR gives 1. The sign would light by itself."
+          },
+          {
+           "v": 4,
+           "say": "With the doors shut, NOR always gives 0, and the sign would not stay lit."
+          },
+          {
+           "v": 5,
+           "say": "With Q = 1 and the doors open, XOR gives 1, and the sign stays lit."
+          },
+          {
+           "v": 3,
+           "say": "With the doors open, NAND gives 1, and the sign stays lit."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "With D = 0, AND gives 0, whatever Q is. With D = 1, it gives Q. Gates in such a loop can keep one bit.",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "time",
+   "keeps": "an OR rule, two inputs"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 7,
+   "page": 18,
+   "can": [
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "What a logic gate does",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "It takes one or more bits as inputs."
+      },
+      {
+       "pt": "It gives one bit as output, by a fixed rule (a Boolean operation)."
+      }
+     ],
+     "p": "a",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "A gate for each lamp",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "green",
+         "o": [
+          "NOT",
+          "AND",
+          "OR",
+          "NAND",
+          "NOR",
+          "XOR",
+          "XNOR"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 6,
+           "say": "XNOR also gives 1 when neither pump runs."
+          },
+          {
+           "v": 2,
+           "say": "OR also gives 1 when only one pump runs."
+          },
+          {
+           "v": 0,
+           "say": "NOT takes one input, and here there are two."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "amber",
+         "o": [
+          "NOT",
+          "AND",
+          "OR",
+          "NAND",
+          "NOR",
+          "XOR",
+          "XNOR"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "OR also gives 1 when both pumps run."
+          },
+          {
+           "v": 3,
+           "say": "NAND also gives 1 when neither pump runs."
+          },
+          {
+           "v": 0,
+           "say": "NOT takes one input, and here there are two."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "red",
+         "o": [
+          "NOT",
+          "AND",
+          "OR",
+          "NAND",
+          "NOR",
+          "XOR",
+          "XNOR"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "Work it out for A = 1 and B = 0. The lamp must stay dark then."
+          },
+          {
+           "v": 6,
+           "say": "XNOR also gives 1 when both pumps run."
+          },
+          {
+           "v": 0,
+           "say": "NOT takes one input, and here there are two."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "truth",
+         "in": [
+          "A",
+          "B"
+         ],
+         "cols": [
+          "green",
+          "amber",
+          "red"
+         ],
+         "rows": [
+          [
+           0,
+           0,
+           0,
+           0,
+           1
+          ],
+          [
+           0,
+           1,
+           0,
+           1,
+           0
+          ],
+          [
+           1,
+           0,
+           0,
+           1,
+           0
+          ],
+          [
+           1,
+           1,
+           1,
+           0,
+           0
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The red lamp with the wrong gate",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the gate that was fitted",
+         "o": [
+          "NOT",
+          "AND",
+          "OR",
+          "NAND",
+          "NOR",
+          "XOR",
+          "XNOR"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "NOR gives 0 when only one pump runs, and the lamp lights then."
+          },
+          {
+           "v": 5,
+           "say": "When neither pump runs, the lamp is still right, so this gate gives 1 for 0 0."
+          },
+          {
+           "v": 6,
+           "say": "When both pumps run, the lamp is still right, so this gate gives 0 for 1 1."
+          },
+          {
+           "v": 2,
+           "say": "When neither pump runs, the lamp is still right, so this gate gives 1 for 0 0."
+          },
+          {
+           "v": 1,
+           "say": "The lamp lights for 0 0, 0 1 and 1 0. Which gate does that?"
+          },
+          {
+           "v": 0,
+           "say": "NOT takes one input, and here there are two."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "It gives 1 unless both inputs are 1. So it is 1 for 0 0, for 0 1 and for 1 0, and 0 only for 1 1."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "truth",
+         "in": [
+          "A",
+          "B"
+         ],
+         "cols": [
+          "NOR",
+          "NAND"
+         ],
+         "rows": [
+          [
+           0,
+           0,
+           1,
+           1
+          ],
+          [
+           0,
+           1,
+           0,
+           1
+          ],
+          [
+           1,
+           0,
+           0,
+           1
+          ],
+          [
+           1,
+           1,
+           0,
+           0
+          ]
+         ],
+         "mark": [
+          1,
+          2
+         ]
+        }
+       ]
+      }
+     ],
+     "can": [
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 8,
+   "form": "Translate",
+   "marks": 4,
+   "page": 19,
+   "parts": [
+    {
+     "say": "Three times “or”, and the auntie",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "soup or salad",
+         "o": [
+          "OR",
+          "XOR"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Do you get both with the set?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "milk or sugar",
+         "o": [
+          "OR",
+          "XOR"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "May somebody take both?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "students or seniors",
+         "o": [
+          "OR",
+          "XOR"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What does a student of 70 pay?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "She does not know which of the two. An OR gate gives the same 1 for 1 0, for 0 1 and for 1 1, so its output cannot say which input was 1."
+      }
+     ],
+     "why": "Four pairs go in and one bit comes out. What a gate leaves out cannot be worked out again."
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 19,
+   "parts": [
+    {
+     "say": "Two pieces made of NOR gates",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the first piece acts like",
+         "o": [
+          "NOT",
+          "AND",
+          "OR",
+          "NAND",
+          "NOR",
+          "XOR",
+          "XNOR"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "Both inputs of this gate get the same A. What comes out for A = 0, and for A = 1?"
+          },
+          {
+           "v": 2,
+           "say": "What comes out for A = 0?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the second piece acts like",
+         "o": [
+          "NOT",
+          "AND",
+          "OR",
+          "NAND",
+          "NOR",
+          "XOR",
+          "XNOR"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Work it out for A = 0 and B = 1 as well."
+          },
+          {
+           "v": 4,
+           "say": "That is the first gate. The second one turns its output round."
+          },
+          {
+           "v": 5,
+           "say": "Work it out for A = 1 and B = 1 as well."
+          },
+          {
+           "v": 0,
+           "say": "NOT takes one input, and here there are two."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Test all four pairs. Two inputs have no other pairs, so a table with every row is a proof."
+      }
+     ],
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "circuit",
+         "in": [
+          "A"
+         ],
+         "g": {
+          "1": [
+           "NOR",
+           "A",
+           "A"
+          ]
+         },
+         "out": {
+          "Q": "1"
+         },
+         "cap": "The first piece"
+        },
+        {
+         "p": "truth",
+         "in": [
+          "A"
+         ],
+         "cols": [
+          "NOT A"
+         ],
+         "rows": [
+          [
+           0,
+           1
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        {
+         "p": "circuit",
+         "in": [
+          "A",
+          "B"
+         ],
+         "g": {
+          "1": [
+           "NOR",
+           "A",
+           "B"
+          ],
+          "2": [
+           "NOR",
+           "1",
+           "1"
+          ]
+         },
+         "out": {
+          "Q": "2"
+         },
+         "cap": "The second piece"
+        },
+        {
+         "p": "truth",
+         "in": [
+          "A",
+          "B"
+         ],
+         "cols": [
+          "after gate 1",
+          "Q"
+         ],
+         "rows": [
+          [
+           0,
+           0,
+           1,
+           0
+          ],
+          [
+           0,
+           1,
+           0,
+           1
+          ],
+          [
+           1,
+           0,
+           0,
+           1
+          ],
+          [
+           1,
+           1,
+           0,
+           1
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "One test shows that a gate can be AND. It does not show that it is."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "OR means one of the two, but not both.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "OR means at least one of the two, so both will do as well. One and not both is XOR."
+    }
+   ]
+  },
+  {
+   "say": "NOR turns both inputs round, then does OR.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "NOR does OR first and then turns the result round. It gives 1 only for 0 0."
+    }
+   ]
+  },
+  {
+   "say": "With a 0 at every input, a gate gives 0.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "NOT, NAND, NOR and XNOR give 1 when every input is 0."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.3.2",
+   "label": "Blk B2 #03-02 · Selection",
+   "marks": 2,
+   "page": 19,
+   "parts": [
+    {
+     "say": "One sign between two Booleans",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "XOR: between a and b",
+         "a": [
+          "!=",
+          "^",
+          "isnot"
+         ],
+         "d": "!=",
+         "t": [
+          {
+           "v": "==",
+           "say": "That is true when the two are the same."
+          },
+          {
+           "v": "=!",
+           "say": "The sign starts with the exclamation mark."
+          },
+          {
+           "v": "<>",
+           "say": "That is an old way to write it. Python 3 does not take it."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "XNOR: between a and b",
+         "a": [
+          "==",
+          "is"
+         ],
+         "d": "==",
+         "t": [
+          {
+           "v": "=",
+           "say": "One = gives a value to a name. To compare, type two."
+          },
+          {
+           "v": "!=",
+           "say": "That is true when the two differ."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "a",
+        "b",
+        "a != b",
+        "a == b"
+       ],
+       "rows": [
+        [
+         "False",
+         "False",
+         "False",
+         "True"
+        ],
+        [
+         "False",
+         "True",
+         "True",
+         "False"
+        ],
+        [
+         "True",
+         "False",
+         "True",
+         "False"
+        ],
+        [
+         "True",
+         "True",
+         "False",
+         "True"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A1.1.1",
+   "label": "#01-01 · The CPU crew",
+   "marks": 1,
+   "page": 19,
+   "parts": [
+    {
+     "say": "Where gates do their three jobs",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "decide in the … unit",
+         "a": [
+          "control"
+         ],
+         "d": "control",
+         "t": [
+          {
+           "v": "arithmetic",
+           "say": "That unit calculates."
+          },
+          {
+           "v": "arithmeticlogic",
+           "say": "That unit calculates."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "calculate in the",
+         "a": [
+          "alu",
+          "arithmeticlogicunit",
+          "arithmetic-logicunit",
+          "arithmetic/logicunit",
+          "arithmeticandlogicunit"
+         ],
+         "d": "ALU",
+         "t": [
+          {
+           "v": "cu",
+           "say": "That one decides which step comes next."
+          },
+          {
+           "v": "controlunit",
+           "say": "That one decides which step comes next."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "remember in the",
+         "a": [
+          "registers",
+          "register",
+          "cache",
+          "caches",
+          "registersandcache"
+         ],
+         "d": "registers",
+         "t": [
+          {
+           "v": "ram",
+           "say": "RAM stands outside the CPU."
+          },
+          {
+           "v": "memory",
+           "say": "The main memory stands outside the CPU. What keeps a value inside it?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2273 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A1.2.2",
+ "door": "A1-0202",
+ "block": "A1",
+ "floor": 2,
+ "flat": 2,
+ "title": "How binary stores text, images, sound and video",
+ "level": "SL and HL",
+ "pages": 6,
+ "at": [
+  10,
+  15
+ ],
+ "goals": [
+  "read the same bits as a number, a character, pixels or a sound",
+  "work out the size of a text, a picture, a sound and a video",
+  "explain what more bits and more samples keep, and what they cost",
+  "explain why bits need a rule, and who must know it"
+ ],
+ "can": [
+  "read one row in four ways",
+  "work out a size",
+  "choose samples and bits",
+  "say why bits need a rule"
+ ],
+ "marks": {
+  "stairs": 52,
+  "doors": 7,
+  "letters": 3,
+  "flat": 62
+ },
+ "next": "A1.2.3",
+ "agak": [
+  {
+   "say": "What the row is",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Any of the four. The hands do not say it. The desk that the row runs to decides, because only its rule sheet says how to read them."
+    }
+   ],
+   "p": "a"
+  },
+  {
+   "say": "From the fewest bits (1) to the most (4)",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "a page of text",
+       "a": 1,
+       "guess": true
+      },
+      {
+       "k": "num",
+       "l": "a photo",
+       "a": 3,
+       "guess": true
+      },
+      {
+       "k": "num",
+       "l": "10 s of sound",
+       "a": 2,
+       "guess": true
+      },
+      {
+       "k": "num",
+       "l": "10 s of film",
+       "a": 4,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "show": [
+    {
+     "t": "table",
+     "head": [
+      "",
+      "bytes"
+     ],
+     "rows": [
+      [
+       "a page of text",
+       "2,000"
+      ],
+      [
+       "10 s of sound",
+       "960,000"
+      ],
+      [
+       "a photo",
+       "36,000,000"
+      ],
+      [
+       "10 s of film",
+       "1,866,240,000"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "turn": [
+  {
+   "say": "The row 01010011",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "number",
+       "a": 83,
+       "t": [
+        {
+         "v": 202,
+         "say": "That is the row read from the right. The first hand is worth 128."
+        },
+        {
+         "v": 4,
+         "say": "That is the number of hands that are up. Add what they are worth."
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "l": "letter",
+       "a": [
+        "S"
+       ],
+       "d": "S",
+       "exact": true,
+       "t": [
+        {
+         "v": "s",
+         "say": "Small letters have numbers of their own in the list. Type the capital."
+        },
+        {
+         "v": "T",
+         "say": "Count again from A, which is 65."
+        },
+        {
+         "v": "R",
+         "say": "Count again from A, which is 65."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "black mats",
+       "a": 4,
+       "t": [
+        {
+         "v": 3,
+         "say": "Lay one black mat for each 1."
+        },
+        {
+         "v": 8,
+         "say": "Lay a black mat only where a hand is up."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "show": [
+    {
+     "t": "grid",
+     "rows": [
+      ".#.#..##"
+     ]
+    }
+   ]
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Translate",
+   "marks": 4,
+   "page": 11,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The two rows of the table",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "01001011: number desk",
+         "a": 75,
+         "t": [
+          {
+           "v": 210,
+           "say": "You read the row from the right. The first hand is worth 128."
+          },
+          {
+           "v": 4,
+           "say": "That is the number of hands that are up. Add what they are worth."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "letter desk",
+         "a": [
+          "K"
+         ],
+         "d": "K",
+         "exact": true,
+         "t": [
+          {
+           "v": "k",
+           "say": "Small letters have numbers of their own in the list. Type the capital."
+          },
+          {
+           "v": "J",
+           "say": "A is 65, so 75 is ten letters after A."
+          },
+          {
+           "v": "L",
+           "say": "A is 65, so 75 is ten letters after A."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the T: the row",
+         "a": [
+          "01010100"
+         ],
+         "d": "01010100",
+         "t": [
+          {
+           "v": "00101010",
+           "say": "That row is the wrong way round. The first hand is worth 128."
+          },
+          {
+           "v": "1010100",
+           "say": "A row has eight hands. The first one stays down."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "number desk",
+         "a": 84,
+         "t": [
+          {
+           "v": 20,
+           "say": "T is the 20th letter, but the list does not begin at 1. A is 65."
+          },
+          {
+           "v": 85,
+           "say": "A is the first letter and has 65. So T has 65 + 19."
+          },
+          {
+           "v": 42,
+           "say": "You read the row from the right. The first hand is worth 128."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "grid",
+       "rows": [
+        ".#..#.##"
+       ],
+       "cap": "01001011"
+      },
+      {
+       "t": "grid",
+       "rows": [
+        ".#.#.#.."
+       ],
+       "cap": "01010100"
+      }
+     ],
+     "why": "A black mat, red in this picture, lies wherever the row has a 1."
+    },
+    {
+     "say": "The louder cheer",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "84 is more than 75. Or: reading from the left, the first hand that differs is up in the row of the T.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the louder one",
+         "o": [
+          "the first row",
+          "the row of the T"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "It has more hands up than the other. But what are they worth?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The hand that is always down",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "it is worth",
+         "a": 128,
+         "t": [
+          {
+           "v": 127,
+           "say": "That is the last number of the list. Which hand would make a number too big for it?"
+          },
+          {
+           "v": 64,
+           "say": "The row of an A has this hand up."
+          },
+          {
+           "v": 1,
+           "say": "The row of an A has this hand up."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "From 128 on, the first hand is up. So ASCII needs only 7 of the 8 bits."
+    }
+   ],
+   "tag": "the desk",
+   "keeps": "the same row of hands"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 11,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The 7 in two rows",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the number 7",
+         "a": [
+          "00000111"
+         ],
+         "d": "00000111",
+         "t": [
+          {
+           "v": "111",
+           "say": "A row has eight hands. The five in front stay down."
+          },
+          {
+           "v": "00110111",
+           "say": "That is the character 7."
+          },
+          {
+           "v": "11100000",
+           "say": "That row is the wrong way round. The last hand is worth 1."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the character 7",
+         "a": [
+          "00110111"
+         ],
+         "d": "00110111",
+         "t": [
+          {
+           "v": "00000111",
+           "say": "That is the number 7. The character 0 has 48 in the list. What has the character 7?"
+          },
+          {
+           "v": "110111",
+           "say": "A row has eight hands. The two in front stay down."
+          },
+          {
+           "v": "00111000",
+           "say": "That is 56. The characters count from 0, which is 48."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "In the list, 7 is 48 + 7 = 55.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The two hands that differ",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "they are worth",
+         "a": [
+          "32",
+          "16"
+         ],
+         "set": true,
+         "d": "32 and 16",
+         "t": [
+          {
+           "v": [
+            "48",
+            "7"
+           ],
+           "say": "Those are two numbers of the list. Which hands are up in one row and down in the other?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Together they are worth 48. So the same two hands turn every digit into its character.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The score 250",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bytes as a number",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "One byte can hold every number up to 255."
+          },
+          {
+           "v": 8,
+           "say": "That is in bits."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "bytes as characters",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "Each digit is a character of its own."
+          },
+          {
+           "v": 24,
+           "say": "That is in bits."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Why a phone number is stored as characters",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Nobody adds or multiplies phone numbers. As a number, a phone number would also lose a 0 or a + at its front. One reason is enough."
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the 7",
+   "keeps": "one byte each"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 11,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The 24 mats in both grids",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "6 mats wide: black mats in each row, from the top",
+         "a": [
+          "5",
+          "3",
+          "2",
+          "3"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "3",
+            "4",
+            "3"
+           ],
+           "say": "Those are the white mats."
+          },
+          {
+           "v": [
+            "4",
+            "1",
+            "3",
+            "1"
+           ],
+           "say": "Those are rows of 4 mats."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "4 mats wide: black mats in each row, from the top",
+         "a": [
+          "4",
+          "1",
+          "3",
+          "1",
+          "2",
+          "2"
+         ],
+         "t": [
+          {
+           "v": [
+            "0",
+            "3",
+            "1",
+            "3",
+            "2",
+            "2"
+           ],
+           "say": "Those are the white mats."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "grid",
+       "rows": [
+        "#####.",
+        "..###.",
+        "...##.",
+        ".#.##."
+       ],
+       "cap": "6 mats wide"
+      },
+      {
+       "t": "grid",
+       "rows": [
+        "####",
+        "#...",
+        "###.",
+        "...#",
+        "#..#",
+        ".##."
+       ],
+       "cap": "4 mats wide"
+      }
+     ],
+     "why": "The black mats are red here.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The number",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the number",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "Look again at the grid that is 4 mats wide. Is its lower part closed on the left?"
+          },
+          {
+           "v": 9,
+           "say": "Look again at the grid that is 4 mats wide. Is its upper part closed on the right?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The grid that is 4 mats wide shows it.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "What is stored beside the pixels",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The width of the picture, or its width and its height, in pixels.",
+       "f": [
+        {
+         "k": "text",
+         "l": "the word for such data",
+         "a": [
+          "metadata"
+         ],
+         "d": "metadata",
+         "t": [
+          {
+           "v": "data",
+           "say": "The pixels are data too. What is data about data called?"
+          },
+          {
+           "v": "resolution",
+           "say": "That names the width and the height. What is the word for all data of this kind?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The same 24 bits fit more than one shape.",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the width",
+   "keeps": "the same 24 mats",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 4,
+   "page": 12,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The table",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "colours with 2, 3 and 4 bits",
+         "a": [
+          "4",
+          "8",
+          "16"
+         ],
+         "t": [
+          {
+           "v": [
+            "4",
+            "6",
+            "8"
+           ],
+           "say": "One more bit does not add two colours. It doubles their number."
+          },
+          {
+           "v": [
+            "2",
+            "3",
+            "4"
+           ],
+           "say": "Those are the bits. How many patterns do they give?"
+          },
+          {
+           "v": [
+            "4",
+            "9",
+            "16"
+           ],
+           "say": "With 3 bits, count the patterns: 000, 001, and so on."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "bits for the whole picture",
+         "a": [
+          "192",
+          "288",
+          "384"
+         ],
+         "t": [
+          {
+           "v": [
+            "384",
+            "768",
+            "1536"
+           ],
+           "say": "Multiply the mats by the bits for one mat, not by the colours."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "bits for one mat",
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "rows": [
+        [
+         "colours to choose from",
+         "2",
+         "4",
+         "8",
+         "16"
+        ],
+        [
+         "bits for the whole picture",
+         "96",
+         "192",
+         "288",
+         "384"
+        ]
+       ]
+      }
+     ],
+     "can": [
+      1,
+      2
+     ]
+    },
+    {
+     "say": "20 colours",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bits for one mat",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "Four bits give 16 patterns, and 20 colours need more."
+          },
+          {
+           "v": 20,
+           "say": "A mat does not need a bit for each colour. Each bit more doubles the patterns."
+          },
+          {
+           "v": 10,
+           "say": "That would give 1,024 patterns. Fewer bits will do."
+          },
+          {
+           "v": 6,
+           "say": "That works, but one bit less works too."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "16 patterns are too few, and 32 are enough.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "From 2 bits to 4 bits",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The bits for the picture double, from 192 to 384. The colours do not: from 4 to 16 is four times as many.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the bits for the picture",
+         "o": [
+          "do double",
+          "do not double"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare the second row of your table."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the colours",
+         "o": [
+          "do double",
+          "do not double"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare the first row of your table: how many with 2 bits, and how many with 4?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "the bits for one mat",
+   "keeps": "a picture of 12 by 8 mats"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Trace",
+   "marks": 6,
+   "page": 12,
+   "can": [
+    0,
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The level at each dotted line",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the first four",
+         "a": [
+          "2",
+          "4",
+          "6",
+          "5"
+         ],
+         "t": [
+          {
+           "v": [
+            "2",
+            "4",
+            "6",
+            "4"
+           ],
+           "say": "Look again at 1.5 s. The line is higher there than at 0.5 s."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the last four",
+         "a": [
+          "3",
+          "2",
+          "2",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "3",
+            "2",
+            "7",
+            "2"
+           ],
+           "say": "The peak lies between two dotted lines. What is the level on them?"
+          },
+          {
+           "v": [
+            "3",
+            "7",
+            "2",
+            "1"
+           ],
+           "say": "The peak lies between two dotted lines. What is the level on them?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The first two samples in 3 bits",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the first",
+         "a": [
+          "010"
+         ],
+         "d": "010",
+         "t": [
+          {
+           "v": "10",
+           "say": "Each level takes three bits. The first one is 0."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the second",
+         "a": [
+          "100"
+         ],
+         "d": "100",
+         "t": [
+          {
+           "v": "110",
+           "say": "That is 6."
+          },
+          {
+           "v": "001",
+           "say": "That row is the wrong way round. The first bit is worth 4."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "What your line does not show",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The short loud sound, such as a clap, between 2.5 s and 3 s. No sample was taken while it lasted."
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Four samples a second",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "at",
+         "a": 2.75,
+         "u": "s",
+         "t": [
+          {
+           "v": 1,
+           "say": "That was the loudest sample before. Is there a louder one now?"
+          },
+          {
+           "v": 2.5,
+           "say": "There the level is 2."
+          },
+          {
+           "v": 3,
+           "say": "There the level is 2."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "level",
+         "a": 7,
+         "t": [
+          {
+           "v": 6,
+           "say": "That was the loudest sample before."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "The new samples lie halfway between the old ones. A shorter clap could still fall between two of them.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Bits for the 4 seconds",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "twice a second",
+         "a": 24,
+         "t": [
+          {
+           "v": 8,
+           "say": "That is the number of samples. Each takes 3 bits."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "four times a second",
+         "a": 48,
+         "t": [
+          {
+           "v": 16,
+           "say": "That is the number of samples. Each takes 3 bits."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "e",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the samples",
+   "keeps": "the same four seconds"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 12,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The text",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "characters",
+         "a": 40,
+         "t": [
+          {
+           "v": 320,
+           "say": "Each character takes 8 bits."
+          },
+          {
+           "v": 2560,
+           "say": "Divide the bits by 8."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The picture",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "mats high",
+         "a": 10,
+         "t": [
+          {
+           "v": 20,
+           "say": "Each mat takes 2 bits."
+          },
+          {
+           "v": 40,
+           "say": "Each mat takes 2 bits, so divide by 16 and by 2."
+          },
+          {
+           "v": 160,
+           "say": "That is the number of mats. How many rows of 16 are that?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The sound",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bits for each sample",
+         "a": 4,
+         "t": [
+          {
+           "v": 40,
+           "say": "The sound lasts 10 seconds."
+          },
+          {
+           "v": 32,
+           "say": "There are 8 samples in each second."
+          },
+          {
+           "v": 80,
+           "say": "That is the number of samples. How many bits has each?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The film",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "pictures a second",
+         "a": 2,
+         "t": [
+          {
+           "v": 10,
+           "say": "That is the number of pictures in the whole film. It lasts 5 seconds."
+          },
+          {
+           "v": 64,
+           "say": "That is the number of bits in a second. How many pictures are that?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "the missing number",
+   "keeps": "320 bits in every message"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 13,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Fewer samples",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "samples a second",
+         "a": 8,
+         "t": [
+          {
+           "v": 9,
+           "say": "That makes 720 bits."
+          },
+          {
+           "v": 4,
+           "say": "That fits, but you changed the number more than you had to."
+          },
+          {
+           "v": 7,
+           "say": "That fits, but you changed the number more than you had to."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "bits in all",
+         "a": 640,
+         "t": [
+          {
+           "v": 64,
+           "say": "That is for one second."
+          },
+          {
+           "v": 700,
+           "say": "That is the limit. What does your sound take?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Quick changes: whatever happens between two samples, such as a clap."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Fewer bits",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bits each",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "That makes 800 bits."
+          },
+          {
+           "v": 2,
+           "say": "That fits, but you changed the number more than you had to."
+          },
+          {
+           "v": 3,
+           "say": "That fits, but you changed the number more than you had to."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "bits in all",
+         "a": 640,
+         "t": [
+          {
+           "v": 64,
+           "say": "That is for one second."
+          },
+          {
+           "v": 700,
+           "say": "That is the limit. What does your sound take?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Small differences in loudness: there are only 16 levels in place of 256."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "one number of the sound",
+   "keeps": "ten seconds of cheering"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 13,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The three bytes at the letter desk",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "they say",
+         "a": [
+          "GIF"
+         ],
+         "d": "GIF",
+         "exact": true,
+         "t": [
+          {
+           "v": "gif",
+           "say": "Small letters have numbers of their own in the list. Type the capital."
+          },
+          {
+           "v": "JIF",
+           "say": "The first number is 71. A is 65."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the byte",
+        "its number",
+        "the character"
+       ],
+       "rows": [
+        [
+         "01000111",
+         "71",
+         "G"
+        ],
+        [
+         "01001001",
+         "73",
+         "I"
+        ],
+        [
+         "01000110",
+         "70",
+         "F"
+        ]
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "What a program learns from them",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "What kind of file it is: a picture in the format GIF. So it knows the rule for the rest of the bits."
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The same file as plain text",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The bits are the same. Only the rule has changed: the program reads every byte as a character.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the bits",
+         "o": [
+          "have changed",
+          "have not changed"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Nobody has written anything into the file. What else can have changed?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The mended sentence",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "“The program reads the first bytes, and then follows the rule for a picture.” It does not see anything.",
+       "why": "Your words may differ. The sentence must say that the program follows a rule."
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "from the game to the machine",
+   "keeps": "bits, and a rule to read them"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 13,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Bytes for the three names",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the Latin name",
+         "a": 5,
+         "t": [
+          {
+           "v": 15,
+           "say": "A letter from A to Z takes 1 byte."
+          },
+          {
+           "v": 1,
+           "say": "Each of its letters takes 1 byte."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the Chinese name",
+         "a": 6,
+         "t": [
+          {
+           "v": 2,
+           "say": "Each of its characters takes 3 bytes."
+          },
+          {
+           "v": 3,
+           "say": "The name has two characters."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the Tamil name",
+         "a": 18,
+         "t": [
+          {
+           "v": 9,
+           "say": "The three signs are characters as well."
+          },
+          {
+           "v": 6,
+           "say": "Each of its characters takes 3 bytes."
+          },
+          {
+           "v": 12,
+           "say": "Count the characters again: three letters and three signs."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "12 bytes for a name",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the name that is cut off",
+         "o": [
+          "the Latin name",
+          "the Chinese name",
+          "the Tamil name"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "It takes only 5 bytes."
+          },
+          {
+           "v": 1,
+           "say": "It takes only 6 bytes."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "characters that are kept",
+         "a": 4,
+         "t": [
+          {
+           "v": 12,
+           "say": "That is the number of bytes. Each character takes 3."
+          },
+          {
+           "v": 2,
+           "say": "Those are the characters that are lost."
+          },
+          {
+           "v": 3,
+           "say": "One more still fits."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "12 ÷ 3 = 4, and the name has six characters.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "One list for all scripts",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "One text can mix the scripts: the three names can stand in one file with one rule, and no character is taken for one of another list. One advantage is enough."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the script",
+   "keeps": "one station, one rule"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 5,
+   "page": 13,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The size of the sticker",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bytes for one picture",
+         "a": 1048576,
+         "t": [
+          {
+           "v": 262144,
+           "say": "That is the number of pixels. Each takes 4 bytes."
+          },
+          {
+           "v": 8388608,
+           "say": "That is in bits."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "pictures",
+         "a": 90,
+         "t": [
+          {
+           "v": 30,
+           "say": "That is for one second."
+          },
+          {
+           "v": 10,
+           "say": "Multiply the pictures in a second by the seconds."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bytes for the sticker",
+         "a": 94371840,
+         "t": [
+          {
+           "v": 31457280,
+           "say": "That is for one second."
+          },
+          {
+           "v": 23592960,
+           "say": "Each pixel takes 4 bytes."
+          },
+          {
+           "v": 754974720,
+           "say": "That is in bits."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Against the limit",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "times as large",
+         "a": 360,
+         "t": [
+          {
+           "v": 2880,
+           "say": "Both sizes are in bytes. Divide one by the other."
+          },
+          {
+           "v": 4,
+           "say": "That is one picture against the limit. The sticker has 90."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Half the width and half the height",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "times as large",
+         "a": 90,
+         "t": [
+          {
+           "v": 180,
+           "say": "Half the width halves the pixels, and half the height halves them again."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "A quarter of the pixels is left."
+    },
+    {
+     "say": "How real stickers keep to the limit",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "They are compressed. From one picture to the next, most pixels stay the same, so only the changes are stored."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "a real sticker, and its limit",
+   "keeps": "multiply, then compare"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 9,
+   "page": 14,
+   "can": [
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "How the sound of the heart is stored",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "The level of the sound is measured at regular moments, here 4,000 times in a second."
+      },
+      {
+       "pt": "Each sample is rounded to one of a fixed number of levels: 16 bits give 65,536."
+      },
+      {
+       "pt": "The level is stored as a binary number of 16 bits, one sample after the other."
+      }
+     ],
+     "p": "a",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "30 seconds in kilobytes",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "kilobytes",
+         "a": [
+          "240"
+         ],
+         "or": [
+          [
+           "234.375"
+          ],
+          [
+           "234.4"
+          ],
+          [
+           "234.38"
+          ],
+          [
+           "234"
+          ]
+         ],
+         "d": "240 (or 234.375 with 1,024 bytes to the kilobyte)",
+         "t": [
+          {
+           "v": [
+            "240000"
+           ],
+           "say": "That is in bytes."
+          },
+          {
+           "v": [
+            "1920000"
+           ],
+           "say": "That is in bits."
+          },
+          {
+           "v": [
+            "1920"
+           ],
+           "say": "You have not divided by 8 yet."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The sum: 4,000 × 16 × 30 = 1,920,000 bits."
+      }
+     ],
+     "p": "b",
+     "why": "Divide by 8 for bytes, and by 1,000 for kilobytes.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The photo in bytes",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bytes",
+         "a": 5760000,
+         "t": [
+          {
+           "v": 46080000,
+           "say": "That is in bits. Divide by 8."
+          },
+          {
+           "v": 1920000,
+           "say": "That is the number of pixels."
+          },
+          {
+           "v": 5760,
+           "say": "That is in kilobytes. The question asks for bytes."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The sum: 1,600 × 1,200 × 24 = 46,080,000 bits."
+      }
+     ],
+     "p": "c",
+     "why": "24 bits are 3 bytes, so 1,600 × 1,200 × 3 gives the same.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The note in Tamil",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "ASCII has only 128 characters, and no Tamil character is among them."
+      },
+      {
+       "pt": "Unicode gives every Tamil character a number too, and UTF-8 stores such a number in 3 bytes."
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 14,
+   "parts": [
+    {
+     "say": "The telephone line",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bits in a second",
+         "a": 64000,
+         "t": [
+          {
+           "v": 8000,
+           "say": "Each sample has 8 bits."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "bytes in a minute",
+         "a": 480000,
+         "t": [
+          {
+           "v": 3840000,
+           "say": "That is in bits."
+          },
+          {
+           "v": 8000,
+           "say": "That is for one second."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "They say a word for each letter, such as “F for fishball”. Without the high sounds, S and F sound alike."
+      }
+     ],
+     "why": "Eight bits are one byte, so a second takes 8,000 bytes."
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Predict",
+   "marks": 3,
+   "page": 15,
+   "parts": [
+    {
+     "say": "The price label",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bits for one pixel",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Three colours need three patterns. How many do 2 bits give?"
+          },
+          {
+           "v": 1,
+           "say": "One bit gives two patterns, and there are three colours."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "bytes for one picture",
+         "a": 30000,
+         "t": [
+          {
+           "v": 120000,
+           "say": "That is the number of pixels."
+          },
+          {
+           "v": 240000,
+           "say": "That is in bits."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "extra bytes for yellow",
+         "a": 0,
+         "t": [
+          {
+           "v": 15000,
+           "say": "Four colours need four patterns. How many do you have already?"
+          },
+          {
+           "v": 30000,
+           "say": "That is the whole picture. What does yellow add to it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "extra bytes for yellow and green",
+         "a": 15000,
+         "t": [
+          {
+           "v": 45000,
+           "say": "That is the whole picture now. How much more is it than before?"
+          },
+          {
+           "v": 30000,
+           "say": "One more bit for each pixel is enough."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Two bits give four patterns, so one was still free. A fifth colour needs a third bit for every pixel."
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 15,
+   "parts": [
+    {
+     "say": "The surname",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bits",
+         "a": 17,
+         "t": [
+          {
+           "v": 16,
+           "say": "16 bits give 65,536 patterns."
+          },
+          {
+           "v": 18,
+           "say": "That works, but one bit less works too."
+          },
+          {
+           "v": 20,
+           "say": "That works, but fewer bits work too."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The list. A name belongs to the person, and a list can get more characters. A changed name can also fail to match other papers.",
+       "why": "Other answers count if they give a reason."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "Twice the sample rate makes a sound twice as loud.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Twice the sample rate makes the file twice as large, and it catches quicker changes. The sound is as loud as before."
+    }
+   ]
+  },
+  {
+   "say": "An image takes more bits when you zoom in.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The same pixels are only shown larger. The width, the height and the colour depth stay the same, and so do the bits."
+    }
+   ]
+  },
+  {
+   "say": "A text in English cannot be stored in Unicode.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Unicode has the characters of ASCII too, with the same numbers. In UTF-8 they take one byte each."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.1.2",
+   "label": "Blk B2 #01-02 · Strings",
+   "marks": 1,
+   "page": 15,
+   "parts": [
+    {
+     "say": "The word `jalapeño`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the character that takes two bytes",
+         "a": [
+          "ñ"
+         ],
+         "d": "ñ",
+         "t": [
+          {
+           "v": "n",
+           "say": "A plain n is in ASCII and takes one byte."
+          },
+          {
+           "v": "j",
+           "say": "That one is in ASCII and takes one byte."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.2.2",
+   "label": "Blk B2 #02-02 · Arrays and lists",
+   "marks": 1,
+   "page": 15,
+   "parts": [
+    {
+     "say": "The mat `cup[0][11]`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it lies",
+         "o": [
+          "at the top left",
+          "at the top right",
+          "at the bottom left",
+          "at the bottom right"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "That is `cup[7][0]`. The first index is the row."
+          },
+          {
+           "v": 0,
+           "say": "That is `cup[0][0]`."
+          },
+          {
+           "v": 3,
+           "say": "That is `cup[7][11]`. The first index is the row."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A1.2.1",
+   "label": "#02-01 · Binary and hexadecimal",
+   "marks": 1,
+   "page": 15,
+   "parts": [
+    {
+     "say": "A colour with six hex digits",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bits",
+         "a": 24,
+         "t": [
+          {
+           "v": 6,
+           "say": "Each hex digit stands for 4 bits."
+          },
+          {
+           "v": 3,
+           "say": "That is in bytes."
+          },
+          {
+           "v": 16,
+           "say": "A hex digit has 16 values, and they take 4 bits. There are six digits."
+          },
+          {
+           "v": 96,
+           "say": "A hex digit has 16 values, so it takes 4 bits and not 16."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

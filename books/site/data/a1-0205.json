@@ -1,0 +1,2935 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A1.2.5",
+ "door": "A1-0205",
+ "block": "A1",
+ "floor": 2,
+ "flat": 5,
+ "title": "Building logic diagrams",
+ "level": "SL and HL",
+ "pages": 4,
+ "at": [
+  26,
+  29
+ ],
+ "goals": [
+  "draw the diagram of a rule, from its last gate back to the inputs",
+  "work out the output of a diagram, one inner wire at a time",
+  "read a diagram back into words, and find the rows that show a fault",
+  "redraw a diagram with fewer gates or a shorter path, for the same rule"
+ ],
+ "can": [
+  "draw the diagram of a rule",
+  "trace a diagram",
+  "find a row that shows a fault",
+  "save a gate"
+ ],
+ "marks": {
+  "stairs": 35,
+  "doors": 8,
+  "letters": 3,
+  "flat": 46
+ },
+ "next": "A1.2",
+ "agak": [
+  {
+   "say": "Player X asleep, with the flag down",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "the game starts",
+       "o": [
+        "too early",
+        "too late",
+        "never"
+       ],
+       "a": [
+        2
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "X is 0 for good, and an AND with a 0 at one input gives 0. So S is 0 in every row."
+  },
+  {
+   "say": "The first thing to draw",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "X, Y or S",
+       "o": [
+        "X",
+        "Y",
+        "S"
+       ],
+       "a": [
+        2
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "show": [
+    {
+     "t": "gates",
+     "items": [
+      {
+       "p": "circuit",
+       "in": [
+        "J",
+        "F",
+        "W"
+       ],
+       "g": {
+        "1": [
+         "AND",
+         "J",
+         "F"
+        ],
+        "2": [
+         "NOT",
+         "W"
+        ],
+        "3": [
+         "AND",
+         "1",
+         "2"
+        ]
+       },
+       "out": {
+        "S": "3"
+       },
+       "names": {
+        "1": "X",
+        "2": "Y"
+       },
+       "values": {
+        "J": 1,
+        "F": 1,
+        "W": 0,
+        "1": 1,
+        "2": 1,
+        "S": 1
+       }
+      }
+     ]
+    }
+   ],
+   "why": "S is the last gate of the rule. What it joins is smaller, and comes next."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The gate at the right end",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "NOT (A AND B) OR C",
+       "o": [
+        "NOT",
+        "AND",
+        "OR"
+       ],
+       "a": [
+        2
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "This NOT turns only its bracket round. What joins the result with C?"
+        },
+        {
+         "v": 1,
+         "say": "The AND is done first, so it stands on the left."
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "NOT ((A AND B) OR C)",
+       "o": [
+        "NOT",
+        "AND",
+        "OR"
+       ],
+       "a": [
+        0
+       ],
+       "t": [
+        {
+         "v": 2,
+         "say": "The OR stands inside the large bracket. What happens to its output?"
+        },
+        {
+         "v": 1,
+         "say": "The AND is done first, so it stands on the left."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "show": [
+    {
+     "t": "gates",
+     "items": [
+      {
+       "p": "circuit",
+       "in": [
+        "A",
+        "B",
+        "C"
+       ],
+       "g": {
+        "1": [
+         "AND",
+         "A",
+         "B"
+        ],
+        "2": [
+         "NOT",
+         "1"
+        ],
+        "3": [
+         "OR",
+         "2",
+         "C"
+        ]
+       },
+       "out": {
+        "Q": "3"
+       },
+       "cap": "NOT (A AND B) OR C"
+      },
+      {
+       "p": "circuit",
+       "in": [
+        "A",
+        "B",
+        "C"
+       ],
+       "g": {
+        "1": [
+         "AND",
+         "A",
+         "B"
+        ],
+        "2": [
+         "OR",
+         "1",
+         "C"
+        ],
+        "3": [
+         "NOT",
+         "2"
+        ]
+       },
+       "out": {
+        "Q": "3"
+       },
+       "cap": "NOT ((A AND B) OR C)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "From memory, on the last page: the start signal",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "text",
+       "l": "the rule of your drawing: S =",
+       "a": [
+        "(J AND F) AND NOT W"
+       ],
+       "w": "wide",
+       "bool": {
+        "vars": "JFW"
+       },
+       "t": [
+        {
+         "v": "J AND F",
+         "say": "Something is missing: the court may be wet."
+        },
+        {
+         "v": "J AND F AND W",
+         "say": "W is 1 when the court is wet. Then S must be 0."
+        },
+        {
+         "v": "(J OR F) AND NOT W",
+         "say": "Both the judges and the first-aid helpers must be ready."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "show": [
+    {
+     "t": "gates",
+     "items": [
+      {
+       "p": "circuit",
+       "in": [
+        "J",
+        "F",
+        "W"
+       ],
+       "g": {
+        "1": [
+         "AND",
+         "J",
+         "F"
+        ],
+        "2": [
+         "NOT",
+         "W"
+        ],
+        "3": [
+         "AND",
+         "1",
+         "2"
+        ]
+       },
+       "out": {
+        "S": "3"
+       },
+       "names": {
+        "1": "X",
+        "2": "Y"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 27,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The rain comes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "X",
+         "o": [
+          "0",
+          "1"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "J and F are both 1, and X is their AND."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Y",
+         "o": [
+          "0",
+          "1"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "W is 1, and NOT turns it round."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "S",
+         "o": [
+          "0",
+          "1"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "An AND needs a 1 at both inputs. What does Y give it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "circuit",
+         "in": [
+          "J",
+          "F",
+          "W"
+         ],
+         "g": {
+          "1": [
+           "AND",
+           "J",
+           "F"
+          ],
+          "2": [
+           "NOT",
+           "W"
+          ],
+          "3": [
+           "AND",
+           "1",
+           "2"
+          ]
+         },
+         "out": {
+          "S": "3"
+         },
+         "values": {
+          "J": 1,
+          "F": 1,
+          "W": 1,
+          "1": 1,
+          "2": 0,
+          "S": 0
+         },
+         "names": {
+          "1": "X",
+          "2": "Y"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The judges run",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "X",
+         "o": [
+          "0",
+          "1"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "J is 0 now, and an AND needs a 1 at both inputs."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Y",
+         "o": [
+          "0",
+          "1"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "W is still 1, and NOT turns it round."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "S",
+         "o": [
+          "0",
+          "1"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "An AND needs a 1 at both inputs."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "circuit",
+         "in": [
+          "J",
+          "F",
+          "W"
+         ],
+         "g": {
+          "1": [
+           "AND",
+           "J",
+           "F"
+          ],
+          "2": [
+           "NOT",
+           "W"
+          ],
+          "3": [
+           "AND",
+           "1",
+           "2"
+          ]
+         },
+         "out": {
+          "S": "3"
+         },
+         "values": {
+          "J": 0,
+          "F": 1,
+          "W": 1,
+          "1": 0,
+          "2": 0,
+          "S": 0
+         },
+         "names": {
+          "1": "X",
+          "2": "Y"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "S while W is up",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Y is 0 as long as W is 1, and an AND with a 0 at one input gives 0.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "can J or F still lift S?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What does the last AND get from Y, whatever J and F do?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "one flag at a time",
+   "keeps": "the chain of the example"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 27,
+   "can": [
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The rule of each copy",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "copy 1: S =",
+         "a": [
+          "(J AND F) OR J"
+         ],
+         "w": "wide",
+         "bool": {
+          "vars": "JF"
+         },
+         "t": [
+          {
+           "v": "(J AND F) OR F",
+           "say": "That is copy 2. On which line does the dot sit here?"
+          },
+          {
+           "v": "J OR F",
+           "say": "The first gate has a straight back: it is AND."
+          },
+          {
+           "v": "J AND F",
+           "say": "A second gate follows, with a curved back."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "copy 2: S =",
+         "a": [
+          "(J AND F) OR F"
+         ],
+         "w": "wide",
+         "bool": {
+          "vars": "JF"
+         },
+         "t": [
+          {
+           "v": "(J AND F) OR J",
+           "say": "That is copy 1. On which line does the dot sit here?"
+          },
+          {
+           "v": "J OR F",
+           "say": "The first gate has a straight back: it is AND."
+          },
+          {
+           "v": "J AND F",
+           "say": "A second gate follows, with a curved back."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "circuit",
+         "in": [
+          "J",
+          "F"
+         ],
+         "g": {
+          "1": [
+           "AND",
+           "J",
+           "F"
+          ],
+          "2": [
+           "OR",
+           "1",
+           "J"
+          ]
+         },
+         "out": {
+          "S": "2"
+         },
+         "cap": "Copy 1: S = (J AND F) OR J"
+        },
+        {
+         "p": "circuit",
+         "in": [
+          "J",
+          "F"
+         ],
+         "g": {
+          "1": [
+           "AND",
+           "J",
+           "F"
+          ],
+          "2": [
+           "OR",
+           "1",
+           "F"
+          ]
+         },
+         "out": {
+          "S": "2"
+         },
+         "cap": "Copy 2: S = (J AND F) OR F"
+        }
+       ]
+      }
+     ],
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The rows that tell them apart",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "row 0 0",
+         "o": [
+          "the same S",
+          "a different S"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Work S out for this row, once in each copy."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 0 1",
+         "o": [
+          "the same S",
+          "a different S"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Work S out for this row, once in each copy."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 1 0",
+         "o": [
+          "the same S",
+          "a different S"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Work S out for this row, once in each copy."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 1 1",
+         "o": [
+          "the same S",
+          "a different S"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Work S out for this row, once in each copy."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "truth",
+         "in": [
+          "J",
+          "F"
+         ],
+         "cols": [
+          "copy 1",
+          "copy 2"
+         ],
+         "rows": [
+          [
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           0,
+           1
+          ],
+          [
+           1,
+           0,
+           1,
+           0
+          ],
+          [
+           1,
+           1,
+           1,
+           1
+          ]
+         ],
+         "mark": [
+          1,
+          2
+         ]
+        }
+       ]
+      }
+     ],
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Copy 1 with fewer gates",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "gates",
+         "a": 0,
+         "t": [
+          {
+           "v": 2,
+           "say": "That is how many it has. Compare its column S with the column J."
+          },
+          {
+           "v": 1,
+           "say": "Compare its column S with the column J."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "S is the same as J in every row, so a plain wire from J to S does the job. Copy 2 is a wire too, from F.",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "one dot",
+   "keeps": "the flags and the gates"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 27,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Two sleepers",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "X asleep: rows with a wrong S",
+         "a": [
+          "110",
+          "1,1,0"
+         ],
+         "d": "110",
+         "t": [
+          {
+           "v": "111",
+           "say": "The court is wet there, so S should be 0 anyway."
+          },
+          {
+           "v": "000",
+           "say": "S should be 0 there anyway."
+          },
+          {
+           "v": "010",
+           "say": "S should be 0 there anyway."
+          },
+          {
+           "v": "100",
+           "say": "S should be 0 there anyway."
+          },
+          {
+           "v": "001",
+           "say": "S should be 0 there anyway."
+          },
+          {
+           "v": "101",
+           "say": "S should be 0 there anyway."
+          },
+          {
+           "v": "011",
+           "say": "S should be 0 there anyway."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "Y asleep: rows with a wrong S",
+         "a": [
+          "111",
+          "1,1,1"
+         ],
+         "d": "111",
+         "t": [
+          {
+           "v": "110",
+           "say": "S should be 1 there, and it is."
+          },
+          {
+           "v": "001",
+           "say": "X is 0 there, and that keeps S at 0."
+          },
+          {
+           "v": "011",
+           "say": "X is 0 there, and that keeps S at 0."
+          },
+          {
+           "v": "101",
+           "say": "X is 0 there, and that keeps S at 0."
+          },
+          {
+           "v": "000",
+           "say": "Y should be 1 there anyway."
+          },
+          {
+           "v": "010",
+           "say": "Y should be 1 there anyway."
+          },
+          {
+           "v": "100",
+           "say": "Y should be 1 there anyway."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "With Y asleep, the game starts on a wet court."
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "truth",
+         "in": [
+          "J",
+          "F",
+          "W"
+         ],
+         "cols": [
+          "S",
+          "X asleep",
+          "Y asleep"
+         ],
+         "rows": [
+          [
+           0,
+           0,
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           0,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0,
+           1,
+           0,
+           1
+          ],
+          [
+           1,
+           1,
+           1,
+           0,
+           0,
+           1
+          ]
+         ],
+         "mark": [
+          6,
+          7
+         ],
+         "cap": "S as it should be, and with each sleeper"
+        }
+       ]
+      }
+     ],
+     "why": "Of the two, the second is the dangerous one. A game that never starts is noticed at once."
+    },
+    {
+     "say": "The test with 0 0 0",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "In that row S is 0 with X or Y asleep as well. So a 0 there is no proof that everybody is awake."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "one player",
+   "keeps": "the chain of the example",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 27,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "One more gate, three wishes",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "whatever the other flags say",
+         "o": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "NOT W still comes after that place. What if the court is wet?"
+          },
+          {
+           "v": 3,
+           "say": "X must still be 1 then. What if J is down?"
+          },
+          {
+           "v": 0,
+           "say": "F and W still have a say after that place."
+          },
+          {
+           "v": 1,
+           "say": "J and W still have a say after that place."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "on a wet court too, if J and F are up",
+         "o": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "There, the game can start without J and F as well."
+          },
+          {
+           "v": 2,
+           "say": "There, W still stops the game."
+          },
+          {
+           "v": 0,
+           "say": "There, W still stops the game."
+          },
+          {
+           "v": 1,
+           "say": "There, W still stops the game."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "without J and F, if the court is dry",
+         "o": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "There, the game can start on a wet court as well."
+          },
+          {
+           "v": 3,
+           "say": "There, J and F must still be up."
+          },
+          {
+           "v": 0,
+           "say": "That replaces J only. F must still be up."
+          },
+          {
+           "v": 1,
+           "say": "That replaces F only. J must still be up."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "circuit",
+         "in": [
+          "J",
+          "F",
+          "W",
+          "M"
+         ],
+         "g": {
+          "1": [
+           "AND",
+           "J",
+           "F"
+          ],
+          "2": [
+           "NOT",
+           "W"
+          ],
+          "3": [
+           "AND",
+           "1",
+           "2"
+          ],
+          "4": [
+           "OR",
+           "3",
+           "M"
+          ]
+         },
+         "out": {
+          "S": "4"
+         },
+         "cap": "Place 5"
+        },
+        {
+         "p": "circuit",
+         "in": [
+          "J",
+          "F",
+          "W",
+          "M"
+         ],
+         "g": {
+          "1": [
+           "AND",
+           "J",
+           "F"
+          ],
+          "2": [
+           "NOT",
+           "W"
+          ],
+          "3": [
+           "OR",
+           "2",
+           "M"
+          ],
+          "4": [
+           "AND",
+           "1",
+           "3"
+          ]
+         },
+         "out": {
+          "S": "4"
+         },
+         "cap": "Place 4"
+        },
+        {
+         "p": "circuit",
+         "in": [
+          "J",
+          "F",
+          "W",
+          "M"
+         ],
+         "g": {
+          "1": [
+           "AND",
+           "J",
+           "F"
+          ],
+          "2": [
+           "OR",
+           "1",
+           "M"
+          ],
+          "3": [
+           "NOT",
+           "W"
+          ],
+          "4": [
+           "AND",
+           "2",
+           "3"
+          ]
+         },
+         "out": {
+          "S": "4"
+         },
+         "cap": "Place 3"
+        }
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Place 2",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "With M up, the game can start without the first-aid helpers, if the judges are ready and the court is dry."
+      }
+     ],
+     "p": "b",
+     "why": "M OR F is 1 as soon as M is 1, so F has no say any more. J and W still have theirs.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the place",
+   "keeps": "the new flag and the new gate"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 27,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The longest path",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "plan A, 8 flags",
+         "a": 7,
+         "t": [
+          {
+           "v": 8,
+           "say": "The first gate takes two flags."
+          },
+          {
+           "v": 6,
+           "say": "Each gate after the first takes in one more flag."
+          },
+          {
+           "v": 3,
+           "say": "That is plan B."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "plan A, 64 bits",
+         "a": 63,
+         "t": [
+          {
+           "v": 64,
+           "say": "The first gate takes two bits."
+          },
+          {
+           "v": 48,
+           "say": "Twice the flags need more than twice the gates. Draw the chain for 8 flags, then look for the rule."
+          },
+          {
+           "v": 32,
+           "say": "That is half of them. In a chain, each gate waits for the one before."
+          },
+          {
+           "v": 6,
+           "say": "That is plan B."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "plan B, 8 flags",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "That is the number of gates in the first step. How many steps are there?"
+          },
+          {
+           "v": 7,
+           "say": "That is how many gates it has in all. Count along one path."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "plan B, 64 bits",
+         "a": 6,
+         "t": [
+          {
+           "v": 32,
+           "say": "That is the number of gates in the first step. How many steps are there?"
+          },
+          {
+           "v": 63,
+           "say": "That is how many gates it has in all. Count along one path."
+          },
+          {
+           "v": 8,
+           "say": "How many times can you halve 64 until one is left?"
+          },
+          {
+           "v": 5,
+           "say": "Halve once more: 64, 32, 16, 8, 4, 2, 1."
+          },
+          {
+           "v": 7,
+           "say": "Count the steps, not the numbers: 64, 32, 16, 8, 4, 2, 1."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "flags, or bits",
+        "4",
+        "8",
+        "64"
+       ],
+       "rows": [
+        [
+         "plan A",
+         "3",
+         "7",
+         "63"
+        ],
+        [
+         "plan B",
+         "2",
+         "3",
+         "6"
+        ]
+       ]
+      }
+     ],
+     "why": "Plan A needs one gate more for each flag. Plan B needs one more when the flags double."
+    },
+    {
+     "say": "The plan for a CPU",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Each gate on the path takes time, so the result of plan B is ready sooner. A CPU waits for such results in every step, billions of times a second."
+      }
+     ],
+     "p": "b",
+     "why": "Both plans need 63 gates for 64 bits. The difference is how many of them wait for each other."
+    }
+   ],
+   "tag": "from the game to the machine",
+   "keeps": "the rule, the number of gates"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Translate",
+   "marks": 5,
+   "page": 28,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The motor of a bicycle",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the rule of your drawing: M =",
+         "a": [
+          "(T AND NOT V) AND NOT B"
+         ],
+         "w": "wide",
+         "bool": {
+          "vars": "TVB",
+          "only": [
+           "NOT",
+           "AND"
+          ]
+         },
+         "t": [
+          {
+           "v": "T AND NOT V",
+           "say": "The brake lever has a say too."
+          },
+          {
+           "v": "T AND NOT B",
+           "say": "The speed has a say too."
+          },
+          {
+           "v": "T AND V AND B",
+           "say": "V and B are 1 when the motor must stop."
+          },
+          {
+           "v": "T AND V AND NOT B",
+           "say": "V is 1 at 25 km/h or more. The motor must stop then."
+          },
+          {
+           "v": "T AND NOT V AND B",
+           "say": "B is 1 while a brake lever is pulled. The motor must stop then."
+          },
+          {
+           "v": "NOT V AND NOT B",
+           "say": "With the pedals still, the motor must not help."
+          },
+          {
+           "v": "T AND NOT (V AND B)",
+           "say": "One of the two is enough to stop the motor."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "V goes through a NOT gate, and so does B."
+      },
+      {
+       "pt": "Two AND gates, one after the other, join the three signals. The output of the second one is M."
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "circuit",
+         "in": [
+          "T",
+          "V",
+          "B"
+         ],
+         "g": {
+          "1": [
+           "NOT",
+           "V"
+          ],
+          "2": [
+           "AND",
+           "T",
+           "1"
+          ],
+          "3": [
+           "NOT",
+           "B"
+          ],
+          "4": [
+           "AND",
+           "2",
+           "3"
+          ]
+         },
+         "out": {
+          "M": "4"
+         }
+        }
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Three gates or fewer",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "M =",
+         "a": [
+          "T AND NOT (V OR B)",
+          "T AND (V NOR B)"
+         ],
+         "w": "wide",
+         "bool": {
+          "vars": "TVB",
+          "most": 3
+         },
+         "d": "T AND NOT (V OR B), or T AND (V NOR B)",
+         "t": [
+          {
+           "v": "T AND NOT (V AND B)",
+           "say": "One of the two is enough to stop the motor."
+          },
+          {
+           "v": "T AND (V OR B)",
+           "say": "That helps just when it must not. Turn the bracket round."
+          },
+          {
+           "v": "T AND NOT V",
+           "say": "The brake lever has a say too."
+          },
+          {
+           "v": "NOT (V OR B)",
+           "say": "The pedals have a say too."
+          },
+          {
+           "v": "T OR NOT (V OR B)",
+           "say": "All three conditions must hold, so T comes in with an AND."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "V and B share one gate, OR or NOR, so their two NOTs become one."
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "circuit",
+         "in": [
+          "T",
+          "V",
+          "B"
+         ],
+         "g": {
+          "1": [
+           "OR",
+           "V",
+           "B"
+          ],
+          "2": [
+           "NOT",
+           "1"
+          ],
+          "3": [
+           "AND",
+           "T",
+           "2"
+          ]
+         },
+         "out": {
+          "M": "3"
+         }
+        },
+        {
+         "p": "circuit",
+         "in": [
+          "T",
+          "V",
+          "B"
+         ],
+         "g": {
+          "1": [
+           "NOR",
+           "V",
+           "B"
+          ],
+          "2": [
+           "AND",
+           "T",
+           "1"
+          ]
+         },
+         "out": {
+          "M": "2"
+         }
+        }
+       ]
+      }
+     ],
+     "why": "Two NOTs and an AND do the same as one NOR. That is a law of De Morgan.",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the device",
+   "keeps": "the last gate comes first"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 28,
+   "can": [
+    0,
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The heat, in words",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It heats if it is switched on, a pan is on it, and it is not too hot inside."
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The beep, in words",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It beeps if it is switched on and no pan is on it."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The silent, cold row",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "C P T",
+         "a": [
+          "111",
+          "1,1,1"
+         ],
+         "d": "111",
+         "t": [
+          {
+           "v": "110",
+           "say": "It heats in that row."
+          },
+          {
+           "v": "100",
+           "say": "It beeps in that row: no pan is on it."
+          },
+          {
+           "v": "101",
+           "say": "It beeps in that row: no pan is on it."
+          },
+          {
+           "v": "000",
+           "say": "In that row it is switched off."
+          },
+          {
+           "v": "011",
+           "say": "In that row it is switched off."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "truth",
+         "in": [
+          "C",
+          "P",
+          "T"
+         ],
+         "cols": [
+          "H",
+          "B"
+         ],
+         "rows": [
+          [
+           0,
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           0,
+           1,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           1,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           0,
+           0,
+           1
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           1
+          ],
+          [
+           1,
+           1,
+           0,
+           1,
+           0
+          ],
+          [
+           1,
+           1,
+           1,
+           0,
+           0
+          ]
+         ],
+         "mark": [
+          7
+         ]
+        }
+       ]
+      }
+     ],
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "A beep in that row too",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "B =",
+         "a": [
+          "C AND NOT (P AND NOT T)",
+          "C AND (NOT P OR T)"
+         ],
+         "w": "wide",
+         "bool": {
+          "vars": "CPT"
+         },
+         "d": "C AND NOT (P AND NOT T), or C AND (NOT P OR T)",
+         "t": [
+          {
+           "v": "C AND NOT P",
+           "say": "That is the old rule. Put the silent row into it."
+          },
+          {
+           "v": "NOT (P AND NOT T)",
+           "say": "Now it beeps while it is switched off."
+          },
+          {
+           "v": "C AND T",
+           "say": "Now it says nothing when the pan is missing and it is cool."
+          },
+          {
+           "v": "C",
+           "say": "Now it beeps while it heats as well."
+          },
+          {
+           "v": "C AND (NOT P AND T)",
+           "say": "One of the two reasons is enough."
+          },
+          {
+           "v": "C AND P AND T",
+           "say": "That is the new row alone. It must still beep without a pan."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "truth",
+         "in": [
+          "C",
+          "P",
+          "T"
+         ],
+         "cols": [
+          "H",
+          "B",
+          "the new B"
+         ],
+         "rows": [
+          [
+           0,
+           0,
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           0,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           0,
+           0,
+           1,
+           1
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           1,
+           1
+          ],
+          [
+           1,
+           1,
+           0,
+           1,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           1,
+           0,
+           0,
+           1
+          ]
+         ],
+         "mark": [
+          7
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "C AND NOT H says the same: switched on, and no heat. H is there already, so that takes two gates.",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "three inputs"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 8,
+   "page": 28,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The diagram for the motor",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the rule of your diagram: M =",
+         "a": [
+          "P AND (D AND NOT F)"
+         ],
+         "w": "wide",
+         "bool": {
+          "vars": "PDF"
+         },
+         "t": [
+          {
+           "v": "P AND D AND F",
+           "say": "F is 1 when the bin is full. Then the motor must not run."
+          },
+          {
+           "v": "P AND D",
+           "say": "The bin may be full."
+          },
+          {
+           "v": "D AND NOT F",
+           "say": "The paper is missing."
+          },
+          {
+           "v": "P AND NOT F",
+           "say": "The door has a say too."
+          },
+          {
+           "v": "P AND (D OR NOT F)",
+           "say": "The bin is ready only when both hold: the door is shut, and the bin is not full."
+          },
+          {
+           "v": "P AND NOT (D AND F)",
+           "say": "With the door open, the motor must not run."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "F goes through a NOT gate, and the result meets D in an AND gate."
+      },
+      {
+       "pt": "A second AND gate joins that with P, and its output is M."
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "circuit",
+         "in": [
+          "P",
+          "D",
+          "F"
+         ],
+         "g": {
+          "1": [
+           "NOT",
+           "F"
+          ],
+          "2": [
+           "AND",
+           "D",
+           "1"
+          ],
+          "3": [
+           "AND",
+           "P",
+           "2"
+          ]
+         },
+         "out": {
+          "M": "3"
+         }
+        }
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The truth table",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the bin is ready",
+         "a": [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         "bits": true,
+         "t": [
+          {
+           "v": [
+            "1",
+            "1",
+            "0",
+            "1"
+           ],
+           "say": "That is the lamp."
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "0",
+            "1"
+           ],
+           "say": "F is 1 when the bin is full."
+          },
+          {
+           "v": [
+            "1",
+            "0",
+            "1",
+            "0"
+           ],
+           "say": "The door must be shut as well."
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "1",
+            "1"
+           ],
+           "say": "In the row 1 1, the bin is full."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "W",
+         "a": [
+          "1",
+          "1",
+          "0",
+          "1"
+         ],
+         "bits": true,
+         "t": [
+          {
+           "v": [
+            "0",
+            "0",
+            "1",
+            "0"
+           ],
+           "say": "That is the bin that is ready."
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "0",
+            "0"
+           ],
+           "say": "One of the two is enough for the lamp."
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "1",
+            "1"
+           ],
+           "say": "D is 1 when the door is shut. The lamp is on when it is open."
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "1",
+            "0"
+           ],
+           "say": "Work out NOT D first, and then OR."
+          },
+          {
+           "v": [
+            "1",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "The lamp is on when the bin is full."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "truth",
+         "in": [
+          "D",
+          "F"
+         ],
+         "cols": [
+          "the bin is ready",
+          "W"
+         ],
+         "rows": [
+          [
+           0,
+           0,
+           0,
+           1
+          ],
+          [
+           0,
+           1,
+           0,
+           1
+          ],
+          [
+           1,
+           0,
+           1,
+           0
+          ],
+          [
+           1,
+           1,
+           0,
+           1
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "One more gate for the lamp",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "W is the opposite of “the bin is ready” in every row."
+      },
+      {
+       "pt": "So a NOT gate on that inner wire gives W. The wire splits at a dot and feeds two gates."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "circuit",
+         "in": [
+          "P",
+          "D",
+          "F"
+         ],
+         "g": {
+          "1": [
+           "NOT",
+           "F"
+          ],
+          "2": [
+           "AND",
+           "D",
+           "1"
+          ],
+          "3": [
+           "AND",
+           "P",
+           "2"
+          ],
+          "4": [
+           "NOT",
+           "2"
+          ]
+         },
+         "out": {
+          "M": "3",
+          "W": "4"
+         }
+        }
+       ]
+      }
+     ],
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Why fewer gates",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "For example: it takes less room, costs less, or uses less power and stays cooler. Or: the output is ready sooner, when the longest path is shorter."
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 29,
+   "parts": [
+    {
+     "say": "Three NANDs for two ANDs and an OR",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "1 1 0 0: X",
+         "o": [
+          "0",
+          "1"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A NAND gives 0 only when both its inputs are 1."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Y",
+         "o": [
+          "0",
+          "1"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A NAND gives 0 only when both its inputs are 1."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Q",
+         "o": [
+          "0",
+          "1"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A NAND gives 0 only when both its inputs are 1."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "0 1 0 1: X",
+         "o": [
+          "0",
+          "1"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A NAND gives 0 only when both its inputs are 1."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Y",
+         "o": [
+          "0",
+          "1"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A NAND gives 0 only when both its inputs are 1."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Q",
+         "o": [
+          "0",
+          "1"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A NAND gives 0 only when both its inputs are 1."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a NAND with one signal on both inputs",
+         "o": [
+          "NOT",
+          "AND",
+          "OR",
+          "always 1"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What comes out for a 0?"
+          },
+          {
+           "v": 2,
+           "say": "What comes out for a 1?"
+          },
+          {
+           "v": 3,
+           "say": "What comes out for a 1?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Q is 1 when X or Y is 0. X is 0 just when A AND B is 1, and Y is 0 just when C AND D is 1. So Q is (A AND B) OR (C AND D) in every row."
+      }
+     ],
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "circuit",
+         "in": [
+          "A",
+          "B",
+          "C",
+          "D"
+         ],
+         "g": {
+          "1": [
+           "NAND",
+           "A",
+           "B"
+          ],
+          "2": [
+           "NAND",
+           "C",
+           "D"
+          ],
+          "3": [
+           "NAND",
+           "1",
+           "2"
+          ]
+         },
+         "out": {
+          "Q": "3"
+         },
+         "names": {
+          "1": "X",
+          "2": "Y"
+         },
+         "values": {
+          "A": 1,
+          "B": 1,
+          "C": 0,
+          "D": 0,
+          "1": 0,
+          "2": 1,
+          "Q": 1
+         },
+         "cap": "The first test"
+        },
+        {
+         "p": "circuit",
+         "in": [
+          "A",
+          "B",
+          "C",
+          "D"
+         ],
+         "g": {
+          "1": [
+           "NAND",
+           "A",
+           "B"
+          ],
+          "2": [
+           "NAND",
+           "C",
+           "D"
+          ],
+          "3": [
+           "NAND",
+           "1",
+           "2"
+          ]
+         },
+         "out": {
+          "Q": "3"
+         },
+         "names": {
+          "1": "X",
+          "2": "Y"
+         },
+         "values": {
+          "A": 0,
+          "B": 1,
+          "C": 0,
+          "D": 1,
+          "1": 1,
+          "2": 1,
+          "Q": 0
+         },
+         "cap": "The second test"
+        }
+       ]
+      }
+     ],
+     "why": "Another way to see it: a NAND is an OR whose inputs are turned round. The first two gates have turned them round already, and two turns cancel."
+    }
+   ]
+  },
+  {
+   "door": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 29,
+   "parts": [
+    {
+     "say": "A circuit as a pile of slips",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Y wears",
+         "o": [
+          "NOT",
+          "AND",
+          "OR"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Y looks at one flag only."
+          },
+          {
+           "v": 2,
+           "say": "Y looks at one flag only."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Y looks at",
+         "o": [
+          "J",
+          "F",
+          "W",
+          "X"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Follow the arrow that ends at Y."
+          },
+          {
+           "v": 1,
+           "say": "Follow the arrow that ends at Y."
+          },
+          {
+           "v": 3,
+           "say": "X and Y both stand before S. They do not see each other."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "S wears",
+         "o": [
+          "NOT",
+          "AND",
+          "OR"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Both X and Y must be up."
+          },
+          {
+           "v": 0,
+           "say": "S looks at two flags."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "S looks at",
+         "a": [
+          "X",
+          "Y"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "J",
+            "F"
+           ],
+           "say": "X looks at those two. S looks at the players after them."
+          },
+          {
+           "v": [
+            "X",
+            "W"
+           ],
+           "say": "Y stands between W and S."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "X looks at Y, and Y looks at X. Each waits for the other: both flags can stay up, or both can stay down, and nothing decides between them."
+      },
+      {
+       "pt": "Follow the slips back from a player to those it looks at, and on from there. If a name comes up again on the way, there is a ring."
+      }
+     ],
+     "why": "A ring can also be made on purpose: that is how gates remember a bit. But the plan must then say which value it starts with."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "Two lines that cross are joined.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Only a dot joins two lines. Without a dot they just cross."
+    }
+   ]
+  },
+  {
+   "say": "A broken gate shows in every row.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It shows only in the rows where its output should have been the other value, and where that changes the result."
+    }
+   ]
+  },
+  {
+   "say": "One output can feed only one gate.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "One output can feed many gates. Two outputs never meet on one wire."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B1.1.4",
+   "label": "Blk B1 #01-04 · Tracing flowcharts",
+   "marks": 2,
+   "page": 29,
+   "parts": [
+    {
+     "say": "Two kinds of line",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "a line in a flowchart says what happens",
+         "a": [
+          "next",
+          "after",
+          "afterthat",
+          "afterwards",
+          "then",
+          "later"
+         ],
+         "d": "next",
+         "t": [
+          {
+           "v": "first",
+           "say": "The line leads on from a step."
+          },
+          {
+           "v": "now",
+           "say": "The line leads on from a step."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "a line in a logic diagram carries one",
+         "a": [
+          "bit",
+          "signal",
+          "value",
+          "bitvalue",
+          "truthvalue",
+          "booleanvalue",
+          "boolean",
+          "binaryvalue",
+          "binarydigit",
+          "0or1",
+          "1or0"
+         ],
+         "d": "bit",
+         "t": [
+          {
+           "v": "byte",
+           "say": "A byte is eight of them."
+          },
+          {
+           "v": "number",
+           "say": "How large can it be? It is 0 or 1."
+          },
+          {
+           "v": "step",
+           "say": "That is a flowchart."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "In a flowchart one step happens at a time. In a circuit all the gates work at once."
+    }
+   ]
+  },
+  {
+   "from": "B2.4.1",
+   "label": "Blk B2 #04-01 · Big O",
+   "marks": 1,
+   "page": 29,
+   "parts": [
+    {
+     "say": "The longest path for n flags",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "in a chain",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Look at plan A in question 5: what happens to the path when the flags double?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "in pairs",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Twice the flags need only one step more."
+          },
+          {
+           "v": 0,
+           "say": "It grows by one step when the flags double."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1545 @@
+{
+ "v": 1,
+ "kind": "party",
+ "code": "A1.2",
+ "door": "A1-02",
+ "block": "A1",
+ "floor": 2,
+ "title": "Seven bars of light",
+ "pages": 2,
+ "at": [
+  30,
+  31
+ ],
+ "time": {
+  "sl": "35 minutes",
+  "hl": "35 minutes"
+ },
+ "marks": {
+  "sl": 24,
+  "hl": 0
+ },
+ "boxes": {
+  "sl": 170,
+  "all": 170
+ },
+ "flats": [
+  "A1.2.1",
+  "A1.2.2",
+  "A1.2.3",
+  "A1.2.4",
+  "A1.2.5"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "form": "Translate",
+   "marks": 4,
+   "page": 30,
+   "from": [
+    "A1.2.1",
+    "A1.2.2"
+   ],
+   "parts": [
+    {
+     "say": "The 5 as each place keeps it",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the scorer’s program, 4 bits",
+         "a": [
+          "0101"
+         ],
+         "d": "0101",
+         "t": [
+          {
+           "v": "00000101",
+           "say": "That is a whole byte. This place has 4 bits."
+          },
+          {
+           "v": "0110",
+           "say": "That is 6."
+          },
+          {
+           "v": "0100",
+           "say": "That is 4."
+          },
+          {
+           "v": "1010",
+           "say": "Those are the right bits. Which end does the row start from?"
+          },
+          {
+           "v": "101",
+           "say": "Keep the 0s in front. Each place of the row counts."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.2.1"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the results file, 8 bits",
+         "a": [
+          "00110101"
+         ],
+         "d": "0011 0101",
+         "t": [
+          {
+           "v": "00000101",
+           "say": "That is the number 5. The file keeps the number that the character has in the list."
+          },
+          {
+           "v": "00110000",
+           "say": "That is the character 0. Count on from there."
+          },
+          {
+           "v": "00110100",
+           "say": "That is the character 4."
+          },
+          {
+           "v": "00110110",
+           "say": "That is the character 6."
+          },
+          {
+           "v": "01101101",
+           "say": "That is the row of the controller."
+          },
+          {
+           "v": "10101100",
+           "say": "Those are the right bits. Which end does the row start from?"
+          },
+          {
+           "v": "110101",
+           "say": "Keep the 0s in front. Each place of the row counts."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the same in denary",
+         "a": 53,
+         "t": [
+          {
+           "v": 5,
+           "say": "That is the digit itself. Which number has it in the list, if “0” is 48?"
+          },
+          {
+           "v": 48,
+           "say": "That is the number of “0”."
+          },
+          {
+           "v": 52,
+           "say": "“0” is 48 and “1” is 49. Count on."
+          },
+          {
+           "v": 54,
+           "say": "That is the character 6."
+          },
+          {
+           "v": 35,
+           "say": "That is the number in hexadecimal."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A1.2.2"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the controller, 8 bits",
+         "a": [
+          "01101101"
+         ],
+         "d": "0110 1101",
+         "t": [
+          {
+           "v": "01011011",
+           "say": "That row starts with bar a. The byte of the 6 shows the order: g first, a last."
+          },
+          {
+           "v": "01111101",
+           "say": "That is the byte of the 6. Which bar of a 6 does a 5 leave dark?"
+          },
+          {
+           "v": "00000101",
+           "say": "That is the number 5. In this place each bit is a bar of light."
+          },
+          {
+           "v": "10010010",
+           "say": "A 1 lights a bar."
+          },
+          {
+           "v": "10110110",
+           "say": "Those are the right bits. Which end does the row start from?"
+          },
+          {
+           "v": "1101101",
+           "say": "Keep the 0s in front. Each place of the row counts."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the same in hexadecimal",
+         "a": [
+          "6d"
+         ],
+         "d": "6D",
+         "t": [
+          {
+           "v": "7d",
+           "say": "That is the byte of the 6."
+          },
+          {
+           "v": "d6",
+           "say": "The signs are right. Which four bits come first?"
+          },
+          {
+           "v": "5b",
+           "say": "That row starts with bar a. It should start with bar g."
+          },
+          {
+           "v": "109",
+           "say": "That is the number in denary."
+          },
+          {
+           "v": "613",
+           "say": "Each four bits make one sign. Which sign stands for 13?"
+          }
+         ],
+         "w": "long"
+        }
+       ],
+       "src": [
+        "A1.2.1",
+        "A1.2.2"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The 5 lights the bars a, c, d, f and g."
+    },
+    {
+     "say": "The place where 1 more does not make a 6",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**In the controller each bit is one bar of light.** The bytes of the digits do not count up: 6D + 1 = 6E, but a 6 is 7D.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the place",
+         "o": [
+          "the scorer’s program",
+          "the results file",
+          "the controller"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "This row is a number, and 1 more makes the next number."
+          },
+          {
+           "v": 1,
+           "say": "The ten digits stand in order in the list of characters. 1 more makes the next one."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.2.1",
+        "A1.2.2"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The byte 6E lights the bars b, c, d, f and g. No digit has that shape."
+    }
+   ]
+  },
+  {
+   "q": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 30,
+   "from": [
+    "A1.2.1",
+    "A1.2.5"
+   ],
+   "parts": [
+    {
+     "say": "The bar that is dark",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "bar",
+         "o": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g"
+         ],
+         "a": [
+          6
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The 7 needs this bar, and it still looks right."
+          },
+          {
+           "v": 1,
+           "say": "The 7 needs this bar, and it still looks right."
+          },
+          {
+           "v": 2,
+           "say": "The 7 needs this bar, and it still looks right."
+          },
+          {
+           "v": 3,
+           "say": "Compare the 8 and the 0 in the row of ten digits. One bar makes the difference."
+          },
+          {
+           "v": 4,
+           "say": "Without this bar, an 8 looks like a 9."
+          },
+          {
+           "v": 5,
+           "say": "Compare the 8 and the 0 in the row of ten digits. One bar makes the difference."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.2.5"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "An 8 without its middle bar looks like a 0."
+    },
+    {
+     "say": "The digits that still look right",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "how many digits",
+         "a": 3,
+         "t": [
+          {
+           "v": 7,
+           "say": "That many need the dark bar, and they look wrong now."
+          },
+          {
+           "v": 9,
+           "say": "The 8 is not the only one that needs the dark bar."
+          },
+          {
+           "v": 2,
+           "say": "One is missing. Look for the dark bar in all ten digits."
+          },
+          {
+           "v": 1,
+           "say": "The 7 is not the only one."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "seq",
+         "l": "which digits",
+         "a": [
+          "0",
+          "1",
+          "7"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "1",
+            "7"
+           ],
+           "say": "Those two are right. One more digit never lights the dark bar."
+          },
+          {
+           "v": [
+            "0",
+            "7"
+           ],
+           "say": "Those two are right. One more digit never lights the dark bar."
+          },
+          {
+           "v": [
+            "0",
+            "1"
+           ],
+           "say": "And the digit of the uncle?"
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "7",
+            "8"
+           ],
+           "say": "The 8 now looks like a 0, so it does not look right."
+          },
+          {
+           "v": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "8",
+            "9"
+           ],
+           "say": "Those are the digits that need the dark bar."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.2.5"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "A 0, a 1 and a 7 never light bar g, so its fault cannot show in them."
+    },
+    {
+     "say": "The two test bytes",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "this byte finds any bar that never lights",
+         "a": [
+          "7f",
+          "ff"
+         ],
+         "d": "7F",
+         "t": [
+          {
+           "v": "00",
+           "say": "That byte lights no bar. A bar that never lights looks right then."
+          },
+          {
+           "v": "7d",
+           "say": "That byte leaves one bar dark. If just that bar is broken, nobody sees it."
+          },
+          {
+           "v": "80",
+           "say": "The first bit drives no bar."
+          },
+          {
+           "v": "127",
+           "say": "That is the number in denary."
+          },
+          {
+           "v": "f7",
+           "say": "The signs are right. Which one stands first?"
+          }
+         ],
+         "w": "long"
+        }
+       ],
+       "src": [
+        "A1.2.1",
+        "A1.2.5"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "this byte finds any bar that never goes dark",
+         "a": [
+          "00",
+          "80"
+         ],
+         "d": "00",
+         "t": [
+          {
+           "v": "7f",
+           "say": "That byte lights every bar. A bar that never goes dark looks right then."
+          },
+          {
+           "v": "ff",
+           "say": "That byte lights every bar. A bar that never goes dark looks right then."
+          },
+          {
+           "v": "0",
+           "say": "A byte has two signs in hexadecimal."
+          },
+          {
+           "v": "06",
+           "say": "That byte lights two bars. If one of those is the broken one, nobody sees it."
+          }
+         ],
+         "w": "long"
+        }
+       ],
+       "src": [
+        "A1.2.1",
+        "A1.2.5"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "With 7F all seven bars should shine, so a dark one is broken. With 00 none should, so a bright one is broken. Some chips for such displays have one input that lights every bar, and one that turns every bar off."
+    }
+   ]
+  },
+  {
+   "q": 3,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 30,
+   "from": [
+    "A1.2.1",
+    "A1.2.3",
+    "A1.2.5"
+   ],
+   "parts": [
+    {
+     "say": "The bars that light up when 7D comes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the bars",
+         "a": [
+          "b",
+          "barb",
+          "onlyb",
+          "onlybarb",
+          "bonly",
+          "barbonly",
+          "justb",
+          "justbarb"
+         ],
+         "d": "bar b, and no other",
+         "t": [
+          {
+           "v": "acdefg",
+           "say": "That is the old board. On the new one a bar lights up when its bit is 0."
+          },
+          {
+           "v": "a,c,d,e,f,g",
+           "say": "That is the old board. On the new one a bar lights up when its bit is 0."
+          },
+          {
+           "v": "gfedca",
+           "say": "That is the old board. On the new one a bar lights up when its bit is 0."
+          },
+          {
+           "v": "g,f,e,d,c,a",
+           "say": "That is the old board. On the new one a bar lights up when its bit is 0."
+          },
+          {
+           "v": "allbutb",
+           "say": "That is the old board. On the new one a bar lights up when its bit is 0."
+          },
+          {
+           "v": "none",
+           "say": "One of the seven bits of the bars is 0."
+          },
+          {
+           "v": "0",
+           "say": "One of the seven bits of the bars is 0. Which bar is it?"
+          },
+          {
+           "v": "f",
+           "say": "The bits stand for g, f, e, d, c, b, a, from left to right."
+          }
+         ],
+         "w": "long"
+        }
+       ],
+       "src": [
+        "A1.2.3"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Of the seven bits that drive a bar, only the one of bar b is 0."
+    },
+    {
+     "say": "The gates in front of the bars",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "how many gates",
+         "a": 7,
+         "t": [
+          {
+           "v": 8,
+           "say": "The first bit drives no bar."
+          },
+          {
+           "v": 1,
+           "say": "Each bar has a wire of its own."
+          },
+          {
+           "v": 70,
+           "say": "All ten digits come down the same wires."
+          },
+          {
+           "v": 10,
+           "say": "The gates stand in front of the bars, and not one for each digit."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "pick",
+         "l": "each is a gate of this kind",
+         "o": [
+          "AND",
+          "OR",
+          "NOT",
+          "NAND",
+          "NOR",
+          "XOR"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "It could do the job with its two inputs joined. Which gate has one input and does it alone?"
+          },
+          {
+           "v": 4,
+           "say": "It could do the job with its two inputs joined. Which gate has one input and does it alone?"
+          },
+          {
+           "v": 0,
+           "say": "The gate must make a 1 from a 0, and a 0 from a 1."
+          },
+          {
+           "v": 1,
+           "say": "The gate must make a 1 from a 0, and a 0 from a 1."
+          },
+          {
+           "v": 5,
+           "say": "It needs a second input that is always 1. Which gate has one input and does it alone?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.2.3",
+        "A1.2.5"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Seven wires go to the bars, and a NOT gate on each of them turns its bit."
+    },
+    {
+     "say": "A way with no new part",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The bytes that the controller keeps.** Every 0 becomes a 1, and every 1 a 0.",
+       "f": [
+        {
+         "k": "text",
+         "l": "the byte for a 6 is now",
+         "a": [
+          "82",
+          "02"
+         ],
+         "d": "82",
+         "t": [
+          {
+           "v": "7d",
+           "say": "That is the old byte."
+          },
+          {
+           "v": "28",
+           "say": "The signs are right. Which one stands first?"
+          },
+          {
+           "v": "be",
+           "say": "You turned the row end to end. Turn each bit: a 0 becomes a 1, and a 1 becomes a 0."
+          },
+          {
+           "v": "130",
+           "say": "That is the number in denary."
+          },
+          {
+           "v": "2",
+           "say": "A byte has two signs in hexadecimal."
+          }
+         ],
+         "w": "long"
+        }
+       ],
+       "src": [
+        "A1.2.1",
+        "A1.2.3"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "0111 1101 becomes 1000 0010. That is 82, or FF minus 7D. With the first bit left at 0 the byte is 02, and this is right too: the first bit drives no bar."
+    }
+   ]
+  },
+  {
+   "q": 4,
+   "form": "Exam style",
+   "marks": 7,
+   "page": 31,
+   "from": [
+    "A1.2.1",
+    "A1.2.3",
+    "A1.2.4",
+    "A1.2.5"
+   ],
+   "parts": [
+    {
+     "say": "The truth table for E",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "E in the rows 000 to 011",
+         "a": [
+          "1",
+          "0",
+          "1",
+          "0"
+         ],
+         "bits": true,
+         "t": [
+          {
+           "v": [
+            "1",
+            "0",
+            "1",
+            "1"
+           ],
+           "say": "X is worth 4 and Z is worth 1. Which team is 011?"
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "0",
+            "1"
+           ],
+           "say": "E is 1 when the bar is lit."
+          },
+          {
+           "v": [
+            "1",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "Look at the 2. Bar e is at the bottom left."
+          },
+          {
+           "v": [
+            "1",
+            "1",
+            "1",
+            "0"
+           ],
+           "say": "Look at the 1. Its two bars are on the right."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.2.1"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "E in the rows 100 to 111",
+         "a": [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         "bits": true,
+         "t": [
+          {
+           "v": [
+            "0",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "One of the teams 4 to 7 lights the bar at the bottom left."
+          },
+          {
+           "v": [
+            "1",
+            "1",
+            "0",
+            "1"
+           ],
+           "say": "E is 1 when the bar is lit."
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "1",
+            "0"
+           ],
+           "say": "Look at the 5. At the bottom left it is dark."
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "0",
+            "0"
+           ],
+           "say": "Row 110 is team 6, and row 101 is team 5."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.2.4"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "truth",
+         "in": [
+          "X",
+          "Y",
+          "Z"
+         ],
+         "cols": [
+          "E"
+         ],
+         "rows": [
+          [
+           0,
+           0,
+           0,
+           1
+          ],
+          [
+           0,
+           0,
+           1,
+           0
+          ],
+          [
+           0,
+           1,
+           0,
+           1
+          ],
+          [
+           0,
+           1,
+           1,
+           0
+          ],
+          [
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0
+          ],
+          [
+           1,
+           1,
+           0,
+           1
+          ],
+          [
+           1,
+           1,
+           1,
+           0
+          ]
+         ],
+         "mark": [
+          0,
+          2,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The map and the simplest form",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the labels on top, from left to right",
+         "a": [
+          "00011110",
+          "00,01,11,10"
+         ],
+         "d": "00 01 11 10",
+         "t": [
+          {
+           "v": "00011011",
+           "say": "From 01 to 10 two inputs change. Neighbours may differ in one only."
+          },
+          {
+           "v": "00,01,10,11",
+           "say": "From 01 to 10 two inputs change. Neighbours may differ in one only."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "the row X = 0",
+         "a": [
+          "1",
+          "0",
+          "0",
+          "1"
+         ],
+         "bits": "cells",
+         "t": [
+          {
+           "v": [
+            "1",
+            "0",
+            "1",
+            "0"
+           ],
+           "say": "Look at the labels: 11 stands before 10."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "the row X = 1",
+         "a": [
+          "0",
+          "0",
+          "0",
+          "1"
+         ],
+         "bits": "cells",
+         "t": [
+          {
+           "v": [
+            "0",
+            "0",
+            "1",
+            "0"
+           ],
+           "say": "Look at the labels: 11 stands before 10."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.2.4"
+       ]
+      },
+      {
+       "pt": "One pair goes over the edge of the map: 000 and 010. The other pair is 010 and 110.",
+       "f": [
+        {
+         "k": "num",
+         "l": "groups",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "The left edge of the map joins its right edge."
+          },
+          {
+           "v": 1,
+           "say": "Three 1s are not a group. A group has 1, 2, 4 or 8 cells."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.2.4"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "E =",
+         "a": [
+          "(NOT X AND NOT Z) OR (Y AND NOT Z)",
+          "NOT Z AND (NOT X OR Y)"
+         ],
+         "w": "wide",
+         "bool": {
+          "vars": "XYZ",
+          "most": 6
+         },
+         "d": "(NOT X AND NOT Z) OR (Y AND NOT Z), or NOT Z AND (NOT X OR Y)",
+         "t": [
+          {
+           "v": "NOT Z",
+           "say": "That lights bar e for team 4 as well."
+          },
+          {
+           "v": "NOT X AND NOT Z",
+           "say": "That is one pair. The other 1 is missing."
+          },
+          {
+           "v": "Y AND NOT Z",
+           "say": "That is one pair. The other 1 is missing."
+          },
+          {
+           "v": "(NOT X AND Z) OR (Y AND Z)",
+           "say": "Z is 0 in all three cells, so it needs a NOT."
+          },
+          {
+           "v": "NOT X OR (Y AND NOT Z)",
+           "say": "In the first pair both X and Z are 0."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.2.4"
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "map",
+         "side": [
+          "X"
+         ],
+         "top": [
+          "Y",
+          "Z"
+         ],
+         "rows": [
+          "0",
+          "1"
+         ],
+         "cols": [
+          "00",
+          "01",
+          "11",
+          "10"
+         ],
+         "cells": [
+          [
+           [
+            0,
+            1
+           ],
+           [
+            1,
+            0
+           ],
+           [
+            3,
+            0
+           ],
+           [
+            2,
+            1
+           ]
+          ],
+          [
+           [
+            4,
+            0
+           ],
+           [
+            5,
+            0
+           ],
+           [
+            7,
+            0
+           ],
+           [
+            6,
+            1
+           ]
+          ]
+         ],
+         "groups": [
+          {
+           "cells": [
+            0,
+            2
+           ]
+          },
+          {
+           "cells": [
+            2,
+            6
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "In the first pair Y changes, so X and Z stay: NOT X AND NOT Z. In the second pair X changes: Y AND NOT Z. NOT Z is in both, so NOT Z AND (NOT X OR Y) earns the mark too."
+    },
+    {
+     "say": "The logic diagram",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the rule of your diagram: E =",
+         "a": [
+          "NOT Z AND (NOT X OR Y)"
+         ],
+         "w": "wide",
+         "bool": {
+          "vars": "XYZ"
+         },
+         "t": [
+          {
+           "v": "NOT Z OR (NOT X OR Y)",
+           "say": "Try team 1 in this diagram. Its bar e should stay dark."
+          },
+          {
+           "v": "Z AND (NOT X OR Y)",
+           "say": "Try team 0 in this diagram. Its bar e should light."
+          },
+          {
+           "v": "NOT Z AND (X OR Y)",
+           "say": "Try team 0 in this diagram. Its bar e should light."
+          },
+          {
+           "v": "NOT Z AND (NOT X AND Y)",
+           "say": "Try team 0 in this diagram. Its bar e should light."
+          },
+          {
+           "v": "NOT Z",
+           "say": "Try team 4 in this diagram. Its bar e should stay dark."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.2.5"
+       ]
+      },
+      {
+       "pt": "Each gate has its own shape: a triangle with a small circle for NOT, a flat back for AND, a curved back for OR.",
+       "src": [
+        "A1.2.3"
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "circuit",
+         "in": [
+          "X",
+          "Y",
+          "Z"
+         ],
+         "g": {
+          "1": [
+           "NOT",
+           "Z"
+          ],
+          "2": [
+           "NOT",
+           "X"
+          ],
+          "3": [
+           "OR",
+           "2",
+           "Y"
+          ],
+          "4": [
+           "AND",
+           "1",
+           "3"
+          ]
+         },
+         "out": {
+          "E": "4"
+         },
+         "cap": "From the shorter form: four gates"
+        },
+        {
+         "p": "circuit",
+         "in": [
+          "X",
+          "Y",
+          "Z"
+         ],
+         "g": {
+          "1": [
+           "NOT",
+           "X"
+          ],
+          "2": [
+           "NOT",
+           "Z"
+          ],
+          "3": [
+           "AND",
+           "1",
+           "2"
+          ],
+          "4": [
+           "AND",
+           "Y",
+           "2"
+          ],
+          "5": [
+           "OR",
+           "3",
+           "4"
+          ]
+         },
+         "out": {
+          "E": "5"
+         },
+         "cap": "From the two pairs: five gates, because NOT Z is built once and feeds two gates"
+        }
+       ]
+      }
+     ],
+     "why": "Read your diagram from the inputs to E, and type what it says. Every diagram that gives the right table is right."
+    }
+   ]
+  },
+  {
+   "q": 5,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 31,
+   "from": [
+    "A1.2.2"
+   ],
+   "parts": [
+    {
+     "say": "The size of each message",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the photo, in MB",
+         "a": 9,
+         "t": [
+          {
+           "v": 3,
+           "say": "That is the number of millions of pixels. Each pixel needs 3 bytes."
+          },
+          {
+           "v": 9000000,
+           "say": "Those are the bytes. 1 MB is a million bytes."
+          },
+          {
+           "v": 72,
+           "say": "Those are millions of bits. The question asks for bytes."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A1.2.2"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the text, in bytes",
+         "a": 18,
+         "t": [
+          {
+           "v": 13,
+           "say": "The spaces are characters too."
+          },
+          {
+           "v": 17,
+           "say": "Count once more, with the colon and the five spaces."
+          },
+          {
+           "v": 144,
+           "say": "Those are the bits."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A1.2.2"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "2,000 × 1,500 × 3 = 9,000,000 bytes. So the photo needs 500,000 times as many bytes as the text."
+    },
+    {
+     "say": "Why the phone cannot read out the photo",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The bytes of the photo are the colours of its pixels.** Nothing in them says 2 or 1. The bytes of the text stand for characters, and the phone can look those up and say them. “The photo is too big” alone earns nothing.",
+       "src": [
+        "A1.2.2"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Some phones try to find letters in a photo with a trained program, and they can guess wrong. A few words beside each photo need no guess."
+    }
+   ]
+  },
+  {
+   "q": 6,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 31,
+   "from": [
+    "A1.2.1",
+    "A1.2.2"
+   ],
+   "parts": [
+    {
+     "say": "What the board shows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "your block",
+         "a": 41,
+         "t": [
+          {
+           "v": 66,
+           "say": "A byte is a row of bars here, and not a score. Write it as 8 bits first."
+          },
+          {
+           "v": 46,
+           "say": "The byte 06 lights two bars. Which digit has only those two?"
+          },
+          {
+           "v": 14,
+           "say": "The first byte is the digit on the left."
+          },
+          {
+           "v": 4,
+           "say": "Two bytes make two digits."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A1.2.1"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the guests",
+         "a": 39,
+         "t": [
+          {
+           "v": 93,
+           "say": "The first byte is the digit on the left."
+          },
+          {
+           "v": 38,
+           "say": "6F leaves one bar dark. Which one?"
+          },
+          {
+           "v": 36,
+           "say": "6F leaves one bar dark. Which one?"
+          },
+          {
+           "v": 3,
+           "say": "Two bytes make two digits."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A1.2.1"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "byte",
+        "row of bits",
+        "bars that light up",
+        "digit"
+       ],
+       "rows": [
+        [
+         "66",
+         "0110 0110",
+         "b c f g",
+         "4"
+        ],
+        [
+         "06",
+         "0000 0110",
+         "b c",
+         "1"
+        ],
+        [
+         "4F",
+         "0100 1111",
+         "a b c d g",
+         "3"
+        ],
+        [
+         "6F",
+         "0110 1111",
+         "a b c d f g",
+         "9"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The last word",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the three letters",
+         "a": [
+          "lah"
+         ],
+         "d": "LAH",
+         "t": [
+          {
+           "v": "hal",
+           "say": "The first byte is the letter on the left."
+          },
+          {
+           "v": "l",
+           "say": "That is the first letter. Two more bytes follow."
+          },
+          {
+           "v": "lan",
+           "say": "Look at the third byte again. Is the bar in the middle lit?"
+          },
+          {
+           "v": "lax",
+           "say": "Look at the third byte again. Which two bars does it leave dark?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.2.2"
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "grid",
+       "rows": [
+        "#...###.#.#",
+        "#...#.#.#.#",
+        "#...###.###",
+        "#...#.#.#.#",
+        "###.#.#.#.#"
+       ],
+       "cap": "38 lights d, e and f. 77 lights all but d. 76 lights all but a and d."
+      }
+     ],
+     "why": "Lah is a small word that many Singaporeans put at the end of a sentence. So the board had the last word."
+    }
+   ]
+  }
+ ]
+}

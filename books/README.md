@@ -6,9 +6,9 @@ estate, and a learner practises it by changing one thing at a time and by lookin
 points of view.
 
 **What exists today:** a blueprint of all 112 flats, the design of the pages, the booklets of the five
-floors of Blk B2, of floor 01 of Blk B1, of both floors of Blk B3 and of floor 01 of Blk A1, two typeset
+floors of Blk B2, of floor 01 of Blk B1, of both floors of Blk B3 and of floors 01 and 02 of Blk A1, two typeset
 samples, and the pages on the site that mark them all. Every flat of Blk B1, Blk B2 and Blk B3 has fresh questions there as well, and
-floor 04 of Blk B2 has two labs.
+so have six flats of Blk A1. Floor 04 of Blk B2 has two labs.
 
 - [Blk A1, floor 01: Hardware](booklets/same-same-but-different-blk-a1-floor-01.pdf): 54 pages. Nine flats: A1.1.1
   the CPU, A1.1.2 the GPU, A1.1.3 CPU against GPU (HL), A1.1.4 primary memory, A1.1.5 the fetch, decode and
@@ -17,7 +17,16 @@ floor 04 of Blk B2 has two labs.
   same front and last pages. The flats and the party are 40 pages of practice. No page of this floor prints
   code. Its home is a telematch, a morning of team games in which every game is a part of a computer, played by
   people. Each game is a small model in `code/` (such as `court_cpu.py`, the computer of the hard court), and
-  the numbers on the pages come from running it. Its pages on the site mark the book.
+  the numbers on the pages come from running it. Its pages on the site mark the book. All of its flats but
+  A1.1.6, A1.1.8 and A1.1.9 have fresh questions as well.
+- [Blk A1, floor 02: Data and logic](booklets/same-same-but-different-blk-a1-floor-02.pdf): 38 pages. Five flats:
+  A1.2.1 binary and hexadecimal, A1.2.2 how binary stores text, images, sound and video and A1.2.4 truth tables
+  and simplifying logic in six pages each, A1.2.3 logic gates and A1.2.5 logic diagrams in four. Then the block
+  party that mixes them, set at a scoreboard with seven bars for each digit, a key plan for each of the six, and
+  the same front and last pages. The flats and the party are 28 pages of practice, on one paper for both levels.
+  This floor prints no program. Its tables, Karnaugh maps and circuits are drawn from data, and
+  `code/logic_model.py` works them out. Its pages on the site mark the book: they draw the circuits and the maps,
+  and they take every rule that gives the right truth table.
 - [Blk B1, floor 01: Approaches](booklets/same-same-but-different-blk-b1-floor-01.pdf): 37 pages. Four flats
   (B1.1.1 writing a problem specification, B1.1.2 the four big ideas of computational thinking and B1.1.3
   computational thinking in action in six pages each, B1.1.4 tracing flowcharts in eight), the block party
