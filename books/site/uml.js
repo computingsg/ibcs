@@ -21,11 +21,35 @@
 //        to       for each name the place of its object in the list (0 is the first), or null: no arrow
 //   { k: "line", m, cap }
 //        m        one member, set alone as one line of a class box
+//   { k: "diagram", rows, boxes, links, opts, reading, cap }
+//        several classes with the lines between them, as class-diagram of typeset/uml.typ prints them
+//        rows     the rows, top to bottom: each a list of keys of boxes. A parent stands in a row above its children
+//        boxes    key -> the design of a class, as "d" above
+//        opts     key -> { letters, hide, mark } for that box
+//        links    the lines, each { kind, from, to, label, mult, arrow, draw }
+//                 kind   "inherits" (from the child to its parent: a hollow triangle at the parent), "implements"
+//                        (the same, dashed), "association" (a plain line), "aggregation" (a hollow diamond at
+//                        from, the whole), "composition" (a filled diamond at from, the whole), "uses" (dashed,
+//                        with an open arrowhead at to)
+//                 from, to   keys of boxes: two neighbours in one row, or two boxes in neighbouring rows
+//                 label  a word beside the middle of the line
+//                 mult   [at from, at to]: the numbers at the two ends, as text ("1", "0..*"), or null
+//                 arrow  true puts an open arrowhead at "to" of an association
+//                 draw   "all" (the default), "line" (the line without its mark), "none" (nothing is drawn or said)
+//        reading  false: the words under the picture say which mark each line carries and not what the mark
+//                 means, for a question that asks for the meaning
 // cap is a short label above a picture, such as "Design B".
+// A design may also carry
+//        abstract  true for an abstract class: its name is slanted and {abstract} stands under it. A member with
+//                  abstract: true is slanted too, and {abstract} follows it
+//        keyword   "interface": the word stands in guillemets above the name
+//        bare      true for a box with its name only: the diagram says nothing about the members of the class
 //
 // The boxes are text, not pictures: a class box is two lists under its name, and a screen reader gets each sign by
 // its name (plus, minus, hash), the word "underlined" after a static member, and each arrow in a sentence. A sign
 // is read as the mark that it is, not as what it means: the meaning is what some questions ask for.
+// The lines of a diagram are laid over its boxes from where the boxes stand, and laid again when they move. Under
+// the picture the same diagram stands in words, row by row and line by line, for a reader who cannot see it.
 // On a narrow screen a long line of a class box goes on in the next line, after a comma or before the colon of its
 // return type, and a picture that is still too wide slides sideways in its frame: then the frame takes a keyboard
 // stop, and a line under it says so.
@@ -42,7 +66,10 @@
   var LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   var NAME = '[A-Za-z_][A-Za-z0-9_]*';
   var TYPE = NAME + '(?:\\s*<[A-Za-z0-9_<>,? \\[\\]]+>)?(?:\\s*\\[\\s*\\])*';
+  var KINDS = ['inherits', 'implements', 'association', 'aggregation', 'composition', 'uses'];
+  var ABSTRACT = '{abstract}';
   UML.SIGNS = SIGN_NAMES;
+  UML.KINDS = KINDS;
   UML.NOT_A_LINE = 'A line of a class box reads: sign, name, colon, type. A method has brackets after its name, and each thing inside them has a colon and a type too.';
 
   // ---------- the notation ----------
@@ -120,6 +147,8 @@
     need(clean(m.text), at + ': its text is empty or padded, or has a double space or a long dash');
     need(!/^[+\-#\u2212]/.test(m.text), at + ': the sign stands in "sign", not in the text "' + m.text + '"');
     need(typeof m.static === 'boolean', at + ': "static" is true or false');
+    need(m.abstract == null || typeof m.abstract === 'boolean', at + ': "abstract" is true, false or left out');
+    need(!(m.abstract && m.static), at + ': a member that belongs to the class is not abstract');
     need(UML.pieces(m.text).join(' ') === m.text, at + ': "' + m.text + '" does not read back from its pieces. Write one space after each comma and before the colon that follows the brackets');
   }
   function keys(list, at, d, what) {
@@ -140,6 +169,11 @@
     });
     all = listOf(d.attrs).concat(listOf(d.ops));
     need(d.name !== null || all.length, at + ': a box with no name and no line');
+    need(d.abstract == null || typeof d.abstract === 'boolean', at + ': "abstract" is true, false or left out');
+    need(d.keyword == null || d.keyword === 'interface', at + ': the keyword above a name is "interface", or left out');
+    need(d.bare == null || typeof d.bare === 'boolean', at + ': "bare" is true, false or left out');
+    need(!d.bare || (d.name !== null && !all.length && !it.letters && !(it.hide || []).length && !(it.mark || []).length), at + ': a box with its name only has a name and no member, letter or mark');
+    need(!(d.abstract && d.keyword), at + ': an interface is not marked abstract as well');
     need(it.letters == null || typeof it.letters === 'boolean', at + ': "letters" is true or left out');
     need(!it.letters || all.length <= LETTERS.length, at + ': more members than letters');
     keys(it.hide, at, d, 'hide');
@@ -164,18 +198,70 @@
     need(Array.isArray(it.to) && it.to.length === it.names.length, at + ': "to" says for each name where its arrow leads, or null');
     it.to.forEach(function (j, i) { need(j === null || (Number.isInteger(j) && j >= 0 && j < it.objects.length), at + ': the arrow of ' + it.names[i] + ' leads to no object of the picture'); });
   }
+  // where each box of a diagram stands: key -> [row, place in the row]
+  function places(it) {
+    var at = {};
+    it.rows.forEach(function (r, i) { r.forEach(function (key, j) { at[key] = [i, j]; }); });
+    return at;
+  }
+  function has(o, key) { return Object.prototype.hasOwnProperty.call(o, key); }
+  function diagram(it, at) {
+    var keys, seen = {}, where, pairs = {}, nameless = 0;
+    need(it.boxes && typeof it.boxes === 'object' && !Array.isArray(it.boxes), at + ': a diagram needs its boxes, each under a key');
+    keys = Object.keys(it.boxes);
+    need(keys.length >= 2 && keys.length <= 10, at + ': a diagram has two to ten boxes');
+    need(Array.isArray(it.rows) && it.rows.length >= 1 && it.rows.length <= 4, at + ': one to four rows');
+    it.rows.forEach(function (r, i) {
+      need(Array.isArray(r) && r.length >= 1 && r.length <= 5, at + ', row ' + (i + 1) + ': one to five boxes in a row');
+      r.forEach(function (key) {
+        need(typeof key === 'string' && has(it.boxes, key), at + ', row ' + (i + 1) + ': ' + JSON.stringify(key) + ' is not a box of the diagram');
+        need(!seen[key], at + ': the box ' + key + ' stands in the rows twice');
+        seen[key] = true;
+      });
+    });
+    need(it.opts == null || (typeof it.opts === 'object' && !Array.isArray(it.opts) && Object.keys(it.opts).every(function (k) { return has(it.boxes, k); })), at + ': "opts" names boxes of the diagram');
+    keys.forEach(function (key) {
+      var o = (it.opts || {})[key] || {};
+      need(seen[key], at + ': the box ' + key + ' stands in no row');
+      need(Object.keys(o).every(function (k) { return ['letters', 'hide', 'mark'].indexOf(k) >= 0; }), at + ', box ' + key + ': its options are letters, hide and mark');
+      classBox({ d: it.boxes[key], letters: o.letters, hide: o.hide, mark: o.mark }, at + ', box ' + key);
+      if (it.boxes[key].name === null) nameless += 1;
+    });
+    need(nameless <= 1, at + ': more than one box without a name, so the words could not tell them apart');
+    need(it.reading == null || typeof it.reading === 'boolean', at + ': "reading" is false or left out');
+    need(it.links == null || (Array.isArray(it.links) && it.links.length <= 10), at + ': "links" is a list of at most ten lines');
+    where = places(it);
+    (it.links || []).forEach(function (l, i) {
+      var la = at + ', line ' + (i + 1), a, b, pair;
+      need(l && typeof l === 'object', la + ': not a line');
+      need(KINDS.indexOf(l.kind) >= 0, la + ': a line is one of ' + KINDS.join(', ') + ', and not ' + JSON.stringify(l.kind));
+      need(has(it.boxes, l.from) && has(it.boxes, l.to), la + ': it joins ' + JSON.stringify(l.from) + ' and ' + JSON.stringify(l.to) + ', and one of them is not a box of the diagram');
+      need(l.from !== l.to, la + ': a box is not joined to itself');
+      a = where[l.from]; b = where[l.to];
+      need(a[0] === b[0] ? Math.abs(a[1] - b[1]) === 1 : Math.abs(a[0] - b[0]) === 1, la + ': ' + l.from + ' and ' + l.to + ' are not neighbours in one row, and not in neighbouring rows');
+      pair = [l.from, l.to].sort().join(' ');
+      need(!pairs[pair], la + ': ' + l.from + ' and ' + l.to + ' are joined twice');
+      pairs[pair] = true;
+      need(l.label == null || (clean(l.label) && l.label.length <= 24), la + ': its label is empty, padded or longer than 24 letters');
+      need(l.mult == null || (Array.isArray(l.mult) && l.mult.length === 2 && l.mult.every(function (m) { return m === null || (clean(m) && /^[0-9*.a-z]{1,6}$/.test(m)); })), la + ': "mult" is the two numbers at its ends, each as text such as "1" or "0..*", or null');
+      need(l.arrow == null || (typeof l.arrow === 'boolean' && (!l.arrow || l.kind === 'association')), la + ': only an association takes "arrow"');
+      need(l.draw == null || ['all', 'line', 'none'].indexOf(l.draw) >= 0, la + ': "draw" is all, line or none');
+    });
+  }
   // Is this a block that the page can draw? Throws an Error that says what is wrong. Gives the count of each kind.
   UML.check = function (b) {
-    var n = { classes: 0, objects: 0, names: 0, lines: 0 };
+    var n = { classes: 0, objects: 0, names: 0, lines: 0, diagrams: 0 };
     need(b && Array.isArray(b.items) && b.items.length >= 1 && b.items.length <= 3, 'one to three pictures stand side by side');
     b.items.forEach(function (it, i) {
       var at = 'picture ' + (i + 1);
       need(it && typeof it === 'object', at + ': not a picture');
       need(it.cap == null || clean(it.cap), at + ': its label is empty or padded');
+      need(it.cap == null || it.cap.indexOf('`') < 0, at + ': its label holds a backtick, and the page shows a label as plain text');
       if (it.k === 'class') { classBox(it, at); n.classes += 1; }
       else if (it.k === 'object') { objectBox(it, at); n.objects += 1; }
       else if (it.k === 'names') { namesPic(it, at); n.names += 1; }
       else if (it.k === 'line') { member(it.m, at); n.lines += 1; }
+      else if (it.k === 'diagram') { diagram(it, at); n.diagrams += 1; }
       else need(false, at + ': a picture of kind ' + JSON.stringify(it.k));
     });
     return n;
@@ -195,10 +281,41 @@
     }
     if (it.k === 'object') return capital(objectLabel(it)) + ', with ' + some(it.rows.length, 'value', 'values');
     if (it.k === 'names') return capital(some(it.names.length, 'name', 'names')) + ' and ' + some(it.objects.length, 'object', 'objects') + ', with the arrows from the names to the objects';
+    if (it.k === 'diagram') return 'A class diagram of ' + Object.keys(it.boxes).length + ' classes' + (shown(it).length ? ' and ' + some(shown(it).length, 'line', 'lines') + ' between them' : '');
     return 'One line of a class box';
   };
+  // the lines of a diagram that are drawn: one with draw "none" is left for the learner, and nothing tells of it
+  function shown(it) { return (it.links || []).filter(function (l) { return l.draw !== 'none'; }); }
+  function called(it, key) { return it.boxes[key].name === null ? 'the box without a name' : it.boxes[key].name; }
+  function lineInWords(it, l) {
+    var a = called(it, l.from), b = called(it, l.to), read = it.reading !== false, marked = (l.draw || 'all') === 'all', m = l.mult || [null, null], s;
+    var line = l.kind === 'implements' || l.kind === 'uses' ? 'A dashed line' : 'A line';
+    function says(words) { return read ? ': ' + words : ''; }
+    if (l.kind === 'association' && !l.arrow) s = line + ' joins ' + a + ' and ' + b + '.';
+    else if (!marked) s = line + ' joins ' + a + ' and ' + b + '. Its mark is left out.';
+    else if (l.kind === 'inherits') s = line + ' runs from ' + a + ' to a hollow triangle at ' + b + says(a + ' is a kind of ' + b) + '.';
+    else if (l.kind === 'implements') s = line + ' runs from ' + a + ' to a hollow triangle at ' + b + says(a + ' promises the methods of ' + b) + '.';
+    else if (l.kind === 'aggregation') s = line + ' runs from a hollow diamond at ' + a + ' to ' + b + says('aggregation, ' + b + ' is a part of ' + a + ' and stays when ' + a + ' goes') + '.';
+    else if (l.kind === 'composition') s = line + ' runs from a filled diamond at ' + a + ' to ' + b + says('composition, ' + b + ' is a part of ' + a + ' and goes with it') + '.';
+    else if (l.kind === 'uses') s = line + ' runs from ' + a + ' to an open arrowhead at ' + b + says(a + ' uses ' + b) + '.';
+    else s = line + ' runs from ' + a + ' to an open arrowhead at ' + b + says(a + ' knows ' + b) + '.';
+    if (m[0] !== null && m[1] !== null) s += ' At ' + a + ' it carries ' + m[0] + ', and at ' + b + ' ' + m[1] + '.';
+    else if (m[0] !== null) s += ' At ' + a + ' it carries ' + m[0] + '.';
+    else if (m[1] !== null) s += ' At ' + b + ' it carries ' + m[1] + '.';
+    if (l.label != null) s += ' Its label is ' + l.label + '.';
+    return s;
+  }
   // the arrows of a picture of names and objects, one sentence for each name
+  // and a diagram of several classes: its rows, then one sentence for each line
   UML.inWords = function (it) {
+    if (it.k === 'diagram') {
+      return it.rows.map(function (r, i) {
+        return (it.rows.length === 1 ? 'One row: ' : 'Row ' + (i + 1) + ': ') + r.map(function (key) {
+          var d = it.boxes[key], notes = [d.keyword, d.abstract ? 'abstract' : null, d.bare ? 'its name only' : null].filter(Boolean);
+          return called(it, key) + (notes.length ? ' (' + notes.join(', ') + ')' : '');
+        }).join(', ') + '.';
+      }).concat(shown(it).map(function (l) { return lineInWords(it, l); }));
+    }
     if (it.k !== 'names') return [];
     return it.names.map(function (n, i) { return it.to[i] === null ? 'No arrow leads from ' + n + '.' : 'An arrow leads from ' + n + ' to object ' + (it.to[i] + 1) + '.'; });
   };
@@ -225,6 +342,11 @@
   function wordsOf(m) {   // the text of a member in its pieces, underlined when it is static
     var t = h('span', m.static ? 'umt ust' : 'umt'), pieces = UML.pieces(m.text);
     pieces.forEach(function (p, i) { if (i) t.appendChild(root.document.createTextNode(' ')); t.appendChild(h('span', 'useg', p)); });
+    if (m.abstract) {   // slanted, and after it the word that a hand can write
+      t.className += ' uab';
+      t.appendChild(root.document.createTextNode(' '));
+      t.appendChild(h('span', 'uabw', ABSTRACT));
+    }
     return m.static ? [t, h('span', 'vh', ', underlined')] : [t];
   }
   function part(list, from, key, it, name) {
@@ -244,8 +366,13 @@
     return ul;
   }
   function drawClass(it) {
-    var d = it.d, a = listOf(d.attrs), o = listOf(d.ops), box = h('div', 'ucls');
-    box.appendChild(d.name === null ? h('div', 'uhead none', said('span', 'uwr', 'the name is left out')) : h('div', 'uhead', h('span', 'ucn', d.name)));
+    var d = it.d, a = listOf(d.attrs), o = listOf(d.ops), box = h('div', d.bare ? 'ucls ubare' : 'ucls');
+    box.appendChild(d.name === null ? h('div', 'uhead none', said('span', 'uwr', 'the name is left out')) : h('div', 'uhead', [
+      d.keyword ? h('span', 'ukw', '\u00ab' + d.keyword + '\u00bb') : null,
+      h('span', d.abstract ? 'ucn uab' : 'ucn', d.name),
+      d.abstract ? h('span', 'uabw', ABSTRACT) : null,
+      d.bare ? h('span', 'vh', ', the box shows the name only') : null]));
+    if (d.bare) return box;   // nothing about its members: empty parts would say that it has none
     box.appendChild(part(a, 0, 'a', it, 'Attributes'));
     box.appendChild(part(o, a.length, 'o', it, 'Methods'));
     return box;
@@ -314,8 +441,11 @@
       list.forEach(function (x) {
         var t = x.target;
         if (!t.isConnected) { watch.unobserve(t); return; }   // a question that was replaced takes its pictures with it
+        var dia = t.classList.contains('udia') ? t : t.classList.contains('ucls') ? t.closest('.udia') : null;
+        var frame = t.classList.contains('umpic') ? t : t.closest('.umpic');
         if (t.classList.contains('unames')) UML.arrows(t);
-        slides(t.classList.contains('umpic') ? t : t.parentNode);
+        if (dia) UML.lines(dia);
+        if (frame) slides(frame);
       });
     });
     watch.observe(e);
@@ -333,6 +463,118 @@
     if (watched(pic)) words.className = 'uwords vh';   // a browser that cannot watch the boxes draws no arrows: there the sentences stay in view
     return pic;
   }
+  // A diagram of several classes: its rows of class boxes. A row whose line carries words leaves room for them.
+  function drawDiagram(it) {
+    var pic = h('div', 'udia'), at = places(it), drawn = shown(it);
+    it.rows.forEach(function (r, i) {
+      var row = h('div', 'urow'), room = 0;
+      drawn.forEach(function (l) {
+        var m = l.mult || [null, null];
+        if (at[l.from][0] !== i || at[l.to][0] !== i) { if (l.label != null || m[0] !== null || m[1] !== null) pic.classList.add('tall'); return; }
+        if (l.label != null) room = Math.max(room, l.label.length + 3);
+        if (m[0] !== null || m[1] !== null) room = Math.max(room, (m[0] || '').length + (m[1] || '').length + 8);
+      });
+      if (room) row.style.columnGap = Math.max(room, 6) + 'ch';   // through the CSSOM, which the page's Content Security Policy lets through
+      r.forEach(function (key) {
+        var o = (it.opts || {})[key] || {}, d = it.boxes[key], box = drawClass({ d: d, letters: o.letters, hide: o.hide, mark: o.mark });
+        box.setAttribute('data-key', key);
+        box.setAttribute('role', 'group');
+        box.setAttribute('aria-label', d.name === null ? 'The box without a name' : 'Class ' + d.name);
+        row.appendChild(box);
+      });
+      pic.appendChild(row);
+    });
+    pic.setAttribute('data-links', JSON.stringify(drawn));
+    pic.appendChild(svgEl('svg', { 'class': 'uar', 'aria-hidden': 'true', focusable: 'false' }));
+    return pic;
+  }
+  // The lines of one diagram, from where its boxes stand now, on the routes of typeset/uml.typ. Two boxes of one
+  // row: a level line between the sides that face each other, at half the height of the lower box. Two boxes of
+  // neighbouring rows: from the bottom of the upper box to the top of the lower one. A line of inheritance joins
+  // the middles of its boxes, and turns 45% of the gap above the lower row, so that the children of one parent
+  // meet on one level line (a child that stands almost under the middle of its parent goes straight up to it).
+  // Any other line goes straight down where its boxes stand over each other, or turns 72% of the gap above the
+  // lower row. A hollow mark is not filled, so its line ends where the mark begins.
+  // The marks are as large as the letters ask: their sizes are in em. Gives the number of lines drawn.
+  var TRI = [0.9, 0.52], DIA = [1.3, 0.4], OPEN = [0.75, 0.36], CLEAR = 3;   // length and half the width in em, and the px that words keep from a line
+  UML.lines = function (pic) {
+    var svg = pic.querySelector('svg.uar'), links = JSON.parse(pic.getAttribute('data-links') || '[]');
+    var box = pic.getBoundingClientRect(), at = {}, top = [], bottom = [], em, drawn = 0;
+    if (!svg || !box.width || !box.height) return 0;
+    em = parseFloat(root.getComputedStyle(pic).fontSize) || 13;
+    [].forEach.call(pic.querySelectorAll('.urow'), function (row, i) {
+      top[i] = Infinity; bottom[i] = -Infinity;
+      [].forEach.call(row.children, function (b) {
+        var r = b.getBoundingClientRect();
+        at[b.getAttribute('data-key')] = { x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height, row: i };
+        top[i] = Math.min(top[i], r.top - box.top); bottom[i] = Math.max(bottom[i], r.bottom - box.top);
+      });
+    });
+    svg.setAttribute('width', Math.ceil(box.width));
+    svg.setAttribute('height', Math.ceil(box.height));
+    svg.setAttribute('viewBox', '0 0 ' + Math.ceil(box.width) + ' ' + Math.ceil(box.height));
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    function route(l) {
+      var a = at[l.from], b = at[l.to], tree = l.kind === 'inherits' || l.kind === 'implements', level, u, lo, o0, o1, xu, xl, yb, pts;
+      if (a.row === b.row) {
+        level = Math.max(a.y, b.y) + Math.min(a.h, b.h) / 2;
+        return a.x < b.x ? [[a.x + a.w, level], [b.x, level]] : [[a.x, level], [b.x + b.w, level]];
+      }
+      u = a.row < b.row ? a : b; lo = a.row < b.row ? b : a;
+      o0 = Math.max(u.x, lo.x); o1 = Math.min(u.x + u.w, lo.x + lo.w);
+      xu = u.x + u.w / 2; xl = lo.x + lo.w / 2;
+      if (!tree && o1 - o0 >= 24) xu = xl = (o0 + o1) / 2;
+      // a child that stands almost under the middle of its parent: its line goes straight, without a small step
+      if (tree && Math.abs(xu - xl) < 1.2 * em) { if (b === u && xu > lo.x + 6 && xu < lo.x + lo.w - 6) xl = xu; else if (b === lo && xl > u.x + 6 && xl < u.x + u.w - 6) xu = xl; }
+      if (Math.abs(xu - xl) < 1) xl = xu;
+      yb = lo.y - (top[lo.row] - bottom[u.row]) * (tree ? 0.45 : 0.72);
+      pts = xu === xl ? [[xu, u.y + u.h], [xl, lo.y]] : [[xu, u.y + u.h], [xu, yb], [xl, yb], [xl, lo.y]];
+      return a.row < b.row ? pts : pts.reverse();
+    }
+    function unit(p, q) { var len = Math.sqrt((q[0] - p[0]) * (q[0] - p[0]) + (q[1] - p[1]) * (q[1] - p[1])) || 1; return [(q[0] - p[0]) / len, (q[1] - p[1]) / len]; }
+    function list(pts) { return pts.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '); }
+    function ahead(p, d, far, side) { return [p[0] + d[0] * far - d[1] * side, p[1] + d[1] * far + d[0] * side]; }
+    links.forEach(function (l) {
+      var pts = route(l), n = pts.length, d0 = unit(pts[0], pts[1]), d1 = unit(pts[n - 2], pts[n - 1]), back = [-d1[0], -d1[1]];
+      var marked = (l.draw || 'all') === 'all', tri = marked && (l.kind === 'inherits' || l.kind === 'implements'), dia = marked && (l.kind === 'aggregation' || l.kind === 'composition');
+      var open = marked && (l.kind === 'uses' || (l.kind === 'association' && l.arrow === true)), m = l.mult || [null, null], line = pts.slice();
+      var g = svgEl('g', { 'class': 'ul', 'data-kind': l.kind, 'data-from': l.from, 'data-to': l.to }), longest = 0, len = -1, p, q, mid;
+      svg.appendChild(g);
+      if (tri) line[n - 1] = ahead(pts[n - 1], back, TRI[0] * em, 0);
+      if (dia) line[0] = ahead(pts[0], d0, DIA[0] * em, 0);
+      g.appendChild(svgEl('polyline', { 'class': l.kind === 'implements' || l.kind === 'uses' ? 'ua-line dash' : 'ua-line', points: list(line) }));
+      if (tri) g.appendChild(svgEl('polygon', { 'class': 'ua-tri', points: list([pts[n - 1], ahead(pts[n - 1], back, TRI[0] * em, TRI[1] * em), ahead(pts[n - 1], back, TRI[0] * em, -TRI[1] * em)]) }));
+      if (dia) g.appendChild(svgEl('polygon', { 'class': l.kind === 'composition' ? 'ua-dia full' : 'ua-dia', points: list([pts[0], ahead(pts[0], d0, DIA[0] * em / 2, DIA[1] * em), ahead(pts[0], d0, DIA[0] * em, 0), ahead(pts[0], d0, DIA[0] * em / 2, -DIA[1] * em)]) }));
+      if (open) g.appendChild(svgEl('polyline', { 'class': 'ua-open', points: list([ahead(pts[n - 1], back, OPEN[0] * em, OPEN[1] * em), pts[n - 1], ahead(pts[n - 1], back, OPEN[0] * em, -OPEN[1] * em)]) }));
+      // the words of a line stand in a box of their own size: `place` gives the corner of that box from its size
+      function word(text, where, place) {
+        var t = svgEl('text', { 'class': 'ua-word', 'data-at': where, x: 0, y: 0 }), bb, c;
+        t.appendChild(root.document.createTextNode(text));
+        g.appendChild(t);
+        bb = t.getBBox();
+        c = place(bb.width, bb.height);
+        t.setAttribute('x', (c[0] - bb.x).toFixed(1));
+        t.setAttribute('y', (c[1] - bb.y).toFixed(1));
+      }
+      // a number at an end: above a level line, or to the right of an upright one, clear of the mark of that end
+      [[pts[0], d0, dia ? DIA[0] * em : 0, m[0], 'from'], [pts[n - 1], back, tri ? TRI[0] * em : open ? OPEN[0] * em : 0, m[1], 'to']].forEach(function (e) {
+        var at0 = e[0], d = e[1], far = e[2] + 0.45 * em;
+        if (e[3] === null || e[3] === undefined) return;
+        word(e[3], e[4], function (w, hh) {
+          return Math.abs(d[0]) > 0.5 ? [d[0] > 0 ? at0[0] + far : at0[0] - far - w, at0[1] - CLEAR - hh] : [at0[0] + CLEAR + 1, d[1] > 0 ? at0[1] + far : at0[1] - far - hh];
+        });
+      });
+      // the label: under the middle of the longest part when that part is level, to its left when it is upright
+      if (l.label != null) {
+        pts.forEach(function (x, i) { var size; if (!i) return; size = Math.abs(x[0] - pts[i - 1][0]) + Math.abs(x[1] - pts[i - 1][1]); if (size > len) { len = size; longest = i; } });
+        p = pts[longest - 1]; q = pts[longest]; mid = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+        word(l.label, 'label', function (w, hh) { return Math.abs(p[1] - q[1]) < 0.5 ? [mid[0] - w / 2, mid[1] + CLEAR] : [mid[0] - CLEAR - 1 - w, mid[1] - hh / 2]; });
+      }
+      drawn += 1;
+    });
+    pic.classList.add('drawn');
+    return drawn;
+  };
   function drawLine(it) {
     var line = h('span', 'uline', signOf(it.m));
     wordsOf(it.m).forEach(function (x) { line.appendChild(x); });
@@ -340,8 +582,8 @@
   }
   // one picture: a figure with its label, and a frame that site/book.js lets slide when the picture is too wide
   UML.picture = function (it) {
-    var pic = it.k === 'class' ? drawClass(it) : it.k === 'object' ? drawObject(it) : it.k === 'names' ? drawNames(it) : drawLine(it);
-    var fig = h('figure', 'um1 um-' + it.k), frame = h('div', 'umpic', pic);
+    var pic = it.k === 'class' ? drawClass(it) : it.k === 'object' ? drawObject(it) : it.k === 'names' ? drawNames(it) : it.k === 'diagram' ? drawDiagram(it) : drawLine(it);
+    var fig = h('figure', 'um1 um-' + it.k), frame = h('div', 'umpic', pic), words;
     if (it.cap) fig.appendChild(h('figcaption', 'fctag', it.cap));
     frame.setAttribute('role', 'group');
     frame.setAttribute('aria-label', (it.cap ? it.cap + '. ' : '') + UML.label(it));
@@ -349,6 +591,13 @@
     fig.appendChild(h('p', 'fcslide', 'Slide the picture sideways to see the rest of it.'));
     if (!watched(frame)) frame.tabIndex = 0;   // a browser that cannot watch: the keyboard can always reach the frame
     if (it.k !== 'names') watched(pic);
+    if (it.k === 'diagram') {
+      // the same diagram in words, as a flowchart has it: for a reader who cannot see the lines, and for one who
+      // would rather read them. A browser that cannot watch the boxes draws no lines: there the words stand open
+      words = h('details', 'fold fcwords', [h('summary', '', it.cap ? it.cap + ' in words' : 'The diagram in words'), h('ol', '', UML.inWords(it).map(function (line) { return h('li', '', line); }))]);
+      if (root.ResizeObserver) [].forEach.call(pic.querySelectorAll('.ucls'), watched); else words.open = true;
+      fig.appendChild(words);
+    }
     return fig;
   };
   // a block: its pictures side by side

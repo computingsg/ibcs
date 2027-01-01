@@ -326,31 +326,61 @@ const CODE_CUT = () => {
   });
   return out;
 };
-// ---------- class boxes, object boxes, names and their objects (site/uml.js) ----------
+// ---------- class boxes, object boxes, names and their objects, diagrams of several classes (site/uml.js) ----------
 // what each picture inside "scope" shows now: its lines, signs, underlines, blanks, letters and arrows, the size of
-// its smallest words, and whether it fits its frame
+// its smallest words, and whether it fits its frame. Of a diagram of several classes: each box of each row with
+// where it stands, each line between boxes with its points, its marks and its words, and the diagram in words
 const UML_SHOWN = scope => [...document.querySelectorAll(scope + ' .um1')].map(fig => {
   const frame = fig.querySelector('.umpic'), px = e => parseFloat(getComputedStyle(e).fontSize);
-  const texts = [...fig.querySelectorAll('.ucn, .umt, .uval, .uon, .untag, .usg, .ulet')].filter(e => e.getClientRects().length);
+  const texts = [...fig.querySelectorAll('.ucn, .umt, .uval, .uon, .untag, .usg, .ulet, .ukw, .uabw, .ua-word')].filter(e => e.getClientRects().length);
   const under = e => !!e && getComputedStyle(e).textDecorationLine.includes('underline');
+  const slant = e => !!e && getComputedStyle(e).fontStyle === 'italic';
+  // the text of a member without the word {abstract}, which stands after it in a span of its own
+  const textOf = umt => !umt ? null : !umt.querySelector('.uabw') ? umt.textContent : [...umt.childNodes].filter(n => !(n.classList && n.classList.contains('uabw'))).map(n => n.textContent).join('').replace(/ $/, '');
   const lineOf = li => ({ letter: li.querySelector('.ulet') ? li.querySelector('.ulet').textContent : '', sign: li.querySelector('.usg') ? li.querySelector('.usg').textContent : '',
     said: li.querySelector('.usg') ? li.querySelector('.usg').getAttribute('role') + ': ' + li.querySelector('.usg').getAttribute('aria-label') : '',
-    text: li.querySelector('.umt') ? li.querySelector('.umt').textContent : null, under: under(li.querySelector('.umt')), gap: li.classList.contains('gap'), on: li.classList.contains('on'), none: li.classList.contains('none'),
+    text: textOf(li.querySelector('.umt')), under: under(li.querySelector('.umt')), slant: slant(li.querySelector('.umt')), gap: li.classList.contains('gap'), on: li.classList.contains('on'), none: li.classList.contains('none'),
+    word: li.querySelector('.umt .uabw') ? li.querySelector('.umt .uabw').textContent + (slant(li.querySelector('.umt .uabw')) ? ' (slanted)' : '') : '',
     hidden: [...li.querySelectorAll('.vh')].map(v => v.textContent).join(''), value: li.querySelector('.uval') ? li.querySelector('.uval').textContent : li.querySelector('.ubl') ? null : undefined,
     blank: li.querySelector('.ubl, .uwr') ? li.querySelector('.ubl, .uwr').getAttribute('role') + ': ' + li.querySelector('.ubl, .uwr').getAttribute('aria-label') : '' });
   const boxOf = o => ({ head: o.querySelector('.uon').textContent, headUnder: under(o.querySelector('.uon')), label: o.getAttribute('aria-label') || '', rows: [...o.querySelectorAll('.upart > li')].map(lineOf) });
   const pic = fig.querySelector('.unames'), b = pic ? pic.getBoundingClientRect() : null;
   const tags = pic ? [...pic.querySelectorAll('.untag')] : [], objs = pic ? [...pic.querySelectorAll('.unobjs > .uobj')] : [];
-  const f = frame.getBoundingClientRect(), cls = fig.querySelector('.ucls');
+  const f = frame.getBoundingClientRect(), dia = fig.querySelector('.udia'), cls = dia ? null : fig.querySelector('.ucls');
+  const rect = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; };
+  // the head of a class box: its name, the marks of an abstract class and of an interface, and a box with its name only
+  const headOf = c => ({ name: c.querySelector('.ucn') ? c.querySelector('.ucn').textContent : null,
+    nameGap: c.querySelector('.uhead .uwr') ? c.querySelector('.uhead .uwr').getAttribute('role') + ': ' + c.querySelector('.uhead .uwr').getAttribute('aria-label') : '',
+    slant: slant(c.querySelector('.ucn')), word: c.querySelector('.uhead .uabw') ? c.querySelector('.uhead .uabw').textContent : '', keyword: c.querySelector('.uhead .ukw') ? c.querySelector('.uhead .ukw').textContent : '',
+    above: c.querySelector('.uhead .ukw') && c.querySelector('.ucn') ? c.querySelector('.uhead .ukw').getBoundingClientRect().bottom <= c.querySelector('.ucn').getBoundingClientRect().top + 1 : null,
+    below: c.querySelector('.uhead .uabw') && c.querySelector('.ucn') ? c.querySelector('.uhead .uabw').getBoundingClientRect().top >= c.querySelector('.ucn').getBoundingClientRect().bottom - 1 : null,
+    bare: c.classList.contains('ubare'), bareSaid: [...c.querySelectorAll('.uhead .vh')].map(v => v.textContent).join('') });
+  const partsOf = c => [...c.querySelectorAll(':scope > .upart')].map(ul => ({ label: ul.getAttribute('role') + ': ' + ul.getAttribute('aria-label'), lines: [...ul.children].map(lineOf) }));
+  const points = e => e ? e.getAttribute('points').split(' ').map(q => q.split(',').map(Number)) : null;
+  const d0 = dia ? dia.getBoundingClientRect() : null, svg = dia ? dia.querySelector('svg.uar') : null, fold = fig.querySelector('details.fcwords');
   return {
+    head: cls ? headOf(cls) : undefined,
+    diagram: dia ? {
+      box: rect(dia), drawn: dia.classList.contains('drawn'), hidden: svg ? svg.getAttribute('aria-hidden') : null, svg: svg ? rect(svg) : null,
+      rows: [...dia.querySelectorAll(':scope > .urow')].map(r => [...r.children].map(c => Object.assign(headOf(c), { key: c.getAttribute('data-key'), said: c.getAttribute('role') + ': ' + c.getAttribute('aria-label'), parts: partsOf(c), rect: rect(c) }))),
+      // every point is given as the screen has it: the picture's own corner is added
+      links: [...dia.querySelectorAll('svg.uar > g.ul')].map(g => {
+        const at = q => q ? q.map(x => [x[0] + d0.left, x[1] + d0.top]) : null, line = g.querySelector('.ua-line'), mark = g.querySelector('.ua-dia');
+        return { kind: g.getAttribute('data-kind'), from: g.getAttribute('data-from'), to: g.getAttribute('data-to'), line: at(points(line)), dash: getComputedStyle(line).strokeDasharray !== 'none',
+          stroke: parseFloat(getComputedStyle(line).strokeWidth), tri: at(points(g.querySelector('.ua-tri'))), triFill: g.querySelector('.ua-tri') ? getComputedStyle(g.querySelector('.ua-tri')).fill : '',
+          dia: at(points(mark)), full: mark ? getComputedStyle(mark).fill !== 'none' : false, open: at(points(g.querySelector('.ua-open'))), openFill: g.querySelector('.ua-open') ? getComputedStyle(g.querySelector('.ua-open')).fill : '',
+          words: [...g.querySelectorAll('text.ua-word')].map(t => ({ at: t.getAttribute('data-at'), text: t.textContent, rect: rect(t), px: parseFloat(getComputedStyle(t).fontSize) })) };
+      }),
+      fold: fold ? { summary: fold.querySelector('summary').textContent, lines: [...fold.querySelectorAll('ol > li')].map(li => li.textContent), open: fold.open, after: fold.previousElementSibling === fig.querySelector('.fcslide') } : null,
+    } : undefined,
     kind: (fig.className.match(/um-(\w+)/) || [])[1], cap: fig.querySelector('figcaption') ? fig.querySelector('figcaption').textContent : '',
     role: frame.getAttribute('role'), label: frame.getAttribute('aria-label'),
     least: Math.min(...texts.map(px)), over: frame.scrollWidth - frame.clientWidth, tab: frame.getAttribute('tabindex'),
     slide: getComputedStyle(fig.querySelector('.fcslide')).display !== 'none', right: Math.round(f.right), screen: document.documentElement.clientWidth,
-    cut: [...fig.querySelectorAll('.useg')].filter(x => x.getClientRects().length > 1).map(x => x.textContent),
+    cut: [...fig.querySelectorAll('.useg, .uabw, .ukw, .ucn')].filter(x => x.getClientRects().length > 1).map(x => x.textContent),
     name: cls ? (cls.querySelector('.ucn') ? cls.querySelector('.ucn').textContent : null) : undefined,
     nameGap: cls && cls.querySelector('.uhead .uwr') ? cls.querySelector('.uhead .uwr').getAttribute('role') + ': ' + cls.querySelector('.uhead .uwr').getAttribute('aria-label') : '',
-    parts: cls ? [...cls.querySelectorAll(':scope > .upart')].map(ul => ({ label: ul.getAttribute('role') + ': ' + ul.getAttribute('aria-label'), lines: [...ul.children].map(lineOf) })) : [],
+    parts: cls ? partsOf(cls) : [],
     line: fig.querySelector('.uline') ? lineOf(fig.querySelector('.uline')) : undefined,
     objects: [...fig.querySelectorAll('.uobj')].map(boxOf),
     names: tags.map(t => t.textContent), namesLabel: pic ? pic.querySelector('.untags').getAttribute('role') + ': ' + pic.querySelector('.untags').getAttribute('aria-label') : '',
@@ -375,6 +405,7 @@ function umlSame(it, g, where) {
     const sign = { '+': ['+', 'plus'], '-': ['\u2212', 'minus'], '#': ['#', 'hash'] }[m.sign];   // a true minus in sight, and the name of each mark for a screen reader
     if (l.sign !== sign[0] || l.said !== 'img: ' + sign[1]) no(at + ' shows the sign "' + l.sign + '" and says "' + l.said + '" for "' + m.sign + '"');
     if (l.text !== m.text) no(at + ' reads "' + l.text + '", not "' + m.text + '"');
+    if (l.slant !== !!m.abstract || l.word !== (m.abstract ? '{abstract}' : '')) no(at + (m.abstract ? ' is abstract, and is not slanted with the upright word {abstract} after it' : ' is slanted or carries the word {abstract}, and is not abstract') + ' (' + JSON.stringify([l.slant, l.word]) + ')');
     if (l.under !== m.static || (l.hidden.indexOf('underlined') >= 0) !== m.static) no(at + (m.static ? ' is static, and is not underlined in sight and in words' : ' is underlined, and is not static'));
   };
   const object = (o, b, at, label) => {
@@ -387,21 +418,56 @@ function umlSame(it, g, where) {
       if (l.on !== (o.mark || []).includes(r[0]) || l.on !== (l.hidden.indexOf('marked') >= 0)) no(at + ', row ' + (i + 1) + ': its mark is not as the data says, in sight and in words');
     });
   };
-  if (it.k === 'class') {
-    const parts = [listOf(it.d.attrs), listOf(it.d.ops)];
-    if (g.name !== it.d.name || (it.d.name === null && g.nameGap !== 'img: the name is left out')) no('its name shows as ' + JSON.stringify(g.name));
-    if (g.parts.length !== 2 || g.parts[0].label !== 'list: Attributes' || g.parts[1].label !== 'list: Methods') no('its two parts say of themselves ' + JSON.stringify(g.parts.map(x => x.label)));
+  // a class box: its head (the name, slanted with {abstract} under it for an abstract class, the keyword of an
+  // interface above it) and its two parts; a box with its name only has no parts, and says so to a screen reader
+  const classBox = (d, o, head, shownParts, at) => {
+    const parts = [listOf(d.attrs), listOf(d.ops)];
+    if (head.name !== d.name || (d.name === null && head.nameGap !== 'img: the name is left out')) no(at + 'its name shows as ' + JSON.stringify(head.name));
+    if (head.slant !== !!d.abstract || head.word !== (d.abstract ? '{abstract}' : '') || (d.abstract && head.below !== true)) no(at + (d.abstract ? 'it is abstract, and its name is not slanted with {abstract} under it' : 'its name is slanted or carries {abstract}, and it is not abstract') + ' (' + JSON.stringify([head.slant, head.word, head.below]) + ')');
+    if (head.keyword !== (d.keyword ? '\u00ab' + d.keyword + '\u00bb' : '') || (d.keyword && head.above !== true)) no(at + 'its keyword shows as ' + JSON.stringify(head.keyword) + (d.keyword ? ', and it is to stand above the name' : ''));
+    if (head.bare !== !!d.bare || (head.bareSaid.indexOf('the name only') >= 0) !== !!d.bare) no(at + (d.bare ? 'it is to show its name only, in sight and in words' : 'it shows as a box with its name only'));
+    if (d.bare) { if (shownParts.length) no(at + 'a box with its name only shows ' + shownParts.length + ' parts'); return; }
+    if (shownParts.length !== 2 || shownParts[0].label !== 'list: Attributes' || shownParts[1].label !== 'list: Methods') no(at + 'its two parts say of themselves ' + JSON.stringify(shownParts.map(x => x.label)));
     parts.forEach((list, pi) => {
-      const shown = g.parts[pi].lines;
-      if (shown.length !== Math.max(list.length, 1) || (!list.length && !shown[0].none)) no('part ' + (pi + 1) + ' has ' + shown.length + ' lines for ' + list.length);
+      const shown = shownParts[pi].lines;
+      if (shown.length !== Math.max(list.length, 1) || (!list.length && !shown[0].none)) no(at + 'part ' + (pi + 1) + ' has ' + shown.length + ' lines for ' + list.length);
       list.forEach((m, i) => {
-        const key = 'ao'[pi] + (i + 1), l = shown[i], at = 'line ' + key, gap = !m || (it.hide || []).includes(key);
-        if (l.letter !== (it.letters ? LETTERS[(pi ? parts[0].length : 0) + i] : '')) no(at + ' has the letter "' + l.letter + '"');
-        if (l.gap !== gap || (gap && (l.text !== null || l.blank !== 'img: a line that is left out'))) no(at + (gap ? ' is not left out' : ' is left out'));
-        if (!gap) member(m, l, at);
-        if (l.on !== (it.mark || []).includes(key) || l.on !== (l.hidden.indexOf('marked') >= 0)) no(at + ': its mark is not as the data says, in sight and in words');
+        const key = 'ao'[pi] + (i + 1), l = shown[i], la = at + 'line ' + key, gap = !m || (o.hide || []).includes(key);
+        if (l.letter !== (o.letters ? LETTERS[(pi ? parts[0].length : 0) + i] : '')) no(la + ' has the letter "' + l.letter + '"');
+        if (l.gap !== gap || (gap && (l.text !== null || l.blank !== 'img: a line that is left out'))) no(la + (gap ? ' is not left out' : ' is left out'));
+        if (!gap) member(m, l, la);
+        if (l.on !== (o.mark || []).includes(key) || l.on !== (l.hidden.indexOf('marked') >= 0)) no(la + ': its mark is not as the data says, in sight and in words');
       });
     });
+  };
+  if (it.k === 'class') {
+    classBox(it.d, it, g.head, g.parts, '');
+  } else if (it.k === 'diagram') {
+    const d = g.diagram, drawn = (it.links || []).filter(l => l.draw !== 'none');
+    if (!d) no('no diagram of several classes is drawn');
+    if (JSON.stringify(d.rows.map(r => r.map(b => b.key))) !== JSON.stringify(it.rows)) no('its rows hold ' + JSON.stringify(d.rows.map(r => r.map(b => b.key))) + ', not ' + JSON.stringify(it.rows));
+    d.rows.forEach(r => r.forEach(b => {
+      const box = it.boxes[b.key], said = 'group: ' + (box.name === null ? 'The box without a name' : 'Class ' + box.name);
+      if (b.said !== said) no('the box ' + b.key + ' says of itself "' + b.said + '", not "' + said + '"');
+      classBox(box, (it.opts || {})[b.key] || {}, b, b.parts, 'box ' + b.key + ': ');
+    }));
+    if (d.hidden !== 'true') no('the lines are not hidden from a screen reader, which has them in words');
+    if (!d.drawn && drawn.length) no('its lines are not laid');
+    if (d.links.length !== drawn.length) no(d.links.length + ' lines drawn for ' + drawn.length);
+    drawn.forEach((l, i) => {
+      const s = d.links[i], at = 'line ' + (i + 1) + ' (' + l.from + ' to ' + l.to + ')', marked = (l.draw || 'all') === 'all', m = l.mult || [null, null];
+      if (s.kind !== l.kind || s.from !== l.from || s.to !== l.to) no(at + ' is drawn as ' + JSON.stringify([s.kind, s.from, s.to]));
+      const want = { tri: marked && (l.kind === 'inherits' || l.kind === 'implements'), dia: marked && (l.kind === 'aggregation' || l.kind === 'composition'), full: marked && l.kind === 'composition',
+        open: marked && (l.kind === 'uses' || (l.kind === 'association' && l.arrow === true)), dash: l.kind === 'implements' || l.kind === 'uses' };
+      const got = { tri: !!s.tri, dia: !!s.dia, full: s.full, open: !!s.open, dash: s.dash };
+      if (JSON.stringify(got) !== JSON.stringify(want)) no(at + ', ' + l.kind + (marked ? '' : ' with its mark left out') + ': its marks are ' + JSON.stringify(got) + ', not ' + JSON.stringify(want));
+      if ((s.tri && s.triFill !== 'none') || (s.open && s.openFill !== 'none')) no(at + ': a hollow mark is filled');
+      const words = [['from', m[0]], ['to', m[1]], ['label', l.label == null ? null : l.label]].filter(x => x[1] !== null && x[1] !== undefined);
+      if (JSON.stringify(s.words.map(w => [w.at, w.text])) !== JSON.stringify(words)) no(at + ': its words are ' + JSON.stringify(s.words.map(w => [w.at, w.text])) + ', not ' + JSON.stringify(words));
+    });
+    if (!d.fold || d.fold.summary !== (it.cap ? it.cap + ' in words' : 'The diagram in words') || !d.fold.after) no('the fold with the diagram in words is missing, or is not headed as its label asks: ' + JSON.stringify(d.fold && d.fold.summary));
+    if (JSON.stringify(d.fold.lines) !== JSON.stringify(UML.inWords(it))) no('the diagram in words reads ' + JSON.stringify(d.fold.lines) + ', not ' + JSON.stringify(UML.inWords(it)));
+    if (d.fold.lines.length !== it.rows.length + drawn.length) no('the diagram in words has ' + d.fold.lines.length + ' sentences for ' + it.rows.length + ' rows and ' + drawn.length + ' lines');
   } else if (it.k === 'object') {
     if (g.objects.length !== 1) no(g.objects.length + ' objects drawn');
     object(it, g.objects[0], 'the object', '');
@@ -419,7 +485,58 @@ function umlSame(it, g, where) {
 // The words of a picture are never under 12 px, and its frame never reaches past the screen. No piece of a line is cut
 // in two. A picture that does not fit slides in its frame: then the keyboard can reach the frame and a line under it
 // says so. One that fits has neither. Every arrow runs from its name to its object
+// The lines of a diagram of several classes, from where they lie on the screen. Each part of a line is level or
+// upright. A line starts on the edge of its first box and ends on the edge of its second: a diamond has its tip on
+// the first (the whole), a triangle or an open arrowhead its tip on the second, and the line itself ends where a
+// triangle or a diamond begins, since a hollow mark is not filled. No part of a line passes through a box. The words
+// of a line stand inside the picture, clear of every box, every line and every other word.
+function umlLaid(g, where) {
+  const d = g.diagram, no = say => { throw new Error(where + ': ' + say); };
+  const boxes = {}, near = (a, b, by) => Math.abs(a - b) <= (by || 0.8), same = (p, q) => near(p[0], q[0]) && near(p[1], q[1]);
+  d.rows.forEach(r => r.forEach(b => { boxes[b.key] = b.rect; }));
+  // on the edge of a box: on one of its four sides, give or take the thickness of the edge
+  const onEdge = (p, r) => p[0] >= r[0] - 1.6 && p[0] <= r[2] + 1.6 && p[1] >= r[1] - 1.6 && p[1] <= r[3] + 1.6 && (near(p[0], r[0], 1.6) || near(p[0], r[2], 1.6) || near(p[1], r[1], 1.6) || near(p[1], r[3], 1.6));
+  // does the part from p to q (level or upright) pass through the rectangle r, made smaller by "by" on every side?
+  const through = (p, q, r, by) => Math.max(p[0], q[0]) > r[0] + by && Math.min(p[0], q[0]) < r[2] - by && Math.max(p[1], q[1]) > r[1] + by && Math.min(p[1], q[1]) < r[3] - by;
+  const meet = (a, b) => a[0] < b[2] - 0.5 && b[0] < a[2] - 0.5 && a[1] < b[3] - 0.5 && b[1] < a[3] - 0.5;
+  const long = (p, q) => Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]);
+  if (d.svg && (!near(d.svg[0], d.box[0], 1) || !near(d.svg[1], d.box[1], 1) || d.svg[2] < d.box[2] - 1.5 || d.svg[3] < d.box[3] - 1.5)) no('the sheet of its lines does not cover the picture: ' + JSON.stringify([d.svg, d.box].map(r => r.map(Math.round))));
+  const parts = [], words = [];
+  d.links.forEach((l, i) => {
+    const at = 'line ' + (i + 1) + ' (' + l.from + ' to ' + l.to + ')', pts = l.line, n = pts.length, a = boxes[l.from], b = boxes[l.to];
+    if (!a || !b) no(at + ' joins a box that is not drawn');
+    if (!(l.stroke >= 1.2)) no(at + ' is ' + l.stroke + ' px thick');
+    for (let k = 1; k < n; k++) {
+      if (!near(pts[k][0], pts[k - 1][0], 0.3) && !near(pts[k][1], pts[k - 1][1], 0.3)) no(at + ': a part of it is neither level nor upright: ' + JSON.stringify([pts[k - 1], pts[k]]));
+      parts.push([pts[k - 1], pts[k], at]);
+    }
+    const start = l.dia ? l.dia[0] : pts[0], end = l.tri ? l.tri[0] : l.open ? l.open[1] : pts[n - 1];
+    if (!onEdge(start, a)) no(at + ' does not start on the edge of ' + l.from + ': ' + JSON.stringify([start.map(Math.round), a.map(Math.round)]));
+    if (!onEdge(end, b)) no(at + ' does not end on the edge of ' + l.to + ': ' + JSON.stringify([end.map(Math.round), b.map(Math.round)]));
+    if (l.dia) {
+      if (!same(l.dia[2], pts[0])) no(at + ': the line does not begin where its diamond ends');
+      if (!(long(l.dia[0], l.dia[2]) >= 12) || !(long(l.dia[1], l.dia[3]) >= 6)) no(at + ': its diamond is too small to tell from a dot');
+    }
+    if (l.tri) {
+      const base = [(l.tri[1][0] + l.tri[2][0]) / 2, (l.tri[1][1] + l.tri[2][1]) / 2];
+      if (!same(base, pts[n - 1])) no(at + ': the line does not end at the base of its triangle');
+      if (!(long(base, l.tri[0]) >= 9) || !(long(l.tri[1], l.tri[2]) >= 9)) no(at + ': its triangle is too small to tell from an arrowhead');
+    }
+    if (l.open && (!same(l.open[1], pts[n - 1]) || !(long(l.open[0], l.open[2]) >= 6))) no(at + ': its open arrowhead does not sit on the end of the line, or is too small');
+    if (!(pts.slice(1).reduce((sum, q, k) => sum + long(pts[k], q), 0) >= 8)) no(at + ': less than 8 px of the line itself is in sight, between its boxes and its marks');
+    l.words.forEach(w => { if (!(w.px >= 12)) no(at + ': its word "' + w.text + '" is ' + w.px + ' px high'); words.push([w, at]); });
+  });
+  parts.forEach(([p, q, at]) => Object.keys(boxes).forEach(key => { if (through(p, q, boxes[key], 1.2)) no(at + ' passes through the box ' + key); }));
+  words.forEach(([w, at], i) => {
+    const r = w.rect;
+    if (r[0] < d.box[0] - 1 || r[2] > d.box[2] + 1 || r[1] < d.box[1] - 1 || r[3] > d.box[3] + 1) no(at + ': its word "' + w.text + '" stands outside the picture');
+    Object.keys(boxes).forEach(key => { if (meet(r, boxes[key])) no(at + ': its word "' + w.text + '" stands on the box ' + key); });
+    parts.forEach(([p, q, line]) => { if (through(p, q, r, 0.5)) no(at + ': its word "' + w.text + '" is crossed by ' + line); });
+    words.slice(i + 1).forEach(([v, other]) => { if (meet(r, v.rect)) no(at + ': its word "' + w.text + '" stands on the word "' + v.text + '" of ' + other); });
+  });
+}
 function umlFits(g, where) {
+  if (g.diagram) umlLaid(g, where);
   if (!(g.least >= 12)) throw new Error(where + ': its smallest words are ' + g.least + ' px high');
   if (g.right > g.screen + 1) throw new Error(where + ': its frame reaches ' + g.right + ' px on a screen of ' + g.screen + ' px');
   if (g.cut.length) throw new Error(where + ': a piece of a line is cut in two: ' + g.cut.join(' · '));
@@ -533,7 +650,10 @@ async function narrow(page, name) {
   // ---------- a block party ----------
   async function party(code, door) {
     const data = JSON.parse(fs.readFileSync(path.join(DATA, door.toLowerCase() + '.json'), 'utf8'));
-    const sl = data.questions.filter(q => !q.hl), hl = data.questions.filter(q => q.hl);
+    // a floor whose flats are all HL has one paper, for HL: its questions are the paper, and none is an extra one
+    const hlPaper = data.questions.every(q => q.hl), extra = q => !!q.hl && !hlPaper;
+    const sl = data.questions.filter(q => !extra(q)), hl = data.questions.filter(extra);
+    const marks = hlPaper ? { sl: data.marks.hl, hl: 0 } : data.marks;
     const slRow = 'Questions ' + sl[0].q + ' to ' + sl[sl.length - 1].q, hlRow = 'for HL';
     // the windows: one for each flat of the floor, or one for each floor when the party mixes the whole block
     const floorOf = c => c.split('.').slice(0, 2).join('.');
@@ -545,18 +665,21 @@ async function narrow(page, name) {
     let page = await open('?u=' + code);
     await all(page);
     await umlsMarked(page, itemsOf(data), code);   // class diagrams in the model answers, as the data says
-    if ((await cellOf(page, slRow, 2)) !== data.marks.sl + ' of ' + data.marks.sl) throw new Error(code + ': SL marks show ' + await cellOf(page, slRow, 2));
-    if (hl.length && (await cellOf(page, hlRow, 2)) !== data.marks.hl + ' of ' + data.marks.hl) throw new Error(code + ': HL marks show ' + await cellOf(page, hlRow, 2));
+    if ((await cellOf(page, slRow, 2)) !== marks.sl + ' of ' + marks.sl) throw new Error(code + ': SL marks show ' + await cellOf(page, slRow, 2));
+    if (hl.length && (await cellOf(page, hlRow, 2)) !== marks.hl + ' of ' + marks.hl) throw new Error(code + ': HL marks show ' + await cellOf(page, hlRow, 2));
     let w = await wins(page);
     if (w.length !== units.length || w.some(x => !x.lit)) throw new Error(code + ': not every window lit: ' + JSON.stringify(w));
     const head = (await page.locator('.fhead h1').textContent()).replace(/\s+/g, ' ').trim(), headWant = data.whole ? 'Blk ' + data.block + ', all together' : 'Floor ' + String(data.floor).padStart(2, '0') + ', all together';
     if (head !== headWant) throw new Error(code + ': the page is headed "' + head + '", not "' + headWant + '"');
     await narrow(page, code);
+    const meta = await page.locator('.fhead .meta').textContent(), tags = await page.locator('#unit .qhead .hl').count();
+    if (/HL only/.test(meta) !== hlPaper) throw new Error(code + ': the head of the page says "' + meta + '"');
+    if (tags !== hl.length) throw new Error(code + ': ' + tags + ' questions carry an HL tag, and ' + hl.length + ' are extra ones for HL');
     for (const q of data.questions) {
       const from = await page.locator(sel('q' + q.q) + ' .camefrom .doorlink').evaluateAll(list => list.map(a => a.getAttribute('href')));
       if (from.join() !== q.from.map(c => '?u=' + c).join()) throw new Error(code + ' q' + q.q + ': came from ' + from.join());
-      const marks = q.parts.reduce((n, p) => n + p.mk.length, 0);
-      if ((await page.locator(sel('q' + q.q) + ' .src').count()) !== marks) throw new Error(code + ' q' + q.q + ': not every mark says where it came from');
+      const toMark = q.parts.reduce((n, p) => n + p.mk.length, 0);
+      if ((await page.locator(sel('q' + q.q) + ' .src').count()) !== toMark) throw new Error(code + ' q' + q.q + ': not every mark says where it came from');
     }
     const thick = await page.locator('#unit input.thick').count();
     const boxes = data.questions.reduce((n, q) => n + fieldsOf(q).filter(x => x.f.box).length, 0);
@@ -568,7 +691,7 @@ async function narrow(page, name) {
     });
     if (zero.note !== !!data.zero || zero.code !== !!data.zero || zero.box !== !!data.zero) throw new Error(code + ': the zero with a stroke is ' + JSON.stringify(zero) + ', and the data says ' + !!data.zero);
     await page.reload({ waitUntil: 'networkidle' });
-    if ((await cellOf(page, slRow, 2)) !== data.marks.sl + ' of ' + data.marks.sl || (await wins(page)).some(x => !x.lit)) throw new Error(code + ': the marks were lost on a reload');
+    if ((await cellOf(page, slRow, 2)) !== marks.sl + ' of ' + marks.sl || (await wins(page)).some(x => !x.lit)) throw new Error(code + ': the marks were lost on a reload');
     await page.goto(base, { waitUntil: 'networkidle' });
     if (!(await page.locator('.ucard.party .window.lit').count())) throw new Error(code + ': the landing page does not show the party as marked');
     await page.context().close();
@@ -602,7 +725,7 @@ async function narrow(page, name) {
     page = await open('?u=' + code);
     await all(page, { q: first.q, key: firstKey, how: 'second' });
     const lost = part.mk.length > part.m ? 0 : 1;
-    const row = first.hl ? hlRow : slRow, max = first.hl ? data.marks.hl : data.marks.sl;
+    const row = extra(first) ? hlRow : slRow, max = extra(first) ? marks.hl : marks.sl;
     if ((await cellOf(page, row, 2)) !== (max - lost) + ' of ' + max) throw new Error(code + ': after a second look the marks show ' + await cellOf(page, row, 2));
     if ((await wins(page)).some(x => !x.lit)) throw new Error(code + ': a second look should still light the window');
     if (lost && !/second look/.test(await page.locator('#confirm').innerText())) throw new Error(code + ': no word about the second look');
@@ -631,10 +754,10 @@ async function narrow(page, name) {
     const count = { traps: 0, owns: 0, wrongs: 0, nearly: 0, curly: 0 };
     await trapsAndWrongs(page, itemsOf(data), count);
     if ((await wins(page)).some(x => x.lit)) throw new Error(code + ': a window lit with wrong answers only');
-    if ((await cellOf(page, slRow, 2)) !== '0 of ' + data.marks.sl) throw new Error(code + ': wrong answers show ' + await cellOf(page, slRow, 2));
+    if ((await cellOf(page, slRow, 2)) !== '0 of ' + marks.sl) throw new Error(code + ': wrong answers show ' + await cellOf(page, slRow, 2));
     await page.context().close();
     const blanks = data.questions.reduce((n, q) => n + fieldsOf(q).length, 0);
-    console.log(code + '    full marks ' + data.marks.sl + (hl.length ? ' + ' + data.marks.hl + ' for HL' : '') + ' · ' + blanks + ' blanks · ' + boxes + ' thick boxes · ' + dark + ' windows went dark one at a time' + slOnly + ' · ' + count.traps + ' traps · ' + count.wrongs + ' questions wrong, then shown, no marks' + exactSays(count));
+    console.log(code + '    full marks ' + marks.sl + (hlPaper ? ', HL only' : '') + (hl.length ? ' + ' + marks.hl + ' for HL' : '') + ' · ' + blanks + ' blanks · ' + boxes + ' thick boxes · ' + dark + ' windows went dark one at a time' + slOnly + ' · ' + count.traps + ' traps · ' + count.wrongs + ' questions wrong, then shown, no marks' + exactSays(count));
   }
 
   // ---------- the landing page ----------
@@ -1104,14 +1227,18 @@ async function narrow(page, name) {
   // ---------- the kit of class diagrams ----------
   // The pictures to draw: every class box that the pages of Blk B3 print (typeset/gen), plain, with letters, with
   // lines left out and with marks; a box to fill in; objects with values and with blanks; names with arrows that
-  // share an object, cross, or are left out; and members set alone.
+  // share an object, cross, or are left out; and members set alone. Then every diagram of several classes that the
+  // pages print, and made ones with each line and mark of floor 02: inheritance to an abstract parent, an
+  // interface, composition and aggregation with numbers and a label, a line with an open arrowhead, a line with its
+  // mark left out, words on upright lines, boxes with their names only, letters, and a box without a name.
   function umlSamples() {
-    const dir = path.join(ROOT, 'books', 'typeset', 'gen'), boxes = [];
+    const dir = path.join(ROOT, 'books', 'typeset', 'gen'), boxes = [], diagrams = [];
     const walk = x => {
       if (Array.isArray(x)) { x.forEach(walk); return; }
       if (!x || typeof x !== 'object') return;
       const members = Array.isArray(x.attrs) && Array.isArray(x.ops) ? x.attrs.concat(x.ops) : null;
       if (members && members.length && members.every(m => m && typeof m.text === 'string' && typeof m.sign === 'string')) { boxes.push(x); return; }
+      if (Array.isArray(x.rows) && Array.isArray(x.links) && x.boxes && typeof x.boxes === 'object' && !Array.isArray(x.boxes)) diagrams.push(x);
       Object.keys(x).forEach(k => walk(x[k]));
     };
     fs.readdirSync(dir).filter(f => /^b3-.*\.json$/.test(f)).sort().forEach(f => walk(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))));
@@ -1129,6 +1256,29 @@ async function narrow(page, name) {
     blocks.push({ t: 'uml', items: [{ k: 'names', names: ['red', 'blue', 'self', 'other'], objects: [{ name: null, cls: 'Pail', rows: [['fish', '3']] }, { name: 'spare', cls: 'Pail', rows: [['fish', null]], mark: ['fish'] }], to: [1, 0, null, 0] },
       { k: 'names', names: ['only'], objects: [{ name: null, cls: 'Pail', rows: [['fish', '0']] }], to: [0] }] });
     blocks.push({ t: 'uml', items: [{ k: 'line', m: longest }, { k: 'line', m: shared }, { k: 'line', m: m('-', 'printTicket(text : String) : void'), cap: 'A private method' }] });
+    // diagrams of several classes
+    if (!diagrams.length) throw new Error('uml: no diagram of several classes was found in typeset/gen');
+    const dia = (d, more) => Object.assign({ k: 'diagram' }, d, more || {}), ab = (sign, text) => Object.assign(m(sign, text), { abstract: true }), bare = n => ({ name: n, attrs: [], ops: [], bare: true });
+    diagrams.forEach((d, i) => blocks.push({ t: 'uml', items: [dia(d, i % 2 ? { cap: 'As the page prints it' } : {})] }));
+    const parent = { name: 'Machine', abstract: true, attrs: [m('#', 'coins : int'), m('-', 'label : String')], ops: [m('+', 'Machine(label : String)'), m('+', 'insert(n : int) : void'), ab('+', 'play() : String')] };
+    const kid = (n, a) => ({ name: n, attrs: a, ops: [m('+', n + '(label : String)'), m('+', 'play() : String')] });
+    blocks.push({ t: 'uml', items: [dia({ rows: [['Machine'], ['Ride', 'Claw', 'Jukebox']], boxes: { Machine: parent, Ride: kid('Ride', [m('-', 'tune : String')]), Claw: kid('Claw', [m('-', 'grip : int')]), Jukebox: kid('Jukebox', [m('-', 'songs : int')]) },
+      links: ['Ride', 'Claw', 'Jukebox'].map(k => ({ kind: 'inherits', from: k, to: 'Machine' })) })] });
+    blocks.push({ t: 'uml', items: [dia({ rows: [['CoinBox', 'Machine', 'Row'], ['Ride', 'Claw']],
+      boxes: { CoinBox: { name: 'CoinBox', attrs: [m('-', 'coins : int')], ops: [m('+', 'add(n : int) : void')] }, Machine: { name: 'Machine', abstract: true, attrs: [m('-', 'box : CoinBox')], ops: [ab('+', 'play() : String')] },
+        Row: { name: 'Row', attrs: [m('-', 'machines : Machine[]')], ops: [m('+', 'add(m : Machine) : void')] }, Ride: bare('Ride'), Claw: bare('Claw') },
+      links: [{ kind: 'composition', from: 'Machine', to: 'CoinBox', mult: ['1', '1'] }, { kind: 'aggregation', from: 'Row', to: 'Machine', mult: ['1', '0..*'], label: 'holds' },
+        { kind: 'inherits', from: 'Ride', to: 'Machine' }, { kind: 'inherits', from: 'Claw', to: 'Machine' }], cap: 'Parts and children' })] });
+    blocks.push({ t: 'uml', items: [dia({ rows: [['Pressable', 'Tester'], ['Claw']],
+      boxes: { Pressable: { name: 'Pressable', keyword: 'interface', attrs: [], ops: [m('+', 'press() : void')] }, Tester: { name: 'Tester', attrs: [], ops: [m('+', 'test(p : Pressable) : void')] }, Claw: { name: 'Claw', attrs: [m('-', 'grip : int')], ops: [m('+', 'press() : void')] } },
+      links: [{ kind: 'implements', from: 'Claw', to: 'Pressable' }, { kind: 'uses', from: 'Tester', to: 'Pressable' }] })] });
+    blocks.push({ t: 'uml', items: [dia({ rows: [['Watcher', 'Row'], ['Lamp', 'Machine']], reading: false, boxes: { Watcher: bare('Watcher'), Row: bare('Row'), Lamp: bare('Lamp'), Machine: bare('Machine') },
+      links: [{ kind: 'association', from: 'Watcher', to: 'Row', arrow: true, label: 'watches' }, { kind: 'aggregation', from: 'Row', to: 'Machine', mult: ['1', '0..*'], label: 'holds' },
+        { kind: 'composition', from: 'Watcher', to: 'Lamp', draw: 'line' }, { kind: 'association', from: 'Lamp', to: 'Machine', mult: ['1', '1'] }, { kind: 'uses', from: 'Watcher', to: 'Machine', draw: 'none' }] })] });
+    // the parent below its child, a diamond that points up, a box without a name with letters beside it, and a class box beside a diagram
+    blocks.push({ t: 'uml', items: [dia({ rows: [['Claw', 'Row'], ['Machine', 'Bulb']], boxes: { Claw: { name: null, attrs: 1, ops: 2 }, Row: bare('Row'), Machine: one, Bulb: bare('Bulb') },
+      links: [{ kind: 'inherits', from: 'Claw', to: 'Machine' }, { kind: 'composition', from: 'Bulb', to: 'Row', mult: ['1', '2'] }, { kind: 'aggregation', from: 'Machine', to: 'Bulb', draw: 'line', label: 'lights' }],
+      opts: { Machine: { letters: true, hide: ['a1'], mark: ['o1'] } }, cap: 'Upside down' }), { k: 'class', d: parent, cap: 'The parent alone' }] });
     return blocks;
   }
   // the least contrast between the words, signs, letters and arrows of the pictures and what lies behind them
@@ -1137,13 +1287,14 @@ async function narrow(page, name) {
     const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
     const behind = e => { for (let a = e; a; a = a.parentElement) { const c = getComputedStyle(a).backgroundColor; if (c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c; } return 'rgb(255, 255, 255)'; };
     const out = [];
-    document.querySelectorAll('.um1 .ucn, .um1 .umt, .um1 .uval, .um1 .uon, .um1 .untag, .um1 .ulet, .um1 .usg').forEach(e => out.push(ratio(getComputedStyle(e).color, behind(e))));
-    document.querySelectorAll('.um1 .ua-line').forEach(e => out.push(ratio(getComputedStyle(e).stroke, behind(e.closest('.umpic')))));
+    document.querySelectorAll('.um1 .ucn, .um1 .umt, .um1 .uval, .um1 .uon, .um1 .untag, .um1 .ulet, .um1 .usg, .um1 .ukw, .um1 .uabw').forEach(e => out.push(ratio(getComputedStyle(e).color, behind(e))));
+    document.querySelectorAll('.um1 .ua-line, .um1 .ua-tri, .um1 .ua-dia, .um1 .ua-open').forEach(e => out.push(ratio(getComputedStyle(e).stroke, behind(e.closest('.umpic')))));
+    document.querySelectorAll('.um1 .ua-word, .um1 .ua-dia.full').forEach(e => out.push(ratio(getComputedStyle(e).fill, behind(e.closest('.umpic')))));
     document.querySelectorAll('.um1 .ucls, .um1 .uobj').forEach(e => out.push(ratio(getComputedStyle(e).borderTopColor, behind(e.parentElement))));
     return Math.min(...out);
   };
   async function umlKit() {
-    const blocks = umlSamples(), count = { pictures: 0, views: 0, slides: 0, least: 99, contrast: 99, arrows: 0, lines: 0 };
+    const blocks = umlSamples(), count = { pictures: 0, views: 0, slides: 0, least: 99, contrast: 99, arrows: 0, lines: 0, diagrams: 0, links: 0, words: 0 };
     blocks.forEach((b, i) => { try { UML.check(b); } catch (e) { throw new Error('uml: sample ' + (i + 1) + ' is not a block that site/uml.js draws: ' + e.message); } });
     for (const scheme of ['light', 'dark']) {
       const page = await open('', { colorScheme: scheme });
@@ -1171,7 +1322,10 @@ async function narrow(page, name) {
             if (umlFits(got[k], where)) count.slides++;
             count.least = Math.min(count.least, got[k].least);
             count.views++;
-            if (width === 900 && scheme === 'light') { count.pictures++; count.arrows += got[k].arrows.length; count.lines += got[k].parts.reduce((n, x) => n + x.lines.filter(l => l.text !== null).length, 0); }
+            if (width === 900 && scheme === 'light') {
+              count.pictures++; count.arrows += got[k].arrows.length; count.lines += got[k].parts.reduce((n, x) => n + x.lines.filter(l => l.text !== null).length, 0);
+              if (got[k].diagram) { count.diagrams++; count.links += got[k].diagram.links.length; count.words += got[k].diagram.links.reduce((n, l) => n + l.words.length, 0); }
+            }
           });
         }
         if (width === 320) { if (!(await umlSlides(page, 'uml: ' + scheme + ', at 320 px'))) throw new Error('uml: no picture of the kit slides at 320 px, so the sliding was not tried'); }
@@ -1180,7 +1334,9 @@ async function narrow(page, name) {
       await page.context().close();
     }
     if (count.contrast < 4.5) throw new Error('uml: the least contrast of words, signs, letters, edges and arrows is ' + count.contrast.toFixed(2) + ' to 1');
-    console.log('uml       ' + count.pictures + ' pictures of the kit (' + count.lines + ' lines of class boxes, ' + count.arrows + ' arrows), light and dark, at 900, 390, 360 and 320 px: each shows what its data says · words of ' + count.least.toFixed(1) +
+    if (count.diagrams < 6 || count.links < 16 || count.words < 8) throw new Error('uml: only ' + count.diagrams + ' diagrams of several classes with ' + count.links + ' lines and ' + count.words + ' words on them were drawn');
+    console.log('uml       ' + count.pictures + ' pictures of the kit (' + count.lines + ' lines of class boxes, ' + count.arrows + ' arrows, ' + count.diagrams + ' diagrams of several classes with ' + count.links + ' lines between their boxes and ' + count.words +
+      ' words on them, each line laid again at each width), light and dark, at 900, 390, 360 and 320 px: each shows what its data says · words of ' + count.least.toFixed(1) +
       ' px or more · ' + count.slides + ' of ' + count.views + ' views slide in their frames, and the keyboard slides them · least contrast ' + count.contrast.toFixed(1) + ' to 1');
   }
 

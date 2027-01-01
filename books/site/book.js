@@ -1018,7 +1018,10 @@
     var floorCode = d.code;
     root.className = 'wrap blk-' + d.block;
     document.title = 'Block party, ' + (d.whole ? 'Blk ' + d.block : 'floor ' + two(d.floor)) + ' · Workbook';
-    var sl = d.questions.filter(function (q) { return !q.hl; }), hl = d.questions.filter(function (q) { return q.hl; });
+    // A floor whose flats are all HL has one paper, for HL: no question on it is an extra one, and it has none for SL
+    var hlPaper = d.questions.every(function (q) { return q.hl; });
+    function extra(q) { return !!q.hl && !hlPaper; }
+    var sl = d.questions.filter(function (q) { return !extra(q); }), hl = d.questions.filter(extra);   // the paper, and the questions that HL learners add to it
     // The windows: one for each flat of the floor. A party that mixes the whole block has one for each floor.
     var units = [];
     d.flats.forEach(function (code) {
@@ -1035,7 +1038,7 @@
       return {
         id: id, item: q,
         head: function (score, done) {
-          var h = el('div', 'qhead', [el('span', 'qn', String(q.q)), el('span', 'form', q.form), q.hl ? el('span', 'hl', 'HL') : null,
+          var h = el('div', 'qhead', [el('span', 'qn', String(q.q)), el('span', 'form', q.form), extra(q) ? el('span', 'hl', 'HL') : null,
             el('span', 'end', [el('span', 'pg', 'page ' + q.page), el('span', 'marks', '[' + q.marks + ']')])]);
           if (!done) return h;
           return [h, el('p', 'camefrom', ['This question came from ', q.from.map(function (c, i) { return [i ? ' ' : '', flatLink(c), ' ', flatOf(c)[2].split(':')[0]]; })])];
@@ -1055,7 +1058,7 @@
       return t;
     }
     // what the marks say about one window: the marks that came from its flat or its floor, and how many of them are won.
-    // A question for HL counts only once it is marked, so that an SL learner can light every SL window.
+    // An extra question for HL counts only once it is marked, so that an SL learner can light every SL window.
     function ofUnit(u) {
       var r = { max: 0, got: 0, open: 0, lost: [], later: [] };
       d.questions.forEach(function (q) {
@@ -1064,14 +1067,14 @@
           part.mk.forEach(function (mk, mi) {
             if (!mk.src.some(u.has)) return;
             here++;
-            if (q.hl && !dn) return;
+            if (extra(q) && !dn) return;
             r.max++;
             if (!dn) { r.open++; return; }
             if (earned(mk, pi + '.' + mi, st)) r.got++; else lostHere = true;
           });
         });
         if (lostHere) r.lost.push(q.q);
-        if (q.hl && !dn && here) r.later.push(q.q);
+        if (extra(q) && !dn && here) r.later.push(q.q);
       });
       return r;
     }
@@ -1081,7 +1084,7 @@
     add(root, el('div', 'fhead', [plate('#' + two(d.floor), false), el('div', '', [
       el('p', 'over', 'Blk ' + d.block + ' · ' + INDEX.blocks[d.block] + (d.whole ? ' · floors ' + two(units[0].floor) + ' to ' + two(units[units.length - 1].floor) : '') + ' · the block party'),
       el('h1', '', [d.whole ? 'Blk ' + d.block : 'Floor ' + two(d.floor), el('i', 'vh', ', '), el('span', '', 'all together')]),
-      el('p', 'meta', [el('span', 'mini', d.code), (d.time.sl === d.time.hl ? d.time.sl : 'SL ' + d.time.sl + ', HL ' + d.time.hl) + ' · ' + d.pages + ' pages in the book · ', el('span', 'nb', 'door code ' + d.door)])
+      el('p', 'meta', [el('span', 'mini', d.code), (hlPaper ? 'HL only · ' + d.time.hl : d.time.sl === d.time.hl ? d.time.sl : 'SL ' + d.time.sl + ', HL ' + d.time.hl) + ' · ' + d.pages + ' pages in the book · ', el('span', 'nb', 'door code ' + d.door)])
     ])]));
     add(root, el('div', 'how', [el('h2', '', 'Mark your party'), el('ol', '', [
       el('li', '', 'First add up your boxes with a thick edge. The page in your book says what they should make.'),

@@ -30,6 +30,8 @@
       question is one that the page can draw. A typed line of a class box (a text blank with code and uml) has
       one width, and every answer that it takes is a line of the notation, as site/uml.js reads it. That reader
       is tried on every class box that the pages print: it reads each line back as code/uml_model.py wrote it.
+      A diagram of several classes (rows of boxes with lines between them) is one that site/uml.js can draw,
+      with its rows and its lines said in sentences: every diagram that the pages print is tried.
    It stops with an error at the first difference. */
 'use strict';
 const fs = require('fs');
@@ -64,7 +66,7 @@ const listed = index.open.map(o => o.door.toLowerCase() + '.json').concat((index
 if (!same(dataFiles, listed)) fail('site/data holds ' + dataFiles.join(', ') + ' and index.json opens ' + listed.join(', '));
 
 // ---------- 4 and 5. blanks and words ----------
-const count = { blanks: 0, points: 0, traps: 0, owns: 0, picks: 0, umlLines: 0, umlBlocks: 0, classes: 0, objects: 0, names: 0, lines: 0 };
+const count = { blanks: 0, points: 0, traps: 0, owns: 0, picks: 0, umlLines: 0, umlBlocks: 0, classes: 0, objects: 0, names: 0, lines: 0, diagrams: 0 };
 function words(where, text, code) {
   if (typeof text !== 'string') fail(where + ': not text');
   if (/[\u2013\u2014]/.test(text)) fail(where + ': a long dash in "' + text + '"');
@@ -186,8 +188,8 @@ function block(where, b) {
   else if (b.t === 'uml') umlBlock(where, b);
   else fail(where + ': a block of kind "' + b.t + '"');
 }
-// a block of class boxes, object boxes, names with their objects, or single lines: one that site/uml.js can draw,
-// with a name for a screen reader and the arrows in sentences
+// a block of class boxes, object boxes, names with their objects, single lines, or diagrams of several classes: one
+// that site/uml.js can draw, with a name for a screen reader, and the arrows or the lines between boxes in sentences
 function umlBlock(where, b) {
   let n;
   try { n = UML.check(b); } catch (e) { fail(where + ': ' + e.message); }
@@ -197,9 +199,10 @@ function umlBlock(where, b) {
     words(at + ' name', UML.label(it));
     UML.inWords(it).forEach(line => words(at + ' in words', line));
     if (it.k === 'names' && UML.inWords(it).length !== it.names.length) fail(at + ': the arrows are not said in words, one sentence for each name');
+    if (it.k === 'diagram' && UML.inWords(it).length !== it.rows.length + (it.links || []).filter(l => l.draw !== 'none').length) fail(at + ': the diagram is not said in words, one sentence for each row and one for each line that is drawn');
   });
   count.umlBlocks++;
-  ['classes', 'objects', 'names', 'lines'].forEach(k => { count[k] += n[k]; });
+  ['classes', 'objects', 'names', 'lines', 'diagrams'].forEach(k => { count[k] += n[k]; });
 }
 // one item: its parts add up to "marks" (when given), and each part can earn all of its marks
 function item(where, it, marks, party) {
@@ -574,10 +577,13 @@ const CHART = require(path.join(books, 'site', 'chart.js'));
 // to draw each of those boxes, and its reader of the notation must read each line back as it was written: sign, name,
 // parameters with their types, and the type that comes back. A box with planted mistakes (a Sabo question) holds lines
 // that are not in the notation: it is named here, and its faulty lines must be refused.
+// A diagram of several classes in typeset/gen (rows, boxes and links, as class-diagram of typeset/uml.typ takes them)
+// is one that site/uml.js can draw as it stands. One that the page cannot draw is named in NOT_ON_SITE, with the reason.
 {
   const PLANTED = ['b3-0102.hurried'];
+  const NOT_ON_SITE = [];
   const written = p => p.op ? p.name + '(' + p.params.map(x => x[0] + ' : ' + x[1]).join(', ') + ')' + (p.type ? ' : ' + p.type : '') : p.name + ' : ' + p.type + (p.value ? ' = ' + p.value : '');
-  const seen = { boxes: 0, lines: 0, refused: 0, files: 0 };
+  const seen = { boxes: 0, lines: 0, refused: 0, files: 0, diagrams: 0, links: 0 };
   const walk = (x, at) => {
     if (Array.isArray(x)) { x.forEach((v, i) => walk(v, at + '[' + i + ']')); return; }
     if (!x || typeof x !== 'object') return;
@@ -593,6 +599,13 @@ const CHART = require(path.join(books, 'site', 'chart.js'));
         seen.refused++;
       });
       return;
+    }
+    if (Array.isArray(x.rows) && Array.isArray(x.links) && x.boxes && typeof x.boxes === 'object' && !Array.isArray(x.boxes) && !NOT_ON_SITE.includes(at)) {   // a diagram of several classes
+      const it = Object.assign({ k: 'diagram' }, x);
+      try { UML.check({ items: [it] }); } catch (e) { fail('site/uml.js cannot draw the diagram ' + at + ' of the pages: ' + e.message + '. If the site never shows it, name it in NOT_ON_SITE in this script'); }
+      const drawn = x.links.filter(l => l.draw !== 'none');
+      if (UML.inWords(it).length !== x.rows.length + drawn.length) fail('site/uml.js does not say the diagram ' + at + ' in one sentence for each row and each line');
+      seen.diagrams++; seen.links += drawn.length;
     }
     Object.keys(x).forEach(k => walk(x[k], at + '.' + k));
   };
@@ -619,6 +632,46 @@ const CHART = require(path.join(books, 'site', 'chart.js'));
     if (UML.label(it) !== want) fail('site/uml.js names a picture "' + UML.label(it) + '", not "' + want + '"');
   });
   if (!same(UML.inWords({ k: 'names', names: ['a', 'b', 'c'], objects: [ob(null, []), ob(null, [])], to: [1, null, 0] }), ['An arrow leads from a to object 2.', 'No arrow leads from b.', 'An arrow leads from c to object 1.'])) fail('site/uml.js does not say the arrows of a picture in words as this check expects');
+  // a diagram of several classes: what a screen reader is told, and the rows and the lines in sentences
+  {
+    const box = (name, more) => Object.assign({ name, attrs: [mm('-', 'coins : int')], ops: [mm('+', 'press() : String')] }, more || {}), bare = name => ({ name, attrs: [], ops: [], bare: true });
+    const dia = (rows, boxes, links, more) => Object.assign({ k: 'diagram', rows, boxes, links }, more || {});
+    const family = dia([['Machine'], ['Ride', 'Claw']], { Machine: box('Machine', { abstract: true }), Ride: bare('Ride'), Claw: box('Claw') }, [{ kind: 'inherits', from: 'Ride', to: 'Machine' }, { kind: 'inherits', from: 'Claw', to: 'Machine' }]);
+    const parts = dia([['CoinBox', 'Machine', 'Row'], ['Pressable', 'Tester']], { CoinBox: bare('CoinBox'), Machine: box('Machine'), Row: bare('Row'), Pressable: box('Pressable', { keyword: 'interface', attrs: [] }), Tester: bare('Tester') },
+      [{ kind: 'composition', from: 'Machine', to: 'CoinBox', mult: ['1', '1'] }, { kind: 'aggregation', from: 'Row', to: 'Machine', mult: ['1', '0..*'], label: 'holds' }, { kind: 'implements', from: 'Machine', to: 'Pressable' },
+        { kind: 'uses', from: 'Tester', to: 'Pressable' }, { kind: 'association', from: 'Row', to: 'Tester', arrow: true, mult: [null, '1'] }, { kind: 'association', from: 'CoinBox', to: 'Pressable', draw: 'none' }]);
+    const asked = dia([['Row', 'Machine', 'CoinBox']], { Row: bare('Row'), Machine: bare('Machine'), CoinBox: bare('CoinBox') }, [{ kind: 'aggregation', from: 'Row', to: 'Machine' }, { kind: 'composition', from: 'Machine', to: 'CoinBox', draw: 'line' }], { reading: false });
+    [[family, 'A class diagram of 3 classes and 2 lines between them', ['Row 1: Machine (abstract).', 'Row 2: Ride (its name only), Claw.', 'A line runs from Ride to a hollow triangle at Machine: Ride is a kind of Machine.', 'A line runs from Claw to a hollow triangle at Machine: Claw is a kind of Machine.']],
+      [parts, 'A class diagram of 5 classes and 5 lines between them', ['Row 1: CoinBox (its name only), Machine, Row (its name only).', 'Row 2: Pressable (interface), Tester (its name only).',
+        'A line runs from a filled diamond at Machine to CoinBox: composition, CoinBox is a part of Machine and goes with it. At Machine it carries 1, and at CoinBox 1.',
+        'A line runs from a hollow diamond at Row to Machine: aggregation, Machine is a part of Row and stays when Row goes. At Row it carries 1, and at Machine 0..*. Its label is holds.',
+        'A dashed line runs from Machine to a hollow triangle at Pressable: Machine promises the methods of Pressable.', 'A dashed line runs from Tester to an open arrowhead at Pressable: Tester uses Pressable.',
+        'A line runs from Row to an open arrowhead at Tester: Row knows Tester. At Tester it carries 1.']],
+      [asked, 'A class diagram of 3 classes and 2 lines between them', ['One row: Row (its name only), Machine (its name only), CoinBox (its name only).', 'A line runs from a hollow diamond at Row to Machine.', 'A line joins Machine and CoinBox. Its mark is left out.']],
+      [dia([['Machine', 'Claw']], { Machine: bare('Machine'), Claw: bare('Claw') }, []), 'A class diagram of 2 classes', ['One row: Machine (its name only), Claw (its name only).']]].forEach(([it, label, lines]) => {
+      let n = null;
+      try { n = UML.check({ items: [it] }); } catch (e) { fail('site/uml.js refuses a diagram of this check: ' + e.message); }
+      if (n && n.diagrams !== 1) fail('site/uml.js does not count a diagram of several classes as one');
+      if (UML.label(it) !== label) fail('site/uml.js names a diagram "' + UML.label(it) + '", not "' + label + '"');
+      if (!same(UML.inWords(it), lines)) fail('site/uml.js says a diagram in words as ' + JSON.stringify(UML.inWords(it)) + ', not as this check expects: ' + JSON.stringify(lines));
+    });
+    // a diagram that the page must refuse: each is the family above with one thing wrong
+    const wrong = change => { const it = JSON.parse(JSON.stringify(family)); change(it); return { items: [it] }; };
+    [[wrong(it => { it.links[0].to = 'Jukebox'; }), 'a line to a box that is not there'], [wrong(it => { it.links[0].kind = 'extends'; }), 'a line of a kind that is none'],
+      [wrong(it => { it.rows[1].push('Ride'); }), 'a box twice in its rows'], [wrong(it => { it.rows[1].pop(); }), 'a box in no row'], [wrong(it => { it.links[0].to = 'Ride'; }), 'a box joined to itself'],
+      [wrong(it => { it.links.push({ kind: 'inherits', from: 'Ride', to: 'Machine' }); }), 'two boxes joined twice'], [wrong(it => { it.rows = [['Machine'], ['Ride'], ['Claw']]; }), 'a line between rows that are not neighbours'],
+      [wrong(it => { it.rows = [['Ride', 'Machine', 'Claw']]; it.links = [{ kind: 'association', from: 'Ride', to: 'Claw' }]; }), 'a line through the box between its ends'],
+      [wrong(it => { it.boxes.Ride.attrs = [mm('-', 'tune : String')]; }), 'a box with its name only that has a line'], [wrong(it => { it.links[0].mult = ['1', 'one or more']; }), 'a number at an end that is none'],
+      [wrong(it => { it.links[0].mult = ['1']; }), 'numbers for one end only, without the other'], [wrong(it => { it.links[0].arrow = true; }), 'an arrowhead on a line of inheritance'], [wrong(it => { it.links[0].draw = 'half'; }), 'a way to draw a line that is none'],
+      [wrong(it => { it.links[0].label = 'is  a'; }), 'a label with two spaces'], [wrong(it => { it.boxes.Machine.keyword = 'interface'; }), 'a box that is abstract and an interface at once'],
+      [wrong(it => { it.boxes.Machine.abstract = 'yes'; }), 'an abstract mark that is no yes or no'], [wrong(it => { it.boxes.Claw.ops[0].abstract = true; it.boxes.Claw.ops[0].static = true; }), 'a method that is abstract and belongs to the class'],
+      [wrong(it => { it.opts = { Jukebox: { letters: true } }; }), 'letters for a box that is not there'], [wrong(it => { it.rows = [['Machine', 'Ride', 'Claw', 'B', 'C', 'D']]; ['B', 'C', 'D'].forEach(k => { it.boxes[k] = bare(k); }); it.links = []; }), 'six boxes in one row'],
+      [wrong(it => { it.reading = 'no'; }), 'a reading that is no yes or no']].forEach(([b, what]) => {
+      let refused = false;
+      try { UML.check(b); } catch (e) { refused = true; }
+      if (!refused) fail('site/uml.js takes ' + what + ' for a diagram that it can draw');
+    });
+  }
   // what the page must refuse to draw
   [[{ items: [] }, 'no picture'], [{ items: [{ k: 'class', d: { name: 'Ride', attrs: [mm('+', '+ tune : String')], ops: [] } }] }, 'a sign inside the text'], [{ items: [{ k: 'class', d: { name: 'Ride', attrs: [mm('*', 'tune : String')], ops: [] } }] }, 'a sign that is none'],
     [{ items: [{ k: 'class', d: { name: 'Ride', attrs: [mm('+', 'tune : String')], ops: [] }, hide: ['a2'] }] }, 'a hidden line that is not there'], [{ items: [{ k: 'class', d: { name: 'Ride', attrs: 2, ops: [] }, mark: ['a1'] }] }, 'a mark on a line to write on'],
@@ -630,7 +683,7 @@ const CHART = require(path.join(books, 'site', 'chart.js'));
     if (!refused) fail('site/uml.js takes ' + what + ' for a picture that it can draw');
   });
   if (!same(UML.pieces('Cabinet(block : String, padsYear : int)'), ['Cabinet(block : String,', 'padsYear : int)']) || !same(UML.pieces('changePads(year : int) : void'), ['changePads(year : int)', ': void']) || !same(UML.pieces('coins : int'), ['coins : int'])) fail('site/uml.js: a long line is not cut into the pieces that stay whole');
-  console.log(`site/uml.js draws the class boxes that the pages print and reads their lines as code/uml_model.py writes them: ${seen.lines} lines of ${seen.boxes} boxes in ${seen.files} flats of Blk B3, and ${seen.refused} planted mistakes refused`);
+  console.log(`site/uml.js draws the class boxes that the pages print and reads their lines as code/uml_model.py writes them: ${seen.lines} lines of ${seen.boxes} boxes in ${seen.files} flats of Blk B3, and ${seen.refused} planted mistakes refused · ${seen.diagrams} diagrams of several classes with ${seen.links} lines between their boxes`);
 }
 
 // ---------- 7. the fresh questions ----------
@@ -819,4 +872,4 @@ for (const code of FRESH.flats()) {
 }
 console.log(`site/fresh.js agrees with the printed code: ${freshCount.questions} fresh questions of ${freshCount.kinds} kinds in ${freshCount.flats} flats, ${freshCount.blanks} blanks (${freshCount.own} rows of the learner's own), each answered again by tools/fresh_answers.py`);
 console.log(`All the site's data agrees with the plans: ${index.open.length} flats, ${(index.parties || []).length} ${(index.parties || []).length === 1 ? 'party' : 'parties'}, ${marking.blanks} blanks (${marking.picks} choices, ${marking.owns} rows of the learner's own), ${marking.points} points, ${marking.traps} traps.` +
-  (count.umlBlocks ? ` Class diagrams: ${count.umlBlocks} blocks (${count.classes} class boxes, ${count.objects} objects, ${count.names} pictures of names and objects, ${count.lines} single lines), and ${count.umlLines} typed lines of a class box.` : ''));
+  (count.umlBlocks ? ` Class diagrams: ${count.umlBlocks} blocks (${count.classes} class boxes, ${count.objects} objects, ${count.names} pictures of names and objects, ${count.lines} single lines, ${count.diagrams} diagrams of several classes), and ${count.umlLines} typed lines of a class box.` : ''));

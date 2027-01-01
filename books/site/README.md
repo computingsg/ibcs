@@ -114,6 +114,28 @@ questions it has (`of`). `FRESH.make(code, id, n)` makes question `n` of a kind:
   in sentences. The words are 13.4 px, and 12.8 px on a phone. In a narrow place a long line of a class box
   goes on in the next line, after a comma or before the colon of its return type, and a picture that is
   still too wide slides sideways in its frame.
+- `{ k: "diagram", rows, boxes, links, opts, reading, cap }` in a `uml` block is a diagram of several classes,
+  as `class-diagram` of `typeset/uml.typ` prints it, and it takes the page data as it stands. `boxes` holds
+  each class box under a key, `rows` lists the keys row by row (one to four rows of one to five boxes), and
+  `links` are the lines: `{ kind, from, to, label, mult, arrow, draw }`. The kinds are `inherits` (a hollow
+  triangle at `to`, the parent), `implements` (the same on a dashed line), `composition` (a filled diamond at
+  `from`, the whole), `aggregation` (a hollow diamond at `from`), `association` (a plain line, with an open
+  arrowhead at `to` when `arrow: true`) and `uses` (a dashed line with an open arrowhead). `mult` is the
+  number at each end, `[at from, at to]`, each a text such as `"1"` or `"0..*"`, or `null`. `label` is a
+  word under the line. `draw: "line"` leaves the mark out, for a question that asks for it, and
+  `draw: "none"` leaves the whole line out: nothing draws it or tells of it. A line joins neighbours in one
+  row, or boxes of neighbouring rows. A box may be `abstract: true` (its name slanted, `{abstract}` under
+  it), may carry `keyword: "interface"` (above its name), or may be `bare: true` (its name only: nothing is
+  said about its members). A member may be `abstract: true` (slanted, `{abstract}` after it). `opts` gives
+  `letters`, `hide` and `mark` to a box by its key.
+  The boxes are text, in rows that get narrower with their place. The lines lie over them in an SVG that
+  `uml.js` lays from where the boxes stand, on the routes of the printed page, and lays again whenever a
+  box changes its size. A hollow mark is not filled, so it reads on any ground, in light and in dark. Under
+  the picture a fold holds the same diagram in words, as a flowchart has it: one sentence for each row and
+  one for each line, which names the mark and what it means ("A line runs from Claw to a hollow triangle at
+  Machine: Claw is a kind of Machine."). `reading: false` keeps the meaning back, for a stem that asks for
+  it. A sheet whose question asks the learner to draw a diagram marks it by points to tick, and shows the
+  model diagram in `show` after the learner asks.
 - `parts` are parts as above, with blanks only. A question that needs a point to be ticked stays in the book.
 - `spec` is the question as plain data: the row, the target, the changed line. It is all that
   `tools/fresh_answers.py` is given when it answers the question again.
@@ -140,7 +162,7 @@ node books/tools/check-site.js              # the data against the plans; sims.j
 node books/tools/test-site.js               # every open page, the landing page and the keyboard, in a browser
 node books/tools/test-site.js B2.4 keys     # only the block party and the keyboard test
 node books/tools/test-site.js fresh labs    # only the fresh questions and the labs
-node books/tools/test-site.js uml           # the class boxes, objects and arrows of uml.js, light and dark, at 900, 390, 360 and 320 px
+node books/tools/test-site.js uml           # the class boxes, objects, arrows and diagrams of several classes of uml.js, light and dark, at 900, 390, 360 and 320 px
 node books/tools/test-site.js phone         # every page at the width of a phone, before any marking: nothing is wider than the screen
 SSBD_LIVE=https://computing.sg/ibcs/books/ node books/tools/test-site.js fresh B2.2.2   # the same test on the live pages
 ```
