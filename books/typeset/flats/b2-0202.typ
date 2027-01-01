@@ -1,4 +1,4 @@
-// Blk B2 #02-02: arrays and lists in one and two dimensions. Its plan is blueprint/maps/b2-0202.json, and its listings,
+// Blk 5 #02-02: arrays and lists in one and two dimensions. Its plan is blueprint/maps/b2-0202.json, and its listings,
 // its board and its numbers come from code/make_b2_0202_data.py, which runs the printed code.
 #import "../flat.typ": *
 #let (F, opener, land, Q, K, M, can-table, next-door, flat-pages, keyplan, kp) = kit("B2.2.2")
@@ -159,7 +159,7 @@
 #opener(
   before: (("B2.2.1", [static or dynamic]), ("B2.3.3", [loops])),
   story: [Quiz scores in rows and columns are on the site, in lesson B2.2.2.],
-  agak: [The lift at Blk B2 is down again, and home is flat 20, on the top floor. So the block plays its way up. Roll a die and walk that many flats from the void deck. A staircase takes a counter up. A rubbish chute takes it down.
+  agak: [The lift at Blk 16 is down again, and home is flat 20, on the top floor. So the block plays its way up. Roll a die and walk that many flats from the void deck. A staircase takes a counter up. A rubbish chute takes it down.
 
     #block(width: 100%, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 5pt, bottom: 5.4pt), {
       set text(size: 9.4pt)
@@ -351,7 +351,7 @@ Three lists do the work. `jump` is the board. `rolls` holds what the die showed.
   #part("b", m: 2)[Like that also can? Name one job that is easier with `lamps` and one that is easier with `run`. #ln(2)]
 ]
 #Q(13, parts: true)[
-  This book's Blk B2 has #D.pages.len() floors. `pages` holds the number of pages of each flat, floor by floor. The gecko adds them up.
+  This book's Blk 5 has #D.pages.len() levels of flats. `pages` holds the number of pages of each flat, level by level. The gecko adds them up.
   #v(0.4mm)
   #listing(("pages = " + "[" + D.pages.map(as-list).join(", ") + "]",) + D.py_gecko, lang: "python", size: 7.6pt)
   #part("a", m: 1)[#k("len(pages)") is #blank(w: 9mm), #k("len(pages[3])") is #blank(w: 9mm) and #k("len(pages[4])") is #blank(w: 9mm).]
@@ -388,7 +388,7 @@ In pencil, add one staircase and one chute of your own to the board. Write the t
 ][#block(width: 100%, above: 0.6em, below: 0.2em, table(columns: (44mm, 44mm, 1fr), rows: (auto,) + (6mm,) * 3, align: center + horizon,
   ..thead([`rolls`], [the trail I expect], [why this test])))]
 #K(8)[
-  Your address is an index of two parts. Blk B2 \#04-02 is floor 4, flat 2. People count from 1 and lists count from 0, so in a list `block` that starts at the ground floor, it is `block[3][1]`.
+  Your address is an index of two parts. Blk 5 \#04-02 is Level 4, flat 2. People count from 1 and lists count from 0, so in a list `block` that starts at Level 1, it is `block[3][1]`.
 ][In the same list, \#01-05 is #k("block[")#blank(w: 8mm)#k("][")#blank(w: 8mm)#k("]"). Name one more thing in your day that needs two indexes, and say which of the two comes first. #lines(1)]
 #K(10)[
   A candidate must output every place in `trail`. The answer runs without an error, and it still loses a mark: #h(1mm) #k("for i in range(1, len(trail)):") #h(2mm) #k("print(trail[i])")
@@ -426,12 +426,12 @@ In pencil, add one staircase and one chute of your own to the board. Write the t
 #grid(columns: (1fr, 80mm), column-gutter: 7mm, align: (left + top, left + top),
   {
     set list(marker: tick-box, body-indent: 6pt, spacing: 0.75em)
-    [- I marked the stairs with the answers on the site, door code #text(font: "Fira Mono", size: 8.6pt, weight: 700, F.door).
+    [- I marked the stairs with the answers on the site, code #text(font: "Fira Mono", size: 8.6pt, weight: 700, F.code).
      - I played one game and wrote down my trail.
      - My three guesses were off by #blank(w: 8mm), #blank(w: 8mm) and #blank(w: 8mm).]
     v(1.6mm)
     grid(columns: (auto, auto, 1fr), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 18mm, h: 15mm), chop(F.door, r: 11.6mm),
+      window(F.no, w: 18mm, h: 15mm), chop(F.code, r: 11.6mm),
       text(size: 9pt)[*Colour your window*, here and on the block at the front. Then get the chop. \ Date #blank(w: 24mm)])
   },
   {
@@ -450,7 +450,7 @@ In pencil, add one staircase and one chute of your own to the board. Write the t
 ]
 
 #let key = keyplan(
-  doors-note: [The other five open in \#02-01, \#02-03 and \#02-04. The floor shows all ten.],
+  doors-note: [The other five open in \#02-01, \#02-03 and \#02-04. The level shows all ten.],
   side: {
     kp([Time], [two lessons and one homework])[
       + Lesson: Agak-agak, one game, both listings, Landing 1.

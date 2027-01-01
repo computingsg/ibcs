@@ -1,0 +1,2221 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A1.3.5",
+ "door": "A1-0305",
+ "block": "A1",
+ "floor": 3,
+ "flat": 5,
+ "title": "Multitasking, resource contention and deadlock",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  22,
+  27
+ ],
+ "goals": [
+  "say what multitasking gains, and what it costs",
+  "tell resource contention, starvation and deadlock apart",
+  "find a deadlock in a drawing or in a list",
+  "break each of the four conditions of a deadlock"
+ ],
+ "can": [
+  "explain multitasking",
+  "tell three waits apart",
+  "find a ring",
+  "break a condition"
+ ],
+ "marks": {
+  "stairs": 47,
+  "doors": 9,
+  "letters": 3,
+  "flat": 59
+ },
+ "next": "A1.3.6",
+ "agak": [
+  {
+   "say": "The orders that end with two banners",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 2,
+       "u": "of 4",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "A1 and A1, or B1 and B1: one team gets both things. In the other two orders, each team gets one."
+  },
+  {
+   "say": "When two stuck teams are free again",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "after a minute",
+        "at noon",
+        "when the desk closes",
+        "never"
+       ],
+       "a": [
+        3
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "Each team waits for the other one, so nothing changes, however long they wait."
+  }
+ ],
+ "turn": [
+  {
+   "say": "B1 has both things, and A1 waits for the tape",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "the tape is with team",
+       "o": [
+        "A1",
+        "B1"
+       ],
+       "a": [
+        1
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "A1 waits for it. Who has it?"
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "the wait of A1",
+       "o": [
+        "ends",
+        "never ends"
+       ],
+       "a": [
+        0
+       ],
+       "t": [
+        {
+         "v": 1,
+         "say": "Does the other team wait for anything?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "B1 waits for nothing. It makes its banner and brings both things back."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 23,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The three rows",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "A1, B1: A1 has",
+         "o": [
+          "nothing",
+          "only the tape",
+          "only the scissors",
+          "both things"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "A1 has had one turn. How many things does a team take in one turn?"
+          },
+          {
+           "v": 2,
+           "say": "What does A1 take first in round 2?"
+          },
+          {
+           "v": 0,
+           "say": "A1 had the first turn. Was its thing still there?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "A1, B1: B1 has",
+         "o": [
+          "nothing",
+          "only the tape",
+          "only the scissors",
+          "both things"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "There is one tape, and somebody had a turn before B1."
+          },
+          {
+           "v": 2,
+           "say": "What does B1 take first in round 2?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "A1, B1: who waits",
+         "o": [
+          "nobody",
+          "A1, for the tape",
+          "A1, for the scissors",
+          "B1, for the tape",
+          "B1, for the scissors"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "B1 had a turn. Did it get what it wanted?"
+          },
+          {
+           "v": 4,
+           "say": "What does B1 take first in round 2?"
+          },
+          {
+           "v": 2,
+           "say": "A1 has had no second turn yet, so it has not asked for more."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "A1, B1: banners at noon",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Play on. What does a team do with its things when its banner is made?"
+          },
+          {
+           "v": 0,
+           "say": "Play on. Who can go on with the next turn?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "B1, A1: A1 has",
+         "o": [
+          "nothing",
+          "only the tape",
+          "only the scissors",
+          "both things"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "There is one tape, and somebody had a turn before A1."
+          },
+          {
+           "v": 2,
+           "say": "What does A1 take first in round 2?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "B1, A1: B1 has",
+         "o": [
+          "nothing",
+          "only the tape",
+          "only the scissors",
+          "both things"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "B1 has had one turn. How many things does a team take in one turn?"
+          },
+          {
+           "v": 2,
+           "say": "What does B1 take first in round 2?"
+          },
+          {
+           "v": 0,
+           "say": "B1 had the first turn. Was its thing still there?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "B1, A1: who waits",
+         "o": [
+          "nobody",
+          "A1, for the tape",
+          "A1, for the scissors",
+          "B1, for the tape",
+          "B1, for the scissors"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A1 had a turn. Did it get what it wanted?"
+          },
+          {
+           "v": 2,
+           "say": "What does A1 take first in round 2?"
+          },
+          {
+           "v": 4,
+           "say": "B1 has had no second turn yet, so it has not asked for more."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "B1, A1: banners at noon",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Play on. What does a team do with its things when its banner is made?"
+          },
+          {
+           "v": 0,
+           "say": "Play on. Who can go on with the next turn?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "B1, B1: A1 has",
+         "o": [
+          "nothing",
+          "only the tape",
+          "only the scissors",
+          "both things"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Who had the two turns?"
+          },
+          {
+           "v": 2,
+           "say": "Who had the two turns?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "B1, B1: B1 has",
+         "o": [
+          "nothing",
+          "only the tape",
+          "only the scissors",
+          "both things"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "How many turns has B1 had?"
+          },
+          {
+           "v": 2,
+           "say": "What did B1 take with the first of its turns?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "B1, B1: who waits",
+         "o": [
+          "nobody",
+          "A1, for the tape",
+          "A1, for the scissors",
+          "B1, for the tape",
+          "B1, for the scissors"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "When did A1 ask for the tape?"
+          },
+          {
+           "v": 4,
+           "say": "Were the scissors still on the table for the second turn?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "B1, B1: banners at noon",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Play on. What does a team do with its things when its banner is made?"
+          },
+          {
+           "v": 0,
+           "say": "Play on. Who can go on with the next turn?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "turns",
+        "A1 has",
+        "B1 has",
+        "who waits"
+       ],
+       "rows": [
+        [
+         "A1, A1",
+         "both things",
+         "nothing",
+         "nobody"
+        ],
+        [
+         "A1, B1",
+         "only the tape",
+         "nothing",
+         "B1, for the tape"
+        ],
+        [
+         "B1, A1",
+         "nothing",
+         "only the tape",
+         "A1, for the tape"
+        ],
+        [
+         "B1, B1",
+         "nothing",
+         "both things",
+         "nobody"
+        ]
+       ]
+      }
+     ],
+     "why": "In no order does a team wait for somebody who waits as well, so both banners are always made.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Why a team with the scissors never waits",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It took the tape first, so it has everything that it needs."
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "who takes what first",
+   "keeps": "two teams and two things"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 23,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The kind of wait on each day",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Monday",
+         "o": [
+          "contention",
+          "starvation",
+          "deadlock"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Monday: does anybody else take the microphone when Q has recorded its speech?"
+          },
+          {
+           "v": 2,
+           "say": "Monday: does Q wait for anything?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Tuesday",
+         "o": [
+          "contention",
+          "starvation",
+          "deadlock"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Tuesday: who could give something back first? Can this program go on?"
+          },
+          {
+           "v": 1,
+           "say": "Tuesday: draw all four arrows, and follow them from P."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Wednesday",
+         "o": [
+          "contention",
+          "starvation",
+          "deadlock"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Wednesday: the loudspeakers come free. Who gets them, each time?"
+          },
+          {
+           "v": 2,
+           "say": "Wednesday: do R, S and T wait for something that P has?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "On Tuesday the arrows run from P to the loudspeakers, to Q, to the microphone and back to P."
+    },
+    {
+     "say": "What is different for the other programs",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Tuesday:** Q is stuck as well: it waits for P."
+      },
+      {
+       "pt": "**Wednesday:** The others go on. R, S and T get the loudspeakers again and again."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the wait",
+   "keeps": "program P, which has to wait"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 24,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The first three turns",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the turns go to",
+         "a": [
+          "A2",
+          "B2",
+          "B4"
+         ],
+         "set": true,
+         "d": "A2, B2 and B4, in any order"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Each team then has the thing that it takes first, and the next one is gone.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Who waits for whom",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "A2 waits for",
+         "o": [
+          "A2",
+          "B2",
+          "B4"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Which thing does A2 need next, and who has it?"
+          },
+          {
+           "v": 0,
+           "say": "A team does not wait for itself."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "B2 waits for",
+         "o": [
+          "A2",
+          "B2",
+          "B4"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which thing does B2 need next, and who has it?"
+          },
+          {
+           "v": 1,
+           "say": "A team does not wait for itself."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "B4 waits for",
+         "o": [
+          "A2",
+          "B2",
+          "B4"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which thing does B4 need next, and who has it?"
+          },
+          {
+           "v": 2,
+           "say": "A team does not wait for itself."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "B2 has the scissors, B4 has the marker, and A2 has the tape.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "One team turns its order round",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "your choice",
+         "o": [
+          "A2: the scissors first",
+          "A2: the marker first",
+          "B2: the marker first",
+          "B2: the scissors first",
+          "B4: the tape first",
+          "B4: the scissors first"
+         ],
+         "a": [
+          0,
+          2,
+          4
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which two things does A2 need?"
+          },
+          {
+           "v": 3,
+           "say": "That is the order that B2 has now."
+          },
+          {
+           "v": 5,
+           "say": "Which two things does B4 need?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Two teams now want the same thing first. One of them waits with empty hands, so nobody waits for it, and the ring is open."
+      }
+     ],
+     "p": "c",
+     "why": "Each of the three teams will do. In the model, no order of the turns gets stuck after any of these changes.",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the number of teams",
+   "keeps": "one of each thing, taken in turns",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 24,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Plan B, row by row",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "A4: dots",
+         "a": 2,
+         "t": [
+          {
+           "v": 8,
+           "say": "A4: in plan B, a team need not wait until the painting is done."
+          },
+          {
+           "v": 0,
+           "say": "A4: who has the tape and the scissors in minute 1?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "A4: last minute with a P",
+         "a": 10,
+         "t": [
+          {
+           "v": 8,
+           "say": "A4: the minutes with a dot count as well."
+          },
+          {
+           "v": 16,
+           "say": "A4: in plan B, a team need not wait until the painting is done."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "B3: dots",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "B3: who has the tape and the scissors in minute 3?"
+          },
+          {
+           "v": 10,
+           "say": "B3: what has to be free before it begins?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "B3: last minute with a P",
+         "a": 12,
+         "t": [
+          {
+           "v": 8,
+           "say": "B3: the minutes with a dot count as well."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "B4: dots",
+         "a": 6,
+         "t": [
+          {
+           "v": 4,
+           "say": "B4: who has the tape and the scissors in minute 5?"
+          },
+          {
+           "v": 2,
+           "say": "B4: how many teams are before it?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "B4: last minute with a P",
+         "a": 14,
+         "t": [
+          {
+           "v": 8,
+           "say": "B4: the minutes with a dot count as well."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "from minute 1"
+       ],
+       "rows": [
+        [
+         "A3",
+         "T T P P P P P P"
+        ],
+        [
+         "A4",
+         "· · T T P P P P P P"
+        ],
+        [
+         "B3",
+         "· · · · T T P P P P P P"
+        ],
+        [
+         "B4",
+         "· · · · · · T T P P P P P P"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "When all four banners are ready",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "plan B",
+         "a": 14,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 8,
+           "say": "Plan B: that is the first banner. Which one is ready last?"
+          },
+          {
+           "v": 32,
+           "say": "Plan B: do the teams paint one after another?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "plan A",
+         "a": 32,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 8,
+           "say": "Plan A: that is one banner."
+          },
+          {
+           "v": 24,
+           "say": "Plan A: that counts the painting alone."
+          },
+          {
+           "v": 14,
+           "say": "Plan A: when may the next team begin?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Plan B: the last team waits 6 minutes, and then it needs 8. Plan A: 4 × (2 + 6)."
+    },
+    {
+     "say": "What the processor does while a process waits",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "in plan A, it",
+         "o": [
+          "stands idle",
+          "works for another process",
+          "fetches the data for the storage"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Plan A: may another team begin in that time?"
+          },
+          {
+           "v": 2,
+           "say": "Plan A: the storage finds the data by itself. What is there for the processor to do?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "in plan B, it",
+         "o": [
+          "stands idle",
+          "works for another process",
+          "fetches the data for the storage"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Plan B: what does the next team do while the first one paints?"
+          },
+          {
+           "v": 2,
+           "say": "Plan B: the storage finds the data by itself. What does the next team do in the meantime?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "This is what multitasking gains: the work of one process fills the waits of another."
+    }
+   ],
+   "tag": "the plan",
+   "keeps": "four banners, one table"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 24,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The condition that each card breaks",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "card 1 breaks",
+         "o": [
+          "mutual exclusion",
+          "hold and wait",
+          "no pre-emption",
+          "circular wait"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Card 1: can two teams now use the scissors at the same time?"
+          },
+          {
+           "v": 2,
+           "say": "Card 1: does anybody take a thing out of a team’s hands?"
+          },
+          {
+           "v": 3,
+           "say": "Card 1: look at one team alone. What does it have in its hands while it waits?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "card 2 breaks",
+         "o": [
+          "mutual exclusion",
+          "hold and wait",
+          "no pre-emption",
+          "circular wait"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Card 2: can two teams now use the scissors at the same time?"
+          },
+          {
+           "v": 1,
+           "say": "Card 2: a team may still keep its tape while it waits. What does the desk do then?"
+          },
+          {
+           "v": 3,
+           "say": "Card 2: a ring can still form. What does the desk do about it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "card 3 breaks",
+         "o": [
+          "mutual exclusion",
+          "hold and wait",
+          "no pre-emption",
+          "circular wait"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Card 3: does a team still have to get the scissors for itself?"
+          },
+          {
+           "v": 2,
+           "say": "Card 3: does the desk take the scissors from a team?"
+          },
+          {
+           "v": 3,
+           "say": "Card 3: is there still an order of taking here?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "card 4 breaks",
+         "o": [
+          "mutual exclusion",
+          "hold and wait",
+          "no pre-emption",
+          "circular wait"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Card 4: can two teams now use the scissors at the same time?"
+          },
+          {
+           "v": 1,
+           "say": "Card 4: may a team with the tape still wait for the scissors?"
+          },
+          {
+           "v": 2,
+           "say": "Card 4: does the desk take anything back?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Four computers",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "P follows card",
+         "o": [
+          "1",
+          "2",
+          "3",
+          "4"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "P: does a program ask for several things here?"
+          },
+          {
+           "v": 1,
+           "say": "P: is the printer taken away from a program?"
+          },
+          {
+           "v": 3,
+           "say": "P: is there an order of taking here?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Q follows card",
+         "o": [
+          "1",
+          "2",
+          "3",
+          "4"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Q: is a file taken away from a program?"
+          },
+          {
+           "v": 2,
+           "say": "Q: does somebody else do the work for the program?"
+          },
+          {
+           "v": 3,
+           "say": "Q: does the program open one file after the other?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "R follows card",
+         "o": [
+          "1",
+          "2",
+          "3",
+          "4"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "R: does a program lock all its accounts in one step?"
+          },
+          {
+           "v": 1,
+           "say": "R: is an account taken away from a program?"
+          },
+          {
+           "v": 2,
+           "say": "R: does somebody else do the work for the program?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "S follows card",
+         "o": [
+          "1",
+          "2",
+          "3",
+          "4"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "S: does the app ask for several things here?"
+          },
+          {
+           "v": 2,
+           "say": "S: can both apps use the camera at the same time?"
+          },
+          {
+           "v": 3,
+           "say": "S: is there an order of taking here?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the rule of the desk",
+   "keeps": "many teams, one of each thing"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Predict",
+   "marks": 2,
+   "page": 25,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Why no banner is made",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "They take, look, put back and count at the same moments. So each of them finds the other thing gone, every time."
+      }
+     ],
+     "p": "a",
+     "why": "It is called a livelock: both teams are busy, and neither gets anywhere."
+    },
+    {
+     "say": "The card, mended",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Count to a number that you choose at random, and choose a new one each time."
+      }
+     ],
+     "p": "b",
+     "why": "Sooner or later the two counts differ, and one team finds both things on the table."
+    }
+   ],
+   "tag": "the manners",
+   "keeps": "two teams in opposite orders"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Translate",
+   "marks": 5,
+   "page": 25,
+   "can": [
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The ring",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the three processes, in any order",
+         "a": [
+          "backup",
+          "gallery",
+          "mail"
+         ],
+         "set": true
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the same three, so that each one waits for the next",
+         "a": [
+          "backup",
+          "gallery",
+          "mail"
+         ],
+         "or": [
+          [
+           "gallery",
+           "mail",
+           "backup"
+          ],
+          [
+           "mail",
+           "backup",
+           "gallery"
+          ]
+         ],
+         "d": "backup, gallery, mail. You may begin with any of the three",
+         "t": [
+          {
+           "v": [
+            "backup",
+            "mail",
+            "gallery"
+           ],
+           "say": "The right three, but the other way round. Who has the file that the first one waits for?"
+          },
+          {
+           "v": [
+            "mail",
+            "gallery",
+            "backup"
+           ],
+           "say": "The right three, but the other way round. Who has the file that the first one waits for?"
+          },
+          {
+           "v": [
+            "gallery",
+            "backup",
+            "mail"
+           ],
+           "say": "The right three, but the other way round. Who has the file that the first one waits for?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The backup waits for the photos, which the gallery has. The gallery waits for the contacts, which the mail has. The mail waits for the calendar, which the backup has.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Stuck for ever, and not in the ring",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the process",
+         "o": [
+          "backup",
+          "clock",
+          "gallery",
+          "mail",
+          "reminders",
+          "search"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Does the clock wait for anything?"
+          },
+          {
+           "v": 4,
+           "say": "Who has the file that reminders waits for? Can that one go on?"
+          },
+          {
+           "v": 0,
+           "say": "Follow the arrows from this process, one after another. Where do you come back to?"
+          },
+          {
+           "v": 2,
+           "say": "Follow the arrows from this process, one after another. Where do you come back to?"
+          },
+          {
+           "v": 3,
+           "say": "Follow the arrows from this process, one after another. Where do you come back to?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "It waits for the photos. The gallery, which has them, is stuck in the ring.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Waits, and the wait will end",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the process",
+         "o": [
+          "backup",
+          "clock",
+          "gallery",
+          "mail",
+          "reminders",
+          "search"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Does the clock wait for anything?"
+          },
+          {
+           "v": 5,
+           "say": "Who has the file that this process waits for? Can that one go on?"
+          },
+          {
+           "v": 0,
+           "say": "Who has the file that this process waits for? Can that one go on?"
+          },
+          {
+           "v": 2,
+           "say": "Who has the file that this process waits for? Can that one go on?"
+          },
+          {
+           "v": 3,
+           "say": "Who has the file that this process waits for? Can that one go on?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "It waits for the alarms. The clock, which has them, waits for nothing.",
+     "can": [
+      1,
+      2
+     ]
+    },
+    {
+     "say": "Why ending that process does not help",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Nobody waits for what this process has. The ring stays as it is."
+      }
+     ],
+     "p": "d",
+     "can": [
+      2,
+      3
+     ]
+    }
+   ],
+   "tag": "the picture",
+   "keeps": "who has what, and who waits"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Compare",
+   "marks": 4,
+   "page": 25,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Why neither process notices",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Each process knows only that its own request has not been answered yet. It cannot see what the other one waits for."
+      }
+     ],
+     "p": "a",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "An advantage of each",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**At every wait:** a ring is found at once, so nobody waits for long in vain."
+      },
+      {
+       "pt": "**Once a minute:** it takes less time of the processor."
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "What may be lost",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Work that was not saved yet, or a file that is changed only halfway."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "from the table to the computer",
+   "keeps": "a ring that somebody must break"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 25,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "An order that ends in a deadlock",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the four steps",
+         "a": [
+          "P",
+          "R",
+          "Q",
+          "S"
+         ],
+         "or": [
+          [
+           "P",
+           "R",
+           "S",
+           "Q"
+          ],
+          [
+           "R",
+           "P",
+           "Q",
+           "S"
+          ],
+          [
+           "R",
+           "P",
+           "S",
+           "Q"
+          ]
+         ],
+         "d": "P and R first, in any order, and then Q and S, in any order",
+         "t": [
+          {
+           "v": [
+            "P",
+            "Q",
+            "R",
+            "S"
+           ],
+           "say": "After Q, the process add has both files. So it can finish."
+          },
+          {
+           "v": [
+            "R",
+            "S",
+            "P",
+            "Q"
+           ],
+           "say": "After S, the process delete has both files. So it can finish."
+          },
+          {
+           "v": [
+            "Q",
+            "S",
+            "P",
+            "R"
+           ],
+           "say": "A process asks for its second file only after it has locked its first one."
+          },
+          {
+           "v": [
+            "Q",
+            "P",
+            "R",
+            "S"
+           ],
+           "say": "A process asks for its second file only after it has locked its first one."
+          },
+          {
+           "v": [
+            "S",
+            "R",
+            "P",
+            "Q"
+           ],
+           "say": "A process asks for its second file only after it has locked its first one."
+          },
+          {
+           "v": [
+            "S",
+            "Q",
+            "R",
+            "P"
+           ],
+           "say": "A process asks for its second file only after it has locked its first one."
+          },
+          {
+           "v": [
+            "Q",
+            "P",
+            "S",
+            "R"
+           ],
+           "say": "A process asks for its second file only after it has locked its first one."
+          },
+          {
+           "v": [
+            "S",
+            "R",
+            "Q",
+            "P"
+           ],
+           "say": "A process asks for its second file only after it has locked its first one."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "After P and R, each process has one file. Then each asks for the file that the other one has.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Why 1,000 good runs are no proof",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Whether they get stuck depends on the moment at which the operating system switches from one process to the other."
+      },
+      {
+       "pt": "The 1,000 runs may never have met the bad order. It can still come, on another day or another phone."
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The app, mended",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the change",
+         "o": [
+          "add locks the names first",
+          "add and delete both turn their order round",
+          "delete locks the recordings first",
+          "delete unlocks the names sooner, after it has both"
+         ],
+         "a": [
+          0,
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Write down the two new orders. Are they still opposite?"
+          },
+          {
+           "v": 3,
+           "say": "Does the process ever get both, when it is stuck?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Either change will do. Both processes then lock the files in the same order.",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the proof",
+   "keeps": "two processes and two files"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 26,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Who waits for whom",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "car 1 waits for car",
+         "a": 2,
+         "t": [
+          {
+           "v": 4,
+           "say": "Which place does car 1 need next? Who stands there?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "car 2 waits for car",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "Which place does car 2 need next? Who stands there?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "car 3 waits for car",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "Which place does car 3 need next? Who stands there?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "car 4 waits for car",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "Which place does car 4 need next? Who stands there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Hold and wait, for a car",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It keeps the place where it stands, and waits for the place in front of it."
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Why the yellow box lets no ring form",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A car drives into the box only when its way out is free. So no car stands in the box and waits."
+      }
+     ],
+     "p": "c",
+     "why": "The rule has a price: the box stands empty for a while, and fewer cars get through.",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the setting",
+   "keeps": "what only one can have at a time"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 9,
+   "page": 26,
+   "can": [
+    0,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Multitasking in this device",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Several processes are under way at the same time, such as one that copies and one that checks the colours."
+      },
+      {
+       "pt": "They share the processor and the two units of the printer, and the operating system switches between them."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "How the two processes end in a deadlock",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "The copying process has the scanner and waits for the printing unit."
+      },
+      {
+       "pt": "The colour check has the printing unit and waits for the scanner."
+      },
+      {
+       "pt": "Neither gives back what it has, so each waits for the other for ever."
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The two mends",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**A gain or a cost of mend 1.** With one order for all, no ring can form, so there is never a deadlock. But a process takes the printing unit long before it prints, and the others wait for a unit that nobody uses."
+      },
+      {
+       "pt": "**A gain or a cost of mend 2.** The programs stay as they are, and a deadlock ends without anybody’s help. But five minutes and the pages so far are lost, and a process that only waits for a long job may be ended for nothing."
+      },
+      {
+       "pt": "**One more of these,** so that one of the two mends has its gain and its cost."
+      },
+      {
+       "pt": "**A choice with a reason.** For example: mend 1, because there are only two units, and a deadlock that cannot happen costs nobody any copies."
+      }
+     ],
+     "p": "c",
+     "why": "The other choice earns the mark as well, if your own points lead to it.",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 27,
+   "parts": [
+    {
+     "say": "The arrows, from the urgent task",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the second task",
+         "o": [
+          "long",
+          "urgent",
+          "weather"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Who has the lock?"
+          },
+          {
+           "v": 1,
+           "say": "This is where the arrows begin. Who has the lock?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the third ones",
+         "o": [
+          "long",
+          "urgent",
+          "weather"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Who uses the processor in the meantime?"
+          },
+          {
+           "v": 2,
+           "say": "Who uses the processor in the meantime?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a deadlock?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does the last one in this row wait for anything?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The arrows stop at the long tasks, which wait for nothing. So there is no ring."
+    },
+    {
+     "say": "Why the repair helps",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The long tasks can no longer go before it. It finishes soon and gives the lock back, and the urgent task goes on."
+      }
+     ],
+     "p": "b"
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 27,
+   "parts": [
+    {
+     "say": "The wait of the nurse",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It ends when the first car leaves the charger.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the kind of wait",
+         "o": [
+          "contention",
+          "starvation",
+          "deadlock"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Do other cars go before the nurse again and again?"
+          },
+          {
+           "v": 2,
+           "say": "Does the sleeping driver wait for the nurse?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The fee, and a fairer rule",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Whom it treats badly.** People who plug in late and sleep at night. They cannot move the car at one in the morning."
+      },
+      {
+       "pt": "**A rule that looks after both.** For example: no fee from midnight to six, but a driver who leaves the car there longer pays. Or a fee only when somebody else is in the queue."
+      }
+     ],
+     "p": "b"
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 27,
+   "parts": [
+    {
+     "say": "The moment when nobody can eat",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Each friend has one chopstick, the left one, and waits for the one that the neighbour has."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Four friends at the table",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Four friends have at most four single chopsticks, so one of the five is free."
+      },
+      {
+       "pt": "It lies at the right hand of a friend who has the left one already. This friend can take it and eat."
+      }
+     ],
+     "p": "b"
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "If nobody moves for a minute, it is a deadlock.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It may be an ordinary wait. It is a deadlock only if the waits form a ring."
+    }
+   ]
+  },
+  {
+   "say": "A faster processor prevents deadlocks.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Speed does not change who has what and who waits for what. Only a broken condition prevents a deadlock."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A3.3.6",
+   "label": "Blk 3 #03-06 · Transactions and ACID",
+   "marks": 1,
+   "page": 27,
+   "parts": [
+    {
+     "say": "The changes of the booking that is ended",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "They are undone, as if the booking had never begun."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B1.1.4",
+   "label": "Playground 4 · Tracing flowcharts",
+   "marks": 1,
+   "page": 27,
+   "parts": [
+    {
+     "say": "What an arrow says in a flowchart",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It says which step comes next. In this flat, an arrow says who has a thing, or who waits for it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A1.3.3",
+   "label": "#03-03 · Scheduling",
+   "marks": 1,
+   "page": 27,
+   "parts": [
+    {
+     "say": "The wait that a rising priority cures",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the kind of wait",
+         "o": [
+          "contention",
+          "starvation",
+          "deadlock"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "This wait ends without any cure."
+          },
+          {
+           "v": 2,
+           "say": "With a higher priority, would somebody give up what this process waits for?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "In the end, the process that waits has the highest priority of all, and its turn comes."
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

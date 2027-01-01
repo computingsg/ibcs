@@ -1,0 +1,2649 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A1.4.1",
+ "door": "A1-0401",
+ "block": "A1",
+ "floor": 4,
+ "flat": 1,
+ "title": "Interpreters, compilers, JIT and bytecode",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  4,
+  9
+ ],
+ "goals": [
+  "play one page in four ways of translating, and count the time",
+  "say when each kind of mistake is found, and by whom",
+  "say which translation runs on which machine",
+  "choose a way of translating for a product, and defend it"
+ ],
+ "can": [
+  "count what a way costs",
+  "say when faults show",
+  "say what runs where",
+  "choose and defend"
+ ],
+ "marks": {
+  "stairs": 59,
+  "doors": 10,
+  "letters": 3,
+  "flat": 72
+ },
+ "next": "A1.4",
+ "agak": [
+  {
+   "say": "The interpreter of way A speaks",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 11,
+       "u": "times",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "The players do 11 lines, and each of them is said when it is needed."
+  },
+  {
+   "say": "The translator of way B writes",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 5,
+       "u": "lines",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "Every line of the page once, however often the players come back to it."
+  },
+  {
+   "say": "Sooner done on the day",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "way A",
+        "way C"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "Only just: 33 cells against 36. With three potatoes the cards come too late to help."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Two potatoes",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "way A says",
+       "a": 8,
+       "u": "lines",
+       "t": [
+        {
+         "v": 11,
+         "say": "That is for three potatoes."
+        },
+        {
+         "v": 5,
+         "say": "Way A: is a line said only the first time?"
+        },
+        {
+         "v": 6,
+         "say": "Way A: lines 1 and 5 are said as well."
+        },
+        {
+         "v": 10,
+         "say": "Way A: which lines come back, and which ones do not?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "way C writes",
+       "a": 3,
+       "u": "cards",
+       "t": [
+        {
+         "v": 5,
+         "say": "Way C: which lines come a second time?"
+        },
+        {
+         "v": 8,
+         "say": "Way C: which lines come a second time?"
+        },
+        {
+         "v": 6,
+         "say": "Way C: is a line written each time that it comes?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "each card is needed",
+       "a": 0,
+       "u": "times more",
+       "t": [
+        {
+         "v": 1,
+         "say": "The card is written when the line comes for the second time. Does the line come back after that?"
+        },
+        {
+         "v": 2,
+         "say": "The card is written when the line comes for the second time. Does the line come back after that?"
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "sooner done on the day",
+       "o": [
+        "way A",
+        "way C"
+       ],
+       "a": [
+        0
+       ],
+       "t": [
+        {
+         "v": 1,
+         "say": "What does a card cost, and how often is it read after that?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Way A takes 24 cells. Way C takes 33, and nobody reads a card a second time."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 5,
+   "page": 5,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The table for ten potatoes",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines done, the same in all three ways",
+         "a": 32,
+         "t": [
+          {
+           "v": 30,
+           "say": "Lines done: lines 1 and 5 are done as well."
+          },
+          {
+           "v": 11,
+           "say": "Lines done: that is for three potatoes."
+          },
+          {
+           "v": 50,
+           "say": "Lines done: lines 1 and 5 do not come back."
+          },
+          {
+           "v": 33,
+           "say": "Lines done: what does line 4 say when the last potato is in the basket?"
+          },
+          {
+           "v": 35,
+           "say": "Lines done: does the loop run once more after the last potato?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "A: lines said",
+         "a": 32,
+         "t": [
+          {
+           "v": 5,
+           "say": "A, lines said: is a line said only the first time?"
+          },
+          {
+           "v": 11,
+           "say": "A, lines said: that is for three potatoes."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "A: lines written",
+         "a": 0,
+         "t": [
+          {
+           "v": 5,
+           "say": "A, lines written: who writes in way A?"
+          },
+          {
+           "v": 3,
+           "say": "A, lines written: who writes in way A?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "A: cells on the day",
+         "a": 96,
+         "t": [
+          {
+           "v": 64,
+           "say": "A, cells: that is only the saying. Somebody has to do the lines as well."
+          },
+          {
+           "v": 32,
+           "say": "A, cells: that is only the doing. What does it cost to say a line?"
+          },
+          {
+           "v": 33,
+           "say": "A, cells: that is for three potatoes."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "B: lines said",
+         "a": 0,
+         "t": [
+          {
+           "v": 32,
+           "say": "B, lines said: who speaks in way B?"
+          },
+          {
+           "v": 5,
+           "say": "B, lines said: who speaks in way B?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "B: lines written",
+         "a": 5,
+         "t": [
+          {
+           "v": 0,
+           "say": "B, lines written: the table counts those of the day before as well."
+          },
+          {
+           "v": 32,
+           "say": "B, lines written: does the translator write a line again when it comes back?"
+          },
+          {
+           "v": 3,
+           "say": "B, lines written: what happens to lines 1 and 5?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "B: cells on the day",
+         "a": 32,
+         "t": [
+          {
+           "v": 57,
+           "say": "B, cells: when are the lines written?"
+          },
+          {
+           "v": 11,
+           "say": "B, cells: that is for three potatoes."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "C: lines said",
+         "a": 5,
+         "t": [
+          {
+           "v": 32,
+           "say": "C, lines said: when does the interpreter stop saying a line?"
+          },
+          {
+           "v": 8,
+           "say": "C, lines said: is a line said or written when it comes for the second time?"
+          },
+          {
+           "v": 2,
+           "say": "C, lines said: what happens to lines 2, 3 and 4 in the first round?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "C: lines written",
+         "a": 3,
+         "t": [
+          {
+           "v": 5,
+           "say": "C, lines written: which lines come a second time?"
+          },
+          {
+           "v": 30,
+           "say": "C, lines written: is a line written each time that it comes?"
+          },
+          {
+           "v": 27,
+           "say": "C, lines written: is a line written each time that it comes?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "C: cells on the day",
+         "a": 57,
+         "t": [
+          {
+           "v": 25,
+           "say": "C, cells: that is only the saying and the writing. Somebody has to do the lines as well."
+          },
+          {
+           "v": 42,
+           "say": "C, cells: what does it cost to write the cards?"
+          },
+          {
+           "v": 63,
+           "say": "C, cells: is a line said or written when it comes for the second time?"
+          },
+          {
+           "v": 36,
+           "say": "C, cells: that is for three potatoes."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "ten potatoes",
+        "lines done",
+        "lines said",
+        "lines written, in all",
+        "cells on the day"
+       ],
+       "rows": [
+        [
+         "way A",
+         "32",
+         "32",
+         "0",
+         "96"
+        ],
+        [
+         "way B",
+         "32",
+         "0",
+         "5",
+         "32"
+        ],
+        [
+         "way C",
+         "32",
+         "5",
+         "3",
+         "57"
+        ]
+       ],
+       "stack": true
+      }
+     ],
+     "rule": "One mark for the lines done, and one for the rest of each row."
+    },
+    {
+     "say": "The cards with ten potatoes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "each card is needed",
+         "a": 8,
+         "u": "times more",
+         "t": [
+          {
+           "v": 10,
+           "say": "How often has the line come before its card is there?"
+          },
+          {
+           "v": 9,
+           "say": "The line is done once as its card is written. Count from there."
+          },
+          {
+           "v": 7,
+           "say": "In how many rounds do the players read the cards?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The first time the line is said, and the second time it is written. Then eight rounds are left."
+    }
+   ],
+   "tag": "the loop",
+   "keeps": "the page and its four ways"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "All cells for 10 and for 20 games",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "way A, 10 games",
+         "a": 330,
+         "t": [
+          {
+           "v": 33,
+           "say": "Way A, 10 games: that is one game."
+          },
+          {
+           "v": 110,
+           "say": "Way A, 10 games: that is without the saying."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "way A, 20 games",
+         "a": 660,
+         "t": [
+          {
+           "v": 33,
+           "say": "Way A, 20 games: that is one game."
+          },
+          {
+           "v": 220,
+           "say": "Way A, 20 games: that is without the saying."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "way B, 10 games",
+         "a": 410,
+         "t": [
+          {
+           "v": 3110,
+           "say": "Way B, 10 games: is the book put into English again for each game?"
+          },
+          {
+           "v": 110,
+           "say": "Way B, 10 games: the table has all cells, those of the book as well."
+          },
+          {
+           "v": 311,
+           "say": "Way B, 10 games: that is one game."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "way B, 20 games",
+         "a": 520,
+         "t": [
+          {
+           "v": 6220,
+           "say": "Way B, 20 games: is the book put into English again for each game?"
+          },
+          {
+           "v": 220,
+           "say": "Way B, 20 games: the table has all cells, those of the book as well."
+          },
+          {
+           "v": 820,
+           "say": "Way B, 20 games: is the book put into English twice?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "all cells",
+        "1 game",
+        "10 games",
+        "20 games"
+       ],
+       "rows": [
+        [
+         "way A",
+         "33",
+         "330",
+         "660"
+        ],
+        [
+         "way B, whole book",
+         "311",
+         "410",
+         "520"
+        ]
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The game from which way B is ahead",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "way B needs fewer cells in all from game",
+         "a": 14,
+         "t": [
+          {
+           "v": 13,
+           "say": "Work out both ways for 13 games. Which one has fewer cells?"
+          },
+          {
+           "v": 15,
+           "say": "Is it so one game earlier as well?"
+          },
+          {
+           "v": 10,
+           "say": "Look at your table. Which way has fewer cells after 10 games?"
+          },
+          {
+           "v": 20,
+           "say": "That is so after 20 games. Is it so earlier as well?"
+          },
+          {
+           "v": 11,
+           "say": "Work out both ways for 11 games. Which one has fewer cells?"
+          },
+          {
+           "v": 28,
+           "say": "In each game, way B still has to do the lines. How much does it save?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Way B saves 22 cells in each game, and 300 ÷ 22 is a little more than 13.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Two kinds of program",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "needed only once",
+         "o": [
+          "way A",
+          "way B"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Needed once: how often is the translation used?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "runs all day",
+         "o": [
+          "way A",
+          "way B"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "All day: what does way A do again in every run?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the number of games",
+   "keeps": "three potatoes, ways A and B"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 6,
+   "page": 5,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "When each fault shows",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "fault 1, way A",
+         "o": [
+          "D: it shows the day before",
+          "L: it shows on the day",
+          "N: it does not show at all"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Fault 1, way A: who reads line 5 the day before?"
+          },
+          {
+           "v": 2,
+           "say": "Fault 1, way A: what can the interpreter say at line 5?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "fault 1, way B",
+         "o": [
+          "D: it shows the day before",
+          "L: it shows on the day",
+          "N: it does not show at all"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Fault 1, way B: who reads the German line 5, and when?"
+          },
+          {
+           "v": 2,
+           "say": "Fault 1, way B: who reads the German line 5, and when?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "fault 2, way A",
+         "o": [
+          "D: it shows the day before",
+          "L: it shows on the day",
+          "N: it does not show at all"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Fault 2, way A: does anybody look for spoons the day before?"
+          },
+          {
+           "v": 2,
+           "say": "Fault 2, way A: can the players do line 2 without a spoon?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "fault 2, way B",
+         "o": [
+          "D: it shows the day before",
+          "L: it shows on the day",
+          "N: it does not show at all"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Fault 2, way B: does the translator look at the page or at the court?"
+          },
+          {
+           "v": 2,
+           "say": "Fault 2, way B: can the players do line 2 without a spoon?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "fault 3, way A",
+         "o": [
+          "D: it shows the day before",
+          "L: it shows on the day",
+          "N: it does not show at all"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Fault 3, way A: is anything wrong with the German of the line?"
+          },
+          {
+           "v": 1,
+           "say": "Fault 3, way A: can the line be said and done as it stands?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "fault 3, way B",
+         "o": [
+          "D: it shows the day before",
+          "L: it shows on the day",
+          "N: it does not show at all"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Fault 3, way B: is anything wrong with the German of the line?"
+          },
+          {
+           "v": 1,
+           "say": "Fault 3, way B: can the line be read and done as it stands?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "fault",
+        "1",
+        "2",
+        "3"
+       ],
+       "rows": [
+        [
+         "way A",
+         "L",
+         "L",
+         "N"
+        ],
+        [
+         "way B",
+         "D",
+         "L",
+         "N"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for each fault, in both ways.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Fault 1 in way A",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the game stops after",
+         "a": 30,
+         "u": "cells",
+         "t": [
+          {
+           "v": 33,
+           "say": "That is the whole game. Where does line 5 begin?"
+          },
+          {
+           "v": 32,
+           "say": "Can anybody say line 5?"
+          },
+          {
+           "v": 10,
+           "say": "That is the number of lines before it. What does each of them cost?"
+          },
+          {
+           "v": 12,
+           "say": "How often does the loop run before line 5?"
+          },
+          {
+           "v": 4,
+           "say": "How often does the loop run before line 5?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A page without questions",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "It knows that every line can be read and put into English."
+      },
+      {
+       "pt": "It does not know whether the game can be played on this court, or whether the page says what its author meant."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the faults",
+   "keeps": "three potatoes, ways A and B",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 5,
+   "page": 6,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The week and the Saturday",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the week, way A",
+         "a": 660,
+         "t": [
+          {
+           "v": 33,
+           "say": "The week, way A: that is one try."
+          },
+          {
+           "v": 220,
+           "say": "The week, way A: that is without the saying."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the week, way B",
+         "a": 6220,
+         "t": [
+          {
+           "v": 520,
+           "say": "The week, way B: is the book written only once in this week?"
+          },
+          {
+           "v": 6000,
+           "say": "The week, way B: the games take cells as well."
+          },
+          {
+           "v": 720,
+           "say": "The week, way B: how much of the book is written before each try?"
+          },
+          {
+           "v": 311,
+           "say": "The week, way B: that is one try."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Saturday, way A",
+         "a": 1650,
+         "t": [
+          {
+           "v": 550,
+           "say": "Saturday, way A: that is without the saying."
+          },
+          {
+           "v": 4800,
+           "say": "Saturday, way A: each team has three potatoes."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Saturday, way B",
+         "a": 550,
+         "t": [
+          {
+           "v": 850,
+           "say": "Saturday, way B: is anything written on Saturday?"
+          },
+          {
+           "v": 15550,
+           "say": "Saturday, way B: is anything written on Saturday?"
+          },
+          {
+           "v": 1650,
+           "say": "Saturday, way B: does anybody say the lines?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "all cells",
+        "the week: 20 tries",
+        "Saturday: 50 teams"
+       ],
+       "rows": [
+        [
+         "way A",
+         "660",
+         "1,650"
+        ],
+        [
+         "way B, with the whole book",
+         "6,220",
+         "550"
+        ]
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The better idea of the translator",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "still written before a try",
+         "o": [
+          "the whole book",
+          "the page that has changed",
+          "the line that has changed"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What does the whole book cost?"
+          },
+          {
+           "v": 2,
+           "say": "What does one line cost, and what does the game cost?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Five lines are 25 cells, and the game takes 11.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A year of changes, and then the shop",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The year.** A change can be tried at once, because nothing has to be translated first.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the year",
+         "o": [
+          "interpreted",
+          "compiled"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The year: what has to happen after each change?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The shop.** The program is translated once, and after that every run is quick.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the shop",
+         "o": [
+          "interpreted",
+          "compiled"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The shop: how often does the program change now, and how often does it run?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the page",
+   "keeps": "three potatoes, ways A and B"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Like that also can?",
+   "marks": 5,
+   "page": 6,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The long page",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "never",
+         "a": 1280,
+         "t": [
+          {
+           "v": 640,
+           "say": "Never: what does it cost to say a line?"
+          },
+          {
+           "v": 1920,
+           "say": "Never: count only the saying and the writing."
+          },
+          {
+           "v": 1200,
+           "say": "Never: the lines that come once are said as well."
+          },
+          {
+           "v": 80,
+           "say": "Never: the lines that come back are said as well."
+          },
+          {
+           "v": 86,
+           "say": "Never: how often are the 3 lines said?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the first time",
+         "a": 215,
+         "t": [
+          {
+           "v": 3200,
+           "say": "The first time: is a line written again when it comes back?"
+          },
+          {
+           "v": 200,
+           "say": "The first time: the lines that come back are written as well."
+          },
+          {
+           "v": 15,
+           "say": "The first time: the lines that come once are written as well."
+          },
+          {
+           "v": 301,
+           "say": "The first time: is a line said as well when it is written?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the second time",
+         "a": 101,
+         "t": [
+          {
+           "v": 95,
+           "say": "The second time: what happens when the 3 lines come for the first time?"
+          },
+          {
+           "v": 86,
+           "say": "The second time: what does it cost to write the cards?"
+          },
+          {
+           "v": 107,
+           "say": "The second time: is a line said as well when it is written?"
+          },
+          {
+           "v": 215,
+           "say": "The second time: do the lines that come once go on a card?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "a line goes on a card",
+        "a long page"
+       ],
+       "rows": [
+        [
+         "never",
+         "1,280"
+        ],
+        [
+         "the first time",
+         "215"
+        ],
+        [
+         "the second time",
+         "101"
+        ]
+       ]
+      }
+     ],
+     "why": "640 lines at 2 cells, 43 lines at 5 cells, and 43 × 2 + 3 × 5.",
+     "rule": "One mark for the first two numbers, and one for the third.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The best rule for each page",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "three potatoes",
+         "o": [
+          "never",
+          "the first time",
+          "the second time"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Three potatoes: which of the three numbers is the smallest?"
+          },
+          {
+           "v": 2,
+           "say": "Three potatoes: which of the three numbers is the smallest?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the long page",
+         "o": [
+          "never",
+          "the first time",
+          "the second time"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The long page: which of your three numbers is the smallest?"
+          },
+          {
+           "v": 1,
+           "say": "The long page: which of your three numbers is the smallest?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "What a JIT compiler would lose",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Every part the first time.** Time would be lost on compiling parts that run only once, so the program would start slowly."
+      },
+      {
+       "pt": "**Nothing at all.** Parts that run often would be interpreted again each time, so the program would stay slow."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the rule",
+   "keeps": "say 2, write 5"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The way behind each message",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the first message",
+         "o": [
+          "way A",
+          "way B",
+          "way C",
+          "way D"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The first message: does way A put anything on paper?"
+          },
+          {
+           "v": 2,
+           "say": "The first message: when does a line go on paper in way C?"
+          },
+          {
+           "v": 3,
+           "say": "The first message: is reading enough in way D?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the second message",
+         "o": [
+          "way A",
+          "way B",
+          "way C",
+          "way D"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The second message: who speaks in way A?"
+          },
+          {
+           "v": 1,
+           "say": "The second message: what is there to look up in way B?"
+          },
+          {
+           "v": 2,
+           "say": "The second message: who writes in way C?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the third message",
+         "o": [
+          "way A",
+          "way B",
+          "way C",
+          "way D"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The third message: who speaks in way B?"
+          },
+          {
+           "v": 2,
+           "say": "The third message: how often is a line said in way C?"
+          },
+          {
+           "v": 3,
+           "say": "The third message: who speaks in way D?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the fourth message",
+         "o": [
+          "way A",
+          "way B",
+          "way C",
+          "way D"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The fourth message: what is there to read in way A?"
+          },
+          {
+           "v": 1,
+           "say": "The fourth message: are the first rounds slower in way B?"
+          },
+          {
+           "v": 3,
+           "say": "The fourth message: are the first rounds slower in way D?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The map on a web page",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Just-in-time compilation.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the way",
+         "o": [
+          "way A",
+          "way B",
+          "way C",
+          "way D"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does way A get quicker after a while?"
+          },
+          {
+           "v": 1,
+           "say": "Does way B begin slowly?"
+          },
+          {
+           "v": 3,
+           "say": "Does way D get quicker after a while?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "At first the browser interprets the program of the page. The part that draws the map runs often, so it is compiled into machine code."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "backwards",
+   "keeps": "the four ways"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 6,
+   "page": 7,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The four packs",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "pack P",
+         "o": [
+          "Osaka can play",
+          "Osaka cannot play"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Pack P: who in Osaka reads English?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "pack Q",
+         "o": [
+          "Osaka can play",
+          "Osaka cannot play"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Pack Q: do the players have to read the German page themselves?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "pack R",
+         "o": [
+          "Osaka can play",
+          "Osaka cannot play"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Pack R: everybody sees the drawings. Who can read the key?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "pack S",
+         "o": [
+          "Osaka can play",
+          "Osaka cannot play"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Pack S: who can read the key?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for P and Q, and one for R and S."
+    },
+    {
+     "say": "The four programs for a laptop",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "pack P is like program",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Pack P: is that the page as its author wrote it?"
+          },
+          {
+           "v": 3,
+           "say": "Pack P: is there a key in the pack?"
+          },
+          {
+           "v": 4,
+           "say": "Pack P: is there a key in the pack?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "pack Q is like program",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Pack Q: is that the page as its author wrote it, or a translation?"
+          },
+          {
+           "v": 3,
+           "say": "Pack Q: is that the page as its author wrote it, or a translation?"
+          },
+          {
+           "v": 4,
+           "say": "Pack Q: is that the page as its author wrote it, or a translation?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "pack R is like program",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Pack R: for whom is the key written?"
+          },
+          {
+           "v": 1,
+           "say": "Pack R: are the drawings what the author wrote?"
+          },
+          {
+           "v": 2,
+           "say": "Pack R: can anybody play from the drawings without a key?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "pack S is like program",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Pack S: for whom is the key written?"
+          },
+          {
+           "v": 1,
+           "say": "Pack S: are the drawings what the author wrote?"
+          },
+          {
+           "v": 2,
+           "say": "Pack S: can anybody play from the drawings without a key?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "One more country",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "way B: in Thai",
+         "o": [
+          "the whole page again",
+          "only the key",
+          "nothing, it works as it is"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Way B: is there a key in way B?"
+          },
+          {
+           "v": 2,
+           "say": "Way B: what do the players read?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "way D: in Thai",
+         "o": [
+          "the whole page again",
+          "only the key",
+          "nothing, it works as it is"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Way D: do the drawings have to change?"
+          },
+          {
+           "v": 2,
+           "say": "Way D: where do the players look up what a drawing means?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the helpers",
+   "keeps": "the page, the drawings, the key"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Translate",
+   "marks": 5,
+   "page": 7,
+   "can": [
+    0,
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "One says what a line means, and somebody else does it",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this is true",
+         "o": [
+          "on the court only",
+          "in a computer only",
+          "in both"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Who does the line on the court, and who does it in a computer?"
+          },
+          {
+           "v": 2,
+           "say": "In a computer, whom does the interpreter tell what a line means?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "In a computer, the interpreter carries the line out itself.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A line that comes ten times is worked out ten times",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this is true",
+         "o": [
+          "on the court only",
+          "in a computer only",
+          "in both"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In a computer, what does an interpreter keep after it has done a line?"
+          },
+          {
+           "v": 1,
+           "say": "On the court, what does the interpreter of way A do when a line comes back?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Neither of them keeps a translation.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A word is hard to read, and the interpreter guesses",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this is true",
+         "o": [
+          "on the court only",
+          "in a computer only",
+          "in both"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What does a computer do with a word that it does not know?"
+          },
+          {
+           "v": 2,
+           "say": "What does a computer do with a word that it does not know?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "In a computer, a line that is not clear is an error.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The translator in the words of the computer",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The compiler translated the source code into machine code before the program ran."
+      },
+      {
+       "pt": "When the program runs, neither the source code nor the compiler is needed."
+      }
+     ],
+     "p": "d",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "from the game to the machine",
+   "keeps": "ways A and B"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 5,
+   "page": 7,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The file with the long name",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it holds",
+         "o": [
+          "a spare copy of tools.py",
+          "machine code for this laptop’s processor",
+          "bytecode for Python’s virtual machine",
+          "what the program has printed"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Why would Python need the same text twice?"
+          },
+          {
+           "v": 1,
+           "say": "Which machine runs what the Python compiler makes?"
+          },
+          {
+           "v": 3,
+           "say": "Does a program keep what it has printed?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The loop in the second run",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the loop takes about",
+         "a": 3,
+         "lo": 2.8,
+         "hi": 3.2,
+         "about": true,
+         "u": "seconds",
+         "t": [
+          {
+           "v": 0,
+           "say": "The file is already there. Does the loop still have to run?"
+          },
+          {
+           "v": 1,
+           "say": "What does the new file save: the compiling, or the running?"
+          },
+          {
+           "v": 1.5,
+           "say": "What does the new file save: the compiling, or the running?"
+          },
+          {
+           "v": 2,
+           "say": "What does the new file save: the compiling, or the running?"
+          },
+          {
+           "v": 6,
+           "say": "Is the file compiled again in the second run?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The bytecode is the same as in the first run. Only the time for compiling is saved.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Without the folder",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The program runs as before."
+      },
+      {
+       "pt": "Python compiles `tools.py` into bytecode again, so the folder is back."
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The sentence that needs mending",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Python is compiled into bytecode first, and the bytecode is interpreted."
+      }
+     ],
+     "p": "d",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "the evidence",
+   "keeps": "bytecode and its machine"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Predict",
+   "marks": 5,
+   "page": 8,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Two versions in Python",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "version 1 prints",
+         "a": 0,
+         "u": "lines",
+         "t": [
+          {
+           "v": 2,
+           "say": "Version 1: what does Python do with the whole file before line 1 runs?"
+          },
+          {
+           "v": 3,
+           "say": "Version 1: what does Python do with the whole file before line 1 runs?"
+          },
+          {
+           "v": 4,
+           "say": "Version 1: what does Python do with the whole file before line 1 runs?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "version 2 prints",
+         "a": 2,
+         "u": "lines",
+         "t": [
+          {
+           "v": 0,
+           "say": "Version 2: does the mistake break the rules of the language?"
+          },
+          {
+           "v": 3,
+           "say": "Version 2: does line 3 print anything?"
+          },
+          {
+           "v": 4,
+           "say": "Version 2: does the program go on after line 3?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Two kinds of mistake",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The bracket.** Before line 1 runs. Python turns the whole file into bytecode first, and the missing bracket breaks the rules of the language."
+      },
+      {
+       "pt": "**The name.** When line 3 runs. A wrong name breaks no rule, and Python looks a name up only when it is used."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The same two versions in Java",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the first version prints",
+         "a": 0,
+         "u": "lines",
+         "t": [
+          {
+           "v": 2,
+           "say": "The first version: who reads line 3 before the program runs?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the second version prints",
+         "a": 0,
+         "u": "lines",
+         "t": [
+          {
+           "v": 2,
+           "say": "The second version: who reads line 3 before the program runs?"
+          },
+          {
+           "v": 3,
+           "say": "The second version: who reads line 3 before the program runs?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The Java compiler checks the whole program before it runs, names as well. With a mistake in it there is no bytecode to run."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the mistake",
+   "keeps": "four lines, a mistake in line 3"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 9,
+   "page": 8,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Bytecode for the app",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "Bytecode belongs to no real processor, so one version of the app fits every make of phone."
+      },
+      {
+       "pt": "Each phone has a virtual machine, which interprets the bytecode or compiles it for its own processor."
+      },
+      {
+       "pt": "So the company builds one new version every two weeks, and not one for each kind of phone."
+      }
+     ],
+     "p": "a",
+     "rule": "A point about JIT for the parts that run often also earns a mark, three in all.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "An interpreted program for the pedal",
+     "m": 6,
+     "mk": [
+      {
+       "pt": "**For.** A change can be tried at once, because nothing has to be compiled first."
+      },
+      {
+       "pt": "**For.** A mistake is shown at the line where it happens. Both help while the program is being written."
+      },
+      {
+       "pt": "**Against.** An interpreter works out each line again for every piece of sound. Then the pedal may miss its 3 ms."
+      },
+      {
+       "pt": "**Against.** The interpreter itself has to fit into the little memory of the pedal."
+      },
+      {
+       "pt": "**Against.** There is one processor and one change a year. So it costs nothing that machine code fits only one processor, and quick changes are worth little."
+      },
+      {
+       "pt": "**Judgement.** The program of the pedal should be compiled. The programmers can still use an interpreter on a laptop while they write it."
+      }
+     ],
+     "p": "b",
+     "rule": "Other points against also count: a mistake in a line that hardly ever runs would show only on stage, and a JIT compiler is slow at first and needs memory. The judgement has to fit your points.",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 9,
+   "parts": [
+    {
+     "say": "The line at 3 percent",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "in Java, who finds it",
+         "o": [
+          "a player",
+          "the compiler",
+          "the virtual machine"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "When does Java look at the names in a program: before the game is sent out, or after?"
+          },
+          {
+           "v": 2,
+           "say": "When does Java look at the names in a program: before the game is sent out, or after?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**In Python.** A player finds out, when the battery falls to 3 percent and the line runs for the first time."
+      },
+      {
+       "pt": "**The test.** A test that sets the battery level to 3, so that the line runs."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Compare",
+   "marks": 3,
+   "page": 9,
+   "parts": [
+    {
+     "say": "Waiting or servers",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "they wait",
+         "a": 8,
+         "u": "hours a day, in all",
+         "t": [
+          {
+           "v": 0.8,
+           "say": "That is one programmer. How many are there?"
+          },
+          {
+           "v": 480,
+           "say": "That is in minutes."
+          },
+          {
+           "v": 48,
+           "say": "That is one programmer, in minutes."
+          },
+          {
+           "v": 1,
+           "say": "That is one time. How often do they compile in a day?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "20 more servers: cheaper",
+         "o": [
+          "interpreted",
+          "compiled"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Work out both for one day: the hours of waiting, and 20 servers."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "200 more servers: cheaper",
+         "o": [
+          "interpreted",
+          "compiled"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Work out both for one day: the hours of waiting, and 200 servers."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The waiting costs $480 a day. The servers cost $300 a day, and then $3,000."
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 9,
+   "parts": [
+    {
+     "say": "BASIC in a magazine",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "People can read BASIC, type it and find their own mistakes in it."
+      },
+      {
+       "pt": "The interpreter in the computer carries out the BASIC lines as they are. No compiler is needed."
+      }
+     ],
+     "rule": "This reason counts as well: machine code would fit only one kind of processor."
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 9,
+   "parts": [
+    {
+     "say": "Whom can you trust?",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The translator.** Ask a second translator, or let somebody put the English page back into German, and compare."
+      },
+      {
+       "pt": "**The compiler.** The secret door is not in the source code. The compiler puts it into the machine code."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A compiled program runs on any computer.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A compiled program runs only on the kind of processor and the operating system that it was compiled for."
+    }
+   ]
+  },
+  {
+   "say": "An interpreter makes a file that runs without it.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "An interpreter makes no file. It is needed for every run."
+    }
+   ]
+  },
+  {
+   "say": "JIT means: everything is compiled first.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "With a JIT compiler, the program is interpreted at first, and the parts that run often are compiled while it runs."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.1.4",
+   "label": "Blk 5 #01-04 · Debugging",
+   "marks": 1,
+   "page": 9,
+   "parts": [
+    {
+     "say": "Two lines that have changed places",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Each line follows the rules of the language. A compiler does not know what the program should do."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A1.1.5",
+   "label": "#01-05 · How a CPU works",
+   "marks": 1,
+   "page": 9,
+   "parts": [
+    {
+     "say": "The three names in a CPU",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "reads an instruction",
+         "a": [
+          "fetch"
+         ],
+         "d": "fetch",
+         "t": [
+          {
+           "v": "decode",
+           "say": "Reads an instruction: what does a CPU do first in every round?"
+          },
+          {
+           "v": "execute",
+           "say": "Reads an instruction: what does a CPU do first in every round?"
+          },
+          {
+           "v": "read",
+           "say": "Reads an instruction: what does a CPU do first in every round?"
+          },
+          {
+           "v": "load",
+           "say": "Reads an instruction: what does a CPU do first in every round?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "finds out what it means",
+         "a": [
+          "decode"
+         ],
+         "d": "decode",
+         "t": [
+          {
+           "v": "fetch",
+           "say": "Finds out what it means: what does the control unit do with the instruction?"
+          },
+          {
+           "v": "execute",
+           "say": "Finds out what it means: what does the control unit do with the instruction?"
+          },
+          {
+           "v": "interpret",
+           "say": "Finds out what it means: what does the control unit do with the instruction?"
+          },
+          {
+           "v": "translate",
+           "say": "Finds out what it means: what does the control unit do with the instruction?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "does it",
+         "a": [
+          "execute"
+         ],
+         "d": "execute",
+         "t": [
+          {
+           "v": "fetch",
+           "say": "Does it: what is the last step of the round called?"
+          },
+          {
+           "v": "decode",
+           "say": "Does it: what is the last step of the round called?"
+          },
+          {
+           "v": "run",
+           "say": "Does it: what is the last step of the round called?"
+          },
+          {
+           "v": "do",
+           "say": "Does it: what is the last step of the round called?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.4.2",
+   "label": "Blk 5 #04-02 · Binary search",
+   "marks": 1,
+   "page": 9,
+   "parts": [
+    {
+     "say": "A quick program against a good algorithm",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "compiled linear search",
+         "a": 1000000,
+         "u": "ns",
+         "t": [
+          {
+           "v": 500000,
+           "say": "Linear: how many items are read at worst?"
+          },
+          {
+           "v": 1,
+           "say": "Linear: that is one read."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "interpreted binary search",
+         "a": 2000,
+         "u": "ns",
+         "t": [
+          {
+           "v": 20,
+           "say": "Binary: that is the number of reads. What does each of them cost?"
+          },
+          {
+           "v": 1900,
+           "say": "Binary: how many items are left after the last but one read?"
+          },
+          {
+           "v": 100,
+           "say": "Binary: that is one read."
+          },
+          {
+           "v": 50000000,
+           "say": "Binary: how many items does each read throw away?"
+          },
+          {
+           "v": 100000000,
+           "say": "Binary: how many items does each read throw away?"
+          },
+          {
+           "v": 1993,
+           "say": "Binary: can there be a part of a read?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "At worst, a binary search in 1,000,000 items reads 20 of them."
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

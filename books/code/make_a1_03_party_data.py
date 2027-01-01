@@ -1,4 +1,4 @@
-# Works out what the block party of A1.3 (floor 03 of Blk A1) prints, from the model last_hour.py.
+# Works out what the problem set of A1.3 (Level 3 of Blk 1) prints, from the model last_hour.py.
 #
 #   python3 books/code/make_a1_03_party_data.py
 #
@@ -54,4 +54,4 @@ data = {
     'times': times, 'readings': readings, 'lost': LOST, 'on_at': ON_AT, 'off_at': OFF_AT, 'begins': 'off', 'pulled': PULLED,
 }
 out_file.write_text(json.dumps(data, indent=1, ensure_ascii=False) + '\n')
-print(f'block party A1.3: one core, {len(data["processes"])} processes, {len(RACES)} races and {len(times)} readings agree with the model; wrote {out_file.name}')
+print(f'problem set A1.3: one core, {len(data["processes"])} processes, {len(RACES)} races and {len(times)} readings agree with the model; wrote {out_file.name}')

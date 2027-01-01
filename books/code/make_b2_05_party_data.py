@@ -1,5 +1,5 @@
-# Runs the listings of the block party of Blk B2, floor 05, and writes what its two pages print.
-# This floor has one flat, so its party is the mixed review of the whole block: floors 01 to 05.
+# Runs the listings of the problem set of Blk 5, Level 5, and writes what its two pages print.
+# This level has one flat, so its set is the mixed review of the whole block: Levels 1 to 5.
 #
 #   python3 books/code/make_b2_05_party_data.py            runs Python and Java
 #   python3 books/code/make_b2_05_party_data.py --no-java  skips the Java run
@@ -21,8 +21,8 @@ sys.path.insert(0, str(here))
 from bubble_sort import bubble_sort  # noqa: E402   the printed sort of flat B2.4.3
 
 FLOORS = 12
-# The capsule so far: one line from each of six households. What they say looks back at the parties of the block.
-# No door is the door of a flat of this book (those are #01-01 to #05-01, with at most five flats on a floor).
+# The capsule so far: one line from each of six households. What they say looks back at the problem sets of the block.
+# No door is the door of a flat of Blk 5 (those are #01-01 to #05-01, with at most five flats on a level).
 CAPSULE = [
     '#09-04: Good morning, future!',
     '#01-07: Void deck still noisy?',

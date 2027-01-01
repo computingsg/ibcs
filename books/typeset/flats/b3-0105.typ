@@ -1,4 +1,4 @@
-// Blk B3 #01-05: encapsulation and information hiding. Its plan is blueprint/maps/b3-0105.json, and its listings,
+// Blk 6 #01-05: encapsulation and information hiding. Its plan is blueprint/maps/b3-0105.json, and its listings,
 // its class boxes and the messages of the two languages come from code/make_b3_0105_data.py, which runs the printed code.
 #import "../flat.typ": *
 #import "../uml.typ": class-box, member
@@ -312,8 +312,8 @@ Think of a thing with one value that nobody should change freely. Write the memb
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
     v(1mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 15mm, h: 12.5mm), chop(F.door, r: 9.6mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 15mm, h: 12.5mm), chop(F.code, r: 9.6mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(3mm)
     notice([Relak one corner], turn: -0.8deg, fill: c.tint)[
       A notice taped to the claw machine: “The management cannot tell you how the claw decides. The management does not know either. It only calls `play()`.”
@@ -326,11 +326,11 @@ Think of a thing with one value that nobody should change freely. Write the memb
 - “It does not compile” and “it stops when the line runs” are two different answers. Say which one you mean.
 
 #v(1fr)
-#next-door-line[Bring your class boxes: the party mixes all five flats.]
+#next-door-line[Bring your class boxes: the problem set mixes all five flats.]
 ]
 
 #let key = keyplan(
-  doors-note: [The other seven open in \#01-01 to \#01-04. The floor shows all ten.],
+  doors-note: [The other seven open in \#01-01 to \#01-04. The level shows all ten.],
   side: {
     kp([Time], [two lessons and one homework])[
       + Lesson: Agak-agak, the class, the glass, Landing 1.

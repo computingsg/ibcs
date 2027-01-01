@@ -1,8 +1,8 @@
-"""Writes the QR code of every flat and every block party that has a plan: typeset/art/qr-<door code>.svg.
+"""Writes the QR code of every unit and every problem set that has a plan: typeset/art/qr-<number>.svg, such as qr-a1-0304.svg.
 Run it after adding a plan to blueprint/maps or blueprint/parties:  python3 books/tools/make-qr.py
 It needs the segno package. A code that already exists and is unchanged is left alone.
 The address in a code is computing.sg/ibcs/books/?u=<syllabus code>, and it must never change once a book is printed.
-The code of a block party is the code of its floor, such as B2.4."""
+The code of a problem set is the code of its section, such as B2.4."""
 import io
 import json
 import pathlib

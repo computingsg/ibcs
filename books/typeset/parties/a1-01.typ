@@ -1,4 +1,4 @@
-// The block party of floor 01 in Blk A1 (A1.1): two pages for the learner and a key plan for the teacher.
+// The problem set of Level 1 in Blk 1 (A1.1): two pages for the learner and a key plan for the teacher.
 // Its plan is blueprint/parties/a1-01.json. The numbers that the questions give come from
 // code/make_a1_01_party_data.py, which works them out with the model code/live_show.py.
 // A floor file imports this file and places `pages` and `key`.
@@ -77,7 +77,7 @@
 #let pages = party-pages[
 #title-block()
 #grid(columns: (1fr, 52mm), column-gutter: 7mm, align: (left + horizon, left + horizon),
-  block(above: 1.4em, below: 0.4em)[*The telematch, the estate’s morning of team games, goes out live today.* One camera films the hard court. A laptop in the tent compresses the film and sends it to a page that the committee rents. The questions come from all nine flats of the floor, and none says which flat it is from.],
+  block(above: 1.4em, below: 0.4em)[*The telematch, the estate’s morning of team games, goes out live today.* One camera films the hard court. A laptop in the tent compresses the film and sends it to a page that the committee rents. The questions come from all nine flats of Level 1, and none says which flat it is from.],
   notice([This camera is live], turn: -1deg)[If you are off sick today, please stand behind it.])
 
 #Q(1)[
@@ -147,17 +147,17 @@
     qr(width: 13.5mm)
     v(-2.4mm)
     set par(leading: 0.4em)
-    site-page(P.code, text(size: 7.8pt)[door code \ #text(font: "Fira Mono", weight: 700, size: 8.2pt, P.door)])
+    site-page(P.code, text(size: 7.8pt)[code \ #text(font: "Fira Mono", weight: 700, size: 8.2pt, P.code)])
   })
 #v(1fr)
 #next-floor(slim: true)[There, everything is 0s and 1s.]
 ]
 
 #let key = key(
-  intro: [The mixed review of the floor. No question says which flat it is from.],
+  intro: [The mixed review of Level 1. No question says which flat it is from.],
   notes: grid(columns: (1fr, 1.25fr, 1.25fr), column-gutter: 7mm, align: left + top,
     kp([Run it], [in one sitting])[
-      + After the last flat of the floor, with its pages closed.
+      + After the last flat of Level 1, with its pages closed.
       + Learners add up their boxes before any marking.
       + Then ask who got a question from the wrong flat's idea, and which word misled them.
     ],

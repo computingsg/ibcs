@@ -1,4 +1,4 @@
-"""Writes typeset/gen/b1-0102.json: the scenario of flat B1.1.2, the four big ideas of computational thinking.
+"""Writes typeset/gen/b1-0102.json: the scenario of unit B1.1.2, the four big ideas of computational thinking.
 The numbers that the pages print in a question's text are worked out by moving_model.py and checked here.
 This file states no answers.   python3 books/code/make_b1_0102_data.py"""
 import json

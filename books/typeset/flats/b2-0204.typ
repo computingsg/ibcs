@@ -1,4 +1,4 @@
-// Blk B2 #02-04: queues. Its plan is blueprint/maps/b2-0204.json, and its listings, the line of its worked example
+// Blk 5 #02-04: queues. Its plan is blueprint/maps/b2-0204.json, and its listings, the line of its worked example
 // and its numbers come from code/make_b2_0204_data.py, which runs the printed code.
 #import "../flat.typ": *
 #let (F, opener, land, Q, K, M, can-table, next-door-line, flat-pages, keyplan, kp) = kit("B2.2.4", compact: true)
@@ -266,8 +266,8 @@ Write six calls for an empty queue: four enqueues and two dequeues, mixed as you
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
     v(1mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 15mm, h: 12.5mm), chop(F.door, r: 9.6mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 15mm, h: 12.5mm), chop(F.code, r: 9.6mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(3mm)
     notice([Relak one corner], turn: -0.8deg, fill: c.tint)[
       Play winner stays with a coin. Two friends "play" and four wait in a line. Toss the coin for each match: the loser walks to the back. \
@@ -287,11 +287,11 @@ Write six calls for an empty queue: four enqueues and two dequeues, mixed as you
 - "Fits the job" needs the job: say who must be served next, and why that is the one who has waited longest.
 
 #v(1fr)
-#next-door-line[Bring your traces. The party mixes the whole floor.]
+#next-door-line[Bring your traces. The problem set mixes all four flats.]
 ]
 
 #let key = keyplan(
-  doors-note: [Doors 4, 5 and 6 are open on this floor already. Here they look at a queue.],
+  doors-note: [Doors 4, 5 and 6 are open on this level already. Here they look at a queue.],
   side: {
     kp([Time], [two lessons and one homework])[
       + Lesson: Agak-agak, the line call by call, both listings, Landing 1.

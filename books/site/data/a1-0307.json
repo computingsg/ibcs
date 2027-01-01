@@ -1,0 +1,1572 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A1.3.7",
+ "door": "A1-0307",
+ "block": "A1",
+ "floor": 3,
+ "flat": 7,
+ "title": "Control systems in the real world",
+ "level": "HL only",
+ "pages": 4,
+ "at": [
+  34,
+  37
+ ],
+ "goals": [
+  "say what a machine measures, and what that reading stands for",
+  "tell a false alarm from a miss, and say what each one costs",
+  "choose what a machine should do when a part of it fails",
+  "say who answers for a mistake, and what they could have done"
+ ],
+ "can": [
+  "say what a reading means",
+  "weigh the two mistakes",
+  "choose a safe state",
+  "say who answers for it"
+ ],
+ "marks": {
+  "stairs": 27,
+  "doors": 4,
+  "letters": 3,
+  "flat": 34
+ },
+ "next": "A1.3",
+ "agak": [
+  {
+   "say": "The gate after five breaks",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "the counter says",
+       "a": 5,
+       "guess": true
+      },
+      {
+       "k": "num",
+       "l": "people inside",
+       "a": 5,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "Both are right, and that is luck. The beam missed two people, and it counted the boy three times."
+  }
+ ],
+ "turn": [
+  {
+   "say": "A thermostat and a sunny window",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "it measures how warm it is",
+       "o": [
+        "beside the window",
+        "in the room, where the people are",
+        "outside, where the sun is shining",
+        "in the next room"
+       ],
+       "a": [
+        0
+       ],
+       "t": [
+        {
+         "v": 1,
+         "say": "The first blank: where does the thermostat hang?"
+        },
+        {
+         "v": 2,
+         "say": "The first blank: on which side of the glass does it hang?"
+        },
+        {
+         "v": 3,
+         "say": "The first blank: where does the thermostat hang?"
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "and that stands in for how warm it is",
+       "o": [
+        "beside the window",
+        "in the room, where the people are",
+        "outside, where the sun is shining",
+        "in the next room"
+       ],
+       "a": [
+        1
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "The second blank: for whom does the air-con run?"
+        },
+        {
+         "v": 2,
+         "say": "The second blank: can an air-con cool the street?"
+        },
+        {
+         "v": 3,
+         "say": "The second blank: for whom does the air-con run?"
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "the room gets too",
+       "o": [
+        "warm",
+        "cold",
+        "dry",
+        "damp"
+       ],
+       "a": [
+        1
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "The last blank: the sun shines on the thermostat. Does the air-con work on, or does it stop?"
+        },
+        {
+         "v": 2,
+         "say": "The last blank: what does a thermostat measure?"
+        },
+        {
+         "v": 3,
+         "say": "The last blank: what does a thermostat measure?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The sun warms the thermostat, so it reads more than the room has, and the air-con goes on cooling."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 35,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "What each mistake costs",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a false alarm in the home",
+         "o": [
+          "a little electricity",
+          "nobody sees the burglar",
+          "the siren wakes the street",
+          "somebody sits in the dark"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The home, false alarm: what does the sensor switch on there?"
+          },
+          {
+           "v": 1,
+           "say": "The home, false alarm: is there a burglar on that night?"
+          },
+          {
+           "v": 3,
+           "say": "The home, false alarm: the family is away. What does the sensor switch on there?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a miss in the toilet",
+         "o": [
+          "a little electricity",
+          "nobody sees the burglar",
+          "the siren wakes the street",
+          "somebody sits in the dark"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The toilet, miss: does the light stay on for somebody who hardly moves?"
+          },
+          {
+           "v": 1,
+           "say": "The toilet, miss: who is there, and what does this person need?"
+          },
+          {
+           "v": 2,
+           "say": "The toilet, miss: is there a siren?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "After a few nights like that, nobody believes the siren any more.",
+     "rule": "One mark for each. Your own words are right if they name what somebody loses."
+    },
+    {
+     "say": "The place that may react to everything",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The toilet.** When the sensor acts for nothing there, that costs only a little electricity. In the home every gecko would set off the siren."
+      }
+     ],
+     "p": "b",
+     "rule": "The place alone earns nothing. The mark is for the place with its reason."
+    }
+   ],
+   "tag": "the place",
+   "keeps": "the same sensor"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Trace",
+   "marks": 2,
+   "page": 35,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The counter with two beams",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the counter says, five numbers",
+         "a": [
+          "1",
+          "2",
+          "3",
+          "2",
+          "3"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+           ],
+           "say": "The counter: the boy runs out for his cap. Which beam does he break first?"
+          },
+          {
+           "v": [
+            "2",
+            "4",
+            "5",
+            "4",
+            "5"
+           ],
+           "say": "The counter: how many people are inside is another question. How often do the father and his daughter break the two beams?"
+          },
+          {
+           "v": [
+            "1",
+            "2",
+            "3",
+            "2",
+            "1"
+           ],
+           "say": "The counter: the boy comes in again. Which beam does he break first?"
+          },
+          {
+           "v": [
+            "1",
+            "2",
+            "3",
+            "3",
+            "4"
+           ],
+           "say": "The counter: the boy runs out for his cap. What does the rule say for B, then A?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "father, daughter",
+        "the two friends",
+        "the boy runs in",
+        "out for his cap",
+        "and in again"
+       ],
+       "rows": [
+        [
+         "the counter says",
+         "1",
+         "2",
+         "3",
+         "2",
+         "3"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Five people are inside",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "mended",
+         "o": [
+          "going out counts as coming in",
+          "two people together count as one",
+          "somebody small is not seen",
+          "the counter starts at the wrong number"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Mended: look at the first number. How many people had come in?"
+          },
+          {
+           "v": 2,
+           "say": "Mended: the beams are as high as a belt. Was there anybody who walked under them?"
+          },
+          {
+           "v": 3,
+           "say": "Mended: where did the first counter start?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "left",
+         "o": [
+          "going out counts as coming in",
+          "two people together count as one",
+          "somebody small is not seen",
+          "the counter starts at the wrong number"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Left: what did the counter do when the boy fetched his cap?"
+          },
+          {
+           "v": 2,
+           "say": "Left: was there anybody who walked under the beams?"
+          },
+          {
+           "v": 3,
+           "say": "Left: where does this counter start?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The counter says 3, and 5 people are inside. With one beam it said 5 by luck, so the better machine is further off here."
+    }
+   ],
+   "tag": "a second beam",
+   "keeps": "the gate and the same people"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 35,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "False alarms and misses",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "F at limit 10",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "F at 10: the gecko is close to the line. On which side of it?"
+          },
+          {
+           "v": 6,
+           "say": "F at 10: for whom is the siren meant? Leave them out."
+          },
+          {
+           "v": 0,
+           "say": "F at 10: above the limit the siren sounds. What is above 10 and is not a person?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "F at limit 30",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "F at 30: the gecko and the sheet are below the limit. Does the siren sound for them?"
+          },
+          {
+           "v": 0,
+           "say": "F at 30: look to the right of the line, below the scale."
+          },
+          {
+           "v": 3,
+           "say": "F at 30: on which side of the line is the gecko?"
+          },
+          {
+           "v": 4,
+           "say": "F at 30: for whom is the siren meant? Leave them out."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "F at limit 50",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "F at 50: on which side of the line is the cat?"
+          },
+          {
+           "v": 3,
+           "say": "F at 50: does the siren sound for what is below the limit?"
+          },
+          {
+           "v": 2,
+           "say": "F at 50: for whom is the siren meant? Leave them out."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "M at limit 10",
+         "a": 0,
+         "t": [
+          {
+           "v": 3,
+           "say": "M at 10: for which of the three people is the siren silent?"
+          },
+          {
+           "v": 1,
+           "say": "M at 10: for which of the three people is the siren silent?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "M at limit 30",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "M at 30: who of the three is below the limit?"
+          },
+          {
+           "v": 3,
+           "say": "M at 30: for which of the three people is the siren silent?"
+          },
+          {
+           "v": 2,
+           "say": "M at 30: a gecko that sets off no siren is no mistake."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "M at limit 50",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "M at 50: one of the three keeps low. On which side of the line?"
+          },
+          {
+           "v": 2,
+           "say": "M at 50: for which of the three people is the siren silent?"
+          },
+          {
+           "v": 4,
+           "say": "M at 50: a thing that sets off no siren is no mistake."
+          },
+          {
+           "v": 3,
+           "say": "M at 50: a thing that sets off no siren is no mistake."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "limit",
+        "F",
+        "M"
+       ],
+       "rows": [
+        [
+         "10",
+         "3",
+         "0"
+        ],
+        [
+         "30",
+         "1",
+         "0"
+        ],
+        [
+         "50",
+         "0",
+         "1"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for the three F, one for the three M."
+    },
+    {
+     "say": "No limit is free of mistakes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the two numbers",
+         "a": [
+          "44",
+          "36"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "24",
+            "36"
+           ],
+           "say": "The two numbers: try a limit of 30 on these two. Is there a mistake?"
+          },
+          {
+           "v": [
+            "44",
+            "62"
+           ],
+           "say": "The two numbers: try a limit of 50 on these two. Is there a mistake?"
+          },
+          {
+           "v": [
+            "12",
+            "36"
+           ],
+           "say": "The two numbers: try a limit of 30 on these two. Is there a mistake?"
+          },
+          {
+           "v": [
+            "12",
+            "85"
+           ],
+           "say": "The two numbers: try a limit of 50 on these two. Is there a mistake?"
+          },
+          {
+           "v": [
+            "10",
+            "50"
+           ],
+           "say": "The two numbers: those are limits. Look for two readings."
+          },
+          {
+           "v": [
+            "36",
+            "62"
+           ],
+           "say": "The two numbers: both are people. What has to be kept apart from them?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The cat reads 44, more than the person who crawls, 36. A limit that is silent for the cat is silent for this person too."
+    }
+   ],
+   "tag": "the limit of the alarm",
+   "keeps": "one sensor and one week"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 35,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Mornings 3 to 6",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the sunny bed, four numbers",
+         "a": [
+          "30",
+          "20",
+          "10",
+          "0"
+         ],
+         "t": [
+          {
+           "v": [
+            "40",
+            "30",
+            "20",
+            "10"
+           ],
+           "say": "The sunny bed: 40 stands there already, for morning 2. What comes next?"
+          },
+          {
+           "v": [
+            "30",
+            "20",
+            "30",
+            "20"
+           ],
+           "say": "The sunny bed: in which bed does the probe stand? Has the pump run yet?"
+          },
+          {
+           "v": [
+            "35",
+            "30",
+            "25",
+            "20"
+           ],
+           "say": "The sunny bed: that is what the shady bed loses in a day."
+          },
+          {
+           "v": [
+            "30",
+            "20",
+            "10",
+            "5"
+           ],
+           "say": "The sunny bed: what does the last day take away?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "the shady bed, four numbers",
+         "a": [
+          "40",
+          "35",
+          "30",
+          "25"
+         ],
+         "t": [
+          {
+           "v": [
+            "45",
+            "40",
+            "35",
+            "30"
+           ],
+           "say": "The shady bed: 45 stands there already, for morning 2. What comes next?"
+          },
+          {
+           "v": [
+            "40",
+            "35",
+            "50",
+            "45"
+           ],
+           "say": "The shady bed: in which bed does the probe stand? Has the pump run yet?"
+          },
+          {
+           "v": [
+            "35",
+            "25",
+            "15",
+            "5"
+           ],
+           "say": "The shady bed: that is what the sunny bed loses in a day."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the pump first runs on morning",
+         "a": 6,
+         "t": [
+          {
+           "v": 4,
+           "say": "The pump: which bed is so dry on that morning? Does the program read that bed?"
+          },
+          {
+           "v": 3,
+           "say": "The pump: which bed does the program read? And what does its rule say at the limit itself?"
+          },
+          {
+           "v": 5,
+           "say": "The pump: what does the rule say at the limit itself?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "at 7, on morning",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "rows": [
+        [
+         "the sunny bed",
+         "50",
+         "40",
+         "30",
+         "20",
+         "10",
+         "0"
+        ],
+        [
+         "the shady bed",
+         "50",
+         "45",
+         "40",
+         "35",
+         "30",
+         "25"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for the two rows, and one for the morning. A morning that fits your own row for the shady bed earns its mark too."
+    },
+    {
+     "say": "What is wrong with the reading",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It comes from the shady bed, and does not stand in for the sunny one, which loses twice as much in a day."
+      }
+     ],
+     "p": "b",
+     "why": "In the sunny bed the same probe would have started the pump on morning 4."
+    }
+   ],
+   "tag": "the place of the probe",
+   "keeps": "the program, the pump, the sun",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 36,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The helper and the lights",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "1: the lights",
+         "o": [
+          "stay green for the cars",
+          "turn red for the cars",
+          "go out"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 1, the lights: what do they know of a child who has not pressed?"
+          },
+          {
+           "v": 2,
+           "say": "Row 1, the lights: are they broken?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "1: the mistake",
+         "o": [
+          "F: a false alarm",
+          "M: a miss",
+          "neither of the two"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 1, the mistake: did the lights do something, or did they not?"
+          },
+          {
+           "v": 2,
+           "say": "Row 1, the mistake: what does the helper do for this child?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "2: the lights",
+         "o": [
+          "stay green for the cars",
+          "turn red for the cars",
+          "go out"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 2, the lights: how do they learn that somebody has walked away?"
+          },
+          {
+           "v": 2,
+           "say": "Row 2, the lights: are they broken?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "2: the mistake",
+         "o": [
+          "F: a false alarm",
+          "M: a miss",
+          "neither of the two"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 2, the mistake: did the lights do something, or did they not?"
+          },
+          {
+           "v": 2,
+           "say": "Row 2, the mistake: who is crossing?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "3: the lights",
+         "o": [
+          "stay green for the cars",
+          "turn red for the cars",
+          "go out"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 3, the lights: who has pressed the button?"
+          },
+          {
+           "v": 2,
+           "say": "Row 3, the lights: are they broken?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "3: the mistake",
+         "o": [
+          "F: a false alarm",
+          "M: a miss",
+          "neither of the two"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 3, the mistake: did the lights do something, or did they not?"
+          },
+          {
+           "v": 2,
+           "say": "Row 3, the mistake: why does the helper do something?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The button stands in for somebody who wants to cross. The helper sees the child.",
+     "rule": "One mark for each row with both right."
+    }
+   ],
+   "tag": "from the game to the machine",
+   "keeps": "cars that stop for children"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 36,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "From the odd act back to the reading",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the lift has measured",
+         "o": [
+          "a small weight",
+          "a full space",
+          "the number of people"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The lift: can it see the balloons?"
+          },
+          {
+           "v": 2,
+           "say": "The lift: can it tell a person from a sack?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "its rule",
+         "o": [
+          "below the weight limit, stop for more people",
+          "as long as there is space, stop for more people",
+          "stop at every floor"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The rule of the lift: how would it know of the space?"
+          },
+          {
+           "v": 2,
+           "say": "The rule of the lift: what does it do when many people are in it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the washing machine has measured",
+         "o": [
+          "the clothes lie on one side",
+          "the clothes are still dirty",
+          "there is too little water"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The washing machine: it wanted to spin, so the washing is done. What could go wrong in a fast spin?"
+          },
+          {
+           "v": 2,
+           "say": "The washing machine: does a spin need water?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "its rule",
+         "o": [
+          "spread the clothes before the spin",
+          "wash again if the clothes are dirty",
+          "rinse the clothes twice"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The rule of the washing machine: why does it turn so gently?"
+          },
+          {
+           "v": 2,
+           "say": "The rule of the washing machine: why does it do this only now and then?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the bowl has measured",
+         "o": [
+          "the chip of this cat is near",
+          "two cats are at the bowl",
+          "which of the cats is eating"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The bowl: what does its sensor read, and who has one?"
+          },
+          {
+           "v": 2,
+           "say": "The bowl: can it see who eats?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "its rule",
+         "o": [
+          "stay open while this chip is near",
+          "open for every cat",
+          "close as soon as a second cat comes"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The rule of the bowl: for whom does it open?"
+          },
+          {
+           "v": 2,
+           "say": "The rule of the bowl: how would it know of a second cat?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "what it has measured",
+        "its rule"
+       ],
+       "rows": [
+        [
+         "the lift",
+         "a small weight",
+         "below the weight limit, stop for more people"
+        ],
+        [
+         "the washing machine",
+         "the clothes lie on one side",
+         "spread the clothes before the spin"
+        ],
+        [
+         "the bowl",
+         "the chip of this cat is near",
+         "stay open while this chip is near"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for each machine with both right. Your own words are right if they say the same."
+    }
+   ],
+   "tag": "from an odd act back to the reading",
+   "keeps": "a reading, a rule, a movement"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 36,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "One second",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "meant to prevent",
+         "o": [
+          "false alarms",
+          "misses",
+          "faults of the sensor"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Meant to prevent: what did its makers fear?"
+          },
+          {
+           "v": 2,
+           "say": "Meant to prevent: what did its makers fear?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "made worse",
+         "o": [
+          "false alarms",
+          "misses",
+          "faults of the sensor"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Made worse: what happens in that second if the danger is real?"
+          },
+          {
+           "v": 2,
+           "say": "Made worse: does a wait change the sensor?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Because** the danger was real, and the car braked a second later."
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the two kinds of mistake, and one for the reason.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Two others who answer for it",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**One of them, with what it could have done.** The company that ran the test could have checked that the person behind the wheel watches the road, or sent two people."
+      },
+      {
+       "pt": "**A second one.** The makers of the program could have let it brake at once, or warn the person at once. The state could have set rules for such tests, and checked them."
+      }
+     ],
+     "p": "b",
+     "rule": "Any two will do, in any order. One mark for each, and a name alone earns nothing.",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "a real case",
+   "keeps": "a false alarm, a miss"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 6,
+   "page": 36,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "An input and an output",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**An input:** the press of the button, or the reading of the card."
+      },
+      {
+       "pt": "**An output:** the signal that switches the lamps."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The camera gives feedback",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The camera goes on measuring, and its reading goes back to the program again and again."
+      },
+      {
+       "pt": "While somebody is on the road, the cars keep their red light. When the road is clear, they may go. So the time fits each person."
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "When the camera fails",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What they do:** give the longest time at every green."
+      },
+      {
+       "pt": "**The reason:** cars that wait cost little, and somebody who is still on the road can be hurt."
+      }
+     ],
+     "p": "c",
+     "rule": "Another state is right too if its reason weighs who is harmed.",
+     "can": [
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 2,
+   "page": 37,
+   "parts": [
+    {
+     "say": "The barrier and its beam",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A first test, with what should happen.** A car with a trailer: the barrier stays up over the gap between the two. Or a motorbike close behind a car: it does not come down on the rider."
+      },
+      {
+       "pt": "**A second test, with what should happen.** A car that stops under the barrier and goes back: it stays up until the car is out of the beam. Or somebody with a pram: it stays up."
+      }
+     ],
+     "rule": "Any two cases that the car of the builder does not test. One mark for each, with what should happen."
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Compare",
+   "marks": 2,
+   "page": 37,
+   "parts": [
+    {
+     "say": "Two answers on one risk",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**B.** It says which reading is wrong, what the car then does, and who is hurt. A says none of these."
+      },
+      {
+       "pt": "**Your own risk, with the same three things.** The sensor of the door looks over the head of a small child, so the door closes, and the child is hurt."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The sensor knows that somebody is there.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The sensor knows only that its reading has changed."
+    }
+   ]
+  },
+  {
+   "say": "With the right limit there are no mistakes.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "When the readings of things and of people overlap, a limit only swaps one kind of mistake for the other."
+    }
+   ]
+  },
+  {
+   "say": "“Off” is always the safest state.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The safest state depends on the machine: a cat’s bowl that is stuck shut does more harm than one that stays open."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A4.3.3",
+   "label": "Blk 4 #03-03 · Evaluation metrics",
+   "marks": 1,
+   "page": 37,
+   "parts": [
+    {
+     "say": "A person, 0.72",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the number that people chose",
+         "a": 0.5,
+         "d": "0.50",
+         "t": [
+          {
+           "v": 0.72,
+           "say": "The number: who says 0.72?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a higher one means more",
+         "o": [
+          "misses",
+          "false alarms",
+          "pictures"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A higher one: does the bus brake more often then, or less often?"
+          },
+          {
+           "v": 2,
+           "say": "A higher one: does the camera work faster then?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "It is the limit of question 3 again. The model gives the reading, and people choose the limit."
+    }
+   ]
+  },
+  {
+   "from": "B2.3.2",
+   "label": "Blk 5 #03-02 · Selection",
+   "marks": 1,
+   "page": 37,
+   "parts": [
+    {
+     "say": "A loose wire",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**What happens:** the pump runs every morning, even if the soil is wet. **The rule:** if the reading is above 0 and below 30, start the pump. At 0, warn somebody."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A1.2.3",
+   "label": "#02-03 · Logic gates",
+   "marks": 1,
+   "page": 37,
+   "parts": [
+    {
+     "say": "Two sensors at one door",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "fewer false alarms",
+         "o": [
+          "AND",
+          "OR",
+          "NOT",
+          "XOR"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Fewer false alarms: one of the two is wrong. Should that be enough for the siren?"
+          },
+          {
+           "v": 2,
+           "say": "Fewer false alarms: how many inputs does this gate have?"
+          },
+          {
+           "v": 3,
+           "say": "Fewer false alarms: a burglar is there, and both say yes. What does this gate do?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "fewer misses",
+         "o": [
+          "AND",
+          "OR",
+          "NOT",
+          "XOR"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Fewer misses: one of the two sleeps. Does the siren still ring?"
+          },
+          {
+           "v": 2,
+           "say": "Fewer misses: how many inputs does this gate have?"
+          },
+          {
+           "v": 3,
+           "say": "Fewer misses: a burglar is there, and both say yes. What does this gate do?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

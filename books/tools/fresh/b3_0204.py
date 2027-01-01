@@ -11,7 +11,7 @@ import weakref
 import printed
 
 sys.path.insert(0, str(printed.books / 'code'))
-import b3_02_classes as FLOOR  # noqa: E402  (the classes of the floor, as the pages print them)
+import b3_02_classes as FLOOR  # noqa: E402  (the classes of the level, as the pages print them)
 import uml_model as um  # noqa: E402  (reads a class, and its relations, off its code)
 
 G = printed.gen('b3-0204')

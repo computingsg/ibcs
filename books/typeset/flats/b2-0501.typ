@@ -1,4 +1,4 @@
-// Blk B2 #05-01: reading and writing files. Its plan is blueprint/maps/b2-0501.json, and its listings, its files
+// Blk 5 #05-01: reading and writing files. Its plan is blueprint/maps/b2-0501.json, and its listings, its files
 // and the picture of the worked example come from code/make_b2_0501_data.py, which runs the printed code.
 #import "../flat.typ": *
 #let (F, opener, land, Q, K, M, can-table, next-door-line, flat-pages, keyplan, kp) = kit("B2.5.1", compact: true)
@@ -65,7 +65,7 @@
 #opener(
   before: (("B2.1.2", [strings]), ("B2.1.3", [exceptions]), ("B2.3.3", [loops])),
   story: [The site saves a game's high scores in a file, in lesson B2.5.1.],
-  agak: [Blk B2's chat has a bot: a small program on the block's laptop. At 06:00 every morning the auntie of \#09-04 greets the block, and the bot answers with its count: #k("Good morning number 1402"). Last night the laptop restarted. This morning the bot said #k("Good morning number 1"). A variable is gone when its program stops. A file stays.
+  agak: [Blk 16's chat has a bot: a small program on the block's laptop. At 06:00 every morning the auntie of \#09-04 greets the block, and the bot answers with its count: #k("Good morning number 1402"). Last night the laptop restarted. This morning the bot said #k("Good morning number 1"). A variable is gone when its program stops. A file stays.
 
     #block(width: 100%, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 5pt, bottom: 6pt), above: 0.8em, {
       set text(size: 9.4pt)
@@ -270,8 +270,8 @@ Write a `chat.txt` of three lines for a friend, with one trap: a blank line, a g
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
     v(1mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 15mm, h: 12.5mm), chop(F.door, r: 9.6mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 15mm, h: 12.5mm), chop(F.code, r: 9.6mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(3mm)
     notice([Relak one corner], turn: -0.8deg, fill: c.tint)[
       A notice in the lift: “To the neighbour who opened the chat's file with #k("\"w\""): four years of good mornings are gone. Auntie of \#09-04 has kindly offered to send every one of them again.”
@@ -284,11 +284,11 @@ Write a `chat.txt` of three lines for a friend, with one trap: a blank line, a g
 - A line from a file is text. Turn it into a number before you add it or compare it.
 
 #v(1fr)
-#next-door-line[Bring every trace. This party mixes the whole block.]
+#next-door-line[Bring every trace. This problem set mixes the whole block.]
 ]
 
 #let key = keyplan(
-  doors-note: [This floor has one flat. It knocks again on three of the ten doors that floors 01 to 04 opened.],
+  doors-note: [This level has one flat. It knocks again on three of the ten doors that Levels 1 to 4 opened.],
   side: {
     kp([Time], [two lessons and one homework])[
       + Lesson: Agak-agak, the picture of the file, both listings, Landing 1.

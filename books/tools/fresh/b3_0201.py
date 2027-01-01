@@ -13,7 +13,7 @@ import b3_02_classes as FLOOR
 from run_python import python_until
 
 G = printed.gen('b3-0201')
-assert all(G['py'][name] == FLOOR.PY['family'][name] for name in ('Machine', 'Ride', 'Claw')), 'the page prints the classes of the floor'
+assert all(G['py'][name] == FLOOR.PY['family'][name] for name in ('Machine', 'Ride', 'Claw')), 'the page prints the classes of the level'
 
 
 def family(*more):

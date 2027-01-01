@@ -1,4 +1,4 @@
-// Blk B2 #03-03: loops. Its plan is blueprint/maps/b2-0303.json, and its listings, the worked bowl and the
+// Blk 5 #03-03: loops. Its plan is blueprint/maps/b2-0303.json, and its listings, the worked bowl and the
 // lists of its questions come from code/make_b2_0303_data.py, which runs the printed code.
 #import "../flat.typ": *
 #let (F, opener, land, Q, K, M, can-table, next-door, flat-pages, keyplan, kp) = kit("B2.3.3")
@@ -341,12 +341,12 @@ Think of something you do again and again on the way to school: steps to climb, 
 #grid(columns: (1fr, 80mm), column-gutter: 7mm, align: (left + top, left + top),
   {
     set list(marker: tick-box, body-indent: 6pt, spacing: 0.75em)
-    [- I marked the stairs with the answers on the site, door code #text(font: "Fira Mono", size: 8.6pt, weight: 700, F.door).
+    [- I marked the stairs with the answers on the site, code #text(font: "Fira Mono", size: 8.6pt, weight: 700, F.code).
      - I played one loop with a friend: one of us was the test.
      - My three guesses were off by #blank(w: 8mm), #blank(w: 8mm) and #blank(w: 8mm).]
     v(1.6mm)
     grid(columns: (auto, auto, 1fr), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 18mm, h: 15mm), chop(F.door, r: 11.6mm),
+      window(F.no, w: 18mm, h: 15mm), chop(F.code, r: 11.6mm),
       text(size: 9pt)[*Colour your window*, here and on the block at the front. Then get the chop. \ Date #blank(w: 24mm)])
   },
   {
@@ -365,7 +365,7 @@ Think of something you do again and again on the way to school: steps to climb, 
 ]
 
 #let key = keyplan(
-  doors-note: [Doors 3 and 8 open at \#03-01, and 4, 6 and 9 at \#03-02: all ten on this floor.],
+  doors-note: [Doors 3 and 8 open at \#03-01, and 4, 6 and 9 at \#03-02: all ten on this level.],
   side: {
     kp([Time], [three lessons and one homework])[
       + Lesson: Agak-agak, the four worked pairs, Landing 1.

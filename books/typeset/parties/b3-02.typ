@@ -1,5 +1,5 @@
-// The block party of floor 02 in Blk B3 (B3.2): two pages for the learner and a key plan for the teacher.
-// Its plan is blueprint/parties/b3-02.json. Every flat of this floor is HL only, so the party is one paper for HL.
+// The problem set of Level 2 in Blk 6 (B3.2): two pages for the learner and a key plan for the teacher.
+// Its plan is blueprint/parties/b3-02.json. Every flat of this level is HL only, so the set is one paper for HL.
 // The diagram, the program of the last night, the method for closing time and the numbers that the questions give
 // come from code/make_b3_02_party_data.py, which runs the printed code in Python and in Java.
 // A floor file imports this file and places `pages` and `key`.
@@ -38,7 +38,7 @@
 #let pages = party-pages[
 #title-block()
 #grid(columns: (1fr, 58mm), column-gutter: 7mm, align: (left + horizon, left + horizon),
-  block(above: 1.4em, below: 0.4em)[*On the last night of the year, the mama shop closes early and counts everything it has.* The technician counts too: the objects in her program, the coins in the boxes, and what the book says. The questions come from all five flats of the floor, in no order, and none says which flat it is from.],
+  block(above: 1.4em, below: 0.4em)[*On the last night of the year, the mama shop closes early and counts everything it has.* The technician counts too: the objects in her program, the coins in the boxes, and what the book says. The questions come from all five flats of Level 2, in no order, and none says which flat it is from.],
   notice([Stocktake tonight], turn: -1deg)[The scrap dealer comes at nine for the massage chair, and pays by the kilogram. Will the uncle asleep in it please get up first?])
 
 #Q(1, parts: false)[
@@ -168,17 +168,17 @@
     qr(width: 15mm)
     v(-2mm)
     set par(leading: 0.45em)
-    site-page(P.code, text(size: 8pt)[door code \ #text(font: "Fira Mono", weight: 700, size: 8.4pt, P.door)])
+    site-page(P.code, text(size: 8pt)[code \ #text(font: "Fira Mono", weight: 700, size: 8.4pt, P.code)])
   })
 #v(1fr)
 #next-floor(slim: true)[There, objects hold on to one another.]
 ]
 
 #let key = key(
-  intro: [The party is the mixed review of the floor, for HL. Its questions come in no order, and none says which flat it is from.],
+  intro: [This is the mixed review of Level 2, for HL. Its questions come in no order, and none says which flat it is from.],
   notes: grid(columns: (1fr, 1.25fr, 1.25fr), column-gutter: 7mm, align: left + top,
     kp([Run it], [in one sitting])[
-      + After flat \#02-05, with the pages of the floor closed.
+      + After flat \#02-05, with the pages of Level 2 closed.
       + Learners add up their boxes before any marking.
       + Then act question 3 out: a claw and a chair with a cup of counters each, and one book.
     ],

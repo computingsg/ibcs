@@ -1,4 +1,4 @@
-// Blk A1 #01-05: the fetch, decode and execute cycle. Its plan is blueprint/maps/a1-0105.json, and its states and
+// Blk 1 #01-05: the fetch, decode and execute cycle. Its plan is blueprint/maps/a1-0105.json, and its states and
 // numbers come from code/make_a1_0105_data.py, which runs the cards of every question on code/court_cpu.py.
 #import "../flat.typ": *
 #import "../cpu.typ": court, cpu, tiny, number-dot, at, mid, route
@@ -217,8 +217,8 @@ Pail 8 holds the points won, pail 9 the points lost and pail 10 those for the ch
     M("B2.1.4")[There are five faults in questions 3 and 4. Name one that is like a logic error, and one that is like a runtime error. \ logic error: #blank(w: 42mm) \ runtime error: #blank(w: 38mm)]
     v(1.5mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 13.5mm, h: 11mm), chop(F.door, r: 8.8mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 13.5mm, h: 11mm), chop(F.code, r: 8.8mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(1mm)
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
   })
@@ -240,7 +240,7 @@ Pail 8 holds the points won, pail 9 the points lost and pail 10 those for the ch
 ]
 
 #let key = keyplan(
-  doors-note: [The other eight open on this floor, in \#01-01 to \#01-09.],
+  doors-note: [The other eight open on this level, in \#01-01 to \#01-09.],
   side: {
     kp([Time], [one lesson and one homework])[
       + Lesson: Agak-agak, the worked example, Landings 1 and 2.

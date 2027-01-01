@@ -57,9 +57,9 @@ def play(row, lengths=(1, 1, 1, 1), players=None, needs=None, branch=None, other
                 if not busy and not unread:
                     b.place, b.left = there, lengths[there]
         # 2 New buckets are filled, and the lanes take turns to be the first at the tap
-        filled = 0
+        filled, start = 0, first
         for k in range(lanes):
-            i = (first + k) % lanes
+            i = (start + k) % lanes
             while rows[i] and sum(1 for b in court[i] if b.place == 0) < players[0] and (taps is None or filled < taps):
                 b = Bucket(rows[i].pop(0))
                 b.place, b.left = 0, lengths[0]

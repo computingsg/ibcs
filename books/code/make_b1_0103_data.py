@@ -1,4 +1,4 @@
-"""Writes typeset/gen/b1-0103.json: the scenario of flat B1.1.3, computational thinking in action.
+"""Writes typeset/gen/b1-0103.json: the scenario of unit B1.1.3, computational thinking in action.
 The numbers that the pages print in a question's text are worked out by report_page_model.py and checked here.
 This file states no answers.   python3 books/code/make_b1_0103_data.py"""
 import json
@@ -8,32 +8,32 @@ import report_page_model as model
 
 books = pathlib.Path(__file__).resolve().parent.parent
 
-# The page that the students build, and the card of flat B1.1.1 that it must obey.
+# The page that the students build, and the card of unit B1.1.1 that it must obey.
 SCREENS = ["Report", "List", "Chart"]
 LIST_AT, TROLLEYS, COUNT_HIGH = "06:00", 60, 40
 FIRST_MORNING = 23                                   # reports behind the first list of eight lines
 REPORTS_2021 = 6559                                  # reports of abandoned trolleys in a government app, 2021
 
 # Question 2: the first table. Residents typed the street, and gave a phone number. Phones are masked.
-FIRST_TABLE = [("B1", "Jalan Dua", 5, "2027-01-11", "18:20", "9XXX XX21"),
-               ("B2", "Jln Dua", 2, "2027-01-11", "19:05", "8XXX XX07"),
-               ("A3", "Jalan Satu", 4, "2027-01-11", "20:40", "9XXX XX58"),
-               ("B1", "jalan dua", 5, "2027-01-11", "21:30", "9XXX XX33"),
-               ("B4", "Jln. Dua", 2, "2027-01-12", "05:45", "8XXX XX90"),
-               ("B1", "Jalan Dua", 6, "2027-01-12", "05:50", "9XXX XX21")]
+FIRST_TABLE = [("15", "Jalan Dua", 5, "2027-01-11", "18:20", "9XXX XX21"),
+               ("16", "Jln Dua", 2, "2027-01-11", "19:05", "8XXX XX07"),
+               ("13", "Jalan Satu", 4, "2027-01-11", "20:40", "9XXX XX58"),
+               ("15", "jalan dua", 5, "2027-01-11", "21:30", "9XXX XX33"),
+               ("18", "Jln. Dua", 2, "2027-01-12", "05:45", "8XXX XX90"),
+               ("15", "Jalan Dua", 6, "2027-01-12", "05:50", "9XXX XX21")]
 
 RENAMED = 200                                        # question 2: reports from one street, when the street is renamed
 
 # Question 3: the reports of two blocks before one list, in the order in which they came, and what the driver found.
-NIGHT = [{"block": "B1", "reports": [5, 5, 6], "found": 6}, {"block": "A3", "reports": [4, 4, 1], "found": 1}]
+NIGHT = [{"block": "15", "reports": [5, 5, 6], "found": 6}, {"block": "13", "reports": [4, 4, 1], "found": 1}]
 FOUND_AT = "06:10"
-STALE = {"block": "B3", "count": 7, "hours": 36}
+STALE = {"block": "17", "count": 7, "hours": 36}
 
 # Question 4: the gate, and a log of one evening. Ticket P4T8 is a script.
 MOST, WINDOW_MINUTES = 3, 10
-LOG = [("22:14:05", "K7Q2", "B1", 5), ("22:16:40", "M3X9", "A3", 3), ("22:19:10", "K7Q2", "B2", 2),
-       ("22:31:00", "P4T8", "A1", 40), ("22:31:02", "P4T8", "A2", 40), ("22:31:04", "P4T8", "A3", 40),
-       ("22:31:06", "P4T8", "A4", 40), ("22:41:05", "P4T8", "B1", 40)]
+LOG = [("22:14:05", "K7Q2", "15", 5), ("22:16:40", "M3X9", "13", 3), ("22:19:10", "K7Q2", "16", 2),
+       ("22:31:00", "P4T8", "11", 40), ("22:31:02", "P4T8", "12", 40), ("22:31:04", "P4T8", "13", 40),
+       ("22:31:06", "P4T8", "14", 40), ("22:41:05", "P4T8", "15", 40)]
 SCRIPT = "P4T8"
 LOG_SHOWN = 1                                        # rows of the trace that the page fills in as a model
 
@@ -58,9 +58,9 @@ BANDS = [("06:00", "17:00", 45), ("17:00", "19:00", 90), ("19:00", "21:00", 180)
 EVENING, DAWN, HELPER_HOURS = ("19:00", "23:00"), ("04:00", "06:00"), 2
 
 # Question 7: one morning's list, and how the van moves.
-MORNING = {"A1": 2, "A3": 5, "A4": 1, "B1": 6, "B2": 3, "B4": 4}
+MORNING = {"11": 2, "13": 5, "14": 1, "15": 6, "16": 3, "18": 4}
 VAN = {"start": "06:00", "shop_street": "Jalan Satu", "load": 4, "next_block": 2, "change_street": 6}
-GOAL_BLOCK, GOAL_TIME = "B1", "07:00"
+GOAL_BLOCK, GOAL_TIME = "15", "07:00"
 
 # Question 9: the page in six parts, and five faults of its sixth week.
 # The parts stand in the order in which a report passes through them.
@@ -69,7 +69,7 @@ FAULTS = ["Every photo taken after dark is refused.",
           "One ticket sends 90 reports in a minute. All are accepted.",
           "The list is ready at 06:00, but its blocks are in no order.",
           "On a small phone the Send button is off the screen.",
-          "The street of Blk B2 is wrong on every screen."]
+          "The street of Blk 16 is wrong on every screen."]
 
 # Question 11: the school buses.
 BUSES = {"buses": 12, "minutes": 5, "weeks": 10}
@@ -77,7 +77,7 @@ BUSES = {"buses": 12, "minutes": 5, "weeks": 10}
 # Door 1: three stored photos and one new photo. Door 3: a cleaner on a round. Door 6: two blocks in January.
 STORED, NEW_PHOTO = [PRACTICE[0], PRACTICE[3], PRACTICE[4]], LATER[0]
 CLEANER = {"first": "05:40", "every": 3, "blocks": 8}
-JANUARY = {"A2": 3, "B1": 64}
+JANUARY = {"12": 3, "15": 64}
 FAKES_WANTED = 100
 CITY = {"year": 2015}
 
@@ -85,7 +85,7 @@ rows = [dict(zip(("block", "street", "count", "date", "time", "phone"), r)) for 
 dua = model.from_street(rows, "Jalan Dua")
 assert len(rows) == 6 and 0 < model.exactly(rows, "Jalan Dua") < len(dua) < len(rows), "question 2: a program finds some of the street's reports, and not all"
 assert len(model.spellings(rows, "Jalan Dua")) == 4 and len(model.spellings(rows, "Jalan Satu")) == 1, "question 2: one street typed four ways"
-assert [r["count"] for r in rows if r["block"] == "B1"] == NIGHT[0]["reports"], "questions 2 and 3: the same three reports of Blk B1"
+assert [r["count"] for r in rows if r["block"] == "15"] == NIGHT[0]["reports"], "questions 2 and 3: the same three reports of Blk 15"
 assert all(1 <= r["count"] <= COUNT_HIGH and r["block"] in model.BLOCKS for r in rows)
 assert len(model.rules_that_fit(NIGHT)) == 1, "question 3: one rule fits both blocks, and only one"
 assert all(model.shown(b["reports"], "sum") != b["found"] for b in NIGHT), "question 3: the first list is wrong at both blocks"
@@ -117,7 +117,7 @@ orders = {"most": model.most_first(MORNING), "street": model.street_by_street(MO
 rounds = {k: model.round_of(o, start, **van) for k, o in orders.items()}
 assert len(set(MORNING.values())) == len(MORNING), "question 7: no two blocks have the same count"
 assert orders["most"] != orders["street"] and rounds["most"][-1]["at"] != rounds["street"][-1]["at"], "question 7: two orders, and two different ends"
-assert all(c["at"] < GOAL_TIME for r in rounds.values() for c in r if c["block"] == GOAL_BLOCK), "question 7: both orders clear Blk B1 before 07:00"
+assert all(c["at"] < GOAL_TIME for r in rounds.values() for c in r if c["block"] == GOAL_BLOCK), "question 7: both orders clear Blk 15 before 07:00"
 
 assert len(FAULTS) == 5 and len(PARTS) == 6
 near = model.nearest(STORED, NEW_PHOTO)
@@ -131,7 +131,7 @@ data = {
     "note": "Made by code/make_b1_0103_data.py from report_page_model.py. Only what the pages print.",
     "screens": SCREENS, "blocks": len(model.BLOCKS), "list_at": LIST_AT, "trolleys": TROLLEYS, "count_high": COUNT_HIGH,
     "first_morning": FIRST_MORNING, "reports_2021": f"{REPORTS_2021:,}",
-    "streets": [model.STREETS["A"], model.STREETS["B"]],
+    "streets": list(model.STREETS),
     "q2": {"rows": [list(map(str, r)) for r in FIRST_TABLE], "street": "Jalan Dua", "renamed": RENAMED,
            "street_blocks": sum(1 for b in model.BLOCKS if model.street(b) == "Jalan Dua")},
     "q3": {"blocks": [{"block": b["block"], "reports": b["reports"], "found": b["found"]} for b in NIGHT], "found_at": FOUND_AT, "stale": STALE},

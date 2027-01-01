@@ -1,4 +1,4 @@
-// Blk A1 #01-07: secondary storage. Its plan is blueprint/maps/a1-0107.json, and its numbers come from
+// Blk 1 #01-07: secondary storage. Its plan is blueprint/maps/a1-0107.json, and its numbers come from
 // code/make_a1_0107_data.py, which checks them against the model in code/film_store.py.
 #import "../flat.typ": *
 #let (F, opener, land, Q, K, M, can-table, next-door-line, flat-pages, keyplan, kp) = kit("A1.1.7")
@@ -282,8 +282,8 @@
     M("A2")[A film comes over a network at 1,000 megabits a second, or off a hard disk at 125 megabytes a second. Which is faster? #blank(w: 24mm)]
     v(1.5mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 13.5mm, h: 11mm), chop(F.door, r: 8.8mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 13.5mm, h: 11mm), chop(F.code, r: 8.8mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(1mm)
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
   })
@@ -307,7 +307,7 @@
 ]
 
 #let key = keyplan(
-  doors-note: [The other seven open in the other flats of this floor.],
+  doors-note: [The other seven open in the other flats of this level.],
   side: {
     kp([Time], [half a lesson and one homework])[
       + Lesson, 28 minutes: act out the ring and the row, the worked example, questions 1 to 3.

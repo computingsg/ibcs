@@ -1,4 +1,4 @@
-# Runs the printed listings of the block party of B3.2 (floor 02 of Blk B3) and writes what its pages print.
+# Runs the printed listings of the problem set of B3.2 (Level 2 of Blk 6) and writes what its pages print.
 #
 #   python3 books/code/make_b3_02_party_data.py            runs Python and Java
 #   python3 books/code/make_b3_02_party_data.py --no-java  skips the Java run
@@ -6,7 +6,7 @@
 # It writes books/typeset/gen/b3-02-party.json: the diagram of question 1 with three lines that have no mark yet, the
 # program of the last night, the first row of its trace table, the method for closing time in both languages with the
 # word that the gecko changed, and the first evening of its test.
-# The classes of the floor are kept in b3_02_classes.py and are imported from there, so no page retypes them: a
+# The classes of the level are kept in b3_02_classes.py and are imported from there, so no page retypes them: a
 # machine with a coin box, as in flat B3.2.4, and the ledger and the workshop of flat B3.2.5.
 # Answers to the questions are not written to that file, and this file does not state them. They are worked out and
 # checked by a separate file that is kept out of this repository.

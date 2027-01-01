@@ -1,5 +1,5 @@
 """An old game in a new phone: a handheld of 1989, its game, and the app that plays the same game on a phone of today.
-The model of the block party of Blk A1. The game, the handheld and the phone are our own: no number here is the number
+The model of the problem set of A1.4, the review of the whole of Blk 1. The game, the handheld and the phone are our own: no number here is the number
 of a product. Real ones worked in the same way, with other numbers.
 
 The handheld has one core of 8 bits. Its clock makes a million ticks a second, and each instruction takes four of them.

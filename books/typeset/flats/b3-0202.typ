@@ -1,4 +1,4 @@
-// Blk B3 #02-02: polymorphism. Its plan is blueprint/maps/b3-0202.json, and its listings, its statements, the parts
+// Blk 6 #02-02: polymorphism. Its plan is blueprint/maps/b3-0202.json, and its listings, its statements, the parts
 // of the messages of the two languages and its class box come from code/make_b3_0202_data.py, which runs the printed code.
 #import "../flat.typ": *
 #import "../uml.typ": class-diagram, link-sample
@@ -293,8 +293,8 @@ Write the call and the three things. Your friend names a thing that cannot answe
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
     v(1mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 15mm, h: 12.5mm), chop(F.door, r: 9.6mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 15mm, h: 12.5mm), chop(F.code, r: 9.6mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(3mm)
     notice([Relak one corner], turn: -0.8deg, fill: c.tint)[
       A notice taped to the shutter: “To all machines. Tomorrow at 7 a.m. I will press you. Answer in your own way. No need to tell me what kind you are. The technician.”
@@ -311,7 +311,7 @@ Write the call and the three things. Your friend names a thing that cannot answe
 ]
 
 #let key = keyplan(
-  doors-note: [Seven more on this floor.],
+  doors-note: [Seven more on this level.],
   side: {
     kp([Time], [three lessons and one homework])[
       + Lesson 1: Agak-agak, both examples, Landing 1.

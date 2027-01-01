@@ -8,7 +8,7 @@
 # what the questions show: the statements of questions 1, 4, 5 and 10, the methods that each kind writes itself, the
 # apprentice's sticker machine, four messages of the Java compiler, the Python lines of the money boxes and their
 # class diagram, and the interface of the torch.
-# The classes of the floor are kept in b3_02_classes.py and are imported from there, so no page retypes them.
+# The classes of the level are kept in b3_02_classes.py and are imported from there, so no page retypes them.
 # Every listing that a page prints is run here, in both languages where the page prints both.
 # Answers to the questions are not written to that file, and this file does not state them. They are worked out and
 # checked by a separate file that is kept out of this repository.

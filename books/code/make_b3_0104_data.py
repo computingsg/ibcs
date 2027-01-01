@@ -59,7 +59,7 @@ def changed(lines, old, new):
 py, jv = listing(here / 'ride.py'), listing(here / 'Ride.java')
 design_py, design_jv = uml_model.python_class('\n'.join(py)), uml_model.java_class('\n'.join(jv))
 assert uml_model.differences(design_py, design_jv) == [], 'the two listings of Ride have the same members'
-assert not any('public' in line or 'private' in line for line in jv), 'on this floor the attributes are open'
+assert not any('public' in line or 'private' in line for line in jv), 'on this level the attributes are open'
 
 rides = [{'name': 'rocket', 'tune': 'Rasa Sayang', 'seconds': 60, 'shape': 'the rocket'},
          {'name': 'pony', 'tune': 'Ikan Kekek', 'seconds': 90, 'shape': 'the pony'},

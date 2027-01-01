@@ -1,4 +1,4 @@
-// Blk B2 #01-04: debugging. Its plan is blueprint/maps/b2-0104.json, and its listings and the evidence of its
+// Blk 5 #01-04: debugging. Its plan is blueprint/maps/b2-0104.json, and its listings and the evidence of its
 // worked examples come from code/make_b2_0104_data.py, which runs the printed code.
 #import "../flat.typ": *
 #let (F, opener, land, Q, K, M, can-table, next-door-line, flat-pages, keyplan, kp) = kit("B2.1.4", compact: true)
@@ -342,7 +342,7 @@ Sabo one line of the mended function. Give your friend two logs, and what your v
     M("B1.1.4")[A flowchart is traced with the same kind of table. What does one row of a trace table hold?][#ln(1)]
     M("B2.1.3")[Next door, a traceback named the line where the program stopped. Why is the fault not always on that line?][#ln(1)]
     M("B2.4.2")[A program of 64 lines ends with a wrong value. A print in the middle shows which half holds the first wrong line. At most, #blank(w: 9mm) prints corner it.]
-    M("B2.3.4")[On floor 03, programs have many functions. A debugger can then step over a call, or step into it.]
+    M("B2.3.4")[In \#03-04, programs have many functions. A debugger can then step over a call, or step into it.]
   },
   {
     sec([Double confirm], [before you move on])
@@ -351,8 +351,8 @@ Sabo one line of the mended function. Give your friend two logs, and what your v
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
     v(1mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 15mm, h: 12.5mm), chop(F.door, r: 9.6mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 15mm, h: 12.5mm), chop(F.code, r: 9.6mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(3mm)
     notice([Relak one corner], turn: -0.8deg, fill: c.tint)[
       The rope of zero point is a chain of rubber bands, about 4 metres long. Jumpers shout "zero point" as they go. Some call the game yeh-yeh. The scoring here is one block's house rules: ask at home how they played it.
@@ -365,11 +365,11 @@ Sabo one line of the mended function. Give your friend two logs, and what your v
 - To correct an error, give the line number and the whole line as it should be.
 
 #v(1fr)
-#next-door-line[Bring your trace tables. The party mixes all four flats.]
+#next-door-line[Bring your trace tables. The problem set mixes all four flats.]
 ]
 
 #let key = keyplan(
-  doors-note: [Door 9 opens here for the first time on this floor. With it, the floor has shown all ten.],
+  doors-note: [Door 9 opens here for the first time. With it, these four flats have shown all ten.],
   side: {
     kp([Time], [two lessons and one homework])[
       + Lesson: Agak-agak, both worked examples, Your turn, Landing 1.

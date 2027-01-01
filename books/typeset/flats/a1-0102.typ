@@ -1,4 +1,4 @@
-// Blk A1 #01-02: the GPU. Its plan is blueprint/maps/a1-0102.json, and its numbers come from
+// Blk 1 #01-02: the GPU. Its plan is blueprint/maps/a1-0102.json, and its numbers come from
 // code/make_a1_0102_data.py, which plays every job of the pages with code/pegs.py.
 #import "../flat.typ": *
 #let (F, opener, land, Q, K, M, can-table, next-door-line, flat-pages, keyplan, kp) = kit("A1.1.2")
@@ -250,8 +250,8 @@ The teams are the same in both jobs. A flag does not wait for any other flag, so
     M("B2.3.3")[Two loops run through every place #k("i") of an array. Loop 1 does #k("new[i] = old[i] + 20"). Loop 2 does #k("row[i] = row[i - 1] * 2"). \ The loop that a GPU can share out: #blank(w: 11mm) \ Copy what makes the other loop wait: \ #blank(w: 34mm)]
     v(1.5mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 13.5mm, h: 11mm), chop(F.door, r: 8.8mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 13.5mm, h: 11mm), chop(F.code, r: 8.8mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(1mm)
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
   })
@@ -275,7 +275,7 @@ The teams are the same in both jobs. A flag does not wait for any other flag, so
 ]
 
 #let key = keyplan(
-  doors-note: [The other eight open in the flats beside this one. The floor shows all ten.],
+  doors-note: [The other eight open in the flats beside this one. The level shows all ten.],
   side: {
     kp([Time], [half a lesson and one homework])[
       + Lesson: the first page and Landings 1 and 2.

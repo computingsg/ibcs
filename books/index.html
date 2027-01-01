@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://ibcssg.goatcounter.com; connect-src 'self' https://ibcssg.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Workbook · Mira's Code Quest</title>
-<meta name="description" content="Same Same But Different: workbook pages to print, for the lessons of Mira's Code Quest. Every unit has a door code, and you mark your work here.">
+<meta name="description" content="Same Same But Different: workbook pages to print, for the lessons of Mira's Code Quest. Every unit has a code, and you mark your work here.">
 <meta name="robots" content="noai, noimageai">
 <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16161b" media="(prefers-color-scheme: dark)">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mira's Code Quest">
 <meta property="og:title" content="Workbook · Mira's Code Quest">
-<meta property="og:description" content="Same Same But Different: workbook pages to print, for the lessons of Mira's Code Quest. Every unit has a door code, and you mark your work here.">
+<meta property="og:description" content="Same Same But Different: workbook pages to print, for the lessons of Mira's Code Quest. Every unit has a code, and you mark your work here.">
 <meta property="og:url" content="https://computing.sg/ibcs/books/">
 <meta property="og:image" content="https://computing.sg/ibcs/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,45 +22,66 @@
 <meta property="og:image:alt" content="Mira walks along a glowing path towards a city of circuit towers, with her robot Bit beside her">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="site/fonts/fira-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site/book.css?v=20270102a">
-<script src="site/boot.js?v=20270102a"></script>
-<script defer src="site/sims.js?v=20270102a"></script>
-<script defer src="site/chart.js?v=20270102a"></script>
-<script defer src="site/uml.js?v=20270102a"></script>
-<script defer src="site/gates.js?v=20270102a"></script>
-<script defer src="site/fresh.js?v=20270102a"></script>
-<script defer src="site/labs.js?v=20270102a"></script>
-<script defer src="site/book.js?v=20270102a"></script>
+<link rel="stylesheet" href="site/book.css?v=20270102b">
+<script src="site/boot.js?v=20270102b"></script>
+<script defer src="site/sims.js?v=20270102b"></script>
+<script defer src="site/chart.js?v=20270102b"></script>
+<script defer src="site/uml.js?v=20270102b"></script>
+<script defer src="site/gates.js?v=20270102b"></script>
+<script defer src="site/fresh.js?v=20270102b"></script>
+<script defer src="site/labs.js?v=20270102b"></script>
+<script defer src="site/places.js?v=20270102b"></script>
+<script defer src="site/book.js?v=20270102b"></script>
 </head>
-<body class="blk-B2">
+<body class="blk-5">
 <header class="top"><div class="top-in"><a class="brand" href="./">Same Same <b>But Different</b></a><a class="out" href="../index.html">Mira's Code Quest</a></div></header>
 
 <main class="wrap home" id="home">
   <h1>Same Same <b>But Different</b></h1>
   <p class="lead">Workbook pages to print and write on. You practise each idea of the course by changing one thing at a time, and by looking at it from other people's points of view.</p>
-  <p class="scope">47 of the 112 units of the course are here: all of computational thinking (Blk B1), programming (Blk B2) and object-oriented programming (Blk B3), and fifteen units of computer fundamentals (Blk A1).</p>
+  <p class="scope">54 of the 112 units of the course are here, with 12 problem sets: all of computer fundamentals (Blk 1), computational thinking (the playground), programming (Blk 5) and object-oriented programming (Levels 1 and 2 of Blk 6).</p>
   <noscript><p>The booklets below open without JavaScript. To mark your work on this page, turn JavaScript on.</p></noscript>
 
   <div class="panel" id="doorcode" hidden>
     <h2><span class="lab">Double confirm</span> mark your work</h2>
-    <p>The workbook calls each unit a flat. Every flat has a door code on its first page, such as B2-0402. Key it in to mark what you wrote in your book. Every flat of Blk B1, Blk B2 and Blk B3, and the nine flats of Blk A1, floor 01, have fresh questions on the same page for more practice. Two flats of Blk B2, floor 04, have a lab.</p>
+    <p>Every unit has a code on its first page, such as A1.3.4, and an address, such as <span class="nb">Blk 1 #03-04</span> or <span class="nb">Playground 2.</span> Key in either one to mark what you wrote in your book. A problem set has both as well: A1.1 is at <span class="nb">Blk 1 #05-01.</span> A door code from an older booklet, such as B2-0402, still opens its page.</p>
   </div>
 
-  <div id="floors"></div>
+  <section class="estate" id="estate" aria-labelledby="estate-name" hidden>
+    <h2 id="estate-name">The estate</h2>
+    <p>The workbook is a housing estate: six blocks, with a playground between them. Each level of a block is a section of the syllabus, and each flat on it is one unit, so A1.3.4 is <span class="nb">Blk 1 #03-04.</span> The top level has a problem set for each level below it. A window lights when you have marked its unit here.</p>
+  </section>
+
+  <div id="floors" tabindex="-1"></div>
 
   <div class="panel">
     <h2>Booklets</h2>
+    <h3>Blk 1: Computer fundamentals</h3>
     <ul>
-      <li><a href="booklets/same-same-but-different-blk-a1-floor-01.pdf">Blk A1, floor 01: Hardware</a>: 54 pages, 1 January 2027. The CPU, the GPU, CPU against GPU (HL), primary memory, the fetch, decode and execute cycle, pipelining (HL), secondary storage, compression and cloud services, then a mixed review of the whole floor (PDF)</li>
-      <li><a href="booklets/same-same-but-different-blk-a1-floor-02.pdf">Blk A1, floor 02: Data and logic</a>: 38 pages, 1 January 2027. Binary and hexadecimal, how binary stores text, images, sound and video, logic gates, truth tables and simplifying logic, and logic diagrams, then a mixed review of the whole floor (PDF)</li>
-      <li><a href="booklets/same-same-but-different-blk-b1-floor-01.pdf">Blk B1, floor 01: Approaches</a>: 37 pages, 1 January 2027. Writing a problem specification, the four big ideas of computational thinking, computational thinking in action, tracing flowcharts, then a mixed review of the whole floor (PDF)</li>
-      <li><a href="booklets/same-same-but-different-blk-b2-floor-01.pdf">Blk B2, floor 01: Fundamentals</a>: 35 pages, 1 January 2027. Variables, data types and scope, strings, exceptions and debugging, then a mixed review of the whole floor (PDF)</li>
-      <li><a href="booklets/same-same-but-different-blk-b2-floor-02.pdf">Blk B2, floor 02: Data structures</a>: 35 pages, 1 January 2027. Static and dynamic data structures, arrays and lists, stacks and queues, then a mixed review of the whole floor (PDF)</li>
-      <li><a href="booklets/same-same-but-different-blk-b2-floor-03.pdf">Blk B2, floor 03: Constructs</a>: 37 pages, 1 January 2027. Sequence, selection, loops, functions and modularization, then a mixed review of the whole floor (PDF)</li>
-      <li><a href="booklets/same-same-but-different-blk-b2-floor-04.pdf">Blk B2, floor 04: Algorithms</a>: 46 pages, 1 January 2027. Big O, linear and binary search, bubble sort and selection sort, recursion (HL) and tracing recursive algorithms (HL), then a mixed review of the whole floor (PDF)</li>
-      <li><a href="booklets/same-same-but-different-blk-b2-floor-05.pdf">Blk B2, floor 05: Files</a>: 14 pages, 1 January 2027. Reading and writing files, then a mixed review of the whole block (PDF)</li>
-      <li><a href="booklets/same-same-but-different-blk-b3-floor-01.pdf">Blk B3, floor 01: One class</a>: 42 pages, 1 January 2027. Why objects, class diagrams, static and instance members, classes and objects, encapsulation, then a mixed review of the whole floor (PDF)</li>
-      <li><a href="booklets/same-same-but-different-blk-b3-floor-02.pdf">Blk B3, floor 02: Many classes</a>: 46 pages, 1 January 2027. All for HL: inheritance, polymorphism, abstract classes, composition and aggregation, design patterns, then a mixed review of the whole floor (PDF)</li>
+      <li><a href="booklets/same-same-but-different-blk-1-level-1.pdf">Blk 1, Level 1: Hardware</a>: 51 pages, 2 January 2027. The CPU, the GPU, CPU against GPU (HL), primary memory, the fetch, decode and execute cycle, pipelining (HL), secondary storage, compression and cloud services (PDF)</li>
+      <li><a href="booklets/same-same-but-different-blk-1-level-2.pdf">Blk 1, Level 2: Data and logic</a>: 35 pages, 2 January 2027. Binary and hexadecimal, how binary stores text, images, sound and video, logic gates, truth tables and simplifying logic, and logic diagrams (PDF)</li>
+      <li><a href="booklets/same-same-but-different-blk-1-level-3.pdf">Blk 1, Level 3: Operating systems</a>: 45 pages, 2 January 2027. What an operating system is and does, scheduling, polling and interrupts, multitasking and deadlock (HL), and control systems (HL) (PDF)</li>
+      <li><a href="booklets/same-same-but-different-blk-1-level-4.pdf">Blk 1, Level 4: Translation</a>: 11 pages, 2 January 2027. Interpreters, compilers, JIT and bytecode (HL) (PDF)</li>
+      <li><a href="booklets/same-same-but-different-blk-1-level-5.pdf">Blk 1, Level 5: Problems</a>: 14 pages, 2 January 2027. Four problem sets: one each for Level 1, Level 2 and Level 3, and one for the whole block (PDF)</li>
+    </ul>
+    <h3>The playground: Computational thinking</h3>
+    <ul>
+      <li><a href="booklets/same-same-but-different-playground.pdf">The playground</a>: 37 pages, 2 January 2027. Writing a problem specification, the four big ideas of computational thinking, computational thinking in action and tracing flowcharts, then the problem set (PDF)</li>
+    </ul>
+    <h3>Blk 5: Programming</h3>
+    <ul>
+      <li><a href="booklets/same-same-but-different-blk-5-level-1.pdf">Blk 5, Level 1: Fundamentals</a>: 32 pages, 2 January 2027. Variables, data types and scope, strings, exceptions and debugging (PDF)</li>
+      <li><a href="booklets/same-same-but-different-blk-5-level-2.pdf">Blk 5, Level 2: Data structures</a>: 32 pages, 2 January 2027. Static and dynamic data structures, arrays and lists, stacks and queues (PDF)</li>
+      <li><a href="booklets/same-same-but-different-blk-5-level-3.pdf">Blk 5, Level 3: Constructs</a>: 34 pages, 2 January 2027. Sequence, selection, loops, functions and modularization (PDF)</li>
+      <li><a href="booklets/same-same-but-different-blk-5-level-4.pdf">Blk 5, Level 4: Algorithms</a>: 43 pages, 2 January 2027. Big O, linear and binary search, bubble sort and selection sort, recursion (HL) and tracing recursive algorithms (HL) (PDF)</li>
+      <li><a href="booklets/same-same-but-different-blk-5-level-5.pdf">Blk 5, Level 5: Files</a>: 11 pages, 2 January 2027. Reading and writing files (PDF)</li>
+      <li><a href="booklets/same-same-but-different-blk-5-level-6.pdf">Blk 5, Level 6: Problems</a>: 17 pages, 2 January 2027. Five problem sets: one each for Level 1 to Level 4, and one for the whole block (PDF)</li>
+    </ul>
+    <h3>Blk 6: Objects and abstract data types</h3>
+    <ul>
+      <li><a href="booklets/same-same-but-different-blk-6-level-1.pdf">Blk 6, Level 1: One class</a>: 39 pages, 2 January 2027. Why objects, class diagrams, static and instance members, classes and objects, and encapsulation (PDF)</li>
+      <li><a href="booklets/same-same-but-different-blk-6-level-2.pdf">Blk 6, Level 2: Many classes</a>: 43 pages, 2 January 2027. All for HL: inheritance, polymorphism, abstract classes, composition and aggregation, and design patterns (PDF)</li>
+      <li><a href="booklets/same-same-but-different-blk-6-level-4.pdf">Blk 6, Level 4: Problems</a>: 8 pages, 2 January 2027. Two problem sets: one for Level 1, and one for Level 2 (HL) (PDF)</li>
     </ul>
     <p>Print a booklet on both sides of A4 paper. The pages of each unit then face each other. The date is also at the foot of every page. It changes when a page of the booklet changes.</p>
   </div>
@@ -68,8 +89,7 @@
   <div class="panel">
     <h2>Sample pages</h2>
     <ul>
-      <li><a href="sample/same-same-but-different-sample-pages.pdf">Linear and binary search</a>: 12 pages, 1 January 2027. With code in Python and Java (PDF)</li>
-      <li><a href="sample/same-same-but-different-sample-flat-a1-0304.pdf">Polling or interrupts?</a>: 5 pages, 1 January 2027. With no code (PDF)</li>
+      <li><a href="sample/same-same-but-different-sample-pages.pdf">Linear and binary search</a>: 12 pages, 2 January 2027. With code in Python and Java (PDF)</li>
     </ul>
   </div>
 

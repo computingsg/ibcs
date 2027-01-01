@@ -19,7 +19,7 @@ runs Java that may stop with an exception, as a listing about exceptions is mean
 before the stop, and the first line of what Java says then, or None when the program ran to its end. A listing that
 needs a class of the library names it with imports='import java.util.ArrayList;\n'.
 
-Listings with classes of their own (Blk B3) are set out as the IB site sets them out: the printed classes first, without
+Listings with classes of their own (Blk 6) are set out as the IB site sets them out: the printed classes first, without
 `public`, then `public class Main` with the printed statements as the body of its main.
 
     lines = run_classes([text of a class, ...], body of main)          must compile and end without an exception

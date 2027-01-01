@@ -1,4 +1,4 @@
-"""The printed listings of Blk B2, run unchanged with counters around them.
+"""The printed listings of Blk 5 (B2), run unchanged with counters around them.
 
 check-site.js sends work on standard input as JSON and reads the results as JSON:
 

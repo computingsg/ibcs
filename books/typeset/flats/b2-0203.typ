@@ -1,4 +1,4 @@
-// Blk B2 #02-03: stacks. Its plan is blueprint/maps/b2-0203.json, and its listings, the pile of its worked example
+// Blk 5 #02-03: stacks. Its plan is blueprint/maps/b2-0203.json, and its listings, the pile of its worked example
 // and its numbers come from code/make_b2_0203_data.py, which runs the printed code.
 #import "../flat.typ": *
 #let (F, opener, land, Q, K, M, can-table, next-door-line, flat-pages, keyplan, kp) = kit("B2.2.3", compact: true)
@@ -267,8 +267,8 @@ Write six calls for a pile that starts empty: four pushes and two pops, mixed as
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
     v(1mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 15mm, h: 12.5mm), chop(F.door, r: 9.6mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 15mm, h: 12.5mm), chop(F.code, r: 9.6mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(3mm)
     notice([Relak one corner], turn: -0.8deg, fill: c.tint)[
       To eat: haw flakes, thin sweet discs in a roll. To wear: bangles on a wrist. Which end is the top? \
@@ -292,7 +292,7 @@ Write six calls for a pile that starts empty: four pushes and two pops, mixed as
 ]
 
 #let key = keyplan(
-  doors-note: [Doors 4 and 6 open here for the first time on this floor. With them, the floor has shown all ten.],
+  doors-note: [Doors 4 and 6 open here for the first time on this level. With them, the level has shown all ten.],
   side: {
     kp([Time], [two lessons and one homework])[
       + Lesson: Agak-agak, the pile call by call, both listings, Landing 1.

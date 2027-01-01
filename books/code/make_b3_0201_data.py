@@ -8,7 +8,7 @@
 # the classes alone and as a family, and what the questions show: the calls and objects of the tables, the changed
 # lines, the small classes of the night ride, the coin phone, the jukebox, the two tests and the tin, and the class
 # boxes of the toy machine and the massage chair.
-# The classes of the floor are kept in b3_02_classes.py and are imported from there, so no page retypes them.
+# The classes of the level are kept in b3_02_classes.py and are imported from there, so no page retypes them.
 # Every listing of a question is run here in both languages, and the two must print the same lines.
 # Answers to the questions are not written to that file, and this file does not state them. They are worked out and
 # checked by a separate file that is kept out of this repository.
@@ -90,7 +90,7 @@ for d in java_design:
 tags_claw = {str(line_with(py['Claw'], 'class Claw(Machine):')): 1, str(line_with(py['Claw'], 'super().__init__(label)')): 2,
              str(line_with(py['Claw'], 'self.get_coins()')): 3, str(line_with(py['Claw'], 'def press(self):')): 4}
 tags_ride = {str(line_with(py['Ride'], 'super().insert_coin()')): 5}
-# what Java writes in another way: every line must stand in the Java of the floor
+# what Java writes in another way: every line must stand in the Java of the level
 IN_JAVA = [['class Claw(Machine):', 'class Claw extends Machine {', 'Claw'], ['super().__init__(label)', 'super(label);', 'Claw'],
            ['self.get_coins()', 'getCoins()', 'Claw'], ['', '@Override', 'Claw'], ['super().insert_coin()', 'super.insertCoin();', 'Ride']]
 for in_python, in_java, name in IN_JAVA:

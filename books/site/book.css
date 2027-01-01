@@ -1,5 +1,5 @@
-/* The workbook's pages on the site: the landing page, a page for each flat and one for each block party.
-   The look follows the printed book: Fira Sans, one colour for each block, door plates, answers in pen.
+/* The workbook's pages on the site: the landing page, a page for each unit and one for each problem set.
+   The look follows the printed book: Fira Sans, one colour for each block and one for the playground, door plates, answers in pen.
    Fonts: site/fonts (made by tools/make-web-fonts.py, SIL Open Font License 1.1). No other server is asked for anything. */
 @font-face { font-family: 'Fira Sans'; font-weight: 400; font-display: swap; src: url(fonts/fira-sans-400.woff2) format('woff2'); }
 @font-face { font-family: 'Fira Sans'; font-weight: 700; font-display: swap; src: url(fonts/fira-sans-700.woff2) format('woff2'); }
@@ -12,6 +12,7 @@
   --paper: #faf8f3; --card: #ffffff; --ink: #1d1d24; --soft: #55555f; --rule: #cfcbc0; --pale: #f3f0e8; --wall: #ece8dd;
   --pen: #1b3f94; --lit: #ffd24a; --dark-pane: #3d4250;
   --good: #156f3b; --good-bg: #e4f4ea; --notyet: #9a4a06; --notyet-bg: #fdf0dc;
+  --brick: #cbc4b4; --grass: #4f9a4f; --sand: #e6c684; --wood: #8a5a14;
   --main: #e0468f; --deep: #ab2a68; --tint: #fce4ef; --on-deep: #ffffff;
   --sans: 'Fira Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --cond: 'Fira Sans Condensed', 'Fira Sans', 'Arial Narrow', sans-serif;
@@ -20,31 +21,30 @@
   --hand: 'Shantell Sans', 'Comic Sans MS', 'Segoe Print', cursive;
   --maxw: 860px;
 }
-/* one colour for each block, as in typeset/theme.typ */
-.blk-A1 { --main: #e5484d; --deep: #b3282d; --tint: #fde8e8; }
-.blk-A2 { --main: #2f86e0; --deep: #1f5fa8; --tint: #e2effc; }
-.blk-A3 { --main: #12a594; --deep: #0b7468; --tint: #daf4f0; }
-.blk-A4 { --main: #8e4ec6; --deep: #6c38a0; --tint: #efe5fa; }
-.blk-B1 { --main: #e38b0b; --deep: #955c05; --tint: #fdf0d5; }
-.blk-B2 { --main: #e0468f; --deep: #ab2a68; --tint: #fce4ef; }
-.blk-B3 { --main: #30a46c; --deep: #1c7a4c; --tint: #ddf5e8; }
-.blk-B4 { --main: #5b5bd6; --deep: #4141ad; --tint: #e6e6fb; }
+/* one colour for each block and one for the playground, as in typeset/theme.typ */
+.blk-1 { --main: #e5484d; --deep: #b3282d; --tint: #fde8e8; }
+.blk-2 { --main: #2f86e0; --deep: #1f5fa8; --tint: #e2effc; }
+.blk-3 { --main: #12a594; --deep: #0b7468; --tint: #daf4f0; }
+.blk-4 { --main: #8e4ec6; --deep: #6c38a0; --tint: #efe5fa; }
+.playground { --main: #e38b0b; --deep: #955c05; --tint: #fdf0d5; }
+.blk-5 { --main: #e0468f; --deep: #ab2a68; --tint: #fce4ef; }
+.blk-6 { --main: #30a46c; --deep: #1a7347; --tint: #ddf5e8; }   /* deep is a shade darker than in print, so that it reads on the wall of the block */
 
 @media (prefers-color-scheme: dark) {
   :root {
     --paper: #16161b; --card: #1f1f26; --ink: #eceaf1; --soft: #aeabba; --rule: #3d3c48; --pale: #26262e; --wall: #2c2b34;
     --pen: #a9c0ff; --lit: #ffd24a; --dark-pane: #0e0e12;
     --good: #7fd6a0; --good-bg: #17301f; --notyet: #f2b56b; --notyet-bg: #36270f;
+    --brick: #45434f; --grass: #4b8a50; --sand: #5b431a; --wood: #d9a45c;
     --on-deep: #16161b;
   }
-  .blk-A1 { --main: #ff7b80; --deep: #ff9da0; --tint: #3a1f21; }
-  .blk-A2 { --main: #6db1f7; --deep: #8fc4fa; --tint: #1b2c40; }
-  .blk-A3 { --main: #3fcdbb; --deep: #63d9ca; --tint: #14302c; }
-  .blk-A4 { --main: #b98be6; --deep: #caa6ee; --tint: #2d2140; }
-  .blk-B1 { --main: #f2a93a; --deep: #f5bb63; --tint: #382a10; }
-  .blk-B2, :root { --main: #ff7fb5; --deep: #ff9cc6; --tint: #3b2030; }
-  .blk-B3 { --main: #5ccf93; --deep: #7fdaaa; --tint: #173022; }
-  .blk-B4 { --main: #9494f5; --deep: #adadf8; --tint: #232345; }
+  .blk-1 { --main: #ff7b80; --deep: #ff9da0; --tint: #3a1f21; }
+  .blk-2 { --main: #6db1f7; --deep: #8fc4fa; --tint: #1b2c40; }
+  .blk-3 { --main: #3fcdbb; --deep: #63d9ca; --tint: #14302c; }
+  .blk-4 { --main: #b98be6; --deep: #caa6ee; --tint: #2d2140; }
+  .playground { --main: #f2a93a; --deep: #f5bb63; --tint: #382a10; }
+  .blk-5, :root { --main: #ff7fb5; --deep: #ff9cc6; --tint: #3b2030; }
+  .blk-6 { --main: #5ccf93; --deep: #7fdaaa; --tint: #173022; }
 }
 
 * { box-sizing: border-box; }
@@ -106,7 +106,7 @@ strong { font-weight: 700; }
 .gecko { margin-right: 0.5rem; }
 html.on-flat #home { display: none; }
 
-/* ---------- the head of a flat ---------- */
+/* ---------- the head of a unit ---------- */
 .fhead { display: flex; align-items: flex-start; margin-bottom: 1.1rem; }
 .fhead .plate { margin: 0.25rem 1rem 0 0; flex: none; }
 .over { font: 700 0.78rem/1.3 var(--cond); letter-spacing: 0.1em; text-transform: uppercase; color: var(--deep); }
@@ -121,7 +121,7 @@ html.on-flat #home { display: none; }
 .how li { margin: 0.15rem 0; }
 .how h2 { font: 700 0.86rem/1.2 var(--cond); letter-spacing: 0.08em; text-transform: uppercase; color: var(--deep); margin-bottom: 0.3rem; }
 
-/* the rooms of the flat, as a row of links that stays in view */
+/* the rooms of a unit, as a row of links that stays in view */
 .rooms { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); margin: 0 -1rem 1rem; padding: 0.45rem 1rem; display: flex; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
 .rooms a { font: 700 0.84rem/1.3 var(--cond); letter-spacing: 0.05em; text-transform: uppercase; color: var(--soft); text-decoration: none; padding: 0.2rem 0.55rem; border-radius: 3px; margin-right: 0.25rem; }
 .rooms a:hover { background: var(--pale); color: var(--ink); }
@@ -526,11 +526,83 @@ table.gt tr.on td { background: var(--tint); }
 .panel ul { padding-left: 1.2rem; }
 .panel li { margin: 0.4rem 0; }
 .panel p + p { margin-top: 0.5rem; }
+.panel h3 { font: 700 1rem/1.3 var(--sans); margin-top: 0.9rem; }
+.panel h3 + ul { margin-top: 0.1rem; }
 .codeform { display: flex; flex-wrap: wrap; align-items: flex-end; margin-top: 0.5rem; }
 .codeform label { display: flex; flex-direction: column; font-size: 0.88rem; color: var(--soft); margin: 0 0.6rem 0.4rem 0; }
-.codeform input { font: 400 1.25rem/1.2 var(--mono); text-transform: uppercase; width: 11rem; padding: 0.4rem 0.6rem; border: 2px solid var(--ink); border-radius: 6px; background: var(--card); color: var(--ink); margin-top: 0.15rem; min-height: 2.7rem; }
+.codeform input { font: 400 1.25rem/1.2 var(--mono); text-transform: uppercase; width: 13rem; max-width: 100%; padding: 0.4rem 0.6rem; border: 2px solid var(--ink); border-radius: 6px; background: var(--card); color: var(--ink); margin-top: 0.15rem; min-height: 2.7rem; }
 .codemsg { margin-top: 0.3rem; }
 .codemsg:empty { margin: 0; }
+.choices { margin-top: 0.3rem; }
+#floors:focus { outline: none; }
+
+/* the picture of the estate: six blocks and the playground. A window that is lit is a unit that the learner has marked */
+.estate { margin: 1.6rem 0 1.4rem; }
+.estate h2 { font: 700 1.3rem/1.3 var(--sans); margin-bottom: 0.3rem; }
+.estate > p { max-width: 44rem; }
+.skip { position: absolute; left: -999rem; }
+.skip:focus { position: static; display: inline-block; margin-top: 0.5rem; }
+.hood { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem 1.6rem; margin: 1.1rem 0 0.9rem; }
+.eblk { min-width: 0; scroll-margin-top: 1rem; }
+.eblk h3 { display: flex; align-items: center; font: 700 1.02rem/1.2 var(--sans); }
+.eblk h3 .plate { text-transform: uppercase; flex: none; margin-right: 0.6rem; }
+.tower { position: relative; margin-top: 1.5rem; border: 2px solid var(--ink); border-bottom: 0; background: var(--wall); }
+.tower::before, .tower::after { content: ''; position: absolute; bottom: 100%; border: 1.5px solid var(--ink); border-bottom: 0; background: var(--brick); } /* the water tank and the lift room */
+.tower::before { left: 11%; width: 14%; height: 15px; }
+.tower::after { right: 17%; width: 19%; height: 10px; }
+.storey { padding: 0.15rem 0.35rem 0.4rem; border-top: 1px solid var(--rule); }
+.storey.top { border-top: 0; background: var(--tint); }
+.storey:last-child { border-bottom: 4px solid var(--grass); }
+.lv { font: 700 0.8rem/1.55 var(--cond); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lv b { color: var(--deep); letter-spacing: 0.05em; text-transform: uppercase; margin-right: 0.45rem; }
+.bays, .lawn, .key { list-style: none; margin: 0; padding: 0; }
+.bays { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; }
+.bays li { min-width: 0; }
+.bay { position: relative; display: flex; align-items: center; justify-content: center; height: 28px; border: 1.5px solid var(--ink); border-radius: 2px; background: var(--card); color: var(--ink); font: 700 0.84rem/1 var(--cond); text-decoration: none; }
+a.bay:hover { border-color: var(--deep); background: var(--tint); }
+.bay.hlx { border-bottom-width: 5px; }
+.bay.lit { background: var(--lit); color: #1d1d24; padding-right: 6px; } /* room for the tick */
+a.bay.lit:hover { background: var(--lit); }
+.bay.lit::after { content: ''; position: absolute; right: 3px; top: 2px; width: 3px; height: 6px; border: solid #1d1d24; border-width: 0 1.6px 1.6px 0; transform: rotate(42deg); } /* a tick, for those who do not see the colour */
+.bay.later { border: 1px dashed var(--soft); background: transparent; color: var(--soft); font-weight: 400; }
+.bay.later.hlx { border-bottom: 4px solid var(--soft); }
+.next-door { background: var(--brick); border-radius: 2px; }
+.deck { display: flex; align-items: flex-end; justify-content: center; border-left: 2px solid var(--brick); background: repeating-linear-gradient(90deg, transparent 0 27px, var(--brick) 27px 30px); }
+.deck span { background: var(--wall); padding: 0 0.4rem; color: var(--soft); font: 400 0.76rem/1.6 var(--cond); }
+.lawn { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.3fr); margin-top: 0.5rem; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; background: linear-gradient(to top, var(--sand) 0 3.5rem, var(--tint) 3.5rem); }
+.lawn li { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 0.5rem 0.15rem 0.35rem; text-align: center; }
+.lawn .bay { width: 30px; height: 30px; }
+.bay.lamp { border-radius: 50%; }
+.lawn .bay.board { width: auto; max-width: 100%; padding: 0 0.3rem; font-size: 0.78rem; }
+.lawn .bay.board.lit { padding-right: 0.75rem; }
+.piece { width: 100%; max-width: 104px; height: auto; margin-top: 0.25rem; }
+.piece path { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.piece .pc-wood { stroke: var(--wood); }
+.piece .pc-rope { stroke: var(--ink); stroke-width: 2; }
+.piece .pc-teal { stroke: #12a594; stroke-width: 6; }
+.piece .pc-pink { stroke: #e0468f; stroke-width: 6; }
+.piece .pc-violet { stroke: #8e4ec6; }
+.piece .pc-red { stroke: #e5484d; stroke-width: 5; }
+.piece .pc-blue { stroke: #2f86e0; stroke-width: 5; }
+.piece .pc-sheet { fill: var(--card); stroke: var(--ink); stroke-width: 2; }
+.pn { min-height: 3.5em; font: 700 0.8rem/1.15 var(--cond); display: flex; align-items: center; }
+.key { display: flex; flex-wrap: wrap; font-size: 0.88rem; color: var(--soft); }
+.key li { display: flex; align-items: center; margin: 0 1.1rem 0.35rem 0; }
+.key i { flex: none; width: 20px; height: 20px; margin-right: 0.4rem; }
+.tally { margin-top: 0.35rem; font-weight: 700; }
+@media (min-width: 380px) { /* a name has two lines at most */
+  .lawn { background: linear-gradient(to top, var(--sand) 0 2.9rem, var(--tint) 2.9rem); }
+  .pn { min-height: 2.3em; }
+}
+@media (min-width: 700px) {
+  .hood { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+  .hood .playground { grid-column: 1 / -1; }
+  .bays { gap: 3px; }
+  .lawn .bay { width: 34px; height: 34px; }
+  .lawn .bay.board { padding: 0 0.6rem; font-size: 0.84rem; }
+  .lawn .bay.board.lit { padding-right: 1rem; }
+}
+
 .floor { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); grid-gap: 0.7rem; margin-top: 0.6rem; }
 .ucard { display: flex; flex-direction: column; background: var(--wall); border: 1px solid var(--rule); border-radius: 6px; padding: 0.6rem 0.65rem 0.7rem; color: var(--ink); text-decoration: none; position: relative; }
 .ucard:hover { border-color: var(--ink); }
@@ -540,7 +612,7 @@ table.gt tr.on td { background: var(--tint); }
 .ucard .s { font-size: 0.84rem; color: var(--soft); margin-top: 0.25rem; }
 .ucard.party { background: var(--tint); }
 .ucard .mini { align-self: flex-start; margin: -1.45rem 0 0.5rem; }
-/* ---------- a block party ---------- */
+/* ---------- a problem set ---------- */
 .fld input.thick { border-width: 3px; border-color: var(--ink); }
 .fld input.thick:disabled { border-color: var(--ink); }
 .doorlink { text-decoration: none; display: inline-block; vertical-align: middle; }
@@ -559,6 +631,8 @@ table.gt tr.on td { background: var(--tint); }
 .win .t { font-weight: 700; font-size: 0.98rem; line-height: 1.25; }
 .win .s { font-size: 0.84rem; color: var(--soft); margin-top: 0.25rem; }
 .win.again { border-color: var(--notyet); }
+/* "Playground 2" is a wider plate than "#03-04": it stands under the lamp, and not beside it */
+.playground .win .plate, .playground .ucard .plate { margin-top: 0; }
 .win.again .s { color: var(--notyet); }
 .win.lit .s { color: var(--good); }
 .keep .acts { margin-top: 0.3rem; }

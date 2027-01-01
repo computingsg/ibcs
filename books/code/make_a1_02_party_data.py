@@ -1,4 +1,4 @@
-# Works out what the block party of A1.2 (floor 02 of Blk A1) prints, from the models seven_bars.py and logic_model.py.
+# Works out what the problem set of A1.2 (Level 2 of Blk 1) prints, from the models seven_bars.py and logic_model.py.
 #
 #   python3 books/code/make_a1_02_party_data.py
 #
@@ -55,4 +55,4 @@ data = {
     'cable': POINTS_ON_THE_CABLE, 'last': LAST,
 }
 out_file.write_text(json.dumps(data, indent=1, ensure_ascii=False) + '\n')
-print(f'block party A1.2: the board, its bytes, one dark bar and the circuit of bar {BAR} agree with the models; wrote {out_file.name}')
+print(f'problem set A1.2: the board, its bytes, one dark bar and the circuit of bar {BAR} agree with the models; wrote {out_file.name}')

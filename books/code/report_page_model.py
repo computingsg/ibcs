@@ -1,14 +1,14 @@
-"""Three students build the estate's trolley report page in five weeks: the model behind flat B1.1.3,
-computational thinking in action. Every number on the flat's pages is worked out here from the scenario
+"""Three students build the estate's trolley report page in five weeks: the model behind unit B1.1.3,
+computational thinking in action. Every number on the unit's pages is worked out here from the scenario
 in make_b1_0103_data.py. Nothing on the pages is typed in by hand."""
 
-BLOCKS = ['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3', 'B4']      # the estate: the eight blocks of the book
-STREETS = {'A': 'Jalan Satu', 'B': 'Jalan Dua'}                # each letter of the estate stands on one street
+BLOCKS = ['11', '12', '13', '14', '15', '16', '17', '18']      # the eight blocks of the estate in the story
+STREETS = {'Jalan Satu': BLOCKS[:4], 'Jalan Dua': BLOCKS[4:]}  # each street and its blocks
 
 
 def street(block):
     """The street on which a block stands."""
-    return STREETS[block[0]]
+    return next(name for name, blocks in STREETS.items() if block in blocks)
 
 
 # ---- week 2, database design: a street that residents type, and a street that is kept once ----
@@ -116,7 +116,7 @@ def most_first(counts):
 
 def street_by_street(counts, first):
     """One street at a time, beginning with the street `first`. On a street, the most trolleys first."""
-    streets = [first] + [s for s in STREETS.values() if s != first]
+    streets = [first] + [s for s in STREETS if s != first]
     return [b for s in streets for b in most_first({b: n for b, n in counts.items() if street(b) == s})]
 
 

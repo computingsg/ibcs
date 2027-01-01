@@ -1,12 +1,12 @@
 """The answers to the fresh questions of site/fresh.js, worked out again from the printed code.
 
-site/fresh.js makes each question from its number. It takes its answers from site/sims.js (floor 04) or from a
-few lines of JavaScript beside each kind (floors 01, 02, 03 and 05). For each question it
+site/fresh.js makes each question from its number. It takes its answers from site/sims.js (B2.4) or from a
+few lines of JavaScript beside each kind (B2.1, B2.2, B2.3 and B2.5, and B1). For each question it
 also gives a "spec": the few facts that set the question, such as a corridor and a target. answers(spec) returns
 what each blank of that question should hold, in the order of the blanks, and tools/check-site.js compares the
 two. Nothing here reads fresh.js or sims.js. Every answer comes from running the lines that the pages print
-(tools/printed.py), or the lines that the question itself shows. A flat of Blk B1 prints no code: there the model
-that the flat's pages were made from (books/code) answers the question again.
+(tools/printed.py), or the lines that the question itself shows. A unit of the playground (B1) prints no code: there the model
+that the unit's pages were made from (books/code) answers the question again.
 
 A blank's answer is a number, the words of the right choice, a list of items, or one of:
     {"range": [lo, hi]}          any number from lo to hi is right
@@ -18,6 +18,8 @@ A blank's answer is a number, the words of the right choice, a list of items, or
     {"text": [...], "code": True}  every way of typing a line of code, written as a programmer would. The page compares
                                  such a line token by token, and tools/check-site.js puts these lines into its form
     {"set": [...]}               a row of items in any order
+    {"rule": [0, 1, 1, 1], "vars": "AB", "most": 1}    a typed rule of logic: what it gives in each row of the truth table
+                                 of these inputs, the most gates that it may take, and with "only" the kinds of gate
 """
 import ast
 import contextlib
@@ -43,10 +45,10 @@ from printed import C1, C2, C3, C4, D1, D2, D3, D4, E1, G1, G2, G3, G4, G5, H1, 
 
 sys.path.insert(0, str(printed.books / 'code'))
 import run_files   # a program that leaves a writer open must end as a program does: it is run by itself
-import trolley_model as TM   # the model of flat B1.1.1, which prints no code
-import moving_model as MM    # the model of flat B1.1.2, which prints no code either
-import report_page_model as RM   # the model of flat B1.1.3, which prints no code either
-import flowchart_model as FM     # the model of flat B1.1.4: it walks a flowchart that is written as data
+import trolley_model as TM   # the model of unit B1.1.1, which prints no code
+import moving_model as MM    # the model of unit B1.1.2, which prints no code either
+import report_page_model as RM   # the model of unit B1.1.3, which prints no code either
+import flowchart_model as FM     # the model of unit B1.1.4: it walks a flowchart that is written as data
 
 BIG_O = {'same': 'O(1)', 'add': 'O(log n)', 'double': 'O(n)', 'four': 'O(n²)'}
 GROW = {'same': 'stay the same', 'add': 'go up by a fixed amount', 'double': 'double', 'four': 'grow 4 times'}
@@ -475,7 +477,7 @@ def tree(spec):
     return [run['value'], run['leaves'], len(run['calls'])]
 
 
-# ============================================================================= floor 01
+# ============================================================================= B2.1
 def word(*forms):
     """An answer in a word or a sign: exactly these ways of typing it."""
     return {'text': list(forms), 'exact': False}
@@ -2715,7 +2717,7 @@ def say_51(spec):
     return out
 
 
-# ---------- Blk B1, flat B1.1.1: the flat prints no code. Its model, code/trolley_model.py, stands in for the printed Python ----------
+# ---------- the playground, unit B1.1.1: the unit prints no code. Its model, code/trolley_model.py, stands in for the printed Python ----------
 T1 = json.loads((printed.books / 'typeset' / 'gen' / 'b1-0101.json').read_text(encoding='utf-8'))
 WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 INPUTS_111 = ['block', 'count', 'date', 'time']
@@ -2723,8 +2725,8 @@ INPUTS_111 = ['block', 'count', 'date', 'time']
 
 def spread_111(spec):
     blocks, rows = spec['blocks'], spec['rows']
-    assert len(blocks) == 2 and blocks[0] != blocks[1] and all(b in TM.BLOCKS and b != 'B1' for b in blocks), spec
-    assert all(len(row) == 7 and min(row) >= 0 for row in rows) and rows != [T1['q1']['B3'], T1['q1']['B4']], spec
+    assert len(blocks) == 2 and blocks[0] != blocks[1] and all(b in TM.BLOCKS and b != '15' for b in blocks), spec
+    assert all(len(row) == 7 and min(row) >= 0 for row in rows) and rows != [T1['q1']['17'], T1['q1']['18']], spec
     sums = [TM.summary(row) for row in rows]
     assert sums[0]['total'] == sums[1]['total'] and isinstance(sums[0]['average'], int), spec      # one average for both blocks, and a whole one
     out = []
@@ -2747,6 +2749,7 @@ def lost_piece(part, text):
     a number with no unit behind it, a word in place of a day, or an output that names no reader."""
     t = re.sub(r'\b\d{2}:\d{2}\b', 'TIME', text)                                     # a time of day is no count
     t = re.sub(r'\b(\d{1,2} )?(%s) \d{4}\b' % MONTHS_111, 'DATE', t)                  # and neither is a date
+    t = re.sub(r'\bBlk \d+\b', 'BLOCK', t)                                          # nor the name of a block
     found = []
     if part == 'Output' and not text.startswith('For the '):
         found.append('a reader')
@@ -2843,9 +2846,9 @@ WANTS_111 = {
     'owned': ('the number of trolleys that the shop owns', None),
     'reason': ('the reason why each trolley was left at the block', None),
 }
-TABLE_111 = [('B1', 6, '2026-11-02', '06:55'), ('A1', 25, '2026-11-08', '07:02'), ('A3', 12, '2026-11-03', '19:05'), ('B1', 3, '2026-11-03', '22:40'),
-             ('B2', 2, '2026-11-04', '06:10'), ('A1', 30, '2026-11-04', '23:15'), ('B4', 1, '2026-11-08', '13:30'), ('A3', 21, '2026-11-02', '06:20')]
-OTHER_111 = [['A1', 'A2', 'B3', 'B4'], [1, 5, 20, 21, 40], ['2026-11-01', '2026-11-05', '2026-11-09', '2026-12-25'], ['05:30', '06:59', '07:00', '13:15', '22:00', '22:01', '23:40']]
+TABLE_111 = [('15', 6, '2026-11-02', '06:55'), ('11', 25, '2026-11-08', '07:02'), ('13', 12, '2026-11-03', '19:05'), ('15', 3, '2026-11-03', '22:40'),
+             ('16', 2, '2026-11-04', '06:10'), ('11', 30, '2026-11-04', '23:15'), ('18', 1, '2026-11-08', '13:30'), ('13', 21, '2026-11-02', '06:20')]
+OTHER_111 = [['11', '12', '17', '18'], [1, 5, 20, 21, 40], ['2026-11-01', '2026-11-05', '2026-11-09', '2026-12-25'], ['05:30', '06:59', '07:00', '13:15', '22:00', '22:01', '23:40']]
 
 
 def needed_111(make):
@@ -2941,7 +2944,7 @@ def bill_111(spec):
             'too much' if over > 0 else 'too little' if over < 0 else 'neither', abs(over)]
 
 
-# ----- B1.1.2: the flat prints no code. The model that made its pages (code/moving_model.py) answers each question again -----
+# ----- B1.1.2: the unit prints no code. The model that made its pages (code/moving_model.py) answers each question again -----
 def plan_112(spec):
     parts = {p: spec['mins'][p] for p in 'ABCDEF'}
     waits = {p: list(w) for p, w in spec['waits'].items()}
@@ -2980,7 +2983,7 @@ def grid_112(spec):
     return out + [len(MM.with_neighbours(3, floors, units)), len(MM.with_neighbours(4, floors, units))]
 
 
-# ----- B1.1.3: the flat prints no code. The model that made its pages (code/report_page_model.py) answers each question again -----
+# ----- B1.1.3: the unit prints no code. The model that made its pages (code/report_page_model.py) answers each question again -----
 T3 = json.loads((printed.books / 'typeset' / 'gen' / 'b1-0103.json').read_text(encoding='utf-8'))
 
 
@@ -2999,8 +3002,8 @@ def ways_113(name):
 def street_113(spec):
     name, asked = spec['street'], spec['asked']
     rows = [{'block': b, 'street': s, 'count': c} for b, s, c in spec['rows']]
-    other = [s for s in RM.STREETS.values() if s != name]
-    assert name in RM.STREETS.values() and len(other) == 1 and len(rows) == 7 and asked in (ways_113(name)[0], ways_113(name)[3]), spec
+    other = [s for s in RM.STREETS if s != name]
+    assert name in RM.STREETS and len(other) == 1 and len(rows) == 7 and asked in (ways_113(name)[0], ways_113(name)[3]), spec
     for r in rows:      # every resident typed the street of the block, in one of the six ways
         assert r['block'] in RM.BLOCKS and 1 <= r['count'] <= 9 and r['street'] in ways_113(RM.street(r['block'])), r
     assert [r['street'] for r in rows] != [r[1] for r in T3['q2']['rows']], 'the rows of the printed question'
@@ -3076,7 +3079,7 @@ def round_113(spec):
     counts, shop, start = spec['counts'], spec['shop_street'], spec['start']
     van = {'load': spec['load'], 'next_block': spec['next_block'], 'change_street': spec['change_street']}
     assert 5 <= len(counts) <= 6 and all(b in RM.BLOCKS and 1 <= n <= 9 for b, n in counts.items()) and len(set(counts.values())) == len(counts), 'five or six blocks, and no two with the same count'
-    assert list(counts) == [b for b in RM.BLOCKS if b in counts] and shop in RM.STREETS.values() and start == T3['q7']['start'], spec
+    assert list(counts) == [b for b in RM.BLOCKS if b in counts] and shop in RM.STREETS and start == T3['q7']['start'], spec
     assert van['change_street'] > van['next_block'] > 0 and van['load'] > 0, spec
     on = [b for b in counts if RM.street(b) == shop]
     assert len(on) >= 2 and len(counts) - len(on) >= 2, 'two blocks or more on each street'
@@ -3104,7 +3107,7 @@ FAULTS_113 = {
         'In sunlight, nobody can read the pale grey words of the form.',
     ],
     'B Photo check': [
-        'The driver finds a pram at Blk A2. Its photo passed as a trolley.',
+        'The driver finds a pram at Blk 12. Its photo passed as a trolley.',
         "The shop's new trolleys have blue handles. Every report of one is refused.",
         'A photo taken in heavy rain never passes, however clear the trolley is.',
         "Another shop's green trolley is on the list. The driver may not take it.",
@@ -3117,7 +3120,7 @@ FAULTS_113 = {
     ],
     'D Tables': [
         'One report is kept twice, so the chart counts it twice.',
-        'Every screen spells the street of Blk B1 to B4 as Jalan Dau.',
+        'Every screen spells the street of Blk 15 to 18 as Jalan Dau.',
         'A report passes the gate. It is never on the list, and the chart does not count it.',
     ],
     'E List': [
@@ -3150,9 +3153,9 @@ def faults_113(spec):
     return parts
 
 
-# ----- B1.1.4: the flat prints no code. Its charts are data, and the model that walked them for the pages (code/flowchart_model.py) walks each fresh chart again -----
+# ----- B1.1.4: the unit prints no code. Its charts are data, and the model that walked them for the pages (code/flowchart_model.py) walks each fresh chart again -----
 T4 = json.loads((printed.books / 'typeset' / 'gen' / 'b1-0104.json').read_text(encoding='utf-8'))
-PILES_114 = [T4['worked_two']['pile'], T4['q1']['pile'], T4['q6']['pile'], T4['q8']['pile'], T4['q8']['hides']]   # the piles that the flat prints
+PILES_114 = [T4['worked_two']['pile'], T4['q1']['pile'], T4['q6']['pile'], T4['q8']['pile'], T4['q8']['hides']]   # the piles that the unit prints
 
 
 def same_chart_114(chart, printed_chart):

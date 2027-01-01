@@ -1,4 +1,4 @@
-// Blk A1 #02-03: logic gates, played by people with flags on the hard court. Its plan is blueprint/maps/a1-0203.json, and
+// Blk 1 #02-03: logic gates, played by people with flags on the hard court. Its plan is blueprint/maps/a1-0203.json, and
 // its tables and circuits come from code/make_a1_0203_data.py, which works them out with code/logic_model.py.
 #import "../gates.typ": *
 #import "../flat.typ": *                       // after gates.typ, which hands on the plain part() of the theme: this one counts marks
@@ -239,8 +239,8 @@
     M("A1.1.1")[In a CPU, gates decide in the #blank(w: 20mm) unit, calculate in the #blank(w: 14mm) and remember in the #blank(w: 22mm).]
     v(2mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 13.5mm, h: 11mm), chop(F.door, r: 8.8mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 13.5mm, h: 11mm), chop(F.code, r: 8.8mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(1mm)
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
     v(4mm)
@@ -257,7 +257,7 @@
 ]
 
 #let key = keyplan(
-  doors-note: [The other eight open in the other flats of this floor. The floor shows all ten.],
+  doors-note: [The other eight open in the other flats of this level. The level shows all ten.],
   side: {
     kp([Time], [one lesson and one homework])[
       + Lesson: Agak-agak, the worked example, Landings 1 and 2.

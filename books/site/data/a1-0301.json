@@ -1,0 +1,1347 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A1.3.1",
+ "door": "A1-0301",
+ "block": "A1",
+ "floor": 3,
+ "flat": 1,
+ "title": "The operating system: the computer’s stage manager",
+ "level": "SL and HL",
+ "pages": 4,
+ "at": [
+  4,
+  7
+ ],
+ "goals": [
+  "describe the two jobs of an operating system: it hides and it shares",
+  "follow a request from an app down to the hardware",
+  "explain why no app may go round the operating system",
+  "judge whether a device needs an operating system, with reasons"
+ ],
+ "can": [
+  "describe its two jobs",
+  "follow a request down",
+  "say why apps must ask",
+  "judge if a device needs one"
+ ],
+ "marks": {
+  "stairs": 28,
+  "doors": 4,
+  "letters": 3,
+  "flat": 35
+ },
+ "next": "A1.3.2",
+ "agak": [
+  {
+   "say": "No desk: eight captains, five cupboards",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: lessons",
+       "a": 40,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "8 × 5 = 40."
+  },
+  {
+   "say": "With the desk",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: lessons",
+       "a": 13,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "One lesson for each of five keepers, and one for each of eight captains."
+  },
+  {
+   "say": "The new lock, with the desk",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: people",
+       "a": 1,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "Only the bucket keeper opens that cupboard."
+  }
+ ],
+ "turn": [
+  {
+   "say": "B1 asks for three buckets",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "good ones left",
+       "a": 2,
+       "t": [
+        {
+         "v": 4,
+         "say": "Count only the buckets that hold water."
+        },
+        {
+         "v": 8,
+         "say": "What does A3 still have?"
+        },
+        {
+         "v": 10,
+         "say": "Two of them leak, and A3 still has its six."
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "the desk says",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        1
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "How many does B1 ask for, and how many good ones are left?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Ten buckets, less two that leak, less six that are out."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "What the captain must know",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "1: how many buckets, and for which lane",
+         "o": [
+          "both",
+          "only the one who fetches alone",
+          "only the one who asks the desk",
+          "neither"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 1: what does the captain say at the desk?"
+          },
+          {
+           "v": 2,
+           "say": "Row 1: can somebody fetch buckets without this?"
+          },
+          {
+           "v": 3,
+           "say": "Row 1: who else would know what lane 3 needs?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "2: how the lock opens",
+         "o": [
+          "both",
+          "only the one who fetches alone",
+          "only the one who asks the desk",
+          "neither"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 2: look at the picture again. Who holds the key?"
+          },
+          {
+           "v": 2,
+           "say": "Row 2: look at the picture again. Who holds the key?"
+          },
+          {
+           "v": 3,
+           "say": "Row 2: who stands in front of the lock when there is no desk?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "3: how to ask at the desk",
+         "o": [
+          "both",
+          "only the one who fetches alone",
+          "only the one who asks the desk",
+          "neither"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 3: does somebody who fetches alone go to the desk?"
+          },
+          {
+           "v": 1,
+           "say": "Row 3: does somebody who fetches alone go to the desk?"
+          },
+          {
+           "v": 3,
+           "say": "Row 3: which lesson does each captain take when there is a desk?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "4: who still has buckets",
+         "o": [
+          "both",
+          "only the one who fetches alone",
+          "only the one who asks the desk",
+          "neither"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 4: what does the desk write down?"
+          },
+          {
+           "v": 2,
+           "say": "Row 4: what does the desk write down?"
+          },
+          {
+           "v": 3,
+           "say": "Row 4: lane 3 is waiting, and the cupboard is empty. Without a desk, what would you have to find out?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The desk hides the lock and keeps the list. What is needed, and where, is the one thing that only the captain knows.",
+     "rule": "One mark for rows 1 and 2, and one for rows 3 and 4.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Another make of storage chip",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "what must be new",
+         "o": [
+          "the photo app",
+          "the driver",
+          "the photo"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What does the app ask for? Does it name the chip?"
+          },
+          {
+           "v": 2,
+           "say": "Is it another photo because it lies on another chip?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The app still asks the operating system to save a photo, in the same words. Only the software that speaks to the chip is another one.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "who fetches",
+   "keeps": "the store and the six buckets"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The list and the cupboard",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "8.20: the desk’s list",
+         "a": 5,
+         "t": [
+          {
+           "v": 3,
+           "say": "8.20, the list: did anybody tell the desk?"
+          },
+          {
+           "v": 8,
+           "say": "8.20, the list: start from the row above."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "8.20: in the cupboard",
+         "a": 3,
+         "t": [
+          {
+           "v": 5,
+           "say": "8.20, the cupboard: did anybody take something out?"
+          },
+          {
+           "v": 6,
+           "say": "8.20, the cupboard: A1 still has its three."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "8.30: the desk’s list",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "8.30, the list: start from the last number on the list, not from the cupboard."
+          },
+          {
+           "v": 5,
+           "say": "8.30, the list: A4 asked. What does the desk write?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "8.30: in the cupboard",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "8.30, the cupboard: start from the last number in the cupboard, not from the list."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "on the list",
+        "in the cupboard"
+       ],
+       "rows": [
+        [
+         "8.10: A1 gets three",
+         "5",
+         "5"
+        ],
+        [
+         "8.20: B3 takes two",
+         "5",
+         "3"
+        ],
+        [
+         "8.30: A4 gets two",
+         "3",
+         "1"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "B2 asks for three",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the desk says",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The desk reads its list. It does not look into the cupboard."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "B2 gets",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "That is what B2 asked for. How many are really there?"
+          },
+          {
+           "v": 0,
+           "say": "Is the cupboard quite empty?"
+          },
+          {
+           "v": 2,
+           "say": "Read the last row of your table again."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The list and the cupboard have not agreed since 8.20, and it is B2 that suffers."
+    },
+    {
+     "say": "Main memory that looks free",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The operating system would not know about it. It would give the same part to another program as well, and the two would write over each other. The mark is for the wrong record, or for the part that is given twice."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "one captain goes round the desk",
+   "keeps": "the desk and its eight buckets"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The lessons",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "2 teams, 2 kinds, no desk",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "2 teams, no desk: each team learns every kind."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "2 teams, 2 kinds, with a desk",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "2 teams, a desk: the keepers learn, and so do the captains."
+          },
+          {
+           "v": 3,
+           "say": "2 teams, a desk: each of the two captains learns how to ask."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "1 team, 5 kinds, no desk",
+         "a": 5,
+         "t": [
+          {
+           "v": 1,
+           "say": "1 team, no desk: how many cupboards must this one captain learn?"
+          },
+          {
+           "v": 6,
+           "say": "1 team, no desk: is there anybody to ask?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "1 team, 5 kinds, with a desk",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "1 team, a desk: is that everybody who learns something?"
+          },
+          {
+           "v": 1,
+           "say": "1 team, a desk: is that everybody who learns something?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "60 apps, 25 kinds, no desk",
+         "a": 1500,
+         "t": [
+          {
+           "v": 85,
+           "say": "60 apps, no desk: every app learns every kind. Do not add."
+          },
+          {
+           "v": 60,
+           "say": "60 apps, no desk: one app must learn more than one device."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "60 apps, 25 kinds, with a desk",
+         "a": 85,
+         "t": [
+          {
+           "v": 1500,
+           "say": "60 apps, a desk: an app no longer learns any device."
+          },
+          {
+           "v": 60,
+           "say": "60 apps, a desk: who learns the devices?"
+          },
+          {
+           "v": 25,
+           "say": "60 apps, a desk: must the apps learn nothing at all?"
+          },
+          {
+           "v": 26,
+           "say": "60 apps, a desk: how many apps learn how to ask?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "no desk",
+        "with a desk"
+       ],
+       "rows": [
+        [
+         "2 teams, 2 kinds",
+         "2 × 2 = 4",
+         "2 + 2 = 4"
+        ],
+        [
+         "1 team, 5 kinds",
+         "1 × 5 = 5",
+         "5 + 1 = 6"
+        ],
+        [
+         "60 apps, 25 kinds",
+         "60 × 25 = 1,500",
+         "25 + 60 = 85"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for the two small rows, and one for the row of 60 apps.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "When a desk does not pay",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It is the row with one team. Nobody learns the same thing twice, so the desk saves nothing. The captain must still learn how to ask, and that is one lesson more. Either half earns the mark."
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the scale",
+   "keeps": "one lesson, one person, one kind"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Translate",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Three ways to share",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the processor",
+         "o": [
+          "in turns",
+          "in a queue",
+          "in parts"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The processor: music plays while you type. Does one program wait until the other has finished?"
+          },
+          {
+           "v": 2,
+           "say": "The processor: one core carries out one instruction after another. What is there to cut?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "main memory",
+         "o": [
+          "in turns",
+          "in a queue",
+          "in parts"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Main memory: two programs are open at the same time. Where does each keep its data?"
+          },
+          {
+           "v": 1,
+           "say": "Main memory: two programs are open at the same time. Where does each keep its data?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a printer",
+         "o": [
+          "in turns",
+          "in a queue",
+          "in parts"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The printer: you and a friend print at the same moment. What do you find in the tray?"
+          },
+          {
+           "v": 2,
+           "say": "The printer: you and a friend print at the same moment. What do you find in the tray?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the processor, and one for main memory and the printer."
+    },
+    {
+     "say": "Shared in another way",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Any effect that is true and belongs to the thing that you chose. For example: the processor in a queue, and a song stops while a large file is packed. Main memory in turns, and everything must be moved out and in again at every turn. A printer in turns, and lines of three documents stand mixed on one page."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the thing that all three want",
+   "keeps": "three who need it for 4, 3 and 2"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 6,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The desk, and the operating system of a laptop",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "1: it may say no",
+         "o": [
+          "both",
+          "only the desk",
+          "only the machine",
+          "neither"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 1: an app wants a file that belongs to somebody else. What happens?"
+          },
+          {
+           "v": 2,
+           "say": "Row 1: what did the desk say in “Your turn”?"
+          },
+          {
+           "v": 3,
+           "say": "Row 1: what did the desk say in “Your turn”?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "2: a team or a program can take without asking",
+         "o": [
+          "both",
+          "only the desk",
+          "only the machine",
+          "neither"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 2: read the third of the three facts again."
+          },
+          {
+           "v": 2,
+           "say": "Row 2: read the third of the three facts again."
+          },
+          {
+           "v": 3,
+           "say": "Row 2: what did the captain of B3 do in question 2?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "3: it needs what it shares out",
+         "o": [
+          "both",
+          "only the desk",
+          "only the machine",
+          "neither"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 3: how many buckets does the desk need for its own work?"
+          },
+          {
+           "v": 1,
+           "say": "Row 3: how many buckets does the desk need for its own work?"
+          },
+          {
+           "v": 3,
+           "say": "Row 3: an operating system is software. What carries out its instructions?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "4: when it stops, nobody can go on",
+         "o": [
+          "both",
+          "only the desk",
+          "only the machine",
+          "neither"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 4: the desk closes for lunch. What can a team do that has its buckets?"
+          },
+          {
+           "v": 1,
+           "say": "Row 4: the desk closes for lunch. What can a team do that has its buckets?"
+          },
+          {
+           "v": 3,
+           "say": "Row 4: who hands out the next turn on the processor?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "An operating system runs on the processor, and lies in the main memory, that it shares out. The desk only stands beside the court.",
+     "rule": "One mark for rows 1 and 2, and one for rows 3 and 4.",
+     "can": [
+      0,
+      2
+     ]
+    }
+   ],
+   "tag": "from the game to the machine",
+   "keeps": "some ask, and one decides"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Why the console of 1977 could do without",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "one game at a time: nothing to",
+         "o": [
+          "hide",
+          "load",
+          "share",
+          "store"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "One game at a time: which of the two jobs needs more than one program?"
+          },
+          {
+           "v": 1,
+           "say": "One game at a time: look for one of the two jobs in the three facts."
+          },
+          {
+           "v": 3,
+           "say": "One game at a time: look for one of the two jobs in the three facts."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the same parts: no differences to",
+         "o": [
+          "hide",
+          "load",
+          "share",
+          "store"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "The same parts: which of the two jobs is about what the hardware looks like?"
+          },
+          {
+           "v": 1,
+           "say": "The same parts: look for one of the two jobs in the three facts."
+          },
+          {
+           "v": 3,
+           "say": "The same parts: look for one of the two jobs in the three facts."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Both jobs fall away, so an operating system would only have cost memory. This console had 128 bytes."
+    },
+    {
+     "say": "The console of 2013",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What takes the rest.** The operating system keeps it: 8 − 4.5 = 3.5 GB."
+      },
+      {
+       "pt": "**What the player gains.** One thing that is true. For example: the next game is downloaded while this one is played. Friends can talk. Or the player leaves the game and finds it again as it was."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "one program at a time, or many",
+   "keeps": "a games console"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Trace",
+   "marks": 3,
+   "page": 6,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The five steps",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the app asks the operating system",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "The app asks: who begins all this?"
+          },
+          {
+           "v": 4,
+           "say": "The app asks: who begins all this?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the operating system asks you",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "The operating system asks you: what made it ask?"
+          },
+          {
+           "v": 3,
+           "say": "The operating system asks you: does your tap come before the question?"
+          },
+          {
+           "v": 4,
+           "say": "The operating system asks you: may the camera start before you have answered?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "you tap “Allow”",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "You tap: what must be on the screen first?"
+          },
+          {
+           "v": 2,
+           "say": "You tap: what must be on the screen first?"
+          },
+          {
+           "v": 4,
+           "say": "You tap: may the camera start before you have answered?"
+          },
+          {
+           "v": 5,
+           "say": "You tap: may the camera start before you have answered?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the driver starts the camera",
+         "a": 4,
+         "t": [
+          {
+           "v": 1,
+           "say": "The driver: who must say yes first?"
+          },
+          {
+           "v": 2,
+           "say": "The driver: who must say yes first?"
+          },
+          {
+           "v": 3,
+           "say": "The driver: who must say yes first?"
+          },
+          {
+           "v": 5,
+           "say": "The driver: what makes the first picture?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the app gets its first picture",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "The first picture: what must run before there is one?"
+          },
+          {
+           "v": 3,
+           "say": "The first picture: what must run before there is one?"
+          },
+          {
+           "v": 2,
+           "say": "The first picture: what must run before there is one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the three steps up to your tap, and one for the two after it.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Who asks you",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The app could go on after a “no”, or ask in words that mislead. The operating system stands between the app and the camera, so its “no” counts."
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "a request that needs your yes",
+   "keeps": "the way from the app to the part"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 7,
+   "page": 6,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Two ways of sharing",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**One way, with its resource.** For example: the processor runs the film, the pen and the timer in turns, so quickly that all three seem to run at once."
+      },
+      {
+       "pt": "**A second way, with another resource.** For example: each program has a part of main memory of its own. Or: each has a window on the screen. Or: the sounds of the film and the timer are mixed for the same loudspeakers."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A new make of touch frame",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What changes.** The driver, because the new frame sends other signals."
+      },
+      {
+       "pt": "**What does not.** The pen program. It still asks the operating system where the screen was touched, and gets the answer in the same form."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "A whiteboard with no operating system",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**One strength, for a classroom.** For example: it is ready as soon as it is switched on. Or: it costs less. Or: there is less in it that can go wrong or be attacked."
+      },
+      {
+       "pt": "**One limit, for a classroom.** For example: it runs one program only, so there is no film under the pen and no timer. Or: another touch frame needs a change in the pen program itself."
+      },
+      {
+       "pt": "**A judgement that follows from your points.** For example: it is enough where the board only replaces a pen and a wall. For a lesson with a film and a timer, it is not."
+      }
+     ],
+     "p": "c",
+     "rule": "One mark for each of the three. The other judgement is right too, if your own points lead to it.",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "One app on three watches",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The one request.** It names what you want and nothing about the sensor. For example: “How many times a minute does the heart beat now?”"
+      },
+      {
+       "pt": "**What is written three times.** The driver, which knows the signals of one sensor. The maker of the watch, or of the sensor, writes it. The mark needs both halves."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "A printer in 1989, and a printer today",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "you wait for a driver from",
+         "o": [
+          "the firm that made your printer",
+          "the firm that made the word processor",
+          "the firm that made your computer"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which program uses the drivers of this word processor? Who knows how it asks?"
+          },
+          {
+           "v": 2,
+           "say": "The drivers belong to one program. Who makes that program?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Today.** Every program that prints. They all ask the operating system to print, and it uses the one driver. The mark needs both halves."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "An operating system makes a computer faster.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "An operating system shares the processor and the memory among the programs. It uses some of both itself, so it gives order and not speed."
+    }
+   ]
+  },
+  {
+   "say": "A driver is a part inside the printer.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A driver is software. It works one kind of device for the operating system."
+    }
+   ]
+  },
+  {
+   "say": "Every program brings an operating system of its own.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "One operating system serves all the programs of the computer."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B3.1.5",
+   "label": "Blk 6 #01-05 · Encapsulation",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "An operating system as an object",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Private.** Anything that an app cannot reach. For example: the list of free memory, a driver, or the place on the storage where a file lies."
+      },
+      {
+       "pt": "**Public.** Any request that an app can make. For example: open a file, print, give me memory, draw a window."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.5.1",
+   "label": "Blk 5 #05-01 · Files",
+   "marks": 1,
+   "page": 7,
+   "parts": [
+    {
+     "say": "A file without an operating system",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Where on the storage the file lies, or which signals this make of storage obeys. Either one earns the mark."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

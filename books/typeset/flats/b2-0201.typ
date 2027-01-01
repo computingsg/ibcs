@@ -1,4 +1,4 @@
-// Blk B2 #02-01: static and dynamic data structures. Its plan is blueprint/maps/b2-0201.json, and its listings,
+// Blk 5 #02-01: static and dynamic data structures. Its plan is blueprint/maps/b2-0201.json, and its listings,
 // its two pictures and its numbers come from code/make_b2_0201_data.py, which runs the printed code.
 #import "../flat.typ": *
 #let (F, opener, land, Q, K, M, can-table, next-door-line, flat-pages, keyplan, kp) = kit("B2.2.1")
@@ -231,8 +231,8 @@ On a Sunday morning a dove comes, a shama comes, the shama goes home, and a whit
     M("A1.1.4")[RAM is limited. Which kind of structure can use it all up while a program runs? #blank(w: 20mm)]
     v(1.5mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 13.5mm, h: 11mm), chop(F.door, r: 8.8mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 13.5mm, h: 11mm), chop(F.code, r: 8.8mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(1mm)
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
   })
@@ -254,7 +254,7 @@ On a Sunday morning a dove comes, a shama comes, the shama goes home, and a whit
 ]
 
 #let key = keyplan(
-  doors-note: [The other seven open in \#02-02, \#02-03 and \#02-04. The floor shows all ten.],
+  doors-note: [The other seven open in \#02-02, \#02-03 and \#02-04. The level shows all ten.],
   side: {
     kp([Time], [one lesson and one homework])[
       + Lesson: Agak-agak, the worked example, Landings 1 and 2.

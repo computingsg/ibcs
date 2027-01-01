@@ -1,4 +1,4 @@
-// Blk A1 #01-08: compression, played out loud on the hard court. Its plan is blueprint/maps/a1-0108.json, and its rows,
+// Blk 1 #01-08: compression, played out loud on the hard court. Its plan is blueprint/maps/a1-0108.json, and its rows,
 // ropes and numbers come from code/make_a1_0108_data.py, which works them out with code/shout.py.
 #import "../flat.typ": *
 #let (F, opener, land, Q, K, M, can-table, next-door-line, flat-pages, keyplan, kp) = kit("A1.1.8", compact: true)
@@ -248,8 +248,8 @@
     M("A2.3.2")[A link carries #D.letters.link million bits a second. A photo of #D.letters.photo MB takes #blank(w: 9mm) s, and its JPEG of #D.letters.jpeg MB takes #blank(w: 9mm) s. (1 MB is 8 million bits.)]
     v(1.5mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 13.5mm, h: 11mm), chop(F.door, r: 8.8mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 13.5mm, h: 11mm), chop(F.code, r: 8.8mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(1mm)
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
   })
@@ -271,7 +271,7 @@
 ]
 
 #let key = keyplan(
-  doors-note: [The other eight open in the other flats of this floor. The floor shows all ten.],
+  doors-note: [The other eight open in the other flats of this level. The level shows all ten.],
   side: {
     kp([Time], [one lesson and one homework])[
       + Lesson: Agak-agak, the worked example, Landings 1 and 2.

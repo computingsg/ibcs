@@ -1,4 +1,4 @@
-// Flat #01-01 in Blk B2: variables, data types and scope (syllabus B2.1.1).
+// Blk 5 #01-01: variables, data types and scope (syllabus B2.1.1).
 // The listings and the values that the pages show come from ../gen/b2-0101.json, which
 // ../../code/make_b2_0101_data.py writes by running the printed code. Answers are not kept here.
 #import "../flat.typ": *
@@ -70,7 +70,7 @@
 #opener(
   before: (("B1.1.4", [tracing, step by step]),),
   story: [The scope experiment is on the site, in lesson B2.1.1.],
-  agak: [Blk B2 is buying mooncakes together, at \$68.80 a box. Neighbours type their orders into the block's chat, and a small program adds them up for the host in \#01-01.
+  agak: [Blk 16 is buying mooncakes together, at \$68.80 a box. Neighbours type their orders into the block's chat, and a small program adds them up for the host in \#01-01.
 
     Two orders come in. One neighbour types 2, and another types 3. The program prints #D.agak.printed.
 
@@ -264,7 +264,7 @@ Turn the dial of question 10: write a line with one piece missing, and what the 
 #page-end()
 #land(4)
 #Q(11, parts: true)[
-  The bakery keeps 40 boxes for Blk B2. The host's program now keeps money in cents. It is shown in Python and in Java, and the two print the same lines.
+  The bakery keeps 40 boxes for Blk 16. The host's program now keeps money in cents. It is shown in Python and in Java, and the two print the same lines.
   #v(0.3mm)
   #pad(right: -9mm, grid(columns: (81mm, 1fr), column-gutter: 3mm,
     listing(D.py_orders, lang: "python", title: "The orders in Python", size: 7.2pt),
@@ -292,7 +292,7 @@ Turn the dial of question 10: write a line with one piece missing, and what the 
     M("A1.2.1")[In binary, the places after the point are halves, quarters, eighths and so on. Circle the prices that fit exactly: #h(1fr) \$0.50 #h(1fr) \$0.25 #h(1fr) \$0.10 #h(1fr) \$0.75 #h(1fr) \$0.80 #h(1fr)]
     M("A3.2.3")[A database has a type that is made for money: `DECIMAL(8, 2)` keeps exactly two digits after the point. Why is that a better home for a price than a floating-point type?][#ln(1)]
     M("B2.3.4")[A parameter is a local variable that gets its first value from the call. In `add(4)`, the name #blank(w: 16mm) gets the 4. It is gone when #blank(w: 34mm)]
-    M("B3.1.3")[In the Java, `static` means that `total` belongs to the class, so every method of the class shares it. In Blk B3 you will meet variables that belong to one object.]
+    M("B3.1.3")[In the Java, `static` means that `total` belongs to the class, so every method of the class shares it. In Blk 6 you will meet variables that belong to one object.]
   },
   {
     sec([Double confirm], [before you move on])
@@ -301,8 +301,8 @@ Turn the dial of question 10: write a line with one piece missing, and what the 
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
     v(1mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 15mm, h: 12.5mm), chop(F.door, r: 9.6mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 15mm, h: 12.5mm), chop(F.code, r: 9.6mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(3mm)
     notice([Relak one corner], turn: 0.8deg, fill: c.tint)[
       In Python, #k("True + True") is 2. A Boolean is an integer in disguise: `True` counts as 1 and `False` as 0. So #k("paid_a + paid_b + paid_c") counts how many of three neighbours have paid. Java refuses to add Booleans.
@@ -319,7 +319,7 @@ Turn the dial of question 10: write a line with one piece missing, and what the 
 ]
 
 #let key = keyplan(
-  doors-note: [The other seven open in \#01-02, \#01-03 and \#01-04. The floor shows all ten.],
+  doors-note: [The other seven open in \#01-02, \#01-03 and \#01-04. The level shows all ten.],
   side: {
     kp([Time], [two lessons and one homework])[
       + Lesson: Agak-agak, the two worked examples, Landing 1.

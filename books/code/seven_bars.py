@@ -1,5 +1,5 @@
 """The score board beside the hard court: each digit is made of seven bars of light, a to g.
-The model of the block party of floor A1.2. The estate, the board and its controller are invented. The bytes are the
+The model of the problem set of A1.2. The estate, the board and its controller are invented. The bytes are the
 usual ones for such a display: https://en.wikichip.org/wiki/7_segment_display lists the same ten.
 
 Bar a is on top. Then the letters go round clockwise, b, c, d, e, f, and g is the one in the middle. A small controller

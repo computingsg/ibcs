@@ -1,4 +1,4 @@
-// Flat #04-02 in Blk B2: linear and binary search (syllabus B2.4.2).
+// Blk 5 #04-02: linear and binary search (syllabus B2.4.2).
 // The corridor, the worked example and the listings come from ../gen/b2-0402.json, which
 // ../../code/make_sample_data.py writes by running the printed code. Answers are not kept here.
 #import "../flat.typ": *
@@ -243,14 +243,14 @@ Turn one dial of the worked example and write a new question. Work out the answe
 #M("B2.4.3")[Binary search needs a sorted log, and sorting has a price. Bubble sort can need 1,000 × 999 ÷ 2 comparisons for 1,000 requests. How many is that? At one comparison a second, how many hours would the clerk at \#05 need?][#lines(2)]
 #M("A3")[A database can keep an index for a column: a sorted list of the values, each with the place of its row. Why does an index make a search on that column fast?][#lines(1)]
 #M("B4")[
-  A binary search tree keeps the halving in its shape: smaller values to the left, bigger to the right. You will build one in Blk B4.
+  A binary search tree keeps the halving in its shape: smaller values to the left, bigger to the right. You will build one in Blk 6, on Level 3.
 ]
 
 #sec([Double confirm], [check before you move on])
 #grid(columns: (1fr, 80mm), column-gutter: 7mm,
   {
     set list(marker: tick-box, body-indent: 6pt, spacing: 0.75em)
-    [- I marked the stairs with the answers on the site, door code #text(font: "Fira Mono", size: 8.6pt, weight: 700, F.door).
+    [- I marked the stairs with the answers on the site, code #text(font: "Fira Mono", size: 8.6pt, weight: 700, F.code).
      - I ran my `seat_of` on the five tests from door \#03.
      - My two guesses were off by #blank(w: 9mm) and #blank(w: 9mm).]
   },
@@ -260,7 +260,7 @@ When all four ticks are in the last column, the flat is yours.
 #v(0.5mm)
 #grid(columns: (auto, auto, 1fr), column-gutter: 7mm, align: (left + horizon, left + horizon, left + horizon),
   window(F.no),
-  chop(F.door),
+  chop(F.code),
   [*Colour your window*, here and on the block at the front.
    #v(0.4mm)
    *Then get the chop.* Yours, a friend's or your teacher's will do. A chop is a rubber stamp, and "confirm plus chop" means that it is certain.
@@ -288,7 +288,7 @@ When all four ticks are in the last column, the flat is yours.
 ]
 
 #let key = keyplan(
-  doors-note: [The other five open in \#04-01, \#04-03, \#04-04 and \#04-05, so this floor shows all ten.],
+  doors-note: [The other five open in \#04-01, \#04-03, \#04-04 and \#04-05, so this level shows all ten.],
   side: {
     kp([Time], [two lessons and one homework])[
       + Lesson: Agak-agak, Like this, Landing 1.

@@ -1,0 +1,2724 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A1.3.3",
+ "door": "A1-0303",
+ "block": "A1",
+ "floor": 3,
+ "flat": 3,
+ "title": "Scheduling: who gets the CPU next?",
+ "level": "SL and HL",
+ "pages": 6,
+ "at": [
+  12,
+  17
+ ],
+ "goals": [
+  "draw a schedule, and say who has the core in each unit of time",
+  "work out turnaround, waiting and response times from it",
+  "explain what a context switch does, and what it costs",
+  "compare four approaches to scheduling, and choose one for a device"
+ ],
+ "can": [
+  "draw a schedule",
+  "work out the waits",
+  "explain a context switch",
+  "choose and defend a rule"
+ ],
+ "marks": {
+  "stairs": 56,
+  "doors": 7,
+  "letters": 3,
+  "flat": 66
+ },
+ "next": "A1.3.4",
+ "agak": [
+  {
+   "say": "Plan A: team E hears its first word",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: minute",
+       "a": 14,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "The four teams in front of it need 6 + 1 + 3 + 4 = 14 minutes."
+  },
+  {
+   "say": "Plan B: team E hears its first word",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: minute",
+       "a": 7,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "Two minutes each, and S needs only one: 2 + 1 + 2 + 2 = 7."
+  },
+  {
+   "say": "The plan in which the teams wait less, on average",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "plan A",
+        "plan B"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "Only just: 7.4 minutes against 7.6."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Turns of 2, and S comes at minute 2. Type one letter for each minute, such as CCSTT.",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "text",
+       "l": "your row",
+       "a": [
+        "ttwwstww"
+       ],
+       "d": "TT WW S T WW",
+       "t": [
+        {
+         "v": "ttwwtsww",
+         "say": "At minute 2, does S stand in front of T or behind it? Look at rule 3 of the desk."
+        },
+        {
+         "v": "ttswwtww",
+         "say": "At minute 2, who has waited longer: W or S?"
+        },
+        {
+         "v": "tttwwwws",
+         "say": "A turn is 2 minutes long."
+        }
+       ],
+       "w": "long"
+      },
+      {
+       "k": "num",
+       "l": "S waits",
+       "a": 2,
+       "u": "minutes",
+       "t": [
+        {
+         "v": 4,
+         "say": "At which minute does S come?"
+        },
+        {
+         "v": 3,
+         "say": "At minute 2, does S stand in front of T or behind it? Look at rule 3 of the desk."
+        },
+        {
+         "v": 0,
+         "say": "Is anybody in front of S at minute 2?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "its turnaround time",
+       "a": 3,
+       "u": "minutes",
+       "t": [
+        {
+         "v": 5,
+         "say": "That is the minute at which S is done. When did it come?"
+        },
+        {
+         "v": 4,
+         "say": "From coming until done. Count the cells again."
+        },
+        {
+         "v": 1,
+         "say": "From coming until done. Does S start as soon as it comes?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "At minute 2 the line is W, S, T: W has waited since minute 0, and S stands in front of the team whose turn is over."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 13,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The second court. Type one letter for each minute, such as CCSTT.",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the row",
+         "a": [
+          "stttwwwweecccccc"
+         ],
+         "d": "S TTT WWWW EE CCCCCC",
+         "t": [
+          {
+           "v": "ccccccstttwwwwee",
+           "say": "That is the first court. In which order do the teams come to the second one?"
+          },
+          {
+           "v": "sttwweecctwwcccc",
+           "say": "The plan is first come, first served. How long does a briefing go on?"
+          },
+          {
+           "v": "seetttwwwwcccccc",
+           "say": "Do the teams go in the order in which they came?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the waiting times of S, T, W, E and C",
+         "a": [
+          "0",
+          "1",
+          "4",
+          "8",
+          "10"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "4",
+            "8",
+            "10",
+            "16"
+           ],
+           "say": "Those are the minutes at which the teams are done. When does each one hear its first word?"
+          },
+          {
+           "v": [
+            "6",
+            "7",
+            "10",
+            "14",
+            "0"
+           ],
+           "say": "Those are the waiting times on the first court."
+          },
+          {
+           "v": [
+            "1",
+            "3",
+            "4",
+            "2",
+            "6"
+           ],
+           "say": "Those are the minutes that the teams need."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "average",
+         "a": 4.6,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 23,
+           "say": "That is the sum. How many teams share it?"
+          },
+          {
+           "v": 5.75,
+           "say": "How many teams are there? The first one counts as well."
+          },
+          {
+           "v": 7.4,
+           "say": "That is the first court."
+          },
+          {
+           "v": 7.8,
+           "say": "Take the waiting times, not the minutes at which the teams are done."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "(0 + 1 + 4 + 8 + 10) ÷ 5 = 4.6.",
+     "can": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "The two courts compared",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "each short team waits less by",
+         "a": 6,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 2.8,
+           "say": "That is the difference of the two averages. Take one team at a time."
+          },
+          {
+           "v": 1,
+           "say": "That is how long S needs. Who stood in front of it on the first court?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "team C waits more by",
+         "a": 10,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 16,
+           "say": "That is when C is done. When does it start?"
+          },
+          {
+           "v": 6,
+           "say": "That is how long C needs. How long do the four in front of it need?"
+          },
+          {
+           "v": 2.8,
+           "say": "That is the difference of the two averages. Take one team at a time."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "On the first court all four stood behind the 6 minutes of C. Now C stands behind their 1 + 3 + 4 + 2 = 10.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the order",
+   "keeps": "five teams, first come"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 5,
+   "page": 13,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The two rows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "turns of 1 minute",
+         "a": [
+          "cstwectwectwcwcc"
+         ],
+         "d": "C S T W E C T W E C T W C W CC",
+         "t": [
+          {
+           "v": "ccsttwweecctwwcc",
+           "say": "Turns of 1: that is a turn of 2 minutes."
+          },
+          {
+           "v": "ccccccstttwwwwee",
+           "say": "Turns of 1: how long is the first turn of C?"
+          },
+          {
+           "v": "cstwecstwectwcwc",
+           "say": "Turns of 1: is S still in line after its first turn?"
+          },
+          {
+           "v": "cstwectwectwcccw",
+           "say": "Turns of 1: does C go on while W still waits?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "turns of 4 minutes",
+         "a": [
+          "ccccstttwwwweecc"
+         ],
+         "d": "CCCC S TTT WWWW EE CC",
+         "t": [
+          {
+           "v": "ccccstttwwwwccee",
+           "say": "Turns of 4: when C goes to the back of the line, who is in front of it?"
+          },
+          {
+           "v": "ccccccstttwwwwee",
+           "say": "Turns of 4: how long is the first turn of C?"
+          },
+          {
+           "v": "ccsttwweecctwwcc",
+           "say": "Turns of 4: that is a turn of 2 minutes."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The table",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "turns of 1: the last team hears its first word at minute",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "Turns of 1: the first cell starts at minute 0, not at minute 1."
+          },
+          {
+           "v": 7,
+           "say": "That is for turns of 2."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "turns of 4: the last team hears its first word at minute",
+         "a": 12,
+         "t": [
+          {
+           "v": 13,
+           "say": "Turns of 4: the first cell starts at minute 0, not at minute 1."
+          },
+          {
+           "v": 16,
+           "say": "Turns of 4: does every team use all of its 4 minutes?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "turns of 6: the last team hears its first word at minute",
+         "a": 14,
+         "t": [
+          {
+           "v": 15,
+           "say": "Turns of 6: the first cell starts at minute 0, not at minute 1."
+          },
+          {
+           "v": 24,
+           "say": "Turns of 6: does every team use all of its 6 minutes?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "turns of 1: changes to another team",
+         "a": 14,
+         "t": [
+          {
+           "v": 15,
+           "say": "Turns of 1: does the letter change at every border between two cells?"
+          },
+          {
+           "v": 16,
+           "say": "Turns of 1: count the borders at which the letter changes, not the cells."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "turns of 4: changes to another team",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "Turns of 4: count the borders at which the letter changes, not the turns."
+          },
+          {
+           "v": 4,
+           "say": "Turns of 4: does C get only one turn?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "turns of 6: changes to another team",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "Turns of 6: count the borders at which the letter changes, not the turns."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "length of a turn, in minutes",
+        "1",
+        "2",
+        "4",
+        "6"
+       ],
+       "rows": [
+        [
+         "the last team hears its first word at minute",
+         "4",
+         "7",
+         "12",
+         "14"
+        ],
+        [
+         "changes to another team",
+         "14",
+         "8",
+         "5",
+         "4"
+        ]
+       ]
+      }
+     ],
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Turns of 6 minutes",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "No team needs more than 6 minutes, so every team is done within its first turn.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the other plan",
+         "o": [
+          "turns of 5 minutes",
+          "first come, first served",
+          "the order of the second court"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Is C done within 5 minutes?"
+          },
+          {
+           "v": 2,
+           "say": "Which team comes first on the second court?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the length of a turn",
+   "keeps": "the five teams, in turns"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Predict",
+   "marks": 5,
+   "page": 13,
+   "can": [
+    0,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Every change costs a minute. Type the whole row, with the cells that are printed, and a dot for each change.",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the whole row",
+         "a": [
+          "cc.s.tt.ww.ee.cc.t.ww.cc",
+          "cc*s*tt*ww*ee*cc*t*ww*cc",
+          "cc-s-tt-ww-ee-cc-t-ww-cc",
+          "cc_s_tt_ww_ee_cc_t_ww_cc"
+         ],
+         "d": "CC.S.TT.WW.EE.CC.T.WW.CC",
+         "t": [
+          {
+           "v": "ccsttwweecctwwcc",
+           "say": "Where are the changes? Type a dot for each of them."
+          },
+          {
+           "v": "cc.s.tt.ww.ee.cc.t.ww.cc.",
+           "say": "Is there a change after the last turn?"
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "all five teams are done at minute",
+         "a": 24,
+         "t": [
+          {
+           "v": 16,
+           "say": "That is without the changes."
+          },
+          {
+           "v": 25,
+           "say": "Is there a change after the last turn?"
+          },
+          {
+           "v": 26,
+           "say": "The strip has more cells than you need."
+          },
+          {
+           "v": 23,
+           "say": "Count the dots in your row again."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0,
+      2
+     ]
+    },
+    {
+     "say": "Two other plans, with changes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "first come, first served ends at minute",
+         "a": 20,
+         "t": [
+          {
+           "v": 16,
+           "say": "First come, first served: do the changes cost nothing?"
+          },
+          {
+           "v": 21,
+           "say": "First come, first served: is there a change after the last team?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "turns of 1 end at minute",
+         "a": 30,
+         "t": [
+          {
+           "v": 16,
+           "say": "Turns of 1: do the changes cost nothing?"
+          },
+          {
+           "v": 31,
+           "say": "Turns of 1: does the letter change at every border between two cells?"
+          },
+          {
+           "v": 32,
+           "say": "Turns of 1: count the borders at which the letter changes, not the cells."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "16 minutes of briefings, and one more for each change: 16 + 4 and 16 + 14.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "A shorter time slice in a computer",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Better: a process gets its first turn sooner (a shorter response time)."
+      },
+      {
+       "pt": "Worse: there are more context switches, so more of the time does no work, and the last process is done later."
+      }
+     ],
+     "p": "c",
+     "can": [
+      2,
+      3
+     ]
+    }
+   ],
+   "tag": "the change",
+   "keeps": "the five teams, turns of 2"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 5,
+   "page": 14,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The row, in two halves of eight letters",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "minutes 0 to 8",
+         "a": [
+          "tttccccc"
+         ],
+         "d": "TTT CCCCC",
+         "t": [
+          {
+           "v": "tttceecc",
+           "say": "Minutes 0 to 8: a briefing goes on until it is done. Who is in the middle of one at minute 4?"
+          },
+          {
+           "v": "ccccccst",
+           "say": "Minutes 0 to 8: which team has the smallest number at minute 0?"
+          },
+          {
+           "v": "wwwwsccc",
+           "say": "Minutes 0 to 8: who is next, the smallest number or the largest?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "minutes 8 to 16",
+         "a": [
+          "ceeswwww"
+         ],
+         "d": "C EE S WWWW",
+         "t": [
+          {
+           "v": "cccswwww",
+           "say": "Minutes 8 to 16: is a briefing cut short in this part of the question?"
+          },
+          {
+           "v": "cswwwwee",
+           "say": "Minutes 8 to 16: when C is done, who of those that wait has the smallest number?"
+          },
+          {
+           "v": "ceewwwws",
+           "say": "Minutes 8 to 16: look at the numbers of S and W again."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "What a better number can change",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it can change",
+         "o": [
+          "the start",
+          "the length",
+          "both"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Does a team with a better number have fewer rules to hear?"
+          },
+          {
+           "v": 2,
+           "say": "Does a team with a better number have fewer rules to hear?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "A briefing that may be cut short",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "cut short: team E waits",
+         "a": 0,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 4,
+           "say": "Cut short: that is when E comes. How long does it wait?"
+          },
+          {
+           "v": 5,
+           "say": "Cut short: does E wait until C is done?"
+          },
+          {
+           "v": 1,
+           "say": "Cut short: E has number 1. Is anybody in front of it?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "not cut short: team E waits",
+         "a": 5,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 9,
+           "say": "Not cut short: that is when E starts. When did it come?"
+          },
+          {
+           "v": 6,
+           "say": "Not cut short: count from the minute at which E comes."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "cut short: team C is done at minute",
+         "a": 11,
+         "t": [
+          {
+           "v": 9,
+           "say": "Cut short: does C still need the same number of minutes, and who comes in between?"
+          },
+          {
+           "v": 16,
+           "say": "Cut short: are S and W more urgent than C?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "not cut short: team C is done at minute",
+         "a": 9,
+         "t": [
+          {
+           "v": 6,
+           "say": "Not cut short: when does C start?"
+          },
+          {
+           "v": 11,
+           "say": "Not cut short: does E come in between?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The row is then TTT C EE CCCCC S WWWW.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the rule",
+   "keeps": "the teams and their minutes"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 14,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "After 20 minutes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the semi-final teams have had",
+         "a": 20,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 19,
+           "say": "Who is next at minute 4, and with which number?"
+          },
+          {
+           "v": 16,
+           "say": "Who is next at minute 16, and with which number?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "team S has had",
+         "a": 0,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 1,
+           "say": "Who is next at minute 4, and with which number?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The desk tries ageing",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the number of team S at minutes 4, 8, 12 and 16",
+         "a": [
+          "4",
+          "3",
+          "2",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "3",
+            "2",
+            "1",
+            "1"
+           ],
+           "say": "At minute 4, has S waited for 5 full minutes?"
+          },
+          {
+           "v": [
+            "4",
+            "4",
+            "3",
+            "2"
+           ],
+           "say": "At minute 8, how many times has S waited for 5 full minutes?"
+          },
+          {
+           "v": [
+            "4",
+            "3",
+            "2",
+            "2"
+           ],
+           "say": "At minute 16, how many times has S waited for 5 full minutes?"
+          },
+          {
+           "v": [
+            "4",
+            "5",
+            "6",
+            "7"
+           ],
+           "say": "Does a longer wait make a team more urgent or less?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "team S starts at minute",
+         "a": 16,
+         "t": [
+          {
+           "v": 12,
+           "say": "Which number does S have at minute 12, and which one has the newcomer?"
+          },
+          {
+           "v": 20,
+           "say": "If two numbers are the same, which team is next?"
+          },
+          {
+           "v": 15,
+           "say": "Is anybody cut short at minute 15?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "At minute 16 both have number 1, and S came first.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Round robin needs no ageing",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "In round robin nobody can jump ahead. Newcomers join the queue at the back, so every process reaches the front after a limited number of time slices."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the line",
+   "keeps": "numbers, and nobody is cut short",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 14,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The plan behind each row",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "row i",
+         "o": [
+          "first come, first served",
+          "turns of 1 minute",
+          "turns of 2 minutes",
+          "turns of 3 minutes",
+          "turns of 4 minutes",
+          "turns of 5 minutes",
+          "turns of 6 minutes"
+         ],
+         "a": [
+          0,
+          6
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row i: is any team ever stopped before it is done?"
+          },
+          {
+           "v": 2,
+           "say": "Row i: is any team ever stopped before it is done?"
+          },
+          {
+           "v": 3,
+           "say": "Row i: is any team ever stopped before it is done?"
+          },
+          {
+           "v": 4,
+           "say": "Row i: is any team ever stopped before it is done?"
+          },
+          {
+           "v": 5,
+           "say": "Row i: is any team ever stopped before it is done?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "row ii",
+         "o": [
+          "first come, first served",
+          "turns of 1 minute",
+          "turns of 2 minutes",
+          "turns of 3 minutes",
+          "turns of 4 minutes",
+          "turns of 5 minutes",
+          "turns of 6 minutes"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row ii: is T done before W starts?"
+          },
+          {
+           "v": 1,
+           "say": "Row ii: how many minutes does W get the first time?"
+          },
+          {
+           "v": 3,
+           "say": "Row ii: how many minutes does W get the first time?"
+          },
+          {
+           "v": 4,
+           "say": "Row ii: how many minutes does W get the first time?"
+          },
+          {
+           "v": 5,
+           "say": "Row ii: how many minutes does W get the first time?"
+          },
+          {
+           "v": 6,
+           "say": "Row ii: is T done before W starts?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "row iii",
+         "o": [
+          "first come, first served",
+          "turns of 1 minute",
+          "turns of 2 minutes",
+          "turns of 3 minutes",
+          "turns of 4 minutes",
+          "turns of 5 minutes",
+          "turns of 6 minutes"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row iii: is C done before S starts?"
+          },
+          {
+           "v": 1,
+           "say": "Row iii: how many minutes does C get the first time?"
+          },
+          {
+           "v": 2,
+           "say": "Row iii: how many minutes does C get the first time?"
+          },
+          {
+           "v": 3,
+           "say": "Row iii: how many minutes does C get the first time?"
+          },
+          {
+           "v": 5,
+           "say": "Row iii: how many minutes does C get the first time?"
+          },
+          {
+           "v": 6,
+           "say": "Row iii: is C done before S starts?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Row i: no team needs more than 6 minutes, so turns of 6 give the same row.",
+     "can": [
+      0,
+      3
+     ]
+    },
+    {
+     "say": "Row i with the numbers 1 to 4",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the numbers of T, W, C and S",
+         "a": [
+          "1",
+          "2",
+          "3",
+          "4"
+         ],
+         "t": [
+          {
+           "v": [
+            "4",
+            "3",
+            "2",
+            "1"
+           ],
+           "say": "Who is next, the smallest number or the largest?"
+          },
+          {
+           "v": [
+            "2",
+            "5",
+            "3",
+            "4"
+           ],
+           "say": "Those are the numbers of question 4. Who goes first in row i?"
+          },
+          {
+           "v": [
+            "3",
+            "4",
+            "6",
+            "1"
+           ],
+           "say": "Those are the minutes that the teams need."
+          },
+          {
+           "v": [
+            "2",
+            "3",
+            "4",
+            "1"
+           ],
+           "say": "Who goes last in row i?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "backwards",
+   "keeps": "four teams, there from minute 0"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 14,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Two lines. Type your row in two halves of eight, with 1, 2 and 3 for the three questions.",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "your row, minutes 0 to 8",
+         "a": [
+          "t123ttcc",
+          "123ccccc"
+         ],
+         "d": "with T in line 1: T 1 2 3 TT CC; with T in line 2: 1 2 3 CCCCC",
+         "t": [
+          {
+           "v": "ccccccww",
+           "say": "Minutes 0 to 8: line 2 gets a minute only while line 1 is empty. Who is in line 1?"
+          },
+          {
+           "v": "ttt123cc",
+           "say": "Minutes 0 to 8: line 1 has turns of one minute. Where does T go after its first one?"
+          },
+          {
+           "v": "t1t2t3cc",
+           "say": "Minutes 0 to 8: after its turn, T goes to the back of line 1. Who is in front of it then?"
+          },
+          {
+           "v": "123tttcc",
+           "say": "Minutes 0 to 8: in which order did they come? The order holds in each line."
+          },
+          {
+           "v": "123tccct",
+           "say": "Minutes 0 to 8: in which order did they come? The order holds in each line."
+          }
+         ],
+         "w": "long",
+         "in": "pj",
+         "prog": "row",
+         "mix": {
+          "p": "In the other half of your row, T stands in line 1.",
+          "j": "In the other half of your row, T stands in line 2."
+         }
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "your row, minutes 8 to 16",
+         "a": [
+          "ccccwwww",
+          "cwwwwttt"
+         ],
+         "d": "with T in line 1: CCCC WWWW; with T in line 2: C WWWW TTT",
+         "t": [
+          {
+           "v": "ctttwwww",
+           "say": "Minutes 8 to 16: in line 2, who came first, W or T?"
+          },
+          {
+           "v": "wwwwcccc",
+           "say": "Minutes 8 to 16: in line 2, who came first, C or W?"
+          },
+          {
+           "v": "wwwwwttt",
+           "say": "Minutes 8 to 16: is C done at minute 8?"
+          }
+         ],
+         "w": "long",
+         "in": "pj",
+         "prog": "row",
+         "mix": {
+          "p": "In the other half of your row, T stands in line 1.",
+          "j": "In the other half of your row, T stands in line 2."
+         }
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "How long T waits in each line",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "T waits in line 1",
+         "a": 3,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 6,
+           "say": "Line 1: that is when T is done. How long is its own briefing?"
+          },
+          {
+           "v": 0,
+           "say": "Line 1: does T keep the game master until it is done?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "T waits in line 2",
+         "a": 13,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 16,
+           "say": "Line 2: that is when T is done. When does it start?"
+          },
+          {
+           "v": 10,
+           "say": "Line 2: which line goes first, and how long does that take?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The same two lines in a computer",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "show a typed letter",
+         "o": [
+          "line 1",
+          "line 2"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A typed letter: would the user notice a wait of half a second?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "copy files at night",
+         "o": [
+          "line 1",
+          "line 2"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Files at night: who would notice if it took a minute longer?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "move the pointer",
+         "o": [
+          "line 1",
+          "line 2"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The pointer: would the user notice a wait of half a second?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "look for viruses",
+         "o": [
+          "line 1",
+          "line 2"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Viruses: is this a short piece of work that a user waits for?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the lines",
+   "keeps": "turns, and first come"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Translate",
+   "marks": 5,
+   "page": 15,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Noting where the work stopped",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this is true",
+         "o": [
+          "on the court only",
+          "in a computer only",
+          "in both"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What does an operating system do before the next process runs?"
+          },
+          {
+           "v": 1,
+           "say": "What does the game master do in question 3 before walking over?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The note is the saved state."
+    },
+    {
+     "say": "Learning while waiting",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this is true",
+         "o": [
+          "on the court only",
+          "in a computer only",
+          "in both"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "What does a process do while another one has the core?"
+          },
+          {
+           "v": 1,
+           "say": "What does a process do while another one has the core?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "A process that waits does nothing."
+    },
+    {
+     "say": "Hundreds of changes in one second",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this is true",
+         "o": [
+          "on the court only",
+          "in a computer only",
+          "in both"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How long does a change take in question 3?"
+          },
+          {
+           "v": 2,
+           "say": "How long does a change take in question 3?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The sentence in the words of the computer",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The operating system saves the state of process T: its program counter and the other registers."
+      },
+      {
+       "pt": "It loads the saved state of process W, and the core goes on with W."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "from the game to the machine",
+   "keeps": "turns, changes and notes"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 5,
+   "page": 15,
+   "can": [
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The table",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "4 ms: the editor waits",
+         "a": 80,
+         "u": "ms",
+         "t": [
+          {
+           "v": 84,
+           "say": "4 ms: does the editor wait for its own slice as well?"
+          },
+          {
+           "v": 4,
+           "say": "4 ms: how many others come before its next slice?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "0.4 ms: the editor waits",
+         "a": 8,
+         "u": "ms",
+         "t": [
+          {
+           "v": 8.4,
+           "say": "0.4 ms: does the editor wait for its own slice as well?"
+          },
+          {
+           "v": 80,
+           "say": "0.4 ms: how long does each of the others take now?"
+          },
+          {
+           "v": 0.4,
+           "say": "0.4 ms: how many others come before its next slice?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "0.004 ms: the editor waits",
+         "a": 0.08,
+         "u": "ms",
+         "t": [
+          {
+           "v": 0.8,
+           "say": "0.004 ms: count the zeros again."
+          },
+          {
+           "v": 0.004,
+           "say": "0.004 ms: how many others come before its next slice?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "4 ms: goes to switches, about",
+         "a": 0.1,
+         "lo": 0.09,
+         "hi": 0.11,
+         "about": true,
+         "u": "%",
+         "t": [
+          {
+           "v": 0.001,
+           "say": "4 ms: that is a fraction. What is it in per cent?"
+          },
+          {
+           "v": 0.01,
+           "say": "That is for a slice of 40 ms."
+          },
+          {
+           "v": 10,
+           "say": "4 ms: divide the switch by the slice, and then turn it into per cent."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "0.4 ms: goes to switches, about",
+         "a": 1,
+         "lo": 0.98,
+         "hi": 1.02,
+         "about": true,
+         "u": "%",
+         "t": [
+          {
+           "v": 0.01,
+           "say": "0.4 ms: that is a fraction. What is it in per cent?"
+          },
+          {
+           "v": 0.1,
+           "say": "0.4 ms: the slice is shorter now. Is the switch shorter as well?"
+          },
+          {
+           "v": 10,
+           "say": "0.4 ms: divide the switch by the slice, and then turn it into per cent."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "0.004 ms: goes to switches, about",
+         "a": 50,
+         "lo": 49.9,
+         "hi": 50.1,
+         "about": true,
+         "u": "%",
+         "t": [
+          {
+           "v": 100,
+           "say": "0.004 ms: what part of a switch and a slice together is the switch?"
+          },
+          {
+           "v": 0.5,
+           "say": "0.004 ms: that is a fraction. What is it in per cent?"
+          },
+          {
+           "v": 10,
+           "say": "0.004 ms: what part of a switch and a slice together is the switch?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "length of a time slice",
+        "40 ms",
+        "4 ms",
+        "0.4 ms",
+        "0.004 ms"
+       ],
+       "rows": [
+        [
+         "the editor waits (ms)",
+         "800",
+         "80",
+         "8",
+         "0.08"
+        ],
+        [
+         "goes to switches, about (%)",
+         "0.01",
+         "0.1",
+         "1",
+         "50"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for the waits, and one for the shares.",
+     "can": [
+      1,
+      2
+     ]
+    },
+    {
+     "say": "The slice for the laptop",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the longest of these slices that keeps the promise",
+         "a": 4,
+         "u": "ms",
+         "t": [
+          {
+           "v": 40,
+           "say": "How long does the editor wait then?"
+          },
+          {
+           "v": 0.4,
+           "say": "That keeps the promise. Does a longer one keep it as well?"
+          },
+          {
+           "v": 0.004,
+           "say": "That keeps the promise. Does a longer one keep it as well?"
+          },
+          {
+           "v": 5,
+           "say": "Choose one of the four slices in the table."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "With a slice of 0.004 ms, half of the time goes to context switches and does no work."
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The sentence that needs mending",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Our laptop changes between 21 programs so often that they seem to run at the same moment. At any moment this core runs one of them."
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "the scale",
+   "keeps": "round robin on one core"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 5,
+   "page": 15,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "One second of the drone",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "level needs",
+         "a": 250,
+         "u": "ms",
+         "t": [
+          {
+           "v": 4,
+           "say": "Level: how many times does it run in 1,000 ms?"
+          },
+          {
+           "v": 1000,
+           "say": "Level: it runs every 4 ms, not every ms."
+          },
+          {
+           "v": 1,
+           "say": "Level: how many times does it run in 1,000 ms?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "film needs",
+         "a": 150,
+         "u": "ms",
+         "t": [
+          {
+           "v": 50,
+           "say": "Film: that is how often it runs. How long does it need each time?"
+          },
+          {
+           "v": 3,
+           "say": "Film: how many times does it run in 1,000 ms?"
+          },
+          {
+           "v": 60,
+           "say": "Film: how many times does it run in 1,000 ms?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lamp needs",
+         "a": 1,
+         "u": "ms",
+         "t": [
+          {
+           "v": 1000,
+           "say": "Lamp: how many times does it run in 1,000 ms?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the core is free for",
+         "a": 599,
+         "u": "ms",
+         "t": [
+          {
+           "v": 600,
+           "say": "Free: does the lamp need nothing?"
+          },
+          {
+           "v": 401,
+           "say": "Free: that is how long the core works."
+          },
+          {
+           "v": 400,
+           "say": "Free: that is how long the core works for two of the three."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "1,000 ÷ 4 × 1 = 250, and 1,000 ÷ 20 × 3 = 150. Then 1,000 − 250 − 150 − 1 = 599.",
+     "rule": "One mark for level and film, and one for the lamp and the time that is left.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The end of a long clip",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "while film has the core, level is due",
+         "a": 7,
+         "u": "times",
+         "t": [
+          {
+           "v": 8,
+           "say": "Does film still have the core when level is due for the eighth time?"
+          },
+          {
+           "v": 7.5,
+           "say": "Count only the times at which level is due."
+          },
+          {
+           "v": 30,
+           "say": "Level is due every 4 ms, not every ms."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Level is due at 4, 8, 12, 16, 20, 24 and 28 ms.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "What the scheduler must be allowed to do",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It must be allowed to stop film before it is done (pre-emptive scheduling), and to go on with film later."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The lamp with the worst number",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Level and film need 400 ms of each second. So 600 ms are left for the lamp, and it needs 1 ms.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "can the lamp starve here?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How long is the core free in each second?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the work",
+   "keeps": "one core, and priority numbers"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 11,
+   "page": 16,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The role of the scheduler",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "It chooses which of the ready processes gets the core next."
+      },
+      {
+       "pt": "It also decides for how long, so that one core can serve all three."
+      }
+     ],
+     "p": "a",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The schedule. Type a letter for each cell, with the two that are printed.",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the first eight cells",
+         "a": [
+          "iiddiipp"
+         ],
+         "d": "II DD II PP",
+         "t": [
+          {
+           "v": "iiddiidp",
+           "say": "The first eight cells: P arrives just as a slice ends. Who joins the queue first?"
+          },
+          {
+           "v": "iiiiiiid",
+           "say": "The first eight cells: how long is the first time slice of I?"
+          },
+          {
+           "v": "iiddppii",
+           "say": "The first eight cells: at 200 ms, who has been in the queue longer, I or P?"
+          },
+          {
+           "v": "idddppii",
+           "say": "The first eight cells: is that round robin, or does a new process stop another one?"
+          },
+          {
+           "v": "iiddidii",
+           "say": "The first eight cells: how many cells is a time slice?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the last four cells",
+         "a": [
+          "diii"
+         ],
+         "d": "D III",
+         "t": [
+          {
+           "v": "piii",
+           "say": "The last four cells: how much of P is left after its slice?"
+          },
+          {
+           "v": "iidi",
+           "say": "The last four cells: who has been in the queue longer, D or I?"
+          },
+          {
+           "v": "iiid",
+           "say": "The last four cells: who has been in the queue longer, D or I?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "With the other rule for ties the row is IIDDIIDPPIII. In an exam, say which rule you use.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The five times",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "I waits",
+         "a": 250,
+         "u": "ms",
+         "t": [
+          {
+           "v": 600,
+           "say": "I: that is when it is done. How long does it need the core?"
+          },
+          {
+           "v": 350,
+           "say": "I: that is how long it needs the core."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "D waits",
+         "a": 250,
+         "u": "ms",
+         "t": [
+          {
+           "v": 300,
+           "say": "D: does it arrive at 0 ms?"
+          },
+          {
+           "v": 400,
+           "say": "D: that is its turnaround time. How long does it need the core?"
+          },
+          {
+           "v": 450,
+           "say": "D: that is when it is done. When does it arrive?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "P waits",
+         "a": 100,
+         "u": "ms",
+         "t": [
+          {
+           "v": 300,
+           "say": "P: that is when it starts. When does it arrive?"
+          },
+          {
+           "v": 0,
+           "say": "P: does it start as soon as it arrives?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "average waiting time",
+         "a": 200,
+         "u": "ms",
+         "t": [
+          {
+           "v": 600,
+           "say": "That is the sum. How many processes share it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "turnaround time of P",
+         "a": 200,
+         "u": "ms",
+         "t": [
+          {
+           "v": 400,
+           "say": "That is when P is done. When does it arrive?"
+          },
+          {
+           "v": 300,
+           "say": "From arriving until done. Take the two times from your row."
+          },
+          {
+           "v": 100,
+           "say": "From arriving until done. Does P wait at all?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "all times in ms",
+        "I waits",
+        "D waits",
+        "P waits",
+        "average wait",
+        "turnaround time of P"
+       ],
+       "rows": [
+        [
+         "first come, first served",
+         "0",
+         "300",
+         "300",
+         "200",
+         "400"
+        ],
+        [
+         "round robin",
+         "250",
+         "250",
+         "100",
+         "200",
+         "200"
+        ]
+       ],
+       "stack": true
+      }
+     ],
+     "rule": "One mark for the three waiting times, one for the average and one for the turnaround time.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Priority scheduling for this e-reader",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "With the highest priority for P, and if a running process may be stopped, the page is drawn at once: P waits 0 ms, not 100."
+      },
+      {
+       "pt": "So the user sees the next page sooner than with round robin."
+      },
+      {
+       "pt": "But D can starve while pages are turned all the time, or while other urgent processes keep coming."
+      },
+      {
+       "pt": "Ageing raises the priority of D while it waits. With ageing, priority scheduling suits this device."
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 5,
+   "form": "Compare",
+   "marks": 2,
+   "page": 16,
+   "parts": [
+    {
+     "say": "House keys first",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the last key is ready at minute",
+         "a": 15,
+         "t": [
+          {
+           "v": 12,
+           "say": "How often does the wheel still change?"
+          },
+          {
+           "v": 27,
+           "say": "That is the line as it stands. How often does the wheel change now?"
+          },
+          {
+           "v": 18,
+           "say": "How often does the wheel still change?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The first customer with a car key pays: the key is ready at minute 11, not at 7.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "who waits longer than before",
+         "o": [
+          "the first house key",
+          "the last house key",
+          "the first car key",
+          "the last car key"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "When was this key ready before, and when is it ready now?"
+          },
+          {
+           "v": 1,
+           "say": "When was this key ready before, and when is it ready now?"
+          },
+          {
+           "v": 3,
+           "say": "When was this key ready before, and when is it ready now?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "longer by",
+         "a": 4,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 11,
+           "say": "That is when the key is ready now. When was it ready before?"
+          },
+          {
+           "v": 7,
+           "say": "That is when the key was ready before. When is it ready now?"
+          },
+          {
+           "v": 3,
+           "say": "That is one change of the wheel. Work out both times."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Six keys take 12 minutes, and the wheel changes once: 12 + 3 = 15."
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Translate",
+   "marks": 2,
+   "page": 17,
+   "parts": [
+    {
+     "say": "Two notes on the door",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the first note",
+         "o": [
+          "first come, first served",
+          "priority scheduling",
+          "round robin"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The first note: does the order of coming count?"
+          },
+          {
+           "v": 2,
+           "say": "The first note: does anybody have to come out before being done?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the second note",
+         "o": [
+          "first come, first served",
+          "priority scheduling",
+          "round robin"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The second note: does everybody stay until done?"
+          },
+          {
+           "v": 1,
+           "say": "The second note: is anybody more urgent than the others?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Every change takes time: out, in, and finding where you stopped. That is a context switch."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 17,
+   "parts": [
+    {
+     "say": "The sentences of the student",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "exact enough to earn a mark",
+         "o": [
+          "sentence 1",
+          "sentence 2",
+          "sentence 3"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Does this sentence say what happens to a process?"
+          },
+          {
+           "v": 2,
+           "say": "That is the sentence to mend."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Sentence 3, mended.** For example: In priority scheduling, the process with the highest priority gets the core first. It does not run faster."
+      },
+      {
+       "pt": "**One more sentence, about both.** For example: In round robin every process gets a turn, but in priority scheduling a process with a low priority can starve."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "Round robin makes every process wait less.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "With round robin most processes get a first turn sooner, but some of them wait longer in all."
+    }
+   ]
+  },
+  {
+   "say": "A process that waits goes on with its work slowly.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A process that waits does nothing until its next turn. Its state is saved."
+    }
+   ]
+  },
+  {
+   "say": "First come, first served is fair, so nobody waits long.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "With first come, first served, a short process can wait for a long time behind a long one."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.2.4",
+   "label": "Blk 5 #02-04 · Queues",
+   "marks": 1,
+   "page": 17,
+   "parts": [
+    {
+     "say": "Two operations of a queue",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the process that had the core",
+         "a": [
+          "enqueue",
+          "enqueue()"
+         ],
+         "d": "enqueue",
+         "t": [
+          {
+           "v": "dequeue",
+           "say": "The process that had the core: does it join the queue, or leave it?"
+          },
+          {
+           "v": "push",
+           "say": "That is an operation of a stack."
+          },
+          {
+           "v": "pop",
+           "say": "That is an operation of a stack."
+          },
+          {
+           "v": "add",
+           "say": "What does a queue call this operation?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "to get the next one",
+         "a": [
+          "dequeue",
+          "dequeue()"
+         ],
+         "d": "dequeue",
+         "t": [
+          {
+           "v": "enqueue",
+           "say": "The next one: does it join the queue, or leave it?"
+          },
+          {
+           "v": "pop",
+           "say": "That is an operation of a stack."
+          },
+          {
+           "v": "push",
+           "say": "That is an operation of a stack."
+          },
+          {
+           "v": "front",
+           "say": "Does this operation take the next one out of the queue?"
+          },
+          {
+           "v": "peek",
+           "say": "Does this operation take the next one out of the queue?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A1.1.5",
+   "label": "#01-05 · Fetch, decode, execute",
+   "marks": 1,
+   "page": 17,
+   "parts": [
+    {
+     "say": "A note without AC",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It goes on at the right instruction, but with the value that another process left in the accumulator. So its results can be wrong."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A1.3.4",
+   "label": "#03-04 · Polling or interrupts?",
+   "marks": 1,
+   "page": 17,
+   "parts": [
+    {
+     "say": "A loop that never ends",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A timer interrupt, at the end of the time slice."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

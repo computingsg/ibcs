@@ -1,7 +1,7 @@
-// Blk B2, floor 04: the block party, the mixed review of the floor (syllabus B2.4.1 to B2.4.5).
+// Blk 5, Level 4: the problem set, the mixed review of the level (syllabus B2.4.1 to B2.4.5).
 // The trails, the rows and the listings come from ../gen/b2-04-party.json, which
 // ../../code/make_b2_04_party_data.py writes by running the code. Answers are not kept here.
-// No question says which flat it comes from: the door numbers of this floor stand only beside the windows.
+// No question says which flat it comes from: the numbers of the flats stand only beside the windows.
 #import "../flat.typ": *
 #import "../flats/b2-0403.typ": slippers
 #let (P, title-block, Q, party-pages, windows, qr, next-floor, key, kp) = party("B2.4")
@@ -43,7 +43,7 @@
 
 #let pages = party-pages[
 #title-block()
-#block(above: 1.4em, below: 0.4em)[*Party tonight, at the end of the corridor. Slippers stay outside the door.* The questions come from all the flats of this floor, in no order, and none of them says which flat it is from. Working that out is part of the question.]
+#block(above: 1.4em, below: 0.4em)[*Party tonight, at the end of the corridor. Slippers stay outside the door.* The questions come from all the flats of Level 4, in no order, and none of them says which flat it is from. Working that out is part of the question.]
 
 #Q(1)[
   It is a big party. Sixty-four pairs of slippers lie in a mess at the door.
@@ -137,20 +137,20 @@
     qr(width: 15mm)
     v(-2mm)
     set par(leading: 0.45em)
-    site-page(P.code, text(size: 8pt)[door code \ #text(font: "Fira Mono", weight: 700, size: 8.4pt, P.door)])
+    site-page(P.code, text(size: 8pt)[code \ #text(font: "Fira Mono", weight: 700, size: 8.4pt, P.code)])
   })
 #v(1fr)
-#next-floor[One floor up, the data is kept in a file.]
+#next-floor[There, the data is kept in a file.]
 ]
 
 #let key = key(
-  intro: [The party is the mixed review of the floor. Its questions come in no order, and none says which flat it is from.],
+  intro: [This is the mixed review of Level 4. Its questions come in no order, and none says which flat it is from.],
   notes: grid(columns: (1fr, 1.2fr, 1.2fr), column-gutter: 7mm, align: left + top,
     kp([Run it], [in one sitting])[
-      + After the last flat of the floor, with the flat pages closed. Choosing the method is part of each question.
+      + After the last flat of Level 4, with the flat pages closed. Choosing the method is part of each question.
       + Learners add up their boxes with a thick edge before any marking. The total checks them without showing an answer.
     ],
     kp([Why mixed], [one study])[In a study of 140 pupils in eight Grade 7 mathematics classes, each pupil practised some kinds of problem mixed with other kinds, and the rest in one block. On a test two weeks later, which was not announced, the mean score was 72 per cent for the kinds practised mixed and 38 per cent for the rest. The study was in mathematics, not in computing.],
-    kp([New here], [Q3 and Q4])[Question 3 is the joining step of merge sort. Question 4 builds insertion sort from one call. Neither is taught on this floor, so give the names after the party. The questions check that a learner can count the steps of a method never met before. A story for afterwards: John von Neumann wrote a program for this joining in 1945, for a computer that was not yet built.]),
+    kp([New here], [Q3 and Q4])[Question 3 is the joining step of merge sort. Question 4 builds insertion sort from one call. Neither is taught on Level 4, so give the names after the set. The questions check that a learner can count the steps of a method never met before. A story for afterwards: John von Neumann wrote a program for this joining in 1945, for a computer that was not yet built.]),
   foot: block(width: 100%, above: 0pt, { set par(leading: 0.42em); text(size: 7.8pt, fill: soft-ink)[*Sources for the facts on the pages.* #P.facts.map(x => x.source).join([ #h(2pt)·#h(2pt) ])] }),
 )

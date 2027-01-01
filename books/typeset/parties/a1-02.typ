@@ -1,4 +1,4 @@
-// The block party of floor 02 in Blk A1 (A1.2): two pages for the learner and a key plan for the teacher.
+// The problem set of Level 2 in Blk 1 (A1.2): two pages for the learner and a key plan for the teacher.
 // Its plan is blueprint/parties/a1-02.json. What the questions give comes from code/make_a1_02_party_data.py, which
 // takes it from the models code/seven_bars.py and code/logic_model.py.
 // A floor file imports this file and places `pages` and `key`.
@@ -63,7 +63,7 @@
 #title-block()
 #v(1.6mm)
 #grid(columns: (1fr, 46mm), column-gutter: 5mm, align: (left + horizon, left + horizon),
-  [*At the telematch, the points go up in lights.* The board beside the hard court draws each digit with seven bars, a to g. A small controller keeps one byte for each digit: a 1 lights a bar, and a 0 leaves it dark. The first bit drives no bar and is always 0. The questions come from all five flats of the floor, and none says which flat it is from.],
+  [*At the telematch, the points go up in lights.* The board beside the hard court draws each digit with seven bars, a to g. A small controller keeps one byte for each digit: a 1 lights a bar, and a 0 leaves it dark. The first bit drives no bar and is always 0. The questions come from all five flats of Level 2, and none says which flat it is from.],
   notice([This board counts to 99], turn: -1deg)[Please win by less.])
 #v(0.6mm)
 #scene
@@ -139,17 +139,17 @@
     qr(width: 13.5mm)
     v(-2.4mm)
     set par(leading: 0.4em)
-    site-page(P.code, text(size: 7.8pt)[door code \ #text(font: "Fira Mono", weight: 700, size: 8.2pt, P.door)])
+    site-page(P.code, text(size: 7.8pt)[code \ #text(font: "Fira Mono", weight: 700, size: 8.2pt, P.code)])
   })
 #v(1fr)
 #next-floor(slim: true)[There, programs take turns.]
 ]
 
 #let key = key(
-  intro: [The mixed review of the floor. No question says which flat it is from.],
+  intro: [The mixed review of Level 2. No question says which flat it is from.],
   notes: grid(columns: (1fr, 1.2fr, 1.2fr), column-gutter: 7mm, align: left + top,
     kp([Run it], [in one sitting])[
-      + After the last flat of the floor, with its pages closed.
+      + After the last flat of Level 2, with its pages closed.
       + Learners add up their boxes before any marking.
       + For an encore, each pair sends another pair a short word in bytes.
     ],

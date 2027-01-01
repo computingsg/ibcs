@@ -1,0 +1,1526 @@
+{
+ "v": 1,
+ "kind": "party",
+ "code": "A1.4",
+ "door": "A1-04",
+ "block": "A1",
+ "floor": 4,
+ "title": "An old game in a new phone",
+ "pages": 2,
+ "at": [
+  8,
+  9
+ ],
+ "time": {
+  "sl": "40 minutes",
+  "hl": "45 minutes"
+ },
+ "marks": {
+  "sl": 25,
+  "hl": 6
+ },
+ "boxes": {
+  "sl": 1202,
+  "all": 273276
+ },
+ "flats": [
+  "A1.1.1",
+  "A1.1.2",
+  "A1.1.3",
+  "A1.1.4",
+  "A1.1.5",
+  "A1.1.6",
+  "A1.1.7",
+  "A1.1.8",
+  "A1.1.9",
+  "A1.2.1",
+  "A1.2.2",
+  "A1.2.3",
+  "A1.2.4",
+  "A1.2.5",
+  "A1.3.1",
+  "A1.3.2",
+  "A1.3.3",
+  "A1.3.4",
+  "A1.3.5",
+  "A1.3.6",
+  "A1.3.7",
+  "A1.4.1"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "form": "Trace",
+   "marks": 5,
+   "page": 8,
+   "from": [
+    "A1.1.5",
+    "A1.2.1"
+   ],
+   "parts": [
+    {
+     "say": "The trace: AC and byte 40 after each instruction",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`1A 40`: AC",
+         "a": [
+          "3a",
+          "0x3a"
+         ],
+         "d": "3A",
+         "t": [
+          {
+           "v": "40",
+           "say": "That is the place in RAM. What stands at this place?"
+          },
+          {
+           "v": "00",
+           "say": "The instruction copies a byte to AC."
+          },
+          {
+           "v": "58",
+           "say": "That is the number in denary. The table is in hexadecimal."
+          },
+          {
+           "v": "fe",
+           "say": "That byte stands at place 41."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`1A 40`: byte 40",
+         "a": [
+          "3a",
+          "0x3a"
+         ],
+         "d": "3A",
+         "t": [
+          {
+           "v": "00",
+           "say": "The byte is copied. Is it gone from RAM then?"
+          },
+          {
+           "v": "58",
+           "say": "That is the number in denary. The table is in hexadecimal."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.1.5"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`2A 41`: AC",
+         "a": [
+          "38",
+          "0x38"
+         ],
+         "d": "38",
+         "t": [
+          {
+           "v": "138",
+           "say": "How many signs does one byte have in hexadecimal?"
+          },
+          {
+           "v": "148",
+           "say": "A is worth 10. Count on from there: what is F worth?"
+          },
+          {
+           "v": "48",
+           "say": "A is worth 10. Count on from there: what is F worth?"
+          },
+          {
+           "v": "3c",
+           "say": "FE is a big number, and not 2. Add it sign by sign, from the right."
+          },
+          {
+           "v": "7b",
+           "say": "The instruction adds the byte that stands at place 41, and not the number 41."
+          },
+          {
+           "v": "fe",
+           "say": "The instruction adds to what is in AC already."
+          },
+          {
+           "v": "56",
+           "say": "That is the number in denary. The table is in hexadecimal."
+          },
+          {
+           "v": "28",
+           "say": "A and E make more than 16, so there is a 1 to carry."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`2A 41`: byte 40",
+         "a": [
+          "3a",
+          "0x3a"
+         ],
+         "d": "3A",
+         "t": [
+          {
+           "v": "38",
+           "say": "This instruction changes AC. Does it copy anything to RAM?"
+          },
+          {
+           "v": "58",
+           "say": "That is the number in denary. The table is in hexadecimal."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.1.5",
+        "A1.2.1"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`3A 40`: AC",
+         "a": [
+          "38",
+          "0x38"
+         ],
+         "d": "38",
+         "t": [
+          {
+           "v": "00",
+           "say": "AC is copied. Is it empty then?"
+          },
+          {
+           "v": "3a",
+           "say": "What was in AC after the sum?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`3A 40`: byte 40",
+         "a": [
+          "38",
+          "0x38"
+         ],
+         "d": "38",
+         "t": [
+          {
+           "v": "3a",
+           "say": "This instruction copies AC to byte 40."
+          },
+          {
+           "v": "40",
+           "say": "That is the place in RAM. Which byte is copied to it?"
+          },
+          {
+           "v": "56",
+           "say": "That is the number in denary. The table is in hexadecimal."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.1.5"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "instruction",
+        "AC",
+        "byte 40",
+        "byte 41"
+       ],
+       "rows": [
+        [
+         "at the start",
+         "00",
+         "3A",
+         "FE"
+        ],
+        [
+         "`1A 40`",
+         "3A",
+         "3A",
+         "FE"
+        ],
+        [
+         "`2A 41`",
+         "38",
+         "3A",
+         "FE"
+        ],
+        [
+         "`3A 40`",
+         "38",
+         "38",
+         "FE"
+        ]
+       ]
+      }
+     ],
+     "why": "3A + FE = 138 in hexadecimal. A register of 8 bits has room for two signs: 38."
+    },
+    {
+     "say": "The place of the gecko in denary",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "from",
+         "a": 58,
+         "t": [
+          {
+           "v": 13,
+           "say": "The 3 is worth 3 × 16."
+          },
+          {
+           "v": 40,
+           "say": "The 3 is worth 3 × 16."
+          },
+          {
+           "v": 48,
+           "say": "And what is the A worth?"
+          },
+          {
+           "v": 59,
+           "say": "A is worth 10."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "to",
+         "a": 56,
+         "t": [
+          {
+           "v": 38,
+           "say": "That is the byte in hexadecimal."
+          },
+          {
+           "v": 60,
+           "say": "The gecko walks to the left here."
+          },
+          {
+           "v": 11,
+           "say": "The 3 is worth 3 × 16."
+          },
+          {
+           "v": 312,
+           "say": "One byte cannot hold that much."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A1.2.1"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "3 × 16 + 10 = 58 and 3 × 16 + 8 = 56. So FE works as a step of two dots to the left."
+    },
+    {
+     "say": "The same sum in a register of the phone",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The emulator must keep only the last 8 bits of the sum.** “Throw the ninth bit away” and “take 256 off” say the same.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the sum in denary",
+         "a": 312,
+         "t": [
+          {
+           "v": 56,
+           "say": "That is what the handheld keeps. A register of the phone has room for the whole sum."
+          },
+          {
+           "v": 138,
+           "say": "That is the sum in hexadecimal."
+          },
+          {
+           "v": 60,
+           "say": "FE is 254 here, and not 2."
+          },
+          {
+           "v": 328,
+           "say": "A is worth 10. Count on from there: what is F worth?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A1.2.1",
+        "A1.1.5"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "58 + 254 = 312, and 312 − 256 = 56. An emulator has to copy the limits of the old processor as well."
+    }
+   ]
+  },
+  {
+   "q": 2,
+   "form": "Sabo",
+   "marks": 6,
+   "page": 8,
+   "from": [
+    "A1.1.5",
+    "A1.2.1",
+    "A1.2.3",
+    "A1.2.4"
+   ],
+   "parts": [
+    {
+     "say": "The byte that is taken for a step",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the byte",
+         "a": [
+          "1a",
+          "0x1a"
+         ],
+         "d": "1A",
+         "t": [
+          {
+           "v": "fe",
+           "say": "The numbers under the strip start at 0. Which byte stands above 3?"
+          },
+          {
+           "v": "40",
+           "say": "L = 1 and R = 1 is the number 3. Which byte stands above it?"
+          },
+          {
+           "v": "02",
+           "say": "That is the step for R alone."
+          },
+          {
+           "v": "00",
+           "say": "That is the step for no button at all."
+          },
+          {
+           "v": "26",
+           "say": "That is the number in denary."
+          },
+          {
+           "v": "11",
+           "say": "Those are the two bits. They are the number of a place in the strip."
+          },
+          {
+           "v": "3a",
+           "say": "L = 1 and R = 1 is the number 3, and not 7."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "dots",
+         "a": 26,
+         "t": [
+          {
+           "v": 11,
+           "say": "The 1 in front is worth 16."
+          },
+          {
+           "v": 20,
+           "say": "The 1 in front is worth 16."
+          },
+          {
+           "v": 254,
+           "say": "That is the byte above 2."
+          },
+          {
+           "v": 16,
+           "say": "And what is the A worth?"
+          },
+          {
+           "v": 3,
+           "say": "That is the number of the place. Which byte stands there?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A1.1.5",
+        "A1.2.1"
+       ]
+      },
+      {
+       "pt": "**Nothing in a byte says what it is.** The program uses this byte as a step, so the CPU adds it, though it is the first half of an instruction.",
+       "src": [
+        "A1.1.5"
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Why nobody met this fault in 1989",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The cross is one piece of rubber, and it tips to one side at a time.** So left and right were never both pressed, and nobody found the row 11.",
+       "src": [
+        "A1.2.4"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The makers left out a row because it could not happen. On glass it can."
+    },
+    {
+     "say": "The rule that the helper tries",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "what we want",
+         "a": [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         "bits": true,
+         "t": [
+          {
+           "v": [
+            "0",
+            "0",
+            "1",
+            "1"
+           ],
+           "say": "With both pressed, neither counts."
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "1",
+            "0"
+           ],
+           "say": "This is the rule for L only. What should L be when R alone is pressed?"
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "0",
+            "0"
+           ],
+           "say": "That is the column for the new R."
+          },
+          {
+           "v": [
+            "1",
+            "0",
+            "1",
+            "0"
+           ],
+           "say": "With no button pressed, L stays 0."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "L NAND R",
+         "a": [
+          "1",
+          "1",
+          "1",
+          "0"
+         ],
+         "bits": true,
+         "t": [
+          {
+           "v": [
+            "0",
+            "0",
+            "0",
+            "1"
+           ],
+           "say": "That is L AND R."
+          },
+          {
+           "v": [
+            "1",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "That is NOR."
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "1",
+            "0"
+           ],
+           "say": "That is XOR."
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "1",
+            "1"
+           ],
+           "say": "That is L OR R."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.2.4",
+        "A1.2.3"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the rows to circle",
+         "a": [
+          "00",
+          "01"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "01"
+           ],
+           "say": "One more row is wrong. Read the two columns from the top."
+          },
+          {
+           "v": [
+            "00"
+           ],
+           "say": "One more row is wrong. Read the two columns from the top."
+          },
+          {
+           "v": [
+            "11"
+           ],
+           "say": "Read that row in both columns. Do they differ?"
+          },
+          {
+           "v": [
+            "00",
+            "01",
+            "10"
+           ],
+           "say": "In one of these rows the two columns agree."
+          },
+          {
+           "v": [
+            "10",
+            "11"
+           ],
+           "say": "Circle the rows in which the two columns differ."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.2.4"
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "gates",
+       "items": [
+        {
+         "p": "truth",
+         "in": [
+          "L",
+          "R"
+         ],
+         "cols": [
+          "what we want",
+          "L NAND R"
+         ],
+         "rows": [
+          [
+           0,
+           0,
+           0,
+           1
+          ],
+          [
+           0,
+           1,
+           0,
+           1
+          ],
+          [
+           1,
+           0,
+           1,
+           1
+          ],
+          [
+           1,
+           1,
+           0,
+           0
+          ]
+         ],
+         "mark": [
+          0,
+          1
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The helper mends the row that made the gecko fly. But now the gecko walks to the left when nobody presses anything."
+    },
+    {
+     "say": "A rule that is right in every row",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "new L =",
+         "a": [
+          "L AND NOT R"
+         ],
+         "w": "wide",
+         "bool": {
+          "vars": "LR"
+         },
+         "t": [
+          {
+           "v": "L AND R",
+           "say": "Try the row in which both are pressed."
+          },
+          {
+           "v": "L XOR R",
+           "say": "Try the row in which R alone is pressed."
+          },
+          {
+           "v": "L OR R",
+           "say": "Try the row in which both are pressed."
+          },
+          {
+           "v": "NOT R",
+           "say": "Try the row in which nothing is pressed."
+          },
+          {
+           "v": "R AND NOT L",
+           "say": "That is the rule for the new R."
+          },
+          {
+           "v": "L NAND R",
+           "say": "That is the rule of the helper."
+          },
+          {
+           "v": "L",
+           "say": "Try the row in which both are pressed."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.2.3"
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "L counts when it is pressed and R is not. Every rule with the same four rows is right."
+    }
+   ]
+  },
+  {
+   "q": 3,
+   "form": "Predict",
+   "marks": 4,
+   "page": 9,
+   "from": [
+    "A1.1.5",
+    "A1.3.3"
+   ],
+   "parts": [
+    {
+     "say": "The pace of the app",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "million old instructions a second",
+         "a": 50,
+         "t": [
+          {
+           "v": 2000,
+           "say": "Those are the instructions of the phone. It takes 40 of them for an old one."
+          },
+          {
+           "v": 80000,
+           "say": "More work for an old instruction means fewer of them in a second."
+          },
+          {
+           "v": 400,
+           "say": "Only one core carries out the game."
+          },
+          {
+           "v": 50000000,
+           "say": "The line says “million” already."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A1.1.5"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "times the pace of the handheld",
+         "a": 200,
+         "t": [
+          {
+           "v": 50,
+           "say": "The handheld needs four ticks for an instruction."
+          },
+          {
+           "v": 2000,
+           "say": "The handheld needs four ticks for an instruction, and the app needs 40 instructions for an old one."
+          },
+          {
+           "v": 8000,
+           "say": "The app needs 40 instructions for an old one."
+          },
+          {
+           "v": 12.5,
+           "say": "The handheld needs four ticks for an instruction, so it is slower than its clock."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A1.1.5"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "2,000 million ÷ 40 = 50 million. The handheld carries out 1,000,000 ÷ 4 = 250,000 instructions a second, and 50 million is 200 times as many."
+    },
+    {
+     "say": "When the cat catches a beginner in this test",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after",
+         "a": 0.5,
+         "u": "seconds",
+         "t": [
+          {
+           "v": 100,
+           "say": "The cat is carried out by the same program. It is faster too."
+          },
+          {
+           "v": 2,
+           "say": "Divide the 100 seconds by the number of times."
+          },
+          {
+           "v": 20000,
+           "say": "Does everything happen sooner or later when the pace is higher?"
+          },
+          {
+           "v": 200,
+           "say": "That is the number of times. Divide the 100 seconds by it."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.1.5"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "100 ÷ 200 = 0.5. The cat and the gecko are in the same program, so the whole game runs away."
+    },
+    {
+     "say": "What the app must do after each picture",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**It must wait, or sleep, until the next picture is due.** Meanwhile the scheduler gives the core to another process that is ready.",
+       "src": [
+        "A1.3.3"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "So a faster phone does not make the game faster. It makes the waits longer."
+    }
+   ]
+  },
+  {
+   "q": 4,
+   "form": "Can or not?",
+   "marks": 6,
+   "page": 9,
+   "from": [
+    "A1.1.1",
+    "A1.1.4",
+    "A1.1.7",
+    "A1.1.8"
+   ],
+   "parts": [
+    {
+     "say": "What must go into the file",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The RAM holds all that changes:** the places of the gecko, the moths and the cat. Without power it is empty.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the RAM",
+         "o": [
+          "must",
+          "need not"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Where does the game keep the place of the gecko?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.1.4"
+       ]
+      },
+      {
+       "pt": "**The ROM never changes,** and the app has its copy of the cartridge already.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the ROM",
+         "o": [
+          "must",
+          "need not"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What is different in the ROM after a minute of play?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.1.4"
+       ]
+      },
+      {
+       "pt": "**The registers hold what the CPU was doing.** PC says which instruction comes next, and AC may hold a value that is not in RAM yet.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the registers",
+         "o": [
+          "must",
+          "need not"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The file is made between two instructions. How would the CPU know where to go on?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.1.1"
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Saved games in the room of one photo",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bytes in one saved game",
+         "a": 8200,
+         "t": [
+          {
+           "v": 40968,
+           "say": "Look at your ticks in (a). Which part never changes?"
+          },
+          {
+           "v": 8192,
+           "say": "Look at your ticks in (a). Is that all of it?"
+          },
+          {
+           "v": 32768,
+           "say": "That is the game itself, and not where the gecko is."
+          },
+          {
+           "v": 40960,
+           "say": "Look at your ticks in (a)."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.1.7"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "saved games",
+         "a": 500,
+         "t": [
+          {
+           "v": 100,
+           "say": "That is about right if the ROM is in each file. Does it have to be?"
+          },
+          {
+           "v": 125,
+           "say": "That is with the ROM alone."
+          },
+          {
+           "v": 50,
+           "say": "Count the zeros once more."
+          },
+          {
+           "v": 5000,
+           "say": "Count the zeros once more."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A1.1.7"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "8,192 + 8 = 8,200 bytes, and 4,100,000 ÷ 8,200 = 500."
+    },
+    {
+     "say": "The kind of compression for this file",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Each byte counts.** A byte that comes back changed is another place, another count or another instruction, and nobody can work it out again.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the kind",
+         "o": [
+          "lossy",
+          "lossless"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A photo can lose a little detail. What happens if the place of the gecko comes back a little different?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A1.1.8"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Much of the RAM holds long rows of equal bytes, so a lossless way can still save a lot."
+    }
+   ]
+  },
+  {
+   "q": 5,
+   "form": "Exam style",
+   "marks": 4,
+   "page": 9,
+   "from": [
+    "A1.3.2",
+    "A1.3.3",
+    "A1.3.4"
+   ],
+   "parts": [
+    {
+     "say": "How the operating system keeps the gecko in the air",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**The call is an interrupt.** The CPU leaves the app at once, in mid jump, and the operating system takes over.",
+       "src": [
+        "A1.3.4"
+       ]
+      },
+      {
+       "pt": "**The state of the app’s process is saved:** its registers, with the instruction that comes next. Then the scheduler gives the core to the phone call.",
+       "src": [
+        "A1.3.3"
+       ]
+      },
+      {
+       "pt": "**The memory of the app stays as it is.** Memory management keeps it apart, so the phone call cannot change it.",
+       "src": [
+        "A1.3.2"
+       ]
+      },
+      {
+       "pt": "**After the call the state is loaded again,** and the app goes on with the next instruction.",
+       "src": [
+        "A1.3.3"
+       ]
+      }
+     ],
+     "why": "“The phone pauses the app” alone earns nothing. The question asks how."
+    }
+   ]
+  },
+  {
+   "q": 6,
+   "form": "Like that also can?",
+   "marks": 6,
+   "page": 9,
+   "from": [
+    "A1.4.1",
+    "A1.1.3"
+   ],
+   "parts": [
+    {
+     "say": "The instructions of the phone",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "anew every time, for one that comes once",
+         "a": 40,
+         "t": [
+          {
+           "v": 1,
+           "say": "One old instruction takes more than one instruction of the phone."
+          },
+          {
+           "v": 1040,
+           "say": "This way translates nothing in advance."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "anew every time, 6,000 times",
+         "a": 240000,
+         "t": [
+          {
+           "v": 6000,
+           "say": "That is how often it comes. What does each time take?"
+          },
+          {
+           "v": 30000,
+           "say": "The 5 belong to the other way."
+          },
+          {
+           "v": 24000,
+           "say": "Count the zeros once more."
+          },
+          {
+           "v": 241000,
+           "say": "This way translates nothing."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A1.4.1"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "translated and kept, for one that comes once",
+         "a": 1005,
+         "t": [
+          {
+           "v": 1000,
+           "say": "The result has not been run yet."
+          },
+          {
+           "v": 5,
+           "say": "First the instruction has to be translated."
+          },
+          {
+           "v": 1040,
+           "say": "A run of the result takes 5."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "translated and kept, 6,000 times",
+         "a": 31000,
+         "t": [
+          {
+           "v": 30000,
+           "say": "And the translation itself?"
+          },
+          {
+           "v": 6030000,
+           "say": "It is translated only once."
+          },
+          {
+           "v": 241000,
+           "say": "A run of the result takes 5."
+          },
+          {
+           "v": 30995,
+           "say": "Each run takes 5, the first one too."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A1.4.1"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "once",
+        "6,000 times"
+       ],
+       "rows": [
+        [
+         "worked out anew every time",
+         "40",
+         "240,000"
+        ],
+        [
+         "translated once, then kept",
+         "1,005",
+         "31,000"
+        ]
+       ]
+      }
+     ],
+     "why": "40 × 6,000 = 240,000. 1,000 + 5 × 6,000 = 31,000."
+    },
+    {
+     "say": "When translating is less work",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "at least how many times",
+         "a": 29,
+         "t": [
+          {
+           "v": 28,
+           "say": "Work out both ways for 28 times. Which is less?"
+          },
+          {
+           "v": 25,
+           "say": "The result has to be run as well, and each run takes 5."
+          },
+          {
+           "v": 26,
+           "say": "The result has to be run as well, and each run takes 5."
+          },
+          {
+           "v": 1,
+           "say": "Look at the column for once. Which of the two is less?"
+          },
+          {
+           "v": 200,
+           "say": "How much does one run of the result save?"
+          },
+          {
+           "v": 30,
+           "say": "That is enough, but it is not the smallest number."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A1.4.1"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Each run saves 40 − 5 = 35, and 1,000 ÷ 35 is a little more than 28. At 28 times it is 1,120 against 1,140. At 29 it is 1,160 against 1,145."
+    },
+    {
+     "say": "The name of the other way",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the other way",
+         "a": [
+          "jit",
+          "jitcompilation",
+          "jitcompiling",
+          "jitcompiler",
+          "jittranslation",
+          "just-in-time",
+          "just-in-timecompilation",
+          "just-in-timecompiling",
+          "just-in-timecompiler",
+          "just-in-timetranslation",
+          "justintime",
+          "justintimecompilation",
+          "justintimecompiling",
+          "justintimecompiler",
+          "justintimetranslation",
+          "just-in-time(jit)",
+          "just-in-time(jit)compilation",
+          "just-in-time(jit)compiling",
+          "just-in-time(jit)compiler",
+          "just-in-time(jit)translation",
+          "justintime(jit)",
+          "justintime(jit)compilation",
+          "justintime(jit)compiling",
+          "justintime(jit)compiler",
+          "justintime(jit)translation",
+          "jit(just-in-time)",
+          "jit(just-in-time)compilation",
+          "jit(just-in-time)compiling",
+          "jit(just-in-time)compiler",
+          "jit(just-in-time)translation",
+          "jit(justintime)",
+          "jit(justintime)compilation",
+          "jit(justintime)compiling",
+          "jit(justintime)compiler",
+          "jit(justintime)translation",
+          "ajit",
+          "ajitcompilation",
+          "ajitcompiling",
+          "ajitcompiler",
+          "ajittranslation",
+          "ajust-in-time",
+          "ajust-in-timecompilation",
+          "ajust-in-timecompiling",
+          "ajust-in-timecompiler",
+          "ajust-in-timetranslation",
+          "ajustintime",
+          "ajustintimecompilation",
+          "ajustintimecompiling",
+          "ajustintimecompiler",
+          "ajustintimetranslation",
+          "ajust-in-time(jit)",
+          "ajust-in-time(jit)compilation",
+          "ajust-in-time(jit)compiling",
+          "ajust-in-time(jit)compiler",
+          "ajust-in-time(jit)translation",
+          "ajustintime(jit)",
+          "ajustintime(jit)compilation",
+          "ajustintime(jit)compiling",
+          "ajustintime(jit)compiler",
+          "ajustintime(jit)translation",
+          "ajit(just-in-time)",
+          "ajit(just-in-time)compilation",
+          "ajit(just-in-time)compiling",
+          "ajit(just-in-time)compiler",
+          "ajit(just-in-time)translation",
+          "ajit(justintime)",
+          "ajit(justintime)compilation",
+          "ajit(justintime)compiling",
+          "ajit(justintime)compiler",
+          "ajit(justintime)translation",
+          "thejit",
+          "thejitcompilation",
+          "thejitcompiling",
+          "thejitcompiler",
+          "thejittranslation",
+          "thejust-in-time",
+          "thejust-in-timecompilation",
+          "thejust-in-timecompiling",
+          "thejust-in-timecompiler",
+          "thejust-in-timetranslation",
+          "thejustintime",
+          "thejustintimecompilation",
+          "thejustintimecompiling",
+          "thejustintimecompiler",
+          "thejustintimetranslation",
+          "thejust-in-time(jit)",
+          "thejust-in-time(jit)compilation",
+          "thejust-in-time(jit)compiling",
+          "thejust-in-time(jit)compiler",
+          "thejust-in-time(jit)translation",
+          "thejustintime(jit)",
+          "thejustintime(jit)compilation",
+          "thejustintime(jit)compiling",
+          "thejustintime(jit)compiler",
+          "thejustintime(jit)translation",
+          "thejit(just-in-time)",
+          "thejit(just-in-time)compilation",
+          "thejit(just-in-time)compiling",
+          "thejit(just-in-time)compiler",
+          "thejit(just-in-time)translation",
+          "thejit(justintime)",
+          "thejit(justintime)compilation",
+          "thejit(justintime)compiling",
+          "thejit(justintime)compiler",
+          "thejit(justintime)translation"
+         ],
+         "d": "just-in-time (JIT) compilation",
+         "t": [
+          {
+           "v": "compiler",
+           "say": "A compiler translates a whole program before it runs. When is an instruction translated here?"
+          },
+          {
+           "v": "compilation",
+           "say": "A compiler translates a whole program before it runs. When is an instruction translated here?"
+          },
+          {
+           "v": "compiling",
+           "say": "A compiler translates a whole program before it runs. When is an instruction translated here?"
+          },
+          {
+           "v": "acompiler",
+           "say": "A compiler translates a whole program before it runs. When is an instruction translated here?"
+          },
+          {
+           "v": "compile",
+           "say": "A compiler translates a whole program before it runs. When is an instruction translated here?"
+          },
+          {
+           "v": "bytecode",
+           "say": "That is a form of a program, and not a way to run it."
+          },
+          {
+           "v": "interpreter",
+           "say": "That is the way that works everything out anew."
+          },
+          {
+           "v": "emulator",
+           "say": "That is the whole program. Both ways can be inside it."
+          },
+          {
+           "v": "translator",
+           "say": "A compiler translates a whole program before it runs. When is an instruction translated here?"
+          },
+          {
+           "v": "caching",
+           "say": "The results are kept in a cache, that is true. What is the translating called?"
+          }
+         ],
+         "w": "wide"
+        }
+       ],
+       "src": [
+        "A1.4.1"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "It translates a piece when it is needed, and keeps the result."
+    },
+    {
+     "say": "The second idea: a job for the GPU",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**All the dots of the picture need the same small step, and no dot waits for another.** So very many cores can work on them at once.",
+       "src": [
+        "A1.1.3"
+       ]
+      },
+      {
+       "pt": "**The old instructions come one after another.** Each may need what the one before it has left in AC or in RAM.",
+       "src": [
+        "A1.1.3"
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "Each old dot fills 15 × 15 dots on the phone. One picture has 1,920 × 960 = 1,843,200 of them."
+    }
+   ],
+   "hl": true
+  }
+ ],
+ "whole": true
+}

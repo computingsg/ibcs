@@ -1,4 +1,4 @@
-// The block party of floor 03 in Blk A1 (A1.3): two pages for the learner and a key plan for the teacher.
+// The problem set of Level 3 in Blk 1 (A1.3): two pages for the learner and a key plan for the teacher.
 // Its plan is blueprint/parties/a1-03.json. What the questions give comes from code/make_a1_03_party_data.py, which
 // takes it from the model code/last_hour.py.
 // A floor file imports this file and places `pages` and `key`.
@@ -116,7 +116,7 @@
 #title-block()
 #v(0.6mm)
 #grid(columns: (1fr, 42mm), column-gutter: 5mm, align: (left + horizon, left + horizon),
-  [*It is 11 a.m. at the telematch, and one hour is left.* A computer smaller than a bus card looks after the rest. It has one core, and five processes share it. The questions come from all seven flats of the floor.],
+  [*It is 11 a.m. at the telematch, and one hour is left.* A computer smaller than a bus card looks after the rest. It has one core, and five processes share it. The questions come from all seven flats of Level 3.],
   notice([Please do not unplug], turn: -1deg)[It also cools the drinks.])
 #v(-1.4mm)
 #scene
@@ -187,17 +187,17 @@
     qr(width: 13.5mm)
     v(-2.4mm)
     set par(leading: 0.4em)
-    site-page(P.code, text(size: 7.8pt)[door code \ #text(font: "Fira Mono", weight: 700, size: 8.2pt, P.door)])
+    site-page(P.code, text(size: 7.8pt)[code \ #text(font: "Fira Mono", weight: 700, size: 8.2pt, P.code)])
   })
 #v(1fr)
-#next-floor(slim: true)[SL: go on to the review of the block.]
+#next-floor(slim: true)[SL: go on to \#05-04.]
 ]
 
 #let key = key(
-  intro: [The mixed review of the floor. No question says which flat it is from.],
+  intro: [The mixed review of Level 3. No question says which flat it is from.],
   notes: grid(columns: (1fr, 1.2fr, 1.2fr), column-gutter: 7mm, align: left + top,
     kp([Run it], [in one sitting])[
-      + After the last flat of the floor, with its pages closed.
+      + After the last flat of Level 3, with its pages closed.
       + Learners add up their boxes before any marking.
       + For an encore, pairs act out question 5 with a bell and a board.
     ],

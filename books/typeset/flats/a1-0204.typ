@@ -1,4 +1,4 @@
-// Blk A1 #02-04: truth tables and simplifying logic. Its plan is blueprint/maps/a1-0204.json. The flat has no code.
+// Blk 1 #02-04: truth tables and simplifying logic. Its plan is blueprint/maps/a1-0204.json. The flat has no code.
 // Every table, circuit and map comes from code/logic_model.py, and code/make_a1_0204_data.py writes what the pages
 // print. What the learner fills in is left empty there. Answers are not kept here.
 #import "../gates.typ": *
@@ -334,7 +334,7 @@ Write a rule with three inputs for a game that you know, and use AND, OR and NOT
     v(0.6mm)
     M("A1.2.3")[(A AND B) OR (NOT A AND NOT B) has two 1s, and they are not neighbours. No group helps. A single gate does the whole job: #blank(w: 20mm)]
     v(0.6mm)
-    M("A3.3.2")[#k("WHERE block = 'A1' AND paid = 0 OR guest = 1") \ A guest from Blk B2 has paid. In the result? #blank(w: 8mm)]
+    M("A3.3.2")[#k("WHERE team = 'A1' AND paid = 0 OR guest = 1") \ A guest of team B2 has paid. In the result? #blank(w: 8mm)]
   },
   {
     sec([Double confirm], [before you move on])
@@ -343,8 +343,8 @@ Write a rule with three inputs for a game that you know, and use AND, OR and NOT
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
     v(1mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 15mm, h: 12.5mm), chop(F.door, r: 9.6mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 15mm, h: 12.5mm), chop(F.code, r: 9.6mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
   })
 
 #v(1fr)
@@ -352,7 +352,7 @@ Write a rule with three inputs for a game that you know, and use AND, OR and NOT
 ]
 
 #let key = keyplan(
-  doors-note: [The other seven open along this floor.],
+  doors-note: [The other seven open along this level.],
   side: {
     kp([Time], [two lessons and one homework])[
       + Lesson 1: the game, the worked example, Landing 1.

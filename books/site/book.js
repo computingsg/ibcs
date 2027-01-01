@@ -1,10 +1,13 @@
 /* The workbook's pages on the site (computing.sg/ibcs/books).
-   With no ?u= in the address this script adds the door-code box and the floors to the landing page.
-   With ?u=B2.4.2 it draws the page of that flat from site/data/<door>.json: the learner marks the work
+   With no ?u= in the address this script adds three things to the landing page: the box for a code or an address,
+   the picture of the estate, and the list of the units that are open.
+   With ?u=B2.4.2 it draws the page of that unit from site/data/<door>.json: the learner marks the work
    in the book, and the answers and marks stay in this browser (localStorage, key ssbd.v1). They are not sent anywhere.
    No answer is shown before an attempt. That is a nudge and not a lock: the data files are public.
-   With &do=fresh the page of a flat gives fresh questions of each kind (site/fresh.js makes them), and with
-   &do=lab it opens the flat's lab (site/labs.js). Both are marked by the same code as the book's questions. */
+   With &do=fresh the page of a unit gives fresh questions of each kind (site/fresh.js makes them), and with
+   &do=lab it opens the unit's lab (site/labs.js). Both are marked by the same code as the book's questions.
+   In the code and in the data files a unit has the kind "flat" and a problem set the kind "party". <door> is the old
+   door code of a unit, such as b2-0402. It names the data file and the marks that a browser keeps, and no page shows it. */
 (function () {
   'use strict';
   var me = document.currentScript;
@@ -12,6 +15,7 @@
   var KEY = 'ssbd.v1';
   var SVG = 'http://www.w3.org/2000/svg';
   var INDEX = null;
+  var P = null;          // where every unit and problem set stands: site/places.js reads it out of the index
   var mem = { flats: {} };
 
   // ---------- small helpers ----------
@@ -36,8 +40,8 @@
   function rich(s) {
     var f = document.createDocumentFragment();
     var code = function (x) { return el('code', x.length <= 18 ? 'whole' : '', x.slice(1, -1)); }; // a short piece of code is not broken at its spaces
-    var plain = function (to, x) { // a door such as #03-02 is not broken at its hyphen
-      x.split(/(#\d\d-\d{2,3})/).forEach(function (y, i) { if (y) to.appendChild(i % 2 ? el('span', 'nb', y) : document.createTextNode(y)); });
+    var plain = function (to, x) { // an address, such as Blk 1 #03-04 or Playground 2, is not broken at its spaces or its hyphen
+      x.split(/((?:Blk \d+ )?#\d\d-\d{2,3}|\b(?:Blk|Level|Playground) \d+\b)/).forEach(function (y, i) { if (y) to.appendChild(i % 2 ? el('span', 'nb', y) : document.createTextNode(y)); });
     };
     String(s).split(/(`[^`]+`|\*\*[^*]+\*\*)/).forEach(function (bit) {
       if (!bit) return;
@@ -79,49 +83,19 @@
       return r.json();
     });
   }
-  function flatOf(code) {
-    for (var i = 0; i < INDEX.flats.length; i++) if (INDEX.flats[i][0] === code) return INDEX.flats[i];
-    return null;
-  }
-  function parts(code) { // "B2.4.2" gives block B2, floor 4, flat 2
-    var m = /^([AB]\d)\.(\d+)(?:\.(\d+))?$/.exec(code);
-    return m ? { block: m[1], floor: +m[2], flat: m[3] ? +m[3] : 0 } : null;
-  }
-  function address(code) { var p = parts(code); return '#' + two(p.floor) + '-' + two(p.flat); }
-  function openFlat(code) {
-    for (var i = 0; i < INDEX.open.length; i++) if (INDEX.open[i].code === code) return INDEX.open[i];
-    return null;
-  }
-  function openParty(code) {
-    var ps = INDEX.parties || [];
-    for (var i = 0; i < ps.length; i++) if (ps[i].code === code) return ps[i];
-    return null;
-  }
   function unitHref(code) { return '?u=' + code; }
-  // A top floor with one flat has nothing to mix: its block party is the mixed review of the whole block.
-  function wholeParty(code) {
-    var p = parts(code), here = 0, above = false;
-    INDEX.flats.forEach(function (f) {
-      var q = parts(f[0]);
-      if (q.block !== p.block) return;
-      if (q.floor === p.floor) here++; else if (q.floor > p.floor) above = true;
-    });
-    return here === 1 && !above;
-  }
-  function partyName(code) { var p = parts(code); return wholeParty(code) ? 'Blk ' + p.block + ', all together' : 'Floor ' + two(p.floor) + ', all together'; }
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   function editionDate(iso) { var d = iso.split('-'); return Number(d[2]) + ' ' + MONTHS[Number(d[1]) - 1] + ' ' + d[0]; }   // 2027-01-01 gives 1 January 2027
-  function booklet(floorCode) { return (INDEX.booklets || {})[floorCode]; }
   function bookletLink(b, text, page) {
     var a = link(b.file + (page ? '#page=' + page : ''), text);
     a.target = '_blank';
     a.rel = 'noopener';
     return a;
   }
-  function inBooklet(d) { // the line under the title of a flat or a party: the same pages on paper
-    var b = booklet(d.block + '.' + d.floor);
+  function inBooklet(d) { // the line under the title of a unit or a problem set: the same pages on paper
+    var b = P.booklet(P.section(d.code), P.isSet(d.code));
     if (!b) return null;
-    return el('p', 'inbook', [bookletLink(b, b.sample ? 'Open the sample pages of this unit' : d.kind === 'party' ? 'Open the booklet at this review' : 'Open the booklet at this unit', d.at[0]),
+    return el('p', 'inbook', [bookletLink(b, P.isSet(d.code) ? 'Open the booklet at these problems' : 'Open the booklet at this unit', d.at[0]),
       el('span', '', 'pages ' + d.at[0] + ' to ' + d.at[1] + ' · PDF, in a new tab · edition of ' + editionDate(b.date))]);
   }
   function today(ts) {
@@ -149,21 +123,29 @@
   function plate(text, small) {
     return el('span', 'plate' + (small ? ' sm' : ''), [el('i'), el('span', '', text), el('i')]);
   }
-  function windowSvg(lit, label) {
-    var s = svg('svg', { viewBox: '0 0 96 80', 'class': 'window' + (lit ? ' lit' : ''), role: 'img', 'aria-label': label });
+  // the window of a flat, or the round lamp of a unit in the playground: lit when the learner has marked it
+  function lightOf(code, lit, more) {
+    var lamp = !P.building(code).no, label = (lit ? 'A lit ' : 'A dark ') + (lamp ? 'lamp' : 'window') + (more || '');
+    var s = svg('svg', { viewBox: '0 0 96 80', 'class': 'window' + (lamp ? ' lamp' : '') + (lit ? ' lit' : ''), role: 'img', 'aria-label': label });
+    if (lamp) {
+      add(s, svg('path', { 'class': 'sill', d: 'M44 58 H52 V70 H62 V75 H34 V70 H44 Z' }));
+      add(s, svg('circle', { 'class': 'pane', cx: 48, cy: 32, r: 27 }));
+      if (lit) add(s, svg('path', { 'class': 'shine', d: 'M32 42 L50 14 M46 48 L64 20' }));
+      return s;
+    }
     add(s, svg('rect', { 'class': 'pane', x: 6, y: 3, width: 84, height: 66, rx: 2 }));
     if (lit) add(s, svg('path', { 'class': 'shine', d: 'M14 58 L40 11 M32 62 L58 11 M54 62 L80 14' }));
     add(s, svg('path', { 'class': 'bar', d: 'M48 3 V69 M6 30 H90' }));
     add(s, svg('rect', { 'class': 'sill', x: 0, y: 69, width: 96, height: 6 }));
     return s;
   }
-  function chopSvg(door, on) {
-    var s = svg('svg', { viewBox: '0 0 120 120', 'class': 'chop' + (on ? '' : ' off'), role: 'img', 'aria-label': on ? 'Stamp: confirm plus chop, ' + door : 'An empty place for the stamp' });
+  function chopSvg(code, on) {
+    var s = svg('svg', { viewBox: '0 0 120 120', 'class': 'chop' + (on ? '' : ' off'), role: 'img', 'aria-label': on ? 'Stamp: confirm plus chop, ' + code : 'An empty place for the stamp' });
     add(s, svg('circle', { 'class': 'ring', cx: 60, cy: 60, r: 56 }));
     add(s, svg('circle', { 'class': 'inner', cx: 60, cy: 60, r: 46 }));
     add(s, svg('text', { 'class': 'cw', x: 60, y: 49 }, 'CONFIRM'));
     add(s, svg('text', { 'class': 'cw', x: 60, y: 72 }, 'PLUS CHOP'));
-    add(s, svg('text', { 'class': 'cd', x: 60, y: 90 }, door));
+    add(s, svg('text', { 'class': 'cd', x: 60, y: 90 }, code));
     return s;
   }
   function stairsSvg(n) {
@@ -786,18 +768,23 @@
     drawItem(u, wrong ? '.fld.no input, .fld.no select' : '.status');
   }
 
-  // ---------- the page of a flat ----------
+  // the way from the landing page to this page, with a link to the block in the picture of the estate
+  function crumbs(code) {
+    var b = P.building(code), at = P.spot(code);
+    return el('p', 'crumbs', [link('./', 'Workbook'), ' › ', link('./#' + P.id(b), P.title(b) + (b.no ? ': ' + b.title : '')), b.no ? ' › Level ' + at.level : null]);
+  }
+
+  // ---------- the page of a unit ----------
   function flatPage(root, d, view) {
     var fs = flatState(d.door);
-    var p = parts(d.code);
+    var here = P.building(d.code), w = P.word(d.code);   // the block or the playground, and what a unit is called there
     var units = [];      // every item on the page
     var tallies = [];    // functions that redraw a number when marks change
-    var floorCode = d.block + '.' + d.floor;
-    var kinds = window.SSBD_FRESH ? window.SSBD_FRESH.kinds(d.code) : [];   // the kinds of fresh question for this flat
+    var kinds = window.SSBD_FRESH ? window.SSBD_FRESH.kinds(d.code) : [];   // the kinds of fresh question for this unit
     var lab = window.SSBD_LABS && window.SSBD_LABS[d.code];
     if ((view === 'fresh' && !kinds.length) || (view === 'lab' && !lab)) view = '';
-    root.className = 'wrap blk-' + d.block;
-    document.title = address(d.code) + ' ' + d.title + (view === 'fresh' ? ' · Fresh questions' : view === 'lab' ? ' · ' + lab.name : '') + ' · Workbook';
+    root.className = 'wrap ' + P.id(here);
+    document.title = P.plate(d.code) + (here.no ? ' ' : ': ') + d.title + (view === 'fresh' ? ' · Fresh questions' : view === 'lab' ? ' · ' + lab.name : '') + ' · Workbook';
 
     function unit(id, item, head) {
       var u = {
@@ -827,16 +814,16 @@
 
     // the head
     var title = d.title.split(': ');
-    add(root, el('p', 'crumbs', [link('./', 'Workbook'), ' › Blk ' + d.block + ' › Floor ' + two(d.floor) + ': ' + INDEX.floors[floorCode]]));
-    add(root, el('div', 'fhead', [plate(address(d.code)), el('div', '', [
-      el('p', 'over', 'Blk ' + d.block + ' · ' + INDEX.blocks[d.block] + ' · Floor ' + two(d.floor)),
+    add(root, crumbs(d.code));
+    add(root, el('div', 'fhead', [plate(P.plate(d.code)), el('div', '', [
+      el('p', 'over', here.no ? 'Blk ' + here.no + ' · Level ' + P.spot(d.code).level + ' · ' + INDEX.floors[P.section(d.code)] : here.title),
       el('h1', '', [title[0], title[1] ? [el('i', 'vh', ': '), el('span', '', title.slice(1).join(': '))] : null]),
-      el('p', 'meta', [el('span', 'mini', d.code), d.level + ' · ' + d.pages + ' pages · ', el('span', 'nb', 'door code ' + d.door)])
+      el('p', 'meta', [el('span', 'mini', d.code), d.level + ' · ' + d.pages + ' pages'])
     ])]));
     add(root, inBooklet(d));
     if (kinds.length || lab) {
       var views = el('nav', 'views');
-      views.setAttribute('aria-label', 'What to do in this flat');
+      views.setAttribute('aria-label', 'What to do in this ' + w);
       [['', 'Mark my book'], kinds.length ? ['fresh', 'Fresh questions'] : null, lab ? ['lab', lab.name] : null].forEach(function (v) {
         if (!v) return;
         var a = link(unitHref(d.code) + (v[0] ? '&do=' + v[0] : ''), v[1]);
@@ -855,7 +842,7 @@
 
     // the row of rooms
     var nav = el('nav', 'rooms');
-    nav.setAttribute('aria-label', 'The rooms of this flat');
+    nav.setAttribute('aria-label', 'The rooms of this ' + w);
     add(root, nav);
     function room(id, label, plain, says, count, short) {
       var a = link('#' + id, short || label);
@@ -918,7 +905,7 @@
       drawItem(unit('chute', { parts: d.chute }, simpleHead(''))));
     // the letterbox
     if (d.letters.length) {
-      var lb = room('letters', 'Letterbox', 'mail from other flats', null, function () { var t = total(d.letters, 'l', lId); return t.max ? t.got + '/' + t.max : ''; });
+      var lb = room('letters', 'Letterbox', 'mail from other ' + w + 's', null, function () { var t = total(d.letters, 'l', lId); return t.max ? t.got + '/' + t.max : ''; });
       d.letters.forEach(function (x) {
         if (!x.parts.length) { add(lb, el('article', 'q', el('div', 'qhead', [el('span', 'form', 'from'), el('span', 'who', x.label), x.hl ? el('span', 'hl', 'HL') : null, el('span', 'asks note', 'A note to read. Nothing to mark.')]))); return; }
         add(lb, drawItem(unit('l' + x.from, x, function () {
@@ -961,32 +948,34 @@
       add(col, el('ul', 'soft says', ['**ready for a new example**: at least 85% of the marks at the first check', '**corrected**: at least 85% with the second look', '**marked**: less than that'].map(function (s) { return el('li', '', rich(s)); })));
       add(col, el('p', 'soft', [kinds.length ? ['To tick "can teach it" in your book, explain the idea to somebody, or get ', link(unitHref(d.code) + '&do=fresh', 'a fresh question'), ' right on another day.'] : 'To tick "can teach it" in your book, explain the idea to somebody on another day.', ' You decide.']));
       add(board, col);
-      var lit = !!fs.done;
-      add(board, el('div', 'chopbox', [windowSvg(lit, lit ? 'A lit window' : 'A dark window'), chopSvg(d.door, lit),
-        el('p', '', lit ? 'All the stairs are marked: ' + today(fs.done) + '. Colour the window in your book when every tick there is in the last column.' : 'Mark every question of the stairs to light the window. ' + (s.of - s.n) + ' to go.')]));
+      var lit = !!fs.done, light = here.no ? 'window' : 'lamp';
+      add(board, el('div', 'chopbox', [lightOf(d.code, lit), chopSvg(d.code, lit),
+        el('p', '', lit ? 'All the stairs are marked: ' + today(fs.done) + '. Colour the ' + light + ' in your book when every tick there is in the last column.' : 'Mark every question of the stairs to light the ' + light + '. ' + (s.of - s.n) + ' to go.')]));
     });
 
-    // next door along
-    var nx = d.next, np = parts(nx);
-    var nextBox = el('div', 'next', el('span', 'n', 'Next door along'));
-    var partyWay = function (code, more) { return [el('span', 'mini', 'BLOCK PARTY'), openParty(code) ? link(unitHref(code), partyName(code) + more) : el('strong', '', partyName(code) + more)]; };
-    var flatWay = function (code) { return [plate(address(code), true), openFlat(code) ? link(unitHref(code), flatOf(code)[2]) : el('strong', '', flatOf(code)[2])]; };
-    if (d.sl) {
+    // the way on: the next flat of the level, and after the last one the lift, up to the problem set of the level
+    var nx = d.next, along = here.no ? 'Next door along' : 'Next in the playground', up = here.no ? 'Up the lift' : 'After the last unit';
+    var nextBox = el('div', 'next');
+    var flatWay = function (code) { return [plate(P.plate(code), true), P.openUnit(code) ? link(unitHref(code), P.name(code)) : el('strong', '', P.name(code))]; };
+    var setWay = function (code, more) { return [here.no ? plate(P.plate(code), true) : null, P.openSet(code) ? link(unitHref(code), P.setName(code) + more) : el('strong', '', P.setName(code) + more)]; };
+    if (d.sl) {   // the flats after this one are for HL only: SL takes the lift now
       nextBox.className = 'next ways';
-      add(nextBox, [el('p', 'way', [el('span', 'hl', 'SL'), partyWay(d.sl.code, ', questions ' + d.sl.from + ' to ' + d.sl.to)]), el('p', 'way', [el('span', 'hl', 'HL'), flatWay(nx)])]);
-    } else add(nextBox, np.flat ? [flatWay(nx), flatOf(nx)[3] ? [' ', el('span', 'hl', 'HL')] : null] : partyWay(nx, ''));
-    if (np.flat && !openFlat(nx) && !(d.sl && openParty(d.sl.code))) add(nextBox, el('p', 'way', link('./', 'All the flats that are here')));   // a sample flat has no neighbour on the site
+      add(nextBox, [el('span', 'n', along + ', or ' + up.toLowerCase()),
+        el('p', 'way', [el('span', 'hl', 'SL'), setWay(d.sl.code, ', questions ' + d.sl.from + ' to ' + d.sl.to)]), el('p', 'way', [el('span', 'hl', 'HL'), flatWay(nx)])]);
+    } else if (P.isSet(nx)) add(nextBox, [el('span', 'n', up), setWay(nx, '')]);
+    else add(nextBox, [el('span', 'n', along), flatWay(nx), P.unit(nx)[3] ? [' ', el('span', 'hl', 'HL')] : null]);
+    if (!P.isSet(nx) && !P.openUnit(nx) && !(d.sl && P.openSet(d.sl.code))) add(nextBox, el('p', 'way', link('./', 'All the units that are here')));   // the next one is not on the site yet
     add(dc, nextBox);
     if (d.bye && d.bye.length) add(dc, drawItem(unit('bye', { parts: d.bye }, simpleHead('The question at the foot of the last page. No marks.'))));
-    var wipe = el('button', 'btn link', 'Clear my marks for this flat');
+    var wipe = el('button', 'btn link', 'Clear my marks for this ' + w);
     wipe.type = 'button';
     wipe.addEventListener('click', function () {
       if (wipe.getAttribute('data-sure')) { delete mem.flats[d.door]; saveStore(); location.reload(); return; }
       wipe.setAttribute('data-sure', '1');
-      wipe.textContent = 'Press again to clear every mark of this flat';
+      wipe.textContent = 'Press again to clear every mark of this ' + w;
     });
     add(dc, el('div', 'sidebyside', [
-      el('span', '', ['The lesson for this flat: ', link('../lesson.html?q=' + floorCode + '#' + d.code, d.code + ' on Mira\'s Code Quest')]),
+      el('span', '', ['The lesson for this ' + w + ': ', link('../lesson.html?q=' + P.section(d.code) + '#' + d.code, d.code + ' on Mira\'s Code Quest')]),
       wipe
     ]));
     tallies.forEach(function (t) { t(); });
@@ -997,11 +986,11 @@
     a.href = href;
     return a;
   }
-  function flatLink(code) { // a small door plate that opens the flat's page
-    var a = link(unitHref(code), plate(address(code), true));
+  function flatLink(code) { // a small door plate that opens the unit's page
+    var a = link(unitHref(code), plate(P.plate(code), true));
     a.className = 'doorlink';
-    a.title = flatOf(code)[2];
-    a.setAttribute('aria-label', 'Flat ' + address(code) + ', ' + flatOf(code)[2]);
+    a.title = P.unit(code)[2];
+    a.setAttribute('aria-label', (P.building(code).no ? 'Flat ' : '') + P.plate(code) + ', ' + P.unit(code)[2]);
     return a;
   }
 
@@ -1094,7 +1083,7 @@
     return sec;
   }
 
-  // ---------- the lab of a flat: site/labs.js draws it with these helpers ----------
+  // ---------- the lab of a unit: site/labs.js draws it with these helpers ----------
   function labView(root, d, lab) {
     var box = el('div', 'labbox');
     add(root, box);
@@ -1102,25 +1091,25 @@
       strip: strip, tick: tick, block: function (b) { return drawShow(b, true); }, back: unitHref(d.code), fresh: unitHref(d.code) + '&do=fresh' });
   }
 
-  // ---------- the page of a block party ----------
+  // ---------- the page of a problem set ----------
   function partyPage(root, d) {
     var fs = flatState(d.door);
     var tallies = [];
-    var floorCode = d.code;
-    root.className = 'wrap blk-' + d.block;
-    document.title = 'Block party, ' + (d.whole ? 'Blk ' + d.block : 'floor ' + two(d.floor)) + ' · Workbook';
-    // A floor whose flats are all HL has one paper, for HL: no question on it is an extra one, and it has none for SL
+    var here = P.building(d.code), light = here.no ? 'window' : 'lamp';
+    root.className = 'wrap ' + P.id(here);
+    document.title = (here.no ? P.address(d.code) + ' ' : '') + P.setName(d.code) + ' · Workbook';
+    // A level whose units are all HL has one paper, for HL: no question on it is an extra one, and it has none for SL
     var hlPaper = d.questions.every(function (q) { return q.hl; });
     function extra(q) { return !!q.hl && !hlPaper; }
     var sl = d.questions.filter(function (q) { return !extra(q); }), hl = d.questions.filter(extra);   // the paper, and the questions that HL learners add to it
-    // The windows: one for each flat of the floor. A party that mixes the whole block has one for each floor.
+    // The windows: one for each unit of the level. A set that mixes the whole block has one for each level.
     var units = [];
     d.flats.forEach(function (code) {
-      var n = parts(code).floor;
+      var sec = P.section(code);
       if (!d.whole) units.push({ code: code, has: function (c) { return c === code; } });
-      else if (!units.some(function (u) { return u.floor === n; })) units.push({ floor: n, has: function (c) { return parts(c).floor === n; } });
+      else if (!units.some(function (u) { return u.sec === sec; })) units.push({ sec: sec, has: function (c) { return P.section(c) === sec; } });
     });
-    var place = d.whole ? 'floor' : 'flat';
+    var place = d.whole ? 'level' : P.word(d.code);
 
     function stateOf(q) { return fs.items['q' + q.q] || {}; }
     function stamp() { if (sl.every(function (q) { return itemDone(q, stateOf(q)); })) { if (!fs.done) fs.done = Date.now(); } else delete fs.done; }
@@ -1132,7 +1121,7 @@
           var h = el('div', 'qhead', [el('span', 'qn', String(q.q)), el('span', 'form', q.form), extra(q) ? el('span', 'hl', 'HL') : null,
             el('span', 'end', [el('span', 'pg', 'page ' + q.page), el('span', 'marks', '[' + q.marks + ']')])]);
           if (!done) return h;
-          return [h, el('p', 'camefrom', ['This question came from ', q.from.map(function (c, i) { return [i ? ' ' : '', flatLink(c), ' ', flatOf(c)[2].split(':')[0]]; })])];
+          return [h, el('p', 'camefrom', ['This question came from ', q.from.map(function (c, i) { return [i ? ' ' : '', flatLink(c), ' ', P.unit(c)[2].split(':')[0]]; })])];
         },
         state: function () { return fs.items[id] || (fs.items[id] = {}); },
         reset: function () { delete fs.items[id]; },
@@ -1148,7 +1137,7 @@
       });
       return t;
     }
-    // what the marks say about one window: the marks that came from its flat or its floor, and how many of them are won.
+    // what the marks say about one window: the marks that came from its unit or its level, and how many of them are won.
     // An extra question for HL counts only once it is marked, so that an SL learner can light every SL window.
     function ofUnit(u) {
       var r = { max: 0, got: 0, open: 0, lost: [], later: [] };
@@ -1171,17 +1160,17 @@
     }
 
     // the head
-    add(root, el('p', 'crumbs', [link('./', 'Workbook'), ' › Blk ' + d.block + ' › Floor ' + two(d.floor) + ': ' + INDEX.floors[floorCode]]));
-    add(root, el('div', 'fhead', [plate('#' + two(d.floor), false), el('div', '', [
-      el('p', 'over', 'Blk ' + d.block + ' · ' + INDEX.blocks[d.block] + (d.whole ? ' · floors ' + two(units[0].floor) + ' to ' + two(units[units.length - 1].floor) : '') + ' · the block party'),
-      el('h1', '', [d.whole ? 'Blk ' + d.block : 'Floor ' + two(d.floor), el('i', 'vh', ', '), el('span', '', 'all together')]),
-      el('p', 'meta', [el('span', 'mini', d.code), (hlPaper ? 'HL only · ' + d.time.hl : d.time.sl === d.time.hl ? d.time.sl : 'SL ' + d.time.sl + ', HL ' + d.time.hl) + ' · ' + d.pages + ' pages · ', el('span', 'nb', 'door code ' + d.door)])
+    add(root, crumbs(d.code));
+    add(root, el('div', 'fhead', [plate(P.plate(d.code)), el('div', '', [
+      el('p', 'over', here.no ? 'Blk ' + here.no + ' · Level ' + P.spot(d.code).level + ': Problems' : here.title),
+      el('h1', '', [P.setName(d.code), el('i', 'vh', ': '), el('span', '', d.title)]),
+      el('p', 'meta', [el('span', 'mini', d.code), (hlPaper ? 'HL only · ' + d.time.hl : d.time.sl === d.time.hl ? d.time.sl : 'SL ' + d.time.sl + ', HL ' + d.time.hl) + ' · ' + d.pages + ' pages'])
     ])]));
     add(root, inBooklet(d));
-    add(root, el('div', 'how', [el('h2', '', 'Mark your party'), el('ol', '', [
+    add(root, el('div', 'how', [el('h2', '', 'Mark your problem set'), el('ol', '', [
       el('li', '', 'First add up your boxes with a thick edge. The page in your book says what they should make.'),
       el('li', '', ['Then type what you wrote and press ', el('strong', '', 'Check'), '. After a check you may see the answers.']),
-      el('li', '', 'A marked question says which flat each mark came from. A window lights when every mark from that ' + place + ' is yours.' + (hl.length ? ' The HL question counts once you have marked it.' : ''))
+      el('li', '', 'A marked question says which ' + P.word(d.code) + ' each mark came from. A ' + light + ' lights when every mark from ' + (d.whole ? 'its' : 'that') + ' ' + place + ' is yours.' + (hl.length ? ' The HL question counts once you have marked it.' : ''))
     ]), d.zero ? el('p', '', ['As in your book, a zero has a stroke on this page: ', el('code', '', '0'), ' The letter O has none: ', el('code', '', 'O')]) : null,
     el('p', 'soft', 'Your answers and marks stay in this browser. They are not sent anywhere.')]));
     if (d.zero) root.classList.add('zero');
@@ -1200,7 +1189,7 @@
       add(root, sec);
       return sec;
     }
-    var qs = room('questions', 'The party', d.whole ? 'questions from the whole block' : 'questions from the whole floor', 'No question says which flat it is from. Working that out is part of the question.',
+    var qs = room('questions', 'Problems', 'mixed questions from ' + (d.whole ? 'the whole block' : here.no ? 'the whole of Level ' + P.level(d.code) : 'the whole playground'), 'No question says which ' + P.word(d.code) + ' it is from. Working that out is part of the question.',
       function () { var t = total(sl); return t.got + '/' + t.max; }, 'Questions');
     sl.forEach(function (q) { add(qs, drawItem(unit(q))); });
     if (hl.length) {
@@ -1208,7 +1197,7 @@
       hl.forEach(function (q) { add(hs, drawItem(unit(q))); });
     }
 
-    // Double confirm: the marks, and a window for each flat (for each floor, when the party mixes the whole block)
+    // Double confirm: the marks, and a window for each unit (for each level, when the set mixes the whole block)
     var dc = room('confirm', 'Double confirm', 'which ' + place + ' to visit again');
     var board = el('div', 'confirm party');
     add(dc, board);
@@ -1227,124 +1216,174 @@
         var r = ofUnit(u);
         var lit = r.max > 0 && r.got === r.max;
         var hlq = 'question' + (r.later.length > 1 ? 's ' : ' ') + r.later.join(', ');
-        var say = lit ? (r.later.length ? 'Every mark so far is yours. Colour its window. For HL, ' + hlq + ' has more.' : 'Every mark from this ' + place + ' is yours. Colour its window.')
+        var say = lit ? (r.later.length ? 'Every mark so far is yours. Colour its ' + light + '. For HL, ' + hlq + ' has more.' : 'Every mark from this ' + place + ' is yours. Colour its ' + light + '.')
           : r.lost.length ? 'Visit again: question' + (r.lost.length > 1 ? 's ' : ' ') + r.lost.join(', ') + ' lost a mark that came from here.'
             : !r.max ? 'For HL: its marks are in ' + hlq + '.'
               : r.open === r.max ? 'Nothing marked yet.' : r.got + ' of ' + r.max + ' marks so far.';
         var card = el('a', 'win' + (lit ? ' lit' : r.lost.length ? ' again' : ''));
         if (u.code) {
-          var f = flatOf(u.code);
+          var f = P.unit(u.code);
           card.href = unitHref(u.code);
-          add(card, [windowSvg(lit, lit ? 'A lit window' : 'A dark window'), plate(address(u.code), true), el('span', 't', [f[2], f[3] ? [' ', el('span', 'hl', 'HL')] : null]), el('span', 's', say)]);
-        } else {   // a floor: its window opens the floor's own party, or the one flat of this floor
-          var fl = d.block + '.' + u.floor;
-          card.href = u.floor === d.floor ? unitHref(d.flats.filter(u.has)[0]) : openParty(fl) ? unitHref(fl) : './';
-          add(card, [windowSvg(lit, lit ? 'A lit window' : 'A dark window'), plate('#' + two(u.floor), true), el('span', 't', INDEX.floors[fl]), el('span', 's', say)]);
+          add(card, [lightOf(u.code, lit), plate(P.plate(u.code), true), el('span', 't', [f[2], f[3] ? [' ', el('span', 'hl', 'HL')] : null]), el('span', 's', say)]);
+        } else {   // a level: its window opens the level's own problem set, or the one unit of this level
+          card.href = u.sec === d.code ? unitHref(d.flats.filter(u.has)[0]) : P.openSet(u.sec) ? unitHref(u.sec) : './';
+          add(card, [lightOf(u.sec, lit), plate('Level ' + P.level(u.sec), true), el('span', 't', INDEX.floors[u.sec]), el('span', 's', say)]);
         }
         add(wins, card);
       });
       add(board, wins);
     });
-    var up = d.block + '.' + (d.floor + 1), ids = Object.keys(INDEX.blocks), along = ids[ids.indexOf(d.block) + 1];
-    var way = function (says, name, test) { // the first flat there, once it is open
-      var first = INDEX.open.filter(function (o) { return test(parts(o.code)); })[0];
-      add(dc, el('div', 'next', [el('span', 'n', says), first ? [plate(address(first.code), true), link(unitHref(first.code), name)] : el('strong', '', name)]));
-    };
-    if (INDEX.floors[up]) way('One floor up', 'Floor ' + two(d.floor + 1) + ': ' + INDEX.floors[up], function (p) { return p.block + '.' + p.floor === up; });
-    else if (along) way('Next block along', 'Blk ' + along + ': ' + INDEX.blocks[along], function (p) { return p.block === along; });
-    var wipe = el('button', 'btn link', 'Clear my marks for this party');
+    // the way on: the next section of the syllabus is the next level of this block, or the first one of the next block or of the playground
+    var all = Object.keys(INDEX.floors), then = all[all.indexOf(d.code) + 1], there = then && P.building(then);
+    if (then) {
+      var near = there === here, first = INDEX.open.filter(function (o) { return near ? P.section(o.code) === then : P.building(o.code) === there; })[0];   // the first unit there, once it is open
+      var name = near ? P.levelName(then) : (there.no ? P.title(there) + ': ' : '') + there.title;
+      add(dc, el('div', 'next', [el('span', 'n', near ? 'Down the lift' : there.no ? 'Next block along' : 'On to the playground'),
+        first ? [plate(P.plate(first.code), true), link(unitHref(first.code), name)] : [el('strong', '', name), el('p', 'way', link('./', 'All the units that are here'))]]));
+    }
+    var wipe = el('button', 'btn link', 'Clear my marks for this problem set');
     wipe.type = 'button';
     wipe.addEventListener('click', function () {
       if (wipe.getAttribute('data-sure')) { delete mem.flats[d.door]; saveStore(); location.reload(); return; }
       wipe.setAttribute('data-sure', '1');
-      wipe.textContent = 'Press again to clear every mark of this party';
+      wipe.textContent = 'Press again to clear every mark of this problem set';
     });
-    add(dc, el('div', 'sidebyside', [el('span', '', ['The lessons for ' + (d.whole ? 'floor ' + two(d.floor) : 'this floor') + ': ', link('../lesson.html?q=' + floorCode, floorCode + ' on Mira\'s Code Quest')]), wipe]));
+    add(dc, el('div', 'sidebyside', [el('span', '', ['The lessons for ' + (here.no ? 'Level ' + P.level(d.code) : 'the playground') + ': ', link('../lesson.html?q=' + d.code, d.code + ' on Mira\'s Code Quest')]), wipe]));
     tallies.forEach(function (t) { t(); });
     if (location.hash) { var at = document.getElementById(location.hash.slice(1)); if (at) at.scrollIntoView(); }
   }
 
-  // ---------- the landing page ----------
-  function findUnit(text) { // a door code (B2-0402, or B2-04 for a party) or a syllabus code (B2.4.2), typed in any way
-    var t = String(text).toUpperCase().replace(/[^A-Z0-9.]/g, '');
-    var hit = null;
-    INDEX.flats.forEach(function (f) {
-      if (f[1].replace('-', '') === t.replace(/\./g, '') || f[0] === t) hit = f;
+  // ---------- the landing page: the box for a code or an address ----------
+  // what the box says: a sentence, and the pages to choose from
+  function answerTo(r) {
+    var open = (r.from || []).filter(P.isOpen), rest = (r.from || []).length - open.length;
+    return [el('p', '', r.say), open.length ? el('ul', 'choices', open.map(function (c) { return el('li', '', link(unitHref(c), [el('span', 'nb', P.address(c)), P.isSet(c) && !P.building(c).no ? ': its problems' : ': ' + P.name(c)])); })) : null,
+      rest ? el('p', 'soft', open.length ? (rest === 1 ? 'The other one has' : 'The others have') + ' no answers on the site yet.' : 'None of them has answers on the site yet.') : null];
+  }
+
+  // ---------- the landing page: the picture of the estate ----------
+  function doneOn(code) { var o = P.isOpen(code); return (o && (mem.flats[o.door] || {}).done) || 0; }   // when the learner finished it, or 0
+  // One bay of the picture: a link when the unit or the set is open, and lit once it is marked. It shows the number of the flat, and
+  // the rest of its name is there for a screen reader: "#03-04 Polling or interrupts?, not marked yet"
+  function bay(code, cls) {
+    var at = P.spot(code), full = P.plate(code) + ' ' + P.name(code), short = at.playground ? String(at.playground) : two(at.flat), hl = !P.isSet(code) && P.unit(code)[3];
+    if (at.playground && P.isSet(code)) { full = P.name(code); short = 'Problems'; }   // the board of the playground has no number
+    var state = doneOn(code) ? 'marked' : P.isOpen(code) ? 'not marked yet' : 'not on the site yet', from = full.indexOf(short);
+    var e = el(P.isOpen(code) ? 'a' : 'span', 'bay' + (cls ? ' ' + cls : '') + (hl ? ' hlx' : '') + (doneOn(code) ? ' lit' : P.isOpen(code) ? '' : ' later'),
+      [from ? el('span', 'vh', full.slice(0, from)) : null, short, el('span', 'vh', full.slice(from + short.length) + (hl ? ', HL only' : '') + ', ' + state)]);
+    if (P.isOpen(code)) e.href = unitHref(code);
+    e.title = P.name(code);
+    return e;
+  }
+  function storey(no, level, name, bays, cls) { // one level of a block: its units, then the neighbours or the void deck
+    var codes = Object.keys(INDEX.places.units).concat(Object.keys(INDEX.places.problems)).filter(function (c) { var at = P.spot(c); return at.block === no && at.level === level; });
+    codes.sort(function (x, y) { return P.spot(x).flat - P.spot(y).flat; });
+    var row = el('ul', 'bays', codes.map(function (c) { return el('li', '', bay(c)); })), left = bays - codes.length;
+    var rest = function (cls2, text) { var li = el('li', cls2, text); li.setAttribute('aria-hidden', 'true'); add(row, li); return li; };
+    if (level === 1 && left > 0) rest('deck', left > 3 ? el('span', '', 'void deck') : null).style.gridColumn = 'span ' + left;
+    else for (; left > 0; left--) rest('next-door');
+    return el('div', 'storey' + cls, [el('p', 'lv', [el('b', '', 'Level ' + level), ' ', name]), row]);
+  }
+  // the four pieces of the playground, and the board with its problem set
+  var PIECES = {
+    'the swings': [['wood', 'M14 66 L24 14 L34 66 M66 66 L76 14 L86 66 M24 14 H76'], ['rope', 'M42 14 L38 50 M60 14 L64 46'], ['red', 'M31 50 H45'], ['blue', 'M57 46 H71']],
+    'the slide': [['wood', 'M20 66 V12 M36 66 V12 M20 22 H36 M20 33 H36 M20 44 H36 M20 55 H36'], ['teal', 'M36 14 C58 18 54 60 86 65']],
+    'the see-saw': [['wood', 'M50 42 L41 66 H59 Z'], ['pink', 'M14 54 L86 30'], ['rope', 'M22 51 V43 M78 32 V24']],
+    'the climbing frame': [['violet', 'M20 66 V14 H80 V66 M40 14 V66 M60 14 V66 M20 31 H80 M20 48 H80']],
+    'board': [['wood', 'M28 66 V24 M72 66 V24'], ['sheet', 'M18 12 H82 V46 H18 Z'], ['rope', 'M28 22 H72 M28 30 H72 M28 38 H56']]
+  };
+  function pieceSvg(name) {
+    return svg('svg', { viewBox: '0 0 100 70', 'class': 'piece', 'aria-hidden': 'true' }, (PIECES[name] || []).map(function (x) { return svg('path', { 'class': 'pc-' + x[0], d: x[1] }); }));
+  }
+  function estate(slot) {
+    var bays = INDEX.places.bays, hood = el('div', 'hood');
+    P.buildings().forEach(function (b) {
+      var box = el('section', 'eblk ' + P.id(b), el('h3', '', [plate(b.no ? 'Blk ' + b.no : 'Playground', true), ' ', el('span', 'et', b.title)]));
+      box.id = P.id(b);
+      if (b.no) {
+        var rows = [storey(b.no, b.problems, 'Problems', bays, ' top')];
+        for (var n = b.levels.length; n > 0; n--) rows.push(storey(b.no, n, INDEX.floors[b.levels[n - 1]], bays, ''));
+        add(box, el('div', 'tower', rows));
+      } else {
+        var here = Object.keys(INDEX.places.units).filter(function (c) { return P.building(c) === b; }).concat(b.levels);
+        add(box, el('ul', 'lawn', here.map(function (c) {
+          var name = P.isSet(c) ? 'board' : b.pieces[c];
+          return el('li', '', [bay(c, P.isSet(c) ? 'board' : 'lamp'), pieceSvg(name), el('span', 'pn', P.isSet(c) ? 'the notice board' : name)]);
+        })));
+      }
+      add(hood, box);
     });
-    return hit;
+    var sets = INDEX.parties || [], done = function (list) { return list.filter(function (o) { return doneOn(o.code); }).length; };
+    var skip = link('#floors', 'Skip the picture. The same units are in the list below it, with their titles.');
+    skip.className = 'skip';
+    var key = el('ul', 'key', [['lit', 'marked'], ['', 'open, and not marked yet'], ['later', 'its pages are not here yet'], ['hlx', 'for HL only'], ['next-door', 'a neighbour who is not in the syllabus']].map(function (k) {
+      var i = el('i', k[0] === 'next-door' ? k[0] : 'bay ' + k[0]);
+      i.setAttribute('aria-hidden', 'true');
+      return el('li', '', [i, k[1]]);
+    }));
+    add(slot, [skip, hood, key, el('p', 'tally', 'Marked so far: ' + done(INDEX.open) + ' of the ' + INDEX.open.length + ' units that are open, and ' + done(sets) + ' of the ' + sets.length + ' problem sets.')]);
+    slot.hidden = false;
   }
-  function findFloor(text) { // the code of a floor, for its block party: B2-04 or B2.4
-    var t = String(text).toUpperCase().replace(/[^A-Z0-9.]/g, '');
-    var m = /^([AB]\d)(\d\d)$/.exec(t) || /^([AB]\d)\.(\d+)$/.exec(t);
-    var code = m ? m[1] + '.' + Number(m[2]) : '';
-    return INDEX.floors[code] ? code : '';
+
+  // ---------- the landing page: the lists of units, level by level ----------
+  function card(code) {
+    var o = P.isOpen(code), f = P.unit(code), on = doneOn(code), m = o.marks;
+    var a = el('a', 'ucard' + (P.isSet(code) ? ' party' : ''));
+    var more = P.isSet(code) ? (m.sl ? marksWord(m.sl) + (m.hl ? ', and ' + m.hl + ' more for HL' : '') : marksWord(m.hl) + ', for HL only')
+      : f[4] + ' pages · ' + marksWord(m.flat) + (o.fresh || (window.SSBD_FRESH && window.SSBD_FRESH.kinds(code).length) ? ' · fresh questions' : '') + (window.SSBD_LABS && window.SSBD_LABS[code] ? ' · a lab' : '');
+    a.href = unitHref(code);
+    add(a, [lightOf(code, !!on, on ? ': marked' : ': not marked yet'), plate(P.isSet(code) && !P.building(code).no ? 'Problems' : P.plate(code), true),
+      el('span', 't', [P.name(code), f && f[3] ? [' ', el('span', 'hl', 'HL')] : null]), el('span', 's', code + ' · ' + (on ? 'marked on ' + today(on) : more))]);
+    return a;
   }
-  function noParty(code) {
-    var p = parts(code);
-    return 'Floor ' + two(p.floor) + ' of Blk ' + p.block + ', "' + INDEX.floors[code] + '", has no block party on the site yet.';
+  function lists(floors) {
+    var panel = function (b, lab, title, bk, codes) { // one booklet: its link, and a card for each unit or problem set in it
+      var box = el('div', 'panel ' + P.id(b), el('h2', '', [el('span', 'lab', lab), ' ', title]));
+      if (bk) add(box, el('p', 'inbook', [bookletLink(bk, 'Booklet to print'), el('span', '', bk.pages + ' pages · PDF, in a new tab · edition of ' + editionDate(bk.date))]));
+      add(floors, add(box, el('div', 'floor', codes.map(card))));
+    };
+    P.buildings().forEach(function (b) {
+      var sets = b.levels.filter(P.openSet);
+      b.levels.forEach(function (sec) {
+        var units = INDEX.open.map(function (o) { return o.code; }).filter(function (c) { return P.section(c) === sec; });
+        if (!units.length) return;
+        if (b.no) panel(b, 'Blk ' + b.no + ' · Level ' + P.level(sec), INDEX.floors[sec], P.booklet(sec, false), units);
+        else panel(b, 'Playground', b.title, P.booklet(sec, false), units.concat(sets));
+      });
+      if (b.no && sets.length) panel(b, 'Blk ' + b.no + ' · Level ' + b.problems, 'Problems', P.booklet(sets[0], true), sets);
+    });
   }
+
   function home() {
     var slot = document.getElementById('doorcode');
     if (slot) {
       var form = el('form', 'codeform');
       var input = el('input');
-      input.type = 'text'; input.id = 'code'; input.autocomplete = 'off'; input.spellcheck = false; input.maxLength = 12;
+      input.type = 'text'; input.id = 'code'; input.autocomplete = 'off'; input.spellcheck = false; input.maxLength = 40;
       input.setAttribute('autocapitalize', 'characters');
-      var msg = el('p', 'codemsg');
+      var msg = el('div', 'codemsg');
       msg.setAttribute('role', 'status');
-      var lab = el('label', '', ['Door code', input]);
+      var lab = el('label', '', ['Code or address', input]);
       lab.htmlFor = 'code';
       var go = el('button', 'btn', 'Open the door');
       go.type = 'submit';
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var f = findUnit(input.value), floor = findFloor(input.value);
-        if (floor && openParty(floor)) location.href = unitHref(floor);
-        else if (floor) msg.textContent = noParty(floor);
-        else if (!input.value.trim()) msg.textContent = 'Key in the code that is printed on the first page of the flat, such as B2-0402.';
-        else if (!f) msg.textContent = 'No flat has that code. A door code looks like B2-0402.';
-        else if (!openFlat(f[0])) msg.textContent = address(f[0]) + ' in Blk ' + parts(f[0]).block + ', "' + f[2] + '", has no answers on the site yet.';
-        else location.href = unitHref(f[0]);
+        var open = /^#blk-(\d+)$/.exec(location.hash), r = P.find(input.value, open ? Number(open[1]) : 0);   // #03-04 alone is in the block that is open
+        if (r.go) { location.href = unitHref(r.go); return; }
+        msg.textContent = '';
+        add(msg, answerTo(r));
       });
       add(form, [lab, go]);
       add(slot, [form, msg]);
       slot.hidden = false;
     }
-    var floors = document.getElementById('floors');
-    if (floors) {
-      var byFloor = {};
-      INDEX.open.forEach(function (o) { var p = parts(o.code); var k = p.block + '.' + p.floor; (byFloor[k] = byFloor[k] || []).push(o); });
-      Object.keys(byFloor).forEach(function (k) {
-        var p = parts(k);
-        var panel = el('div', 'panel blk-' + p.block);
-        add(panel, el('h2', '', [el('span', 'lab', 'Blk ' + p.block + ' · floor ' + two(p.floor)), INDEX.floors[k]]));
-        var b = booklet(k);
-        if (b) add(panel, el('p', 'inbook', [bookletLink(b, b.sample ? 'Sample pages to print' : 'Booklet to print'), el('span', '', b.pages + ' pages · PDF, in a new tab · edition of ' + editionDate(b.date))]));
-        var grid = el('div', 'floor');
-        byFloor[k].forEach(function (o) {
-          var f = flatOf(o.code), fs = mem.flats[o.door] || {};
-          var a = el('a', 'ucard');
-          a.href = unitHref(o.code);
-          var lit = !!fs.done;
-          add(a, [windowSvg(lit, lit ? 'A lit window: marked' : 'A dark window: not marked yet'), plate(address(o.code), true), el('span', 't', [f[2], f[3] ? [' ', el('span', 'hl', 'HL')] : null]),
-            el('span', 's', lit ? 'Marked on ' + today(fs.done) : f[4] + ' pages · ' + marksWord(o.marks.flat))]);
-          add(grid, a);
-        });
-        var party = openParty(k);
-        if (party) {
-          var a2 = el('a', 'ucard party');
-          a2.href = unitHref(k);
-          var ps = mem.flats[party.door] || {};
-          add(a2, [windowSvg(!!ps.done, ps.done ? 'A lit window: marked' : 'A dark window: not marked yet'), el('span', 'mini', 'BLOCK PARTY'), el('span', 't', partyName(k)),
-            el('span', 's', ps.done ? 'Marked on ' + today(ps.done) : wholeParty(k) ? 'mixed questions from the whole block' : 'mixed questions from the whole floor')]);
-          add(grid, a2);
-        }
-        add(panel, grid);
-        add(floors, panel);
-      });
-    }
+    var picture = document.getElementById('estate'), floors = document.getElementById('floors');
+    if (picture) estate(picture);
+    if (floors) lists(floors);
     var keep = document.getElementById('keep');
     if (keep) keepPanel(keep);
+    if (location.hash) { var to = document.getElementById(location.hash.slice(1)); if (to) to.scrollIntoView(); }   // ./#blk-5 comes from the pages of Blk 5
   }
 
   // save the marks to a file, load them from a file, or clear them
@@ -1404,7 +1443,7 @@
     s.setAttribute('data-goatcounter', 'https://ibcssg.goatcounter.com/count');
     document.head.appendChild(s);
   }
-  // some flats keep their fresh questions in a script of their own. Without it the page still marks the book
+  // some units keep their fresh questions in a script of their own. Without it the page still marks the book
   function ownKinds(f) {
     if (!f.fresh || !window.SSBD_FRESH) return Promise.resolve();
     return new Promise(function (done) {
@@ -1421,15 +1460,16 @@
     var homeEl = document.getElementById('home'), unitEl = document.getElementById('unit');
     getJSON('site/data/index.json').then(function (ix) {
       INDEX = ix;
+      P = window.SSBD_PLACES(ix);
       var code = u ? String(u).toUpperCase() : '';
-      var f = code && (openFlat(code) || openParty(code));
+      var f = code && P.isOpen(code);
       if (!u) { home(); return null; }
       if (!f) {
+        var r = P.find(u);
+        if (r.go) { location.replace(unitHref(r.go) + (view === 'fresh' || view === 'lab' ? '&do=' + view : '')); return null; }   // an old door code, or an address
         document.documentElement.classList.remove('on-flat');
         home();
-        var known = flatOf(code), floor = findFloor(code);
-        var note = el('p', 'oops', known ? address(code) + ' in Blk ' + parts(code).block + ', "' + known[2] + '", has no answers on the site yet. The flats below are open.'
-          : floor ? noParty(floor) + ' The flats below are open.' : 'No flat has the code ' + code + '. The flats below are open.');
+        var note = el('div', 'oops', [answerTo(r), el('p', '', 'The units below are open.')]);
         note.setAttribute('role', 'status');
         homeEl.insertBefore(note, homeEl.children[2] || null);
         return null;

@@ -1,4 +1,4 @@
-// Blk B2 #03-04: functions and modularization. Its plan is blueprint/maps/b2-0304.json, and its listings, the pile
+// Blk 5 #03-04: functions and modularization. Its plan is blueprint/maps/b2-0304.json, and its listings, the pile
 // of calls and what Python says come from code/make_b2_0304_data.py, which runs the printed code.
 #import "../flat.typ": *
 #let (F, opener, land, Q, K, M, can-table, next-door, flat-pages, keyplan, kp) = kit("B2.3.4")
@@ -413,12 +413,12 @@ Write a rule from home or school as a function with one parameter and a `return`
 #grid(columns: (1fr, 80mm), column-gutter: 7mm, align: (left + top, left + top),
   {
     set list(marker: tick-box, body-indent: 6pt, spacing: 0.75em)
-    [- I marked the stairs with the answers on the site, door code #text(font: "Fira Mono", size: 8.6pt, weight: 700, F.door).
+    [- I marked the stairs with the answers on the site, code #text(font: "Fira Mono", size: 8.6pt, weight: 700, F.code).
      - I played one call with a friend: one of us was `plural`.
      - My three guesses were off by #blank(w: 8mm), #blank(w: 8mm) and #blank(w: 8mm).]
     v(1.6mm)
     grid(columns: (auto, auto, 1fr), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 18mm, h: 15mm), chop(F.door, r: 11.6mm),
+      window(F.no, w: 18mm, h: 15mm), chop(F.code, r: 11.6mm),
       text(size: 9pt)[*Colour your window*, here and on the block at the front. Then get the chop. \ Date #blank(w: 24mm)])
   },
   {
@@ -433,7 +433,7 @@ Write a rule from home or school as a function with one parameter and a `return`
 - For a benefit of functions, give the benefit and then its reason. A benefit alone earns half.
 
 #v(1fr)
-#next-door[The block party is next, and it mixes the whole floor. Before you go, name a function that you called today without ever reading its body.]
+#next-door[The problem set is next, up the lift, and it mixes all four flats. Before you go, name a function that you called today without ever reading its body.]
 ]
 
 #let key = keyplan(

@@ -1,4 +1,4 @@
-"""One small computer in the last hour of a telematch: the model of the block party of floor A1.3.
+"""One small computer in the last hour of a telematch: the model of the problem set of A1.3.
 The telematch, its computer and the processes are invented.
 
 The computer has one core. Times are in milliseconds (ms), and one cell of a row is 10 ms of the core. The rows come from

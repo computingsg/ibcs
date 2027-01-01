@@ -1,4 +1,4 @@
-// Flat #04-01 in Blk B2: Big O (syllabus B2.4.1).
+// Blk 5 #04-01: Big O (syllabus B2.4.1).
 // The potluck list, the counts and the listings come from ../gen/b2-0401.json, which
 // ../../code/make_b2_0401_data.py writes by running the printed code. Answers are not kept here.
 #import "../flat.typ": *
@@ -272,7 +272,7 @@ Turn one dial of question 6: change the 12, or let the number of flats on a floo
     M("B2.2.2")[Job A reads `dishes[0]` in one step. Reading `dishes[5000]` is also one step, however long the list is. Why does the computer not have to walk past the first 5,000 dishes?][#ln(1)]
     M("B2.3.3")[Start with `n = 64`. The loop `while n > 1:` halves n each turn. It turns #blank(w: 9mm) times. From `n = 128` it turns #blank(w: 9mm) times. Its Big O: O(#blank(w: 13mm))]
     M("A1")[The town buys a computer that is twice as fast. In the time that the old one took to check 10,000 dishes with `has_repeat`, can the new one check 20,000? About how many can it check?][#ln(1)]
-    M("B4")[A hash table can say "seen it before" in about one step, however long the list is. Method B of question 11 is its simplest form. You will build one in Blk B4.]
+    M("B4")[A hash table can say "seen it before" in about one step, however long the list is. Method B of question 11 is its simplest form. You will build one in Blk 6, on Level 3.]
   },
   {
     sec([Double confirm], [before you move on])
@@ -281,8 +281,8 @@ Turn one dial of question 6: change the 12, or let the number of flats on a floo
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
     v(1mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 15mm, h: 12.5mm), chop(F.door, r: 9.6mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 15mm, h: 12.5mm), chop(F.code, r: 9.6mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(5mm)
     notice([Relak one corner], turn: 0.8deg, fill: c.tint)[
       A yong tau foo stall has 20 items. Each one is in your bowl or not, so there are #two-n bowls with n = 20: 1,048,576 of them. At one bowl a day, trying them all takes more than 2,800 years.
@@ -299,7 +299,7 @@ Turn one dial of question 6: change the 12, or let the number of flats on a floo
 ]
 
 #let key = keyplan(
-  doors-note: [Five more open in \#04-02 and door \#08 in \#04-03. The floor shows all ten.],
+  doors-note: [Five more open in \#04-02 and door \#08 in \#04-03. The level shows all ten.],
   side: {
     kp([Time], [two lessons and one homework])[
       + Lesson: Agak-agak, Like this, Landing 1.

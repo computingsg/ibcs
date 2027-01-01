@@ -1,5 +1,5 @@
 """The telematch, sent live: one camera, one laptop in the tent, one line to the internet, and a rented page.
-The model of the block party of floor A1.1. The committee's numbers are invented, in the range of a real live film.
+The model of the problem set of A1.1. The committee's numbers are invented, in the range of a real live film.
 
 The functions count things one by one where they can, so that a formula on a page is checked against a count:
 

@@ -1,4 +1,4 @@
-// The computer of Blk A1, drawn twice with every part in the same place:
+// The computer of Blk 1, drawn twice with every part in the same place:
 //   court(...)   the game at the telematch, seen from above: the caller, the calculator, five players with boards, runners
 //                in three lanes, and sixteen pails. Natural size 96 mm x 54 mm.
 //   cpu(...)     the plain machine: a CPU with its control unit, ALU, registers and buses, and primary memory.

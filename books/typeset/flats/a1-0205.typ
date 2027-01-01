@@ -1,4 +1,4 @@
-// Blk A1 #02-05: building logic diagrams. Its plan is blueprint/maps/a1-0205.json. The flat has no code.
+// Blk 1 #02-05: building logic diagrams. Its plan is blueprint/maps/a1-0205.json. The flat has no code.
 // Every circuit comes from code/logic_model.py, and code/make_a1_0205_data.py writes what the pages print. What the
 // learner fills in is left empty there. Answers are not kept here.
 #import "../gates.typ": *
@@ -319,8 +319,8 @@
     logic-field(("J", "F", "W"), ("S",), w: 78mm, h: 24mm)
     v(0.8mm)
     grid(columns: (auto, auto, 1fr), column-gutter: 4mm, align: horizon,
-      window(F.no, w: 13.5mm, h: 11mm), chop(F.door, r: 8.8mm),
-      { set text(size: 8.8pt); [Door code #text(font: "Fira Mono", size: 8.4pt, weight: 700, F.door)]; linebreak(); [#tick-box #h(2pt) Marked on the site]; linebreak(); [Date #blank(w: 24mm)] })
+      window(F.no, w: 13.5mm, h: 11mm), chop(F.code, r: 8.8mm),
+      { set text(size: 8.8pt); [Code #text(font: "Fira Mono", size: 8.4pt, weight: 700, F.code)]; linebreak(); [#tick-box #h(2pt) Marked on the site]; linebreak(); [Date #blank(w: 24mm)] })
   })
 
 #sec([Lobang], [exam tips])
@@ -329,11 +329,11 @@
 - Write a name on every inner wire. If the last gate goes wrong, the examiner can still see what was right.
 
 #v(1fr)
-#next-door-line[Next door: all five flats at once.]
+#next-door-line[All five flats at once, and a board of lights.]
 ]
 
 #let key = keyplan(
-  doors-note: [The other eight open in the other flats of this floor. The floor shows all ten.],
+  doors-note: [The other eight open in the other flats of this level. The level shows all ten.],
   side: {
     kp([Time], [one lesson and one homework])[
       + Lesson: Agak-agak, the worked example, Landings 1 and 2.

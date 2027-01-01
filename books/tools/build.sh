@@ -1,5 +1,6 @@
 #!/bin/sh
-# Builds the two samples and the booklets of Blk A1, floors 01 to 04, of Blk B1, floor 01, of Blk B2, floors 01 to 05, and of Blk B3, floors 01 and 02, from their sources.
+# Builds the sample and the booklets of Blk 1, of the playground, of Blk 5 and of Blk 6, Levels 1, 2 and 4, from their sources.
+# The comments below name a unit and a problem set by its number in the syllabus. blueprint/places.json has the address of each.
 #   sh books/tools/build.sh
 # Needs: Node, Python 3, a JDK (for the Java run), Typst 0.15, curl and sha256sum.
 set -e
@@ -16,13 +17,13 @@ python3 code/make_a1_0106_data.py       # flat A1.1.6: the rounds of the water r
 python3 code/make_a1_0107_data.py       # flat A1.1.7: the ring and the row of players, two jobs on two devices, the price list, a card that wears out, each checked against film_store.py
 python3 code/make_a1_0108_data.py       # flat A1.1.8: the rows of caps and their calls in runs, the ropes in averages and steps, and the numbers of the questions, from shout.py
 python3 code/make_a1_0109_data.py       # flat A1.1.9: who looks after each layer when a court or a computer is rented, and the week of a page with one busy hour, from rent.py
-python3 code/make_a1_01_party_data.py   # the block party of A1.1: the frames, the line from the tent, the discs and the three steps in the laptop, each checked against live_show.py
+python3 code/make_a1_01_party_data.py   # the problem set of A1.1: the frames, the line from the tent, the discs and the three steps in the laptop, each checked against live_show.py
 python3 code/make_a1_0201_data.py       # flat A1.2.1: rows of hands up and down, seen from both sides, counted, cut in fours and written as signs, from hands.py
 python3 code/make_a1_0202_data.py       # flat A1.2.2: one row of hands at four desks, the mats, the cheer and its samples, and the sizes of texts, pictures, sounds and videos, from desks.py
 python3 code/make_a1_0203_data.py       # flat A1.2.3: the seven gates on the court and in the circuits of the questions, each worked out by logic_model.py
 python3 code/make_a1_0204_data.py       # flat A1.2.4: the house rule of captain's ball as a table, a list of lines and a map, four helpers' groups, a circuit for a foul and the map of a car's screen, from logic_model.py
 python3 code/make_a1_0205_data.py       # flat A1.2.5: a start signal passed on by a chain of players, its faults, two plans for a wide AND, a motor, a cooker and a shredder, from logic_model.py
-python3 code/make_a1_02_party_data.py   # the block party of A1.2: the bars of each digit, the byte of the example, the teams that switch on one bar, the photo and the message, and the last bytes on the cable, from seven_bars.py
+python3 code/make_a1_02_party_data.py   # the problem set of A1.2: the bars of each digit, the byte of the example, the teams that switch on one bar, the photo and the message, and the last bytes on the cable, from seven_bars.py
 python3 code/make_a1_0301_data.py       # flat A1.3.1: the lessons with and without a desk, the desk's list beside the cupboard, and three ways to share, from ask_desk.py
 python3 code/make_a1_0302_data.py       # flat A1.3.2: a page of the log of the game masters' desk, one mat fewer, a line struck off a list, rights and a battery page, from desk_log.py
 python3 code/make_a1_0303_data.py       # flat A1.3.3: the minutes of one game master among five teams, in the order of the line, in turns, by numbers and with two lines, a drone, and the core of an e-reader, from briefings.py
@@ -30,77 +31,67 @@ python3 code/make_a1_0304_data.py       # checks the numbers of flat A1.3.4 agai
 python3 code/make_a1_0305_data.py       # flat A1.3.5: two teams with tape and scissors in all four orders, three teams, four banners in two plans and the list of a phone, from banner_table.py
 python3 code/make_a1_0306_data.py       # flat A1.3.6: every walk of the game for the eleven questions and the curve of the dry cabinet, played by blind_walk.py
 python3 code/make_a1_0307_data.py       # flat A1.3.7: a beam that counts at the gate, one week in front of an alarm, and a garden with one probe for two beds, from helper_machines.py
-python3 code/make_a1_03_party_data.py   # the block party of A1.3: one core and three processes, two races between the looks at two buttons and one hour of a cool box, from last_hour.py
+python3 code/make_a1_03_party_data.py   # the problem set of A1.3: one core and three processes, two races between the looks at two buttons and one hour of a cool box, from last_hour.py
 python3 code/make_a1_0401_data.py       # flat A1.4.1: a page of five lines played in four ways, the strips and tables for the eleven questions, from rule_book.py
-python3 code/make_a1_04_party_data.py   # the block party of A1.4, the mixed review of the whole block: nine bytes of an old cartridge, the handheld and the phone, and the room of the game on both screens, from old_game.py
+python3 code/make_a1_04_party_data.py   # the problem set of A1.4, for the whole block: nine bytes of an old cartridge, the handheld and the phone, and the room of the game on both screens, from old_game.py
 python3 code/make_b2_0101_data.py       # flat B2.1.1: runs the printed listings in Python and in Java
 python3 code/make_b2_0102_data.py       # flat B2.1.2: runs the printed listings and cuts the lines of the chat
 python3 code/make_b2_0103_data.py       # flat B2.1.3: runs the printed listings to their end, or to the message that stops them
 python3 code/make_b2_0104_data.py       # flat B2.1.4: runs the printed function, its first version and what a debugger shows of it
-python3 code/make_b2_01_party_data.py   # the block party of B2.1: the bingo listings, the changed calls and the two tries, in Python and in Java
+python3 code/make_b2_01_party_data.py   # the problem set of B2.1: the bingo listings, the changed calls and the two tries, in Python and in Java
 python3 code/make_b2_0201_data.py       # flat B2.2.1: runs the two records of the worked example in Python and in Java, and measures a list as it grows
 python3 code/make_b2_0202_data.py       # flat B2.2.2: the game in both languages, the board, the walks, the lamps, the roof, the model
 python3 code/make_b2_0203_data.py       # flat B2.2.3: the pile call by call in both languages, the listings of the questions, the model of return orders
 python3 code/make_b2_0204_data.py       # flat B2.2.4: the line call by call in both languages, the listings of the questions, the model of the court
-python3 code/make_b2_02_party_data.py   # the block party of B2.2: the fridge and its program in both languages, and what the five questions give
+python3 code/make_b2_02_party_data.py   # the problem set of B2.2: the fridge and its program in both languages, and what the five questions give
 python3 code/make_b2_0301_data.py       # flat B2.3.1: the juice machine in both languages, the first cup line by line, the listings of the questions
 python3 code/make_b2_0302_data.py       # flat B2.3.2: the chain of tests in both languages, the gates of the worked count, the listings of the questions
 python3 code/make_b2_0303_data.py       # flat B2.3.3: four pairs of loops in both languages, the worked bowl test by test, the listings of the questions
 python3 code/make_b2_0304_data.py       # flat B2.3.4: runs the notices in Python and Java, films one call
-python3 code/make_b2_03_party_data.py   # the block party of B2.3: the game of pass the parcel in both languages, and what the five questions give
+python3 code/make_b2_03_party_data.py   # the problem set of B2.3: the game of pass the parcel in both languages, and what the five questions give
 python3 code/make_b2_0401_data.py       # flat B2.4.1: counts the comparisons of the printed code
 python3 code/make_b2_0403_data.py       # flat B2.4.3: runs the printed sorts and counts their looks and swaps
 python3 code/make_b2_0404_data.py       # flat B2.4.4: runs the printed recursion and watches its pile of calls
 python3 code/make_b2_0405_data.py       # flat B2.4.5: runs the printed functions and keeps every call and its return
-python3 code/make_b2_04_party_data.py   # the block party of B2.4: the trails, the rows and the listings of the mixed review
+python3 code/make_b2_04_party_data.py   # the problem set of B2.4: the trails, the rows and the listings of the mixed review
 python3 code/make_b2_0501_data.py       # flat B2.5.1: the count, the chat and the packets as files, each program in a folder of its own, in both languages
-python3 code/make_b2_05_party_data.py   # the block party of B2.5, the mixed review of the whole block: the time capsule and its listings, in both languages
-python3 code/make_b1_0101_data.py       # flat B1.1.1: the counts of trolleys, the reports, the ideas, the lift, the bill and the meeting day, each checked against its model
-python3 code/make_b1_0102_data.py       # flat B1.1.2: a move into the tenth floor: parts and their waits, the trolley's steps, two models of a lift and the block as a grid, each checked against its model
-python3 code/make_b1_0103_data.py       # flat B1.1.3: the trolley report page in five weeks: a first table, three rules for a count, a gate and its log, rules on photos, reports by the hour and two rounds, each checked against its model
+python3 code/make_b2_05_party_data.py   # the problem set of B2.5, for the whole block: the time capsule and its listings, in both languages
+python3 code/make_b1_0101_data.py       # unit B1.1.1: the counts of trolleys, the reports, the ideas, the lift, the bill and the meeting day, each checked against its model
+python3 code/make_b1_0102_data.py       # unit B1.1.2: a move into the tenth floor: parts and their waits, the trolley's steps, two models of a lift and the block as a grid, each checked against its model
+python3 code/make_b1_0103_data.py       # unit B1.1.3: the trolley report page in five weeks: a first table, three rules for a count, a gate and its log, rules on photos, reports by the hour and two rounds, each checked against its model
 python3 code/flowchart_model.py         # the walker of flowcharts: its own checks
-python3 code/make_b1_0104_data.py       # flat B1.1.4: the charts of the poll, the count and the games, each walked by its model
+python3 code/make_b1_0104_data.py       # unit B1.1.4: the charts of the poll, the count and the games, each walked by its model
 python3 code/movie_night_model.py       # the wet-weather plan of the movie night: its own checks
-python3 code/make_b1_01_party_data.py   # the block party of B1.1: the chart of the movie night walked by its model, the log and the parts of the set-up
+python3 code/make_b1_01_party_data.py   # the problem set of B1.1: the chart of the movie night walked by its model, the log and the parts of the set-up
 python3 code/make_b3_0101_data.py       # flat B3.1.1: one job for the row of coin machines written with three lists and with one class, in both languages, the afternoon of coins and the report at closing time
 python3 code/make_b3_0102_data.py       # flat B3.1.2: the weighing machine in both languages and its class box read off the code, the boxes and lines of the questions, the stepper
 python3 code/make_b3_0103_data.py       # flat B3.1.3: the row of chairs in both languages, each change of the questions run in both, and the two changes where they differ
 python3 code/make_b3_0104_data.py       # flat B3.1.4: the class Ride in both languages with its class box, the worked morning, and the listings and given numbers of the questions
 python3 code/make_b3_0105_data.py       # flat B3.1.5: the claw machine with private attributes, what each language does at the glass, a second inside, and four small classes, in both languages
-python3 code/make_b3_01_party_data.py   # the block party of B3.1: the candy floss carts in both languages with their class box, the night watched line by line, and what the five questions give
+python3 code/make_b3_01_party_data.py   # the problem set of B3.1: the candy floss carts in both languages with their class box, the night watched line by line, and what the five questions give
 python3 code/make_b3_0201_data.py       # flat B3.2.1: the family of Machine, Claw and Ride with its diagram, the runs of the changed lines in both languages, the counts of lines, and the small classes of the questions
 python3 code/make_b3_0202_data.py       # flat B3.2.2: the technician's round in both languages, the two methods of one name, what each language does with the changed lines, the torch, the greeting cards and the class box of the hair dryer
 python3 code/make_b3_0203_data.py       # flat B3.2.3: the abstract Machine in both languages with the family diagram, what each language refuses and when, four compiler messages, the sticker machine, the money boxes and the interface of the torch
 python3 code/make_b3_0204_data.py       # flat B3.2.4: a coin box in every machine, machines in a row, and six small worlds, in Python and Java
 python3 code/make_b3_0205_data.py       # flat B3.2.5: the ledger, the workshop and the claw's watchers with their diagram, the worked runs and the runs of the questions in both languages, and the count of lines of the program in the Relak corner
-python3 code/make_b3_02_party_data.py   # the block party of B3.2: the diagram of next year, the last night watched line by line and three evenings of closing time, in both languages
+python3 code/make_b3_02_party_data.py   # the problem set of B3.2: the diagram of next year, the last night watched line by line and three evenings of closing time, in both languages
 sh tools/get-fonts.sh                   # the open fonts, checked by checksum
 
 # The plans are read from blueprint/, so the root of every Typst run is the books folder.
-build() {
-  typst compile --root . --font-path typeset/fonts/ttf --ignore-system-fonts "typeset/$1.typ" "$2.pdf"
-  echo "Built books/$2.pdf"
-}
-build sample sample/same-same-but-different-sample-pages
-build sample-a1 sample/same-same-but-different-sample-flat-a1-0304
-
-# The booklet of a floor: cover, block page, guide, every flat, the block party, the key plans.
+# A booklet of a level: cover, the page of its block, guide, every flat, the key plans, the page about the making.
+# A booklet of a top level, the problems: cover, the sets of the block, their key plans, the page about the making.
+# The pages are typeset and checked four booklets at a time.
+booklets='blk-1-level-1 blk-1-level-2 blk-1-level-3 blk-1-level-4 blk-1-level-5 playground
+  blk-5-level-1 blk-5-level-2 blk-5-level-3 blk-5-level-4 blk-5-level-5 blk-5-level-6
+  blk-6-level-1 blk-6-level-2 blk-6-level-4'
 mkdir -p booklets
-build floor-a1-01 booklets/same-same-but-different-blk-a1-floor-01
-build floor-a1-02 booklets/same-same-but-different-blk-a1-floor-02
-build floor-a1-03 booklets/same-same-but-different-blk-a1-floor-03
-build floor-a1-04 booklets/same-same-but-different-blk-a1-floor-04
-build floor-b2-01 booklets/same-same-but-different-blk-b2-floor-01
-build floor-b2-02 booklets/same-same-but-different-blk-b2-floor-02
-build floor-b2-03 booklets/same-same-but-different-blk-b2-floor-03
-build floor-b2-04 booklets/same-same-but-different-blk-b2-floor-04
-build floor-b2-05 booklets/same-same-but-different-blk-b2-floor-05
-build floor-b1-01 booklets/same-same-but-different-blk-b1-floor-01
-build floor-b3-01 booklets/same-same-but-different-blk-b3-floor-01
-build floor-b3-02 booklets/same-same-but-different-blk-b3-floor-02
+{ echo "sample sample/same-same-but-different-sample-pages"
+  for b in $booklets; do echo "$b booklets/same-same-but-different-$b"; done
+} | xargs -P 4 -L 1 sh -c '
+  typst compile --root . --font-path typeset/fonts/ttf --ignore-system-fonts "typeset/$1.typ" "$2.pdf" && echo "Built books/$2.pdf"' build
 
-# the pages against the plan: pages, questions, marks, doors, letters, and the block party
-node tools/check-pages.js typeset/sample.typ typeset/sample-a1.typ typeset/floor-a1-01.typ typeset/floor-a1-02.typ typeset/floor-a1-03.typ typeset/floor-a1-04.typ typeset/floor-b2-01.typ typeset/floor-b2-02.typ typeset/floor-b2-03.typ typeset/floor-b2-04.typ typeset/floor-b2-05.typ typeset/floor-b1-01.typ typeset/floor-b3-01.typ typeset/floor-b3-02.typ
+# the pages against the plan: pages, questions, marks, doors, letters, and the problem sets
+node tools/check-pages.js typeset/sample.typ $(for b in $booklets; do echo "typeset/$b.typ"; done)
 
 # the site's marking data against the plans, and the sorts that the site runs against the printed Python
 node tools/check-site.js
@@ -108,5 +99,5 @@ node tools/check-site.js
 # Typst writes the time into each PDF. Put back the PDFs whose pages did not change, and give the others today's date.
 if command -v pdftoppm >/dev/null && python3 -c "import PIL, pypdf" 2>/dev/null; then python3 tools/editions.py; fi
 
-# every bookmark, door code, line of a cover and date in the PDFs, against the site's data
+# every bookmark, code, line of a cover and date in the PDFs, against the site's data
 if python3 -c "import pypdf" 2>/dev/null; then python3 tools/check-links.py; fi

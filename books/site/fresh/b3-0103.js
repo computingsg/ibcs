@@ -4,7 +4,7 @@
   'use strict';
   var kind = K.kind, part = K.part, num = K.num, pick = K.pick, seq = K.seq, P = K.P, TABLE = K.TABLE, UML = K.UML, list = K.list, sum = K.sum;
 
-  // the classes of the flat as its pages print them, and the cart of the floor's block party
+  // the classes of the flat as its pages print them, and the cart of the problem set of this level
   var CODE = K.listings('B3.1.3', {
     chair: ['class Chair:', '    minutes = 5', '    sessions = 0', '', '    def __init__(self):', '        self.coins = 0', '        self.left = 0', '', '    def insert_coin(self):', '        self.coins = self.coins + 1', '        self.left = self.left + Chair.minutes', '        Chair.sessions = Chair.sessions + 1', '', '    @staticmethod', '    def buys(n):', '        return n * Chair.minutes', '', 'print(Chair.buys(4))', 'chair1 = Chair()', 'chair2 = Chair()', 'chair1.insert_coin()', 'chair1.insert_coin()', 'chair2.insert_coin()', 'print(Chair.sessions)'],
     bib: ['class Bib:', '    next_number = 1', '', '    def __init__(self):', '        self.number = Bib.next_number', '        Bib.next_number = Bib.next_number + 1'],
@@ -90,7 +90,7 @@
     }
   });
 
-  // Q8: a third candy floss cart. The class is the one of the floor's block party: a tub of sugar for each cart, one cup of sticks
+  // Q8: a third candy floss cart. The class is the one of the problem set of this level: a tub of sugar for each cart, one cup of sticks
   // for all. Mixed: the cup runs out (12 of 60), a tub runs out (18), both run out (6), the cup runs out and a helper puts more
   // sticks in (18), nothing runs out (6). Part (a) asks what the new cart finds in the cup: never a full one. In a third of
   // the questions the cup is empty at the end. The call that did nothing comes first or last in part (c).

@@ -1,4 +1,4 @@
-/* The labs of Blk B2 floor 04: the corridor (B2.4.2) and rows of four (B2.4.3).
+/* The labs of Level 4 of Blk 5: the corridor (B2.4.2) and rows of four (B2.4.3).
    A lab follows a printed listing one step at a time, and the learner says what the code does next.
    Every step comes from site/sims.js, which tools/check-site.js checks against the printed Python, so a lab
    cannot go another way than the listing. The listings themselves are the ones in site/fresh.js.

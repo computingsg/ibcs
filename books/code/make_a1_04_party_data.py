@@ -1,4 +1,4 @@
-# Works out what the block party of floor A1.4 prints: the mixed review of the whole of Blk A1. The model is old_game.py.
+# Works out what the problem set of A1.4 prints: the mixed review of the whole of Blk 1. The model is old_game.py.
 #
 #   python3 books/code/make_a1_04_party_data.py
 #
@@ -64,4 +64,4 @@ for y, row in enumerate(g.picture()):
         if dark == '#': path += f'M{x} {y}h{n}v1h-{n}z'
         x += n
 room_file.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {g.WIDE} {g.HIGH}"><path fill="#26301c" d="{path}"/></svg>\n')
-print(f'block party A1.4: nine bytes, two machines and {g.ROOMS} rooms agree with the model; wrote {out_file.name} and {room_file.name}')
+print(f'problem set A1.4: nine bytes, two machines and {g.ROOMS} rooms agree with the model; wrote {out_file.name} and {room_file.name}')

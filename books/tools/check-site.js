@@ -3,22 +3,25 @@
      node books/tools/check-site.js
    The files in site/data are made by a private step, from the same plans that make the pages and from the
    teacher's answers. This script checks what can be checked in public:
-   1. site/data/index.json lists the 112 flats of blueprint/flats.json, and every flat and party that it
-      calls open has its data file.
-   2. Each flat's data agrees with its plan in blueprint/maps: the title, the pages, the goals, each
+   1. site/data/index.json lists the 112 units of blueprint/flats.json, and every unit and problem set that it
+      calls open has its data file. Its table of places is the one of blueprint/places.json. Every code and every
+      address of the estate, in each form that a learner may type, opens its page in the box on the landing page, as
+      site/places.js reads it, and the box answers anything else with a sentence. Every booklet that the index names
+      has its PDF, its date and its line on the landing page, and every open unit and problem set is in one of them.
+   2. Each unit's data agrees with its plan in blueprint/maps: the title, the pages, the goals, each
       question's landing, form and marks, the doors and the letters. The marks of the parts add up.
-   3. Each party's data agrees with its plan in blueprint/parties: the questions, the flats they draw on,
+   3. Each problem set's data agrees with its plan in blueprint/parties: the questions, the units they draw on,
       the marks, the boxes with a thick edge, and what the boxes add up to (the totals printed on the page).
    4. Every blank can be marked: a kind that the page knows, an answer of the right shape, and traps that
       are wrong answers. In a choice, the right option does not stand out as the longest. A width that is
       set for a text box is one that the page knows. Every number box has one width, whatever its answer,
       so a number has at most 8 characters.
    5. The words follow the rules of the pages: no long dashes, no double spaces, only the two marks that
-      the page can draw.
+      the page can draw. An address in a text, such as Blk 1 #03-04, is one of the estate.
    6. site/sims.js, the printed code written again for the browser, does what the printed Python does:
       tools/printed.py runs the printed lines themselves on rows, corridors and numbers made up here.
       Each example answer to "a row of your own" does what its blank asks for.
-      A flat without code prints its steps in words. There the model that made the numbers of its pages
+      A unit without code prints its steps in words. There the model that made the numbers of its pages
       stands in for the printed Python: code/moving_model.py for the trolley of B1.1.2, and code/blind_walk.py
       for the rule of the learner's own in A1.3.6.
    7. site/fresh.js, the fresh questions: every question of every kind is made here, one by one. Each must
@@ -27,15 +30,16 @@
       box does not say which answer is the long one. Then tools/fresh_answers.py answers each question again by
       running the printed Python, and the two sets of answers must agree, blank by blank: numbers, choices,
       rows, and every way of typing a text that the page takes.
-      A flat of Blk B3 has its kinds in site/fresh/<door>.js and its second answers in tools/fresh/. Its listings are
-      compared with the page data by name. With a code, such as "B3.1.1", only the questions of that flat are checked.
-   8. site/uml.js, the class boxes of Blk B3: a block of type "uml" in a model answer or in the stem of a fresh
+      A unit may have its kinds in a file of its own, site/fresh/<door>.js, and its second answers in tools/fresh/. Its
+      listings are then compared with the page data by name. With a code, such as "B3.1.1", only the questions of that
+      unit are checked.
+   8. site/uml.js, the class boxes of Blk 6: a block of type "uml" in a model answer or in the stem of a fresh
       question is one that the page can draw. A typed line of a class box (a text blank with code and uml) has
       one width, and every answer that it takes is a line of the notation, as site/uml.js reads it. That reader
       is tried on every class box that the pages print: it reads each line back as code/uml_model.py wrote it.
       A diagram of several classes (rows of boxes with lines between them) is one that site/uml.js can draw,
       with its rows and its lines said in sentences: every diagram that the pages print is tried.
-   9. site/gates.js, the logic of Blk A1 floor 02: a block of type "gates" is one that the page can draw, said in
+   9. site/gates.js, the logic of Blk 1, Level 2: a block of type "gates" is one that the page can draw, said in
       words too. A typed expression (a text blank with bool) has one width, every answer that it takes is the same
       function of its inputs, within the gates that are allowed, and every trap is another function. The script
       works out circuits, drawings and Karnaugh maps as code/logic_model.py does, and it places every circuit
@@ -56,17 +60,20 @@ const GATES = require(path.join(books, 'site', 'gates.js'));
 const index = read('site/data/index.json');
 const flats = read('blueprint/flats.json').flats;
 const floors = read('blueprint/floors.json').names;
+const places = read('blueprint/places.json');
+const P = require(path.join(books, 'site', 'places.js'))(index);
 const reg = read('blueprint/registers.json');
 const formNames = reg.forms.map(f => f.name);
 
 // ---------- 1. the index ----------
 if (index.v !== 1) fail('index.json: version ' + index.v);
-if (index.flats.length !== flats.length) fail('index.json lists ' + index.flats.length + ' flats, the blueprint has ' + flats.length);
+if (index.flats.length !== flats.length) fail('index.json lists ' + index.flats.length + ' units, the blueprint has ' + flats.length);
 flats.forEach((f, i) => {
   const want = [f.code, f.door, f.title, f.hl ? 1 : 0, f.pages];
-  if (!same(index.flats[i], want)) fail('index.json, flat ' + f.code + ': ' + JSON.stringify(index.flats[i]) + ' is not ' + JSON.stringify(want));
+  if (!same(index.flats[i], want)) fail('index.json, unit ' + f.code + ': ' + JSON.stringify(index.flats[i]) + ' is not ' + JSON.stringify(want));
 });
-if (!same(index.floors, floors)) fail('index.json: the names of the floors differ from blueprint/floors.json');
+if (!same(index.floors, floors)) fail('index.json: the names of the levels differ from blueprint/floors.json');
+{ const { note, ...table } = places; if (!same(index.places, table)) fail('index.json: the places differ from blueprint/places.json'); }
 if (!same(Object.keys(index.forms), formNames)) fail('index.json: the forms differ from blueprint/registers.json');
 if (!same(index.landings.map(l => l.name), reg.landings.map(l => l.name))) fail('index.json: the landings differ from blueprint/registers.json');
 if (!same(index.doors, reg.doors)) fail('index.json: the doors differ from blueprint/registers.json');
@@ -76,6 +83,9 @@ if (!same(dataFiles, listed)) fail('site/data holds ' + dataFiles.join(', ') + '
 
 // ---------- 4 and 5. blanks and words ----------
 const count = { steps: 0, rows: 0, progs: 0, blanks: 0, points: 0, traps: 0, owns: 0, picks: 0, umlLines: 0, umlBlocks: 0, classes: 0, objects: 0, names: 0, lines: 0, diagrams: 0, logicBlocks: 0, logicPictures: 0, expressions: 0 };
+// An address that a text names is one of the estate, and no text has an address of the first booklets. Blk 12 or Blk 204A in a
+// story is somebody's home, and not a place of the estate
+const ADDRESSES = new Set([...index.flats.map(f => f[0]), ...Object.keys(floors)].map(P.address)), stale = new Map();
 function words(where, text, code) {
   if (typeof text !== 'string') fail(where + ': not text');
   if (/[\u2013\u2014]/.test(text)) fail(where + ': a long dash in "' + text + '"');
@@ -83,6 +93,8 @@ function words(where, text, code) {
   if (code) return;
   if (text !== text.trim() || !text) fail(where + ': empty or padded text');
   if (/ {2}/.test(text)) fail(where + ': a double space in "' + text + '"');
+  const lost = (text.match(/\bBlk (?:[1-6] #\d\d-\d\d|[AB]\d\b(?: #\d\d-\d\d)?)|\bFloor 0\d\b|\bPlayground \d+\b/g) || []).find(a => !ADDRESSES.has(a));
+  if (lost && !stale.has(text)) stale.set(text, where + ' names ' + lost);
   if ((text.match(/`/g) || []).length % 2) fail(where + ': a backtick without its pair in "' + text + '"');
   if ((text.replace(/`[^`]*`/g, '').match(/\*\*/g) || []).length % 2) fail(where + ': a ** without its pair in "' + text + '"');
 }
@@ -274,7 +286,7 @@ function umlBlock(where, b) {
   ['classes', 'objects', 'names', 'lines', 'diagrams'].forEach(k => { count[k] += n[k]; });
 }
 // one item: its parts add up to "marks" (when given), and each part can earn all of its marks
-function item(where, it, marks, party) {
+function item(where, it, marks, set) {
   let sum = 0;
   it.parts.forEach((p, pi) => {
     const at = where + ', part ' + (p.p || pi + 1);
@@ -294,9 +306,9 @@ function item(where, it, marks, party) {
       else if (seenPoint) fail(mat + ': a blank after a point that has no blank. Blanks come first in a part');
       if (mk.why) words(mat + ' working', mk.why);
       (mk.f || []).forEach((f, fi) => field(mat + ', blank ' + (fi + 1), f, p.m === 0));
-      if (party) {
-        if (!Array.isArray(mk.src) || !mk.src.length || mk.src.some(c => !party.flats.includes(c))) fail(mat + ': it does not say which flat of the ' + (party.whole ? 'block' : 'floor') + ' it came from');
-      } else if (mk.src) fail(mat + ': only a party says where a mark came from');
+      if (set) {
+        if (!Array.isArray(mk.src) || !mk.src.length || mk.src.some(c => !set.flats.includes(c))) fail(mat + ': it does not say which unit of the ' + (set.whole ? 'block' : 'level') + ' it came from');
+      } else if (mk.src) fail(mat + ': only a problem set says where a mark came from');
     });
     sum += p.m;
   });
@@ -313,38 +325,88 @@ function item(where, it, marks, party) {
 }
 const small = (where, list, must) => { if (!Array.isArray(list)) { if (must) fail(where + ': missing'); return; } if (list.length) item(where, { parts: list }, 0); };
 
+// ---------- 1. the places: every address of the estate, and what the box on the landing page makes of it ----------
+{
+  const units = flats.map(f => f.code), sets = Object.keys(floors), all = units.concat(sets), count = { addresses: 0, forms: 0, closed: 0, sentences: 0 };
+  if (!same(Object.keys(places.units).sort(), [...units].sort())) fail('blueprint/places.json places other units than blueprint/flats.json has');
+  if (!same(Object.keys(places.problems).sort(), [...sets].sort())) fail('blueprint/places.json places other problem sets than blueprint/floors.json has levels');
+  const houses = places.blocks.concat([places.playground]);
+  sets.forEach(sec => { const n = houses.filter(b => b.levels.includes(sec)).length; if (n !== 1) fail('blueprint/places.json: ' + sec + ' belongs to ' + n + ' blocks'); });
+  const two = n => String(n).padStart(2, '0'), doorOf = Object.fromEntries(flats.map(f => [f.code, f.door]));
+  sets.forEach(sec => { doorOf[sec] = sec.split('.')[0] + '-' + two(sec.split('.')[1]); });
+  // one thing that a learner types, with the block that is open on the page (or 0). Two units may share an address: then the box asks which one
+  const opens = (text, open, code) => {
+    const r = P.find(text, open), at = 'the box, "' + text + '"' + (open ? ' with Blk ' + open + ' open' : ''), sharing = all.filter(c => same(places.units[c] || places.problems[c], places.units[code] || places.problems[code]));
+    count.forms++;
+    if (r.go) { if (r.go !== code || !P.isOpen(code)) fail(at + ': it opens ' + r.go + ', not ' + code); return; }
+    words(at, r.say.split(P.name(code)).join('the unit'));   // the title is the blueprint's
+    if (r.from) { if (!r.from.includes(code) || (open !== null && sharing.length < 2)) fail(at + ': it asks between ' + r.from.join(', ') + ', and it is ' + code); return; }
+    count.closed++;
+    if (P.isOpen(code) || !r.say.includes('has no answers on the site yet') || !r.say.includes(P.name(code))) fail(at + ': it says "' + r.say + '", and it is ' + code);
+  };
+  all.forEach(code => {
+    const spot = places.units[code] || places.problems[code], b = P.building(code), isSet = sets.includes(code), sec = code.split('.').slice(0, 2).join('.');
+    const forms = [code, code.toLowerCase(), ' ' + code + ' ', code.replace(/\./g, ''), code.replace(/\./g, '-'), doorOf[code], doorOf[code].toLowerCase(), doorOf[code].replace(/-/g, ' ')];
+    let here = [];   // what opens it in the block that is open
+    count.addresses++;
+    if (spot.playground) {
+      if (b !== index.places.playground || P.address(code) !== (isSet ? 'Playground' : 'Playground ' + spot.playground)) fail(code + ': its address is ' + P.address(code));
+      if (isSet) forms.push('Playground problems', 'playground problem set'); else forms.push('Playground ' + spot.playground, 'playground' + spot.playground, 'the playground ' + spot.playground);
+    } else {
+      const door = '#' + two(spot.level) + '-' + two(spot.flat), no = spot.block;
+      if (b.no !== no || P.address(code) !== 'Blk ' + no + ' ' + door || P.plate(code) !== door) fail(code + ': its address is ' + P.address(code) + ' in ' + P.title(b));
+      if (isSet ? spot.level !== b.problems : spot.level !== P.level(code) || b.levels[spot.level - 1] !== sec) fail(code + ': it stands on Level ' + spot.level + ', which is not its level');
+      forms.push('Blk ' + no + ' ' + door, 'blk' + no + door, 'Block ' + no + ' ' + door, no + ' ' + door, no + '-' + two(spot.level) + two(spot.flat), no + '-' + two(spot.level) + '-' + two(spot.flat), no + '-' + spot.level + '-' + spot.flat, no + two(spot.level) + two(spot.flat), door + ' Blk ' + no, 'Blk ' + no + ' ' + door.replace('-', '\u2013'));
+      here = [door, door.slice(1), two(spot.level) + two(spot.flat), spot.level + '-' + spot.flat];
+    }
+    forms.forEach(t => { opens(t, 0, code); opens(t, 1, code); });
+    here.forEach(t => { opens(t, spot.block, code); opens(t, null, code); });
+  });
+  ['', '  ', 'hello', 'A5', 'A1.9', 'A1.3.99', 'B2-0409', 'A1', 'B1', 'B3', 'Blk 1', 'Blk 9', 'Block 12 #01-01', 'Blk 1 #03-99', 'Blk 1 #09-01', '#09-09', 'playground', 'Playground 9', '1-2-3-4', '#', '-', 'Blk', '<b>', 'a'.repeat(40)].forEach(t => {
+    const r = P.find(t, 0);
+    count.sentences++;
+    if (r.go || !r.say || !/[.?]$/.test(r.say)) fail('the box, "' + t + '": it answers ' + JSON.stringify(r));
+    words('the box, "' + t + '"', r.say);
+  });
+  console.log(`site/places.js gives ${count.addresses} addresses as blueprint/places.json has them, and the box on the landing page reads them in ${count.forms} trials (${count.closed} of units that are not open) and answers ${count.sentences} other words with a sentence`);
+}
+
 // ---------- the booklets: what the index says of each PDF, and the landing page ----------
 const editions = read('booklets/editions.json').editions, landingPage = fs.readFileSync(path.join(books, 'index.html'), 'utf8');
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const inWords = iso => { const [y, m, d] = iso.split('-').map(Number); return d + ' ' + MONTHS[m - 1] + ' ' + y; };
-for (const [floor, b] of Object.entries(index.booklets)) {
-  if (!index.open.some(o => o.code.startsWith(floor + '.'))) fail('the index names a booklet for floor ' + floor + ', and no flat of that floor is open');
-  const name = path.basename(b.file, '.pdf').replace('same-same-but-different-', '');
+const bookletOf = code => { const sec = P.section(code), b = P.building(code); return b.no ? ['blk-' + b.no + '-level-' + (P.isSet(code) ? b.problems : P.level(code)), 'Blk ' + b.no + ', Level ' + (P.isSet(code) ? b.problems + ': Problems' : P.levelName(sec).slice(6))] : ['playground', 'The playground']; };
+for (const [name, b] of Object.entries(index.booklets)) {
+  if (b.file !== 'booklets/same-same-but-different-' + name + '.pdf') fail('the index names the file ' + b.file + ' for the booklet ' + name);
   if (!fs.existsSync(path.join(books, b.file))) fail('the index names ' + b.file + ', and there is no such file');
   if (editions[name] !== b.date) fail(b.file + ' has the date ' + b.date + ' in the index and ' + editions[name] + ' in booklets/editions.json');
-  const line = new RegExp('<a href="' + b.file.replace(/[.]/g, '\\.') + '">[^<]*</a>: (\\d+) pages, (\\d+ [A-Z][a-z]+ \\d{4})').exec(landingPage);
+  const inside = index.open.map(o => o.code).filter(c => b.units.includes(P.section(c))).concat(b.problems);
+  if (!inside.length || b.units.some(sec => !inside.some(c => !P.isSet(c) && P.section(c) === sec)) || b.problems.some(c => !P.openSet(c))) fail(b.file + ': it holds ' + JSON.stringify(b.units.concat(b.problems)) + ', and not all of it is open');
+  inside.forEach(c => { if (bookletOf(c)[0] !== name) fail(b.file + ': ' + c + ' belongs in ' + bookletOf(c)[0]); });
+  const line = new RegExp('<a href="' + b.file.replace(/[.]/g, '\\.') + '">([^<]*)</a>: (\\d+) pages, (\\d+ [A-Z][a-z]+ \\d{4})').exec(landingPage), label = bookletOf(inside[0])[1];
   if (!line) fail('the landing page does not list ' + b.file + ' with its pages and its date');
-  if (+line[1] !== b.pages || line[2] !== inWords(b.date)) fail('the landing page gives ' + b.file + ' ' + line[1] + ' pages and ' + line[2] + ', and the index ' + b.pages + ' and ' + inWords(b.date));
+  if (line[1] !== label) fail('the landing page calls ' + b.file + ' "' + line[1] + '", and its place is "' + label + '"');
+  if (+line[2] !== b.pages || line[3] !== inWords(b.date)) fail('the landing page gives ' + b.file + ' ' + line[2] + ' pages and ' + line[3] + ', and the index ' + b.pages + ' and ' + inWords(b.date));
 }
 function inBooklet(where, d) {
-  const b = index.booklets[d.block + '.' + d.floor];
-  if (!b) fail(where + ': its floor has no booklet in the index');
-  if (d.at[1] > b.pages) fail(where + ': page ' + d.at[1] + ' of a booklet of ' + b.pages + ' pages');
+  const its = Object.values(index.booklets).filter(b => P.isSet(d.code) ? b.problems.includes(d.code) : b.units.includes(P.section(d.code)));
+  if (its.length !== 1) fail(where + ': it is in ' + its.length + ' booklets of the index');
+  if (d.at[1] > its[0].pages) fail(where + ': page ' + d.at[1] + ' of a booklet of ' + its[0].pages + ' pages');
 }
-const scope = /<p class="scope">(\d+) of the (\d+) units/.exec(landingPage);
-if (!scope || +scope[1] !== index.open.length || +scope[2] !== index.flats.length) fail('the landing page says "' + (scope ? scope[0].replace(/<[^>]*>/, '') : 'nothing') + '" of what is ready, and ' + index.open.length + ' of ' + index.flats.length + ' flats are open');
+const scope = /<p class="scope">(\d+) of the (\d+) units of the course are here, with (\d+) problem sets/.exec(landingPage), ready = [index.open.length, index.flats.length, (index.parties || []).length];
+if (!scope || !same(scope.slice(1).map(Number), ready)) fail('the landing page says "' + (scope ? scope[0].replace(/<[^>]*>/, '') : 'nothing') + '" of what is ready, and ' + ready[0] + ' of ' + ready[1] + ' units and ' + ready[2] + ' problem sets are open');
 
-// ---------- 2. the flats ----------
+// ---------- 2. the units ----------
 for (const o of index.open) {
   const file = o.door.toLowerCase();
   const d = read('site/data/' + file + '.json'), map = read('blueprint/maps/' + file + '.json'), f = flats.find(x => x.code === o.code);
   const at = o.code;
-  if (!f || f.door !== o.door) fail(at + ': not a flat of the blueprint');
-  if (d.v !== 1 || d.kind !== 'flat') fail(at + ': not a flat of version 1');
+  if (!f || f.door !== o.door) fail(at + ': not a unit of the blueprint');
+  if (d.v !== 1 || d.kind !== 'flat') fail(at + ': not the data of a unit, version 1');
   for (const [k, v] of [['code', map.code], ['door', map.door], ['title', map.title], ['level', map.level], ['pages', map.pages], ['goals', map.goals], ['can', map.can], ['block', f.block], ['floor', f.floor], ['flat', f.flat]])
     if (!same(d[k], v)) fail(at + ': ' + k + ' is ' + JSON.stringify(d[k]) + ', and the plan says ' + JSON.stringify(v));
   if (d.stairs.length !== map.questions.length) fail(at + ': ' + d.stairs.length + ' questions, and the plan has ' + map.questions.length);
-  // where the flat stands in its floor's booklet, counted as the foot of each page counts
+  // where the unit stands in its booklet, counted as the foot of each page counts
   if (!Array.isArray(d.at) || d.at[1] - d.at[0] + 1 !== map.pages || !(d.at[0] >= 1)) fail(at + ': it stands on pages ' + JSON.stringify(d.at) + ', and the plan gives it ' + map.pages);
   inBooklet(at, d);
   let page = d.at[0];
@@ -357,7 +419,7 @@ for (const o of index.open) {
     if (!formNames.includes(q.form)) fail(qat + ': no form is called ' + q.form);
     if (!(q.page >= page && q.page <= d.at[1])) fail(qat + ': page ' + q.page + ' is out of order');
     page = q.page;
-    if (!q.can.length || q.can.some(c => !(c >= 0 && c < d.can.length))) fail(qat + ': it names no goal of the flat');
+    if (!q.can.length || q.can.some(c => !(c >= 0 && c < d.can.length))) fail(qat + ': it names no goal of the unit');
     // a question for one goal: every part is for it. A question for more: each part says which
     const partGoals = q.parts.map(p => p.can);
     if (partGoals.some(Boolean) ? partGoals.some(g => !Array.isArray(g) || !g.length) || !same([...new Set(partGoals.flat())].sort(), q.can) : q.can.length !== 1) fail(qat + ': its parts are for the goals ' + JSON.stringify(partGoals) + ', and the question is for ' + JSON.stringify(q.can));
@@ -372,40 +434,41 @@ for (const o of index.open) {
   const sum = { stairs: map.questions.reduce((n, q) => n + q.marks, 0), doors: map.doors.reduce((n, x) => n + x.marks, 0), letters: map.letters.reduce((n, x) => n + x.marks, 0) };
   sum.flat = sum.stairs + sum.doors + sum.letters;
   if (!same(d.marks, sum)) fail(at + ': the marks ' + JSON.stringify(d.marks) + ' are not the plan\'s ' + JSON.stringify(sum));
-  if (!same(o.marks, sum)) fail(at + ': index.json has other marks than the flat');
+  if (!same(o.marks, sum)) fail(at + ': index.json has other marks than the unit');
   const last = !flats.some(x => x.block === f.block && x.floor === f.floor && x.flat === f.flat + 1);
-  const nextWant = last ? f.block + '.' + f.floor : f.block + '.' + f.floor + '.' + (f.flat + 1);   // the next flat, or the floor's party after its last flat
-  if (d.next !== nextWant) fail(at + ': the next door is ' + d.next + ', not ' + nextWant);
-  // the last flat for SL and HL, with a flat for HL only after it: an SL learner goes on with the SL questions of the review,
-  // if the site has its page. A sample flat stands on a floor whose review is not open yet
+  const nextWant = last ? f.block + '.' + f.floor : f.block + '.' + f.floor + '.' + (f.flat + 1);   // the next unit of the level, or the problem set of the level after its last one
+  if (d.next !== nextWant) fail(at + ': the next one is ' + d.next + ', not ' + nextWant);
+  // the last unit for SL and HL, with a unit for HL only after it: an SL learner goes on with the SL questions of the problem
+  // set, if the site has its page. A unit may be open while the problem set of its level is not
   const after = flats.find(x => x.code === nextWant), reviewPlan = 'blueprint/parties/' + f.block.toLowerCase() + '-' + String(f.floor).padStart(2, '0') + '.json';
   const fork = !f.hl && after && after.hl && (index.parties || []).some(p => p.code === f.block + '.' + f.floor);
-  if (!!d.sl !== !!fork) fail(at + ': sl is ' + JSON.stringify(d.sl) + ', and the next flat is ' + (fork ? '' : 'not ') + 'the first for HL only');
+  if (!!d.sl !== !!fork) fail(at + ': sl is ' + JSON.stringify(d.sl) + ', and the next unit is ' + (fork ? '' : 'not ') + 'the first for HL only');
   if (fork) {
     const review = read(reviewPlan), qs = review.questions.filter(q => q.sl).map(q => q.q);
-    if (!same(d.sl, { code: review.code, from: qs[0], to: qs[qs.length - 1] })) fail(at + ': sl is ' + JSON.stringify(d.sl) + ', and the SL questions of the review are ' + qs.join(', '));
+    if (!same(d.sl, { code: review.code, from: qs[0], to: qs[qs.length - 1] })) fail(at + ': sl is ' + JSON.stringify(d.sl) + ', and the SL questions of the problem set are ' + qs.join(', '));
   }
   console.log(`${o.code} ${d.title}: ${d.stairs.length} questions, ${d.doors.length} doors, ${d.letters.length} letters, marks ${sum.stairs} + ${sum.doors} + ${sum.letters} = ${sum.flat}`);
 }
 
-// ---------- 3. the parties ----------
+// ---------- 3. the problem sets ----------
 for (const p of (index.parties || [])) {
   const file = p.door.toLowerCase();
   const d = read('site/data/' + file + '.json'), plan = read('blueprint/parties/' + file + '.json');
-  const at = 'party ' + p.code;
+  const at = 'problem set ' + p.code;
   const [pBlock, pFloor] = p.code.split('.');
   const ofFloor = flats.filter(f => f.code.startsWith(p.code + '.')).map(f => f.code);
-  // a top floor with one flat has nothing to mix: its party is the mixed review of the whole block, with a window for each floor
+  // the last level of a block mixes nothing when it has one unit: its set is the mixed review of the whole block, with a window for each level
   const whole = ofFloor.length === 1 && !flats.some(f => f.block === pBlock && f.floor > +pFloor);
   const onFloor = whole ? flats.filter(f => f.block === pBlock).map(f => f.code) : ofFloor;
-  if (d.v !== 1 || d.kind !== 'party') fail(at + ': not a party of version 1');
-  if (d.whole !== (whole ? true : undefined) || p.whole !== (whole ? true : undefined)) fail(at + ': whole is ' + JSON.stringify(d.whole) + ' in its data and ' + JSON.stringify(p.whole) + ' in the index, and the estate says ' + whole);
-  if (!same(d.flats, onFloor) || !same(p.flats, onFloor)) fail(at + ': its flats are not the flats of the ' + (whole ? 'block' : 'floor'));
-  onFloor.forEach(c => { if (!index.open.some(o => o.code === c)) fail(at + ': flat ' + c + ' is not open, so its window could never be visited'); });
-  if (whole) {   // every floor of the block has a mark that comes from that floor alone, so that its window can go dark by itself
+  if (d.v !== 1 || d.kind !== 'party') fail(at + ': not the data of a problem set, version 1');
+  if (d.whole !== (whole ? true : undefined) || p.whole !== (whole ? true : undefined)) fail(at + ': whole is ' + JSON.stringify(d.whole) + ' in its data and ' + JSON.stringify(p.whole) + ' in the index, and the blueprint says ' + whole);
+  if (!same(d.flats, onFloor) || !same(p.flats, onFloor)) fail(at + ': its units are not the units of the ' + (whole ? 'block' : 'level'));
+  if (P.whole(p.code) !== (whole && !!P.building(p.code).no)) fail(at + ': site/places.js calls it ' + P.setName(p.code));
+  onFloor.forEach(c => { if (!index.open.some(o => o.code === c)) fail(at + ': unit ' + c + ' is not open, so its window could never be visited'); });
+  if (whole) {   // every level of the block has a mark that comes from that level alone, so that its window can go dark by itself
     const floorOf = c => c.split('.').slice(0, 2).join('.');
     [...new Set(onFloor.map(floorOf))].forEach(fl => {
-      if (!d.questions.some(q => q.parts.some(part => part.mk.some(mk => mk.src.every(c => floorOf(c) === fl))))) fail(at + ': no mark comes from floor ' + fl + ' alone');
+      if (!d.questions.some(q => q.parts.some(part => part.mk.some(mk => mk.src.every(c => floorOf(c) === fl))))) fail(at + ': no mark comes from level ' + fl + ' alone');
     });
   }
   for (const [k, v] of [['code', plan.code], ['door', plan.door], ['title', plan.title], ['pages', plan.pages], ['time', plan.time], ['boxes', plan.box_totals]]) if (!same(d[k], v)) fail(at + ': ' + k + ' is ' + JSON.stringify(d[k]) + ', and the plan says ' + JSON.stringify(v));
@@ -815,7 +878,7 @@ const CHART = require(path.join(books, 'site', 'chart.js'));
     if (!refused) fail('site/uml.js takes ' + what + ' for a picture that it can draw');
   });
   if (!same(UML.pieces('Cabinet(block : String, padsYear : int)'), ['Cabinet(block : String,', 'padsYear : int)']) || !same(UML.pieces('changePads(year : int) : void'), ['changePads(year : int)', ': void']) || !same(UML.pieces('coins : int'), ['coins : int'])) fail('site/uml.js: a long line is not cut into the pieces that stay whole');
-  console.log(`site/uml.js draws the class boxes that the pages print and reads their lines as code/uml_model.py writes them: ${seen.lines} lines of ${seen.boxes} boxes in ${seen.files} flats of Blk B3, and ${seen.refused} planted mistakes refused · ${seen.diagrams} diagrams of several classes with ${seen.links} lines between their boxes`);
+  console.log(`site/uml.js draws the class boxes that the pages print and reads their lines as code/uml_model.py writes them: ${seen.lines} lines of ${seen.boxes} boxes in ${seen.files} units of Blk 6, and ${seen.refused} planted mistakes refused · ${seen.diagrams} diagrams of several classes with ${seen.links} lines between their boxes`);
 }
 
 // ---------- 9. site/gates.js against code/logic_model.py and the printed pages ----------
@@ -1019,7 +1082,7 @@ for (const code of FRESH.flats().filter(c => !ONLY.length || ONLY.includes(c))) 
       });
       strings(q, []).forEach(t => {
         const hole = javas.has(t) ? /undefined|NaN|\[object|Infinity/ : /undefined|NaN|\[object|null|Infinity/;
-        if (hole.test(t.replace(/= null;/g, '').replace(/`[^`]*`/g, code => code.replace(/null/g, '')))) fail(at + ': the text "' + t + '" has a hole in it');
+        if (hole.test(t.replace(/= null;/g, '').replace(/\bnull (law|\(or domination\))/g, '').replace(/`[^`]*`/g, code => code.replace(/null/g, '')))) fail(at + ': the text "' + t + '" has a hole in it');
       });
       const fields = [];
       q.parts.forEach(p => p.mk.forEach(mk => mk.f.forEach(f => fields.push(f))));
@@ -1043,6 +1106,10 @@ for (const code of FRESH.flats().filter(c => !ONLY.length || ONLY.includes(c))) 
       else if (typeof w === 'string') { if (f.k !== 'pick' || f.a.length !== 1 || f.o[f.a[0]] !== w) no(); }
       else if (Array.isArray(w)) { if (f.k !== 'seq' || f.set || !same(f.a, w)) no(); }
       else if (w.set) { if (f.k !== 'seq' || !f.set || !same(f.a.slice().sort(), w.set.map(String).sort())) no(); }   // a row whose order does not count
+      else if (w.rule) {   // a typed rule of logic: what it gives in every row of its truth table, and what it may be made of
+        const b = f.bool || { vars: '' };
+        if (f.k !== 'text' || b.vars !== w.vars || !same(GATES.column(f.a[0], b.vars), w.rule) || b.most !== w.most || !same(b.only, w.only)) no();
+      }
       else if (w.text) {   // every form of the answer that the page takes, and whether capital letters and spaces count
         const form = w.exact ? pageExact : w.code ? pageCode : pageText;
         if (f.k !== 'text' || !!f.exact !== !!w.exact || !!f.code !== !!w.code || !same(f.a.slice().sort(), w.text.map(form).sort())) no();
@@ -1063,7 +1130,8 @@ for (const code of FRESH.flats().filter(c => !ONLY.length || ONLY.includes(c))) 
     });
   });
 }
-console.log(`site/fresh.js agrees with the printed code: ${freshCount.questions} fresh questions of ${freshCount.kinds} kinds in ${freshCount.flats} flats, ${freshCount.blanks} blanks (${freshCount.own} rows of the learner's own), each answered again by tools/fresh_answers.py`);
-console.log(`All the site's data agrees with the plans: ${index.open.length} flats, ${(index.parties || []).length} ${(index.parties || []).length === 1 ? 'party' : 'parties'}, ${marking.blanks} blanks (${marking.picks} choices, ${marking.owns} rows of the learner's own), ${marking.points} points, ${marking.traps} traps.` +
+if (stale.size) fail(stale.size + ' texts name a place that the estate does not have:\n  ' + [...stale.values()].slice(0, 12).join('\n  '));
+console.log(`site/fresh.js agrees with the printed code: ${freshCount.questions} fresh questions of ${freshCount.kinds} kinds in ${freshCount.flats} units, ${freshCount.blanks} blanks (${freshCount.own} rows of the learner's own), each answered again by tools/fresh_answers.py`);
+console.log(`All the site's data agrees with the plans: ${index.open.length} units, ${(index.parties || []).length} problem sets, ${marking.blanks} blanks (${marking.picks} choices, ${marking.owns} rows of the learner's own), ${marking.points} points, ${marking.traps} traps.` +
   (count.umlBlocks ? ` Class diagrams: ${count.umlBlocks} blocks (${count.classes} class boxes, ${count.objects} objects, ${count.names} pictures of names and objects, ${count.lines} single lines, ${count.diagrams} diagrams of several classes), and ${count.umlLines} typed lines of a class box.` : '') +
   (count.logicBlocks || count.expressions ? ` Logic: ${count.logicPictures} pictures and tables in ${count.logicBlocks} blocks, and ${count.expressions} typed expressions.` : ''));

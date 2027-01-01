@@ -1,4 +1,4 @@
-// Blk B3 #01-04: defining classes and creating objects. Its plan is blueprint/maps/b3-0104.json, and its listings,
+// Blk 6 #01-04: defining classes and creating objects. Its plan is blueprint/maps/b3-0104.json, and its listings,
 // its class boxes and the numbers of its worked morning come from code/make_b3_0104_data.py, which runs the printed code.
 #import "../flat.typ": *
 #import "../uml.typ": class-box, object-box, names-and-objects, member
@@ -389,12 +389,12 @@ Write four secret statements for the pony: coins and ticks, in an order of your 
 #grid(columns: (1fr, 80mm), column-gutter: 7mm, align: (left + top, left + top),
   {
     set list(marker: tick-box, body-indent: 6pt, spacing: 0.75em)
-    [- I marked the stairs with the answers on the site, door code #text(font: "Fira Mono", size: 8.6pt, weight: 700, F.door).
+    [- I marked the stairs with the answers on the site, code #text(font: "Fira Mono", size: 8.6pt, weight: 700, F.code).
      - I played three rides with friends: each of us kept our own `left` and `coins`.
      - Of my three guesses, #blank(w: 8mm) were right.]
     v(1.6mm)
     grid(columns: (auto, auto, 1fr), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 18mm, h: 15mm), chop(F.door, r: 11.6mm),
+      window(F.no, w: 18mm, h: 15mm), chop(F.code, r: 11.6mm),
       text(size: 9pt)[*Colour your window*, here and on the block at the front. Then get the chop. \ Date #blank(w: 24mm)])
   },
   {
@@ -413,7 +413,7 @@ Write four secret statements for the pony: coins and ticks, in an order of your 
 ]
 
 #let key = keyplan(
-  doors-note: [The other five doors open at the other flats of this floor.],
+  doors-note: [The other five doors open at the other flats of this level.],
   side: {
     kp([Time], [two lessons and one homework])[
       + Lesson 1: Agak-agak, both examples, Landings 1 and 2.

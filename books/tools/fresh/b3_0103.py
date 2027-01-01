@@ -29,7 +29,7 @@ def chairs(spec):
     return [[str(x) for x in middle[0]], middle[1], [str(x) for x in end[0]], end[1], space[f"chair{spec['box']}"].coins]
 
 
-CART = PARTY['py_cart']                          # the class of the floor's block party
+CART = PARTY['py_cart']                          # the class of the problem set of this level
 
 
 def cart(spec):

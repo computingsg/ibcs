@@ -1,7 +1,7 @@
 """The answers to the fresh questions of flat B3.2.3 (site/fresh/b3-0203.js), worked out again from the printed code.
 
 Nothing here reads the script. Each function gets the spec of a question, builds the program that the question shows
-from the printed class `Machine`, the other classes of the floor and the lines of the spec, runs it, and returns what
+from the printed class `Machine`, the other classes of the level and the lines of the spec, runs it, and returns what
 each blank holds, in the order of the blanks (see tools/fresh_answers.py). What Java says about a line is worked out
 here from the printed Java of `Machine`. The real compiler was asked too, for every line and every program."""
 import functools
@@ -17,7 +17,7 @@ import b3_02_classes as FLOOR
 G = printed.gen('b3-0203')
 HEAD, KINDS_PY = FLOOR.HEAD_PY['abstract'], FLOOR.PY['abstract']
 MACHINE = HEAD + KINDS_PY['Machine']
-assert G['py_machine'] == MACHINE, 'the flat prints the abstract class of the floor'
+assert G['py_machine'] == MACHINE, 'the flat prints the abstract class of the level'
 JAVA = '\n'.join(G['jv_machine'])
 JAVA_METHODS = set(re.findall(r'^    public (?:abstract )?\w+ (\w+)\(', JAVA, re.M))
 JAVA_EMPTY = set(re.findall(r'^    public abstract \w+ (\w+)\(', JAVA, re.M))

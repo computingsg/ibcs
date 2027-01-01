@@ -1,4 +1,4 @@
-// Blk A1 #01-03: CPU vs GPU. Its plan is blueprint/maps/a1-0103.json, and its numbers come from
+// Blk 1 #01-03: CPU vs GPU. Its plan is blueprint/maps/a1-0103.json, and its numbers come from
 // code/make_a1_0103_data.py, which plays every job of the pages on a clock with code/teams.py.
 #import "../flat.typ": *
 #let (F, opener, land, Q, K, M, can-table, next-door-line, flat-pages, keyplan, kp) = kit("A1.1.3")
@@ -283,8 +283,8 @@ One stamp now? Take a champion. At #D.tie wristbands the teams tie. For thousand
     M("A1.1.2")[Many video files store a frame as what has changed since the frame before. To get all the frames back: flags or a tower? #blank(w: 14mm)]
     v(1.5mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 13.5mm, h: 11mm), chop(F.door, r: 8.8mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 13.5mm, h: 11mm), chop(F.code, r: 8.8mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(1mm)
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
   })
@@ -310,7 +310,7 @@ One stamp now? Take a champion. At #D.tie wristbands the teams tie. For thousand
 ]
 
 #let key = keyplan(
-  doors-note: [The other eight open in the flats beside this one. The floor shows all ten.],
+  doors-note: [The other eight open in the flats beside this one. The level shows all ten.],
   side: {
     kp([Time], [half a lesson and one homework])[
       + Lesson: the first page and Landings 1 and 2.

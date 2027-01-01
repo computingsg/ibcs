@@ -1,4 +1,4 @@
-// Blk B1 #01-01: writing a problem specification. Its plan is blueprint/maps/b1-0101.json. The flat has no code.
+// Playground 1: writing a problem specification. Its plan is blueprint/maps/b1-0101.json. The unit has no code.
 // Every number on its pages comes from code/make_b1_0101_data.py, which works it out from code/trolley_model.py.
 #import "../flat.typ": *
 #let (F, opener, land, Q, K, M, can-table, next-door-line, flat-pages, keyplan, kp) = kit("B1.1.1", compact: true)
@@ -36,7 +36,7 @@
 #let count-chart = block(width: 100%, above: 0pt, {
   cond([COUNTED AT 07:00], weight: 700, size: 7pt, track: 0.07em)
   h(1fr)
-  text(size: 7.6pt, fill: soft-ink)[trolleys, Blk B1]
+  text(size: 7.6pt, fill: soft-ink)[trolleys, Blk 15]
   v(-1.2mm)
   line(length: 100%, stroke: 0.6pt + ink)
   v(-0.6mm)
@@ -57,8 +57,8 @@
 #let W = D.worked
 #assert(W.mornings == 14 and W.least == 3 and W.most == 9 and W.average == 6, message: "the card says 14 mornings, between 3 and 9, 6 on average")
 #assert(D.limit_text == "$2,000" and D.goal == 2 and D.quick == 30 and D.count_low == 1 and D.count_high == 40, message: "the card's limit, goal, time and range")
-#assert(D.blocks == ("A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4"), message: "the card names the eight blocks")
-#assert(D.turn.len() == 7 and D.q1.B3.len() == 7 and D.q1.B4.len() == 7 and D.q1.B4.at(6) == 13, message: "a week of counts, and thirteen on Sunday")
+#assert(D.blocks == ("11", "12", "13", "14", "15", "16", "17", "18"), message: "the card names the eight blocks")
+#assert(D.turn.len() == 7 and D.q1.at("17").len() == 7 and D.q1.at("18").len() == 7 and D.q1.at("18").at(6) == 13, message: "a week of counts, and thirteen on Sunday")
 #assert(D.ideas.len() == 6 and D.tight_text == "$200" and D.trolleys == 60, message: "question 4 has six ideas and a tighter limit")
 #assert(D.overnight.len() == 5 and D.list_at == "06:00", message: "question 5: five reports, and a list at 06:00")
 #assert(D.trial.len() == 7, message: "question 7: one week of the trial")
@@ -69,9 +69,9 @@
 #let pages = flat-pages[
 #opener(
   before: (),
-  story: [No flat comes before this one. The site follows a canteen's lunch queue, in lesson B1.1.1.],
+  story: [This is the first unit. The site follows a canteen's lunch queue, in lesson B1.1.1.],
   side: { v(3mm); count-chart },
-  agak: [In #D.chain.year one supermarket chain in Singapore lost about #D.chain_trolleys_text trolleys. Replacing, repairing and fetching them cost more than #D.chain_cost_text. This morning, in the chat of Blk B1:
+  agak: [In #D.chain.year one supermarket chain in Singapore lost about #D.chain_trolleys_text trolleys. Replacing, repairing and fetching them cost more than #D.chain_cost_text. This morning, in the chat of Blk 15:
     #bubble[#who[06:41 #h(2pt) \#07-02] \ Trolleys EVERYWHERE again!! Some people are so inconsiderate. The shop should just chain them up.]
     A neighbour counted instead: the bars show #W.mornings mornings at 07:00.
 
@@ -89,16 +89,16 @@
 
 #sec([Like this], [from a grumble to a card], note: [The numbers in circles are the six parts.])
 A grumble is not a problem statement. This one has no number (“everywhere”), it blames (“inconsiderate”), and it has already chosen a solution (“chain them up”). The count gives part 1 of the card its numbers. A program cannot stop anyone from taking a trolley. It can tell the driver of the shop's van where the trolleys are. Parts 2 to 6 say what such a program must do, and how anyone will know that it worked. Nobody has designed anything yet.
-#card([PROBLEM SPECIFICATION #h(4pt)·#h(4pt) TROLLEYS AT BLK B1],
-  [At 07:00 on #W.mornings mornings in November 2026, between #W.least and #W.most trolleys stood at the void deck of Blk B1, #W.average on average. They narrow the ramp until the shop's van comes at 08:00. The driver does not know which blocks have trolleys, so the van passes all #D.blocks.len() blocks.],
+#card([PROBLEM SPECIFICATION #h(4pt)·#h(4pt) TROLLEYS AT BLK 15],
+  [At 07:00 on #W.mornings mornings in November 2026, between #W.least and #W.most trolleys, #W.average on average, stood at the void deck of Blk 15. They narrow the ramp until the shop's van comes at 08:00. The driver does not know which blocks have trolleys, so the van passes all #D.blocks.len().],
   [Constraints: the shop pays at most #D.limit_text in the first year. A customer who returns a trolley has nothing extra to do. No personal data is kept. Limitation: it will not stop anyone from taking a trolley.],
-  [Objective: trolleys go back sooner. Goal: by #D.goal_by, at most #D.goal trolleys at Blk B1 at 07:00, on average over 14 mornings.],
+  [Objective: trolleys go back sooner. Goal: by #D.goal_by, at most #D.goal trolleys at Blk 15 at 07:00, on average over 14 mornings.],
   [A report has four inputs. `block`: one of #D.blocks.join(", "). `count`: a whole number from #D.count_low to #D.count_high. `date`: #k("YYYY-MM-DD"). `time`: #k("HH:MM"), on the 24-hour clock.],
   [For the driver at 06:00: a list of the blocks with trolleys, the most trolleys first. For the shop on Mondays: a chart of last week's counts.],
   [Effective: the goal is met. Usable: a new user sends a report in under #D.quick seconds. Accurate: the list is right, give or take 1 trolley a block.])
 
 #page-end()
-#tint-note([Your turn])[The chat of Blk B2 says: “The shop NEVER fetches its trolleys. So lazy!” A resident counts at 07:00 for a week: #D.turn.map(str).join(", "). Finish the statement. “At 07:00 on #blank(w: 9mm) mornings, between #blank(w: 9mm) and #blank(w: 9mm) trolleys stood at the void deck of Blk B2, #blank(w: 9mm) on average.” The word of blame in the grumble: #blank(w: 18mm)]
+#tint-note([Your turn])[The chat of Blk 16 says: “The shop NEVER fetches its trolleys. So lazy!” A resident counts at 07:00 for a week: #D.turn.map(str).join(", "). Finish the statement. “At 07:00 on #blank(w: 9mm) mornings, between #blank(w: 9mm) and #blank(w: 9mm) trolleys, #blank(w: 9mm) on average, stood at the void deck of Blk 16.” The word of blame in the grumble: #blank(w: 18mm)]
 
 #sec([Die die must know], [three facts and five words])
 #grid(columns: (1fr, 1fr, 1fr), column-gutter: 4mm,
@@ -116,11 +116,11 @@ A grumble is not a problem statement. This one has no number (“everywhere”),
   #block(width: 100%, above: 0.6em, below: 0.3em, breakable: false, {
     set text(size: 9.4pt)
     ruled((16mm,) + (7.6mm,) * 7 + (1fr, 1fr, 1.5fr, 1.5fr), ([], ..("M", "T", "W", "T", "F", "S", "S").map(d => [#d]), [total], [average], [most on one morning], [mornings with none]),
-      ([Blk B3], ..D.q1.B3.map(n => [#n]), [], [], [], [],
-       [Blk B4], ..D.q1.B4.map(n => [#n]), [], [], [], []), row-h: 6mm)
+      ([Blk 17], ..D.q1.at("17").map(n => [#n]), [], [], [], [],
+       [Blk 18], ..D.q1.at("18").map(n => [#n]), [], [], [], []), row-h: 6mm)
   })
   #part("a", m: 2)[Fill in the last four columns for each block.]
-  #part("b", m: 1)[Finish the statement for Blk B4. “On #blank(w: 9mm) mornings out of 7, no trolley stood at the void deck. On Sunday morning there were #blank(w: 9mm).”]
+  #part("b", m: 1)[Finish the statement for Blk 18. “On #blank(w: 9mm) mornings out of 7, no trolley stood at the void deck. On Sunday morning there were #blank(w: 9mm).”]
   #part("c", m: 1)[The shop can send an early van on one morning a week. Which block does it help most, and on which morning? #blank(w: 44mm)]
 ]
 #Q(2, parts: true)[
@@ -198,7 +198,7 @@ A grumble is not a problem statement. This one has no number (“everywhere”),
   #part("b", m: 1)[One row has no tick. To make that output, the card needs #blank(w: 52mm)]
 ]
 #Q(7, parts: true)[
-  Idea A is tried for one week. The counts at Blk B1 at 07:00 are #D.trial.map(str).join(", "). Before the trial the average was #W.average. Five people have each written what “it worked” means.
+  Idea A is tried for one week. The counts at Blk 15 at 07:00 are #D.trial.map(str).join(", "). Before the trial the average was #W.average. Five people have each written what “it worked” means.
   #block(width: 100%, above: 0.6em, below: 0.3em, breakable: false, {
     set text(size: 9.4pt)
     ruled((7mm, 1fr, 15mm, 19mm, 40mm), ([], [“It worked” means], [met], [not met], [the counts cannot tell]),
@@ -213,7 +213,7 @@ A grumble is not a problem statement. This one has no number (“everywhere”),
 ]
 #land(3)
 #Q(8, parts: true)[
-  The plate in the lift of Blk B1 says: #D.lift.persons persons, #D.lift.limit kg. Twice a second, a sensor under the floor sends the load: a whole number of kilograms from 0 to 2,000. Above #D.lift.limit kg, a buzzer sounds, a sign shows OVERLOAD and the doors stay open. Nobody types anything.
+  The plate in the lift of Blk 15 says: #D.lift.persons persons, #D.lift.limit kg. Twice a second, a sensor under the floor sends the load: a whole number of kilograms from 0 to 2,000. Above #D.lift.limit kg, a buzzer sounds, a sign shows OVERLOAD and the doors stay open. Nobody types anything.
   #block(width: 100%, above: 0.6em, below: 0.3em, breakable: false, {
     set text(size: 9.4pt)
     ruled((22mm, 1fr, 1fr, 1.3fr, 1.3fr), ([input], [type], [unit], [range], [how often]),
@@ -232,7 +232,7 @@ A grumble is not a problem statement. This one has no number (“everywhere”),
 
 #page-end()
 #Q(10, parts: true)[
-  A koel calls loudly beside Blk B1, from dawn. The bird is protected by law. Town councils can prune trees near homes, so that koels roost elsewhere. Three requests reach the chat.
+  A koel calls loudly beside Blk 15, from dawn. The bird is protected by law. Town councils can prune trees near homes, so that koels roost elsewhere. Three requests reach the chat.
   #block(width: 100%, above: 0.6em, below: 0.3em, breakable: false, {
     set text(size: 9.4pt)
     ruled((7mm, 1fr, 30mm, 30mm), ([], [the request], [a program can], [a program cannot]),
@@ -260,8 +260,8 @@ Your question is a grumble about your school or your block, typed as in a chat. 
 #page-end()
 #sec([Knock next door], [other points of view], note: [The same trolleys look different from each flat. Knock on at least two doors.])
 #K(4)[An uncle with bad knees wheels 10 kg of rice home in a trolley and takes the trolley back the next morning. The card has no line for him. Write a constraint that keeps him in mind. Which idea of question 4 is hardest on him? #blank(w: 9mm)][#ln(1)]
-#K(5)[The chain of page 1 paid more than #D.chain_cost_text for about #D.chain_trolleys_text trolleys: more than \$#blank(w: 14mm) for each one. The shop of Blk B1 loses #D.shop_loses trolleys a year. At that price it loses more than \$#blank(w: 16mm) a year. Why might rule 1 of its card stop at #D.limit_text?][#ln(1)]
-#K(7)[The chain of page 1 gave up two inventions. Registering by a code before taking a trolley bothered the many customers who bring trolleys back. Wheels that lock at the shop's edge had their sensors damaged. For each, write a line that its specification needed.][#ln(2)]
+#K(5)[The chain of #D.chain.year paid more than #D.chain_cost_text for about #D.chain_trolleys_text trolleys: more than \$#blank(w: 14mm) for each one. The shop of Blk 15 loses #D.shop_loses trolleys a year. At that price it loses more than \$#blank(w: 16mm) a year. Why might rule 1 of its card stop at #D.limit_text?][#ln(1)]
+#K(7)[The same chain gave up two inventions. Registering by a code before taking a trolley bothered the many customers who bring trolleys back. Wheels that lock at the shop's edge had their sensors damaged. For each, write a line that its specification needed.][#ln(2)]
 
 #grid(columns: (1fr, 78mm), column-gutter: 7mm, align: (left + top, left + top),
   {
@@ -282,12 +282,12 @@ Your question is a grumble about your school or your block, typed as in a chat. 
   })
 #grid(columns: (1fr, 78mm), column-gutter: 7mm, align: (left + top, left + top),
   {
-    sec([Letterbox], [mail from other flats])
-    M("B2.1.3")[The booking form of \#01-03 was told “10 pax”. Which part of a card says how a count must look? Part #blank(w: 9mm)]
+    sec([Letterbox], [mail from the flats])
+    M("B2.1.3")[The booking form there was told “10 pax”. Which part of a card says how a count must look? #box[Part #blank(w: 9mm)]]
     v(1.2mm)
-    M("B2.3.4")[`plural` of \#03-04 takes a count and a word, and returns text. Its parameters match part #blank(w: 9mm) of a card, and its return value part #blank(w: 9mm).]
+    M("B2.3.4")[There, `plural` takes a count and a word, and returns text. Its parameters match part #blank(w: 9mm) of a card, and its return value part #blank(w: 9mm).]
     v(1.2mm)
-    M("B2.4.1")[The sign-up app of \#04-01 was tested with 8 households, then used by a town. It crawled. Which of the five words was not tested at that size? #blank(w: 24mm)]
+    M("B2.4.1")[The sign-up app there was tested with 8 households, then used by a town. It crawled. Which of the five words was not tested at that size? #blank(w: 24mm)]
   },
   {
     sec([Double confirm], [before you move on])
@@ -296,16 +296,16 @@ Your question is a grumble about your school or your block, typed as in a chat. 
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
     v(1mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 15mm, h: 12.5mm), chop(F.door, r: 9.6mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 15mm, h: 12.5mm), chop(F.code, r: 9.6mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
   })
 
 #v(1fr)
-#next-door-line[Next door, the problem is cut into pieces.]
+#next-door-line[There, the problem is cut into pieces.]
 ]
 
 #let key = keyplan(
-  doors-note: [The other seven doors open at \#01-02, \#01-03 and \#01-04.],
+  doors-note: [The other seven doors open at Playground 2, 3 and 4.],
   side: {
     kp([Time], [one lesson and one homework])[
       + Lesson: Agak-agak, the card and Landing 1.
@@ -313,6 +313,6 @@ Your question is a grumble about your school or your block, typed as in a chat. 
       + Next lesson, 20 minutes: Landing 4 against the clock, then two doors.
     ]
     kp([Play it out], [before the card])[A week before the lesson, the class counts one thing at school on five mornings: bags left in the corridor, or lights left on in empty rooms. The lesson starts from their own row of numbers and their own grumble.]
-    kp([Two speeds], [same flat])[*More time:* fill in a blank card for the class's own count, one part at a time, in pairs. \ *Flying:* swap cards with another pair and play the gecko. Bite one piece off three lines, and let the owners find what each line has lost.]
+    kp([Two speeds], [same unit])[*More time:* fill in a blank card for the class's own count, one part at a time, in pairs. \ *Flying:* swap cards with another pair and play the gecko. Bite one piece off three lines, and let the owners find what each line has lost.]
     kp([Sources], [for the facts])[#text(size: 8.4pt, F.map.facts.map(x => x.source).dedup().join([ #h(2pt)·#h(2pt) ]))]
   })

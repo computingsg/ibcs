@@ -1,7 +1,7 @@
-// Blk B2, floor 03: the block party, the mixed review of the floor (syllabus B2.3.1 to B2.3.4).
+// Blk 5, Level 3: the problem set, the mixed review of the level (syllabus B2.3.1 to B2.3.4).
 // The ring, the listings and the lists come from ../gen/b2-03-party.json, which
 // ../../code/make_b2_03_party_data.py writes by running the code. Answers are not kept here.
-// No question says which flat it comes from: the door numbers of this floor stand only beside the windows.
+// No question says which flat it comes from: the numbers of the flats stand only beside the windows.
 #import "../flat.typ": *
 #let (P, title-block, Q, party-pages, windows, qr, next-floor, key, kp) = party("B2.3")
 #let D = json("../gen/b2-03-party.json")
@@ -55,7 +55,7 @@
 #let pages = party-pages[
 #title-block()
 #grid(columns: (1fr, 52mm), column-gutter: 7mm, align: (left + top, left + horizon),
-  [*At the block party, six neighbours stand in a ring and pass a parcel while the music plays. When the music stops, the player who holds the parcel is out.* The parcel starts at position 0 and moves on by one player every second. After each round the ring closes up. The players keep their order and are numbered from 0 again, and the parcel goes back to position 0. The last player in the ring keeps it. The questions mix the flats of this floor, and none says which flat it is from.],
+  [*At the block party, six neighbours stand in a ring and pass a parcel while the music plays. When the music stops, the player who holds the parcel is out.* The parcel starts at position 0 and moves on by one player every second. After each round the ring closes up. The players keep their order and are numbered from 0 again, and the parcel goes back to position 0. The last player in the ring keeps it. The questions mix the flats of Level 3, and none says which flat it is from.],
   notice([To all players], turn: -1deg)[The parcel is a 5 kg bag of rice. Pass it. Do not throw it.])
 #v(-0.4mm)
 #grid(columns: (39mm, 56.5mm, 1fr), column-gutter: 3mm, align: (left + top, left + top, left + top),
@@ -141,17 +141,17 @@
     qr(width: 15mm)
     v(-2mm)
     set par(leading: 0.45em)
-    site-page(P.code, text(size: 8pt)[door code \ #text(font: "Fira Mono", weight: 700, size: 8.4pt, P.door)])
+    site-page(P.code, text(size: 8pt)[code \ #text(font: "Fira Mono", weight: 700, size: 8.4pt, P.code)])
   })
 #v(1fr)
-#next-floor[One floor up, the same job is done fast or slowly.]
+#next-floor[There, the same job is done fast or slowly.]
 ]
 
 #let key = key(
-  intro: [The party is the mixed review of the floor. Its questions come in no order, and none says which flat it is from.],
+  intro: [This is the mixed review of Level 3. Its questions come in no order, and none says which flat it is from.],
   notes: grid(columns: (1fr, 1.2fr, 1.2fr), column-gutter: 7mm, align: left + top,
     kp([Run it], [in one sitting])[
-      + After the last flat of the floor, with the flat pages closed. Choosing the idea is part of each question.
+      + After the last flat of Level 3, with the flat pages closed. Choosing the idea is part of each question.
       + Learners add up their boxes with a thick edge before any marking. The total checks them without showing an answer.
     ],
     kp([Play it], [before question 2])[Six learners stand in a ring and pass a pencil case, one player a second, while one learner counts the seconds aloud. Play the first page as printed, then with the gecko's first try. Ask each player what was different.],

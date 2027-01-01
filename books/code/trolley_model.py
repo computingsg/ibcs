@@ -1,13 +1,13 @@
-# The model behind flat B1.1.1, "Writing a problem specification": trolleys counted at a void deck,
+# The model behind unit B1.1.1, "Writing a problem specification": trolleys counted at a void deck,
 # typed reports checked against an input specification, a list for the driver of a van, and a bill.
-# The flat has no code of its own. Every number on its pages is worked out here, and never by hand.
+# The unit has no code of its own. Every number on its pages is worked out here, and never by hand.
 #
 #   python3 books/code/make_b1_0101_data.py     writes what the pages print
 import datetime
 from decimal import Decimal, ROUND_HALF_UP, ROUND_DOWN
 from fractions import Fraction
 
-BLOCKS = ['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3', 'B4']     # the estate: the eight blocks of the book
+BLOCKS = ['11', '12', '13', '14', '15', '16', '17', '18']     # the eight blocks of the estate in the story
 COUNT_LOW, COUNT_HIGH = 1, 40                                 # a report counts from 1 to 40 trolleys
 DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 

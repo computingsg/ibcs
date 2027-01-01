@@ -1,46 +1,58 @@
 # The workbook's pages on the site
 
 `../index.html` is the only page. `boot.js` runs first and hides the landing page when the address has `?u=`.
-`book.js` then draws either the landing page or the page of one flat or block party, from the files in `data/`.
+`book.js` then draws either the landing page or the page of one unit or problem set, from the files in `data/`.
+`places.js` knows where each of them stands in the estate (`P.address('A1.3.4')` is `Blk 1 #03-04`), what it is called,
+and what a learner means who types a code or an address (`P.find('1-0304')` is `{ go: 'A1.3.4' }`).
 `book.css` is the look of the book on a screen. `sims.js` follows the printed sorts, searches and recursive
-functions step by step, and loads the trolley of flat B1.1.2 by the steps on its page, `chart.js` walks a flowchart and draws it, `uml.js` draws the class boxes of Blk B3 and reads a typed line of one, `gates.js` draws circuits, truth tables and Karnaugh maps and judges a typed expression of logic, `fresh.js` makes the fresh questions, and `labs.js` holds the labs. Nothing here is
+functions step by step, and loads the trolley of B1.1.2 by the steps on its page, `chart.js` walks a flowchart and draws it, `uml.js` draws the class boxes of Blk 6 and reads a typed line of one, `gates.js` draws circuits, truth tables and Karnaugh maps and judges a typed expression of logic, `fresh.js` makes the fresh questions, and `labs.js` holds the labs. Nothing here is
 built: the files are served as they are.
 
-A flat's page has up to three views, as tabs under its title: `?u=B2.4.2` marks the book, `?u=B2.4.2&do=fresh`
-has the fresh questions, and `?u=B2.4.2&do=lab` has the flat's lab if it has one. The QR codes in the book open
-the first, and that address does not change.
+A unit's page has up to three views, as tabs under its title: `?u=B2.4.2` marks the book, `?u=B2.4.2&do=fresh`
+has the fresh questions, and `?u=B2.4.2&do=lab` has the unit's lab if it has one. The QR codes in the book open
+the first, and that link does not change. A problem set has the code of its section: `?u=B2.4`. After `?u=` an old door
+code (`B2-0402`) or an address (`Blk 5 #04-02`) is sent on to the same page. `./#blk-5` and `./#playground` open the
+landing page at that part of the estate.
+
+In the files the old words stay: a unit is a flat (`kind: "flat"`, `flats`), a problem set is a party (`kind: "party"`,
+`parties`), a section of the syllabus is a floor (`floors`), and the door codes of the first booklets, such as `b2-0402`
+for B2.4.2 and `b2-04` for the problem set B2.4, are the names of the files and the keys of the kept marks. No page shows
+them.
 
 ## Files in `data/`
 
 They are made by a step that is kept out of this repository (see the README one folder up). Do not edit them
 by hand: `node books/tools/check-site.js` compares them with the plans.
 
-`index.json` lists all 112 flats as `[code, door code, title, HL only (1 or 0), pages]`, the names of the
-blocks, floors, landings, forms and doors, and what is open: `open` for flats and `parties` for block parties.
-`booklets` gives, for each floor that is open, the PDF to print: its `file`, its number of `pages` and its `date`,
-and `sample: true` when it holds sample pages and not a whole floor.
+`index.json` lists all 112 units as `[code, old door code, title, HL only (1 or 0), pages]`, the names of the
+sections (`floors`), landings, forms and doors, and what is open: `open` for units and `parties` for problem sets.
+`places` is the table of `blueprint/places.json`, without its note: the six blocks with their levels, the playground, and
+the address of every unit and every problem set. `booklets` gives the PDFs to print, each under its name
+(`blk-1-level-3`): its `file`, its number of `pages`, its `date`, and the sections whose `units` and whose `problems` it
+holds. The problem sets of a block have a booklet of their own, and the playground has one for both.
 
-A flat, such as `b2-0402.json`:
+A unit, such as `b2-0402.json`:
 
 | Key | What it holds |
 | --- | --- |
-| `code`, `door`, `block`, `floor`, `flat`, `title`, `level`, `pages` | Where the flat is, as in the blueprint |
-| `goals`, `can` | The goals of the flat and its four "I can" lines |
-| `at` | The first and the last page of the flat in its booklet, as printed at the foot of the page |
+| `code`, `door`, `title`, `level`, `pages` | As in the blueprint. `level` says who learns it: SL and HL, or HL only |
+| `block`, `floor`, `flat` | The three parts of the syllabus code: B2, 4 and 2 for B2.4.2. Where the unit stands is in `places` of the index |
+| `goals`, `can` | The goals of the unit and its four "I can" lines |
+| `at` | The first and the last page of the unit in its booklet, as printed at the foot of the page |
 | `marks` | The marks of the stairs, the doors and the letters, and their total |
 | `agak`, `turn`, `chute`, `relak`, `bye` | Rooms with no marks: lists of parts |
 | `stairs` | The questions: `q`, `land` (1 to 4), `form`, `tag` and `keeps` (what changes and what stays), `marks`, `page` (in the booklet), `can` (which "I can" lines it tests) and `parts`. When the question tests more than one line, each part has a `can` of its own, and the marks of a part count only for the lines that it tests |
 | `doors`, `letters` | Knock next door and Letterbox, each with `marks`, `page` and `parts` |
-| `next` | The next flat, or the floor's block party after its last flat |
-| `sl` | On the last flat that SL learns, when flats for HL only follow it: the block party where SL goes next (`code`), and the questions there that are for SL (`from` and `to`) |
+| `next` | The next unit of the level, or the problem set of the level after its last unit |
+| `sl` | On the last unit that SL learns, when units for HL only follow it: the problem set where SL goes next (`code`), and the questions there that are for SL (`from` and `to`) |
 
-A block party, such as `b2-04.json`, has `questions` in place of the rooms. Each has `from` (the flats it draws
+A problem set, such as `b2-04.json`, has `questions` in place of the rooms. Each has `from` (the units it draws
 on) and `hl` when it is for HL only. `boxes` gives what the boxes with a thick edge add up to, as printed.
-`flats` lists the flats that the party mixes: the flats of its floor. A top floor with one flat has nothing
-to mix, so its party mixes the whole block (`b2-05.json`): it has `whole: true`, `flats` lists every flat of
-the block, and the page draws a window for each floor in place of one for each flat.
+`flats` lists the units that the set mixes: the units of its level. The last level of a block may have one unit and
+nothing to mix. Its set then mixes the whole block (`b2-05.json`): it has `whole: true`, `flats` lists every unit of
+the block, and the page draws a window for each level in place of one for each unit.
 `zero: true` sets a zero with a stroke in code, in the boxes and in the answers, for pages where the letter O
-and the zero meet. It comes from `slashed_zero` in the party's plan, which the printed pages read as well.
+and the zero meet. It comes from `slashed_zero` in the plan of the set, which the printed pages read as well.
 
 ## A part and how it is marked
 
@@ -52,7 +64,7 @@ mark   { f: [blank, ...], pt: "a point of the model answer", why: "working", src
 - A mark is worth one mark. With blanks (`f`) it is won when every one of its blanks is right. With a point
   (`pt`) it is won when the learner ticks it. With both, it needs both.
 - A part scores the marks that are won, up to `m`. A part may list more ways to win a mark than it has marks.
-- `src` is used in a block party only: the flat or flats that the mark came from.
+- `src` is used in a problem set only: the unit or units that the mark came from.
 - `show` is drawn once the item is marked: `{t: "p"}`, `{t: "table"}`, `{t: "code"}`, `{t: "grid"}`, `{t: "ul"}`,
   and `{t: "row"}` for a row of doors, pairs or items with the index below each.
 
@@ -67,7 +79,7 @@ A blank has a kind `k`, a label `l` and an answer `a`:
 | `own` | An example of a right row | The learner makes up a row. `sim` names a function in `sims.js`, which runs the printed code on it. `want` is what must come out, and `tell` is the sentence that reports it |
 
 `t` lists traps: wrong answers that we expect, each with the hint that it brings up. `guess: true` marks a
-guess before counting, which earns nothing. `box: true` is a box with a thick edge in a block party.
+guess before counting, which earns nothing. `box: true` is a box with a thick edge in a problem set.
 
 Text may use `` `code` `` and `**bold**`, and bold may hold code. Nothing else is read as markup: the page
 builds every piece of text as a text node. An option of a `pick` is plain text, so it may not hold a backtick.
@@ -86,9 +98,9 @@ word.
 
 ## Fresh questions
 
-The kinds of Blk B1 and Blk B2 stand in `fresh.js`. From Blk B3 on, each flat has a script of its own,
-`fresh/<door>.js`, such as `fresh/b3-0101.js`. The index marks the flat with `fresh: true`, and `book.js` loads the script with
-the flat's page alone. If it does not load, the page still marks the book, with no second tab. Such a script is a
+The kinds of the playground and of Blk 5 stand in `fresh.js`. Every other unit has a script of its own,
+`fresh/<door>.js`, such as `fresh/b3-0101.js`. The index marks the unit with `fresh: true`, and `book.js` loads the script with
+the unit's page alone. If it does not load, the page still marks the book, with no second tab. Such a script is a
 function of the kit that `fresh.js` gives out (`FRESH.kit`): `kit.kind(code, kind)` adds a kind, and
 `kit.listings(code, python, java)` takes the listings that the kinds show and gives back `CODE(name, more)`. Each
 listing has the name of the page data in `typeset/gen/<door>.json`: `class` is `py_class` and `jv_class`, `q8` is the `py`
@@ -97,7 +109,7 @@ and the `jv` of `q8`, `Ride` is `Ride` of its `py` and `jv`, and `b3-01-party/ca
 without its semicolon, and a head with or without its brace or colon (`kit.typedCode`). `tools/fresh-all.js` loads
 every script for the checks, and the second answers stand in `tools/fresh/b3_0101.py`.
 
-`fresh.js` has no data file. `FRESH.kinds(code)` lists a flat's kinds, each with the question of the stairs
+`fresh.js` has no data file. `FRESH.kinds(code)` lists a unit's kinds, each with the question of the stairs
 that it follows (`q`, and `p` when it follows one part), its landing, form, `tag` and `keeps`, and how many
 questions it has (`of`). `FRESH.make(code, id, n)` makes question `n` of a kind: `{ n, of, spec, stem, parts }`.
 
@@ -191,12 +203,13 @@ and every listing from `fresh.js`, so a lab cannot do anything that the printed 
 
 ## What the browser keeps
 
-`localStorage["ssbd.v1"]` holds `{ flats: { "<door code>": { items: { "<item>": { v, st, bad, last, checks, open, ticks, msg } }, done } } }`.
+`localStorage["ssbd.v1"]` holds `{ flats: { "<old door code>": { items: { "<item>": { v, st, bad, last, checks, open, ticks, msg } }, done } } }`.
 `v` is what was typed, `st` the state of each mark (`r` right at the first check, `f` right on a second look,
-`s` shown, `g` a guess), `ticks` the points ticked and `done` the time when the stairs were all marked. A flat
+`s` shown, `g` a guess), `ticks` the points ticked and `done` the time when the stairs, or the questions of a problem set, were all marked. A unit
 also has `fresh: { "<kind>": { n, item, row, counted, total, right } }`: the number of the question in play,
 what was typed, how many in a row were right at the first check, and how many were tried. `lang` at the top
-is the language of the listings, Python or Java. The labs keep nothing. The
+is the language of the listings, Python or Java. The labs keep nothing. The door codes stay the keys, so that marks from
+before the estate had its six blocks are still there. The
 computing.sg sites share one origin, so the key has its own prefix and holds nothing that names a person.
 
 ## Tests
@@ -204,7 +217,7 @@ computing.sg sites share one origin, so the key has its own prefix and holds not
 ```sh
 node books/tools/check-site.js              # the data against the plans; sims.js and fresh.js against the printed Python; chart.js against the model of a flowchart; uml.js against the class boxes of the pages; gates.js against the model of logic
 node books/tools/test-site.js               # every open page, the landing page and the keyboard, in a browser
-node books/tools/test-site.js B2.4 keys     # only the block party and the keyboard test
+node books/tools/test-site.js B2.4 keys     # only the problem set B2.4 and the keyboard test
 node books/tools/test-site.js fresh labs    # only the fresh questions and the labs
 node books/tools/test-site.js uml           # the class boxes, objects, arrows and diagrams of several classes of uml.js, light and dark, at 900, 390, 360 and 320 px
 node books/tools/test-site.js gates         # the circuits, gates, truth tables, Karnaugh maps and human gates of gates.js, in the same way, and expressions typed into a question
@@ -214,7 +227,7 @@ node books/tools/test-site.js goals B2.4.2  # the "I can" rows when one blank of
 SSBD_LIVE=https://computing.sg/ibcs/books/ node books/tools/test-site.js fresh B2.2.2   # the same test on the live pages
 ```
 
-The test of a flat or a block party types the stored answers and marks everything. With every answer, table
+The test of a unit or a problem set types the stored answers and marks everything. With every answer, table
 and model showing, it then measures the page at 320 and 390 px: nothing may be wider than the screen, and no
 code in a table may be cut inside a word. The test `phone` opens pages that are not marked yet, so it cannot
 see what a marked question shows.

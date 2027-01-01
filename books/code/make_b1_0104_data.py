@@ -1,6 +1,6 @@
-"""Writes typeset/gen/b1-0104.json for flat B1.1.4, "Tracing flowcharts".
+"""Writes typeset/gen/b1-0104.json for unit B1.1.4, "Tracing flowcharts".
 
-Every flowchart of the flat is data in this file. flowchart_model.py walks that data, and the page draws the same data
+Every flowchart of the unit is data in this file. flowchart_model.py walks that data, and the page draws the same data
 with typeset/flowchart.typ. This file holds the charts and the inputs that the pages print, works out what the two
 worked examples show, and checks that each question has the properties that its page promises.
 This file states no answers.
@@ -28,7 +28,7 @@ ONE = {
     "n": {
         "1": [0, 0, "end", "START"],
         "2": [0, 1, "io", "INPUT unit, ticks"],
-        "3": [0, 2, "ask", "unit in Blk B1 ?"],
+        "3": [0, 2, "ask", "unit in Blk 15 ?"],
         "4": [0, 3, "ask", "unit on the list ?"],
         "5": [0, 4, "ask", "ticks = 1 ?"],
         "6": [0, 5, "box", "write unit on the list"],

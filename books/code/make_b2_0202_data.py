@@ -102,12 +102,15 @@ if shown is not None:
     assert shown[1] is None, shown
     jv_vouchers = shown[0][0]
 
-# The pages of every flat in Blk B2, floor by floor, from the book's own blueprint.
+# The pages of every flat in the block of this flat, level by level, from the book's own blueprint.
 flats = json.loads((here.parent / 'blueprint' / 'flats.json').read_text())
 flats = flats['flats'] if isinstance(flats, dict) else flats
-floors = sorted({f['floor'] for f in flats if f['block'] == 'B2'})
-pages = [[f['pages'] for f in sorted(flats, key=lambda f: f['flat']) if f['block'] == 'B2' and f['floor'] == floor] for floor in floors]
-assert floors == list(range(1, len(floors) + 1)) and len({len(row) for row in pages}) > 1, 'the question needs rows of different lengths'
+places = json.loads((here.parent / 'blueprint' / 'places.json').read_text())['units']
+block = places['B2.2.2']['block']
+home = sorted((at['level'], at['flat'], f['pages']) for f in flats for at in [places[f['code']]] if at.get('block') == block)
+levels = sorted({level for level, _, _ in home})
+pages = [[n for at, _, n in home if at == level] for level in levels]
+assert levels == list(range(1, len(levels) + 1)) and len({len(row) for row in pages}) > 1, 'the question needs rows of different lengths'
 
 py_gecko = listing(here / 'gecko_pages.py')     # the gecko's sum of the pages, which question 13 breaks
 

@@ -1,7 +1,7 @@
-// Blk B2, floor 01: the block party, the mixed review of the floor (syllabus B2.1.1 to B2.1.4).
+// Blk 5, Level 1: the problem set, the mixed review of the level (syllabus B2.1.1 to B2.1.4).
 // The house rules, the listings and the calls come from ../gen/b2-01-party.json, which
 // ../../code/make_b2_01_party_data.py writes by running the code. Answers are not kept here.
-// No question says which flat it comes from: the door numbers of this floor stand only beside the windows.
+// No question says which flat it comes from: the numbers of the flats stand only beside the windows.
 #import "../flat.typ": *
 #let (P, title-block, Q, party-pages, windows, qr, next-floor, key, kp) = party("B2.1")
 #let D = json("../gen/b2-01-party.json")
@@ -42,7 +42,7 @@
 #show raw: set text(features: if P.at("slashed_zero", default: false) { ("zero",) } else { () })
 #title-block()
 #grid(columns: (1fr, 71mm), column-gutter: 7mm, align: (left + horizon, left + top),
-  [*Bingo night at the void deck. Uncle calls each ball, the typist at the block's laptop types what she hears, and auntie plays six cards at once.* The questions come from all the flats of this floor, in no order, and none of them says which flat it is from. Working that out is part of the question.],
+  [*Bingo night at the void deck. Uncle calls each ball, the typist at the block's laptop types what she hears, and auntie plays six cards at once.* The questions come from all the flats of Level 1, in no order, and none of them says which flat it is from. Working that out is part of the question.],
   rules())
 #v(-1.2mm)
 #grid(columns: (75mm, 1fr), column-gutter: 5mm, align: (left + top, left + top),
@@ -62,7 +62,7 @@
 ]
 
 #Q(2)[
-  The gecko changed line 2 before the party. A test of balls #D.tests.slice(0, -1).map(str).join(", ") and #D.tests.last() gave three right letters.
+  The gecko changed line 2 before bingo night. A test of balls #D.tests.slice(0, -1).map(str).join(", ") and #D.tests.last() gave three right letters.
   #block(above: 0.55em, below: 0.6em, pad(left: 6mm)[#soft[Python, line 2] #h(1.5mm) #k(D.gecko_py) #h(7mm) #soft[Java, line 2] #h(1.5mm) #k(D.gecko_jv)])
   #part("a", m: 1)[The first ball that gets a wrong letter is #count-box() #h(3mm) The program says #blank(w: 9mm) #h(1mm) The rules say #blank(w: 9mm)]
   #part("b", m: 1)[How many of the #D.balls balls get a wrong letter with no error message? #h(2mm) #count-box()]
@@ -112,17 +112,17 @@
     qr(width: 15mm)
     v(-2mm)
     set par(leading: 0.45em)
-    site-page(P.code, text(size: 8pt)[door code \ #text(font: "Fira Mono", weight: 700, size: 8.4pt, P.door)])
+    site-page(P.code, text(size: 8pt)[code \ #text(font: "Fira Mono", weight: 700, size: 8.4pt, P.code)])
   })
 #v(1fr)
-#next-floor[One floor up, one name holds many values.]
+#next-floor[There, one name holds many values.]
 ]
 
 #let key = key(
-  intro: [The party is the mixed review of the floor. Its questions come in no order, and none says which flat it is from.],
+  intro: [This is the mixed review of Level 1. Its questions come in no order, and none says which flat it is from.],
   notes: grid(columns: (1fr, 1.2fr, 1.2fr), column-gutter: 7mm, align: left + top,
     kp([Run it], [in one sitting])[
-      + After the last flat of the floor, with the flat pages closed. Choosing the idea is part of each question.
+      + After the last flat of Level 1, with the flat pages closed. Choosing the idea is part of each question.
       + Learners add up their boxes with a thick edge before any marking. The total checks them without showing an answer.
     ],
     kp([Why mixed], [a larger trial])[In one trial, each of 54 Grade 7 mathematics classes was assigned at random to practise four kinds of problem mixed with other kinds, or in blocks. On a test one month later, not announced, the mean score was 61 per cent in the mixed classes and 38 per cent in the others. The trial was in mathematics.],

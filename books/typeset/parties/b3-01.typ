@@ -1,4 +1,4 @@
-// The block party of floor 01 in Blk B3 (B3.1): two pages for the learner and a key plan for the teacher.
+// The problem set of Level 1 in Blk 6 (B3.1): two pages for the learner and a key plan for the teacher.
 // Its plan is blueprint/parties/b3-01.json. The listings, the class box and the numbers that the questions give
 // come from code/make_b3_01_party_data.py, which runs the printed code in Python and in Java.
 // A floor file imports this file and places `pages` and `key`.
@@ -20,13 +20,13 @@
 #let pages = party-pages[
 #title-block()
 #grid(columns: (1fr, 54mm), column-gutter: 7mm, align: (left + horizon, left + horizon),
-  block(above: 1.4em, below: 0.4em)[*At the block party, candy floss comes from a pink cart and a blue cart.* Each cart has its own tub of sugar. Both take their sticks from the same cup, and it holds the night's last #in-words.at(D.cup). The questions come from all five flats of the floor, in no order, and none says which flat it is from.],
+  block(above: 1.4em, below: 0.4em)[*At the block party, candy floss comes from a pink cart and a blue cart.* Each cart has its own tub of sugar. Both take their sticks from the same cup, and it holds the night's last #in-words.at(D.cup). The questions come from all five flats of Level 1, in no order, and none says which flat it is from.],
   notice([On the cup], turn: -1deg)[One scoop, one stick, one candy floss. No stick, no candy floss. A finger is not a stick.])
 
 #Q(1)[
   The class `Cart` is one cart, as the program sees it. The program under it ends the night.
   #v(0.5mm)
-  #grid(columns: (86mm, 79mm), column-gutter: 1fr,
+  #grid(columns: (86mm, 78mm), column-gutter: 1.6mm,
     listing(D.py_cart, lang: "python", title: "Python", size: size),
     listing(D.jv_cart, lang: "java", title: "Java", size: size))
   #v(0.6mm)
@@ -111,17 +111,17 @@
     qr(width: 15mm)
     v(-2mm)
     set par(leading: 0.45em)
-    site-page(P.code, text(size: 8pt)[door code \ #text(font: "Fira Mono", weight: 700, size: 8.4pt, P.door)])
+    site-page(P.code, text(size: 8pt)[code \ #text(font: "Fira Mono", weight: 700, size: 8.4pt, P.code)])
   })
 #v(1fr)
 #next-floor(slim: true)[There, one class is built on another.]
 ]
 
 #let key = key(
-  intro: [The party is the mixed review of the floor. Its questions come in no order, and none says which flat it is from.],
+  intro: [This is the mixed review of Level 1. Its questions come in no order, and none says which flat it is from.],
   notes: grid(columns: (1fr, 1.25fr, 1.25fr), column-gutter: 7mm, align: left + top,
     kp([Run it], [in one sitting])[
-      + After flat \#01-05, with the pages of the floor closed.
+      + After flat \#01-05, with the pages of Level 1 closed.
       + Learners add up their boxes before any marking.
       + Then act question 1 out: two learners with a tub of counters each, and one cup of sticks between them.
     ],

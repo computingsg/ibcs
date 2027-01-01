@@ -1,4 +1,4 @@
-"""Logic for floor 02 of Blk A1: expressions, truth tables, circuits, Karnaugh maps and the laws of Boolean algebra.
+"""Logic for Level 2 of Blk 1: expressions, truth tables, circuits, Karnaugh maps and the laws of Boolean algebra.
 
 The pages, the marking pages and the fresh questions of A1.2.3, A1.2.4 and A1.2.5 take their tables, pictures and
 numbers from this file, and it states no answer. typeset/gates.typ and site/gates.js draw what it gives.
@@ -877,6 +877,8 @@ def one_law(x):
             shared = [z for z in lists[0] if all(z in l for l in lists)]
             for n in range(1, len(shared) + 1):
                 for take in itertools.combinations(shared, n):
+                    if any(l.count(z) < take.count(z) for l in lists for z in take):
+                        continue                    # (A AND A) OR (A AND B) share one A, and not two
                     left = []
                     for l in lists:
                         l = list(l)

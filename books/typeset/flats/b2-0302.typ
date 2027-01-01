@@ -1,4 +1,4 @@
-// Blk B2 #03-02: selection. Its plan is blueprint/maps/b2-0302.json, and its listings, its chains of tests and
+// Blk 5 #03-02: selection. Its plan is blueprint/maps/b2-0302.json, and its listings, its chains of tests and
 // its tables come from code/make_b2_0302_data.py, which runs the printed code.
 #import "../flat.typ": *
 #let (F, opener, land, Q, K, M, can-table, next-door-line, flat-pages, keyplan, kp) = kit("B2.3.2", compact: true)
@@ -281,8 +281,8 @@ Make a table of four bands for something your class can count in a minute: star 
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
     v(1mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 15mm, h: 12.5mm), chop(F.door, r: 9.6mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 15mm, h: 12.5mm), chop(F.code, r: 9.6mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(3mm)
     notice([Relak one corner], turn: -0.8deg, fill: c.tint)[
       A notice in the hall: “Your partner counts your sit-ups. A partner who counts 43 for a friend who did 39 will hold the feet of the whole class next week.”

@@ -1,4 +1,4 @@
-// Blk A1 #01-01: the CPU crew. Its plan is blueprint/maps/a1-0101.json, and its states and numbers come from
+// Blk 1 #01-01: the CPU crew. Its plan is blueprint/maps/a1-0101.json, and its states and numbers come from
 // code/make_a1_0101_data.py, which runs the cards of the game on code/court_cpu.py.
 #import "../flat.typ": *
 #import "../cpu.typ": court, cpu, board, photo, chip, player, at, tiny
@@ -31,7 +31,7 @@
 #let pages = flat-pages[
 #opener(
   before: (),
-  story: [This is the first door of Blk A1. On the site, lesson A1.1.1 takes you inside a laptop.],
+  story: [This is the first door of Blk 1. On the site, lesson A1.1.1 takes you inside a laptop.],
   agak: [It is the morning of the telematch, the estate's day of silly team games. One game on the hard court is a computer played by people. A caller reads cards out through a loudhailer, and a calculator does the sums. Five players each hold a board with room for one thing. Runners carry slips to and from 16 numbered pails. The first card is in pail #D.start. The crew fetches it for the caller and gets ready for the next one.
 
     #v(-1mm)
@@ -167,8 +167,8 @@ The cards count the eggs of an egg and spoon race. Pail 12 holds the eggs that a
     M("A1.1.4")[The number is in memory already. Why does a CPU copy it to a register before it works on it? #ln(1)]
     v(1.5mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 13.5mm, h: 11mm), chop(F.door, r: 8.8mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 13.5mm, h: 11mm), chop(F.code, r: 8.8mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(1mm)
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
   })
@@ -190,7 +190,7 @@ The cards count the eggs of an egg and spoon race. Pail 12 holds the eggs that a
 ]
 
 #let key = keyplan(
-  doors-note: [The other eight open on this floor, in \#01-02 to \#01-09.],
+  doors-note: [The other eight open on this level, in \#01-02 to \#01-09.],
   side: {
     kp([Time], [one lesson and one homework])[
       + Lesson: Agak-agak, the worked example, Landings 1 and 2.

@@ -2,17 +2,14 @@
 // the opener, the tags of every question, the doors, the letters and the whole key plan.
 // A flat's own file then holds only what was written for that flat.
 // Compile with --root set to the books folder, because the plans are read from /blueprint.
+// Blocks, levels and door numbers come from ../blueprint/places.json, through the functions in theme.typ.
 // Every part leaves a record with the label <plan>. tools/check-pages.js reads the records
 // after the pages are made, and compares the pages with the plan: pages, questions, marks.
 #import "theme.typ": *
 #import "theme.typ" as th
 
-#let estate = json("gen/estate.json")
 #let registers = json("/blueprint/registers.json")
-#let flat-list = json("/blueprint/flats.json").flats
-#let floor-names = json("/blueprint/floors.json").names
 #let book = "Same Same But Different"
-#let block-ids = estate.map(b => b.id)
 #let sep = [ #h(4pt)·#h(4pt) ]
 #let text-width = 178mm
 
@@ -75,12 +72,11 @@
     background: context {
       let h0 = head-here()
       if h0 != none and h0.tab {
-        // the thumb tab: one place on the page edge for each of the eight blocks
-        let i = block-ids.position(x => x == h0.block)
+        // the thumb tab: one place on the page edge for each of the seven homes, the six blocks and the playground
         let outer-left = bound and calc.even(here().page())
-        place(top + (if outer-left { left } else { right }), dy: 21mm + i * 27mm, rect(width: 4.6mm, height: 23mm, fill: blocks.at(h0.block).deep,
+        place(top + (if outer-left { left } else { right }), dy: 21mm + home-place(h0.block) * 31mm, rect(width: 4.6mm, height: 23mm, fill: blocks.at(h0.block).deep,
           radius: if outer-left { (right: 2pt) } else { (left: 2pt) },
-          align(center + horizon, rotate(-90deg, reflow: true, cond(h0.block, weight: 700, size: 7.6pt, fill: white, track: 0.06em)))))
+          align(center + horizon, rotate(-90deg, reflow: true, cond(tile-of(h0.block), weight: 700, size: 7.6pt, fill: white, track: 0.06em)))))
       }
     },
   )
@@ -164,13 +160,13 @@
       #text(size: 8.6pt)[Marked by #blank(w: 24mm) #h(1fr) #blank(w: 7mm) out of #blank(w: 7mm)]
     ]))
 
-#let two-digit(n) = if n < 10 { "0" + str(n) } else { str(n) }
 #let flat-of(code) = {
   let f = flat-list.find(x => x.code == code)
   assert(f != none, message: code + " is not a flat of the estate")
   f
 }
-#let door-no(f) = "#" + two-digit(f.floor) + "-" + two-digit(f.flat)
+// the number of a flat, without its block: "#03-04". A unit of the playground is "Playground 2"
+#let door-no(f) = if at-play(f.block) { address-of(f.code) } else { number-of(f.code) }
 // text from a plan: what stands between backticks is code
 // A string of a plan, set as text: what stands between backticks is code, and a straight quote or apostrophe of the
 // words becomes the curly one that the pages use everywhere else. Code keeps its straight ones.
@@ -187,23 +183,27 @@
 #let kit(code, compact: auto) = {
   let f = flat-of(code)
   let map = json("/blueprint/maps/" + lower(f.door) + ".json")
-  let b = estate.find(x => x.id == f.block)
   let c = blocks.at(f.block)
-  let floor-name = floor-names.at(f.block + "." + str(f.floor))
   let no = door-no(f)
   let small = if compact == auto { f.pages == 4 } else { compact }
-  let here-head = (block: f.block, tile: "BLK " + f.block, left: (upper(b.title), "FLOOR " + two-digit(f.floor), upper(floor-name)), code: no, title: f.title, tab: true)
-  // the address of another flat, as it is read from this one
-  let address(other) = if other.block == f.block { door-no(other) } else { "BLK " + other.block + " " + door-no(other) }
+  // a unit of the playground has no block, no level and no door: "unit" and "play" take the place of "flat" and "knock"
+  let play = at-play(f.block)
+  let unit-word = if play { "unit" } else { "flat" }
+  let home = block-of(f.block)
+  // "BLK 1 · LEVEL 3 · OPERATING SYSTEMS", or "COMPUTATIONAL THINKING"
+  let line-up = if play { (upper(places.playground.title),) } else { (tile-of(f.block), "LEVEL " + str(place-of(code).level), upper(level-name(section-of(f)))) }
+  let here-head = (block: f.block, tile: tile-of(f.block), left: if play { line-up } else { (upper(home.title),) + line-up.slice(1) }, code: no, title: f.title, tab: true)
+  // the address of another unit, as it is read from this one
+  let address(other) = upper(address-of(other.code, from: code))
   let short(title) = title.split(":").first()
   let sum(list) = list.fold(0, (n, x) => n + x.marks)
 
   let title-block() = {
-    let pl = plate(no, size: 26pt)
+    let pl = plate(if play { upper(no) } else { no }, size: if play { 19pt } else { 26pt })
     grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + horizon, left + horizon),
       [#head(here-head)#bookmark(1, no + " " + f.title)#plan-here((t: "flat", code: code, pages: f.pages))#pl],
       {
-        cond([BLK #f.block#sep;FLOOR #two-digit(f.floor)#sep#upper(floor-name)], weight: 600, size: 7.8pt, fill: c.deep, track: 0.1em)
+        cond(line-up.join(sep), weight: 600, size: 7.8pt, fill: c.deep, track: 0.1em)
         v(-7pt)
         context {
           // a title that is too long for the line gets a smaller size; a title with a colon gets its second half in grey
@@ -224,25 +224,25 @@
     v(-2mm)
   }
   let goals() = {
-    sec([After this flat], [you can])
+    sec([After this #unit-word], [you can])
     list(..map.goals.map(tx))
   }
   let qr-box() = site-page(code, block(width: 100%, stroke: 0.8pt + ink, radius: 3pt, inset: (x: 7pt, y: 6pt), {
     cond([ANSWERS AND MORE PRACTICE], weight: 700, size: 7pt, track: 0.07em)
     v(-4pt)
     grid(columns: (auto, 1fr), column-gutter: 3.5mm, align: (left + horizon, left + horizon),
-      image("art/qr-" + lower(f.door) + ".svg", width: 13.5mm, alt: "QR code that opens the answers and more practice for this flat"),
+      image("art/qr-" + lower(f.door) + ".svg", width: 13.5mm, alt: "QR code that opens the answers and more practice for this " + unit-word),
       {
         set par(leading: 0.45em)
         text(size: 8pt)[computing.sg/\ ibcs/books]
         linebreak()
-        text(size: 8pt)[door code #text(font: "Fira Mono", weight: 700, size: 7.8pt, f.door)]
+        text(size: 8pt)[code #text(font: "Fira Mono", weight: 700, size: 7.8pt, code)]
       })
   }))
-  // "Before you knock": the flats that this one builds on, each with a short name
+  // "Before you knock", in the playground "Before you play": the flats that this one builds on, each with a short name
   let knock(before, story) = {
     assert(before.map(x => x.at(0)) == map.before, message: code + ": the flats in Before you knock differ from the plan")
-    notice([Before you knock], turn: 0.6deg, {
+    notice([Before you #(if play { "play" } else { "knock" })], turn: 0.6deg, {
       set par(leading: 0.5em)
       before.map(((k, name)) => [#miniplate(address(flat-of(k))) #h(2pt) #name]).join(linebreak())
       if story != none { v(1pt); story }
@@ -301,7 +301,13 @@
       let o = flat-of(from)
       [FROM #address(o) #h(3pt)·#h(3pt) #upper(l.at("as", default: o.title))]
     } else {
-      [FROM BLK #from #h(3pt)·#h(3pt) #upper(l.at("as", default: estate.find(x => x.id == from).title))]
+      // mail from a whole topic: from its block, from its levels when it lives in this block, or from the playground
+      let there = block-of(from)
+      let sender = if there == none { "THE PLAYGROUND" } else if home != none and there.no == home.no {
+        let on = range(there.levels.len()).filter(i => there.levels.at(i).starts-with(from + ".")).map(i => str(i + 1))
+        if on.len() == 1 { "LEVEL " } else { "LEVELS " } + on.join(", ", last: " AND ")
+      } else { tile-of(from) }
+      [FROM #sender #h(3pt)·#h(3pt) #upper(l.at("as", default: estate.find(x => x.id == from).title))]
     }
     let bs = bodies.pos()
     let body = [#plan((t: "letter", flat: code, from: from, marks: l.marks))#bs.at(0)#if l.marks > 0 [ #h(1fr) #marks(l.marks)]#if bs.len() > 1 { bs.at(1) }]
@@ -311,16 +317,18 @@
   let can-table(inset-y: 3.2pt, widths: (1fr, 12mm, 12mm, 19mm)) = table(columns: widths, align: (left + horizon, center + horizon, center + horizon, center + horizon), inset: (x: 3pt, y: inset-y),
     ..thead([I can], [not yet], [almost], [can teach it]),
     ..map.can.map(x => (text(size: 9.2pt, tx(x)), tick-box, tick-box, tick-box)).flatten())
-  // the flat that comes next on this floor, or the block party at the end of the floor
+  // the flat that comes next on this level, or the problem set of the level, which is up the lift
   let next = flat-list.find(x => x.block == f.block and x.floor == f.floor and x.flat == f.flat + 1)
-  // a top floor with one flat has nothing to mix, so its party is the mixed review of the whole block
-  let alone = flat-list.filter(x => x.block == f.block and x.floor == f.floor).len() == 1 and flat-list.all(x => x.block != f.block or x.floor <= f.floor)
-  let next-label = if next == none { [#miniplate[BLOCK PARTY] #h(3pt) #text(weight: 700)[#if alone [Blk #f.block] else [Floor #two-digit(f.floor)], all together]] } else { [#miniplate(door-no(next)) #h(3pt) #text(weight: 700, next.title)#if next.hl [ #h(2pt) #hl-tag]] }
+  let set-code = section-of(f)
+  let next-label = if next != none { [#miniplate(if play { upper(door-no(next)) } else { door-no(next) }) #h(3pt) #text(weight: 700, next.title)#if next.hl [ #h(2pt) #hl-tag]] }
+    else if play { [#miniplate[PROBLEMS] #h(3pt) #text(weight: 700)[The problems of the playground]] }
+    else { [#miniplate(number-of(set-code)) #h(3pt) #text(weight: 700)[Problems for #if whole-set(set-code) [the whole block] else [Level #place-of(code).level]]] }
+  let next-word = if play { [NEXT ALONG] } else if next == none { [UP THE LIFT] } else { [NEXT DOOR ALONG] }
   let next-door(body) = block(width: 100%, above: 1.3em, fill: pale, radius: 3pt, inset: (x: 9pt, y: 7pt),
     grid(columns: (auto, 1fr), column-gutter: 7mm, align: (left + horizon, left + horizon),
-      [#cond([NEXT DOOR ALONG], weight: 700, size: 7.4pt, fill: soft-ink, track: 0.1em) \ #next-label],
+      [#cond(next-word, weight: 700, size: 7.4pt, fill: soft-ink, track: 0.1em) \ #next-label],
       text(size: 9.4pt, body)))
-  let next-door-line(body) = block(width: 100%, above: 0.8em, fill: pale, radius: 3pt, inset: (x: 9pt, y: 5pt))[#cond([NEXT DOOR ALONG], weight: 700, size: 7.4pt, fill: soft-ink, track: 0.1em) #h(5pt) #next-label #h(1fr) #text(size: 9pt, body)]
+  let next-door-line(body) = block(width: 100%, above: 0.8em, fill: pale, radius: 3pt, inset: (x: 9pt, y: 5pt))[#cond(next-word, weight: 700, size: 7.4pt, fill: soft-ink, track: 0.1em) #h(5pt) #next-label #h(1fr) #text(size: 9pt, body)]
   // the pages of the flat, with the records that the build checks
   let flat-pages(body) = {
     blk.update(f.block)
@@ -335,16 +343,21 @@
     let qs = map.questions
     let caught(s) = if s.starts-with("letter ") {
       let k = s.slice(7)
-      "letter " + if k.contains(".") { address(flat-of(k)) } else { "Blk " + k }
+      "letter " + if k.contains(".") { address-of(k, from: code) } else if at-play(k) { "playground" } else { "Blk " + str(block-of(k).no) }
     } else if s == "worked example" { "the worked example" } else { s }
     let kp-land(n) = table.cell(colspan: 5, fill: c.tint, align: left + horizon, inset: (x: 5pt, y: 3.4pt))[#box(baseline: 6%, scale(62%, reflow: true, stairs(n)))#h(6pt)#cond([LANDING #n], weight: 700, size: 7.6pt, fill: c.deep, track: 0.08em)#h(6pt)#text(weight: 700, size: 9.4pt, registers.landings.at(n - 1).name)#h(7pt)#text(size: 8.4pt, fill: soft-ink, landing-says.at(n - 1).plan)]
     let dot = box(width: 2.5mm, height: 2.5mm, radius: 50%, fill: c.deep)
     let nodot = box(width: 2.5mm, height: 2.5mm, radius: 50%, stroke: 0.4pt + rule-grey)
     blk.update(f.block)
     grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + horizon, left + horizon),
-      [#head((block: f.block, tile: "BLK " + f.block, left: ("TEACHER’S GUIDE",), code: no, title: "Key plan", tab: true))#key-bookmark(no + " " + f.title)#plan-here((t: "key", code: code))#plate([KEY PLAN], size: 26pt)],
+      [#head((block: f.block, tile: tile-of(f.block), left: ("TEACHER’S GUIDE",), code: no, title: "Key plan", tab: true))#key-bookmark(no + " " + f.title)#plan-here((t: "key", code: code))#plate([KEY PLAN], size: 26pt)],
       {
-        cond([FOR TEACHERS#sep;BLK #f.block #no#sep#upper(f.title)], weight: 600, size: 7.8pt, fill: c.deep, track: 0.1em)
+        // one line: a long title is set closer, or stops at its colon
+        layout(size => {
+          let line(title, track) = cond([FOR TEACHERS#sep#upper(address-of(code))#sep#upper(title)], weight: 600, size: 7.8pt, fill: c.deep, track: track)
+          let lines = (line(f.title, 0.1em), line(f.title, 0.05em), line(f.title.split(":").first(), 0.1em))
+          lines.find(x => measure(x).width <= size.width)
+        })
         v(-7pt)
         text(weight: 700, size: 23pt, tracking: -0.01em)[What changes in each question]
         v(-10pt)
@@ -363,7 +376,7 @@
           [*#x.q*], [#form(x.at("label", default: x.form))#if x.at("kiasu", default: false) [ #text(size: 7.4pt, fill: soft-ink)[kiasu]]], tx(x.dial), tx(x.keeps), [#x.marks])).flatten())).flatten())
     }
     v(-1.5mm)
-    align(right, text(size: 8.8pt)[The stairs *#sum(qs)* #h(5pt)·#h(5pt) the doors *#sum(map.doors)* #h(5pt)·#h(5pt) the letterbox *#sum(map.letters)* #h(5pt)·#h(5pt) the whole flat *#(sum(qs) + sum(map.doors) + sum(map.letters)) marks*])
+    align(right, text(size: 8.8pt)[The stairs *#sum(qs)* #h(5pt)·#h(5pt) the doors *#sum(map.doors)* #h(5pt)·#h(5pt) the letterbox *#sum(map.letters)* #h(5pt)·#h(5pt) the whole #unit-word *#(sum(qs) + sum(map.doors) + sum(map.letters)) marks*])
     grid(columns: (1.12fr, 1fr), column-gutter: 8mm, align: (left + top, left + top),
       {
         first
@@ -385,7 +398,7 @@
               ..range(1, 5).map(n => if qs.any(x => x.landing == n and x.form == fm.name) { dot } else { nodot }),
               if map.doors.any(x => x.form == fm.name) { dot } else { nodot })).flatten())
           v(-1.2mm)
-          text(size: 8.2pt, fill: soft-ink, if registers.forms.all(fm => qs.any(x => x.form == fm.name) or map.doors.any(x => x.form == fm.name)) [Every form is used in this flat.] else [An empty row is a form that this flat leaves to its neighbours. The build lists them for every flat.])
+          text(size: 8.2pt, fill: soft-ink, if registers.forms.all(fm => qs.any(x => x.form == fm.name) or map.doors.any(x => x.form == fm.name)) [Every form is used in this #unit-word.] else [An empty row is a form that this #unit-word leaves to its neighbours. The build lists them for every #unit-word.])
         }
       },
       {
@@ -405,14 +418,15 @@
     body
   }
 
-  (F: f + (no: no, map: map, small: small, colour: c), opener: opener, title-block: title-block, goals: goals, qr-box: qr-box, knock: knock,
+  // The pages print one code only, the number in the syllabus: F.code. F.door gives the same until no flat asks for it
+  (F: f + (no: no, map: map, small: small, colour: c, door: code), opener: opener, title-block: title-block, goals: goals, qr-box: qr-box, knock: knock,
     land: land, Q: Q, K: K, M: M, can-table: can-table, next-door: next-door, next-door-line: next-door-line,
     flat-pages: flat-pages, keyplan: keyplan, kp: kp)
 }
 
-// ---------- the block party: the mixed review at the end of a floor ----------
-// The plan of a party is in /blueprint/parties. Its questions come from all the flats of the floor and
-// do not say which. The pages leave the same records as a flat: "party", then one for every question
+// ---------- a problem set: the mixed review of a level, on the top level of its block ----------
+// In the code a set is called a party, as in /blueprint/parties, where its plan is. Its questions come from all the flats
+// of one level and do not say which. The pages leave the same records as a flat: "party", then one for every question
 // and every part with marks, then "end". tools/check-pages.js compares them with the plan.
 // a box with a thick edge: the numbers in these boxes are added up at the end, as a check
 #let count-box(w: 13mm, h: 6mm) = box(width: w, height: h, baseline: 24%, stroke: 1.5pt + ink, radius: 1.4pt)
@@ -421,24 +435,27 @@
   let floor = int(floor-no)
   let file = lower(block-id) + "-" + two-digit(floor)
   let p = json("/blueprint/parties/" + file + ".json")
-  let b = estate.find(x => x.id == block-id)
   let c = blocks.at(block-id)
-  let floor-name = floor-names.at(code)
+  let play = at-play(block-id)
+  let home = block-of(block-id)
+  let level = level-of-section(code)         // the level whose flats the set mixes
+  let no = if play { "PROBLEMS" } else { number-of(code) }
   let flats = flat-list.filter(x => x.block == block-id and x.floor == floor)
-  // A top floor with one flat has nothing to mix. Its party is the mixed review of the whole block: the questions
-  // draw on every floor, and a window of the party or a column of its key plan stands for a floor.
-  let whole = flats.len() == 1 and flat-list.all(x => x.block != block-id or x.floor <= floor)
+  // A last level with one flat has nothing to mix. Its set is the mixed review of the whole block: the questions
+  // draw on every level, and a window of the set or a column of its key plan stands for a level.
+  let whole = whole-set(code)
   let pool = if whole { flat-list.filter(x => x.block == block-id) } else { flats }
   let maps = pool.map(f => json("/blueprint/maps/" + lower(f.door) + ".json"))
   // `at` holds the places in `pool` and `maps` of the flats that the window stands for
   let units = if whole {
     pool.map(x => x.floor).dedup().map(n => {
       let at = range(pool.len()).filter(i => pool.at(i).floor == n)
-      (plate: "floor " + two-digit(n), head: two-digit(n), short: floor-names.at(block-id + "." + str(n)), hl: at.all(i => pool.at(i).hl), at: at,
+      let on = str(level-of-section(block-id + "." + str(n)))
+      (plate: "Level " + on, head: on, short: floor-names.at(block-id + "." + str(n)), hl: at.all(i => pool.at(i).hl), at: at,
         teaches: [#floor-names.at(block-id + "." + str(n)): #at.len() #if at.len() == 1 [flat] else [flats]])
     })
   } else {
-    range(flats.len()).map(i => { let f = flats.at(i); (plate: door-no(f), head: two-digit(f.flat), short: p.short.at(f.code), hl: f.hl, at: (i,), teaches: f.title.split(":").first()) })
+    range(flats.len()).map(i => { let f = flats.at(i); (plate: number-of(f.code), head: if play { number-of(f.code) } else { two-digit(place-of(f.code).flat) }, short: p.short.at(f.code), hl: f.hl, at: (i,), teaches: f.title.split(":").first()) })
   }
   // with more than six units the columns of the key plan are narrower, so that the names beside them keep their room
   let many = units.len() > 6
@@ -446,13 +463,16 @@
   let total(n) = if type(n) == int and n >= 1000 { str(calc.quo(n, 1000)) + "," + ("00" + str(calc.rem(n, 1000))).slice(-3) } else { n }
   let qs = p.questions
   let sum(key) = qs.fold(0, (n, x) => n + x.at(key))
-  // a floor whose flats are all HL only has no question for SL: its party is one paper, for HL
+  // a level whose flats are all HL only has no question for SL: its set is one paper, for HL
   let hl-paper = qs.all(x => x.sl == 0)
   let sl-last = if hl-paper { none } else { qs.filter(x => x.sl > 0).last().q }
-  // a floor with no HL flat has no question for HL only: its party is one paper for both levels
+  // a level with no HL flat has no question for HL only: its set is one paper for SL and HL
   let one-paper = qs.all(x => x.hl == 0)
   let hl-only = box(fill: ink, radius: 1.6pt, inset: (x: 3.6pt, y: 1.5pt), baseline: 16%, cond([HL ONLY], weight: 700, size: 6.9pt, fill: white, track: 0.07em))
-  let here-head = (block: block-id, tile: "BLK " + block-id, left: (upper(b.title), "FLOOR " + two-digit(floor), upper(floor-name)), code: "PARTY", title: p.title, tab: true)
+  // what the set mixes: "LEVEL 1, MIXED", "LEVELS 1 TO 4, MIXED" or "UNITS 1 TO 4, MIXED"
+  let mixed = if play { "UNITS " + units.first().head + " TO " + units.last().head } else if whole { "LEVELS " + units.first().head + " TO " + units.last().head } else { "LEVEL " + str(level) } + ", MIXED"
+  let line-up = if play { ("THE PLAYGROUND", "PROBLEMS", mixed) } else { (tile-of(block-id), "LEVEL " + str(place-of(code).level) + ": PROBLEMS", mixed) }
+  let here-head = (block: block-id, tile: tile-of(block-id), left: if play { (upper(places.playground.title), "PROBLEMS") } else { (upper(home.title),) + line-up.slice(1) }, code: if play { "" } else { no }, title: p.title, tab: true)
   // a string of flags in place of the rule under the title
   let bunting = {
     let n = 32
@@ -467,19 +487,19 @@
   }
   let title-block() = {
     grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + horizon, left + horizon),
-      [#head(here-head)#bookmark(1, "Block party: " + p.title)#plan-here((t: "party", code: code, pages: p.pages))#plate([PARTY], size: 26pt)],
+      [#head(here-head)#bookmark(1, (if play { "Problems" } else { no }) + " " + p.title)#plan-here((t: "party", code: code, pages: p.pages))#plate(no, size: if play { 21pt } else { 26pt })],
       {
-        cond(if whole [BLK #block-id#sep#upper(b.title)#sep;FLOORS #units.first().head TO #units.last().head#sep;THE MIXED REVIEW] else [BLK #block-id#sep;FLOOR #two-digit(floor)#sep#upper(floor-name)#sep;THE MIXED REVIEW], weight: 600, size: 7.8pt, fill: c.deep, track: 0.1em)
+        cond(line-up.join(sep), weight: 600, size: 7.8pt, fill: c.deep, track: 0.1em)
         v(-7pt)
         text(weight: 700, size: 23pt, tracking: -0.01em, p.title)
         v(-10pt)
-        [#miniplate(p.door) #h(3pt) #cond([#if hl-paper [HL only: #qs.len() questions, about #p.time.hl] else if one-paper [SL and HL: #qs.len() questions, about #p.time.sl] else [SL: questions 1 to #sl-last, about #p.time.sl#sep;HL: all #qs.len(), about #p.time.hl]#sep#if p.has_code [Python and Java] else [no code]], weight: 500, size: 8.4pt, fill: soft-ink, track: 0.02em)]
+        [#miniplate(code) #h(3pt) #cond([#if hl-paper [HL only: #qs.len() questions, about #p.time.hl] else if one-paper [SL and HL: #qs.len() questions, about #p.time.sl] else [SL: questions 1 to #sl-last, about #p.time.sl#sep;HL: all #qs.len(), about #p.time.hl]#sep#if p.has_code [Python and Java] else [no code]], weight: 500, size: 8.4pt, fill: soft-ink, track: 0.02em)]
       })
     v(-1.5mm)
     bunting
     v(-2.4mm)
   }
-  // a question of the party: its form and its marks come from the plan, and nothing says where it is from
+  // a question of the set: its form and its marks come from the plan, and nothing says where it is from
   let Q(n, body, parts: true) = {
     let m = qs.at(n - 1)
     qn.update(n - 1)
@@ -492,7 +512,7 @@
     body
     context plan((t: "end", code: code, page: here().page(), y: calc.round(here().position().y / 1mm, digits: 1)))
   }
-  // one window for each flat of the floor (or for each floor of the block), to colour in when its questions are right
+  // one window for each flat of the level (or for each level of the block), to colour in when its questions are right
   let windows(w: 12mm, h: 10mm, gap: 3mm) = grid(columns: units.len(), column-gutter: gap, align: center + top,
     ..units.map(u => {
       window(u.plate, w: w, h: h)
@@ -500,27 +520,29 @@
       set par(leading: 0.4em)
       text(font: "Fira Sans", stretch: 75%, size: 7.4pt, fill: soft-ink)[#u.short#if u.hl and not hl-paper [ #hl-tag]]
     }))
-  let qr(width: 13.5mm) = site-page(code, image("art/qr-" + file + ".svg", width: width, alt: "QR code that opens the answers of this block party"))
-  // the first flat of the next floor up
-  let up = flat-list.find(x => x.block == block-id and x.floor == floor + 1 and x.flat == 1)
-  // above the top floor of a block stands the next block of the estate
-  let along = { let i = estate.position(x => x.id == block-id); if i + 1 < estate.len() { estate.at(i + 1) } else { none } }
-  let next-floor(body, slim: false) = block(width: 100%, above: if slim { 0.3em } else { 0.8em }, fill: pale, radius: 3pt, inset: (x: 9pt, y: if slim { 2.6pt } else { 5pt }))[#cond(if up != none or along == none [NEXT FLOOR UP] else [NEXT BLOCK ALONG], weight: 700, size: 7.4pt, fill: soft-ink, track: 0.1em) #h(5pt) #if up != none [#miniplate(door-no(up)) #h(3pt) #text(weight: 700, up.title)#if up.hl [ #h(2pt) #hl-tag]] else if along != none [#miniplate("BLK " + along.id) #h(3pt) #text(weight: 700, along.title)]#if body != [] [ #h(1fr) #text(size: 9pt, body)]]
+  let qr(width: 13.5mm) = site-page(code, image("art/qr-" + file + ".svg", width: width, alt: "QR code that opens the answers of this problem set"))
+  // where the book goes on after the set: to the first flat of the next level, which is down the lift, or to the next home
+  let on = if home != none { home.levels.at(level, default: none) }
+  let down = if on != none { flat-list.find(x => section-of(x) == on) }
+  let along = homes.at(home-place(block-id) + 1, default: none)
+  let next-word = if down != none { [DOWN TO LEVEL #(level + 1)] } else if along == none { [THE LAST STOP] } else if at-play(along) { [NEXT ALONG] } else { [NEXT BLOCK ALONG] }
+  let next-stop = if down != none [#miniplate(number-of(down.code)) #h(3pt) #text(weight: 700, down.title)#if down.hl [ #h(2pt) #hl-tag]] else if along != none [#miniplate(tile-of(along)) #h(3pt) #text(weight: 700, if at-play(along) { places.playground.title } else { block-of(along).title })]
+  let next-floor(body, slim: false) = block(width: 100%, above: if slim { 0.3em } else { 0.8em }, fill: pale, radius: 3pt, inset: (x: 9pt, y: if slim { 2.6pt } else { 5pt }))[#cond(next-word, weight: 700, size: 7.4pt, fill: soft-ink, track: 0.1em) #h(5pt) #next-stop#if body != [] [ #h(1fr) #text(size: 9pt, body)]]
 
-  // ---------- the key plan of the party, with the whole floor on the same page ----------
+  // ---------- the key plan of the set, with its whole level on the same page ----------
   let key(intro: none, notes: none, foot: none) = {
-    let plates(codes) = codes.map(k => miniplate(door-no(flat-of(k)))).join(h(2pt))
+    let plates(codes) = codes.map(k => miniplate(number-of(k))).join(h(2pt))
     let dot = box(width: 2.5mm, height: 2.5mm, radius: 50%, fill: c.deep)
     let nodot = box(width: 2.5mm, height: 2.5mm, radius: 50%, stroke: 0.4pt + rule-grey)
     let marks-of(m) = m.questions.fold(0, (n, x) => n + x.marks) + m.doors.fold(0, (n, x) => n + x.marks) + m.letters.fold(0, (n, x) => n + x.marks)
     let lines = (x, y) => (bottom: 0.5pt + rule-grey, top: if y == 0 { 0.8pt + ink })
     blk.update(block-id)
     grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + horizon, left + horizon),
-      [#head((block: block-id, tile: "BLK " + block-id, left: ("TEACHER’S GUIDE",), code: "PARTY", title: "Key plan", tab: true))#key-bookmark("Block party")#plan-here((t: "key", code: code))#plate([KEY PLAN], size: 26pt)],
+      [#head((block: block-id, tile: tile-of(block-id), left: ("TEACHER’S GUIDE",), code: if play { "Problems" } else { no }, title: "Key plan", tab: true))#key-bookmark((if play { "Problems" } else { no }) + " " + p.title)#plan-here((t: "key", code: code))#plate([KEY PLAN], size: 26pt)],
       {
-        cond([FOR TEACHERS#sep;BLK #block-id#sep;FLOOR #two-digit(floor)#sep#upper(floor-name)#sep;THE BLOCK PARTY], weight: 600, size: 7.8pt, fill: c.deep, track: 0.1em)
+        cond(("FOR TEACHERS", if play { "THE PLAYGROUND" } else { upper(address-of(code)) }, "PROBLEMS", mixed).join(sep), weight: 600, size: 7.8pt, fill: c.deep, track: 0.1em)
         v(-7pt)
-        text(weight: 700, size: 23pt, tracking: -0.01em)[Which flats each question mixes]
+        text(weight: 700, size: 23pt, tracking: -0.01em)[Which #(if play { "units" } else { "flats" }) each question mixes]
         v(-10pt)
         text(size: 9.4pt, fill: soft-ink, intro)
       })
@@ -539,14 +561,14 @@
     align(right, text(size: 8.8pt)[#if hl-paper [HL only *#sum("hl") marks*, about #p.time.hl #h(5pt)·#h(5pt) boxes with a thick edge: *#total(p.box_totals.all)*] else if one-paper [SL and HL *#sum("sl") marks*, about #p.time.sl #h(5pt)·#h(5pt) boxes with a thick edge: *#total(p.box_totals.sl)*] else [SL *#sum("sl") marks*, about #p.time.sl #h(5pt)·#h(5pt) HL *#(sum("sl") + sum("hl")) marks*, about #p.time.hl #h(5pt)·#h(5pt) boxes with a thick edge: *#total(p.box_totals.sl)* for SL, *#total(p.box_totals.all)* for HL]])
     grid(columns: (1fr, 1fr), column-gutter: 8mm, align: (left + top, left + top),
       {
-        sec(if whole [The block] else [The floor], if whole [what each floor holds] else [what each flat holds])
+        sec(if whole [The block] else if play [The playground] else [The level], if whole [what each level holds] else if play [what each unit holds] else [what each flat holds])
         set text(size: 8.6pt)
         set par(leading: 0.45em)
         table(columns: (if whole { 16mm } else { 13mm }, 1fr, 10mm, 11mm), align: (left + horizon, left + horizon, center + horizon, center + horizon), inset: (x: 4pt, y: 2.8pt), stroke: lines,
-          ..thead(if whole [floor] else [flat], [what it teaches], [pages], [marks]),
+          ..thead(if whole [level] else if play [unit] else [flat], [what it teaches], [pages], [marks]),
           ..units.map(u => (miniplate(u.plate), [#u.teaches#if u.hl and not hl-paper [ #hl-tag]], [#u.at.fold(0, (n, i) => n + pool.at(i).pages)], [#u.at.fold(0, (n, i) => n + marks-of(maps.at(i)))])).flatten(),
-          miniplate[PARTY], [the mixed review], [#p.pages], [#(sum("sl") + sum("hl"))])
-        sec([Knock next door], if whole [the ten doors in this block] else [the ten doors on this floor])
+          miniplate(if play { "set" } else { no }), [this problem set], [#p.pages], [#(sum("sl") + sum("hl"))])
+        sec([Knock next door], if whole [the ten doors in this block] else if play [the ten doors around it] else [the ten doors on this level])
         table(columns: (1fr,) + (if many { 5.5mm } else { 9mm },) * units.len(), align: (left + horizon,) + (center + horizon,) * units.len(), inset: (x, y) => (x: if many and x > 0 { 1pt } else { 4pt }, y: 2.1pt), stroke: lines,
           ..thead([who lives there], ..units.map(u => [#u.head])),
           ..registers.doors.enumerate().map(((i, d)) => ([#miniplate("#" + two-digit(i + 1)) #h(2pt) #d.who],
@@ -557,7 +579,7 @@
         set text(size: 8.6pt)
         set par(leading: 0.45em)
         table(columns: (1fr,) + (if many { 5.1mm } else { 8.4mm },) * units.len() + (if many { 9mm } else { 11mm },), align: (left + horizon,) + (center + horizon,) * (units.len() + 1), inset: (x, y) => (x: if many and x > 0 { 1pt } else { 4pt }, y: 2.1pt), stroke: lines,
-          ..thead(if whole [on floor] else [in flat], ..units.map(u => [#u.head]), [party]),
+          ..thead(if whole [on level] else if play [in unit] else [in flat], ..units.map(u => [#u.head]), [set]),
           ..registers.forms.map(fm => {
             let count(list) = list.filter(x => x.form == fm.name).len()
             (form(fm.name), ..units.map(u => { let n = u.at.fold(0, (t, k) => t + count(maps.at(k).questions) + count(maps.at(k).doors)); if n > 0 [#n] else [#text(fill: rule-grey)[·]] }),
@@ -566,7 +588,7 @@
         sec([Down the chute], [wrong ideas that come back])
         table(columns: (1fr, 13mm, 11mm), align: (left + horizon, center + horizon, center + horizon), inset: (x: 4pt, y: 2.6pt), stroke: lines,
           ..thead([the learner believes], [from], [here]),
-          ..p.met_again.map(w => (tx(w.believes), miniplate(door-no(flat-of(w.flat))), w.at.join(", "))).flatten(),
+          ..p.met_again.map(w => (tx(w.believes), miniplate(number-of(w.flat)), w.at.join(", "))).flatten(),
           ..p.new_here.map(w => (tx(w.believes), text(size: 7.6pt, fill: soft-ink)[new], w.at.join(", "))).flatten())
       })
     if notes != none { v(1.5mm); notes }
@@ -582,6 +604,7 @@
     body
   }
 
-  (P: p + (colour: c, flats: flats, maps: maps, whole: whole, units: units, sl: sum("sl"), hl: sum("hl"), one-paper: one-paper, hl-paper: hl-paper), kp: kp, title-block: title-block, Q: Q, party-pages: party-pages,
+  // one code only, as in a flat: P.code is "A1.1", and P.door gives the same until no set asks for it
+  (P: p + (door: code, colour: c, flats: flats, maps: maps, whole: whole, units: units, sl: sum("sl"), hl: sum("hl"), one-paper: one-paper, hl-paper: hl-paper), kp: kp, title-block: title-block, Q: Q, party-pages: party-pages,
     windows: windows, qr: qr, next-floor: next-floor, key: key, hl-only: hl-only)
 }

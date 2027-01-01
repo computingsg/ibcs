@@ -1,9 +1,9 @@
-"""The court computer of Blk A1: a CPU played by people at the estate's telematch, with sixteen pails for its memory.
+"""The court computer of Blk 1: a CPU played by people at the estate's telematch, with sixteen pails for its memory.
 
 The caller is the control unit, the calculator is the ALU, five players hold the boards PC, IR, MAR, MDR and AC, and
 runners in three lanes are the address bus, the data bus and the control bus. A pail holds one card: an instruction
 such as "LOAD 9", or a whole number. This file follows a program one small step at a time, in the order that lesson
-A1.1.5 of the site teaches. The pages of Blk A1 take their tables from it, and it states no answer.
+A1.1.5 of the site teaches. The pages of Blk 1 take their tables from it, and it states no answer.
 
   steps(memory)   every small step: its stage, what moves, the lanes that carry it, and the five boards after it
   rows(memory)    one row for each instruction: the boards when it is done, and the trips to the pails so far

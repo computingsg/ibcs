@@ -1,4 +1,4 @@
-// Blk B1 #01-03: computational thinking in action. Its plan is blueprint/maps/b1-0103.json. The flat has no code.
+// Playground 3: computational thinking in action. Its plan is blueprint/maps/b1-0103.json. The unit has no code.
 // Every number on its pages comes from code/make_b1_0103_data.py, which works it out from code/report_page_model.py.
 #import "../flat.typ": *
 #let (F, opener, land, Q, K, M, can-table, next-door-line, flat-pages, keyplan, kp) = kit("B1.1.3", compact: true)
@@ -71,21 +71,21 @@
 
 #assert(D.screens == ("Report", "List", "Chart") and D.blocks == 8 and D.first_morning == 23 and D.list_at == "06:00" and D.reports_2021 == "6,559", message: "the worked example and the opening: three screens, eight blocks, 23 reports, 06:00")
 #assert(D.streets == ("Jalan Satu", "Jalan Dua") and D.q2.street == "Jalan Dua" and D.q2.rows.len() == 6 and D.q2.renamed == 200 and D.q2.street_blocks == 4, message: "question 2: six rows, and the street that is typed four ways")
-#assert(D.q3.blocks.map(b => b.block) == ("B1", "A3") and D.q3.blocks.map(b => b.reports.len()) == (3, 3) and D.q3.found_at == "06:10" and D.q3.stale == (block: "B3", count: 7, hours: 36), message: "question 3: two blocks with three reports each")
+#assert(D.q3.blocks.map(b => b.block) == ("15", "13") and D.q3.blocks.map(b => b.reports.len()) == (3, 3) and D.q3.found_at == "06:10" and D.q3.stale == (block: "17", count: 7, hours: 36), message: "question 3: two blocks with three reports each")
 #assert(D.q4.most == 3 and D.q4.minutes == 10 and D.q4.script == "P4T8" and D.q4.log.len() == 8 and D.q4.log.filter(r => r.ticket == D.q4.script).len() == 5 and D.q4.shown.len() == 1 and D.trolleys == 60, message: "question 4: the gate, the log and the script's five reports")
 #let P5 = D.q5.practice
 #assert(P5.len() == 6 and D.q5.later.len() == 3 and P5.slice(0, 3).all(p => (p.wheels, p.basket, p.orange, p.label) == (4, "yes", "yes", "yes")) and D.q5.rules == (A: "four wheels", B: "a wire basket", C: "an orange handle"), message: "question 5: photos 1 to 3 are alike, and the three rules")
 #assert(D.q6.total == 600 and D.q6.bands.len() == 6 and D.q6.evening == ("19:00", "23:00") and D.q6.dawn == ("04:00", "06:00") and D.q6.dawn_reports == 150 and D.q6.helper_hours == 2, message: "question 6: the bands")
-#assert(D.q7.start == "06:00" and (D.q7.next_block, D.q7.change_street, D.q7.load) == (2, 6, 4) and D.q7.stops == 6 and D.q7.shop_street == D.streets.at(0) and D.q7.goal_block == "B1" and D.q7.goal_time == "07:00" and D.q7.shown == (block: "B1", at: "06:10"), message: "question 7: the van and the first stop of round 1")
+#assert(D.q7.start == "06:00" and (D.q7.next_block, D.q7.change_street, D.q7.load) == (2, 6, 4) and D.q7.stops == 6 and D.q7.shop_street == D.streets.at(0) and D.q7.goal_block == "15" and D.q7.goal_time == "07:00" and D.q7.shown == (block: "15", at: "06:10"), message: "question 7: the van and the first stop of round 1")
 #assert(D.q9.parts.map(p => p.letter) == ("A", "B", "C", "D", "E", "F") and D.q9.parts.at(2).part == "Gate" and D.q9.faults.len() == 5, message: "question 9: six parts and five faults")
 #assert(D.q11 == (buses: 12, minutes: 5, weeks: 10), message: "question 11: the school buses")
-#assert(D.door1.stored.len() == 3 and (D.door1.new.wheels, D.door1.new.basket, D.door1.new.orange) == (4, "yes", "no") and D.door3 == (first: "05:40", every: 3, blocks: 8, fakes: 100) and D.door6 == (A2: 3, B1: 64, year: 2015), message: "the doors")
+#assert(D.door1.stored.len() == 3 and (D.door1.new.wheels, D.door1.new.basket, D.door1.new.orange) == (4, "yes", "no") and D.door3 == (first: "05:40", every: 3, blocks: 8, fakes: 100) and D.door6 == ("12": 3, "15": 64, year: 2015), message: "the doors")
 
 #let pages = flat-pages[
 #opener(
-  before: (("B1.1.1", [the card for the trolleys of Blk B1]), ("B1.1.2", [the four ideas, one job])),
+  before: (("B1.1.1", [the card for the trolleys of Blk 15]), ("B1.1.2", [the four ideas, one job])),
   story: [The site meets the same five kinds of work at a tech company, in lesson B1.1.3.],
-  agak: [Blk B1 chose idea A of \#01-01: residents report trolleys in the estate's app. One government app took #D.reports_2021 such reports in 2021. Three students build the report page in five weeks, each a different kind of work.
+  agak: [Blk 15 chose idea A of Playground 1: residents report trolleys in an app. One government app took #D.reports_2021 such reports in 2021. Three students build the report page in five weeks, each a different kind of work.
 
     #block(width: 100%, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 5pt, bottom: 6pt), above: 0.8em, {
       set text(size: 9.4pt)
@@ -94,7 +94,7 @@
       text(size: 8.2pt, fill: soft-ink)[Yes or no. Come back after question 7.]
       v(1.6mm)
       grid(columns: (1fr, auto), row-gutter: 2.4mm, align: (left + bottom, right + bottom),
-        [(a) Three neighbours each report 5 trolleys at Blk B1. Are there 15?], blank(w: 12mm),
+        [(a) Three neighbours each report 5 trolleys downstairs. Are there 15?], blank(w: 12mm),
         [(b) A program gets all its practice photos right. And new photos too?], blank(w: 12mm),
         [(c) Many reports are sent around 05:00. Are many trolleys left then?], blank(w: 12mm))
     })])
@@ -161,7 +161,7 @@ In week 1 the students build the page. A resident picks a block and types a coun
   #part("d", m: 1)[A street of #D.q2.street_blocks blocks is renamed. The first table holds #D.q2.renamed reports from it. \ Rows to change in the first table: #blank(w: 11mm) #h(4mm) In the new tables: #blank(w: 11mm)]
 ]
 #Q(3, parts: true)[
-  Week 3 is data analysis. Before the list of 12 January, Blk B1 and Blk A3 were each reported three times. The first list used rule 1.
+  Week 3 is data analysis. Before the list of 12 January, Blk 15 and Blk 13 were each reported three times. The first list used rule 1.
   #block(width: 100%, above: 0.6em, below: 0.2em, breakable: false, grid(columns: (70mm, 1fr), column-gutter: 4mm, align: left + top,
     {
       set text(size: 9.3pt)
@@ -306,13 +306,13 @@ Your question: an app that you both use, and one thing that it does. Your answer
   },
   [Fill in the last column. For this photo the program's steps do not say what to do. Why not, and what should they say? #lines(1, gap: 6.6mm)])]
 #K(3)[*An honest sender:* a cleaner counts all #D.door3.blocks blocks, and sends a report every #D.door3.every minutes from #D.door3.first. The gate of question 4 refuses #blank(w: 9mm) of them. *A dishonest one:* any phone that opens the page gets a ticket. How can a script get #D.door3.fakes fake reports accepted in one minute?][#lines(1, gap: 6.6mm)]
-#K(6)[In #D.door6.year a city gave its residents an app for reporting street problems. In one district, younger and more at home with technology than the rest, reports more than tripled. In the city as a whole they did not double. In Blk A2 most residents are over 70, and few use the estate's app. In January the page took #D.door6.A2 reports of Blk A2 and #D.door6.B1 of Blk B1, yet the driver finds about as many trolleys at each. What does the list say about Blk A2 on most mornings? #blank(w: 40mm) \ Write one change to the page or to the round that is fair to Blk A2.][#lines(1, gap: 6.6mm)]
+#K(6)[In #D.door6.year a city gave its residents an app for reporting street problems. In one district, younger and more at home with technology than the rest, reports more than tripled. In the city as a whole they did not double. In Blk 12 most residents are over 70, and few use the estate's app. In January the page took #D.door6.at("12") reports of Blk 12 and #D.door6.at("15") of Blk 15, yet the driver finds about as many trolleys at each. What does the list say about Blk 12 on most mornings? #blank(w: 40mm) \ Write one change to the page or to the round that is fair to Blk 12.][#lines(1, gap: 6.6mm)]
 
 #grid(columns: (1fr, 75mm), column-gutter: 7mm, align: (left + top, left + top),
   {
     sec([Down the chute], [ideas to throw away], note: [Write a true one.])
     chute([Machine learning needs only pattern recognition.], [A pattern in the reports is a pattern in the trolleys.], [To explain how an idea was used, define it.], line-gap: 6.4mm, gap: 0.6em)
-    sec([Letterbox], [mail from other flats])
+    sec([Letterbox], [mail from the flats])
     M("A3.2.5")[Keeping each fact in one place is called normalization. Which idea noticed the fact typed again and again in question 2? #h(1fr) #blank(w: 32mm)]
     M("A2.4.1")[A firewall checks every packet against its rules: pass or drop. Which part of the page does the same with reports? #h(1fr) #blank(w: 26mm)]
     M("A4.1.1")[Learning from examples that carry labels is called supervised learning. What were the two labels of question 5? #h(1fr) #blank(w: 36mm)]
@@ -334,16 +334,16 @@ Your question: an app that you both use, and one thing that it does. Your answer
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
     v(1mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 15mm, h: 12.5mm), chop(F.door, r: 9.6mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 15mm, h: 12.5mm), chop(F.code, r: 9.6mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
   })
 
 #v(1fr)
-#next-door-line[Next door, an algorithm is drawn as a flowchart and followed by hand.]
+#next-door-line[There, an algorithm is drawn as a flowchart and followed by hand.]
 ]
 
 #let key = keyplan(
-  doors-note: [Doors \#04, \#05 and \#07 opened at \#01-01, and \#02, \#08 and \#09 at \#01-02. The last, \#10, opens at \#01-04.],
+  doors-note: [Doors \#04, \#05 and \#07 opened at Playground 1, and \#02, \#08 and \#09 at Playground 2. The last, \#10, opens at Playground 4.],
   side: {
     kp([Time], [one lesson and one homework])[
       + Lesson: Agak-agak, the worked example, Landing 1 and question 4.
@@ -351,6 +351,6 @@ Your question: an app that you both use, and one thing that it does. Your answer
       + Next lesson, 20 minutes: Landing 4 against the clock, then two doors.
     ]
     kp([Play it out], [before the method])[The class is the gate. One pupil keeps the gate and holds its three steps. Others hand in slips of paper with a ticket and a time: two as residents, one as a script. Then the script's sender tries to get past.]
-    kp([Two speeds], [same flat])[*More time:* cut out the nine photos of question 5 as cards, and sort them by each rule in turn. \ *Flying:* find a third order for the round of question 7 that ends before 06:40, or show that none can.]
+    kp([Two speeds], [same unit])[*More time:* cut out the nine photos of question 5 as cards, and sort them by each rule in turn. \ *Flying:* find a third order for the round of question 7 that ends before 06:40, or show that none can.]
     kp([Sources], [for the facts])[#text(size: 8.4pt, F.map.facts.map(x => x.source).dedup().join([ #h(2pt)·#h(2pt) ]))]
   })

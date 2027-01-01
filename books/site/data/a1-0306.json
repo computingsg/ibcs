@@ -1,0 +1,3245 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A1.3.6",
+ "door": "A1-0306",
+ "block": "A1",
+ "floor": 3,
+ "flat": 6,
+ "title": "Control system components",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  28,
+  33
+ ],
+ "goals": [
+  "name the parts of a control system and say what each one does",
+  "tell an open loop from a closed loop",
+  "follow a loop step by step, and find the part that fails",
+  "explain what a late signal and a band do to a loop"
+ ],
+ "can": [
+  "name the parts of a loop",
+  "tell open from closed",
+  "follow a loop step by step",
+  "find the part that fails"
+ ],
+ "marks": {
+  "stairs": 56,
+  "doors": 9,
+  "letters": 3,
+  "flat": 68
+ },
+ "next": "A1.3.7",
+ "agak": [
+  {
+   "say": "Nobody helps",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: the player ends in lane",
+       "a": 9,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "The feet land one lane to the right at four whistles, and nobody notices: 5 + 4 = 9."
+  },
+  {
+   "say": "The calls of the caller",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: calls",
+       "a": 4,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "One call for each drift, at the whistle after it."
+  },
+  {
+   "say": "The end of the walk with the caller",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: lane",
+       "a": 5,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "Each drift is put right before the next one comes."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Start in lane 7, with no drift. Type L, R, or 0 for a silent whistle.",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "seq",
+       "l": "the first three calls",
+       "a": [
+        "L",
+        "L",
+        "0"
+       ],
+       "or": [
+        [
+         "L",
+         "L",
+         "."
+        ],
+        [
+         "L",
+         "L",
+         "-"
+        ],
+        [
+         "L",
+         "L",
+         "•"
+        ]
+       ],
+       "d": "L L •",
+       "t": [
+        {
+         "v": [
+          "L",
+          "L",
+          "L"
+         ],
+         "say": "Look at the third whistle again: which lane does the caller read there?"
+        },
+        {
+         "v": [
+          "R",
+          "R",
+          "0"
+         ],
+         "say": "Which side is lane 7 on: more than 5, or less?"
+        },
+        {
+         "v": [
+          "L",
+          "0",
+          "0"
+         ],
+         "say": "One call moves the player one lane. How far is it to the bell?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "lane 5 is reached at whistle",
+       "a": 2,
+       "t": [
+        {
+         "v": 3,
+         "say": "At the third whistle, where does the player stand already?"
+        },
+        {
+         "v": 1,
+         "say": "One call moves the player one lane. How far is it to the bell?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "show": [
+    {
+     "t": "table",
+     "head": [
+      "whistle",
+      "1",
+      "2",
+      "3"
+     ],
+     "rows": [
+      [
+       "the caller reads",
+       "7",
+       "6",
+       "5"
+      ],
+      [
+       "the caller calls",
+       "L",
+       "L",
+       "•"
+      ],
+      [
+       "the new lane",
+       "6",
+       "5",
+       "5"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Predict",
+   "marks": 4,
+   "page": 29,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The walk of the day, and the two ends",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "by heart: the lane after whistles 4, 5, 8 and 9",
+         "a": [
+          "4",
+          "3",
+          "2",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "4",
+            "5",
+            "4",
+            "5"
+           ],
+           "say": "By heart: which way does the route step at whistle 5?"
+          },
+          {
+           "v": [
+            "6",
+            "5",
+            "6",
+            "5"
+           ],
+           "say": "By heart: that is the walk in practice. Which way do the feet drift in the other shoes?"
+          },
+          {
+           "v": [
+            "4",
+            "4",
+            "3",
+            "3"
+           ],
+           "say": "By heart: the player still walks the route by heart. Which step does it have at whistle 5?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "by heart: the last lane",
+         "a": 1,
+         "t": [
+          {
+           "v": 5,
+           "say": "By heart: that is the end of the walk in practice. Which way do the feet drift in the other shoes?"
+          },
+          {
+           "v": 3,
+           "say": "By heart: the feet move the player twice. What else does?"
+          },
+          {
+           "v": 9,
+           "say": "By heart: which way do the feet drift in the other shoes, and which way does the route step?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "with the caller: the last lane",
+         "a": 5,
+         "t": [
+          {
+           "v": 1,
+           "say": "With the caller: who looks before every step, and what happens then?"
+          },
+          {
+           "v": 3,
+           "say": "With the caller: who looks before every step, and what happens then?"
+          },
+          {
+           "v": 4,
+           "say": "With the caller: how many whistles are left after the last drift?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "whistle",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       "rows": [
+        [
+         "by heart",
+         "5",
+         "5",
+         "5",
+         "4",
+         "3",
+         "3",
+         "3",
+         "2",
+         "1",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "with the caller",
+         "5",
+         "5",
+         "5",
+         "4",
+         "5",
+         "5",
+         "5",
+         "4",
+         "5",
+         "5",
+         "5",
+         "5"
+        ]
+       ],
+       "cap": "the lane after each whistle"
+      }
+     ],
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The open loop",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the walk",
+         "o": [
+          "by heart",
+          "with the caller"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Does somebody measure the lane in this walk?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Perfect practice, and a day with other shoes",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Nothing measured the lane. The route was made for the drift of the practice, so nothing in it could notice a new one."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the drift",
+   "keeps": "one player, twelve whistles"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 29,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Whistles 3 to 7. Type L, R, or 0 for a silent whistle.",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the caller reads",
+         "a": [
+          "5",
+          "8",
+          "7",
+          "6",
+          "5"
+         ],
+         "t": [
+          {
+           "v": [
+            "8",
+            "7",
+            "6",
+            "5",
+            "5"
+           ],
+           "say": "That is the lane after the step. What does the caller read before it?"
+          },
+          {
+           "v": [
+            "8",
+            "7",
+            "6",
+            "5",
+            "5"
+           ],
+           "say": "That is the lane after the step. What does the caller read before it?"
+          },
+          {
+           "v": [
+            "5",
+            "8",
+            "8",
+            "8",
+            "8"
+           ],
+           "say": "What does a call do to the lane?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "the caller calls",
+         "a": [
+          "0",
+          "L",
+          "L",
+          "L",
+          "0"
+         ],
+         "or": [
+          [
+           ".",
+           "L",
+           "L",
+           "L",
+           "."
+          ],
+          [
+           "-",
+           "L",
+           "L",
+           "L",
+           "-"
+          ],
+          [
+           "•",
+           "L",
+           "L",
+           "L",
+           "•"
+          ]
+         ],
+         "d": "• L L L •",
+         "t": [
+          {
+           "v": [
+            "L",
+            "L",
+            "L",
+            "0",
+            "0"
+           ],
+           "say": "At whistle 3, has the gust come yet when the caller reads the lane?"
+          },
+          {
+           "v": [
+            "0",
+            "R",
+            "R",
+            "R",
+            "0"
+           ],
+           "say": "Is the new lane more than 5, or less?"
+          },
+          {
+           "v": [
+            "0",
+            "L",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "One call moves the player one lane. How far is it to the bell?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the new lane",
+         "a": [
+          "8",
+          "7",
+          "6",
+          "5",
+          "5"
+         ],
+         "t": [
+          {
+           "v": [
+            "5",
+            "8",
+            "7",
+            "6",
+            "5"
+           ],
+           "say": "That is the lane before the step. Where does the player stand after it?"
+          },
+          {
+           "v": [
+            "8",
+            "5",
+            "5",
+            "5",
+            "5"
+           ],
+           "say": "How many lanes does one call move the player?"
+          },
+          {
+           "v": [
+            "8",
+            "8",
+            "7",
+            "6",
+            "5"
+           ],
+           "say": "Is the call at whistle 4 heard at the same whistle?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "whistle",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+       ],
+       "rows": [
+        [
+         "the caller reads",
+         "5",
+         "5",
+         "5",
+         "8",
+         "7",
+         "6",
+         "5"
+        ],
+        [
+         "the caller calls",
+         "•",
+         "•",
+         "•",
+         "L",
+         "L",
+         "L",
+         "•"
+        ],
+        [
+         "the new lane",
+         "5",
+         "5",
+         "8",
+         "7",
+         "6",
+         "5",
+         "5"
+        ]
+       ]
+      }
+     ],
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "What goes in, and what comes out",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the input is what the caller",
+         "o": [
+          "calls",
+          "reads"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The input goes into the caller’s head. Which of the two does that?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the output is what the caller",
+         "o": [
+          "calls",
+          "reads"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The output goes from the caller to the player. Which of the two does that?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "When the caller acts on the gust",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "At whistle 3 the caller had read the lane before the gust came. The lane is read again only at the next whistle.",
+       "f": [
+        {
+         "k": "num",
+         "l": "whistle",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "At whistle 3, what comes first: the reading or the gust?"
+          },
+          {
+           "v": 5,
+           "say": "When does the caller read a lane again, after the gust?"
+          },
+          {
+           "v": 7,
+           "say": "That is when the work is done. When does it begin?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "the push",
+   "keeps": "the caller and the rule"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 29,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "After four whistles",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the player stands in lane",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "What does the caller read while the player is in lane 5, and what does the rule say then?"
+          },
+          {
+           "v": 4,
+           "say": "Is the first reading more than 5, or less? Which way does the player go?"
+          },
+          {
+           "v": 9,
+           "say": "What does the caller read after the first call?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the caller reads lane",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "The chair makes every lane look one lane too low."
+          },
+          {
+           "v": 4,
+           "say": "That is the first reading. What is it after the first call?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "whistle",
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "rows": [
+        [
+         "the caller reads",
+         "4",
+         "5",
+         "5",
+         "5"
+        ],
+        [
+         "the caller calls",
+         "R",
+         "•",
+         "•",
+         "•"
+        ],
+        [
+         "the new lane",
+         "6",
+         "6",
+         "6",
+         "6"
+        ]
+       ]
+      }
+     ],
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Feedback, and the bell",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The feedback is a reading, and the reading is wrong. It says 5 while the player stands in lane 6, so the caller is silent.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "is the sentence right?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare your two lanes in (a)."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The pool for babies",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the water is at",
+         "a": 34,
+         "u": "°C",
+         "t": [
+          {
+           "v": 30,
+           "say": "The sensor reads too low. Is the water warmer than the display says, or colder?"
+          },
+          {
+           "v": 32,
+           "say": "That is what the display says."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Measure the water with a second thermometer, and compare it with the display."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the eyes",
+   "keeps": "the rule, and no push at all",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Compare",
+   "marks": 5,
+   "page": 30,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Whistles 3 to 10. Type L, R, or 0 for a silent whistle.",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the caller reads",
+         "a": [
+          "6",
+          "5",
+          "4",
+          "4",
+          "5",
+          "6",
+          "6",
+          "5"
+         ],
+         "t": [
+          {
+           "v": [
+            "5",
+            "5",
+            "5",
+            "5",
+            "5",
+            "5",
+            "5",
+            "5"
+           ],
+           "say": "That is the walk without the runner. Which call reaches the player at whistle 1?"
+          },
+          {
+           "v": [
+            "5",
+            "4",
+            "4",
+            "5",
+            "6",
+            "6",
+            "5",
+            "4"
+           ],
+           "say": "That is the lane after the step. What does the caller read before it?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "the caller calls",
+         "a": [
+          "L",
+          "0",
+          "R",
+          "R",
+          "0",
+          "L",
+          "L",
+          "0"
+         ],
+         "or": [
+          [
+           "L",
+           ".",
+           "R",
+           "R",
+           ".",
+           "L",
+           "L",
+           "."
+          ],
+          [
+           "L",
+           "-",
+           "R",
+           "R",
+           "-",
+           "L",
+           "L",
+           "-"
+          ],
+          [
+           "L",
+           "•",
+           "R",
+           "R",
+           "•",
+           "L",
+           "L",
+           "•"
+          ]
+         ],
+         "d": "L • R R • L L •",
+         "t": [
+          {
+           "v": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "That is the walk without the runner. Which call reaches the player at whistle 1?"
+          },
+          {
+           "v": [
+            "L",
+            "L",
+            "0",
+            "R",
+            "R",
+            "0",
+            "L",
+            "L"
+           ],
+           "say": "That is what the player hears. What does the caller call at the same whistle?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "the player hears",
+         "a": [
+          "L",
+          "L",
+          "0",
+          "R",
+          "R",
+          "0",
+          "L",
+          "L"
+         ],
+         "or": [
+          [
+           "L",
+           "L",
+           ".",
+           "R",
+           "R",
+           ".",
+           "L",
+           "L"
+          ],
+          [
+           "L",
+           "L",
+           "-",
+           "R",
+           "R",
+           "-",
+           "L",
+           "L"
+          ],
+          [
+           "L",
+           "L",
+           "•",
+           "R",
+           "R",
+           "•",
+           "L",
+           "L"
+          ]
+         ],
+         "d": "L L • R R • L L",
+         "t": [
+          {
+           "v": [
+            "L",
+            "0",
+            "R",
+            "R",
+            "0",
+            "L",
+            "L",
+            "0"
+           ],
+           "say": "That is what the caller calls. What does the player hear at the same whistle?"
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "That is the walk without the runner. Which call reaches the player at whistle 1?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the lane after each of these whistles",
+         "a": [
+          "5",
+          "4",
+          "4",
+          "5",
+          "6",
+          "6",
+          "5",
+          "4"
+         ],
+         "t": [
+          {
+           "v": [
+            "5",
+            "5",
+            "5",
+            "5",
+            "5",
+            "5",
+            "5",
+            "5"
+           ],
+           "say": "That is the walk without the runner. At whistle 4, which call reaches the player?"
+          },
+          {
+           "v": [
+            "6",
+            "5",
+            "4",
+            "4",
+            "5",
+            "6",
+            "6",
+            "5"
+           ],
+           "say": "That is the lane before each step. Where does the player stand after it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "whistle",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ],
+       "rows": [
+        [
+         "reads",
+         "7",
+         "7",
+         "6",
+         "5",
+         "4",
+         "4",
+         "5",
+         "6",
+         "6",
+         "5"
+        ],
+        [
+         "calls",
+         "L",
+         "L",
+         "L",
+         "•",
+         "R",
+         "R",
+         "•",
+         "L",
+         "L",
+         "•"
+        ],
+        [
+         "hears",
+         "•",
+         "L",
+         "L",
+         "L",
+         "•",
+         "R",
+         "R",
+         "•",
+         "L",
+         "L"
+        ],
+        [
+         "new lane",
+         "7",
+         "6",
+         "5",
+         "4",
+         "4",
+         "5",
+         "6",
+         "6",
+         "5",
+         "4"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "A step to the left from lane 5",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The player follows the call of the whistle before. The caller made it while the player was still in lane 6."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The swing",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the lowest and the highest lane, once the swing has begun",
+         "a": [
+          "4",
+          "6"
+         ],
+         "set": true,
+         "d": "4 and 6",
+         "t": [
+          {
+           "v": [
+            "4",
+            "7"
+           ],
+           "say": "Leave out the first steps. Where does the walk turn round after that?"
+          },
+          {
+           "v": [
+            "5",
+            "6"
+           ],
+           "say": "Follow the walk to whistle 10. Where does it turn round?"
+          },
+          {
+           "v": [
+            "4",
+            "5"
+           ],
+           "say": "Follow the walk to whistle 10. Where does it turn round?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The walk repeats itself every six whistles, for as long as the game goes on."
+    },
+    {
+     "say": "The shower",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Wait five seconds, and only then judge the water. Until then you feel the water from before your last turn."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "the call",
+   "keeps": "the rule, and a start in lane 7"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 5,
+   "page": 30,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Whistles 1 to 12. Type L, R, or 0 for a silent whistle.",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "B calls",
+         "a": [
+          "0",
+          "0",
+          "0",
+          "L",
+          "L",
+          "L",
+          "0",
+          "0",
+          "0",
+          "L",
+          "L",
+          "L"
+         ],
+         "or": [
+          [
+           ".",
+           ".",
+           ".",
+           "L",
+           "L",
+           "L",
+           ".",
+           ".",
+           ".",
+           "L",
+           "L",
+           "L"
+          ],
+          [
+           "-",
+           "-",
+           "-",
+           "L",
+           "L",
+           "L",
+           "-",
+           "-",
+           "-",
+           "L",
+           "L",
+           "L"
+          ],
+          [
+           "•",
+           "•",
+           "•",
+           "L",
+           "L",
+           "L",
+           "•",
+           "•",
+           "•",
+           "L",
+           "L",
+           "L"
+          ]
+         ],
+         "d": "• • • L L L • • • L L L",
+         "t": [
+          {
+           "v": [
+            "0",
+            "L",
+            "0",
+            "L",
+            "0",
+            "L",
+            "0",
+            "L",
+            "0",
+            "L",
+            "0",
+            "L"
+           ],
+           "say": "That is caller A. When does caller B begin to speak?"
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "0",
+            "L",
+            "0",
+            "L",
+            "0",
+            "L",
+            "0",
+            "L",
+            "0",
+            "L"
+           ],
+           "say": "B has begun to call. Until which reading does B go on?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "the lane with B, after each whistle",
+         "a": [
+          "6",
+          "6",
+          "7",
+          "6",
+          "6",
+          "5",
+          "6",
+          "6",
+          "7",
+          "6",
+          "6",
+          "5"
+         ],
+         "t": [
+          {
+           "v": [
+            "6",
+            "5",
+            "6",
+            "5",
+            "6",
+            "5",
+            "6",
+            "5",
+            "6",
+            "5",
+            "6",
+            "5"
+           ],
+           "say": "That is the walk with caller A. When does caller B begin to speak?"
+          },
+          {
+           "v": [
+            "6",
+            "6",
+            "7",
+            "6",
+            "7",
+            "6",
+            "7",
+            "6",
+            "7",
+            "6",
+            "7",
+            "6"
+           ],
+           "say": "B has begun to call. Until which reading does B go on?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "A: calls",
+         "a": 6,
+         "t": [
+          {
+           "v": 12,
+           "say": "A: count the letters in the row, and not the dots."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "A: starts",
+         "a": 6,
+         "t": [
+          {
+           "v": 1,
+           "say": "A: what stands between one call and the next?"
+          },
+          {
+           "v": 5,
+           "say": "A: does the first call of the row count as a start?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "B: calls",
+         "a": 6,
+         "t": [
+          {
+           "v": 2,
+           "say": "B: how many letters are there in the row?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "B: starts",
+         "a": 2,
+         "t": [
+          {
+           "v": 6,
+           "say": "B: a call right after a call is not a start."
+          },
+          {
+           "v": 1,
+           "say": "B: does B fall silent and begin again?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       "rows": [
+        [
+         "A calls",
+         "•",
+         "L",
+         "•",
+         "L",
+         "•",
+         "L",
+         "•",
+         "L",
+         "•",
+         "L",
+         "•",
+         "L"
+        ],
+        [
+         "B calls",
+         "•",
+         "•",
+         "•",
+         "L",
+         "L",
+         "L",
+         "•",
+         "•",
+         "•",
+         "L",
+         "L",
+         "L"
+        ],
+        [
+         "lane",
+         "6",
+         "6",
+         "7",
+         "6",
+         "6",
+         "5",
+         "6",
+         "6",
+         "7",
+         "6",
+         "6",
+         "5"
+        ]
+       ]
+      }
+     ],
+     "why": "Both callers speak six times. B speaks in two long runs, and the player gets two lanes off before each of them.",
+     "rule": "One mark for the walk with the row of B, one for caller A, and one for caller B."
+    },
+    {
+     "say": "On at 6 bar, off at 8",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A gain.** The motor starts less often, so it stays cooler and lasts longer."
+      },
+      {
+       "pt": "**A cost.** The pressure is not held near 7 bar. It goes up and down between 6 and 8."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the band",
+   "keeps": "six drifts to the right"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 30,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Always two lanes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the next four lanes",
+         "a": [
+          "6",
+          "4",
+          "6",
+          "4"
+         ],
+         "t": [
+          {
+           "v": [
+            "6",
+            "5",
+            "5",
+            "5"
+           ],
+           "say": "Can helper 1 call one lane?"
+          },
+          {
+           "v": [
+            "7",
+            "6",
+            "5",
+            "5"
+           ],
+           "say": "That is the usual rule. How many lanes does helper 1 call?"
+          },
+          {
+           "v": [
+            "6",
+            "4",
+            "2",
+            "1"
+           ],
+           "say": "In lane 4, is the player more than 5, or less? Which way is the call?"
+          },
+          {
+           "v": [
+            "8",
+            "6",
+            "4",
+            "6"
+           ],
+           "say": "Begin with the lane after the first call."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Your own rule. Type how many lanes to call.",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the calls for 1 and 2 lanes off",
+         "a": [
+          "1",
+          "2"
+         ],
+         "or": [
+          [
+           "1",
+           "1"
+          ],
+          [
+           "1",
+           "3"
+          ],
+          [
+           "3",
+           "2"
+          ]
+         ],
+         "d": "1 and 2. Also right: 1 and 1, 1 and 3, or 3 and 2",
+         "t": [
+          {
+           "v": [
+            "2",
+            "2"
+           ],
+           "say": "That is helper 1. Where is a player who begins in lane 6?"
+          },
+          {
+           "v": [
+            "2",
+            "1"
+           ],
+           "say": "Begin in lane 6, and follow your rule for two whistles."
+          },
+          {
+           "v": [
+            "3",
+            "1"
+           ],
+           "say": "Begin in lane 6, and follow your rule for two whistles."
+          },
+          {
+           "v": [
+            "2",
+            "3"
+           ],
+           "say": "Begin in lane 6, and follow your rule for two whistles."
+          },
+          {
+           "v": [
+            "3",
+            "3"
+           ],
+           "say": "Begin in lane 6, and follow your rule for two whistles."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "own",
+         "l": "the calls for 1, 2, 3 and 4 lanes off",
+         "n": 4,
+         "sim": "callTable",
+         "want": {
+          "home": true
+         },
+         "tell": "{says}.",
+         "a": [
+          "1",
+          "2",
+          "3",
+          "3"
+         ],
+         "d": "one that works: 1, 2, 3, 3"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "lanes off",
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "rows": [
+        [
+         "lanes in the call",
+         "1",
+         "2",
+         "3",
+         "3"
+        ]
+       ]
+      }
+     ],
+     "why": "There are 16 tables that do it. The page plays yours from every lane.",
+     "rule": "One mark for the first two, and one for a table that works from every lane.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "What the eyes must tell",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "How many lanes off the player is, and not only on which side."
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "the rule",
+   "keeps": "good eyes, calls in time"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 5,
+   "page": 30,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The broken part in each walk",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "walk A",
+         "o": [
+          "1 (legs)",
+          "2 (rule)",
+          "3 (eyes)",
+          "4 (eyes)"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A: does this player ever step to the side?"
+          },
+          {
+           "v": 1,
+           "say": "A: from lane 7, does the first step go the right way?"
+          },
+          {
+           "v": 3,
+           "say": "A: does this walk ever come to rest?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "walk B",
+         "o": [
+          "1 (legs)",
+          "2 (rule)",
+          "3 (eyes)",
+          "4 (eyes)"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "B: does this player ever step to the side?"
+          },
+          {
+           "v": 1,
+           "say": "B: from lane 7, does the first step go the right way?"
+          },
+          {
+           "v": 2,
+           "say": "B: this player comes to rest. Would the calls ever stop with such eyes?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "walk C",
+         "o": [
+          "1 (legs)",
+          "2 (rule)",
+          "3 (eyes)",
+          "4 (eyes)"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "C: which way would this rule send a player in lane 7?"
+          },
+          {
+           "v": 2,
+           "say": "C: with such eyes, what would the caller call, and what would we see then?"
+          },
+          {
+           "v": 3,
+           "say": "C: with such eyes, what would the caller call in lane 7, and what would we see then?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "walk D",
+         "o": [
+          "1 (legs)",
+          "2 (rule)",
+          "3 (eyes)",
+          "4 (eyes)"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "D: does this player ever step to the side?"
+          },
+          {
+           "v": 2,
+           "say": "D: with such eyes, which way is the call in lane 7?"
+          },
+          {
+           "v": 3,
+           "say": "D: with such eyes, which way is the call in lane 7?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "whistle",
+        "start",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "rows": [
+        [
+         "walk A",
+         "7",
+         "6",
+         "5",
+         "4",
+         "3",
+         "2",
+         "1"
+        ],
+        [
+         "walk B",
+         "7",
+         "6",
+         "5",
+         "4",
+         "4",
+         "4",
+         "4"
+        ],
+        [
+         "walk C",
+         "7",
+         "7",
+         "7",
+         "7",
+         "7",
+         "7",
+         "7"
+        ],
+        [
+         "walk D",
+         "7",
+         "8",
+         "9",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for A and B, and one for C and D."
+    },
+    {
+     "say": "The water heater, part by part",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the sensor",
+         "o": [
+          "may be broken",
+          "works as it should"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The sensor: what would the display show if this part were stuck?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the chip",
+         "o": [
+          "may be broken",
+          "works as it should"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The chip: it reads 20 and wants 60. What should it do then?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the heating element",
+         "o": [
+          "may be broken",
+          "works as it should"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The heating element: “on” is an order. Does it prove that the water gets any heat?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Measure the water itself, with another thermometer. If it is hot, the sensor is broken. If it is cold, the heating element is."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the broken part",
+   "keeps": "a start in lane 7, no push"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 31,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Who can do it?",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "compare a reading with the value that we want",
+         "o": [
+          "the caller",
+          "the chip",
+          "both",
+          "neither"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare: how does a chip know when to switch something on?"
+          },
+          {
+           "v": 1,
+           "say": "Compare: how does the caller choose between “left” and “right”?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "get tired, and look away",
+         "o": [
+          "the caller",
+          "the chip",
+          "both",
+          "neither"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Tired: which of the two needs to sleep?"
+          },
+          {
+           "v": 2,
+           "say": "Tired: do both of them need to sleep?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "notice that the bell hangs in another lane",
+         "o": [
+          "the caller",
+          "the chip",
+          "both",
+          "neither"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "The bell: the chip has one sensor. What does it measure, and what does it not?"
+          },
+          {
+           "v": 1,
+           "say": "The bell: the chip has one sensor. What does it measure, and what does it not?"
+          },
+          {
+           "v": 3,
+           "say": "The bell: who has eyes for the whole court?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "read, compare and call 1,000 times a second",
+         "o": [
+          "the caller",
+          "the chip",
+          "both",
+          "neither"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "1,000 times: how long does it take to say “left”?"
+          },
+          {
+           "v": 2,
+           "say": "1,000 times: how long does it take to say “left”?"
+          },
+          {
+           "v": 3,
+           "say": "1,000 times: how long does a chip need for one comparison?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the first two rows, and one for the last two."
+    },
+    {
+     "say": "The sentence, mended",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "For example: “The controller of the pool compares the reading of the sensor with the set point, and switches the heater.” The mark is for a comparison in place of a wish."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "from the game to the machine",
+   "keeps": "read, compare, order"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Translate",
+   "marks": 6,
+   "page": 31,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "From the court to the cabinet",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the caller’s eyes",
+         "o": [
+          "the chip",
+          "the cold plate",
+          "the damp air that leaks in",
+          "the humidity sensor",
+          "the water that runs out"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The eyes: which part measures something?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the caller’s head",
+         "o": [
+          "the chip",
+          "the cold plate",
+          "the damp air that leaks in",
+          "the humidity sensor",
+          "the water that runs out"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "The head: which part compares and decides?"
+          },
+          {
+           "v": 1,
+           "say": "The head: which part compares and decides?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the player’s legs",
+         "o": [
+          "the chip",
+          "the cold plate",
+          "the damp air that leaks in",
+          "the humidity sensor",
+          "the water that runs out"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The legs: which part carries out the order?"
+          },
+          {
+           "v": 4,
+           "say": "The legs: what makes this happen?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the drift",
+         "o": [
+          "the chip",
+          "the cold plate",
+          "the damp air that leaks in",
+          "the humidity sensor",
+          "the water that runs out"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "The drift: does this push the humidity away from the goal, or towards it?"
+          },
+          {
+           "v": 1,
+           "say": "The drift: does this push the humidity away from the goal, or towards it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the eyes and the head, and one for the legs and the drift.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The band",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the plate goes on at",
+         "a": 48,
+         "u": "%",
+         "t": [
+          {
+           "v": 42,
+           "say": "On: look at the curve above the point where a dark bar begins."
+          },
+          {
+           "v": 60,
+           "say": "On: that is the top after the door was opened. Where does the first dark bar begin?"
+          },
+          {
+           "v": 45,
+           "say": "On: that is where the curve starts. Was the plate on then?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the plate goes off at",
+         "a": 42,
+         "u": "%",
+         "t": [
+          {
+           "v": 48,
+           "say": "Off: look at the curve above the point where a dark bar ends."
+          },
+          {
+           "v": 45,
+           "say": "Off: look at the curve above the point where a dark bar ends."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The door",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "about minute",
+         "a": 150,
+         "lo": 145,
+         "hi": 155,
+         "about": true,
+         "t": [
+          {
+           "v": 186,
+           "say": "That is where the long bar ends. What does the curve do when somebody opens the door?"
+          },
+          {
+           "v": 114,
+           "say": "The curve climbs as slowly as before there. Where does it jump?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Anything from 145 to 155 is right.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Harder, or longer",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The curve falls as steeply as before, and the dark bar is 36 minutes long, not 12.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the plate worked",
+         "o": [
+          "harder",
+          "longer"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare the slopes: does the curve fall more steeply than before?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "the setting",
+   "keeps": "a loop with a band"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 6,
+   "page": 31,
+   "can": [
+    0,
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The two transducers",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the microphone is",
+         "o": [
+          "a sensor",
+          "an actuator"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The microphone: does it act, or does it measure?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the microphone: what goes in",
+         "o": [
+          "electrical",
+          "heat",
+          "light",
+          "sound"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The microphone: what does it pick up?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the microphone: what comes out",
+         "o": [
+          "electrical",
+          "heat",
+          "light",
+          "sound"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "The microphone: what can a chip work with?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the loudspeaker is",
+         "o": [
+          "a sensor",
+          "an actuator"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The loudspeaker: does it act, or does it measure?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the loudspeaker: what goes in",
+         "o": [
+          "electrical",
+          "heat",
+          "light",
+          "sound"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "The loudspeaker: what does it get from the chip?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the loudspeaker: what comes out",
+         "o": [
+          "electrical",
+          "heat",
+          "light",
+          "sound"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The loudspeaker: what reaches your ear?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The squeak",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "half a wave lasts",
+         "a": 0.1,
+         "u": "ms",
+         "t": [
+          {
+           "v": 0.05,
+           "say": "5,000 Hz is how many times 1,000 Hz?"
+          },
+          {
+           "v": 2.5,
+           "say": "The higher the sound, the shorter its wave."
+          },
+          {
+           "v": 25,
+           "say": "The higher the sound, the shorter its wave."
+          },
+          {
+           "v": 1,
+           "say": "A squeak is higher than the beep, so its wave is shorter."
+          },
+          {
+           "v": 0.2,
+           "say": "That is a whole wave."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "5,000 Hz is 5 times 1,000 Hz, so half a wave lasts a fifth of the time: 0.5 ÷ 5.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "A hum, or a squeak",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Half a wave of the hum lasts 50 times as long as half a wave of the squeak. The chip has more time, and a small delay hardly matters."
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The place of the microphone",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the loop is closed when it is",
+         "o": [
+          "inside",
+          "outside"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Can this microphone hear what is left of the noise in your ear?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Beside the ear, the microphone measures what is left of the noise after the loudspeaker has played. That is the result. The one outside measures only the noise that comes in."
+      }
+     ],
+     "p": "d",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the time",
+   "keeps": "a signal that must not be late"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 10,
+   "page": 32,
+   "can": [
+    0,
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The loop that controls the pressure",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the sensor",
+         "o": [
+          "the fan",
+          "the mask",
+          "the microcontroller",
+          "the pressure sensor"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The sensor: does this part measure, or act?"
+          },
+          {
+           "v": 1,
+           "say": "The sensor: does this part measure anything?"
+          },
+          {
+           "v": 2,
+           "say": "The sensor: which part gives this one its readings?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the actuator",
+         "o": [
+          "the fan",
+          "the microcontroller",
+          "the pressure sensor",
+          "the warm plate"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The actuator: this part gives the order. Which one carries it out?"
+          },
+          {
+           "v": 2,
+           "say": "The actuator: does this part act, or measure?"
+          },
+          {
+           "v": 3,
+           "say": "The actuator: does this part change the pressure?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the set point",
+         "o": [
+          "the level that the user sets",
+          "the pressure in the mask now",
+          "the pressure set by the doctor"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The set point: which loop does this value belong to?"
+          },
+          {
+           "v": 1,
+           "say": "The set point: is this the value that we have, or the one that we want?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The mask slips",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "The pressure falls, so the reading of the sensor is below the set point."
+      },
+      {
+       "pt": "The microcontroller compares the two and makes the fan turn faster."
+      },
+      {
+       "pt": "The pressure rises and is measured again, until the reading is back at the set point."
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The warm plate",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is part of",
+         "o": [
+          "an open loop",
+          "a closed loop"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which sensor measures what the plate has done?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Nothing measures how damp the air is, so the result never comes back to a controller."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Damp air, under control",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Put a humidity sensor in the hose or the mask."
+      },
+      {
+       "pt": "The controller compares its reading with a set point, and makes the plate warmer or less warm."
+      }
+     ],
+     "p": "d",
+     "can": [
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 32,
+   "parts": [
+    {
+     "say": "Three friends and a glass",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The number.** How far the water is below the line, in fingers. A rule can work with that. “Nearly full” is no number."
+      },
+      {
+       "pt": "**The rule.** For example: “Pour” when more than one finger is missing. If not, “stop”. The mark is for a rule that turns every number into one of the two words."
+      },
+      {
+       "pt": "**Why early.** Each word and the hand need time, and meanwhile water still flows. The loop is a little late."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 4,
+   "form": "Predict",
+   "marks": 3,
+   "page": 33,
+   "parts": [
+    {
+     "say": "The iron",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the iron is at 110 °C",
+         "o": [
+          "sooner than on one dot",
+          "later than on one dot",
+          "as soon as on one dot"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The coil is either on or off. Does the dial change how fast it heats?"
+          },
+          {
+           "v": 1,
+           "say": "The coil is either on or off. Does the dial change how fast it heats?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "It is too hot for the shirt then.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the iron goes on heating, up to",
+         "a": 200,
+         "u": "°C",
+         "t": [
+          {
+           "v": 110,
+           "say": "To how many dots is the dial turned?"
+          },
+          {
+           "v": 150,
+           "say": "To how many dots is the dial turned?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The dial sets the temperature at which the coil goes off: the set point."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Translate",
+   "marks": 3,
+   "page": 33,
+   "parts": [
+    {
+     "say": "The old cistern",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the sensor",
+         "o": [
+          "the arm",
+          "the ball",
+          "the pipe",
+          "the valve"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The sensor: this part only passes a movement on. Where does the movement come from?"
+          },
+          {
+           "v": 3,
+           "say": "The sensor: does this part notice how high the water is?"
+          },
+          {
+           "v": 2,
+           "say": "The sensor: does this part notice how high the water is?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the actuator",
+         "o": [
+          "the arm",
+          "the ball",
+          "the pipe",
+          "the valve"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The actuator: this part only passes a movement on. Where does the movement go?"
+          },
+          {
+           "v": 1,
+           "say": "The actuator: does this part stop the water by itself?"
+          },
+          {
+           "v": 2,
+           "say": "The actuator: what stops the water in this part?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the bent arm has changed",
+         "o": [
+          "the actuator",
+          "the feedback",
+          "the sensor",
+          "the set point"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "What has changed: does the loop measure in another way now?"
+          },
+          {
+           "v": 0,
+           "say": "What has changed: does the water stop in another way now?"
+          },
+          {
+           "v": 1,
+           "say": "What has changed: does the height of the water still come back to the loop?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A sensor decides what to do.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A sensor only measures. The controller decides what to do."
+    }
+   ]
+  },
+  {
+   "say": "An actuator is always a motor.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "An actuator is any part that acts: a heater, a valve, a loudspeaker or a motor."
+    }
+   ]
+  },
+  {
+   "say": "A timer gives a machine feedback.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A timer counts time. Feedback is a measurement of the result."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A4.3.6",
+   "label": "Blk 4 #03-06 · Reinforcement learning",
+   "marks": 1,
+   "page": 33,
+   "parts": [
+    {
+     "say": "The points of the game",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "they play the part of the",
+         "o": [
+          "actuator",
+          "controller",
+          "feedback",
+          "set point"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Do the points make a move?"
+          },
+          {
+           "v": 1,
+           "say": "Who chooses the next move?"
+          },
+          {
+           "v": 3,
+           "say": "Does a point come before a move, or after it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A point is a measured result of the last move, and the program uses it for the next ones."
+    }
+   ]
+  },
+  {
+   "from": "B1.1.4",
+   "label": "Playground 4 · Tracing flowcharts",
+   "marks": 1,
+   "page": 33,
+   "parts": [
+    {
+     "say": "The motor at 7 bar",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the motor",
+         "o": [
+          "goes on running",
+          "stops at once",
+          "runs more slowly"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which of the two questions has the answer “yes” at 7 bar?"
+          },
+          {
+           "v": 2,
+           "say": "Which box of the chart changes the speed?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "At 7 bar both answers are “no”, so nothing is switched. The motor runs until the reading is 8 bar."
+    }
+   ]
+  },
+  {
+   "from": "A1.3.4",
+   "label": "#03-04 · Polling or interrupts?",
+   "marks": 1,
+   "page": 33,
+   "parts": [
+    {
+     "say": "A question once a minute",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "this is called",
+         "a": [
+          "polling",
+          "poll",
+          "topoll",
+          "polls",
+          "polled"
+         ],
+         "d": "polling",
+         "t": [
+          {
+           "v": "interrupt",
+           "say": "Who speaks first here, the chip or the sensor?"
+          },
+          {
+           "v": "interrupts",
+           "say": "Who speaks first here, the chip or the sensor?"
+          },
+          {
+           "v": "aninterrupt",
+           "say": "Who speaks first here, the chip or the sensor?"
+          },
+          {
+           "v": "sampling",
+           "say": "That word is used for it too. Which word does the flat that sent this letter use?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

@@ -1,4 +1,4 @@
-// Blk A1 #01-06: pipelining in multi-core processors. Its plan is blueprint/maps/a1-0106.json. The flat has no code.
+// Blk 1 #01-06: pipelining in multi-core processors. Its plan is blueprint/maps/a1-0106.json. The flat has no code.
 // The rounds of the relay and the instructions in a core are played by code/relay.py, and code/make_a1_0106_data.py
 // writes what the pages print. Answers are not kept here.
 #import "../flat.typ": *
@@ -335,8 +335,8 @@ Put six buckets in a line, and let two cards need a mark from further up the lin
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
     v(1mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 15mm, h: 12.5mm), chop(F.door, r: 9.6mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 15mm, h: 12.5mm), chop(F.code, r: 9.6mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
   })
 
 #v(1fr)
@@ -344,7 +344,7 @@ Put six buckets in a line, and let two cards need a mark from further up the lin
 ]
 
 #let key = keyplan(
-  doors-note: [The other six open along this floor. The floor shows all ten.],
+  doors-note: [The other six open along this level. The level shows all ten.],
   side: {
     kp([Time], [two lessons and one homework])[
       + Lesson 1: play the relay, then Agak-agak, the worked example and Landing 1.

@@ -1,4 +1,4 @@
-// Blk A1 #01-04: primary memory. Its plan is blueprint/maps/a1-0104.json. The rounds of the game are played by
+// Blk 1 #01-04: primary memory. Its plan is blueprint/maps/a1-0104.json. The rounds of the game are played by
 // code/pouch.py, and code/make_a1_0104_data.py writes what the pages print. Answers are not kept here.
 #import "../flat.typ": *
 #let (F, opener, land, Q, K, M, can-table, next-door-line, flat-pages, keyplan, kp) = kit("A1.1.4")
@@ -223,8 +223,8 @@ The latest call goes into the top pocket, and the others keep their order below 
     M("A2")[A web browser has a cache too, with copies of web pages. A hit there saves a trip to #blank(w: 28mm). A hit in the CPU's cache saves a trip to #blank(w: 18mm).]
     v(1.5mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 13.5mm, h: 11mm), chop(F.door, r: 8.8mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 13.5mm, h: 11mm), chop(F.code, r: 8.8mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(1mm)
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
   })
@@ -246,7 +246,7 @@ The latest call goes into the top pocket, and the others keep their order below 
 ]
 
 #let key = keyplan(
-  doors-note: [The other eight open along this floor. The floor shows all ten.],
+  doors-note: [The other eight open along this level. The level shows all ten.],
   side: {
     kp([Time], [one lesson and one homework])[
       + Lesson: Agak-agak, the worked example, Landings 1 and 2.

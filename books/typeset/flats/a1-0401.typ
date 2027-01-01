@@ -1,4 +1,4 @@
-// Blk A1 #04-01: interpreters, compilers, JIT and bytecode. Its plan is blueprint/maps/a1-0401.json.
+// Blk 1 #04-01: interpreters, compilers, JIT and bytecode. Its plan is blueprint/maps/a1-0401.json.
 // The strips of the four ways are played by code/rule_book.py, and code/make_a1_0401_data.py writes what the pages print.
 // Cells that the learner fills in are left empty here. Answers are not kept here.
 #import "../flat.typ": *
@@ -363,7 +363,7 @@ Write the rules of a game of your own, with one loop. A friend works out which i
   })
 
 #v(1fr)
-#next-door-line[Bring your four ways. The party mixes the whole block.]
+#next-door-line[Bring your four ways. The problem set mixes the whole block.]
 ]
 
 #let key = keyplan(

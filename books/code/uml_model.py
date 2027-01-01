@@ -1,5 +1,5 @@
 """Reads a printed class in Python or in Java and gives its design, so that a class box on a page says what the
-printed code is. The pages of Blk B3 draw every class box from this data (typeset/uml.typ), and every data script
+printed code is. The pages of Blk 6 draw every class box from this data (typeset/uml.typ), and every data script
 asserts that the Python and the Java of a class have the same members.
 
     design = python_class(text)            text: a string or the lines of a listing; name='Ride' picks one of several
@@ -8,7 +8,7 @@ asserts that the Python and the Java of a class have the same members.
     box(java_design)                          what the page draws: name, attributes and operations as lines
     line(member)                              '+ tune : String'
 
-A listing of several classes (floor 02 of Blk B3 and after):
+A listing of several classes (Level 2 of Blk 6 and after):
     designs = python_classes(text)         every class of the listing, in the order printed
     designs = java_classes(text)           every class and interface
     differences_all(python_designs, java_designs, java_only=('Paid',))   sentences; empty when the listings agree

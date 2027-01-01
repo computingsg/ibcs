@@ -1,4 +1,4 @@
-"""The game "Fetch it!" of Blk A1 #01-04, and the cache that it stands for.
+"""The game "Fetch it!" of Blk 1 #01-04, and the cache that it stands for.
 
 A caller names things, one at a time, and the player must hold each one up. The player looks in a waist pouch first.
 If the thing is there, that is a hit. If it is not, the player runs to the table and back, and that is a miss.

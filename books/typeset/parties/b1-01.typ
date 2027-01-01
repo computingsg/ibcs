@@ -1,8 +1,8 @@
-// Blk B1, floor 01: the block party, the mixed review of the floor (syllabus B1.1.1 to B1.1.4). The party has no code.
+// The problem set of the playground: its mixed review (syllabus B1.1.1 to B1.1.4). The set has no code.
 // The chart, the evenings, the log and the parts come from ../gen/b1-01-party.json, which
 // ../../code/make_b1_01_party_data.py writes. ../../code/flowchart_model.py walks the chart and ../flowchart.typ
 // draws the same data, so the picture and a trace cannot disagree. Answers are not kept here.
-// No question says which flat it comes from: the door numbers of this floor stand only beside the windows.
+// No question says which unit it comes from: the numbers of the units stand only beside the lamps to colour in.
 #import "../flat.typ": *
 #import "../flowchart.typ": flowchart
 #let (P, title-block, Q, party-pages, windows, qr, next-floor, key, kp) = party("B1.1")
@@ -15,7 +15,7 @@
 #let in-words = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
 #let tag(t) = cond(t, weight: 700, size: 7.4pt, fill: c.deep, track: 0.07em)
 #let code-head(x) = text(font: "Fira Mono", size: 7.6pt, weight: 500, tracking: 0pt, x)
-// a table with a ruled head, and an empty trace table (the look of the tables in flat #01-04)
+// a table with a ruled head, and an empty trace table (the look of the tables in unit B1.1.4)
 #let ruled(cols, heads, rows, row-h: 5.8mm, first: left, others: center, lefts: ()) = table(columns: cols, rows: (auto,) + (row-h,) * calc.quo(rows.len(), cols.len()), align: (x, y) => (if x in lefts { left } else if x == 0 { first } else { others }) + horizon, inset: (x: 3.4pt, y: 2.4pt),
   stroke: (x, y) => (bottom: 0.6pt + if y == 0 { ink } else { rule-grey }, top: if y == 0 { 0.6pt + ink } else { none }),
   ..thead(..heads), ..rows)
@@ -44,7 +44,7 @@
 #let pages = party-pages[
 #title-block()
 #grid(columns: (1fr, 54mm), column-gutter: 7mm, align: (left + top, left + horizon),
-  [*On Saturday at #D.film, Blk B1 shows a film at the hard court, and each household books its chairs in the estate's app.* If it rains, the film moves to the void deck. If too many chairs are booked for the void deck, the film is put off to another Saturday. From #D.looks_at.first() a committee member looks at the sky every half hour, #in-words.at(D.looks_at.len()) looks in all, and at #D.looks_at.last() a flowchart decides. The questions mix the flats of this floor, in no order, and none says which flat it is from.],
+  [*On Saturday at #D.film, Blk 15 shows a film at the hard court, and each household books its chairs in the estate's app.* If it rains, the film moves to the void deck. If too many chairs are booked for the void deck, the film is put off to another Saturday. From #D.looks_at.first() a committee member looks at the sky every half hour, #in-words.at(D.looks_at.len()) looks in all, and at #D.looks_at.last() a flowchart decides. The questions mix the four units of the playground, in no order, and none says which unit it is from.],
   notice([From the minutes], turn: -1deg)[Last time the committee argued for #D.argued minutes about whether a drizzle is rain. This time it is in writing.])
 #v(-0.6mm)
 #grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + top, left + top),
@@ -104,23 +104,23 @@
     windows(w: 9.6mm, h: 8.4mm, gap: 2mm)
     v(-1.2mm)
     set par(leading: 0.5em)
-    text(size: 8.6pt, fill: soft-ink)[Then mark the rest on the site. It says which flat each question came from. Colour a window when the questions from that flat are right.]
+    text(size: 8.6pt, fill: soft-ink)[Then mark the rest on the site. It says which unit each question came from. Colour a lamp when the questions from that unit are right.]
   },
   {
     qr(width: 15mm)
     v(-2mm)
     set par(leading: 0.45em)
-    site-page(P.code, text(size: 8pt)[door code \ #text(font: "Fira Mono", weight: 700, size: 8.4pt, P.door)])
+    site-page(P.code, text(size: 8pt)[code \ #text(font: "Fira Mono", weight: 700, size: 8.4pt, P.code)])
   })
 #v(1fr)
-#next-floor[One block along, steps like these become programs.]
+#next-floor[There, steps like these become programs.]
 ]
 
 #let key = key(
-  intro: [The party is the mixed review of the floor. Its questions come in no order, and none says which flat it is from.],
+  intro: [The problem set is the mixed review of the playground. Its questions come in no order, and none says which unit it is from.],
   notes: grid(columns: (1fr, 1.2fr, 1.2fr), column-gutter: 7mm, align: left + top,
     kp([Run it], [in one sitting])[
-      + After the last flat of the floor, with the flat pages closed. Choosing the idea is part of each question.
+      + After the last unit, with the pages of the units closed. Choosing the idea is part of each question.
       + Learners add up their boxes with a thick edge before any marking. The total checks them without showing an answer.
     ],
     kp([For real], [rain in the afternoon])[For the second half of October 2025, the Meteorological Service Singapore expected thundery showers over parts of the island in the afternoon on most days. Ask how the school or the estate decides when an outdoor event moves indoors, who decides, and at what time.],

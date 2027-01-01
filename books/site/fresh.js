@@ -1,12 +1,12 @@
-/* Fresh questions for the flats of Blk B2 and Blk B1, and the kit from which the flats of Blk B3 make theirs in a script
-   of their own (site/fresh/b3-0101.js and so on).
-   Each kind follows one question of a flat's stairs: the same form and the same dial, with new values.
+/* Fresh questions for the flats of Blk 5 (B2) and the units of the playground (B1), and the kit from which the flats of
+   Blk 1 (A1) and Blk 6 (B3) make theirs in a script of their own (site/fresh/b3-0101.js and so on).
+   Each kind follows one question of a unit's stairs: the same form and the same dial, with new values.
    A question is made from its number alone, so "No. 7" of a kind is the same question for everyone, and
-   tools/check-site.js can check every one of them before the page is published. The answers of floor 04 come
-   from site/sims.js, and those of floors 01, 02 and 03 from the few lines of JavaScript beside each kind. For every floor
+   tools/check-site.js can check every one of them before the page is published. The answers of B2.4 come
+   from site/sims.js, and those of B2.1, B2.2, B2.3 and B2.5 from the few lines of JavaScript beside each kind. For each kind
    tools/fresh_answers.py works every answer out again by running the printed Python.
-   The flats of Blk B1 print no code. Their answers come from the lines beside each kind as well, and
-   tools/fresh_answers.py works them out again with the model that the flat's pages were made from (books/code).
+   The units of the playground print no code. Their answers come from the lines beside each kind as well, and
+   tools/fresh_answers.py works them out again with the model that the unit's pages were made from (books/code).
    A question is { n, of, spec, stem: [BLOCK], parts: [PART] }: the same parts and blanks as in site/data, so
    the page marks it the same way. "spec" is what fresh_answers.py needs to answer it without this file. */
 (function (root) {
@@ -34,7 +34,7 @@
     more: ['def more(empties):', '    if empties < 10:', '        return 0', '    cans = empties // 10', '    return cans + more(cans + empties % 10)'],
     side: ['def side(a, b):', '    if b == 0:', '        return a', '    return side(b, a % b)'],
     plates: ['def plates(dishes, take):', '    if take == 0 or take == dishes:', '        return 1', '    with_it = plates(dishes - 1, take - 1)', '    without = plates(dishes - 1, take)', '    return with_it + without'],
-    // floor 01: programs and functions of four flats
+    // Level 1 (B2.1): programs and functions of four flats
     tally: ['total = 0', '', 'def add(boxes):', '    global total', '    cost = boxes * 68.80', '    total = total + boxes', '    return cost', '', 'first = add(2)', 'second = add(4)', 'print(total, second)'],
     early: ['price = 68.80', 'early = price', 'price = price + 4', 'boxes = 2', 'boxes = boxes + boxes'],
     battery: ['battery = 80', '', 'def play(minutes):', '    drain = minutes // 5', '    left = battery - drain', '    return left', '', 'after = play(32)', 'print(battery, after)'],
@@ -46,7 +46,7 @@
     way_2: ['def way_2(text):', '    try:', '        return int(text)', '    except ValueError:', '        return "Type a number."'],
     highest: ['def highest(jumps):', '    level = 0', '    best = 0', '    for jump in jumps:', '        if jump == "Y":', '            level = level + 1', '            best = max(best, level)', '        else:', '            level = 0', '    return best'],
     prints: ['def highest(jumps):', '    level = 0', '    best = 0', '    for jump in jumps:', '        if jump == "Y":', '            level = level + 1', '            best = max(best, level)', '            print("A", jump, level, best)', '        print("B", jump, level, best)', '    print("C", jump, level, best)', '    return best'],
-    // floor 02: the programs of its flats
+    // Level 2 (B2.2): the programs of its flats
     stools: ['leaving = ["07", "02", "11", "05"]', 'pile = []', 'for door in leaving:', '    pile.append(door)', 'print(pile[-1], len(pile))', 'while len(pile) > 0:', '    door = pile.pop()', '    print("return to", door)'],
     pile_trace: ['pile = []', 'pile.append("07")', 'pile.append("02")', 'print(pile.pop())', 'pile.append("11")', 'pile.append("05")', 'print(pile.pop())', 'print(pile.pop())', 'print(pile[-1])'],
     two: ['a = ["07", "02", "11", "05"]', 'b = []', 'while len(a) > 0:', '    b.append(a.pop())', 'print(b)'],
@@ -61,7 +61,7 @@
     walk_cols: ['seen = []', 'for col in range(len(board[0])):', '    for row in range(len(board)):', '        seen.append(board[row][col])'],
     gecko: ['total = 0', 'for row in range(len(pages)):', '    for col in range(len(pages[0])):', '        total = total + pages[row][col]'],
     poles: ['poles = [None] * 6', 'tree = []', 'poles[0] = "dove"', 'tree.append("dove")', 'poles[1] = "shama"', 'tree.append("shama")', 'poles[1] = None', 'tree.remove("shama")', 'poles[4] = "white-eye"', 'tree.append("white-eye")'],
-    // floor 03: the programs of its flats
+    // Level 3 (B2.3): the programs of its flats
     juice: ['oranges = 40', 'cups = 12', 'sold = 0', 'cups = cups - 1', 'oranges = oranges - 4', 'sold = sold + 1', 'takings = sold * 2', 'print(oranges, cups, takings)'],
     juice_count: ['oranges = 40', 'sold = 0', 'while oranges >= 4:', '    sold = sold + 1', 'oranges = oranges - 4'],
     situps: ['situps = 38', 'if situps > 42:', '    grade = "A"', 'elif situps >= 40:', '    grade = "B"', 'elif situps >= 37:', '    grade = "C"', 'elif situps >= 34:', '    grade = "D"', 'elif situps >= 31:', '    grade = "E"', 'else:', '    grade = "none"', 'print(situps, grade)'],
@@ -1431,7 +1431,7 @@
   });
 
   // ===================== B2.1.1 Variables, data types and scope =====================
-  // The answers of floor 01 are worked out by the few lines beside each kind, and tools/fresh_answers.py runs the Python itself.
+  // The answers of B2.1 are worked out by the few lines beside each kind, and tools/fresh_answers.py runs the Python itself.
   function pyFloat(x) { return Number.isInteger(x) ? x + '.0' : String(x); }   // a decimal, as Python prints it
   function pr(code) { return '`print(' + code + ')`'; }
   var COPY = 'Line 2 copied the value that `price` held at that moment. After that the two names are separate, so line 3 changes `price` only.';
@@ -3335,7 +3335,7 @@
       var lines = ['pages = [' + pages.map(pyList).join(', ') + ']'].concat(PY.gecko);
       return {
         spec: { lines: lines },
-        stem: [P('Another block of the estate has ' + n + ' floors. `pages` holds the number of pages of each flat, floor by floor. The gecko adds them up.'), LINES(lines, null, [4])],
+        stem: [P('Another block of the estate has flats on ' + n + ' levels. `pages` holds the number of pages of each flat, level by level. The gecko adds them up.'), LINES(lines, null, [4])],
         parts: [
           part('Three lengths', [[
             num('`len(pages)`', n, [[sum(lens), '`len(pages)` counts the rows. The flats are inside them.'], [n - 1, 'Count the rows, which are the inner lists. There are ' + n + '.']]),
@@ -5959,10 +5959,10 @@
   });
 
   // ===================== B1.1.1 Writing a problem specification =====================
-  // This flat prints no code. Each answer comes from the few lines of JavaScript beside its kind, and
-  // tools/fresh_answers.py works it out again with code/trolley_model.py, the model that the flat's pages were made from.
+  // This unit prints no code. Each answer comes from the few lines of JavaScript beside its kind, and
+  // tools/fresh_answers.py works it out again with code/trolley_model.py, the model that the unit's pages were made from.
   var WEEK111 = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-  var ESTATE111 = ['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3', 'B4'];
+  var ESTATE111 = ['11', '12', '13', '14', '15', '16', '17', '18'];   // the eight blocks of the estate in the story
   function two111(n) { return ('0' + n).slice(-2); }
   function money111(cents) { return '$' + nf(Math.floor(cents / 100)) + '.' + two111(cents % 100); }   // $1,020.50
   function count111(a, test) { return a.filter(test).length; }
@@ -6025,7 +6025,7 @@
           return shape !== 'two' || (down[1] < down[0] && down[1] > down[2] && down[1] >= 2);
         });
       } while (!ok);
-      var names = sorted(r.sample([0, 1, 2, 3, 5, 6, 7], 2)).map(function (i) { return 'Blk ' + ESTATE111[i]; });   // not Blk B1: the card is about that block
+      var names = sorted(r.sample([0, 1, 2, 3, 5, 6, 7], 2)).map(function (i) { return 'Blk ' + ESTATE111[i]; });   // not Blk 15: the card is about that block
       var other = 1 - top, day = rows[top].indexOf(tops[top]), otherDay = rows[other].indexOf(tops[other]), says = r.int(0, 1);
       var none = count111(rows[says], function (c) { return c === 0; }), ones = count111(rows[says], function (c) { return c === 1; });
       var hides = { steady: none ? 'a few trolleys stand there on most mornings' : 'a few trolleys stand there morning after morning', peak: 'the trouble comes on one morning of the week', two: 'the trouble comes on two mornings of the week' };
@@ -6066,14 +6066,14 @@
     { part: 'Goal', whole: 'From 1 March 2027, at least 9 of every 10 trolleys are back at the shop by 09:00.',
       bite: { number: ['From 1 March 2027, most trolleys are back at the shop by 09:00.', 'most'], date: ['Before long, at least 9 of every 10 trolleys are back at the shop by 09:00.', 'before long'] },
       has: { number: '9 of every 10', unit: 'trolleys', date: 'from 1 March 2027' } },
-    { part: 'Goal', whole: 'By 1 June 2027, at most 3 trolleys stand at Blk B2 at 07:00.',
-      bite: { number: ['By 1 June 2027, few trolleys stand at Blk B2 at 07:00.', 'few'], unit: ['By 1 June 2027, at most 3 stand at Blk B2 at 07:00.'], date: ['One day, at most 3 trolleys stand at Blk B2 at 07:00.', 'one day'] },
+    { part: 'Goal', whole: 'By 1 June 2027, at most 3 trolleys stand at Blk 16 at 07:00.',
+      bite: { number: ['By 1 June 2027, few trolleys stand at Blk 16 at 07:00.', 'few'], unit: ['By 1 June 2027, at most 3 stand at Blk 16 at 07:00.'], date: ['One day, at most 3 trolleys stand at Blk 16 at 07:00.', 'one day'] },
       has: { number: '3', unit: 'trolleys', date: 'by 1 June 2027' } },
     { part: 'Goal', whole: 'By 1 March 2027, the van\'s round of the estate takes at most 40 minutes.',
       bite: { number: ['By 1 March 2027, the van\'s round of the estate takes only a few minutes.', 'a few'], unit: ['By 1 March 2027, the van\'s round of the estate takes at most 40.'], date: ['Before long, the van\'s round of the estate takes at most 40 minutes.', 'before long'] },
       has: { number: '40', unit: 'minutes', date: 'by 1 March 2027' } },
-    { part: 'Constraint', whole: 'The trial at Blk B1 must end by 31 January 2027.',
-      bite: { date: ['The trial at Blk B1 must end soon.', 'soon'] },
+    { part: 'Constraint', whole: 'The trial at Blk 15 must end by 31 January 2027.',
+      bite: { date: ['The trial at Blk 15 must end soon.', 'soon'] },
       has: { date: 'by 31 January 2027' }, no: { number: 'no count is missing. The rule is about a day.', unit: 'it has no number, so no unit is missing.' } },
     { part: 'Constraint', whole: 'After the first year, the shop pays at most $600 a year.',
       bite: { number: ['After the first year, the shop pays only a few dollars a year.', 'a few'], unit: ['After the first year, the shop pays at most 600 a year.'] },
@@ -6150,7 +6150,7 @@
   var INPUTS111 = ['block', 'count', 'date', 'time'];
   // [the value, why the program refuses it, the kind of fault: outside what the card allows, not the card's form, or a thing that does not exist]
   var BAD111 = {
-    block: ['B9', 'C1', 'A5', 'B0', 'A0', 'C3', 'B5', 'A6'].map(function (b) { return [b, 'the estate has no block `' + b + '`', 'range']; }),
+    block: ['19', '10', '20', '9', '21', '7', '81', '51'].map(function (b) { return [b, 'the estate has no block `' + b + '`', 'range']; }),
     count: [['0', 'the count `0` is below 1', 'range'], ['41', 'the count `41` is above 40', 'range'], ['45', 'the count `45` is above 40', 'range'], ['50', 'the count `50` is above 40', 'range'],
       ['100', 'the count `100` is above 40', 'range'], ['-3', 'the count `-3` is below 1', 'range'], ['2.5', '`2.5` is not a whole number', 'form'], ['1.5', '`1.5` is not a whole number', 'form'],
       ['six', '`six` is a word, and the card asks for a whole number', 'form'], ['ten', '`ten` is a word, and the card asks for a whole number', 'form']],
@@ -6644,8 +6644,8 @@
   });
 
   // ===================== B1.1.2 The four big ideas of computational thinking =====================
-  // This flat prints no code either. Each answer comes from the few lines of JavaScript beside its kind, and
-  // tools/fresh_answers.py works it out again with code/moving_model.py, the model that the flat's pages were made from.
+  // This unit prints no code either. Each answer comes from the few lines of JavaScript beside its kind, and
+  // tools/fresh_answers.py works it out again with code/moving_model.py, the model that the unit's pages were made from.
   var LETTERS112 = ['A', 'B', 'C', 'D', 'E', 'F'];
   function and112(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
   function two112(n) { return ('0' + n).slice(-2); }
@@ -6654,7 +6654,7 @@
   // ----- question 4: six parts and their waits
   // starts: the sentence that names the job. parts: A to F. waits: the parts that each part waits for. from, to: the fewest and the most minutes of each part
   var JOBS112 = [
-    { starts: 'Another household moves into Blk B1. Its move has six parts, with their minutes.',
+    { starts: 'Another household moves into Blk 15. Its move has six parts, with their minutes.',
       parts: ['pack the kitchen', 'pack the bedrooms', 'collect the keys', 'clean the new flat', 'carry down and drive', 'carry up'],
       waits: { D: ['C'], E: ['A', 'B'], F: ['D', 'E'] }, from: [40, 40, 20, 30, 50, 60], to: [90, 90, 40, 90, 90, 90] },
     { starts: 'A household paints a bedroom of its new flat. The job has six parts, with their minutes.',
@@ -6823,7 +6823,7 @@
     make: function (r) {
       var F, U, pair;
       do { F = r.pick([9, 10, 11, 12, 13, 14, 15, 16]); U = r.pick([5, 6, 7, 8, 9, 10, 12]); } while (F === 12 && U === 8);   // the printed block
-      var name = 'Blk ' + r.pick(['A1', 'A2', 'A3', 'A4', 'B2', 'B3', 'B4']);
+      var name = 'Blk ' + r.pick(['11', '12', '13', '14', '16', '17', '18']);
       var f, u;
       do { f = r.int(2, F - 1); u = r.int(2, U - 1); } while (f === 10 && u === 7);   // a flat inside the block, and not the door of the page
       var corner = function () { return [r.pick([1, F]), r.pick([1, U])]; };
@@ -6847,7 +6847,7 @@
       return {
         spec: { floors: F, units: U, flat: [f, u], edge: pair },
         stem: [
-          P(name + ' has ' + F + ' floors, with ' + U + ' flats in a row on each. Its doors are numbered as in Blk B1: ' + door112(3, 2) + ' is the second flat on floor 3. Before it drills, a household writes a note to every flat that shares a wall, a floor or a ceiling with it.')
+          P(name + ' has ' + F + ' floors, with ' + U + ' flats in a row on each. Its doors are numbered as in Blk 15: ' + door112(3, 2) + ' is the second flat on floor 3. Before it drills, a household writes a note to every flat that shares a wall, a floor or a ceiling with it.')
         ],
         parts: [
           part('The four notes of ' + door112(f, u), [[
@@ -6868,9 +6868,8 @@
     }
   });
 
-  // ---------- flat B1.1.3: computational thinking in action. The flat prints no code: its model, code/report_page_model.py, stands in for it ----------
-  var STREET113 = { A: 'Jalan Satu', B: 'Jalan Dua' };   // each letter of the estate stands on one street
-  function street113(block) { return STREET113[block.charAt(0)]; }
+  // ---------- unit B1.1.3: computational thinking in action. The unit prints no code: its model, code/report_page_model.py, stands in for it ----------
+  function street113(block) { return Number(block) < 15 ? 'Jalan Satu' : 'Jalan Dua'; }   // Blk 11 to 14, and Blk 15 to 18
   function count113(a, test) { return a.filter(test).length; }
   function once113(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }   // each thing once, in the order of its first coming
   // the eight ways of choosing among three things, as the options of a choice: "none of them", "A only", "B and C", "all three"
@@ -6902,9 +6901,9 @@
       } while (kinds < 3 || kinds > 4 || count113(typed, function (w) { return w === key; }) > 2);
       others = [key];   // a row of the other street, typed in the way of the search: only its last word differs
       while (others.length < 7 - m) others.push(r.pick(['plain', 'plain', 'short', 'small', 'dot']));
-      var letter = word === 'Satu' ? 'A' : 'B', otherLetter = letter === 'A' ? 'B' : 'A';
-      var rows = r.shuffle(typed.map(function (w) { return [letter + r.int(1, 4), mine[w], r.int(1, 9)]; })
-        .concat(others.map(function (w) { return [otherLetter + r.int(1, 4), theirs[w], r.int(1, 9)]; })));
+      var below = word === 'Satu' ? 10 : 14, otherBelow = 24 - below;   // the four blocks of a street are numbered from the next number on
+      var rows = r.shuffle(typed.map(function (w) { return [String(below + r.int(1, 4)), mine[w], r.int(1, 9)]; })
+        .concat(others.map(function (w) { return [String(otherBelow + r.int(1, 4)), theirs[w], r.int(1, 9)]; })));
       var asked = mine[key], low = function (t) { return t.toLowerCase(); }, code = function (t) { return '`' + t + '`'; };
       var isMine = function (x) { return street113(x[0]) === name; }, isTheirs = function (x) { return !isMine(x); }, typedAs = function (x) { return x[1]; };
       var found = count113(rows, function (x) { return x[1] === asked; });
@@ -6919,7 +6918,7 @@
       return {
         spec: { street: name, asked: asked, rows: rows },
         stem: [
-          P('The first table of the report page keeps the street as each resident typed it, and many people write Jln for Jalan. Blk A1 to A4 stand on Jalan Satu, and Blk B1 to B4 on Jalan Dua. Here are seven reports of another evening.'),
+          P('The first table of the report page keeps the street as each resident typed it, and many people write Jln for Jalan. Blk 11 to 14 stand on Jalan Satu, and Blk 15 to 18 on Jalan Dua. Here are seven reports of another evening.'),
           TABLE(['report', '`block`', '`street`', '`count`'], rows.map(function (x, i) { return [String(i + 1), x[0], code(x[1]), String(x[2])]; })),
           P('A program counts the rows whose `street` is exactly ' + code(asked) + '.')
         ],
@@ -7320,7 +7319,7 @@
         r1 = round113(most, shop, load, next, change); r2 = round113(byStreet, shop, load, next, change);
         onShop = count113(blocks, on(shop));
         ok = onShop >= 2 && stops - onShop >= 2 && r1.changes >= 2 && r1.at[stops - 1] < 60 && (street113(most[0]) !== shop) === far
-          && !(sameList(most, ['B1', 'A3', 'B4', 'B2', 'A1', 'A4']) && load === 4 && next === 2 && change === 6);   // the last one is the printed morning
+          && !(sameList(most, ['15', '13', '18', '16', '11', '14']) && load === 4 && next === 2 && change === 6);   // the last one is the printed morning
       } while (!ok);
       var end1 = r1.at[stops - 1], end2 = r2.at[stops - 1], top = most[0], place = byStreet.indexOf(top), waits = r2.at[place] - r1.at[0];
       var otherStreet = shop === 'Jalan Satu' ? 'Jalan Dua' : 'Jalan Satu';
@@ -7340,14 +7339,14 @@
       return {
         spec: { counts: counts, start: '06:00', shop_street: shop, load: load, next_block: next, change_street: change },
         stem: [
-          P('The list of another morning has ' + stops + ' blocks. Blk A1 to A4 stand on Jalan Satu, and Blk B1 to B4 on Jalan Dua. The van leaves the shop, on ' + shop + ', at 06:00. It takes ' + next + ' minutes to reach a block on the same street, '
+          P('The list of another morning has ' + stops + ' blocks. Blk 11 to 14 stand on Jalan Satu, and Blk 15 to 18 on Jalan Dua. The van leaves the shop, on ' + shop + ', at 06:00. It takes ' + next + ' minutes to reach a block on the same street, '
             + change + ' minutes to reach one on the other street, and ' + load + ' minutes to load at each block.'),
           TABLE(['block', 'trolleys'], blocks.map(function (b) { return ['Blk ' + b, String(counts[b])]; })),
           P("**Round 1:** the most trolleys first. **Round 2:** one street at a time, the shop's street first, and the most first on each street.")
         ],
         parts: [
           part('Round 1: the most trolleys first', [[
-            seq('round 1: the ' + stops + ' blocks in order (type B1 for Blk B1)', most, [
+            seq('round 1: the ' + stops + ' blocks in order (type 15 for Blk 15)', most, [
               [byStreet, 'That is one street at a time. Round 1 goes to the block with the most trolleys next, on either street.'],
               [most.slice().reverse(), 'Round 1 begins with the most trolleys, not with the fewest.'],
               [blocks, 'That is the order of the table. Sort the blocks by their trolleys, the most first.']
@@ -7415,7 +7414,7 @@
     ['After a tap on Send, the form gives no sign. Residents tap it again and again.', 'A', 'no report is lost here. Which part should tell the resident that the report is sent?',
       { C: 'the gate may stop some of the extra reports, but it does not cause them. Which part leaves the resident unsure?' }],
     ['In sunlight, nobody can read the pale grey words of the form.', 'A', 'this fault comes before any report is sent. Which part does a resident see?', {}],
-    ['The driver finds a pram at Blk A2. Its photo passed as a trolley.', 'B', 'which part looks at the photo of a report?',
+    ['The driver finds a pram at Blk 12. Its photo passed as a trolley.', 'B', 'which part looks at the photo of a report?',
       { E: 'the list shows what the tables hold. Which part should have stopped that report?', D: 'the tables keep what reaches them. Which part should have stopped that report?' }],
     ["The shop's new trolleys have blue handles. Every report of one is refused.", 'B', 'only one part cares what a trolley looks like.',
       { C: 'the gate refuses by counting the reports of a ticket. It never looks at a trolley.' }],
@@ -7433,7 +7432,7 @@
       { D: 'the tables keep what reaches them. Which part should stop a ticket that sends reports so fast?' }],
     ['One report is kept twice, so the chart counts it twice.', 'D', 'the chart counts what it reads. Which part keeps each report?',
       { F: 'the chart counts what it reads, and it reads the report twice. Which part holds it twice?' }],
-    ['Every screen spells the street of Blk B1 to B4 as Jalan Dau.', 'D', 'the same wrong street is on every screen. Where is the street of a block kept, once?',
+    ['Every screen spells the street of Blk 15 to 18 as Jalan Dau.', 'D', 'the same wrong street is on every screen. Where is the street of a block kept, once?',
       { A: 'residents no longer type the street: the form stopped asking for it. Where is the street of a block kept?' }],
     ['A report passes the gate. It is never on the list, and the chart does not count it.', 'D', 'the report passed the last test, and two screens miss it. Where should it have been kept?',
       { C: 'the report passed the gate, so the gate did its work. Which part comes next on the way down?' }],
@@ -7480,9 +7479,9 @@
     }
   });
 
-  // ---------- flat B1.1.4: tracing flowcharts. site/chart.js draws each chart from data and walks it, and code/flowchart_model.py walks the same data again ----------
+  // ---------- unit B1.1.4: tracing flowcharts. site/chart.js draws each chart from data and walks it, and code/flowchart_model.py walks the same data again ----------
   function walk114(chart, inputs, limit) { return CHART.walk(chart, inputs || [], null, limit || 1200); }
-  // the chart of the count, as the flat prints it: one pass for each form, and a form for scheme A adds 1 to votes
+  // the chart of the count, as the unit prints it: one pass for each form, and a form for scheme A adds 1 to votes
   function count114() {
     return {
       n: { 1: [0, 0, 'end', 'START'], 2: [0, 1, 'box', 'forms ← 0'], 3: [0, 2, 'box', 'votes ← 0'], 4: [0, 3, 'ask', 'a form is left ?'], 5: [0, 4, 'io', 'INPUT choice'],
@@ -7501,7 +7500,7 @@
   function pile114(r, n, votes) {   // n forms, of which `votes` say A, in a shuffled order
     return r.shuffle(range(0, n).map(function (i) { return i < votes ? 'A' : r.pick(['B', 'C', 'D']); }));
   }
-  // the piles that the flat prints: a fresh question never repeats one
+  // the piles that the unit prints: a fresh question never repeats one
   var PRINTED114 = [['C', 'A', 'A', 'D', 'A'], ['A', 'D', 'A', 'A', 'C'], ['B', 'A', 'A', 'C', 'D', 'A'], ['A', 'A', 'C'], ['C', 'B', 'D']];
   function printed114(pile) { return PRINTED114.some(function (p) { return sameList(p, pile); }); }
 
@@ -8218,7 +8217,7 @@
   // ===== more kinds above this line =====
 
   // ---------- a flat with a script of its own ----------
-  // The kinds of Blk B3 stand in site/fresh/<door>.js, one script for each flat, and a page loads only its own. Such a
+  // The kinds of Blk 1 (A1) and Blk 6 (B3) stand in site/fresh/<door>.js, one script for each flat, and a page loads only its own. Such a
   // script is a function of this kit: (function (kinds) { ... })(function (K) { K.kind('B3.1.1', { ... }); }).
   var OWN = {};   // the listings of such a flat: { py: { name: lines }, jv: { name: lines } }
   // A typed line counts as on the stairs: a line of Java with or without its semicolon, and a head with or without its brace or colon

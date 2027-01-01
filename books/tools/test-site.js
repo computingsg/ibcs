@@ -1,31 +1,38 @@
 #!/usr/bin/env node
 // Browser test of the workbook's pages on the site. It needs Playwright (https://playwright.dev) with Chromium.
 //
-//   node tools/test-site.js               every open flat, every open block party and the landing page
-//   node tools/test-site.js B2.4.3 B2.4   only these (add "home" for the landing page)
+//   node tools/test-site.js               every open unit, every open problem set and the landing page
+//   node tools/test-site.js B2.4.3 B2.4   only these: a unit and a problem set (add "home" for the landing page)
 //   SSBD_LIVE=https://computing.sg/ibcs/books/ node tools/test-site.js fresh B2.2.2   the same tests on the live pages
 //
 // It serves the repository from a port of its own and types into the real pages. With SSBD_LIVE it opens the
 // address given there, and passes over console messages about the visit counters, which a test machine may not reach.
-// For each flat and each party it checks that
+// In the data a unit is called a flat and a problem set is called a party. Where each one stands, and what the pages must
+// call it (Blk 1 #03-04, Playground 2), is read here from blueprint/places.json.
+// For each unit and each problem set it checks that
+//   0. the page says where it stands: the plate, the line over the title, the way back to its block, the colour of the
+//      block, the stamp with the code, the booklet to print and the way on
 //   1. the answers in the data file, typed in, earn full marks, light the window and are still there after a reload.
 //      Marked like that, with every table and model showing, the page fits a phone: nothing is wider than the
 //      screen at 320 and 390 px, and no code in a table is cut inside a word
 //   2. every trap (a wrong answer that the data file expects) brings up its own hint
 //   3. a row that the learner makes up is run by the page with the printed code
 //   4. wrong answers earn nothing, and no answer shows before the learner asks for it
-// A flat's window lights when its stairs are marked, whatever the marks: the book says "mark your work, then colour
-// your window". A party's window lights only when the marks from that flat are won. A party that mixes a whole
-// block has a window for each floor in place of one for each flat.
-// For a party it also checks that
-//   5. a mark lost in one flat's part leaves that flat's window dark and the other windows lit
+// The window of a unit lights when its stairs are marked, whatever the marks: the book says "mark your work, then colour
+// your window". In a problem set a window lights only when the marks from that unit are won. A problem set that mixes a
+// whole block has a window for each level in place of one for each unit. In the playground the windows are lamps.
+// For a problem set it also checks that
+//   5. a mark lost in one unit's part leaves that unit's window dark and the other windows lit
 //   6. a mark won on a second look lights the window but is not counted in the marks
-//   7. an SL learner, who leaves the HL question, can light the window of every flat that the SL questions draw on
-// For the landing page it checks the door-code box, and that marks can be saved to a file, cleared and loaded again.
+//   7. an SL learner, who leaves the HL question, can light the window of every unit that the SL questions draw on
+// For the landing page it checks the box for a code or an address, the picture of the estate (every unit of the course, a
+// link where it is open, lit where it is marked, and a way past it for the keyboard), the lists of units with their
+// booklets, that marks kept by the first booklets' pages are still there, and that marks can be saved to a file, cleared
+// and loaded again. tools/check-site.js tries the box with every address of the estate.
 // A row may be typed as a program shows a list: with brackets round it and quotes round each word.
 // With "keys" it marks one question with the keyboard alone: Tab to each blank, type or choose, Enter to check,
 // Space to tick each point, with a focus ring that can be seen at every step.
-// With "fresh" it tries the fresh questions of every flat (or "fresh B2.4.2" for one flat). For each kind:
+// With "fresh" it tries the fresh questions of every unit (or "fresh B2.4.2" for one unit). For each kind:
 //   8. question No. 1, answered from site/fresh.js, earns every mark; No. 2 shows each trap's hint and gives
 //      nothing for wrong answers; three right in a row are counted; the place is kept over a reload; the numbers
 //      go round; a listing opens and changes between Python and Java on the whole page
@@ -34,14 +41,14 @@
 // than one form, a common slip and an edge. The page must turn down the blanks that the file names, and no other.
 // With "labs" it walks both labs to the end, with wrong taps on the way, and compares what the page says with
 // what the searches and sorts do.
-// With "uml" it draws every class box that the pages of Blk B3 print, and objects, names with arrows and single
+// With "uml" it draws every class box that the pages of Blk 6 print, and objects, names with arrows and single
 // lines, through site/uml.js on a page of the site, in light and in dark, at 900, 390, 360 and 320 px. Each picture
 // must show what its data says: every line, sign, underline, blank, letter and arrow. Its words are 12 px or more,
 // and a picture that is wider than its place slides in its frame, which the keyboard can then reach.
-// A marked flat or party that shows class diagrams in its model answers gets the same look at each of them.
+// A marked unit or problem set that shows class diagrams in its model answers gets the same look at each of them.
 // With "gates" it draws circuits, gates, truth tables, Karnaugh maps and human gates through site/gates.js in the same
 // way, and compares each picture with its data. Then it puts a question with such pictures and a typed expression on
-// the page of a flat: right answers in words and in signs, a slip, a missing gate, too many gates and a trap.
+// the page of a unit: right answers in words and in signs, a slip, a missing gate, too many gates and a trap.
 // With "phone" it opens every page, every set of fresh questions and every lab at the width of a small phone
 // (320 px) and of a common one (390 px), and checks that nothing makes the page wider than the screen. A row or
 // a table that is too wide must scroll inside its own box.
@@ -60,6 +67,24 @@ const CHART = require(path.join(ROOT, 'books', 'site', 'chart.js'));
 const UML = require(path.join(ROOT, 'books', 'site', 'uml.js'));
 const GATES = require(path.join(ROOT, 'books', 'site', 'gates.js'));
 const INDEX = JSON.parse(fs.readFileSync(path.join(DATA, 'index.json'), 'utf8'));
+const PLACES = JSON.parse(fs.readFileSync(path.join(ROOT, 'books', 'blueprint', 'places.json'), 'utf8'));
+
+// ---------- where everything stands: worked out here from blueprint/places.json, and not by the site's own script ----------
+const two = n => String(n).padStart(2, '0');
+const isSet = code => !!PLACES.problems[code];
+const spotOf = code => PLACES.units[code] || PLACES.problems[code];
+const sectionOf = code => code.split('.').slice(0, 2).join('.');                                    // B2.4 for B2.4.2 and for the problem set B2.4
+const blockOf = code => PLACES.blocks.find(b => b.levels.includes(sectionOf(code))) || null;        // null in the playground
+const colourOf = code => blockOf(code) ? 'blk-' + blockOf(code).no : 'playground';
+const levelOf = code => blockOf(code) ? blockOf(code).levels.indexOf(sectionOf(code)) + 1 : 0;      // the level of a section, also for its problem set
+const plateOf = code => spotOf(code).playground ? 'Playground' + (isSet(code) ? '' : ' ' + spotOf(code).playground) : '#' + two(spotOf(code).level) + '-' + two(spotOf(code).flat);
+const addressOf = code => (blockOf(code) ? 'Blk ' + blockOf(code).no + ' ' : '') + plateOf(code);
+const setNameOf = (code, whole) => !blockOf(code) ? 'Problems of the playground' : whole ? 'Problems for Levels 1 to ' + levelOf(code) : 'Problems for Level ' + levelOf(code);
+const isOpen = code => INDEX.open.some(o => o.code === code) || INDEX.parties.some(p => p.code === code);
+const titleOf = code => isSet(code) ? setNameOf(code, INDEX.parties.some(p => p.code === code && p.whole)) : INDEX.flats.find(f => f[0] === code)[2];
+const bookletOf = code => Object.values(INDEX.booklets).find(b => isSet(code) ? b.problems.includes(code) : b.units.includes(sectionOf(code)));
+const dateOf = b => { const [y, m, d] = b.date.split('-').map(Number); return d + ' ' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1] + ' ' + y; };
+const tidy = s => String(s).replace(/\s+/g, ' ').trim();
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8' };
 
 function serve() {
@@ -799,7 +824,7 @@ async function narrow(page, name) {
   };
   const cellOf = async (page, row, n) => (await page.locator('#confirm table.t').first().locator('tr', { hasText: row }).locator('td').nth(n).innerText()).trim();
 
-  // ---------- a flat ----------
+  // ---------- a unit ----------
   // the rows of "I can": the goal, the questions that test it, the marks and what they say
   const goalRows = async page => {
     const rows = await page.locator('#confirm table.t').nth(1).locator('tbody tr').evaluateAll(list => list.map(tr => { const c = [...tr.children].map(x => x.textContent.trim()); return { goal: c[0], from: c[1], marks: c[2], says: c[3] }; }));
@@ -807,30 +832,50 @@ async function narrow(page, name) {
     for (const r of rows) if (!named.test(r.from)) throw new Error('the goal "' + r.goal + '" says that it comes from "' + r.from + '"');
     return rows;
   };
+  // the head of the page: where the unit or the problem set stands, as blueprint/places.json has it
+  async function place(page, data, code) {
+    const b = blockOf(code), set = isSet(code), got = await page.evaluate(() => {
+      const t = (s, all) => { const list = Array.from(document.querySelectorAll('#unit ' + s)).map(e => e.textContent.replace(/\s+/g, ' ').trim()); return all ? list : list[0]; };
+      return { cls: document.getElementById('unit').className, plate: t('.fhead .plate'), over: t('.fhead .over'), crumbs: t('.crumbs'), back: Array.from(document.querySelectorAll('#unit .crumbs a')).map(a => a.getAttribute('href')), title: document.title, stamp: t('#confirm .chop'),
+        own: ['.crumbs', '.fhead', '.rooms', '.how', '.inbook', '.room > h2', '#confirm .next', '#confirm .sidebyside'].map(s => t(s, true).join(' ')).join(' ') };
+    });
+    const want = { cls: 'wrap ' + colourOf(code), plate: plateOf(code), over: b ? 'Blk ' + b.no + ' · Level ' + spotOf(code).level + (set ? ': Problems' : ' · ' + INDEX.floors[sectionOf(code)]) : PLACES.playground.title,
+      crumbs: 'Workbook › ' + (b ? 'Blk ' + b.no + ': ' + b.title + ' › Level ' + spotOf(code).level : 'The playground') };
+    if (got.cls.replace(/ zero$/, '') !== want.cls) throw new Error(code + ': the page has the class "' + got.cls + '", not "' + want.cls + '"');
+    for (const k of ['plate', 'over', 'crumbs']) if (got[k] !== want[k]) throw new Error(code + ': ' + k + ' says "' + got[k] + '", not "' + want[k] + '"');
+    if (got.back.join() !== './,./#' + colourOf(code)) throw new Error(code + ': the way back is ' + got.back.join(', '));
+    if (!got.title.includes(set && b ? addressOf(code) : plateOf(code).replace(/^Playground$/, 'playground')) || !got.title.endsWith('· Workbook')) throw new Error(code + ': the page is called "' + got.title + '"');
+    if (!set && !got.stamp.endsWith(code)) throw new Error(code + ': the stamp says "' + got.stamp + '"');
+    const old = /\bBlk [AB]\d|\bfloors? \d|\bpart(?:y|ies)\b|\b[AB]\d-0\d/i.exec(got.own);
+    if (old) throw new Error(code + ': the page still says "' + old[0] + '": ' + got.own.slice(Math.max(0, old.index - 40), old.index + 60));
+  }
   // the line under the title: a link that opens the booklet at the first page of this unit, with its pages and its date
   async function onPaper(page, data, code) {
-    const b = INDEX.booklets[data.block + '.' + data.floor], [y, m, d] = b.date.split('-').map(Number);
-    const date = d + ' ' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1] + ' ' + y;
-    const href = await page.locator('.fhead + .inbook a').getAttribute('href'), says = await page.locator('.fhead + .inbook').textContent();
+    const b = bookletOf(code), href = await page.locator('.fhead + .inbook a').getAttribute('href'), says = await page.locator('.fhead + .inbook').textContent();
     if (href !== b.file + '#page=' + data.at[0]) throw new Error(code + ': the booklet link opens ' + href);
-    if (!says.includes('pages ' + data.at[0] + ' to ' + data.at[1]) || !says.includes('edition of ' + date)) throw new Error(code + ': the booklet line says "' + says + '"');
+    if (!says.includes('pages ' + data.at[0] + ' to ' + data.at[1]) || !says.includes('edition of ' + dateOf(b))) throw new Error(code + ': the booklet line says "' + says + '"');
     const pages = await page.locator('#unit .qhead .pg').allInnerTexts(), want = (data.stairs || data.questions).concat(data.doors || [], (data.letters || []).filter(l => l.parts.length)).map(x => 'page ' + x.page);
     if (pages.join() !== want.join()) throw new Error(code + ': the questions stand on ' + pages.join(', ') + ', and the booklet has them on ' + want.join(', '));
   }
-  // the foot of the page: where to go next. After the last flat that SL learns there are two ways, one for SL and one for HL
+  // the foot of the page: where to go next, with its address. After a unit comes the next one of its level, and after the last
+  // one the problem set of the level. After a problem set comes the next level, block or playground. After the last unit that SL
+  // learns there are two ways, one for SL and one for HL
   async function waysOn(page, data, code) {
     const links = await page.locator('#confirm .next a').evaluateAll(list => list.map(a => a.getAttribute('href')));
-    const isOpen = c => INDEX.open.some(o => o.code === c) || INDEX.parties.some(p => p.code === c);
+    const sections = Object.keys(INDEX.floors), then = sections[sections.indexOf(sectionOf(code)) + 1];
     let want;
-    if (data.kind === 'party') {
-      const ids = Object.keys(INDEX.blocks), up = data.block + '.' + (data.floor + 1) + '.', along = ids[ids.indexOf(data.block) + 1] + '.';
-      const first = INDEX.open.find(o => o.code.startsWith(INDEX.floors[up.slice(0, -1)] ? up : along));
+    if (isSet(code)) {
+      const first = then && INDEX.open.find(o => colourOf(then) === colourOf(code) ? sectionOf(o.code) === then : colourOf(o.code) === colourOf(then));
       want = first ? [first.code] : [];
     } else want = (data.sl ? [data.sl.code, data.next] : [data.next]).filter(isOpen);
-    const go = want.length ? want.map(c => '?u=' + c) : ['./'];   // a sample flat has no neighbour on the site: its way on is the list of what is there
+    const go = want.length ? want.map(c => '?u=' + c) : ['./'];   // where the next one has no page yet, the way on is the list of what is there
     if (links.join() !== go.join()) throw new Error(code + ': the ways on are ' + links.join(', ') + ', not ' + go.join(', '));
+    const plates = (await page.locator('#confirm .next .plate').allInnerTexts()).map(tidy), names = tidy(await page.locator('#confirm .next').innerText());
+    const shown = isSet(code) ? want : data.sl ? [data.sl.code, data.next] : [data.next];
+    if (plates.join() !== shown.filter(c => blockOf(c) || !isSet(c)).map(plateOf).join()) throw new Error(code + ': the plates of the ways on say ' + plates.join(', ') + ', and they are ' + shown.map(plateOf).join(', '));
+    if (!isSet(code)) shown.forEach(c => { if (!names.includes(titleOf(c))) throw new Error(code + ': the ways on do not name "' + titleOf(c) + '": ' + names); });
     if (!data.sl) return;
-    const ways = (await page.locator('#confirm .next .way').allInnerTexts()).map(t => t.replace(/\s+/g, ' ').trim());
+    const ways = (await page.locator('#confirm .next .way').allInnerTexts()).map(tidy);
     if (ways.length !== 2 || !/^SL /.test(ways[0]) || !ways[0].endsWith('questions ' + data.sl.from + ' to ' + data.sl.to) || !/^HL /.test(ways[1])) throw new Error(code + ': the two ways on say ' + JSON.stringify(ways));
   }
   // "goals": one blank of each question is right only at the second check. The page's words for each goal are compared with
@@ -878,6 +923,7 @@ async function narrow(page, name) {
     if (!(await page.locator('#confirm .chop:not(.off)').count())) throw new Error(code + ': no stamp');
     const cans = await page.locator('#confirm table.t').nth(1).locator('tbody tr td:last-child').allInnerTexts();
     if (cans.length !== data.can.length || cans.some(c => c !== 'ready for a new example')) throw new Error(code + ': the "I can" rows say ' + cans.join(', '));
+    await place(page, data, code);
     await onPaper(page, data, code);
     await waysOn(page, data, code);
     const diagrams = await umlsMarked(page, itemsOf(data), code), logic = await logicMarked(page, itemsOf(data), code);
@@ -885,13 +931,13 @@ async function narrow(page, name) {
     await page.reload({ waitUntil: 'networkidle' });
     if ((await cellOf(page, 'The stairs', 2)) !== want.stairs + ' of ' + want.stairs || !(await page.locator('#confirm .window.lit').count())) throw new Error(code + ': the marks were lost on a reload');
     await page.goto(base, { waitUntil: 'networkidle' });
-    if ((await page.locator('.ucard .window.lit').count()) !== 1) throw new Error(code + ': the landing page does not show one lit window');
+    await lit(page, [code]);
     await page.context().close();
 
     page = await open('?u=' + code);
     const count = { traps: 0, owns: 0, wrongs: 0, nearly: 0, curly: 0 };
     await trapsAndWrongs(page, itemsOf(data), count);
-    const after = await cellOf(page, 'The stairs', 2);   // a flat's window is for marking the flat, so only the marks are checked here
+    const after = await cellOf(page, 'The stairs', 2);   // a unit's window is for marking the unit, so only the marks are checked here
     if (after !== '0 of ' + want.stairs) throw new Error(code + ': wrong answers show ' + after + ' on the stairs');
     const shown = await goalRows(page);
     // a goal with points to tick is not fully marked here, and then its row says nothing yet
@@ -902,18 +948,17 @@ async function narrow(page, name) {
       (diagrams ? ' · ' + diagrams + ' class diagrams in the model answers: as the data says, words of 12 px or more at 320, 360 and 390 px' : '') + (logic ? ' · ' + logic + ' pictures of logic in the model answers: as the data says, words of 9 px or more at 320, 360 and 390 px' : ''));
   }
 
-  // ---------- a block party ----------
+  // ---------- a problem set ----------
   async function party(code, door) {
     const data = JSON.parse(fs.readFileSync(path.join(DATA, door.toLowerCase() + '.json'), 'utf8'));
-    // a floor whose flats are all HL has one paper, for HL: its questions are the paper, and none is an extra one
+    // a level whose units are all HL has one paper, for HL: its questions are the paper, and none is an extra one
     const hlPaper = data.questions.every(q => q.hl), extra = q => !!q.hl && !hlPaper;
     const sl = data.questions.filter(q => !extra(q)), hl = data.questions.filter(extra);
     const marks = hlPaper ? { sl: data.marks.hl, hl: 0 } : data.marks;
     const slRow = 'Questions ' + sl[0].q + ' to ' + sl[sl.length - 1].q, hlRow = 'for HL';
-    // the windows: one for each flat of the floor, or one for each floor when the party mixes the whole block
-    const floorOf = c => c.split('.').slice(0, 2).join('.');
-    const units = data.whole ? [...new Set(data.flats.map(floorOf))].map(fl => ({ name: 'floor ' + fl, has: c => floorOf(c) === fl })) : data.flats.map(c => ({ name: c, has: x => x === c }));
-    const wins = async page => page.locator('.wins .win').evaluateAll(list => list.map(w => ({ lit: w.classList.contains('lit'), again: w.classList.contains('again'), says: w.querySelector('.s').textContent })));
+    // the windows: one for each unit of the level, or one for each level when the set mixes the whole block
+    const units = data.whole ? [...new Set(data.flats.map(sectionOf))].map(sec => ({ name: 'the level of ' + sec, plate: 'Level ' + levelOf(sec), has: c => sectionOf(c) === sec })) : data.flats.map(c => ({ name: c, plate: plateOf(c), has: x => x === c }));
+    const wins = async page => page.locator('.wins .win').evaluateAll(list => list.map(w => ({ lit: w.classList.contains('lit'), again: w.classList.contains('again'), says: w.querySelector('.s').textContent, plate: w.querySelector('.plate').textContent.trim() })));
     const all = async (page, spoil) => { for (const q of data.questions) await answer(page, 'q' + q.q, q, spoil && spoil.q === q.q ? spoil : null); };
 
     // 1. all right
@@ -925,8 +970,12 @@ async function narrow(page, name) {
     if (hl.length && (await cellOf(page, hlRow, 2)) !== marks.hl + ' of ' + marks.hl) throw new Error(code + ': HL marks show ' + await cellOf(page, hlRow, 2));
     let w = await wins(page);
     if (w.length !== units.length || w.some(x => !x.lit)) throw new Error(code + ': not every window lit: ' + JSON.stringify(w));
-    const head = (await page.locator('.fhead h1').textContent()).replace(/\s+/g, ' ').trim(), headWant = data.whole ? 'Blk ' + data.block + ', all together' : 'Floor ' + String(data.floor).padStart(2, '0') + ', all together';
+    if (w.map(x => x.plate).join() !== units.map(u => u.plate).join()) throw new Error(code + ': the plates under the windows say ' + w.map(x => x.plate).join(', ') + ', not ' + units.map(u => u.plate).join(', '));
+    const head = tidy(await page.locator('.fhead h1').textContent()), headWant = setNameOf(code, data.whole) + ': ' + data.title;
     if (head !== headWant) throw new Error(code + ': the page is headed "' + head + '", not "' + headWant + '"');
+    await place(page, data, code);
+    await onPaper(page, data, code);
+    await waysOn(page, data, code);
     await narrow(page, code);
     const meta = await page.locator('.fhead .meta').textContent(), tags = await page.locator('#unit .qhead .hl').count();
     if (/HL only/.test(meta) !== hlPaper) throw new Error(code + ': the head of the page says "' + meta + '"');
@@ -949,10 +998,10 @@ async function narrow(page, name) {
     await page.reload({ waitUntil: 'networkidle' });
     if ((await cellOf(page, slRow, 2)) !== marks.sl + ' of ' + marks.sl || (await wins(page)).some(x => !x.lit)) throw new Error(code + ': the marks were lost on a reload');
     await page.goto(base, { waitUntil: 'networkidle' });
-    if (!(await page.locator('.ucard.party .window.lit').count())) throw new Error(code + ': the landing page does not show the party as marked');
+    await lit(page, [code]);
     await page.context().close();
 
-    // 5. one flat at a time (one floor at a time, in a party of the whole block) loses one mark: only its window stays dark
+    // 5. one unit at a time (one level at a time, in the set of a whole block) loses one mark: only its window stays dark
     let dark = 0;
     for (const unit of units) {
       const flatCode = unit.name;
@@ -987,7 +1036,7 @@ async function narrow(page, name) {
     if (lost && !/second look/.test(await page.locator('#confirm').innerText())) throw new Error(code + ': no word about the second look');
     await page.context().close();
 
-    // 7. an SL learner marks the SL questions only: every flat with SL marks lights, and the party counts as marked
+    // 7. an SL learner marks the SL questions only: every unit with SL marks lights, and the set counts as marked
     let slOnly = '';
     if (hl.length) {
       page = await open('?u=' + code);
@@ -1001,7 +1050,7 @@ async function narrow(page, name) {
       });
       slOnly = ' · SL alone lights ' + w.filter(x => x.lit).length + ' of ' + w.length + ' windows';
       await page.goto(base, { waitUntil: 'networkidle' });
-      if (!(await page.locator('.ucard.party .window.lit').count())) throw new Error(code + ': with the SL questions marked, the landing page does not show the party as marked');
+      await lit(page, [code]);
       await page.context().close();
     }
 
@@ -1017,32 +1066,118 @@ async function narrow(page, name) {
   }
 
   // ---------- the landing page ----------
+  // the windows that are lit, in the picture of the estate and in the lists under it
+  async function lit(page, codes) {
+    const at = list => list.map(a => new URLSearchParams(a.getAttribute('href')).get('u')).sort();
+    const inPicture = await page.locator('#estate .hood .bay.lit').evaluateAll(list => list.map(a => a.getAttribute('href')));
+    const inLists = await page.locator('#floors .ucard').evaluateAll(list => list.filter(a => a.querySelector('.window.lit')).map(a => a.getAttribute('href')));
+    const want = [...codes].sort().map(c => '?u=' + c).join();
+    if (inPicture.sort().join() !== want) throw new Error('the picture of the estate has lit windows at ' + inPicture.join(', ') + ', not at ' + want);
+    if (inLists.sort().join() !== want) throw new Error('the lists have lit windows at ' + inLists.join(', ') + ', not at ' + want);
+    const tally = tidy(await page.locator('#estate .tally').innerText()), sets = codes.filter(isSet).length;
+    if (tally !== 'Marked so far: ' + (codes.length - sets) + ' of the ' + INDEX.open.length + ' units that are open, and ' + sets + ' of the ' + INDEX.parties.length + ' problem sets.') throw new Error('the line under the estate says "' + tally + '"');
+  }
   async function home() {
     const page = await open('', { acceptDownloads: true });
     const say = async text => { await page.locator('#code').fill(text); await page.locator('.codeform button').click(); };
-    const msg = () => page.locator('#doorcode .codemsg').innerText();
-    await say('');
-    if (!/Key in the code/.test(await msg())) throw new Error('home: no help for an empty code');
-    await say('zz-9999');
-    if (!/No flat has that code/.test(await msg())) throw new Error('home: an unknown code got: ' + await msg());
-    const closed = INDEX.flats.find(f => !INDEX.open.some(o => o.code === f[0]));
-    if (closed) { await say(closed[1]); if (!/no answers on the site yet/.test(await msg())) throw new Error('home: a closed flat got: ' + await msg()); }
-    const closedFloor = Object.keys(INDEX.floors).find(k => !(INDEX.parties || []).some(p => p.code === k));
-    if (closedFloor) { await say(closedFloor); if (!/no block party on the site yet/.test(await msg())) throw new Error('home: a floor with no party got: ' + await msg()); }
-    const cards = await page.locator('.ucard').count();
-    if (cards !== INDEX.open.length + (INDEX.parties || []).length) throw new Error('home: ' + cards + ' cards for ' + INDEX.open.length + ' flats and ' + (INDEX.parties || []).length + ' parties');
-    // every floor that is open has its booklet to print, with its pages and its date
-    for (const [key, b] of Object.entries(INDEX.booklets)) {
-      const [y, m, d] = b.date.split('-').map(Number), month = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1];
-      const line = page.locator('#floors .panel', { has: page.locator('a[href="' + b.file + '"]') });
-      if (await line.count() !== 1) throw new Error('home: the booklet of floor ' + key + ' is linked ' + (await line.count()) + ' times beside its flats');
-      const text = (await line.innerText()).replace(/\s+/g, ' ');
-      if (!text.includes(b.pages + ' pages') || !text.includes(d + ' ' + month + ' ' + y)) throw new Error('home: the booklet of floor ' + key + ' has no pages or date beside its link: ' + text.slice(0, 200));
+    const msg = async () => tidy(await page.locator('#doorcode .codemsg').innerText());
+    const one = INDEX.open.find(o => blockOf(o.code) && !spotOf(o.code).playground), at = spotOf(one.code), play = INDEX.open.find(o => spotOf(o.code).playground), set = INDEX.parties.find(p => blockOf(p.code));
+    const closed = INDEX.flats.map(f => f[0]).find(c => !isOpen(c)), closedSet = Object.keys(INDEX.floors).find(c => !isOpen(c)), cards = INDEX.open.length + INDEX.parties.length;
+
+    // the box answers with a sentence what it cannot open. A sentence goes when the next one comes
+    const says = [['', /^Key in the code or the address/], ['zz-9999', /^This box does not understand "zz-9999"\. Key in a code, such as /], ['hello', /^This box does not understand "hello"/], ['A1', /^A1 is Blk 1, /], ['Blk 99 #01-01', /^The estate has no Blk 99\./], [addressOf(one.code).slice(0, -2) + '99', /^Blk \d+ has no #\d\d-99\. Level \d has /]];
+    for (const c of [closed, closedSet]) if (c) says.push([c, / has no answers on the site yet\.$/], [addressOf(c), / has no answers on the site yet\.$/]);
+    for (const [text, want] of says) { await say(text); if (!want.test(await msg())) throw new Error('home: "' + text + '" got: ' + await msg()); }
+    if ((await page.locator('#doorcode .codemsg').getAttribute('role')) !== 'status') throw new Error('home: a screen reader does not hear what the box says');
+    // an address that is in more than one block: the box asks which one, with a link to each that is open
+    const shared = Object.keys(PLACES.units).filter(c => plateOf(c) === plateOf(one.code));
+    if (shared.length > 1) {
+      await say(plateOf(one.code));
+      const links = await page.locator('#doorcode .choices a').evaluateAll(list => list.map(a => a.getAttribute('href') + ' ' + a.textContent)), want = shared.filter(isOpen).map(c => '?u=' + c + ' ' + addressOf(c) + ': ' + titleOf(c));
+      if (!/^Which block\?/.test(await msg()) || links.join('|') !== want.join('|')) throw new Error('home: ' + plateOf(one.code) + ' offers ' + links.join('|') + ', not ' + want.join('|'));
     }
-    // a door code typed in small letters and with spaces opens its flat
-    const one = INDEX.open[0];
-    await say(' ' + one.door.toLowerCase().replace('-', ' ') + ' ');
-    await page.waitForURL('**/?u=' + one.code);
+
+    // the estate: every block with its levels from the top down, every unit and every problem set at its address
+    const seen = await page.evaluate(() => Array.from(document.querySelectorAll('#estate .hood > section')).map(s => ({ id: s.id, cls: s.className, head: s.querySelector('h3').textContent.replace(/\s+/g, ' ').trim(),
+      levels: Array.from(s.querySelectorAll('.storey')).map(r => ({ name: r.querySelector('.lv').textContent.replace(/\s+/g, ' ').trim(), bays: Array.from(r.querySelectorAll('.bay')).map(b => [b.textContent.replace(/\s+/g, ' ').trim(), b.getAttribute('href')]) })),
+      lawn: Array.from(s.querySelectorAll('.lawn .bay')).map(b => [b.textContent.replace(/\s+/g, ' ').trim(), b.getAttribute('href')]) })));
+    const named = c => { const f = INDEX.flats.find(x => x[0] === c); return [(isSet(c) && !blockOf(c) ? titleOf(c) : plateOf(c) + ' ' + titleOf(c)) + (f && f[3] ? ', HL only' : '') + ', ' + (isOpen(c) ? 'not marked yet' : 'not on the site yet'), isOpen(c) ? '?u=' + c : null]; };
+    const everything = Object.keys(PLACES.units).concat(Object.keys(PLACES.problems)), onLevel = (no, level) => everything.filter(c => spotOf(c).block === no && spotOf(c).level === level).sort((x, y) => spotOf(x).flat - spotOf(y).flat).map(named);
+    const order = Object.keys(INDEX.floors), drawn = PLACES.blocks.concat([PLACES.playground]).sort((x, y) => order.indexOf(x.levels[0]) - order.indexOf(y.levels[0])).map(b => {
+      const levels = b.no ? [b.problems].concat(b.levels.map((x, i) => b.levels.length - i)).map(n => ({ name: 'Level ' + n + ' ' + (n === b.problems ? 'Problems' : INDEX.floors[b.levels[n - 1]]), bays: onLevel(b.no, n) })) : [];
+      return { id: b.no ? 'blk-' + b.no : 'playground', cls: 'eblk ' + (b.no ? 'blk-' + b.no : 'playground'), head: (b.no ? 'Blk ' + b.no : 'Playground') + ' ' + b.title, levels, lawn: b.no ? [] : everything.filter(c => b.levels.includes(sectionOf(c))).map(named) };
+    });
+    drawn.forEach((b, i) => { if (JSON.stringify(seen[i]) !== JSON.stringify(b)) { const k = ['id', 'cls', 'head', 'levels', 'lawn'].find(x => JSON.stringify((seen[i] || {})[x]) !== JSON.stringify(b[x])); throw new Error('home: the picture of ' + b.head + ' differs from blueprint/places.json in its ' + k + ':\n  ' + JSON.stringify((seen[i] || {})[k]).slice(0, 400) + '\n  ' + JSON.stringify(b[k]).slice(0, 400)); } });
+    if (seen.length !== drawn.length) throw new Error('home: ' + seen.length + ' places are drawn, and the estate has ' + drawn.length);
+    await lit(page, []);
+
+    // the lists: a card for every open unit and problem set, beside the booklet that holds it, with its pages and its date
+    const panels = await page.locator('#floors .panel').evaluateAll(list => list.map(p => ({ cls: p.className, head: p.querySelector('h2').textContent.replace(/\s+/g, ' ').trim(), booklet: p.querySelector('.inbook a').getAttribute('href'), text: p.querySelector('.inbook').textContent, cards: Array.from(p.querySelectorAll('.ucard')).map(a => [a.getAttribute('href').slice(3), a.querySelector('.plate').textContent.trim(), a.querySelector('.s').textContent]) })));
+    const listed = panels.flatMap(p => p.cards.map(c => c[0]));
+    if (listed.length !== cards || new Set(listed).size !== cards || !listed.every(isOpen)) throw new Error('home: ' + listed.length + ' cards for ' + INDEX.open.length + ' units and ' + INDEX.parties.length + ' problem sets');
+    for (const p of panels) {
+      const first = p.cards[0][0], b = blockOf(first), its = bookletOf(first), level = b && spotOf(first).level;
+      if (p.cls !== 'panel ' + colourOf(first) || p.head !== (b ? 'Blk ' + b.no + ' · Level ' + level + ' ' + (isSet(first) ? 'Problems' : INDEX.floors[sectionOf(first)]) : 'Playground ' + PLACES.playground.title)) throw new Error('home: the list of ' + first + ' is headed "' + p.head + '", with the class "' + p.cls + '"');
+      if (p.booklet !== its.file || p.cards.some(c => bookletOf(c[0]) !== its)) throw new Error('home: "' + p.head + '" links ' + p.booklet + ', and its units are in ' + its.file);
+      if (!p.text.includes(its.pages + ' pages') || !p.text.includes(dateOf(its))) throw new Error('home: "' + p.head + '" has no pages or date beside its booklet: ' + p.text);
+      p.cards.forEach(([code, plate, line]) => { if (plate !== (isSet(code) && !blockOf(code) ? 'Problems' : plateOf(code)) || !line.startsWith(code + ' · ')) throw new Error('home: the card of ' + code + ' says ' + plate + ', ' + line); });
+    }
+    if (new Set(panels.map(p => p.booklet)).size !== Object.keys(INDEX.booklets).length) throw new Error('home: not every booklet of the index is beside its units');
+
+    // with the keyboard: from the box to the line that leads past the picture, and from there to the lists
+    await say('');   // no links in the answer of the box
+    await page.locator('#code').focus();
+    for (let i = 0; i < 2; i++) await page.keyboard.press('Tab');
+    const skip = await page.evaluate(() => { const a = document.activeElement, r = a.getBoundingClientRect(), cs = getComputedStyle(a); return { href: a.getAttribute('href'), seen: r.width > 40 && r.height > 15, ring: cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2 }; });
+    if (skip.href !== '#floors' || !skip.seen || !skip.ring) throw new Error('home: after the box the focus is on ' + JSON.stringify(skip) + ', not on the way past the picture');
+    await page.keyboard.press('Tab');
+    const bay = await page.evaluate(() => { const a = document.activeElement, cs = getComputedStyle(a); return { bay: a.classList.contains('bay'), ring: cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2 }; });
+    if (!bay.bay || !bay.ring) throw new Error('home: the next stop is not a window of the estate with a focus ring');
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Tab');
+    if (!(await page.evaluate(() => !!document.activeElement.closest('#floors')))) throw new Error('home: the line that skips the picture does not lead to the lists');
+
+    // each form of an address opens its page, and so do the codes of the first booklets
+    const forms = [one.code, ' ' + one.door.toLowerCase().replace('-', ' ') + ' ', addressOf(one.code), at.block + ' ' + plateOf(one.code), at.block + '-' + two(at.level) + two(at.flat)].map(t => [t, one.code]);
+    if (play) forms.push([addressOf(play.code), play.code], [play.code, play.code]);
+    if (set) forms.push([set.code, set.code], [addressOf(set.code), set.code], [set.door, set.code]);
+    for (const [text, code] of forms) {
+      await page.goto(base, { waitUntil: 'networkidle' });
+      await say(text);
+      await page.waitForURL('**/?u=' + code);
+      await page.locator('#unit .fhead h1').waitFor();
+    }
+    // #01-01 alone opens the one of the block that is open on the page
+    const other = INDEX.open.find(o => blockOf(o.code) && spotOf(o.code).block !== at.block && plateOf(o.code) === plateOf(one.code));
+    if (other) {
+      await page.goto('about:blank');
+      await page.goto(base + '#' + colourOf(other.code), { waitUntil: 'networkidle' });
+      if (!(await page.locator('#' + colourOf(other.code)).evaluate(e => { const r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }))) throw new Error('home: #' + colourOf(other.code) + ' does not show its block');
+      await say(plateOf(other.code));
+      await page.waitForURL('**/?u=' + other.code);
+    }
+    // in a link, an old door code and an address lead to the page as well, and what is not open is said
+    for (const [text, code] of [[one.door, one.code], [addressOf(one.code), one.code], [set.door, set.code]]) {
+      await page.goto(base + '?u=' + encodeURIComponent(text), { waitUntil: 'networkidle' });
+      await page.waitForURL('**/?u=' + code);
+      await page.locator('#unit .fhead h1').waitFor();
+    }
+    for (const c of [closed, closedSet]) {
+      if (!c) continue;
+      await page.goto(base + '?u=' + c, { waitUntil: 'networkidle' });
+      if (!/no answers on the site yet/.test(await page.locator('.oops').innerText())) throw new Error('home: a link to ' + c + ' says nothing');
+      if (!(await page.locator('.ucard').count())) throw new Error('home: a link to ' + c + ' does not show the units that are open');
+    }
+    // marks that this browser kept before the estate had its blocks: their door codes still light the right windows
+    await page.goto(base, { waitUntil: 'networkidle' });
+    const kept = [INDEX.open[0], INDEX.open[INDEX.open.length - 1], play, INDEX.parties[0], INDEX.parties[INDEX.parties.length - 1]].filter((x, i, l) => x && l.indexOf(x) === i);
+    await page.evaluate(doors => { const flats = {}; doors.forEach(d => { flats[d] = { items: {}, done: 1767300000000 }; }); localStorage.setItem('ssbd.v1', JSON.stringify({ flats })); }, kept.map(o => o.door));
+    await page.reload({ waitUntil: 'networkidle' });
+    await lit(page, kept.map(o => o.code));
+    await page.evaluate(() => localStorage.removeItem('ssbd.v1'));
+
+    await page.goto(base + '?u=' + one.code, { waitUntil: 'networkidle' });
     await page.locator('#unit .fhead h1').waitFor();
     // mark one small thing there, then save, clear and load
     const data = JSON.parse(fs.readFileSync(path.join(DATA, one.door.toLowerCase() + '.json'), 'utf8'));
@@ -1066,23 +1201,8 @@ async function narrow(page, name) {
     await page.locator('#marksfile').setInputFiles(file);
     await page.locator('#keep .codemsg', { hasText: 'does not hold marks' }).waitFor();
     fs.unlinkSync(file);
-    // a party's door code and a syllabus code
-    if ((INDEX.parties || []).length) {
-      const p = INDEX.parties[0];
-      await say(p.door);
-      await page.waitForURL('**/?u=' + p.code);
-      await page.goto(base, { waitUntil: 'networkidle' });
-    }
-    await say(one.code);
-    await page.waitForURL('**/?u=' + one.code);
-    // a link to a flat that is not open says so, and shows what is open
-    if (closed) {
-      await page.goto(base + '?u=' + closed[0], { waitUntil: 'networkidle' });
-      if (!/no answers on the site yet/.test(await page.locator('.oops').innerText())) throw new Error('home: a link to a closed flat says nothing');
-      if (!(await page.locator('.ucard').count())) throw new Error('home: a link to a closed flat does not show the open flats');
-    }
     await page.context().close();
-    console.log('home      door codes typed five ways · ' + cards + ' cards · marks saved to a file, cleared, loaded again · a file of another kind is refused');
+    console.log('home      ' + says.length + ' sentences of the box · ' + forms.length + ' codes and addresses opened their pages · the estate has ' + everything.length + ' places, ' + cards + ' of them open, and a way past it for the keyboard · ' + panels.length + ' lists with their booklets · ' + kept.length + ' marks under old door codes lit their windows · marks saved to a file, cleared, loaded again · a file of another kind is refused');
   }
 
   // ---------- one question with the keyboard alone ----------
@@ -1164,7 +1284,7 @@ async function narrow(page, name) {
     return slides;
   };
 
-  // ---------- the fresh questions of a flat ----------
+  // ---------- the fresh questions of a unit ----------
   async function fresh(code, door) {
     const kinds = FRESH.kinds(code);
     if (!kinds.length) return;
@@ -1504,14 +1624,14 @@ async function narrow(page, name) {
       }
     }
     if (cuts.length) throw new Error('phone: code in a table is cut inside a word on ' + cuts.length + ' page views:\n  ' + cuts.join('\n  '));
-    console.log('phone     ' + count + ' page views at 320 and 390 px (flats, parties, fresh questions, labs, the landing page): nothing is wider than the screen, and no code in a table is cut inside a word' + (charts.drawn ? ' · ' + charts.drawn + ' flowcharts with words of 9 px or more, ' + charts.slide + ' of them slide in their frames (' + charts.keys + ' moved with the keyboard)' : ''));
+    console.log('phone     ' + count + ' page views at 320 and 390 px (units, problem sets, fresh questions, labs, the landing page): nothing is wider than the screen, and no code in a table is cut inside a word' + (charts.drawn ? ' · ' + charts.drawn + ' flowcharts with words of 9 px or more, ' + charts.slide + ' of them slide in their frames (' + charts.keys + ' moved with the keyboard)' : ''));
   }
 
   // ---------- the kit of class diagrams ----------
-  // The pictures to draw: every class box that the pages of Blk B3 print (typeset/gen), plain, with letters, with
+  // The pictures to draw: every class box that the pages of Blk 6 print (typeset/gen), plain, with letters, with
   // lines left out and with marks; a box to fill in; objects with values and with blanks; names with arrows that
   // share an object, cross, or are left out; and members set alone. Then every diagram of several classes that the
-  // pages print, and made ones with each line and mark of floor 02: inheritance to an abstract parent, an
+  // pages print, and made ones with each line and mark of Blk 6, Level 2: inheritance to an abstract parent, an
   // interface, composition and aggregation with numbers and a label, a line with an open arrowhead, a line with its
   // mark left out, words on upright lines, boxes with their names only, letters, and a box without a name.
   function umlSamples() {
@@ -1584,7 +1704,7 @@ async function narrow(page, name) {
       await page.evaluate(list => {
         const wrap = document.querySelector('.wrap');
         wrap.textContent = '';
-        wrap.className = 'wrap blk-B3';
+        wrap.className = 'wrap blk-6';
         list.forEach((block, i) => {
           const q = document.createElement('div'), shows = document.createElement('div'), box = document.createElement('div');
           q.className = 'q'; q.id = 'kit-' + i; shows.className = 'shows'; box.className = 'umwrap';
@@ -1666,7 +1786,7 @@ async function narrow(page, name) {
       [table('ABC', [['P', 'A AND B'], ['Q', '(A AND B) OR NOT C']], { blank: ['Q'], mark: [3, 4] }), table('AB', [['NOT A', 'NOT A'], ['NOT A AND B', 'NOT A AND B']], { cells: [[2, 'NOT A']], words: { A: 'lid', B: 'tank' } }), table('ABCD', [['Q', '(A AND B) OR (C AND D)']], { split: 2 })],
       [map('AB', [1, 2, 3]), map('ABC', [0, 2, 4, 6, 7]), map('ABC', [0, 1, 5], { blank: true, numbers: true, groups: [] }), map('ABC', [1, 6], { groups: [] })], [map('ABCD', [0, 2, 5, 7, 8, 10, 12, 13, 15]), map('ABCD', [1, 3, 4, 5, 6, 7, 9, 11, 12, 14])],
       [{ p: 'players', row: [{ name: 'A', flag: 1 }, { name: 'B', flag: 0 }, { name: 'P', sees: ['A', 'B'], card: 'AND', flag: 0 }, { name: 'C', flag: 1 }, { name: 'Q', sees: ['P', 'C'], card: 'OR', flag: null }] }, { p: 'players', row: [{ name: 'A', flag: 0 }, { name: 'P', sees: ['A'], card: '', flag: 1 }] }]];
-    // and every circuit and map that the pages of the floor print
+    // and every circuit and map that the pages of the level print
     const dir = path.join(ROOT, 'books', 'typeset', 'gen'), printed = [];
     const walk = x => {
       if (Array.isArray(x)) { x.forEach(walk); return; }
@@ -1699,7 +1819,7 @@ async function narrow(page, name) {
       await page.evaluate(list => {
         const wrap = document.querySelector('.wrap');
         wrap.textContent = '';
-        wrap.className = 'wrap blk-A1';
+        wrap.className = 'wrap blk-1';
         const watch = new ResizeObserver(l => l.forEach(x => { const e = x.target, on = e.scrollWidth > e.clientWidth + 1; if (on) e.tabIndex = 0; else e.removeAttribute('tabindex'); e.parentNode.classList.toggle('slides', on); }));
         list.forEach((block, i) => {
           const q = document.createElement('div'), stem = document.createElement('div'), box = document.createElement('div');
@@ -1729,7 +1849,7 @@ async function narrow(page, name) {
     }
     if (count.contrast < 4.5) throw new Error('gates: the least contrast of words and lines is ' + count.contrast.toFixed(2) + ' to 1');
     if (!count.slides) throw new Error('gates: no picture of the kit slides, so the sliding was not tried');
-    // a question with a typed expression and pictures in its model answer, in place of the first question of a flat
+    // a question with a typed expression and pictures in its model answer, in place of the first question of a unit
     const first = INDEX.open.find(o => o.code === 'B1.1.1') || INDEX.open[0], file = 'site/data/' + first.door.toLowerCase() + '.json';
     const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'books', file), 'utf8')), q = data.stairs[0], id = 'q' + q.q;
     const f = { k: 'text', l: 'the expression for Q', a: ['A AND (B OR C)'], bool: { vars: 'ABC', most: 2 }, w: 'wide', t: [{ v: 'A AND B AND C', say: 'That asks for both of them at once.' }] };
@@ -1761,7 +1881,7 @@ async function narrow(page, name) {
   }
 
   const asked = process.argv.slice(2).map(a => a.toUpperCase());
-  const ALONE = ['FRESH', 'LABS', 'PHONE', 'UML', 'GATES', 'CASES', 'GOALS'];            // these ask for that test alone ("fresh" and "goals" for all flats or for the ones named)
+  const ALONE = ['FRESH', 'LABS', 'PHONE', 'UML', 'GATES', 'CASES', 'GOALS'];            // these ask for that test alone ("fresh" and "goals" for all units or for the ones named)
   const only = ALONE.some(a => asked.includes(a));
   const named = asked.filter(a => !ALONE.includes(a));
   const wanted = code => only ? false : !asked.length || asked.includes(code);

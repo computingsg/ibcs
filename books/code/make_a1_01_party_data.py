@@ -1,4 +1,4 @@
-# Works out what the block party of A1.1 (floor 01 of Blk A1) prints, from the model live_show.py.
+# Works out what the problem set of A1.1 (Level 1 of Blk 1) prints, from the model live_show.py.
 #
 #   python3 books/code/make_a1_01_party_data.py
 #
@@ -54,4 +54,4 @@ data = {
     'example': {'ms': sum(live.STEPS['cpu'].values()), 'a_second': float(example)},
 }
 out_file.write_text(json.dumps(data, indent=1, ensure_ascii=False) + '\n')
-print(f'block party A1.1: the line, the cores, the discs and the two laptops agree with the model; wrote {out_file.name}')
+print(f'problem set A1.1: the line, the cores, the discs and the two laptops agree with the model; wrote {out_file.name}')

@@ -1,4 +1,4 @@
-// Blk B1 #01-04: tracing flowcharts. Its plan is blueprint/maps/b1-0104.json. The flat has no code.
+// Playground 4: tracing flowcharts. Its plan is blueprint/maps/b1-0104.json. The unit has no code.
 // Every chart on its pages is data in code/make_b1_0104_data.py. code/flowchart_model.py walks that data for every
 // trace, and ../flowchart.typ draws the same data, so a picture and its trace cannot disagree.
 #import "../flat.typ": *
@@ -61,14 +61,14 @@
   story: [The site finds its first flowchart in an old tuck shop, in lesson B1.1.4.],
   side: {
     v(3.5mm)
-    notice([In every letterbox of Blk B1], turn: -0.7deg, fill: c.tint)[
+    notice([In every letterbox of Blk 15], turn: -0.7deg, fill: c.tint)[
       #set par(leading: 0.5em)
       *A new coat of paint* \ One form for each household. Tick one box. \
       #D.schemes.pairs().map(((l, n)) => [#tick-box #h(2pt) #l #h(2pt) #n]).join(linebreak()) \
       Unit \# #box(width: 7mm, stroke: (bottom: 0.6pt + ink)) -- #box(width: 7mm, stroke: (bottom: 0.6pt + ink))
     ]
   },
-  agak: [Blk B1 is due for a new coat of paint. Seven years ago nobody asked the residents, and the block came out purple. This time every household gets a form with four colour schemes, and the forms are counted at the void deck on Sunday. The rule for the count is drawn as a flowchart, so that every counter treats every form in the same way.
+  agak: [Blk 15 is due for a new coat of paint. Seven years ago nobody asked the residents, and the block came out purple. This time every household gets a form with four colour schemes, and the forms are counted at the void deck on Sunday. The rule for the count is drawn as a flowchart, so that every counter treats every form in the same way.
 
     #block(width: 100%, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 5pt, bottom: 6pt), above: 0.8em, {
       set text(size: 9.4pt)
@@ -93,7 +93,7 @@
       set text(size: 9.2pt)
       ruled((10mm, 14.5mm, 10.5mm, 1fr, 19mm), ([form], [unit], [ticks], [path], [OUTPUT]), W1.enumerate().map(((i, w)) => ([#(i + 1)], k(w.unit), [#w.ticks], ha(w.path.join(" ")), ha(w.out))).flatten(), lefts: (3,), first: center)
     })
-    Blk B1 has #D.floors floors, so box 3 says no to form 2. Form 3 has the unit of form 1, and box 6 wrote that unit on the list. A box can change what the next trace finds.
+    Blk 15 has #D.floors floors, so box 3 says no to form 2. Form 3 has the unit of form 1, and box 6 wrote that unit on the list. A box can change what the next trace finds.
   ])
 #tint-note([Your turn])[Form 4: the uncle at \#09-01 ticks all four schemes. Form 5: his flat tries again, with one tick. \ Path of form 4: #blank(w: 36mm) #h(2mm) OUTPUT: #blank(w: 21mm) #h(5mm) OUTPUT of form 5: #blank(w: 21mm) \ Which box did form 4 never reach, so that form 5 can pass? #h(1mm) Box #blank(w: 10mm)]
 
@@ -135,7 +135,7 @@ Every row holds every value, also a value that the pass left alone. An output go
 
 #page-end()
 #Q(2, parts: true)[
-  HDB upgrades the flats of a block only if at least 75% of its eligible households vote yes. Suppose all #D.households households of Blk B1 are eligible: #D.needed must vote yes. #k("support") is the number that did. Two residents draw the rule as charts X and Y. Chart Z is chart X with #k(">") in place of #k("≥").
+  HDB upgrades the flats of a block only if at least 75% of its eligible households vote yes. Suppose all #D.households households of Blk 15 are eligible: #D.needed must vote yes. #k("support") is the number that did. Two residents draw the rule as charts X and Y. Chart Z is chart X with #k(">") in place of #k("≥").
   #grid(columns: (auto, auto, 1fr), column-gutter: 3mm, align: (left + top, left + top, left + top),
     [#tag[CHART X] \ #fc(C.x, numbers: false)], [#tag[CHART Y] \ #fc(C.y, numbers: false)],
     {
@@ -270,11 +270,11 @@ Every row holds every value, also a value that the pass left alone. An output go
 
 #page-end()
 #sec([Jio a friend], [set your own question])
-Pick a chart of this flat. Change one box or one arrow in secret. Give a friend an input and the two outputs, before and after. The friend must find what you changed.
+Pick a chart of this unit. Change one box or one arrow in secret. Give a friend an input and the two outputs, before and after. The friend must find what you changed.
 #jio-box(q-lines: 2, a-lines: 2)
 
 #sec([Knock next door], [other points of view], note: [The same charts look different from each flat. Knock on at least two doors.])
-#K(3)[The chart for one form is on the first page of this flat. A tester wants a set of forms that sends the flow along every arrow at least once. What is the smallest number of forms that can do it? #blank(w: 9mm) \ Two of these forms come from the same flat. Which of the two must be handed in first, and why?][#ln(1)]
+#K(3)[The chart for one form is on the first page of this unit. A tester wants a set of forms that sends the flow along every arrow at least once. What is the smallest number of forms that can do it? #blank(w: 9mm) \ Two of these forms come from the same flat. Which of the two must be handed in first, and why?][#ln(1)]
 #K(7)[In 1921 Frank and Lillian Gilbreth showed engineers a “process chart” of the steps of a job. In 1947 Herman Goldstine and John von Neumann drew “flow diagrams” to plan programs. Suppose a program waits a day for the only computer. Why is an hour of tracing by hand well spent? #ln(1) A run costs nothing today. Give one reason to trace by hand all the same.][#ln(1)]
 #K(8)[A recorded voice answers the estate's hotline: “For English, press 1. For Mandarin, press 2. For Malay, press 3. For Tamil, press 4.” Any other key plays the menu again. How many diamonds does a flowchart of the menu need, if each has a yes and a no? #blank(w: 9mm) \ Where is the loop, and what lets a caller out of it?][#ln(1)]
 #K(9)[A chart starts with a whole number #k("n") and has this loop: #k("n ≠ 10 ?") and, for yes, #k("n ← n + 3"). Circle each start for which the loop ends: #h(2mm) #range(1, 11).map(i => [#i]).join(h(3.6mm)) \ The count of question 6 ended for every pile that you traced, and a trace shows this for one pile at a time. Why must the count end for every pile, however big?][#ln(1)]
@@ -305,7 +305,7 @@ Pick a chart of this flat. Change one box or one arrow in secret. Give a friend 
   })
 #grid(columns: (1fr, 78mm), column-gutter: 7mm, align: (left + top, left + top),
   {
-    sec([Letterbox], [mail from other flats])
+    sec([Letterbox], [mail from the flats])
     M("B2.1.4")[A program runs to its end and gives a wrong answer, with no message. Which kind of error is that? #blank(w: 24mm) \ How does a trace table find the line at fault? #ln(1)]
     v(0.6mm)
     M("B2.3.3")[Chart T of question 5 asks its question at the bottom. Which loop of Java does the same: #k("while") or #k("do … while")? #blank(w: 26mm)]
@@ -321,16 +321,16 @@ Pick a chart of this flat. Change one box or one arrow in secret. Give a friend 
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
     v(1mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 15mm, h: 12.5mm), chop(F.door, r: 9.6mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 15mm, h: 12.5mm), chop(F.code, r: 9.6mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
   })
 
 #v(1fr)
-#next-door-line[Bring your trace tables. The party mixes all four flats.]
+#next-door-line[All four units, mixed. Bring your trace tables.]
 ]
 
 #let key = keyplan(
-  doors-note: [Door \#10 opens here for the first time on this floor. With it, the floor has shown all ten.],
+  doors-note: [Door \#10 opens here for the first time. With it, the playground has shown all ten.],
   side: {
     kp([Time], [two lessons and one homework])[
       + Lesson 1: Agak-agak, the two worked examples and Landing 1.
@@ -338,6 +338,6 @@ Pick a chart of this flat. Change one box or one arrow in secret. Give a friend 
       + Lesson 2: a game of Landing 3 played out, Landing 4 against the clock, then two doors.
     ]
     kp([Play it out], [before the table])[The class is the chart of the count. One learner stands for each box and holds its words on a card. A token goes from hand to hand, and two more learners keep #k("forms") and #k("votes") on the board. Try six forms, then none.]
-    kp([Two speeds], [same flat])[*More time:* trace with a coin on the chart, and write a row each time the coin comes back to box 4. \ *Flying:* draw the chart of the count for all four schemes at once, and trace it with the pile of question 6.]
+    kp([Two speeds], [same unit])[*More time:* trace with a coin on the chart, and write a row each time the coin comes back to box 4. \ *Flying:* draw the chart of the count for all four schemes at once, and trace it with the pile of question 6.]
     kp([Sources], [for the facts])[#text(size: 8.4pt, F.map.facts.map(x => x.source).dedup().join([ #h(2pt)·#h(2pt) ]))]
   })

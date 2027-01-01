@@ -1,4 +1,4 @@
-// Blk B3 #02-03: abstraction and abstract classes. Its plan is blueprint/maps/b3-0203.json, and its listings, its
+// Blk 6 #02-03: abstraction and abstract classes. Its plan is blueprint/maps/b3-0203.json, and its listings, its
 // diagrams and the messages of the two languages come from code/make_b3_0203_data.py, which runs the printed code.
 #import "../flat.typ": *
 #import "../uml.typ": class-box, class-diagram, member
@@ -80,7 +80,7 @@
     small-note[Before the change, the six lines printed #k(D.run.before.at(0)) and #k(D.run.before.at(1)) in both languages.]
   })
 #v(-1.4mm)
-*Python* prints one line and stops at line #D.run.line: #k(D.run.stop). *Java* does not compile, so not even line 3 runs. Its compiler says: #k(D.run.refusal). This is abstraction (Blk B1, flat \#01-02) in a program: `Machine` keeps what every machine can do, and leaves out how each kind does it.
+*Python* prints one line and stops at line #D.run.line: #k(D.run.stop). *Java* does not compile, so not even line 3 runs. Its compiler says: #k(D.run.refusal). This is abstraction (Playground 2) in a program: `Machine` keeps what every machine can do, and leaves out how each kind does it.
 #tint-note([Your turn])[Line #D.run.line moves up to line 1. Python then prints #blank(w: 9mm) lines before it stops, and Java prints #blank(w: 9mm).]
 
 #sec([Die die must know], [three facts])
@@ -261,8 +261,8 @@ Think of a family with no plain member: nobody sits “an exam” in no subject.
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
     v(1mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 15mm, h: 12.5mm), chop(F.door, r: 9.6mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 15mm, h: 12.5mm), chop(F.code, r: 9.6mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
   })
 
 #grid(columns: (1fr, 52mm), column-gutter: 8mm, align: (left + top, left + horizon),
@@ -281,7 +281,7 @@ Think of a family with no plain member: nobody sits “an exam” in no subject.
 ]
 
 #let key = keyplan(
-  doors-note: [The other seven open in the other flats of this floor.],
+  doors-note: [The other seven open in the other flats of this level.],
   side: {
     kp([Time], [two lessons and one homework])[
       + Lesson: Agak-agak, the two listings, the row, Landing 1.

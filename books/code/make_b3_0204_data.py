@@ -7,7 +7,7 @@
 # that Java writes in another way, the two worked runs, the diagram of the row, and what the questions show: the
 # statements of the week, of the claw in two rows, of the gecko and of the swapped box, the small classes of the
 # chatterbox, the kolam, the key ring, the spectacles and the pencil case with their class boxes.
-# The classes of the floor are kept in b3_02_classes.py and are imported from there, so no page retypes them.
+# The classes of the level are kept in b3_02_classes.py and are imported from there, so no page retypes them.
 # Every listing of a question is run here in both languages, and the two must print the same lines.
 # Answers to the questions are not written to that file, and this file does not state them. They are worked out and
 # checked by a separate file that is kept out of this repository.
@@ -155,7 +155,7 @@ machine_parts = [{'start': head, 'lines': py['Machine'][head - 1:changed['makes'
                  {'start': coin, 'lines': py['Machine'][coin - 1:changed['drops']]},
                  {'start': changed['collect'], 'lines': py['Machine'][changed['collect'] - 1:]}]
 tags = {str(changed['makes']): 1, str(changed['drops']): 2, str(changed['collect']): 3}
-# what Java writes in another way: every line must stand in the Java of the floor
+# what Java writes in another way: every line must stand in the Java of the level
 IN_JAVA = [['self.__box = CoinBox()', 'private CoinBox box = new CoinBox();', 'Machine'],
            ['self.__machines = []', 'private ArrayList<Machine> machines = new ArrayList<>();', 'Row'],
            ['self.__machines.append(machine)', 'machines.add(machine);', 'Row'],

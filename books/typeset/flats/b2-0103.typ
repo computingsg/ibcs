@@ -1,4 +1,4 @@
-// Blk B2 #01-03: handling exceptions. Its plan is blueprint/maps/b2-0103.json, and its listings and messages come
+// Blk 5 #01-03: handling exceptions. Its plan is blueprint/maps/b2-0103.json, and its listings and messages come
 // from code/make_b2_0103_data.py, which runs the printed code.
 #import "../flat.typ": *
 #let (F, opener, land, Q, K, M, can-table, next-door-line, flat-pages, keyplan, kp) = kit("B2.1.3", compact: true)
@@ -281,7 +281,7 @@ Turn the dial of question 3: write a file of four lines, with one line that the 
     M("A1.3.4")[A doorbell interrupts you. You answer it, and then go back to your work. An exception also makes a program leave its work for a handler. Name one way in which the two differ.][#ln(1)]
     M("B2.1.1")[#k("int(\"20.50\")") raises a `ValueError`. Which function reads this text? #blank(w: 16mm)]
     M("B2.1.2")[The boy's file says `$20`. Write one line that takes the `$` off, so that `int` can read the rest.][#ln(1)]
-    M("B2.5.1")[On floor 05 the lines come from a real file. A file that was opened must be closed, whatever happens: `finally` is the place.]
+    M("B2.5.1")[On Level 5 the lines come from a real file. A file that was opened must be closed, whatever happens: `finally` is the place.]
   },
   {
     sec([Double confirm], [before you move on])
@@ -290,8 +290,8 @@ Turn the dial of question 3: write a file of four lines, with one line that the 
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
     v(1mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 15mm, h: 12.5mm), chop(F.door, r: 9.6mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 15mm, h: 12.5mm), chop(F.code, r: 9.6mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(3mm)
     notice([Relak one corner], turn: -0.8deg, fill: c.tint)[
       Red packets at Chinese New Year, green packets at Hari Raya. The green packet is believed to be the newer custom, shaped by the red one. Before it, children were given sweets and coins.
@@ -308,7 +308,7 @@ Turn the dial of question 3: write a file of four lines, with one line that the 
 ]
 
 #let key = keyplan(
-  doors-note: [The other seven open in \#01-01, \#01-02 and \#01-04. The floor shows all ten.],
+  doors-note: [The other seven open in \#01-01, \#01-02 and \#01-04. The level shows all ten.],
   side: {
     kp([Time], [two lessons and one homework])[
       + Lesson: Agak-agak, the two worked examples, Landing 1.

@@ -1,4 +1,4 @@
-// Blk A1 #03-04: polling or interrupts? Its plan is blueprint/maps/a1-0304.json. The numbers come from
+// Blk 1 #03-04: polling or interrupts? Its plan is blueprint/maps/a1-0304.json. The numbers come from
 // gen/a1-0304.json, which code/make_a1_0304_data.py writes after checking them against code/doorbell_model.py.
 // The sample pages in ../sample-a1.typ hold the same questions. Answers are not kept here.
 #import "../flat.typ": *
@@ -184,7 +184,7 @@ A doorbell is a small computer, here on a wall plug. *Version P* polls: its CPU 
     M("A1.3.2")[A program asks the disk for a file, and the disk takes 5 thousandths of a second. What does the operating system do with the CPU meanwhile, and how does it learn that the file is ready?][#ln(2)]
     M("B2.3.3")["For ever: if the button is down, ring. Then sleep for 0.1 seconds." Which version of the doorbell is this loop, and which part of it sets the longest wait?][#ln(1)]
     v(1.5mm)
-    align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon), window(F.no, w: 15mm, h: 12.5mm), chop(F.door, r: 9.6mm), text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+    align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon), window(F.no, w: 15mm, h: 12.5mm), chop(F.code, r: 9.6mm), text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
   })
 
 #grid(columns: (1fr, 66mm), column-gutter: 8mm, align: (left + top, left + top),
@@ -201,12 +201,12 @@ A doorbell is a small computer, here on a wall plug. *Version P* polls: its CPU 
   })
 
 #v(1fr)
-#next-door-line[At SL, the block party comes next.]
+#next-door-line[SL: take the lift to \#05-03.]
 ]
 
 // ---------- the key plan: one page for the teacher, without answers ----------
 #let key = keyplan(
-  doors-note: [The other seven open in the other flats of this floor. The floor shows all ten.],
+  doors-note: [The other seven open in the other flats of this level. The level shows all ten.],
   side: {
     kp([Six factors], [where each is asked])[How often events come 1, 5, 7 · the work for the CPU 1, 2, 7 · battery or mains 4, 8, door 5 · how predictable events are 6, 8 · how long an event may wait 3, 6, 8 · security 2, 7. \ *And five settings:* embedded systems 1 to 5 and 8 · keyboards and other input 6, door 9 · networks 7 · disks, the letter from \#03-02 · real-time systems 6.]
     kp([Time], [28 minutes of class, one homework])[

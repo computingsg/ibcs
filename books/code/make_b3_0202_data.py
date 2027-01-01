@@ -8,7 +8,7 @@
 # Python, and what the questions show: the rows, the statements, the added and changed lines, the small classes of
 # the torch and the greeting cards, the parts of the messages that the two languages give, and the class box of the
 # hair dryer.
-# The classes of the floor are kept in b3_02_classes.py and are imported from there, so no page retypes them.
+# The classes of the level are kept in b3_02_classes.py and are imported from there, so no page retypes them.
 # Every listing of a question is run here, in both languages wherever both are printed.
 # Answers to the questions are not written to that file, and this file does not state them. They are worked out and
 # checked by a separate file that is kept out of this repository.
@@ -246,9 +246,9 @@ if JAVA:
     assert claw_one == claw_go, 'and they are the same for a claw'
 
 # ---------- the letters ----------
-# from the lists of Blk B2: a machine leaves the row
+# from the lists of Blk 5: a machine leaves the row
 run_python(family_py + [''] + MADE_PY + [ROUND_PY[0], 'row.remove(claw)', 'print(row.index(chair), len(row))'])
-# from the compilers of Blk A1: the statement that the letter prints. What each language does with it is not run here
+# from the compilers of Blk 1: the statement that the letter prints. What each language does with it is not run here
 TOO_MANY_PY = f'm.insert_coin({THREE})'
 
 out = {

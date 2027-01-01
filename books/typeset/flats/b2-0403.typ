@@ -1,4 +1,4 @@
-// Flat #04-03 in Blk B2: bubble sort and selection sort (syllabus B2.4.3).
+// Blk 5 #04-03: bubble sort and selection sort (syllabus B2.4.3).
 // The rows of the worked example and the listings come from ../gen/b2-0403.json, which
 // ../../code/make_b2_0403_data.py writes by running the printed code. Answers are not kept here.
 #import "../flat.typ": *
@@ -253,7 +253,7 @@ Write a row of six sizes that looks easy and is not. Work out each sort's swaps 
 #Q(11, parts: true)[
   From the corridor, a phone finds five Wi-Fi networks.
   #v(0.8mm)
-  `names = ["Pay First", "ask grandma", "Get Your Own", "no homework no wifi", "blk B2"]`
+  `names = ["Pay First", "ask grandma", "Get Your Own", "no homework no wifi", "blk 16"]`
   #part("a", m: 1)[A bubble sort is run on `names`. Text is compared letter by letter, and every capital letter comes before every small letter. Write the list that comes out. #lines(1)]
   #part("b", m: 1)[Zhng line 5 so that capital letters do not matter. Python has #nb(".lower()"), and Java has #nb(".compareToIgnoreCase()"). #v(0.6mm) #code-paper(rows: 1)]
   #part("c", m: 1)[No other line had to change. Which part of a sort decides what "in order" means? #lines(1)]
@@ -266,7 +266,7 @@ Write a row of six sizes that looks easy and is not. Work out each sort's swaps 
 ]
 #Q(13, parts: true)[
   An arcade machine keeps the score of every game of the day, in no order. At closing time it shows only the three best scores. Today there were 1,000 games.
-  #part("a", m: 1)[Selection sort can do this: find the *biggest* item each time, and stop after three passes. Which two lines of the code on page 2 change? #h(2mm) Lines #blank(w: 9mm) and #blank(w: 9mm)]
+  #part("a", m: 1)[Selection sort can do this: find the *biggest* item each time, and stop after three passes. Which two lines of the printed selection sort change? #h(2mm) Lines #blank(w: 9mm) and #blank(w: 9mm)]
   #part("b", m: 2)[Guess first, then work it out. How many comparisons does each way make? \ The three passes: #blank(w: 22mm) #h(10mm) The full sort: #blank(w: 22mm)]
 ]
 
@@ -282,7 +282,7 @@ Write a row of six sizes that looks easy and is not. Work out each sort's swaps 
 #page-end()
 #land(4)
 #Q(14, parts: true)[
-  Blk B2 holds a paper drive. The old newspapers of each floor are weighed, and the floors are then listed with the heaviest pile first. The two lists belong together: floor 2 collected 31 kg, floor 3 collected 18 kg, and so on.
+  Blk 16 holds a paper drive. The old newspapers of each floor are weighed, and the floors are then listed with the heaviest pile first. The two lists belong together: floor 2 collected 31 kg, floor 3 collected 18 kg, and so on.
   #v(0.8mm)
   `floors = [2, 3, 4, 5, 6]` #h(8mm) `kilos = [31, 18, 44, 18, 27]`
   #part("a", m: 4)[Construct a function #nb("rank(floors, kilos)") that sorts both lists, so that the floor with the most kilograms comes first. Use bubble sort or selection sort. #v(0.6mm) #code-paper(rows: 16)]
@@ -313,16 +313,16 @@ Write a row of six sizes that looks easy and is not. Work out each sort's swaps 
 #sec([Letterbox], [mail from other flats], note: [The same idea turns up all over the estate.])
 #M("B2.4.2")[You asked what a sorted log costs. Sorting 1,000 requests can take as many comparisons as the full sort of question 13. After that, a search needs at most 10 reads, and not 1,000. Count a read and a comparison as one step each. After about how many searches has the sort paid for itself?][#lines(1)]
 #M("B2.4.1")[Use your doubling test. A selection sort of 5,000 numbers takes 2 seconds on one laptop. About how long does it take for 10,000 numbers? And for 40,000?][#lines(1)]
-#M("B3")[In Blk B3 each pupil is an object with a `name` and a `score`. A bubble sort must put a list of pupils in order of score. Which one line changes, and what does it compare now?][#lines(1)]
+#M("B3")[In Blk 6 each pupil is an object with a `name` and a `score`. A bubble sort must put a list of pupils in order of score. Which one line changes, and what does it compare now?][#lines(1)]
 #M("B4")[
-  Put the six sizes into a binary search tree, one by one. Then read the tree from left to right. They come out in order, without a single swap. You will build this in Blk B4.
+  Put the six sizes into a binary search tree, one by one. Then read the tree from left to right. They come out in order, without a single swap. You will build this in Blk 6, on Level 3.
 ]
 
 #sec([Double confirm], [check before you move on])
 #grid(columns: (1fr, 80mm), column-gutter: 7mm,
   {
     set list(marker: tick-box, body-indent: 6pt, spacing: 0.75em)
-    [- I marked the stairs with the answers on the site, door code #text(font: "Fira Mono", size: 8.6pt, weight: 700, F.door).
+    [- I marked the stairs with the answers on the site, code #text(font: "Fira Mono", size: 8.6pt, weight: 700, F.code).
      - I ran both sorts on a row of my own, and my counts of swaps were right.
      - My two guesses were off by #blank(w: 9mm) and #blank(w: 9mm).]
   },
@@ -332,7 +332,7 @@ When all four ticks are in the last column, the flat is yours.
 #v(0.5mm)
 #grid(columns: (auto, auto, 1fr), column-gutter: 7mm, align: (left + horizon, left + horizon, left + horizon),
   window(F.no),
-  chop(F.door),
+  chop(F.code),
   [*Colour your window*, here and on the block at the front.
    #v(0.4mm)
    *Then get the chop.* Yours, a friend's or your teacher's will do. A chop is a rubber stamp, and "confirm plus chop" means that it is certain.
@@ -355,7 +355,7 @@ When all four ticks are in the last column, the flat is yours.
   })
 
 #v(1fr)
-#next-door[HL goes next door, where a function calls itself. SL goes down to the block party. For everyone: two rows of four pairs are each in order. What is the most looks you need to join them into one row of eight in order?]
+#next-door[HL goes next door, where a function calls itself. SL goes up the lift to \#06-04. For everyone: two rows of four pairs are each in order. What is the most looks you need to join them into one row of eight in order?]
 ]
 
 #let key = keyplan(

@@ -51,8 +51,8 @@ assert none_before == [], 'Program B has nothing before main but its class'
 
 design_py, design_jv = uml_model.python_class('\n'.join(py_class)), uml_model.java_class('\n'.join(jv_class))
 assert uml_model.differences(design_py, design_jv) == [], 'the two listings of CoinMachine have the same members'
-assert not any('public' in line or 'private' in line for line in jv_class), 'on this floor the attributes are open'
-assert not any('__' in line.replace('__init__', '') for line in py_class), 'on this floor the attributes are open'
+assert not any('public' in line or 'private' in line for line in jv_class), 'on this level the attributes are open'
+assert not any('__' in line.replace('__init__', '') for line in py_class), 'on this level the attributes are open'
 
 # the widths that the pages are set for, in characters
 for lines, most in ((py_a, 35), (jv_a, 52), (py_b, 37), (jv_b, 54)):

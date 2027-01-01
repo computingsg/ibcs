@@ -1,4 +1,4 @@
-// Blk B1 #01-02: the four big ideas of computational thinking. Its plan is blueprint/maps/b1-0102.json. The flat has no code.
+// Playground 2: the four big ideas of computational thinking. Its plan is blueprint/maps/b1-0102.json. The unit has no code.
 // Every number on its pages comes from code/make_b1_0102_data.py, which works it out from code/moving_model.py.
 #import "../flat.typ": *
 #let (F, opener, land, Q, K, M, can-table, next-door-line, flat-pages, keyplan, kp) = kit("B1.1.2", compact: true)
@@ -179,7 +179,7 @@
       #W.boxes boxes \ 1 fridge \ 1 sofa, #D.q7.length m long \ 1 curtain rod, #D.q7.length m long \ #D.q1.people cousins who came to help
     ]
   },
-  agak: [A household is moving into \#10-07 of Blk B1. Everything it owns stands at the lift lobby, nine floors below its new door. Four cousins have come to help, and each has a different idea of where to start.
+  agak: [A household is moving into \#10-07 of Blk 15. Everything it owns stands at the lift lobby, nine floors below its new door. Four cousins have come to help, and each has a different idea of where to start.
 
     #block(width: 100%, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 5pt, bottom: 6pt), above: 0.8em, {
       set text(size: 9.4pt)
@@ -295,7 +295,7 @@ Nobody can think about #W.boxes boxes at once. Each of the four ideas of computa
 #page-end()
 #Q(7, parts: true)[
   #grid(columns: (1fr, 43mm), column-gutter: 5mm, align: (left + top, right + top),
-    [Inside, the lift of Blk B1 is #D.q7.wide~m wide, #D.q7.deep~m deep and #D.q7.high~m high. The longest straight line that fits in it runs from a bottom corner to the far top corner: #D.q7.line~m. The curtain rod and the sofa are both #D.q7.length~m long. *Model 1* keeps one number of the lift: its height. *Model 2* keeps the longest line, and takes a thing to be as thin as a line.
+    [Inside, the lift of Blk 15 is #D.q7.wide~m wide, #D.q7.deep~m deep and #D.q7.high~m high. The longest straight line that fits in it runs from a bottom corner to the far top corner: #D.q7.line~m. The curtain rod and the sofa are both #D.q7.length~m long. *Model 1* keeps one number of the lift: its height. *Model 2* keeps the longest line, and takes a thing to be as thin as a line.
       #block(width: 100%, above: 0.7em, below: 0.2em, breakable: false, {
         set text(size: 9.3pt)
         ruled((24mm, 1fr, 1fr, 32mm), ([], [model 1 says], [model 2 says], [on the day]),
@@ -311,14 +311,14 @@ Nobody can think about #W.boxes boxes at once. Each of the four ideas of computa
 #Q(8, parts: true)[
   #grid(columns: (79mm, 1fr), column-gutter: 5mm, align: (left + top, left + top),
     { v(0.8mm); block-pic },
-    [Blk B1 has #D.floors floors, with #D.units flats in a row on each. Before it drills on Saturday, the household at #D.home writes a note to every flat that shares a wall, a floor or a ceiling with it.
+    [Blk 15 has #D.floors floors, with #D.units flats in a row on each. Before it drills on Saturday, the household at #D.home writes a note to every flat that shares a wall, a floor or a ceiling with it.
       #part("a", m: 1)[The four notes go to: \ #blank(w: 15.5mm) #h(1mm) #blank(w: 15.5mm) #h(1mm) #blank(w: 15.5mm) #h(1mm) #blank(w: 15.5mm)]
       #part("b", m: 1)[A rule for the flat on floor _f_, flat _u_. \ Above it: floor #blank(w: 11mm) flat #blank(w: 11mm) \ Beside it: flats #blank(w: 11mm) and #blank(w: 11mm)]])
   #part("c", m: 1)[At the edges of the block the rule points at nothing. \ Notes that \#12-08 writes: #blank(w: 9mm) #h(3mm) Flats in the block that write only two notes: #blank(w: 9mm)]
   #part("d", m: 1)[Name another grid in which the same rule finds a neighbour. #blank(w: 54mm)]
 ]
 #Q(9, parts: true)[
-  A plan is pinned to the notice board of Blk B1. Somebody has torn its title off.
+  A plan is pinned to the notice board of Blk 15. Somebody has torn its title off.
   #torn-plan(cols: (1.15fr, 1.3fr, 0.8fr),
     ([BEFORE THE DAY], ([book the pit at the park], [buy charcoal, food and drinks], [marinate the chicken overnight])),
     ([ON THE DAY], ([carry everything from the car park], [light the charcoal 30 minutes early], [cook and eat])),
@@ -354,7 +354,7 @@ Your question: a job of at least five parts, at home or at school. A friend cuts
 #K(2)[The label of the worked example keeps three things about a box. The cousins at the lift want its weight as well, and Grandma wants to know which boxes to open tonight. There is room for one more field.][#grid(columns: (37mm, 1fr), column-gutter: 5mm, align: (left + top, left + top),
   label-4,
   [Write your choice on the label. \ What can the one who goes without do instead? #ln(1)])]
-#K(8)[Three households moved into Blk B1. Before the first box came in, one rolled a pineapple across the floor: in Hokkien it is _ong lai_, “prosperity comes”. One boiled milk until it spilled over. One gave thanks in prayer, then shared a meal with family and friends. What is the same in all three? #ln(1) Which two of the four ideas did you just use? #blank(w: 38mm) and #blank(w: 38mm)][]
+#K(8)[Three households moved into Blk 15. Before the first box came in, one rolled a pineapple across the floor: in Hokkien it is _ong lai_, “prosperity comes”. One boiled milk until it spilled over. One gave thanks in prayer, then shared a meal with family and friends. What is the same in all three? #ln(1) Which two of the four ideas did you just use? #blank(w: 38mm) and #blank(w: 38mm)][]
 #K(9)[A cousin says of another row of boxes: “I tried 20 ways to load them, and none took fewer than five trips. So five is the fewest.” Is the cousin's finding a pattern or a proof? #blank(w: 24mm) \ What would settle it?][#ln(1)]
 
 #grid(columns: (1fr, 78mm), column-gutter: 7mm, align: (left + top, left + top),
@@ -376,10 +376,10 @@ Your question: a job of at least five parts, at home or at school. A friend cuts
   })
 #grid(columns: (1fr, 78mm), column-gutter: 7mm, align: (left + top, left + top),
   {
-    sec([Letterbox], [mail from other flats])
+    sec([Letterbox], [mail from the flats])
     M("B2.3.3")[A loop writes a step once and runs it many times. Which idea finds the step that repeats? #blank(w: 28mm)]
     v(0.6mm)
-    M("B2.3.4")[In \#03-04, `plural` is called without reading its body. Which idea is at work? #blank(w: 28mm)]
+    M("B2.3.4")[There, `plural` is called without reading its body. Which idea is at work? #blank(w: 28mm)]
     v(0.6mm)
     M("A2.3.3")[A long message is cut into packets with numbers, as a box says “3 of 9”. Name the idea, and one thing that the numbers tell the receiver. \ #blank(w: 27mm) #h(2mm) #blank(w: 36mm)]
   },
@@ -390,16 +390,16 @@ Your question: a job of at least five parts, at home or at school. A friend cuts
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
     v(1mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 15mm, h: 12.5mm), chop(F.door, r: 9.6mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 15mm, h: 12.5mm), chop(F.code, r: 9.6mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
   })
 
 #v(1fr)
-#next-door-line[Next door, the four ideas go out to work.]
+#next-door-line[There, the four ideas go out to work.]
 ]
 
 #let key = keyplan(
-  doors-note: [Doors \#04, \#05 and \#07 opened at \#01-01. The other four open at \#01-03 and \#01-04.],
+  doors-note: [Doors \#04, \#05 and \#07 opened at Playground 1. The other four open at Playground 3 and 4.],
   side: {
     kp([Time], [one lesson and one homework])[
       + Lesson: Agak-agak, the four ideas and Landing 1.
@@ -407,6 +407,6 @@ Your question: a job of at least five parts, at home or at school. A friend cuts
       + Next lesson, 20 minutes: Landing 4 against the clock, then two doors.
     ]
     kp([Play it out], [before the method])[Each group moves a class set of 30 books to the next room with one tray that takes 8. It writes its steps first, and then follows them to the letter. Count the trips, and compare them with the rule.]
-    kp([Two speeds], [same flat])[*More time:* cut paper strips to the minutes of question 4, and lay the strips that do not wait side by side. \ *Flying:* write a row of ten boxes for another pair. Find the fewest trips, and give the reason why no loading takes fewer.]
+    kp([Two speeds], [same unit])[*More time:* cut paper strips to the minutes of question 4, and lay the strips that do not wait side by side. \ *Flying:* write a row of ten boxes for another pair. Find the fewest trips, and give the reason why no loading takes fewer.]
     kp([Sources], [for the facts])[#text(size: 8.4pt, F.map.facts.map(x => x.source).dedup().join([ #h(2pt)·#h(2pt) ]))]
   })

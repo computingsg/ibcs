@@ -12,7 +12,8 @@
 #let lit = rgb("#ffd24a")
 #let pen = rgb("#1b3f94")
 
-// one colour for each block; "deep" carries white text, "tint" sits behind black text
+// one colour for each block and one for the playground, under the topic that lives there. B3 and B4 share Blk 6, so they
+// share its green. "deep" carries white text, "tint" sits behind black text
 #let blocks = (
   A1: (main: rgb("#e5484d"), deep: rgb("#b3282d"), tint: rgb("#fde8e8")),
   A2: (main: rgb("#2f86e0"), deep: rgb("#1f5fa8"), tint: rgb("#e2effc")),
@@ -21,10 +22,66 @@
   B1: (main: rgb("#e38b0b"), deep: rgb("#955c05"), tint: rgb("#fdf0d5")),
   B2: (main: rgb("#e0468f"), deep: rgb("#ab2a68"), tint: rgb("#fce4ef")),
   B3: (main: rgb("#30a46c"), deep: rgb("#1c7a4c"), tint: rgb("#ddf5e8")),
-  B4: (main: rgb("#5b5bd6"), deep: rgb("#4141ad"), tint: rgb("#e6e6fb")),
+  B4: (main: rgb("#30a46c"), deep: rgb("#1c7a4c"), tint: rgb("#ddf5e8")),
 )
 #let blk = state("blk", "B2")
 #let col(part) = context blocks.at(blk.get()).at(part)
+
+// ---------- addresses ----------
+// Where every unit and every problem set lives: blueprint/places.json is the only list. Everything here looks an address
+// up in it, and nothing works one out from a syllabus code. So another map of the estate is another table in that file.
+#let places = json("/blueprint/places.json")
+#let flat-list = json("/blueprint/flats.json").flats
+#let estate = json("gen/estate.json")
+#let floor-names = json("/blueprint/floors.json").names
+#let two-digit(n) = if n < 10 { "0" + str(n) } else { str(n) }
+// the block of a topic ("B3" lives in Blk 6), or none for the topic of the playground
+#let block-of(topic) = places.blocks.find(b => b.topics.contains(topic))
+#let block-no(no) = places.blocks.find(b => b.no == no)
+#let at-play(topic) = places.playground.topics.contains(topic)
+// the place of a unit ("A1.3.4") or of the problem set of a section ("A1.1"), as the list has it
+#let place-of(code) = if code in places.units { places.units.at(code) } else { places.problems.at(code) }
+// the number alone: "#03-04" on a door. A unit of the playground has a number without a level: "2"
+#let number-of(code) = {
+  let p = place-of(code)
+  if "playground" in p { str(p.playground) } else { "#" + two-digit(p.level) + "-" + two-digit(p.flat) }
+}
+// the address as it is read on a page of `from`, a unit or a problem set: "#03-04" in its own block and "Blk 1 #03-04"
+// everywhere else. In the playground "Playground 2", and its problem set is "the problems of the playground"
+#let address-of(code, from: none) = {
+  let p = place-of(code)
+  if "playground" in p { if code in places.units { "Playground " + str(p.playground) } else { "the problems of the playground" } }
+  else if from != none and place-of(from).at("block", default: 0) == p.block { number-of(code) }
+  else { "Blk " + str(p.block) + " " + number-of(code) }
+}
+// the name of the home of a topic, for the black and coloured tiles: "BLK 1" or "PLAYGROUND"
+#let tile-of(topic) = if at-play(topic) { "PLAYGROUND" } else { "BLK " + str(block-of(topic).no) }
+// the homes of the estate in the order of the syllabus: Blk 1 to Blk 4, the playground, Blk 5 and Blk 6, each under its first topic
+#let homes = estate.map(b => b.id).filter(t => at-play(t) or block-of(t).topics.first() == t)
+#let home-place(topic) = homes.position(t => t == if at-play(topic) { topic } else { block-of(topic).topics.first() })
+// the section of a flat, and the short name of a level. Where two topics share a block, a topic with one section lends its own name
+#let section-of(f) = f.block + "." + str(f.floor)
+#let level-name(section) = {
+  let topic = section.split(".").first()
+  let home = block-of(topic)
+  let alone = estate.find(b => b.id == topic).floors.len() == 1
+  if home != none and home.topics.len() > 1 and alone { estate.find(b => b.id == topic).title } else { floor-names.at(section) }
+}
+// the doors on one level of a block, in order: the number of each and the units behind it
+#let doors-on(no, level) = {
+  let here = flat-list.filter(f => { let p = places.units.at(f.code); p.at("block", default: 0) == no and p.level == level })
+  here.map(f => places.units.at(f.code).flat).dedup().sorted().map(n => (flat: n, units: here.filter(f => places.units.at(f.code).flat == n)))
+}
+// A problem set mixes the units of one section. The last level of a block may hold one unit only, and then there is nothing
+// to mix: its set is the mixed review of the whole block
+#let whole-set(section) = {
+  let home = block-of(section.split(".").first())
+  home != none and home.levels.last() == section and flat-list.filter(f => section-of(f) == section).len() == 1
+}
+// the problem sets of a block, in the order of their doors on the top level
+#let sets-of(no) = places.problems.pairs().filter(((k, p)) => p.at("block", default: 0) == no).sorted(key: ((k, p)) => p.flat).map(((k, p)) => k)
+// the level whose units a set mixes, as its number: "A1.3" is for Level 3
+#let level-of-section(section) = { let home = block-of(section.split(".").first()); if home == none { 0 } else { home.levels.position(x => x == section) + 1 } }
 
 // ---------- type ----------
 #let cond(body, weight: 600, size: 8.2pt, fill: ink, track: 0.03em) = text(
@@ -52,7 +109,7 @@
   teacher-part.update(true)
   bookmark(2, title)
 }
-// the page on the site that marks a flat or a block party: the same address as in its QR code
+// the page on the site that marks a unit or a problem set: the same address as in its QR code
 #let site-page(code, body) = link("https://computing.sg/ibcs/books/?u=" + code, body)
 
 // ---------- small parts ----------
@@ -266,107 +323,158 @@
 #let lift(n) = box(fill: ink, radius: 2pt, inset: (x: 5pt, y: 3pt))[
   #box(baseline: -8%, polygon(fill: lit, (0pt, 4.4pt), (2.6pt, 0pt), (5.2pt, 4.4pt)))#h(3pt)#text(font: "Fira Mono", weight: 700, size: 9pt, fill: lit, n)]
 
-// the block, drawn from the syllabus map: one floor for each sub-topic, one window for each flat
-#let facade(b, here: none, done: (), w: 112mm, fh: 13.4mm, names: (:), gecko: none) = {
-  let c = blocks.at(b.id)
-  let floors = b.floors
-  let nf = floors.len()
-  let band = 16mm
-  let core = 11mm
-  let roof = 9mm
-  let deck = 12mm
-  let H = roof + nf * fh + deck + 2mm
-  box(width: w, height: H, {
-    // roof: water tank and parapet
-    place(top + left, dx: band + 24mm, dy: 1.6mm, rect(width: 13mm, height: 4.8mm, fill: wall-dark, stroke: 0.7pt + concrete, radius: 0.8pt))
-    place(top + left, dx: band + 25.5mm, dy: 6.4mm, rect(width: 1mm, height: 1.2mm, fill: concrete))
-    place(top + left, dx: band + 34.5mm, dy: 6.4mm, rect(width: 1mm, height: 1.2mm, fill: concrete))
+// ---------- the blocks and the playground, drawn from the list of addresses ----------
+#let shut-fill = rgb("#cbc5b6")
+#let deck-fill = rgb("#f3f0e7")
+// one window of a block, with the number of its door: white until the learner colours it in. hl: a black sill.
+// here: it belongs to the pages in hand. Nothing in it: a neighbour who is not in this book
+#let bay(w, h, number: none, done: false, hl: false, here: none, size: 8pt) = box(width: w, height: h + 1.2mm, if number == none {
+  place(top + left, rect(width: w, height: h, radius: 0.5pt, fill: shut-fill, stroke: 0.5pt + concrete.lighten(30%)))
+} else {
+  if hl { place(top + left, dx: -0.35mm, dy: h, rect(width: w + 0.7mm, height: 1.2mm, fill: ink)) }
+  place(top + left, rect(width: w, height: h, radius: 0.5pt, fill: if done { lit } else { white }, stroke: if here != none { 1.7pt + here } else { 0.8pt + ink }))
+  place(top + left, box(width: w, height: h, align(center + horizon, text(font: "Fira Sans", stretch: 75%, weight: if here != none { 800 } else { 600 }, size: size, fill: if here != none { here.darken(25%) } else { soft-ink }, number))))
+})
+// the front of a block: ten bays on every level, one window for each unit and, on the top level, one for each problem set.
+// here: the codes of the pages in hand, units or sets. done: windows that are coloured in. gecko: (level, bay, turn)
+#let block-front(no, here: (), done: (), w: 112mm, rh: 13.4mm, gecko: none) = {
+  let b = block-no(no)
+  let c = blocks.at(b.topics.first())
+  let n = b.levels.len() + 1
+  let (band, core, roof) = (15mm, 9.6mm, 9mm)
+  let x0 = band + 2mm
+  let pitch = (w - core - x0 - 0.9mm) / places.bays
+  let (ww, wh) = (pitch - 1.15mm, 6.5mm)
+  let holds(list, codes) = codes.any(x => if type(list) == array { list.contains(x) } else { list == x })
+  let y-of(level) = roof + (n - level) * rh
+  box(width: w, height: roof + n * rh + 1.2mm, {
+    // the roof: a water tank and a parapet
+    place(top + left, dx: band + 20mm, dy: 1.6mm, rect(width: 13mm, height: 4.8mm, fill: wall-dark, stroke: 0.7pt + concrete, radius: 0.8pt))
+    for x in (21.5mm, 30.5mm) { place(top + left, dx: band + x, dy: 6.4mm, rect(width: 1mm, height: 1.2mm, fill: concrete)) }
     place(top + left, dy: roof - 1.6mm, rect(width: w, height: 1.6mm, fill: concrete))
-    // wall
-    place(top + left, dy: roof, rect(width: w, height: nf * fh, fill: wall, stroke: 0.8pt + concrete))
-    // lift core at the far end, taller than the roof
-    place(top + left, dx: w - core, dy: 2.6mm, rect(width: core, height: roof - 2.6mm + nf * fh + deck, fill: wall-dark, stroke: 0.8pt + concrete))
-    place(top + left, dx: w - core, dy: 3.6mm, box(width: core, align(center, cond([LIFT], weight: 700, size: 5.2pt, fill: soft-ink, track: 0.16em))))
-    // end wall in the block colour, with the block number
-    place(top + left, dy: roof, rect(width: band, height: nf * fh + deck, fill: c.deep))
-    place(top + left, dy: roof + 2.4mm, box(width: band, align(center, xcond(b.id, size: 27pt, weight: 900, fill: white))))
-    // floors, top floor first
-    for (k, f) in floors.rev().enumerate() {
-      let y = roof + k * fh
-      let fno = nf - k
-      let n = f.units.len()
-      let inner = w - band - 22mm - core - 2mm
-      let uw = calc.min(inner / n, 17mm)
-      place(top + left, dx: band, dy: y + fh - 0.5pt, line(length: w - band - core, stroke: 0.6pt + wall-dark))
-      place(top + left, dx: w - core + 3.4mm, dy: y + 3mm, rect(width: 1.5mm, height: 6mm, fill: white, stroke: 0.4pt + concrete))
-      place(top + left, dx: w - core + 6.1mm, dy: y + 3mm, rect(width: 1.5mm, height: 6mm, fill: white, stroke: 0.4pt + concrete))
-      place(top + left, dx: band + 2mm, dy: y + 1.7mm, text(font: "Fira Sans", stretch: 50%, weight: 800, size: 13pt, fill: concrete, "0" + str(fno)))
-      place(top + left, dx: band + 2mm, dy: y + 7.3mm, cond(names.at(f.id, default: f.title), weight: 500, size: 5.9pt, fill: soft-ink, track: 0em))
-      for (j, u) in f.units.enumerate() {
-        let x = band + 22mm + j * uw
-        let is-here = if type(here) == array { here.contains(u.code) } else { here == u.code }
-        let is-done = done.contains(u.code)
-        let ww = uw - 2.4mm
-        let wy = y + 2.4mm
-        place(top + left, dx: x, dy: wy, rect(width: ww, height: 6.9mm, radius: 0.8pt,
-          fill: if is-done { lit } else { white },
-          stroke: if is-here { 1.6pt + c.main } else { 0.8pt + ink }))
-        place(top + left, dx: x + ww / 2, dy: wy, line(length: 6.9mm, angle: 90deg, stroke: 0.5pt + if is-here { c.main } else { concrete }))
-        place(top + left, dx: x, dy: wy + 3.45mm, line(length: ww, stroke: 0.5pt + if is-here { c.main } else { concrete }))
-        if u.hl {
-          place(top + left, dx: x + ww - 4.4mm, dy: wy - 1.2mm, box(fill: ink, radius: 0.8pt, inset: (x: 1.5pt, y: 0.8pt), text(font: "Fira Sans", stretch: 75%, weight: 700, size: 5pt, fill: white, "HL")))
+    // the wall, with the level of the problem sets in the block's own colour
+    place(top + left, dy: roof, rect(width: w, height: n * rh, fill: wall, stroke: 0.8pt + concrete))
+    place(top + left, dy: roof, rect(width: w - core, height: rh, fill: c.tint, stroke: 0.8pt + concrete))
+    // the lift at the far end, taller than the roof
+    place(top + left, dx: w - core, dy: 2.6mm, rect(width: core, height: roof - 2.6mm + n * rh, fill: wall-dark, stroke: 0.8pt + concrete))
+    place(top + left, dx: w - core, dy: 3.6mm, box(width: core, align(center, cond([LIFT], weight: 700, size: 5.2pt, fill: soft-ink, track: 0.14em))))
+    // the end wall, painted with the number of the block
+    place(top + left, dy: roof, rect(width: band, height: n * rh, fill: c.deep))
+    place(top + left, dy: roof + 2mm, box(width: band, align(center, xcond(str(no), size: 40pt, weight: 900, fill: white))))
+    for level in range(n, 0, step: -1) {
+      let y = y-of(level)
+      let top-level = level == n
+      let doors = if top-level { sets-of(no).map(k => (flat: place-of(k).flat, codes: (k,), hl: flat-list.filter(f => section-of(f) == k).all(f => f.hl) and not whole-set(k))) } else { doors-on(no, level).map(d => (flat: d.flat, codes: d.units.map(u => u.code), hl: d.units.all(u => u.hl))) }
+      place(top + left, dx: band, dy: y + rh - 0.3pt, line(length: w - band - core, stroke: 0.6pt + if top-level { concrete } else { wall-dark }))
+      for x in (2.6mm, 5.3mm) { place(top + left, dx: w - core + x, dy: y + 3.2mm, rect(width: 1.5mm, height: 5.6mm, fill: white, stroke: 0.4pt + concrete)) }
+      place(top + left, dx: x0, dy: y + 1.25mm, [#cond([LEVEL #level], weight: 700, size: 6.8pt, fill: c.deep, track: 0.05em)#h(4pt)#text(font: "Fira Sans", stretch: 75%, size: 7.6pt, weight: 600, if top-level { [Problems: one mixed set for each level] } else { level-name(b.levels.at(level - 1)) })])
+      for j in range(1, places.bays + 1) {
+        let d = doors.find(d => d.flat == j)
+        let x = x0 + (j - 1) * pitch
+        if d != none {
+          place(top + left, dx: x, dy: y + 4.9mm, bay(ww, wh, number: two-digit(j), hl: d.hl, done: holds(done, d.codes), here: if holds(here, d.codes) { c.main } else { none }))
+        } else if level > 1 {
+          place(top + left, dx: x, dy: y + 4.9mm, bay(ww, wh))
         }
-        place(top + left, dx: x, dy: wy + 7.5mm, box(width: ww, align(center, text(font: "Fira Mono", size: 5.4pt, weight: if is-here { 700 } else { 400 }, fill: if is-here { c.deep } else { soft-ink }, "0" + str(j + 1)))))
+      }
+      // the void deck takes the rest of the ground level: letterboxes, a notice board and a bench, as far as there is room
+      if level == 1 {
+        let used = calc.max(..doors.map(d => d.flat))
+        let free = places.bays - used
+        let x1 = x0 + used * pitch - 0.2mm
+        let wide = w - core - x1
+        let y1 = y + 4.3mm
+        let hh = rh - 4.3mm
+        if free > 0 {
+          place(top + left, dx: x1, dy: y1, rect(width: wide, height: hh, fill: deck-fill))
+          for k in range(calc.quo(free + 1, 2) + 1) { let x = x1 + k * 2 * pitch; if x < w - core - 1mm { place(top + left, dx: x, dy: y1, rect(width: 1.5mm, height: hh, fill: wall-dark, stroke: 0.5pt + concrete)) } }
+          let boxes = x1 + 2.9mm
+          let cols = if free == 1 { 2 } else { 5 }
+          for r in range(3) { for q in range(cols) { place(top + left, dx: boxes + q * 1.9mm, dy: y1 + 1.5mm + r * 1.9mm, rect(width: 1.6mm, height: 1.6mm, fill: wall, stroke: 0.3pt + concrete)) } }
+          if free >= 4 {
+            let x = x1 + 2 * pitch + 3.4mm
+            place(top + left, dx: x, dy: y1 + 1.2mm, rect(width: 9.6mm, height: 5.4mm, fill: c.tint, stroke: 0.6pt + concrete))
+            place(top + left, dx: x + 1mm, dy: y1 + 2.1mm, rect(width: 2.8mm, height: 3.4mm, fill: white, stroke: 0.3pt + concrete))
+            place(top + left, dx: x + 4.8mm, dy: y1 + 2.1mm, rect(width: 3.6mm, height: 1.9mm, fill: white, stroke: 0.3pt + concrete))
+          }
+          if free >= 6 {
+            let x = x1 + 4 * pitch + 3.4mm
+            place(top + left, dx: x, dy: y1 + 5.4mm, rect(width: 9mm, height: 0.9mm, fill: concrete))
+            for z in (0.8mm, 7.4mm) { place(top + left, dx: x + z, dy: y1 + 6.3mm, rect(width: 0.8mm, height: hh - 6.3mm, fill: concrete)) }
+          }
+          if free >= 3 { place(top + right, dx: -(core + 1mm), dy: y + 1.5mm, cond([VOID DECK], weight: 600, size: 5.6pt, fill: soft-ink, track: 0.12em)) }
+        }
       }
     }
-    // void deck: columns, notice board, letterboxes, bench, lift doors
-    let y0 = roof + nf * fh
-    place(top + left, dx: band, dy: y0, rect(width: w - band - core, height: deck, fill: white, stroke: (bottom: 0.9pt + concrete)))
-    for k in range(5) {
-      place(top + left, dx: band + 6mm + k * 17.4mm, dy: y0, rect(width: 2.6mm, height: deck, fill: wall-dark, stroke: 0.5pt + concrete))
-    }
-    place(top + left, dx: band + 11.3mm, dy: y0 + 2.8mm, rect(width: 9.6mm, height: 6mm, fill: c.tint, stroke: 0.6pt + concrete))
-    place(top + left, dx: band + 12.4mm, dy: y0 + 3.9mm, rect(width: 2.8mm, height: 3.6mm, fill: white, stroke: 0.3pt + concrete))
-    place(top + left, dx: band + 16mm, dy: y0 + 3.9mm, rect(width: 3.6mm, height: 1.9mm, fill: white, stroke: 0.3pt + concrete))
-    for r in range(3) { for q in range(5) {
-      place(top + left, dx: band + 29.2mm + q * 1.9mm, dy: y0 + 3.2mm + r * 1.9mm, rect(width: 1.6mm, height: 1.6mm, fill: wall, stroke: 0.3pt + concrete))
-    } }
-    place(top + left, dx: band + 47.5mm, dy: y0 + 8.4mm, rect(width: 9mm, height: 0.9mm, fill: concrete))
-    place(top + left, dx: band + 48.3mm, dy: y0 + 9.3mm, rect(width: 0.8mm, height: 2.7mm, fill: concrete))
-    place(top + left, dx: band + 55mm, dy: y0 + 9.3mm, rect(width: 0.8mm, height: 2.7mm, fill: concrete))
-    place(top + left, dx: w - core + 1.3mm, dy: y0 + 2.6mm, rect(width: 3.8mm, height: 9.4mm, fill: white, stroke: 0.6pt + concrete))
-    place(top + left, dx: w - core + 5.9mm, dy: y0 + 2.6mm, rect(width: 3.8mm, height: 9.4mm, fill: white, stroke: 0.6pt + concrete))
-    place(top + left, dx: w - core + 1.3mm, dy: y0 + 0.4mm, box(width: 3.8mm, align(center, text(font: "Fira Sans", weight: 700, size: 4.6pt, fill: soft-ink, "A"))))
-    place(top + left, dx: w - core + 5.9mm, dy: y0 + 0.4mm, box(width: 3.8mm, align(center, text(font: "Fira Sans", weight: 700, size: 4.6pt, fill: soft-ink, "B"))))
-    // the gecko is drawn after the void deck, so that it can sit there too
-    if gecko != none { place(top + left, dx: gecko.at(0), dy: gecko.at(1), cicak(h: 8.4mm, turn: gecko.at(2))) }
-    // ground
-    place(top + left, dx: -3mm, dy: y0 + deck, line(length: w + 6mm, stroke: 1pt + ink))
+    if gecko != none { let (level, j, turn) = gecko; place(top + left, dx: x0 + (j - 1) * pitch, dy: y-of(level) + 3.4mm, cicak(h: 8.4mm, turn: turn)) }
+    // the ground
+    place(top + left, dx: -3mm, dy: roof + n * rh, line(length: w + 6mm, stroke: 1pt + ink))
   })
 }
 
-// one small block for the map of the estate
-#let small-block(b, here: false, u: 2.3mm) = {
-  let c = blocks.at(b.id)
-  let nf = b.floors.len()
-  let wide = calc.max(..b.floors.map(f => f.units.len()))
-  let w = 4.4mm + wide * u * 0.62
-  box(width: w, height: 5 * (u + 1.1mm) + 10mm, {
-    let h = nf * (u + 1.1mm) + 1.2mm
-    place(bottom + left, dy: -7.6mm, rect(width: w, height: h, fill: if here { c.deep } else { wall }, stroke: 0.7pt + if here { c.deep } else { concrete }))
-    place(bottom + left, dy: -7.6mm, rect(width: 1.9mm, height: h, fill: c.deep))
-    for (k, f) in b.floors.enumerate() {
-      for j in range(f.units.len()) {
-        place(bottom + left, dx: 3.1mm + j * u * 0.62, dy: -7.6mm - 1.1mm - k * (u + 1.1mm), rect(width: u * 0.42, height: u, fill: if here { c.tint } else { white }, stroke: 0.3pt + concrete))
+// a small block for the strip of the estate and for the page about the making: one width for all six, one window for each unit.
+// fill: what colours a window, "here" (the block in hand) or "hl" (a window of an HL-only unit)
+#let small-block(no, here: false, p: 1.08mm, rh: 2.55mm, fill: "here") = {
+  let b = block-no(no)
+  let c = blocks.at(b.topics.first())
+  let n = b.levels.len() + 1
+  let most = calc.max(..places.blocks.map(b => b.levels.len())) + 1
+  let band = 1.9 * p
+  let w = band + (places.bays + 0.9) * p
+  box(width: w, height: most * rh + 1.3 * p, {
+    let h = n * rh
+    let on = fill == "here" and here
+    place(bottom + left, dx: band + 2 * p, dy: -h, rect(width: 2.4 * p, height: 0.9 * p, fill: concrete))
+    place(bottom + left, rect(width: w, height: h, fill: if on { c.deep } else { wall }, stroke: 0.6pt + if on { c.deep } else { concrete }))
+    place(bottom + left, rect(width: band, height: h, fill: c.deep))
+    for level in range(1, n + 1) {
+      let top-level = level == n
+      let doors = if top-level { sets-of(no).map(k => (flat: place-of(k).flat, hl: false)) } else { doors-on(no, level).map(d => (flat: d.flat, hl: d.units.all(u => u.hl))) }
+      for j in range(1, places.bays + 1) {
+        let d = doors.find(d => d.flat == j)
+        let paint = if d == none { if on { c.deep.lighten(18%) } else { shut-fill } } else if fill == "hl" and d.hl { c.deep } else if top-level { if on { c.main.lighten(45%) } else { c.main.lighten(55%) } } else if on { c.tint } else { white }
+        if d != none or level > 1 {
+          place(bottom + left, dx: band + 0.55 * p + (j - 1) * p, dy: -(level - 1) * rh - 0.2 * rh, rect(width: 0.72 * p, height: 0.62 * rh, fill: paint, stroke: if d != none { 0.3pt + if fill == "hl" and d.hl { c.deep } else { concrete } }))
+        }
       }
     }
-    place(bottom + left, dy: -7.6mm, line(length: w, stroke: 0.8pt + ink))
-    place(bottom + left, box(width: w, align(center, {
-      text(font: "Fira Sans", stretch: 75%, weight: 700, size: 8pt, fill: if here { c.deep } else { ink }, b.id)
-    })))
+    place(bottom + left, line(length: w, stroke: 0.8pt + ink))
   })
 }
 
+// the playground: the swings, the slide, the see-saw and the climbing frame, one for each unit of computational thinking.
+// It is drawn 64 mm wide and 26 mm high, and w sets its width. numbers: the lamps over the pieces, done: lamps that are on
+#let playground-scene(w: 64mm, numbers: true, done: (), here: none, ground: true) = {
+  let c = blocks.B1
+  let bar = 1.5pt + c.deep
+  let at(x, y, body) = place(top + left, dx: x * 1mm, dy: y * 1mm, body)
+  let seg(x1, y1, x2, y2, s) = place(top + left, line(start: (x1 * 1mm, y1 * 1mm), end: (x2 * 1mm, y2 * 1mm), stroke: s))
+  let s = w / 64mm
+  let drawing = box(width: 64mm, height: 26mm, {
+    if ground { place(bottom + left, rect(width: 64mm, height: 3.4mm, radius: 0.8mm, fill: rgb("#e9c983"), stroke: 0.6pt + c.deep)) }
+    // the swings
+    for (a, b) in ((4, 2), (4, 6.4), (17, 14.6), (17, 19)) { seg(a, 9.4, b, 23, bar) }
+    seg(4, 9.4, 17, 9.4, bar)
+    seg(8.6, 9.4, 7.6, 18.4, 0.7pt + ink); seg(6.4, 18.5, 8.9, 18.2, 2.2pt + blocks.A1.main)
+    seg(12.6, 9.4, 13.8, 18.4, 0.7pt + ink); seg(12.5, 18.3, 15, 18.6, 2.2pt + blocks.A2.main)
+    // the slide
+    for x in (23, 26) { seg(x, 7.8, x, 23, bar) }
+    for k in range(4) { seg(23, 10.6 + k * 3.3, 26, 10.6 + k * 3.3, 0.9pt + c.deep) }
+    place(top + left, curve(stroke: 3.2pt + blocks.A3.main, curve.move((26mm, 8.6mm)), curve.cubic((31mm, 10.6mm), (31mm, 20.6mm), (37.4mm, 22.2mm))))
+    // the see-saw
+    place(top + left, polygon(fill: c.deep, (45mm, 16.8mm), (43.2mm, 23mm), (46.8mm, 23mm)))
+    seg(39.9, 19.4, 50.1, 14.2, 2.6pt + blocks.B2.main)
+    // the climbing frame
+    for k in range(4) { seg(53.4 + k * 3, 10.4, 53.4 + k * 3, 23, 1pt + blocks.A4.main); seg(53.4, 10.4 + k * 4.2, 62.4, 10.4 + k * 4.2, 1pt + blocks.A4.main) }
+    if numbers {
+      for (k, x) in (10.5, 24.5, 45, 57.9).enumerate() {
+        at(x - 2.6, 0.4, circle(radius: 2.6mm, fill: if done.contains(k + 1) { lit } else { white }, stroke: if here == k + 1 { 1.5pt + c.main } else { 0.8pt + ink }))
+        at(x - 2.6, 0.4, box(width: 5.2mm, height: 5.2mm, align(center + horizon, text(font: "Fira Sans", weight: 700, size: 8pt, str(k + 1)))))
+      }
+    }
+  })
+  if w == 64mm { drawing } else { scale(s * 100%, reflow: true, drawing) }
+}
 
 // rough paper: fills what is left of the page
 #let rough(note: [Nobody marks this.], height: 1fr) = block(width: 100%, height: height, above: 1.1em, below: 0pt, radius: 3pt,
@@ -386,12 +494,21 @@
   })
 }
 
-// a window to colour in when the flat is done
-#let window(code, w: 25mm, h: 21mm) = box(width: w + 3mm, height: h + 7.5mm, {
-  place(top + center, rect(width: w, height: h, fill: white, stroke: 1.3pt + ink, radius: 1pt))
-  place(top + center, line(length: h, angle: 90deg, stroke: 0.8pt + ink))
-  place(top + center, dy: h * 0.4, line(length: w, stroke: 0.8pt + ink))
-  place(top + center, dy: h, rect(width: w + 3mm, height: 1.5mm, fill: ink))
+// a window to colour in when the flat is done. A unit of the playground has no window: it gets a round lamp on a post,
+// in a box of the same size
+#let window(code, w: 25mm, h: 21mm) = context box(width: w + 3mm, height: h + 7.5mm, {
+  if at-play(blk.get()) {
+    let d = calc.min(w, h * 0.74)
+    place(top + center, dy: d - 0.6mm, rect(width: 1.5mm, height: h - d + 0.6mm, fill: ink))
+    place(top + center, dy: h - 0.1mm, rect(width: calc.min(9mm, d * 0.62), height: 1.6mm, radius: (top: 0.7mm), fill: ink))
+    place(top + center, circle(radius: d / 2, fill: white, stroke: 1.3pt + ink))
+    place(top + center, dy: d - 1.5mm, rect(width: calc.min(5mm, d * 0.42), height: 1.6mm, radius: 0.5mm, fill: ink))
+  } else {
+    place(top + center, rect(width: w, height: h, fill: white, stroke: 1.3pt + ink, radius: 1pt))
+    place(top + center, line(length: h, angle: 90deg, stroke: 0.8pt + ink))
+    place(top + center, dy: h * 0.4, line(length: w, stroke: 0.8pt + ink))
+    place(top + center, dy: h, rect(width: w + 3mm, height: 1.5mm, fill: ink))
+  }
   place(bottom + center, text(font: "Fira Sans", stretch: 75%, weight: 700, size: 8pt, code))
 })
 
@@ -402,33 +519,5 @@
     for i in range(4) {
       place(bottom + left, dx: i * 3.75mm, rect(width: 3.75mm, height: (i + 1) * 1.65mm, fill: if i < n { c.main } else { white }, stroke: 0.6pt + c.deep))
     }
-  })
-}
-
-// a block for the map of the whole estate: one window for each flat, filled when the flat is HL only
-#let big-block(b, u: 2.6mm) = {
-  let c = blocks.at(b.id)
-  let nf = b.floors.len()
-  let wide = calc.max(..b.floors.map(f => f.units.len()))
-  let pitch = u * 0.9
-  let fh = u + 1.5mm
-  let w = 2.6mm + 1.6mm + wide * pitch + 0.6mm
-  let flats = b.floors.map(f => f.units.len()).sum()
-  let hl = b.floors.map(f => f.units.filter(x => x.hl).len()).sum()
-  box(width: w, height: 5 * fh + 4mm + 11.5mm, {
-    let h = nf * fh + 1.5mm
-    let base = -11mm
-    place(bottom + left, dy: base, rect(width: w, height: h, fill: wall, stroke: 0.7pt + concrete))
-    place(bottom + left, dy: base, rect(width: 2.6mm, height: h, fill: c.deep))
-    place(bottom + left, dx: w - 5mm, dy: base - h, rect(width: 3.2mm, height: 1.4mm, fill: concrete))
-    for (k, f) in b.floors.enumerate() {
-      for (j, un) in f.units.enumerate() {
-        place(bottom + left, dx: 3.8mm + j * pitch, dy: base - 1.4mm - k * fh,
-          rect(width: u * 0.62, height: u, fill: if un.hl { c.deep } else { white }, stroke: 0.4pt + if un.hl { c.deep } else { concrete }))
-      }
-    }
-    place(bottom + left, dy: base, line(length: w, stroke: 0.9pt + ink))
-    place(bottom + left, dy: -4.6mm, box(width: w, align(center, xcond(b.id, size: 12.5pt, fill: c.deep))))
-    place(bottom + left, box(width: w, align(center, text(font: "Fira Sans", stretch: 75%, size: 7.2pt, fill: soft-ink)[#flats flats#if hl > 0 [, #hl HL]])))
   })
 }

@@ -1,8 +1,8 @@
-"""The movie night of Blk B1 in plain Python: the wet-weather plan, the log of past nights and the set-up of the court.
+"""The movie night of Blk 15 in plain Python: the wet-weather plan, the log of past nights and the set-up of the court.
 
-The block party of Blk B1, floor 01 draws the plan as a flowchart. make_b1_01_party_data.py walks that chart with
+The problem set of the playground (B1.1) draws the plan as a flowchart. make_b1_01_party_data.py walks that chart with
 flowchart_model.py and compares every walk with the functions here, so the picture has a second opinion.
-This file states no answers of the party.
+This file states no answers of the problem set.
 
     python3 books/code/movie_night_model.py      runs the checks at the foot of this file
 """

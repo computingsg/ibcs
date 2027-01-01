@@ -1,4 +1,4 @@
-// Blk A1 #01-09: cloud services. Its plan is blueprint/maps/a1-0109.json, and its numbers come from
+// Blk 1 #01-09: cloud services. Its plan is blueprint/maps/a1-0109.json, and its numbers come from
 // code/make_a1_0109_data.py, which checks them against the model in code/rent.py.
 #import "../flat.typ": *
 #let (F, opener, land, Q, K, M, can-table, next-door-line, flat-pages, keyplan, kp) = kit("A1.1.9")
@@ -268,8 +268,8 @@ From left to right, 4, 3, 2 and 1 of the four are your job. Even a company that 
     M("A2.4.4")[The guest list travels to a cloud company over the internet. \ What hides it on the way? #blank(w: 31mm) \ Who can read it there? #blank(w: 28mm)]
     v(1.5mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 13.5mm, h: 11mm), chop(F.door, r: 8.8mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 13.5mm, h: 11mm), chop(F.code, r: 8.8mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(1mm)
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
   })
@@ -288,12 +288,12 @@ From left to right, 4, 3, 2 and 1 of the four are your job. Even a company that 
   })
 
 #v(1fr)
-#next-door-line[Bring a whistle: the party mixes all nine flats.]
+#next-door-line[Bring a whistle: the problem set mixes all nine flats.]
 ]
 
 #let key = keyplan(
   first: kp([Exam words], [where each is asked])[Resource management in question 1, control in 2, flexibility in 3, resource availability in 7 and 8(b).],
-  doors-note: [The other seven open in the other flats of this floor.],
+  doors-note: [The other seven open in the other flats of this level.],
   side: {
     kp([Time], [half a lesson and one homework])[
       + Lesson, 28 minutes: the guesses, the worked example, questions 1 to 3.

@@ -1,7 +1,7 @@
-// Blk B2, floor 05: the block party. The floor has one flat, so this party is the mixed review of the whole
+// Blk 5, Level 5: the problem set. The level has one flat, so this set is the mixed review of the whole
 // block (syllabus B2.1 to B2.5). The capsule's lines and the listings come from ../gen/b2-05-party.json, which
 // ../../code/make_b2_05_party_data.py writes by running the code. Answers are not kept here.
-// No question says which flat it comes from: the floors of the block stand only beside the windows.
+// No question says which flat it comes from: the levels of the block stand only beside the windows.
 #import "../flat.typ": *
 #let (P, title-block, Q, party-pages, windows, qr, next-floor, key, kp) = party("B2.5")
 #let D = json("../gen/b2-05-party.json")
@@ -30,7 +30,7 @@
 #let pages = party-pages[
 #title-block()
 #grid(columns: (1fr, 58mm), column-gutter: 7mm, align: (left + horizon, left + horizon),
-  block(above: 1.4em, below: 0.4em)[*The block is 25, and its time capsule is a file.* Each household may add one line to `capsule.txt`. No one may read a message until the block is 50. The questions come from all five floors of Blk B2, in no order, and none says which flat it is from.],
+  block(above: 1.4em, below: 0.4em)[*The block is 25, and its time capsule is a file.* Each household may add one line to `capsule.txt`. No one may read a message until the block is 50. The questions come from Levels 1 to 5, in no order, and none says which flat it is from.],
   notice([Beside the lift], turn: -1deg)[One household, one line. A line ends at Enter, not when you run out of things to say.])
 
 #Q(1)[
@@ -116,23 +116,23 @@
     windows(w: 9.6mm, h: 8.4mm, gap: 2mm)
     v(-1.2mm)
     set par(leading: 0.5em)
-    text(size: 8.6pt, fill: soft-ink)[Then mark the rest on the site. Colour a floor's window when its questions are right.]
+    text(size: 8.6pt, fill: soft-ink)[Then mark the rest on the site. Colour a level's window when its questions are right.]
   },
   {
     qr(width: 15mm)
     v(-2mm)
     set par(leading: 0.45em)
-    site-page(P.code, text(size: 8pt)[door code \ #text(font: "Fira Mono", weight: 700, size: 8.4pt, P.door)])
+    site-page(P.code, text(size: 8pt)[code \ #text(font: "Fira Mono", weight: 700, size: 8.4pt, P.code)])
   })
 #v(1fr)
 #next-floor[There, data and its functions share a home.]
 ]
 
 #let key = key(
-  intro: [This floor has one flat, so its party is the mixed review of the whole block. The questions come from all five floors in no order, and none says which flat it is from.],
+  intro: [Level 5 has one flat, so this is the mixed review of the whole block. The questions come from Levels 1 to 5 in no order, and none says which flat it is from.],
   notes: grid(columns: (1fr, 1.25fr, 1.25fr), column-gutter: 7mm, align: left + top,
     kp([Run it], [in one sitting])[
-      + After flat \#05-01, with the pages of all five floors closed.
+      + After flat \#05-01, with the pages of Levels 1 to 5 closed.
       + Learners add up their boxes before any marking. The total checks them without showing an answer.
     ],
     kp([Make one], [a class capsule])[Put an empty `capsule.txt` in a folder that the class shares. Each learner runs the lines of question 3 once, with a seat number as the door and one line for next year's class. Agree first on what stays out: names, and anything private. Open the file on the last day of the course.],

@@ -1,4 +1,4 @@
-# Runs the printed listings of the block party of B3.1 (floor 01 of Blk B3) and writes what its pages print.
+# Runs the printed listings of the problem set of B3.1 (Level 1 of Blk 6) and writes what its pages print.
 #
 #   python3 books/code/make_b3_01_party_data.py            runs Python and Java
 #   python3 books/code/make_b3_01_party_data.py --no-java  skips the Java run

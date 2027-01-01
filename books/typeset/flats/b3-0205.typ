@@ -1,4 +1,4 @@
-// Blk B3 #02-05: design patterns. Its plan is blueprint/maps/b3-0205.json, and its listings, its class diagram and
+// Blk 6 #02-05: design patterns. Its plan is blueprint/maps/b3-0205.json, and its listings, its class diagram and
 // the lines that the two languages give come from code/make_b3_0205_data.py, which runs the printed code.
 #import "../flat.typ": *
 #import "../uml.typ": class-box, class-diagram, link-sample
@@ -373,12 +373,12 @@ The technician wants a message when the claw is empty, the shop owner wants a si
 #grid(columns: (1fr, 80mm), column-gutter: 7mm, align: (left + top, left + top),
   {
     set list(marker: tick-box, body-indent: 6pt, spacing: 0.75em)
-    [- I marked the stairs with the answers on the site, door code #text(font: "Fira Mono", size: 8.6pt, weight: 700, F.door).
+    [- I marked the stairs with the answers on the site, code #text(font: "Fira Mono", size: 8.6pt, weight: 700, F.code).
      - I can point to the three parts of a singleton, in both languages.
      - Of my three guesses, #blank(w: 8mm) were right.]
     v(1.6mm)
     grid(columns: (auto, auto, 1fr), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 18mm, h: 15mm), chop(F.door, r: 11.6mm),
+      window(F.no, w: 18mm, h: 15mm), chop(F.code, r: 11.6mm),
       text(size: 9pt)[*Colour your window*, here and on the block at the front. Then get the chop. \ Date #blank(w: 24mm)])
   },
   {
@@ -393,11 +393,11 @@ The technician wants a message when the claw is empty, the shop owner wants a si
 - Exam papers say *subclass* and *superclass* for a child class and its parent class, and *observer* for a watcher.
 
 #v(1fr)
-#next-door-line[Bring your three patterns: the block party mixes all five flats.]
+#next-door-line[Bring your three patterns: the problem set mixes all five flats.]
 ]
 
 #let key = keyplan(
-  doors-note: [Five more on this floor.],
+  doors-note: [Five more on this level.],
   side: {
     kp([Time], [three lessons and one homework])[
       + Lesson 1: the guesses, the examples, questions 1 to 4.

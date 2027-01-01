@@ -1,4 +1,4 @@
-// The block party of floor 04 in Blk A1 (A1.4). The floor has one flat, so this is the mixed review of the whole block:
+// The problem set of Level 4 in Blk 1 (A1.4). The level has one flat, so this is the mixed review of the whole block:
 // two pages for the learner and a key plan for the teacher. Its plan is blueprint/parties/a1-04.json. What the questions
 // give comes from code/make_a1_04_party_data.py, which takes it from the model code/old_game.py.
 // A floor file imports this file and places `pages` and `key`.
@@ -86,7 +86,7 @@
 #title-block()
 #v(1.6mm)
 #grid(columns: (1fr, 42mm), column-gutter: 5mm, align: (left + horizon, left + horizon),
-  [*Gecko Goes Up came out in 1989, and now it is back, as an app.* Its makers did not write it anew. The app holds a copy of the cartridge and an *emulator*: a program that takes the old instructions, one by one, and does what the old processor did. The questions come from all four floors.],
+  [*Gecko Goes Up came out in 1989, and now it is back, as an app.* Its makers did not write it anew. The app holds a copy of the cartridge and an *emulator*: a program that takes the old instructions, one by one, and does what the old processor did. The questions come from Levels 1 to 4.],
   notice([On the box, 1989], turn: -1deg)[#D.rooms rooms! No saving. \ Dinner must wait.])
 #v(0.4mm)
 #scene
@@ -167,22 +167,22 @@
   #near("d", m: 2)[*The second idea.* Each picture of #D.dots.at(0) by #D.dots.at(1) dots must fill #num(D.large.at(0)) by #num(D.large.at(1)). Why is this a job for the GPU, and why are the old instructions not? #lines(2, gap: 6.3mm)]
 ]
 
-#sec([Double confirm], [check yourself], note: [Colour a floor’s window when its questions are right.])
+#sec([Double confirm], [check yourself], note: [Colour a level’s window when its questions are right.])
 #grid(columns: (60mm, 1fr, auto), column-gutter: (4mm, 3mm), align: (left + top, left + top, left + top),
   [Add up the numbers in your boxes with a thick edge. SL: all #in-words.at(boxes("sl")) make *#num(P.box_totals.sl)*. HL: all #in-words.at(boxes("sl") + boxes("hl")) make *#num(P.box_totals.all)*.],
   windows(w: 17mm, h: 9mm, gap: 1.2mm),
   grid(columns: (auto, 13.5mm), column-gutter: 2mm, align: (right + top, left + top),
-    { set par(leading: 0.4em); site-page(P.code, text(size: 7.8pt)[door code \ #text(font: "Fira Mono", weight: 700, size: 8.2pt, P.door)]) },
+    { set par(leading: 0.4em); site-page(P.code, text(size: 7.8pt)[code \ #text(font: "Fira Mono", weight: 700, size: 8.2pt, P.code)]) },
     qr(width: 13.5mm)))
 #v(1fr)
 #next-floor(slim: true)[There, computers talk to each other.]
 ]
 
 #let key = key(
-  intro: [This floor has one flat, so its party is the mixed review of the whole block. The questions come from all four floors, and none says which flat it is from.],
+  intro: [Level 4 has one flat, so this is the mixed review of the whole block. The questions come from Levels 1 to 4, and none says which flat it is from.],
   notes: grid(columns: (1fr, 1.2fr, 1.2fr), column-gutter: 7mm, align: left + top,
     kp([Run it], [in one sitting])[
-      + After flat \#04-01, with the pages of all four floors closed.
+      + After flat \#04-01, with the pages of Levels 1 to 4 closed.
       + Learners add up their boxes before any marking.
     ],
     kp([For real], [Q2])[With an adapter, two thumbs can do this on an old console, too. Then the hero of one old adventure game dashes through its rooms, and even through locked doors. Makers do sell old games again with an emulator inside.],

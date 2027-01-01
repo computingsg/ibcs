@@ -1,4 +1,4 @@
-// Flat #01-02 in Blk B2: slicing and dicing strings (syllabus B2.1.2).
+// Blk 5 #01-02: slicing and dicing strings (syllabus B2.1.2).
 // The listings, the lines of the chat and the values of the two worked examples come from ../gen/b2-0102.json,
 // which ../../code/make_b2_0102_data.py writes by running the printed code. Answers are not kept here.
 #import "../flat.typ": *
@@ -43,7 +43,7 @@
 #opener(
   before: (("B2.1.1", [data types]),),
   story: [The site cuts email addresses, in lesson B2.1.2.],
-  agak: [Blk B2 has a group chat. A small program, the bot, reads every line of it. One line looks like this:
+  agak: [Blk 16 has a group chat. A small program, the bot, reads every line of it. One line looks like this:
 
     #bubble(D.chat.a)
 
@@ -207,14 +207,14 @@ Questions 4 and 5 use the eight lines of the worked example.
   #part("c", m: 1)[#k("url[8:20]") is #blank(w: 36mm).]
 ]
 #Q(9, parts: true)[
-  Every flat of this book has a door code. For this flat, #k("code = \"B2.1.2\""), and the door code is `B2-0102`. Two pupils make it.
+  On the site, every flat also has a short name. For this flat, #k("code = \"B2.1.2\""), and the short name is `B2-0102`. Two pupils make it from the code.
   #v(0.2mm)
   #grid(columns: (auto, 1fr), column-gutter: 3mm, row-gutter: 1.6mm, align: (left + horizon, left + horizon),
-    cond([WAY 1], weight: 700, size: 7.6pt, fill: c.deep, track: 0.08em), k("door = code[0:2] + \"-0\" + code[3] + \"0\" + code[5]"),
-    cond([WAY 2], weight: 700, size: 7.6pt, fill: c.deep, track: 0.08em), [#k("r = code.replace(\".\", \"0\")") #h(3mm) then #h(3mm) #k("door = r[0:2] + \"-\" + r[2:]")])
+    cond([WAY 1], weight: 700, size: 7.6pt, fill: c.deep, track: 0.08em), k("name = code[0:2] + \"-0\" + code[3] + \"0\" + code[5]"),
+    cond([WAY 2], weight: 700, size: 7.6pt, fill: c.deep, track: 0.08em), [#k("r = code.replace(\".\", \"0\")") #h(3mm) then #h(3mm) #k("name = r[0:2] + \"-\" + r[2:]")])
   #part("a", m: 1)[In way 2, `r` is #blank(w: 24mm).]
   #part("b", m: 1)[Like that also can? For #k("\"A1.3.4\""), way 1 gives #blank(w: 24mm) and way 2 gives #blank(w: 24mm).]
-  #part("c", m: 1)[Both ways go wrong for #k("\"B2.10.2\""), a flat on a tenth floor. Why? #ln(1)]
+  #part("c", m: 1)[Both ways go wrong for #k("\"B2.10.2\""), a flat of a tenth section. Why? #ln(1)]
 ]
 #Q(10)[
   #grid(columns: (1fr, auto), column-gutter: 7mm, align: (left + top, left + top),
@@ -273,8 +273,8 @@ Turn the dial of question 10: choose a word of six letters or more that hides tw
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
     v(1mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 15mm, h: 12.5mm), chop(F.door, r: 9.6mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 15mm, h: 12.5mm), chop(F.code, r: 9.6mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(3mm)
     notice([Relak one corner], turn: -0.8deg, fill: c.tint)[
       Gostan a string. In Python, #k("word[::-1]") gives a word backwards, so #k("\"gostan\"[::-1]") is `natsog`. Some words do not mind: noon, kayak and malam (night, in Malay). Malayalam, a language of south India, is one more, with a small m.
@@ -291,7 +291,7 @@ Turn the dial of question 10: choose a word of six letters or more that hides tw
 ]
 
 #let key = keyplan(
-  doors-note: [The other seven open in \#01-01, \#01-03 and \#01-04. The floor shows all ten.],
+  doors-note: [The other seven open in \#01-01, \#01-03 and \#01-04. The level shows all ten.],
   side: {
     kp([Time], [two lessons and one homework])[
       + Lesson: Agak-agak, the two worked examples, Landing 1.

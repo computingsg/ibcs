@@ -1,7 +1,7 @@
-"""The classes of Blk B3, floor 02 ("Many classes"), in Python and in Java: one source for the five flats.
+"""The classes of Blk 6, Level 2 ("Many classes"), in Python and in Java: one source for the five flats.
 
-The row of coin machines outside the mama shop, as floor 01 left it, had one class for each machine, and every class
-kept its own `coins` and its own `insert_coin()`. On this floor the technician pulls what is common into Machine.
+The row of coin machines outside the mama shop, as Level 1 left it, had one class for each machine, and every class
+kept its own `coins` and its own `insert_coin()`. On this level the technician pulls what is common into Machine.
 
     from b3_02_classes import PY, JV, python_listing, java_listing
     PY['family']['Claw']                         the lines of one class, as a page prints them
@@ -17,9 +17,9 @@ Stages (each is the one before with a small change, so the same lines are printe
     'patterns'  Ledger, Workshop, Watcher, Phone, Sign,    flat 5: singleton, factory, observer
                 Machine and Claw that announce
 
-House rules of the floor (they follow flat 5 of floor 01): every attribute is private (`self.__x`, `private`), every
+House rules of the level (they follow flat 5 of Level 1): every attribute is private (`self.__x`, `private`), every
 operation is public. Where Python prints `__init__(self)`, Java prints an empty constructor, so that the two listings
-have the same members (flat 5 of floor 01 did the same). A child reaches what its parent keeps through the parent's operations (`self.get_coins()`,
+have the same members (flat 5 of Level 1 did the same). A child reaches what its parent keeps through the parent's operations (`self.get_coins()`,
 `super().insert_coin()`), and it hands the label up with `super().__init__(label)` or `super(label);`. In Java every
 operation that replaces a parent's carries @Override.
 
@@ -478,7 +478,7 @@ CLAW_ANNOUNCES_JV = swap(CLAW_JV, '            prizes--;\n            return "pr
                          '            prizes--;\n            if (prizes == 0) {\n                announce("empty");\n            }\n            return "prize";')
 
 def _made_abstract(python, java):
-    """A Machine of a later stage with the change of flat 3, so that the days of the floor add up."""
+    """A Machine of a later stage with the change of flat 3, so that the days of the level add up."""
     return (swap(swap(python, 'class Machine:', 'class Machine(ABC):'), '    def press(self):\n        return "nothing"', '    @abstractmethod\n    def press(self):\n        pass'),
             swap(swap(java, 'class Machine {', 'abstract class Machine {'), '    public String press() {\n        return "nothing";\n    }', '    public abstract String press();'))
 
@@ -708,4 +708,4 @@ if __name__ == '__main__':
     assert python_program('parts', ['CoinBox'], ['print(CoinBox().count())'])[:2] == ABSTRACT_HEAD_PY + [''] and run_python(python_program('parts', ['CoinBox'], ['print(CoinBox().count())'])) == ['0']
     LINES = {stage: {n: (len(PY[stage].get(n, [])), len(JV[stage][n])) for n in JV[stage]} for stage in JV}
     assert LINES['parts']['Machine'] == (22, 28) and LINES['patterns']['Machine'] == (25, 33), (LINES['parts']['Machine'], LINES['patterns']['Machine'])
-    print('the classes of floor 02 run the same in Python and in Java: the checks pass')
+    print('the classes of Level 2 run the same in Python and in Java: the checks pass')

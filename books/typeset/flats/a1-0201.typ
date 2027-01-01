@@ -1,4 +1,4 @@
-// Blk A1 #02-01: binary and hexadecimal. Its plan is blueprint/maps/a1-0201.json. The flat has no code.
+// Blk 1 #02-01: binary and hexadecimal. Its plan is blueprint/maps/a1-0201.json. The flat has no code.
 // Every row of hands and every sign on its pages comes from code/hands.py, by way of code/make_a1_0201_data.py.
 // Answers are not kept here.
 #import "../flat.typ": *
@@ -351,8 +351,8 @@ Choose a number from 0 to 255, and give a friend three clues: one on its bits, o
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
     v(1mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 15mm, h: 12.5mm), chop(F.door, r: 9.6mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 15mm, h: 12.5mm), chop(F.code, r: 9.6mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
   })
 
 #v(1fr)
@@ -360,7 +360,7 @@ Choose a number from 0 to 255, and give a friend three clues: one on its bits, o
 ]
 
 #let key = keyplan(
-  doors-note: [The other seven open along this floor. The floor shows all ten.],
+  doors-note: [The other seven open along this level. The level shows all ten.],
   side: {
     kp([Time], [two lessons and one homework])[
       + Lesson 1: play the row, then Agak-agak, the worked example and Landing 1.

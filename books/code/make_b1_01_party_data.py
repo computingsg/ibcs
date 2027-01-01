@@ -1,4 +1,4 @@
-"""Writes typeset/gen/b1-01-party.json for the block party of Blk B1, floor 01: the mixed review of the floor.
+"""Writes typeset/gen/b1-01-party.json for the problem set of the playground (B1.1): its mixed review.
 
 The wet-weather plan of the movie night is a flowchart, and the chart is data in this file. flowchart_model.py walks
 that data, the pages draw the same data with typeset/flowchart.typ, and movie_night_model.py gives every walk a second

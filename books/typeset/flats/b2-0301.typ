@@ -1,4 +1,4 @@
-// Blk B2 #03-01: sequence. Its plan is blueprint/maps/b2-0301.json, and its listings, its strip of pictures and
+// Blk 5 #03-01: sequence. Its plan is blueprint/maps/b2-0301.json, and its listings, its strip of pictures and
 // its numbers come from code/make_b2_0301_data.py, which runs the printed code.
 #import "../flat.typ": *
 #let (F, opener, land, Q, K, M, can-table, next-door-line, flat-pages, keyplan, kp) = kit("B2.3.1")
@@ -227,8 +227,8 @@ The machine's program keeps four numbers. Lines 1 to 3 run once, when the machin
     M("B2.1.1")[#k("cups = cups - 1") names `cups` twice. Which side of the #k("=") is worked out first? #blank(w: 14mm) \ If `cups` is 1 before, it is #blank(w: 9mm) after.]
     v(1.5mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 13.5mm, h: 11mm), chop(F.door, r: 8.8mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 13.5mm, h: 11mm), chop(F.code, r: 8.8mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(1mm)
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
   })
@@ -250,7 +250,7 @@ The machine's program keeps four numbers. Lines 1 to 3 run once, when the machin
 ]
 
 #let key = keyplan(
-  doors-note: [The other seven open in \#03-02, \#03-03 and \#03-04. The floor shows all ten.],
+  doors-note: [The other seven open in \#03-02, \#03-03 and \#03-04. The level shows all ten.],
   side: {
     kp([Time], [one lesson and one homework])[
       + Lesson: Agak-agak, the worked example, Landings 1 and 2.

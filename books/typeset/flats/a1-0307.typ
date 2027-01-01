@@ -1,4 +1,4 @@
-// Blk A1 #03-07: control systems in the real world. Its plan is blueprint/maps/a1-0307.json. The flat has no code.
+// Blk 1 #03-07: control systems in the real world. Its plan is blueprint/maps/a1-0307.json. The flat has no code.
 // The count at the gate, the week of the alarm and the garden come from code/make_a1_0307_data.py, which checks them
 // against the model in code/helper_machines.py. Answers are not kept here.
 #import "../flat.typ": *
@@ -334,8 +334,8 @@
     can-table(inset-y: 2.4pt, widths: (1fr, 11.5mm, 11.5mm, 18.5mm))
     v(1.5mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 13.5mm, h: 11mm), chop(F.door, r: 8.8mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 13.5mm, h: 11mm), chop(F.code, r: 8.8mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
   },
   {
     sec([Letterbox], [mail from other flats])
@@ -365,7 +365,7 @@
 
 // ---------- the key plan: one page for the teacher, without answers ----------
 #let key = keyplan(
-  doors-note: [The other eight open in the other flats of this floor. The floor shows all ten.],
+  doors-note: [The other eight open in the other flats of this level. The level shows all ten.],
   side: {
     kp([Time], [one lesson and one homework])[
       + Lesson, 50 minutes: the gate, then questions 1 to 4.

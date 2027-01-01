@@ -1,4 +1,4 @@
-# Works out what flat B1.1.1 prints from the model in trolley_model.py, and writes it to
+# Works out what unit B1.1.1 prints from the model in trolley_model.py, and writes it to
 # books/typeset/gen/b1-0101.json.
 #
 #   python3 books/code/make_b1_0101_data.py
@@ -17,27 +17,27 @@ def money(n):
     return f'${n:,}'
 
 
-# ---- the worked example: Blk B1 at 07:00 on 14 mornings, Monday 2 to Sunday 15 November 2026
-B1 = [8, 5, 4, 5, 6, 7, 9, 7, 4, 3, 5, 6, 6, 9]
-worked = summary(B1)
+# ---- the worked example: Blk 15 at 07:00 on 14 mornings, Monday 2 to Sunday 15 November 2026
+BLK15 = [8, 5, 4, 5, 6, 7, 9, 7, 4, 3, 5, 6, 6, 9]
+worked = summary(BLK15)
 assert worked == {'mornings': 14, 'total': 84, 'average': 6, 'least': 3, 'most': 9, 'none': 0}
-days = mornings('2026-11-02', B1)
+days = mornings('2026-11-02', BLK15)
 assert days[0]['day'] == 'Mon' and days[-1]['day'] == 'Sun' and days[-1]['date'] == '2026-11-15'
 LIMIT, GOAL, GOAL_BY, QUICK = 2000, 2, '1 March 2027', 30      # the card: dollars, trolleys, a date, seconds
 assert GOAL < worked['least']                                  # the goal is below every morning that was counted
 
-# ---- Your turn: Blk B2 for one week
-B2 = [4, 2, 3, 3, 5, 2, 2]
-assert summary(B2)['average'] == int(summary(B2)['average'])    # the average is a whole number
+# ---- Your turn: Blk 16 for one week
+BLK16 = [4, 2, 3, 3, 5, 2, 2]
+assert summary(BLK16)['average'] == int(summary(BLK16)['average'])    # the average is a whole number
 
 # ---- question 1: the same grumble, the same average, two different weeks
-B3 = [2, 2, 2, 2, 2, 2, 2]
-B4 = [0, 0, 0, 0, 0, 1, 13]
-assert summary(B3)['average'] == summary(B4)['average'] and summary(B3)['most'] != summary(B4)['most']
+BLK17 = [2, 2, 2, 2, 2, 2, 2]
+BLK18 = [0, 0, 0, 0, 0, 1, 13]
+assert summary(BLK17)['average'] == summary(BLK18)['average'] and summary(BLK17)['most'] != summary(BLK18)['most']
 
 # ---- question 3: six reports at the gate of the input specification
-reports = [['B1', '6', '2026-11-02', '06:55'], ['B1', '0', '2026-11-02', '06:58'], ['A1', '40', '2026-11-08', '07:02'],
-           ['A3', '12', '2026-11-31', '19:05'], ['B9', '3', '2026-11-03', '07:10'], ['B2', '2', '2026-11-04', '7.05pm']]
+reports = [['15', '6', '2026-11-02', '06:55'], ['15', '0', '2026-11-02', '06:58'], ['11', '40', '2026-11-08', '07:02'],
+           ['13', '12', '2026-11-31', '19:05'], ['19', '3', '2026-11-03', '07:10'], ['16', '2', '2026-11-04', '7.05pm']]
 assert COUNT_HIGH == 40 and COUNT_LOW == 1 and len(BLOCKS) == 8
 
 # ---- question 4: six ways to know where the trolleys are. The first-year cost of each is worked out here.
@@ -67,7 +67,7 @@ LIST_AT = '2026-11-09T06:00'
 # ---- question 7: the first week of the trial of idea A
 trial = [1, 2, 1, 2, 2, 3, 3]
 
-# ---- question 8: the lift of Blk B1
+# ---- question 8: the lift of Blk 15
 lift = {'persons': 13, 'limit': 885, 'sensor_most': 2000, 'a_second': 2}
 
 # ---- question 9: a bill whose prices end with ++
@@ -89,7 +89,7 @@ out = {
     'note': 'Made by code/make_b1_0101_data.py from trolley_model.py. Only what the pages print.',
     'days': days, 'worked': worked, 'limit': LIMIT, 'limit_text': money(LIMIT), 'goal': GOAL, 'goal_by': GOAL_BY, 'quick': QUICK,
     'count_low': COUNT_LOW, 'count_high': COUNT_HIGH, 'blocks': BLOCKS,
-    'turn': B2, 'q1': {'B3': B3, 'B4': B4}, 'reports': reports,
+    'turn': BLK16, 'q1': {'17': BLK17, '18': BLK18}, 'reports': reports,
     'ideas': ideas, 'tight': TIGHT, 'tight_text': money(TIGHT), 'trolleys': TROLLEYS,
     'overnight': overnight, 'list_at': LIST_AT[11:], 'trial': trial, 'lift': lift,
     'bill': {'food': FOOD, 'service': SERVICE, 'gst': GST, 'people': PEOPLE},

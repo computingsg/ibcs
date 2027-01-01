@@ -8,6 +8,7 @@ each PDF with the committed one, page by page as pictures, and then its links an
                                   stands on the cover, at the foot of the pages and beside the link on the site
 The dates and the numbers of pages in index.html and in site/data/index.json are brought into line.
 Needs typst, pdftoppm (poppler), Pillow and pypdf."""
+import concurrent.futures
 import datetime
 import json
 import pathlib
@@ -27,11 +28,10 @@ MONTHS = 'January February March April May June July August September October No
 
 
 def file_of(name):
-    """The PDF and the source of an edition."""
-    m = re.fullmatch(r'blk-(b\d|a\d)-floor-(\d\d)', name)
-    if m:
-        return f'booklets/same-same-but-different-{name}.pdf', f'typeset/floor-{m[1]}-{m[2]}.typ'
-    return f'sample/same-same-but-different-{name}.pdf', {'sample-pages': 'typeset/sample.typ', 'sample-flat-a1-0304': 'typeset/sample-a1.typ'}[name]
+    """The PDF and the source of an edition. The sample is the only one that is not a booklet."""
+    if name == 'sample-pages':
+        return f'sample/same-same-but-different-{name}.pdf', 'typeset/sample.typ'
+    return f'booklets/same-same-but-different-{name}.pdf', f'typeset/{name}.typ'
 
 
 def pages(pdf, folder):
@@ -86,46 +86,62 @@ dates = data['editions']
 before_list = committed('booklets/editions.json')
 old_dates = json.loads(before_list)['editions'] if before_list else dict(dates)
 today = datetime.datetime.now(zoneinfo.ZoneInfo('Asia/Singapore')).date().isoformat()
-again = []
-for name in dates:
-    path, source = file_of(name)
-    if not (books / path).exists():
-        sys.exit(f'{path} is not built')
+
+
+def compare(name):
+    """What a build did to an edition: 'new', 'same', 'links', or the words that say which pages changed."""
+    path, _ = file_of(name)
     was = committed(path)
     if was is None:
-        print(path, 'is new')
-        if name not in old_dates or dates[name] != today:
-            again.append(name)
-        continue
+        return 'new'
     if was == (books / path).read_bytes():
-        continue
+        return 'untouched'
     with tempfile.TemporaryDirectory() as old, tempfile.TemporaryDirectory() as new:
         file = pathlib.Path(old) / 'before.pdf'
         file.write_bytes(was)
         d = differ(pages(file, old), pages(books / path, new))
         same_links = links(file) == links(books / path)
-    if d == [] and same_links:
-        subprocess.run(['git', 'checkout', '--', 'books/' + path], cwd=repo, check=True)
-        print(path, 'has the same pages as before: put back')
-        continue
+    if d is None:
+        return 'has a different number of pages'
     if d == []:
-        print(path, 'has the same pages as before, with other links or bookmarks')
-        continue
-    print(path, 'has a different number of pages' if d is None else 'changed on ' + ('every page' if len(d) > 12 and len(d) >= len(PdfReader(str(books / path)).pages) - 1 else 'page ' + ', '.join(map(str, d))))
-    if dates[name] <= old_dates.get(name, ''):
-        again.append(name)
-for name in again:
-    dates[name] = today
-if again:
-    LIST.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-runs = []
-for name in again:
+        return 'same' if same_links else 'links'
+    every = len(d) > 12 and len(d) >= len(PdfReader(str(books / path)).pages) - 1
+    return 'changed on ' + ('every page' if every else 'page ' + ', '.join(map(str, d)))
+
+
+def build(name):
     path, source = file_of(name)
-    runs.append((path, subprocess.Popen(['typst', 'compile', '--root', str(books), '--font-path', str(books / 'typeset/fonts/ttf'), '--ignore-system-fonts', str(books / source), str(books / path)])))
-for path, run in runs:
-    if run.wait():
-        sys.exit(path + ' did not build')
-    print('Built books/' + path, 'again, with the date of', in_words(today))
+    return subprocess.run(['typst', 'compile', '--root', str(books), '--font-path', str(books / 'typeset/fonts/ttf'), '--ignore-system-fonts', str(books / source), str(books / path)]).returncode
+
+
+for name in dates:
+    if not (books / file_of(name)[0]).exists():
+        sys.exit(f'{file_of(name)[0]} is not built')
+again = []
+with concurrent.futures.ThreadPoolExecutor(4) as four:
+    for name, what in zip(dates, four.map(compare, dates)):
+        path, _ = file_of(name)
+        if what == 'same':
+            subprocess.run(['git', 'checkout', '--', 'books/' + path], cwd=repo, check=True)
+            print(path, 'has the same pages as before: put back')
+        elif what == 'links':
+            print(path, 'has the same pages as before, with other links or bookmarks')
+        elif what == 'new':
+            print(path, 'is new')
+            if dates[name] != today:
+                again.append(name)
+        elif what != 'untouched':
+            print(path, what)
+            if dates[name] <= old_dates.get(name, ''):
+                again.append(name)
+    for name in again:
+        dates[name] = today
+    if again:
+        LIST.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    for name, failed in zip(again, list(four.map(build, again))):
+        if failed:
+            sys.exit(file_of(name)[0] + ' did not build')
+        print('Built books/' + file_of(name)[0], 'again, with the date of', in_words(today))
 
 # the two places on the site that show the date and the number of pages of a PDF
 page = books / 'index.html'

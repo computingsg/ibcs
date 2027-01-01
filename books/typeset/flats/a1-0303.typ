@@ -1,4 +1,4 @@
-// Blk A1 #03-03: scheduling. Its plan is blueprint/maps/a1-0303.json. The flat has no code.
+// Blk 1 #03-03: scheduling. Its plan is blueprint/maps/a1-0303.json. The flat has no code.
 // The rows of minutes are played by code/briefings.py, and code/make_a1_0303_data.py writes what the pages print.
 // Cells that the learner fills in are left empty here. Answers are not kept here.
 #import "../flat.typ": *
@@ -379,8 +379,8 @@ Invent five teams and the minutes that they need. A friend looks for the order w
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
     v(1mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 15mm, h: 12.5mm), chop(F.door, r: 9.6mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 15mm, h: 12.5mm), chop(F.code, r: 9.6mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
   })
 
 #v(1fr)
@@ -388,7 +388,7 @@ Invent five teams and the minutes that they need. A friend looks for the order w
 ]
 
 #let key = keyplan(
-  doors-note: [The other seven open along this floor. The floor shows all ten.],
+  doors-note: [The other seven open along this level. The level shows all ten.],
   side: {
     kp([Time], [two lessons and one homework])[
       + Lesson 1: play the morning, then Agak-agak, the worked example and Landing 1.

@@ -1,9 +1,9 @@
-// The printed code of Blk B2 floor 04, written again for the browser. The marking pages use it for "a row of
+// The printed code of Blk 5, Level 4, written again for the browser. The marking pages use it for "a row of
 // your own", the fresh questions use it for their answers, and the labs walk through its steps.
 // tools/check-site.js runs every function here against the printed Python, on rows and numbers of its own.
-// Two flats without code are here too: the steps that Blk B1 #01-02 prints in words for loading a trolley, and the walk
-// with a caller of Blk A1 #03-06. They are checked against code/moving_model.py and code/blind_walk.py, the models that
-// made the numbers of those flats' pages.
+// Two units without code are here too: the steps that B1.1.2 prints in words for loading a trolley, and the walk with a
+// caller of A1.3.6. They are checked against code/moving_model.py and code/blind_walk.py, the models that
+// made the numbers of those units' pages.
 (function (root) {
   'use strict';
   function words(n, one, many) { return n + ' ' + (n === 1 ? one : many); }

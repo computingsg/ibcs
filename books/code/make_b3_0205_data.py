@@ -9,7 +9,7 @@
 # way, the class diagram of the observer read off the Java, and what the questions and doors show: the statements
 # of each run, last month's claw, the tidied get(), the tally, the screen of question 8 and the count of lines of
 # the program in the Relak corner.
-# The classes of the floor are kept in b3_02_classes.py and are imported from there, so no page retypes them.
+# The classes of the level are kept in b3_02_classes.py and are imported from there, so no page retypes them.
 # Every run whose result a page prints is made here in both languages, and the two must print the same lines.
 # The Java class of question 7 is printed with gaps, and the statements of door 3 are printed without their
 # result: a separate file fills the gaps and runs them.

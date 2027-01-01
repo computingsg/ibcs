@@ -1,4 +1,4 @@
-// Flat #04-04 in Blk B2: recursion (syllabus B2.4.4, HL only).
+// Blk 5 #04-04: recursion (syllabus B2.4.4, HL only).
 // The pictures of the worked example, the outputs and the listings come from ../gen/b2-0404.json, which
 // ../../code/make_b2_0404_data.py writes by running the printed code. Answers are not kept here.
 #import "../flat.typ": *
@@ -285,8 +285,8 @@ Turn the dial of question 7. Put the three lines in an order of your own, or add
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
     v(1mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 15mm, h: 12.5mm), chop(F.door, r: 9.6mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 15mm, h: 12.5mm), chop(F.code, r: 9.6mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(3.5mm)
     notice([Lift notice], turn: 0.8deg, fill: c.tint)[
       *Story time, 8 pm.* Once there was a mountain. On the mountain was a temple. In the temple an old monk told a young monk a story: "Once there was a mountain ..."
@@ -305,7 +305,7 @@ Turn the dial of question 7. Put the three lines in an order of your own, or add
 ]
 
 #let key = keyplan(
-  doors-note: [The floor had opened all ten by \#04-03.],
+  doors-note: [The level had opened all ten by \#04-03.],
   side: {
     kp([Time], [one lesson and one homework])[
       + Lesson: Agak-agak, Like this, questions 1 to 6.

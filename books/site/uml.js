@@ -1,5 +1,5 @@
 // Class boxes, object boxes, and names with arrows to their objects, drawn from data: what typeset/uml.typ prints
-// in the booklets of Blk B3. site/book.js draws a block { t: "uml", items: [...] } with it, in a model answer and
+// in the booklets of Blk 6. site/book.js draws a block { t: "uml", items: [...] } with it, in a model answer and
 // in the stem of a fresh question. tools/check-site.js and tools/test-site.js load this file too.
 //
 // A block holds one to three pictures, side by side where there is room. Each picture is one of

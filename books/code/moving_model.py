@@ -1,5 +1,5 @@
-"""A household moves into #10-07 of Blk B1: the model behind flat B1.1.2, the four big ideas of
-computational thinking. Every number on the flat's pages is worked out here from the scenario
+"""A household moves into #10-07 of Blk 15: the model behind unit B1.1.2, the four big ideas of
+computational thinking. Every number on the unit's pages is worked out here from the scenario
 in make_b1_0102_data.py. Nothing on the pages is typed in by hand."""
 from math import cos, pi, sin, sqrt
 

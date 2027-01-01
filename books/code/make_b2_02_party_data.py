@@ -1,4 +1,4 @@
-# Runs the code of the block party of Blk B2, floor 02 (the mixed review of the floor) and writes what its
+# Runs the code of the problem set of Blk 5, Level 2 (the mixed review of the level) and writes what its
 # two pages print.
 #
 #   python3 books/code/make_b2_02_party_data.py            runs Python and Java

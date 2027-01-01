@@ -1,4 +1,4 @@
-// Blk B3 #01-01: why objects? Weighing up OOP. Its plan is blueprint/maps/b3-0101.json, and its listings, the row
+// Blk 6 #01-01: why objects? Weighing up OOP. Its plan is blueprint/maps/b3-0101.json, and its listings, the row
 // after the worked coin, the afternoon of coins and the report come from code/make_b3_0101_data.py, which runs the printed code.
 #import "../flat.typ": *
 #let (F, opener, land, Q, K, M, can-table, next-door-line, flat-pages, keyplan, kp) = kit("B3.1.1")
@@ -206,8 +206,8 @@
     M("A3.2.4")[One row of a table holds all the values of one machine, as an object does. What does the object have that the row has not? #blank(w: 28mm)]
     v(1.5mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
-      window(F.no, w: 13.5mm, h: 11mm), chop(F.door, r: 8.8mm),
-      text(size: 8.4pt, fill: soft-ink)[Door code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.door)]))
+      window(F.no, w: 13.5mm, h: 11mm), chop(F.code, r: 8.8mm),
+      text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(1mm)
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
   })
@@ -217,7 +217,7 @@
     sec([Lobang], [exam tips])
     [- Evaluate means two sides and a verdict: what the class gives, what it costs, and which counts for more here.
      - Take every point from the scenario, and name its things. "OOP is organized" fits any program, so it earns little.
-     - More gains come later: encapsulation in \#01-05 and, for HL, inheritance and polymorphism on floor 02.]
+     - More gains come later: encapsulation in \#01-05 and, for HL, inheritance and polymorphism on Level 2.]
   },
   {
     v(5mm)
@@ -229,7 +229,7 @@
 ]
 
 #let key = keyplan(
-  doors-note: [The other seven open in \#01-02 to \#01-05. The floor shows all ten.],
+  doors-note: [The other seven open in \#01-02 to \#01-05. The level shows all ten.],
   side: {
     kp([Time], [one lesson and one homework])[
       + Lesson: Agak-agak, the worked example, Landings 1 and 2.

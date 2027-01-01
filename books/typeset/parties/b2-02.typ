@@ -1,7 +1,7 @@
-// Blk B2, floor 02: the block party, the mixed review of the floor (syllabus B2.2.1 to B2.2.4).
+// Blk 5, Level 2: the problem set, the mixed review of the level (syllabus B2.2.1 to B2.2.4).
 // The fridge, the listings and the lists come from ../gen/b2-02-party.json, which
 // ../../code/make_b2_02_party_data.py writes by running the code. Answers are not kept here.
-// No question says which flat it comes from: the door numbers of this floor stand only beside the windows.
+// No question says which flat it comes from: the numbers of the flats stand only beside the windows.
 #import "../flat.typ": *
 #let (P, title-block, Q, party-pages, windows, qr, next-floor, key, kp) = party("B2.2")
 #let D = json("../gen/b2-02-party.json")
@@ -46,7 +46,7 @@
 #let pages = party-pages[
 #title-block()
 #grid(columns: (1fr, 58mm), column-gutter: 7mm, align: (left + top, left + horizon),
-  [*The community fridge at the void deck is open to everyone: take what you need, leave what you can. Each evening a volunteer checks every shelf, with a short program to help.* The Singapore Food Agency asks groups that give out food for charity to store it by two rules: first in, first out, and first expiry, first out. The questions come from all the flats of this floor, in no order, and none of them says which flat it is from. Working that out is part of the question.],
+  [*The community fridge at the void deck is open to everyone: take what you need, leave what you can. Each evening a volunteer checks every shelf, with a short program to help.* The Singapore Food Agency asks groups that give out food for charity to store it by two rules: first in, first out, and first expiry, first out. The questions come from all the flats of Level 2, in no order, and none of them says which flat it is from. Working that out is part of the question.],
   notice([On the door of the fridge], turn: -1deg)[Take what you need. Leave what you can. Half-eaten food is not a gift.])
 #v(-0.4mm)
 #grid(columns: (47mm, 57mm, 1fr), column-gutter: 3.6mm, align: (left + top, left + top, left + top),
@@ -109,17 +109,17 @@
     qr(width: 15mm)
     v(-2mm)
     set par(leading: 0.45em)
-    site-page(P.code, text(size: 8pt)[door code \ #text(font: "Fira Mono", weight: 700, size: 8.4pt, P.door)])
+    site-page(P.code, text(size: 8pt)[code \ #text(font: "Fira Mono", weight: 700, size: 8.4pt, P.code)])
   })
 #v(1fr)
-#next-floor[One floor up, a program chooses and repeats.]
+#next-floor[There, a program chooses and repeats.]
 ]
 
 #let key = key(
-  intro: [The party is the mixed review of the floor. Its questions come in no order, and none says which flat it is from.],
+  intro: [This is the mixed review of Level 2. Its questions come in no order, and none says which flat it is from.],
   notes: grid(columns: (1fr, 1.2fr, 1.2fr), column-gutter: 7mm, align: left + top,
     kp([Run it], [in one sitting])[
-      + After the last flat of the floor, with the flat pages closed. Choosing the idea is part of each question.
+      + After the last flat of Level 2, with the flat pages closed. Choosing the idea is part of each question.
       + Learners add up their boxes with a thick edge before any marking. The total checks them without showing an answer.
     ],
     kp([For real], [the two rules])[The Singapore Food Agency asks groups that give out food for charity to store it first in, first out, and first expiry, first out. In 2017 two donated fridges stood at a void deck in Tampines, and volunteers checked them for expired items. Ask which shelf at home works like question 2.],
