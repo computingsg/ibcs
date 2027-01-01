@@ -114,6 +114,9 @@
           pastes: Array.isArray(v.pastes) ? v.pastes.filter(x => x && num(x.n)).map(x => ({ n: num(x.n), r: num(x.r) || 1 })).slice(-20) : [] });
       }
     });
+    /* SQL that solved a case, or the last SQL that showed rows in a sandbox with no right answer. Never a draft, and not the starting SQL run as it was given. */
+    const sql = Object.keys(db.state).filter(id => /^A3\./.test(id) && inScope(id) && Store.isDone(id)).map(id => [id, db.state[id]]).filter(([, v]) => v && typeof v === 'object' && typeof v.pass === 'string' && v.pass.trim() && !v.given)
+      .map(([id, v]) => ({ id, title: typeof v.title === 'string' && v.title ? v.title : caseTitles[caseOf(id)] || id, sql: v.pass, at: num(v.passAt), marked: CHECKED.has(id) })).sort((a, b) => a.id.localeCompare(b.id));
     labs.sort((a, b) => a.id.localeCompare(b.id));
     if (claims.includes('X1')) {
       workshop.missions = done.filter(d => d.id.startsWith('X1.') && !d.id.startsWith('X1.portfolio'));
@@ -134,10 +137,10 @@
     return {
       trail: trailSummary(done, skip.code ? [] : labs),
       path: db.path === 'SL' ? 'SL' : 'HL', summary, done, parked, byKind,
-      labs: skip.code ? [] : labs, reflections: skip.reflections ? [] : reflections, wisdom: skip.wisdom ? [] : wisdom,
+      labs: skip.code ? [] : labs, sql: skip.code ? [] : sql, reflections: skip.reflections ? [] : reflections, wisdom: skip.wisdom ? [] : wisdom,
       workshop: skip.workshop ? { missions: workshop.missions, terrain: null, sabotage: {}, bit: {} } : workshop,
       portfolio: pf, perDay, activeDays: Object.keys(perDay).length,
-      counts: { activities: done.length, labs: labs.length, reflections: reflections.length, wisdom: wisdom.length, workshop: workshop.missions.length, projects: (portfolio() || { projects: [] }).projects.length }
+      counts: { activities: done.length, labs: labs.length, sql: sql.length, reflections: reflections.length, wisdom: wisdom.length, workshop: workshop.missions.length, projects: (portfolio() || { projects: [] }).projects.length }
     };
   }
 
@@ -201,7 +204,7 @@ ul{margin:6px 0;padding-left:20px}blockquote{margin:8px 0;padding:8px 12px;borde
 
     o.push('<h2>At a glance</h2>');
     o.push(`<p><b>Claiming:</b> ${esc(claimsTxt)}</p>`);
-    o.push('<div class="grid">' + [[ev.counts.activities, 'activities completed'], [ev.activeDays, 'days active'], [ev.labs.length, 'code labs with saved code'], [ev.reflections.length, 'reflections'], [ev.wisdom.length, 'wisdom gems'], [media.length, 'photos, recordings and files']].map(t => `<div class="tile"><b>${t[0]}</b>${esc(t[1])}</div>`).join('') + '</div>');
+    o.push('<div class="grid">' + [[ev.counts.activities, 'activities completed'], [ev.activeDays, 'days active'], [ev.labs.length, 'code labs with saved code'], [ev.sql.length, 'SQL answers'], [ev.reflections.length, 'reflections'], [ev.wisdom.length, 'wisdom gems'], [media.length, 'photos, recordings and files']].map(t => `<div class="tile"><b>${t[0]}</b>${esc(t[1])}</div>`).join('') + '</div>');
     o.push(table(['Claim', 'Progress', 'First activity', 'Latest activity'], ev.summary.map(s => row([esc(s.title), `${s.done} of ${s.total} ${esc(s.unit)}${s.parked ? ', ' + s.parked + ' parked' : ''}<div class="bar"><i style="width:${Math.round(100 * Math.min(1, s.total ? s.done / s.total : 0))}%"></i></div>`, esc(when(s.first)), esc(when(s.last))]))));
 
     if (ev.done.length) o.push(`<p class="meta"><b>How the activities were finished:</b> ${esc(kindLine(ev.byKind))}. Only work marked by the site shows that an answer was right.</p>`);
@@ -244,6 +247,11 @@ ul{margin:6px 0;padding-left:20px}blockquote{margin:8px 0;padding:8px 12px;borde
         const langs = Object.keys(l.code).filter(k => typeof l.code[k] === 'string' && l.code[k].trim());
         o.push(`<div class="card"><h3>${esc(l.id)} · ${esc(l.title)}</h3><p class="meta">${l.runs} run${l.runs === 1 ? '' : 's'}, ${l.errs} with an error · first run ${esc(when(l.first))}${l.checks != null ? ' · ' + l.checks + ' check' + (l.checks === 1 ? '' : 's') + ' of the mission, ' + l.misses + ' not right yet' : ''}${l.passed ? ' · mission first completed ' + esc(when(l.passed)) + ' on run ' + (l.passRun || '?') + ' (' + (l.passLang === 'java' ? 'Java' : 'Python') + ')' + (l.checked ? ' · also worked when the site ran it with other data' : ' · output matched, not tried with other data') : l.parked ? ' · parked for later, mission not complete' : ' · mission not complete yet'}</p>` + langs.map(k => `<p class="meta"><b>${esc(versionLine(l.versions.find(x => x.lang === k) || { lang: k }))}</b></p><pre>${esc(l.code[k])}</pre>`).join('') + '</div>');
       });
+    }
+
+    if (ev.sql.length) {
+      o.push('<h2>SQL I wrote</h2><p class="q">The latest SQL that solved each case. A sandbox with no right answer shows the last SQL that gave a result. Unfinished SQL is left out.</p>');
+      ev.sql.forEach(s => o.push(`<div class="card"><h3>${esc(s.id)} · ${esc(s.title)}</h3><p class="meta">${s.marked ? 'Marked right by the site' : 'Explored, not marked'}${s.at ? ' · ' + esc(when(s.at)) : ''}</p><pre>${esc(s.sql)}</pre></div>`));
     }
 
     const ws = ev.workshop;
@@ -321,7 +329,7 @@ ul{margin:6px 0;padding-left:20px}blockquote{margin:8px 0;padding:8px 12px;borde
       (meta.signed ? 'Signed submission pack' : 'Personal record (not signed, not a submission)') + ', built ' + when(meta.at) + ' ' + (meta.tz || '') + '.', '',
       'Open `index.html` to read the full report.', '',
       '## Claim', '', ...ev.summary.map(s => '- ' + s.title + ': ' + s.done + ' of ' + s.total + ' ' + s.unit), '',
-      '## Contents', '', '- Activities completed: ' + ev.counts.activities, '- Days active: ' + ev.activeDays, '- Code labs with saved code: ' + ev.labs.length, '- Reflections: ' + ev.reflections.length, '- Wisdom gems: ' + ev.wisdom.length, '- Files in this pack: ' + (files + 2), '',
+      '## Contents', '', '- Activities completed: ' + ev.counts.activities, '- Days active: ' + ev.activeDays, '- Code labs with saved code: ' + ev.labs.length, '- SQL answers: ' + ev.sql.length, '- Reflections: ' + ev.reflections.length, '- Wisdom gems: ' + ev.wisdom.length, '- Files in this pack: ' + (files + 2), '',
       '`manifest.json` lists every file with its size and SHA-256 fingerprint.', ''].join('\n');
   }
 
@@ -333,6 +341,8 @@ ul{margin:6px 0;padding-left:20px}blockquote{margin:8px 0;padding:8px 12px;borde
     const json = x => JSON.stringify(x, null, 2);
 
     add('record/progress.json', json({ path: ev.path, claims: ev.summary.map(s => ({ key: s.key, title: s.title, done: s.done, total: s.total, parked: s.parked, first: iso(s.first), last: iso(s.last) })), activeDays: ev.activeDays, perDay: ev.perDay, byKind: ev.byKind, parked: ev.parked.map(p => ({ id: p.id, parked: iso(p.at) })), activities: ev.done.map(d => { const x = { id: d.id, completed: iso(d.at), how: d.how }; if (d.o) { x.firstShown = iso(d.o); x.secondsToFinish = d.s; x.triesNotRightYet = d.w; } if (d.shown) { x.answerShown = true; x.solvedFreshQuestion = d.fresh; } if (d.r) x.resets = d.r; if (d.a) x.automatedBrowser = true; return x; }),
+      /* kept in this file because the receiver accepts only the paths it knows */
+      sql: ev.sql.map(s => ({ id: s.id, title: s.title, markedBySite: s.marked, ran: iso(s.at), sql: s.sql })),
       trail: Object.assign({ note: 'Noted by the site in the learner’s browser. A set of hints for a reviewer, not proof. Times run from when the case was opened, so they include reading and breaks: they do not show speed or effort.' }, ev.trail) }));
     if (ev.labs.length) {
       add('record/labs.json', json(ev.labs.map(l => ({ id: l.id, title: l.title, runs: l.runs, runsWithError: l.errs, firstRun: iso(l.first), lastRun: iso(l.last), missionComplete: iso(l.passed), workedWithOtherData: iso(l.checked), parked: l.parked, passedIn: l.passLang, passedOnRun: l.passRun, missionChecks: l.checks, checksNotRightYet: l.checks == null ? null : l.misses, codeVersions: l.versions.map(x => ({ language: x.lang, missionComplete: x.passed, run: x.run, ran: iso(x.at), workedWithOtherData: x.other })), starterSize: l.base, codeSizeAtEachRun: l.sizes, pastes: l.pastes.map(x => ({ characters: x.n, beforeRun: x.r })) }))));

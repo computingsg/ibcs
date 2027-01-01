@@ -231,7 +231,7 @@
     const tr = ev.trail || {};
     line('🧭', 'How I worked', (tr.tracked ? 'For ' + tr.tracked + ' activit' + (tr.tracked === 1 ? 'y' : 'ies') + ': when you opened its case and finished it, how many tries you needed and whether you looked at the answer first. ' : '') + 'For code labs: how your code grew from run to run, and the size of anything pasted in (never the pasted text itself). Messy is good here: wrong tries and reruns are what learning looks like. Always included, and you can read every line of it in the preview.', null);
     if (db.claims.some(k => /^[AB]\d$/.test(k))) {
-      line('💻', 'Code I wrote', ev.counts.labs ? ev.counts.labs + ' lab' + (ev.counts.labs === 1 ? '' : 's') + ' with your own code and how many runs it took.' : 'No saved code yet. The site saves your code each time you press Run, so run a lab again and it will appear here.', 'code');
+      line('💻', 'Code I wrote', ev.counts.labs ? ev.counts.labs + ' lab' + (ev.counts.labs === 1 ? '' : 's') + ' with your own code and how many runs it took' + (ev.counts.sql ? ', and ' + ev.counts.sql + ' SQL answer' + (ev.counts.sql === 1 ? '' : 's') : '') + '.' : ev.counts.sql ? ev.counts.sql + ' SQL answer' + (ev.counts.sql === 1 ? '' : 's') + ' you wrote.' : 'No saved code yet. The site saves your code each time you press Run, so run a lab again and it will appear here.', 'code');
       line('🪞', 'Reflections', ev.counts.reflections + ' reflection' + (ev.counts.reflections === 1 ? '' : 's') + ' in your own words.', 'reflections');
       line('💎', 'Wisdom gems', ev.counts.wisdom + ' gem' + (ev.counts.wisdom === 1 ? '' : 's') + ' earned from mistakes. Reviewers love these: they show real learning.', 'wisdom');
     }

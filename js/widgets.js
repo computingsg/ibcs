@@ -526,7 +526,7 @@
         if (v === (has(rec.pass) ? rec.pass : start)) delete rec.draft; else rec.draft = v;
         if (rec.draft !== was) api.setState(rec);
       };
-      const savePass = sql => { rec.pass = String(sql).slice(0, 20000); rec.passAt = Date.now(); delete rec.draft; api.setState(rec); saveDraft(); passBtn.hidden = false; };
+      const savePass = sql => { rec.pass = String(sql).slice(0, 20000); rec.passAt = Date.now(); rec.title = txt(c.title || 'SQL sandbox').slice(0, 120); rec.given = sql.trim() === start.trim(); delete rec.draft; api.setState(rec); saveDraft(); passBtn.hidden = false; };
       ed.el.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(saveDraft, 400); });
       ed.el.addEventListener('change', saveDraft);
       window.addEventListener('pagehide', () => { if (timer) saveDraft(); });

@@ -370,6 +370,13 @@
         code.length ? note('Code is shown as text and is not run. To see it run, paste it into the same lab on the learning site.', 'rv-muted') : null));
     }
 
+    const sql = arr(prog.sql).map(obj).filter(s => str(s.sql).trim());
+    if (sql.length && trusted('record/progress.json')) {
+      kids.push(section('SQL',
+        sql.map(s => el('details', { class: 'rv-card' }, el('summary', { text: str(s.id) + ' · ' + str(s.title) + ' · ' + (s.markedBySite === true ? 'marked right by the site' : 'explored, not marked') + (when(s.ran) ? ', ' + when(s.ran) : '') }), el('pre', { class: 'rv-pre', text: clip(str(s.sql), MAX_TEXT) }))),
+        note('This is the latest SQL that solved each case. It is shown as text and is not run. SQL solved before 1 January 2027 was not saved, so a solved case can be missing here.', 'rv-muted')));
+    }
+
     const refl = arr(data('record/reflections.json')).map(obj);
     if (refl.length) kids.push(section('Reflections', refl.map(r => el('div', { class: 'rv-card' }, el('h4', { text: str(r.title) + (str(r.attribute) ? ' · ' + str(r.attribute) : '') }), quote(r.text), el('p', { class: 'rv-muted', text: str(r.id) + ' · written ' + when(r.written) })))));
     const wis = arr(data('record/wisdom.json')).map(obj);
