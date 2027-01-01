@@ -1,0 +1,231 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. This plan holds no answers.",
+ "code": "A1.1.8",
+ "door": "A1-0108",
+ "title": "Compression: packing a suitcase smartly",
+ "level": "SL and HL",
+ "kind": "procedure",
+ "has_code": false,
+ "pages": 4,
+ "time": "one lesson and one homework",
+ "before": [
+  "A1.1.7"
+ ],
+ "goals": [
+  "compress a row of values with run-length encoding, and get it back",
+  "say when run-length encoding makes the data longer, and why",
+  "explain how transform coding saves space, and what is lost for good",
+  "choose lossy or lossless for a job, with a reason from the job"
+ ],
+ "can": [
+  "encode and decode runs",
+  "say when runs cost more",
+  "explain transform coding",
+  "choose, with a reason"
+ ],
+ "shown_as": [
+  "picture",
+  "table",
+  "words",
+  "numbers"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "the order of the caps",
+   "keeps": "six red caps and six white",
+   "marks": 3,
+   "setting": "twelve players in team caps in a row, called to the far end of a noisy court"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Sabo",
+   "dial": "one cap in a long run",
+   "keeps": "a row of eight caps",
+   "marks": 3,
+   "bug": true
+  },
+  {
+   "q": 3,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "edge cases: a run of 1, a run over 9",
+   "keeps": "one colour, a count and a cap",
+   "marks": 3
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Trace",
+   "dial": "one line of the method: which steps to call",
+   "keeps": "one rope, in pairs",
+   "marks": 4,
+   "setting": "eight players who hold up one rope, copied by a team that only hears averages and steps"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Gostan",
+   "dial": "the direction: from the call to the rope",
+   "keeps": "averages, steps, the rule for steps",
+   "marks": 4
+  },
+  {
+   "q": 6,
+   "landing": 3,
+   "form": "Can or not?",
+   "dial": "from the game to the machine",
+   "keeps": "runs, each with a count",
+   "marks": 3
+  },
+  {
+   "q": 7,
+   "landing": 3,
+   "form": "Why like that?",
+   "dial": "what a small change means",
+   "keeps": "a copy that is only near enough",
+   "marks": 3,
+   "setting": "an office scanner that changed the sizes of rooms on a building plan, in 2013"
+  },
+  {
+   "q": 8,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "pictures, methods and task, all at once",
+   "keeps": "nothing: this is the exam",
+   "marks": 6,
+   "setting": "a weather app that sends a rain map in six flat colours and a photo of the sky"
+  }
+ ],
+ "doors": [
+  {
+   "door": 6,
+   "form": "Why like that?",
+   "marks": 3,
+   "setting": "two neighbours on video calls over a slow network: one talks, one signs"
+  },
+  {
+   "door": 9,
+   "form": "Can or not?",
+   "marks": 3,
+   "setting": "an app that promises to make every file smaller, tested on the 16 files of 4 bits"
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.1.2",
+   "as": "Strings",
+   "marks": 1
+  },
+  {
+   "from": "A2.3.2",
+   "as": "Transmission media",
+   "marks": 2
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "RLE makes every file smaller",
+   "caught_at": [
+    "Q1",
+    "Q2(b)",
+    "Q3"
+   ]
+  },
+  {
+   "believes": "more values always cost more shouts",
+   "caught_at": [
+    "Q1",
+    "Q2(a)"
+   ]
+  },
+  {
+   "believes": "a new form of the data saves space",
+   "caught_at": [
+    "Q4(c)"
+   ]
+  },
+  {
+   "believes": "lost detail can be worked out again",
+   "caught_at": [
+    "Q5(c)"
+   ]
+  },
+  {
+   "believes": "a run saves from the same length on",
+   "caught_at": [
+    "Q6(b)"
+   ]
+  },
+  {
+   "believes": "a copy that looks sharp lost nothing",
+   "caught_at": [
+    "Q7"
+   ]
+  },
+  {
+   "believes": "the smaller file is the better choice",
+   "caught_at": [
+    "Q7(b)",
+    "Q8(c)"
+   ]
+  }
+ ],
+ "settings": [
+  "twelve players in team caps in a row, called to the far end of a noisy court",
+  "eight players who hold up one rope, copied by a team that only hears averages and steps",
+  "an office scanner that changed the sizes of rooms on a building plan, in 2013",
+  "a weather app that sends a rain map in six flat colours and a photo of the sky",
+  "two neighbours on video calls over a slow network: one talks, one signs",
+  "an app that promises to make every file smaller, tested on the 16 files of 4 bits",
+  "a boy of six who sums up four hours of telematch in one word"
+ ],
+ "built_on_the_site": "Lesson A1.1.8 on the site packs a suitcase and holiday photos for a grandmother. It has a lab that encodes any text in runs, the string WWWWWWBBB, six files to sort into lossy and lossless, and two strings to decode. The flat plays both methods out loud on a court, works a small transform by hand, and repeats none of the site's activities.",
+ "facts": [
+  {
+   "claim": "In the 8-bit run-length format of bitmap files, the first byte of a pair is the number of consecutive pixels and the second is their colour index. A first byte of 0 has another use, so a count goes from 1 to 255.",
+   "source": "Microsoft Learn: Bitmap compression",
+   "seen_at": "2027-01-01",
+   "url": "https://learn.microsoft.com/en-us/windows/win32/gdi/bitmap-compression"
+  },
+  {
+   "claim": "JPEG groups the pixels into blocks of 8 by 8 and transforms each block. Information is lost where the results are scaled and rounded, not in the coding that follows.",
+   "source": "University of Auckland, Computer Science 708: JPEG",
+   "seen_at": "2027-01-01",
+   "url": "https://www.cs.auckland.ac.nz/courses/compsci708s1c/lectures/jpeg_mpeg/jpeg.html"
+  },
+  {
+   "claim": "JPEG can shrink a full-colour photo to between a tenth and a twentieth of its size without visible loss. Lossless JPEG gets to about half.",
+   "source": "JPEG image compression FAQ, part 1",
+   "seen_at": "2027-01-01",
+   "url": "https://escholarship.org/content/qt0d9382xh/jpeg-faq1.html"
+  },
+  {
+   "claim": "In 2013 a building plan was scanned on an office machine. Three rooms of 14.13, 21.11 and 17.42 square metres all read 14.13 in the copy. The scanned images looked correct at first glance.",
+   "source": "CBC News: Xerox copiers might alter numbers, text in documents, 2013",
+   "seen_at": "2027-01-01",
+   "url": "https://www.cbc.ca/news/science/xerox-copiers-might-alter-numbers-text-in-documents-1.1303751"
+  },
+  {
+   "claim": "The scanner looked for patches of the page that were alike, stored one of them and used it again for the others. The numbers in the copies were clearly readable.",
+   "source": "D. Kriesel, 2 August 2013, and later updates",
+   "seen_at": "2027-01-01",
+   "url": "https://dkriesel.com/en/blog/2013/0802_xerox-workcentres_are_switching_written_numbers_when_scanning"
+  },
+  {
+   "claim": "In a study with 18 people who sign, video with the same number of bits a second was liked better at 10 sharper pictures a second than at 15 rougher ones.",
+   "source": "A. Cavender, R. Ladner, E. Riskin: MobileASL, ASSETS 2006",
+   "seen_at": "2027-01-01",
+   "url": "https://mobileasl.cs.washington.edu/downloads/fp55-cavender.pdf"
+  },
+  {
+   "claim": "The caps, the rope, the weather app and the promise of the app are invented. code/shout.py works out every number that the pages print.",
+   "source": "this repository",
+   "seen_at": "2027-01-01",
+   "url": "https://github.com/computingsg/ibcs/tree/main/books/code"
+  }
+ ]
+}

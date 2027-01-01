@@ -7,6 +7,11 @@ cd "$(dirname "$0")/.."
 
 node tools/check.js                     # the blueprint against the syllabus map and the rules of a flat
 python3 code/make_sample_data.py        # runs the printed Python and Java
+python3 code/make_a1_0101_data.py       # flat A1.1.1: runs the cards of the game on the court, and keeps the states that the pages print
+python3 code/make_a1_0102_data.py       # flat A1.1.2: one champion and forty children: flags, a tower, walls, score cards, a screen and a flood map, each job played by pegs.py
+python3 code/make_a1_0104_data.py       # flat A1.1.4: the rounds of "Fetch it!" played by pouch.py, the two laptops and the chip with its three levels of cache
+python3 code/make_a1_0107_data.py       # flat A1.1.7: the ring and the row of players, two jobs on two devices, the price list, a card that wears out, each checked against film_store.py
+python3 code/make_a1_0108_data.py       # flat A1.1.8: the rows of caps and their calls in runs, the ropes in averages and steps, and the numbers of the questions, from shout.py
 python3 code/make_a1_0304_data.py       # checks the numbers of flat A1.3.4 against its model
 python3 code/make_b2_0101_data.py       # flat B2.1.1: runs the printed listings in Python and in Java
 python3 code/make_b2_0102_data.py       # flat B2.1.2: runs the printed listings and cuts the lines of the chat
