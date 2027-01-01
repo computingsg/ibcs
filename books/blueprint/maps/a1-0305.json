@@ -1,0 +1,88 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A1.3.5",
+ "door": "A1-0305",
+ "title": "Multitasking, resource contention and deadlock",
+ "level": "HL only",
+ "kind": "system",
+ "has_code": false,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": ["A1.3.1", "A1.3.3"],
+ "goals": [
+  "say what multitasking gains, and what it costs",
+  "tell resource contention, starvation and deadlock apart",
+  "find a deadlock in a drawing or in a list",
+  "break each of the four conditions of a deadlock"
+ ],
+ "can": [
+  "explain multitasking",
+  "tell three waits apart",
+  "find a ring",
+  "break a condition"
+ ],
+ "shown_as": ["picture", "table", "words", "numbers"],
+ "questions": [
+  {"q": 1, "landing": 1, "form": "Trace", "dial": "who takes what first: now both the same", "keeps": "two teams and two things", "marks": 4, "setting": "round 2 at the table: both teams take the tape first, and their first two turns come in four orders"},
+  {"q": 2, "landing": 1, "form": "Compare", "dial": "the wait: three days, three kinds", "keeps": "program P, which has to wait", "marks": 4, "setting": "the computer for the announcements of a school, with one microphone and one set of loudspeakers, on three days"},
+  {"q": 3, "landing": 2, "form": "Sabo", "dial": "the number of teams: three, and three things", "keeps": "one of each thing, taken in turns", "marks": 4, "bug": true, "setting": "three teams that share a tape, scissors and a marker, and the first three turns that get all of them stuck"},
+  {"q": 4, "landing": 2, "form": "Why like that?", "dial": "the plan: one team at a time, or all at once", "keeps": "four banners, one table", "marks": 4, "setting": "four banners with two minutes of tape and scissors and six minutes of paint, in plan A and in plan B"},
+  {"q": 5, "landing": 2, "form": "Zhng it", "dial": "the rule of the desk: four new cards", "keeps": "many teams, one of each thing", "marks": 4, "setting": "four rule cards on the desk, and four computers that follow the same rules"},
+  {"q": 6, "landing": 2, "form": "Predict", "dial": "the manners: put it back, and try again", "keeps": "two teams in opposite orders", "marks": 2, "setting": "two polite teams that keep in step: take, find the other thing gone, put it back, count to ten"},
+  {"q": 7, "landing": 2, "form": "Translate", "dial": "the picture: a list in place of arrows", "keeps": "who has what, and who waits", "marks": 5, "setting": "the list of files that six processes on a phone have locked: calendar, alarms, photos, contacts, index"},
+  {"q": 8, "landing": 3, "form": "Compare", "dial": "from the table to the computer", "keeps": "a ring that somebody must break", "marks": 4, "setting": "a table where somebody laughs and lets go, and an operating system that has to look for the ring"},
+  {"q": 9, "landing": 3, "form": "Can or not?", "dial": "the proof: 1,000 good test runs", "keeps": "two processes and two files", "marks": 4, "setting": "an app for bird watchers that adds a recording and deletes another one at the same moment"},
+  {"q": 10, "landing": 3, "form": "Like that also can?", "dial": "the setting: cars at a junction", "keeps": "what only one can have at a time", "marks": 3, "setting": "four cars that fill a junction, each in front of the next one, and the rule of the yellow box"},
+  {"q": 11, "landing": 4, "form": "Exam style", "dial": "device, processes and rules, all at once", "keeps": "nothing: this is the exam", "marks": 9, "setting": "an all-in-one printer in a library, where one process copies a book and another checks the colours"}
+ ],
+ "doors": [
+  {"door": 1, "form": "Trace", "marks": 3, "setting": "the computer of the Mars probe of 1997, which started again and again because an urgent task waited for a small one"},
+  {"door": 6, "form": "Zhng it", "marks": 3, "setting": "an electric car that is full at one in the morning and still hangs on the charger of the car park"},
+  {"door": 9, "form": "Why like that?", "marks": 3, "setting": "five friends at a round table with five single chopsticks, and a fifth chair that must stay empty"}
+ ],
+ "letters": [
+  {"from": "A3.3.6", "as": "Transactions and ACID", "marks": 1},
+  {"from": "B1.1.4", "as": "Tracing flowcharts", "marks": 1},
+  {"from": "A1.3.3", "as": "Scheduling", "marks": 1}
+ ],
+ "wrong_ideas": [
+  {"believes": "a deadlock ends if you wait long enough", "caught_at": ["worked example"]},
+  {"believes": "two that want the same thing first get stuck", "caught_at": ["Q1"]},
+  {"believes": "every long wait is a deadlock", "caught_at": ["Q2(a)", "letter A1.3.3"]},
+  {"believes": "everybody must change to break a ring", "caught_at": ["Q3(c)"]},
+  {"believes": "one task at a time loses nothing", "caught_at": ["Q4"]},
+  {"believes": "giving way always helps", "caught_at": ["Q6(a)"]},
+  {"believes": "whoever waits is in the ring", "caught_at": ["Q7(b)", "Q7(c)"]},
+  {"believes": "programs notice that they are stuck", "caught_at": ["Q8(a)"]},
+  {"believes": "1,000 good runs prove it safe", "caught_at": ["Q9(b)"]}
+ ],
+ "settings": [
+  "tape and scissors: two teams, one banner each, and ten minutes until noon, when the banners go up",
+  "round 2 at the table: both teams take the tape first, and their first two turns come in four orders",
+  "the computer for the announcements of a school, with one microphone and one set of loudspeakers, on three days",
+  "three teams that share a tape, scissors and a marker, and the first three turns that get all of them stuck",
+  "four banners with two minutes of tape and scissors and six minutes of paint, in plan A and in plan B",
+  "four rule cards on the desk, and four computers that follow the same rules",
+  "two polite teams that keep in step: take, find the other thing gone, put it back, count to ten",
+  "the list of files that six processes on a phone have locked: calendar, alarms, photos, contacts, index",
+  "a table where somebody laughs and lets go, and an operating system that has to look for the ring",
+  "an app for bird watchers that adds a recording and deletes another one at the same moment",
+  "four cars that fill a junction, each in front of the next one, and the rule of the yellow box",
+  "an all-in-one printer in a library, where one process copies a book and another checks the colours",
+  "the computer of the Mars probe of 1997, which started again and again because an urgent task waited for a small one",
+  "an electric car that is full at one in the morning and still hangs on the charger of the car park",
+  "five friends at a round table with five single chopsticks, and a fifth chair that must stay empty",
+  "a form for new tape, which has to be taped to the door"
+ ],
+ "built_on_the_site": "Lesson A1.3.5 on the site tells of a class laptop and a 3D printer that two classmates both need, names scheduling, contention and deadlock, lists the four conditions, and asks which one a fixed order breaks. The flat begins with another table and a drawing of arrows, and then turns one dial at a time: the same order, three teams, one team at a time, four rule cards, manners, and a list in place of the drawing. Every claim is counted over all orders of the turns. Then come an operating system that looks for a ring, two files of an app, a junction and an all-in-one printer. It repeats none of the site's activities.",
+ "facts": [
+  {"claim": "A deadlock needs four conditions at the same time: mutual exclusion, hold and wait, no pre-emption and circular wait. Each way of preventing it breaks one of them: a print queue that alone uses the printer, asking for everything at once, taking a resource back, or one fixed order of taking.", "source": "Princeton University, COS 318: Deadlocks", "seen_at": "2027-01-01", "url": "https://www.cs.princeton.edu/courses/archive/fall18/cos318/lectures/9.Deadlock.pdf"},
+  {"claim": "In July 1997 the computer of the Mars Pathfinder lander restarted itself. A weather task of low priority held a lock that an urgent task needed, and tasks of middle priority ran in between. Another task saw that the urgent one was late and restarted the computer, which ended the activities of that day. The repair, sent up from Earth, let the task with the lock inherit the high priority.", "source": "Glenn Reeves, Jet Propulsion Laboratory: What really happened on Mars?", "seen_at": "2027-01-01", "url": "https://www.cs.cornell.edu/courses/cs614/1999sp/papers/pathfinder2.html"},
+  {"claim": "The resets of the Mars probe were a case of priority inversion, and began a few days after the landing. One or two had been seen in tests before the launch, and nobody could repeat them.", "source": "Mike Jones: What really happened on Mars Rover Pathfinder", "seen_at": "2027-01-01", "url": "https://www.cs.cornell.edu/courses/cs614/1999sp/papers/pathfinder.html"},
+  {"claim": "In Singapore it is an offence to drive into a yellow box and cause an obstruction, even when the traffic light is in the driver's favour.", "source": "Singapore Police Force: Basic Theory of Driving (2026), paragraph 94", "seen_at": "2027-01-01", "url": "https://www.police.gov.sg/docs/spf/SPF/Advisories/TP/BT-ENG-2126.pdf"},
+  {"claim": "On Android, an app loses the camera when another app with a higher priority needs it.", "source": "Android Developers: camera states", "seen_at": "2027-01-01", "url": "https://developer.android.com/ndk/reference/struct/a-camera-device-state-callbacks"},
+  {"claim": "When two stations on one shared Ethernet cable send at the same moment, both messages are spoilt. Each station waits for a random time before it sends again. If both sent again at once, they would collide again.", "source": "University of Aberdeen: CSMA/CD", "seen_at": "2027-01-01", "url": "https://erg.abdn.ac.uk/users/gorry/course/lan-pages/csma-cd.html"},
+  {"claim": "Edsger Dijkstra set the puzzle in 1965 as an exam exercise, about computers that compete for tape drives. In its later form, five philosophers share five forks at a round table. If at most four may sit down, one of them can always get both forks.", "source": "Wikipedia: Dining philosophers problem", "seen_at": "2027-01-01", "url": "https://en.wikipedia.org/wiki/Dining_philosophers_problem"},
+  {"claim": "Operators of chargers for electric cars in Singapore take idle fees at several places, above all at busy ones, so that a car does not keep the charger after it is full.", "source": "Ministry of Transport, Singapore: written reply, 4 November 2025", "seen_at": "2027-01-01", "url": "https://www.mot.gov.sg/news-resources/newsroom/managing-usage--hogging-and-cost-of-ev-charging-stations-at-public-car-parks/"}
+ ]
+}

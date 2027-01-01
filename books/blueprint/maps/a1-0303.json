@@ -1,0 +1,82 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A1.3.3",
+ "door": "A1-0303",
+ "title": "Scheduling: who gets the CPU next?",
+ "level": "SL and HL",
+ "kind": "procedure",
+ "has_code": false,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": ["A1.3.1", "A1.1.5"],
+ "goals": [
+  "draw a schedule, and say who has the core in each unit of time",
+  "work out turnaround, waiting and response times from it",
+  "explain what a context switch does, and what it costs",
+  "compare four approaches to scheduling, and choose one for a device"
+ ],
+ "can": ["draw a schedule", "work out the waits", "explain a context switch", "choose and defend a rule"],
+ "shown_as": ["picture", "row of cells", "table", "numbers", "words"],
+ "questions": [
+  {"q": 1, "landing": 1, "form": "Trace", "dial": "the order: the longest one is last", "keeps": "five teams, first come", "marks": 3, "setting": "the same five teams on the second court, where the longest briefing comes last"},
+  {"q": 2, "landing": 1, "form": "Compare", "dial": "the length of a turn: 1, 2, 4 or 6", "keeps": "the five teams, in turns", "marks": 5, "setting": "turns of one, two, four and six minutes for the same five teams, and how often the game master changes team"},
+  {"q": 3, "landing": 1, "form": "Predict", "dial": "the change: now it costs a minute", "keeps": "the five teams, turns of 2", "marks": 5, "setting": "a game master who writes a note, walks and reads a note at every change of team, which costs a minute"},
+  {"q": 4, "landing": 2, "form": "Can or not?", "dial": "the rule: the smallest number is next", "keeps": "the teams and their minutes", "marks": 5, "setting": "a card with a number for each team, and the most urgent team comes to the desk four minutes late"},
+  {"q": 5, "landing": 2, "form": "Sabo", "dial": "the line: urgent teams keep coming", "keeps": "numbers, and nobody is cut short", "marks": 4, "bug": true, "setting": "a one-minute briefing that stands behind a semi-final team, and behind the next one, and the next"},
+  {"q": 6, "landing": 2, "form": "Gostan", "dial": "backwards: from the row to the rule", "keeps": "four teams, there from minute 0", "marks": 4, "setting": "three rows on a board from which somebody has wiped the rules"},
+  {"q": 7, "landing": 2, "form": "Like that also can?", "dial": "the lines: two in place of one", "keeps": "turns, and first come", "marks": 4, "setting": "three people with a one-minute question, such as the way to the toilet, and a desk that makes two lines"},
+  {"q": 8, "landing": 3, "form": "Translate", "dial": "from the game to the machine", "keeps": "turns, changes and notes", "marks": 5, "setting": "three sentences that are true on the court, in the computer or in both, and one sentence to translate"},
+  {"q": 9, "landing": 3, "form": "Why like that?", "dial": "the scale: thousandths of a second", "keeps": "round robin on one core", "marks": 5, "setting": "one core of a laptop on which a text editor takes turns with 20 other processes"},
+  {"q": 10, "landing": 3, "form": "Zhng it", "dial": "the work: some of it can't be late", "keeps": "one core, and priority numbers", "marks": 5, "setting": "a small drone with one core that keeps itself level, and now also films and blinks a lamp"},
+  {"q": 11, "landing": 4, "form": "Exam style", "dial": "device, row, table and words together", "keeps": "nothing: this is the exam", "marks": 11, "setting": "an e-reader with one core that builds a search index, stores a new book and draws the next page"}
+ ],
+ "doors": [
+  {"door": 5, "form": "Compare", "marks": 2, "setting": "a key cutter under the block with six customers in line, house key and car key in turn, and three minutes to change the wheel"},
+  {"door": 8, "form": "Translate", "marks": 2, "setting": "one bathroom and five people on a school morning, and two notes on its door"},
+  {"door": 10, "form": "Zhng it", "marks": 3, "setting": "a student's answer on round robin and priority scheduling, with one sentence that earns a mark and one that is wrong"}
+ ],
+ "letters": [
+  {"from": "B2.2.4", "as": "Queues", "marks": 1},
+  {"from": "A1.1.5", "as": "Fetch, decode, execute", "marks": 1},
+  {"from": "A1.3.4", "as": "Polling or interrupts?", "marks": 1}
+ ],
+ "wrong_ideas": [
+  {"believes": "one core runs many programs at once", "caught_at": ["Q9(c)"]},
+  {"believes": "turns make everybody wait less", "caught_at": ["worked example", "Q11(c)"]},
+  {"believes": "first come, first served is fair to all", "caught_at": ["Q1(b)", "Q7"]},
+  {"believes": "the shorter the slice, the better", "caught_at": ["Q3(c)", "Q9(b)"]},
+  {"believes": "a switch costs nothing", "caught_at": ["Q3(a)", "Q3(b)"]},
+  {"believes": "after a switch the work starts again", "caught_at": ["Q8(a)", "letter A1.1.5"]},
+  {"believes": "number 1 always starts at once", "caught_at": ["Q4(c)", "Q10(b)"]},
+  {"believes": "a high priority makes a program fast", "caught_at": ["Q4(b)"]},
+  {"believes": "whoever waits long enough gets a turn", "caught_at": ["Q5"]}
+ ],
+ "settings": [
+  "one game master and five teams that wait to hear the rules of their games before the first whistle: captain's ball 6 minutes, sack race 1, tug of war 3, water relay 4, egg and spoon 2",
+  "the same five teams on the second court, where the longest briefing comes last",
+  "turns of one, two, four and six minutes for the same five teams, and how often the game master changes team",
+  "a game master who writes a note, walks and reads a note at every change of team, which costs a minute",
+  "a card with a number for each team, and the most urgent team comes to the desk four minutes late",
+  "a one-minute briefing that stands behind a semi-final team, and behind the next one, and the next",
+  "three rows on a board from which somebody has wiped the rules",
+  "three people with a one-minute question, such as the way to the toilet, and a desk that makes two lines",
+  "three sentences that are true on the court, in the computer or in both, and one sentence to translate",
+  "one core of a laptop on which a text editor takes turns with 20 other processes",
+  "a small drone with one core that keeps itself level, and now also films and blinks a lamp",
+  "an e-reader with one core that builds a search index, stores a new book and draws the next page",
+  "a key cutter under the block with six customers in line, house key and car key in turn, and three minutes to change the wheel",
+  "one bathroom and five people on a school morning, and two notes on its door",
+  "a student's answer on round robin and priority scheduling, with one sentence that earns a mark and one that is wrong",
+  "sailors who signed a complaint in a circle, so that no name stood first"
+ ],
+ "built_on_the_site": "Lesson A1.3.3 on the site has a simulator with four processes of a laptop (music, a game, chat and a backup) and three rules, a comparison of four approaches, an alarm in a hospital, and a thought about being fair. The flat leaves the laptop's four behind. Five teams wait for one game master, and the learner draws the schedule minute by minute: the longest briefing last, turns of one to six minutes, a change that costs a minute, numbers with and without ageing, a row that has lost its rule, and two lines at the desk. Then the same row carries an editor among 20 processes, a drone that must stay level and an e-reader. It repeats none of the site's activities.",
+ "facts": [
+  {"claim": "Turnaround time is the time at which a job is completed minus the time at which it arrived, and response time is the time from its arrival to its first run. With a slice of 10 ms and a switch of 1 ms, about 10 percent of the time goes to switches. Round robin is good for response time and poor for turnaround time.", "source": "Operating Systems: Three Easy Pieces (scheduling)", "seen_at": "2027-01-01", "url": "https://pages.cs.wisc.edu/~remzi/OSFEP/cpu-sched.pdf"},
+  {"claim": "Waiting time is the time that a process spends in the ready queue. A very long time slice turns round robin into first come, first served. A process with a low priority may never run, and ageing raises its priority as time goes by. In a multilevel queue, each queue has its own rule.", "source": "Old Dominion University, CS 471", "seen_at": "2027-01-01", "url": "https://www.cs.odu.edu/~price/cs471/public_html/spring17/lectures/Scheduling.htm"},
+  {"claim": "If a process arrives at the moment at which a time slice ends, many books let it join the queue first. The other order is used as well, so an answer should state which one it takes.", "source": "AlgoMaster: Round Robin", "seen_at": "2027-01-01", "url": "https://algomaster.io/learn/operating-systems/round-robin"},
+  {"claim": "At the end of a time slice, the system saves the context of the running thread and restores the saved context of the next one. A slice is about 20 ms long, so threads seem to run at the same time.", "source": "Microsoft Learn: Multitasking", "seen_at": "2027-01-01", "url": "https://learn.microsoft.com/en-us/windows/win32/ProcThread/multitasking"},
+  {"claim": "About 0.1 seconds is the limit for a user to feel that a system reacts at once.", "source": "Nielsen Norman Group: Response times", "seen_at": "2027-01-01", "url": "https://www.nngroup.com/alertbox/response-times.html"},
+  {"claim": "The autopilot of many drones runs its fast loop, which includes the code that keeps the drone level, with the highest priority, up to 400 times a second.", "source": "ArduPilot: scheduling your code", "seen_at": "2027-01-01", "url": "https://ardupilot.org/dev/docs/code-overview-scheduling-your-new-code-to-run-intermittently.html"},
+  {"claim": "Sailors signed complaints in a circle, so that nobody could see whose name came first. Such a paper was called a round robin.", "source": "Wordorigins.org: round robin", "seen_at": "2027-01-01", "url": "https://www.wordorigins.org/big-list-entries/round-robin"}
+ ]
+}

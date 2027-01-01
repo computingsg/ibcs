@@ -1,8 +1,9 @@
 // The printed code of Blk B2 floor 04, written again for the browser. The marking pages use it for "a row of
 // your own", the fresh questions use it for their answers, and the labs walk through its steps.
 // tools/check-site.js runs every function here against the printed Python, on rows and numbers of its own.
-// One flat without code is here too: the steps that Blk B1 #01-02 prints in words for loading a trolley. They are
-// checked against code/moving_model.py, the model that made the numbers of that flat's pages.
+// Two flats without code are here too: the steps that Blk B1 #01-02 prints in words for loading a trolley, and the walk
+// with a caller of Blk A1 #03-06. They are checked against code/moving_model.py and code/blind_walk.py, the models that
+// made the numbers of those flats' pages.
 (function (root) {
   'use strict';
   function words(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
@@ -161,6 +162,14 @@
     return trips;
   }
 
+  // ---------- A1.3.6: a caller whose rule is a small table, question 6 ----------
+  // calls[k - 1]: how many lanes the caller calls when the player is k lanes off lane 5. The lanes after each whistle
+  function byTable(calls, start, whistles) {
+    var lane = start, out = [], off;
+    while (out.length < whistles) { off = lane - 5; if (off) lane += (off > 0 ? -1 : 1) * calls[Math.abs(off) - 1]; out.push(lane); }
+    return out;
+  }
+
   var SIMS = {
     // for "a row of your own" on the marking pages
     swaps: function (row) { // the swaps that each sort makes on the row
@@ -187,6 +196,16 @@
     var trips = asTheyCome(row, TROLLEY.plate);
     return { same: true, trips: trips.length, says: 'Loaded by the steps of question 5, your order goes up as ' + trips.map(function (t) { return t.join(' + '); }).join(', then ') + ': ' + words(trips.length, 'trip', 'trips') };
   };
+  SIMS.callTable = function (row) { // for "a rule of your own": the lanes to call when the player is 1, 2, 3 and 4 lanes off
+    var k, way;
+    if (row.some(function (x) { return x !== 1 && x !== 2 && x !== 3; })) return { home: false, says: 'A call is for one, two or three lanes' };
+    for (k = 1; k <= 4; k++) { // the two sides are alike, so the lanes 6 to 9 stand for all
+      way = byTable(row, 5 + k, 2);
+      if (way[1] !== 5) return { home: false, says: 'With your table, a player in lane ' + (5 + k) + ' goes to lane ' + way[0] + ' and then to lane ' + way[1] };
+    }
+    return { home: true, says: 'With your table, the player is in lane 5 after two whistles, from every lane' };
+  };
+  SIMS.walk = { byTable: byTable };
   SIMS.steps = { asTheyCome: asTheyCome, trolley: TROLLEY };
   SIMS.sorts = { bubble: bubble, selection: selection, bubbleStop: bubbleStop, inOrder: inOrder };
   SIMS.count = { countDish: countDish, hasRepeat: hasRepeat, turns: turns, loop: loop };

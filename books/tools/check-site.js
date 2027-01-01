@@ -19,7 +19,8 @@
       tools/printed.py runs the printed lines themselves on rows, corridors and numbers made up here.
       Each example answer to "a row of your own" does what its blank asks for.
       A flat without code prints its steps in words. There the model that made the numbers of its pages
-      stands in for the printed Python: code/moving_model.py for the trolley of B1.1.2.
+      stands in for the printed Python: code/moving_model.py for the trolley of B1.1.2, and code/blind_walk.py
+      for the rule of the learner's own in A1.3.6.
    7. site/fresh.js, the fresh questions: every question of every kind is made here, one by one. Each must
       follow the plan of the question that it practises (landing, form and dial), keep to rules 4 and 5, and
       show the listings as the pages print them. The text boxes of one part have one width, so that a wider
@@ -582,6 +583,23 @@ console.log(`site/sims.js does what the printed Python does: ${work.rows.length}
   });
   if (SIMS.trolley(g.q5.row).trips !== 4 || SIMS.trolley(g.q5.row.slice(1)).same || SIMS.trolley(g.q5.row.map((x, i) => i ? x : x + 10)).same) fail('site/sims.js: the trolley does not tell the row of the page from another row');
   console.log(`site/sims.js loads the trolley of B1.1.2 as code/moving_model.py does: ${loads.length} rows of boxes, trip by trip and load by load`);
+}
+// The rule of the learner's own in flat A1.3.6: every table with calls of one, two or three lanes, from every lane. The page
+// takes a table when the player is in lane 5 after two whistles and stays there, and code/blind_walk.py says the same.
+if (fs.existsSync(path.join(books, 'code', 'blind_walk.py'))) {
+  const code = 'import itertools, json, sys\nsys.path.insert(0, sys.argv[1])\nimport blind_walk as w\nout = []\nfor t in itertools.product((1, 2, 3), repeat=4):\n    rule = w.by_table(dict(zip((1, 2, 3, 4), t)))\n    out.append([t, [w.lanes(w.walk(rule, start=s, whistles=6), s)[1:] for s in range(1, w.LANES + 1)]])\nprint(json.dumps(out))\n';
+  let model;
+  try { model = JSON.parse(execFileSync('python3', ['-c', code, path.join(books, 'code')], { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] })); }
+  catch (e) { fail('code/blind_walk.py: ' + String(e.stderr || e.message).trim().split('\n').pop()); }
+  let right = 0;
+  model.forEach(([table, walks]) => {
+    walks.forEach((lanes, i) => { if (!same(SIMS.walk.byTable(table, i + 1, 6), lanes)) fail('site/sims.js, the table ' + table.join(', ') + ' from lane ' + (i + 1) + ': the page walks ' + SIMS.walk.byTable(table, i + 1, 6).join(', ') + ', and the model walks ' + lanes.join(', ')); });
+    const home = walks.every(lanes => lanes.slice(1).every(x => x === 5));
+    if (SIMS.callTable(table).home !== home) fail('site/sims.js: the page ' + (home ? 'turns down' : 'takes') + ' the table ' + table.join(', ') + ' of A1.3.6');
+    right += home ? 1 : 0;
+  });
+  if (!right || right === model.length || SIMS.callTable([1, 2, 3, 4]).home || SIMS.callTable([1, 2, 3, 2.5]).home) fail('site/sims.js: the table of A1.3.6 is not told from a wrong one');
+  console.log(`site/sims.js walks A1.3.6 as code/blind_walk.py does: ${model.length} tables from ${model[0][1].length} lanes`);
 }
 
 // The flowcharts of flat B1.1.4 are data. code/flowchart_model.py walked them for the pages, and site/chart.js walks them

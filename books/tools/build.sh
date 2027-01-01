@@ -23,7 +23,12 @@ python3 code/make_a1_0203_data.py       # flat A1.2.3: the seven gates on the co
 python3 code/make_a1_0204_data.py       # flat A1.2.4: the house rule of captain's ball as a table, a list of lines and a map, four helpers' groups, a circuit for a foul and the map of a car's screen, from logic_model.py
 python3 code/make_a1_0205_data.py       # flat A1.2.5: a start signal passed on by a chain of players, its faults, two plans for a wide AND, a motor, a cooker and a shredder, from logic_model.py
 python3 code/make_a1_02_party_data.py   # the block party of A1.2: the bars of each digit, the byte of the example, the teams that switch on one bar, the photo and the message, and the last bytes on the cable, from seven_bars.py
+python3 code/make_a1_0301_data.py       # flat A1.3.1: the lessons with and without a desk, the desk's list beside the cupboard, and three ways to share, from ask_desk.py
+python3 code/make_a1_0302_data.py       # flat A1.3.2: a page of the log of the game masters' desk, one mat fewer, a line struck off a list, rights and a battery page, from desk_log.py
+python3 code/make_a1_0303_data.py       # flat A1.3.3: the minutes of one game master among five teams, in the order of the line, in turns, by numbers and with two lines, a drone, and the core of an e-reader, from briefings.py
 python3 code/make_a1_0304_data.py       # checks the numbers of flat A1.3.4 against its model
+python3 code/make_a1_0305_data.py       # flat A1.3.5: two teams with tape and scissors in all four orders, three teams, four banners in two plans and the list of a phone, from banner_table.py
+python3 code/make_a1_0306_data.py       # flat A1.3.6: every walk of the game for the eleven questions and the curve of the dry cabinet, played by blind_walk.py
 python3 code/make_b2_0101_data.py       # flat B2.1.1: runs the printed listings in Python and in Java
 python3 code/make_b2_0102_data.py       # flat B2.1.2: runs the printed listings and cuts the lines of the chat
 python3 code/make_b2_0103_data.py       # flat B2.1.3: runs the printed listings to their end, or to the message that stops them
