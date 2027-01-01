@@ -2,6 +2,8 @@
 /* Checks every code lab that has a mission (an `expect` value):
      1. the starter code must run, and must NOT already complete the mission;
      2. the reference solution must complete it, in Python and in Java, and must also pass the lab's second check (js/labtests.js);
+     4. programs listed under `wrong` in the solutions file ({ py: [edits, …], java: [edits, …] }) print the right answer
+        for the wrong reason, and must fail the second check;
      3. the answers alone, and the starter with the answers typed in, must fail that second check.
         The solutions file is kept OUT of this public repository, so the answers are not published with the site.
         It is read from $IBCS_SOLUTIONS, or from /mnt/project-files/ibcs-private/solutions.js.
@@ -84,6 +86,12 @@ for (const lab of labs.filter(l => l.key.startsWith(prefix))) {
     if (!LT.tests[id]) { fail(lab.key, 'no second check in js/labtests.js'); continue; }
     const s2 = slip(id, lang, sol, lab.stdin);
     if (s2) fail(lab.key, lang + ' solution fails the second check with ' + s2.t.with + ': ' + JSON.stringify(Object.assign({}, s2, { t: undefined })));
+    for (const edits of (SOL[lab.key].wrong || {})[lang] || []) {
+      let src = lab[lang];
+      for (const [f, rep] of edits) { if (!src.includes(f)) fail(lab.key, lang + ' wrong version: edit target not found: ' + f); src = src.replace(f, rep); }
+      if (!has(run(src).out, lab.expect)) fail(lab.key, lang + ' wrong version no longer gets past the first check, so it tests nothing');
+      if (!slip(id, lang, src, lab.stdin)) fail(lab.key, lang + ' wrong version passes the second check: ' + JSON.stringify(edits));
+    }
     cheats(lang, lab[lang], lab.expect).forEach((src, i) => { if (!slip(id, lang, src, lab.stdin)) fail(lab.key, lang + (i ? ' starter with typed-in answers' : ' answers alone') + ' pass the second check'); });
   }
 }

@@ -344,25 +344,34 @@ CASE('B2.4.1', [
   clue('🧮 How to work out a Big O', `<ol><li><b>Count the basic operations</b> that happen each time the main work is done (comparisons, additions, assignments).</li><li><b>Ignore the one-offs</b>: setting up a variable or printing the answer happens once, however big the input.</li><li><b>Grow the input and watch.</b> If the count does not change, it is O(1). If doubling the input doubles the count, it is O(n). If doubling the input makes four times the work, it is O(n²).</li></ol>`),
   { w: 'fill', id: 'f1', title: 'Count, then scale', q: 'A loop runs once for each of n photos and does <b>3</b> operations every time round.', blanks: [['Operations when n = 10', '30', 'numeric'], ['Operations when n = 1,000', ['3000', '3,000'], 'numeric'], ['Doubling n multiplies the work by', '2', 'numeric'], ['Now a loop inside a loop, each running n times, 1 operation inside. Operations when n = 10', '100', 'numeric'], ['…and when n = 20', '400', 'numeric'], ['So doubling n multiplies that work by', '4', 'numeric']], hint: 'For the single loop multiply by 3. For the nested loops multiply n by n.', why: '3n grows in step with n, so it is O(n): the 3 is a constant and Big O drops it. n × n quadruples when n doubles, which is the fingerprint of O(n²).' },
   { w: 'bigo', id: 's1', title: 'Growth race', q: 'Drag the input size and watch the curves race. Set n to 16: how many times more steps does n² take than n log₂ n? Predict whether that number doubles at n = 32, then check.', check: '<p>At n = 16 it is 256 ÷ 64 = <b>4 times</b>. At n = 32 it is 1,024 ÷ 160 = <b>6.4 times</b>. The gap keeps growing, but it does not double, because log₂ n grows too (from 4 to 5).</p><p>These are the exact curves drawn here. Big O on its own only tells you the shape of the growth, not the exact number of steps.</p>' },
-  { w: 'bins', id: 'b1', title: 'Name that complexity', bins: ['O(1)', 'O(log n)', 'O(n)', 'O(n²)'], items: [['Find the largest number in an unsorted list', 2, 'You must look at every item once, because the largest could be hiding anywhere.'], ['Look up the first item in an array', 0, 'One step, whether the array holds ten items or ten million.'], ['Compare every pair of students to find twins', 3, 'Each student is compared with every other: a loop inside a loop.'], ['Guess a number 1–n by halving the range each time', 1, 'Each guess throws away half of what is left.'], ['Print every item in a list', 2, 'One print per item.'], ['Bubble sort, worst case', 3, 'A pass over the list, repeated about n times.']], why: 'No loop: O(1). One loop over the data: O(n). A loop inside a loop: O(n²). Halving each time: O(log n).' },
-  { w: 'code', id: 'c1', title: 'The handshake counter', q: 'Ten students all compare birthdays with each other. This program counts the comparisons. Run it.',
+  { w: 'bins', id: 'b1', title: 'Name that complexity', bins: ['O(1)', 'O(log n)', 'O(n)', 'O(n²)'], items: [['Find the largest number in an unsorted list', 2, 'You must look at every item once, because the largest could be hiding anywhere.'], ['Look up the first item in an array', 0, 'One step, whether the array holds ten items or ten million.'], ['Compare every pair of students to find twins', 3, 'For 10 students that is 9 + 8 + … + 1 = 45 pairs, and the total grows like n².'], ['Guess a number 1–n by halving the range each time', 1, 'Each guess throws away half of what is left.'], ['Print every item in a list', 2, 'One print per item.'], ['Bubble sort, worst case', 3, 'A pass over the list, repeated about n times.']], why: 'Count how often the inner work runs in total. A fixed number of steps: O(1). One step per item: O(n). Every item with every other item: O(n²). Halving each time: O(log n). Nested loops alone prove nothing: three checks for each student is a loop inside a loop, yet only 3n checks, so O(n).' },
+  { w: 'code', id: 'c1', title: 'The handshake counter', q: 'Ten students all compare birthdays with each other. Every call to <code>compare</code> is one meeting, and the program counts them. Run it.',
     py: `n = 10
-steps = 0
+met = []                     # every meeting so far, as a pair
+
+def compare(i, j):
+    met.append((i, j))       # student i compares with student j
+
 for i in range(n):
     for j in range(n):
-        steps = steps + 1       # student i compares with student j
-print("Steps:", steps)`,
-    java: J(`    public static void main(String[] args) {
+        compare(i, j)
+print("Steps:", len(met))`,
+    java: J(`    static java.util.ArrayList<int[]> met = new java.util.ArrayList<>();   // every meeting so far, as a pair
+
+    static void compare(int i, int j) {
+        met.add(new int[]{i, j});        // student i compares with student j
+    }
+
+    public static void main(String[] args) {
         int n = 10;
-        int steps = 0;
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
-                steps = steps + 1;       // student i compares with student j
+                compare(i, j);
             }
         }
-        System.out.println("Steps: " + steps);
+        System.out.println("Steps: " + met.size());
     }`), expect: 'Steps: 45',
-    goal: '100 steps is wasteful: it compares Ali with Bea <em>and</em> Bea with Ali, and even Ali with himself. Change the inner loop so each pair meets exactly once. You should get <code>Steps: 45</code>.', hint: 'Student i only needs to meet the students who come <em>after</em> them: start <code>j</code> at <code>i + 1</code>.', learn: '45 instead of 100: less than half the work. Now set n to 20 and you get 190, about four times 45. The work still quadruples when n doubles, so this is still O(n²). Big O ignores “half as much” and cares only about the shape of the growth.' },
+    goal: '100 steps is wasteful: it compares Ali with Bea <em>and</em> Bea with Ali, and even Ali with himself. Change the inner loop so each pair meets exactly once. You should get <code>Steps: 45</code>, but 45 is not enough on its own: Bit also checks <em>who met whom</em>.', hint: 'Student i only needs to meet the students who come <em>after</em> them: start <code>j</code> at <code>i + 1</code>.', learn: '45 instead of 100: less than half the work. Now set n to 20 and press Run: you get 190, about four times 45. The work still quadruples when n doubles, so this is still O(n²). Big O ignores “half as much” and cares only about the shape of the growth.' },
   { w: 'reflect', id: 'r', lp: 'thinker', q: 'Your app works fine with 100 users. Why should you still care about Big O before launch day?' }
 ]);
 

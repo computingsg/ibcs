@@ -240,8 +240,8 @@ CASE('A4.3.3', [
     ['Accuracy', '(TP + TN) / total. Proportion of all predictions that were correct.'],
     ['Precision', 'TP / (TP + FP). Of the items predicted positive, how many really were?'],
     ['Recall (sensitivity)', 'TP / (TP + FN). Of the actual positives, how many did we catch?'],
-    ['F1 score', '2 × precision × recall / (precision + recall). Balances the two.']]),
-  { w: 'metrics', id: 's1', title: 'Confusion matrix lab', q: 'Here are 1,000 patients, and only 10 are sick. Move patients between the boxes. Can you keep accuracy high while recall is terrible? Which metric matters most for a disease screen?', pos: 'sick', neg: 'healthy', noun: 'patients', start: { TP: 5, FP: 5, FN: 5, TN: 985 } },
+    ['F1 score', '2 × precision × recall / (precision + recall). Balances the two. The same thing in counts: 2TP / (2TP + FP + FN), which still works when the model flags nobody.']]),
+  { w: 'metrics', id: 's1', title: 'Confusion matrix lab', q: 'Here are 1,000 patients, and only 10 are sick. Move patients between the boxes. Now set TP and FP to 0: how can a model miss every sick patient and still be 99% accurate? Which metric matters most for a disease screen?', pos: 'sick', neg: 'healthy', noun: 'patients', start: { TP: 5, FP: 5, FN: 5, TN: 985 } },
   { w: 'fill', id: 'f1', title: 'Score the spam filter', q: 'A club’s inbox gets 300 emails. The filter flags 60 as spam, and 45 of those really are spam. In total, 50 of the 300 emails were spam. Work out each score as a decimal.', blanks: [
     ['Precision', ['0.75', '.75']],
     ['Recall', ['0.9', '.9', '0.90']],

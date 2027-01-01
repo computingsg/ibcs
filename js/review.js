@@ -11,7 +11,7 @@
   const MAX_ZIP = 30 * 1024 * 1024, MAX_ENTRIES = 400, MAX_TEXT = 60000, MAX_NODES = 1500;
   const SITE = 'https://computing.sg/ibcs/';
   /* Process-trail thresholds. They only decide what a reviewer is asked to look at; none of them is proof of anything. */
-  const TRAIL = { burst: 12, fastMedian: 15, minTracked: 10, cleanRun: 25, bigPaste: 200, cleanLabs: 4 };
+  const TRAIL = { burst: 12, cleanRun: 25, bigPaste: 200, cleanLabs: 4 };
   const LANDS = ['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3', 'B4'];
   const $ = s => document.querySelector(s);
 
@@ -242,8 +242,11 @@
       const sizes = arr(l.codeSizeAtEachRun).map(num).filter(n => n !== null), base = obj(l.starterSize);
       const pastes = arr(l.pastes).map(obj).map(x => ({ n: num(x.characters) || 0, r: num(x.beforeRun) || 0 }));
       const start = [base[str(l.passedIn)], base.py, base.java].map(num).find(n => n !== null);
+      /* a paste can be tried with Run before it is checked: it still counts as "just before the pass" when the code kept its size in between */
+      const firstRun = (num(l.runs) || sizes.length) - sizes.length + 1;
+      const sameSince = (a, b) => { if (a === b) return true; const s = sizes.slice(a - firstRun, b - firstRun + 1); return a >= firstRun && s.length === b - a + 1 && s.every(x => x === s[0]); };
       const passRun = num(l.passedOnRun), big = pastes.filter(x => x.n >= TRAIL.bigPaste);
-      return { l, sizes, pastes, start: start === undefined ? null : start, passRun, passed: !!str(l.missionComplete), pastePass: passRun ? big.filter(x => x.r === passRun).sort((a, b) => b.n - a.n)[0] || null : null, has: sizes.length > 0 || pastes.length > 0 };
+      return { l, sizes, pastes, start: start === undefined ? null : start, passRun, passed: !!str(l.missionComplete), pastePass: passRun ? big.filter(x => x.r <= passRun && sameSince(x.r, passRun)).sort((a, b) => b.n - a.n)[0] || null : null, has: sizes.length > 0 || pastes.length > 0 };
     });
     const labName = l => str(l.title) || str(l.id);
     const trailFlags = [];
@@ -252,7 +255,6 @@
     if (autoN) tflag(plural(autoN, 'activity was', 'activities were') + ' finished in a browser that said software was driving it. Ordinary browsers and screen readers do not say this.');
     if (odd) tflag('The timings in the process trail do not agree with each other for ' + plural(odd, 'activity', 'activities') + '. The record may have been edited by hand.');
     if (burst >= TRAIL.burst) tflag('At the fastest point, ' + burst + ' activities were finished within three minutes.');
-    if (tracked.length >= TRAIL.minTracked && median < TRAIL.fastMedian) tflag('The typical time from an activity appearing to being finished was ' + span(median) + ', across ' + tracked.length + ' activities.');
     if (tracked.length >= TRAIL.cleanRun && wrongTotal === 0) tflag('None of ' + tracked.length + ' tracked activities had a single try that was not right. A careful learner manages that for a few activities; across this many it is unusual.');
     const pasted = labTrail.filter(x => x.pastePass);
     if (pasted.length) tflag('In ' + plural(pasted.length, 'code lab', 'code labs') + ', a large block was pasted in just before the run that passed: ' + some(pasted.map(x => labName(x.l) + ' (about ' + x.pastePass.n + ' characters)')) + '.');
@@ -336,7 +338,7 @@
     if (trusted('record/progress.json')) {
       const perDay = obj(prog.perDay), days = Object.keys(perDay).sort();
       const busiest = days.reduce((m, d) => Math.max(m, Number(perDay[d]) || 0), 0);
-      const by = obj(prog.byKind), KIND = { checked: 'marked by the site', output: 'passed on printed output alone', explored: 'explored', self: 'in the learner’s own words' };
+      const by = obj(prog.byKind), KIND = { checked: 'marked by the site', shown: 'reviewed after seeing the answer', output: 'passed on printed output alone', explored: 'explored', self: 'in the learner’s own words' };
       const kinds = Object.keys(KIND).filter(k => num(by[k])).map(k => num(by[k]) + ' ' + KIND[k]).join(', ');
       const doneIds = new Set(arr(prog.activities).map(obj).map(a => str(a.id)));
       const loose = arr(data('record/labs.json')).map(obj).filter(l => !l.missionComplete && doneIds.has(str(l.id))).map(l => str(l.id));
@@ -344,7 +346,7 @@
         table(['Claim', 'Done', 'First activity', 'Last activity'], arr(prog.claims).map(obj).map(c => [str(c.key) + ' · ' + str(c.title), str(c.done) + ' of ' + str(c.total) + (num(c.parked) ? ', ' + num(c.parked) + ' parked' : ''), when(c.first), when(c.last)])),
         kv([['Activities recorded', String(arr(prog.activities).length)], ['Days active', str(prog.activeDays)], ['Busiest day', busiest ? busiest + ' activities' : ''],
           ['How they were finished', kinds], ['Parked, not counted', arr(prog.parked).map(obj).map(p => str(p.id)).join(', ')]]),
-        kinds ? note('Only “marked by the site” means that an answer was right. “Passed on printed output alone” is a code lab from before the site also tried the code with other data. “Explored” means that the learner tried things out, and the learner’s own words are for you to judge.', 'rv-muted') : null,
+        kinds ? note('Only “marked by the site” means that an answer was right. “Reviewed after seeing the answer” means that the learner pressed Show me and has not solved a fresh question since. “Passed on printed output alone” is a code lab from before the site also tried the code with other data. “Explored” means that the learner tried things out, and the learner’s own words are for you to judge.', 'rv-muted') : null,
         loose.length ? note((kinds ? 'These code labs were run but their mission was never completed: ' : 'This pack was built before parked labs were kept apart. These code labs are counted as done above, but their mission was never completed: ') + loose.join(', ') + '.') : null,
         days.length ? el('div', {}, el('h3', { text: 'Activities per day' }), table(['Day', 'Activities'], days.map(d => [d, str(perDay[d])]))) : null,
         note('Times come from the learner’s own device and can be wrong or altered. Treat them as hints.', 'rv-muted')));
@@ -352,11 +354,19 @@
 
     const labs = arr(data('record/labs.json')).map(obj);
     const code = [...files.keys()].filter(p => p.startsWith('record/code/') && trusted(p)).sort();
+    /* which run a code file comes from: record/code/<lab id with odd characters replaced>.py or /Main.java */
+    const versionOf = p => {
+      const java = /\/Main\.java$/.test(p), name = p.replace('record/code/', '').replace(java ? /\/Main\.java$/ : /\.py$/, '');
+      const l = labs.find(x => str(x.id).replace(/[^\w.]/g, '') === name.replace(/[^\w.]/g, '').replace(/[_-]/g, ''));
+      const v = l && arr(l.codeVersions).map(obj).find(x => str(x.language) === (java ? 'java' : 'py'));
+      if (!v) return l && l.missionComplete ? ' · run not noted, and it may be later than the first pass' : '';
+      return ' · ' + (v.missionComplete ? 'latest version that completed the mission' : 'last run, mission not completed in this language') + (num(v.run) ? ', run ' + num(v.run) + ', ' + when(v.ran) : ', run not noted');
+    };
     if (labs.length || code.length) {
       kids.push(section('Code labs',
-        table(['Lab', 'Runs', 'With an error', 'First run', 'Last run', 'Mission completed', 'Passed in', 'On run', 'Also worked with other data'],
-          labs.map(l => [str(l.id) + ' · ' + str(l.title), str(l.runs), str(l.runsWithError), when(l.firstRun), when(l.lastRun), l.missionComplete ? when(l.missionComplete) : l.parked === true ? 'Parked' : 'Not yet', str(l.passedIn), str(l.passedOnRun), !l.missionComplete ? '' : l.workedWithOtherData ? 'Yes' : 'Not tried'])),
-        code.map(p => el('details', { class: 'rv-card' }, el('summary', { text: p + ' (' + mb(files.get(p).size) + ')' }), el('pre', { class: 'rv-pre', text: clip(textOf(bytesOf(p)), MAX_TEXT) }))),
+        table(['Lab', 'Runs', 'With an error', 'First run', 'Last run', 'Mission checks', 'Not right yet', 'Mission first completed', 'First passed in', 'On run', 'Also worked with other data'],
+          labs.map(l => [str(l.id) + ' · ' + str(l.title), str(l.runs), str(l.runsWithError), when(l.firstRun), when(l.lastRun), num(l.missionChecks) === null ? 'Not noted' : str(l.missionChecks), num(l.checksNotRightYet) === null ? '' : str(l.checksNotRightYet), l.missionComplete ? when(l.missionComplete) : l.parked === true ? 'Parked' : 'Not yet', str(l.passedIn), str(l.passedOnRun), !l.missionComplete ? '' : l.workedWithOtherData ? 'Yes' : 'Not tried'])),
+        code.map(p => el('details', { class: 'rv-card' }, el('summary', { text: p + ' (' + mb(files.get(p).size) + ')' + versionOf(p) }), el('pre', { class: 'rv-pre', text: clip(textOf(bytesOf(p)), MAX_TEXT) }))),
         code.length ? note('Code is shown as text and is not run. To see it run, paste it into the same lab on the learning site.', 'rv-muted') : null));
     }
 
@@ -421,16 +431,18 @@
         trailFlags.length ? el('ul', { class: 'rv-flags' }, trailFlags.map(t => el('li', { class: 'rv-flag warn', text: t }))) : null,
         tracked.length ? kv([
           ['Activities with a trail', tracked.length + ' of ' + tActs.length],
-          ['Typical time to finish one', span(median) + ' (quickest ' + span(secs[0]) + ', slowest ' + span(secs[secs.length - 1]) + ')'],
+          ['From opening a case to finishing an activity in it', 'typically ' + span(median) + ' (quickest ' + span(secs[0]) + ', slowest ' + span(secs[secs.length - 1]) + ')'],
+          ['Answer shown first', String(tActs.filter(a => a.answerShown === true).length) + ' (' + tActs.filter(a => a.answerShown === true && a.solvedFreshQuestion === true).length + ' of them then solved a fresh question)'],
           ['Needed more than one try', retried + ' of ' + tracked.length],
           ['Tries that were not right yet', String(wrongTotal)],
           ['Most finished within three minutes', String(burst)],
           ['Activities started again after a reset', resetN ? String(resetN) : ''],
           ['Finished in a software-driven browser', autoN ? String(autoN) : '']
         ]) : note(tActs.length ? 'This pack has no process trail for its activities. They were finished before the site began keeping one (22 December 2026), so there is nothing to read here and nothing to hold against the learner.' : 'No activities are recorded in this pack.', 'rv-muted'),
-        most.length ? el('div', {}, el('h3', { text: 'Where the learner had to try again' }), table(['Activity', 'Tries not right yet', 'Time to finish'], most.map(a => [str(a.id), str(a.triesNotRightYet), span(a.secondsToFinish)]))) : null,
+        most.length ? el('div', {}, el('h3', { text: 'Where the learner had to try again' }), table(['Activity', 'Tries not right yet', 'From opening the case to finishing'], most.map(a => [str(a.id), str(a.triesNotRightYet), span(a.secondsToFinish)]))) : null,
         withTrail.length ? el('div', {}, el('h3', { text: 'How the code grew' }), table(['Lab', 'Starter size', 'Code size at each run (characters)', 'Pastes'],
           withTrail.map(x => [labName(x.l), x.start === null ? '' : String(x.start), x.sizes.join(' → '), x.pastes.length ? x.pastes.map(q => q.n + ' before run ' + q.r).join('; ') : 'None recorded']))) : null,
+        note('Times start when the case is opened, so they include reading and breaks. Do not read speed, effort or independence from them. Packs built before 1 January 2027 count a shown answer as one of the tries that were not right yet.', 'rv-muted'),
         note('Read this as a set of hints, never as proof. The trail is written by the learner’s own browser, so it can be missing, wrong or altered, and a quick, tidy record can be honest work. Messy trails with wrong tries and reruns are what learning usually looks like. Anything that puzzles you belongs in the explain-back, as a friendly question.', 'rv-muted')));
     }
 

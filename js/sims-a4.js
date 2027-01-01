@@ -127,8 +127,8 @@
         total.textContent = `${num(tot)} ${noun} in all: ${num(TP + FN)} actually ${pos}, ${num(FP + TN)} actually ${neg}`;
         /* nothing to divide by is not the same as a score of zero */
         const pre = TP + FP ? TP / (TP + FP) : null, rec = TP + FN ? TP / (TP + FN) : null;
-        const f1 = pre === null || rec === null ? null : pre + rec ? 2 * pre * rec / (pre + rec) : 0;
-        out.innerHTML = [['Accuracy', tot ? (TP + TN) / tot : null, `there are no ${noun}`], ['Precision', pre, `nobody was predicted ${pos}, so TP + FP = 0`], ['Recall', rec, `nobody is actually ${pos}, so TP + FN = 0`], ['F1 score', f1, 'it needs both precision and recall']]
+        const f1 = 2 * TP + FP + FN ? 2 * TP / (2 * TP + FP + FN) : null;   /* the count form: still 0, not undefined, when nobody is predicted positive but somebody is */
+        out.innerHTML = [['Accuracy', tot ? (TP + TN) / tot : null, `there are no ${noun}`], ['Precision', pre, `nobody was predicted ${pos}, so TP + FP = 0`], ['Recall', rec, `nobody is actually ${pos}, so TP + FN = 0`], ['F1 score', f1, `nobody is ${pos} and nobody was predicted ${pos}`]]
           .map(([n, x, why]) => `<div${x === null ? ' style="max-width:190px"' : ''}><b${x === null ? ' style="font-size:1.05rem"' : ''}>${x === null ? 'undefined' : (x * 100).toFixed(1) + '%'}</b><small>${n}</small>${x === null ? `<span style="display:block;font-size:.75rem;line-height:1.25">${why}</span>` : ''}</div>`).join('');
       };
       const set = (k, raw) => {

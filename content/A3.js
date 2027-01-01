@@ -8,11 +8,11 @@ INSERT INTO Book VALUES (1,'The Code Breaker','Walter Isaacson','Science',2021,2
 INSERT INTO Loan VALUES (1,1,2,'2026-11-02','2026-11-16',1),(2,1,6,'2026-11-20','2026-12-04',0),(3,2,8,'2026-11-05','2026-11-19',1),(4,3,4,'2026-11-28','2026-12-12',0),(5,4,7,'2026-10-15','2026-10-29',0),(6,5,3,'2026-12-01','2026-12-15',0),(7,6,1,'2026-11-11','2026-11-25',1),(8,2,6,'2026-12-03','2026-12-17',0),(9,7,8,'2026-12-05','2026-12-19',0),(10,1,8,'2026-12-10','2026-12-24',0);
 `;
 
-/* Extra rows for the second check of a query (see `more` in the SQL sandbox): a one-book genre, a third Computing book, a new Phoenix student, and a different house order. */
+/* Extra rows for the second check of a query (see `more` in the SQL sandbox): a one-book genre, a third Computing book, a new Phoenix student, a different house order, and a loan due yesterday (18 December), which a cut-off one day too early would miss. */
 const LIB_MORE = `
 INSERT INTO Student VALUES (8,'Lena Fischer',12,'Phoenix'),(9,'Omar Haddad',11,'Tiger');
 INSERT INTO Book VALUES (11,'Sapiens','Yuval Noah Harari','History',2014,2),(12,'Algorithms to Live By','Christian and Griffiths','Computing',2016,1);
-INSERT INTO Loan VALUES (11,8,6,'2026-11-21','2026-12-05',0),(12,8,11,'2026-11-30','2026-12-14',0),(13,9,11,'2026-12-12','2026-12-26',0),(14,3,1,'2026-11-01','2026-11-15',1),(15,9,2,'2026-11-02','2026-11-16',1);
+INSERT INTO Loan VALUES (11,8,6,'2026-11-21','2026-12-05',0),(12,8,11,'2026-11-30','2026-12-14',0),(13,9,11,'2026-12-12','2026-12-26',0),(14,3,1,'2026-11-01','2026-11-15',1),(15,9,2,'2026-11-02','2026-11-16',1),(16,1,4,'2026-12-04','2026-12-18',0);
 `;
 
 /* ===================== A3.1 Database fundamentals ===================== */
@@ -131,7 +131,7 @@ CASE('A3.2.4', [
   story(`<p>Design done; time to build! Mira writes her first <code>CREATE TABLE</code> statements. Bit adds a challenge: “Make the database refuse silly data all by itself.”</p>`),
   `<p>Constructing a table means choosing its <b>name</b>, <b>fields</b> and <b>data types</b>, a <b>primary key</b>, any <b>foreign keys</b> to other tables, and <b>constraints</b> such as <code>NOT NULL</code>, <code>UNIQUE</code>, <code>DEFAULT</code> and <code>CHECK</code>.</p>`,
   { w: 'code', src: `CREATE TABLE Club (\n    club_id     INTEGER PRIMARY KEY,\n    name        VARCHAR(60) NOT NULL UNIQUE,\n    room        CHAR(4),\n    max_members INTEGER CHECK (max_members > 0)\n);\n\nCREATE TABLE Membership (\n    student_id INTEGER REFERENCES Student(student_id),\n    club_id    INTEGER REFERENCES Club(club_id),\n    role       VARCHAR(20) DEFAULT 'member',\n    PRIMARY KEY (student_id, club_id)          -- composite key\n);`, lang: 'sql', run: false },
-  { w: 'sql', id: 's1', title: 'Build the Club tables', q: 'Run the CREATE statements below, then try inserting a club with <code>max_members = 0</code> (uncomment the last line). What does the database do?', setup: LIB_DB,
+  { w: 'sql', id: 's1', title: 'Build the Club tables', q: 'Run the script once. Then take the <code>--</code> away from the last line, press <b>Reset DB</b> and run the whole script again. Which rule stops Chess from being added? Change its 0 to 1, press Reset DB and try once more.', setup: LIB_DB,
     start: `CREATE TABLE Club (\n  club_id INTEGER PRIMARY KEY,\n  name VARCHAR(60) NOT NULL UNIQUE,\n  room CHAR(4),\n  max_members INTEGER CHECK (max_members > 0)\n);\nINSERT INTO Club VALUES (1, 'Robotics', 'L201', 24);\nINSERT INTO Club VALUES (2, 'Debate', 'B105', 16);\nSELECT * FROM Club;\n-- INSERT INTO Club VALUES (3, 'Chess', 'C001', 0);` },
   { w: 'quiz', id: 'q1', title: 'Integrity check', q: 'With <code>PRAGMA foreign_keys</code> on, what happens if you insert a Loan for <code>student_id = 99</code>, who doesn’t exist?', options: ['The DBMS rejects it: referential integrity', 'It is accepted and a blank student is created', 'Student 99 is automatically deleted', 'The Loan table is dropped'], answer: 0, why: 'A foreign key must match an existing primary key (or be NULL). This is referential integrity: no loans for imaginary students!', hints: [null, 'A database never invents records just to make things fit.', 'An INSERT adds things. It can’t delete anything.', 'An INSERT can fail, but it can’t destroy a table.'] },
   { w: 'reflect', id: 'r', lp: 'principled', q: 'Constraints make the database stop people entering bad data. Why is it better to enforce rules in the database itself rather than trusting every app that uses it?' }

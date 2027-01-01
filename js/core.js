@@ -5,6 +5,7 @@
   /* The Endorsement Desk (endorse.html) is linked from My journey and the Portfolio only when this is true. */
   window.ENDORSE_OPEN = true;
   const PARKED_GEM = 'I parked this mission to come back to later';   /* the gem that parking used to leave behind */
+  const PEEK_GEM = 'I asked to see these';   /* the gem that "Show me" leaves behind */
   const blank = () => ({ done: {}, parked: {}, journal: {}, wisdom: {}, state: {}, trail: {}, path: 'HL', visits: {}, streak: { last: '', days: 0 } });
   let db;
   try { db = Object.assign(blank(), splitParked(JSON.parse(localStorage.getItem(KEY) || '{}'))); } catch (e) { db = blank(); }
@@ -26,7 +27,7 @@
     if (ok !== saveOk) { saveOk = ok; saveBar(); }
     return ok;
   };
-  /* The process trail: how each activity was done (when it was first shown, tries before the right answer, resets).
+  /* The process trail: how each activity was done (when its case was first opened, tries before the right answer, answers shown, resets).
      It stays in this browser, goes into an evidence pack only when the learner builds one, and is a hint for a reviewer, never proof. */
   let saveTimer = 0;
   const saveSoon = () => { clearTimeout(saveTimer); saveTimer = setTimeout(save, 500); };
@@ -53,6 +54,14 @@
     park(id) { if (db.done[id]) return; db.parked[id] = Date.now(); save(); emit(); },
     get saved() { return saveOk; },
     trailOpen(id) { if (db.done[id]) return; const t = trailOf(id); if (!t.o) { t.o = Date.now(); saveSoon(); } },
+    /* The learner pressed "Show me" before solving it (p), and later solved a fresh question of the same kind (i). A reset does not forget p. */
+    trailPeek(id) { if (db.done[id]) return; const t = trailOf(id); if (!t.p) t.p = Date.now(); delete t.i; saveSoon(); },
+    trailOwn(id) { trailOf(id).i = Date.now(); save(); emit(); },
+    assisted(id) {
+      const t = (db.trail || {})[id] || {}, g = db.wisdom[id];
+      const old = g && String(g.text).startsWith(PEEK_GEM) && !(db.done[id] < g.ts);   /* seen before 1 Jan 2027, when only the gem noted it */
+      return !!(t.p || old) && !t.i;
+    },
     trailMiss(id) { if (db.done[id]) return; const t = trailOf(id); t.w = (t.w || 0) + 1; saveSoon(); },
     getState: id => db.state[id],
     setState(id, v) { db.state[id] = v; return save(); },
@@ -71,7 +80,7 @@
       ['done', 'parked', 'journal', 'wisdom', 'state'].forEach(k => {
         Object.keys(db[k]).forEach(id => { if (id === prefix || id.startsWith(prefix)) delete db[k][id]; });
       });
-      Object.keys(db.trail || {}).forEach(id => { if (id === prefix || id.startsWith(prefix)) db.trail[id] = { r: ((db.trail[id] || {}).r || 0) + 1 }; });
+      Object.keys(db.trail || {}).forEach(id => { if (id === prefix || id.startsWith(prefix)) { const t = db.trail[id] || {}; db.trail[id] = { r: (t.r || 0) + 1 }; if (t.p) db.trail[id].p = t.p; } });
       save(); emit();
       track('event/reset/' + prefix, 'Reset ' + prefix);
     },
@@ -113,7 +122,7 @@
       journal: each(d.journal, v => ({ text: str(obj(v).text, 20000), lp: str(obj(v).lp, 20).replace(/\W/g, ''), title: str(obj(v).title, 200), ts: num(obj(v).ts) })),
       wisdom: each(d.wisdom, v => ({ title: str(obj(v).title, 200), text: gem(obj(v).text), ts: num(obj(v).ts) })),
       state: each(d.state, v => plain(v, 0)),
-      trail: each(d.trail, v => { const t = {}; ['o', 's', 'w', 'r', 'a'].forEach(k => { if (typeof obj(v)[k] === 'number') t[k] = num(v[k]); }); return t; }),
+      trail: each(d.trail, v => { const t = {}; ['o', 's', 'w', 'r', 'a', 'p', 'i'].forEach(k => { if (typeof obj(v)[k] === 'number') t[k] = num(v[k]); }); return t; }),
       path: d.path === 'SL' ? 'SL' : 'HL', visits,
       streak: { last: /^\d{4}-\d\d-\d\d$/.test(obj(d.streak).last) ? d.streak.last : '', days: num(obj(d.streak).days) }
     };

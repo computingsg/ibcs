@@ -61,9 +61,10 @@
   const NOT_SAVED = 'Good thinking, but this browser could not save it. See the note at the bottom.';
   const flashSaved = (el, ok) => { el.textContent = ok ? '✓ saved' : '⚠ not saved'; el.classList.toggle('bad', !ok); el.classList.add('on'); clearTimeout(el._t); if (ok) el._t = setTimeout(() => el.classList.remove('on'), 1200); };
   const feedback = (body) => { const f = h('div', { class: 'feedback', role: 'status', 'aria-live': 'polite' }); body.append(f); return f; };
+  /* good: true (right), false (a try that was not right yet, which is counted) or null (just information, not counted) */
   const say = (f, good, html) => {
     f.className = 'feedback show ' + (good ? 'good' : 'bad'); f.innerHTML = html;
-    if (!good) { const a = f.closest('.act'); if (a && a.dataset.fid) Store.trailMiss(a.dataset.fid); }   // a try that was not right yet
+    if (good === false) { const a = f.closest('.act'); if (a && a.dataset.fid) Store.trailMiss(a.dataset.fid); }   // a try that was not right yet
   };
 
   /* ---------- quiz (single answer) ---------- */
@@ -189,21 +190,58 @@
   const norm = (s, c) => { s = String(s).trim(); if (!c.caseSensitive) s = s.toLowerCase(); return s.replace(/\s+/g, c.keepSpaces ? ' ' : ''); };
   register('fill', {
     render(body, c, api) {
-      if (c.q) body.append(h('p', { class: 'prompt', html: c.q }));
-      const grid = h('div', { class: 'fillgrid' }); body.append(grid);
-      const inputs = c.blanks.map((b, i) => { const inp = h('input', { class: 'inp', 'aria-label': b[0].replace(/<[^>]+>/g, ''), autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', inputmode: b[2] || 'text' }); grid.append(h('label', { html: b[0] }), inp); return inp; });
-      const f = feedback(body); const slips = new Set();
-      const check = () => {
-        let ok = 0; const near = [];
-        /* a blank can carry hints for likely slips: [label, answers, input mode, { 'slip': 'hint' }] */
-        c.blanks.forEach((b, i) => { const k = Object.keys(b[3] || {}).find(x => norm(x, c) === norm(inputs[i].value, c)); if (k) near.push(b[3][k]); });
-        c.blanks.forEach((b, i) => { const ans = [].concat(b[1]).map(a => norm(a, c)); const good = ans.includes(norm(inputs[i].value, c)); inputs[i].classList.toggle('ok', good); inputs[i].classList.toggle('no', !good && inputs[i].value !== ''); if (good) ok++; else if (inputs[i].value !== '') slips.add(i); });
-        if (ok === c.blanks.length) { say(f, true, '✅ ' + (c.why || 'Cracked it!')); if (slips.size) api.wisdom('I slipped on: ' + [...slips].map(i => txt(c.blanks[i][0]) + ' = ' + [].concat(c.blanks[i][1])[0]).join('; ') + '.' + (c.why ? ' ' + txt(c.why) : '')); api.done(); }
-        else { say(f, false, `🔐 ${ok} of ${c.blanks.length} correct (the red ones need another look). ${near.join(' ') || c.hint || 'Work it out on paper, one step at a time.'}${LATER}`); }
+      const fresh = (window.FRESH || {})[api.id];
+      /* one set of blanks with its Check button; `right` is called when every blank is correct */
+      const round = (box, d, right) => {
+        if (d.q) box.append(h('p', { class: 'prompt', html: d.q }));
+        const grid = h('div', { class: 'fillgrid' }); box.append(grid);
+        const inputs = d.blanks.map(b => { const inp = h('input', { class: 'inp', 'aria-label': b[0].replace(/<[^>]+>/g, ''), autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', inputmode: b[2] || 'text' }); grid.append(h('label', { html: b[0] }), inp); return inp; });
+        const row = h('div', { class: 'row' }), f = feedback(box), slips = new Set(); f.before(row);
+        const check = () => {
+          let ok = 0; const near = [];
+          /* a blank can carry hints for likely slips: [label, answers, input mode, { 'slip': 'hint' }] */
+          d.blanks.forEach((b, i) => { const k = Object.keys(b[3] || {}).find(x => norm(x, d) === norm(inputs[i].value, d)); if (k) near.push(b[3][k]); });
+          d.blanks.forEach((b, i) => { const ans = [].concat(b[1]).map(a => norm(a, d)); const good = ans.includes(norm(inputs[i].value, d)); inputs[i].classList.toggle('ok', good); inputs[i].classList.toggle('no', !good && inputs[i].value !== ''); if (good) ok++; else if (inputs[i].value !== '') slips.add(i); });
+          if (ok === d.blanks.length) right(f, slips);
+          else say(f, false, `🔐 ${ok} of ${d.blanks.length} correct (the red ones need another look). ${near.join(' ') || d.hint || 'Work it out on paper, one step at a time.'}${LATER}`);
+        };
+        inputs.forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') check(); }));
+        row.append(h('button', { class: 'btn small mod', onclick: check }, 'Check'));
+        return { f, row, show: cls => d.blanks.forEach((b, i) => { inputs[i].value = [].concat(b[1])[0]; inputs[i].classList.remove('no'); inputs[i].classList.toggle('ok', !!cls); }) };
       };
-      inputs.forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') check(); }));
-      body.append(h('div', { class: 'row' }, h('button', { class: 'btn small mod', onclick: check }, 'Check'), c.reveal !== false ? h('button', { class: 'btn small soft', onclick: () => { c.blanks.forEach((b, i) => { inputs[i].value = [].concat(b[1])[0]; }); say(f, false, '👀 Answers revealed' + (c.why ? ': ' + c.why : '.') + ' Try re-doing it from scratch tomorrow to make it stick!'); api.wisdom('I asked to see these: ' + c.blanks.map(b => txt(b[0]) + ' = ' + [].concat(b[1])[0]).join('; ') + '.' + (c.why ? ' ' + txt(c.why) : '')); } }, 'Show me') : null));
-      if (api.isDone()) { c.blanks.forEach((b, i) => { inputs[i].value = [].concat(b[1])[0]; inputs[i].classList.add('ok'); }); say(f, true, '✅ ' + (c.why || 'Cracked it!')); }
+      const main = round(body, c, (f, slips) => {
+        if (Store.assisted(api.id)) { reviewed(); return; }
+        say(f, true, '✅ ' + (c.why || 'Cracked it!'));
+        if (slips.size) api.wisdom('I slipped on: ' + [...slips].map(i => txt(c.blanks[i][0]) + ' = ' + [].concat(c.blanks[i][1])[0]).join('; ') + '.' + (c.why ? ' ' + txt(c.why) : ''));
+        api.done();
+      });
+      /* After "Show me" the activity counts as taken part in, and its record says that the answer was shown.
+         Solving a fresh question of the same kind is what makes it the learner's own. */
+      let extra = null;
+      function reviewed() {
+        say(main.f, null, '👀 <b>Reviewed with the answer.</b> ' + (c.why || '') + (fresh ? ' Now make it yours: solve a fresh one without help, and your record will say so.' : ''));
+        if (fresh) main.f.append(h('div', {}, h('button', { class: 'btn small mod', style: 'margin-top:8px', onclick: e => { e.target.remove(); another(); } }, 'Try a fresh one')));
+      }
+      function another() {
+        if (extra) return;
+        extra = h('div', { class: 'freshone', style: 'margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)' }, h('b', {}, '🌱 A fresh one'));
+        body.append(extra);
+        round(extra, Object.assign({ hint: c.hint }, fresh), f => {
+          Store.trailOwn(api.id); api.done();
+          say(f, true, '✅ <b>Solved on your own!</b> ' + (fresh.why || ''));
+          say(main.f, true, '✅ You looked at this answer first, then solved a fresh one by yourself.');
+        });
+        const first = $('input', extra); if (first) first.focus();
+      }
+      if (c.reveal !== false) main.row.append(h('button', { class: 'btn small soft', onclick: () => {
+        main.show();
+        if (api.isDone() && !Store.assisted(api.id)) { say(main.f, true, '✅ ' + (c.why || 'Cracked it!')); return; }
+        Store.trailPeek(api.id);
+        api.wisdom('I asked to see these: ' + c.blanks.map(b => txt(b[0]) + ' = ' + [].concat(b[1])[0]).join('; ') + '.' + (c.why ? ' ' + txt(c.why) : ''));
+        api.done('Reviewed with the answer 👀');
+        reviewed();
+      } }, 'Show me'));
+      if (api.isDone()) { main.show(true); if (Store.assisted(api.id)) reviewed(); else say(main.f, true, '✅ ' + (c.why || 'Cracked it!')); }
     }
   });
 
@@ -308,7 +346,7 @@
     const bar = h('div', { class: 'bar' });
     const tabs = h('span', { class: 'tabs', style: 'display:flex;gap:6px' });
     const out = h('div', { class: 'out', 'aria-live': 'polite' });
-    let ed, tries = 0, errs = 0;
+    let ed, tries = 0, errs = 0; const runBtns = [];
     /* lab record: the learner's own code and run history, kept so it survives a reload and can go in an evidence pack */
     const rec = (api && c.edit !== false && api.state()) || {};
     /* Labs open in Python. A lab the learner last ran in Java reopens in Java, because their code is there. */
@@ -331,15 +369,22 @@
     const draftSoon = () => { clearTimeout(draftTimer); draftTimer = setTimeout(saveDraft, 400); };
     if (edits) window.addEventListener('pagehide', () => { if (draftTimer) saveDraft(); });
     /* `lang` and `src` are what was run: the learner may have switched language or typed on while it was running */
-    const keep = (ok, passed, lang, src, retried) => {
+    const keep = (ok, passed, lang, src, retried, checked) => {
       if (!api || c.edit === false) return;
       const now = Date.now();
       /* labs passed before passCode existed: save the passing code before this run replaces it */
-      if (rec.passed && !rec.passCode && rec.runs === rec.passRun && rec.code && typeof rec.code[rec.passLang] === 'string') rec.passCode = { [rec.passLang]: rec.code[rec.passLang] };
+      if (rec.passed && !rec.passCode && rec.runs === rec.passRun && rec.code && typeof rec.code[rec.passLang] === 'string') { rec.passCode = { [rec.passLang]: rec.code[rec.passLang] }; rec.passAt = { [rec.passLang]: { at: rec.passed, run: rec.passRun, other: !!rec.checked } }; }
       src = String(src).slice(0, CAP);
       rec.code = Object.assign({}, rec.code, { [lang]: src });
-      if (passed) rec.passCode = Object.assign({}, rec.passCode, { [lang]: src });
       rec.runs = (rec.runs || 0) + 1; if (!ok) rec.errs = (rec.errs || 0) + 1;
+      /* every kept version carries the time and run it belongs to, so a reviewer never sees one run's number beside another run's code */
+      rec.codeAt = Object.assign({}, rec.codeAt, { [lang]: { at: now, run: rec.runs } });
+      if (passed) {
+        rec.passCode = Object.assign({}, rec.passCode, { [lang]: src });
+        rec.passAt = Object.assign({}, rec.passAt, { [lang]: { at: now, run: rec.runs, other: !!retried } });
+      }
+      /* practice runs, checks and checks that were not right yet are counted apart */
+      if (checked) { rec.checks = (rec.checks || 0) + 1; if (!passed) rec.misses = (rec.misses || 0) + 1; }
       rec.lang = lang;
       /* process trail: how big the code was at each run, and how big the starting code was */
       rec.sizes = (rec.sizes || []).concat(src.length).slice(-40);
@@ -357,7 +402,7 @@
     if (mission && api.isDone()) {
       const at = Number(window.Q.Store.db.done[api.id]) || 0;
       const day = at ? new Date(at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-      mission.innerHTML = '✅ <b>Done' + (day ? ' on ' + day : ' on an earlier visit') + '.</b> ' + (c.learn || '') + '<span class="was">🎯 The mission was: ' + goalText + ' Press Run to try it again, or ↺ at the top to start fresh.</span>';
+      mission.innerHTML = '✅ <b>Done' + (day ? ' on ' + day : ' on an earlier visit') + '.</b> ' + (c.learn || '') + '<span class="was">🎯 The mission was: ' + goalText + ' Press 🎯 Check mission to try it again, or ↺ at the top to start fresh.</span>';
     }
     if (mission && api.isDone()) mission.className = 'mission done';
     else if (mission && api.isParked()) mission.innerHTML = '🅿️ <b>Parked on ' + new Date(window.Q.Store.db.parked[api.id]).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + '.</b> It is waiting for you, and does not count as done yet. 🎯 <b>Mission:</b> ' + goalText;
@@ -367,11 +412,11 @@
       const head = '🧪 <b>Right output, but not solved yet.</b> ';
       for (const t of tests) {
         const b = window.LabTests.build(t, l, src, l === 'java' ? window.Runners.mainClass(src) : '');
-        if (b.missing) return head + 'Bit wanted to run your program with ' + esc(t.with) + ', but could not find <code>' + esc(b.missing) + '</code> in it. Put that back, so Bit can swap in other data.';
+        if (b.missing) return head + 'Bit wanted to run your program with ' + esc(t.with) + ', but could not find <code>' + esc(b.missing) + '</code> in it. Put that back, so Bit can swap in other data. (Reset code brings back the whole starting program.)';
         mission.className = 'mission'; mission.innerHTML = '🧪 <b>Right output!</b> Now Bit is running your program again with ' + esc(t.with) + '…';
         let text = '', errs = '';
         const quiet = (kind, s) => { if (kind === 'muted' || s == null) return; text += s + '\n'; if (kind === 'err') errs += s + '\n'; };
-        const ok = l === 'py' ? await window.Runners.runPython(b.src, b.stdin != null ? b.stdin : stdin ? stdin.value : '', quiet) : await window.Runners.runJava(b.src, quiet, b.entry);
+        const ok = l === 'py' ? await window.Runners.runPython(b.src, b.stdin != null ? b.stdin : c.stdin || '', quiet) : await window.Runners.runJava(b.src, quiet, b.entry);
         const slip = window.LabTests.judge(t, text);
         if (ok && !slip) continue;
         const lines = errs.split('\n').map(x => x.trim()).filter(Boolean), why = l === 'py' ? lines.pop() : (lines.find(x => /error:|Exception|Error/.test(x)) || lines[0]);
@@ -406,39 +451,52 @@
     if (langs.length > 1) langs.forEach(l => tabs.append(h('button', { 'data-l': l, onclick: () => setLang(l) }, l === 'py' ? 'Python' : 'Java')));
     bar.append(tabs, h('span', { class: 'sp' })); if (c.file) bar.append(h('span', { style: 'color:#bfb8e6' }, c.file));
     if (runnable) {
-      const runBtn = h('button', { class: 'run', onclick: async () => {
+      const still = () => api.isDone() ? '<br><small>Your earlier pass still counts.</small>' : '';
+      /* Run is for trying things out, with any input, and marks nothing. Check mission runs the program with the mission's own input and marks it.
+         A lab without a mission has only Run, and is done when its code runs. */
+      const go = async check => {
         saveDraft();
-        const ran = lang, src = ed.value;
-        runBtn.disabled = true; out.classList.add('show'); out.innerHTML = '';
+        const ran = lang, src = ed.value, unchanged = src.trim() === String(c[ran]).trim();
+        runBtns.forEach(b => { b.disabled = true; }); out.classList.add('show'); out.innerHTML = '';
         const print = (t, s) => { if (s == null || s === '') return; out.append(h('span', { class: t === 'err' ? 'err' : t === 'muted' ? 'muted' : '' }, s + '\n')); out.scrollTop = out.scrollHeight; };
         let ok;
-        if (ran === 'py') { print('muted', window.__pyWarm ? '' : '🐍 Waking up Python (first run downloads ~10 MB, then it’s instant)…'); window.__pyWarm = 1; ok = await window.Runners.runPython(src, stdin ? stdin.value : '', print); }
+        if (ran === 'py') { print('muted', window.__pyWarm ? '' : '🐍 Waking up Python (first run downloads ~10 MB, then it’s instant)…'); window.__pyWarm = 1; ok = await window.Runners.runPython(src, !stdin ? '' : check ? c.stdin : stdin.value, print); }
         else ok = await window.Runners.runJava(src, print);
         $$('.muted', out).forEach(m => { if (/Waking|Warming|Compiling|Running/.test(m.textContent)) m.remove(); });
         if (!out.textContent.trim()) print('muted', '(no output)');
-        if (ok && api) {
-          const text = out.textContent;
-          const want = c.expect ? [].concat(c.expect) : [];
-          const missing = want.filter(x => !text.includes(x));
-          const slip = missing.length ? '' : await secondCheck(ran, src);
-          keep(true, !missing.length && !slip, ran, src, tests.length > 0);
-          if (!missing.length && !slip) {
-            if (mission) { mission.className = 'mission done'; mission.innerHTML = '✅ <b>Mission complete!</b> ' + (tests.length ? 'It also worked with ' + tests.map(t => esc(t.with)).join(', and with ') + '. ' : '') + (c.learn || ''); }
-            if (tries && c.learn) api.wisdom('Cracked on run ' + (tries + 1) + '. ' + txt(c.learn));
+        const text = out.textContent;
+        if (check && ran === 'py' && stdin && stdin.value.trim() !== c.stdin.trim()) print('muted', 'Checked with the mission’s own input: ' + c.stdin.trim().split('\n').join(', ') + '. Your INPUT box has not been changed.');
+        const want = [].concat(c.expect || []), missing = want.filter(x => !text.includes(x));
+        const tell = (cls, html) => { if (mission) { mission.className = 'mission' + (cls ? ' ' + cls : ''); mission.innerHTML = html; } };
+        if (!api) { /* an example in the text: nothing to record */ }
+        else if (mission && !check) {
+          keep(ok, false, ran, src);
+          if (!ok) { errs++; if (errs >= 2 && c.hint) tell('retry', '🐞 Errors are clues: read the <b>last line</b> of the message first.<br>💡 <b>Hint:</b> ' + c.hint); }
+          else if (unchanged) tell('', '👀 <b>That’s the starting point.</b> Now change the code. 🎯 <b>Mission:</b> ' + goalText);
+          else if (!missing.length) tell('', '👍 <b>That looks promising.</b> Press <b>🎯 Check mission</b> to have it marked.' + still());
+          else tell('', '▶ <b>Practice run.</b> Nothing was marked, so try any input you like. Press <b>🎯 Check mission</b> when you are ready.' + (api.isDone() ? still() : ' 🎯 <b>Mission:</b> ' + goalText));
+        } else if (!ok) {
+          keep(false, false, ran, src, false, check); errs++;
+          if (mission) { Store.trailMiss(api.id); tell('retry', '🐞 <b>It stopped with an error, so it could not be marked.</b> Read the <b>last line</b> of the message first.' + (errs >= 2 && c.hint ? '<br>💡 <b>Hint:</b> ' + c.hint : '') + still()); }
+        } else {
+          const slip = missing.length ? '' : await secondCheck(ran, src), passed = !missing.length && !slip;
+          keep(true, passed, ran, src, tests.length > 0, check && !unchanged);
+          if (passed) {
+            tell('done', '✅ <b>Mission complete!</b> ' + (tests.length ? 'It also worked with ' + tests.map(t => esc(t.with)).join('; ') + '. ' : '') + (c.learn || ''));
+            if (tries && c.learn) api.wisdom('Cracked on check ' + (tries + 1) + '. ' + txt(c.learn));
             api.done(c.cheer || (want.length ? '🎯 Mission complete! ' : '🎉 Your code ran! ') + pick(cheers));
-          } else if (src.trim() === String(c[ran]).trim()) {
-            mission.className = 'mission';
-            mission.innerHTML = '👀 <b>That’s the starting point.</b> Now change the code. 🎯 <b>Mission:</b> ' + (c.goal || ('make the output include ' + want.map(x => '<code>' + esc(x) + '</code>').join(' and ')));
-          } else {
-            tries++;
-            mission.className = 'mission retry';
-            mission.innerHTML = (slip || '🔧 <b>It ran, but the mission isn’t done yet.</b> Still missing from the output: ' + missing.map(x => '<code>' + esc(x) + '</code>').join(', ')) + (tries >= 2 && c.hint ? '<br>💡 <b>Hint:</b> ' + c.hint : '') + (tries === 1 && c.hint ? '<br><small>One more try and Bit will offer a hint.</small>' : '');
+          } else if (unchanged) tell('', '👀 <b>That’s the starting point.</b> Now change the code. 🎯 <b>Mission:</b> ' + goalText + still());
+          else {
+            tries++; Store.trailMiss(api.id);
+            tell('retry', (slip || '🔧 <b>It ran, but the mission isn’t done yet.</b> Still missing from the output: ' + missing.map(x => '<code>' + esc(x) + '</code>').join(', ')) + (tries >= 2 && c.hint ? '<br>💡 <b>Hint:</b> ' + c.hint : '') + (tries === 1 && c.hint ? '<br><small>One more check and Bit will offer a hint.</small>' : '') + still());
             if (tries >= 4 && !api.isDone() && !api.isParked()) mission.append(h('div', {}, h('button', { class: 'btn small soft', onclick: () => { api.park('Parked for now. Come back when you’re ready! 🅿️'); mission.className = 'mission'; mission.innerHTML = '🅿️ <b>Parked.</b> It is on the “Parked for later” list in <a href="journey.html#parked">My journey</a>. It does not count as done, and you can crack it any time. 🎯 <b>Mission:</b> ' + goalText; } }, 'Park this mission for now')));
           }
-        } else if (!ok && api) { keep(false, false, ran, src); errs++; if (mission && errs >= 2 && c.hint) { mission.className = 'mission retry'; mission.innerHTML = '🐞 Errors are clues: read the <b>last line</b> of the message first.<br>💡 <b>Hint:</b> ' + c.hint; } }
-        runBtn.disabled = false;
-      } }, '▶ Run');
-      bar.append(runBtn, h('button', { onclick: () => { clearTimeout(draftTimer); draftTimer = 0; ed.value = c[lang]; out.classList.remove('show'); delete drafts[lang]; if (rec.code) delete rec.code[lang]; if (edits) storeDrafts(); } }, 'Reset code'));
+        }
+        runBtns.forEach(b => { b.disabled = false; });
+      };
+      runBtns.push(h('button', { class: 'run', onclick: () => go(false) }, '▶ Run'));
+      if (mission) runBtns.push(h('button', { class: 'check-mission', onclick: () => go(true) }, '🎯 Check mission'));
+      bar.append(...runBtns, h('button', { onclick: () => { clearTimeout(draftTimer); draftTimer = 0; ed.value = c[lang]; out.classList.remove('show'); delete drafts[lang]; if (rec.code) delete rec.code[lang]; if (rec.codeAt) delete rec.codeAt[lang]; if (edits) storeDrafts(); } }, 'Reset code'));
     } else {
       bar.append(h('button', { onclick: e => { navigator.clipboard && navigator.clipboard.writeText(ed.value); e.target.textContent = 'Copied!'; setTimeout(() => e.target.textContent = 'Copy', 1200); } }, 'Copy'));
     }
@@ -457,11 +515,32 @@
     render(body, c, api) {
       if (c.q) body.append(h('p', { class: 'prompt', html: c.q }));
       const box = h('div', { class: 'code full' });
-      const ed = editor(c.start || '', 'sql', true);
+      /* Saved apart: `pass`, the last SQL that solved it, and `draft`, what is in the editor when it differs. Neither is ever run by itself. */
+      const rec = api.state() || {}, start = c.start || '', has = v => typeof v === 'string';
+      const ed = editor(has(rec.draft) ? rec.draft : has(rec.pass) ? rec.pass : start, 'sql', true);
+      let timer = 0, other = null;
+      const saveDraft = () => {
+        clearTimeout(timer); timer = 0;
+        if (!box.isConnected) return;   /* an activity that was reset must not write its old SQL back */
+        const v = String(ed.value).slice(0, 20000), was = rec.draft;
+        if (v === (has(rec.pass) ? rec.pass : start)) delete rec.draft; else rec.draft = v;
+        if (rec.draft !== was) api.setState(rec);
+      };
+      const savePass = sql => { rec.pass = String(sql).slice(0, 20000); rec.passAt = Date.now(); delete rec.draft; api.setState(rec); saveDraft(); passBtn.hidden = false; };
+      ed.el.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(saveDraft, 400); });
+      ed.el.addEventListener('change', saveDraft);
+      window.addEventListener('pagehide', () => { if (timer) saveDraft(); });
+      /* swaps between the unfinished SQL and the version that solved it, so neither is lost */
+      const passBtn = h('button', { hidden: has(rec.pass) ? null : '', onclick: () => {
+        if (other !== null) { ed.value = other; other = null; passBtn.textContent = 'My solved SQL'; saveDraft(); return; }
+        if (ed.value === rec.pass) { toast('That is your solved SQL already.'); return; }
+        saveDraft(); other = ed.value; ed.value = rec.pass; passBtn.textContent = 'Back to my draft';
+      } }, 'My solved SQL');
       const out = h('div', { class: 'out show', style: 'background:#fff;color:var(--ink);font-family:var(--font-body)' });
       const tablesBtn = h('button', { onclick: () => run('SELECT name AS "table", sql AS "definition" FROM sqlite_master WHERE type IN (\'table\',\'view\')', true) }, 'Show tables');
-      const runBtn = h('button', { class: 'run', onclick: () => run(ed.value) }, '▶ Run SQL');
-      box.append(h('div', { class: 'bar' }, h('span', { class: 'lang sql' }, 'SQL'), h('span', { class: 'sp' }), runBtn, tablesBtn, h('button', { onclick: () => { db = null; f.className = 'feedback'; f.innerHTML = ''; out.innerHTML = '<span style="color:var(--ink-3)">Database restored to its original state. Your SQL is still in the editor.</span>'; } }, 'Reset DB')), ed.el, out);
+      const runBtn = h('button', { class: 'run', onclick: () => { saveDraft(); run(ed.value); } }, '▶ Run SQL');
+      box.append(h('div', { class: 'bar' }, h('span', { class: 'lang sql' }, 'SQL'), h('span', { class: 'sp' }), runBtn, tablesBtn, h('button', { onclick: () => { db = null; f.className = 'feedback'; f.innerHTML = ''; out.innerHTML = '<span style="color:var(--ink-3)">Database restored to its original state. Your SQL is still in the editor.</span>'; } }, 'Reset DB'), passBtn, h('button', { onclick: () => { ed.value = start; saveDraft(); } }, 'Starter SQL')), ed.el, out);
+      if (has(rec.draft) || has(rec.pass)) out.innerHTML = '<span style="color:var(--ink-3)">Your saved SQL is back. The database is freshly set up, and nothing has been run on it yet.</span>';
       body.append(box);
       const f = feedback(body);
       let db = null;
@@ -485,13 +564,13 @@
           const res = runAll(await getDb(), sql);
           out.innerHTML = table(res);
           if (peek) return;
-          if (!c.check) { if (res.some(r => r.values.length)) api.done(); return; }
+          if (!c.check) { if (res.some(r => r.values.length)) { savePass(sql); api.done(); } return; }
           const wrong = c.checkDb ? await dbSlip() : await querySlip(sql, res);
           if (wrong) say(f, false, wrong);
-          else { say(f, true, '✅ ' + (c.why || 'Your query returns exactly the right rows!')); api.done('Query cracked! 🗝️'); }
+          else { say(f, true, '✅ ' + (c.why || 'Your query returns exactly the right rows!')); savePass(sql); api.done('Query cracked! 🗝️'); }
         } catch (e) {
-          const twice = /UNIQUE constraint failed/.test(e.message);
-          out.innerHTML = `<span style="color:var(--bad)">⚠️ ${esc(e.message)}</span><br><small>${twice ? 'A row with that key is already in the table, perhaps from an earlier run. Press <b>Reset DB</b> to put the original data back (your SQL stays), then run again.' : 'SQL errors are clues: check spelling of table/column names, commas, and quotes around text.'}</small>`;
+          const twice = /UNIQUE constraint failed/.test(e.message), there = /already exists/.test(e.message);
+          out.innerHTML = `<span style="color:var(--bad)">⚠️ ${esc(e.message)}</span><br><small>${twice ? 'A row with that key is already in the table, perhaps from an earlier run. Press <b>Reset DB</b> to put the original data back (your SQL stays), then run again.' : there ? 'It was made by an earlier run. Press <b>Reset DB</b> to start from the original database (your SQL stays), then run again.' : 'SQL errors are clues: check spelling of table/column names, commas, and quotes around text.'}</small>`;
           api.wisdom('Common SQL slips: missing commas between columns, text values need single quotes, and table/column names must match exactly.');
         }
       }
@@ -509,7 +588,10 @@
         if (!c.more) return '';
         /* the same query on a bigger library: catches answers typed in by hand and conditions that made no difference the first time */
         let again;
-        try { again = rowsOf(runAll(await fresh((c.setup || '') + c.more), sql)); } catch (e) { return ''; }   /* it leans on something the learner made earlier, such as a view */
+        try { again = rowsOf(runAll(await fresh((c.setup || '') + c.more), sql)); } catch (e) {
+          /* it leans on something made in an earlier run, such as a table of typed-in answers or a view: no credit until it stands alone */
+          return '📚 Right for this library, but Bit could not repeat it on a bigger one: <code>' + esc(e.message) + '</code>. Your query has to work by itself, using only the library’s own tables. If it needs a view, create the view in the same script.';
+        }
         const wantAgain = rowsOf((await fresh((c.setup || '') + c.more)).exec(c.check));
         return sameRows(again, wantAgain) && sameOrder(again, wantAgain) ? '' : '📚 Right for this library! Then Bit tried your query on a bigger library, and it gave the wrong rows. Is a condition missing, or an answer typed in by hand? ' + tip;
       }
