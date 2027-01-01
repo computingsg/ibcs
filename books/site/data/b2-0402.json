@@ -9,6 +9,10 @@
  "title": "Linear and binary search",
  "level": "SL and HL",
  "pages": 8,
+ "at": [
+  10,
+  17
+ ],
  "goals": [
   "write a linear search and a binary search",
   "trace either one by hand, with a row for each read",
@@ -161,7 +165,7 @@
    "land": 1,
    "form": "Compare",
    "marks": 4,
-   "page": 2,
+   "page": 11,
    "can": [
     3
    ],
@@ -297,7 +301,7 @@
    "land": 1,
    "form": "Trace",
    "marks": 4,
-   "page": 3,
+   "page": 12,
    "can": [
     1,
     2
@@ -385,6 +389,9 @@
         ]
        ]
       }
+     ],
+     "can": [
+      1
      ]
     },
     {
@@ -454,7 +461,10 @@
        ]
       }
      ],
-     "why": "At the second read the code saw 102, went right, and threw away the part that held 108."
+     "why": "At the second read the code saw 102, went right, and threw away the part that held 108.",
+     "can": [
+      2
+     ]
     },
     {
      "say": "Binary search may throw half the list away only if",
@@ -464,7 +474,10 @@
        "pt": "the items are in order. Then everything on one side of the middle is too small, or everything on the other side is too big."
       }
      ],
-     "p": "c"
+     "p": "c",
+     "can": [
+      2
+     ]
     }
    ],
    "tag": "the order of the doors",
@@ -475,7 +488,7 @@
    "land": 1,
    "form": "Sabo",
    "marks": 2,
-   "page": 3,
+   "page": 12,
    "can": [
     0
    ],
@@ -502,7 +515,7 @@
    "land": 2,
    "form": "Trace",
    "marks": 4,
-   "page": 3,
+   "page": 12,
    "can": [
     1
    ],
@@ -613,7 +626,7 @@
    "land": 2,
    "form": "Predict",
    "marks": 3,
-   "page": 4,
+   "page": 13,
    "can": [
     3
    ],
@@ -689,7 +702,7 @@
    "land": 2,
    "form": "Zhng it",
    "marks": 2,
-   "page": 4,
+   "page": 13,
    "can": [
     0,
     2
@@ -732,7 +745,10 @@
        "why": "110 is smaller than 118, so the code goes right. 118 is on the left, at index 1."
       }
      ],
-     "p": "a"
+     "p": "a",
+     "can": [
+      2
+     ]
     },
     {
      "say": "Zhng it with one character",
@@ -770,7 +786,10 @@
       }
      ],
      "p": "b",
-     "why": "`elif items[mid] > target:` in Python, and `} else if (items[mid] > target) {` in Java. The search for 118 then returns 1."
+     "why": "`elif items[mid] > target:` in Python, and `} else if (items[mid] > target) {` in Java. The search for 118 then returns 1.",
+     "can": [
+      0
+     ]
     }
    ],
    "tag": "the direction of the order",
@@ -781,7 +800,7 @@
    "land": 2,
    "form": "Predict",
    "marks": 2,
-   "page": 4,
+   "page": 13,
    "can": [
     3
    ],
@@ -824,7 +843,7 @@
    "land": 2,
    "form": "Translate",
    "marks": 4,
-   "page": 4,
+   "page": 13,
    "can": [
     0
    ],
@@ -873,7 +892,7 @@
    "land": 2,
    "form": "Gostan",
    "marks": 3,
-   "page": 4,
+   "page": 13,
    "can": [
     1
    ],
@@ -958,7 +977,7 @@
    "land": 3,
    "form": "Why like that?",
    "marks": 3,
-   "page": 5,
+   "page": 14,
    "can": [
     2
    ],
@@ -1002,7 +1021,7 @@
    "land": 3,
    "form": "Can or not?",
    "marks": 2,
-   "page": 5,
+   "page": 14,
    "can": [
     2
    ],
@@ -1038,7 +1057,7 @@
          ]
         }
        ],
-       "why": "Binary search on 60 stalls in order needs at most 6 reads."
+       "why": "Binary search on 60 numbers in order needs at most 6 reads. With no gaps in the numbers you would need none: 58 is the 29th even number, so you could count your way straight to the stall."
       }
      ]
     }
@@ -1051,7 +1070,7 @@
    "land": 3,
    "form": "Can or not?",
    "marks": 2,
-   "page": 5,
+   "page": 14,
    "can": [
     2
    ],
@@ -1083,7 +1102,7 @@
    "land": 3,
    "form": "Like that also can?",
    "marks": 2,
-   "page": 5,
+   "page": 14,
    "can": [
     2
    ],
@@ -1132,7 +1151,7 @@
    "land": 4,
    "form": "Exam style",
    "marks": 10,
-   "page": 6,
+   "page": 15,
    "can": [
     0,
     1,
@@ -1181,6 +1200,9 @@
        "t": "p",
        "x": "In Java the head is `static int seatOf(int[] numbers, int target)`, and the rest follows the binary search of the worked example."
       }
+     ],
+     "can": [
+      0
      ]
     },
     {
@@ -1298,7 +1320,10 @@
        "x": "That is the trace when `mid` is rounded down, as in the worked example. If your function rounds `mid` up, or starts with `high` at 8, one past the end, it reads index 4 first and finds 2996 at once. Both are right searches."
       }
      ],
-     "rule": "One mark for the trace of your own function, and one for the value that it returns."
+     "rule": "One mark for the trace of your own function, and one for the value that it returns.",
+     "can": [
+      1
+     ]
     },
     {
      "say": "One change, to count the numbers below 3000",
@@ -1311,7 +1336,10 @@
        "pt": "**Why it works.** When the loop ends, every number before index `low` is below the target, and no number from `low` on is. For 3000 on this list, `low` is 5."
       }
      ],
-     "p": "c"
+     "p": "c",
+     "can": [
+      0
+     ]
     },
     {
      "say": "Should the list of 240 be sorted first?",
@@ -1324,7 +1352,10 @@
        "pt": "**The judgement.** Do not sort for one search. Sorting pays when the same list is searched many times."
       }
      ],
-     "p": "d"
+     "p": "d",
+     "can": [
+      3
+     ]
     }
    ]
   }
@@ -1334,7 +1365,7 @@
    "door": 1,
    "form": "Why like that?",
    "marks": 1,
-   "page": 7,
+   "page": 16,
    "parts": [
     {
      "say": "A corridor of 1,000,000 doors",
@@ -1364,7 +1395,7 @@
    "door": 3,
    "form": "Sabo",
    "marks": 3,
-   "page": 7,
+   "page": 16,
    "parts": [
     {
      "say": "Five tests for `seat_of`, each for a different reason",
@@ -1437,7 +1468,7 @@
    "door": 5,
    "form": "Can or not?",
    "marks": 2,
-   "page": 7,
+   "page": 16,
    "parts": [
     {
      "say": "The longest log that still keeps the promise",
@@ -1504,7 +1535,7 @@
    "door": 6,
    "form": "Like that also can?",
    "marks": 2,
-   "page": 7,
+   "page": 16,
    "parts": [
     {
      "say": "Keep the fast search and give everyone a turn at the top",
@@ -1524,7 +1555,7 @@
    "door": 7,
    "form": "Why like that?",
    "marks": 1,
-   "page": 7,
+   "page": 16,
    "parts": [
     {
      "say": "Why nobody met the bug for nine years",
@@ -1572,7 +1603,7 @@
    "from": "B2.4.1",
    "label": "#04-01 · Big O",
    "marks": 2,
-   "page": 8,
+   "page": 17,
    "parts": [
     {
      "say": "What O(n) and O(log n) mean when n doubles",
@@ -1592,7 +1623,7 @@
    "from": "B2.4.3",
    "label": "#04-03 · Bubble sort",
    "marks": 2,
-   "page": 8,
+   "page": 17,
    "parts": [
     {
      "say": "The price of sorting 1,000 requests with bubble sort",
@@ -1630,7 +1661,7 @@
    "from": "A3",
    "label": "Blk A3 · Databases",
    "marks": 1,
-   "page": 8,
+   "page": 17,
    "parts": [
     {
      "say": "Why an index makes a search fast",
@@ -1647,7 +1678,7 @@
    "from": "B4",
    "label": "Blk B4 · HL only",
    "marks": 0,
-   "page": 8,
+   "page": 17,
    "parts": [],
    "hl": true
   }

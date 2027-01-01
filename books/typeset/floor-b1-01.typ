@@ -8,7 +8,7 @@
 #import "flats/b1-0104.typ" as f4
 #import "parties/b1-01.typ" as party
 // No flat of this floor and no page of its party prints code, so the foot and the cover say so.
-#show: pages-of.with(foot: [Blk B1, floor 01#sep;no code], title: "Blk B1, floor 01: Approaches", bound: true)
+#show: pages-of.with(foot: [Blk B1, floor 01#sep;no code], title: "Blk B1, floor 01: Approaches", bound: true, edition: "blk-b1-floor-01")
 #let c = blocks.B1
 #let small-print = [Written for the IB Diploma Programme computer science course, first assessment 2027. This work has been developed independently from and is not endorsed by the International Baccalaureate (IB). Text and pictures: CC BY-NC-SA 4.0, computing.sg. People and data are invented.]
 
@@ -80,7 +80,7 @@
   gecko: (139mm, 9.4mm, 104deg), languages: none,
   notice-body: [*To the resident who wrote “LIFT TOO SLOW” on the wall:* slow by how many seconds, on which floor, at what time of day? Bring us a number, and we will bring a technician.],
   facts: (([#practice pages], [of practice, with room to write]), ([SL and HL], [every flat is for both]), ([Checked], [each number is worked out by a program])),
-  small: [Booklet for Blk B1, floor 01, 31 December 2026. #small-print])
+  small: [Booklet for Blk B1, floor 01, #dated("blk-b1-floor-01"). #small-print])
 
 #pagebreak()
 #block-opener("B1",
@@ -89,7 +89,7 @@
   what-for: [Blk B1 is where you think before you write code. You state a problem so that it can be checked, cut it into parts, leave out what does not matter, and write steps that need no asking. The programs come in Blk B2.],
   lift: [This lift takes #f1.D.lift.persons persons or #f1.D.lift.limit kg. It does not take “a few friends” or “not too heavy”. To say a thing so that it can be checked, ask at \#01-01.],
   here: here, gecko: (72mm, 1.9mm, 95deg),
-  small: [Booklet for Blk B1, floor 01, 31 December 2026. #small-print])
+  small: [Booklet for Blk B1, floor 01, #dated("blk-b1-floor-01"). #small-print])
 
 #pagebreak()
 // the words that this floor uses and the estate's list does not have
@@ -127,4 +127,4 @@
   intro: [The whole of floor 01 in Blk B1: four flats, the block party that mixes them, and a key plan for each.],
   checks: [These pages print no code. Every count, total, time, table and trace on them was worked out by a program from the scenario that the page gives, and a program walks every flowchart box by box for each input on the page. The programs are in the folder `code` of the book's repository. A second run works out every answer that can be counted or traced, and checks that the pages do not give it away.],
   facts: [Each key plan names the sources of the facts on its pages. The estate, its trolleys and reports, the bill, the household and its boxes, the report page, the poll on the paint, the movie night and its log are invented.],
-  made: [Typeset with Typst on 31 December 2026.])
+  made: [Typeset with Typst on #dated("blk-b1-floor-01").])

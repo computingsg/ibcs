@@ -32,7 +32,8 @@
 // ---------- the page ----------
 // bound: the pages are printed on both sides and bound at the left, so a left-hand page (an even one)
 // has its page number and its thumb tab at its outer edge, the left one.
-#let pages-of(foot: none, title: none, bound: false, doc) = {
+// edition: the name of the PDF in booklets/editions.json. Its date stands at the foot of every page.
+#let pages-of(foot: none, title: none, bound: false, edition: none, doc) = {
   set document(title: if title == none { book } else { book + ": " + title }, author: "computing.sg")
   set text(font: "Fira Sans", size: 10.2pt, fill: ink, lang: "en", region: "SG", hyphenate: false)
   set par(leading: 0.62em, spacing: 0.82em, justify: false)
@@ -62,7 +63,7 @@
       // a cover has no foot
       let h0 = head-here()
       if h0 == none or not h0.at("cover", default: false) {
-        let words = cond([#book#if foot != none [#sep#foot]], weight: 500, size: 7.4pt, fill: soft-ink, track: 0.05em)
+        let words = cond([#book#if foot != none [#sep#foot]#if edition != none [#sep#dated(edition)]], weight: 500, size: 7.4pt, fill: soft-ink, track: 0.05em)
         let number = lift(counter(page).display())
         if bound and calc.even(here().page()) {
           grid(columns: (auto, 1fr), align: (left + horizon, right + horizon), number, words)
@@ -84,6 +85,7 @@
     },
   )
   doc
+  [#metadata(none)<last-page>]   // the site shows how many pages a booklet has
 }
 
 // the end of a page of a flat: a record of how far down the page the content reaches, then the break
@@ -199,7 +201,7 @@
   let title-block() = {
     let pl = plate(no, size: 26pt)
     grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + horizon, left + horizon),
-      [#head(here-head)#plan-here((t: "flat", code: code, pages: f.pages))#pl],
+      [#head(here-head)#bookmark(1, no + " " + f.title)#plan-here((t: "flat", code: code, pages: f.pages))#pl],
       {
         cond([BLK #f.block#sep;FLOOR #two-digit(f.floor)#sep#upper(floor-name)], weight: 600, size: 7.8pt, fill: c.deep, track: 0.1em)
         v(-7pt)
@@ -225,7 +227,7 @@
     sec([After this flat], [you can])
     list(..map.goals.map(tx))
   }
-  let qr-box() = block(width: 100%, stroke: 0.8pt + ink, radius: 3pt, inset: (x: 7pt, y: 6pt), {
+  let qr-box() = site-page(code, block(width: 100%, stroke: 0.8pt + ink, radius: 3pt, inset: (x: 7pt, y: 6pt), {
     cond([ANSWERS AND MORE PRACTICE], weight: 700, size: 7pt, track: 0.07em)
     v(-4pt)
     grid(columns: (auto, 1fr), column-gutter: 3.5mm, align: (left + horizon, left + horizon),
@@ -236,7 +238,7 @@
         linebreak()
         text(size: 8pt)[door code #text(font: "Fira Mono", weight: 700, size: 7.8pt, f.door)]
       })
-  })
+  }))
   // "Before you knock": the flats that this one builds on, each with a short name
   let knock(before, story) = {
     assert(before.map(x => x.at(0)) == map.before, message: code + ": the flats in Before you knock differ from the plan")
@@ -340,7 +342,7 @@
     let nodot = box(width: 2.5mm, height: 2.5mm, radius: 50%, stroke: 0.4pt + rule-grey)
     blk.update(f.block)
     grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + horizon, left + horizon),
-      [#head((block: f.block, tile: "BLK " + f.block, left: ("TEACHER’S GUIDE",), code: no, title: "Key plan", tab: true))#plan-here((t: "key", code: code))#plate([KEY PLAN], size: 26pt)],
+      [#head((block: f.block, tile: "BLK " + f.block, left: ("TEACHER’S GUIDE",), code: no, title: "Key plan", tab: true))#key-bookmark(no + " " + f.title)#plan-here((t: "key", code: code))#plate([KEY PLAN], size: 26pt)],
       {
         cond([FOR TEACHERS#sep;BLK #f.block #no#sep#upper(f.title)], weight: 600, size: 7.8pt, fill: c.deep, track: 0.1em)
         v(-7pt)
@@ -461,7 +463,7 @@
   }
   let title-block() = {
     grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + horizon, left + horizon),
-      [#head(here-head)#plan-here((t: "party", code: code, pages: p.pages))#plate([PARTY], size: 26pt)],
+      [#head(here-head)#bookmark(1, "Block party: " + p.title)#plan-here((t: "party", code: code, pages: p.pages))#plate([PARTY], size: 26pt)],
       {
         cond(if whole [BLK #block-id#sep#upper(b.title)#sep;FLOORS #units.first().head TO #units.last().head#sep;THE MIXED REVIEW] else [BLK #block-id#sep;FLOOR #two-digit(floor)#sep#upper(floor-name)#sep;THE MIXED REVIEW], weight: 600, size: 7.8pt, fill: c.deep, track: 0.1em)
         v(-7pt)
@@ -494,7 +496,7 @@
       set par(leading: 0.4em)
       text(font: "Fira Sans", stretch: 75%, size: 7.4pt, fill: soft-ink)[#u.short#if u.hl and not hl-paper [ #hl-tag]]
     }))
-  let qr(width: 13.5mm) = image("art/qr-" + file + ".svg", width: width, alt: "QR code that opens the answers of this block party")
+  let qr(width: 13.5mm) = site-page(code, image("art/qr-" + file + ".svg", width: width, alt: "QR code that opens the answers of this block party"))
   // the first flat of the next floor up
   let up = flat-list.find(x => x.block == block-id and x.floor == floor + 1 and x.flat == 1)
   // above the top floor of a block stands the next block of the estate
@@ -510,7 +512,7 @@
     let lines = (x, y) => (bottom: 0.5pt + rule-grey, top: if y == 0 { 0.8pt + ink })
     blk.update(block-id)
     grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + horizon, left + horizon),
-      [#head((block: block-id, tile: "BLK " + block-id, left: ("TEACHER’S GUIDE",), code: "PARTY", title: "Key plan", tab: true))#plan-here((t: "key", code: code))#plate([KEY PLAN], size: 26pt)],
+      [#head((block: block-id, tile: "BLK " + block-id, left: ("TEACHER’S GUIDE",), code: "PARTY", title: "Key plan", tab: true))#key-bookmark("Block party")#plan-here((t: "key", code: code))#plate([KEY PLAN], size: 26pt)],
       {
         cond([FOR TEACHERS#sep;BLK #block-id#sep;FLOOR #two-digit(floor)#sep#upper(floor-name)#sep;THE BLOCK PARTY], weight: 600, size: 7.8pt, fill: c.deep, track: 0.1em)
         v(-7pt)

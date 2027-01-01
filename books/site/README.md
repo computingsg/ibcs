@@ -17,6 +17,8 @@ by hand: `node books/tools/check-site.js` compares them with the plans.
 
 `index.json` lists all 112 flats as `[code, door code, title, HL only (1 or 0), pages]`, the names of the
 blocks, floors, landings, forms and doors, and what is open: `open` for flats and `parties` for block parties.
+`booklets` gives, for each floor that is open, the PDF to print: its `file`, its number of `pages` and its `date`,
+and `sample: true` when it holds sample pages and not a whole floor.
 
 A flat, such as `b2-0402.json`:
 
@@ -24,11 +26,13 @@ A flat, such as `b2-0402.json`:
 | --- | --- |
 | `code`, `door`, `block`, `floor`, `flat`, `title`, `level`, `pages` | Where the flat is, as in the blueprint |
 | `goals`, `can` | The goals of the flat and its four "I can" lines |
+| `at` | The first and the last page of the flat in its booklet, as printed at the foot of the page |
 | `marks` | The marks of the stairs, the doors and the letters, and their total |
 | `agak`, `turn`, `chute`, `relak`, `bye` | Rooms with no marks: lists of parts |
-| `stairs` | The questions: `q`, `land` (1 to 4), `form`, `tag` and `keeps` (what changes and what stays), `marks`, `page`, `can` (which "I can" lines it serves) and `parts` |
+| `stairs` | The questions: `q`, `land` (1 to 4), `form`, `tag` and `keeps` (what changes and what stays), `marks`, `page` (in the booklet), `can` (which "I can" lines it tests) and `parts`. When the question tests more than one line, each part has a `can` of its own, and the marks of a part count only for the lines that it tests |
 | `doors`, `letters` | Knock next door and Letterbox, each with `marks`, `page` and `parts` |
 | `next` | The next flat, or the floor's block party after its last flat |
+| `sl` | On the last flat that SL learns, when flats for HL only follow it: the block party where SL goes next (`code`), and the questions there that are for SL (`from` and `to`) |
 
 A block party, such as `b2-04.json`, has `questions` in place of the rooms. Each has `from` (the flats it draws
 on) and `hl` when it is for HL only. `boxes` gives what the boxes with a thick edge add up to, as printed.
@@ -172,6 +176,8 @@ node books/tools/test-site.js B2.4 keys     # only the block party and the keybo
 node books/tools/test-site.js fresh labs    # only the fresh questions and the labs
 node books/tools/test-site.js uml           # the class boxes, objects, arrows and diagrams of several classes of uml.js, light and dark, at 900, 390, 360 and 320 px
 node books/tools/test-site.js phone         # every page at the width of a phone, before any marking: nothing is wider than the screen
+node books/tools/test-site.js cases         # the answers in tools/cases.json, typed one by one: each must be taken or turned down as the file says
+node books/tools/test-site.js goals B2.4.2  # the "I can" rows when one blank of each question is right only at the second check, and when that is so in one question of three
 SSBD_LIVE=https://computing.sg/ibcs/books/ node books/tools/test-site.js fresh B2.2.2   # the same test on the live pages
 ```
 

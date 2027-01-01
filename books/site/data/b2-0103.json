@@ -9,6 +9,10 @@
  "title": "Handling exceptions",
  "level": "SL and HL",
  "pages": 6,
+ "at": [
+  16,
+  21
+ ],
  "goals": [
   "spot where a program can fail: its inputs, its resources, its logic",
   "say which lines run when an exception is raised, handled or not",
@@ -166,7 +170,7 @@
    "land": 1,
    "form": "Predict",
    "marks": 3,
-   "page": 2,
+   "page": 17,
    "can": [
     0
    ],
@@ -337,7 +341,7 @@
    "land": 1,
    "form": "Compare",
    "marks": 3,
-   "page": 2,
+   "page": 17,
    "can": [
     0
    ],
@@ -485,7 +489,7 @@
    "land": 1,
    "form": "Trace",
    "marks": 3,
-   "page": 2,
+   "page": 17,
    "can": [
     1
    ],
@@ -727,7 +731,7 @@
    "land": 2,
    "form": "Predict",
    "marks": 3,
-   "page": 3,
+   "page": 18,
    "can": [
     1,
     3
@@ -765,7 +769,10 @@
        ]
       }
      ],
-     "p": "a"
+     "p": "a",
+     "can": [
+      1
+     ]
     },
     {
      "say": "Lines of the file that are never read",
@@ -792,7 +799,10 @@
       }
      ],
      "p": "b",
-     "why": "The empty line, `ten` and `6` are never reached."
+     "why": "The empty line, `ten` and `6` are never reached.",
+     "can": [
+      1
+     ]
     },
     {
      "say": "When this place for the `try` is the better one",
@@ -802,7 +812,10 @@
        "pt": "When one bad line means that the whole file cannot be trusted: all or nothing. Then no total at all is better than a total with holes in it. It also fits when the later lines depend on the bad one."
       }
      ],
-     "p": "c"
+     "p": "c",
+     "can": [
+      3
+     ]
     }
    ],
    "tag": "where the `try` stands",
@@ -813,7 +826,7 @@
    "land": 2,
    "form": "Sabo",
    "marks": 3,
-   "page": 3,
+   "page": 18,
    "can": [
     1
    ],
@@ -912,7 +925,7 @@
    "land": 2,
    "form": "Translate",
    "marks": 3,
-   "page": 3,
+   "page": 18,
    "can": [
     2
    ],
@@ -1044,7 +1057,7 @@
    "land": 2,
    "form": "Why like that?",
    "marks": 3,
-   "page": 3,
+   "page": 18,
    "can": [
     3
    ],
@@ -1124,7 +1137,7 @@
    "land": 3,
    "form": "Trace",
    "marks": 3,
-   "page": 4,
+   "page": 19,
    "can": [
     1
    ],
@@ -1303,7 +1316,7 @@
    "land": 3,
    "form": "Like that also can?",
    "marks": 3,
-   "page": 4,
+   "page": 19,
    "can": [
     0,
     3
@@ -1415,7 +1428,10 @@
       }
      ],
      "p": "a",
-     "why": "Way 1 is stricter: `isdigit` says no to a space and to a minus sign. Way 2 lets `int` decide."
+     "why": "Way 1 is stricter: `isdigit` says no to a space and to a minus sign. Way 2 lets `int` decide.",
+     "can": [
+      0
+     ]
     },
     {
      "say": "The way that lets a booking for −2 people through",
@@ -1444,7 +1460,10 @@
        ]
       }
      ],
-     "p": "b"
+     "p": "b",
+     "can": [
+      3
+     ]
     }
    ],
    "tag": "the method",
@@ -1455,7 +1474,7 @@
    "land": 3,
    "form": "Gostan",
    "marks": 3,
-   "page": 4,
+   "page": 19,
    "can": [
     0
    ],
@@ -1546,7 +1565,7 @@
    "land": 4,
    "form": "Exam style",
    "marks": 9,
-   "page": 5,
+   "page": 20,
    "can": [
     0,
     1,
@@ -1606,7 +1625,10 @@
        ]
       }
      ],
-     "p": "a"
+     "p": "a",
+     "can": [
+      0
+     ]
     },
     {
      "say": "What the program prints before it stops, in order",
@@ -1684,7 +1706,10 @@
       }
      ],
      "p": "b",
-     "why": "The first call skips `eight` and returns 20 // 2 = 10. The second call skips both lines, and then divides by a `count` of 0."
+     "why": "The first call skips `eight` and returns 20 // 2 = 10. The second call skips both lines, and then divides by a `count` of 0.",
+     "can": [
+      1
+     ]
     },
     {
      "say": "The exception of the call on line 15",
@@ -1723,7 +1748,10 @@
        "pt": "**What the handler names.** Line 8 names `ValueError` only, so it would not catch this type in any case."
       }
      ],
-     "p": "c"
+     "p": "c",
+     "can": [
+      0
+     ]
     },
     {
      "say": "A change to `average`",
@@ -1736,7 +1764,10 @@
        "pt": "**Where, and what then.** Before line 10, and the function returns 0."
       }
      ],
-     "p": "d"
+     "p": "d",
+     "can": [
+      2
+     ]
     }
    ]
   }
@@ -1746,7 +1777,7 @@
    "door": 3,
    "form": "Sabo",
    "marks": 2,
-   "page": 5,
+   "page": 20,
    "parts": [
     {
      "say": "An empty file: `lines = []`",
@@ -1798,7 +1829,7 @@
    "door": 4,
    "form": "Zhng it",
    "marks": 2,
-   "page": 5,
+   "page": 20,
    "parts": [
     {
      "say": "Does the program work for the boy?",
@@ -1819,7 +1850,7 @@
    "door": 5,
    "form": "Can or not?",
    "marks": 2,
-   "page": 6,
+   "page": 21,
    "parts": [
     {
      "say": "5,000 bookings, and about 1 line in 100 cannot be read",
@@ -1894,7 +1925,7 @@
    "from": "A1.3.4",
    "label": "Blk A1 #03-04 · Interrupts",
    "marks": 1,
-   "page": 6,
+   "page": 21,
    "parts": [
     {
      "say": "One way in which an interrupt and an exception differ",
@@ -1911,7 +1942,7 @@
    "from": "B2.1.1",
    "label": "#01-01 · Data types",
    "marks": 1,
-   "page": 6,
+   "page": 21,
    "parts": [
     {
      "say": "The function that reads `\"20.50\"`",
@@ -1957,7 +1988,7 @@
    "from": "B2.1.2",
    "label": "#01-02 · Strings",
    "marks": 1,
-   "page": 6,
+   "page": 21,
    "parts": [
     {
      "say": "One line that takes the `$` off",
@@ -2008,7 +2039,7 @@
    "from": "B2.5.1",
    "label": "#05-01 · Files",
    "marks": 0,
-   "page": 6,
+   "page": 21,
    "parts": []
   }
  ]

@@ -344,7 +344,8 @@ When all four ticks are in the last column, the flat is yours.
     sec([Lobang], [exam tips])
     [- "State the list after each pass" means the whole list, once for every pass, also when nothing moved.
      - A pass is one whole walk. In a trace, do not stop a pass at its first swap.
-     - To compare the two sorts, give numbers: both make #box[n(n − 1) ÷ 2] comparisons, selection sort makes at most n − 1 swaps, and only bubble sort can be made to stop early.]
+     - To compare the two sorts, give numbers: both make #box[n(n − 1) ÷ 2] comparisons, and selection sort makes at most n − 1 swaps.
+     - A whole pass of bubble sort with no swap proves that the list is in order, so it can stop. A pass of selection sort with no swap proves nothing: try 1, 3, 2.]
   },
   {
     v(9mm)

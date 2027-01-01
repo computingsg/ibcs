@@ -1,0 +1,1329 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A1.3.4",
+ "door": "A1-0304",
+ "block": "A1",
+ "floor": 3,
+ "flat": 4,
+ "title": "Polling or interrupts?",
+ "level": "SL and HL",
+ "pages": 4,
+ "at": [
+  1,
+  4
+ ],
+ "goals": [
+  "describe how a CPU polls a device, and how a device interrupts a CPU",
+  "count what each method costs in checks, in waiting and in battery",
+  "say which way each of six factors pushes the choice",
+  "evaluate the choice for a device that you have not seen before"
+ ],
+ "can": [
+  "describe both methods",
+  "count what each one costs",
+  "say how each factor pushes",
+  "evaluate a choice"
+ ],
+ "marks": {
+  "stairs": 25,
+  "doors": 6,
+  "letters": 3,
+  "flat": 34
+ },
+ "next": "A1.3.5",
+ "agak": [
+  {
+   "say": "The longest wait outside",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 5,
+       "u": "minutes",
+       "d": "just under 5",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "Your friend may arrive just after you close the door. Then the next trip is almost 5 minutes away."
+  },
+  {
+   "say": "Checks that find no new visitor",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 863994,
+       "u": "checks",
+       "d": "863,994",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "10 checks × 60 × 60 × 24 = 864,000 checks in a day, and only 6 of them find somebody new."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Your friend arrives at minute 41",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "seen at minute",
+       "a": 45,
+       "t": [
+        {
+         "v": 41,
+         "say": "The bell is broken. At which trip do you find your friend?"
+        },
+        {
+         "v": 40,
+         "say": "At minute 40 nobody was there yet."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "minutes outside",
+       "a": 4,
+       "t": [
+        {
+         "v": 5,
+         "say": "Your friend did not arrive just after a trip. Count from minute 41."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "trips so far",
+       "a": 9,
+       "t": [
+        {
+         "v": 8,
+         "say": "Count the trip at which you find your friend as well."
+        },
+        {
+         "v": 12,
+         "say": "That is every trip of the hour. Stop at the one that finds your friend."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "trips for nobody",
+       "a": 8,
+       "t": [
+        {
+         "v": 9,
+         "say": "One of the nine trips finds your friend."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The trips are at minutes 5, 10, 15 and so on. The ninth, at minute 45, is the first one after minute 41."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The table for an ordinary day",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "version I: times that the CPU attends",
+         "a": 6,
+         "t": [
+          {
+           "v": 0,
+           "say": "The CPU must still chime for each visitor."
+          },
+          {
+           "v": 864000,
+           "say": "Version I does not look at the button. It acts only when a press signals it."
+          },
+          {
+           "v": 1,
+           "say": "Each press sends its own signal. How many visitors press?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "version P: how many find nothing new",
+         "a": 863994,
+         "t": [
+          {
+           "v": 864000,
+           "say": "Some of the checks do find a new press. How many visitors came?"
+          },
+          {
+           "v": 6,
+           "say": "Those are the checks that find a visitor."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "version I: how many find nothing new",
+         "a": 0,
+         "t": [
+          {
+           "v": 6,
+           "say": "A signal comes only when somebody presses. Did any of them come for nothing?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "version P: longest wait",
+         "a": 0.1,
+         "u": "s",
+         "t": [
+          {
+           "v": 10,
+           "say": "That is the number of checks in a second. How long is it from one check to the next?"
+          },
+          {
+           "v": 0.3,
+           "say": "That is how long the button is held. How long is it from one check to the next?"
+          },
+          {
+           "v": 0.05,
+           "say": "That is the wait on average. Think of a press just after a check."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "version I: longest wait",
+         "o": [
+          "almost none",
+          "the same as version P",
+          "until the button is let go"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Version I has no gap between checks, because it has no checks."
+          },
+          {
+           "v": 2,
+           "say": "The signal is sent when the press begins."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "version P: CPU time in each second",
+         "a": 250,
+         "u": "millionths of a second",
+         "t": [
+          {
+           "v": 25,
+           "say": "That is one check. How many checks are there in a second?"
+          },
+          {
+           "v": 0.00025,
+           "say": "That is right in seconds. Type it in millionths of a second."
+          },
+          {
+           "v": 0.25,
+           "say": "That is in thousandths of a second. Type it in millionths."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "version P: polling",
+        "version I: interrupt"
+       ],
+       "rows": [
+        [
+         "Times that the CPU attends to the button in a day",
+         "864,000",
+         "6"
+        ],
+        [
+         "How many of these find nothing new",
+         "863,994",
+         "0"
+        ],
+        [
+         "Longest wait from an ordinary press to the chime",
+         "0.1 s",
+         "almost none"
+        ],
+        [
+         "CPU time spent on the button in each second",
+         "250 millionths of a second",
+         "almost none"
+        ]
+       ]
+      }
+     ],
+     "why": "10 checks of 25 millionths of a second take 250 millionths."
+    }
+   ],
+   "tag": "the method",
+   "keeps": "the doorbell, the day and the six visitors"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    0,
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "How version P can miss the tap",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The tap begins and ends between two checks. The checks are 0.1 s apart and the tap lasts 0.04 s, so no check may find the button down."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The worn button: 20,000 signals a second",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "version I has left, of each second",
+         "a": [
+          "none",
+          "0",
+          "0s",
+          "0seconds",
+          "0%",
+          "zero",
+          "nothing",
+          "notime"
+         ],
+         "d": "none",
+         "t": [
+          {
+           "v": "1",
+           "say": "That is the time that the interrupts take. What is left of the second?"
+          },
+          {
+           "v": "1s",
+           "say": "That is the time that the interrupts take. What is left of the second?"
+          },
+          {
+           "v": "1second",
+           "say": "That is the time that the interrupts take. What is left of the second?"
+          },
+          {
+           "v": "all",
+           "say": "Multiply the signals by the time that one interrupt takes."
+          },
+          {
+           "v": "50",
+           "say": "That is one interrupt, in millionths of a second. There are 20,000 of them."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "does not notice: version",
+         "o": [
+          "P",
+          "I"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Every signal interrupts version I. Which version looks at the button only when it chooses to?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "20,000 × 50 millionths is 1,000,000 millionths: the whole second. Version P still makes its 10 checks and no more.",
+     "can": [
+      1,
+      2
+     ]
+    }
+   ],
+   "tag": "the press",
+   "keeps": "the doorbell and both versions",
+   "bug": true
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The table and the sentence",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "checks in a day, every 0.01 s",
+         "a": 8640000,
+         "t": [
+          {
+           "v": 86400,
+           "say": "Compare it with the checks for 0.1 s, which are printed. Is 0.01 s more often or less often?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "checks in a day, every 1 s",
+         "a": 86400,
+         "t": [
+          {
+           "v": 8640000,
+           "say": "Compare it with the checks for 0.1 s, which are printed. Is 1 s more often or less often?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "checks in a day, every 10 s",
+         "a": 8640,
+         "t": [
+          {
+           "v": 864000,
+           "say": "That is for a check every 0.1 s."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "longest wait, every 0.01 s",
+         "a": 0.01,
+         "u": "s"
+        },
+        {
+         "k": "num",
+         "l": "longest wait, every 1 s",
+         "a": 1,
+         "u": "s"
+        },
+        {
+         "k": "num",
+         "l": "longest wait, every 10 s",
+         "a": 10,
+         "u": "s"
+        },
+        {
+         "k": "pick",
+         "l": "every 0.01 s: a press of 0.3 s",
+         "o": [
+          "can be missed",
+          "is always found"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare the press with the gap: how many checks fall inside 0.3 s?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "every 1 s: a press of 0.3 s",
+         "o": [
+          "can be missed",
+          "is always found"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare the press with the gap: can it fit between two checks?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "every 10 s: a press of 0.3 s",
+         "o": [
+          "can be missed",
+          "is always found"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare the press with the gap: can it fit between two checks?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "a longer gap means ... checks",
+         "a": [
+          "fewer",
+          "less"
+         ],
+         "d": "fewer",
+         "t": [
+          {
+           "v": "more",
+           "say": "Read the first row of your table from left to right."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "and a ... wait",
+         "a": [
+          "longer",
+          "greater",
+          "bigger",
+          "larger"
+         ],
+         "d": "longer",
+         "t": [
+          {
+           "v": "shorter",
+           "say": "Read the second row of your table from left to right."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "a check every",
+        "0.01 s",
+        "0.1 s",
+        "1 s",
+        "10 s"
+       ],
+       "rows": [
+        [
+         "checks in a day",
+         "8,640,000",
+         "864,000",
+         "86,400",
+         "8,640"
+        ],
+        [
+         "longest wait, if the button is held down",
+         "0.01 s",
+         "0.1 s",
+         "1 s",
+         "10 s"
+        ],
+        [
+         "can it miss a press of 0.3 s?",
+         "no",
+         "no",
+         "yes",
+         "yes"
+        ]
+       ]
+      }
+     ],
+     "why": "There are 86,400 seconds in a day. A press of 0.3 s fits between two checks when the gap is longer than the press."
+    }
+   ],
+   "label": "Agak-agak, then count",
+   "tag": "the gap between checks",
+   "keeps": "the doorbell and the day"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 2,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The coin cell with version P",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "days",
+         "a": 100,
+         "t": [
+          {
+           "v": 600,
+           "say": "The cell pays for every check, not only for the checks that find a visitor."
+          },
+          {
+           "v": 1000,
+           "say": "Divide the checks that the cell can pay for by the checks in one day."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "86,400,000 ÷ 864,000 = 100.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The coin cell with version I",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "days",
+         "a": 7200000,
+         "t": [
+          {
+           "v": 14400000,
+           "say": "One interrupt costs as much energy as 2 checks."
+          },
+          {
+           "v": 43200000,
+           "say": "That is for one visitor a day."
+          },
+          {
+           "v": 86400000,
+           "say": "That is for one check a day."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "6 interrupts cost as much as 12 checks a day, and 86,400,000 ÷ 12 = 7,200,000.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Whether the cell can last that long, and what (b) leaves out",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "One use of energy that (b) leaves out: the little that the CPU uses while it sleeps, the chime, or the charge that a cell loses by itself.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the cell",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many years are 7,200,000 days?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "7,200,000 days are about 19,700 years. A lithium coin cell keeps its charge on a shelf for about ten years.",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "the power source",
+   "keeps": "the doorbell and the six visitors"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 2,
+   "page": 2,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The housewarming, and the presses that cost the same",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "as much energy as ... checks",
+         "a": 300,
+         "t": [
+          {
+           "v": 150,
+           "say": "One interrupt costs as much energy as 2 checks."
+          },
+          {
+           "v": 75,
+           "say": "One interrupt costs as much as 2 checks, not half a check."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "presses in a day that cost the same",
+         "a": 432000,
+         "t": [
+          {
+           "v": 864000,
+           "say": "That would be right if an interrupt cost as much as one check."
+          },
+          {
+           "v": 1728000,
+           "say": "One interrupt costs as much as 2 checks, so fewer presses are needed, not more."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "presses every second",
+         "a": 5,
+         "t": [
+          {
+           "v": 10,
+           "say": "That is the number of checks in a second. One interrupt costs as much as 2 checks."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "150 × 2 = 300. Version P makes 864,000 checks a day, and 864,000 ÷ 2 = 432,000 presses, which is 5 in every second of the day.",
+     "can": [
+      1,
+      2
+     ]
+    }
+   ],
+   "tag": "how often the button is pressed",
+   "keeps": "the coin cell and both versions"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 3,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "How the game reads its controller",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the method",
+         "o": [
+          "polling",
+          "interrupt"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Who speaks first: the game or the controller?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a press waits at most, in thousandths of a second",
+         "a": 16.7,
+         "lo": 16,
+         "hi": 17,
+         "about": true,
+         "d": "16.7, or about 17",
+         "t": [
+          {
+           "v": 60,
+           "say": "That is the number of frames in a second. How long does one frame last?"
+          },
+          {
+           "v": 1000,
+           "say": "That is a whole second. The game reads the controller 60 times in it."
+          },
+          {
+           "v": 8.3,
+           "say": "That is the wait on average. Think of a press just after a read."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "1,000 ÷ 60 = 16.7 thousandths of a second from one read to the next."
+    },
+    {
+     "say": "Why one read a frame suits the game",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "One of these: the game can use a press only when it draws the next frame, so hearing of it sooner gains nothing. The work is the same in every frame, however fast the player presses, so the frames stay steady."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "how predictable the events are",
+   "keeps": "the choice between the two methods"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 3,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "An ordinary day on the server",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "millionths of every second",
+         "a": 10000,
+         "t": [
+          {
+           "v": 5000,
+           "say": "That is the number of packets. One interrupt takes 2 millionths of a second."
+          },
+          {
+           "v": 2500,
+           "say": "Multiply the packets by the time for each. Do not divide."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "which is, in %",
+         "a": 1,
+         "u": "%",
+         "t": [
+          {
+           "v": 10,
+           "say": "A second has 1,000,000 millionths."
+          },
+          {
+           "v": 0.01,
+           "say": "That is the fraction. Type it as a percentage."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "5,000 × 2 = 10,000 millionths of a second, and 10,000 ÷ 1,000,000 is 1 %.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The flood: 600,000 packets a second",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the CPU ... still do its real work",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare the time that the interrupts need in each second with one second."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the interrupts need, in each second",
+         "a": 1200000,
+         "u": "millionths of a second",
+         "t": [
+          {
+           "v": 1.2,
+           "say": "That is right in seconds. Type it in millionths of a second."
+          },
+          {
+           "v": 300000,
+           "say": "Multiply the packets by the time for each. Do not divide."
+          },
+          {
+           "v": 600000,
+           "say": "That is the number of packets. One interrupt takes 2 millionths of a second."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "600,000 × 2 = 1,200,000 millionths, or 1.2 seconds of interrupts in every second. The CPU has no time left and still falls behind.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "What an attacker can and cannot raise when the CPU polls the card",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**No longer:** the time that the checks take. There are 1,000 checks a second, however many packets arrive. **Still:** the work on the packets that each check finds."
+      }
+     ],
+     "p": "c",
+     "why": "Linux sets a limit on that work too: each visit to the card may take only so many packets, called its budget.",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "who sends the events",
+   "keeps": "one interrupt for every event"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 6,
+   "page": 3,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "What the CPU does when the interrupt comes",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "It finishes the instruction that it is running."
+      },
+      {
+       "pt": "It saves its place: the program counter and the other registers."
+      },
+      {
+       "pt": "It runs the interrupt service routine (the handler) for the keypad, which reads the key."
+      },
+      {
+       "pt": "It loads the saved values back and carries on. Here that means going back to sleep."
+      }
+     ],
+     "p": "a",
+     "rule": "Any two of these four earn the two marks.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The lock that polls its keypad: both sides and a judgement",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**A point for polling.** One of these: it is simple to build and to test, with one loop and no handler. The longest wait is known, 0.1 s, and nobody would notice it. A stuck key cannot take more of the CPU, because the cost is fixed."
+      },
+      {
+       "pt": "**A point against it.** One of these: the CPU wakes 864,000 times a day for about 20 uses. The CPU cannot sleep for long, so the batteries run down sooner. A very quick press can fall between two checks."
+      },
+      {
+       "pt": "**A second point,** from either list."
+      },
+      {
+       "pt": "**A judgement that follows from your points.** For example: polling is a poor choice for this lock, because the uses are few, come at no fixed times, and the lock runs on batteries."
+      }
+     ],
+     "p": "b",
+     "why": "The other judgement earns the mark as well, if your own points lead to it.",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 5,
+   "form": "Compare",
+   "marks": 2,
+   "page": 4,
+   "parts": [
+    {
+     "say": "The cells of 20,000 doorbells in 1,000 days",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "version P, cells",
+         "a": 200000,
+         "t": [
+          {
+           "v": 2000000,
+           "say": "A cell lasts 100 days. How many cells does one bell need in 1,000 days?"
+          },
+          {
+           "v": 20000,
+           "say": "A cell of version P lasts 100 days. How many does one bell need in 1,000 days?"
+          },
+          {
+           "v": 10,
+           "say": "That is for one bell. The company sells 20,000."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "version I, cells",
+         "a": 20000,
+         "t": [
+          {
+           "v": 0,
+           "say": "Each bell still needs its first cell."
+          },
+          {
+           "v": 1,
+           "say": "That is for one bell. The company sells 20,000."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**A cost that is not money.** One of these: the dead cells to throw away, the time it takes to change a cell ten times, or a bell that stops without anybody knowing."
+      }
+     ],
+     "why": "20,000 bells with 10 cells each are 200,000 cells. Version I needs one cell for each bell."
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Translate",
+   "marks": 2,
+   "page": 4,
+   "parts": [
+    {
+     "say": "A pair from your own day",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**One thing that you poll.** You go and look, again and again, whether or not there is news: the bus arrival board, the rice in the pot, the letterbox downstairs."
+      },
+      {
+       "pt": "**One thing that interrupts you.** It calls you, and you stop what you are doing: an alarm, a kettle that whistles, a phone call."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 4,
+   "parts": [
+    {
+     "say": "The USB mouse: both are true",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "does the asking",
+         "o": [
+          "the USB mouse",
+          "the computer's CPU",
+          "the USB controller"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Read the second sentence of the question again."
+          },
+          {
+           "v": 0,
+           "say": "A USB mouse never speaks first."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "is told only when there is news",
+         "o": [
+          "the USB mouse",
+          "the computer's CPU",
+          "the USB controller"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Which of the three gets on with its own work until it hears something?"
+          },
+          {
+           "v": 0,
+           "say": "The news comes from the mouse. Who is it for?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The USB controller polls the mouse. When there is news, the controller interrupts the CPU. So the mouse is polled and the CPU is interrupted."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "Interrupts are always better than polling.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Neither is always better: it depends on the device, for example on how often events come and on the power source."
+    }
+   ]
+  },
+  {
+   "say": "With polling, no event is ever missed.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A short event can fall between two checks and be missed."
+    }
+   ]
+  },
+  {
+   "say": "After an interrupt, the program starts again from the top.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The program carries on from where it stopped, because the CPU saved its place."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.3.2",
+   "label": "#03-02 · What an operating system does all day",
+   "marks": 2,
+   "page": 4,
+   "parts": [
+    {
+     "say": "The disk is slow: what happens to the CPU, and how the news comes",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The operating system gives the CPU to another program while the first one waits."
+      },
+      {
+       "pt": "The disk sends an interrupt when the file is ready."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.3.3",
+   "label": "Blk B2 #03-03 · Loops",
+   "marks": 1,
+   "page": 4,
+   "parts": [
+    {
+     "say": "The loop that sleeps for 0.1 seconds",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the loop is version",
+         "o": [
+          "P",
+          "I"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Nothing signals this loop. It looks at the button by itself."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "what sets the longest wait",
+         "o": [
+          "the question about the button",
+          "the ring",
+          "the sleep"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That takes almost no time. Where does the loop spend its time?"
+          },
+          {
+           "v": 1,
+           "say": "The ring comes after the wait is over. Where does the loop spend its time?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The loop asks, then sleeps, then asks again: that is polling, with a gap of 0.1 seconds."
+    }
+   ]
+  }
+ ]
+}

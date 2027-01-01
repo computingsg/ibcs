@@ -3,8 +3,17 @@
 // ../code/make_a1_0304_data.py writes after checking them against ../code/doorbell_model.py.
 // gen/estate.json comes from ../tools/check.js. Answers are not kept here.
 #import "theme.typ": *
+#import "theme.typ" as th
+#import "flat.typ": plan, plan-here, page-end, part
 
 #let D = json("gen/a1-0304.json")
+#let code = "A1.3.4"
+#let map = json("/blueprint/maps/a1-0304.json")
+// as in flat.typ: each landing, question, door and letter leaves a record for tools/check-pages.js
+#let landing(n, ..rest) = [#plan((t: "land", n: n))#th.landing(n, ..rest)]
+#let q(n, body, m: none, ..rest) = th.q([#plan((t: "q", flat: code, q: n, marks: map.questions.at(n - 1).marks, own: m != none))#body], m: m, ..rest)
+#let door-here(n) = plan((t: "door", flat: code, door: n, marks: map.doors.find(d => d.door == n).marks))
+#let letter-here(from) = plan((t: "letter", flat: code, from: from, marks: map.letters.find(l => l.from == from).marks))
 #let E = json("gen/estate.json")
 #let A1 = E.find(b => b.id == "A1")
 #let c = blocks.A1
@@ -36,7 +45,7 @@
   },
   footer: context {
     grid(columns: (1fr, auto), align: (left + horizon, right + horizon),
-      cond([#book #h(4pt)·#h(4pt) sample pages #h(4pt)·#h(4pt) a flat of four pages, with no code], weight: 500, size: 7.4pt, fill: soft-ink, track: 0.05em),
+      cond([#book #h(4pt)·#h(4pt) sample pages #h(4pt)·#h(4pt) a flat of four pages, with no code #h(4pt)·#h(4pt) #dated("sample-flat-a1-0304")], weight: 500, size: 7.4pt, fill: soft-ink, track: 0.05em),
       lift(counter(page).display()))
   },
   background: context {
@@ -120,6 +129,8 @@
     }))
 
 // ---------------- flat, page 1
+#bookmark(1, "#03-04 Polling or interrupts?")
+#plan-here((t: "flat", code: code, pages: map.pages))
 #grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + horizon, left + horizon),
   plate([\#03-04], size: 26pt),
   {
@@ -148,7 +159,7 @@
   [(b) The tiny computer in a doorbell checks the button #D.bell.per_second times a second, all day. With #D.bell.visitors visitors, how many checks find no new visitor? #blank(w: 19mm)]
 }, {
   v(4mm)
-  block(width: 100%, stroke: 0.8pt + ink, radius: 3pt, inset: (x: 7pt, y: 6pt), {
+  site-page("A1.3.4", block(width: 100%, stroke: 0.8pt + ink, radius: 3pt, inset: (x: 7pt, y: 6pt), {
     cond([ANSWERS AND MORE PRACTICE], weight: 700, size: 7pt, track: 0.07em)
     v(-4pt)
     grid(columns: (auto, 1fr), column-gutter: 3.5mm, align: (left + horizon, left + horizon),
@@ -159,7 +170,7 @@
         linebreak()
         text(size: 8pt)[door code #text(font: "Fira Mono", weight: 700, size: 7.8pt)[A1-0304]]
       })
-  })
+  }))
   v(4.5mm)
   notice([Before you knock], turn: 0.6deg)[
     #set par(leading: 0.5em)
@@ -208,82 +219,82 @@ Seen at minute #blank(w: 11mm) #h(1fr) Minutes outside #blank(w: 11mm) #h(1fr) T
     ([Neither always wins.], [Six factors decide: how often, how predictable, the CPU's work, the power, the longest wait, and security.]),
   ).map(((a, b)) => block(width: 100%, height: 19.6mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.2pt); #set par(leading: 0.5em); *#a* #b]))
 
-#pagebreak(weak: true)
+#page-end()
 // ---------------- page 2
 #sec([Same same but different], [the stairs], note: [Each landing keeps most things the same and changes a little more.])
 #landing(1, [Spot the difference], [two cases, one difference])
-A doorbell is a small computer. This one is on a wall plug. *Version P* polls: its CPU checks the button #D.bell.per_second times a second. *Version I* uses an interrupt: the button signals the CPU when it is pressed.
-#q(f: "Compare", d: "the method", m: 3)[
+A doorbell is a small computer, here on a wall plug. *Version P* polls: its CPU checks the button #D.bell.per_second times a second and chimes at the first check that finds a new press. *Version I* uses an interrupt: the press itself signals the CPU, which answers at once. An ordinary press holds the button down for at least #D.bell.press seconds.
+#q(1, f: "Compare", d: "the method", m: 3)[
   On an ordinary day #D.bell.visitors visitors press the button. Fill in the table.
   #block(width: 100%, above: 0.7em, below: 0.3em, table(columns: (1fr, 37mm, 37mm), rows: (auto, 5.7mm, 5.7mm, 5.7mm, auto), align: (left + horizon, center + horizon, center + horizon),
     ..thead([], [version P: polling], [version I: interrupt]),
     [Times that the CPU attends to the button in a day], hand[#D.bell.checks_day], [],
     [How many of these find nothing new], [], [],
-    [Longest wait from the press to the chime], [], [],
+    [Longest wait from an ordinary press to the chime], [], [],
     [CPU time spent on the button in each second \ #text(size: 8.4pt, fill: soft-ink)[One check takes #D.bell.check_us millionths of a second.]], [], hand[almost none]))
 ]
-#q(f: "Sabo", d: "the press", bug: true)[
+#q(2, f: "Sabo", d: "the press", bug: true)[
   Sabo each version with a press that it was not built for.
   #part("a", m: 1)[A visitor taps the button for only #D.bell.tap seconds. How can version P miss this visitor altogether? #ln(1)]
   #part("b", m: 2)[A worn button sends #D.bell.worn signals a second. One interrupt takes #D.bell.interrupt_us millionths of a second, so version I has #blank(w: 16mm) of each second left for anything else. Version #blank(w: 8mm) does not notice.]
 ]
 
 #landing(2, [Change one thing], [one dial moves, the rest stay])
-#q(f: "Agak-agak, then count", d: "the gap between checks", m: 3)[
+#q(3, f: "Agak-agak, then count", d: "the gap between checks", m: 3)[
   Version P can check more often, or less often. Fill in the rest.
-  #block(width: 141mm, above: 0.7em, below: 0.7em, table(columns: (52mm, 1fr, 1fr, 1fr, 1fr), rows: (auto, 5.7mm, 5.7mm, 5.7mm), align: (left + horizon, center + horizon, center + horizon, center + horizon, center + horizon),
+  #block(width: 100%, above: 0.7em, below: 0.7em, table(columns: (72mm, 1fr, 1fr, 1fr, 1fr), rows: (auto, 5.7mm, 5.7mm, 5.7mm), align: (left + horizon, center + horizon, center + horizon, center + horizon, center + horizon),
     ..thead([a check every], ..D.gaps.map(g => [#g s])),
     [checks in a day], [], hand[#D.bell.checks_day], [], [],
-    [longest wait for the chime], [], hand[#D.bell.gap s], [], [],
+    [longest wait, if the button is held down], [], hand[#D.bell.gap s], [], [],
     [can it miss a press of #D.bell.press s?], [], hand[no], [], []))
-  A longer gap means #blank(w: 16mm) checks and a #blank(w: 16mm) wait. The designer picks the gap, so the longest wait is known in advance: this is *controlled latency*.
+  A longer gap means #blank(w: 16mm) checks and a #blank(w: 16mm) wait. The designer picks the gap, and no press that is found has waited longer than one gap: this is *controlled latency*.
 ]
-#q(f: "Can or not?", d: "the power source")[
-  The doorbell must now hang on a gate, far from any plug. Its coin cell holds enough energy for #D.cell.checks checks. A CPU that is asleep uses almost nothing.
+#q(4, f: "Can or not?", d: "the power source")[
+  The doorbell now hangs on a gate with no plug. Its coin cell has energy for #D.cell.checks checks.
   #part("a", m: 1)[Version P must wake up for every check. The cell lasts #blank(w: 14mm) days.]
-  #part("b", m: 1)[Version I sleeps until a press wakes it. An interrupt costs as much energy as #D.cell.interrupt_energy checks, so with #D.bell.visitors visitors a day the cell has enough for #blank(w: 24mm) days.]
-  #part("c", m: 1)[Can or not: version P on a coin cell? Give your reason. #ln(1)]
+  #part("b", m: 1)[Version I sleeps until a press wakes it. An interrupt costs as much energy as #D.cell.interrupt_energy checks. Count the interrupts of #D.bell.visitors visitors a day and nothing else: the cell has energy for #blank(w: 24mm) days.]
+  #part("c", m: 1)[Can the cell really last that long? Name one use of energy that (b) leaves out. #ln(1)]
 ]
-#q(f: "Gostan", d: "how often the button is pressed", m: 2)[
+#q(5, f: "Gostan", d: "how often the button is pressed", m: 2)[
   Keep the coin cell. At a housewarming, #D.cell.guests guests press the button in one day, and version I uses as much energy as #blank(w: 12mm) checks. Gostan: how many presses in a day would make the two versions cost the same? #blank(w: 19mm) #h(1mm) That is #blank(w: 8mm) every second, day and night.
 ]
 
-#pagebreak(weak: true)
+#page-end()
 // ---------------- page 3
 #landing(3, [Somewhere else], [the same idea in a new place])
-#q(f: "Why like that?", d: "how predictable the events are")[
+#q(6, f: "Why like that?", d: "how predictable the events are")[
   A game draws #D.game.frames frames a second. Just before it draws each frame, it reads the controller once: which buttons are down?
   #part("a", m: 1)[Polling or interrupt? #blank(w: 20mm) #h(2mm) A press waits at most #blank(w: 10mm) thousandths of a second.]
   #part("b", m: 1)[The game could take an interrupt for every press instead. Why does one read a frame suit it better? #ln(1)]
 ]
-#q(f: "Can or not?", d: "who sends the events")[
+#q(7, f: "Can or not?", d: "who sends the events")[
   The network card of a web server interrupts the CPU once for every packet that arrives. One interrupt takes #D.server.interrupt_us millionths of a second.
   #part("a", m: 1)[On an ordinary day #D.server.ordinary packets arrive each second. Interrupts take #blank(w: 15mm) millionths of every second, which is #blank(w: 9mm) %.]
   #part("b", m: 1)[An attacker sends #D.server.flood packets a second. Can or not: can the CPU still do its real work? Show the sum. #ln(1)]
-  #part("c", m: 1)[Anyone on the Internet can send packets. Why is "one interrupt for every packet" a security concern, when "one check every thousandth of a second" is not? #ln(1)]
+  #part("c", m: 1)[Suppose the CPU checks the card every thousandth of a second instead. Which cost can an attacker no longer raise, and which cost can an attacker still raise? #ln(1)]
 ]
 #strip-note([Like that also can])[Linux uses both. A network card begins with interrupts. When packets pour in, Linux turns the card's interrupt off and polls the card, taking many packets on each visit. When the rush is over, it goes back to interrupts. #text(size: 7.4pt, fill: soft-ink)[Source: Linux kernel documentation, NAPI.]]
 
 #landing(4, [All together now], [several things change at once, as in an exam])
-#q(f: "Exam style")[
+#q(8, f: "Exam style")[
   The digital lock on the gate of a flat runs on four AA batteries. The family uses its keypad about #D.lock.uses times a day, at no fixed times. Between uses the CPU sleeps, and a key press sends it an interrupt.
   #part("a", m: 2)[Outline what the CPU does when it receives the interrupt from the keypad. #ln(3)]
   #part("b", m: 4)[Another maker's lock uses no interrupts. Its CPU polls the keypad #D.lock.per_second times a second. Evaluate this design for the lock. #ln(7)]
 ]
 
-#pagebreak(weak: true)
+#page-end()
 // ---------------- page 4
 #sec([Knock next door], [other points of view], note: [The same choice looks different from each flat. Knock on at least one door.])
 #cdoor([\#05], [The boss], [What does it cost?])[
-  A company sells #D.boss.bells coin-cell doorbells. Version P needs a new cell every 100 days. Version I keeps its first cell for years. In #D.boss.span days, how many cells do all the doorbells use? \
+  #door-here(5)A company sells #D.boss.bells coin-cell doorbells. Version P's cells last as in question 4(a), version I's for years. In #D.boss.span days, how many cells do they use in all? \
   Version P #blank(w: 17mm) #h(3mm) Version I #blank(w: 17mm) #h(6mm) A cost of version P that is not money: #box(width: 1fr, height: 6mm, baseline: 22%, stroke: (bottom: 0.7pt + ink)) #h(2mm) #marks(2)
 ]
 #cdoor([\#08], [The new kid], [What is it like that I know?])[
-  The karung guni man, who buys old newspapers, sounds his horn as he walks through the estate. Nobody goes downstairs every ten minutes to look for him. Find a pair in your own day: one thing that you poll, and one thing that interrupts you. #h(1fr) #marks(2)
+  #door-here(8)The karung guni man, who buys old newspapers, sounds his horn as he walks through the estate. Nobody goes downstairs every ten minutes to look for him. Find a pair in your own day: one thing that you poll, and one thing that interrupts you. #h(1fr) #marks(2)
   #ln(2)
 ]
 #cdoor([\#09], [The thinker], [How do we know it is true?])[
-  Textbooks say that a mouse interrupts the CPU. Yet a USB mouse never speaks first: the computer's USB controller asks it for news, about 125 times a second. Both are true. Who does the asking, and who is told only when there is news? #h(1fr) #marks(2)
+  #door-here(9)Textbooks say that a mouse interrupts the CPU. Yet a USB mouse never speaks first: the computer's USB controller asks it for news, about 125 times a second. Both are true. Who does the asking, and who is told only when there is news? #h(1fr) #marks(2)
   #ln(2)
 ]
 
@@ -306,11 +317,11 @@ A doorbell is a small computer. This one is on a wall plug. *Version P* polls: i
   {
     sec([Letterbox], [mail from other flats])
     cletter([FROM \#03-02 #h(3pt)·#h(3pt) WHAT AN OPERATING SYSTEM DOES ALL DAY])[
-      A program asks the disk for a file, and the disk takes 5 thousandths of a second. What does the operating system do with the CPU meanwhile, and how does it learn that the file is ready? #h(1fr) #marks(2)
+      #letter-here("A1.3.2")A program asks the disk for a file, and the disk takes 5 thousandths of a second. What does the operating system do with the CPU meanwhile, and how does it learn that the file is ready? #h(1fr) #marks(2)
       #ln(2)
     ]
     cletter([FROM BLK B2 \#03-03 #h(3pt)·#h(3pt) LOOPS])[
-      "For ever: if the button is down, ring. Then sleep for 0.1 seconds." Which version of the doorbell is this loop, and which part of it sets the longest wait? #h(1fr) #marks(1)
+      #letter-here("B2.3.3")"For ever: if the button is down, ring. Then sleep for 0.1 seconds." Which version of the doorbell is this loop, and which part of it sets the longest wait? #h(1fr) #marks(1)
       #ln(1)
     ]
     v(1.5mm)
@@ -333,8 +344,11 @@ A doorbell is a small computer. This one is on a wall plug. *Version P* polls: i
 #v(1fr)
 #block(width: 100%, above: 0.8em, fill: pale, radius: 3pt, inset: (x: 9pt, y: 5pt))[#cond([NEXT DOOR ALONG], weight: 700, size: 7.4pt, fill: soft-ink, track: 0.1em) #h(5pt) #miniplate[\#03-05] #h(3pt) #text(weight: 700, size: 9.6pt)[Multitasking, resource contention and deadlock] #h(2pt) #box(fill: ink, radius: 0.8pt, inset: (x: 1.8pt, y: 1pt), baseline: 10%, text(font: "Fira Sans", stretch: 75%, weight: 700, size: 5.6pt, fill: white, "HL")) #h(1fr) #text(size: 9pt)[At SL, the block party comes next.]]
 
+#context plan((t: "end", code: code, page: here().page(), y: calc.round(here().position().y / 1mm, digits: 1)))
 #hd.update((tile: [BLK A1], left: [TEACHER'S GUIDE], code: [\#03-04], title: [Key plan], tab: true))
 #pagebreak()
+#key-bookmark("#03-04 Polling or interrupts?")
+#plan-here((t: "key", code: code))
 // ------------------------------------------------------------------ the key plan, from the teacher's guide
 #grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + horizon, left + horizon),
   plate([KEY PLAN], size: 26pt),
@@ -421,7 +435,9 @@ A doorbell is a small computer. This one is on a wall plug. *Version P* polls: i
     sec([Knock next door], [doors opened here])
     text(size: 8.7pt)[#miniplate[\#05] #miniplate[\#08] #miniplate[\#09] #h(3pt) A flat of four pages opens two or three doors. The other seven open in the other six flats of this floor.]
     sec([The numbers], [real and invented])
-    text(size: 8.7pt)[The doorbell, the lock and the server are invented, with round numbers for clean sums. A model in the folder `code` checks every sum. Two facts are real, with sources in the flat's map: a USB mouse is polled, and Linux switches between the two methods.]
+    text(size: 8.7pt)[The doorbell, the lock and the server are invented. Each press counts once, and an interrupt starts with no delay. A model in the folder `code` checks every sum. Two facts are real, with sources in the flat's map: a USB mouse is polled, and Linux switches between the two methods.]
   })
 #v(1fr)
-#text(size: 6.4pt, fill: soft-ink)[Sample pages, 30 December 2026. Written for the IB Diploma Programme computer science course, first assessment 2027. This work has been developed independently from and is not endorsed by the International Baccalaureate (IB). Text and pictures: CC BY-NC-SA 4.0, computing.sg. The devices and their numbers are invented.]
+#text(size: 6.4pt, fill: soft-ink)[Sample pages, #dated("sample-flat-a1-0304"). Written for the IB Diploma Programme computer science course, first assessment 2027. This work has been developed independently from and is not endorsed by the International Baccalaureate (IB). Text and pictures: CC BY-NC-SA 4.0, computing.sg. The devices and their numbers are invented.]
+#plan-here((t: "key-end", code: code))
+#metadata(none)<last-page>

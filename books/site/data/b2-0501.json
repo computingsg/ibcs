@@ -9,6 +9,10 @@
  "title": "Reading and writing files",
  "level": "SL and HL",
  "pages": 6,
+ "at": [
+  4,
+  9
+ ],
  "goals": [
   "open a text file to read, to write or to append, in Python and in Java",
   "read a file line by line to its end, and tell a blank line from the end",
@@ -142,7 +146,7 @@
    "land": 1,
    "form": "Predict",
    "marks": 3,
-   "page": 2,
+   "page": 5,
    "can": [
     2
    ],
@@ -368,7 +372,7 @@
    "land": 1,
    "form": "Compare",
    "marks": 3,
-   "page": 2,
+   "page": 5,
    "can": [
     0,
     2
@@ -516,7 +520,10 @@
        ]
       }
      ],
-     "rule": "One mark for programs 1 and 2, and one for programs 3 and 4."
+     "rule": "One mark for programs 1 and 2, and one for programs 3 and 4.",
+     "can": [
+      0
+     ]
     },
     {
      "say": "After program 2, a fifth program adds `hi` three times, with no line end",
@@ -547,7 +554,10 @@
       }
      ],
      "p": "b",
-     "why": "The file holds `ok`, `hi` and then `hihihi` on one line."
+     "why": "The file holds `ok`, `hi` and then `hihihi` on one line.",
+     "can": [
+      2
+     ]
     }
    ],
    "tag": "the mode",
@@ -558,7 +568,7 @@
    "land": 1,
    "form": "Sabo",
    "marks": 4,
-   "page": 2,
+   "page": 5,
    "can": [
     0
    ],
@@ -699,7 +709,7 @@
    "land": 2,
    "form": "Trace",
    "marks": 4,
-   "page": 3,
+   "page": 6,
    "can": [
     1
    ],
@@ -985,7 +995,7 @@
    "land": 2,
    "form": "Why like that?",
    "marks": 3,
-   "page": 3,
+   "page": 6,
    "can": [
     3
    ],
@@ -1064,7 +1074,28 @@
       }
      ],
      "p": "c",
-     "why": "Java says `NumberFormatException: Cannot parse null string`. In Python the count was saved only because Python closes open files when a program ends. A bot that runs all day never ends."
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "with open(\"count.txt\", \"w\") as writer:",
+        "    writer.write(str(count) + \"\\n\")"
+       ],
+       "cap": "A file that closes by itself, in Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "try (FileWriter writer = new FileWriter(\"count.txt\")) {",
+        "    writer.write(count + \"\\n\");",
+        "}"
+       ],
+       "cap": "The same in Java"
+      }
+     ],
+     "why": "Java says `NumberFormatException: Cannot parse null string`. In this run the count of the Python program did reach the file, and without a close you cannot rely on that. The lines above close the file by themselves, even when an error stops the program."
     }
    ],
    "tag": "the close",
@@ -1075,7 +1106,7 @@
    "land": 2,
    "form": "Can or not?",
    "marks": 4,
-   "page": 3,
+   "page": 6,
    "can": [
     0,
     3
@@ -1211,7 +1242,11 @@
        ]
       }
      ],
-     "rule": "One mark for the first three rows, and one for the last two."
+     "rule": "One mark for the first three rows, and one for the last two.",
+     "can": [
+      0,
+      3
+     ]
     },
     {
      "say": "After the last step",
@@ -1238,7 +1273,10 @@
       }
      ],
      "p": "b",
-     "why": "The file is empty, and no message said so."
+     "why": "The file is empty, and no message said so.",
+     "can": [
+      0
+     ]
     },
     {
      "say": "The exception for a file that is not there, in your language",
@@ -1285,7 +1323,10 @@
        ]
       }
      ],
-     "p": "c"
+     "p": "c",
+     "can": [
+      0
+     ]
     }
    ],
    "tag": "the step, and whether the file is there",
@@ -1296,7 +1337,7 @@
    "land": 3,
    "form": "Like that also can?",
    "marks": 3,
-   "page": 4,
+   "page": 7,
    "can": [
     1
    ],
@@ -1409,7 +1450,7 @@
    "land": 3,
    "form": "Zhng it",
    "marks": 4,
-   "page": 4,
+   "page": 7,
    "can": [
     1
    ],
@@ -1623,7 +1664,7 @@
    "land": 3,
    "form": "Gostan",
    "marks": 3,
-   "page": 4,
+   "page": 7,
    "can": [
     2
    ],
@@ -1737,7 +1778,7 @@
    "land": 3,
    "form": "Translate",
    "marks": 3,
-   "page": 4,
+   "page": 7,
    "can": [
     0,
     1,
@@ -1981,7 +2022,12 @@
        "stack": true
       }
      ],
-     "why": "Java may also name the type: `FileWriter writer = ...` and `String line = ...` In Python, `write` needs text: `str(count)`. In Java, `count + \"\\n\"` is text already. Capital letters count, as in a program, and a line of Java ends with its semicolon."
+     "why": "Java may also name the type: `FileWriter writer = ...` and `String line = ...` In Python, `write` needs text: `str(count)`. In Java, `count + \"\\n\"` is text already. Capital letters count, as in a program, and a line of Java ends with its semicolon.",
+     "can": [
+      0,
+      1,
+      2
+     ]
     }
    ],
    "tag": "the notation",
@@ -1992,7 +2038,7 @@
    "land": 4,
    "form": "Exam style",
    "marks": 8,
-   "page": 5,
+   "page": 8,
    "can": [
     0,
     1,
@@ -2034,7 +2080,10 @@
       }
      ],
      "p": "a",
-     "why": "Append is `\"a\"` in Python and `new FileWriter(\"late.txt\", true)` in Java."
+     "why": "Append is `\"a\"` in Python and `new FileWriter(\"late.txt\", true)` in Java.",
+     "can": [
+      0
+     ]
     },
     {
      "say": "Code that outputs the number of pupils of class 4A who were more than 10 minutes late",
@@ -2108,7 +2157,11 @@
        "cap": "Python, with `split`"
       }
      ],
-     "why": "With `>= 10` the code outputs 3 for the file shown, not 2. In Python, minutes that are compared as text stop the program with a `TypeError`. In Java, `==` in place of `equals` outputs 0: two strings with the same letters are still two objects."
+     "why": "With `>= 10` the code outputs 3 for the file shown, not 2. In Python, minutes that are compared as text stop the program with a `TypeError`. In Java, `==` in place of `equals` outputs 0: two strings with the same letters are still two objects.",
+     "can": [
+      1,
+      3
+     ]
     },
     {
      "say": "When `late.txt` is empty",
@@ -2135,7 +2188,10 @@
       }
      ],
      "p": "c",
-     "why": "The loop never runs, and the count starts at 0. If your code differs, follow it through."
+     "why": "The loop never runs, and the count starts at 0. If your code differs, follow it through.",
+     "can": [
+      1
+     ]
     }
    ]
   }
@@ -2145,7 +2201,7 @@
    "door": 3,
    "form": "Sabo",
    "marks": 2,
-   "page": 5,
+   "page": 8,
    "parts": [
     {
      "say": "Files that try to break the program of question 4",
@@ -2193,7 +2249,7 @@
    "door": 6,
    "form": "Can or not?",
    "marks": 2,
-   "page": 6,
+   "page": 9,
    "parts": [
     {
      "say": "What the times in the chat tell, and a rule for its keeper",
@@ -2214,7 +2270,7 @@
    "door": 7,
    "form": "Why like that?",
    "marks": 2,
-   "page": 6,
+   "page": 9,
    "parts": [
     {
      "say": "The bot wants line 4,000 of the chat",
@@ -2286,7 +2342,7 @@
    "from": "A1.1.7",
    "label": "Blk A1 #01-07 · Secondary storage",
    "marks": 1,
-   "page": 6,
+   "page": 9,
    "parts": [
     {
      "say": "The one that keeps what it holds when the laptop restarts",
@@ -2322,7 +2378,7 @@
    "from": "B2.1.3",
    "label": "#01-03 · Exceptions",
    "marks": 1,
-   "page": 6,
+   "page": 9,
    "parts": [
     {
      "say": "The part in which `reader.close()` must stand, so that it runs whatever happens",
@@ -2363,7 +2419,7 @@
    "from": "B2.4.2",
    "label": "#04-02 · Binary search",
    "marks": 1,
-   "page": 6,
+   "page": 9,
    "parts": [
     {
      "say": "Where the bot must put the lines before a binary search",

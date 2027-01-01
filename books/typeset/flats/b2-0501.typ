@@ -93,13 +93,13 @@ The count lives in `count.txt`, a file of one line. Each morning the bot reads t
 #sec([Die die must know], [three facts and the lines to know], note: [`name` stands for the name of a file, such as #k("\"chat.txt\"").])
 #grid(columns: (1fr, 1fr, 1fr), column-gutter: 4mm,
   ..(
-    (1, [A file is a row of characters.], [The line end, #k("\\n"), is one of them. `write` adds none by itself.]),
+    (1, [A text file is a row of characters.], [In this flat a line end is one of them, #k("\\n"). `write` adds none by itself.]),
     (2, [The mode is chosen at `open`.], [#k("\"r\"") reads from the start. #k("\"w\"") empties the file first. #k("\"a\"") writes after the end.]),
     (3, [Reading moves a place mark.], [After the last line, Python's `readline` gives #k("\"\"") and Java's `readLine` gives `null`.]),
   ).map(((n, a, b)) => block(width: 100%, height: 18.8mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.5pt); #set par(leading: 0.53em); #box(width: 4.5mm, height: 0pt, place(left + bottom, dy: 0.8mm, goal(n)))*#a* #b]))
 #block(width: 100%, above: 0.8em, below: 0.7em, {
   set text(size: 9.2pt)
-  table(columns: (47mm, 49mm, 1fr), align: left + horizon, inset: (x: 4pt, y: 2.6pt),
+  table(columns: (44mm, 53mm, 1fr), align: left + horizon, inset: (x: 4pt, y: 2.6pt),
     stroke: (x, y) => (bottom: 0.6pt + if y == 0 { ink } else { rule-grey }, top: if y == 0 { 0.6pt + ink } else { none }),
     ..thead([to say], [Python], [Java]),
     [open a file to read it], k("reader = open(name, \"r\")"), k("new BufferedReader(new FileReader(name))"),
@@ -107,7 +107,8 @@ The count lives in `count.txt`, a file of one line. Each morning the bot reads t
     [open to add at the end], k("writer = open(name, \"a\")"), k("new FileWriter(name, true)"),
     [read the next line], k("line = reader.readline()"), k("line = reader.readLine();"),
     [read all that is left], k("text = reader.read()"), [a loop of `readLine`],
-    [write text, then close], [#k("writer.write(\"ok\\n\")") #h(1.5mm) #k("writer.close()")], [the same two calls, with semicolons])
+    [write text, then close], [#k("writer.write(\"ok\\n\")") #h(1.5mm) #k("writer.close()")], [the same two calls, with semicolons],
+    [or let it close by itself], text(size: 0.94em, k("with open(name, \"w\") as writer:")), text(size: 0.94em, k("try (FileWriter writer = new FileWriter(name)) {")))
 })
 
 #sec([Same same but different], [the stairs], note: [Each landing keeps most things the same and changes a little more.])
@@ -170,7 +171,7 @@ The count lives in `count.txt`, a file of one line. Each morning the bot reads t
   #part("b", m: 1)[Where was the new count when the Java program ended? #blank(w: 50mm)]
   #part("c", m: 1)[What does the Java program do on the next morning, and why? #ln(1)]
   #v(0.4mm)
-  #small-note[On this laptop Python closed the file by itself at the end. Its own tutorial warns not to count on that.]
+  #small-note[On this laptop Python's count reached the file. Without a close you cannot rely on that: Python's own tutorial says so.]
 ]
 #Q(6, parts: true)[
   Each row is one step of a program. Python and Java agree on every row.

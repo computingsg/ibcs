@@ -63,7 +63,7 @@ Now you want flat #D.turn.target. Which doors do you read, in order? #blank(w: 1
 #v(0.3mm)
 #grid(columns: (74mm, 1fr), column-gutter: 4mm,
   listing(D.py, lang: "python", title: "Python", size: 8pt, tags: ("2": 1, "5": 2, "6": 3, "7": 4, "12": 4)),
-  listing(D.jv, lang: "java", title: "Java", size: 8pt, tags: ("2": 1, "5": 2, "6": 3, "7": 4, "14": 4)))
+  listing(D.jv, lang: "java", title: "Java: line 5 has a weakness, see question 8", size: 8pt, tags: ("2": 1, "5": 2, "6": 3, "7": 4, "14": 4)))
 
 #sec([Die die must know], [three facts to keep])
 #grid(columns: (1fr, 1fr, 1fr), column-gutter: 4mm,
@@ -184,7 +184,7 @@ Questions 4 to 9 use the 16 doors of the worked example, unless they say so.
   #part("c", m: 1)[In Java, `items[mid] < target` does not compile for text. What do you write in its place? #v(0.6mm) #code-paper(rows: 1)]
 ]
 #Q(11)[
-  At one wet market the stalls are numbered 1 to 120 along one aisle: odd numbers on the left, even numbers on the right. You are sent to stall 58 for fish. How does the layout help before any search starts? What is the most stall numbers you must read?
+  At one wet market the stalls run from 1 to 200 along one aisle: odd numbers on the left, even numbers on the right. Many have closed, so the numbers have gaps, and 60 stalls are left on each side. You are sent to stall 58 for fish. How does the layout help before any search starts? With binary search, what is the most stall numbers you must read?
   #lines(2)
 ]
 #Q(12)[
@@ -223,7 +223,7 @@ Turn one dial of the worked example and write a new question. Work out the answe
   ..thead([list], [target], [expected], [why this test])))]
 #K(5)[
   The estate office keeps its repair requests in a log, in order of flat number. A clerk reads one line a second, and the boss promises every caller an answer within 20 seconds.
-][How long can the log be for each search before the promise breaks? #lines(2)]
+][For each search, give the exact length in lines of the longest log that keeps the promise. #lines(2)]
 #K(6)[
   A sorted list makes the search fast for the computer. People still read a list from the top and stop early. In a class register sorted by name, the same pupils are always called first.
 ][Suggest a way to keep the fast search and still give everyone a turn at the top. #lines(2)]

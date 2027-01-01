@@ -9,6 +9,10 @@
  "title": "Encapsulation and information hiding",
  "level": "SL and HL",
  "pages": 6,
+ "at": [
+  28,
+  33
+ ],
  "goals": [
   "say what encapsulation is, and point to it in a class",
   "make attributes private, and say what each language then refuses",
@@ -164,7 +168,7 @@
    "land": 1,
    "form": "Predict",
    "marks": 3,
-   "page": 2,
+   "page": 29,
    "can": [
     1
    ],
@@ -323,7 +327,7 @@
    "land": 1,
    "form": "Trace",
    "marks": 4,
-   "page": 2,
+   "page": 29,
    "can": [
     2
    ],
@@ -739,7 +743,7 @@
    "land": 1,
    "form": "Compare",
    "marks": 3,
-   "page": 3,
+   "page": 30,
    "can": [
     0,
     2
@@ -1130,7 +1134,10 @@
       }
      ],
      "why": "The constructor gives the first value, so it is not asked for. It is taken as right beside `play`.",
-     "rule": "One mark for the first row and the last row, and one for the middle row."
+     "rule": "One mark for the first row and the last row, and one for the middle row.",
+     "can": [
+      0
+     ]
     },
     {
      "say": "One thing that a line outside the class still cannot do to `prizes`",
@@ -1140,7 +1147,10 @@
        "pt": "**Give it a value of its own choosing:** set it to 99, or add to it."
       }
      ],
-     "why": "The getter hands out a copy of the value, and the attribute stays private. A line outside can still call `play`, which takes one prize away under the rules of the class: that is the point."
+     "why": "The getter hands out a copy of the value, and the attribute stays private. A line outside can still call `play`, which takes one prize away under the rules of the class: that is the point.",
+     "can": [
+      2
+     ]
     }
    ],
    "tag": "the attribute",
@@ -1151,7 +1161,7 @@
    "land": 2,
    "form": "Sabo",
    "marks": 4,
-   "page": 3,
+   "page": 30,
    "can": [
     1
    ],
@@ -1359,7 +1369,7 @@
    "land": 2,
    "form": "Zhng it",
    "marks": 4,
-   "page": 3,
+   "page": 30,
    "can": [
     2
    ],
@@ -1475,7 +1485,7 @@
    "land": 2,
    "form": "Translate",
    "marks": 4,
-   "page": 3,
+   "page": 30,
    "can": [
     1
    ],
@@ -1826,7 +1836,7 @@
    "land": 2,
    "form": "Compare",
    "marks": 4,
-   "page": 4,
+   "page": 31,
    "can": [
     3
    ],
@@ -2100,7 +2110,7 @@
    "land": 3,
    "form": "Can or not?",
    "marks": 3,
-   "page": 4,
+   "page": 31,
    "can": [
     0,
     2
@@ -2518,7 +2528,10 @@
       }
      ],
      "why": "A line from outside does not help the student: in Python `book.__mark = 94` makes a new attribute and `get_mark()` still gives 49. In Java `book.mark = 94;` does not compile. The class cannot tell a parent from a student: it only limits what any caller can do.",
-     "rule": "One mark for the two rows about the mark, and one for the two rows about the signature. A row needs its tick and its method."
+     "rule": "One mark for the two rows about the mark, and one for the two rows about the signature. A row needs its tick and its method.",
+     "can": [
+      0
+     ]
     },
     {
      "say": "Why `set_signed(value)` would be a mistake",
@@ -2528,7 +2541,10 @@
        "pt": "A call `set_signed(False)` would rub a signature out, and any code could call it. With `sign()` alone, `signed` can only go from false to true: the class allows the one change that makes sense."
       }
      ],
-     "p": "b"
+     "p": "b",
+     "can": [
+      2
+     ]
     }
    ],
    "tag": "the setting",
@@ -2539,7 +2555,7 @@
    "land": 3,
    "form": "Gostan",
    "marks": 3,
-   "page": 4,
+   "page": 31,
    "can": [
     0
    ],
@@ -2698,7 +2714,7 @@
    "land": 3,
    "form": "Why like that?",
    "marks": 2,
-   "page": 4,
+   "page": 31,
    "can": [
     0,
     2
@@ -2776,7 +2792,10 @@
        ]
       }
      ],
-     "p": "a"
+     "p": "a",
+     "can": [
+      2
+     ]
     },
     {
      "say": "The real reason why `unlocked` is private",
@@ -2787,7 +2806,10 @@
       }
      ],
      "p": "b",
-     "why": "Private attributes do not make a program faster, and they hide nothing from a person who reads the code. They keep other **code** from reaching the attribute."
+     "why": "Private attributes do not make a program faster, and they hide nothing from a person who reads the code. They keep other **code** from reaching the attribute.",
+     "can": [
+      0
+     ]
     }
    ],
    "tag": "the setting",
@@ -2798,9 +2820,10 @@
    "land": 4,
    "form": "Exam style",
    "marks": 8,
-   "page": 5,
+   "page": 32,
    "can": [
     0,
+    1,
     2,
     3
    ],
@@ -2854,6 +2877,9 @@
         }
        ]
       }
+     ],
+     "can": [
+      0
      ]
     },
     {
@@ -2904,7 +2930,15 @@
       {
        "t": "p",
        "x": "A test of the good case first is as good."
+      },
+      {
+       "t": "p",
+       "x": "**One step further:** a slip of 99 letters and one 👋 has 100 characters in Python and 101 in Java. Python takes it, and Java turns it down: `length()` counts an emoji like this one as two. In Java, `slip.codePointCount(0, slip.length())` counts it as one."
       }
+     ],
+     "can": [
+      1,
+      2
      ]
     },
     {
@@ -2919,7 +2953,10 @@
       }
      ],
      "p": "c",
-     "why": "Part (a) is encapsulation and part (c) is information hiding: an answer that gives the same sentence twice earns the marks once."
+     "why": "Part (a) is encapsulation and part (c) is information hiding: an answer that gives the same sentence twice earns the marks once.",
+     "can": [
+      3
+     ]
     }
    ]
   }
@@ -2929,7 +2966,7 @@
    "door": 3,
    "form": "Sabo",
    "marks": 2,
-   "page": 5,
+   "page": 32,
    "parts": [
     {
      "say": "The line that sets the real prizes to 99, and what the getter gives then",
@@ -3038,7 +3075,7 @@
    "door": 6,
    "form": "Can or not?",
    "marks": 2,
-   "page": 6,
+   "page": 33,
    "parts": [
     {
      "say": "May a machine hide its rules from the person who pays? One reason for each side",
@@ -3059,7 +3096,7 @@
    "door": 7,
    "form": "Like that also can?",
    "marks": 2,
-   "page": 6,
+   "page": 33,
    "parts": [
     {
      "say": "Two decisions that the class `Claw` hides",
@@ -3115,7 +3152,7 @@
    "from": "B3.1.4",
    "label": "#01-04 · Objects",
    "marks": 1,
-   "page": 6,
+   "page": 33,
    "parts": [
     {
      "say": "Three coins go into `claw1`: what `claw2.get_coins()` gives",
@@ -3145,7 +3182,7 @@
    "from": "B2.2.3",
    "label": "Blk B2 #02-03 · Stacks",
    "marks": 1,
-   "page": 6,
+   "page": 33,
    "parts": [
     {
      "say": "Two names are added at the end of the list: the name that leaves at the next prize",
@@ -3193,7 +3230,7 @@
    "from": "A2.1.5",
    "label": "Blk A2 #01-05 · Layers",
    "marks": 1,
-   "page": 6,
+   "page": 33,
    "parts": [
     {
      "say": "A new cable under the road, and the same web page: the idea of this flat behind it",

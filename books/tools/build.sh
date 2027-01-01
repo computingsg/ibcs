@@ -71,10 +71,13 @@ build floor-b3-01 booklets/same-same-but-different-blk-b3-floor-01
 build floor-b3-02 booklets/same-same-but-different-blk-b3-floor-02
 
 # the pages against the plan: pages, questions, marks, doors, letters, and the block party
-node tools/check-pages.js typeset/sample.typ typeset/floor-b2-01.typ typeset/floor-b2-02.typ typeset/floor-b2-03.typ typeset/floor-b2-04.typ typeset/floor-b2-05.typ typeset/floor-b1-01.typ typeset/floor-b3-01.typ typeset/floor-b3-02.typ
+node tools/check-pages.js typeset/sample.typ typeset/sample-a1.typ typeset/floor-b2-01.typ typeset/floor-b2-02.typ typeset/floor-b2-03.typ typeset/floor-b2-04.typ typeset/floor-b2-05.typ typeset/floor-b1-01.typ typeset/floor-b3-01.typ typeset/floor-b3-02.typ
 
 # the site's marking data against the plans, and the sorts that the site runs against the printed Python
 node tools/check-site.js
 
-# Typst writes the time into each PDF. Put back the samples and booklets whose pages did not change.
-if command -v pdftoppm >/dev/null && python3 -c "import PIL" 2>/dev/null; then python3 tools/keep-unchanged.py; fi
+# Typst writes the time into each PDF. Put back the PDFs whose pages did not change, and give the others today's date.
+if command -v pdftoppm >/dev/null && python3 -c "import PIL, pypdf" 2>/dev/null; then python3 tools/editions.py; fi
+
+# every bookmark, door code, line of a cover and date in the PDFs, against the site's data
+if python3 -c "import pypdf" 2>/dev/null; then python3 tools/check-links.py; fi

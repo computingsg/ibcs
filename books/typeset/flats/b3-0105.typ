@@ -274,7 +274,7 @@
 #land(4)
 #Q(11, parts: true)[
   #grid(columns: (1fr, auto), column-gutter: 6mm, align: (left + top, left + top),
-    [The estate's office keeps a suggestion box. Residents post slips of paper through its slot. Anybody may ask how many slips are in the box, and only the office may read them. The class `SuggestionBox` models the box. `slips` is a list of strings.
+    [The estate's office keeps a suggestion box. Residents post slips of paper through its slot. Anybody may ask how many slips are in the box, and only the office may read them. The class `SuggestionBox` models the box. `slips` is a list of strings, and a slip holds plain letters, digits and punctuation.
      #part("a", m: 2)[Outline what is meant by encapsulation, with reference to this class. #ln(2)]],
     class-box(D.slips.box, size: 7.2pt))
   #part("b", m: 4)[Construct the method `post`. It adds the slip to `slips` and returns true. A slip with no characters, or with more than #D.slips.max characters, is not added, and the method returns false. After three slips of #D.slips.good.len(), 0 and #D.slips.long characters, `count()` returns #D.slips.counted. #v(0.6mm) #code-paper(rows: 7, gap: 5.8mm)]

@@ -9,6 +9,10 @@
  "title": "Static vs instance members",
  "level": "SL and HL",
  "pages": 6,
+ "at": [
+  14,
+  19
+ ],
  "goals": [
   "trace what the class keeps and what each object keeps",
   "write static attributes and methods, in Python and in Java",
@@ -223,7 +227,7 @@
    "land": 1,
    "form": "Trace",
    "marks": 3,
-   "page": 2,
+   "page": 15,
    "can": [
     0
    ],
@@ -523,7 +527,7 @@
    "land": 1,
    "form": "Predict",
    "marks": 3,
-   "page": 2,
+   "page": 15,
    "can": [
     0
    ],
@@ -687,7 +691,7 @@
    "land": 1,
    "form": "Compare",
    "marks": 3,
-   "page": 2,
+   "page": 15,
    "can": [
     0,
     2
@@ -805,7 +809,10 @@
        "cap": "What the program keeps now: no chair has a `left` of its own"
       }
      ],
-     "why": "Only `left` moved. Each of the three coins added 5 to the one `left` of the class."
+     "why": "Only `left` moved. Each of the three coins added 5 to the one `left` of the class.",
+     "can": [
+      0
+     ]
     },
     {
      "say": "Chair 2 takes one more coin: what the display of chair 1 shows",
@@ -836,7 +843,10 @@
       }
      ],
      "p": "b",
-     "why": "The coin went into chair 2, and the one `left` of the class grew: chair 1 shows it too."
+     "why": "The coin went into chair 2, and the one `left` of the class grew: chair 1 shows it too.",
+     "can": [
+      0
+     ]
     },
     {
      "say": "What the row lost",
@@ -846,7 +856,10 @@
        "pt": "Each chair lost its own time. Every display shows the same number, so a chair cannot tell how long its own user has left."
       }
      ],
-     "p": "c"
+     "p": "c",
+     "can": [
+      2
+     ]
     }
    ],
    "tag": "where `left` lives",
@@ -857,7 +870,7 @@
    "land": 2,
    "form": "Sabo",
    "marks": 3,
-   "page": 3,
+   "page": 16,
    "can": [
     0,
     1
@@ -986,7 +999,10 @@
        "cap": "In the Python, each chair now has a `sessions` of its own. The class still keeps `sessions = 0`."
       }
      ],
-     "why": "This part is marked for the Python, as the question asks, whichever language you write in. In Java, `this.sessions` is the one count of the class, so the Java prints `3 3 3`."
+     "why": "This part is marked for the Python, as the question asks, whichever language you write in. In Java, `this.sessions` is the one count of the class, so the Java prints `3 3 3`.",
+     "can": [
+      0
+     ]
     },
     {
      "say": "Where the three sessions went in the Python, and the name that makes the count right again",
@@ -1033,7 +1049,10 @@
       }
      ],
      "p": "b",
-     "why": "With `Chair` in front (`Chair.sessions`), as in the worked example, the row counts 3 again."
+     "why": "With `Chair` in front (`Chair.sessions`), as in the worked example, the row counts 3 again.",
+     "can": [
+      1
+     ]
     }
    ],
    "tag": "the counting line",
@@ -1045,7 +1064,7 @@
    "land": 2,
    "form": "Predict",
    "marks": 3,
-   "page": 3,
+   "page": 16,
    "can": [
     0
    ],
@@ -1221,7 +1240,7 @@
    "land": 2,
    "form": "Translate",
    "marks": 3,
-   "page": 3,
+   "page": 16,
    "can": [
     1
    ],
@@ -1428,7 +1447,7 @@
    "land": 2,
    "form": "Why like that?",
    "marks": 3,
-   "page": 3,
+   "page": 16,
    "can": [
     1,
     2
@@ -1442,7 +1461,10 @@
        "pt": "The call names the class and no chair. There are three values of `left` (10, 5 and 0), and a static method has no `self` or `this` to say which one is meant."
       }
      ],
-     "p": "a"
+     "p": "a",
+     "can": [
+      2
+     ]
     },
     {
      "say": "A static attribute that `insert_coin` uses",
@@ -1491,7 +1513,10 @@
       }
      ],
      "p": "b",
-     "why": "An instance method knows its object, and the class is there for every object. So it can use both kinds of member."
+     "why": "An instance method knows its object, and the class is there for every object. So it can use both kinds of member.",
+     "can": [
+      1
+     ]
     },
     {
      "say": "The first line of the method, so that it works",
@@ -1649,7 +1674,10 @@
       }
      ],
      "why": "In Python the line `@staticmethod` goes, and `self` comes in. In Java the word `static` goes. A missing colon or brace costs no mark.",
-     "rule": "One mark for a first line that is right, in Python or in Java."
+     "rule": "One mark for a first line that is right, in Python or in Java.",
+     "can": [
+      1
+     ]
     }
    ],
    "tag": "the method",
@@ -1660,7 +1688,7 @@
    "land": 3,
    "form": "Trace",
    "marks": 3,
-   "page": 4,
+   "page": 17,
    "can": [
     0
    ],
@@ -1834,7 +1862,7 @@
    "land": 3,
    "form": "Gostan",
    "marks": 3,
-   "page": 4,
+   "page": 17,
    "can": [
     0
    ],
@@ -2000,7 +2028,7 @@
    "land": 3,
    "form": "Can or not?",
    "marks": 3,
-   "page": 4,
+   "page": 17,
    "can": [
     2
    ],
@@ -2098,9 +2126,10 @@
    "land": 4,
    "form": "Exam style",
    "marks": 9,
-   "page": 5,
+   "page": 18,
    "can": [
     0,
+    1,
     2
    ],
    "parts": [
@@ -2219,7 +2248,10 @@
       }
      ],
      "p": "a",
-     "why": "`LIMIT` and `inside` have 1 copy each, kept by the class. `left` has 10 copies, one in each object."
+     "why": "`LIMIT` and `inside` have 1 copy each, kept by the class. `left` has 10 copies, one in each object.",
+     "can": [
+      0
+     ]
     },
     {
      "say": "After the 10 calls of `enter`: what `Turn.room()` returns, and the objects whose `left` is still 0",
@@ -2273,7 +2305,10 @@
       }
      ],
      "p": "b",
-     "why": "Eight children get in, and `inside` stops at 8. For the last two the test `inside < LIMIT` is false, so their `left` stays 0."
+     "why": "Eight children get in, and `inside` stops at 8. For the last two the test `inside < LIMIT` is false, so their `left` stays 0.",
+     "can": [
+      0
+     ]
     },
     {
      "say": "Why `room` can be a static method, and why `enter` cannot be one",
@@ -2289,7 +2324,10 @@
        "pt": "A static method has no `self` or `this`, so it cannot reach an instance attribute."
       }
      ],
-     "p": "c"
+     "p": "c",
+     "can": [
+      2
+     ]
     },
     {
      "say": "With `Turn.LIMIT = 10` at the top of the main program: what happens in Java, and in Python",
@@ -2303,7 +2341,10 @@
       }
      ],
      "p": "d",
-     "why": "javac says: `cannot assign a value to static final variable LIMIT`."
+     "why": "javac says: `cannot assign a value to static final variable LIMIT`.",
+     "can": [
+      1
+     ]
     }
    ]
   }
@@ -2313,7 +2354,7 @@
    "door": 1,
    "form": "Trace",
    "marks": 2,
-   "page": 5,
+   "page": 18,
    "parts": [
     {
      "say": "The four things in the order in which they happen, and what the order shows",
@@ -2394,7 +2435,7 @@
    "door": 5,
    "form": "Can or not?",
    "marks": 2,
-   "page": 6,
+   "page": 19,
    "parts": [
     {
      "say": "Two prices for two rows: can or not as the class is, and the cost of an instance attribute",
@@ -2455,7 +2496,7 @@
    "door": 6,
    "form": "Zhng it",
    "marks": 2,
-   "page": 6,
+   "page": 19,
    "parts": [
     {
      "say": "The auntie's coin after the technician's test, and two lines that zhng the test",
@@ -2574,7 +2615,7 @@
    "from": "B2.1.1",
    "label": "Blk B2 #01-01 · Scope",
    "marks": 1,
-   "page": 6,
+   "page": 19,
    "parts": [
     {
      "say": "What Python took plain `sessions` for",
@@ -2623,7 +2664,7 @@
    "from": "B3.1.2",
    "label": "#01-02 · Class diagrams",
    "marks": 1,
-   "page": 6,
+   "page": 19,
    "parts": [
     {
      "say": "The three members of `Chair` that a class diagram underlines",
@@ -2771,7 +2812,7 @@
    "from": "B2.2.1",
    "label": "Blk B2 #02-01 · The word static",
    "marks": 1,
-   "page": 6,
+   "page": 19,
    "parts": [
     {
      "say": "Whether a static attribute keeps its value, with an example",
@@ -2807,7 +2848,7 @@
    "from": "B2.3.4",
    "label": "Blk B2 #03-04 · Functions",
    "marks": 1,
-   "page": 6,
+   "page": 19,
    "parts": [
     {
      "say": "The method of `Chair` that is called with no object",

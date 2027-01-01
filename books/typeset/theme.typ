@@ -35,6 +35,26 @@
 #let mono(body, size: 8.6pt, weight: 400, fill: ink) = text(font: "Fira Mono", size: size, weight: weight, fill: fill, body)
 #let muted(body) = text(fill: soft-ink, body)
 
+// ---------- the PDF itself ----------
+// The date of each PDF. tools/editions.py changes it when a page of that PDF has changed, and then builds the PDF again.
+#let editions = json("/booklets/editions.json").editions
+#let dated(name) = {
+  let (y, m, d) = editions.at(name).split("-").map(int)
+  let month = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December").at(m - 1)
+  [#d #month #y]
+}
+// a line in the PDF's own list of contents. It prints nothing
+#let bookmark(level, title) = { show heading: it => []; heading(level: level, outlined: false, bookmarked: true, title) }
+// the key plans stand under one line of that list: the first of them writes it
+#let teacher-part = state("teacher-part", false)
+#let key-bookmark(title) = {
+  context if not teacher-part.get() { bookmark(1, "For teachers: key plans") }
+  teacher-part.update(true)
+  bookmark(2, title)
+}
+// the page on the site that marks a flat or a block party: the same address as in its QR code
+#let site-page(code, body) = link("https://computing.sg/ibcs/books/?u=" + code, body)
+
 // ---------- small parts ----------
 // a door plate: the flat's number, with two screws
 #let plate(code, size: 30pt, c: none) = context {

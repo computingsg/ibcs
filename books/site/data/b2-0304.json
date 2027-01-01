@@ -9,6 +9,10 @@
  "title": "Functions and modularization",
  "level": "SL and HL",
  "pages": 8,
+ "at": [
+  22,
+  29
+ ],
  "goals": [
   "trace a call: arguments in, a return value out, and back",
   "tell return from print, and a parameter from an argument",
@@ -277,7 +281,7 @@
    "land": 1,
    "form": "Trace",
    "marks": 3,
-   "page": 3,
+   "page": 24,
    "can": [
     0
    ],
@@ -536,7 +540,7 @@
    "land": 1,
    "form": "Compare",
    "marks": 3,
-   "page": 3,
+   "page": 24,
    "can": [
     1
    ],
@@ -689,7 +693,7 @@
    "land": 1,
    "form": "Like that also can?",
    "marks": 3,
-   "page": 3,
+   "page": 24,
    "can": [
     3
    ],
@@ -877,7 +881,7 @@
    "land": 2,
    "form": "Predict",
    "marks": 3,
-   "page": 3,
+   "page": 24,
    "can": [
     0
    ],
@@ -992,7 +996,7 @@
    "land": 2,
    "form": "Sabo",
    "marks": 4,
-   "page": 4,
+   "page": 25,
    "can": [
     0,
     1
@@ -1045,7 +1049,10 @@
        ]
       }
      ],
-     "p": "a"
+     "p": "a",
+     "can": [
+      0
+     ]
     },
     {
      "say": "Try 1: the line to mend",
@@ -1090,7 +1097,10 @@
       }
      ],
      "p": "b",
-     "why": "The stop is where the wrong value is used, not where it was passed."
+     "why": "The stop is where the wrong value is used, not where it was passed.",
+     "can": [
+      0
+     ]
     },
     {
      "say": "Try 2: the word `return` is gone from line 9",
@@ -1127,7 +1137,10 @@
       }
      ],
      "p": "c",
-     "why": "Java refuses both tries when it compiles."
+     "why": "Java refuses both tries when it compiles.",
+     "can": [
+      1
+     ]
     }
    ],
    "tag": "one line of `notice`, in two tries",
@@ -1139,7 +1152,7 @@
    "land": 2,
    "form": "Zhng it",
    "marks": 3,
-   "page": 4,
+   "page": 25,
    "can": [
     2
    ],
@@ -1323,7 +1336,7 @@
    "land": 2,
    "form": "Can or not?",
    "marks": 3,
-   "page": 4,
+   "page": 25,
    "can": [
     0
    ],
@@ -1503,7 +1516,7 @@
    "land": 2,
    "form": "Why like that?",
    "marks": 3,
-   "page": 4,
+   "page": 25,
    "can": [
     0
    ],
@@ -1617,7 +1630,7 @@
    "land": 3,
    "form": "Translate",
    "marks": 3,
-   "page": 5,
+   "page": 26,
    "can": [
     2
    ],
@@ -1773,7 +1786,7 @@
    "land": 3,
    "form": "Gostan",
    "marks": 3,
-   "page": 5,
+   "page": 26,
    "can": [
     2
    ],
@@ -1926,7 +1939,7 @@
    "land": 3,
    "form": "Sabo",
    "marks": 3,
-   "page": 5,
+   "page": 26,
    "can": [
     0
    ],
@@ -2045,7 +2058,7 @@
    "land": 3,
    "form": "Compare",
    "marks": 3,
-   "page": 5,
+   "page": 26,
    "can": [
     3
    ],
@@ -2175,7 +2188,7 @@
    "land": 3,
    "form": "Trace",
    "marks": 4,
-   "page": 6,
+   "page": 27,
    "can": [
     0
    ],
@@ -2377,7 +2390,7 @@
    "land": 4,
    "form": "Exam style",
    "marks": 10,
-   "page": 6,
+   "page": 27,
    "can": [
     0,
     1,
@@ -2414,7 +2427,10 @@
       }
      ],
      "p": "a",
-     "why": "The four fees are 0, 20, 0 and 40."
+     "why": "The four fees are 0, 20, 0 and 40.",
+     "can": [
+      0
+     ]
     },
     {
      "say": "One parameter and one argument",
@@ -2487,7 +2503,10 @@
       }
      ],
      "p": "b",
-     "why": "`n` is the argument in `fee(n)`. `total`, in `print(total)`, is right too."
+     "why": "`n` is the argument in `fee(n)`. `total`, in `print(total)`, is right too.",
+     "can": [
+      2
+     ]
     },
     {
      "say": "The limit goes from 3 items to 4: one benefit of the rule in a function",
@@ -2501,7 +2520,10 @@
       }
      ],
      "p": "c",
-     "why": "With a limit of 4, this month costs $40. \"The rule cannot be changed in one place and forgotten in another\" says the same."
+     "why": "With a limit of 4, this month costs $40. \"The rule cannot be changed in one place and forgotten in another\" says the same.",
+     "can": [
+      3
+     ]
     },
     {
      "say": "A function `free(items)`",
@@ -2544,7 +2566,11 @@
        "cap": "Java"
       }
      ],
-     "why": "`return min(items, 3)` earns all three marks, and so does a function that reuses the rule: `return items - fee(items) // 10`. A function that prints earns at most 2."
+     "why": "`return min(items, 3)` earns all three marks, and so does a function that reuses the rule: `return items - fee(items) // 10`. A function that prints earns at most 2.",
+     "can": [
+      1,
+      2
+     ]
     },
     {
      "say": "Two calls of `fee` that test the edge of the rule",
@@ -2651,7 +2677,10 @@
      ],
      "p": "e",
      "why": "`fee(3)` must return 0 and `fee(4)` must return 10: the last free count and the first paid one.",
-     "rule": "One mark for the two values, and one for what the two calls must return."
+     "rule": "One mark for the two values, and one for what the two calls must return.",
+     "can": [
+      0
+     ]
     }
    ]
   }
@@ -2661,7 +2690,7 @@
    "door": 2,
    "form": "Zhng it",
    "marks": 2,
-   "page": 7,
+   "page": 28,
    "parts": [
     {
      "say": "A function of its own for \"Blk 12 to 14\"",
@@ -2761,7 +2790,7 @@
    "door": 3,
    "form": "Predict",
    "marks": 2,
-   "page": 7,
+   "page": 28,
    "parts": [
     {
      "say": "Three calls that the writer never thought of",
@@ -2894,7 +2923,7 @@
    "door": 5,
    "form": "Compare",
    "marks": 2,
-   "page": 7,
+   "page": 28,
    "parts": [
     {
      "say": "14 blocks, 3 notices a month each, and one word to change",
@@ -2963,7 +2992,7 @@
    "door": 8,
    "form": "Like that also can?",
    "marks": 2,
-   "page": 7,
+   "page": 28,
    "parts": [
     {
      "say": "The juice machine of #03-01, in the words of this flat",
@@ -3072,7 +3101,7 @@
    "door": 10,
    "form": "Exam style",
    "marks": 2,
-   "page": 7,
+   "page": 28,
    "parts": [
     {
      "say": "One benefit of functions, with its reason",
@@ -3133,7 +3162,7 @@
    "from": "A1.1.1",
    "label": "Blk A1 #01-01 · The CPU crew",
    "marks": 1,
-   "page": 8,
+   "page": 29,
    "parts": [
     {
      "say": "The register that holds the address of the next instruction",
@@ -3190,7 +3219,7 @@
    "from": "B1.1.2",
    "label": "Blk B1 #01-02 · Computational thinking",
    "marks": 1,
-   "page": 8,
+   "page": 29,
    "parts": [
     {
      "say": "Two of the four big ideas at work",
@@ -3246,7 +3275,7 @@
    "from": "B2.2.3",
    "label": "#02-03 · Stacks",
    "marks": 1,
-   "page": 8,
+   "page": 29,
    "parts": [
     {
      "say": "Last in, first out: the first of the three to finish",
@@ -3287,7 +3316,7 @@
    "from": "B2.4.4",
    "label": "#04-04 · Recursion",
    "marks": 1,
-   "page": 8,
+   "page": 29,
    "parts": [
     {
      "say": "Calls on the pile at one time",

@@ -111,7 +111,7 @@
     qr(width: 15mm)
     v(-2mm)
     set par(leading: 0.45em)
-    text(size: 8pt)[door code \ #text(font: "Fira Mono", weight: 700, size: 8.4pt, P.door)]
+    site-page(P.code, text(size: 8pt)[door code \ #text(font: "Fira Mono", weight: 700, size: 8.4pt, P.door)])
   })
 #v(1fr)
 #next-floor(slim: true)[There, one class is built on another.]

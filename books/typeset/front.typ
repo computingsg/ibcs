@@ -52,7 +52,7 @@
       + Guess before you read on. #box[Agak-agak] costs nothing.
       + Take the stairs in order. Each landing changes one more thing.
       + Knock on at least two doors. Neighbours see what you miss.
-      + Double confirm on the site. Then light up your window.
+      + Double confirm on the site. All ticked? Light up your window.
     ]
     v(3.6mm)
     notice([Lift notice], turn: -0.5deg)[
@@ -96,6 +96,7 @@
 #let guide-page(block-id, floor-words: ()) = [
 #let c = blocks.at(block-id)
 #estate-head(block-id, "HOW IT WORKS")
+#bookmark(1, "How a flat works")
 #let room(n, local, plain, what) = block(width: 100%, inset: (x: 5.5pt, top: 5pt, bottom: 3pt), {
   set par(leading: 0.42em, spacing: 0.34em)
   [#box(fill: ink, radius: 50%, width: 3.8mm, height: 3.8mm, baseline: 24%, align(center + horizon, text(weight: 700, size: 6.8pt, fill: white, str(n))))#h(3.5pt)#cond(upper(local), weight: 700, size: 8.1pt, fill: c.deep, track: 0.05em)]
@@ -129,7 +130,7 @@
     table.cell(colspan: 2, room(7, [Knock next door], [other points of view], [The same idea, as an engineer, a tester or a boss sees it.])),
     room(8, [Down the chute], [ideas to throw away], [Wrong, but they sound right.]),
     room(9, [Letterbox], [mail from other flats], [Where it turns up next.]),
-    table.cell(colspan: 2, room(10, [Double confirm], [check yourself], [Mark your work on the site, then colour your window.])),
+    table.cell(colspan: 2, room(10, [Double confirm], [check yourself], [Mark your work on the site, then tick what you can do.])),
     room(11, [Lobang], [exam tips], [What earns the marks.]),
     room(12, [Relak one corner], [a game or a joke], [You have earned it.]),
   ))
@@ -203,7 +204,7 @@
     v(1.4mm)
     block(width: 100%, stroke: 0.8pt + ink, radius: 3pt, inset: (x: 7pt, y: 6pt), {
       set par(leading: 0.5em)
-      text(size: 8.7pt)[*On the site.* Each flat has a door code, such as #text(font: "Fira Mono", weight: 700, size: 8.2pt)[B2-0402]. Key it in at computing.sg/ibcs/books for the answers, fresh questions of each kind and the labs.]
+      text(size: 8.7pt)[*On the site.* Each flat has a door code, such as #text(font: "Fira Mono", weight: 700, size: 8.2pt)[B2-0402]. Key it in at #link("https://computing.sg/ibcs/books/")[computing.sg/ibcs/books] for the answers, fresh questions of each kind and the labs.]
     })
   })
 
@@ -235,6 +236,7 @@
 #let E = estate
 #let c = blocks.at(block-id)
 #estate-head(block-id, head-word)
+#bookmark(1, "About these pages")
 #grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + horizon, left + horizon),
   plate([ABOUT], size: 26pt),
   {

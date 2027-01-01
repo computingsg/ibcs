@@ -1718,20 +1718,22 @@
     return { cut: cut, unit: unit, message: message, floor: floor, label: label, first: L.replace(unit, label), second: message.toUpperCase() };
   }
   function botCode(L) { return CODE('mark', { edits: [[PY.mark[0], 'line = "' + L + '"']] }); }
+  var OWN_COLON = ['Found: one slipper', 'For sale: rice cooker', 'Notice: lift 2 is slow', 'Lost: blue umbrella'];   // messages with a colon and a space of their own
   kind('B2.1.2', {
     id: 'bot', q: 3, land: 1, form: 'Trace', tag: 'the input', keeps: 'the eight lines of the method', of: 60,
     make: function (r) {
-      var c = chatLine(r), L = c.line, e = c.end, b = botRun(L);
+      var c = chatLine(r), e = c.end, own = r.pick([true, false, false]) ? r.pick(OWN_COLON) : '';   // one question in three has a second marker, inside its message
+      var L = own ? c.line.slice(0, e + 2) + own : c.line, b = botRun(L), second = own ? L.indexOf(': ', e + 1) : -1;
       return {
         spec: { line: L },
         stem: [P('At ' + c.time + ' the neighbour in ' + c.unit + ' writes. Trace the eight lines of the worked example for this line. ' + RULER_SAYS), RULER(L), botCode(L)],
         parts: [
           part('`cut` and `unit`', [[
-            num('after line 2: `cut`', b.cut, [[2, 'That colon is inside the time. Line 2 looks for a colon **and a space**.'], [e + 1, '`find` gives the position where the marker starts: the colon.'], [e + 2, 'That is where the message starts. `cut` is the position of the colon.']]),
+            num('after line 2: `cut`', b.cut, [own ? [second, 'This line has two places with a colon and a space. `find` gives the first one from the left.'] : null, [2, 'That colon is inside the time. Line 2 looks for a colon **and a space**.'], [e + 1, '`find` gives the position where the marker starts: the colon.'], [e + 2, 'That is where the message starts. `cut` is the position of the colon.']]),
             held('after line 3: `unit`', b.unit, [[b.unit + ':', 'A slice stops before its end, so the colon at position ' + e + ' is not taken.'], [b.unit.slice(1), 'The slice starts at position 6, and position 6 holds the #.']], true)
           ]]),
           part('`message`, `floor` and `label`', [sameWidth([
-            held('after line 4: `message`', b.message, [[': ' + b.message, 'Line 4 starts at `cut + 2`. It jumps over the colon and the space.'], [L, 'Line 4 takes a slice of the line: from `cut + 2` to the end.']], true),
+            held('after line 4: `message`', b.message, [own ? [L.slice(second + 2), 'Line 4 starts at `cut + 2`, right after the **first** colon and space. The second pair belongs to the message.'] : null, [': ' + b.message, 'Line 4 starts at `cut + 2`. It jumps over the colon and the space.'], [L, 'Line 4 takes a slice of the line: from `cut + 2` to the end.']], true),
             held('after line 5: `floor`', b.floor, [[b.unit.slice(0, 3), 'Position 0 of `unit` holds the #. The slice starts at position 1.'], [b.unit.slice(1, 4), 'The slice stops before position 3: it takes positions 1 and 2.'], [b.unit.slice(0, 2), 'Position 0 of `unit` holds the #. The slice starts at position 1.']]),
             held('after line 6: `label`', b.label, [[b.floor, 'Line 6 joins the text "floor " and `floor`.'], ['floor', 'Line 6 joins the text "floor " and `floor`.']], true)
           ])]),

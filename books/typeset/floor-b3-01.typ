@@ -8,7 +8,7 @@
 #import "flats/b3-0104.typ" as f4
 #import "flats/b3-0105.typ" as f5
 #import "parties/b3-01.typ" as party
-#show: pages-of.with(foot: [Blk B3, floor 01#sep;Python and Java], title: "Blk B3, floor 01: One class", bound: true)
+#show: pages-of.with(foot: [Blk B3, floor 01#sep;Python and Java], title: "Blk B3, floor 01: One class", bound: true, edition: "blk-b3-floor-01")
 #let c = blocks.B3
 #let small-print = [Written for the IB Diploma Programme computer science course, first assessment 2027. This work has been developed independently from and is not endorsed by the International Baccalaureate (IB). Text and pictures: CC BY-NC-SA 4.0, computing.sg. People and data are invented.]
 
@@ -64,7 +64,7 @@
   gecko: (139mm, 9.4mm, 104deg),
   notice-body: [*To the resident who says that “the lift” is always full:* this block has two lifts, made from one drawing. Each counts its own passengers. Lift B was empty all morning. The drawing carries nobody.],
   facts: (([#practice pages], [of practice, with room to write]), ([Python and Java], [in every flat]), ([Checked], [by running the printed code])),
-  small: [Booklet for Blk B3, floor 01, 1 January 2027. #small-print])
+  small: [Booklet for Blk B3, floor 01, #dated("blk-b3-floor-01"). #small-print])
 
 #pagebreak()
 #block-opener("B3",
@@ -73,7 +73,7 @@
   what-for: [Blk B3 is where a program becomes a set of objects. Each keeps its own data and does its own jobs. You draw a class, write it, and decide what it hides. Floor 02, for HL, builds one class on another.],
   lift: [This lift has a motor, a brake and four cables. You get the buttons. Please leave the motor to us. What a class shows and what it hides: ask at \#01-05.],
   here: here, gecko: (72mm, 1.9mm, 95deg), title-size: 26pt,
-  small: [Booklet for Blk B3, floor 01, 1 January 2027. #small-print])
+  small: [Booklet for Blk B3, floor 01, #dated("blk-b3-floor-01"). #small-print])
 
 #pagebreak()
 // the words that this floor uses and the estate's list does not have
@@ -113,4 +113,4 @@
   intro: [The whole of floor 01 in Blk B3: five flats, the block party that mixes them, and a key plan for each.],
   checks: [Every output, error message and trace in this booklet came from running the printed code, in Python 3.13 and in Java 21. A class that a page prints in both languages was run in both, with the same statements. A program reads every class box off the printed code, and the two languages must give the same box. A second run works out every answer that can be counted or traced from the printed code, and checks that the pages do not give it away.],
   facts: [Each key plan names the sources of the facts in its flat, at its foot or in a note. The mama shop and its row of coin machines, the owner's programs, the technician's tests, the carts of the block party and every list and number are invented.],
-  made: [Typeset with Typst on 1 January 2027.])
+  made: [Typeset with Typst on #dated("blk-b3-floor-01").])

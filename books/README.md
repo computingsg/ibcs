@@ -54,7 +54,7 @@ Blk B2 has two labs.
 - [Linear and binary search](sample/same-same-but-different-sample-pages.pdf) (B2.4.2): twelve pages. A flat of
   eight pages with code in Python and Java, the opener of its block, a guide to the estate and the teacher's key plan.
 - [Polling or interrupts?](sample/same-same-but-different-sample-flat-a1-0304.pdf) (A1.3.4): five pages. A flat of
-  four pages with no code, and its key plan.
+  four pages with no code, and its key plan. Its page on the site marks it too.
 
 The QR code on a flat opens that flat's page on the site, such as
 [computing.sg/ibcs/books/?u=B2.4.2](https://computing.sg/ibcs/books/?u=B2.4.2). The learner types what is
@@ -93,7 +93,7 @@ for an SL build. Run `node books/tools/check.js` to see the table for each block
 | `blueprint/settings.json` | The register of settings, so that no case from another computing.sg course is used again |
 | `code/` | The listings that the pages print, in Python and Java, the model of the doorbell in flat A1.3.4, and one script for each flat that runs them (`run_java.py` runs the Java beside the Python) |
 | `typeset/` | The page design (`theme.typ`), the builder that makes a flat's fixed parts from its plan (`flat.typ`), the drawing of a flowchart from a chart written as data (`flowchart.typ`, checked and walked by `code/flowchart_model.py`), the pages that a booklet and a sample share (`front.typ`: the cover of a floor, the opener of a block, the guide to the estate, the page on how it was made), one file for each flat that is written (`flats/`) and for each block party (`parties/`), the two samples (`sample.typ` and `sample-a1.typ`), the booklet of a floor (`floor-b2-04.typ`), the art, and the generated data in `gen/` |
-| `tools/` | `build.sh` builds everything, `check.js` checks the blueprint, `check-pages.js` checks the made pages against the plans, `check-site.js` checks the site's marking data against the plans and its fresh questions against the printed code, `printed.py` and `fresh_answers.py` run the printed Python again for that check, `test-site.js` tests the site's pages in a browser, `add-settings.py` copies a plan's settings into the register, `make-qr.py` writes the QR codes, `get-fonts.sh` downloads the fonts, `make-web-fonts.py` cuts the fonts down for the site, `keep-unchanged.py` puts back a PDF whose pages did not change |
+| `tools/` | `build.sh` builds everything, `check.js` checks the blueprint, `check-pages.js` checks the made pages against the plans, `check-site.js` checks the site's marking data against the plans and its fresh questions against the printed code, `printed.py` and `fresh_answers.py` run the printed Python again for that check, `test-site.js` tests the site's pages in a browser, `add-settings.py` copies a plan's settings into the register, `make-qr.py` writes the QR codes, `get-fonts.sh` downloads the fonts, `make-web-fonts.py` cuts the fonts down for the site, `editions.py` puts back a PDF whose pages did not change and dates the others, `check-links.py` follows the links between the PDFs and the site |
 | `site/` | The pages on the site: `book.js` draws and marks a flat or a party, `book.css` is the look of the book on a screen, `sims.js` follows the printed code step by step, `chart.js` walks a flowchart written as data and draws it, `fresh.js` makes the fresh questions, `labs.js` holds the labs, `data/` has one file of marking data for each open flat and party, and `fonts/` has the web fonts. [site/README.md](site/README.md) describes the data |
 | `booklets/` | The built booklets, one for each floor that is complete |
 | `sample/` | The built sample pages |
@@ -142,8 +142,16 @@ This needs Node, Python 3, a JDK, [Typst](https://typst.app) 0.15, curl and sha2
    against the printed Python, its trolley of flat B1.1.2 against `code/moving_model.py`, and `site/chart.js`
    against `code/flowchart_model.py`: both walk the same flowcharts and must agree at every step.
 
-Typst writes the time into every PDF, so the build ends with `python3 books/tools/keep-unchanged.py`: it puts
-back each sample and each booklet whose pages look the same as before.
+Every PDF carries its date, on its cover, in its small print and at the foot of each page. The dates are in
+`booklets/editions.json`. The build ends with `python3 books/tools/editions.py`, which compares each PDF with the
+one in the last commit: its pictures, its links and its bookmarks. A PDF that did not change is put back. One in
+which only a link or a bookmark changed keeps its date, because a printed copy of it is still up to date. One in
+which a page changed, and a new one, gets today's date in Singapore and is made again. The script then writes the
+number of pages and the date of each booklet into the landing page and into the site's index.
+
+Last comes `python3 books/tools/check-links.py`. It reads every PDF back and compares it with the site: the page
+where each unit starts, its bookmark, the door code on that page, the lines of the cover, and the date at the foot
+of every page.
 
 ## The booklet of a floor
 

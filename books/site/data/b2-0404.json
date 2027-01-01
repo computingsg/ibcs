@@ -9,6 +9,10 @@
  "title": "Recursion: functions that call themselves",
  "level": "HL only",
  "pages": 6,
+ "at": [
+  26,
+  31
+ ],
  "goals": [
   "name the base case and the recursive case of a function that calls itself",
   "follow the calls down and back up, with the pile of calls that wait",
@@ -127,7 +131,7 @@
    "land": 1,
    "form": "Compare",
    "marks": 3,
-   "page": 2,
+   "page": 27,
    "can": [
     1
    ],
@@ -228,7 +232,7 @@
    "land": 1,
    "form": "Like that also can?",
    "marks": 2,
-   "page": 2,
+   "page": 27,
    "can": [
     2,
     3
@@ -270,7 +274,10 @@
       }
      ],
      "p": "a",
-     "why": "`for tier in range(1, n + 1):` In Java: `for (int tier = 1; tier <= n; tier++)`"
+     "why": "`for tier in range(1, n + 1):` In Java: `for (int tier = 1; tier <= n; tier++)`",
+     "can": [
+      2
+     ]
     },
     {
      "say": "The pile of `lunch` for 80 tiers",
@@ -292,7 +299,10 @@
        ]
       }
      ],
-     "p": "b"
+     "p": "b",
+     "can": [
+      3
+     ]
     }
    ],
    "tag": "the tool",
@@ -303,7 +313,7 @@
    "land": 1,
    "form": "Trace",
    "marks": 3,
-   "page": 2,
+   "page": 27,
    "can": [
     1
    ],
@@ -607,7 +617,7 @@
    "land": 2,
    "form": "Sabo",
    "marks": 3,
-   "page": 3,
+   "page": 28,
    "can": [
     0
    ],
@@ -735,7 +745,7 @@
    "land": 2,
    "form": "Predict",
    "marks": 3,
-   "page": 3,
+   "page": 28,
    "can": [
     1,
     3
@@ -907,6 +917,9 @@
         ]
        ]
       }
+     ],
+     "can": [
+      1
      ]
     },
     {
@@ -916,6 +929,9 @@
       {
        "pt": "About 1,000 lines, from \"take off tier 5000\" down. It never prints \"makan!\" or \"put back\", because the pile reaches the limit on the way down. Then it stops with `RecursionError`."
       }
+     ],
+     "can": [
+      3
      ]
     }
    ],
@@ -928,7 +944,7 @@
    "land": 2,
    "form": "Can or not?",
    "marks": 2,
-   "page": 3,
+   "page": 28,
    "can": [
     0,
     3
@@ -965,6 +981,10 @@
       {
        "pt": "**One line changed.** `if n <= 0:` in Python, or `if (n <= 0) {` in Java. Line 2 now stops every n that is 0 or less."
       }
+     ],
+     "can": [
+      0,
+      3
      ]
     }
    ],
@@ -976,7 +996,7 @@
    "land": 2,
    "form": "Gostan",
    "marks": 2,
-   "page": 3,
+   "page": 28,
    "can": [
     1
    ],
@@ -1041,7 +1061,7 @@
    "land": 2,
    "form": "Zhng it",
    "marks": 2,
-   "page": 3,
+   "page": 28,
    "can": [
     1
    ],
@@ -1095,7 +1115,7 @@
    "land": 3,
    "form": "Why like that?",
    "marks": 3,
-   "page": 4,
+   "page": 29,
    "can": [
     0,
     2
@@ -1158,7 +1178,10 @@
       }
      ],
      "p": "a",
-     "why": "Left side: pivot 30, then 25 on its left and 36 on its right, in 2 looks. Right side: pivot 44, then 41 on its left, in 1 look. In all 5 + 2 + 1 = 8 looks. Selection sort takes 15."
+     "why": "Left side: pivot 30, then 25 on its left and 36 on its right, in 2 looks. Right side: pivot 44, then 41 on its left, in 1 look. In all 5 + 2 + 1 = 8 looks. Selection sort takes 15.",
+     "can": [
+      2
+     ]
     },
     {
      "say": "Why a side with one pair, or with none, needs no call",
@@ -1168,7 +1191,10 @@
        "pt": "One pair, or no pair, is already in order. There is nothing left to sort."
       }
      ],
-     "p": "b"
+     "p": "b",
+     "can": [
+      0
+     ]
     },
     {
      "say": "How you can be sure that the sorting ends",
@@ -1178,7 +1204,10 @@
        "pt": "Each side leaves out the pivot, so it is shorter than the row it came from. The sides get shorter with every call, until each has one pair or none: the base case."
       }
      ],
-     "p": "c"
+     "p": "c",
+     "can": [
+      0
+     ]
     }
    ],
    "tag": "the job",
@@ -1189,10 +1218,10 @@
    "land": 3,
    "form": "Translate",
    "marks": 3,
-   "page": 4,
+   "page": 29,
    "can": [
     0,
-    2
+    1
    ],
    "parts": [
     {
@@ -1237,7 +1266,10 @@
        ]
       }
      ],
-     "p": "a"
+     "p": "a",
+     "can": [
+      1
+     ]
     },
     {
      "say": "The two gaps in the Java",
@@ -1291,7 +1323,10 @@
       }
      ],
      "p": "b",
-     "why": "Also right in line 2: `word.length() == 0` or `word.equals(\"\")`. The two phrases too many are `word.length()` and `word.charAt(0)`."
+     "why": "Also right in line 2: `word.length() == 0` or `word.equals(\"\")`. The two phrases too many are `word.length()` and `word.charAt(0)`.",
+     "can": [
+      0
+     ]
     }
    ],
    "tag": "the data",
@@ -1302,10 +1337,11 @@
    "land": 4,
    "form": "Exam style",
    "marks": 8,
-   "page": 5,
+   "page": 30,
    "can": [
     0,
     1,
+    2,
     3
    ],
    "parts": [
@@ -1320,7 +1356,10 @@
        "pt": "**Recursive case.** `wash(floor - 1)`: the call for the block that is one floor lower, between the two prints."
       }
      ],
-     "p": "a"
+     "p": "a",
+     "can": [
+      0
+     ]
     },
     {
      "say": "The output of `wash(2)`",
@@ -1427,7 +1466,10 @@
        ]
       }
      ],
-     "p": "b"
+     "p": "b",
+     "can": [
+      1
+     ]
     },
     {
      "say": "How the computer knows which sign to take first",
@@ -1440,7 +1482,10 @@
        "pt": "**Last in, first out.** `wash(1)` was the last call to wait, so it goes on first and takes sign 1."
       }
      ],
-     "p": "c"
+     "p": "c",
+     "can": [
+      1
+     ]
     },
     {
      "say": "One advantage and one limitation of recursion here",
@@ -1453,7 +1498,11 @@
        "pt": "**Limitation**, one of these: every waiting call takes memory, so a very tall block can overflow the stack. A call takes more time than one turn of a loop."
       }
      ],
-     "p": "d"
+     "p": "d",
+     "can": [
+      2,
+      3
+     ]
     }
    ]
   }
@@ -1463,7 +1512,7 @@
    "door": 4,
    "form": "Why like that?",
    "marks": 2,
-   "page": 5,
+   "page": 30,
    "parts": [
     {
      "say": "Why B6 can never be worked out",
@@ -1489,7 +1538,7 @@
    "door": 7,
    "form": "Why like that?",
    "marks": 2,
-   "page": 5,
+   "page": 30,
    "parts": [
     {
      "say": "Why `lunch(3)` cannot work with one fixed place in memory",
@@ -1515,7 +1564,7 @@
    "door": 8,
    "form": "Compare",
    "marks": 2,
-   "page": 6,
+   "page": 31,
    "parts": [
     {
      "say": "One thing about `lunch` that the dolls do not show",
@@ -1541,7 +1590,7 @@
    "door": 9,
    "form": "Can or not?",
    "marks": 2,
-   "page": 6,
+   "page": 31,
    "parts": [
     {
      "say": "Why `lunch(n)` stops for every whole number n from 0 up",
@@ -1611,7 +1660,7 @@
    "from": "B2.2.3",
    "label": "#02-03 · Stacks",
    "marks": 1,
-   "page": 6,
+   "page": 31,
    "parts": [
     {
      "say": "The pile of calls of `lunch(3)`, as a stack",
@@ -1667,7 +1716,7 @@
    "from": "B2.4.1",
    "label": "#04-01 · Big O",
    "marks": 2,
-   "page": 6,
+   "page": 31,
    "parts": [
     {
      "say": "`lunch` with two calls of `lunch(n - 1)`",
@@ -1720,7 +1769,7 @@
    "from": "A1.1.4",
    "label": "Blk A1 #01-04 · Primary memory",
    "marks": 1,
-   "page": 6,
+   "page": 31,
    "parts": [
     {
      "say": "A stack overflow while most of the RAM is free",
@@ -1737,7 +1786,7 @@
    "from": "B4.1.4",
    "label": "Blk B4 #01-04 · Binary search trees",
    "marks": 1,
-   "page": 6,
+   "page": 31,
    "parts": [
     {
      "say": "A binary tree printed in order: its base case",

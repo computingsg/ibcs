@@ -102,6 +102,21 @@
     return here === 1 && !above;
   }
   function partyName(code) { var p = parts(code); return wholeParty(code) ? 'Blk ' + p.block + ', all together' : 'Floor ' + two(p.floor) + ', all together'; }
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function editionDate(iso) { var d = iso.split('-'); return Number(d[2]) + ' ' + MONTHS[Number(d[1]) - 1] + ' ' + d[0]; }   // 2027-01-01 gives 1 January 2027
+  function booklet(floorCode) { return (INDEX.booklets || {})[floorCode]; }
+  function bookletLink(b, text, page) {
+    var a = link(b.file + (page ? '#page=' + page : ''), text);
+    a.target = '_blank';
+    a.rel = 'noopener';
+    return a;
+  }
+  function inBooklet(d) { // the line under the title of a flat or a party: the same pages on paper
+    var b = booklet(d.block + '.' + d.floor);
+    if (!b) return null;
+    return el('p', 'inbook', [bookletLink(b, b.sample ? 'Open the sample pages of this unit' : d.kind === 'party' ? 'Open the booklet at this review' : 'Open the booklet at this unit', d.at[0]),
+      el('span', '', 'pages ' + d.at[0] + ' to ' + d.at[1] + ' · PDF, in a new tab · edition of ' + editionDate(b.date))]);
+  }
   function today(ts) {
     var d = new Date(ts);
     return d.getDate() + ' ' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()] + ' ' + d.getFullYear();
@@ -343,6 +358,25 @@
     return autoKeys(item).every(function (k) { return st.st && st.st[k[0]]; });
   }
   function itemDone(item, st) { return !!st.open && settled(item, st); }
+  // what the marks say about one goal of a flat. A part names its own goals when its question tests more than one
+  function goalScore(d, fs, goal) {
+    var t = { got: 0, second: 0, max: 0, n: 0, of: 0, names: [] };   // n of its parts are marked, and it has `of` parts
+    d.stairs.forEach(function (q) {
+      var st = fs.items['q' + q.q] || {}, done = itemDone(q, st), here = [];
+      q.parts.forEach(function (p, pi) {
+        if ((p.can || q.can).indexOf(goal) < 0) return;
+        var x = partScore(p, pi, st);
+        here.push(p.p);
+        t.of++;
+        if (done) t.n++;
+        t.got += x.got; t.second += x.second; t.max += x.max;
+      });
+      if (here.length) t.names.push(q.q + (here.length === q.parts.length ? '' : here.every(Boolean) ? '(' + here.join(', ') + ')' : ' (in part)'));   // some questions have parts without letters
+    });
+    return t;
+  }
+  var GOAL_AT = 0.85;   // this part of the marks is enough for the two better words
+  function goalWord(t) { return t.got >= GOAL_AT * t.max ? 'ready for a new example' : t.got + t.second >= GOAL_AT * t.max ? 'corrected' : 'marked'; }
 
   // ---------- one question, door, letter or small room ----------
   // u: { id, item: { parts }, head: function (score, done) -> node, state: function () -> saved state, changed: function () }
@@ -572,9 +606,12 @@
       add(box, strip(b.cells, b.what));
     } else if (b.t === 'table') {
       var t = el('table', b.stack ? 't stack' : 't');   // "stack": on a narrow screen each row stands as a small card, cell under cell, so that long code is not cut inside a word
-      add(t, el('thead', '', el('tr', '', b.head.map(function (h) { return el('th', '', rich(h)); }))));
+      var isNumber = function (c) { return /^[-\u2212]?[\d,]+(\.\d+)?$/.test(c); };
+      // a column stands to the right when it holds numbers and nothing else, apart from empty cells
+      var numbers = b.head.map(function (h, i) { return b.rows.some(function (r) { return isNumber(r[i]); }) && b.rows.every(function (r) { return !r[i] || r[i] === '\u2212' || isNumber(r[i]); }); });
+      add(t, el('thead', '', el('tr', '', b.head.map(function (h, i) { return el('th', numbers[i] ? 'num' : '', rich(h)); }))));
       add(t, el('tbody', '', b.rows.map(function (r) { return el('tr', '', r.map(function (c, i) {
-        var td = el('td', (/^-?[\d,]+(\.\d+)?$/.test(c) ? 'num' : '') + (c.replace(/[`*]/g, '').length <= 9 ? ' nw' : ''), cellText(c));
+        var td = el('td', (numbers[i] ? 'num' : '') + (c.replace(/[`*]/g, '').length <= 9 ? ' nw' : ''), cellText(c));
         if (b.stack) td.setAttribute('data-h', b.head[i].replace(/[`*]/g, ''));   // the column's head, shown above the cell when the rows stack
         return td;
       })); })));
@@ -774,8 +811,9 @@
     add(root, el('div', 'fhead', [plate(address(d.code)), el('div', '', [
       el('p', 'over', 'Blk ' + d.block + ' · ' + INDEX.blocks[d.block] + ' · Floor ' + two(d.floor)),
       el('h1', '', [title[0], title[1] ? [el('i', 'vh', ': '), el('span', '', title.slice(1).join(': '))] : null]),
-      el('p', 'meta', [el('span', 'mini', d.code), d.level + ' · ' + d.pages + ' pages in the book · ', el('span', 'nb', 'door code ' + d.door)])
+      el('p', 'meta', [el('span', 'mini', d.code), d.level + ' · ' + d.pages + ' pages · ', el('span', 'nb', 'door code ' + d.door)])
     ])]));
+    add(root, inBooklet(d));
     if (kinds.length || lab) {
       var views = el('nav', 'views');
       views.setAttribute('aria-label', 'What to do in this flat');
@@ -894,31 +932,30 @@
       add(col, drawShow({ t: 'table', head: ['', 'marked', 'marks'], rows: rows }));
       var second = s.second + k.second + l.second;
       if (second) add(col, el('p', 'soft', second === 1 ? '1 more mark came on a second look. It is not counted above.' : second + ' more marks came on a second look. They are not counted above.'));
-      // "I can": what the marks say about each goal
+      // "I can": what the marks say about each goal. Each goal counts the parts that test it, and no other part
       var canRows = d.can.map(function (c, ci) {
-        var qs = d.stairs.filter(function (q) { return q.can.indexOf(ci) >= 0; });
-        var t = total(qs, 'q', qId);
-        var say = t.n < t.of ? '' : t.got >= 0.85 * t.max ? 'can teach it' : t.got >= 0.5 * t.max ? 'almost' : 'not yet';
-        return [c, qs.map(function (q) { return q.q; }).join(', '), t.n ? t.got + ' of ' + t.max : '', say];
+        var t = goalScore(d, fs, ci);
+        return [c, t.names.join(', '), t.n ? t.got + ' of ' + t.max : '', t.n < t.of ? '' : goalWord(t)];
       });
-      add(col, el('p', 'tickask', 'I can'));
-      add(col, drawShow({ t: 'table', head: ['I can', 'questions', 'marks', 'from your marks'], rows: canRows }));
-      add(col, el('p', 'soft', 'The last column is a guide. You decide which box to tick in your book.'));
+      add(col, drawShow({ t: 'table', head: ['I can', 'questions', 'marks', 'your marks say'], rows: canRows }));
+      add(col, el('ul', 'soft says', ['**ready for a new example**: at least 85% of the marks at the first check', '**corrected**: at least 85% with the second look', '**marked**: less than that'].map(function (s) { return el('li', '', rich(s)); })));
+      add(col, el('p', 'soft', [kinds.length ? ['To tick "can teach it" in your book, explain the idea to somebody, or get ', link(unitHref(d.code) + '&do=fresh', 'a fresh question'), ' right on another day.'] : 'To tick "can teach it" in your book, explain the idea to somebody on another day.', ' You decide.']));
       add(board, col);
       var lit = !!fs.done;
       add(board, el('div', 'chopbox', [windowSvg(lit, lit ? 'A lit window' : 'A dark window'), chopSvg(d.door, lit),
-        el('p', '', lit ? 'All the stairs are marked: ' + today(fs.done) + '. Colour the window in your book and write the date.' : 'Mark every question of the stairs to light the window. ' + (s.of - s.n) + ' to go.')]));
+        el('p', '', lit ? 'All the stairs are marked: ' + today(fs.done) + '. Colour the window in your book when every tick there is in the last column.' : 'Mark every question of the stairs to light the window. ' + (s.of - s.n) + ' to go.')]));
     });
 
     // next door along
     var nx = d.next, np = parts(nx);
     var nextBox = el('div', 'next', el('span', 'n', 'Next door along'));
-    if (np.flat) {
-      var nf = flatOf(nx);
-      add(nextBox, [plate(address(nx), true), openFlat(nx) ? link(unitHref(nx), nf[2]) : el('strong', '', nf[2]), nf[3] ? [' ', el('span', 'hl', 'HL')] : null]);
-    } else {
-      add(nextBox, [el('span', 'mini', 'BLOCK PARTY'), ' ', openParty(nx) ? link(unitHref(nx), partyName(nx)) : el('strong', '', partyName(nx))]);
-    }
+    var partyWay = function (code, more) { return [el('span', 'mini', 'BLOCK PARTY'), openParty(code) ? link(unitHref(code), partyName(code) + more) : el('strong', '', partyName(code) + more)]; };
+    var flatWay = function (code) { return [plate(address(code), true), openFlat(code) ? link(unitHref(code), flatOf(code)[2]) : el('strong', '', flatOf(code)[2])]; };
+    if (d.sl) {
+      nextBox.className = 'next ways';
+      add(nextBox, [el('p', 'way', [el('span', 'hl', 'SL'), partyWay(d.sl.code, ', questions ' + d.sl.from + ' to ' + d.sl.to)]), el('p', 'way', [el('span', 'hl', 'HL'), flatWay(nx)])]);
+    } else add(nextBox, np.flat ? [flatWay(nx), flatOf(nx)[3] ? [' ', el('span', 'hl', 'HL')] : null] : partyWay(nx, ''));
+    if (np.flat && !openFlat(nx) && !(d.sl && openParty(d.sl.code))) add(nextBox, el('p', 'way', link('./', 'All the flats that are here')));   // a sample flat has no neighbour on the site
     add(dc, nextBox);
     if (d.bye && d.bye.length) add(dc, drawItem(unit('bye', { parts: d.bye }, simpleHead('The question at the foot of the last page. No marks.'))));
     var wipe = el('button', 'btn link', 'Clear my marks for this flat');
@@ -955,7 +992,7 @@
     add(root, el('div', 'how', [el('h2', '', 'Fresh questions'), el('ol', '', [
       el('li', '', 'Each kind follows one question of the stairs: the same idea, with new values.'),
       el('li', '', ['Work it out on paper, type your answers and press ', el('strong', '', 'Check'), '. Then take another one.']),
-      el('li', '', 'Three right in a row at the first check: that kind is yours. Go on to the next.')
+      el('li', '', 'Three right in a row at the first check is enough for today. Go on to the next kind, and come back to this one on another day.')
     ]), el('p', 'soft', 'Questions with no kind here stay in the book: most of them are answered in words. Your answers stay in this browser. They are not sent anywhere.')]));
     var nav = el('nav', 'rooms');
     nav.setAttribute('aria-label', 'The kinds of fresh question');
@@ -1004,8 +1041,8 @@
         add(h, el('span', 'end', el('span', 'pg', 'No. ' + q.n + ' of ' + q.of)));
         var row = ks.row || 0;
         var streak = el('p', 'streak', [el('span', 'boxes', [0, 1, 2].map(function (i) { return el('i', i < row ? 'on' : ''); })),
-          row >= 3 ? 'Three right in a row. This kind is yours: try another one.' : 'right in a row: ' + row + ' of 3']);
-        return [h, el('p', 'keeps', ['keeps: ', rich(k.keeps), from ? [' · like question ' + k.q + (k.p ? '(' + k.p + ')' : '') + ' on page ' + from.page + ' of the book'] : null]), streak, stem];
+          row >= 3 ? 'Three right in a row. Go on to another kind, and come back to this one on another day.' : 'right in a row: ' + row + ' of 3']);
+        return [h, el('p', 'keeps', ['keeps: ', rich(k.keeps), from ? [' · like question ' + k.q + (k.p ? '(' + k.p + ')' : '') + ' on page ' + from.page + ' of the booklet'] : null]), streak, stem];
       },
       extra: function () {
         var b = el('button', 'btn another', 'Another one');
@@ -1118,8 +1155,9 @@
     add(root, el('div', 'fhead', [plate('#' + two(d.floor), false), el('div', '', [
       el('p', 'over', 'Blk ' + d.block + ' · ' + INDEX.blocks[d.block] + (d.whole ? ' · floors ' + two(units[0].floor) + ' to ' + two(units[units.length - 1].floor) : '') + ' · the block party'),
       el('h1', '', [d.whole ? 'Blk ' + d.block : 'Floor ' + two(d.floor), el('i', 'vh', ', '), el('span', '', 'all together')]),
-      el('p', 'meta', [el('span', 'mini', d.code), (hlPaper ? 'HL only · ' + d.time.hl : d.time.sl === d.time.hl ? d.time.sl : 'SL ' + d.time.sl + ', HL ' + d.time.hl) + ' · ' + d.pages + ' pages in the book · ', el('span', 'nb', 'door code ' + d.door)])
+      el('p', 'meta', [el('span', 'mini', d.code), (hlPaper ? 'HL only · ' + d.time.hl : d.time.sl === d.time.hl ? d.time.sl : 'SL ' + d.time.sl + ', HL ' + d.time.hl) + ' · ' + d.pages + ' pages · ', el('span', 'nb', 'door code ' + d.door)])
     ])]));
+    add(root, inBooklet(d));
     add(root, el('div', 'how', [el('h2', '', 'Mark your party'), el('ol', '', [
       el('li', '', 'First add up your boxes with a thick edge. The page in your book says what they should make.'),
       el('li', '', ['Then type what you wrote and press ', el('strong', '', 'Check'), '. After a check you may see the answers.']),
@@ -1188,8 +1226,12 @@
       add(board, wins);
     });
     var up = d.block + '.' + (d.floor + 1), ids = Object.keys(INDEX.blocks), along = ids[ids.indexOf(d.block) + 1];
-    if (INDEX.floors[up]) add(dc, el('div', 'next', [el('span', 'n', 'One floor up'), el('strong', '', 'Floor ' + two(d.floor + 1) + ': ' + INDEX.floors[up])]));
-    else if (along) add(dc, el('div', 'next', [el('span', 'n', 'Next block along'), el('strong', '', 'Blk ' + along + ': ' + INDEX.blocks[along])]));
+    var way = function (says, name, test) { // the first flat there, once it is open
+      var first = INDEX.open.filter(function (o) { return test(parts(o.code)); })[0];
+      add(dc, el('div', 'next', [el('span', 'n', says), first ? [plate(address(first.code), true), link(unitHref(first.code), name)] : el('strong', '', name)]));
+    };
+    if (INDEX.floors[up]) way('One floor up', 'Floor ' + two(d.floor + 1) + ': ' + INDEX.floors[up], function (p) { return p.block + '.' + p.floor === up; });
+    else if (along) way('Next block along', 'Blk ' + along + ': ' + INDEX.blocks[along], function (p) { return p.block === along; });
     var wipe = el('button', 'btn link', 'Clear my marks for this party');
     wipe.type = 'button';
     wipe.addEventListener('click', function () {
@@ -1256,6 +1298,8 @@
         var p = parts(k);
         var panel = el('div', 'panel blk-' + p.block);
         add(panel, el('h2', '', [el('span', 'lab', 'Blk ' + p.block + ' · floor ' + two(p.floor)), INDEX.floors[k]]));
+        var b = booklet(k);
+        if (b) add(panel, el('p', 'inbook', [bookletLink(b, b.sample ? 'Sample pages to print' : 'Booklet to print'), el('span', '', b.pages + ' pages · PDF, in a new tab · edition of ' + editionDate(b.date))]));
         var grid = el('div', 'floor');
         byFloor[k].forEach(function (o) {
           var f = flatOf(o.code), fs = mem.flats[o.door] || {};

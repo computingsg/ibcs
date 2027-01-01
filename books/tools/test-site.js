@@ -690,6 +690,71 @@ async function narrow(page, name) {
   const cellOf = async (page, row, n) => (await page.locator('#confirm table.t').first().locator('tr', { hasText: row }).locator('td').nth(n).innerText()).trim();
 
   // ---------- a flat ----------
+  // the rows of "I can": the goal, the questions that test it, the marks and what they say
+  const goalRows = async page => {
+    const rows = await page.locator('#confirm table.t').nth(1).locator('tbody tr').evaluateAll(list => list.map(tr => { const c = [...tr.children].map(x => x.textContent.trim()); return { goal: c[0], from: c[1], marks: c[2], says: c[3] }; }));
+    const one = '\\d+(\\([a-z](, [a-z])*\\)| \\(in part\\))?', named = new RegExp('^' + one + '(, ' + one + ')*$');   // 1, 5(a, b), 9 (in part)
+    for (const r of rows) if (!named.test(r.from)) throw new Error('the goal "' + r.goal + '" says that it comes from "' + r.from + '"');
+    return rows;
+  };
+  // the line under the title: a link that opens the booklet at the first page of this unit, with its pages and its date
+  async function onPaper(page, data, code) {
+    const b = INDEX.booklets[data.block + '.' + data.floor], [y, m, d] = b.date.split('-').map(Number);
+    const date = d + ' ' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1] + ' ' + y;
+    const href = await page.locator('.fhead + .inbook a').getAttribute('href'), says = await page.locator('.fhead + .inbook').textContent();
+    if (href !== b.file + '#page=' + data.at[0]) throw new Error(code + ': the booklet link opens ' + href);
+    if (!says.includes('pages ' + data.at[0] + ' to ' + data.at[1]) || !says.includes('edition of ' + date)) throw new Error(code + ': the booklet line says "' + says + '"');
+    const pages = await page.locator('#unit .qhead .pg').allInnerTexts(), want = (data.stairs || data.questions).concat(data.doors || [], (data.letters || []).filter(l => l.parts.length)).map(x => 'page ' + x.page);
+    if (pages.join() !== want.join()) throw new Error(code + ': the questions stand on ' + pages.join(', ') + ', and the booklet has them on ' + want.join(', '));
+  }
+  // the foot of the page: where to go next. After the last flat that SL learns there are two ways, one for SL and one for HL
+  async function waysOn(page, data, code) {
+    const links = await page.locator('#confirm .next a').evaluateAll(list => list.map(a => a.getAttribute('href')));
+    const isOpen = c => INDEX.open.some(o => o.code === c) || INDEX.parties.some(p => p.code === c);
+    let want;
+    if (data.kind === 'party') {
+      const ids = Object.keys(INDEX.blocks), up = data.block + '.' + (data.floor + 1) + '.', along = ids[ids.indexOf(data.block) + 1] + '.';
+      const first = INDEX.open.find(o => o.code.startsWith(INDEX.floors[up.slice(0, -1)] ? up : along));
+      want = first ? [first.code] : [];
+    } else want = (data.sl ? [data.sl.code, data.next] : [data.next]).filter(isOpen);
+    const go = want.length ? want.map(c => '?u=' + c) : ['./'];   // a sample flat has no neighbour on the site: its way on is the list of what is there
+    if (links.join() !== go.join()) throw new Error(code + ': the ways on are ' + links.join(', ') + ', not ' + go.join(', '));
+    if (!data.sl) return;
+    const ways = (await page.locator('#confirm .next .way').allInnerTexts()).map(t => t.replace(/\s+/g, ' ').trim());
+    if (ways.length !== 2 || !/^SL /.test(ways[0]) || !ways[0].endsWith('questions ' + data.sl.from + ' to ' + data.sl.to) || !/^HL /.test(ways[1])) throw new Error(code + ': the two ways on say ' + JSON.stringify(ways));
+  }
+  // "goals": one blank of each question is right only at the second check. The page's words for each goal are compared with
+  // a count made here from the data, and so are the parts that it names
+  async function goals(code, door) {
+    const data = JSON.parse(fs.readFileSync(path.join(DATA, door.toLowerCase() + '.json'), 'utf8'));
+    for (const every of [1, 3]) {   // in every question, and in one question of three
+      const page = await open('?u=' + code), late = {};
+      for (const [i, q] of data.stairs.entries()) {
+        const x = i % every ? null : fieldsOf(q)[0];
+        if (x) late[q.q] = x.fk.split('.').slice(0, 2).join('.');
+        await answer(page, 'q' + q.q, q, x ? { key: late[q.q], how: 'second' } : null);
+      }
+      const rows = await goalRows(page);
+      data.can.forEach((goal, g) => {
+        const t = { got: 0, second: 0, max: 0, from: [] };
+        data.stairs.forEach(q => {
+          const mine = q.parts.map((p, pi) => [p, pi]).filter(([p]) => (p.can || q.can).includes(g));
+          mine.forEach(([p, pi]) => {
+            const n = p.mk.length, slow = late[q.q] && late[q.q].split('.')[0] === String(pi) ? 1 : 0, got = Math.min(p.m, n - slow);
+            t.got += got; t.second += Math.min(p.m - got, slow); t.max += p.m;
+          });
+          if (mine.length) t.from.push(q.q + (mine.length === q.parts.length ? '' : mine.every(([p]) => p.p) ? '(' + mine.map(([p]) => p.p).join(', ') + ')' : ' (in part)'));
+        });
+        const say = t.got / t.max >= 0.85 ? 'ready for a new example' : (t.got + t.second) / t.max >= 0.85 ? 'corrected' : 'marked';
+        const r = rows[g], where = code + ', goal "' + goal + '"';
+        if (r.goal !== goal || r.from !== t.from.join(', ')) throw new Error(where + ': the page names ' + r.from + ', and its parts are ' + t.from.join(', '));
+        if (r.marks !== t.got + ' of ' + t.max || r.says !== say) throw new Error(where + ': the page says ' + r.marks + ', ' + r.says + ', and it should be ' + t.got + ' of ' + t.max + ', ' + say);
+      });
+      await page.context().close();
+      console.log(code + '  goals: ' + rows.map(r => r.from + ': ' + r.marks + ', ' + r.says).join(' · '));
+    }
+  }
+
   async function flat(code, door) {
     const data = JSON.parse(fs.readFileSync(path.join(DATA, door.toLowerCase() + '.json'), 'utf8'));
     let page = await open('?u=' + code);
@@ -702,7 +767,9 @@ async function narrow(page, name) {
     if (!(await page.locator('#confirm .window.lit').count())) throw new Error(code + ': the window did not light');
     if (!(await page.locator('#confirm .chop:not(.off)').count())) throw new Error(code + ': no stamp');
     const cans = await page.locator('#confirm table.t').nth(1).locator('tbody tr td:last-child').allInnerTexts();
-    if (cans.length !== data.can.length || cans.some(c => c !== 'can teach it')) throw new Error(code + ': the "I can" rows say ' + cans.join(', '));
+    if (cans.length !== data.can.length || cans.some(c => c !== 'ready for a new example')) throw new Error(code + ': the "I can" rows say ' + cans.join(', '));
+    await onPaper(page, data, code);
+    await waysOn(page, data, code);
     const diagrams = await umlsMarked(page, itemsOf(data), code);
     await narrow(page, code);
     await page.reload({ waitUntil: 'networkidle' });
@@ -716,6 +783,9 @@ async function narrow(page, name) {
     await trapsAndWrongs(page, itemsOf(data), count);
     const after = await cellOf(page, 'The stairs', 2);   // a flat's window is for marking the flat, so only the marks are checked here
     if (after !== '0 of ' + want.stairs) throw new Error(code + ': wrong answers show ' + after + ' on the stairs');
+    const shown = await goalRows(page);
+    // a goal with points to tick is not fully marked here, and then its row says nothing yet
+    if (shown.some(r => r.says && r.says !== 'marked') || shown.some(r => r.marks && !r.marks.startsWith('0 of '))) throw new Error(code + ': every answer was wrong, and the "I can" rows say ' + shown.map(r => r.marks + ' ' + r.says).join(', '));
     await page.context().close();
     const blanks = itemsOf(data).reduce((n, x) => n + fieldsOf(x[1]).length, 0);
     console.log(code + '  full marks ' + rows.map(r => r[1]).join(' + ') + ' · ' + blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' items wrong, then shown, no marks' + exactSays(count) +
@@ -850,6 +920,14 @@ async function narrow(page, name) {
     if (closedFloor) { await say(closedFloor); if (!/no block party on the site yet/.test(await msg())) throw new Error('home: a floor with no party got: ' + await msg()); }
     const cards = await page.locator('.ucard').count();
     if (cards !== INDEX.open.length + (INDEX.parties || []).length) throw new Error('home: ' + cards + ' cards for ' + INDEX.open.length + ' flats and ' + (INDEX.parties || []).length + ' parties');
+    // every floor that is open has its booklet to print, with its pages and its date
+    for (const [key, b] of Object.entries(INDEX.booklets)) {
+      const [y, m, d] = b.date.split('-').map(Number), month = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1];
+      const line = page.locator('#floors .panel', { has: page.locator('a[href="' + b.file + '"]') });
+      if (await line.count() !== 1) throw new Error('home: the booklet of floor ' + key + ' is linked ' + (await line.count()) + ' times beside its flats');
+      const text = (await line.innerText()).replace(/\s+/g, ' ');
+      if (!text.includes(b.pages + ' pages') || !text.includes(d + ' ' + month + ' ' + y)) throw new Error('home: the booklet of floor ' + key + ' has no pages or date beside its link: ' + text.slice(0, 200));
+    }
     // a door code typed in small letters and with spaces opens its flat
     const one = INDEX.open[0];
     await say(' ' + one.door.toLowerCase().replace('-', ' ') + ' ');
@@ -1444,7 +1522,7 @@ async function narrow(page, name) {
   }
 
   const asked = process.argv.slice(2).map(a => a.toUpperCase());
-  const ALONE = ['FRESH', 'LABS', 'PHONE', 'UML', 'CASES'];                     // these ask for that test alone ("fresh" for all flats or for the ones named)
+  const ALONE = ['FRESH', 'LABS', 'PHONE', 'UML', 'CASES', 'GOALS'];            // these ask for that test alone ("fresh" and "goals" for all flats or for the ones named)
   const only = ALONE.some(a => asked.includes(a));
   const named = asked.filter(a => !ALONE.includes(a));
   const wanted = code => only ? false : !asked.length || asked.includes(code);
@@ -1454,6 +1532,7 @@ async function narrow(page, name) {
     if (asked.includes('PHONE') || !asked.length) await phone();
     if (asked.includes('UML') || !asked.length) await umlKit();
     if (asked.includes('CASES') || !asked.length) await cases();
+    for (const o of INDEX.open) if (asked.includes('GOALS') ? !named.length || named.includes(o.code) : !asked.length) await goals(o.code, o.door);
     for (const o of INDEX.open) if (wanted(o.code)) await flat(o.code, o.door);
     for (const p of (INDEX.parties || [])) if (wanted(p.code)) await party(p.code, p.door);
     if (wanted('HOME')) await home();

@@ -9,6 +9,10 @@
  "title": "Big O: how algorithms scale",
  "level": "SL and HL",
  "pages": 6,
+ "at": [
+  4,
+  9
+ ],
  "goals": [
   "count the steps of an algorithm for a list of n items",
   "give its Big O, and say which part of the code causes it",
@@ -143,7 +147,7 @@
    "land": 1,
    "form": "Compare",
    "marks": 3,
-   "page": 2,
+   "page": 5,
    "can": [
     0
    ],
@@ -279,7 +283,7 @@
    "land": 1,
    "form": "Sabo",
    "marks": 2,
-   "page": 2,
+   "page": 5,
    "can": [
     0
    ],
@@ -311,7 +315,7 @@
    "land": 1,
    "form": "Trace",
    "marks": 3,
-   "page": 3,
+   "page": 6,
    "can": [
     0,
     1
@@ -372,6 +376,9 @@
        ],
        "cap": "now: from i + 1"
       }
+     ],
+     "can": [
+      0
      ]
     },
     {
@@ -406,7 +413,10 @@
        "why": "200 × 200 = 40,000, and 200 × 199 ÷ 2 = 19,900. Each is about 4 times the count for 100 dishes."
       }
      ],
-     "p": "b"
+     "p": "b",
+     "can": [
+      0
+     ]
     },
     {
      "say": "Is its Big O better?",
@@ -416,7 +426,10 @@
        "pt": "No. Both counts grow about 4 times when n doubles (10,000 to 40,000 and 4,950 to 19,900), so both are O(n²). Half the work is a constant factor, and Big O drops constants."
       }
      ],
-     "p": "c"
+     "p": "c",
+     "can": [
+      1
+     ]
     }
    ],
    "tag": "where the inner loop starts",
@@ -427,7 +440,7 @@
    "land": 2,
    "form": "Predict",
    "marks": 3,
-   "page": 3,
+   "page": 6,
    "can": [
     0,
     2
@@ -452,6 +465,9 @@
        ],
        "why": "100 × 99 ÷ 2 = 4,950, and 1,000 × 999 ÷ 2 = 499,500."
       }
+     ],
+     "can": [
+      0
      ]
     },
     {
@@ -483,6 +499,9 @@
        ],
        "why": "4,950 seconds ÷ 60 = 82.5 minutes. 499,500 seconds ÷ 86,400 = 5.78 days."
       }
+     ],
+     "can": [
+      0
      ]
     },
     {
@@ -508,6 +527,9 @@
         }
        ]
       }
+     ],
+     "can": [
+      2
      ]
     }
    ],
@@ -520,7 +542,7 @@
    "land": 2,
    "form": "Can or not?",
    "marks": 2,
-   "page": 3,
+   "page": 6,
    "can": [
     1
    ],
@@ -587,7 +609,7 @@
    "land": 2,
    "form": "Can or not?",
    "marks": 2,
-   "page": 3,
+   "page": 6,
    "can": [
     1
    ],
@@ -653,7 +675,7 @@
    "land": 2,
    "form": "Gostan",
    "marks": 3,
-   "page": 3,
+   "page": 6,
    "can": [
     2
    ],
@@ -790,7 +812,7 @@
    "land": 2,
    "form": "Translate",
    "marks": 3,
-   "page": 4,
+   "page": 7,
    "can": [
     2
    ],
@@ -924,7 +946,7 @@
    "land": 3,
    "form": "Like that also can?",
    "marks": 3,
-   "page": 4,
+   "page": 7,
    "can": [
     3
    ],
@@ -1008,7 +1030,7 @@
    "land": 3,
    "form": "Why like that?",
    "marks": 2,
-   "page": 4,
+   "page": 7,
    "can": [
     2
    ],
@@ -1068,9 +1090,10 @@
    "land": 4,
    "form": "Exam style",
    "marks": 9,
-   "page": 5,
+   "page": 8,
    "can": [
     1,
+    2,
     3
    ],
    "parts": [
@@ -1101,7 +1124,10 @@
        "pt": "**Justified from the code.** The inner loop is inside the outer loop. Each of the n forms is compared with up to n − 1 later forms, so the worst case makes n(n − 1) ÷ 2 comparisons."
       }
      ],
-     "p": "a"
+     "p": "a",
+     "can": [
+      1
+     ]
     },
     {
      "say": "From 300 forms to 3,000, the worst case of method A grows",
@@ -1128,7 +1154,10 @@
        "why": "44,850 comparisons become 4,498,500."
       }
      ],
-     "p": "b"
+     "p": "b",
+     "can": [
+      2
+     ]
     },
     {
      "say": "Method B: its Big O for time, and what it needs",
@@ -1158,7 +1187,10 @@
        "pt": "**What it needs.** Memory for a second list, `seen`, with one place for every household number."
       }
      ],
-     "p": "c"
+     "p": "c",
+     "can": [
+      1
+     ]
     },
     {
      "say": "Evaluate the two methods for a block and for the country",
@@ -1177,7 +1209,10 @@
        "pt": "**A judgement for each size.** Either method will do for the block, and A is simpler. B for the country, because its time grows in step with n. Its extra memory is a fair price."
       }
      ],
-     "p": "d"
+     "p": "d",
+     "can": [
+      3
+     ]
     }
    ]
   }
@@ -1187,7 +1222,7 @@
    "door": 2,
    "form": "Zhng it",
    "marks": 2,
-   "page": 5,
+   "page": 8,
    "parts": [
     {
      "say": "Make `has_repeat` count its own comparisons",
@@ -1237,7 +1272,7 @@
    "door": 4,
    "form": "Predict",
    "marks": 2,
-   "page": 5,
+   "page": 8,
    "parts": [
     {
      "say": "A town of 80,000 households",
@@ -1257,7 +1292,7 @@
    "door": 9,
    "form": "Why like that?",
    "marks": 2,
-   "page": 6,
+   "page": 9,
    "parts": [
     {
      "say": "One timing of 0.04 seconds",
@@ -1277,7 +1312,7 @@
    "door": 10,
    "form": "Exam style",
    "marks": 2,
-   "page": 6,
+   "page": 9,
    "parts": [
     {
      "say": "Justify the Big O of `has_repeat` for both marks",
@@ -1328,7 +1363,7 @@
    "from": "B2.2.2",
    "label": "#02-02 · Arrays and lists",
    "marks": 1,
-   "page": 6,
+   "page": 9,
    "parts": [
     {
      "say": "Why is reading `dishes[5000]` one step?",
@@ -1345,7 +1380,7 @@
    "from": "B2.3.3",
    "label": "#03-03 · Loops",
    "marks": 1,
-   "page": 6,
+   "page": 9,
    "parts": [
     {
      "say": "A loop that halves n",
@@ -1389,7 +1424,7 @@
    "from": "A1",
    "label": "Blk A1 · Computer fundamentals",
    "marks": 2,
-   "page": 6,
+   "page": 9,
    "parts": [
     {
      "say": "A computer that is twice as fast",
@@ -1425,7 +1460,7 @@
    "from": "B4",
    "label": "Blk B4 · HL only",
    "marks": 0,
-   "page": 6,
+   "page": 9,
    "parts": [],
    "hl": true
   }

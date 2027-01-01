@@ -269,6 +269,27 @@ function item(where, it, marks, party) {
 }
 const small = (where, list, must) => { if (!Array.isArray(list)) { if (must) fail(where + ': missing'); return; } if (list.length) item(where, { parts: list }, 0); };
 
+// ---------- the booklets: what the index says of each PDF, and the landing page ----------
+const editions = read('booklets/editions.json').editions, landingPage = fs.readFileSync(path.join(books, 'index.html'), 'utf8');
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const inWords = iso => { const [y, m, d] = iso.split('-').map(Number); return d + ' ' + MONTHS[m - 1] + ' ' + y; };
+for (const [floor, b] of Object.entries(index.booklets)) {
+  if (!index.open.some(o => o.code.startsWith(floor + '.'))) fail('the index names a booklet for floor ' + floor + ', and no flat of that floor is open');
+  const name = path.basename(b.file, '.pdf').replace('same-same-but-different-', '');
+  if (!fs.existsSync(path.join(books, b.file))) fail('the index names ' + b.file + ', and there is no such file');
+  if (editions[name] !== b.date) fail(b.file + ' has the date ' + b.date + ' in the index and ' + editions[name] + ' in booklets/editions.json');
+  const line = new RegExp('<a href="' + b.file.replace(/[.]/g, '\\.') + '">[^<]*</a>: (\\d+) pages, (\\d+ [A-Z][a-z]+ \\d{4})').exec(landingPage);
+  if (!line) fail('the landing page does not list ' + b.file + ' with its pages and its date');
+  if (+line[1] !== b.pages || line[2] !== inWords(b.date)) fail('the landing page gives ' + b.file + ' ' + line[1] + ' pages and ' + line[2] + ', and the index ' + b.pages + ' and ' + inWords(b.date));
+}
+function inBooklet(where, d) {
+  const b = index.booklets[d.block + '.' + d.floor];
+  if (!b) fail(where + ': its floor has no booklet in the index');
+  if (d.at[1] > b.pages) fail(where + ': page ' + d.at[1] + ' of a booklet of ' + b.pages + ' pages');
+}
+const scope = /<p class="scope">(\d+) of the (\d+) units/.exec(landingPage);
+if (!scope || +scope[1] !== index.open.length || +scope[2] !== index.flats.length) fail('the landing page says "' + (scope ? scope[0].replace(/<[^>]*>/, '') : 'nothing') + '" of what is ready, and ' + index.open.length + ' of ' + index.flats.length + ' flats are open');
+
 // ---------- 2. the flats ----------
 for (const o of index.open) {
   const file = o.door.toLowerCase();
@@ -279,7 +300,10 @@ for (const o of index.open) {
   for (const [k, v] of [['code', map.code], ['door', map.door], ['title', map.title], ['level', map.level], ['pages', map.pages], ['goals', map.goals], ['can', map.can], ['block', f.block], ['floor', f.floor], ['flat', f.flat]])
     if (!same(d[k], v)) fail(at + ': ' + k + ' is ' + JSON.stringify(d[k]) + ', and the plan says ' + JSON.stringify(v));
   if (d.stairs.length !== map.questions.length) fail(at + ': ' + d.stairs.length + ' questions, and the plan has ' + map.questions.length);
-  let page = 1;
+  // where the flat stands in its floor's booklet, counted as the foot of each page counts
+  if (!Array.isArray(d.at) || d.at[1] - d.at[0] + 1 !== map.pages || !(d.at[0] >= 1)) fail(at + ': it stands on pages ' + JSON.stringify(d.at) + ', and the plan gives it ' + map.pages);
+  inBooklet(at, d);
+  let page = d.at[0];
   d.stairs.forEach((q, i) => {
     const m = map.questions[i], qat = at + ' question ' + m.q;
     const tag = m.tag || m.dial.split(':')[0];
@@ -287,9 +311,12 @@ for (const o of index.open) {
     if (q.tag != null && q.tag !== tag) fail(qat + ': the tag is "' + q.tag + '", and the plan says "' + tag + '"');
     if (q.keeps != null && q.keeps !== m.keeps) fail(qat + ': it keeps "' + q.keeps + '", and the plan says "' + m.keeps + '"');
     if (!formNames.includes(q.form)) fail(qat + ': no form is called ' + q.form);
-    if (!(q.page >= page && q.page <= d.pages)) fail(qat + ': page ' + q.page + ' is out of order');
+    if (!(q.page >= page && q.page <= d.at[1])) fail(qat + ': page ' + q.page + ' is out of order');
     page = q.page;
     if (!q.can.length || q.can.some(c => !(c >= 0 && c < d.can.length))) fail(qat + ': it names no goal of the flat');
+    // a question for one goal: every part is for it. A question for more: each part says which
+    const partGoals = q.parts.map(p => p.can);
+    if (partGoals.some(Boolean) ? partGoals.some(g => !Array.isArray(g) || !g.length) || !same([...new Set(partGoals.flat())].sort(), q.can) : q.can.length !== 1) fail(qat + ': its parts are for the goals ' + JSON.stringify(partGoals) + ', and the question is for ' + JSON.stringify(q.can));
     item(qat, q, m.marks);
   });
   d.can.forEach((c, i) => { if (!d.stairs.some(q => q.can.includes(i))) fail(at + ': no question is for the goal "' + c + '"'); });
@@ -305,6 +332,15 @@ for (const o of index.open) {
   const last = !flats.some(x => x.block === f.block && x.floor === f.floor && x.flat === f.flat + 1);
   const nextWant = last ? f.block + '.' + f.floor : f.block + '.' + f.floor + '.' + (f.flat + 1);   // the next flat, or the floor's party after its last flat
   if (d.next !== nextWant) fail(at + ': the next door is ' + d.next + ', not ' + nextWant);
+  // the last flat for SL and HL, with a flat for HL only after it: an SL learner goes on with the SL questions of the review,
+  // if the floor has one. A sample flat stands on a floor that is not built
+  const after = flats.find(x => x.code === nextWant), reviewPlan = 'blueprint/parties/' + f.block.toLowerCase() + '-' + String(f.floor).padStart(2, '0') + '.json';
+  const fork = !f.hl && after && after.hl && fs.existsSync(path.join(books, reviewPlan));
+  if (!!d.sl !== !!fork) fail(at + ': sl is ' + JSON.stringify(d.sl) + ', and the next flat is ' + (fork ? '' : 'not ') + 'the first for HL only');
+  if (fork) {
+    const review = read(reviewPlan), qs = review.questions.filter(q => q.sl).map(q => q.q);
+    if (!same(d.sl, { code: review.code, from: qs[0], to: qs[qs.length - 1] })) fail(at + ': sl is ' + JSON.stringify(d.sl) + ', and the SL questions of the review are ' + qs.join(', '));
+  }
   console.log(`${o.code} ${d.title}: ${d.stairs.length} questions, ${d.doors.length} doors, ${d.letters.length} letters, marks ${sum.stairs} + ${sum.doors} + ${sum.letters} = ${sum.flat}`);
 }
 
@@ -330,6 +366,8 @@ for (const p of (index.parties || [])) {
   }
   for (const [k, v] of [['code', plan.code], ['door', plan.door], ['title', plan.title], ['pages', plan.pages], ['time', plan.time], ['boxes', plan.box_totals]]) if (!same(d[k], v)) fail(at + ': ' + k + ' is ' + JSON.stringify(d[k]) + ', and the plan says ' + JSON.stringify(v));
   if (d.questions.length !== plan.questions.length) fail(at + ': ' + d.questions.length + ' questions, and the plan has ' + plan.questions.length);
+  if (!Array.isArray(d.at) || d.at[1] - d.at[0] + 1 !== plan.pages || d.questions.some(q => !(q.page >= d.at[0] && q.page <= d.at[1]))) fail(at + ': it stands on pages ' + JSON.stringify(d.at) + ', and its questions on ' + d.questions.map(q => q.page).join(', '));
+  inBooklet(at, d);
   // a zero with a stroke, where the letter O and the zero meet: the plan says so, for the print and for the site
   if (d.zero !== (plan.slashed_zero ? true : undefined)) fail(at + ': zero is ' + JSON.stringify(d.zero) + ', and the plan says slashed_zero ' + JSON.stringify(plan.slashed_zero));
   const total = { sl: 0, hl: 0 }, boxes = { sl: 0, hl: 0 };

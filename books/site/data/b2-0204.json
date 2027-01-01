@@ -9,6 +9,10 @@
  "title": "Queues: first in, first out",
  "level": "SL and HL",
  "pages": 6,
+ "at": [
+  22,
+  27
+ ],
  "goals": [
   "say what a queue is: two ends, and first in, first out",
   "trace enqueue, dequeue, front and isEmpty, in Python and in Java",
@@ -158,7 +162,7 @@
    "land": 1,
    "form": "Trace",
    "marks": 3,
-   "page": 2,
+   "page": 23,
    "can": [
     0,
     1
@@ -415,6 +419,9 @@
         ]
        ]
       }
+     ],
+     "can": [
+      0
      ]
     },
     {
@@ -459,7 +466,10 @@
       }
      ],
      "p": "b",
-     "why": "front gives the item at the front and leaves it in the queue."
+     "why": "front gives the item at the front and leaves it in the queue.",
+     "can": [
+      1
+     ]
     }
    ],
    "tag": "the calls",
@@ -470,7 +480,7 @@
    "land": 1,
    "form": "Compare",
    "marks": 3,
-   "page": 2,
+   "page": 23,
    "can": [
     2
    ],
@@ -610,7 +620,7 @@
    "land": 1,
    "form": "Sabo",
    "marks": 3,
-   "page": 2,
+   "page": 23,
    "can": [
     2
    ],
@@ -722,7 +732,7 @@
    "land": 2,
    "form": "Predict",
    "marks": 3,
-   "page": 3,
+   "page": 24,
    "can": [
     0
    ],
@@ -915,7 +925,7 @@
    "land": 2,
    "form": "Gostan",
    "marks": 3,
-   "page": 3,
+   "page": 24,
    "can": [
     0
    ],
@@ -1066,7 +1076,7 @@
    "land": 2,
    "form": "Can or not?",
    "marks": 3,
-   "page": 3,
+   "page": 24,
    "can": [
     2
    ],
@@ -1269,7 +1279,7 @@
    "land": 2,
    "form": "Translate",
    "marks": 3,
-   "page": 3,
+   "page": 24,
    "can": [
     0,
     1
@@ -1389,7 +1399,11 @@
        ]
       }
      ],
-     "p": "a"
+     "p": "a",
+     "can": [
+      0,
+      1
+     ]
     },
     {
      "say": "The closer translation of `popleft()`",
@@ -1428,7 +1442,10 @@
       }
      ],
      "p": "b",
-     "why": "Like `popleft()`, it stops the program when the queue is empty. `poll()` hides the empty queue behind a `null` that the program must test for."
+     "why": "Like `popleft()`, it stops the program when the queue is empty. `poll()` hides the empty queue behind a `null` that the program must test for.",
+     "can": [
+      0
+     ]
     }
    ],
    "tag": "the language",
@@ -1439,9 +1456,11 @@
    "land": 3,
    "form": "Zhng it",
    "marks": 4,
-   "page": 4,
+   "page": 25,
    "can": [
+    0,
     1,
+    2,
     3
    ],
    "parts": [
@@ -1494,7 +1513,10 @@
       }
      ],
      "p": "a",
-     "why": "Two frames come at tick 1 and are shown at ticks 1 and 2. Tick 3 finds the queue empty. Three frames come at tick 4, enough for ticks 4, 5 and 6."
+     "why": "Two frames come at tick 1 and are shown at ticks 1 and 2. Tick 3 finds the queue empty. Three frames come at tick 4, enough for ticks 4, 5 and 6.",
+     "can": [
+      0
+     ]
     },
     {
      "say": "The line that keeps an empty queue from stopping the program",
@@ -1525,7 +1547,10 @@
       }
      ],
      "p": "b",
-     "why": "It is the isEmpty test: the dequeue of line 8 runs only when a frame waits."
+     "why": "It is the isEmpty test: the dequeue of line 8 runs only when a frame waits.",
+     "can": [
+      1
+     ]
     },
     {
      "say": "A stack of frames",
@@ -1535,7 +1560,11 @@
        "pt": "**On a stack:** the third, then the second, then the first: newest first. **Why a queue:** a video must show its frames in the order in which they were made, which is the order in which they arrive. So the frame that has waited longest is shown next."
       }
      ],
-     "p": "c"
+     "p": "c",
+     "can": [
+      2,
+      3
+     ]
     },
     {
      "say": "Count the freezes",
@@ -1572,7 +1601,10 @@
        ]
       }
      ],
-     "why": "With these lines the program counts 1 freeze."
+     "why": "With these lines the program counts 1 freeze.",
+     "can": [
+      1
+     ]
     }
    ],
    "tag": "the setting",
@@ -1583,7 +1615,7 @@
    "land": 3,
    "form": "Why like that?",
    "marks": 3,
-   "page": 4,
+   "page": 25,
    "can": [
     3
    ],
@@ -1700,7 +1732,7 @@
    "land": 3,
    "form": "Like that also can?",
    "marks": 3,
-   "page": 4,
+   "page": 25,
    "can": [
     0
    ],
@@ -1807,7 +1839,7 @@
    "land": 4,
    "form": "Exam style",
    "marks": 10,
-   "page": 5,
+   "page": 26,
    "can": [
     0,
     1,
@@ -1861,7 +1893,10 @@
        ]
       }
      ],
-     "p": "a"
+     "p": "a",
+     "can": [
+      0
+     ]
     },
     {
      "say": "Why a queue is the right structure for this line",
@@ -1874,7 +1909,10 @@
        "pt": "A queue is first in, first out: a dequeue gives the student who joined first, who has waited longest, and a new student joins at the back."
       }
      ],
-     "p": "b"
+     "p": "b",
+     "can": [
+      3
+     ]
     },
     {
      "say": "Code that sees students from the front while the minutes last",
@@ -1924,6 +1962,9 @@
        "t": "p",
        "x": "The two tests the other way round, `needs[0] <= left and len(needs) > 0`, read the front of an empty queue and stop the program once every student is seen: no third mark. A test inside the loop with a `break` earns the marks too. With 10 minutes the code outputs 2."
       }
+     ],
+     "can": [
+      1
      ]
     },
     {
@@ -1937,7 +1978,10 @@
        "pt": "**One reason against it.** It is not fair to those who came early: the student who needs 7 minutes came third and is seen last or not at all, and never if short questions keep coming. Or: each student must say how long a question takes before asking it."
       }
      ],
-     "p": "d"
+     "p": "d",
+     "can": [
+      3
+     ]
     }
    ]
   }
@@ -1947,7 +1991,7 @@
    "door": 4,
    "form": "Compare",
    "marks": 2,
-   "page": 5,
+   "page": 26,
    "parts": [
     {
      "say": "Five lines at the supermarket, one line at the bank",
@@ -2002,7 +2046,7 @@
    "door": 5,
    "form": "Predict",
    "marks": 2,
-   "page": 5,
+   "page": 26,
    "parts": [
     {
      "say": "Results day: 3,000 students and a server that answers 100 requests a second",
@@ -2055,7 +2099,7 @@
    "door": 6,
    "form": "Why like that?",
    "marks": 2,
-   "page": 6,
+   "page": 27,
    "parts": [
     {
      "say": "A fair line, and a team that gets three minutes each time",
@@ -2124,7 +2168,7 @@
    "from": "A1.3.3",
    "label": "Blk A1 #03-03 · Scheduling",
    "marks": 1,
-   "page": 6,
+   "page": 27,
    "parts": [
     {
      "say": "Round robin: three jobs, and a turn of 2 ms",
@@ -2170,7 +2214,7 @@
    "from": "B2.2.3",
    "label": "#02-03 · Stacks",
    "marks": 1,
-   "page": 6,
+   "page": 27,
    "parts": [
     {
      "say": "Two stacks as one queue",
@@ -2205,7 +2249,7 @@
    "from": "B2.4.1",
    "label": "#04-01 · Big O",
    "marks": 1,
-   "page": 6,
+   "page": 27,
    "parts": [
     {
      "say": "What each way of taking the front costs",
@@ -2269,7 +2313,7 @@
    "from": "B2.3.3",
    "label": "#03-03 · Loops",
    "marks": 1,
-   "page": 6,
+   "page": 27,
    "parts": [
     {
      "say": "A loop that never ends",

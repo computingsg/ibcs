@@ -230,7 +230,7 @@ Write six calls for an empty queue: four enqueues and two dequeues, mixed as you
 #page-end()
 #land(4)
 #Q(11, parts: true)[
-  Before the exams, students wait outside the staff room to ask a teacher their questions, first come, first served. A queue holds the minutes that each student needs, front first: #h(1mm) #k("needs = deque(" + as-list(D.needs) + ")")
+  Before the exams, students wait outside the staff room to ask a teacher their questions, first come, first served. A queue holds the minutes that each student needs, front first. Every part starts from this queue: #h(1mm) #k("needs = deque(" + as-list(D.needs) + ")")
   #part("a", m: 2)[State what #k("needs.popleft()") returns #blank(w: 12mm), and the value of #k("needs[0]") after that call #blank(w: 12mm).]
   #part("b", m: 2)[Outline why a queue is the right structure for this line. #ln(2)]
   #part("c", m: 4)[The teacher has `left` minutes. Construct code that sees students from the front for as long as the student at the front needs no more than the minutes left. It outputs the number of students seen. The code must not fail when the queue becomes empty. #v(0.6mm) #code-paper(rows: 7)]

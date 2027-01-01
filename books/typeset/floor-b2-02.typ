@@ -7,7 +7,7 @@
 #import "flats/b2-0203.typ" as f3
 #import "flats/b2-0204.typ" as f4
 #import "parties/b2-02.typ" as party
-#show: pages-of.with(foot: [Blk B2, floor 02#sep;Python and Java], title: "Blk B2, floor 02: Data structures", bound: true)
+#show: pages-of.with(foot: [Blk B2, floor 02#sep;Python and Java], title: "Blk B2, floor 02: Data structures", bound: true, edition: "blk-b2-floor-02")
 #let c = blocks.B2
 #let small-print = [Written for the IB Diploma Programme computer science course, first assessment 2027. This work has been developed independently from and is not endorsed by the International Baccalaureate (IB). Text and pictures: CC BY-NC-SA 4.0, computing.sg. People and data are invented.]
 
@@ -43,7 +43,7 @@
   gecko: (62mm, 9.2mm, 250deg),
   notice-body: [*To the resident who joined the queue for the lift in the middle:* that was not joining a queue. It was an insert, and everyone behind you moved back one place. They noticed.],
   facts: (([26 pages], [of practice, with room to write]), ([Python and Java], [in every flat]), ([Checked], [by running the printed code])),
-  small: [Booklet for Blk B2, floor 02, 30 December 2026. #small-print])
+  small: [Booklet for Blk B2, floor 02, #dated("blk-b2-floor-02"). #small-print])
 
 #pagebreak()
 #block-opener("B2",
@@ -52,7 +52,7 @@
   what-for: [Blk B2 is where you write programs. You store data, make decisions, repeat steps, and split a big job into small functions. You write in Python or in Java, and you learn to read both.],
   lift: [This lift takes 8 persons. The number was fixed when the lift was made, and it will not grow for your sofa. For something that grows, ask at \#02-01.],
   here: ("B2.2.1", "B2.2.2", "B2.2.3", "B2.2.4"), gecko: (4.5mm, 44mm, 345deg),
-  small: [Booklet for Blk B2, floor 02, 30 December 2026. #small-print])
+  small: [Booklet for Blk B2, floor 02, #dated("blk-b2-floor-02"). #small-print])
 
 #pagebreak()
 // the words that this floor uses and the estate's list does not have
@@ -86,4 +86,4 @@
   intro: [The whole of floor 02 in Blk B2: four flats, the block party that mixes them, and a key plan for each.],
   checks: [Every output, error message and trace in this booklet came from running the printed code, in Python 3.13 and in Java 21. A listing that a page prints in both languages was run in both, on the same data. A second run works out every answer that can be counted or traced from the printed code, and checks that the pages do not give it away.],
   facts: [Each key plan names the sources of the facts in its flat, at its foot or in a note. The birds on the poles, the board of stairs and chutes, the borrowed stools, the teams at the court, the fridge and every list are invented.],
-  made: [Typeset with Typst on 30 December 2026.])
+  made: [Typeset with Typst on #dated("blk-b2-floor-02").])

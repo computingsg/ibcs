@@ -8,7 +8,7 @@
 #import "flats/b2-0404.typ" as f4
 #import "flats/b2-0405.typ" as f5
 #import "parties/b2-04.typ" as party
-#show: pages-of.with(foot: [Blk B2, floor 04#sep;Python and Java], title: "Blk B2, floor 04: Algorithms", bound: true)
+#show: pages-of.with(foot: [Blk B2, floor 04#sep;Python and Java], title: "Blk B2, floor 04: Algorithms", bound: true, edition: "blk-b2-floor-04")
 #let c = blocks.B2
 #let small-print = [Written for the IB Diploma Programme computer science course, first assessment 2027. This work has been developed independently from and is not endorsed by the International Baccalaureate (IB). Text and pictures: CC BY-NC-SA 4.0, computing.sg. People and data are invented.]
 
@@ -38,7 +38,7 @@
   gecko: (106mm, 9mm, 68deg),
   notice-body: [*Lost at the party:* one pair of slippers, size 38. If you went home in them, please bring them back. We are asking door by door, so it may take a while.],
   facts: (([36 pages], [of practice, with room to write]), ([Python and Java], [in every flat]), ([Checked], [by running the printed code])),
-  small: [Booklet for Blk B2, floor 04, 30 December 2026. #small-print])
+  small: [Booklet for Blk B2, floor 04, #dated("blk-b2-floor-04"). #small-print])
 
 #pagebreak()
 #block-opener("B2",
@@ -47,7 +47,7 @@
   what-for: [Blk B2 is where you write programs. You store data, make decisions, repeat steps, and split a big job into small functions. You write in Python or in Java, and you learn to read both.],
   lift: [Lift A stops at every floor. Lift B goes to the middle floor first. Residents who want to know which is faster may ask at \#04-02.],
   here: ("B2.4.1", "B2.4.2", "B2.4.3", "B2.4.4", "B2.4.5"), gecko: (67mm, 10.6mm, 58deg),
-  small: [Booklet for Blk B2, floor 04, 30 December 2026. #small-print])
+  small: [Booklet for Blk B2, floor 04, #dated("blk-b2-floor-04"). #small-print])
 
 #pagebreak()
 // the words that this floor uses and the estate's list does not have
@@ -86,4 +86,4 @@
   intro: [The whole of floor 04 in Blk B2: five flats, the block party that mixes them, and a key plan for each.],
   checks: [Every trace, count and output in this booklet came from running the printed code, in Python 3.13 and in Java 21. Where a page prints both languages, the two listings take the same steps in the same order, and they are run on the same data. A second run works out every answer that can be counted or traced from the printed code, and checks that the pages do not give it away.],
   facts: [Each key plan names the sources of the facts in its flat, at its foot or in a note. The corridor and its 16 doors, the potluck, the slippers, the tingkat, the cans and every list are invented.],
-  made: [Typeset with Typst on 30 December 2026.])
+  made: [Typeset with Typst on #dated("blk-b2-floor-04").])

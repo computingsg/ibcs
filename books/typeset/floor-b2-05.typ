@@ -5,7 +5,7 @@
 #import "front.typ": *
 #import "flats/b2-0501.typ" as f1
 #import "parties/b2-05.typ" as party
-#show: pages-of.with(foot: [Blk B2, floor 05#sep;Python and Java], title: "Blk B2, floor 05: Files", bound: true)
+#show: pages-of.with(foot: [Blk B2, floor 05#sep;Python and Java], title: "Blk B2, floor 05: Files", bound: true, edition: "blk-b2-floor-05")
 #let c = blocks.B2
 #let small-print = [Written for the IB Diploma Programme computer science course, first assessment 2027. This work has been developed independently from and is not endorsed by the International Baccalaureate (IB). Text and pictures: CC BY-NC-SA 4.0, computing.sg. People and data are invented.]
 
@@ -47,7 +47,7 @@
   gecko: (150mm, 14mm, 300deg),
   notice-body: [*To the resident who props the lift door open with a trolley:* what is opened must be closed. Everyone upstairs is waiting. A file waits too: your last lines reach it when you close it.],
   facts: (([8 pages], [of practice, with room to write]), ([Python and Java], [in the flat and at the party]), ([Checked], [by running the printed code])),
-  small: [Booklet for Blk B2, floor 05, 31 December 2026. #small-print])
+  small: [Booklet for Blk B2, floor 05, #dated("blk-b2-floor-05"). #small-print])
 
 #pagebreak()
 #block-opener("B2",
@@ -56,7 +56,7 @@
   what-for: [Blk B2 is where you write programs. You store data, make decisions, repeat steps, and split a big job into small functions. You write in Python or in Java, and you learn to read both.],
   lift: [This lift forgets every trip when the power goes off. To remember anything until tomorrow, write it down at \#05-01.],
   here: ("B2.5.1",), gecko: (71mm, 9.6mm, 75deg),
-  small: [Booklet for Blk B2, floor 05, 31 December 2026. #small-print])
+  small: [Booklet for Blk B2, floor 05, #dated("blk-b2-floor-05"). #small-print])
 
 #pagebreak()
 // the words that this floor uses and the estate's list does not have
@@ -78,4 +78,4 @@
   intro: [The whole of floor 05 in Blk B2: its one flat, the block party that mixes all five floors of the block, and a key plan for each.],
   checks: [Every output, error message and trace in this booklet came from running the printed code, in Python 3.13 and in Java 21. Each program ran in an empty folder of its own, with the files that the page gives it. A listing that a page prints in both languages was run in both, on the same files. A second run works out every answer that can be counted or traced from the printed code, and checks that the pages do not give it away.],
   facts: [Each key plan names the sources of the facts on its pages, at its foot. The bot of the block's chat and its count of good mornings, the chat that was saved, the packets, the list of pupils who came late, the time capsule and every other file are invented.],
-  made: [Typeset with Typst on 31 December 2026.])
+  made: [Typeset with Typst on #dated("blk-b2-floor-05").])
