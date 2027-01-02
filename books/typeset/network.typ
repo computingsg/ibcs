@@ -1,6 +1,7 @@
 // Networks drawn from data: a map of devices and lines, a ladder of messages, labels inside labels, bits with a prefix, a
 // nest of letterboxes, a certificate, a lock with two keys, a line of distances, the front of a switch, copies round by
-// round, bars over minutes, and three media. Made for Blk 2. The manual of 1 to 7 stands here, that of 8 to 11 over each.
+// round, bars over minutes, three media, and checks in a row. Made for Blk 2. The manual of 1 to 7 stands here, that of 8 to 12
+// over each.
 //
 //   #import "../network.typ": *
 //   #net(D.four_ways)   #ladder(D.tick)   #wrap(D.labels)   #bits(D.box45)   #nest(D.parts)   ...
@@ -1147,7 +1148,103 @@
 }
 
 
+// ---- w132: checks ----
+// ---------- 12. checks in a row, and what gets past them ----------
+// 12. CHECKS IN A ROW  #checks((start: (100, 1000), gates: ((name: "check 1", say: "is the pen name on the list?", stops: (90, 20)), (name: "check 2", say: "ask the writer", stops: (8, 49)))))
+//   Two bands run from left to right through one to three gates: the upper one (hatched) is what shall be stopped, the lower one
+//   (plain) what shall pass. In front of each gate an arrow goes up with what it stops, and one goes down with what it holds back.
+//   start   how many of each come in       gates: name, say (words under it), stops (how many of each it takes out)
+//           What is left after a gate is worked out here and stands in the next field. The bands are not to scale
+//   names   ("false", "honest") the words at the left; out: ("stopped", "held back") the words beside the arrows;
+//           ends: ("comes in", "gets through") the words over the first and the last field
+//   ask     names of gates, "start", "end", or "left 1" for what is left after the first gate: empty boxes in place of their two
+//           numbers. The data then has no `stops` for this gate, and `left: (10, 980)` in the gate says what goes on, if it is printed
+//   w       150: its width in mm, 114 or more for two gates and 147 for three. Height 47 mm, and 43.2 if no gate has words under its name
+//   The build stops when a gate stops more than there are, or when words meet
+#let ck-number(n) = str(n).replace(regex("(\d)(\d{3})$"), m => m.captures.at(0) + "," + m.captures.at(1))
+#let ck-plan(d) = {
+  let (w, n) = (d.at("w", default: 150), d.gates.len())
+  let (head, gate) = (15, 2.6)
+  let step = (w - head - n * gate) / (n + 1)
+  // names of the gates, the upper band, the lower band. Without words under the names all of it moves up
+  let up = if d.gates.all(g => g.at("say", default: "") == "") { 3.8 } else { 0 }
+  (w: w, h: 47 - up, n: n, head: head, gate: gate, step: step, a: 17 - up, b: 27.4 - up, band: 8.6, x: i => head + i * (step + gate),
+    asks: nk-list(d.at("ask", default: none)), names: d.at("names", default: ("false", "honest")), out: d.at("out", default: ("stopped", "held back")), ends: d.at("ends", default: ("comes in", "gets through")))
+}
+#let checks-size(d) = { let p = ck-plan(d); (p.w, calc.round(p.h, digits: 1)) }
+// what is left after each gate, none where the picture does not say it
+#let ck-rest(d) = {
+  let rest = (d.start,)
+  for g in d.gates {
+    let now = rest.last()
+    rest.push(if "left" in g { g.at("left") } else if "stops" in g { range(2).map(i => if now.at(i) == none { none } else { now.at(i) - g.stops.at(i) }) } else { (none, none) })
+  }
+  rest
+}
+#let checks-flaws(d) = {
+  let (p, rest, bad) = (ck-plan(d), ck-rest(d), ())
+  if p.n < 1 or p.n > 3 { return ("a picture of checks has one to three gates, not " + str(p.n),) }
+  if p.step < 31 { bad.push("the picture of checks needs " + str(calc.ceil(p.head + p.n * p.gate + 31 * (p.n + 1))) + " mm for " + str(p.n) + " gates, or its words meet") }
+  for (i, g) in d.gates.enumerate() {
+    if "stops" in g and range(2).any(k => rest.at(i).at(k) != none and g.stops.at(k) > rest.at(i).at(k)) { bad.push(g.name + " stops more than there are") }
+    if "stops" in g and p.asks.contains(g.name) { bad.push("what " + g.name + " stops is asked for and given") }
+    let place = calc.min(p.step + p.gate, 46)
+    for s in (g.name, g.at("say", default: "")) { if nk-wide(s, 8.4pt) > place { bad.push("the words " + s + " do not fit over their gate") } }
+    // beside an arrow: the words over the first field, and the ones of the arrow
+    for k in range(2) { if "stops" in g {
+      let need = nk-wide(ck-number(g.stops.at(k)) + " " + p.out.at(k), 8.6pt) + if i == 0 and k == 0 { nk-wide(p.ends.at(0), 7.8pt) + 1 } else { 0 }
+      if need > p.step - 4.8 { bad.push("the words beside the arrow of " + g.name + " have no room") }
+    } }
+  }
+  bad
+}
+#let checks(d, u: 1mm) = context {
+  let c = blocks.at(blk.get())
+  let flaws = checks-flaws(d)
+  assert(flaws.len() == 0 or d.at("loose", default: false), message: ("", ..flaws).join("; "))
+  let p = ck-plan(d)
+  let (n, step, a, b, band, gate) = (p.n, p.step, p.a, p.b, p.band, p.gate)
+  let (gates, rest) = (d.gates, ck-rest(d))
+  let P(x, y) = (x * u, y * u)
+  let words(x, y, w, h, body, where: center) = nk-at(..P(x, y), box(width: w * u, height: h * u, align(where + horizon, body)))
+  let empty(x, y) = nk-at(..P(x, y), rect(width: 13 * u, height: 5.8 * u, radius: 0.6 * u, fill: white, stroke: 0.9pt + ink))
+  let number(x, y, v, asked) = if asked { empty(x - 6.5, y - 2.9) } else if v != none {
+    let wide = nk-wide(ck-number(v), 10pt) + 2.4
+    nk-at(..P(x - wide / 2, y - 2.5), rect(width: wide * u, height: 5 * u, radius: 0.8 * u, fill: white, stroke: none))
+    words(x - 10, y - 2.5, 20, 5, nk-name(size: 10pt, ck-number(v)))
+  }
+  nk-fits(p.w * u, "the picture of checks", box(width: p.w * u, height: p.h * u, {
+    for (i, y) in (a, b).enumerate() { words(0, y, p.head - 1, band, nk-name(size: 8.6pt, p.names.at(i)), where: left) }
+    for i in range(n + 1) {
+      let x = (p.x)(i)
+      for (k, y) in (a, b).enumerate() {
+        nk-at(..P(x, y), rect(width: step * u, height: band * u, fill: if k == 0 { nk-hatch(c) } else { white }, stroke: 0.9pt + ink))
+        let asked = (i == 0 and p.asks.contains("start")) or (i == n and p.asks.contains("end")) or (i > 0 and i < n and p.asks.contains("left " + str(i)))
+        number(x + step / 2, y + band / 2, rest.at(i).at(k), asked)
+      }
+      if i == 0 or i == n { words(x, a - 4.6, step * if i == 0 { 0.6 } else { 1 }, 4, nk-note(size: 7.8pt, p.ends.at(if i == 0 { 0 } else { 1 })), where: if i == 0 { left } else { center }) }
+    }
+    for (i, g) in gates.enumerate() {
+      let xg = (p.x)(i) + step
+      nk-at(..P(xg, a - 1.4), rect(width: gate * u, height: (b + band - a + 2.8) * u, fill: c.deep, stroke: 0.9pt + ink))
+      let wide = calc.min(step + gate, 46)
+      words(xg + gate / 2 - wide / 2, 0, wide, 4, nk-name(size: 8.6pt, g.name))
+      if g.at("say", default: "") != "" { words(xg + gate / 2 - wide / 2, 3.8, wide, 3.8, nk-note(size: 7.8pt, g.say)) }
+      // what it takes out: up and down, just in front of the gate
+      let xa = xg - 3.2
+      nk-line(P(xa, a), P(xa, a - 4.6), 1.3pt + ink); nk-head(xa * u, (a - 6.4) * u, 0, -1)
+      nk-line(P(xa, b + band), P(xa, b + band + 4.6), 1.3pt + ink); nk-head(xa * u, (b + band + 6.4) * u, 0, 1)
+      for (k, y) in (a - 4.4, b + band + 4.4).enumerate() {
+        if p.asks.contains(g.name) { empty(xa - 15.4, y - 2.9) } else if "stops" in g {
+          words(xa - 32, y - 2.2, 30.4, 4.4, nk-name(size: 8.6pt, ck-number(g.stops.at(k)) + " " + p.out.at(k)), where: right)
+        }
+      }
+    }
+  }))
+}
+// ---- end of w132 ----
+
 // ---------- one item as site/network.js takes it: its picture, its size in mm, its flaws. This stands last, because it names every picture above ----------
-#let net-item(it, u: 1mm) = (net: net, ladder: ladder, wrap: wrap, bits: bits, nest: nest, minutes: minutes, rounds: rounds, ports: ports, medium: (d, u: 1mm) => medium(d.kind, w: d.at("w", default: 42) * u)).at(it.p)(it, u: u)
-#let net-item-size(it) = (net: net-size, ladder: ladder-size, wrap: wrap-size, bits: bits-size, nest: nest-size, minutes: minutes-size, rounds: rounds-size, ports: ports-size, medium: d => (d.at("w", default: 42), calc.round(d.at("w", default: 42) * 13 / 42, digits: 1))).at(it.p)(it)
-#let net-item-flaws(it) = if it.p in ("net", "ladder", "wrap", "minutes") { (net: net-flaws, ladder: ladder-flaws, wrap: wrap-flaws, minutes: minutes-flaws).at(it.p)(it) } else { () }
+#let net-item(it, u: 1mm) = (net: net, ladder: ladder, wrap: wrap, bits: bits, nest: nest, minutes: minutes, rounds: rounds, ports: ports, medium: (d, u: 1mm) => medium(d.kind, w: d.at("w", default: 42) * u), checks: checks).at(it.p)(it, u: u)
+#let net-item-size(it) = (net: net-size, ladder: ladder-size, wrap: wrap-size, bits: bits-size, nest: nest-size, minutes: minutes-size, rounds: rounds-size, ports: ports-size, medium: d => (d.at("w", default: 42), calc.round(d.at("w", default: 42) * 13 / 42, digits: 1)), checks: checks-size).at(it.p)(it)
+#let net-item-flaws(it) = if it.p in ("net", "ladder", "wrap", "minutes", "checks") { (net: net-flaws, ladder: ladder-flaws, wrap: wrap-flaws, minutes: minutes-flaws, checks: checks-flaws).at(it.p)(it) } else { () }

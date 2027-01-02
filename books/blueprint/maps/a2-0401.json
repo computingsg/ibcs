@@ -1,0 +1,81 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A2.4.1",
+ "door": "A2-0401",
+ "title": "Firewalls and NAT",
+ "level": "SL and HL",
+ "kind": "system",
+ "has_code": false,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": ["A2.1.3", "A2.1.4", "A2.3.1"],
+ "goals": [
+  "apply a list of rules in its order, and say which rule decided",
+  "say when the order of two rules matters, and where an exception stands",
+  "compare a list of names to stop with a list of names to let in",
+  "say why NAT keeps strangers out, and why it is no firewall",
+  "discuss what a firewall at the edge can and cannot stop"
+ ],
+ "can": ["say which rule decides", "spot a misplaced rule", "choose the kind of list", "name a firewall's limits"],
+ "shown_as": ["list of rules", "table", "notebook", "map of a network", "words"],
+ "questions": [
+  {"q": 1, "landing": 1, "form": "Trace", "dial": "the notes: five more, all different", "keeps": "the guard's four rules", "marks": 4, "setting": "five more notes at the entrance, three senders and three boxes"},
+  {"q": 2, "landing": 1, "form": "Compare", "dial": "the order: two neighbours change places", "keeps": "nine notes, four rules", "marks": 4, "setting": "nine notes, and two rules that change places"},
+  {"q": 3, "landing": 1, "form": "Sabo", "dial": "one rule more, for one special case", "keeps": "the guard's four rules", "marks": 4, "bug": true, "setting": "sweets that melt, and a rule for the gifts of one friend"},
+  {"q": 4, "landing": 2, "form": "Predict", "dial": "where the guard looks: list or notebook", "keeps": "one guard, one box of notes", "marks": 4, "setting": "a notebook of what went out, and four notes that come in"},
+  {"q": 5, "landing": 2, "form": "Zhng it", "dial": "the names on the list: to stop or to let in", "keeps": "21 notes on one evening", "marks": 5, "setting": "21 notes on one evening, friendly and nasty, and two kinds of list"},
+  {"q": 6, "landing": 2, "form": "Gostan", "dial": "backwards: from the book to the list", "keeps": "four slips, and the last rule", "marks": 4, "setting": "rain washes four slips off the board"},
+  {"q": 7, "landing": 3, "form": "Translate", "dial": "from the guard to the firewall", "keeps": "a list, read from the top", "marks": 4, "setting": "the guard in the words of a firewall, and a packet with a false sender"},
+  {"q": 8, "landing": 3, "form": "Why like that?", "dial": "who starts: inside or outside", "keeps": "one public address, and NAT", "marks": 4, "setting": "the hut of an oyster farm with a camera over the racks"},
+  {"q": 9, "landing": 3, "form": "Can or not?", "dial": "the danger: which way it takes", "keeps": "one firewall at the edge", "marks": 5, "setting": "the office of an estate agent"},
+  {"q": 10, "landing": 3, "form": "Like that also can?", "dial": "the place: an office, then a café", "keeps": "one laptop", "marks": 4, "setting": "a surveyor's laptop in the office and in a café"},
+  {"q": 11, "landing": 4, "form": "Exam style", "dial": "all at once, for an archive of films", "keeps": "nothing: this is the exam", "marks": 12, "setting": "a film archive with a public catalogue, two studios and an office"}
+ ],
+ "doors": [
+  {"door": 3, "form": "Zhng it", "marks": 3, "setting": "the six tests of a shop for sheet music, all of them passed"},
+  {"door": 5, "form": "Compare", "marks": 3, "setting": "140 rules of a chain of mattress shops"},
+  {"door": 8, "form": "Why like that?", "marks": 2, "setting": "a classmate who wonders why any page still opens"}
+ ],
+ "letters": [
+  {"from": "B2.3.2", "as": "Selection", "marks": 1},
+  {"from": "A2.3.1", "as": "IP addresses", "marks": 1},
+  {"from": "A2.1.4", "as": "Protocols", "marks": 1}
+ ],
+ "wrong_ideas": [
+  {"believes": "the strictest rule that fits decides", "caught_at": ["Q1(a)"]},
+  {"believes": "a new rule works wherever it stands", "caught_at": ["Q3(b)", "Q3(c)"]},
+  {"believes": "a note that says it is an answer is one", "caught_at": ["Q4(b)"]},
+  {"believes": "a block list stops everything dangerous", "caught_at": ["Q5(b)"]},
+  {"believes": "a sender's address proves who sent it", "caught_at": ["Q7(b)"]},
+  {"believes": "a private address is safe because it is secret", "caught_at": ["Q8(a)"]},
+  {"believes": "NAT is a firewall", "caught_at": ["Q8(b)", "Q8(d)"]},
+  {"believes": "only what comes in is dangerous", "caught_at": ["Q9(a)"]},
+  {"believes": "a laptop takes the firewall along", "caught_at": ["Q10(a)"]},
+  {"believes": "with a firewall, nobody gets in", "caught_at": ["Q11(d)"]}
+ ],
+ "settings": [
+  "the guard at the entrance of a club's void deck, with a list of four rules for notes, gifts and clues",
+  "five more notes at the entrance, three senders and three boxes",
+  "nine notes, and two rules that change places",
+  "sweets that melt, and a rule for the gifts of one friend",
+  "a notebook of what went out, and four notes that come in",
+  "21 notes on one evening, friendly and nasty, and two kinds of list",
+  "rain washes four slips off the board",
+  "the guard in the words of a firewall, and a packet with a false sender",
+  "the hut of an oyster farm with a camera over the racks",
+  "the office of an estate agent",
+  "a surveyor's laptop in the office and in a café",
+  "a film archive with a public catalogue, two studios and an office",
+  "the six tests of a shop for sheet music, all of them passed",
+  "140 rules of a chain of mattress shops",
+  "a classmate who wonders why any page still opens",
+  "two friends who guess each other's list of rules"
+ ],
+ "built_on_the_site": "Lesson A2.4.1 on the site opens with the logs of a school and thousands of strangers who knock, lets the learner open and close ports until the traffic of the school passes, lists strengths and limits, shows NAT as a shield that comes for free, and answers somebody who feels safe because there is a firewall. The flat leaves those behind. The learner writes the list for the guard of a club: notes are traced from rule to rule, two rules change places, an exception hangs too low or not, a notebook takes the place of the list, and a washed-off list is put together again from the guard’s book. Then the real networks follow: the hut of an oyster farm, the office of an estate agent, a laptop in a café and a film archive. It repeats none of the site’s activities.",
+ "facts": [
+  {"claim": "A firewall should block all traffic that is not expressly permitted, for what comes in and for what goes out. Stateful firewalls keep track of connections in a state table and compare each packet with it. Host-based firewalls run on the hosts that they protect. Attacks from one inside host on another often do not pass the network firewall. Rules are reviewed again and again.", "source": "NIST ITL Bulletin, October 2009 (firewalls)", "seen_at": "2027-01-02", "url": "https://csrc.nist.gov/files/pubs/shared/itlb/itlbul2009-10.pdf"},
+  {"claim": "Translating addresses gives no security in itself. What keeps strangers out is that no state exists for a packet that nobody inside asked for. Harmful programs get through NAT.", "source": "RFC 4864, section 2.2 (NAT and security)", "seen_at": "2027-01-02", "url": "https://www.rfc-editor.org/rfc/rfc4864"},
+  {"claim": "With NAT, talks are started from inside. From outside a device can be reached only through a fixed line of the table that somebody has written for it.", "source": "RFC 3022 (NAT)", "seen_at": "2027-01-02", "url": "https://www.rfc-editor.org/rfc/rfc3022.txt"},
+  {"claim": "Port 22 is registered for SSH, port 25 for SMTP and port 443 for HTTPS.", "source": "IANA port registry", "seen_at": "2027-01-02", "url": "https://www.iana.org/assignments/service-names-port-numbers"}
+ ]
+}
