@@ -1,0 +1,3268 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A4.3.3",
+ "door": "A4-0303",
+ "block": "A4",
+ "floor": 3,
+ "flat": 3,
+ "title": "Evaluation metrics and hyperparameter tuning",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  16,
+  21
+ ],
+ "goals": [
+  "fill in a confusion matrix and work out accuracy, precision, recall and F1",
+  "choose the measure that fits the harm a mistake does",
+  "tell overfitting from underfitting by two numbers",
+  "choose a hyperparameter with examples that the last test does not see"
+ ],
+ "can": [
+  "count the four kinds",
+  "say what a measure asks",
+  "notice learning by heart",
+  "keep the last test new"
+ ],
+ "marks": {
+  "stairs": 57,
+  "doors": 9,
+  "letters": 3,
+  "flat": 69
+ },
+ "next": "A4.3.4",
+ "agak": [
+  {
+   "say": "The 8 later sounds",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "right about",
+       "a": 5,
+       "u": "of 8",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "The third row of the table under the guess shows it: Kaypoh is wrong about 14, 17 and 18."
+  }
+ ],
+ "turn": [
+  {
+   "say": "A box that always says “person”",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "text",
+       "l": "precision",
+       "a": [
+        "0.38",
+        "0.375",
+        "0.3750",
+        "0.37",
+        ".38",
+        ".375",
+        ".3750",
+        ".37",
+        "0,38",
+        "0,375",
+        "0,3750",
+        "0,37",
+        "3/8",
+        "38%",
+        "37.5%"
+       ],
+       "d": "3 ÷ 8 = 0.38",
+       "t": [
+        {
+         "v": "1",
+         "say": "Precision: how often does this box say “person”?"
+        },
+        {
+         "v": "3/3",
+         "say": "Precision: how often does this box say “person”?"
+        },
+        {
+         "v": "0.63",
+         "say": "Precision: that is the part that was a pipe."
+        },
+        {
+         "v": "5/8",
+         "say": "Precision: that is the part that was a pipe."
+        },
+        {
+         "v": "0.625",
+         "say": "Precision: that is the part that was a pipe."
+        },
+        {
+         "v": "0.5",
+         "say": "Precision: that is Kaypoh. How often does the simpler box say “person”?"
+        },
+        {
+         "v": "3/6",
+         "say": "Precision: that is Kaypoh. How often does the simpler box say “person”?"
+        },
+        {
+         "v": "0.500",
+         "say": "Precision: that is Kaypoh. How often does the simpler box say “person”?"
+        }
+       ],
+       "w": "long"
+      },
+      {
+       "k": "text",
+       "l": "recall",
+       "a": [
+        "1",
+        "1.00",
+        "1.000",
+        "1.0000",
+        "1.0",
+        "3/3",
+        "100%"
+       ],
+       "d": "3 ÷ 3 = 1",
+       "t": [
+        {
+         "v": "0.38",
+         "say": "Recall: how many persons were there, and how many of them did it find?"
+        },
+        {
+         "v": "3/8",
+         "say": "Recall: how many persons were there, and how many of them did it find?"
+        },
+        {
+         "v": "0.375",
+         "say": "Recall: how many persons were there, and how many of them did it find?"
+        },
+        {
+         "v": "0.63",
+         "say": "Recall: look only at the sounds that were a person."
+        },
+        {
+         "v": "5/8",
+         "say": "Recall: look only at the sounds that were a person."
+        },
+        {
+         "v": "0.625",
+         "say": "Recall: look only at the sounds that were a person."
+        }
+       ],
+       "w": "long"
+      }
+     ]
+    }
+   ],
+   "why": "It says “person” 8 times, and 3 times it is true: 3 ÷ 8 = 0.38. It finds all 3 persons: 3 ÷ 3 = 1."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 6,
+   "page": 17,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The matrix with five neighbours",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "found",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Found: that is how often it said “person”. How often was it true?"
+          },
+          {
+           "v": 2,
+           "say": "Found: go along the row “it was a” and stop at each person."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "missed",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Missed: this box is only for sounds that were a person."
+          },
+          {
+           "v": 2,
+           "say": "Missed: this box is only for sounds that were a person."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "accused wrongly",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "Accused wrongly: that was with one neighbour."
+          },
+          {
+           "v": 0,
+           "say": "Accused wrongly: look at every sound that was a pipe. What did the box say?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "left in peace",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "Left in peace: that was with one neighbour."
+          },
+          {
+           "v": 5,
+           "say": "Left in peace: so many were pipes. Did the box say “pipe” each time?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "ml",
+       "items": [
+        {
+         "p": "matrix",
+         "yes": "person",
+         "no": "pipe",
+         "tp": 3,
+         "fp": 1,
+         "fn": 0,
+         "tn": 4,
+         "sums": true,
+         "names": true
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for each row of the matrix.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Three measures",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "accuracy",
+         "a": [
+          "0.88",
+          "0.875",
+          "0.8750",
+          "0.87",
+          ".88",
+          ".875",
+          ".8750",
+          ".87",
+          "0,88",
+          "0,875",
+          "0,8750",
+          "0,87",
+          "7/8",
+          "88%",
+          "87.5%"
+         ],
+         "d": "7 ÷ 8 = 0.88",
+         "t": [
+          {
+           "v": "0.63",
+           "say": "Accuracy: that was with one neighbour."
+          },
+          {
+           "v": "5/8",
+           "say": "Accuracy: that was with one neighbour."
+          },
+          {
+           "v": "0.625",
+           "say": "Accuracy: that was with one neighbour."
+          },
+          {
+           "v": "0.13",
+           "say": "Accuracy: that is the part that is wrong."
+          },
+          {
+           "v": "1/8",
+           "say": "Accuracy: that is the part that is wrong."
+          },
+          {
+           "v": "0.125",
+           "say": "Accuracy: that is the part that is wrong."
+          },
+          {
+           "v": "0.5",
+           "say": "Accuracy: two boxes of the matrix hold right answers."
+          },
+          {
+           "v": "4/8",
+           "say": "Accuracy: two boxes of the matrix hold right answers."
+          },
+          {
+           "v": "0.500",
+           "say": "Accuracy: two boxes of the matrix hold right answers."
+          },
+          {
+           "v": "0.38",
+           "say": "Accuracy: two boxes of the matrix hold right answers."
+          },
+          {
+           "v": "3/8",
+           "say": "Accuracy: two boxes of the matrix hold right answers."
+          },
+          {
+           "v": "0.375",
+           "say": "Accuracy: two boxes of the matrix hold right answers."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "precision",
+         "a": [
+          "0.75",
+          "0.750",
+          "0.7500",
+          ".75",
+          ".750",
+          ".7500",
+          "0,75",
+          "0,750",
+          "0,7500",
+          "3/4",
+          "75%"
+         ],
+         "d": "3 ÷ 4 = 0.75",
+         "t": [
+          {
+           "v": "0.5",
+           "say": "Precision: that was with one neighbour."
+          },
+          {
+           "v": "3/6",
+           "say": "Precision: that was with one neighbour."
+          },
+          {
+           "v": "0.500",
+           "say": "Precision: that was with one neighbour."
+          },
+          {
+           "v": "1",
+           "say": "Precision: look at what the box said. How often did it say “person”?"
+          },
+          {
+           "v": "3/3",
+           "say": "Precision: look at what the box said. How often did it say “person”?"
+          },
+          {
+           "v": "0.38",
+           "say": "Precision: only the sounds count that it called a person."
+          },
+          {
+           "v": "3/8",
+           "say": "Precision: only the sounds count that it called a person."
+          },
+          {
+           "v": "0.375",
+           "say": "Precision: only the sounds count that it called a person."
+          },
+          {
+           "v": "0.25",
+           "say": "Precision: that is the part that was not true."
+          },
+          {
+           "v": "1/4",
+           "say": "Precision: that is the part that was not true."
+          },
+          {
+           "v": "0.250",
+           "say": "Precision: that is the part that was not true."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "recall",
+         "a": [
+          "1",
+          "1.00",
+          "1.000",
+          "1.0000",
+          "1.0",
+          "3/3",
+          "100%"
+         ],
+         "d": "3 ÷ 3 = 1",
+         "t": [
+          {
+           "v": "0.75",
+           "say": "Recall: look at what was there. How many persons were there?"
+          },
+          {
+           "v": "3/4",
+           "say": "Recall: look at what was there. How many persons were there?"
+          },
+          {
+           "v": "0.750",
+           "say": "Recall: look at what was there. How many persons were there?"
+          },
+          {
+           "v": "0.38",
+           "say": "Recall: only the sounds count that were a person."
+          },
+          {
+           "v": "3/8",
+           "say": "Recall: only the sounds count that were a person."
+          },
+          {
+           "v": "0.375",
+           "say": "Recall: only the sounds count that were a person."
+          },
+          {
+           "v": "0.5",
+           "say": "Recall: look at what was there. How many persons were there?"
+          },
+          {
+           "v": "3/6",
+           "say": "Recall: look at what was there. How many persons were there?"
+          },
+          {
+           "v": "0.500",
+           "say": "Recall: look at what was there. How many persons were there?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "One measure did not change",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why.** All three persons were found before, and they still are. Only the answers about 14 and 17 have changed, and both are pipes.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the same as before",
+         "o": [
+          "accuracy",
+          "precision",
+          "recall"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Put the three values beside those of the worked example."
+          },
+          {
+           "v": 1,
+           "say": "Put the three values beside those of the worked example."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "k",
+   "keeps": "the eight later sounds"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Predict",
+   "marks": 3,
+   "page": 17,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The number that stays",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it stays",
+         "o": [
+          "accuracy",
+          "precision",
+          "recall"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which of the three does not ask what you call positive?"
+          },
+          {
+           "v": 2,
+           "say": "Which of the three does not ask what you call positive?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "A right answer is right, whichever case is called positive.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The other two for the plumber",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "precision",
+         "a": [
+          "1",
+          "1.00",
+          "1.000",
+          "1.0000",
+          "1.0",
+          "4/4",
+          "100%"
+         ],
+         "d": "4 ÷ 4 = 1",
+         "t": [
+          {
+           "v": "0.75",
+           "say": "Precision: that was for the persons. How often does the box say “pipe”, and how often is that true?"
+          },
+          {
+           "v": "3/4",
+           "say": "Precision: that was for the persons. How often does the box say “pipe”, and how often is that true?"
+          },
+          {
+           "v": "0.750",
+           "say": "Precision: that was for the persons. How often does the box say “pipe”, and how often is that true?"
+          },
+          {
+           "v": "0.8",
+           "say": "Precision: divide by what the box said. How often did it say “pipe”?"
+          },
+          {
+           "v": "4/5",
+           "say": "Precision: divide by what the box said. How often did it say “pipe”?"
+          },
+          {
+           "v": "0.800",
+           "say": "Precision: divide by what the box said. How often did it say “pipe”?"
+          },
+          {
+           "v": "0.5",
+           "say": "Precision: only the sounds count that it called a pipe."
+          },
+          {
+           "v": "4/8",
+           "say": "Precision: only the sounds count that it called a pipe."
+          },
+          {
+           "v": "0.500",
+           "say": "Precision: only the sounds count that it called a pipe."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "recall",
+         "a": [
+          "0.8",
+          "0.80",
+          "0.800",
+          "0.8000",
+          ".8",
+          ".80",
+          ".800",
+          ".8000",
+          "0,8",
+          "0,80",
+          "0,800",
+          "0,8000",
+          "4/5",
+          "80%"
+         ],
+         "d": "4 ÷ 5 = 0.8",
+         "t": [
+          {
+           "v": "1",
+           "say": "Recall: that was for the persons. How many of the eight were pipes, and how many of them did it find?"
+          },
+          {
+           "v": "3/3",
+           "say": "Recall: that was for the persons. How many of the eight were pipes, and how many of them did it find?"
+          },
+          {
+           "v": "0.75",
+           "say": "Recall: count only the sounds that were a pipe."
+          },
+          {
+           "v": "3/4",
+           "say": "Recall: count only the sounds that were a pipe."
+          },
+          {
+           "v": "0.750",
+           "say": "Recall: count only the sounds that were a pipe."
+          },
+          {
+           "v": "0.5",
+           "say": "Recall: only the sounds count that were a pipe."
+          },
+          {
+           "v": "4/8",
+           "say": "Recall: only the sounds count that were a pipe."
+          },
+          {
+           "v": "0.500",
+           "say": "Recall: only the sounds count that were a pipe."
+          },
+          {
+           "v": "0.2",
+           "say": "Recall: that is the part that it missed."
+          },
+          {
+           "v": "1/5",
+           "say": "Recall: that is the part that it missed."
+          },
+          {
+           "v": "0.200",
+           "say": "Recall: that is the part that it missed."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "ml",
+       "items": [
+        {
+         "p": "matrix",
+         "yes": "pipe",
+         "no": "person",
+         "tp": 4,
+         "fp": 0,
+         "fn": 1,
+         "tn": 3,
+         "sums": true,
+         "names": true
+        }
+       ]
+      }
+     ],
+     "why": "It says “pipe” 4 times, and it is true each time. There were 5 pipes, and it missed number 18.",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "the positive case",
+   "keeps": "the same eight answers"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 17,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The nearest to both",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "sound number",
+         "a": 12,
+         "t": [
+          {
+           "v": 4,
+           "say": "Sound 4 is near to 14. Is anything nearer, and how far is it from 17?"
+          },
+          {
+           "v": 6,
+           "say": "Sound 6 is near to 17. Is anything nearer, and how far is it from 14?"
+          },
+          {
+           "v": 5,
+           "say": "Sound 5 is near to 17. Is anything nearer, and how far is it from 14?"
+          },
+          {
+           "v": 2,
+           "say": "Sound 2 is near to 14. Is anything nearer, and how far is it from 17?"
+          },
+          {
+           "v": 17,
+           "say": "Number 17 came later. Kaypoh has not learned it."
+          },
+          {
+           "v": 14,
+           "say": "Number 14 came later. Kaypoh has not learned it."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "A right label that does harm",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Where it is.** It is a rare case: one person in the middle of pipes."
+      },
+      {
+       "pt": "**What k = 1 does with it.** With k = 1 it decides alone about every sound that comes near it, and most of those are pipes."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "No harm with five",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Four more sounds vote, and the pipes around it have more votes: 4 to 1 for number 14, 3 to 2 for number 17."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "ml",
+       "items": [
+        {
+         "x": {
+          "name": "knocks",
+          "to": 13
+         },
+         "y": {
+          "name": "gap",
+          "to": 12
+         },
+         "dots": [
+          {
+           "no": 1,
+           "at": [
+            12,
+            1
+           ],
+           "is": "pipe"
+          },
+          {
+           "no": 2,
+           "at": [
+            8,
+            3
+           ],
+           "is": "pipe"
+          },
+          {
+           "no": 3,
+           "at": [
+            11,
+            2
+           ],
+           "is": "pipe"
+          },
+          {
+           "no": 4,
+           "at": [
+            6,
+            1
+           ],
+           "is": "pipe"
+          },
+          {
+           "no": 5,
+           "at": [
+            8,
+            5
+           ],
+           "is": "pipe"
+          },
+          {
+           "no": 6,
+           "at": [
+            4,
+            5
+           ],
+           "is": "pipe"
+          },
+          {
+           "no": 7,
+           "at": [
+            10,
+            7
+           ],
+           "is": "pipe"
+          },
+          {
+           "no": 8,
+           "at": [
+            2,
+            8
+           ],
+           "is": "person"
+          },
+          {
+           "no": 9,
+           "at": [
+            6,
+            11
+           ],
+           "is": "person"
+          },
+          {
+           "no": 10,
+           "at": [
+            5,
+            10
+           ],
+           "is": "person"
+          },
+          {
+           "no": 11,
+           "at": [
+            3,
+            7
+           ],
+           "is": "person"
+          },
+          {
+           "no": 12,
+           "at": [
+            6,
+            4
+           ],
+           "is": "person"
+          },
+          {
+           "at": [
+            6,
+            3
+           ],
+           "is": "?"
+          }
+         ],
+         "p": "dots",
+         "unit": 4,
+         "rings": [
+          {
+           "at": [
+            6,
+            3
+           ],
+           "k": 5,
+           "name": "k = 5"
+          }
+         ],
+         "cap": "Number 14, and the five that vote"
+        },
+        {
+         "x": {
+          "name": "knocks",
+          "to": 13
+         },
+         "y": {
+          "name": "gap",
+          "to": 12
+         },
+         "dots": [
+          {
+           "no": 1,
+           "at": [
+            12,
+            1
+           ],
+           "is": "pipe"
+          },
+          {
+           "no": 2,
+           "at": [
+            8,
+            3
+           ],
+           "is": "pipe"
+          },
+          {
+           "no": 3,
+           "at": [
+            11,
+            2
+           ],
+           "is": "pipe"
+          },
+          {
+           "no": 4,
+           "at": [
+            6,
+            1
+           ],
+           "is": "pipe"
+          },
+          {
+           "no": 5,
+           "at": [
+            8,
+            5
+           ],
+           "is": "pipe"
+          },
+          {
+           "no": 6,
+           "at": [
+            4,
+            5
+           ],
+           "is": "pipe"
+          },
+          {
+           "no": 7,
+           "at": [
+            10,
+            7
+           ],
+           "is": "pipe"
+          },
+          {
+           "no": 8,
+           "at": [
+            2,
+            8
+           ],
+           "is": "person"
+          },
+          {
+           "no": 9,
+           "at": [
+            6,
+            11
+           ],
+           "is": "person"
+          },
+          {
+           "no": 10,
+           "at": [
+            5,
+            10
+           ],
+           "is": "person"
+          },
+          {
+           "no": 11,
+           "at": [
+            3,
+            7
+           ],
+           "is": "person"
+          },
+          {
+           "no": 12,
+           "at": [
+            6,
+            4
+           ],
+           "is": "person"
+          },
+          {
+           "at": [
+            6,
+            5
+           ],
+           "is": "?"
+          }
+         ],
+         "p": "dots",
+         "unit": 4,
+         "rings": [
+          {
+           "at": [
+            6,
+            5
+           ],
+           "k": 5,
+           "name": "k = 5"
+          }
+         ],
+         "cap": "Number 17, and the five that vote"
+        }
+       ]
+      }
+     ],
+     "why": "About number 14 the sounds 2, 4, 5, 6 and 12 vote. About number 17 it is 2, 5, 6, 11 and 12. Only 11 and 12 are persons."
+    }
+   ],
+   "tag": "one learned example",
+   "keeps": "the eight later sounds"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 18,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "All twelve right",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Because.** It is right about only 5 of the 8 sounds that it has not learned.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "can or not",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How does k = 1 do with sounds that it has not learned?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Always right about a learned sound",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Because.** The nearest learned sound is the sound itself, so Kaypoh says the maker that it was told.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "can or not",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which learned sound is the nearest to a learned sound?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The most sounds vote",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Because.** It is right about 7 of 12 and 5 of 8. With k = 5 it is 10 and 7, so more votes are not always better.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "can or not",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Put the column of k = 11 beside the others."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Two names",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "overfitting: k",
+         "a": 1,
+         "t": [
+          {
+           "v": 11,
+           "say": "Overfitting: that k is not very good with the learned sounds."
+          },
+          {
+           "v": 3,
+           "say": "Overfitting: for which k do the two rows differ most?"
+          },
+          {
+           "v": 5,
+           "say": "Overfitting: for which k do the two rows differ most?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "underfitting: k",
+         "a": 11,
+         "t": [
+          {
+           "v": 1,
+           "say": "Underfitting: that k is very good with the learned sounds."
+          },
+          {
+           "v": 3,
+           "say": "Underfitting: is another k poorer with the learned sounds?"
+          },
+          {
+           "v": 5,
+           "say": "Underfitting: is another k poorer with the learned sounds?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "k",
+        "1",
+        "3",
+        "5",
+        "11"
+       ],
+       "rows": [
+        [
+         "right about the 12 learned sounds",
+         "12",
+         "10",
+         "10",
+         "7"
+        ],
+        [
+         "right about the 8 later sounds",
+         "5",
+         "6",
+         "7",
+         "5"
+        ]
+       ],
+       "cap": "With the number that was missing"
+      }
+     ]
+    }
+   ],
+   "tag": "k",
+   "keeps": "twelve learned, eight later"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 5,
+   "page": 18,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Three measures for each rule",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "3 votes: precision",
+         "a": [
+          "0.6",
+          "0.60",
+          "0.600",
+          "0.6000",
+          ".6",
+          ".60",
+          ".600",
+          ".6000",
+          "0,6",
+          "0,60",
+          "0,600",
+          "0,6000",
+          "6/10",
+          "3/5",
+          "60%"
+         ],
+         "d": "6 ÷ 10 = 0.6",
+         "t": [
+          {
+           "v": "0.75",
+           "say": "3 votes, precision: look at what the box said. How often did it say “person”?"
+          },
+          {
+           "v": "6/8",
+           "say": "3 votes, precision: look at what the box said. How often did it say “person”?"
+          },
+          {
+           "v": "0.750",
+           "say": "3 votes, precision: look at what the box said. How often did it say “person”?"
+          },
+          {
+           "v": "0.4",
+           "say": "3 votes, precision: that is the part that was not true."
+          },
+          {
+           "v": "4/10",
+           "say": "3 votes, precision: that is the part that was not true."
+          },
+          {
+           "v": "0.400",
+           "say": "3 votes, precision: that is the part that was not true."
+          },
+          {
+           "v": "0.15",
+           "say": "3 votes, precision: only the sounds count that it called a person."
+          },
+          {
+           "v": "6/40",
+           "say": "3 votes, precision: only the sounds count that it called a person."
+          },
+          {
+           "v": "0.150",
+           "say": "3 votes, precision: only the sounds count that it called a person."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "3 votes: recall",
+         "a": [
+          "0.75",
+          "0.750",
+          "0.7500",
+          ".75",
+          ".750",
+          ".7500",
+          "0,75",
+          "0,750",
+          "0,7500",
+          "6/8",
+          "3/4",
+          "75%"
+         ],
+         "d": "6 ÷ 8 = 0.75",
+         "t": [
+          {
+           "v": "0.6",
+           "say": "3 votes, recall: look at what was there. How many of the forty were persons?"
+          },
+          {
+           "v": "6/10",
+           "say": "3 votes, recall: look at what was there. How many of the forty were persons?"
+          },
+          {
+           "v": "0.600",
+           "say": "3 votes, recall: look at what was there. How many of the forty were persons?"
+          },
+          {
+           "v": "0.25",
+           "say": "3 votes, recall: that is the part that it missed."
+          },
+          {
+           "v": "2/8",
+           "say": "3 votes, recall: that is the part that it missed."
+          },
+          {
+           "v": "0.250",
+           "say": "3 votes, recall: that is the part that it missed."
+          },
+          {
+           "v": "0.15",
+           "say": "3 votes, recall: only the persons count."
+          },
+          {
+           "v": "6/40",
+           "say": "3 votes, recall: only the persons count."
+          },
+          {
+           "v": "0.150",
+           "say": "3 votes, recall: only the persons count."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "3 votes: F1 score",
+         "a": [
+          "0.67",
+          "0.667",
+          "0.6667",
+          "0.66",
+          ".67",
+          ".667",
+          ".6667",
+          ".66",
+          "0,67",
+          "0,667",
+          "0,6667",
+          "0,66",
+          "12/18",
+          "2/3",
+          "67%",
+          "66.7%"
+         ],
+         "d": "2 × 0.6 × 0.75 ÷ (0.6 + 0.75) = 0.67",
+         "t": [
+          {
+           "v": "0.68",
+           "say": "3 votes, F1 score: that is halfway between the two. The worked example shows another way."
+          },
+          {
+           "v": "108/160",
+           "say": "3 votes, F1 score: that is halfway between the two. The worked example shows another way."
+          },
+          {
+           "v": "0.675",
+           "say": "3 votes, F1 score: that is halfway between the two. The worked example shows another way."
+          },
+          {
+           "v": "0.45",
+           "say": "3 votes, F1 score: that is precision times recall. What comes after that in the worked example?"
+          },
+          {
+           "v": "36/80",
+           "say": "3 votes, F1 score: that is precision times recall. What comes after that in the worked example?"
+          },
+          {
+           "v": "0.450",
+           "say": "3 votes, F1 score: that is precision times recall. What comes after that in the worked example?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "4 votes: precision",
+         "a": [
+          "0.8",
+          "0.80",
+          "0.800",
+          "0.8000",
+          ".8",
+          ".80",
+          ".800",
+          ".8000",
+          "0,8",
+          "0,80",
+          "0,800",
+          "0,8000",
+          "4/5",
+          "80%"
+         ],
+         "d": "4 ÷ 5 = 0.8",
+         "t": [
+          {
+           "v": "0.5",
+           "say": "4 votes, precision: look at what the box said. How often did it say “person”?"
+          },
+          {
+           "v": "4/8",
+           "say": "4 votes, precision: look at what the box said. How often did it say “person”?"
+          },
+          {
+           "v": "0.500",
+           "say": "4 votes, precision: look at what the box said. How often did it say “person”?"
+          },
+          {
+           "v": "0.2",
+           "say": "4 votes, precision: that is the part that was not true."
+          },
+          {
+           "v": "1/5",
+           "say": "4 votes, precision: that is the part that was not true."
+          },
+          {
+           "v": "0.200",
+           "say": "4 votes, precision: that is the part that was not true."
+          },
+          {
+           "v": "0.1",
+           "say": "4 votes, precision: only the sounds count that it called a person."
+          },
+          {
+           "v": "4/40",
+           "say": "4 votes, precision: only the sounds count that it called a person."
+          },
+          {
+           "v": "0.100",
+           "say": "4 votes, precision: only the sounds count that it called a person."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "4 votes: recall",
+         "a": [
+          "0.5",
+          "0.50",
+          "0.500",
+          "0.5000",
+          ".5",
+          ".50",
+          ".500",
+          ".5000",
+          "0,5",
+          "0,50",
+          "0,500",
+          "0,5000",
+          "4/8",
+          "1/2",
+          "50%"
+         ],
+         "d": "4 ÷ 8 = 0.5",
+         "t": [
+          {
+           "v": "0.8",
+           "say": "4 votes, recall: look at what was there. How many of the forty were persons?"
+          },
+          {
+           "v": "4/5",
+           "say": "4 votes, recall: look at what was there. How many of the forty were persons?"
+          },
+          {
+           "v": "0.800",
+           "say": "4 votes, recall: look at what was there. How many of the forty were persons?"
+          },
+          {
+           "v": "0.1",
+           "say": "4 votes, recall: only the persons count."
+          },
+          {
+           "v": "4/40",
+           "say": "4 votes, recall: only the persons count."
+          },
+          {
+           "v": "0.100",
+           "say": "4 votes, recall: only the persons count."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "4 votes: F1 score",
+         "a": [
+          "0.62",
+          "0.615",
+          "0.6154",
+          "0.61",
+          ".62",
+          ".615",
+          ".6154",
+          ".61",
+          "0,62",
+          "0,615",
+          "0,6154",
+          "0,61",
+          "8/13",
+          "62%",
+          "61.5%"
+         ],
+         "d": "2 × 0.8 × 0.5 ÷ (0.8 + 0.5) = 0.62",
+         "t": [
+          {
+           "v": "0.65",
+           "say": "4 votes, F1 score: that is halfway between the two. The worked example shows another way."
+          },
+          {
+           "v": "52/80",
+           "say": "4 votes, F1 score: that is halfway between the two. The worked example shows another way."
+          },
+          {
+           "v": "0.650",
+           "say": "4 votes, F1 score: that is halfway between the two. The worked example shows another way."
+          },
+          {
+           "v": "0.4",
+           "say": "4 votes, F1 score: that is precision times recall. What comes after that in the worked example?"
+          },
+          {
+           "v": "16/40",
+           "say": "4 votes, F1 score: that is precision times recall. What comes after that in the worked example?"
+          },
+          {
+           "v": "0.400",
+           "say": "4 votes, F1 score: that is precision times recall. What comes after that in the worked example?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for each row.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Better and worse",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "better by",
+         "a": 3,
+         "u": "sounds",
+         "t": [
+          {
+           "v": 1,
+           "say": "Better: compare the two rows in the table of counts. How much did this number go down?"
+          },
+          {
+           "v": 4,
+           "say": "Better: that is the number before. How much did it change?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "worse by",
+         "a": 2,
+         "u": "sounds",
+         "t": [
+          {
+           "v": 4,
+           "say": "Worse: that is the number now. How much did it change?"
+          },
+          {
+           "v": 6,
+           "say": "Worse: that is the number before. How much did it change?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Better: 3 pipes fewer are called a person, 1 and not 4. Worse: 2 persons more are missed, 4 and not 2.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The rule that you build in",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The rule, and its mistake by name.** Four votes, to avoid the false positive. Or three votes, to avoid the false negative."
+      },
+      {
+       "pt": "**What it costs.** With a false positive somebody is blamed who was asleep. With a false negative a real noise goes on, and nobody knows whom to ask."
+      }
+     ],
+     "p": "c",
+     "rule": "Either rule can have both marks.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "votes needed",
+   "keeps": "k = 5, forty more sounds"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 18,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Accuracy",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "accuracy",
+         "a": [
+          "0.8",
+          "0.80",
+          "0.800",
+          "0.8000",
+          ".8",
+          ".80",
+          ".800",
+          ".8000",
+          "0,8",
+          "0,80",
+          "0,800",
+          "0,8000",
+          "32/40",
+          "4/5",
+          "80%"
+         ],
+         "d": "32 ÷ 40 = 0.8",
+         "t": [
+          {
+           "v": "0.2",
+           "say": "That is the part that is wrong."
+          },
+          {
+           "v": "8/40",
+           "say": "That is the part that is wrong."
+          },
+          {
+           "v": "0.200",
+           "say": "That is the part that is wrong."
+          },
+          {
+           "v": "0",
+           "say": "Most of the sounds were pipes. What did it say about them?"
+          },
+          {
+           "v": "0/40",
+           "say": "Most of the sounds were pipes. What did it say about them?"
+          },
+          {
+           "v": "0.000",
+           "say": "Most of the sounds were pipes. What did it say about them?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Recall and precision",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "recall",
+         "a": [
+          "0",
+          "0.00",
+          "0.000",
+          "0.0000",
+          "0.0",
+          ".00",
+          ".000",
+          ".0000",
+          ".0",
+          "0,00",
+          "0,000",
+          "0,0000",
+          "0,0",
+          "0/8",
+          "0%"
+         ],
+         "d": "0 ÷ 8 = 0",
+         "t": [
+          {
+           "v": "1",
+           "say": "Recall: how many of the persons does it find?"
+          },
+          {
+           "v": "8/8",
+           "say": "Recall: how many of the persons does it find?"
+          },
+          {
+           "v": "0.8",
+           "say": "Recall: that is the accuracy."
+          },
+          {
+           "v": "32/40",
+           "say": "Recall: that is the accuracy."
+          },
+          {
+           "v": "0.800",
+           "say": "Recall: that is the accuracy."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "pick",
+         "l": "its precision",
+         "o": [
+          "it is 0.8 too",
+          "it is 1, for nobody is accused",
+          "you divide by 0"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Precision: how often does this box say “person”? Put that number into the fraction."
+          },
+          {
+           "v": 1,
+           "say": "Precision: how often does this box say “person”? Put that number into the fraction."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "It never says “person”, so one would have to divide by 0.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "What you would tell the reader",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It is right so often only because most of the sounds are pipes. It has not found one person."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "always the same answer",
+   "keeps": "the forty sounds",
+   "bug": true
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Trace",
+   "marks": 4,
+   "page": 19,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Round 4",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "from number",
+         "a": 361,
+         "t": [
+          {
+           "v": 360,
+           "say": "From number: that one was tested in round 3."
+          },
+          {
+           "v": 481,
+           "say": "From number: that one belongs to round 5."
+          },
+          {
+           "v": 4,
+           "say": "From number: how many patients are in one part?"
+          },
+          {
+           "v": 301,
+           "say": "From number: how many patients are in one part?"
+          },
+          {
+           "v": 241,
+           "say": "From number: that is where round 3 begins."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "to number",
+         "a": 480,
+         "t": [
+          {
+           "v": 481,
+           "say": "To number: that one belongs to round 5."
+          },
+          {
+           "v": 400,
+           "say": "To number: how many patients are in one part?"
+          },
+          {
+           "v": 600,
+           "say": "To number: that is where round 5 ends."
+          },
+          {
+           "v": 360,
+           "say": "To number: that is where round 3 ends."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "patients to learn from",
+         "a": 1080,
+         "t": [
+          {
+           "v": 120,
+           "say": "To learn from: that many are kept back for the test."
+          },
+          {
+           "v": 1200,
+           "say": "To learn from: one part is kept back."
+          },
+          {
+           "v": 9,
+           "say": "To learn from: so many parts. How many patients are in them?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "1,200 ÷ 10 = 120 patients in each part. Three parts come before round 4.",
+     "rule": "One mark for the two numbers, one for the patients."
+    },
+    {
+     "say": "All ten rounds",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "trees",
+         "a": 10,
+         "t": [
+          {
+           "v": 1,
+           "say": "Trees: a new tree learns in each round."
+          },
+          {
+           "v": 9,
+           "say": "Trees: nine parts are for one tree. How many rounds are there?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "times that a patient is tested",
+         "a": 1,
+         "t": [
+          {
+           "v": 10,
+           "say": "Tested: in which rounds is patient number 5 in the part that is kept back?"
+          },
+          {
+           "v": 9,
+           "say": "Tested: so often a patient helps a tree to learn."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Twice in the list",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "In round 1 the tree learns from number 700 and is tested with number 100. That is the same person, so the tree has met the answer."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "ten parts take turns",
+   "keeps": "test with what was not learned"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 6,
+   "page": 19,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Back to the matrix",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "broken, rule says broken",
+         "a": 70,
+         "t": [
+          {
+           "v": 689,
+           "say": "Broken, rule says broken: that is the number of all ankles."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "broken, rule says not broken",
+         "a": 0,
+         "t": [
+          {
+           "v": 70,
+           "say": "Broken, rule says not broken: how many of the 70 did the rule call “not broken”?"
+          },
+          {
+           "v": 248,
+           "say": "Broken, rule says not broken: those ankles were not broken. This is the first row."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "not broken, rule says broken",
+         "a": 371,
+         "t": [
+          {
+           "v": 248,
+           "say": "Not broken, rule says broken: 40.1% is the part that the rule called “not broken”."
+          },
+          {
+           "v": 619,
+           "say": "Not broken, rule says broken: that is the whole row."
+          },
+          {
+           "v": 413,
+           "say": "Not broken, rule says broken: 40.1% of which number?"
+          },
+          {
+           "v": 343,
+           "say": "Not broken, rule says broken: 40.1% of which number?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "not broken, rule says not broken",
+         "a": 248,
+         "t": [
+          {
+           "v": 371,
+           "say": "Not broken, rule says not broken: 40.1% is the part that the rule called “not broken”."
+          },
+          {
+           "v": 276,
+           "say": "Not broken, rule says not broken: 40.1% of the others, not of all 689."
+          },
+          {
+           "v": 619,
+           "say": "Not broken, rule says not broken: that is the whole row."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "ml",
+       "items": [
+        {
+         "p": "matrix",
+         "yes": "broken",
+         "no": "not broken",
+         "left": "the X-ray showed",
+         "top": "the rule said",
+         "tp": 70,
+         "fp": 371,
+         "fn": 0,
+         "tn": 248,
+         "sums": true
+        }
+       ]
+      }
+     ],
+     "why": "689 − 70 = 619 ankles were not broken. 40.1% of 619 is 248. The other 371 went to the X-ray for nothing.",
+     "rule": "One mark for the first row, and one for each number of the second.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The precision of the rule",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "precision",
+         "a": [
+          "0.16",
+          "0.159",
+          "0.1587",
+          "0.15",
+          ".16",
+          ".159",
+          ".1587",
+          ".15",
+          "0,16",
+          "0,159",
+          "0,1587",
+          "0,15",
+          "70/441",
+          "10/63",
+          "16%",
+          "15.9%"
+         ],
+         "d": "70 ÷ 441 = 0.16",
+         "t": [
+          {
+           "v": "0.1",
+           "say": "Only the ankles count that the rule called “broken”."
+          },
+          {
+           "v": "70/689",
+           "say": "Only the ankles count that the rule called “broken”."
+          },
+          {
+           "v": "0.102",
+           "say": "Only the ankles count that the rule called “broken”."
+          },
+          {
+           "v": "0.46",
+           "say": "That is the accuracy."
+          },
+          {
+           "v": "318/689",
+           "say": "That is the accuracy."
+          },
+          {
+           "v": "0.462",
+           "say": "That is the accuracy."
+          },
+          {
+           "v": "0.19",
+           "say": "The rule called more ankles “broken” than that. Add up the whole column."
+          },
+          {
+           "v": "70/371",
+           "say": "The rule called more ankles “broken” than that. Add up the whole column."
+          },
+          {
+           "v": "0.189",
+           "say": "The rule called more ankles “broken” than that. Add up the whole column."
+          },
+          {
+           "v": "0.11",
+           "say": "Only the ankles count that the rule called “broken”."
+          },
+          {
+           "v": "70/619",
+           "say": "Only the ankles count that the rule called “broken”."
+          },
+          {
+           "v": "0.113",
+           "say": "Only the ankles count that the rule called “broken”."
+          },
+          {
+           "v": "1",
+           "say": "Look at what the rule said. How often did it say “broken”?"
+          },
+          {
+           "v": "70/70",
+           "say": "Look at what the rule said. How often did it say “broken”?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Why a hospital may use it",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What it never does.** Its recall is 1: it misses no broken ankle."
+      },
+      {
+       "pt": "**What its mistakes cost.** Its mistakes cost only an X-ray that was not needed, and 248 patients need none."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "from a report back to the matrix",
+   "keeps": "the four kinds of answer"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Translate",
+   "marks": 5,
+   "page": 19,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The report as a matrix",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "prey, flap locks",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "Prey, flap locks: once the flap let the cat in with its prey."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "prey, flap stays open",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Prey, flap stays open: six times the cat had prey. Was the flap locked each time?"
+          },
+          {
+           "v": 6,
+           "say": "Prey, flap stays open: that is how often the cat had prey."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "no prey, flap locks",
+         "a": 1,
+         "t": [
+          {
+           "v": 6,
+           "say": "No prey, flap locks: that is how often the flap was locked at all."
+          },
+          {
+           "v": 0,
+           "say": "No prey, flap locks: read the last sentence of the report."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "no prey, flap stays open",
+         "a": 180,
+         "t": [
+          {
+           "v": 187,
+           "say": "No prey, flap stays open: that is how often the cat came home."
+          },
+          {
+           "v": 181,
+           "say": "No prey, flap stays open: that is the whole row."
+          },
+          {
+           "v": 182,
+           "say": "No prey, flap stays open: take all the other three boxes away from 187."
+          },
+          {
+           "v": 186,
+           "say": "No prey, flap stays open: take all the other three boxes away from 187."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "ml",
+       "items": [
+        {
+         "p": "matrix",
+         "yes": "prey",
+         "no": "no prey",
+         "left": "the cat had",
+         "top": "the flap saw",
+         "tp": 5,
+         "fp": 1,
+         "fn": 1,
+         "tn": 180,
+         "sums": true
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for each row of the matrix.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The same number, two meanings",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Precision.** The flap was locked six times, and five of those times the cat had prey."
+      },
+      {
+       "pt": "**Recall.** The cat had prey six times, and five of those times the flap was locked."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Rather a cat in the rain",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this home wants to raise",
+         "o": [
+          "precision",
+          "recall"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which mistake does this home fear more, the cat locked out or the mouse let in?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "This home would rather lock the cat out without a reason than let one mouse in.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "from a report to a matrix and back",
+   "keeps": "what was said, what was there"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 5,
+   "page": 20,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Trees for the table",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "trees",
+         "a": 60,
+         "t": [
+          {
+           "v": 12,
+           "say": "So many pairs were tried. How many trees does one pair need?"
+          },
+          {
+           "v": 5,
+           "say": "So many trees are for one pair."
+          },
+          {
+           "v": 48,
+           "say": "In each round one part is kept back. How many rounds are there?"
+          },
+          {
+           "v": 17,
+           "say": "Each pair needs five trees."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "12 pairs, and 5 trees for each."
+    },
+    {
+     "say": "25 trees",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "pairs",
+         "a": 5,
+         "t": [
+          {
+           "v": 25,
+           "say": "One tree is not enough for a pair."
+          },
+          {
+           "v": 125,
+           "say": "Each pair needs several trees. Are there more pairs than trees, or fewer?"
+          },
+          {
+           "v": 2,
+           "say": "How many trees does one pair need?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "25 ÷ 5."
+    },
+    {
+     "say": "The best pair so far",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "questions",
+         "a": 6,
+         "t": [
+          {
+           "v": 4,
+           "say": "Questions: a greater score stands in another row."
+          },
+          {
+           "v": 2,
+           "say": "Questions: a greater score stands in another row."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "spots in a leaf",
+         "a": 40,
+         "t": [
+          {
+           "v": 20,
+           "say": "Spots in a leaf: a greater score stands in another column."
+          },
+          {
+           "v": 10,
+           "say": "Spots in a leaf: a greater score stands in another column."
+          },
+          {
+           "v": 5,
+           "say": "Spots in a leaf: a greater score stands in another column."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Why go on.** It stands at the corner of the table, and the scores still grow on the way to it. More questions, or more spots in a leaf, may be better still."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The spots that were kept back",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why not.** Then they are not new any more, and the last score comes out too good.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "they may help",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What is the last test there to find out?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "two numbers to choose, not one",
+   "keeps": "try out, compare, test last"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 20,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "A false negative on this beach",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The film shows a rip current, and the model says that there is none."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Setting A",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "accuracy",
+         "a": [
+          "0.88",
+          "0.884",
+          "0.8840",
+          ".88",
+          ".884",
+          ".8840",
+          "0,88",
+          "0,884",
+          "0,8840",
+          "442/500",
+          "221/250",
+          "88%",
+          "88.4%"
+         ],
+         "d": "442 ÷ 500 = 0.88",
+         "t": [
+          {
+           "v": "0.07",
+           "say": "Accuracy: two columns hold right answers."
+          },
+          {
+           "v": "36/500",
+           "say": "Accuracy: two columns hold right answers."
+          },
+          {
+           "v": "0.072",
+           "say": "Accuracy: two columns hold right answers."
+          },
+          {
+           "v": "0.81",
+           "say": "Accuracy: two columns hold right answers."
+          },
+          {
+           "v": "406/500",
+           "say": "Accuracy: two columns hold right answers."
+          },
+          {
+           "v": "0.812",
+           "say": "Accuracy: two columns hold right answers."
+          },
+          {
+           "v": "0.12",
+           "say": "Accuracy: that is the part that is wrong."
+          },
+          {
+           "v": "58/500",
+           "say": "Accuracy: that is the part that is wrong."
+          },
+          {
+           "v": "0.116",
+           "say": "Accuracy: that is the part that is wrong."
+          },
+          {
+           "v": "0.95",
+           "say": "Accuracy: that is setting B."
+          },
+          {
+           "v": "476/500",
+           "say": "Accuracy: that is setting B."
+          },
+          {
+           "v": "0.952",
+           "say": "Accuracy: that is setting B."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "precision",
+         "a": [
+          "0.4",
+          "0.40",
+          "0.400",
+          "0.4000",
+          ".4",
+          ".40",
+          ".400",
+          ".4000",
+          "0,4",
+          "0,40",
+          "0,400",
+          "0,4000",
+          "36/90",
+          "2/5",
+          "40%"
+         ],
+         "d": "36 ÷ 90 = 0.4",
+         "t": [
+          {
+           "v": "0.9",
+           "say": "Precision: look at what the model said. How often did it warn?"
+          },
+          {
+           "v": "36/40",
+           "say": "Precision: look at what the model said. How often did it warn?"
+          },
+          {
+           "v": "0.900",
+           "say": "Precision: look at what the model said. How often did it warn?"
+          },
+          {
+           "v": "0.07",
+           "say": "Precision: only the films count for which it warned."
+          },
+          {
+           "v": "36/500",
+           "say": "Precision: only the films count for which it warned."
+          },
+          {
+           "v": "0.072",
+           "say": "Precision: only the films count for which it warned."
+          },
+          {
+           "v": "0.6",
+           "say": "Precision: that is the part that was not true."
+          },
+          {
+           "v": "54/90",
+           "say": "Precision: that is the part that was not true."
+          },
+          {
+           "v": "0.600",
+           "say": "Precision: that is the part that was not true."
+          },
+          {
+           "v": "0.7",
+           "say": "Precision: that is setting B."
+          },
+          {
+           "v": "7/10",
+           "say": "Precision: that is setting B."
+          },
+          {
+           "v": "0.700",
+           "say": "Precision: that is setting B."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "recall",
+         "a": [
+          "0.9",
+          "0.90",
+          "0.900",
+          "0.9000",
+          ".9",
+          ".90",
+          ".900",
+          ".9000",
+          "0,9",
+          "0,90",
+          "0,900",
+          "0,9000",
+          "36/40",
+          "9/10",
+          "90%"
+         ],
+         "d": "36 ÷ 40 = 0.9",
+         "t": [
+          {
+           "v": "0.4",
+           "say": "Recall: look at what was there. How many films showed a rip current?"
+          },
+          {
+           "v": "36/90",
+           "say": "Recall: look at what was there. How many films showed a rip current?"
+          },
+          {
+           "v": "0.400",
+           "say": "Recall: look at what was there. How many films showed a rip current?"
+          },
+          {
+           "v": "0.07",
+           "say": "Recall: only the films count that showed a rip current."
+          },
+          {
+           "v": "36/500",
+           "say": "Recall: only the films count that showed a rip current."
+          },
+          {
+           "v": "0.072",
+           "say": "Recall: only the films count that showed a rip current."
+          },
+          {
+           "v": "0.1",
+           "say": "Recall: that is the part that it missed."
+          },
+          {
+           "v": "4/40",
+           "say": "Recall: that is the part that it missed."
+          },
+          {
+           "v": "0.100",
+           "say": "Recall: that is the part that it missed."
+          },
+          {
+           "v": "0.7",
+           "say": "Recall: that is setting B."
+          },
+          {
+           "v": "7/10",
+           "say": "Recall: that is setting B."
+          },
+          {
+           "v": "0.700",
+           "say": "Recall: that is setting B."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Accuracy alone",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Only 40 of the 500 films show a rip current."
+      },
+      {
+       "pt": "So a model that never warns is right about 460 films, which is 0.92 and more than setting A, and it warns nobody."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The two settings",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Missed.** Setting A misses 4 rip currents, and setting B misses 12."
+      },
+      {
+       "pt": "**Warned for nothing.** Setting A warns 54 times for nothing, and setting B only 12 times."
+      },
+      {
+       "pt": "**Your judgement.** A judgement that weighs both. For A: a miss can cost a life, a false alarm only a swim. For B: after many false alarms nobody listens any more."
+      }
+     ],
+     "p": "d",
+     "rule": "The third mark is for any judgement that weighs both mistakes.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The best of 20",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "The best of 20 settings was chosen because it does well on these 500 films, and some of that is luck."
+      },
+      {
+       "pt": "So these films are not new any more for the chosen setting."
+      },
+      {
+       "pt": "They should choose with other films, or with cross-validation, and test once at the end with films that had no part in the choice."
+      }
+     ],
+     "p": "e",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 21,
+   "parts": [
+    {
+     "say": "Three homes",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**It shows:** It can name new recordings from homes that it knows."
+      },
+      {
+       "pt": "**It does not show:** Whether it works in a home that it has never heard, with other floors, walls and people."
+      },
+      {
+       "pt": "**With the same three homes:** Let it learn in two homes and test it in the third, and let the homes take turns."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 21,
+   "parts": [
+    {
+     "say": "Ten times “person”",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the mistake",
+         "o": [
+          "false negative",
+          "false positive",
+          "true negative",
+          "true positive"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The mistake: what did the box say, and was it true?"
+          },
+          {
+           "v": 2,
+           "say": "The mistake: what did the box say, and was it true?"
+          },
+          {
+           "v": 3,
+           "say": "The mistake: what did the box say, and was it true?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the measure",
+         "o": [
+          "accuracy",
+          "precision",
+          "recall"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The measure: it asks how often the word “person” is true."
+          },
+          {
+           "v": 2,
+           "say": "The measure: it asks how often the word “person” is true."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "its value",
+         "a": [
+          "0.6",
+          "0.60",
+          "0.600",
+          "0.6000",
+          ".6",
+          ".60",
+          ".600",
+          ".6000",
+          "0,6",
+          "0,60",
+          "0,600",
+          "0,6000",
+          "6/10",
+          "3/5",
+          "60%"
+         ],
+         "d": "6 ÷ 10 = 0.6",
+         "t": [
+          {
+           "v": "0.4",
+           "say": "Its value: that is the part that was not true."
+          },
+          {
+           "v": "4/10",
+           "say": "Its value: that is the part that was not true."
+          },
+          {
+           "v": "0.400",
+           "say": "Its value: that is the part that was not true."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "pt": "**Better words.** “Of ten sounds like this one, six were a person. Please ask.” Any words that leave a doubt, or say a number."
+      }
+     ],
+     "rule": "One mark for the name, one for the measure with its value, one for your words."
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Compare",
+   "marks": 3,
+   "page": 21,
+   "parts": [
+    {
+     "say": "Two answers",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "A gets",
+         "a": 0,
+         "u": "marks",
+         "t": [
+          {
+           "v": 1,
+           "say": "A: does it say who sets a hyperparameter, or when?"
+          },
+          {
+           "v": 2,
+           "say": "A: does it say who sets a hyperparameter, or when?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "B gets",
+         "a": 2,
+         "u": "marks",
+         "t": [
+          {
+           "v": 1,
+           "say": "B: it speaks of two values. What does it say about each?"
+          },
+          {
+           "v": 0,
+           "say": "B: it speaks of two values. What does it say about each?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "how deep a tree may grow",
+         "o": [
+          "chosen",
+          "learned"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "How deep: does the tree find this out, or is it told?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the question at its root",
+         "o": [
+          "chosen",
+          "learned"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The question at its root: does somebody write it, or do the examples lead to it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**For example:** “A hyperparameter is set by people before the model learns.”"
+      }
+     ],
+     "rule": "One mark for the two numbers, one for the two words, one for your sentence."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "“All twelve right, so it is ready.”",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A box is ready when it does well with sounds that it has not learned."
+    }
+   ]
+  },
+  {
+   "say": "“Precision is just another word for recall.”",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Precision asks how much of what it said is true. Recall asks how much of what was there it found."
+    }
+   ]
+  },
+  {
+   "say": "“Whoever finds them all is the best.”",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A box that always says “person” finds them all, and is wrong about every pipe."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.1.4",
+   "label": "Blk 5 #01-04 · Debugging like a detective",
+   "marks": 1,
+   "page": 18,
+   "parts": [
+    {
+     "say": "A test that it has never met",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It was made to pass the old tests. A new one shows what it does with something that nobody prepared it for."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A2.4.3",
+   "label": "Blk 2 #04-03 · Countermeasures",
+   "marks": 1,
+   "page": 19,
+   "parts": [
+    {
+     "say": "The alarm of a network",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "precision",
+         "a": [
+          "0.04",
+          "0.040",
+          "0.0400",
+          ".04",
+          ".040",
+          ".0400",
+          "0,04",
+          "0,040",
+          "0,0400",
+          "2/50",
+          "1/25",
+          "4%"
+         ],
+         "d": "2 ÷ 50 = 0.04",
+         "t": [
+          {
+           "v": "0.96",
+           "say": "Look at the rings that were for an attack."
+          },
+          {
+           "v": "48/50",
+           "say": "Look at the rings that were for an attack."
+          },
+          {
+           "v": "0.960",
+           "say": "Look at the rings that were for an attack."
+          },
+          {
+           "v": "2/48",
+           "say": "Divide by all the times that it rang."
+          },
+          {
+           "v": "0.042",
+           "say": "Divide by all the times that it rang."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "why": "It rang 50 times, and 2 times it was true."
+    }
+   ]
+  },
+  {
+   "from": "A1.3.7",
+   "label": "Blk 1 #03-07 · Control systems",
+   "marks": 1,
+   "page": 19,
+   "parts": [
+    {
+     "say": "The limit goes up",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "more frequent",
+         "o": [
+          "the false alarm",
+          "the miss"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does the alarm now ring more often, or less often?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "It rings less often, and so also less often when there is a fire."
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

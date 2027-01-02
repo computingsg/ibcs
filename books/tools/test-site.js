@@ -1313,6 +1313,7 @@ function mlSame(it, g, where) {
   const no = what => { throw new Error(where + ' (' + it.p + '): ' + what + ': ' + JSON.stringify(g).slice(0, 700)); }, list = v => v == null || v === false ? [] : Array.isArray(v) ? v : [v], num = v => typeof v === 'number' ? (v < 0 ? '\u2212' : '') + Math.round(Math.abs(v) * 10000) / 10000 : String(v), KINDS = ['pipe', 'person', '?', 'dot', 'one', 'two', 'three'];
   if ((it.cap || null) !== g.cap) no('its label'); if (g.group !== 'group' || !g.named) no('its frame has no name');
   if (it.p === 'matrix') {
+    const count = v => typeof v === 'number' && Math.abs(v) >= 1000 && v % 1 === 0 ? num(v).replace(/\B(?=(\d{3})+$)/g, ',') : num(v);   // a count has a comma at the thousands
     const two = [it.yes || 'person', it.no || 'pipe'], left = it.left || 'the visit found', top = it.top || 'the box said', v = ['tp', 'fn', 'fp', 'tn'].map(k => it[k] == null ? null : it[k]), add = (...a) => a.some(x => x === null) ? null : a.reduce((s, x) => s + x, 0), full = ['true positive', 'false negative', 'false positive', 'true negative'];
     const S = it.sums === true ? { rows: [add(v[0], v[1]), add(v[2], v[3])], cols: [add(v[0], v[2]), add(v[1], v[3])], all: add(...v) } : 'sums' in it && it.sums !== false ? Object.assign({ rows: [null, null], cols: [null, null], all: null }, it.sums || {}) : null, n = S ? 3 : 2;
     if (!g.table || g.rows.length !== 2 + n) no('its rows'); const want = S ? two.concat('in all') : two;
@@ -1320,8 +1321,8 @@ function mlSame(it, g, where) {
     if (g.rows[0][1].seen !== top || g.rows[0][1].wide !== 2 || g.rows[1][0].seen !== left) no('it does not say which side is which');
     two.forEach((w, i) => { const a = g.rows[1][i + 1], b = g.rows[i + 2][0]; if (a.heard !== top + ': ' + w || b.heard !== left + ': ' + w || a.scope !== 'col' || b.scope !== 'row') no('the heads are not heard'); if (KINDS.includes(w) !== !!a.sign || KINDS.includes(w) !== !!b.sign) no('the sign beside ' + w); });
     const cell = (c, value, say, what) => { if (c.cut) no(what + ' is cut off'); if (c.seen !== say || c.gap !== (value === null ? 1 : 0) || (value === null) !== /to fill in/.test(c.heard)) no(what + ' shows "' + c.seen + '" in place of "' + say + '"'); };
-    v.forEach((x, i) => { const c = g.rows[2 + (i >> 1)][1 + i % 2]; cell(c, x, (it.letters ? it.letters[i] : '') + (x === null ? '' : num(x)) + (it.names ? full[i] : ''), 'the cell ' + full[i]); if ((!it.plain && (i === 0 || i === 3)) !== c.lit) no('the tint of the cell ' + full[i]); });
-    return S && [[2, 3, S.rows[0]], [3, 3, S.rows[1]], [4, 1, S.cols[0]], [4, 2, S.cols[1]], [4, 3, S.all]].forEach(([r, c, x]) => cell(g.rows[r][c], x == null ? null : x, x == null ? '' : num(x), 'a sum'));
+    v.forEach((x, i) => { const c = g.rows[2 + (i >> 1)][1 + i % 2]; cell(c, x, (it.letters ? it.letters[i] : '') + (x === null ? '' : count(x)) + (it.names ? full[i] : ''), 'the cell ' + full[i]); if ((!it.plain && (i === 0 || i === 3)) !== c.lit) no('the tint of the cell ' + full[i]); });
+    return S && [[2, 3, S.rows[0]], [3, 3, S.rows[1]], [4, 1, S.cols[0]], [4, 2, S.cols[1]], [4, 3, S.all]].forEach(([r, c, x]) => cell(g.rows[r][c], x == null ? null : x, x == null ? '' : count(x), 'a sum'));
   }
   if (g.table || g.role !== 'img') no('its kind'); if (JSON.stringify(g.words) !== JSON.stringify(LEARNING.inWords(it))) no('the words under the picture are not those of its data');
   const of = (...c) => g.marks.filter(m => c.every(x => m.c.includes('m-' + x))), without = (a, x) => a.filter(m => !m.c.includes('m-' + x)), is = (a, want, what) => { if (a.length !== want) no(what + ', ' + a.length + ' in place of ' + want); }, mid = m => [(m.at[0] + m.at[2]) / 2, (m.at[1] + m.at[3]) / 2], near = (a, b, far = 0.12) => Math.hypot(a[0] - b[0], a[1] - b[1]) < far;
@@ -1742,7 +1743,7 @@ async function narrow(page, name) {
     if (inPicture.sort().join() !== want) throw new Error('the picture of the estate has lit windows at ' + inPicture.join(', ') + ', not at ' + want);
     if (inLists.sort().join() !== want) throw new Error('the lists have lit windows at ' + inLists.join(', ') + ', not at ' + want);
     const tally = tidy(await page.locator('#estate .tally').innerText()), sets = codes.filter(isSet).length;
-    if (tally !== 'Marked so far: ' + (codes.length - sets) + ' of the ' + INDEX.open.length + ' units that are open, and ' + sets + ' of the ' + INDEX.parties.length + ' problem sets.') throw new Error('the line under the estate says "' + tally + '"');
+    if (tally !== 'Marked so far: ' + (codes.length - sets) + ' of the ' + INDEX.open.length + (INDEX.open.length === INDEX.flats.length ? ' units, and ' : ' units that are open, and ') + sets + ' of the ' + INDEX.parties.length + ' problem sets.') throw new Error('the line under the estate says "' + tally + '"');
   }
   async function home() {
     const page = await open('', { acceptDownloads: true });
@@ -1776,6 +1777,8 @@ async function narrow(page, name) {
     });
     drawn.forEach((b, i) => { if (JSON.stringify(seen[i]) !== JSON.stringify(b)) { const k = ['id', 'cls', 'head', 'levels', 'lawn'].find(x => JSON.stringify((seen[i] || {})[x]) !== JSON.stringify(b[x])); throw new Error('home: the picture of ' + b.head + ' differs from blueprint/places.json in its ' + k + ':\n  ' + JSON.stringify((seen[i] || {})[k]).slice(0, 400) + '\n  ' + JSON.stringify(b[k]).slice(0, 400)); } });
     if (seen.length !== drawn.length) throw new Error('home: ' + seen.length + ' places are drawn, and the estate has ' + drawn.length);
+    const keyed = (await page.locator('#estate .key li').allInnerTexts()).map(tidy), every = INDEX.open.length === INDEX.flats.length;
+    if (keyed.length !== (every ? 4 : 5) || keyed.some(x => /not here yet/.test(x)) === every) throw new Error('home: ' + INDEX.open.length + ' of ' + INDEX.flats.length + ' units are open, and the key under the picture says ' + keyed.join(' | '));
     await lit(page, []);
 
     // the lists: a card for every open unit and problem set, beside the booklet that holds it, with its pages and its date
@@ -3077,6 +3080,7 @@ async function narrow(page, name) {
       await box(page, id).fill(text);
       await press(page, id);
       await press(page, id);
+      same(await page.locator(sel(id) + ' .verdict').innerText(), 'not yet', s.id + ', the word beside the same text after its second check');
       await page.locator(sel(id) + ' .btn.show').click();
       same([await page.locator(sel(id) + ' .sqlours .listing li').evaluateAll(l => l.map(x => x.textContent.trim())), await page.locator(sel(id) + ' .pt input').count(), await marks(page, id)], [s.f.lines.map(l => l.trim()), s.f.lines.length, '0' + full.slice(1)], s.id + ', the model, its clauses and the marks before a tick');
       await page.locator(sel(id) + ' .pt input').first().check();

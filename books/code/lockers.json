@@ -1,0 +1,47 @@
+{
+ "about": "The luggage lockers of a station, for the fresh questions of A3.3.3. Invented. print = the rows that the site shows, second = other rows with which a typed answer is run once more. No answers.",
+ "create": [
+  "CREATE TABLE Size (\n  size_no INTEGER PRIMARY KEY,\n  size VARCHAR(20) NOT NULL,\n  price INTEGER NOT NULL\n);",
+  "CREATE TABLE Rental (\n  rental_no INTEGER PRIMARY KEY,\n  day DATE NOT NULL,\n  size_no INTEGER NOT NULL,\n  FOREIGN KEY (size_no) REFERENCES Size(size_no)\n);"
+ ],
+ "cols": {
+   "Size": ["size_no", "size", "price"],
+   "Rental": ["rental_no", "day", "size_no"]
+  },
+ "print": {
+   "Size": [
+    [1, "small", 3],
+    [2, "medium", 5],
+    [3, "large", 8],
+    [4, "extra large", 11]
+   ],
+   "Rental": [
+    [71, "2027-01-05", 2],
+    [72, "2027-01-05", 3],
+    [73, "2027-01-06", 1],
+    [74, "2027-01-08", 4],
+    [75, "2027-02-02", 2],
+    [76, "2027-02-03", 3]
+   ]
+  },
+ "second": {
+   "Size": [
+    [1, "small", 3],
+    [2, "medium", 5],
+    [3, "large", 8],
+    [4, "extra large", 11],
+    [11, "small", 3],
+    [12, "medium", 5],
+    [13, "large", 8],
+    [14, "extra large", 11]
+   ],
+   "Rental": [
+    [71, "2027-01-05", 3],
+    [72, "2027-01-07", 1],
+    [73, "2027-01-07", 4],
+    [74, "2027-01-09", 2],
+    [75, "2027-02-02", 12],
+    [76, "2027-02-04", 14]
+   ]
+  }
+}

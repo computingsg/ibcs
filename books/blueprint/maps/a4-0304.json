@@ -3,7 +3,7 @@
  "code": "A4.3.4",
  "door": "A4-0304",
  "title": "Clustering",
- "level": "HL",
+ "level": "HL only",
  "kind": "procedure",
  "has_code": false,
  "pages": 6,
@@ -46,6 +46,7 @@
    "landing": 1,
    "form": "Compare",
    "dial": "with a maker, or without",
+   "tag": "the way of sorting",
    "keeps": "sounds, knocks and gaps",
    "marks": 4,
    "setting": "two ways to sort sounds: by neighbours whose maker is known, and by centres"
@@ -74,6 +75,7 @@
    "landing": 2,
    "form": "Predict",
    "dial": "one more sound, far away",
+   "tag": "one more, far away",
    "keeps": "two centres, two steps",
    "marks": 4,
    "setting": "a ninth sound with nine seconds between its first two knocks"
@@ -101,6 +103,7 @@
    "landing": 3,
    "form": "Why like that?",
    "dial": "coolers, and two places to start",
+   "tag": "what the centres are",
    "keeps": "nearest centre, then the mean",
    "marks": 5,
    "setting": "two water coolers for four classrooms at the corners of a courtyard"
@@ -112,7 +115,7 @@
    "dial": "joining neighbours, without centres",
    "keeps": "groups without labels",
    "marks": 5,
-   "setting": "two dragon boats side by side, seen from above as twelve heads"
+   "setting": "two strings of lamps over a street at night, seen from a roof as twelve lights"
   },
   {
    "q": 10,
@@ -155,6 +158,11 @@
  ],
  "letters": [
   {
+   "from": "A1.1.2",
+   "as": "The GPU",
+   "marks": 1
+  },
+  {
    "from": "B2.3.3",
    "as": "Loops",
    "marks": 1
@@ -163,19 +171,21 @@
    "from": "A3.3.4",
    "as": "Aggregate functions",
    "marks": 1
-  },
-  {
-   "from": "A1.1.2",
-   "as": "The GPU",
-   "marks": 1
   }
  ],
  "wrong_ideas": [
   {
    "believes": "a group comes with a name",
    "caught_at": [
-    "Q6(b)",
+    "Q6",
     "Q10(c)",
+    "Q11(e)"
+   ]
+  },
+  {
+   "believes": "what is true of one row is true of its whole group",
+   "caught_at": [
+    "Q6",
     "Q11(e)"
    ]
   },
@@ -188,8 +198,8 @@
   {
    "believes": "when the centres rest, they have found the best places",
    "caught_at": [
-    "Q8(c)",
-    "Q8(d)"
+    "Q8(d)",
+    "Q9(b)"
    ]
   },
   {
@@ -226,7 +236,7 @@
   "four sentences that somebody wants to write about two groups of sounds",
   "a caretaker's box of old keys, by length and number of teeth",
   "two water coolers for four classrooms at the corners of a courtyard",
-  "two dragon boats side by side, seen from above as twelve heads",
+  "two strings of lamps over a street at night, seen from a roof as twelve lights",
   "nine homes by the water that they use by day and by night",
   "the customers of a hardware shop by bags of cement and packs of light bulbs",
   "first places that hurt: two centres on one spot, and one that nobody joins",
@@ -234,5 +244,24 @@
   "the twelve floors of a block, cut into two and into three groups"
  ],
  "built_on_the_site": "Lesson A4.3.4 on the site sorts the customers of a bookshop, lets centres move in a lab, and tells of trees of groups and of DBSCAN. The flat leaves the shop of books behind. Here the eight sounds of a night fall into two groups that nobody has named, two starts end in two ways, three groups are weighed against two, and homes, boats and keys are sorted by hand.",
- "facts": []
+ "facts": [
+  {
+   "claim": "The eight sounds, the keys, the homes, the lamps and the customers are made up, with numbers that give short sums. The rounds, the distances, the sums and the curve are worked out by code/groups.py, which also tries every way to put eight sounds into one to six groups.",
+   "source": "our own programs, on GitHub",
+   "seen_at": "2027-01-02",
+   "url": "https://github.com/computingsg/ibcs/tree/main/books/code"
+  },
+  {
+   "claim": "A smart water meter in Singapore shows a household its use of water by the month, by the day and by the hour.",
+   "source": "PUB, Singapore's national water agency: smart water meter",
+   "seen_at": "2027-01-02",
+   "url": "https://pub.gov.sg/Public/KeyInitiatives/Smart-Water-Meter"
+  },
+  {
+   "claim": "Parliament was told on 7 May 2024 that there were no plans to use the smart water meters to look after older people who live alone.",
+   "source": "Ministry of Sustainability and the Environment, written reply of 7 May 2024",
+   "seen_at": "2027-01-02",
+   "url": "https://www.mse.gov.sg/latest-news/written-reply-to-pq-on-use-of-smart-water-meters/"
+  }
+ ]
 }

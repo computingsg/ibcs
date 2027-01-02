@@ -1,0 +1,2614 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A4.3.7",
+ "door": "A4-0307",
+ "block": "A4",
+ "floor": 3,
+ "flat": 7,
+ "title": "Genetic algorithms",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  40,
+  45
+ ],
+ "goals": [
+  "write an answer as a string, and say what its points count",
+  "breed one generation by hand: choose, cut and join, flip",
+  "mend a cut that breaks an order",
+  "say what selection, crossover and mutation do, and when to stop",
+  "judge whether it suits a job, and what its best answer is worth"
+ ],
+ "can": [
+  "breed one round by hand",
+  "mend an order after a cut",
+  "say what cuts and flips do",
+  "say where breeding fits"
+ ],
+ "marks": {
+  "stairs": 61,
+  "doors": 9,
+  "letters": 3,
+  "flat": 73
+ },
+ "next": "A4.3.8",
+ "agak": [
+  {
+   "say": "A child of two nights",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "it can get more than both",
+       "o": [
+        "never",
+        "sometimes",
+        "always"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "In the worked example the parents have 5 and 4 points. After the cut one child has 9, and the other has 2."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The night 01010011",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "points",
+       "a": 6,
+       "t": [
+        {
+         "v": 12,
+         "say": "The points: what does waking up cost?"
+        },
+        {
+         "v": 4,
+         "say": "The points: hours in a row are one waking."
+        },
+        {
+         "v": 10,
+         "say": "The points: count once more how often Kaypoh wakes up."
+        },
+        {
+         "v": 8,
+         "say": "The points: count once more how often Kaypoh wakes up."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "2 + 2 + 5 + 3 − 3 × 2 = 6. It wakes up three times."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 6,
+   "page": 41,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Round 2",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "parent 1",
+         "a": [
+          "01100001"
+         ],
+         "d": "01100001",
+         "t": [
+          {
+           "v": "10100010",
+           "say": "Parent 1: the better one comes first."
+          },
+          {
+           "v": "10100001",
+           "say": "Parent 1: the two children of round 1 are there too."
+          },
+          {
+           "v": "11000010",
+           "say": "Parent 1: the two children of round 1 are there too."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "points of parent 1",
+         "a": 8,
+         "t": [
+          {
+           "v": 12,
+           "say": "Points of parent 1: what does waking up cost?"
+          },
+          {
+           "v": 6,
+           "say": "Points of parent 1: hours in a row are one waking."
+          },
+          {
+           "v": 10,
+           "say": "Points of parent 1: count once more how often Kaypoh wakes up."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "parent 2",
+         "a": [
+          "10100010"
+         ],
+         "d": "10100010",
+         "t": [
+          {
+           "v": "01100001",
+           "say": "Parent 2: the better one comes first."
+          },
+          {
+           "v": "10100001",
+           "say": "Parent 2: the two children of round 1 are there too."
+          },
+          {
+           "v": "11000010",
+           "say": "Parent 2: the two children of round 1 are there too."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "points of parent 2",
+         "a": 7,
+         "t": [
+          {
+           "v": 13,
+           "say": "Points of parent 2: what does waking up cost?"
+          },
+          {
+           "v": 11,
+           "say": "Points of parent 2: count once more how often Kaypoh wakes up."
+          },
+          {
+           "v": 9,
+           "say": "Points of parent 2: count once more how often Kaypoh wakes up."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "child 1, cut",
+         "a": [
+          "01100010"
+         ],
+         "d": "01100010",
+         "t": [
+          {
+           "v": "10100001",
+           "say": "Child 1, cut: whose front does child 1 get?"
+          },
+          {
+           "v": "01100001",
+           "say": "Child 1, cut: this is parent 1. Where does the other end begin?"
+          },
+          {
+           "v": "10100010",
+           "say": "Child 1, cut: this is parent 2. Whose front does child 1 get?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "child 2, cut",
+         "a": [
+          "10100001"
+         ],
+         "d": "10100001",
+         "t": [
+          {
+           "v": "01100010",
+           "say": "Child 2, cut: whose front does child 2 get?"
+          },
+          {
+           "v": "01100001",
+           "say": "Child 2, cut: this is parent 1. Whose front does child 2 get?"
+          },
+          {
+           "v": "10100010",
+           "say": "Child 2, cut: this is parent 2. Where does the other end begin?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "child 1, flip",
+         "a": [
+          "01100000"
+         ],
+         "d": "01100000",
+         "t": [
+          {
+           "v": "01100010",
+           "say": "Child 1, flip: this is the child after the cut. Which bit does the list name?"
+          },
+          {
+           "v": "00100010",
+           "say": "Child 1, flip: bits are counted from the left."
+          },
+          {
+           "v": "01100011",
+           "say": "Child 1, flip: the first bit is bit 1."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "points of child 1",
+         "a": 7,
+         "t": [
+          {
+           "v": 9,
+           "say": "Points of child 1: what does waking up cost?"
+          },
+          {
+           "v": 5,
+           "say": "Points of child 1: hours in a row are one waking."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "child 2, flip",
+         "a": [
+          "10100011"
+         ],
+         "d": "10100011",
+         "t": [
+          {
+           "v": "10100001",
+           "say": "Child 2, flip: this is the child after the cut. Which bit does the list name?"
+          },
+          {
+           "v": "11100001",
+           "say": "Child 2, flip: bits are counted from the left."
+          },
+          {
+           "v": "10100000",
+           "say": "Child 2, flip: the first bit is bit 1."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "points of child 2",
+         "a": 10,
+         "t": [
+          {
+           "v": 16,
+           "say": "Points of child 2: what does waking up cost?"
+          },
+          {
+           "v": 8,
+           "say": "Points of child 2: hours in a row are one waking."
+          },
+          {
+           "v": 14,
+           "say": "Points of child 2: count once more how often Kaypoh wakes up."
+          },
+          {
+           "v": 12,
+           "say": "Points of child 2: count once more how often Kaypoh wakes up."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "night",
+        "points"
+       ],
+       "rows": [
+        [
+         "parent 1",
+         "01100001",
+         "2 + 7 + 3 − 4 = 8"
+        ],
+        [
+         "parent 2",
+         "10100010",
+         "1 + 7 + 5 − 6 = 7"
+        ],
+        [
+         "child 1",
+         "01100000",
+         "2 + 7 − 2 = 7"
+        ],
+        [
+         "child 2",
+         "10100011",
+         "1 + 7 + 5 + 3 − 6 = 10"
+        ]
+       ],
+       "cap": "How the points add up"
+      }
+     ],
+     "rule": "One mark each: the two parents with their points, the children after the cut, and the children after the flip with their points. On paper, a wrong parent costs one mark only."
+    },
+    {
+     "say": "Round 3",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "parent 1",
+         "a": [
+          "10100011"
+         ],
+         "d": "10100011",
+         "t": [
+          {
+           "v": "01100001",
+           "say": "Parent 1: the better one comes first."
+          },
+          {
+           "v": "10100010",
+           "say": "Parent 1: give points to all four nights, and take the two best."
+          },
+          {
+           "v": "01100000",
+           "say": "Parent 1: give points to all four nights, and take the two best."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "points of parent 1",
+         "a": 10,
+         "t": [
+          {
+           "v": 16,
+           "say": "Points of parent 1: what does waking up cost?"
+          },
+          {
+           "v": 8,
+           "say": "Points of parent 1: hours in a row are one waking."
+          },
+          {
+           "v": 14,
+           "say": "Points of parent 1: count once more how often Kaypoh wakes up."
+          },
+          {
+           "v": 12,
+           "say": "Points of parent 1: count once more how often Kaypoh wakes up."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "parent 2",
+         "a": [
+          "01100001"
+         ],
+         "d": "01100001",
+         "t": [
+          {
+           "v": "10100011",
+           "say": "Parent 2: the better one comes first."
+          },
+          {
+           "v": "10100010",
+           "say": "Parent 2: give points to all four nights, and take the two best."
+          },
+          {
+           "v": "01100000",
+           "say": "Parent 2: give points to all four nights, and take the two best."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "points of parent 2",
+         "a": 8,
+         "t": [
+          {
+           "v": 12,
+           "say": "Points of parent 2: what does waking up cost?"
+          },
+          {
+           "v": 6,
+           "say": "Points of parent 2: hours in a row are one waking."
+          },
+          {
+           "v": 10,
+           "say": "Points of parent 2: count once more how often Kaypoh wakes up."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "child 1, cut",
+         "a": [
+          "10100001"
+         ],
+         "d": "10100001",
+         "t": [
+          {
+           "v": "01100011",
+           "say": "Child 1, cut: whose front does child 1 get?"
+          },
+          {
+           "v": "10100011",
+           "say": "Child 1, cut: this is parent 1. Where does the other end begin?"
+          },
+          {
+           "v": "01100001",
+           "say": "Child 1, cut: this is parent 2. Whose front does child 1 get?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "child 2, cut",
+         "a": [
+          "01100011"
+         ],
+         "d": "01100011",
+         "t": [
+          {
+           "v": "10100001",
+           "say": "Child 2, cut: whose front does child 2 get?"
+          },
+          {
+           "v": "10100011",
+           "say": "Child 2, cut: this is parent 1. Whose front does child 2 get?"
+          },
+          {
+           "v": "01100001",
+           "say": "Child 2, cut: this is parent 2. Where does the other end begin?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "child 1, flip",
+         "a": [
+          "10100000"
+         ],
+         "d": "10100000",
+         "t": [
+          {
+           "v": "10100001",
+           "say": "Child 1, flip: this is the child after the cut. Which bit does the list name?"
+          },
+          {
+           "v": "00100001",
+           "say": "Child 1, flip: bits are counted from the left."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "points of child 1",
+         "a": 4,
+         "t": [
+          {
+           "v": 8,
+           "say": "Points of child 1: what does waking up cost?"
+          },
+          {
+           "v": 6,
+           "say": "Points of child 1: count once more how often Kaypoh wakes up."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "child 2, flip",
+         "a": [
+          "00100011"
+         ],
+         "d": "00100011",
+         "t": [
+          {
+           "v": "01100011",
+           "say": "Child 2, flip: this is the child after the cut. Which bit does the list name?"
+          },
+          {
+           "v": "01100001",
+           "say": "Child 2, flip: bits are counted from the left."
+          },
+          {
+           "v": "01000011",
+           "say": "Child 2, flip: the first bit is bit 1."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "points of child 2",
+         "a": 11,
+         "t": [
+          {
+           "v": 15,
+           "say": "Points of child 2: what does waking up cost?"
+          },
+          {
+           "v": 9,
+           "say": "Points of child 2: hours in a row are one waking."
+          },
+          {
+           "v": 13,
+           "say": "Points of child 2: count once more how often Kaypoh wakes up."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "night",
+        "points"
+       ],
+       "rows": [
+        [
+         "parent 1",
+         "10100011",
+         "1 + 7 + 5 + 3 − 6 = 10"
+        ],
+        [
+         "parent 2",
+         "01100001",
+         "2 + 7 + 3 − 4 = 8"
+        ],
+        [
+         "child 1",
+         "10100000",
+         "1 + 7 − 4 = 4"
+        ],
+        [
+         "child 2",
+         "00100011",
+         "7 + 5 + 3 − 4 = 11"
+        ]
+       ],
+       "cap": "How the points add up"
+      }
+     ],
+     "rule": "The marks are counted as in round 2."
+    }
+   ],
+   "tag": "other cuts, other flips",
+   "keeps": "the points, and how we choose"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 41,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Places that differ",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "places",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Lay the two strings one under the other, and compare them bit by bit."
+          },
+          {
+           "v": 2,
+           "say": "Lay the two strings one under the other, and compare them bit by bit."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Only bit 1: 00100011 and 10100011.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The cut",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "after bit 2 you get",
+         "o": [
+          "the two parents again",
+          "one parent and one new night",
+          "two new nights"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "After bit 2: write the two children down, and lay them beside the parents."
+          },
+          {
+           "v": 2,
+           "say": "After bit 2: write the two children down, and lay them beside the parents."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "after bit 5 you get",
+         "o": [
+          "the two parents again",
+          "one parent and one new night",
+          "two new nights"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "After bit 5: write the two children down, and lay them beside the parents."
+          },
+          {
+           "v": 2,
+           "say": "After bit 5: write the two children down, and lay them beside the parents."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Why only those.** The parents are alike in every other place, so it does not matter from which of them a piece comes."
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "After the flip",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "points of child 1",
+         "a": 14,
+         "t": [
+          {
+           "v": 0,
+           "say": "Points of child 1: whose front does child 1 get?"
+          },
+          {
+           "v": 18,
+           "say": "Points of child 1: what does waking up cost?"
+          },
+          {
+           "v": 10,
+           "say": "Points of child 1: hours in a row are one waking."
+          },
+          {
+           "v": 16,
+           "say": "Points of child 1: count once more how often Kaypoh wakes up."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "points of child 2",
+         "a": 0,
+         "t": [
+          {
+           "v": 14,
+           "say": "Points of child 2: whose front does child 2 get?"
+          },
+          {
+           "v": 12,
+           "say": "Points of child 2: read all three lines of the fitness function."
+          },
+          {
+           "v": 20,
+           "say": "Points of child 2: read all three lines of the fitness function."
+          },
+          {
+           "v": 10,
+           "say": "Points of child 2: read all three lines of the fitness function."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "00100111: 7 + 3 + 5 + 3 − 2 × 2 = 14. 10101011 listens for five hours, so it gets 0.",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "what the parents are like",
+   "keeps": "cut, flip, points"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Predict",
+   "marks": 5,
+   "page": 41,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "An hour without a 1",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the hour from",
+         "o": [
+          "10 pm",
+          "11 pm",
+          "12",
+          "1 am",
+          "2 am",
+          "3 am",
+          "4 am",
+          "5 am"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Look down the column of this hour. Are all four of its bits 0?"
+          },
+          {
+           "v": 1,
+           "say": "Look down the column of this hour. Are all four of its bits 0?"
+          },
+          {
+           "v": 2,
+           "say": "Look down the column of this hour. Are all four of its bits 0?"
+          },
+          {
+           "v": 3,
+           "say": "Look down the column of this hour. Are all four of its bits 0?"
+          },
+          {
+           "v": 4,
+           "say": "Look down the column of this hour. Are all four of its bits 0?"
+          },
+          {
+           "v": 6,
+           "say": "Look down the column of this hour. Are all four of its bits 0?"
+          },
+          {
+           "v": 7,
+           "say": "Look down the column of this hour. Are all four of its bits 0?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Bit 6 is 0 in A, B, C and D.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Mutation is off",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Every bit of a child comes from **the same place in one of its parents**, and there all four have 0. Only a flip can make a 1 there.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "a 1 at that hour, ever",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "From where does a child have its bit for that hour?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The best of all nights",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "points",
+         "a": 15,
+         "t": [
+          {
+           "v": 19,
+           "say": "The points: what does waking up cost?"
+          },
+          {
+           "v": 11,
+           "say": "The points: hours in a row are one waking."
+          },
+          {
+           "v": 17,
+           "say": "The points: count once more how often Kaypoh wakes up."
+          },
+          {
+           "v": 13,
+           "say": "The points: count once more how often Kaypoh wakes up."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "7 + 4 + 3 + 5 − 2 × 2 = 15",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Two bits apart",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the two bits",
+         "a": [
+          "5",
+          "8"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "5"
+           ],
+           "say": "One more bit differs."
+          },
+          {
+           "v": [
+            "8"
+           ],
+           "say": "One more bit differs."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the points if only one flips",
+         "a": [
+          "0",
+          "11"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "18",
+            "11"
+           ],
+           "say": "Count the hours in each of the two nights first."
+          },
+          {
+           "v": [
+            "11",
+            "18"
+           ],
+           "say": "Count the hours in each of the two nights first."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "night",
+        "what flips",
+        "points"
+       ],
+       "rows": [
+        [
+         "00100111",
+         "nothing",
+         "14"
+        ],
+        [
+         "00101111",
+         "bit 5: a fifth hour",
+         "0"
+        ],
+        [
+         "00100110",
+         "bit 8",
+         "11"
+        ],
+        [
+         "00101110",
+         "both",
+         "15"
+        ]
+       ],
+       "cap": "One step alone makes it worse"
+      }
+     ],
+     "rule": "One mark for the two bits, one for the two numbers of points, in any order.",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "no flips any more",
+   "keeps": "the four nights of the start"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 42,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The best night now",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the night",
+         "a": [
+          "11111111"
+         ],
+         "d": "11111111",
+         "t": [
+          {
+           "v": "00101110",
+           "say": "With three lines this was the best one. What does a fifth hour cost now?"
+          },
+          {
+           "v": "01111111",
+           "say": "What does the first hour bring now, and what does it cost?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "its points",
+         "a": 25,
+         "t": [
+          {
+           "v": 27,
+           "say": "Its points: what does waking up cost?"
+          },
+          {
+           "v": 11,
+           "say": "Its points: hours in a row are one waking."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "27 knocks − 2 for one waking = 25.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The battery is flat",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it falls silent at",
+         "o": [
+          "10 pm",
+          "11 pm",
+          "12",
+          "1 am",
+          "2 am",
+          "3 am",
+          "4 am",
+          "5 am"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "It falls silent: in which hour does this night begin to listen, and how long does the battery last?"
+          },
+          {
+           "v": 1,
+           "say": "It falls silent: in which hour does this night begin to listen, and how long does the battery last?"
+          },
+          {
+           "v": 2,
+           "say": "It falls silent: in which hour does this night begin to listen, and how long does the battery last?"
+          },
+          {
+           "v": 3,
+           "say": "It falls silent: in which hour does this night begin to listen, and how long does the battery last?"
+          },
+          {
+           "v": 5,
+           "say": "It falls silent: in which hour does this night begin to listen, and how long does the battery last?"
+          },
+          {
+           "v": 6,
+           "say": "It falls silent: in which hour does this night begin to listen, and how long does the battery last?"
+          },
+          {
+           "v": 7,
+           "say": "It falls silent: in which hour does this night begin to listen, and how long does the battery last?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "knocks by then",
+         "a": 12,
+         "t": [
+          {
+           "v": 27,
+           "say": "Knocks by then: which of the hours does it still hear?"
+          },
+          {
+           "v": 10,
+           "say": "Knocks by then: here we count knocks and not points."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "It listens from 10 pm on, and the battery lasts for four hours: 1 + 2 + 7 + 2 = 12.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Broken, or not",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The breeding found **what the points pay for**. The points no longer say what we want.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the Auntie is right",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Is there a night with more points than this one? Who wrote the points?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "one line of the points is gone",
+   "keeps": "the breeding itself",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 6,
+   "page": 42,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Cut and joined",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the child",
+         "a": [
+          "33",
+          "36",
+          "35",
+          "36",
+          "32"
+         ],
+         "t": [
+          {
+           "v": [
+            "34",
+            "33",
+            "35",
+            "32",
+            "34"
+           ],
+           "say": "Whose front does this child have?"
+          },
+          {
+           "v": [
+            "33",
+            "36",
+            "34",
+            "35",
+            "32"
+           ],
+           "say": "Here you only cut and join. Which blocks come after the cut in Q?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What is wrong.** Blk 36 comes twice, and Blk 34 never."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "A better way to join",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the walk",
+         "a": [
+          "33",
+          "36",
+          "34",
+          "35",
+          "32"
+         ],
+         "t": [
+          {
+           "v": [
+            "33",
+            "36",
+            "35",
+            "32",
+            "34"
+           ],
+           "say": "This is P itself. In which walk do you look for the blocks to add?"
+          },
+          {
+           "v": [
+            "33",
+            "36",
+            "35",
+            "36",
+            "32"
+           ],
+           "say": "Is every block there once?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "How long it is",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the pieces of the walk",
+         "a": [
+          "6",
+          "4",
+          "5",
+          "6",
+          "4",
+          "5"
+         ],
+         "t": [
+          {
+           "v": [
+            "6",
+            "4",
+            "5",
+            "6",
+            "4"
+           ],
+           "say": "Where does the walk end?"
+          },
+          {
+           "v": [
+            "4",
+            "5",
+            "6",
+            "4",
+            "5"
+           ],
+           "say": "Where does the walk begin?"
+          },
+          {
+           "v": [
+            "4",
+            "5",
+            "6",
+            "4"
+           ],
+           "say": "Where does the walk begin, and where does it end?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the sum",
+         "a": 30,
+         "u": "squares",
+         "t": [
+          {
+           "v": 25,
+           "say": "The sum: is the way back in it?"
+          },
+          {
+           "v": 24,
+           "say": "The sum: is the way to the first block in it?"
+          },
+          {
+           "v": 19,
+           "say": "The sum: where does the walk begin, and where does it end?"
+          },
+          {
+           "v": 42,
+           "say": "The sum: P is as long as that. How long is the new walk?"
+          },
+          {
+           "v": 50,
+           "say": "The sum: Q is as long as that. How long is the new walk?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "rule": "One mark for the pieces, one for the sum. On paper, four right pieces are enough for the first one."
+    },
+    {
+     "say": "A change by chance",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Two blocks change places.** Or one block moves to another place in the order, or a piece of the walk is turned round. Every block is still there once."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "an order in place of bits",
+   "keeps": "two parents, one cut"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 42,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Child 1",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "cut after bit",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "The cut: compare bit 3 of the child with both parents."
+          },
+          {
+           "v": 4,
+           "say": "The cut: compare bit 4 of the child with both parents."
+          },
+          {
+           "v": 5,
+           "say": "The cut: compare bit 4 of the child with both parents."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "flipped: bit",
+         "a": 7,
+         "t": [
+          {
+           "v": 2,
+           "say": "The flip: bits are counted from the left."
+          },
+          {
+           "v": 6,
+           "say": "The flip: the first bit is bit 1."
+          },
+          {
+           "v": 4,
+           "say": "The flip: one of the parents has the same bit there."
+          },
+          {
+           "v": 3,
+           "say": "The flip: one of the parents has the same bit there."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The child has 110 from E. Bits 4 to 8 of F are 00101, and the child has 00111 there."
+    },
+    {
+     "say": "Child 2",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the cut came after bit",
+         "a": [
+          "4",
+          "5"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "4"
+           ],
+           "say": "That is one of the two."
+          },
+          {
+           "v": [
+            "5"
+           ],
+           "say": "That is one of the two."
+          },
+          {
+           "v": [
+            "3",
+            "4"
+           ],
+           "say": "Compare bit 4 of the child with both parents."
+          },
+          {
+           "v": [
+            "5",
+            "6"
+           ],
+           "say": "Compare bit 6 of the child with both parents."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Why nobody can tell.** E and F have the same bit at place 5, so it does not show from whom the child has it."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "from the child back to the cut",
+   "keeps": "one cut and one flip"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Translate",
+   "marks": 6,
+   "page": 43,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Three jobs",
+     "m": 6,
+     "mk": [
+      {
+       "pt": "**Train, points for** little noise and a short nose, both in one number."
+      },
+      {
+       "pt": "**Train, a small change:** one of the numbers gets a little larger or smaller."
+      },
+      {
+       "pt": "**Hearing aid, one candidate is** twelve numbers, one for each setting."
+      },
+      {
+       "pt": "**Hearing aid, points for** how well it sounds to the person who wears it. That person compares two candidates at a time."
+      },
+      {
+       "pt": "**League, points for** few clashes: no team twice on one evening. Short trips and fair pauses count too."
+      },
+      {
+       "pt": "**League, a small change:** one match moves to another evening, or two matches change their evenings."
+      }
+     ],
+     "rule": "One mark for each empty box. Other words are right too, if they say the same."
+    }
+   ],
+   "tag": "from a job to a string and points",
+   "keeps": "candidate, points, small change"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 5,
+   "page": 43,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Five jobs",
+     "m": 5,
+     "mk": [
+      {
+       "pt": "**1. The drill.** There are far too many orders to try them all, and the way of each one is easy to add up.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "1: yes or no",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 1: how many orders are there? And how do you find out whether one of them is better than another?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**2. The boxes.** Weigh each box once. After 500 weighings you know it.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "2: yes or no",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 2: how would you find it yourself, with a scale?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**3. The lock.** Every wrong number gets the same answer: shut. Nothing says that one is nearer than another, so there are no points to breed with.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "3: yes or no",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 3: what does the lock tell you about a number that is nearly right?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**4. The tickets.** One multiplication gives the answer.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "4: yes or no",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 4: how long does it take you to work it out?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**5. The loudspeakers.** There are very many combinations of 24 angles, and each of them can be measured or simulated.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "5: yes or no",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 5: how many ways are there to hang all 24? And can one way be worth more than another?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for each row, and only with a reason that fits."
+    }
+   ],
+   "tag": "other jobs for the same tool",
+   "keeps": "candidates with points"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 43,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The same program",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Chance** makes the first orders, and it chooses the cuts and the small changes. So each run goes another way.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the same answer each time",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What decides where to cut, and which small change is made?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The better run",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "after 100 rounds",
+         "o": [
+          "run 1",
+          "run 2"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "After 100 rounds: is a longer way better, or a shorter one?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "after 400 rounds",
+         "o": [
+          "run 1",
+          "run 2"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "After 400 rounds: is a longer way better, or a shorter one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The words of the captain",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "165 km is the shortest **that this run has found**. It never looked at most of the 87 billion orders.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the captain may write it",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many of the orders has the program looked at?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Ten more runs",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It costs only time, and the shortest of twelve runs is **never longer** than the shorter of two. It still does not prove that there is no shorter one.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "like that also",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Can more runs make the shortest one longer?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "the same program, started twice",
+   "keeps": "one map, one program"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Compare",
+   "marks": 5,
+   "page": 44,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The wheel, 100 turns",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "A",
+         "a": 40,
+         "t": [
+          {
+           "v": 8,
+           "say": "A: that is its number of fields. The wheel has 20 of them, and you turn it 100 times."
+          },
+          {
+           "v": 25,
+           "say": "A: do all four have the same number of fields?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "B",
+         "a": 30,
+         "t": [
+          {
+           "v": 6,
+           "say": "B: that is its number of fields. The wheel has 20 of them, and you turn it 100 times."
+          },
+          {
+           "v": 25,
+           "say": "B: do all four have the same number of fields?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "C",
+         "a": 20,
+         "t": [
+          {
+           "v": 4,
+           "say": "C: that is its number of fields. The wheel has 20 of them, and you turn it 100 times."
+          },
+          {
+           "v": 25,
+           "say": "C: do all four have the same number of fields?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "D",
+         "a": 10,
+         "t": [
+          {
+           "v": 2,
+           "say": "D: that is its number of fields. The wheel has 20 of them, and you turn it 100 times."
+          },
+          {
+           "v": 25,
+           "say": "D: do all four have the same number of fields?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Each field comes up about 5 times in 100 turns: 8 × 5, 6 × 5, 4 × 5 and 2 × 5.",
+     "rule": "One mark for A and B, one for C and D.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The two parents",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the wheel stops at 16",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Field 16: write down the first and the last field of each boomerang."
+          },
+          {
+           "v": 1,
+           "say": "Field 16: write down the first and the last field of each boomerang."
+          },
+          {
+           "v": 3,
+           "say": "Field 16: write down the first and the last field of each boomerang."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the wheel stops at 5",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Field 5: write down the first and the last field of each boomerang."
+          },
+          {
+           "v": 2,
+           "say": "Field 5: write down the first and the last field of each boomerang."
+          },
+          {
+           "v": 3,
+           "say": "Field 5: write down the first and the last field of each boomerang."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "A has the fields 1 to 8, B 9 to 14, C 15 to 18, and D 19 and 20.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "D as a parent",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "in a tournament",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In a tournament: whom can D meet?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "on the wheel",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "On the wheel: how many fields has D?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "D has the fewest points, so it loses against each of the others. On the wheel it has 2 of the 20 fields.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A weak one now and then",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It may have **a piece in its string that the good ones lack**. Or: the strings stay different from each other, so the breeding goes on finding new ones."
+      }
+     ],
+     "p": "d",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "three ways to choose the parents",
+   "keeps": "four candidates, their points"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 44,
+   "can": [
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "One candidate solution",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "An **order** of the 20 colours, in which each colour comes once."
+      }
+     ],
+     "p": "a",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Minutes of washing",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "red, yellow, blue, black",
+         "a": 55,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 95,
+           "say": "The row is the colour that comes first, and the column the one after it."
+          },
+          {
+           "v": 25,
+           "say": "How often is the machine washed for four colours?"
+          },
+          {
+           "v": 45,
+           "say": "How often is the machine washed for four colours?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "yellow, red, blue, black",
+         "a": 35,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 95,
+           "say": "The row is the colour that comes first, and the column the one after it."
+          },
+          {
+           "v": 25,
+           "say": "How often is the machine washed for four colours?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "30 + 15 + 10 = 55. 10 + 15 + 10 = 35.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "A fitness function",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "It **adds up** the minutes of washing between each colour and the next."
+      },
+      {
+       "pt": "**Fewer minutes give more points**, for example 1,000 minus the minutes."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Cut after the tenth colour",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Useless:** some colours may come twice, and others are missing."
+      },
+      {
+       "pt": "**Avoided:** keep the first ten colours of one parent, and add the missing ones in the order in which the other parent has them. Any other rule that gives every colour once is right too."
+      }
+     ],
+     "p": "d",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "From one generation to the next",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Selection:** orders with more points are more likely to become parents."
+      },
+      {
+       "pt": "**Crossover:** parts of two parents are joined to make a child."
+      },
+      {
+       "pt": "**Mutation:** a small change by chance, such as two colours that change places, brings in something new."
+      }
+     ],
+     "p": "e",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Go on searching?",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Nobody can know** whether there is a shorter order, because the algorithm has not looked at them all."
+      },
+      {
+       "pt": "**A judgement with its reason.** Go on while an hour of computing costs less than the minutes that it may save every day, and stop when many generations have brought nothing."
+      }
+     ],
+     "p": "f",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 45,
+   "parts": [
+    {
+     "say": "How much work",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "strings at the start",
+         "a": 100,
+         "t": [
+          {
+           "v": 98,
+           "say": "At the start: who has points already?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "strings in each round",
+         "a": 98,
+         "t": [
+          {
+           "v": 100,
+           "say": "In each round: whose points do you know already?"
+          },
+          {
+           "v": 99,
+           "say": "In each round: whose points do you know already?"
+          },
+          {
+           "v": 2,
+           "say": "In each round: how many are new?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the whole run, in seconds",
+         "a": 9850,
+         "u": "seconds",
+         "t": [
+          {
+           "v": 19700,
+           "say": "The whole run: that is the number of strings."
+          },
+          {
+           "v": 9800,
+           "say": "The whole run: the start takes time too."
+          },
+          {
+           "v": 10050,
+           "say": "The whole run: how many strings get points in each round?"
+          },
+          {
+           "v": 10000,
+           "say": "The whole run: how many strings get points in each round?"
+          },
+          {
+           "v": 39400,
+           "say": "The whole run: does one string take two seconds, or half a second?"
+          },
+          {
+           "v": 164,
+           "say": "The whole run: these are minutes."
+          },
+          {
+           "v": 99,
+           "say": "The whole run: how many rounds are there?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The eight cores** work out the points of eight strings at the same time. No string needs the points of another."
+      }
+     ],
+     "why": "100 + 200 × 98 = 19,700 strings. Half a second each: 9,850 seconds, about 2 hours and 44 minutes.",
+     "rule": "One mark for the two numbers of strings, one for the time, one for the cores with the reason."
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 45,
+   "parts": [
+    {
+     "say": "When to stop",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**One rule.** After a fixed number of rounds, or after a fixed time."
+      },
+      {
+       "pt": "**Another one.** When the shortest tour has not changed for some rounds, such as 20. Or when it is short enough for the firm."
+      },
+      {
+       "pt": "**Why it cannot.** It knows only the tours that it has tried. It cannot tell that there is no shorter one."
+      }
+     ],
+     "rule": "One mark for each of two rules that a program can follow by itself, and one for the reason."
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Compare",
+   "marks": 3,
+   "page": 45,
+   "parts": [
+    {
+     "say": "The plate of 1964",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "change a little, by chance",
+         "o": [
+          "selection",
+          "crossover",
+          "mutation"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Change a little: in which of your steps does chance touch a single string?"
+          },
+          {
+           "v": 1,
+           "say": "Change a little: in which of your steps does chance touch a single string?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "keep it, if it is no worse",
+         "o": [
+          "selection",
+          "crossover",
+          "mutation"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Keep it: in which of your steps do the points decide?"
+          },
+          {
+           "v": 2,
+           "say": "Keep it: in which of your steps do the points decide?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Why they could not have it.** There is only one plate at a time, so there is no second parent.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the missing step",
+         "o": [
+          "selection",
+          "crossover",
+          "mutation"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The missing step: how many plates did they have at a time?"
+          },
+          {
+           "v": 2,
+           "say": "The missing step: how many plates did they have at a time?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The best of this round is the best there is.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It is the best that has been found so far. Nobody has looked at all the strings."
+    }
+   ]
+  },
+  {
+   "say": "A flip is a fault. Switch it off.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A flip brings in what none of the parents has. Without it, such a bit can never come."
+    }
+   ]
+  },
+  {
+   "say": "Two good walks, cut and joined, make a good walk.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The child may visit one block twice and leave another one out."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.2.1",
+   "label": "Blk 1 #02-01 · Binary and hexadecimal",
+   "marks": 1,
+   "page": 45,
+   "parts": [
+    {
+     "say": "Strings of eight bits",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "strings",
+         "a": 256,
+         "t": [
+          {
+           "v": 255,
+           "say": "Is eight times 0 a string too?"
+          },
+          {
+           "v": 16,
+           "say": "One more bit: how many times as many strings are there then?"
+          },
+          {
+           "v": 64,
+           "say": "One more bit: how many times as many strings are there then?"
+          },
+          {
+           "v": 128,
+           "say": "Count the bits once more."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 256"
+    }
+   ]
+  },
+  {
+   "from": "B2.4.1",
+   "label": "Blk 5 #04-01 · Big O",
+   "marks": 1,
+   "page": 45,
+   "parts": [
+    {
+     "say": "Five blocks",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "orders",
+         "a": 120,
+         "t": [
+          {
+           "v": 5,
+           "say": "How many choices are left after the first block?"
+          },
+          {
+           "v": 25,
+           "say": "How many choices are left after the first block?"
+          },
+          {
+           "v": 15,
+           "say": "Do the choices add up, or do they multiply?"
+          },
+          {
+           "v": 3125,
+           "say": "Can you visit a block twice?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "5 × 4 × 3 × 2 × 1 = 120"
+    }
+   ]
+  },
+  {
+   "from": "B2.1.2",
+   "label": "Blk 5 #01-02 · Strings",
+   "marks": 1,
+   "page": 45,
+   "parts": [
+    {
+     "say": "Cut and joined",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the new text",
+         "a": [
+          "marles",
+          "\"marles\"",
+          "'marles'"
+         ],
+         "d": "MARLES",
+         "t": [
+          {
+           "v": "marbles",
+           "say": "Which is the last letter of the first piece? Count from 0."
+          },
+          {
+           "v": "mares",
+           "say": "Which is the first letter of the second piece? Count from 0."
+          },
+          {
+           "v": "mables",
+           "say": "Which is the last letter of the first piece? Count from 0."
+          },
+          {
+           "v": "marbes",
+           "say": "Count from 0 in both pieces."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "MAR and LES: the letter at index 3 is left out."
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

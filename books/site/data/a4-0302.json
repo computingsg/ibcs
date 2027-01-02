@@ -1,0 +1,2605 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A4.3.2",
+ "door": "A4-0302",
+ "block": "A4",
+ "floor": 3,
+ "flat": 2,
+ "title": "Classification: k-NN and decision trees",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  10,
+  15
+ ],
+ "goals": [
+  "label a new thing with k-nearest neighbours by hand, for several k",
+  "read a decision tree and choose its first question",
+  "say what another k, a wrong label or a new column does to the answer",
+  "explain where both are used, and how somebody can check the reason"
+ ],
+ "can": [
+  "let the nearest neighbours vote",
+  "say what another k changes",
+  "choose the first question of a tree",
+  "say where an answer comes from"
+ ],
+ "marks": {
+  "stairs": 56,
+  "doors": 9,
+  "letters": 3,
+  "flat": 68
+ },
+ "next": "A4.3.3",
+ "agak": [
+  {
+   "say": "Tonight’s sound",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "Kaypoh says",
+       "o": [
+        "pipe",
+        "person",
+        "either one"
+       ],
+       "a": [
+        2
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "It depends on how many it asks: one neighbour says pipe, three say person. Who it was, only a visit can tell."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The five nearest vote",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "with k = 5",
+       "o": [
+        "pipe",
+        "person"
+       ],
+       "a": [
+        0
+       ],
+       "t": [
+        {
+         "v": 1,
+         "say": "All five sounds of the table vote now. Count the makers in its last column."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Three of the five were the pipe (6, 5 and 2), two were a person (12 and 11)."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 5,
+   "page": 11,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The five sums",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "sound 5",
+         "a": 10,
+         "t": [
+          {
+           "v": 4,
+           "say": "Sound 5: those are the two differences, added up. What happens to each of them before that?"
+          },
+          {
+           "v": 16,
+           "say": "Sound 5: multiply each difference by itself first, and add after that."
+          },
+          {
+           "v": 1,
+           "say": "Sound 5: the gap counts too."
+          },
+          {
+           "v": 9,
+           "say": "Sound 5: the knocks count too."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "sound 7",
+         "a": 2,
+         "t": [
+          {
+           "v": 4,
+           "say": "Sound 7: multiply each difference by itself first, and add after that."
+          },
+          {
+           "v": 1,
+           "say": "Sound 7: the gap counts too."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "sound 9",
+         "a": 18,
+         "t": [
+          {
+           "v": 6,
+           "say": "Sound 9: those are the two differences, added up. What happens to each of them before that?"
+          },
+          {
+           "v": 36,
+           "say": "Sound 9: multiply each difference by itself first, and add after that."
+          },
+          {
+           "v": 9,
+           "say": "Sound 9: the gap counts too."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "sound 10",
+         "a": 20,
+         "t": [
+          {
+           "v": 6,
+           "say": "Sound 10: those are the two differences, added up. What happens to each of them before that?"
+          },
+          {
+           "v": 36,
+           "say": "Sound 10: multiply each difference by itself first, and add after that."
+          },
+          {
+           "v": 16,
+           "say": "Sound 10: the gap counts too."
+          },
+          {
+           "v": 4,
+           "say": "Sound 10: the knocks count too."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "sound 12",
+         "a": 25,
+         "t": [
+          {
+           "v": 7,
+           "say": "Sound 12: those are the two differences, added up. What happens to each of them before that?"
+          },
+          {
+           "v": 49,
+           "say": "Sound 12: multiply each difference by itself first, and add after that."
+          },
+          {
+           "v": 9,
+           "say": "Sound 12: the gap counts too."
+          },
+          {
+           "v": 16,
+           "say": "Sound 12: the knocks count too."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "sound",
+        "the sum",
+        "maker"
+       ],
+       "rows": [
+        [
+         "5",
+         "1 × 1 + 3 × 3 = 10",
+         "pipe"
+        ],
+        [
+         "7",
+         "1 × 1 + 1 × 1 = 2",
+         "pipe"
+        ],
+        [
+         "9",
+         "3 × 3 + 3 × 3 = 18",
+         "person"
+        ],
+        [
+         "10",
+         "4 × 4 + 2 × 2 = 20",
+         "person"
+        ],
+        [
+         "12",
+         "3 × 3 + 4 × 4 = 25",
+         "person"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for sounds 5, 7 and 9, one for 10 and 12.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "What Kaypoh says",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "k = 1",
+         "o": [
+          "pipe",
+          "person"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "k = 1: which of the six sums is the smallest? Read its maker."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "k = 3",
+         "o": [
+          "pipe",
+          "person"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "k = 3: put the six sums in order. Who made the first three?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "k = 5",
+         "o": [
+          "pipe",
+          "person"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "k = 5: only the largest of the six sums stays out. Count the makers of the others."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "In the order of the sums: 7 (2), 5 (10), 9 (18), 10 (20), 12 (25). One votes: pipe. Three vote: pipe, pipe, person. Five vote: two for the pipe, three for a person.",
+     "can": [
+      0,
+      1
+     ]
+    }
+   ],
+   "tag": "the new one",
+   "keeps": "the twelve sounds, the sums"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 11,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Three sounds, two ways",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "10 knocks, gap 4: k = 3",
+         "o": [
+          "pipe",
+          "person"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "10 knocks, gap 4, k = 3: the three makers stand in the row. What are most of them?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "10 knocks, gap 4: the tree",
+         "o": [
+          "pipe",
+          "person"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "10 knocks, gap 4, the tree: begin with “7 knocks or more?”, and follow your answer."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "5 knocks, gap 6: k = 3",
+         "o": [
+          "pipe",
+          "person"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "5 knocks, gap 6, k = 3: the three makers stand in the row. What are most of them?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "5 knocks, gap 6: the tree",
+         "o": [
+          "pipe",
+          "person"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "5 knocks, gap 6, the tree: begin with “7 knocks or more?”, and follow your answer."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "7 knocks, gap 12: k = 3",
+         "o": [
+          "pipe",
+          "person"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "7 knocks, gap 12, k = 3: the three makers stand in the row. What are most of them?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "7 knocks, gap 12: the tree",
+         "o": [
+          "pipe",
+          "person"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "7 knocks, gap 12, the tree: begin with “7 knocks or more?”, and follow your answer."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for each row, with both boxes right.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The row that does not agree",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Never looked at: the gap.** 7 knocks are 7 or more, so the way ends at the first question.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the number left out",
+         "o": [
+          "the knocks",
+          "the gap"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Walk down the tree with 7 knocks. What does the first question ask about, and where does its answer lead?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the way to a label",
+   "keeps": "k = 3, and the same tree"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Predict",
+   "marks": 4,
+   "page": 11,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Two and four neighbours",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "k = 2",
+         "o": [
+          "pipe",
+          "person",
+          "a tie"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "k = 2: sounds 6 and 12 vote. Who made each of them?"
+          },
+          {
+           "v": 1,
+           "say": "k = 2: sounds 6 and 12 vote. Who made each of them?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "k = 4",
+         "o": [
+          "pipe",
+          "person",
+          "a tie"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "k = 4: sounds 6, 12, 11 and 5 vote. Count both makers."
+          },
+          {
+           "v": 1,
+           "say": "k = 4: sounds 6, 12, 11 and 5 vote. Count both makers."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "With k = 2 it is 1 to 1, with k = 4 it is 2 to 2. Kaypoh has no answer."
+    },
+    {
+     "say": "Never, with two labels",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "safe",
+         "o": [
+          "every even k",
+          "every odd k",
+          "every large k"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Take k = 4. How can four votes be shared out between two labels?"
+          },
+          {
+           "v": 2,
+           "say": "Take k = 10. How can ten votes be shared out between two labels?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "An odd number of votes cannot be shared out evenly between two labels."
+    },
+    {
+     "say": "All twelve",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "tonight’s sound",
+         "o": [
+          "pipe",
+          "person"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Tonight’s sound: count all the makers in the field of the worked example."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "any other sound",
+         "o": [
+          "pipe",
+          "person",
+          "it depends on the sound"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Any other sound: who would vote on it?"
+          },
+          {
+           "v": 2,
+           "say": "Any other sound: who would vote on it, with k = 12?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "All twelve vote, and seven of them were the pipe. So the answer is always the pipe, whatever the new sound is."
+    },
+    {
+     "say": "Ask more of them",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "More neighbours help against one that is wrong. But with too many, sounds vote that are not like the new one at all."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "k",
+   "keeps": "tonight's sound"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 5,
+   "page": 12,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Wrong labels",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "knocks first",
+         "a": 2,
+         "t": [
+          {
+           "v": 7,
+           "say": "Knocks first: that is the whole no side. Most of its sounds get the right label."
+          },
+          {
+           "v": 5,
+           "say": "Knocks first: those are what most of the no side is. They get the right label."
+          },
+          {
+           "v": 0,
+           "say": "Knocks first: the yes side has none. And the no side?"
+          },
+          {
+           "v": 3,
+           "say": "Knocks first: the no side gets one label. Which of its sounds does that label not fit?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "gap first",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Gap first: that is one side. And the other?"
+          },
+          {
+           "v": 5,
+           "say": "Gap first: count in each side only the sounds that its label does not fit."
+          },
+          {
+           "v": 7,
+           "say": "Gap first: count in each side only the sounds that its label does not fit."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Knocks first: none on the yes side, two pipes on the no side. Gap first: one on each side."
+    },
+    {
+     "say": "The pure side",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "pure",
+         "o": [
+          "7 knocks or more: yes",
+          "7 knocks or more: no",
+          "a gap of 6 or more: yes",
+          "a gap of 6 or more: no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Look at the two numbers of this side. Is one of them 0?"
+          },
+          {
+           "v": 2,
+           "say": "Look at the two numbers of this side. Is one of them 0?"
+          },
+          {
+           "v": 3,
+           "say": "Look at the two numbers of this side. Is one of them 0?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Five pipes and no person: its impurity is 0."
+    },
+    {
+     "say": "A good start",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Settled.** Five sounds are settled at once: nothing more has to be asked about them."
+      },
+      {
+       "pt": "**One side left.** All that is mixed stands on one side. So only one more question is needed there."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "which question comes first",
+   "keeps": "the twelve sounds"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 12,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Tonight’s sound, with the wrong list",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "k = 1",
+         "o": [
+          "pipe",
+          "person"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "k = 1: which sound is the nearest, and what is it down as now?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "k = 3",
+         "o": [
+          "pipe",
+          "person"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "k = 3: sounds 6, 12 and 11 vote. What are they down as now?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "k = 5",
+         "o": [
+          "pipe",
+          "person"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "k = 5: sounds 6, 12, 11, 5 and 2 vote. Count again, with the new list."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "new",
+         "o": [
+          "k = 1",
+          "k = 3",
+          "k = 5",
+          "k = 1 and k = 3",
+          "k = 1 and k = 5",
+          "k = 3 and k = 5",
+          "all three"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which are new: lay your three answers beside those of the worked example and of “Your turn”."
+          },
+          {
+           "v": 1,
+           "say": "Which are new: lay your three answers beside those of the worked example and of “Your turn”."
+          },
+          {
+           "v": 2,
+           "say": "Which are new: lay your three answers beside those of the worked example and of “Your turn”."
+          },
+          {
+           "v": 3,
+           "say": "Which are new: lay your three answers beside those of the worked example and of “Your turn”."
+          },
+          {
+           "v": 5,
+           "say": "Which are new: lay your three answers beside those of the worked example and of “Your turn”."
+          },
+          {
+           "v": 6,
+           "say": "Which are new: lay your three answers beside those of the worked example and of “Your turn”."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The nearest sound of all is now a person, so k = 1 changes. With k = 5 it is now 3 to 2 for a person. With k = 3 it was a person before.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The last leaf",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the leaf says",
+         "o": [
+          "pipe",
+          "person"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What are sounds 4, 6 and 12 down as now? The leaf says what most of them are."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Two persons (6 and 12) and one pipe (4).",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "One maker turned round, k = 3",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "sound",
+         "a": [
+          "11",
+          "12"
+         ],
+         "d": "11 or 12",
+         "t": [
+          {
+           "v": "6",
+           "say": "How do the three votes stand? Which side has to lose one, so that the answer changes?"
+          },
+          {
+           "v": "1",
+           "say": "Does this sound vote at all, with k = 3?"
+          },
+          {
+           "v": "2",
+           "say": "Does this sound vote at all, with k = 3?"
+          },
+          {
+           "v": "3",
+           "say": "Does this sound vote at all, with k = 3?"
+          },
+          {
+           "v": "4",
+           "say": "Does this sound vote at all, with k = 3?"
+          },
+          {
+           "v": "5",
+           "say": "Does this sound vote at all, with k = 3?"
+          },
+          {
+           "v": "7",
+           "say": "Does this sound vote at all, with k = 3?"
+          },
+          {
+           "v": "8",
+           "say": "Does this sound vote at all, with k = 3?"
+          },
+          {
+           "v": "9",
+           "say": "Does this sound vote at all, with k = 3?"
+          },
+          {
+           "v": "10",
+           "say": "Does this sound vote at all, with k = 3?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Sounds 6, 12 and 11 vote, and it was 2 to 1 for a person. If 11 or 12 becomes a pipe, it is 2 to 1 for the pipe.",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "one wrong label",
+   "keeps": "tonight's sound, the questions",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Translate",
+   "marks": 3,
+   "page": 12,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The three gaps",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 3",
+         "a": [
+          "gap>=6",
+          "gap>5",
+          "6<=gap",
+          "5<gap",
+          "not gap<6",
+          "not(gap<6)",
+          "!(gap<6)",
+          "(gap>=6)",
+          "(gap>5)"
+         ],
+         "d": "gap >= 6",
+         "code": true,
+         "t": [
+          {
+           "v": "gap>6",
+           "say": "Line 3: where does a sound with a gap of just 6 go in the tree?"
+          },
+          {
+           "v": "gap<6",
+           "say": "Line 3: look at line 4 as well. Does your line 4 fit the sounds that this lets through?"
+          },
+          {
+           "v": "gap<=6",
+           "say": "Line 3: which way round does the tree ask?"
+          },
+          {
+           "v": "knocks>=6",
+           "say": "Line 3: which of the two numbers does the second question of the tree ask about?"
+          },
+          {
+           "v": "gap=>6",
+           "say": "Line 3: the two signs stand the other way round."
+          },
+          {
+           "v": "6",
+           "say": "Line 3: a condition needs a name, a sign and a number."
+          }
+         ],
+         "w": "wide",
+         "in": "bbbbppjbb",
+         "prog": "tree"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 4",
+         "a": [
+          "\"person\"",
+          "'person'"
+         ],
+         "d": "\"person\"",
+         "code": true,
+         "t": [
+          {
+           "v": "person",
+           "say": "Line 4: a word that is text stands in quotes."
+          },
+          {
+           "v": "\"pipe\"",
+           "say": "Line 4: a few knocks and a long gap. Where does this way end in the tree?"
+          },
+          {
+           "v": "'pipe'",
+           "say": "Line 4: a few knocks and a long gap. Where does this way end in the tree?"
+          },
+          {
+           "v": "pipe",
+           "say": "Line 4: a few knocks and a long gap. Where does this way end in the tree?"
+          }
+         ],
+         "w": "wide",
+         "in": "bp",
+         "prog": "tree"
+        },
+        {
+         "k": "text",
+         "l": "line 6",
+         "a": [
+          "\"pipe\"",
+          "'pipe'"
+         ],
+         "d": "\"pipe\"",
+         "code": true,
+         "t": [
+          {
+           "v": "pipe",
+           "say": "Line 6: a word that is text stands in quotes."
+          },
+          {
+           "v": "\"person\"",
+           "say": "Line 6: the two questions got a no each. Where does this way end in the tree?"
+          },
+          {
+           "v": "'person'",
+           "say": "Line 6: the two questions got a no each. Where does this way end in the tree?"
+          },
+          {
+           "v": "person",
+           "say": "Line 6: the two questions got a no each. Where does this way end in the tree?"
+          }
+         ],
+         "w": "wide",
+         "in": "bp",
+         "prog": "tree"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "if knocks >= 7:",
+        "    maker = \"pipe\"",
+        "elif gap >= 6:",
+        "    maker = \"person\"",
+        "else:",
+        "    maker = \"pipe\""
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "if (knocks >= 7) {",
+        "    maker = \"pipe\";",
+        "} else if (gap >= 6) {",
+        "    maker = \"person\";",
+        "} else {",
+        "    maker = \"pipe\";",
+        "}"
+       ]
+      }
+     ],
+     "rule": "One mark for the condition, one for the two words. Python or Java: one of the two is enough."
+    },
+    {
+     "say": "For the Auntie",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Kaypoh says pipe if it hears 7 knocks or more, or a gap below 6.** The two ends with “pipe” have different ways, so the word is “or”.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the word between the two",
+         "o": [
+          "and",
+          "or"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Take 12 knocks and a gap of 7. What does the tree say, and what would your sentence say?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "from the drawing to a program",
+   "keeps": "the tree"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 13,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "One question of your own",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The count fits the question.** It is 3 at best, and 4 with most.",
+       "f": [
+        {
+         "k": "num",
+         "l": "wrong labels",
+         "a": 3,
+         "lo": 3,
+         "hi": 4,
+         "step": 1,
+         "d": "3 or 4",
+         "t": [
+          {
+           "v": 0,
+           "say": "Each side gets the label of most of its prints. Count on both sides the prints that this label does not fit."
+          },
+          {
+           "v": 1,
+           "say": "Each side gets the label of most of its prints. Count on both sides the prints that this label does not fit."
+          },
+          {
+           "v": 2,
+           "say": "Each side gets the label of most of its prints. Count on both sides the prints that this label does not fit."
+          },
+          {
+           "v": 5,
+           "say": "Each side gets the label of most of its prints. Count on both sides the prints that this label does not fit."
+          },
+          {
+           "v": 6,
+           "say": "Each side gets the label of most of its prints. Count on both sides the prints that this label does not fit."
+          },
+          {
+           "v": 8,
+           "say": "Each side gets the label of most of its prints. Count on both sides the prints that this label does not fit."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "a question",
+        "wrong labels"
+       ],
+       "rows": [
+        [
+         "width 31 or more",
+         "3"
+        ],
+        [
+         "length 62 or more",
+         "3"
+        ],
+        [
+         "length 40 or more",
+         "4"
+        ],
+        [
+         "width 20 or more",
+         "4"
+        ]
+       ],
+       "cap": "Four examples"
+      }
+     ]
+    },
+    {
+     "say": "A third column",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The column:** length − width. Length ÷ width does it too."
+      },
+      {
+       "pt": "**The question:** is it 5 or more? Any limit from 2 to 11 parts the eight prints. For length ÷ width it is any limit from 1.1 to 1.29."
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "length − width"
+       ],
+       "rows": [
+        [
+         "hunters",
+         "11, 13, 14, 14"
+        ],
+        [
+         "plant eaters",
+         "0, −1, 1, −1"
+        ]
+       ],
+       "cap": "The new column"
+      },
+      {
+       "t": "ml",
+       "items": [
+        {
+         "p": "dots",
+         "x": {
+          "name": "length, cm",
+          "from": 15,
+          "to": 65,
+          "step": 5,
+          "mm": 0.9
+         },
+         "y": {
+          "name": "width, cm",
+          "from": 15,
+          "to": 60,
+          "step": 5,
+          "mm": 0.9
+         },
+         "dots": [
+          {
+           "at": [
+            27,
+            16
+           ],
+           "is": "one"
+          },
+          {
+           "at": [
+            38,
+            25
+           ],
+           "is": "one"
+          },
+          {
+           "at": [
+            50,
+            36
+           ],
+           "is": "one"
+          },
+          {
+           "at": [
+            62,
+            48
+           ],
+           "is": "one"
+          },
+          {
+           "at": [
+            18,
+            18
+           ],
+           "is": "two"
+          },
+          {
+           "at": [
+            30,
+            31
+           ],
+           "is": "two"
+          },
+          {
+           "at": [
+            42,
+            41
+           ],
+           "is": "two"
+          },
+          {
+           "at": [
+            55,
+            56
+           ],
+           "is": "two"
+          }
+         ],
+         "words": {
+          "one": "hunter",
+          "two": "plant eater"
+         },
+         "cap": "The line that the new column draws",
+         "line": [
+          1,
+          -5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Without you",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Each question of the tree looks at one column. What parts the prints is how the two go together, and nobody had written that down."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "a column of your own",
+   "keeps": "one column for each question"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 5,
+   "page": 13,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Two sums",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "A",
+         "a": 2,
+         "t": [
+          {
+           "v": 27,
+           "say": "A: you have no mark for the siren yet, so it does not count."
+          },
+          {
+           "v": 4,
+           "say": "A: multiply each difference by itself, and add after that."
+          },
+          {
+           "v": 3,
+           "say": "A: you have no mark for the siren yet, so leave it out."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "C",
+         "a": 3,
+         "t": [
+          {
+           "v": 19,
+           "say": "C: you have no mark for the siren yet, so it does not count."
+          },
+          {
+           "v": 9,
+           "say": "C: multiply each difference by itself, and add after that."
+          },
+          {
+           "v": 4,
+           "say": "C: you have no mark for the siren yet, so leave it out."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "cockerel",
+        "drum",
+        "church bell",
+        "waves",
+        "the sum"
+       ],
+       "rows": [
+        [
+         "A",
+         "1",
+         "0",
+         "1",
+         "0",
+         "2"
+        ],
+        [
+         "C",
+         "0",
+         "1",
+         "1",
+         "1",
+         "3"
+        ]
+       ],
+       "cap": "Each difference, multiplied by itself"
+      }
+     ]
+    },
+    {
+     "say": "The guess",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "nearest to you",
+         "o": [
+          "A and B",
+          "A and C",
+          "A and D",
+          "B and C",
+          "B and D",
+          "C and D"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Nearest to you: which two sums are the smallest?"
+          },
+          {
+           "v": 2,
+           "say": "Nearest to you: which two sums are the smallest?"
+          },
+          {
+           "v": 3,
+           "say": "Nearest to you: which two sums are the smallest?"
+          },
+          {
+           "v": 4,
+           "say": "Nearest to you: which two sums are the smallest?"
+          },
+          {
+           "v": 5,
+           "say": "Nearest to you: which two sums are the smallest?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the guess",
+         "a": 4.5,
+         "t": [
+          {
+           "v": 9,
+           "say": "The guess: that is the sum of their two marks."
+          },
+          {
+           "v": 5,
+           "say": "The guess: that is the mark of one of them."
+          },
+          {
+           "v": 4,
+           "say": "The guess: that is the mark of one of them."
+          },
+          {
+           "v": 2.75,
+           "say": "The guess: that is the mean of all four. How many does the app ask?"
+          },
+          {
+           "v": 2.5,
+           "say": "The guess: that is the mean of your two sums. What did the two people give the siren?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "A gave the siren 5, and C gave it 4. The mean is 4.5."
+    },
+    {
+     "say": "The first time",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "They have given no marks yet. So nobody can be found who is like them."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "who the neighbours are",
+   "keeps": "the sums, the nearest"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 5,
+   "page": 14,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Can this tree do it?",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**No age.** The first answer ends in a leaf. The age is never asked.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "no age",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "No age. Walk down the tree. Where does this patient’s way end?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Lungs not looked at.** The way stops at the second question.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "lungs not looked at",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Lungs not looked at. Walk down the tree. Which question comes second?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**No computer.** At most four questions and no sum: a sheet of paper is enough.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "no computer",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "No computer. How many questions are there at most, and is there anything to work out?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**No doctors.** It sorts patients into five groups. It finds no cause and treats nobody, and a low risk is still a risk.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "no doctors",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "No doctors. What does the tree say about a patient, and what does it do for one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for each row, with its reason."
+    },
+    {
+     "say": "For the family",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**For example:** “The risk is very low: there is no shock, the lungs are clear, and the patient is younger than 60.”"
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "ml",
+       "items": [
+        {
+         "p": "questions",
+         "qw": 40,
+         "ask": "in shock?",
+         "yes": {
+          "leaf": "very high risk"
+         },
+         "no": {
+          "ask": "water in the lungs?",
+          "yes": {
+           "leaf": "high risk"
+          },
+          "no": {
+           "ask": "80 or older?",
+           "yes": {
+            "leaf": "medium risk"
+           },
+           "no": {
+            "ask": "60 or older?",
+            "yes": {
+             "leaf": "low risk"
+            },
+            "no": {
+             "leaf": "very low risk"
+            }
+           }
+          }
+         },
+         "way": [
+          "no",
+          "no",
+          "no",
+          "no"
+         ],
+         "cap": "The way of this patient"
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for the answer with its reasons, in words that the family knows."
+    }
+   ],
+   "tag": "a longer tree",
+   "keeps": "start at the root, end in a leaf"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 5,
+   "page": 14,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Three questions",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**One question about the length.** For example “length 8 or more?”. 7 and 9 do it too."
+      },
+      {
+       "pt": "**One question for the long boats.** “Wind 7 or more?” Yes stays, no goes."
+      },
+      {
+       "pt": "**One question for the short boats.** “Wind 5 or more?” Yes stays, no goes."
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "ml",
+       "items": [
+        {
+         "p": "questions",
+         "ask": "length 8 or more?",
+         "yes": {
+          "ask": "wind 7 or more?",
+          "yes": {
+           "leaf": "stays"
+          },
+          "no": {
+           "leaf": "goes"
+          }
+         },
+         "no": {
+          "ask": "wind 5 or more?",
+          "yes": {
+           "leaf": "stays"
+          },
+          "no": {
+           "leaf": "goes"
+          }
+         },
+         "cap": "One tree that gets all twelve right"
+        },
+        {
+         "p": "dots",
+         "x": {
+          "name": "length, m",
+          "from": 2,
+          "to": 13,
+          "mm": 3.9
+         },
+         "y": {
+          "name": "wind",
+          "to": 9,
+          "mm": 4
+         },
+         "dots": [
+          {
+           "at": [
+            4,
+            2
+           ],
+           "is": "one"
+          },
+          {
+           "at": [
+            5,
+            4
+           ],
+           "is": "one"
+          },
+          {
+           "at": [
+            6,
+            3
+           ],
+           "is": "one"
+          },
+          {
+           "at": [
+            7,
+            1
+           ],
+           "is": "one"
+          },
+          {
+           "at": [
+            9,
+            6
+           ],
+           "is": "one"
+          },
+          {
+           "at": [
+            11,
+            3
+           ],
+           "is": "one"
+          },
+          {
+           "at": [
+            12,
+            5
+           ],
+           "is": "one"
+          },
+          {
+           "at": [
+            4,
+            6
+           ],
+           "is": "two"
+          },
+          {
+           "at": [
+            6,
+            5
+           ],
+           "is": "two"
+          },
+          {
+           "at": [
+            7,
+            7
+           ],
+           "is": "two"
+          },
+          {
+           "at": [
+            10,
+            8
+           ],
+           "is": "two"
+          },
+          {
+           "at": [
+            12,
+            7
+           ],
+           "is": "two"
+          }
+         ],
+         "words": {
+          "one": "goes",
+          "two": "stays"
+         },
+         "cap": "Its lines in the field",
+         "cuts": [
+          {
+           "x": 8
+          },
+          {
+           "y": 6.5,
+           "from": 8,
+           "to": 13
+          },
+          {
+           "y": 4.5,
+           "from": 2,
+           "to": 8
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The wind may come first, too.",
+     "rule": "One mark for each question. Another order can be right too: what counts is that your three questions give all twelve answers. Test them, morning by morning.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The wind is 6",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "10 metres",
+         "o": [
+          "goes",
+          "stays"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "10 metres: walk down your own tree with a length of 10 and a wind of 6."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "6 metres",
+         "o": [
+          "goes",
+          "stays"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "6 metres: walk down your own tree with a length of 6 and a wind of 6."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Every tree of three questions that gets the twelve mornings right says so.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Never in fog",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Nobody wrote down whether there was fog. It takes a new column, and mornings with fog."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "from the answers back to the questions",
+   "keeps": "one column for each question"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 15,
+   "can": [
+    0,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Classification or regression",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is",
+         "o": [
+          "classification",
+          "regression"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What does the answer look like: a name, or an amount?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The reason.** The answer is one of three names, and not an amount."
+      }
+     ],
+     "p": "a",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The square of each distance",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "ruby 5",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "Ruby 5: that is the distance. The question asks for its square."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "ruby 7",
+         "a": 17,
+         "t": [
+          {
+           "v": 5,
+           "say": "Ruby 7: multiply each difference by itself before you add."
+          },
+          {
+           "v": 25,
+           "say": "Ruby 7: multiply each difference by itself before you add."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "ruby 8",
+         "a": 8,
+         "t": [
+          {
+           "v": 4,
+           "say": "Ruby 8: multiply each difference by itself before you add."
+          },
+          {
+           "v": 16,
+           "say": "Ruby 8: multiply each difference by itself before you add."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the mine",
+         "o": [
+          "A",
+          "B",
+          "C"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The mine: look up rubies 5, 7 and 8 in the table, and let them vote."
+          },
+          {
+           "v": 1,
+           "say": "The mine: look up rubies 5, 7 and 8 in the table, and let them vote."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "ruby",
+        "the square",
+        "mine"
+       ],
+       "rows": [
+        [
+         "5",
+         "2 × 2 + 0 × 0 = 4",
+         "B"
+        ],
+        [
+         "7",
+         "4 × 4 + 1 × 1 = 17",
+         "C"
+        ],
+        [
+         "8",
+         "2 × 2 + 2 × 2 = 8",
+         "C"
+        ]
+       ]
+      }
+     ],
+     "why": "Two of the three come from mine C, one from mine B.",
+     "rule": "One mark for rubies 5 and 7, one for ruby 8, one for the mine.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A tree with two questions",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "The first question, “iron 8 or more?”, with yes ending at C."
+      },
+      {
+       "pt": "The second question, “vanadium 6 or more?”."
+      },
+      {
+       "pt": "Its two ends: yes is A, no is B."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "ml",
+       "items": [
+        {
+         "p": "questions",
+         "ask": "iron 8 or more?",
+         "yes": {
+          "leaf": "C"
+         },
+         "no": {
+          "ask": "vanadium 6 or more?",
+          "yes": {
+           "leaf": "A"
+          },
+          "no": {
+           "leaf": "B"
+          }
+         },
+         "cap": "One tree that gets all nine right"
+        }
+       ]
+      }
+     ],
+     "why": "Iron may be cut from 7 to 10, vanadium from 5 to 8. The other way round: “vanadium 7 or more?” (or 8) with yes ending at A, and then iron, with yes at C and no at B.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Two trees that disagree",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "None of the nine rubies has iron between 6 and 10. So every limit from 7 to 10 fits them equally well."
+      },
+      {
+       "pt": "The new ruby has iron 8. It is above some of these limits and below others, so one tree says C and another says B."
+      }
+     ],
+     "p": "d",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "20,000 more rubies",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**k-nearest neighbours** has to work out the distance to every ruby. So the work grows with them, here to about 2,000 times as much."
+      },
+      {
+       "pt": "**The tree** answers with its few questions, however many rubies it has learned from."
+      }
+     ],
+     "p": "e",
+     "can": [
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 14,
+   "parts": [
+    {
+     "say": "The nearest so far",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the condition",
+         "a": [
+          "d<smallest",
+          "d<=smallest",
+          "smallest>d",
+          "smallest>=d"
+         ],
+         "d": "d < smallest",
+         "code": true,
+         "t": [
+          {
+           "v": "d>smallest",
+           "say": "The condition: this takes a sound that is farther away."
+          },
+          {
+           "v": "d>=smallest",
+           "say": "The condition: this takes a sound that is farther away."
+          },
+          {
+           "v": "d==smallest",
+           "say": "The condition: when does a new sound take the place of the old one?"
+          },
+          {
+           "v": "d<best",
+           "say": "The condition: which of the two names holds a sum?"
+          },
+          {
+           "v": "i<best",
+           "say": "The condition: is it the number of the sound that counts, or its sum?"
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "12 sounds",
+         "a": 12,
+         "t": [
+          {
+           "v": 11,
+           "say": "12 sounds: does the first sound get its turn too?"
+          },
+          {
+           "v": 1,
+           "say": "12 sounds: how many of them have to be measured?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "12,000 sounds",
+         "a": 12000,
+         "t": [
+          {
+           "v": 12,
+           "say": "12,000 sounds: can the loop leave any of them out?"
+          },
+          {
+           "v": 11999,
+           "say": "12,000 sounds: does the first sound get its turn too?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Two that are equally near.** With d < smallest the first one stays. With d <= smallest the last one takes its place."
+      }
+     ],
+     "why": "The loop measures every sound once."
+    }
+   ]
+  },
+  {
+   "door": 4,
+   "form": "Compare",
+   "marks": 3,
+   "page": 13,
+   "parts": [
+    {
+     "say": "Two reasons",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "from a tree",
+         "o": [
+          "reason 1",
+          "reason 2"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "From a tree: who votes, the neighbours or the questions?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "no list needed",
+         "o": [
+          "reason 1",
+          "reason 2"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "No list needed: which three sounds were they? Can the person at the door know?"
+          }
+         ]
+        }
+       ],
+       "why": "It speaks only about this one sound. For the other one you need the list of the twelve."
+      },
+      {
+       "pt": "**For example:** “Hello! We heard something like a chair last night and would love to know what it was. Can you help us?” It says what was heard and asks for help. It does not say “that was you”."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 14,
+   "parts": [
+    {
+     "say": "What k counts",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "different answers",
+         "a": 2,
+         "t": [
+          {
+           "v": 5,
+           "say": "Five sounds vote. What can each of them say?"
+          },
+          {
+           "v": 3,
+           "say": "What would the third answer be? Does any learned sound have that maker?"
+          },
+          {
+           "v": 1,
+           "say": "Look at “Your turn” and at the worked example. Did Kaypoh always say the same?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**k counts** the neighbours that vote."
+      },
+      {
+       "pt": "**The kinds** come from the labels of the examples."
+      }
+     ],
+     "why": "Pipe or person. That stays so for every k."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The nearest is always right.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The nearest can be wrong, or have a wrong label. Three or five together are safer."
+    }
+   ]
+  },
+  {
+   "say": "More neighbours are better.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Too many is no better: then sounds vote that are not like the new one."
+    }
+   ]
+  },
+  {
+   "say": "A tree looks at every column.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A tree looks only at the columns that its questions ask about on the way down."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.3.2",
+   "label": "Blk 5 #03-02 · Selection",
+   "marks": 1,
+   "page": 12,
+   "parts": [
+    {
+     "say": "9 knocks, gap 8",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "branches",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "The first condition is true. What does the program do with the lines below it?"
+          },
+          {
+           "v": 3,
+           "say": "The first condition is true. What does the program do with the lines below it?"
+          },
+          {
+           "v": 0,
+           "say": "Is the first condition true?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The first condition is true, so its branch runs. The program does not look at the others any more."
+    }
+   ]
+  },
+  {
+   "from": "B2.4.3",
+   "label": "Blk 5 #04-03 · Bubble sort and selection sort",
+   "marks": 1,
+   "page": 12,
+   "parts": [
+    {
+     "say": "The three smallest",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rounds",
+         "a": 3,
+         "t": [
+          {
+           "v": 12,
+           "say": "What stands in the first place after one round?"
+          },
+          {
+           "v": 11,
+           "say": "That sorts all twelve. What stands in the first place after one round?"
+          },
+          {
+           "v": 2,
+           "say": "What stands in the first two places after two rounds? And the third?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Each round puts the smallest of what is left in its place."
+    }
+   ]
+  },
+  {
+   "from": "B4.1.4",
+   "label": "Blk 6 #03-04 · Binary search trees",
+   "marks": 1,
+   "page": 12,
+   "parts": [
+    {
+     "say": "The root of a decision tree",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A question about one column**, such as “7 knocks or more?”"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

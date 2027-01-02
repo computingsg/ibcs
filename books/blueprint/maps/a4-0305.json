@@ -3,7 +3,7 @@
  "code": "A4.3.5",
  "door": "A4-0305",
  "title": "Association rules",
- "level": "HL",
+ "level": "HL only",
  "kind": "procedure",
  "has_code": false,
  "pages": 6,
@@ -37,7 +37,7 @@
    "form": "Predict",
    "dial": "the washing machine, and the pump",
    "keeps": "twelve nights, three measures",
-   "tag": "three measures",
+   "tag": "what stands on the left",
    "marks": 5,
    "setting": "a washing machine and the pump on the roof, each beside the knocks"
   },
@@ -67,7 +67,7 @@
    "form": "Trace",
    "dial": "three nights are enough",
    "keeps": "the same twelve nights",
-   "tag": "the steps of Apriori",
+   "tag": "how many rows are enough",
    "marks": 5,
    "setting": "five things in twelve nights, when three nights together are enough"
   },
@@ -77,7 +77,7 @@
    "form": "Why like that?",
    "dial": "how many things are on the list",
    "keeps": "one reason to leave them out",
-   "tag": "what need not be counted",
+   "tag": "how long the list is",
    "marks": 4,
    "setting": "a list of 50 things for each night, and the pairs in it"
   },
@@ -87,7 +87,7 @@
    "form": "Sabo",
    "dial": "one night is enough",
    "keeps": "the same twelve nights",
-   "tag": "too few rows",
+   "tag": "one row is enough",
    "marks": 4,
    "bug": true,
    "setting": "a rule that rests on a single night"
@@ -128,7 +128,7 @@
    "form": "Why like that?",
    "dial": "all customers, then by age",
    "keeps": "sticks and glasses",
-   "tag": "a third thing",
+   "tag": "all rows, then in two groups",
    "marks": 5,
    "setting": "walking sticks and reading glasses in one shop, by the age of the customers"
   },
@@ -182,7 +182,7 @@
  ],
  "wrong_ideas": [
   {
-   "believes": "two rules that held equally often say equally much",
+   "believes": "rules that held as often say as much",
    "caught_at": [
     "worked example"
    ]
@@ -207,7 +207,7 @@
    ]
   },
   {
-   "believes": "the smaller the smallest number, the more one learns",
+   "believes": "a smaller limit always teaches more",
    "caught_at": [
     "Q6(c)"
    ]
@@ -226,13 +226,13 @@
    ]
   },
   {
-   "believes": "what comes together, one brings the other",
+   "believes": "together means one brings the other",
    "caught_at": [
     "Q10(c)"
    ]
   },
   {
-   "believes": "a list of reports shows what messages are like",
+   "believes": "reports show what messages are like",
    "caught_at": [
     "Q11(e)"
    ]
@@ -254,13 +254,13 @@
   "the pump on the roof, to be mended because of four nights",
   "a notice against showers after midnight, and a nurse who comes home at one",
   "a shower, the pump and the knocks on the same four nights, and a test that would settle it",
-  "ten questions with yes or no for a class, and the rule with the highest lift"
+  "ten classmates, five questions with yes or no, and the rule with the highest lift"
  ],
  "built_on_the_site": "Lesson A4.3.5 on the site puts the steps of the Apriori algorithm in order, changes the limits in a lab with a canteen's receipts, and works out support, confidence and lift for toast and milo. The flat leaves the canteen behind. It starts from the two measures that A3.4.3 counted in ten albums and adds the third. Twelve nights show two rules with the same support, of which one says nothing. Then the arrow is turned round, the pump is taken away, and the smallest number of nights goes down from four to three and to one. Fairy tales, receipts of a music shop, a runner's diary and a shop with walking sticks ask what a rule lets you say, how to get from measures back to counts, who decides where long begins, and which third thing brings both. At the end stand reports of scam messages, and the question of which messages never come into such a list. It repeats none of the site's activities.",
  "facts": [
   {
-   "claim": "In messages about a parcel that were reported since 24 June 2026, people saw a sender from abroad or a strange address, a short deadline, a link and a small fee for a new delivery. At least 251 cases were reported by 5 August 2026.",
-   "source": "Singapore Police Force, advisory of 5 August 2026",
+   "claim": "In cases about a parcel that were reported since 24 June 2026, people saw a sender from abroad or a strange address, a short deadline, a link, and behind the link a small fee for a new delivery. At least 251 cases were reported by 5 August 2026.",
+   "source": "Singapore Police Force, 5 August 2026",
    "seen_at": "2027-01-02",
    "url": "https://www.police.gov.sg/media-hub/news/2026/08/20260805_police_advisory_on_phishing_scams_impersonating_courier_companies_via_apple_imessage"
   },
@@ -269,6 +269,12 @@
    "source": "Fast Algorithms for Mining Association Rules, VLDB 1994",
    "seen_at": "2027-01-02",
    "url": "https://vldb.org/conf/1994/P487.PDF"
+  },
+  {
+   "claim": "The twelve nights, the tales, the runs, the receipts, the customers and the reports, and every count of them.",
+   "source": "our own programs, on GitHub",
+   "seen_at": "2027-01-02",
+   "url": "https://github.com/computingsg/ibcs/tree/main/books/code"
   }
  ]
 }

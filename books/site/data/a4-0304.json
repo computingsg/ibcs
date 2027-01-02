@@ -1,0 +1,3394 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A4.3.4",
+ "door": "A4-0304",
+ "block": "A4",
+ "floor": 3,
+ "flat": 4,
+ "title": "Clustering",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  22,
+  27
+ ],
+ "goals": [
+  "describe how clustering makes groups without any label",
+  "calculate the groups and centroids, round by round",
+  "choose a number of groups and give the reason",
+  "say what the first places and a far-off row do to the groups",
+  "say what a group shows, and what nobody can read from it"
+ ],
+ "can": [
+  "move centres until they rest",
+  "choose a number of groups",
+  "say why two starts can differ",
+  "say what a group cannot tell"
+ ],
+ "marks": {
+  "stairs": 60,
+  "doors": 9,
+  "letters": 3,
+  "flat": 72
+ },
+ "next": "A4.3.5",
+ "agak": [
+  {
+   "say": "Two centres, on A and on D",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "in the end the two are",
+       "o": [
+        "still close together",
+        "far apart"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      },
+      {
+       "k": "pick",
+       "l": "they rest after",
+       "o": [
+        "1 round",
+        "3 rounds",
+        "10 rounds"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "The three fields show it. After round 3 the centres stand at (10, 4) and (6, 9), and nothing changes any more."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Round 3",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "seq",
+       "l": "the two sounds",
+       "a": [
+        "B",
+        "E"
+       ],
+       "set": true,
+       "d": "B and E",
+       "t": [
+        {
+         "v": [
+          "C",
+          "D"
+         ],
+         "say": "The sounds: those two changed in round 2. Lay field 2 beside field 3."
+        },
+        {
+         "v": [
+          "B"
+         ],
+         "say": "The sounds: one more has changed its sign between field 2 and field 3."
+        },
+        {
+         "v": [
+          "E"
+         ],
+         "say": "The sounds: one more has changed its sign between field 2 and field 3."
+        }
+       ]
+      },
+      {
+       "k": "seq",
+       "l": "the two distances squared of one of them, the one to (11, 4) first",
+       "a": [
+        "9",
+        "10"
+       ],
+       "or": [
+        [
+         "4",
+         "13"
+        ]
+       ],
+       "d": "B: 9 and 10. E: 4 and 13.",
+       "t": [
+        {
+         "v": [
+          "10",
+          "9"
+         ],
+         "say": "The distances: the one to (11, 4) comes first."
+        },
+        {
+         "v": [
+          "13",
+          "4"
+         ],
+         "say": "The distances: the one to (11, 4) comes first."
+        },
+        {
+         "v": [
+          "17",
+          "4"
+         ],
+         "say": "The distances: in round 3 the centres stand at (11, 4) and (7, 7)."
+        },
+        {
+         "v": [
+          "10",
+          "5"
+         ],
+         "say": "The distances: in round 3 the centres stand at (11, 4) and (7, 7)."
+        },
+        {
+         "v": [
+          "3",
+          "4"
+         ],
+         "say": "The distances: square the steps to the side and the steps up, and then add."
+        },
+        {
+         "v": [
+          "2",
+          "5"
+         ],
+         "say": "The distances: square the steps to the side and the steps up, and then add."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "B is 9 from (11, 4) and 10 from (7, 7). E is 4 and 13. Before, in round 2, both were nearer to (8, 6)."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 5,
+   "page": 23,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Three empty columns",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "E: to centre 1",
+         "a": 1,
+         "t": [
+          {
+           "v": 34,
+           "say": "E, to centre 1: that is the row of the other centre."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "E: to centre 2",
+         "a": 34,
+         "t": [
+          {
+           "v": 1,
+           "say": "E, to centre 2: that is the row of the other centre."
+          },
+          {
+           "v": 8,
+           "say": "E, to centre 2: square the steps to the side and the steps up, and then add."
+          },
+          {
+           "v": 9,
+           "say": "E, to centre 2: square the steps to the side and the steps up, and then add."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "E: joins",
+         "o": [
+          "1",
+          "2"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "E, joins: the smaller of its two numbers wins."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "F: to centre 1",
+         "a": 37,
+         "t": [
+          {
+           "v": 2,
+           "say": "F, to centre 1: that is the row of the other centre."
+          },
+          {
+           "v": 7,
+           "say": "F, to centre 1: square the steps to the side and the steps up, and then add."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "F: to centre 2",
+         "a": 2,
+         "t": [
+          {
+           "v": 37,
+           "say": "F, to centre 2: that is the row of the other centre."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "F: joins",
+         "o": [
+          "1",
+          "2"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "F, joins: the smaller of its two numbers wins."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "G: to centre 1",
+         "a": 25,
+         "t": [
+          {
+           "v": 2,
+           "say": "G, to centre 1: that is the row of the other centre."
+          },
+          {
+           "v": 7,
+           "say": "G, to centre 1: square the steps to the side and the steps up, and then add."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "G: to centre 2",
+         "a": 2,
+         "t": [
+          {
+           "v": 25,
+           "say": "G, to centre 2: that is the row of the other centre."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "G: joins",
+         "o": [
+          "1",
+          "2"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "G, joins: the smaller of its two numbers wins."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "to centre",
+        "E",
+        "F",
+        "G"
+       ],
+       "rows": [
+        [
+         "1 (8, 4)",
+         "1",
+         "37",
+         "25"
+        ],
+        [
+         "2 (6, 9)",
+         "34",
+         "2",
+         "2"
+        ],
+        [
+         "joins",
+         "1",
+         "2",
+         "2"
+        ]
+       ],
+       "cap": "The three columns"
+      }
+     ],
+     "rule": "One mark for E and F, and one for G.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Where the centres go",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "centre 1: knocks",
+         "a": 10,
+         "t": [
+          {
+           "v": 12,
+           "say": "Centre 1, knocks: is that the largest of its sounds, or their mean?"
+          },
+          {
+           "v": 50,
+           "say": "Centre 1, knocks: that is the sum. Divide it by the number of its sounds."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "centre 1: gap",
+         "a": 4,
+         "t": [
+          {
+           "v": 20,
+           "say": "Centre 1, gap: that is the sum. Divide it by the number of its sounds."
+          },
+          {
+           "v": 5,
+           "say": "Centre 1, gap: add up the gaps of its five sounds, and divide by 5."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "centre 2: knocks",
+         "a": 6,
+         "t": [
+          {
+           "v": 18,
+           "say": "Centre 2, knocks: that is the sum. Divide it by the number of its sounds."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "centre 2: gap",
+         "a": 9,
+         "t": [
+          {
+           "v": 27,
+           "say": "Centre 2, gap: that is the sum. Divide it by the number of its sounds."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "ml",
+       "items": [
+        {
+         "p": "dots",
+         "x": {
+          "name": "knocks",
+          "to": 13,
+          "from": 4
+         },
+         "y": {
+          "name": "gap",
+          "to": 11,
+          "from": 2
+         },
+         "key": false,
+         "unit": 4.4,
+         "dots": [
+          {
+           "at": [
+            12,
+            5
+           ],
+           "no": "A",
+           "is": "one"
+          },
+          {
+           "at": [
+            8,
+            4
+           ],
+           "no": "B",
+           "is": "one"
+          },
+          {
+           "at": [
+            11,
+            3
+           ],
+           "no": "C",
+           "is": "one"
+          },
+          {
+           "at": [
+            10,
+            4
+           ],
+           "no": "D",
+           "is": "one",
+           "side": [
+            0,
+            -1.7
+           ]
+          },
+          {
+           "at": [
+            9,
+            4
+           ],
+           "no": "E",
+           "is": "one"
+          },
+          {
+           "at": [
+            7,
+            10
+           ],
+           "no": "F",
+           "is": "two"
+          },
+          {
+           "at": [
+            5,
+            8
+           ],
+           "no": "G",
+           "is": "two"
+          },
+          {
+           "at": [
+            6,
+            9
+           ],
+           "no": "H",
+           "is": "two",
+           "side": [
+            1.7,
+            0
+           ]
+          }
+         ],
+         "centres": [
+          {
+           "at": [
+            10,
+            4
+           ],
+           "name": 1,
+           "path": [
+            [
+             8,
+             4
+            ]
+           ]
+          },
+          {
+           "at": [
+            6,
+            9
+           ],
+           "name": 2
+          }
+         ],
+         "cap": "The arrow of centre 1"
+        }
+       ]
+      }
+     ],
+     "why": "50 ÷ 5 = 10 and 20 ÷ 5 = 4. 18 ÷ 3 = 6 and 27 ÷ 3 = 9. Centre 2 is there already, so it gets no arrow.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Why this start is quicker",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "There is **one centre in each group** from the beginning. On A and D, both started in the same group."
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "the first places of the centres",
+   "keeps": "eight sounds, two centres"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 23,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Two ways to sort",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Ask before it can begin",
+         "o": [
+          "neighbours",
+          "centres",
+          "both"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Ask before it can begin: which of the two needs to know who made a sound?"
+          },
+          {
+           "v": 2,
+           "say": "Ask before it can begin: which of the two needs to know who made a sound?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "It compares distances",
+         "o": [
+          "neighbours",
+          "centres",
+          "both"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "It compares distances: what does “nearest” mean, for a neighbour and for a centre?"
+          },
+          {
+           "v": 1,
+           "say": "It compares distances: what does “nearest” mean, for a neighbour and for a centre?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "It can answer “person”",
+         "o": [
+          "neighbours",
+          "centres",
+          "both"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "It can answer “person”: from where would it have this word?"
+          },
+          {
+           "v": 2,
+           "say": "It can answer “person”: from where would it have this word?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Round after round",
+         "o": [
+          "neighbours",
+          "centres",
+          "both"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Round after round: which way is over after one look at the nearest rows?"
+          },
+          {
+           "v": 2,
+           "say": "Round after round: which way is over after one look at the nearest rows?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the first two sentences, and one for each of the others."
+    },
+    {
+     "say": "Supervised learning",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It has **labels**: the makers that the visits have found. The centres have only the two numbers.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "which way",
+         "o": [
+          "neighbours",
+          "centres"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "In supervised learning somebody has written the right answer beside each row. Where was that so?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the way of sorting",
+   "keeps": "sounds, knocks and gaps"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 6,
+   "page": 24,
+   "can": [
+    0,
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Three centres",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "with A",
+         "a": [
+          "A",
+          "C"
+         ],
+         "set": true,
+         "d": "A C",
+         "t": [
+          {
+           "v": [
+            "A"
+           ],
+           "say": "With A: one more sound is nearer to A than to B and to H."
+          },
+          {
+           "v": [
+            "A",
+            "C",
+            "D"
+           ],
+           "say": "With A: one of these is nearer to another centre. Compare the distances once more."
+          },
+          {
+           "v": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+           ],
+           "say": "With A: B has a centre of its own now."
+          },
+          {
+           "v": [
+            "AC"
+           ],
+           "say": "With A: type a space or a comma between the letters."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "with B",
+         "a": [
+          "B",
+          "D",
+          "E"
+         ],
+         "set": true,
+         "d": "B D E",
+         "t": [
+          {
+           "v": [
+            "B",
+            "C",
+            "D",
+            "E"
+           ],
+           "say": "With B: one of these is nearer to another centre. Compare the distances once more."
+          },
+          {
+           "v": [
+            "B",
+            "E"
+           ],
+           "say": "With B: one more sound is nearer to B than to A and to H."
+          },
+          {
+           "v": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+           ],
+           "say": "With B: A has a centre of its own now."
+          },
+          {
+           "v": [
+            "BDE"
+           ],
+           "say": "With B: type a space or a comma between the letters."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "with H",
+         "a": [
+          "F",
+          "G",
+          "H"
+         ],
+         "set": true,
+         "d": "F G H",
+         "t": [
+          {
+           "v": [
+            "H"
+           ],
+           "say": "With H: which sounds are nearer to H than to A and to B?"
+          },
+          {
+           "v": [
+            "FGH"
+           ],
+           "say": "With H: type a space or a comma between the letters."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "C is 5 from A and 10 from B. D is 5 from A and 4 from B.",
+     "rule": "One mark for A and B, and one for H.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "From A, D and H",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the sound",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which sound has another nearest centre when B gives its place to D?"
+          },
+          {
+           "v": 1,
+           "say": "Which sound has another nearest centre when B gives its place to D?"
+          },
+          {
+           "v": 3,
+           "say": "Which sound has another nearest centre when B gives its place to D?"
+          },
+          {
+           "v": 4,
+           "say": "Which sound has another nearest centre when B gives its place to D?"
+          },
+          {
+           "v": 5,
+           "say": "Which sound has another nearest centre when B gives its place to D?"
+          },
+          {
+           "v": 6,
+           "say": "Which sound has another nearest centre when B gives its place to D?"
+          },
+          {
+           "v": 7,
+           "say": "Which sound has another nearest centre when B gives its place to D?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "C is 5 from A and only 2 from D. So it joins the group of B, D and E, and A is alone.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Your number of groups",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**From the curve.** For two: the number falls from 92.9 to 16, and after that by little. For three: the third group takes away nearly half of what is left, from 16 to 8.5."
+      },
+      {
+       "pt": "**From (b).** For two: every start ends in the same two groups, and with three the start decides where C goes. For three: only one sound changes its group, so the three groups are nearly steady."
+      }
+     ],
+     "p": "c",
+     "why": "“Three, because less is left” earns nothing: every further group leaves less.",
+     "rule": "Two groups and three groups can both earn 2 marks: one mark for each reason that fits the number you took.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Eight groups",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Every sound is alone** in its group. Nothing has been put together, so it tells you nothing about which sounds are alike."
+      }
+     ],
+     "p": "d",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the number of groups",
+   "keeps": "the eight sounds"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 24,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "From A and D",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the group of A",
+         "a": [
+          "A"
+         ],
+         "set": true,
+         "d": "A",
+         "t": [
+          {
+           "v": [
+            "A",
+            "C",
+            "D"
+           ],
+           "say": "The group of A: that is the group after round 2. How many rounds does this program run?"
+          },
+          {
+           "v": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+           ],
+           "say": "The group of A: that is the group at the end. How many rounds does this program run?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "the other group",
+         "a": [
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+         ],
+         "set": true,
+         "d": "B C D E F G H",
+         "t": [
+          {
+           "v": [
+            "B",
+            "E",
+            "F",
+            "G",
+            "H"
+           ],
+           "say": "The other group: that is the group after round 2. How many rounds does this program run?"
+          },
+          {
+           "v": [
+            "F",
+            "G",
+            "H"
+           ],
+           "say": "The other group: that is the group at the end. How many rounds does this program run?"
+          },
+          {
+           "v": [
+            "BCDEFGH"
+           ],
+           "say": "The other group: type a space or a comma between the letters."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "That is round 1 of the worked example.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "From B and H",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the group of B",
+         "a": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+         ],
+         "set": true,
+         "d": "A B C D E",
+         "t": [
+          {
+           "v": [
+            "B"
+           ],
+           "say": "The group of B: which sounds joined centre 1 in question 1?"
+          },
+          {
+           "v": [
+            "ABCDE"
+           ],
+           "say": "The group of B: type a space or a comma between the letters."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "the group of H",
+         "a": [
+          "F",
+          "G",
+          "H"
+         ],
+         "set": true,
+         "d": "F G H",
+         "t": [
+          {
+           "v": [
+            "H"
+           ],
+           "say": "The group of H: which sounds joined centre 2 in question 1?"
+          },
+          {
+           "v": [
+            "FGH"
+           ],
+           "say": "The group of H: type a space or a comma between the letters."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "These are the groups at the end, and the program has them after one round.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A test that hides the fault",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Two sounds of one group** show the fault. After one round each of them is still in a group of its own, and so the program prints them apart.",
+       "f": [
+        {
+         "k": "text",
+         "l": "a start, as two letters",
+         "a": [
+          "ab",
+          "a,b",
+          "aandb",
+          "ba",
+          "b,a",
+          "banda",
+          "ac",
+          "a,c",
+          "aandc",
+          "ca",
+          "c,a",
+          "canda",
+          "ae",
+          "a,e",
+          "aande",
+          "ea",
+          "e,a",
+          "eanda",
+          "bc",
+          "b,c",
+          "bandc",
+          "cb",
+          "c,b",
+          "candb",
+          "bd",
+          "b,d",
+          "bandd",
+          "db",
+          "d,b",
+          "dandb",
+          "be",
+          "b,e",
+          "bande",
+          "eb",
+          "e,b",
+          "eandb",
+          "cd",
+          "c,d",
+          "candd",
+          "dc",
+          "d,c",
+          "dandc",
+          "ce",
+          "c,e",
+          "cande",
+          "ec",
+          "e,c",
+          "eandc",
+          "de",
+          "d,e",
+          "dande",
+          "ed",
+          "e,d",
+          "eandd",
+          "fg",
+          "f,g",
+          "fandg",
+          "gf",
+          "g,f",
+          "gandf",
+          "fh",
+          "f,h",
+          "fandh",
+          "hf",
+          "h,f",
+          "handf",
+          "gh",
+          "g,h",
+          "gandh",
+          "hg",
+          "h,g",
+          "handg"
+         ],
+         "d": "two sounds of one group, such as AB or FH",
+         "t": [
+          {
+           "v": "ad",
+           "say": "That is the start of (a). Find another one."
+          },
+          {
+           "v": "a,d",
+           "say": "That is the start of (a). Find another one."
+          },
+          {
+           "v": "aandd",
+           "say": "That is the start of (a). Find another one."
+          },
+          {
+           "v": "da",
+           "say": "That is the start of (a). Find another one."
+          },
+          {
+           "v": "d,a",
+           "say": "That is the start of (a). Find another one."
+          },
+          {
+           "v": "danda",
+           "say": "That is the start of (a). Find another one."
+          },
+          {
+           "v": "af",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "a,f",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "aandf",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "fa",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "f,a",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "fanda",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "ag",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "a,g",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "aandg",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "ga",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "g,a",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "ganda",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "ah",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "a,h",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "aandh",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "ha",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "h,a",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "handa",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "bf",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "b,f",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "bandf",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "fb",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "f,b",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "fandb",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "bg",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "b,g",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "bandg",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "gb",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "g,b",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "gandb",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "bh",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "b,h",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "bandh",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "hb",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "h,b",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "handb",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "cf",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "c,f",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "candf",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "fc",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "f,c",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "fandc",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "cg",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "c,g",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "candg",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "gc",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "g,c",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "gandc",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "ch",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "c,h",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "candh",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "hc",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "h,c",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "handc",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "df",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "d,f",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "dandf",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "fd",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "f,d",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "fandd",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "dg",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "d,g",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "dandg",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "gd",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "g,d",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "gandd",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "dh",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "d,h",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "dandh",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "hd",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "h,d",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "handd",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "ef",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "e,f",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "eandf",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "fe",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "f,e",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "fande",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "eg",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "e,g",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "eandg",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "ge",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "g,e",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "gande",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "eh",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "e,h",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "eandh",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "he",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "h,e",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          },
+          {
+           "v": "hande",
+           "say": "Run one round from there. Which groups does the program print, and are they wrong?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The friend believes that **the program works**."
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "the last line is gone",
+   "keeps": "eight sounds, two centres",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Predict",
+   "marks": 4,
+   "page": 24,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Centre 2",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "centre 2: knocks",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "Centre 2, knocks: J counts, too."
+          },
+          {
+           "v": 20,
+           "say": "Centre 2, knocks: that is the sum. Divide it by the number of sounds in the group."
+          },
+          {
+           "v": 4,
+           "say": "Centre 2, knocks: take the mean of all its sounds, not the middle between its old place and J."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "centre 2: gap",
+         "a": 30,
+         "t": [
+          {
+           "v": 9,
+           "say": "Centre 2, gap: J counts, too."
+          },
+          {
+           "v": 120,
+           "say": "Centre 2, gap: that is the sum. Divide it by the number of sounds in the group."
+          },
+          {
+           "v": 40,
+           "say": "Centre 2, gap: how many sounds are in the group now?"
+          },
+          {
+           "v": 51,
+           "say": "Centre 2, gap: take the mean of all its sounds, not the middle between its old place and J."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Knocks: (7 + 5 + 6 + 2) ÷ 4 = 5. Gap: (10 + 8 + 9 + 93) ÷ 4 = 30.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "F, G and H look again",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "nearer now",
+         "o": [
+          "centre 1",
+          "centre 2"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "How far up has centre 2 gone? Compare the two distances of H."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "F, G and H are 45, 41 and 41 from (10, 4), and more than 400 from (5, 30).",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "When nothing moves any more",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the two groups",
+         "o": [
+          "A to E, and F G H J",
+          "A to H, and J alone",
+          "A to E, F G H, and J alone",
+          "all nine together"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That was so before F, G and H looked again."
+          },
+          {
+           "v": 2,
+           "say": "How many centres are there?"
+          },
+          {
+           "v": 3,
+           "say": "Which centre is the nearest one to J?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "F, G and H go over to centre 1. Then centre 2 has only J and moves onto it.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Two groups among the others",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Leave J out** and look at it by itself. Or **ask for three groups**: then J stands alone, and the two old groups come back."
+      }
+     ],
+     "p": "d",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "one more, far away",
+   "keeps": "two centres, two steps"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 25,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Four sentences",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "sentence 1",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Sentence 1: work out two distances, from F to G and from F to A."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The pipe?** Nobody has asked at a door yet. Kaypoh has only the numbers.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "sentence 2",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Sentence 2: who could have told Kaypoh what the pipe sounds like?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Worse?** 1 and 2 only tell the groups apart. Knocks and gaps do not say what is good or bad.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "sentence 3",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Sentence 3: what do the numbers 1 and 2 stand for?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**F and H, too?** They are like G in two numbers, and that is all we know. Somebody has to ask about them as well.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "sentence 4",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Sentence 4: what do you know about F and H, and who has asked?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "F is 8 from G and 50 from A.",
+     "rule": "One mark for each sentence. “Cannot” earns it only with a reason."
+    }
+   ],
+   "tag": "sentences about the groups",
+   "keeps": "the two groups at rest"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 5,
+   "page": 25,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Key 3",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "length",
+         "a": 5,
+         "u": "cm",
+         "t": [
+          {
+           "v": 4,
+           "say": "That is the mean of all three keys. What must the third one be, so that the mean comes out?"
+          },
+          {
+           "v": 12,
+           "say": "So much do all three have together. Take away key 1 and key 2."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "teeth",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "That is the mean of all three keys. What must the third one be, so that the mean comes out?"
+          },
+          {
+           "v": 21,
+           "say": "So many do all three have together. Take away key 1 and key 2."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Three keys with a mean of 4 cm have 12 cm together: 12 − 3 − 4 = 5. Teeth: 21 − 6 − 9 = 6."
+    },
+    {
+     "say": "A seventh key",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it joins",
+         "o": [
+          "group 1",
+          "group 2"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Work out both distances squared, and compare."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the centre: length",
+         "a": 10,
+         "t": [
+          {
+           "v": 9,
+           "say": "The centre, length: it is the mean of four keys now, not the middle between the old centre and key 7."
+          },
+          {
+           "v": 40,
+           "say": "The centre, length: that is the sum of four keys."
+          },
+          {
+           "v": 11,
+           "say": "The centre, length: key 7 is shorter than the three others. Can the mean stay?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the centre: teeth",
+         "a": 3,
+         "t": [
+          {
+           "v": 12,
+           "say": "The centre, teeth: that is the sum of four keys."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Key 7 is 25 from (4, 7) and 16 from (11, 3). Then 40 ÷ 4 = 10 cm and 12 ÷ 4 = 3 teeth."
+    },
+    {
+     "say": "A key of 11 cm with 3 teeth",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A centre is **a mean**. (11, 3) is the mean of three keys, and none of the keys on the list has these numbers.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "is that right",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Go through the list of the keys. And what is a centre?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "from the centre back to a row",
+   "keeps": "centres that have come to rest"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 5,
+   "page": 25,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "After one round",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the two places, as four numbers in a row",
+         "a": [
+          "5",
+          "1",
+          "5",
+          "3"
+         ],
+         "or": [
+          [
+           "5",
+           "3",
+           "5",
+           "1"
+          ]
+         ],
+         "d": "(5, 1) and (5, 3)",
+         "t": [
+          {
+           "v": [
+            "1",
+            "1",
+            "1",
+            "3"
+           ],
+           "say": "There they stand at first. Which classes walk to each cooler, and where is the mean place of these classes?"
+          },
+          {
+           "v": [
+            "1",
+            "2",
+            "9",
+            "2"
+           ],
+           "say": "Which cooler is the nearest one to R, and which one to S?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "P and R share one cooler, Q and S the other.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The next round",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Every class is already at its nearest cooler,** and each cooler stands at the mean place of its classes. So neither step changes anything."
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A shorter way",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "each class walks",
+         "a": 40,
+         "u": "metres",
+         "t": [
+          {
+           "v": 4,
+           "say": "One step in the field is 10 metres."
+          },
+          {
+           "v": 16,
+           "say": "That is the distance squared, in steps."
+          },
+          {
+           "v": 160,
+           "say": "That is the distance squared. How many steps are there from P to its cooler?"
+          },
+          {
+           "v": 400,
+           "say": "One step in the field is 10 metres."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "two better places, as four numbers in a row",
+         "a": [
+          "1",
+          "2",
+          "9",
+          "2"
+         ],
+         "or": [
+          [
+           "9",
+           "2",
+           "1",
+           "2"
+          ]
+         ],
+         "d": "(1, 2) and (9, 2)",
+         "t": [
+          {
+           "v": [
+            "5",
+            "1",
+            "5",
+            "3"
+           ],
+           "say": "There they stand now. Which two classes are close to each other?"
+          },
+          {
+           "v": [
+            "1",
+            "1",
+            "9",
+            "1"
+           ],
+           "say": "From there two classes do not walk at all, and the two others walk 20 metres."
+          },
+          {
+           "v": [
+            "1",
+            "3",
+            "9",
+            "3"
+           ],
+           "say": "From there two classes do not walk at all, and the two others walk 20 metres."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "At (1, 2) and (9, 2) every class has one step to go.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Before you believe it",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Start again from other places,** and keep the result with the shortest ways."
+      }
+     ],
+     "p": "d",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "what the centres are",
+   "keeps": "nearest centre, then the mean"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 5,
+   "page": 26,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The line and the centres",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the line",
+         "o": [
+          "upright, between 5 and 7 metres",
+          "upright, between 1 and 3 metres",
+          "level, between the two strings"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Take the lamp at 3 metres. Which of the two first places is nearer to it?"
+          },
+          {
+           "v": 2,
+           "say": "Both centres start on string 1. Is the upper string nearer to one of them as a whole?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the two centres, as four numbers in a row",
+         "a": [
+          "3",
+          "3",
+          "9",
+          "3"
+         ],
+         "or": [
+          [
+           "9",
+           "3",
+           "3",
+           "3"
+          ]
+         ],
+         "d": "(3, 3) and (9, 3)",
+         "t": [
+          {
+           "v": [
+            "3",
+            "1",
+            "9",
+            "1"
+           ],
+           "say": "The lamps of string 2 join, too."
+          },
+          {
+           "v": [
+            "6",
+            "1",
+            "6",
+            "5"
+           ],
+           "say": "That would be one centre on each string. Which lamps are nearer to the first place?"
+          },
+          {
+           "v": [
+            "1",
+            "1",
+            "11",
+            "1"
+           ],
+           "say": "There they start. Where is the mean of the lamps that join?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "ml",
+       "items": [
+        {
+         "p": "dots",
+         "x": {
+          "name": "metres",
+          "to": 12
+         },
+         "y": {
+          "name": "metres",
+          "to": 6
+         },
+         "unit": 5,
+         "key": false,
+         "dots": [
+          {
+           "at": [
+            1,
+            1
+           ],
+           "is": "one"
+          },
+          {
+           "at": [
+            3,
+            1
+           ],
+           "is": "one"
+          },
+          {
+           "at": [
+            5,
+            1
+           ],
+           "is": "one"
+          },
+          {
+           "at": [
+            7,
+            1
+           ],
+           "is": "two"
+          },
+          {
+           "at": [
+            9,
+            1
+           ],
+           "is": "two"
+          },
+          {
+           "at": [
+            11,
+            1
+           ],
+           "is": "two"
+          },
+          {
+           "at": [
+            1,
+            5
+           ],
+           "is": "one"
+          },
+          {
+           "at": [
+            3,
+            5
+           ],
+           "is": "one"
+          },
+          {
+           "at": [
+            5,
+            5
+           ],
+           "is": "one"
+          },
+          {
+           "at": [
+            7,
+            5
+           ],
+           "is": "two"
+          },
+          {
+           "at": [
+            9,
+            5
+           ],
+           "is": "two"
+          },
+          {
+           "at": [
+            11,
+            5
+           ],
+           "is": "two"
+          }
+         ],
+         "cap": "The line and both centres",
+         "cuts": [
+          {
+           "x": 6
+          }
+         ],
+         "centres": [
+          {
+           "at": [
+            3,
+            3
+           ],
+           "name": 1
+          },
+          {
+           "at": [
+            9,
+            3
+           ],
+           "name": 2
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Has it found the strings?",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It keeps **the left half and the right half** of both strings. Less left inside does not mean that the groups are the ones you look for.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "found the strings",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which lamps are together in (a), where less is left inside?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Hierarchical clustering",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "joins",
+         "a": 10,
+         "u": "times",
+         "t": [
+          {
+           "v": 12,
+           "say": "At first there are twelve groups. How many are left at the end?"
+          },
+          {
+           "v": 11,
+           "say": "That would leave one group only."
+          },
+          {
+           "v": 6,
+           "say": "Each join makes one group less, and no more than that."
+          },
+          {
+           "v": 2,
+           "say": "That many groups are left. How many are there at first?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "left are",
+         "o": [
+          "string 1 and string 2",
+          "the left half and the right half",
+          "one lamp, and the other eleven"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "How far is it from one lamp to the next on a string, and how far from string to string?"
+          },
+          {
+           "v": 2,
+           "say": "Every lamp has a neighbour on its string, 2 metres away."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Twelve groups become two, one less with each join. Lamps on one string are 2 metres apart, and the strings 4.",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "joining neighbours, without centres",
+   "keeps": "groups without labels"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Translate",
+   "marks": 6,
+   "page": 26,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Three groups of homes",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "homes of group 1",
+         "a": [
+          "A",
+          "B",
+          "C"
+         ],
+         "set": true,
+         "d": "A B C",
+         "t": [
+          {
+           "v": [
+            "A"
+           ],
+           "say": "Homes of group 1: which two homes lie close to this one?"
+          },
+          {
+           "v": [
+            "ABC"
+           ],
+           "say": "Homes of group 1: type a space or a comma between the letters."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "group 1: by day",
+         "a": 11,
+         "t": [
+          {
+           "v": 33,
+           "say": "Group 1, by day: add up this column for the three homes, and divide by 3."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "group 1: by night",
+         "a": 2,
+         "t": [
+          {
+           "v": 6,
+           "say": "Group 1, by night: add up this column for the three homes, and divide by 3."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "homes of group 2",
+         "a": [
+          "D",
+          "E",
+          "F"
+         ],
+         "set": true,
+         "d": "D E F",
+         "t": [
+          {
+           "v": [
+            "D"
+           ],
+           "say": "Homes of group 2: which two homes lie close to this one?"
+          },
+          {
+           "v": [
+            "DEF"
+           ],
+           "say": "Homes of group 2: type a space or a comma between the letters."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "group 2: by day",
+         "a": 3,
+         "t": [
+          {
+           "v": 9,
+           "say": "Group 2, by day: add up this column for the three homes, and divide by 3."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "group 2: by night",
+         "a": 9,
+         "t": [
+          {
+           "v": 27,
+           "say": "Group 2, by night: add up this column for the three homes, and divide by 3."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "homes of group 3",
+         "a": [
+          "G",
+          "H",
+          "I"
+         ],
+         "set": true,
+         "d": "G H I",
+         "t": [
+          {
+           "v": [
+            "G"
+           ],
+           "say": "Homes of group 3: which two homes lie close to this one?"
+          },
+          {
+           "v": [
+            "GHI"
+           ],
+           "say": "Homes of group 3: type a space or a comma between the letters."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "group 3: by day",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "Group 3, by day: add up this column for the three homes, and divide by 3."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "group 3: by night",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "Group 3, by night: add up this column for the three homes, and divide by 3."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for each group with its centre.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "In words about water",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "group 1",
+         "o": [
+          "much by day, hardly any by night",
+          "little by day, much by night",
+          "hardly any at all",
+          "much by day and much by night"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Group 1: read the two numbers of its centre as water, by day and by night."
+          },
+          {
+           "v": 2,
+           "say": "Group 1: read the two numbers of its centre as water, by day and by night."
+          },
+          {
+           "v": 3,
+           "say": "Group 1: read the two numbers of its centre as water, by day and by night."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "group 2",
+         "o": [
+          "much by day, hardly any by night",
+          "little by day, much by night",
+          "hardly any at all",
+          "much by day and much by night"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Group 2: read the two numbers of its centre as water, by day and by night."
+          },
+          {
+           "v": 2,
+           "say": "Group 2: read the two numbers of its centre as water, by day and by night."
+          },
+          {
+           "v": 3,
+           "say": "Group 2: read the two numbers of its centre as water, by day and by night."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "group 3",
+         "o": [
+          "much by day, hardly any by night",
+          "little by day, much by night",
+          "hardly any at all",
+          "much by day and much by night"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Group 3: read the two numbers of its centre as water, by day and by night."
+          },
+          {
+           "v": 1,
+           "say": "Group 3: read the two numbers of its centre as water, by day and by night."
+          },
+          {
+           "v": 3,
+           "say": "Group 3: read the two numbers of its centre as water, by day and by night."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "rule": "One mark for groups 1 and 2, and one for group 3. Choose what comes nearest to your own words. Words about work, sleep or holidays earn nothing here.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Another reason",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Something that runs at night,** such as a washing machine that starts at midnight, or a fish tank that is filled then. Or a guest who came late. Any other reason for water at night counts."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "from dots to sentences",
+   "keeps": "centres, groups, means"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 27,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Two kinds of k",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "In k-means, k is **the number of groups**, or clusters."
+      },
+      {
+       "pt": "In k-nearest neighbours, k is **the number of neighbours that vote** on a new row."
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The first round",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "customer 3: to customer 1",
+         "a": 8,
+         "t": [
+          {
+           "v": 4,
+           "say": "Customer 3, to customer 1: square both differences, and then add."
+          },
+          {
+           "v": 20,
+           "say": "Customer 3, to customer 1: that is the other row."
+          },
+          {
+           "v": 0,
+           "say": "Customer 3, to customer 1: square first, and then add. A square is never below zero."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "customer 3: to customer 2",
+         "a": 20,
+         "t": [
+          {
+           "v": 6,
+           "say": "Customer 3, to customer 2: square both differences, and then add."
+          },
+          {
+           "v": 8,
+           "say": "Customer 3, to customer 2: that is the other row."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "customer 5: to customer 1",
+         "a": 98,
+         "t": [
+          {
+           "v": 14,
+           "say": "Customer 5, to customer 1: square both differences, and then add."
+          },
+          {
+           "v": 90,
+           "say": "Customer 5, to customer 1: that is the other row."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "customer 5: to customer 2",
+         "a": 90,
+         "t": [
+          {
+           "v": 12,
+           "say": "Customer 5, to customer 2: square both differences, and then add."
+          },
+          {
+           "v": 98,
+           "say": "Customer 5, to customer 2: that is the other row."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "with customer 1",
+         "a": [
+          "1",
+          "3"
+         ],
+         "set": true,
+         "d": "1 and 3",
+         "t": [
+          {
+           "v": [
+            "3"
+           ],
+           "say": "With customer 1: customer 1 itself belongs there, too."
+          },
+          {
+           "v": [
+            "1",
+            "2",
+            "3"
+           ],
+           "say": "With customer 1: customer 2 is a centroid of its own. Its distance to itself is 0."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "with customer 2",
+         "a": [
+          "2",
+          "4",
+          "5",
+          "6"
+         ],
+         "set": true,
+         "d": "2, 4, 5 and 6",
+         "t": [
+          {
+           "v": [
+            "4",
+            "5",
+            "6"
+           ],
+           "say": "With customer 2: customer 2 itself belongs there, too."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "customer",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "rows": [
+        [
+         "to customer 1",
+         "0",
+         "20",
+         "8",
+         "157",
+         "98",
+         "61"
+        ],
+        [
+         "to customer 2",
+         "20",
+         "0",
+         "20",
+         "113",
+         "90",
+         "53"
+        ]
+       ],
+       "cap": "The distances squared"
+      }
+     ],
+     "rule": "One mark for customer 3, one for customer 5, and one for the groups. Groups that follow from your own distances earn their mark, too.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The new centroids",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "centroid 1: cement",
+         "a": 8,
+         "t": [
+          {
+           "v": 16,
+           "say": "Centroid 1, cement: that is the sum of its two customers."
+          },
+          {
+           "v": 9,
+           "say": "Centroid 1, cement: there stands customer 1. Where is the mean of the group?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "centroid 1: light bulbs",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Centroid 1, light bulbs: that is the sum of its two customers."
+          },
+          {
+           "v": 0,
+           "say": "Centroid 1, light bulbs: there stands customer 1. Where is the mean of the group?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "centroid 2: cement",
+         "a": 5,
+         "t": [
+          {
+           "v": 20,
+           "say": "Centroid 2, cement: that is the sum of its four customers."
+          },
+          {
+           "v": 11,
+           "say": "Centroid 2, cement: there stands customer 2. Where is the mean of the group?"
+          },
+          {
+           "v": 3,
+           "say": "Centroid 2, cement: customer 2 counts, too."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "centroid 2: light bulbs",
+         "a": 7,
+         "t": [
+          {
+           "v": 28,
+           "say": "Centroid 2, light bulbs: that is the sum of its four customers."
+          },
+          {
+           "v": 4,
+           "say": "Centroid 2, light bulbs: there stands customer 2. Where is the mean of the group?"
+          },
+          {
+           "v": 8,
+           "say": "Centroid 2, light bulbs: customer 2 counts, too."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "(9 + 7) ÷ 2 = 8 and (0 + 2) ÷ 2 = 1. Then 20 ÷ 4 = 5 and 28 ÷ 4 = 7.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "When it stops",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "When **no customer changes the group** any more. Or, which is the same, when the centroids **no longer move**."
+      }
+     ],
+     "p": "d",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The word “builders”",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**It shows** that these three buy much cement and few light bulbs."
+      },
+      {
+       "pt": "**It does not show** who they are, or why they buy it. A school may be mending its wall."
+      }
+     ],
+     "p": "e",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Is two a good number?",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A way,** such as: run it with three groups and compare what is left inside. Or start from other customers. Or ask whether the shop would write a third letter."
+      },
+      {
+       "pt": "**Its reason.** A third group is worth it only if what is left inside falls a good deal. Groups that are really there come out the same from every start. A group that nobody uses is no help."
+      }
+     ],
+     "p": "f",
+     "rule": "One mark for a way, and one for the reason that belongs to it.",
+     "can": [
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 23,
+   "parts": [
+    {
+     "say": "First places that hurt",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**A is as far from one as from the other,** and so is every other sound. The program cannot decide."
+      },
+      {
+       "pt": "**Step 2.** The second centre has no sounds, and nothing has no mean: that would be 0 ÷ 0."
+      },
+      {
+       "pt": "**Start on two different sounds.** Then each centre has at least its own sound."
+      }
+     ],
+     "rule": "One mark for each answer."
+    }
+   ]
+  },
+  {
+   "door": 4,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 27,
+   "parts": [
+    {
+     "say": "Your home is in group 3",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Your home** uses hardly any water, so perhaps nobody is there."
+      },
+      {
+       "pt": "**Burglars** would be glad. Other answers count when the reader gains from empty homes."
+      },
+      {
+       "pt": "**Without a list:** one meter for the whole block. Or add up all homes before anything is sent."
+      }
+     ],
+     "rule": "One mark for each answer."
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Predict",
+   "marks": 3,
+   "page": 26,
+   "parts": [
+    {
+     "say": "Twelve floors",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Two groups:** 1 to 6 and 7 to 12. **Three groups:** 1 to 4, 5 to 8 and 9 to 12.",
+       "f": [
+        {
+         "k": "num",
+         "l": "of two groups, the first one ends at floor",
+         "a": 6
+        },
+        {
+         "k": "num",
+         "l": "of three groups, the first one ends at floor",
+         "a": 4
+        }
+       ]
+      },
+      {
+       "pt": "**Neither.** The numbers run on evenly, without a gap."
+      },
+      {
+       "pt": "**Nothing by itself:** it prints as many groups as it is asked for. Look for gaps, for a curve that falls steeply and then hardly any more, or for other starts that give the same groups."
+      }
+     ],
+     "rule": "One mark for the floors, one for the kinds, and one for the proof with a way to find out."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The computer has found two kinds of people.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It has found rows that are alike in the columns we chose. Which kind they are, somebody has to find out."
+    }
+   ]
+  },
+  {
+   "say": "It has stopped, so these are the best groups.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It has stopped because nothing moves any more. Another start may leave less inside."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.1.2",
+   "label": "Blk 1 #01-02 · The GPU",
+   "marks": 1,
+   "page": 23,
+   "parts": [
+    {
+     "say": "Three million distances",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**It has thousands of small cores,** which work out the distances of many rows at the same time. A CPU has only a few cores."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.3.3",
+   "label": "Blk 5 #03-03 · Loops",
+   "marks": 1,
+   "page": 24,
+   "parts": [
+    {
+     "say": "Nobody knows how many rounds",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the loop",
+         "o": [
+          "for",
+          "while"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which of the two wants to know how many rounds there are before it begins?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A for loop wants to know how many rounds there are before it begins."
+    }
+   ]
+  },
+  {
+   "from": "A3.3.4",
+   "label": "Blk 3 #03-04 · Aggregate functions",
+   "marks": 1,
+   "page": 25,
+   "parts": [
+    {
+     "say": "One row for each group",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the clause",
+         "a": [
+          "groupbygrp",
+          "groupbygrp;",
+          "groupbysound.grp",
+          "groupbysound.grp;"
+         ],
+         "d": "GROUP BY grp",
+         "t": [
+          {
+           "v": "groupby",
+           "say": "By which column?"
+          },
+          {
+           "v": "orderbygrp",
+           "say": "That sorts the rows, and there is still only one row."
+          },
+          {
+           "v": "groupbyknocks",
+           "say": "Then there is one row for each number of knocks."
+          },
+          {
+           "v": "groupbysound",
+           "say": "Sound is the table. By which column?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Without it there is one row for all sounds together."
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

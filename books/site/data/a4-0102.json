@@ -1,0 +1,1672 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A4.1.2",
+ "door": "A4-0102",
+ "block": "A4",
+ "floor": 1,
+ "flat": 2,
+ "title": "Hardware for machine learning",
+ "level": "SL and HL",
+ "pages": 4,
+ "at": [
+  10,
+  13
+ ],
+ "goals": [
+  "tell learning from deciding, and say what each asks of a machine",
+  "work out from looks and speed which machine is enough",
+  "say what has to stay on the spot, and why",
+  "match a job with a laptop, a GPU, a TPU, an ASIC, an FPGA, an edge device, the cloud or an HPC centre",
+  "justify hardware for a case with facts from the case"
+ ],
+ "can": [
+  "say if it learns or decides",
+  "work out what is enough",
+  "say what must stay here",
+  "justify it with a fact"
+ ],
+ "marks": {
+  "stairs": 35,
+  "doors": 6,
+  "letters": 2,
+  "flat": 43
+ },
+ "next": "A4.1",
+ "agak": [
+  {
+   "say": "A night of sound, and a night of rows",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "the sound has",
+       "o": [
+        "1,000 times",
+        "30,000 times",
+        "1,000,000 times"
+       ],
+       "a": [
+        2
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "Step 1 works it out: 1,440,000 times as many bytes. Who stops at the 28,800 seconds of the night has left out how much comes in during each of them."
+  }
+ ],
+ "turn": [
+  {
+   "say": "300 more rows",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your laptop needs",
+       "a": 18,
+       "u": "seconds",
+       "t": [
+        {
+         "v": 18000,
+         "say": "The seconds: those are the looks. How many of them does the laptop make in one second?"
+        },
+        {
+         "v": 0.3,
+         "say": "The seconds: how often does the network look at each row?"
+        },
+        {
+         "v": 300,
+         "say": "The seconds: that is the number of rows."
+        },
+        {
+         "v": 180,
+         "say": "The seconds: count the zeros."
+        },
+        {
+         "v": 1.8,
+         "say": "The seconds: count the zeros."
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "rent a machine",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        1
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "Rent a machine: for how long would you need it?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "300 × 60 = 18,000 looks, and 18,000 ÷ 1,000 = 18 seconds. For that nobody rents anything."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 11,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "One burst",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the chip needs",
+         "a": 0.1,
+         "u": "seconds",
+         "t": [
+          {
+           "v": 10,
+           "say": "That is how many looks it makes in a second. How long does one of them take?"
+          },
+          {
+           "v": 1,
+           "say": "In one second the chip makes more than one look."
+          },
+          {
+           "v": 6,
+           "say": "To decide, how often does it look?"
+          },
+          {
+           "v": 600,
+           "say": "To decide, how often does it look?"
+          },
+          {
+           "v": 0.01,
+           "say": "How many of these would fit into one second? Compare with the table."
+          },
+          {
+           "v": 0.001,
+           "say": "That is the laptop."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "It makes 10 looks a second, and one burst is one look.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Learn from 12,000 rows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "on the chip",
+         "a": 20,
+         "u": "hours",
+         "t": [
+          {
+           "v": 72000,
+           "say": "The chip: those are seconds."
+          },
+          {
+           "v": 1200,
+           "say": "The chip: check two things, the unit, and how often the network looks at each row."
+          },
+          {
+           "v": 0.33,
+           "say": "The chip: how often does the network look at each row?"
+          },
+          {
+           "v": 2,
+           "say": "The chip: count the zeros."
+          },
+          {
+           "v": 200,
+           "say": "The chip: count the zeros."
+          },
+          {
+           "v": 7200,
+           "say": "The chip: those are seconds, and a zero is missing."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "on the laptop",
+         "a": 12,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 720,
+           "say": "The laptop: those are seconds."
+          },
+          {
+           "v": 0.2,
+           "say": "The laptop: check two things, the unit, and how often the network looks at each row."
+          },
+          {
+           "v": 1.2,
+           "say": "The laptop: count the zeros."
+          },
+          {
+           "v": 120,
+           "say": "The laptop: count the zeros."
+          },
+          {
+           "v": 7.2,
+           "say": "The laptop: that is the rented GPU, and in seconds."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "looks a second",
+        "one look",
+        "720,000 looks"
+       ],
+       "rows": [
+        [
+         "the chip",
+         "10",
+         "0.1 seconds",
+         "20 hours"
+        ],
+        [
+         "the laptop",
+         "1,000",
+         "0.001 seconds",
+         "12 minutes"
+        ],
+        [
+         "a rented GPU",
+         "100,000",
+         "0.00001 seconds",
+         "7.2 seconds"
+        ]
+       ],
+       "cap": "The small network on three machines"
+      }
+     ],
+     "why": "12,000 × 60 = 720,000 looks. The chip: 720,000 ÷ 10 = 72,000 seconds. The laptop: 720,000 ÷ 1,000 = 720 seconds.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Far too slow",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**For learning.** The chip needs 20 hours for it, and the laptop 12 minutes. To decide it needs a tenth of a second, and nobody waits for that.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the chip is too slow for",
+         "o": [
+          "deciding",
+          "learning"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How long does it need for that? Is there anybody who waits?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "learning, or deciding",
+   "keeps": "one small network"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 11,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The promise",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Line 2.** Every word that somebody says in the room, and every other sound.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the line",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Kaypoh has to listen, or it hears no knocks. Does anything leave the flat here?"
+          },
+          {
+           "v": 3,
+           "say": "Before this line, the sound has left the flat already."
+          },
+          {
+           "v": 4,
+           "say": "What travels here: a sound, or numbers?"
+          },
+          {
+           "v": 5,
+           "say": "Rows are numbers. What did you promise?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Two hours without a line",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows",
+         "a": 0,
+         "t": [
+          {
+           "v": 10,
+           "say": "That would be a quarter of the 40 rows of a night. Who finds the bursts in this plan?"
+          },
+          {
+           "v": 40,
+           "say": "Who finds the bursts in this plan? Does the sound get there?"
+          },
+          {
+           "v": 2,
+           "say": "Those are the hours. Who finds the bursts in this plan?"
+          },
+          {
+           "v": 1,
+           "say": "Who finds the bursts in this plan? Does the sound get there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The knocks are counted at the other end. Nothing gets there, so no row comes back. Kaypoh keeps no sound."
+    },
+    {
+     "say": "Too many bytes",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "No. 32,000 bytes are far fewer than 5,000,000. The line could carry more than 150 such sounds at once. What speaks against the plan is the promise, and the night on which the line is down.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "your friend is right",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Put the two numbers side by side. Which one is larger?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "where the work is done",
+   "keeps": "one night, one network",
+   "bug": true
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 11,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The large network on the chip",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "looks a second",
+         "a": 0.1,
+         "t": [
+          {
+           "v": 1000,
+           "say": "The looks: more sums for each look. Does the chip get faster, or slower?"
+          },
+          {
+           "v": 10,
+           "say": "The looks: that is the small network."
+          },
+          {
+           "v": 1,
+           "say": "The looks: count the zeros."
+          },
+          {
+           "v": 0.01,
+           "say": "The looks: count the zeros."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "one look takes",
+         "a": 10,
+         "u": "seconds",
+         "t": [
+          {
+           "v": 0.1,
+           "say": "One look: that is how many fit into a second. Turn it round."
+          },
+          {
+           "v": 1,
+           "say": "One look: if that were so, how many would fit into a second?"
+          },
+          {
+           "v": 100,
+           "say": "One look: count the zeros."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The laptop went from 1,000 to 10, and the GPU from 100,000 to 1,000. So the chip goes from 10 to 0.1: it makes one tenth of a look in a second."
+    },
+    {
+     "say": "The next burst",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "No. One look takes 10 seconds. After 5 seconds the chip is only halfway through the first burst.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the chip keeps up",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How far is it with the first burst when the second one comes?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "You still want it",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**One of these:** a network that is smaller and nearly as good. Or a stronger chip, which costs more and takes more power. Or the laptop beside the bed decides, so that no sound leaves the flat.",
+       "why": "Any one way that works will do. “Send it to the cloud” breaks the promise of question 2."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "how large the network is",
+   "keeps": "the same three machines"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 11,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The learning",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the learning",
+         "a": 100,
+         "u": "Wh",
+         "t": [
+          {
+           "v": 6000,
+           "say": "You counted in minutes. How many of them make an hour?"
+          },
+          {
+           "v": 600,
+           "say": "That would be a whole hour."
+          },
+          {
+           "v": 60,
+           "say": "How often do 10 minutes fit into an hour?"
+          },
+          {
+           "v": 10,
+           "say": "Those are the minutes."
+          },
+          {
+           "v": 1000,
+           "say": "Count the zeros."
+          },
+          {
+           "v": 3600,
+           "say": "How often do 10 minutes fit into an hour?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "600 × 10 ÷ 60."
+    },
+    {
+     "say": "One night",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "with your laptop",
+         "a": 320,
+         "u": "Wh",
+         "t": [
+          {
+           "v": 40,
+           "say": "The laptop: that is one hour."
+          },
+          {
+           "v": 5,
+           "say": "The laptop: you divided. Does a longer night take less?"
+          },
+          {
+           "v": 3200,
+           "say": "The laptop: count the zeros."
+          },
+          {
+           "v": 32,
+           "say": "The laptop: count the zeros."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "with the chip",
+         "a": 4,
+         "u": "Wh",
+         "t": [
+          {
+           "v": 16,
+           "say": "The chip: you divided. Does half a watt take more than a whole one?"
+          },
+          {
+           "v": 0.5,
+           "say": "The chip: that is one hour."
+          },
+          {
+           "v": 8,
+           "say": "The chip: that would be a whole watt."
+          },
+          {
+           "v": 40,
+           "say": "The chip: count the zeros."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "40 × 8 and 0.5 × 8."
+    },
+    {
+     "say": "Go backwards",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "nights",
+         "a": 25,
+         "t": [
+          {
+           "v": 400,
+           "say": "You multiplied. How often does one night fit into the learning?"
+          },
+          {
+           "v": 0.04,
+           "say": "The other way round: how often does one night fit into the learning?"
+          },
+          {
+           "v": 200,
+           "say": "The chip takes half a watt-hour in one hour. How long is a night?"
+          },
+          {
+           "v": 12.5,
+           "say": "Look at your number for one night of the chip again."
+          },
+          {
+           "v": 26,
+           "say": "Then it has used more than the learning."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "100 ÷ 4."
+    },
+    {
+     "say": "Most of the electricity",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Only at the beginning. With the chip it is true for the first 25 nights, and then the nights have taken more. With the laptop it is over in the first night: 320 is more than 100. Learning happens once, deciding every night.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "after a year, more went into",
+         "o": [
+          "the learning",
+          "the nights"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many nights does a year have? Compare with (c)."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "the electricity",
+   "keeps": "one learning, many nights"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 12,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Three wishes",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the list",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The list: when is it ready, and when do you read it?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the list takes",
+         "a": 1,
+         "u": "minutes",
+         "d": "1 minute",
+         "t": [
+          {
+           "v": 6,
+           "say": "The list: that is the hour at which it starts."
+          },
+          {
+           "v": 60,
+           "say": "The list: those are seconds."
+          }
+         ]
+        }
+       ],
+       "why": "Nobody waits for a list before breakfast. So one minute does no harm. The chip in Kaypoh could make the list, too."
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the green lamp",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The lamp: does it light up at once in every night?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "its light comes after",
+         "a": 30,
+         "u": "seconds",
+         "t": [
+          {
+           "v": 0.2,
+           "say": "The lamp: that is a good night. Which night decides whether you can rely on it?"
+          },
+          {
+           "v": 0.1,
+           "say": "The lamp: that is the chip in Kaypoh. This wish asks the rented machine."
+          },
+          {
+           "v": 30.2,
+           "say": "The lamp: good and bad do not come in one night."
+          }
+         ]
+        }
+       ],
+       "why": "On a bad night the lamp comes after 30 seconds, and by then you are up. The chip in Kaypoh needs a tenth of a second, every night."
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "learning by day",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Learning by day: how long does the chip need, and how long is the day?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the learning needs",
+         "a": 20,
+         "u": "hours",
+         "t": [
+          {
+           "v": 16,
+           "say": "Learning by day: that is the time it has. How long does it need?"
+          },
+          {
+           "v": 12,
+           "say": "Learning by day: which machine is that, and in which unit?"
+          },
+          {
+           "v": 8,
+           "say": "Learning by day: that is the night."
+          },
+          {
+           "v": 72000,
+           "say": "Learning by day: those are seconds."
+          }
+         ]
+        }
+       ],
+       "why": "From 6 am to 10 pm there are only 16 hours. In this time the chip makes 576,000 of the 720,000 looks."
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the wish",
+        "it takes",
+        "there is time for"
+       ],
+       "rows": [
+        [
+         "a list for breakfast",
+         "1 minute",
+         "an hour or so"
+        ],
+        [
+         "a green lamp, at once",
+         "30 seconds",
+         "a second or so"
+        ],
+        [
+         "learning by day",
+         "20 hours",
+         "16 hours"
+        ]
+       ],
+       "cap": "The number that decides, beside the time that there is"
+      }
+     ],
+     "rule": "One mark for each wish, with the tick and the number.",
+     "can": [
+      1,
+      2
+     ]
+    }
+   ],
+   "tag": "how soon it has to be done",
+   "keeps": "the small network"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 12,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "How many GPUs",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "on most nights",
+         "a": 1,
+         "t": [
+          {
+           "v": 0.6,
+           "say": "Most nights: can you rent six tenths of a machine?"
+          },
+          {
+           "v": 2,
+           "say": "Most nights: how many photos can one GPU answer in a minute?"
+          },
+          {
+           "v": 300,
+           "say": "Most nights: those are the photos."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "in the night of the eclipse",
+         "a": 24,
+         "t": [
+          {
+           "v": 40,
+           "say": "The eclipse: you compared the two nights. How many photos can one GPU answer in a minute?"
+          },
+          {
+           "v": 23,
+           "say": "The eclipse: that is how many more it needs than on other nights."
+          },
+          {
+           "v": 25,
+           "say": "The eclipse: what would the last one do?"
+          },
+          {
+           "v": 240,
+           "say": "The eclipse: count the zeros."
+          },
+          {
+           "v": 2.4,
+           "say": "The eclipse: count the zeros."
+          },
+          {
+           "v": 12000,
+           "say": "The eclipse: those are the photos."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "300 is less than 500. 12,000 ÷ 500 = 24."
+    },
+    {
+     "say": "Buy enough of them",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "On every other night 23 of the 24 have nothing to do, and they are paid for."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Two other ways",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**One way, with its price.** Rent 23 more for this one night: it costs a night’s rent, and has to be ordered before. Or a smaller network in the app itself: it costs battery, and makes a few more mistakes."
+      },
+      {
+       "pt": "**Another way, with its price.** A place in the queue: it costs patience. Or one answer for many photos of the same piece of sky: it costs work on the program."
+      }
+     ],
+     "p": "c",
+     "rule": "One mark for each way that works and says what it costs. Any two of the four do, and so do others."
+    }
+   ],
+   "tag": "how many people ask at once",
+   "keeps": "one network that has learned"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Translate",
+   "marks": 5,
+   "page": 12,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Four more ads",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "A: the toy maker",
+         "o": [
+          "ASIC",
+          "cloud",
+          "FPGA",
+          "HPC centre"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "A: this one can take on another job. Does the toy need that? And what may it cost?"
+          },
+          {
+           "v": 1,
+           "say": "A: the sound comes in at the toy. What has to sit there?"
+          },
+          {
+           "v": 3,
+           "say": "A: the sound comes in at the toy. What has to sit there?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "B: the weather office",
+         "o": [
+          "ASIC",
+          "cloud",
+          "FPGA",
+          "HPC centre"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "B: rented machines are for a job that comes and goes. Read on: what do these do all the time?"
+          },
+          {
+           "v": 0,
+           "say": "B: that is a chip. Who shares one huge job among thousands?"
+          },
+          {
+           "v": 2,
+           "say": "B: that is a chip. Who shares one huge job among thousands?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "C: the small firm",
+         "o": [
+          "ASIC",
+          "cloud",
+          "FPGA",
+          "HPC centre"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "C: is this one huge job for weeks, or a smaller one that comes back every month?"
+          },
+          {
+           "v": 0,
+           "say": "C: that is a chip. Where would this firm put a machine for it?"
+          },
+          {
+           "v": 2,
+           "say": "C: that is a chip. Where would this firm put a machine for it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "D: the maker of satellites",
+         "o": [
+          "ASIC",
+          "cloud",
+          "FPGA",
+          "HPC centre"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "D: read the last sentence of the ad. Can this one do that?"
+          },
+          {
+           "v": 1,
+           "say": "D: where are the pictures looked through?"
+          },
+          {
+           "v": 3,
+           "say": "D: where are the pictures looked through?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the ad",
+        "the name",
+        "the fact that asks for it"
+       ],
+       "rows": [
+        [
+         "A, toy maker",
+         "ASIC",
+         "Millions of equal chips with one job each that never changes."
+        ],
+        [
+         "B, weather office",
+         "HPC centre",
+         "One huge job for two thousand machines that talk to each other all the time."
+        ],
+        [
+         "C, small firm",
+         "cloud",
+         "Machines for two days a month, and none to keep."
+        ],
+        [
+         "D, maker of satellites",
+         "FPGA",
+         "A chip that can be wired again when nobody can get to it any more."
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for each ad."
+    },
+    {
+     "say": "On the spot",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "two ads",
+         "a": [
+          "A",
+          "D"
+         ],
+         "set": true,
+         "d": "A and D",
+         "t": [
+          {
+           "v": [
+            "A",
+            "B"
+           ],
+           "say": "Ad B: does this one want to decide, or to learn?"
+          },
+          {
+           "v": [
+            "A",
+            "C"
+           ],
+           "say": "Ad C: does this one want to decide, or to learn?"
+          },
+          {
+           "v": [
+            "A",
+            "E"
+           ],
+           "say": "Ad E: 300 rows and one evening. Is that for deciding, or for trying out?"
+          },
+          {
+           "v": [
+            "B",
+            "C"
+           ],
+           "say": "Ad B: does this one want to decide, or to learn?"
+          },
+          {
+           "v": [
+            "B",
+            "D"
+           ],
+           "say": "Ad B: does this one want to decide, or to learn?"
+          },
+          {
+           "v": [
+            "B",
+            "E"
+           ],
+           "say": "Ad B: does this one want to decide, or to learn?"
+          },
+          {
+           "v": [
+            "C",
+            "D"
+           ],
+           "say": "Ad C: does this one want to decide, or to learn?"
+          },
+          {
+           "v": [
+            "C",
+            "E"
+           ],
+           "say": "Ad C: does this one want to decide, or to learn?"
+          },
+          {
+           "v": [
+            "D",
+            "E"
+           ],
+           "say": "Ad E: 300 rows and one evening. Is that for deciding, or for trying out?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The toy and the satellite decide where the sound and the pictures come in. An edge device is not a kind of chip: the word says where the machine works. In the toy it is an ASIC, in the satellite an FPGA."
+    }
+   ],
+   "tag": "who needs the machine",
+   "keeps": "the eight names"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 9,
+   "page": 13,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Training and inference",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Training:** the model learns from the 400,000 pictures that come with an answer, once a year."
+      },
+      {
+       "pt": "**Inference:** the model that has learned says “in” or “out” for a new picture, whenever a shuttlecock lands."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Hardware for both",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "for the training",
+         "o": [
+          "one laptop",
+          "GPUs in the cloud",
+          "a device in the hall"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Training: how many pictures does it learn from?"
+          },
+          {
+           "v": 2,
+           "say": "Training: how often does the model learn? What would the machine do on the other days?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "for the inference",
+         "o": [
+          "one laptop",
+          "GPUs in the cloud",
+          "a device in the hall"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Inference: how many courts are there, and how many pictures in a second?"
+          },
+          {
+           "v": 1,
+           "say": "Inference: what does the case say about the line to the outside?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Training, the reason.** 400,000 pictures mean a huge number of equal sums that can be done side by side. Or: they are needed only once a year, so nobody buys them."
+      },
+      {
+       "pt": "**Inference, the reason.** The answer has to come within one second. Or: the line to the outside is slow and breaks down.",
+       "why": "TPUs in the cloud are right too, and so is any device in the hall, with a GPU, an FPGA or an ASIC in it."
+      }
+     ],
+     "p": "b",
+     "rule": "One mark for each choice, and one for each reason.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "One computer for 300 courts",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Against it.** 300 × 200 = 60,000 pictures a second would travel over slow lines. Or: one fault stops all 300 courts. Or: pictures of the players leave the hall.",
+       "f": [
+        {
+         "k": "num",
+         "l": "pictures a second",
+         "a": 60000,
+         "t": [
+          {
+           "v": 2400,
+           "say": "That is the first hall."
+          },
+          {
+           "v": 5000,
+           "say": "How many halls are there, and how many courts?"
+          },
+          {
+           "v": 1500000,
+           "say": "The 300 courts are all the courts together."
+          },
+          {
+           "v": 6000,
+           "say": "Count the zeros."
+          },
+          {
+           "v": 600000,
+           "say": "Count the zeros."
+          },
+          {
+           "v": 300,
+           "say": "Those are the courts. What does each camera send?"
+          },
+          {
+           "v": 200,
+           "say": "That is one court."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**For it.** There is only one machine to look after, and a new model is put in only once."
+      },
+      {
+       "pt": "**A judgement** that follows from the reasons, for example: decide in each hall, and learn at the head office."
+      }
+     ],
+     "p": "c",
+     "rule": "For 3 marks both sides have to be there, and then a judgement.",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 13,
+   "parts": [
+    {
+     "say": "Ten answers a second",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "it works",
+         "a": 120,
+         "u": "thousandths of each second",
+         "t": [
+          {
+           "v": 12,
+           "say": "That is one answer. How many does it give in a second?"
+          },
+          {
+           "v": 960,
+           "say": "That would be 80 answers a second."
+          },
+          {
+           "v": 880,
+           "say": "That is the rest of the second."
+          },
+          {
+           "v": 1200,
+           "say": "Count the zeros."
+          },
+          {
+           "v": 22,
+           "say": "Times, not plus."
+          },
+          {
+           "v": 0.12,
+           "say": "That is in seconds."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**In the rest** it can sleep. Then it takes hardly any power."
+      },
+      {
+       "pt": "**80 times a second:** a word lasts much longer than a tenth of a second, so more answers say nothing new. And the chip would hardly sleep any more."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Compare",
+   "marks": 3,
+   "page": 13,
+   "parts": [
+    {
+     "say": "A hundred days, or one",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "one GPU for 100 days",
+         "a": 5000,
+         "u": "dollars",
+         "t": [
+          {
+           "v": 50,
+           "say": "One GPU: that is one day."
+          },
+          {
+           "v": 500,
+           "say": "One GPU: count the zeros."
+          },
+          {
+           "v": 50000,
+           "say": "One GPU: count the zeros."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "100 GPUs for one day",
+         "a": 5000,
+         "u": "dollars",
+         "t": [
+          {
+           "v": 50,
+           "say": "100 GPUs: that is one of them."
+          },
+          {
+           "v": 500,
+           "say": "100 GPUs: count the zeros."
+          },
+          {
+           "v": 50000,
+           "say": "100 GPUs: count the zeros."
+          },
+          {
+           "v": 500000,
+           "say": "100 GPUs: for how many days?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The second way gains time.** The model is ready tomorrow and not in three months. And if something was wrong, one day is lost and not a hundred."
+      },
+      {
+       "pt": "**Two of these:** electricity, cooling, somebody who looks after it, repairs, the days on which it has nothing to do, a better machine that comes out in the meantime."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The strongest machine is always the right one.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The right machine is one that is strong enough for the job and its time. Anything more costs money and power."
+    }
+   ]
+  },
+  {
+   "say": "Kaypoh is small, so it cannot decide anything.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Kaypoh decides with one look at each burst, and a small chip is fast enough for that. What it cannot do in time is learn."
+    }
+   ]
+  },
+  {
+   "say": "What has learned in the cloud has to decide there.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Once a network has learned, it can be put into another machine: into a chip on the ceiling, or a phone."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.1.2",
+   "label": "Blk 1 #01-02 · The GPU",
+   "marks": 1,
+   "page": 13,
+   "parts": [
+    {
+     "say": "A job for a GPU",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the job",
+         "o": [
+          "(i)",
+          "(ii)"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A GPU has thousands of helpers. What would they do while they wait for the step before?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Each dot can be done without the others, so thousands are done at once. In (ii) every step has to wait for the one before."
+    }
+   ]
+  },
+  {
+   "from": "A1.1.9",
+   "label": "Blk 1 #01-09 · Cloud services",
+   "marks": 1,
+   "page": 13,
+   "parts": [
+    {
+     "say": "A bare machine",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "you rent",
+         "o": [
+          "SaaS",
+          "PaaS",
+          "IaaS"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "With that you would get a finished program."
+          },
+          {
+           "v": 1,
+           "say": "With that you would bring your program, and somebody else would look after what is under it."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "You rent the bare machine, the infrastructure, and look after everything on it yourself."
+    }
+   ]
+  }
+ ]
+}

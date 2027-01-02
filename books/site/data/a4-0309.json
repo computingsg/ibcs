@@ -1,0 +1,3262 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A4.3.9",
+ "door": "A4-0309",
+ "block": "A4",
+ "floor": 3,
+ "flat": 9,
+ "title": "Convolutional neural networks",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  52,
+  57
+ ],
+ "goals": [
+  "work out a feature map by hand, and say what a filter finds",
+  "follow a picture through filter, ReLU and pooling",
+  "say what a larger step, a larger filter and more layers change",
+  "say what each layer does on the way from dots to lines to shapes",
+  "say which data suit it, and what a high number at the end means"
+ ],
+ "can": [
+  "slide a filter by hand",
+  "say what pooling drops",
+  "name the layers",
+  "say what a long step costs"
+ ],
+ "marks": {
+  "stairs": 60,
+  "doors": 9,
+  "letters": 3,
+  "flat": 72
+ },
+ "next": "A4.3.10",
+ "agak": [
+  {
+   "say": "The knock",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "it is picture",
+       "o": [
+        "A",
+        "B"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "A knock is over in a moment and has low and high pitches at once. That makes an upright line."
+  },
+  {
+   "say": "Dots at one time",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "Kaypoh looks at",
+       "o": [
+        "1",
+        "9",
+        "25"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "The window has nine numbers, so nine dots lie under it at one time."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The knock in column 4",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "seq",
+       "l": "one row of the map",
+       "a": [
+        "0",
+        "-3",
+        "6"
+       ],
+       "d": "0 −3 6",
+       "t": [
+        {
+         "v": [
+          "-3",
+          "6",
+          "-3"
+         ],
+         "say": "That is the row for the knock in the middle. Lay the window down again, one place after the other."
+        },
+        {
+         "v": [
+          "0",
+          "0",
+          "6"
+         ],
+         "say": "The map comes first. ReLU follows after it."
+        },
+        {
+         "v": [
+          "6",
+          "-3",
+          "0"
+         ],
+         "say": "Begin at the left, as the window does."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "In columns 1 to 3 there is no black dot. In columns 2 to 4 the line lies under the −1s at the right, in columns 3 to 5 under the 2s."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 5,
+   "page": 53,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The upright filter over the hum",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "row 1",
+         "a": [
+          "0",
+          "0",
+          "0"
+         ],
+         "d": "0 0 0",
+         "t": [
+          {
+           "v": [
+            "-3",
+            "6",
+            "-3"
+           ],
+           "say": "Row 1: which dots under the window are black, and which numbers of the filter lie on them?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row 2",
+         "a": [
+          "0",
+          "0",
+          "0"
+         ],
+         "d": "0 0 0",
+         "t": [
+          {
+           "v": [
+            "-3",
+            "6",
+            "-3"
+           ],
+           "say": "Row 2: which dots under the window are black, and which numbers of the filter lie on them?"
+          },
+          {
+           "v": [
+            "-3",
+            "-3",
+            "-3"
+           ],
+           "say": "Row 2: which dots under the window are black, and which numbers of the filter lie on them?"
+          },
+          {
+           "v": [
+            "3",
+            "3",
+            "3"
+           ],
+           "say": "Row 2: which dots under the window are black, and which numbers of the filter lie on them?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row 3",
+         "a": [
+          "0",
+          "0",
+          "0"
+         ],
+         "d": "0 0 0",
+         "t": [
+          {
+           "v": [
+            "-3",
+            "6",
+            "-3"
+           ],
+           "say": "Row 3: which dots under the window are black, and which numbers of the filter lie on them?"
+          },
+          {
+           "v": [
+            "6",
+            "6",
+            "6"
+           ],
+           "say": "Row 3: which dots under the window are black, and which numbers of the filter lie on them?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "nn",
+       "items": [
+        {
+         "p": "window",
+         "rows": [
+          [
+           0,
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           1,
+           1,
+           1
+          ],
+          [
+           0,
+           0,
+           0,
+           0,
+           0
+          ]
+         ],
+         "filter": [
+          [
+           -1,
+           2,
+           -1
+          ],
+          [
+           -1,
+           2,
+           -1
+          ],
+          [
+           -1,
+           2,
+           -1
+          ]
+         ],
+         "look": "dots",
+         "u": 4,
+         "write": 6.4
+        }
+       ]
+      }
+     ],
+     "why": "The line covers a whole row of the filter: −1 + 2 − 1 = 0. Everywhere else the dots are white."
+    },
+    {
+     "say": "The level filter over the hum",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "row 1",
+         "a": [
+          "0",
+          "0",
+          "0"
+         ],
+         "d": "0 0 0",
+         "t": [
+          {
+           "v": [
+            "-3",
+            "-3",
+            "-3"
+           ],
+           "say": "Row 1: which dots under the window are black, and which numbers of the filter lie on them?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row 2",
+         "a": [
+          "-3",
+          "-3",
+          "-3"
+         ],
+         "d": "−3 −3 −3",
+         "t": [
+          {
+           "v": [
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "Row 2: which dots under the window are black, and which numbers of the filter lie on them?"
+          },
+          {
+           "v": [
+            "3",
+            "3",
+            "3"
+           ],
+           "say": "Row 2: look at the signs."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "row 3",
+         "a": [
+          "6",
+          "6",
+          "6"
+         ],
+         "d": "6 6 6",
+         "t": [
+          {
+           "v": [
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "Row 3: which dots under the window are black, and which numbers of the filter lie on them?"
+          },
+          {
+           "v": [
+            "2",
+            "2",
+            "2"
+           ],
+           "say": "Row 3: three dots are black under the window."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "nn",
+       "items": [
+        {
+         "p": "window",
+         "rows": [
+          [
+           0,
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           1,
+           1,
+           1
+          ],
+          [
+           0,
+           0,
+           0,
+           0,
+           0
+          ]
+         ],
+         "filter": [
+          [
+           -1,
+           -1,
+           -1
+          ],
+          [
+           2,
+           2,
+           2
+          ],
+          [
+           -1,
+           -1,
+           -1
+          ]
+         ],
+         "look": "dots",
+         "u": 4,
+         "write": 6.4
+        }
+       ]
+      }
+     ],
+     "why": "In rows 1 to 3 there is no black dot. In rows 2 to 4 the hum lies under the −1s of the last row: −3. In rows 3 to 5 it lies under the 2s: 6.",
+     "rule": "One mark for rows 1 and 2, one for row 3."
+    },
+    {
+     "say": "The level filter over the knock",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "at every place",
+         "a": 0,
+         "t": [
+          {
+           "v": 6,
+           "say": "In each row of the window one dot is black. Which three numbers of the level filter lie on them?"
+          },
+          {
+           "v": -3,
+           "say": "In each row of the window one dot is black. Which three numbers of the level filter lie on them?"
+          },
+          {
+           "v": 3,
+           "say": "Look at the signs."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "In every row of the window one dot of the knock counts, under −1, 2 and −1. That adds up to 0, at all nine places."
+    },
+    {
+     "say": "What each of them misses",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the upright filter misses",
+         "o": [
+          "upright lines",
+          "level lines",
+          "no line"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The upright filter: what did it write over the hum?"
+          },
+          {
+           "v": 2,
+           "say": "The upright filter: what did it write over the hum?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the level filter misses",
+         "o": [
+          "upright lines",
+          "level lines",
+          "no line"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The level filter: what did it write over the knock?"
+          },
+          {
+           "v": 2,
+           "say": "The level filter: what did it write over the knock?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "The upright filter finds upright lines and misses level ones. The level filter finds level lines and misses upright ones."
+    }
+   ],
+   "tag": "the filter, turned",
+   "keeps": "a knock and a hum"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Trace",
+   "marks": 6,
+   "page": 53,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The map",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "row 1",
+         "a": [
+          "-3",
+          "6",
+          "-6",
+          "6"
+         ],
+         "d": "−3 6 −6 6",
+         "t": [
+          {
+           "v": [
+            "-3",
+            "6",
+            "-3",
+            "6"
+           ],
+           "say": "Row 1: at the third place two lines lie under the window."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row 2",
+         "a": [
+          "-3",
+          "6",
+          "-6",
+          "6"
+         ],
+         "d": "−3 6 −6 6",
+         "t": [
+          {
+           "v": [
+            "-3",
+            "6",
+            "-3",
+            "6"
+           ],
+           "say": "Row 2: at the third place two lines lie under the window."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "row 3",
+         "a": [
+          "-2",
+          "4",
+          "-4",
+          "4"
+         ],
+         "d": "−2 4 −4 4",
+         "t": [
+          {
+           "v": [
+            "-3",
+            "6",
+            "-6",
+            "6"
+           ],
+           "say": "Row 3: the window now lies on rows 3 to 5 of the picture. What is new in row 5?"
+          },
+          {
+           "v": [
+            "-2",
+            "4",
+            "-2",
+            "4"
+           ],
+           "say": "Row 3: at the third place two lines lie under the window."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "row 4",
+         "a": [
+          "-2",
+          "4",
+          "-4",
+          "4"
+         ],
+         "d": "−2 4 −4 4",
+         "t": [
+          {
+           "v": [
+            "-3",
+            "6",
+            "-6",
+            "6"
+           ],
+           "say": "Row 4: the window now lies on rows 4 to 6 of the picture. What is special about row 5?"
+          },
+          {
+           "v": [
+            "-2",
+            "4",
+            "-2",
+            "4"
+           ],
+           "say": "Row 4: at the third place two lines lie under the window."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "−6 stands between the two knocks: both of them lie under a −1. In the last two rows the hum lies in the window, and its row adds up to 0. So two rows of each knock count, in place of three.",
+     "rule": "One mark for rows 1 and 2, one for rows 3 and 4.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "After ReLU",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "after ReLU, row 1",
+         "a": [
+          "0",
+          "6",
+          "0",
+          "6"
+         ],
+         "d": "0 6 0 6",
+         "t": [
+          {
+           "v": [
+            "3",
+            "6",
+            "6",
+            "6"
+           ],
+           "say": "Row 1: ReLU does more than take the minus away. Look at the worked example."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "after ReLU, row 2",
+         "a": [
+          "0",
+          "6",
+          "0",
+          "6"
+         ],
+         "d": "0 6 0 6",
+         "t": [
+          {
+           "v": [
+            "3",
+            "6",
+            "6",
+            "6"
+           ],
+           "say": "Row 2: ReLU does more than take the minus away. Look at the worked example."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "after ReLU, row 3",
+         "a": [
+          "0",
+          "4",
+          "0",
+          "4"
+         ],
+         "d": "0 4 0 4",
+         "t": [
+          {
+           "v": [
+            "2",
+            "4",
+            "4",
+            "4"
+           ],
+           "say": "Row 3: ReLU does more than take the minus away. Look at the worked example."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "after ReLU, row 4",
+         "a": [
+          "0",
+          "4",
+          "0",
+          "4"
+         ],
+         "d": "0 4 0 4",
+         "t": [
+          {
+           "v": [
+            "2",
+            "4",
+            "4",
+            "4"
+           ],
+           "say": "Row 4: ReLU does more than take the minus away. Look at the worked example."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "After max pooling",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "pooled, row 1",
+         "a": [
+          "6",
+          "6"
+         ],
+         "d": "6 6",
+         "t": [
+          {
+           "v": [
+            "12",
+            "12"
+           ],
+           "say": "Row 1: max pooling adds nothing up."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "pooled, row 2",
+         "a": [
+          "4",
+          "4"
+         ],
+         "d": "4 4",
+         "t": [
+          {
+           "v": [
+            "8",
+            "8"
+           ],
+           "say": "Row 2: max pooling adds nothing up."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "nn",
+       "items": [
+        {
+         "p": "window",
+         "rows": [
+          [
+           0,
+           0,
+           1,
+           0,
+           1,
+           0
+          ],
+          [
+           0,
+           0,
+           1,
+           0,
+           1,
+           0
+          ],
+          [
+           0,
+           0,
+           1,
+           0,
+           1,
+           0
+          ],
+          [
+           0,
+           0,
+           1,
+           0,
+           1,
+           0
+          ],
+          [
+           1,
+           1,
+           1,
+           1,
+           1,
+           1
+          ],
+          [
+           0,
+           0,
+           1,
+           0,
+           1,
+           0
+          ]
+         ],
+         "filter": [
+          [
+           -1,
+           2,
+           -1
+          ],
+          [
+           -1,
+           2,
+           -1
+          ],
+          [
+           -1,
+           2,
+           -1
+          ]
+         ],
+         "relu": true,
+         "pool": {
+          "size": 2
+         },
+         "write": 7,
+         "names": {
+          "r": "after ReLU"
+         }
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for each row.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "What goes on",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "numbers",
+         "a": 4,
+         "t": [
+          {
+           "v": 16,
+           "say": "Which of the three sheets goes on to the next layer?"
+          },
+          {
+           "v": 20,
+           "say": "Which of the three sheets goes on to the next layer?"
+          },
+          {
+           "v": 2,
+           "say": "Count all the numbers of the last sheet, not only one row."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "Four squares of the map, one number for each.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "more lines in one picture",
+   "keeps": "the upright filter"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Predict",
+   "marks": 4,
+   "page": 53,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "One knock, three more places",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "column 3: after ReLU",
+         "a": [
+          "0",
+          "6",
+          "0",
+          "0"
+         ],
+         "d": "0 6 0 0",
+         "t": [
+          {
+           "v": [
+            "-3",
+            "6",
+            "-3",
+            "0"
+           ],
+           "say": "Column 3: this is the map before ReLU."
+          },
+          {
+           "v": [
+            "6",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "Column 3: lay the window down again. Where does the line lie under the 2s?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "column 3: pooled",
+         "a": [
+          "6",
+          "0"
+         ],
+         "d": "6 0",
+         "t": [
+          {
+           "v": [
+            "6",
+            "6"
+           ],
+           "say": "Column 3: how often does a 6 stand in the row after ReLU?"
+          },
+          {
+           "v": [
+            "0",
+            "6"
+           ],
+           "say": "Column 3: in which half of the row does the 6 stand?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "column 4: after ReLU",
+         "a": [
+          "0",
+          "0",
+          "6",
+          "0"
+         ],
+         "d": "0 0 6 0",
+         "t": [
+          {
+           "v": [
+            "0",
+            "-3",
+            "6",
+            "-3"
+           ],
+           "say": "Column 4: this is the map before ReLU."
+          },
+          {
+           "v": [
+            "6",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "Column 4: lay the window down again. Where does the line lie under the 2s?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "column 4: pooled",
+         "a": [
+          "0",
+          "6"
+         ],
+         "d": "0 6",
+         "t": [
+          {
+           "v": [
+            "6",
+            "6"
+           ],
+           "say": "Column 4: how often does a 6 stand in the row after ReLU?"
+          },
+          {
+           "v": [
+            "6",
+            "0"
+           ],
+           "say": "Column 4: in which half of the row does the 6 stand?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "column 5: after ReLU",
+         "a": [
+          "0",
+          "0",
+          "0",
+          "6"
+         ],
+         "d": "0 0 0 6",
+         "t": [
+          {
+           "v": [
+            "0",
+            "0",
+            "-3",
+            "6"
+           ],
+           "say": "Column 5: this is the map before ReLU."
+          },
+          {
+           "v": [
+            "6",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "Column 5: lay the window down again. Where does the line lie under the 2s?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "column 5: pooled",
+         "a": [
+          "0",
+          "6"
+         ],
+         "d": "0 6",
+         "t": [
+          {
+           "v": [
+            "6",
+            "6"
+           ],
+           "say": "Column 5: how often does a 6 stand in the row after ReLU?"
+          },
+          {
+           "v": [
+            "6",
+            "0"
+           ],
+           "say": "Column 5: in which half of the row does the 6 stand?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "knock in column",
+        "after ReLU",
+        "pooled"
+       ],
+       "rows": [
+        [
+         "2",
+         "6 0 0 0",
+         "6 0"
+        ],
+        [
+         "3",
+         "0 6 0 0",
+         "6 0"
+        ],
+        [
+         "4",
+         "0 0 6 0",
+         "0 6"
+        ],
+        [
+         "5",
+         "0 0 0 6",
+         "0 6"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for column 3, one for columns 4 and 5.",
+     "can": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "The pooled row after each move",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "from 2 to 3",
+         "o": [
+          "the same",
+          "not the same"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "From 2 to 3: put the two pooled rows side by side."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "from 3 to 4",
+         "o": [
+          "the same",
+          "not the same"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "From 3 to 4: put the two pooled rows side by side."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "from 4 to 5",
+         "o": [
+          "the same",
+          "not the same"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "From 4 to 5: put the two pooled rows side by side."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "There the 6 stays in the same square of 2 by 2.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Why this is good",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "No knock comes at exactly the same moment as the one before. A small shift makes no difference to what goes on to the next layer."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the place of the line",
+   "keeps": "filter, ReLU, pooling"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 54,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The knock, on its side",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Kaypoh gets to see",
+         "o": [
+          "an upright line",
+          "a level line",
+          "a single dot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Column 3 of the picture has become row 3. What did all the dots of column 3 look like?"
+          },
+          {
+           "v": 2,
+           "say": "Column 3 of the picture has become row 3. What did all the dots of column 3 look like?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "It lies in row 3, where column 3 has gone."
+    },
+    {
+     "say": "The filter and the word",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the filter that finds something",
+         "o": [
+          "the upright one",
+          "the level one"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The filter: which line is in the picture now?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the word",
+         "o": [
+          "knock",
+          "hum"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The word: what does such a line stand for in a picture of a sound?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Good for coins",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A coin can lie in any direction, and it is still the same coin. With turned photos the network learns it in every direction."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Bad for sounds",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Here the direction is the message: to the right is time, up is pitch. Turned on its side, a knock looks like a hum."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "rows and columns change places",
+   "keeps": "both filters",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 5,
+   "page": 54,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The size of the map",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "stride 1: rows, and as many columns",
+         "a": 5,
+         "t": [
+          {
+           "v": 7,
+           "say": "Stride 1: that is the picture. At how many places can the window lie in one row?"
+          },
+          {
+           "v": 4,
+           "say": "Stride 1: count the first place as well."
+          },
+          {
+           "v": 25,
+           "say": "Stride 1: that is the whole map. How many rows has it?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "stride 2: rows, and as many columns",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Stride 2: count the first place as well."
+          },
+          {
+           "v": 4,
+           "say": "Stride 2: the window has to lie on the picture with all its nine numbers."
+          },
+          {
+           "v": 9,
+           "say": "Stride 2: that is the whole map. How many rows has it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "From its first place to its last one the window moves on by 7 − 3 = 4 dots. With steps of 1 that makes 5 places, with steps of 2 it makes 3.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "One row for each knock",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "a knock in column 4",
+         "a": [
+          "0",
+          "6",
+          "0"
+         ],
+         "d": "0 6 0",
+         "t": [
+          {
+           "v": [
+            "-3",
+            "6",
+            "-3"
+           ],
+           "say": "A knock in column 4: the window moves on by two dots. On which columns does it lie at each place?"
+          },
+          {
+           "v": [
+            "0",
+            "-3",
+            "6"
+           ],
+           "say": "A knock in column 4: on which columns does the window lie at its second place?"
+          },
+          {
+           "v": [
+            "-3",
+            "6",
+            "0"
+           ],
+           "say": "A knock in column 4: does the line lie under the window at its first place?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "a knock in column 3",
+         "a": [
+          "-3",
+          "-3",
+          "0"
+         ],
+         "d": "−3 −3 0",
+         "t": [
+          {
+           "v": [
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "A knock in column 3: the map comes before ReLU."
+          },
+          {
+           "v": [
+            "6",
+            "-3",
+            "0"
+           ],
+           "say": "A knock in column 3: under which number of the filter does the line lie at the first place?"
+          },
+          {
+           "v": [
+            "-3",
+            "6",
+            "-3"
+           ],
+           "say": "A knock in column 3: the window moves on by two dots. On which columns does it lie at each place?"
+          },
+          {
+           "v": [
+            "0",
+            "6",
+            "0"
+           ],
+           "say": "A knock in column 3: the line has moved. On which columns does the window lie at each place?"
+          },
+          {
+           "v": [
+            "-3",
+            "0",
+            "0"
+           ],
+           "say": "A knock in column 3: does the line lie under the window at its second place?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The window lies on columns 1 to 3, 3 to 5 and 5 to 7. Column 3 is at the edge of two of them, and never in the middle.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The columns that are left",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why only there.** Only there does the line come to lie under the 2s, the middle of the filter. In the other columns it lies under a −1, and ReLU makes a 0 of that.",
+       "f": [
+        {
+         "k": "seq",
+         "l": "the columns",
+         "a": [
+          "2",
+          "4",
+          "6"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "1",
+            "3",
+            "5"
+           ],
+           "say": "Write down the columns on which the window lies, place by place. Which one is in the middle each time?"
+          },
+          {
+           "v": [
+            "4"
+           ],
+           "say": "Try the other columns as well."
+          },
+          {
+           "v": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+           ],
+           "say": "These are the columns with a stride of 1."
+          },
+          {
+           "v": [
+            "1",
+            "3",
+            "5",
+            "7"
+           ],
+           "say": "Those are the columns where the knock gets lost."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "What the longer step saves",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Work.** 9 sums in place of 25. The next layer gets a smaller map as well."
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "two steps at a time",
+   "keeps": "one filter, one knock"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 54,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Map 1",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "in the picture",
+         "o": [
+          "a knock",
+          "a hum",
+          "a knock and a hum"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "In the picture: which of the two lines does the upright filter find? And what would a hum do to one of the three rows?"
+          },
+          {
+           "v": 2,
+           "say": "In the picture: which of the two lines does the upright filter find? And what would a hum do to one of the three rows?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "in column, or row",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "The place: the 6 is in the first column of the map. Which column of the picture is in the middle of the window then?"
+          },
+          {
+           "v": 3,
+           "say": "The place: what does the map look like for a knock in column 3?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The 6 stands where the line lies under the middle of the window, and the first window has column 2 in its middle."
+    },
+    {
+     "say": "Map 2",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "picture P",
+         "o": [
+          "it fits",
+          "it does not fit"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Picture P: what does a row that is black all over add to the sum?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "picture Q",
+         "o": [
+          "it fits",
+          "it does not fit"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Picture Q: what does a row that is white all over add to the sum?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "picture R",
+         "o": [
+          "it fits",
+          "it does not fit"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Picture R: which rows of the map does row 5 of the picture touch?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "picture S",
+         "o": [
+          "it fits",
+          "it does not fit"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Picture S: which rows of the map does row 3 of the picture touch?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "A row that is black all over gives −1 + 2 − 1 = 0, just like a row that is white all over. So the upright filter cannot tell them apart.",
+     "rule": "One mark for P and Q, one for R and S."
+    },
+    {
+     "say": "The second filter",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Whether there was a hum in row 4, or nothing at all. For P the level filter writes a row of 4s, for Q it writes nothing above 1."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "nn",
+       "items": [
+        {
+         "rows": [
+          [
+           0,
+           0,
+           1,
+           0,
+           0
+          ],
+          [
+           0,
+           0,
+           1,
+           0,
+           0
+          ],
+          [
+           0,
+           0,
+           1,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           1,
+           1,
+           1
+          ],
+          [
+           0,
+           0,
+           1,
+           0,
+           0
+          ]
+         ],
+         "filter": [
+          [
+           -1,
+           -1,
+           -1
+          ],
+          [
+           2,
+           2,
+           2
+          ],
+          [
+           -1,
+           -1,
+           -1
+          ]
+         ],
+         "look": "dots",
+         "u": 4,
+         "names": {
+          "p": "picture P",
+          "f": "the level filter"
+         },
+         "p": "window"
+        },
+        {
+         "rows": [
+          [
+           0,
+           0,
+           1,
+           0,
+           0
+          ],
+          [
+           0,
+           0,
+           1,
+           0,
+           0
+          ],
+          [
+           0,
+           0,
+           1,
+           0,
+           0
+          ],
+          [
+           0,
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           0,
+           1,
+           0,
+           0
+          ]
+         ],
+         "filter": [
+          [
+           -1,
+           -1,
+           -1
+          ],
+          [
+           2,
+           2,
+           2
+          ],
+          [
+           -1,
+           -1,
+           -1
+          ]
+         ],
+         "look": "dots",
+         "u": 4,
+         "names": {
+          "p": "picture Q",
+          "f": "the level filter"
+         },
+         "p": "window"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "tag": "from the map back to the picture",
+   "keeps": "the upright filter"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 55,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Numbers to learn",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "team A",
+         "a": 26,
+         "t": [
+          {
+           "v": 25,
+           "say": "Team A: each filter has one bias as well."
+          },
+          {
+           "v": 6,
+           "say": "Team A: how many weights are there in 5 rows of 5?"
+          },
+          {
+           "v": 5,
+           "say": "Team A: how many weights are there in 5 rows of 5?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "team B",
+         "a": 20,
+         "t": [
+          {
+           "v": 18,
+           "say": "Team B: each filter has one bias as well."
+          },
+          {
+           "v": 19,
+           "say": "Team B: each of the two filters has a bias."
+          },
+          {
+           "v": 10,
+           "say": "Team B: how many filters does it take?"
+          },
+          {
+           "v": 9,
+           "say": "Team B: how many filters does it take?"
+          },
+          {
+           "v": 82,
+           "say": "Team B: the second filter has weights of its own, as many as the first."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "5 × 5 weights and a bias: 26. Twice 3 × 3 weights and a bias: 20."
+    },
+    {
+     "say": "Dots behind one number",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "dots",
+         "a": 25,
+         "t": [
+          {
+           "v": 9,
+           "say": "The second window lies on nine numbers of the first map. Has each of them seen the same nine dots?"
+          },
+          {
+           "v": 81,
+           "say": "The windows of the first filter overlap. Count each dot once."
+          },
+          {
+           "v": 18,
+           "say": "The windows of the first filter overlap. Draw them on squared paper."
+          },
+          {
+           "v": 16,
+           "say": "Draw it on squared paper: three places side by side, each three dots wide."
+          },
+          {
+           "v": 36,
+           "say": "Draw it on squared paper: three places side by side, each three dots wide."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The second window lies on 3 by 3 numbers of the first map, and these come from 5 by 5 dots of the photo."
+    },
+    {
+     "say": "Is team A better?",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Both see 25 dots at a time, and team B has fewer numbers to learn.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "team A is better",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many dots stand behind one number of each team?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "two small filters for a large one",
+   "keeps": "one photo, one job"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Translate",
+   "marks": 6,
+   "page": 55,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Seven sentences, six names",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "sentence 1",
+         "o": [
+          "convolutional layer",
+          "fully connected layer",
+          "input layer",
+          "output layer with softmax",
+          "pooling layer",
+          "ReLU"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Sentence 1: nothing is worked out here yet."
+          },
+          {
+           "v": 1,
+           "say": "Sentence 1: nothing is worked out here yet."
+          },
+          {
+           "v": 3,
+           "say": "Sentence 1: nothing is worked out here yet."
+          },
+          {
+           "v": 4,
+           "say": "Sentence 1: nothing is worked out here yet."
+          },
+          {
+           "v": 5,
+           "say": "Sentence 1: nothing is worked out here yet."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "sentence 2",
+         "o": [
+          "convolutional layer",
+          "fully connected layer",
+          "input layer",
+          "output layer with softmax",
+          "pooling layer",
+          "ReLU"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Sentence 2: what runs over the photo, and which layer has many of them?"
+          },
+          {
+           "v": 2,
+           "say": "Sentence 2: what runs over the photo, and which layer has many of them?"
+          },
+          {
+           "v": 3,
+           "say": "Sentence 2: what runs over the photo, and which layer has many of them?"
+          },
+          {
+           "v": 4,
+           "say": "Sentence 2: what runs over the photo, and which layer has many of them?"
+          },
+          {
+           "v": 5,
+           "say": "Sentence 2: what runs over the photo, and which layer has many of them?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "sentence 3",
+         "o": [
+          "convolutional layer",
+          "fully connected layer",
+          "input layer",
+          "output layer with softmax",
+          "pooling layer",
+          "ReLU"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Sentence 3: the worked example has a name for this step."
+          },
+          {
+           "v": 1,
+           "say": "Sentence 3: the worked example has a name for this step."
+          },
+          {
+           "v": 2,
+           "say": "Sentence 3: the worked example has a name for this step."
+          },
+          {
+           "v": 3,
+           "say": "Sentence 3: the worked example has a name for this step."
+          },
+          {
+           "v": 4,
+           "say": "Sentence 3: the worked example has a name for this step."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "sentence 4",
+         "o": [
+          "convolutional layer",
+          "fully connected layer",
+          "input layer",
+          "output layer with softmax",
+          "pooling layer",
+          "ReLU"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Sentence 4: what happens to the size of the maps?"
+          },
+          {
+           "v": 1,
+           "say": "Sentence 4: what happens to the size of the maps?"
+          },
+          {
+           "v": 2,
+           "say": "Sentence 4: what happens to the size of the maps?"
+          },
+          {
+           "v": 3,
+           "say": "Sentence 4: what happens to the size of the maps?"
+          },
+          {
+           "v": 5,
+           "say": "Sentence 4: what happens to the size of the maps?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "sentence 5",
+         "o": [
+          "convolutional layer",
+          "fully connected layer",
+          "input layer",
+          "output layer with softmax",
+          "pooling layer",
+          "ReLU"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Sentence 5: what runs over the maps here? One name comes twice."
+          },
+          {
+           "v": 2,
+           "say": "Sentence 5: what runs over the maps here? One name comes twice."
+          },
+          {
+           "v": 3,
+           "say": "Sentence 5: what runs over the maps here? One name comes twice."
+          },
+          {
+           "v": 4,
+           "say": "Sentence 5: what runs over the maps here? One name comes twice."
+          },
+          {
+           "v": 5,
+           "say": "Sentence 5: what runs over the maps here? One name comes twice."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "sentence 6",
+         "o": [
+          "convolutional layer",
+          "fully connected layer",
+          "input layer",
+          "output layer with softmax",
+          "pooling layer",
+          "ReLU"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Sentence 6: how many numbers go into the sum for one kind of note?"
+          },
+          {
+           "v": 2,
+           "say": "Sentence 6: how many numbers go into the sum for one kind of note?"
+          },
+          {
+           "v": 3,
+           "say": "Sentence 6: how many numbers go into the sum for one kind of note?"
+          },
+          {
+           "v": 4,
+           "say": "Sentence 6: how many numbers go into the sum for one kind of note?"
+          },
+          {
+           "v": 5,
+           "say": "Sentence 6: how many numbers go into the sum for one kind of note?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "sentence 7",
+         "o": [
+          "convolutional layer",
+          "fully connected layer",
+          "input layer",
+          "output layer with softmax",
+          "pooling layer",
+          "ReLU"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Sentence 7: after this nothing follows."
+          },
+          {
+           "v": 1,
+           "say": "Sentence 7: after this nothing follows."
+          },
+          {
+           "v": 2,
+           "say": "Sentence 7: after this nothing follows."
+          },
+          {
+           "v": 4,
+           "say": "Sentence 7: after this nothing follows."
+          },
+          {
+           "v": 5,
+           "say": "Sentence 7: after this nothing follows."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for sentences 1 and 2, one for 3 and 4, one for 5 and 6, one for 7."
+    },
+    {
+     "say": "Why so late",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "They put together what the first windows have found: a line and a dark edge. In the photo itself there are only dots."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "A smudged note",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Which kind of note fits best. ReLU makes the same 0 of every sum below 0. Softmax makes shares of the sums themselves, and the largest sum still gets the largest share."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "from plain words to names",
+   "keeps": "one photo, seven stations"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 5,
+   "page": 55,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Five kinds of data",
+     "m": 5,
+     "mk": [
+      {
+       "pt": "**Ships.** Dots side by side belong to the same ship, and a ship looks the same wherever it lies.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "ships",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Ships: what do two dots side by side on a ship have to do with each other?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Pupils.** The order of the columns means nothing. In another order the row says the same.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "pupils",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Pupils: write the four columns in another order. Does the row still say the same?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Heart.** Neighbours follow each other in time, and the same beat comes again. The filter runs along one line.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "heart",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Heart: which two numbers stand side by side here?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Words.** Words that stand side by side in the alphabet have nothing to do with each other.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "words",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Words: take two words that stand side by side in a dictionary. What do they have to do with each other?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Sea.** It is a picture made of depths, and a wreck looks the same anywhere.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "sea",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Sea: what do two squares side by side have to do with each other?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for each row, with the word and a reason that fits."
+    }
+   ],
+   "tag": "five kinds of data",
+   "keeps": "a filter adds up neighbours"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 5,
+   "page": 56,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Places of the filter",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "stride 4: places in all",
+         "a": 49,
+         "t": [
+          {
+           "v": 7,
+           "say": "Stride 4: that is one row of places. How many rows are there?"
+          },
+          {
+           "v": 36,
+           "say": "Stride 4: count the first place as well."
+          },
+          {
+           "v": 6,
+           "say": "Stride 4: count the first place as well, and then the rows."
+          },
+          {
+           "v": 14,
+           "say": "Stride 4: rows times columns."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "stride 1: places in all",
+         "a": 625,
+         "t": [
+          {
+           "v": 25,
+           "say": "Stride 1: that is one row of places. How many rows are there?"
+          },
+          {
+           "v": 576,
+           "say": "Stride 1: count the first place as well."
+          },
+          {
+           "v": 24,
+           "say": "Stride 1: count the first place as well, and then the rows."
+          },
+          {
+           "v": 961,
+           "say": "Stride 1: that is the number of dots. The filter has to lie on the photo with all its numbers."
+          },
+          {
+           "v": 50,
+           "say": "Stride 1: rows times columns."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "24 dots in steps of 4 are 6 steps, so 7 places in a row, and 7 rows. In steps of 1 they are 24 steps, so 25 places in a row."
+    },
+    {
+     "say": "A gain and a cost",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Better.** The thin line no longer slips through between two places, and it does not get lost among 49 dots."
+      },
+      {
+       "pt": "**Cost.** Many more sums (841 places in place of 49) and larger maps, so more time and more memory."
+      }
+     ],
+     "p": "b",
+     "rule": "One mark for a gain with its reason, one for a cost."
+    },
+    {
+     "say": "Three layers",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The first layer finds pieces of lines and where they end. The next ones put these together: two ends with a gap between them."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the step, and the number of layers",
+   "keeps": "one piece of a photo"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 56,
+   "can": [
+    0,
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The small grid",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "its name",
+         "a": [
+          "filter",
+          "afilter",
+          "kernel",
+          "akernel",
+          "filterorkernel",
+          "filter(kernel)",
+          "filter/kernel",
+          "thefilter",
+          "thekernel"
+         ],
+         "d": "filter, or kernel",
+         "t": [
+          {
+           "v": "window",
+           "say": "That is how we spoke of it. Which name does the exam use?"
+          },
+          {
+           "v": "featuremap",
+           "say": "That is what comes out."
+          },
+          {
+           "v": "map",
+           "say": "That is what comes out."
+          },
+          {
+           "v": "stride",
+           "say": "That is how far it moves."
+          },
+          {
+           "v": "pooling",
+           "say": "Pooling has no weights."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The feature map",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "row 1",
+         "a": [
+          "6",
+          "-3"
+         ],
+         "d": "6 −3",
+         "t": [
+          {
+           "v": [
+            "6",
+            "3"
+           ],
+           "say": "Row 1: look at the signs."
+          },
+          {
+           "v": [
+            "6",
+            "0"
+           ],
+           "say": "Row 1: at the second place, under which numbers does the line lie?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "row 2",
+         "a": [
+          "5",
+          "-1"
+         ],
+         "d": "5 −1",
+         "t": [
+          {
+           "v": [
+            "6",
+            "-3"
+           ],
+           "say": "Row 2: the last row of the picture has one more black dot."
+          },
+          {
+           "v": [
+            "5",
+            "-3"
+           ],
+           "say": "Row 2: at the second place the window covers the black dot at the bottom too."
+          },
+          {
+           "v": [
+            "5",
+            "1"
+           ],
+           "say": "Row 2: look at the signs."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "nn",
+       "items": [
+        {
+         "p": "window",
+         "rows": [
+          [
+           0,
+           1,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           1,
+           0
+          ]
+         ],
+         "filter": [
+          [
+           -1,
+           2,
+           -1
+          ],
+          [
+           -1,
+           2,
+           -1
+          ],
+          [
+           -1,
+           2,
+           -1
+          ]
+         ],
+         "names": {
+          "p": "piece of a picture",
+          "f": "grid of weights",
+          "m": "feature map"
+         }
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for each row.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Max pooling",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What it does.** It keeps only the largest number of each small square of a map."
+      },
+      {
+       "pt": "**One reason.** The next layers have less to do. Or: a small shift of the picture makes no difference."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "From dots to “bumps”",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**First.** The filters of the first layers find simple things, such as edges."
+      },
+      {
+       "pt": "**Then.** Later layers put these together into shapes, such as a round bump, and rows of them."
+      },
+      {
+       "pt": "**At the end.** The fully connected layer weighs up what was found, and the output layer gives each class a share. The largest one is the answer."
+      }
+     ],
+     "p": "d",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Bars at a corner",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The mistake.** The filters have learned bars in one direction only. The shares have to add up to 1, so one class gets a high one even if the network has never seen such a picture."
+      },
+      {
+       "pt": "**How to mend it.** Train with pictures of bars in every direction, also turned ones, and test at corners."
+      }
+     ],
+     "p": "e",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The loss",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the larger loss",
+         "o": [
+          "the picture with 0.9",
+          "the picture with 0.2"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In which of the two pictures is the network further from the right answer?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What the training does.** It changes the weights a little, also those in the filters, so that the right class gets a larger share next time."
+      }
+     ],
+     "p": "f",
+     "can": [
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 57,
+   "parts": [
+    {
+     "say": "Lines two dots wide",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "black all over: every number",
+         "a": 0,
+         "t": [
+          {
+           "v": 9,
+           "say": "Black all over: add up all nine numbers of the filter."
+          },
+          {
+           "v": 3,
+           "say": "Black all over: add up all nine numbers of the filter."
+          },
+          {
+           "v": 6,
+           "say": "Black all over: the −1s count as well."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Adds up to 0.** Where nothing changes there is no line. So a picture that is loud all over is not taken for a knock."
+      },
+      {
+       "pt": "**A wider filter.** −1 1 1 −1, for example. Any row whose four numbers add up to 0 and in which two neighbours together make more than each number alone."
+      }
+     ],
+     "rule": "One mark for each answer."
+    }
+   ]
+  },
+  {
+   "door": 3,
+   "form": "Predict",
+   "marks": 3,
+   "page": 57,
+   "parts": [
+    {
+     "say": "A knock at the edge",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "one row after ReLU",
+         "a": [
+          "0",
+          "0",
+          "0"
+         ],
+         "d": "0 0 0",
+         "t": [
+          {
+           "v": [
+            "-3",
+            "0",
+            "0"
+           ],
+           "say": "One row after ReLU: one more step is missing."
+          },
+          {
+           "v": [
+            "6",
+            "0",
+            "0"
+           ],
+           "say": "One row after ReLU: under which number of the filter does column 1 lie?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Column 1 never lies under the middle of the filter.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "this knock is found",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Found: is there a number above 0 in the row?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "with the frame: rows, and as many columns",
+         "a": 5,
+         "t": [
+          {
+           "v": 3,
+           "say": "With the frame: how wide is the picture now?"
+          },
+          {
+           "v": 7,
+           "say": "With the frame: that is the picture. At how many places can the window lie?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the first 6: its row",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "The first 6, its row: how many black dots lie under the window at its very first place?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the first 6: its column",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "The first 6, its column: the map has a number for every place of the window. Which place is this?"
+          }
+         ]
+        }
+       ],
+       "why": "5 by 5. The first 6 stands at the left in the second row. In the first row there is a 4, because one row of the window lies on the frame."
+      }
+     ],
+     "rule": "One mark for the row, one for the reason, one for the size and the place."
+    }
+   ]
+  },
+  {
+   "door": 4,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 57,
+   "parts": [
+    {
+     "say": "Noodles",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Why not “no knot”.** It knows eight classes and nothing else, and it has to share out 1 among them."
+      },
+      {
+       "pt": "**What 0.62 says.** Of the eight this one fits best. It does not say that this is a knot, or that the app is right 62 times in 100."
+      },
+      {
+       "pt": "**What to change.** For example: a ninth class “no knot” with many photos of other things, or the answer “I am not sure” below a limit."
+      }
+     ],
+     "rule": "One mark for each answer."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The network knows what a knock is.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It knows numbers only. Somebody called the pictures with upright lines “knock”, and it learned which numbers go with the word."
+    }
+   ]
+  },
+  {
+   "say": "An engineer writes the numbers in the filters.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The network learns them from examples. An engineer chooses how many filters there are, how large they are and the stride."
+    }
+   ]
+  },
+  {
+   "say": "Pooling learns which numbers to keep.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Pooling has no weights and learns nothing. Max pooling keeps the largest of every four numbers, always."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.2.2",
+   "label": "Blk 1 #02-02 · Images in binary",
+   "marks": 1,
+   "page": 57,
+   "parts": [
+    {
+     "say": "One picture",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bytes",
+         "a": 1024,
+         "t": [
+          {
+           "v": 64,
+           "say": "Rows times dots in a row."
+          },
+          {
+           "v": 8192,
+           "say": "Those are bits."
+          },
+          {
+           "v": 128,
+           "say": "How many dots are there in 32 rows of 32?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "32 rows of 32 dots, one byte each."
+    }
+   ]
+  },
+  {
+   "from": "B2.2.2",
+   "label": "Blk 5 #02-02 · Lists of lists",
+   "marks": 1,
+   "page": 57,
+   "parts": [
+    {
+     "say": "The dot",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the row, counted from 1",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "The row: with which number does the counting begin in the code?"
+          },
+          {
+           "v": 1,
+           "say": "The row: which of the two numbers comes first, the row or the dot in it?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the dot in it, counted from 1",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "The dot: with which number does the counting begin in the code?"
+          },
+          {
+           "v": 4,
+           "say": "The dot: which of the two numbers comes first, the row or the dot in it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The first dot of the fourth row."
+    }
+   ]
+  },
+  {
+   "from": "A1.1.8",
+   "label": "Blk 1 #01-08 · Compression",
+   "marks": 1,
+   "page": 57,
+   "parts": [
+    {
+     "say": "A compression that throws away",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "it is called",
+         "a": [
+          "lossy",
+          "lossycompression"
+         ],
+         "d": "lossy",
+         "t": [
+          {
+           "v": "lossless",
+           "say": "With that one everything comes back."
+          },
+          {
+           "v": "losslesscompression",
+           "say": "With that one everything comes back."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

@@ -1,0 +1,47 @@
+{
+ "about": "The bandstands of a town and their concerts, for the fresh questions of A3.3.3. Invented. print = the rows that the site shows, second = other rows with which a typed answer is run once more. No answers.",
+ "create": [
+  "CREATE TABLE Stand (\n  stand_no INTEGER PRIMARY KEY,\n  name VARCHAR(20) NOT NULL\n);",
+  "CREATE TABLE Concert (\n  concert_no INTEGER PRIMARY KEY,\n  day DATE NOT NULL,\n  stand_no INTEGER NOT NULL,\n  FOREIGN KEY (stand_no) REFERENCES Stand(stand_no)\n);"
+ ],
+ "cols": {
+   "Stand": ["stand_no", "name"],
+   "Concert": ["concert_no", "day", "stand_no"]
+  },
+ "print": {
+   "Stand": [
+    [1, "Lake Stand"],
+    [2, "Rose Stand"],
+    [3, "Oak Stand"],
+    [4, "Bell Stand"]
+   ],
+   "Concert": [
+    [51, "2026-05-10", 1],
+    [52, "2026-05-17", 3],
+    [53, "2026-06-07", 2],
+    [54, "2026-07-12", 4],
+    [55, "2026-08-02", 1],
+    [56, "2026-08-23", 2]
+   ]
+  },
+ "second": {
+   "Stand": [
+    [1, "Lake Stand"],
+    [2, "Rose Stand"],
+    [3, "Oak Stand"],
+    [4, "Bell Stand"],
+    [11, "Lake Stand"],
+    [12, "Rose Stand"],
+    [13, "Oak Stand"],
+    [14, "Bell Stand"]
+   ],
+   "Concert": [
+    [51, "2026-05-10", 2],
+    [52, "2026-05-24", 1],
+    [53, "2026-06-07", 4],
+    [54, "2026-07-19", 3],
+    [55, "2026-08-02", 12],
+    [56, "2026-08-30", 11]
+   ]
+  }
+}

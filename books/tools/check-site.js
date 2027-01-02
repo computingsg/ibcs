@@ -563,8 +563,9 @@ function inBooklet(where, d) {
   if (its.length !== 1) fail(where + ': it is in ' + its.length + ' booklets of the index');
   if (d.at[1] > its[0].pages) fail(where + ': page ' + d.at[1] + ' of a booklet of ' + its[0].pages + ' pages');
 }
-const scope = /<p class="scope">(\d+) of the (\d+) units of the course are here, with (\d+) problem sets/.exec(landingPage), ready = [index.open.length, index.flats.length, (index.parties || []).length];
-if (!scope || !same(scope.slice(1).map(Number), ready)) fail('the landing page says "' + (scope ? scope[0].replace(/<[^>]*>/, '') : 'nothing') + '" of what is ready, and ' + ready[0] + ' of ' + ready[1] + ' units and ' + ready[2] + ' problem sets are open');
+// "All 112 units of the course are here, with 25 problem sets", or "95 of the 112 units of the course are here, with 21 problem sets"
+const scope = /<p class="scope">(?:(\d+) of the|All) (\d+) units of the course are here, with (\d+) problem sets/.exec(landingPage), ready = [index.open.length, index.flats.length, (index.parties || []).length];
+if (!scope || !same([+(scope[1] || scope[2]), +scope[2], +scope[3]], ready)) fail('the landing page says "' + (scope ? scope[0].replace(/<[^>]*>/, '') : 'nothing') + '" of what is ready, and ' + ready[0] + ' of ' + ready[1] + ' units and ' + ready[2] + ' problem sets are open');
 
 // ---------- 2. the units ----------
 for (const o of index.open) {
@@ -855,6 +856,27 @@ if (fs.existsSync(path.join(books, 'code', 'tree_model.py'))) {
   });
   if (SIMS.rack(rack.map((x, i) => i ? x : rack[1])).same) fail('site/sims.js: a strip that is there twice was taken for an order of the seven strips');
   console.log(`site/sims.js grows the trees of B4.1.4 as code/tree_model.py does: ${model.length} orders of some or all of the seven strips`);
+}
+
+// Five numbers of the learner's own at door 3 of flat A4.3.1: the page says the slope of the computer's line through them, and
+// takes them when it is 0. code/straight_line.py, which the lines of the page come from, finds the same slopes.
+if (fs.existsSync(path.join(books, 'code', 'straight_line.py')) && fs.existsSync(path.join(books, 'typeset', 'gen', 'a4-0301.json'))) {
+  const sleep = read('typeset/gen/a4-0301.json').sleep;
+  if (!same(SIMS.line.awake, sleep)) fail('site/sims.js: the nights at door 3 are not those of the page of A4.3.1');
+  let s5 = 20270102;
+  const r5 = n => { s5 = (s5 * 1103515245 + 12345) % 2147483648; return Math.floor(s5 / 2147483648 * n); };
+  const rows = [sleep.times].concat(Array.from({ length: 600 }, (x, i) => Array.from({ length: 5 }, () => r5(i % 2 ? 4 : 30) - (i % 3 ? 0 : 2))));
+  const code = 'import json, sys\nsys.path.insert(0, sys.argv[1])\nimport straight_line as s\nd, rows = json.load(sys.stdin)\nprint(json.dumps([float(s.best_line(d, r)[0]) for r in rows]))\n';
+  let model;
+  try { model = JSON.parse(execFileSync('python3', ['-c', code, path.join(books, 'code')], { input: JSON.stringify([sleep.degrees, rows]), encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] })); }
+  catch (e) { fail('code/straight_line.py: ' + String(e.stderr || e.message).trim().split('\n').pop()); }
+  rows.forEach((row, i) => {
+    const own = SIMS.level(row), other = new Set(row).size > 1 && !same(row, sleep.times);
+    if (Math.abs(SIMS.line.slope(sleep.degrees, row) - model[i]) > 1e-9 || own.level !== (model[i] === 0) || own.other !== other) fail('site/sims.js: the numbers ' + row.join(', ') + ' give the slope ' + model[i] + ', and the page says: ' + own.says);
+  });
+  const level = model.filter(m => m === 0).length;
+  if (level < 10 || SIMS.level([2, 2, 2, 2, 2]).other) fail('site/sims.js: too few rows with slope 0 were tried, or a row of five equal numbers was taken');
+  console.log(`site/sims.js finds the slopes of A4.3.1 as code/straight_line.py does: ${rows.length} rows of five numbers, ${level} of them with slope 0`);
 }
 
 // The flowcharts of flat B1.1.4 are data. code/flowchart_model.py walked them for the pages, and site/chart.js walks them

@@ -1,0 +1,35 @@
+{
+ "about": "The bunks of a dormitory in the mountains, for the fresh questions of A3.3.3. Invented. print = the rows that the site shows, second = other rows with which a typed answer is run once more. No answers.",
+ "create": [
+  "CREATE TABLE Bunk (\n  bunk_no INTEGER PRIMARY KEY,\n  room INTEGER NOT NULL,\n  place VARCHAR(6) NOT NULL,\n  state VARCHAR(6) NOT NULL\n);"
+ ],
+ "cols": {
+   "Bunk": ["bunk_no", "room", "place", "state"]
+  },
+ "print": {
+   "Bunk": [
+    [11, 1, "top", "good"],
+    [12, 1, "bottom", "creaks"],
+    [14, 2, "top", "good"],
+    [15, 2, "bottom", "good"],
+    [17, 3, "top", "creaks"],
+    [18, 3, "bottom", "good"]
+   ]
+  },
+ "second": {
+   "Bunk": [
+    [11, 1, "top", "good"],
+    [12, 1, "bottom", "creaks"],
+    [14, 2, "top", "good"],
+    [15, 2, "bottom", "good"],
+    [17, 3, "top", "creaks"],
+    [18, 3, "bottom", "good"],
+    [41, 1, "top", "good"],
+    [42, 1, "bottom", "creaks"],
+    [44, 2, "top", "good"],
+    [45, 2, "bottom", "good"],
+    [47, 3, "top", "creaks"],
+    [48, 3, "bottom", "good"]
+   ]
+  }
+}

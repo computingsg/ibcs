@@ -384,7 +384,7 @@
           P('At a quilt show, each quilt hangs in one of three halls. Its maker belongs to a club. Widths are in centimetres, and what a quilt is worth is in dollars.'),
           DB([rowsOf('Quilt', ['_quilt_id', 'title', 'maker_id*', 'hall', 'width', 'worth'], QUILTS), rowsOf('Maker', ['_maker_id', 'club', 'age'], MAKERS)]),
           P('**The job:** ' + job.who + (/^The (visitors|guards|people)/.test(job.who) ? ' need' : ' needs') + ' a list of ' + (test ? 'the quilts ' + test.say : 'all quilts') + ': for each of them ' + and(job.cols.map(function (c) { return QCOLS[c]; })) + ', in this order. ' + job.hide + ' must not reach them.'),
-          TYPED(it.two.map(typed), 'For (b): two lines, each typed on its own')
+          TYPED(it.two.map(typed), 'Two lines for later, each typed on its own')
         ],
         parts: [
           part('Write the view ' + job.v + ' for this job.', [[K.SQL('your SQL', lines, { db: 'quilts', kind: 'view', start: ['CREATE VIEW ' + job.v + ' AS'],

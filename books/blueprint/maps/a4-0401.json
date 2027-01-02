@@ -12,17 +12,17 @@
   "A4.1.1"
  ],
  "goals": [
-  "work out, in plain counts, how many people a machine accuses wrongly",
+  "count how many people a machine accuses wrongly",
   "say who is hurt by each kind of mistake",
-  "find where unfairness gets in: what the program learned from, and which columns it uses",
-  "say who answers for a machine’s decision, and what a person needs in order to object",
+  "find where unfairness gets in: the examples, or the columns",
+  "say who answers for it, and what a person needs to object",
   "discuss a use of machine learning with both sides and a judgement"
  ],
  "can": [
-  "count the letters that are wrong",
-  "say who is missing in the data",
+  "count the wrong letters",
+  "say who is missing",
   "say who answers for it",
-  "write a letter that one can object to"
+  "write a fair letter"
  ],
  "shown_as": [
   "a table of counts",
@@ -35,7 +35,7 @@
    "q": 1,
    "landing": 1,
    "form": "Predict",
-   "dial": "how common the sound is",
+   "dial": "what comes in: how many people",
    "keeps": "right 9 times in 10",
    "marks": 5,
    "setting": "three months in which a half, a twentieth and a hundredth of the sounds come from people"
@@ -84,16 +84,16 @@
    "dial": "what the letter says",
    "keeps": "the same knock on Friday",
    "marks": 5,
-   "setting": "the letter to the flat above, written again"
+   "setting": "the letter of the box, written again by two people"
   },
   {
    "q": 7,
    "landing": 3,
    "form": "Can or not?",
    "dial": "which column counts",
-   "keeps": "a mark that people believe",
+   "keeps": "a score that people believe",
    "marks": 5,
-   "setting": "a tax office that gave every family a mark for risk, and the column nationality"
+   "setting": "a tax office that gave every claim a risk score, and the column nationality"
   },
   {
    "q": 8,
@@ -144,12 +144,6 @@
    "form": "Can or not?",
    "marks": 3,
    "setting": "an airline whose chat helper promised money back"
-  },
-  {
-   "door": 6,
-   "form": "Why like that?",
-   "marks": 2,
-   "setting": "the first letter lies on your own mat"
   },
   {
    "door": 10,
@@ -244,55 +238,60 @@
   "the way from a sound to a letter in four steps, two of them struck out",
   "the Auntie asks the box why, and gets two kinds of answer",
   "a program that learned the sounds of three homes in another country, hung up in Blk 31",
-  "the letter to the flat above, written again",
-  "a tax office that gave every family a mark for risk, and the column nationality",
+  "the letter of the box, written again by two people",
+  "a tax office that gave every claim a risk score, and the column nationality",
   "a chat about good food, and a filter that learned its words far away",
   "a crocodile between the sandcastles that a machine drew",
   "a picture for the signboard of a noodle stall",
   "a program that says whether a machine wrote an essay",
   "a till without a cashier, and a boy with his own water bottle",
   "an airline whose chat helper promised money back",
-  "the first letter lies on your own mat",
   "two answers about a program that hands out camp sites",
   "a friend who plays a box with only two words"
  ],
- "built_on_the_site": "Lesson A4.4.1 on the site has a program that hires, ten cards with issues, a debate on deleting posts by machine, false news, and a list of ways to reduce bias. The flat repeats none of them. It starts with a letter that accuses somebody and counts, in whole sounds, how many such letters go to people who did nothing. It changes how common the sound is, asks who is hurt by each kind of mistake, takes two steps out of the way to a letter, and has the learner write the letter again. Then the same four questions, who is missing, who sees it, who can object and who answers for it, go to a tax office, a food chat, a false picture, a signboard and a college.",
+ "built_on_the_site": "Lesson A4.4.1 on the site has a program that hires, ten cards with issues, a debate on deleting posts by machine, false news, and a list of ways to reduce bias. The flat repeats none of them. It starts with a letter that accuses somebody and counts, in whole sounds, how many such letters go to people who did nothing. It changes the month, asks who is hurt by each kind of mistake, takes two steps out of the way to a letter, and has the learner write the letter again. Then the same four questions, who is missing, who sees it, who can object and who answers for it, go to a tax office, a food chat, a false picture, a signboard and a college.",
  "facts": [
   {
-   "claim": "A program learned to name noises between floors in three homes in South Korea, and was right about 95 times in 100 with sounds of its own kinds.",
-   "source": "Study on noise between floors, PMC7755197",
+   "claim": "A team in South Korea taught a program to name noises between two floors with recordings from three homes. It was right about 95 times in 100 with sounds of its own kinds, and it was not tried in another building.",
+   "source": "Inter-floor noise classification using convolutional neural network, PLoS ONE (2020)",
    "seen_at": "2027-01-02",
    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7755197/"
   },
   {
-   "claim": "From 2013 a tax office used a program in which not having the country’s nationality gave a higher mark for risk. Tens of thousands of parents were accused wrongly, and the person who checked got no reason for the mark.",
-   "source": "Amnesty International (2021)",
+   "claim": "From 2013 a tax office used a program in which not having the nationality of the country gave a higher risk score. Tens of thousands of parents were accused wrongly, and the clerk who looked at a case was not told why the score was high.",
+   "source": "Amnesty International on a programme for child care benefits (2021)",
    "seen_at": "2027-01-02",
    "url": "https://www.amnesty.org/en/latest/news/2021/10/xenophobic-machines-dutch-child-benefit-scandal/"
   },
   {
-   "claim": "Drawing 1,000 pictures took 2.9 kWh on average; a phone charge is counted as 0.022 kWh.",
-   "source": "Power Hungry Processing (2024)",
+   "claim": "Drawing 1,000 pictures took 2.9 kWh on average, and a phone charge is counted as 0.022 kWh.",
+   "source": "Power Hungry Processing, version of 15 October 2024",
    "seen_at": "2027-01-02",
    "url": "https://arxiv.org/pdf/2311.16863"
   },
   {
-   "claim": "In Singapore works may be copied for computational data analysis, also to train AI, if they were accessed lawfully.",
-   "source": "Intellectual Property Office of Singapore, on section 244 of the Copyright Act 2021",
+   "claim": "In Singapore works may be copied for computational data analysis, which covers the training of AI, if the access to them was lawful. From 26 August to 5 November 2026 the Ministry of Law asked the public whether this is clear enough.",
+   "source": "Intellectual Property Office of Singapore on section 244 of the Copyright Act 2021",
    "seen_at": "2027-01-02",
    "url": "https://isomer-user-content.by.gov.sg/61/7709dff4-3cdd-438d-b767-df5155aa943d/How%20does%20Singapore%20law%20treat%20the%20use%20of%20copyright%20works%20for%20AI%20training.pdf"
   },
   {
-   "claim": "The chat helper of an airline promised a passenger money back after the flight, and the airline said that it could not be held liable for the helper’s words (2024).",
-   "source": "The Register (2024)",
+   "claim": "The chat helper of an airline told a passenger that money could be asked back after the flight. The page with the rules said no, and the airline said that it could not be held liable for what its helper had said.",
+   "source": "Civil Resolution Tribunal of British Columbia, Moffatt v. Air Canada (2024)",
    "seen_at": "2027-01-02",
-   "url": "https://www.theregister.com/2024/02/15/air_canada_chatbot_fine/"
+   "url": "https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do"
   },
   {
-   "claim": "Seven programs that look for machine-written text called, on average, 61% of 91 essays by people who had written English for a test a machine’s, and were nearly perfect on 88 essays by American pupils.",
+   "claim": "Seven programs that look for machine-written text called, on average, 61% of 91 essays by people who had written English for a test a machine’s. On 88 essays by pupils in the United States they were nearly perfect.",
    "source": "GPT detectors are biased against non-native English writers (2023)",
    "seen_at": "2027-01-02",
    "url": "https://arxiv.org/html/2304.02819v3"
+  },
+  {
+   "claim": "In Singapore officers hang up sensors for noise only if whoever lives there agrees. The sensors give direction, time and strength, and officers cannot listen to a raw recording.",
+   "source": "Ministry of Law on disputes between neighbours (12 August 2024)",
+   "seen_at": "2027-01-02",
+   "url": "https://mlaw.gov.sg/building-more-gracious-and-harmonious-communities-effective-resolution-of-neighbour-disputes"
   }
  ]
 }

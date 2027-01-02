@@ -1,0 +1,2646 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A4.3.6",
+ "door": "A4-0306",
+ "block": "A4",
+ "floor": 3,
+ "flat": 6,
+ "title": "Reinforcement learning",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  34,
+  39
+ ],
+ "goals": [
+  "name agent, environment, state, action, reward and policy in a new case",
+  "trace how the value of an action grows from run to run",
+  "weigh exploration against exploitation, with what each of them costs",
+  "find out what a reward really pays for, and repair it",
+  "say where an agent may learn by trying, and where it may not"
+ ],
+ "can": [
+  "name the six parts",
+  "follow how a value grows",
+  "weigh trying against using",
+  "repair a reward"
+ ],
+ "marks": {
+  "stairs": 61,
+  "doors": 9,
+  "letters": 3,
+  "flat": 73
+ },
+ "next": "A4.3.7",
+ "agak": [
+  {
+   "say": "Three tilts, and only the last one is paid",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "good after one run",
+       "o": [
+        "one",
+        "all three"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      },
+      {
+       "k": "pick",
+       "l": "the first tilt counts as good after run",
+       "o": [
+        "1",
+        "3",
+        "10"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "After run 1 only the last tilt is worth more than 0. The news of the points walks back by one tilt in every run."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Why 8 and not 16",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "**It moves only half of the way** from 0 to 16. The learning rate is a half."
+    }
+   ]
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Predict",
+   "marks": 5,
+   "page": 35,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The second robot",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "run 1, tilt 3",
+         "a": 100,
+         "t": [
+          {
+           "v": 50,
+           "say": "Run 1, tilt 3: this robot goes the whole way, and not half of it."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "run 2, tilt 2",
+         "a": 80,
+         "t": [
+          {
+           "v": 40,
+           "say": "Run 2, tilt 2: this robot goes the whole way, and not half of it."
+          },
+          {
+           "v": 100,
+           "say": "Run 2, tilt 2: points that come later count less."
+          },
+          {
+           "v": 0,
+           "say": "Run 2, tilt 2: what is the next tilt worth after run 1?"
+          },
+          {
+           "v": 20,
+           "say": "Run 2, tilt 2: that is the first robot."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "run 2, tilt 3",
+         "a": 100,
+         "t": [
+          {
+           "v": 75,
+           "say": "Run 2, tilt 3: this robot goes the whole way, and not half of it."
+          },
+          {
+           "v": 200,
+           "say": "Run 2, tilt 3: the value moves towards what the tilt brings. It does not add up."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "run 3, tilt 1",
+         "a": 64,
+         "t": [
+          {
+           "v": 32,
+           "say": "Run 3, tilt 1: this robot goes the whole way, and not half of it."
+          },
+          {
+           "v": 8,
+           "say": "Run 3, tilt 1: that is the first robot."
+          },
+          {
+           "v": 80,
+           "say": "Run 3, tilt 1: points that come later count less."
+          },
+          {
+           "v": 0,
+           "say": "Run 3, tilt 1: what is the next tilt worth after run 2?"
+          },
+          {
+           "v": 51.2,
+           "say": "Run 3, tilt 1: the 4/5 was taken once too often."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "run 3, tilt 2",
+         "a": 80,
+         "t": [
+          {
+           "v": 40,
+           "say": "Run 3, tilt 2: this robot goes the whole way, and not half of it."
+          },
+          {
+           "v": 60,
+           "say": "Run 3, tilt 2: this robot goes the whole way, and not half of it."
+          },
+          {
+           "v": 100,
+           "say": "Run 3, tilt 2: points that come later count less."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "run 3, tilt 3",
+         "a": 100,
+         "t": [
+          {
+           "v": 87.5,
+           "say": "Run 3, tilt 3: this robot goes the whole way, and not half of it."
+          },
+          {
+           "v": 300,
+           "say": "Run 3, tilt 3: the value moves towards what the tilt brings. It does not add up."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the second robot",
+        "tilt 1",
+        "tilt 2",
+        "tilt 3"
+       ],
+       "rows": [
+        [
+         "run 1",
+         "0",
+         "0",
+         "100"
+        ],
+        [
+         "run 2",
+         "0",
+         "80",
+         "100"
+        ],
+        [
+         "run 3",
+         "64",
+         "80",
+         "100"
+        ]
+       ],
+       "cap": "4/5 of 100 is 80, and 4/5 of 80 is 64"
+      }
+     ],
+     "rule": "One mark for each run."
+    },
+    {
+     "say": "A draught in run 4",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "first robot",
+         "a": 43.75,
+         "t": [
+          {
+           "v": 43.8,
+           "say": "First robot: nearly. Write all the digits."
+          },
+          {
+           "v": 44,
+           "say": "First robot: nearly. Write all the digits."
+          },
+          {
+           "v": 50,
+           "say": "First robot: what was tilt 3 worth before run 4? Look at the last row of its table."
+          },
+          {
+           "v": 93.75,
+           "say": "First robot: what did the last tilt bring this time?"
+          },
+          {
+           "v": 87.5,
+           "say": "First robot: that was before run 4."
+          },
+          {
+           "v": 0,
+           "say": "First robot: how far does a value of this robot move?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "second robot",
+         "a": 0,
+         "t": [
+          {
+           "v": 50,
+           "say": "Second robot: this robot goes the whole way, and not half of it."
+          },
+          {
+           "v": 100,
+           "say": "Second robot: what did the last tilt bring this time?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The first robot goes half of the way from 87.5 to 0. The second one goes the whole way, and forgets three good runs at once."
+    },
+    {
+     "say": "A room with draughts",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**One piece of bad luck** takes only half of what it has learned. The second robot takes the last run for the whole truth.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the robot",
+         "o": [
+          "the first",
+          "the second"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Look at (b) again. How much of what it had learned does each robot still know?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the learning rate",
+   "keeps": "three tilts, 100 points, 4/5"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 35,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Run 4",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "tilt 1",
+         "a": 20,
+         "t": [
+          {
+           "v": 32,
+           "say": "Tilt 1: that is the number it moves towards. How far does it go?"
+          },
+          {
+           "v": 16,
+           "say": "Tilt 1: where does it start from this time?"
+          },
+          {
+           "v": 24,
+           "say": "Tilt 1: points that come later count less."
+          },
+          {
+           "v": 26,
+           "say": "Tilt 1: take the value that tilt 2 had before this run."
+          },
+          {
+           "v": 64,
+           "say": "Tilt 1: this is the first robot."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "tilt 2",
+         "a": 55,
+         "t": [
+          {
+           "v": 70,
+           "say": "Tilt 2: that is the number it moves towards. How far does it go?"
+          },
+          {
+           "v": 35,
+           "say": "Tilt 2: where does it start from this time?"
+          },
+          {
+           "v": 63.75,
+           "say": "Tilt 2: points that come later count less."
+          },
+          {
+           "v": 57.5,
+           "say": "Tilt 2: take the value that tilt 3 had before this run."
+          },
+          {
+           "v": 80,
+           "say": "Tilt 2: this is the first robot."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "tilt 3",
+         "a": 93.75,
+         "t": [
+          {
+           "v": 93.8,
+           "say": "Tilt 3: nearly. Write all the digits."
+          },
+          {
+           "v": 94,
+           "say": "Tilt 3: nearly. Write all the digits."
+          },
+          {
+           "v": 100,
+           "say": "Tilt 3: that is the number it moves towards. How far does it go?"
+          },
+          {
+           "v": 50,
+           "say": "Tilt 3: where does it start from this time?"
+          },
+          {
+           "v": 87.5,
+           "say": "Tilt 3: that was before run 4."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Tilt 1: 4/5 of 40 is 32. Half of the way from 8 to 32 is 20. Tilt 2: 4/5 of 87.5 is 70. Half of the way from 40 to 70 is 55. Tilt 3: half of the way from 87.5 to 100 is 93.75."
+    },
+    {
+     "say": "The very first tilt",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after run",
+         "a": 8,
+         "t": [
+          {
+           "v": 3,
+           "say": "Three tilts are only the end of the way. How many does the whole way have?"
+          },
+          {
+           "v": 1,
+           "say": "In run 1 only one tilt gets a value. Which one?"
+          },
+          {
+           "v": 4,
+           "say": "How many tilts does the whole way have?"
+          },
+          {
+           "v": 7,
+           "say": "Count the tilts of the marked way once more."
+          },
+          {
+           "v": 9,
+           "say": "Count the tilts of the marked way once more."
+          },
+          {
+           "v": 100,
+           "say": "Nothing has to be added up. In which run does the news reach the first tilt?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The news walks one tilt back in every run. The marked way has 8 tilts, so it reaches the first one in run 8."
+    }
+   ],
+   "tag": "one run more",
+   "keeps": "half of the way, 100 points, 4/5"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Translate",
+   "marks": 6,
+   "page": 35,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Three numbers",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "row 2, column 5",
+         "a": 100,
+         "t": [
+          {
+           "v": 50,
+           "say": "Row 2, column 5: that is after one run. Here are very many."
+          },
+          {
+           "v": 80,
+           "say": "Row 2, column 5: count the tilts from this square to the goal."
+          },
+          {
+           "v": 64,
+           "say": "Row 2, column 5: count the tilts from this square to the goal."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "row 1, column 5",
+         "a": 80,
+         "t": [
+          {
+           "v": 100,
+           "say": "Row 1, column 5: count the tilts from this square to the goal."
+          },
+          {
+           "v": 64,
+           "say": "Row 1, column 5: count the tilts from this square to the goal."
+          },
+          {
+           "v": 40,
+           "say": "Row 1, column 5: here the values hardly move any more, so nothing is halved."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "row 1, column 4",
+         "a": 64,
+         "t": [
+          {
+           "v": 80,
+           "say": "Row 1, column 4: count the tilts from this square to the goal."
+          },
+          {
+           "v": 51,
+           "say": "Row 1, column 4: count the tilts from this square to the goal."
+          },
+          {
+           "v": 60,
+           "say": "Row 1, column 4: take 4/5 of the next number, and not 20 less."
+          },
+          {
+           "v": 100,
+           "say": "Row 1, column 4: count the tilts from this square to the goal."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The last tilt brings 100. One tilt earlier it is 4/5 of this, and one more 4/5 of that. To check: 4/5 of 64 is 51.2, and the next square shows 51.",
+     "rule": "One mark for the two in column 5, one for the one in column 4.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Four arrows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "row 2, column 1",
+         "o": [
+          "up",
+          "right",
+          "down",
+          "left"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 2, column 1: which neighbour has the largest number?"
+          },
+          {
+           "v": 2,
+           "say": "Row 2, column 1: which neighbour has the largest number?"
+          },
+          {
+           "v": 3,
+           "say": "Row 2, column 1: which neighbour has the largest number?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 1, column 1",
+         "o": [
+          "up",
+          "right",
+          "down",
+          "left"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 1, column 1: which neighbour has the largest number?"
+          },
+          {
+           "v": 2,
+           "say": "Row 1, column 1: which neighbour has the largest number?"
+          },
+          {
+           "v": 3,
+           "say": "Row 1, column 1: which neighbour has the largest number?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "row 1, column 3",
+         "o": [
+          "up",
+          "right",
+          "down",
+          "left"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 1, column 3: which neighbour has the largest number?"
+          },
+          {
+           "v": 2,
+           "say": "Row 1, column 3: which neighbour has the largest number?"
+          },
+          {
+           "v": 3,
+           "say": "Row 1, column 3: which neighbour has the largest number?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 3, column 2",
+         "o": [
+          "up",
+          "right",
+          "down",
+          "left"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 3, column 2: which neighbour has the largest number? A hole has none, and the wall lets nothing through."
+          },
+          {
+           "v": 1,
+           "say": "Row 3, column 2: which neighbour has the largest number? A hole has none, and the wall lets nothing through."
+          },
+          {
+           "v": 2,
+           "say": "Row 3, column 2: which neighbour has the largest number? A hole has none, and the wall lets nothing through."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "nn",
+       "items": [
+        {
+         "p": "tray",
+         "rows": [
+          ".....",
+          ".o#o.",
+          "S.#.G"
+         ],
+         "index": true,
+         "u": 13,
+         "values": [
+          [
+           33,
+           41,
+           51,
+           64,
+           80
+          ],
+          [
+           26,
+           null,
+           null,
+           null,
+           100
+          ],
+          [
+           21,
+           17,
+           null,
+           null,
+           null
+          ]
+         ],
+         "cap": "The best way from every square",
+         "arrows": [
+          [
+           "E",
+           null,
+           "E",
+           null,
+           null
+          ],
+          [
+           "N",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           null,
+           "W",
+           null,
+           null,
+           null
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for the two arrows in column 1, one for the other two.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The square in row 3, column 2",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The wall** is in the way, and above the square is a hole. The only way to the goal leads back over the start."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "All the arrows together",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "their name",
+         "a": [
+          "policy",
+          "thepolicy",
+          "apolicy",
+          "policies"
+         ],
+         "d": "the policy",
+         "t": [
+          {
+           "v": "agent",
+           "say": "Look at the six words. Which one says what to do in every state?"
+          },
+          {
+           "v": "environment",
+           "say": "Look at the six words. Which one says what to do in every state?"
+          },
+          {
+           "v": "state",
+           "say": "Look at the six words. Which one says what to do in every state?"
+          },
+          {
+           "v": "states",
+           "say": "Look at the six words. Which one says what to do in every state?"
+          },
+          {
+           "v": "action",
+           "say": "Look at the six words. Which one says what to do in every state?"
+          },
+          {
+           "v": "actions",
+           "say": "Look at the six words. Which one says what to do in every state?"
+          },
+          {
+           "v": "reward",
+           "say": "Look at the six words. Which one says what to do in every state?"
+          },
+          {
+           "v": "rewards",
+           "say": "Look at the six words. Which one says what to do in every state?"
+          },
+          {
+           "v": "value",
+           "say": "The values are the numbers. What do they tell the robot to do?"
+          },
+          {
+           "v": "values",
+           "say": "The values are the numbers. What do they tell the robot to do?"
+          },
+          {
+           "v": "path",
+           "say": "There is an arrow in every square, and not only along one way. Look at the six words."
+          },
+          {
+           "v": "thepath",
+           "say": "There is an arrow in every square, and not only along one way. Look at the six words."
+          },
+          {
+           "v": "way",
+           "say": "There is an arrow in every square, and not only along one way. Look at the six words."
+          },
+          {
+           "v": "theway",
+           "say": "There is an arrow in every square, and not only along one way. Look at the six words."
+          },
+          {
+           "v": "route",
+           "say": "There is an arrow in every square, and not only along one way. Look at the six words."
+          },
+          {
+           "v": "themarkedway",
+           "say": "There is an arrow in every square, and not only along one way. Look at the six words."
+          },
+          {
+           "v": "markedway",
+           "say": "There is an arrow in every square, and not only along one way. Look at the six words."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "from numbers to arrows",
+   "keeps": "the tray, 100 points, 4/5"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 5,
+   "page": 36,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The points of a run",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the marked way",
+         "a": 92,
+         "t": [
+          {
+           "v": 100,
+           "say": "The marked way: every tilt costs a point now."
+          },
+          {
+           "v": 91,
+           "say": "The marked way: count its tilts once more."
+          },
+          {
+           "v": 93,
+           "say": "The marked way: count its tilts once more."
+          },
+          {
+           "v": 108,
+           "say": "The marked way: a tilt costs a point. It does not bring one."
+          },
+          {
+           "v": 8,
+           "say": "The marked way: and the goal?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the hop",
+         "a": 97,
+         "t": [
+          {
+           "v": 100,
+           "say": "The hop: every tilt costs a point now."
+          },
+          {
+           "v": 98,
+           "say": "The hop: count its tilts once more."
+          },
+          {
+           "v": 96,
+           "say": "The hop: count its tilts once more."
+          },
+          {
+           "v": 103,
+           "say": "The hop: a tilt costs a point. It does not bring one."
+          },
+          {
+           "v": 99,
+           "say": "The hop: how many tilts lead from the start to the goal on this way?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "8 tilts cost 8 points, 3 tilts cost 3.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Why it hops",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**It looks for the most points**, and 97 is more than 92. Nothing in the points says that the wall counts."
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The smallest fine",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "points",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "With this fine, what does each of the two bring?"
+          },
+          {
+           "v": 4,
+           "say": "With this fine, what does each of the two bring?"
+          },
+          {
+           "v": 3,
+           "say": "With this fine, what does each of the two bring?"
+          },
+          {
+           "v": 1,
+           "say": "With this fine, what does each of the two bring?"
+          },
+          {
+           "v": 7,
+           "say": "That works. Is there a smaller one that works too?"
+          },
+          {
+           "v": 10,
+           "say": "That works. Is there a smaller one that works too?"
+          },
+          {
+           "v": 8,
+           "say": "That works. Is there a smaller one that works too?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "With 5 both ways bring 92. With 6 the hop brings 91.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Without a fine",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Change the tray or the points**, so that the hop no longer pays: a higher wall, a lid of glass over the tray, or 0 points for a run that leaves the marked way."
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "every step costs a point",
+   "keeps": "the tray, 100 at the goal"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 36,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The marked way",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "points",
+         "a": 108,
+         "t": [
+          {
+           "v": 92,
+           "say": "Every tilt brings a point now. It does not cost one."
+          },
+          {
+           "v": 100,
+           "say": "And the points for the tilts?"
+          },
+          {
+           "v": 8,
+           "say": "And the points for the goal?"
+          },
+          {
+           "v": 107,
+           "say": "Count the tilts of the marked way once more."
+          },
+          {
+           "v": 109,
+           "say": "Count the tilts of the marked way once more."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The 8 tilts bring 8, and the goal brings 100."
+    },
+    {
+     "say": "To and fro",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "points",
+         "a": 500,
+         "t": [
+          {
+           "v": 600,
+           "say": "Does the marble ever reach the goal?"
+          },
+          {
+           "v": 100,
+           "say": "Does the marble ever reach the goal?"
+          },
+          {
+           "v": 1,
+           "say": "That is one tilt. How many are there before the run is stopped?"
+          },
+          {
+           "v": 2,
+           "say": "That is once to and fro. How many tilts are there before the run is stopped?"
+          },
+          {
+           "v": 250,
+           "say": "To is one tilt, and fro is another one."
+          },
+          {
+           "v": 1000,
+           "say": "How much does one tilt bring?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The run is stopped after 500 tilts, and each of them brings 1 point."
+    },
+    {
+     "say": "Too stupid for the game",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The robot does exactly** what brings the most points.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "is she right",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Put your answers to (a) and (b) side by side. What is the robot looking for?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The points are wrong.** They pay for rolling and not for arriving."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "a minus that has become a plus",
+   "keeps": "the tray, 100 at the goal",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Compare",
+   "marks": 6,
+   "page": 36,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Way 1",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "night 4 in the",
+         "o": [
+          "hall",
+          "bathroom",
+          "bedroom"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The room with the highest mean so far. Only the nights in a frame have been counted."
+          },
+          {
+           "v": 2,
+           "say": "The room with the highest mean so far. Only the nights in a frame have been counted."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "knocks in all",
+         "a": 42,
+         "t": [
+          {
+           "v": 35,
+           "say": "Did you add the first three nights too?"
+          },
+          {
+           "v": 48,
+           "say": "In the first three nights the box hung in three rooms."
+          },
+          {
+           "v": 84,
+           "say": "Kaypoh does not see the whole table. Where does it hang from night 4 on?"
+          },
+          {
+           "v": 39,
+           "say": "Did you add night 4 too?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The means are 4, 2 and 1. Nights 4 to 12 in the hall bring 35, and the first three nights 7."
+    },
+    {
+     "say": "Way 2",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "mean in the hall",
+         "a": 3.5,
+         "t": [
+          {
+           "v": 4,
+           "say": "Hall: the box has hung there on two nights by now."
+          },
+          {
+           "v": 7,
+           "say": "Hall: that is the sum of two nights."
+          },
+          {
+           "v": 3,
+           "say": "Hall: that is night 4 alone."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "mean in the bathroom",
+         "a": 5.5,
+         "t": [
+          {
+           "v": 9,
+           "say": "Bathroom: that is night 5 alone."
+          },
+          {
+           "v": 11,
+           "say": "Bathroom: that is the sum of two nights."
+          },
+          {
+           "v": 2,
+           "say": "Bathroom: that was before night 5."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "mean in the bedroom",
+         "a": 1,
+         "t": [
+          {
+           "v": 0.5,
+           "say": "Bedroom: how many nights has the box hung there?"
+          },
+          {
+           "v": 0,
+           "say": "Bedroom: the night in the frame."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "night 6 in the",
+         "o": [
+          "hall",
+          "bathroom",
+          "bedroom"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Night 6: which mean is the highest now?"
+          },
+          {
+           "v": 2,
+           "say": "Night 6: which mean is the highest now?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Hall: (4 + 3) ÷ 2. Bathroom: (2 + 9) ÷ 2.",
+     "rule": "One mark for the three means, one for the room."
+    },
+    {
+     "say": "Night 9",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What it cost:** the bathroom would have brought 7 knocks that night, and the bedroom brought 1.",
+       "f": [
+        {
+         "k": "num",
+         "l": "knocks lost",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "The bedroom brought something, too."
+          },
+          {
+           "v": 1,
+           "say": "That is what the bedroom brought. What would the best room have brought?"
+          },
+          {
+           "v": 3,
+           "say": "Compare with the room in which the box would have hung otherwise."
+          },
+          {
+           "v": 4,
+           "say": "Compare with the room in which the box would have hung otherwise."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**One night says little** about a room. The bathroom, too, had looked bad after its first night."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "two more tries",
+   "keeps": "one box, three rooms"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 5,
+   "page": 37,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Six words",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "how high, and how much tea",
+         "o": [
+          "agent",
+          "environment",
+          "state",
+          "action",
+          "reward",
+          "policy"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How high, and how much tea: does this say what the arm does, or how things stand?"
+          },
+          {
+           "v": 1,
+           "say": "How high, and how much tea: does this say what the arm does, or how things stand?"
+          },
+          {
+           "v": 3,
+           "say": "How high, and how much tea: does this say what the arm does, or how things stand?"
+          },
+          {
+           "v": 4,
+           "say": "How high, and how much tea: does this say what the arm does, or how things stand?"
+          },
+          {
+           "v": 5,
+           "say": "How high, and how much tea: does this say what the arm does, or how things stand?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "lift, lower or tilt",
+         "o": [
+          "agent",
+          "environment",
+          "state",
+          "action",
+          "reward",
+          "policy"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Lift, lower or tilt: the arm chooses one of these, again and again."
+          },
+          {
+           "v": 1,
+           "say": "Lift, lower or tilt: the arm chooses one of these, again and again."
+          },
+          {
+           "v": 2,
+           "say": "Lift, lower or tilt: the arm chooses one of these, again and again."
+          },
+          {
+           "v": 4,
+           "say": "Lift, lower or tilt: the arm chooses one of these, again and again."
+          },
+          {
+           "v": 5,
+           "say": "Lift, lower or tilt: the arm chooses one of these, again and again."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "cups, tea, air and floor",
+         "o": [
+          "agent",
+          "environment",
+          "state",
+          "action",
+          "reward",
+          "policy"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Cups, tea, air and floor: is this a part of the program, or is it around it?"
+          },
+          {
+           "v": 2,
+           "say": "Cups, tea, air and floor: is this a part of the program, or is it around it?"
+          },
+          {
+           "v": 3,
+           "say": "Cups, tea, air and floor: is this a part of the program, or is it around it?"
+          },
+          {
+           "v": 4,
+           "say": "Cups, tea, air and floor: is this a part of the program, or is it around it?"
+          },
+          {
+           "v": 5,
+           "say": "Cups, tea, air and floor: is this a part of the program, or is it around it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "foam, and tea on the floor",
+         "o": [
+          "agent",
+          "environment",
+          "state",
+          "action",
+          "reward",
+          "policy"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Foam, and tea on the floor: what does the program get after it has poured?"
+          },
+          {
+           "v": 1,
+           "say": "Foam, and tea on the floor: what does the program get after it has poured?"
+          },
+          {
+           "v": 2,
+           "say": "Foam, and tea on the floor: what does the program get after it has poured?"
+          },
+          {
+           "v": 3,
+           "say": "Foam, and tea on the floor: what does the program get after it has poured?"
+          },
+          {
+           "v": 5,
+           "say": "Foam, and tea on the floor: what does the program get after it has poured?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the program",
+         "o": [
+          "agent",
+          "environment",
+          "state",
+          "action",
+          "reward",
+          "policy"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The program: which of the six learns and chooses?"
+          },
+          {
+           "v": 2,
+           "say": "The program: which of the six learns and chooses?"
+          },
+          {
+           "v": 3,
+           "say": "The program: which of the six learns and chooses?"
+          },
+          {
+           "v": 4,
+           "say": "The program: which of the six learns and chooses?"
+          },
+          {
+           "v": 5,
+           "say": "The program: which of the six learns and chooses?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a line for every case",
+         "o": [
+          "agent",
+          "environment",
+          "state",
+          "action",
+          "reward",
+          "policy"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A line for every case: one line says what to do in one case. And all of them together?"
+          },
+          {
+           "v": 1,
+           "say": "A line for every case: one line says what to do in one case. And all of them together?"
+          },
+          {
+           "v": 2,
+           "say": "A line for every case: one line says what to do in one case. And all of them together?"
+          },
+          {
+           "v": 3,
+           "say": "A line for every case: one line says what to do in one case. And all of them together?"
+          },
+          {
+           "v": 4,
+           "say": "A line for every case: one line says what to do in one case. And all of them together?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the first two rows, one for the next two, one for the last two.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Every tenth cup",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "it is called",
+         "a": [
+          "exploration",
+          "exploring",
+          "explore",
+          "toexplore",
+          "theexploration"
+         ],
+         "d": "exploration",
+         "t": [
+          {
+           "v": "exploitation",
+           "say": "That would be 80 cm again, the best height so far."
+          },
+          {
+           "v": "exploiting",
+           "say": "That would be 80 cm again, the best height so far."
+          },
+          {
+           "v": "exploit",
+           "say": "That would be 80 cm again, the best height so far."
+          },
+          {
+           "v": "trying",
+           "say": "It has a name of its own. Look at the third of the three facts."
+          },
+          {
+           "v": "testing",
+           "say": "It has a name of its own. Look at the third of the three facts."
+          },
+          {
+           "v": "learning",
+           "say": "It has a name of its own. Look at the third of the three facts."
+          },
+          {
+           "v": "training",
+           "say": "It has a name of its own. Look at the third of the three facts."
+          },
+          {
+           "v": "reinforcementlearning",
+           "say": "It has a name of its own. Look at the third of the three facts."
+          },
+          {
+           "v": "practice",
+           "say": "It has a name of its own. Look at the third of the three facts."
+          },
+          {
+           "v": "experiment",
+           "say": "It has a name of its own. Look at the third of the three facts."
+          },
+          {
+           "v": "experimenting",
+           "say": "It has a name of its own. Look at the third of the three facts."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "What it brings and costs",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**It may bring** a height that makes more foam. **It costs** some tea on the floor, or cups with less foam."
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "another job",
+   "keeps": "six words"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 37,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Nights with another speed",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "nights",
+         "a": 20,
+         "t": [
+          {
+           "v": 10,
+           "say": "That is one part of the nights. What about the other part?"
+          },
+          {
+           "v": 12,
+           "say": "In its first 20 nights it tries more often."
+          },
+          {
+           "v": 60,
+           "say": "After the first 20 nights it tries less often."
+          },
+          {
+           "v": 22,
+           "say": "How many nights are left after the first 20?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "10 in the first 20 nights, and 10 in the next 100."
+    },
+    {
+     "say": "So often at the beginning",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**It knows hardly anything yet**, so every try tells it a lot."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "It does not stop trying",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The baby grows.** What is best now need not be the best next month."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Who pays",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The baby and the parents.** A night with the wrong speed may be a loud one."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "how often it tries",
+   "keeps": "trying against using"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 5,
+   "page": 37,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The reward behind each",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the boat",
+         "o": [
+          "P",
+          "Q",
+          "R",
+          "S"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The boat: what does it do again and again?"
+          },
+          {
+           "v": 1,
+           "say": "The boat: what does it do again and again?"
+          },
+          {
+           "v": 3,
+           "say": "The boat: what does it do again and again?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the brick",
+         "o": [
+          "P",
+          "Q",
+          "R",
+          "S"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The brick: what is different once a brick has been turned over?"
+          },
+          {
+           "v": 2,
+           "say": "The brick: what is different once a brick has been turned over?"
+          },
+          {
+           "v": 3,
+           "say": "The brick: what is different once a brick has been turned over?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the hand",
+         "o": [
+          "P",
+          "Q",
+          "R",
+          "S"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The hand: who decides whether it has the thing, and from where?"
+          },
+          {
+           "v": 2,
+           "say": "The hand: who decides whether it has the thing, and from where?"
+          },
+          {
+           "v": 3,
+           "say": "The hand: who decides whether it has the thing, and from where?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "S is left over. It is what people wanted from the boat, and nobody paid for it."
+    },
+    {
+     "say": "A better reward",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A reward that fits the wish.** For the brick: points only when it lies on the blue one and the arm has let go."
+      },
+      {
+       "pt": "**Why the trick brings nothing.** Upside down on the table, the brick is not on the blue one."
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "pay for",
+        "why the trick fails"
+       ],
+       "rows": [
+        [
+         "the boat",
+         "the place at the finish",
+         "circles never reach the finish"
+        ],
+        [
+         "the brick",
+         "red lies on blue, and the arm has let go",
+         "on the table it is not on the blue one"
+        ],
+        [
+         "the hand",
+         "a sensor in the fingers feels the thing",
+         "a hand that hovers feels nothing"
+        ]
+       ],
+       "cap": "One example for each. Others are right too."
+      }
+     ]
+    }
+   ],
+   "tag": "from what it did back to the reward",
+   "keeps": "an agent and its reward"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 5,
+   "page": 38,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "May it learn here?",
+     "m": 5,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "noughts and crosses",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Noughts and crosses: what happens after a wrong move?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**People** may be hurt or killed.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "overtaking",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Overtaking: what may one wrong try do?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "A wrong amount **harms the patient**.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the medicine",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The medicine: what may one wrong try do?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the wooden blocks",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The wooden blocks: what happens after a wrong try, and who stands beside it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Everybody on board** is in danger.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the landing",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The landing: what may one wrong try do?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A lost game hurts nobody, and behind the fence only a block falls down. Programs for the road and the air practise first in a world inside a computer.",
+     "rule": "One mark for each row. A “cannot” earns it only with the reason."
+    }
+   ],
+   "tag": "the place where it tries",
+   "keeps": "learning by trying"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 38,
+   "can": [
+    0,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Four parts of the system",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**The agent:** the program that controls the arm."
+      },
+      {
+       "pt": "**One state:** crumpled, flat, folded once or folded twice."
+      },
+      {
+       "pt": "**One action:** shaking or folding the towel."
+      },
+      {
+       "pt": "**The reward:** 10 points for a towel that is folded twice, and 1 point off for every movement."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Two runs",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "run 1",
+         "a": 7,
+         "t": [
+          {
+           "v": 10,
+           "say": "Run 1: every movement costs a point."
+          },
+          {
+           "v": 13,
+           "say": "Run 1: a movement costs a point. It does not bring one."
+          },
+          {
+           "v": 3,
+           "say": "Run 1: and the towel that is folded twice?"
+          },
+          {
+           "v": 6,
+           "say": "Run 1: count the movements. They are in bold type."
+          },
+          {
+           "v": 8,
+           "say": "Run 1: count the movements. They are in bold type."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "run 2",
+         "a": 4,
+         "t": [
+          {
+           "v": 10,
+           "say": "Run 2: every movement costs a point."
+          },
+          {
+           "v": 16,
+           "say": "Run 2: a movement costs a point. It does not bring one."
+          },
+          {
+           "v": 6,
+           "say": "Run 2: and the towel that is folded twice?"
+          },
+          {
+           "v": 5,
+           "say": "Run 2: count the movements. They are in bold type."
+          },
+          {
+           "v": 3,
+           "say": "Run 2: count the movements. They are in bold type."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "10 − 3 = 7 and 10 − 6 = 4.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "A policy",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "It says **for every state** which action to take."
+      },
+      {
+       "pt": "**Crumpled: shake.**"
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Other movements",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "It **knows only** the value of what it has tried."
+      },
+      {
+       "pt": "So a way with fewer movements, or with more points, **may stay unknown** for ever."
+      },
+      {
+       "pt": "**A disadvantage:** while it tries, some towels take longer or have to be folded again."
+      }
+     ],
+     "p": "d",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "As little room as possible",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**To press the towel into a ball** instead of folding it."
+      }
+     ],
+     "p": "e",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Predict",
+   "marks": 3,
+   "page": 39,
+   "parts": [
+    {
+     "say": "Five hours of practice",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "runs on the real tray",
+         "a": 1200,
+         "t": [
+          {
+           "v": 20,
+           "say": "Real tray: that is five minutes."
+          },
+          {
+           "v": 240,
+           "say": "Real tray: that is one hour."
+          },
+          {
+           "v": 18000,
+           "say": "Real tray: those are the seconds of five hours."
+          },
+          {
+           "v": 300,
+           "say": "Real tray: those are the minutes of five hours."
+          },
+          {
+           "v": 4,
+           "say": "Real tray: that is one minute."
+          },
+          {
+           "v": 75,
+           "say": "Real tray: how many runs fit into one minute?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "runs inside a computer",
+         "a": 1800000,
+         "t": [
+          {
+           "v": 18000,
+           "say": "Computer: those are the seconds of five hours."
+          },
+          {
+           "v": 180,
+           "say": "Computer: many of these runs fit into one second."
+          },
+          {
+           "v": 360000,
+           "say": "Computer: that is one hour."
+          },
+          {
+           "v": 180000,
+           "say": "Computer: count the zeros."
+          },
+          {
+           "v": 18000000,
+           "say": "Computer: count the zeros."
+          },
+          {
+           "v": 30000,
+           "say": "Computer: that is five minutes."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**A real marble slips and jumps**, and real knobs have a little play. The made-up tray leaves that out, so what was learned there may fail here."
+      }
+     ],
+     "why": "Five hours are 18,000 seconds."
+    }
+   ]
+  },
+  {
+   "door": 4,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 39,
+   "parts": [
+    {
+     "say": "One phone in fifty",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**It finds out** how long the other road takes now. Otherwise nobody would notice that it has become quicker."
+      },
+      {
+       "pt": "**You pay**, with six minutes. Everybody who drives later gains from it."
+      },
+      {
+       "pt": "**A condition**, for example: it tells people beforehand, one can switch it off, or it never costs more than a few minutes."
+      }
+     ],
+     "rule": "One mark for each answer."
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Compare",
+   "marks": 3,
+   "page": 39,
+   "parts": [
+    {
+     "say": "Points and biscuits",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after one run",
+         "a": 50,
+         "t": [
+          {
+           "v": 0,
+           "say": "One run: how far does the value move?"
+          },
+          {
+           "v": 100,
+           "say": "One run: the goal brings 0 now. Which way does the value move?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after two runs",
+         "a": 25,
+         "t": [
+          {
+           "v": 0,
+           "say": "Two runs: how far does the value move each time?"
+          },
+          {
+           "v": 50,
+           "say": "Two runs: it moves in the second run, too."
+          },
+          {
+           "v": 75,
+           "say": "Two runs: the goal brings 0 now. Which way does the value move?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Right:** both do more often what was followed by something good."
+      },
+      {
+       "pt": "**Wrong:** the dog tastes the biscuit, and at some point it has had enough. For the program a reward is a number that goes into a sum."
+      }
+     ],
+     "rule": "One mark for both numbers, one for what is right and one for what is wrong."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The arrow in a square points towards the goal.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The arrow points to the neighbour with the best value. Where a wall stands in between, this leads away from the goal first."
+    }
+   ]
+  },
+  {
+   "say": "It has found a good way, so it can stop trying.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The world changes, and it knows only what it has tried. So it goes on trying now and then."
+    }
+   ]
+  },
+  {
+   "say": "It is only a machine, so nobody has made a mistake.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The machine did what it was paid for. People chose the points, so the mistake is theirs."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.2.2",
+   "label": "Blk 5 #02-02 · Arrays and lists",
+   "marks": 1,
+   "page": 39,
+   "parts": [
+    {
+     "say": "One place in the tray",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "tray[1][2]",
+         "a": [
+          "#",
+          "\"#\"",
+          "'#'"
+         ],
+         "d": "#",
+         "t": [
+          {
+           "v": ".",
+           "say": "Does Python count from 0 or from 1? And which of the two numbers is the row?"
+          },
+          {
+           "v": "\".\"",
+           "say": "Does Python count from 0 or from 1? And which of the two numbers is the row?"
+          },
+          {
+           "v": "'.'",
+           "say": "Does Python count from 0 or from 1? And which of the two numbers is the row?"
+          },
+          {
+           "v": "o",
+           "say": "The row is right. Count the places again."
+          },
+          {
+           "v": "\"o\"",
+           "say": "The row is right. Count the places again."
+          },
+          {
+           "v": "'o'",
+           "say": "The row is right. Count the places again."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Row 1 is the second row, column 2 the third place in it: the wall."
+    }
+   ]
+  },
+  {
+   "from": "B2.3.3",
+   "label": "Blk 5 #03-03 · Loops",
+   "marks": 1,
+   "page": 39,
+   "parts": [
+    {
+     "say": "Runs and tilts",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "times",
+         "a": 100000,
+         "t": [
+          {
+           "v": 1100,
+           "say": "The inner loop begins again in every run."
+          },
+          {
+           "v": 1000,
+           "say": "Those are the runs. What happens in each of them?"
+          },
+          {
+           "v": 100,
+           "say": "That is one run."
+          },
+          {
+           "v": 10000,
+           "say": "Count the zeros."
+          },
+          {
+           "v": 1000000,
+           "say": "Count the zeros."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "1,000 times 100."
+    }
+   ]
+  },
+  {
+   "from": "A1.3.6",
+   "label": "Blk 1 #03-06 · Control systems",
+   "marks": 1,
+   "page": 39,
+   "parts": [
+    {
+     "say": "The way back",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "it is called",
+         "a": [
+          "feedback",
+          "thefeedback",
+          "afeedback",
+          "feedbackloop",
+          "afeedbackloop",
+          "thefeedbackloop"
+         ],
+         "d": "feedback",
+         "t": [
+          {
+           "v": "sensor",
+           "say": "That is where it is measured. What is the name for the way back?"
+          },
+          {
+           "v": "asensor",
+           "say": "That is where it is measured. What is the name for the way back?"
+          },
+          {
+           "v": "thesensor",
+           "say": "That is where it is measured. What is the name for the way back?"
+          },
+          {
+           "v": "input",
+           "say": "That is where it is measured. What is the name for the way back?"
+          },
+          {
+           "v": "theinput",
+           "say": "That is where it is measured. What is the name for the way back?"
+          },
+          {
+           "v": "output",
+           "say": "That comes before the way back."
+          },
+          {
+           "v": "theoutput",
+           "say": "That comes before the way back."
+          },
+          {
+           "v": "actuator",
+           "say": "That comes before the way back."
+          },
+          {
+           "v": "theactuator",
+           "say": "That comes before the way back."
+          },
+          {
+           "v": "reward",
+           "say": "That is the word in the marble game. What is it in a control system?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

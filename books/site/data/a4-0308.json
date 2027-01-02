@@ -1,0 +1,3041 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A4.3.8",
+ "door": "A4-0308",
+ "block": "A4",
+ "floor": 3,
+ "flat": 8,
+ "title": "Artificial neural networks",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  46,
+  51
+ ],
+ "goals": [
+  "work out what a neuron gives out, and sketch it with its parts named",
+  "teach a neuron by hand, and say what changes when it learns",
+  "say what a hidden layer can do that a single neuron cannot",
+  "say what loss, slope and learning rate do to a weight",
+  "sketch a network with layers, and count what it has to learn"
+ ],
+ "can": [
+  "work out what comes out",
+  "teach a neuron by hand",
+  "draw neurons and layers",
+  "say when one is too few"
+ ],
+ "marks": {
+  "stairs": 60,
+  "doors": 9,
+  "letters": 3,
+  "flat": 72
+ },
+ "next": "A4.3.9",
+ "agak": [
+  {
+   "say": "The numbers that stay",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "Kaypoh keeps",
+       "o": [
+        "3",
+        "12",
+        "24"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "Two weights and a bias. Once it has learned, the twelve sounds can go."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Sound 10",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "sum",
+       "a": -3,
+       "t": [
+        {
+         "v": 17,
+         "say": "Sum: the gap has the weight −1, not 1."
+        },
+        {
+         "v": -5,
+         "say": "Sum: one number is missing. Which one goes in without an input?"
+        },
+        {
+         "v": -7,
+         "say": "Sum: is the bias added or taken away?"
+        },
+        {
+         "v": 7,
+         "say": "Sum: which of the two inputs has the weight −1?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "out",
+       "a": 0,
+       "t": [
+        {
+         "v": 1,
+         "say": "Out: is the sum above 0?"
+        },
+        {
+         "v": -1,
+         "say": "Out: a step gives only two different numbers."
+        },
+        {
+         "v": -3,
+         "say": "Out: that is the sum. What does the step make of it?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "5 − 10 + 2 = −3. That is not above 0, so the output is 0: a person."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Translate",
+   "marks": 5,
+   "page": 47,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The neuron next door",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**The weights** stand on the lines of the two inputs.",
+       "f": [
+        {
+         "k": "num",
+         "l": "weight of the knocks",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Weight of the knocks: how often does the sentence take them?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "weight of the gap",
+         "a": -1,
+         "t": [
+          {
+           "v": 1,
+           "say": "Weight of the gap: does the sentence add the gap, or take it away?"
+          },
+          {
+           "v": -4,
+           "say": "Weight of the gap: how often does the sentence take the gap?"
+          },
+          {
+           "v": 0,
+           "say": "Weight of the gap: does the gap change the sum?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The bias** goes into the sum as a number of its own.",
+       "f": [
+        {
+         "k": "num",
+         "l": "bias",
+         "a": -4,
+         "t": [
+          {
+           "v": 4,
+           "say": "Bias: does the sentence add this number, or take it away?"
+          },
+          {
+           "v": 0,
+           "say": "Bias: which number in the sentence belongs to no input?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Two inputs**, the knocks and the gap. Each has a line into the neuron."
+      },
+      {
+       "pt": "**The activation function** stands behind the sum, here a step. One **output** comes out."
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "nn",
+       "items": [
+        {
+         "layers": [
+          [
+           "knocks",
+           "gap"
+          ],
+          [
+           "pipe?"
+          ]
+         ],
+         "w": [
+          [
+           2,
+           -1
+          ]
+         ],
+         "b": [
+          -4
+         ],
+         "f": "step",
+         "mark": {
+          "A": "i1",
+          "B": "w1",
+          "C": "b",
+          "D": "sum",
+          "E": "f",
+          "F": "out"
+         },
+         "p": "layers",
+         "cap": "A inputs · B weights · C bias · D sum · E activation function · F output"
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for each line, with the names beside the parts.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Sound 6",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "next door says",
+         "o": [
+          "the pipe",
+          "a person"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Next door: put 4 and 5 into its sum. Is anything left?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "yours says",
+         "o": [
+          "the pipe",
+          "a person"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Yours: put 4 and 5 into the sum of your own neuron. Is it above 0?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Next door: 2 × 4 − 5 − 4 = −1. Yours: 4 − 5 + 2 = 1. (It was the pipe.)",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "from a sentence to a sketch",
+   "keeps": "two inputs, one neuron"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Predict",
+   "marks": 5,
+   "page": 47,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Before you work it out",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it says “pipe”",
+         "o": [
+          "more often",
+          "as often as before",
+          "less often"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What happens to every sum when the bias goes from 2 to −2?"
+          },
+          {
+           "v": 1,
+           "say": "Do the sums stay the same when the bias changes?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Every sum is 4 smaller than before.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The two that change sides",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the smaller number",
+         "a": 6,
+         "t": [
+          {
+           "v": 12,
+           "say": "The smaller number: you have found one of the two. It belongs in the other box."
+          },
+          {
+           "v": 1,
+           "say": "The smaller number: take 2 away from its difference. Is the sum still above 0?"
+          },
+          {
+           "v": 2,
+           "say": "The smaller number: take 2 away from its difference. Is the sum still above 0?"
+          },
+          {
+           "v": 3,
+           "say": "The smaller number: take 2 away from its difference. Is the sum still above 0?"
+          },
+          {
+           "v": 4,
+           "say": "The smaller number: take 2 away from its difference. Is the sum still above 0?"
+          },
+          {
+           "v": 5,
+           "say": "The smaller number: take 2 away from its difference. Is the sum still above 0?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the larger number",
+         "a": 12,
+         "t": [
+          {
+           "v": 6,
+           "say": "The larger number: you have found one of the two. It belongs in the other box."
+          },
+          {
+           "v": 7,
+           "say": "The larger number: take 2 away from its difference. Is the sum still above 0?"
+          },
+          {
+           "v": 8,
+           "say": "The larger number: did this one count as the pipe before?"
+          },
+          {
+           "v": 9,
+           "say": "The larger number: did this one count as the pipe before?"
+          },
+          {
+           "v": 10,
+           "say": "The larger number: did this one count as the pipe before?"
+          },
+          {
+           "v": 11,
+           "say": "The larger number: did this one count as the pipe before?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "sound",
+        "difference",
+        "sum with 2",
+        "sum with −2",
+        "it was"
+       ],
+       "rows": [
+        [
+         "6",
+         "−1",
+         "1",
+         "−3",
+         "the pipe"
+        ],
+        [
+         "12",
+         "2",
+         "4",
+         "0",
+         "a person"
+        ]
+       ]
+      }
+     ],
+     "why": "With −2 a sound needs a difference above 2. Number 6 has −1 and number 12 has 2. Before, above −2 was enough.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "How many are right",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "with the bias 2",
+         "a": 11,
+         "t": [
+          {
+           "v": 12,
+           "say": "With the bias 2: look at sounds 8 to 12 once more. Is every sum 0 or less?"
+          },
+          {
+           "v": 10,
+           "say": "With the bias 2: work out the sums of sounds 1 to 7 once more. Which of them are above 0?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "with the bias −2",
+         "a": 11,
+         "t": [
+          {
+           "v": 12,
+           "say": "With the bias −2: two sounds have changed sides. Who made them?"
+          },
+          {
+           "v": 10,
+           "say": "With the bias −2: two sounds have changed sides. Is the new answer wrong for both?"
+          },
+          {
+           "v": 9,
+           "say": "With the bias −2: two sounds have changed sides. Is the new answer wrong for both?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "With 2 only number 12 is wrong, with −2 only number 6.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A bias for all twelve",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The sum of sound 12 is always **3 larger** than the sum of sound 6. So whenever sound 6 counts as the pipe, sound 12 does too.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "there is one",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which of the two sounds of (b) has the larger sum? Does another bias change that?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "one number",
+   "keeps": "both weights"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Trace",
+   "marks": 6,
+   "page": 47,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Two weights and a bias, after each sound",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "sound 11, first time",
+         "a": [
+          "5",
+          "-2",
+          "0"
+         ],
+         "d": "5, −2, 0",
+         "t": [
+          {
+           "v": [
+            "8",
+            "5",
+            "1"
+           ],
+           "say": "Sound 11, first time: its sum is above 0. Who was it?"
+          },
+          {
+           "v": [
+            "11",
+            "12",
+            "2"
+           ],
+           "say": "Sound 11, first time: after a wrong “pipe” the numbers are taken away."
+          },
+          {
+           "v": [
+            "5",
+            "-2",
+            "1"
+           ],
+           "say": "Sound 11, first time: the bias changes too."
+          },
+          {
+           "v": [
+            "5",
+            "-2",
+            "2"
+           ],
+           "say": "Sound 11, first time: the bias changes in the same direction as the weights."
+          },
+          {
+           "v": [
+            "5",
+            "2",
+            "0"
+           ],
+           "say": "Sound 11, first time: what is 5 − 7?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "sound 4, first time",
+         "a": [
+          "5",
+          "-2",
+          "0"
+         ],
+         "d": "5, −2, 0",
+         "t": [
+          {
+           "v": [
+            "11",
+            "-1",
+            "1"
+           ],
+           "say": "Sound 4, first time: work out its sum first. Was the answer wrong?"
+          },
+          {
+           "v": [
+            "-1",
+            "-3",
+            "-1"
+           ],
+           "say": "Sound 4, first time: work out its sum first. Was the answer wrong?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "sound 10, first time",
+         "a": [
+          "0",
+          "-12",
+          "-1"
+         ],
+         "d": "0, −12, −1",
+         "t": [
+          {
+           "v": [
+            "5",
+            "-2",
+            "0"
+           ],
+           "say": "Sound 10, first time: is its sum above 0? And who was it?"
+          },
+          {
+           "v": [
+            "10",
+            "8",
+            "1"
+           ],
+           "say": "Sound 10, first time: after a wrong “pipe” the numbers are taken away."
+          },
+          {
+           "v": [
+            "0",
+            "-12",
+            "0"
+           ],
+           "say": "Sound 10, first time: the bias changes too."
+          },
+          {
+           "v": [
+            "0",
+            "8",
+            "-1"
+           ],
+           "say": "Sound 10, first time: what is −2 − 10?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "sound 5, second time",
+         "a": [
+          "8",
+          "-7",
+          "0"
+         ],
+         "d": "8, −7, 0",
+         "t": [
+          {
+           "v": [
+            "0",
+            "-12",
+            "-1"
+           ],
+           "say": "Sound 5, second time: is its sum above 0? And who was it?"
+          },
+          {
+           "v": [
+            "8",
+            "5",
+            "1"
+           ],
+           "say": "Sound 5, second time: add to the numbers that you have now, not to zeros."
+          },
+          {
+           "v": [
+            "-8",
+            "-17",
+            "-2"
+           ],
+           "say": "Sound 5, second time: it said “person”, and it was the pipe. Add, or take away?"
+          },
+          {
+           "v": [
+            "8",
+            "-7",
+            "-1"
+           ],
+           "say": "Sound 5, second time: the bias changes too."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "sound 11, second time",
+         "a": [
+          "8",
+          "-7",
+          "0"
+         ],
+         "d": "8, −7, 0",
+         "t": [
+          {
+           "v": [
+            "5",
+            "-14",
+            "-1"
+           ],
+           "say": "Sound 11, second time: work out its sum first. Was the answer wrong?"
+          },
+          {
+           "v": [
+            "11",
+            "0",
+            "1"
+           ],
+           "say": "Sound 11, second time: work out its sum first. Was the answer wrong?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "sound 4, second time",
+         "a": [
+          "8",
+          "-7",
+          "0"
+         ],
+         "d": "8, −7, 0",
+         "t": [
+          {
+           "v": [
+            "14",
+            "-6",
+            "1"
+           ],
+           "say": "Sound 4, second time: work out its sum first. Was the answer wrong?"
+          },
+          {
+           "v": [
+            "2",
+            "-8",
+            "-1"
+           ],
+           "say": "Sound 4, second time: work out its sum first. Was the answer wrong?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "sound 10, second time",
+         "a": [
+          "8",
+          "-7",
+          "0"
+         ],
+         "d": "8, −7, 0",
+         "t": [
+          {
+           "v": [
+            "3",
+            "-17",
+            "-1"
+           ],
+           "say": "Sound 10, second time: work out its sum first. Was the answer wrong?"
+          },
+          {
+           "v": [
+            "13",
+            "3",
+            "1"
+           ],
+           "say": "Sound 10, second time: work out its sum first. Was the answer wrong?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "sound",
+        "sum",
+        "it says",
+        "after it"
+       ],
+       "rows": [
+        [
+         "11",
+         "60",
+         "pipe, wrong",
+         "5, −2, 0"
+        ],
+        [
+         "4",
+         "28",
+         "pipe",
+         "5, −2, 0"
+        ],
+        [
+         "10",
+         "5",
+         "pipe, wrong",
+         "0, −12, −1"
+        ],
+        [
+         "5",
+         "−61",
+         "person, wrong",
+         "8, −7, 0"
+        ],
+        [
+         "11",
+         "−25",
+         "person",
+         "8, −7, 0"
+        ],
+        [
+         "4",
+         "41",
+         "pipe",
+         "8, −7, 0"
+        ],
+        [
+         "10",
+         "−30",
+         "person",
+         "8, −7, 0"
+        ]
+       ]
+      }
+     ],
+     "rule": "Type three numbers for each sound, with a space after each. One mark for the first line, one for the next two, one for sound 5, one for the last three."
+    },
+    {
+     "say": "The third time through",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "corrections",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Begin with the numbers that the second epoch has left. Work out the four sums. Which answers are wrong?"
+          },
+          {
+           "v": 2,
+           "say": "Begin with the numbers that the second epoch has left. Work out the four sums. Which answers are wrong?"
+          },
+          {
+           "v": 3,
+           "say": "Begin with the numbers that the second epoch has left. Work out the four sums. Which answers are wrong?"
+          },
+          {
+           "v": 4,
+           "say": "Begin with the numbers that the second epoch has left. Work out the four sums. Which answers are wrong?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "With 8, −7, 0 the four sums are 29, −25, 41, −30: all four answers are right, so nothing changes any more."
+    },
+    {
+     "say": "What people had to give",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The right answer for each sound**, pipe or person: a label. Somebody had to climb the stairs and ask."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "numbers that nobody typed in",
+   "keeps": "one neuron with a step"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 5,
+   "page": 48,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Where your bias lies",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "wish 1: the bias is",
+         "o": [
+          "−2 or less",
+          "above −2, up to −1",
+          "above −1, up to 0",
+          "above 0",
+          "none"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Wish 1: with both boxes the sum is 2 and your bias. Does the neuron ever fire?"
+          },
+          {
+           "v": 1,
+           "say": "Wish 1: with one box the sum is 1 and your bias. Is that above 0?"
+          },
+          {
+           "v": 3,
+           "say": "Wish 1: what does the neuron do when no box has heard anything?"
+          },
+          {
+           "v": 4,
+           "say": "Wish 1: without a knock the sum is the bias alone, and with one box it is 1 more. Can only the second of these be above 0?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "wish 2: the bias is",
+         "o": [
+          "−2 or less",
+          "above −2, up to −1",
+          "above −1, up to 0",
+          "above 0",
+          "none"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Wish 2: with both boxes the sum is 2 and your bias. Is that above 0?"
+          },
+          {
+           "v": 2,
+           "say": "Wish 2: does the neuron already fire for one box?"
+          },
+          {
+           "v": 3,
+           "say": "Wish 2: what does the neuron do when no box has heard anything?"
+          },
+          {
+           "v": 4,
+           "say": "Wish 2: with one box the sum is 1 and the bias, and with both it is 1 more. Can only the second of these be above 0?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "wish 3: the bias is",
+         "o": [
+          "−2 or less",
+          "above −2, up to −1",
+          "above −1, up to 0",
+          "above 0",
+          "none"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Wish 3: does the neuron ever fire with this bias?"
+          },
+          {
+           "v": 1,
+           "say": "Wish 3: does the neuron fire for one box with this bias?"
+          },
+          {
+           "v": 2,
+           "say": "Wish 3: what does the neuron do with this bias when both boxes have heard it?"
+          },
+          {
+           "v": 3,
+           "say": "Wish 3: what does the neuron do when no box has heard anything?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "knocks heard by",
+        "the sum",
+        "wish 1",
+        "wish 2",
+        "wish 3"
+       ],
+       "rows": [
+        [
+         "no box",
+         "bias",
+         "no",
+         "no",
+         "no"
+        ],
+        [
+         "one box",
+         "1 + bias",
+         "fires",
+         "no",
+         "fires"
+        ],
+        [
+         "both",
+         "2 + bias",
+         "fires",
+         "fires",
+         "no"
+        ]
+       ],
+       "cap": "When the neuron is to fire"
+      }
+     ]
+    },
+    {
+     "say": "Other weights",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Without a knock the sum must not be above 0. Each box alone has to lift it above 0. **Both together lift it even higher**, so the neuron fires for two as well.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "other weights help",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Each box alone has to lift the sum above 0. What do both do together?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "A person right above",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the wish",
+         "o": [
+          "1",
+          "2",
+          "3"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The pipe is heard in both flats. Does this wish leave it out?"
+          },
+          {
+           "v": 1,
+           "say": "In how many of the two flats is a person heard?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "A person is heard only in the flat right below, the pipe in both."
+    }
+   ],
+   "tag": "inputs that are only 0 or 1",
+   "keeps": "one neuron"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Compare",
+   "marks": 5,
+   "page": 48,
+   "can": [
+    0,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "What the three give out",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "H1, from the top",
+         "a": [
+          "1",
+          "1",
+          "1",
+          "0"
+         ],
+         "bits": true,
+         "t": [
+          {
+           "v": [
+            "1",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "H1: its bias is −1. What is its sum when one box alone gives 1?"
+          },
+          {
+           "v": [
+            "1",
+            "1",
+            "1",
+            "1"
+           ],
+           "say": "H1: what is its sum when both boxes give 0?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "H2, from the top",
+         "a": [
+          "1",
+          "0",
+          "0",
+          "0"
+         ],
+         "bits": true,
+         "t": [
+          {
+           "v": [
+            "1",
+            "1",
+            "1",
+            "0"
+           ],
+           "say": "H2: its bias is −3. What is its sum when one box alone gives 1?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "out, from the top",
+         "a": [
+          "0",
+          "1",
+          "1",
+          "0"
+         ],
+         "bits": true,
+         "t": [
+          {
+           "v": [
+            "1",
+            "1",
+            "1",
+            "0"
+           ],
+           "say": "Out: the weight behind H2 is −2. What is the sum in the first line?"
+          },
+          {
+           "v": [
+            "1",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "Out: its inputs are H1 and H2, not the two boxes."
+          },
+          {
+           "v": [
+            "1",
+            "0",
+            "0",
+            "1"
+           ],
+           "say": "Out: is the sum above 0 in the first line, and in the last?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "yours",
+        "next",
+        "H1",
+        "H2",
+        "out"
+       ],
+       "rows": [
+        [
+         "1",
+         "1",
+         "3, so 1",
+         "1, so 1",
+         "−1, so 0"
+        ],
+        [
+         "1",
+         "0",
+         "1, so 1",
+         "−1, so 0",
+         "1, so 1"
+        ],
+        [
+         "0",
+         "1",
+         "1, so 1",
+         "−1, so 0",
+         "1, so 1"
+        ],
+        [
+         "0",
+         "0",
+         "−1, so 0",
+         "−3, so 0",
+         "−1, so 0"
+        ]
+       ],
+       "cap": "The sum, and what the neuron makes of it"
+      }
+     ],
+     "rule": "Type the column from the top row down, such as 1010. One mark for each column.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "When each one fires",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "H1 fires if",
+         "o": [
+          "at least one box has heard it",
+          "both boxes have heard it",
+          "exactly one box has heard it",
+          "no box has heard it"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "H1: look down its column. In which lines does a 1 stand?"
+          },
+          {
+           "v": 2,
+           "say": "H1: look down its column. In which lines does a 1 stand?"
+          },
+          {
+           "v": 3,
+           "say": "H1: look down its column. In which lines does a 1 stand?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "H2 fires if",
+         "o": [
+          "at least one box has heard it",
+          "both boxes have heard it",
+          "exactly one box has heard it",
+          "no box has heard it"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "H2: look down its column. In which lines does a 1 stand?"
+          },
+          {
+           "v": 2,
+           "say": "H2: look down its column. In which lines does a 1 stand?"
+          },
+          {
+           "v": 3,
+           "say": "H2: look down its column. In which lines does a 1 stand?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the last one fulfils wish",
+         "o": [
+          "1",
+          "2",
+          "3"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The last one: in how many of the two flats has the knock been heard when it fires?"
+          },
+          {
+           "v": 1,
+           "say": "The last one: in how many of the two flats has the knock been heard when it fires?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Numbers to learn",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "in this network",
+         "a": 9,
+         "t": [
+          {
+           "v": 6,
+           "say": "This network: a neuron has one more number besides its weights."
+          },
+          {
+           "v": 3,
+           "say": "This network: that is how many neurons there are."
+          },
+          {
+           "v": 7,
+           "say": "This network: does only one of the neurons have a bias?"
+          },
+          {
+           "v": 8,
+           "say": "This network: count the numbers on the lines, then those under the neurons."
+          },
+          {
+           "v": 5,
+           "say": "This network: that is how many places there are. Count the numbers."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "in one neuron",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "One neuron: what does it have besides its two weights?"
+          },
+          {
+           "v": 1,
+           "say": "One neuron: every input has a number of its own."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "6 weights and 3 biases in the network, 2 weights and 1 bias in the neuron.",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "two neurons in front of a third",
+   "keeps": "the same two boxes"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 5,
+   "page": 48,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The first guess",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "guess",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Guess: that is the weight. How many showers were running?"
+          },
+          {
+           "v": 10,
+           "say": "Guess: that is how many knocks there were."
+          },
+          {
+           "v": 3,
+           "say": "Guess: weight times showers, not weight and showers."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "loss",
+         "a": 64,
+         "t": [
+          {
+           "v": 8,
+           "say": "Loss: that is the difference. What comes after it?"
+          },
+          {
+           "v": -8,
+           "say": "Loss: that is the difference. What comes after it?"
+          },
+          {
+           "v": 16,
+           "say": "Loss: to square a number is not to double it."
+          },
+          {
+           "v": 96,
+           "say": "Loss: take the difference first, and square it then."
+          },
+          {
+           "v": 100,
+           "say": "Loss: take the difference first, and square it then."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Four rates",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "rate 1/16: weight, guess, loss",
+         "a": [
+          "3",
+          "6",
+          "16"
+         ],
+         "t": [
+          {
+           "v": [
+            "-1",
+            "-2",
+            "144"
+           ],
+           "say": "Rate 1/16: the slope is below 0. What is minus a minus?"
+          },
+          {
+           "v": [
+            "2",
+            "4",
+            "36"
+           ],
+           "say": "Rate 1/16: that is only the change. Where did the weight start?"
+          },
+          {
+           "v": [
+            "3",
+            "6",
+            "4"
+           ],
+           "say": "Rate 1/16: the loss is the square of the difference."
+          },
+          {
+           "v": [
+            "3",
+            "6",
+            "-4"
+           ],
+           "say": "Rate 1/16: the loss is the square of the difference."
+          },
+          {
+           "v": [
+            "3",
+            "3",
+            "49"
+           ],
+           "say": "Rate 1/16: the guess is the weight times the showers."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "rate 1/8: weight, guess, loss",
+         "a": [
+          "5",
+          "10",
+          "0"
+         ],
+         "t": [
+          {
+           "v": [
+            "-3",
+            "-6",
+            "256"
+           ],
+           "say": "Rate 1/8: the slope is below 0. What is minus a minus?"
+          },
+          {
+           "v": [
+            "4",
+            "8",
+            "4"
+           ],
+           "say": "Rate 1/8: that is only the change. Where did the weight start?"
+          },
+          {
+           "v": [
+            "5",
+            "5",
+            "25"
+           ],
+           "say": "Rate 1/8: the guess is the weight times the showers."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "rate 1/4: weight, guess, loss",
+         "a": [
+          "9",
+          "18",
+          "64"
+         ],
+         "t": [
+          {
+           "v": [
+            "-7",
+            "-14",
+            "576"
+           ],
+           "say": "Rate 1/4: the slope is below 0. What is minus a minus?"
+          },
+          {
+           "v": [
+            "8",
+            "16",
+            "36"
+           ],
+           "say": "Rate 1/4: that is only the change. Where did the weight start?"
+          },
+          {
+           "v": [
+            "9",
+            "18",
+            "8"
+           ],
+           "say": "Rate 1/4: the loss is the square of the difference."
+          },
+          {
+           "v": [
+            "9",
+            "9",
+            "1"
+           ],
+           "say": "Rate 1/4: the guess is the weight times the showers."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "rate 1/2: weight, guess, loss",
+         "a": [
+          "17",
+          "34",
+          "576"
+         ],
+         "t": [
+          {
+           "v": [
+            "-15",
+            "-30",
+            "1600"
+           ],
+           "say": "Rate 1/2: the slope is below 0. What is minus a minus?"
+          },
+          {
+           "v": [
+            "16",
+            "32",
+            "484"
+           ],
+           "say": "Rate 1/2: that is only the change. Where did the weight start?"
+          },
+          {
+           "v": [
+            "17",
+            "34",
+            "24"
+           ],
+           "say": "Rate 1/2: the loss is the square of the difference."
+          },
+          {
+           "v": [
+            "17",
+            "17",
+            "49"
+           ],
+           "say": "Rate 1/2: the guess is the weight times the showers."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "rate",
+        "new weight",
+        "new guess",
+        "new loss"
+       ],
+       "rows": [
+        [
+         "1/16",
+         "3",
+         "6",
+         "16"
+        ],
+        [
+         "1/8",
+         "5",
+         "10",
+         "0"
+        ],
+        [
+         "1/4",
+         "9",
+         "18",
+         "64"
+        ],
+        [
+         "1/2",
+         "17",
+         "34",
+         "576"
+        ]
+       ]
+      }
+     ],
+     "rule": "Type three numbers for each rate, with a space after each. One mark for the first line, one for the second, one for the last two.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The largest rate",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It **jumps over** the best weight and lands even further away from it. The loss grows from 64 to 576."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "how large a correction is",
+   "keeps": "one weight, one example"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 5,
+   "page": 49,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The sketch",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Five, three and two places.** Every neuron has a line from every place of the layer before it."
+      },
+      {
+       "pt": "**The names:** input layer, hidden layer, output layer."
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "nn",
+       "items": [
+        {
+         "layers": [
+          5,
+          3,
+          2
+         ],
+         "heads": [
+          "input layer",
+          "hidden layer",
+          "output layer"
+         ],
+         "p": "layers",
+         "cap": "Five sensors, two signs"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Weights and biases",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "weights",
+         "a": 21,
+         "t": [
+          {
+           "v": 15,
+           "say": "Weights: those are the lines into the hidden layer. Are there more?"
+          },
+          {
+           "v": 30,
+           "say": "Weights: are the two sets of lines multiplied, or added?"
+          },
+          {
+           "v": 26,
+           "say": "Weights: those are all numbers together. Which of them are on a line?"
+          },
+          {
+           "v": 10,
+           "say": "Weights: that is how many places there are. Count the lines."
+          },
+          {
+           "v": 5,
+           "say": "Weights: one input has a line to every hidden neuron."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "biases",
+         "a": 5,
+         "t": [
+          {
+           "v": 10,
+           "say": "Biases: an input adds nothing up. Does it have a bias?"
+          },
+          {
+           "v": 2,
+           "say": "Biases: that is one for each layer. Who has a bias?"
+          },
+          {
+           "v": 3,
+           "say": "Biases: those are the hidden neurons. Who else has a bias?"
+          },
+          {
+           "v": 1,
+           "say": "Biases: who has a bias, a network or a neuron?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "5 × 3 + 3 × 2 weights. A bias for each of the 3 + 2 neurons, and none for the inputs."
+    },
+    {
+     "say": "A third sign",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**One more neuron in the output layer**, with a line from each hidden neuron.",
+       "f": [
+        {
+         "k": "num",
+         "l": "more numbers to learn",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "It has a weight on each line. What else does a neuron have?"
+          },
+          {
+           "v": 1,
+           "say": "That is one number of the new neuron. Which lines lead into it?"
+          },
+          {
+           "v": 6,
+           "say": "From how many hidden neurons does it get a line?"
+          },
+          {
+           "v": 8,
+           "say": "Which layer gets a new neuron? Count only its own numbers."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "more inputs, more neurons",
+   "keeps": "weights and biases"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 49,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The four labels",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "P",
+         "o": [
+          "step",
+          "ReLU",
+          "sigmoid",
+          "tanh"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "P: both outputs lie between 0 and 1. Which function always stays there?"
+          },
+          {
+           "v": 1,
+           "say": "P: both outputs lie between 0 and 1. Which function always stays there?"
+          },
+          {
+           "v": 3,
+           "say": "P: both outputs lie between 0 and 1. Which function always stays there?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "S",
+         "o": [
+          "step",
+          "ReLU",
+          "sigmoid",
+          "tanh"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "S: one output lies below 0. Which function can give that?"
+          },
+          {
+           "v": 1,
+           "say": "S: one output lies below 0. Which function can give that?"
+          },
+          {
+           "v": 2,
+           "say": "S: one output lies below 0. Which function can give that?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Q",
+         "o": [
+          "step",
+          "ReLU",
+          "sigmoid",
+          "tanh"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Q: it gave 1 and then 0, and R gave 2 and then 0. Which function knows only two answers?"
+          },
+          {
+           "v": 2,
+           "say": "Q: it gave 1 and then 0, and R gave 2 and then 0. Which function knows only two answers?"
+          },
+          {
+           "v": 3,
+           "say": "Q: it gave 1 and then 0, and R gave 2 and then 0. Which function knows only two answers?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "R",
+         "o": [
+          "step",
+          "ReLU",
+          "sigmoid",
+          "tanh"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "R: one output lies above 1. Which function can give that?"
+          },
+          {
+           "v": 2,
+           "say": "R: one output lies above 1. Which function can give that?"
+          },
+          {
+           "v": 3,
+           "say": "R: one output lies above 1. Which function can give that?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "S has given a number below 0: only tanh does. R has given 2: only ReLU lets a sum above 1 through. P has given a part of 1, never 0 or 1. Q has given only 1 and 0.",
+     "rule": "One mark for P and S, one for Q and R."
+    },
+    {
+     "say": "The sum behind the numbers",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "sum",
+         "a": 2,
+         "t": [
+          {
+           "v": 0.88,
+           "say": "That is what P made of the sum. Which function hands it on as it is?"
+          },
+          {
+           "v": 0.96,
+           "say": "That is what S made of the sum. Which function hands it on as it is?"
+          },
+          {
+           "v": 1,
+           "say": "That is what Q made of the sum. Which function hands it on as it is?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "ReLU hands on a sum above 0 as it is, and R gave 2."
+    },
+    {
+     "say": "A 0 from R",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**It was not above 0.** How far below it was, the 0 does not say."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "from the output back to the function",
+   "keeps": "one sum for all four"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 49,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Three prices",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "x = 3",
+         "a": 22,
+         "t": [
+          {
+           "v": 21,
+           "say": "x = 3: the last 1 is missing."
+          },
+          {
+           "v": 8,
+           "say": "x = 3: H1 counts three times."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "x = 4",
+         "a": 26,
+         "t": [
+          {
+           "v": 25,
+           "say": "x = 4: the last 1 is missing."
+          },
+          {
+           "v": 30,
+           "say": "x = 4: the weight of H2 is below 0."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "x = 5",
+         "a": 30,
+         "t": [
+          {
+           "v": 29,
+           "say": "x = 5: the last 1 is missing."
+          },
+          {
+           "v": 38,
+           "say": "x = 5: the weight of H2 is below 0."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "x",
+        "H1",
+        "H2",
+        "price"
+       ],
+       "rows": [
+        [
+         "3",
+         "7",
+         "0",
+         "22"
+        ],
+        [
+         "4",
+         "9",
+         "1",
+         "26"
+        ],
+        [
+         "5",
+         "11",
+         "2",
+         "30"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for x = 3, one for the other two.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "One neuron instead",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "weight",
+         "a": 4,
+         "t": [
+          {
+           "v": 6,
+           "say": "Weight: there is an x in H2 too."
+          },
+          {
+           "v": 8,
+           "say": "Weight: the weight of H2 is below 0."
+          },
+          {
+           "v": 5,
+           "say": "Weight: by how much does the price go up from x = 3 to x = 4?"
+          },
+          {
+           "v": 3,
+           "say": "Weight: by how much does the price go up from x = 3 to x = 4?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "bias",
+         "a": 10,
+         "t": [
+          {
+           "v": -2,
+           "say": "Bias: what is −2 × −3?"
+          },
+          {
+           "v": 4,
+           "say": "Bias: what is −2 × −3?"
+          },
+          {
+           "v": 1,
+           "say": "Bias: all three neurons have one."
+          },
+          {
+           "v": 22,
+           "say": "Bias: that is the price for x = 3. What would it be for x = 0?"
+          },
+          {
+           "v": 9,
+           "say": "Bias: the last 1 is missing."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "From one x to the next the price goes up by 4. For x = 0 it would be 10.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Ten more layers",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Nothing.** A sum of sums is one sum again. Without activation functions many layers can do no more than one neuron."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the functions are gone",
+   "keeps": "three neurons in two layers",
+   "bug": true
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 50,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "K, L and M",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "3 and 3: K, L, M",
+         "a": [
+          "000",
+          "0,0,0"
+         ],
+         "d": "0 0 0",
+         "t": [
+          {
+           "v": "001",
+           "say": "3 and 3: one of the three is not right yet. Work out each sum."
+          },
+          {
+           "v": "0,0,1",
+           "say": "3 and 3: one of the three is not right yet. Work out each sum."
+          },
+          {
+           "v": "010",
+           "say": "3 and 3: one of the three is not right yet. Work out each sum."
+          },
+          {
+           "v": "0,1,0",
+           "say": "3 and 3: one of the three is not right yet. Work out each sum."
+          },
+          {
+           "v": "011",
+           "say": "3 and 3: two of the three are not right yet. Work out each sum."
+          },
+          {
+           "v": "0,1,1",
+           "say": "3 and 3: two of the three are not right yet. Work out each sum."
+          },
+          {
+           "v": "100",
+           "say": "3 and 3: one of the three is not right yet. Work out each sum."
+          },
+          {
+           "v": "1,0,0",
+           "say": "3 and 3: one of the three is not right yet. Work out each sum."
+          },
+          {
+           "v": "101",
+           "say": "3 and 3: two of the three are not right yet. Work out each sum."
+          },
+          {
+           "v": "1,0,1",
+           "say": "3 and 3: two of the three are not right yet. Work out each sum."
+          },
+          {
+           "v": "110",
+           "say": "3 and 3: two of the three are not right yet. Work out each sum."
+          },
+          {
+           "v": "1,1,0",
+           "say": "3 and 3: two of the three are not right yet. Work out each sum."
+          },
+          {
+           "v": "111",
+           "say": "3 and 3: none of the three is right yet. Work out each sum."
+          },
+          {
+           "v": "1,1,1",
+           "say": "3 and 3: none of the three is right yet. Work out each sum."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "3 and 10: K, L, M",
+         "a": [
+          "111",
+          "1,1,1"
+         ],
+         "d": "1 1 1",
+         "t": [
+          {
+           "v": "000",
+           "say": "3 and 10: none of the three is right yet. Work out each sum."
+          },
+          {
+           "v": "0,0,0",
+           "say": "3 and 10: none of the three is right yet. Work out each sum."
+          },
+          {
+           "v": "001",
+           "say": "3 and 10: two of the three are not right yet. Work out each sum."
+          },
+          {
+           "v": "0,0,1",
+           "say": "3 and 10: two of the three are not right yet. Work out each sum."
+          },
+          {
+           "v": "010",
+           "say": "3 and 10: two of the three are not right yet. Work out each sum."
+          },
+          {
+           "v": "0,1,0",
+           "say": "3 and 10: two of the three are not right yet. Work out each sum."
+          },
+          {
+           "v": "011",
+           "say": "3 and 10: one of the three is not right yet. Work out each sum."
+          },
+          {
+           "v": "0,1,1",
+           "say": "3 and 10: one of the three is not right yet. Work out each sum."
+          },
+          {
+           "v": "100",
+           "say": "3 and 10: two of the three are not right yet. Work out each sum."
+          },
+          {
+           "v": "1,0,0",
+           "say": "3 and 10: two of the three are not right yet. Work out each sum."
+          },
+          {
+           "v": "101",
+           "say": "3 and 10: one of the three is not right yet. Work out each sum."
+          },
+          {
+           "v": "1,0,1",
+           "say": "3 and 10: one of the three is not right yet. Work out each sum."
+          },
+          {
+           "v": "110",
+           "say": "3 and 10: one of the three is not right yet. Work out each sum."
+          },
+          {
+           "v": "1,1,0",
+           "say": "3 and 10: one of the three is not right yet. Work out each sum."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "4 and 8: K, L, M",
+         "a": [
+          "001",
+          "0,0,1"
+         ],
+         "d": "0 0 1",
+         "t": [
+          {
+           "v": "000",
+           "say": "4 and 8: one of the three is not right yet. Work out each sum."
+          },
+          {
+           "v": "0,0,0",
+           "say": "4 and 8: one of the three is not right yet. Work out each sum."
+          },
+          {
+           "v": "010",
+           "say": "4 and 8: two of the three are not right yet. Work out each sum."
+          },
+          {
+           "v": "0,1,0",
+           "say": "4 and 8: two of the three are not right yet. Work out each sum."
+          },
+          {
+           "v": "011",
+           "say": "4 and 8: one of the three is not right yet. Work out each sum."
+          },
+          {
+           "v": "0,1,1",
+           "say": "4 and 8: one of the three is not right yet. Work out each sum."
+          },
+          {
+           "v": "100",
+           "say": "4 and 8: two of the three are not right yet. Work out each sum."
+          },
+          {
+           "v": "1,0,0",
+           "say": "4 and 8: two of the three are not right yet. Work out each sum."
+          },
+          {
+           "v": "101",
+           "say": "4 and 8: one of the three is not right yet. Work out each sum."
+          },
+          {
+           "v": "1,0,1",
+           "say": "4 and 8: one of the three is not right yet. Work out each sum."
+          },
+          {
+           "v": "110",
+           "say": "4 and 8: none of the three is right yet. Work out each sum."
+          },
+          {
+           "v": "1,1,0",
+           "say": "4 and 8: none of the three is right yet. Work out each sum."
+          },
+          {
+           "v": "111",
+           "say": "4 and 8: two of the three are not right yet. Work out each sum."
+          },
+          {
+           "v": "1,1,1",
+           "say": "4 and 8: two of the three are not right yet. Work out each sum."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The sums of K, L and M: at 3 and 3 they are −6, −18, −3; at 3 and 10 they are 1, 3, 4; at 4 and 8 they are 0, 0, 3.",
+     "rule": "Type 0 or 1 for K, then L, then M, such as 101. One mark for the first two lines, one for the third."
+    },
+    {
+     "say": "Two that do the same",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Each number of L is **three times** the number of K, so its sum is three times as large. Above 0 stays above 0.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the two",
+         "o": [
+          "K and L",
+          "K and M",
+          "L and M"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare the two in the third line of (a)."
+          },
+          {
+           "v": 2,
+           "say": "Compare the two in the third line of (a)."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "With ReLU",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "L now brakes **three times as hard** as K: at 3 and 10 K gives 1 and L gives 3.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "they still do the same",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Work out both sums for 3 and 10. What does ReLU make of each?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "other numbers in the same place",
+   "keeps": "two inputs and a step"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 50,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "What a weight does",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It says how much an input counts in the sum, and in which direction: up, or down if it is below 0."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The third moment",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "sum",
+         "a": -23,
+         "t": [
+          {
+           "v": 67,
+           "say": "One number is missing. Which one goes in without an input?"
+          },
+          {
+           "v": 157,
+           "say": "The bias is below 0."
+          },
+          {
+           "v": 58,
+           "say": "Which of the two sensors has the weight 4?"
+          },
+          {
+           "v": -47,
+           "say": "The speed change has a weight too."
+          },
+          {
+           "v": 23,
+           "say": "Look at the sign."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the airbag",
+         "o": [
+          "opens",
+          "stays shut"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Is the sum above 0?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "35 + 32 − 90 = −23. It was a fall, and this neuron misses it.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A hidden layer",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**One is too few.** The fall lies between the two others, and a neuron has only one sum with one limit. If the sums at both ends are not above 0, no sum between them is."
+      },
+      {
+       "pt": "**More can.** Each hidden neuron can look for something of its own, for example “no steep lean” and “no hard stop”. The next layer puts their answers together and fires if both are true."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "How the network learns",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**Forward.** The numbers of a recorded moment go forward through the layers and give an output."
+      },
+      {
+       "pt": "**The loss.** A loss function compares the output with the label."
+      },
+      {
+       "pt": "**Back.** The error is followed back from the output to the first layer, so that every weight and every bias gets its slope (backpropagation)."
+      },
+      {
+       "pt": "**Again and again.** Each of them changes a little against its slope, as the learning rate says. That is repeated with all moments, for many epochs, until the loss is small."
+      }
+     ],
+     "p": "d",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Which network",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the firm should use",
+         "o": [
+          "one hidden layer",
+          "eight hidden layers"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "On which moments does the jacket have to be right when it is worn?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**A reason.** It is the better one on moments that it has not seen: 95% against 91%. Those are what the jacket meets on a rider."
+      },
+      {
+       "pt": "**Another reason.** The large one has learned its examples by heart: 99.9% on what it knows, and much less on the rest. Or: a small computer with a battery has less to work out with one layer, and has to be quick."
+      }
+     ],
+     "p": "e",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Predict",
+   "marks": 3,
+   "page": 51,
+   "parts": [
+    {
+     "say": "The work in one answer",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "multiplications",
+         "a": 10200,
+         "t": [
+          {
+           "v": 10000,
+           "say": "That is the hidden layer. What does the output layer have to do?"
+          },
+          {
+           "v": 40000,
+           "say": "Are the two layers multiplied, or added?"
+          },
+          {
+           "v": 254,
+           "say": "Every input goes to every hidden neuron."
+          },
+          {
+           "v": 250,
+           "say": "Every input goes to every hidden neuron."
+          },
+          {
+           "v": 10254,
+           "say": "A bias is added, not multiplied."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**At the same moment:** the 10,000 of the hidden layer. **They wait:** the 200 of the output layer. They need what the hidden layer gives out."
+      },
+      {
+       "pt": "**A GPU**, or a chip that is built for neural networks."
+      }
+     ],
+     "why": "200 × 50 + 50 × 4: one multiplication for each weight.",
+     "rule": "One mark for each answer."
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 51,
+   "parts": [
+    {
+     "say": "After 50 tries",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The right answer for each card:** left or right."
+      },
+      {
+       "pt": "**Only its weights and its bias** are different."
+      },
+      {
+       "pt": "**Any view with a reason.** For example: no, it has found a few numbers that fit its cards. Or: in a way yes, because nobody had typed in the rule."
+      }
+     ],
+     "rule": "One mark for each answer."
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Compare",
+   "marks": 3,
+   "page": 51,
+   "parts": [
+    {
+     "say": "On paper and in a head",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Alike:** many signals come in, some count more than others. If they are strong enough together, it sends one on."
+      },
+      {
+       "pt": "**Different,** for example: this one is only a few numbers, and one in a head is a living cell. Or: a head has billions of them. Or: this one learns only while somebody trains it."
+      },
+      {
+       "pt": "**No.** It has three numbers. That a pipe is made of metal and carries water stands in none of them."
+      }
+     ],
+     "rule": "One mark for each answer."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A neuron thinks.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A neuron multiplies, adds up, and compares the sum with a limit."
+    }
+   ]
+  },
+  {
+   "say": "The more layers, the better.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Another layer helps only if the examples need it. With too many a network learns its examples by heart."
+    }
+   ]
+  },
+  {
+   "say": "A larger learning rate learns faster.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Too large a rate jumps over the best weight, and the loss grows."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.2.3",
+   "label": "Blk 1 #02-03 · Logic gates",
+   "marks": 1,
+   "page": 51,
+   "parts": [
+    {
+     "say": "Exactly one 1",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the gate",
+         "a": [
+          "xor",
+          "xorgate",
+          "exclusiveor",
+          "exclusive-or",
+          "exor",
+          "eor"
+         ],
+         "d": "XOR",
+         "t": [
+          {
+           "v": "or",
+           "say": "What does this gate give when both inputs are 1?"
+          },
+          {
+           "v": "and",
+           "say": "What does this gate give when only one input is 1?"
+          },
+          {
+           "v": "nand",
+           "say": "What does this gate give when both inputs are 0?"
+          },
+          {
+           "v": "nor",
+           "say": "What does this gate give when one input is 1?"
+          },
+          {
+           "v": "xnor",
+           "say": "What does this gate give when both inputs are the same?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "It is what the last neuron of question 5 does."
+    }
+   ]
+  },
+  {
+   "from": "B2.3.4",
+   "label": "Blk 5 #03-04 · Functions",
+   "marks": 1,
+   "page": 51,
+   "parts": [
+    {
+     "say": "One call",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "it returns",
+         "a": [
+          "false"
+         ],
+         "d": "False",
+         "t": [
+          {
+           "v": "true",
+           "say": "What is 2 × 3 − 7? Is it above 0?"
+          },
+          {
+           "v": "-1",
+           "say": "That is the number on the left. What does the comparison give?"
+          },
+          {
+           "v": "0",
+           "say": "A comparison gives no number."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "2 × 3 − 7 = −1, and that is not above 0. In Java: false."
+    }
+   ]
+  },
+  {
+   "from": "B2.3.3",
+   "label": "Blk 5 #03-03 · Loops",
+   "marks": 1,
+   "page": 51,
+   "parts": [
+    {
+     "say": "10 times 40",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "sums",
+         "a": 400,
+         "t": [
+          {
+           "v": 50,
+           "say": "How often does the inner loop run from its beginning?"
+          },
+          {
+           "v": 40,
+           "say": "That is one epoch."
+          },
+          {
+           "v": 4000,
+           "say": "Count the zeros."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "10 × 40: one sum for each example in each epoch."
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

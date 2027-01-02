@@ -70,7 +70,8 @@ function tried(SQL, where, f) {
   return [out, n];
 }
 
-// blanks: [{ at, f, want? }]. want is the second answer to a fresh question: { print: rows, second: rows, order } or, for a change, { print: { Table: rows }, second: ... }
+// blanks: [{ at, f, want? }]. want is the second answer to a fresh question: { print: rows, second: rows, order } or, for a change, { print: { Table: rows }, second: ... }.
+// For a table to make it is { tries: [[statement, whether it may go in], ...] }, in the order of the blank's own list
 function run(blanks, fail) {
   return require(path.join(lib, 'sql-wasm.js'))({ locateFile: f => path.join(lib, f) }).then(SQL => {
     const count = { blanks: blanks.length, wrong: 0, hints: 0, again: 0, samples: 0, codes: 0 };
@@ -92,6 +93,12 @@ function run(blanks, fail) {
       count.wrong += n.wrong; count.hints += n.hints;
       if (!b.want) return;
       const make = JUDGE.engine(SQL, database(b.f.db), b.f), w = b.want.sql || {}, order = b.want.order || null;
+      if (b.f.kind === 'table') {   // a table to make shows no rows. The second answer says again, for each statement of "tries", whether it may go in
+        const here = JSON.stringify(b.f.tries.map(t => [t[0], t[1]])), there = JSON.stringify(w.tries || null);
+        if (here !== there) fail(b.at + ': the page and the second answer do not let in the same rows: ' + here.slice(0, 600) + ' and ' + there.slice(0, 600));
+        count.again++;
+        return;
+      }
       if (JSON.stringify(order) !== JSON.stringify(b.f.order || null)) fail(b.at + ': the page asks for the order ' + JSON.stringify(b.f.order || null) + ', and the second answer for ' + JSON.stringify(order));
       for (const which of ['print', 'second']) {
         const a = make(which), out = a.run(b.f.lines.join('\n')), asked = b.f.kind === 'view' ? a.run(b.f.ask) : b.f.kind === 'query' ? out : null;   // a view is asked the page's question

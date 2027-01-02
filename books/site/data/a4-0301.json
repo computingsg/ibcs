@@ -1,0 +1,2907 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A4.3.1",
+ "door": "A4-0301",
+ "block": "A4",
+ "floor": 3,
+ "flat": 1,
+ "title": "Linear regression",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  4,
+  9
+ ],
+ "goals": [
+  "say what the slope and the intercept of a line mean in its case",
+  "work out predictions, errors and R² for five points by hand",
+  "say what one wrong point does to a line, and how one would notice it",
+  "say where a line stops being true, and what R² does not tell"
+ ],
+ "can": [
+  "read slope and intercept",
+  "work out errors and R²",
+  "spot a wrong point",
+  "say where a line ends"
+ ],
+ "marks": {
+  "stairs": 57,
+  "doors": 7,
+  "letters": 3,
+  "flat": 67
+ },
+ "next": "A4.3.2",
+ "agak": [
+  {
+   "say": "Your two guesses",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "with 7 flats",
+       "a": 23,
+       "u": "knocks",
+       "guess": true
+      },
+      {
+       "k": "num",
+       "l": "when nobody uses water",
+       "a": 2,
+       "u": "knocks",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "The computer’s line says 23 and 2. Nobody has counted a night with 7 flats, or one without water."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Night 6",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "the line says",
+       "a": 29,
+       "u": "knocks",
+       "t": [
+        {
+         "v": 27,
+         "say": "The line says: that is 3 × 9. What comes after it?"
+        },
+        {
+         "v": 77,
+         "say": "The line says: which of the two numbers of this night is the predictor?"
+        },
+        {
+         "v": 45,
+         "say": "The line says: multiply first, then add."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "the error",
+       "a": -4,
+       "t": [
+        {
+         "v": 4,
+         "say": "The error: what was counted comes first, and then you take away."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "3 × 9 + 2 = 29, and 25 − 29 = −4. This night lies below the line."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 5,
+   "page": 5,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Her line, row by row",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "her line says",
+         "a": [
+          "6",
+          "13",
+          "20",
+          "27",
+          "34"
+         ],
+         "d": "6, 13, 20, 27, 34",
+         "t": [
+          {
+           "v": [
+            "7",
+            "14",
+            "21",
+            "28",
+            "35"
+           ],
+           "say": "Her line says: this is only 3.5 × flats. Look at the sign after it."
+          },
+          {
+           "v": [
+            "8",
+            "14",
+            "20",
+            "26",
+            "32"
+           ],
+           "say": "Her line says: this is the line of the computer."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "errors",
+         "a": [
+          "0",
+          "5",
+          "0",
+          "-5",
+          "0"
+         ],
+         "d": "0, 5, 0, −5, 0",
+         "t": [
+          {
+           "v": [
+            "0",
+            "-5",
+            "0",
+            "5",
+            "0"
+           ],
+           "say": "Errors: what was counted comes first, and then you take away."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "errors squared",
+         "a": [
+          "0",
+          "25",
+          "0",
+          "25",
+          "0"
+         ],
+         "d": "0, 25, 0, 25, 0",
+         "t": [
+          {
+           "v": [
+            "0",
+            "25",
+            "0",
+            "-25",
+            "0"
+           ],
+           "say": "Errors squared: a number below 0, times itself, is above 0."
+          },
+          {
+           "v": [
+            "0",
+            "10",
+            "0",
+            "10",
+            "0"
+           ],
+           "say": "Errors squared: multiply each one by itself, not by 2."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "their sum",
+         "a": 50,
+         "t": [
+          {
+           "v": 0,
+           "say": "Their sum: no square is below 0."
+          },
+          {
+           "v": 100,
+           "say": "Their sum: square first, and then add."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "ml",
+       "items": [
+        {
+         "p": "dots",
+         "x": {
+          "name": "flats with water",
+          "to": 11,
+          "step": 2,
+          "mm": 4.6
+         },
+         "y": {
+          "name": "knocks",
+          "to": 36,
+          "step": 4,
+          "mm": 1.25
+         },
+         "dots": [
+          {
+           "at": [
+            2,
+            6
+           ]
+          },
+          {
+           "at": [
+            4,
+            18
+           ]
+          },
+          {
+           "at": [
+            6,
+            20
+           ]
+          },
+          {
+           "at": [
+            8,
+            22
+           ]
+          },
+          {
+           "at": [
+            10,
+            34
+           ]
+          }
+         ],
+         "line": [
+          3.5,
+          -1
+         ],
+         "errors": true,
+         "key": false,
+         "cap": "Her line, and its errors"
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for what her line says with the errors, one for the squares with their sum."
+    },
+    {
+     "say": "Three sums for two lines",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "her line: with signs",
+         "a": 0,
+         "t": [
+          {
+           "v": 10,
+           "say": "her line, with signs: a minus takes away."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "her line: sizes",
+         "a": 10,
+         "t": [
+          {
+           "v": 0,
+           "say": "her line, sizes: drop every minus sign, and then add."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "her line: squares",
+         "a": 50,
+         "t": [
+          {
+           "v": 0,
+           "say": "her line, squares: a number below 0, times itself, is above 0."
+          },
+          {
+           "v": 100,
+           "say": "her line, squares: square each error, and then add."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the computer’s line: with signs",
+         "a": 0,
+         "t": [
+          {
+           "v": 12,
+           "say": "the computer’s line, with signs: a minus takes away."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the computer’s line: sizes",
+         "a": 12,
+         "t": [
+          {
+           "v": 0,
+           "say": "the computer’s line, sizes: drop every minus sign, and then add."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the computer’s line: squares",
+         "a": 40,
+         "t": [
+          {
+           "v": 0,
+           "say": "the computer’s line, squares: a number below 0, times itself, is above 0."
+          },
+          {
+           "v": 144,
+           "say": "the computer’s line, squares: square each error, and then add."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the sum of",
+        "errors, with signs",
+        "sizes",
+        "squares"
+       ],
+       "rows": [
+        [
+         "her line",
+         "0",
+         "10",
+         "50"
+        ],
+        [
+         "the computer’s line",
+         "0",
+         "12",
+         "40"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The first sum",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Plus and minus cancel.** Both lines get 0, and so can a line that misses every dot by far.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "can a bad line get 0 here",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Two dots, one 100 too high and one 100 too low: what do the errors add up to?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Where her line wins",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Her two misses of 5 cost 25 each. **A square punishes one large miss** more than several small ones.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "her line wins by",
+         "o": [
+          "their sizes",
+          "their squares"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Lay the two numbers of that column side by side. The smaller one wins."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "another line",
+   "keeps": "the same five nights"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Translate",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "One more flat uses water",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "A",
+         "a": 3,
+         "u": "knocks more",
+         "t": [
+          {
+           "v": 2,
+           "say": "A: would these knocks come with no water too?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "B",
+         "a": 3,
+         "u": "knocks more",
+         "t": [
+          {
+           "v": 8,
+           "say": "B: would these knocks come with no water too?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "C",
+         "a": 1,
+         "u": "knocks more",
+         "t": [
+          {
+           "v": 2,
+           "say": "C: would these knocks come with no water too?"
+          },
+          {
+           "v": 3,
+           "say": "C: read the line of this home once more."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The old fridge",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the number",
+         "a": 8,
+         "t": [
+          {
+           "v": 3,
+           "say": "This one counts only when a flat uses water. Does the fridge wait for that?"
+          },
+          {
+           "v": 6,
+           "say": "That is how many more she has than you. Which number stands in her line?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Her intercept. The line says 8 knocks with no flat at all."
+    },
+    {
+     "say": "Right behind the wall",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Both have the **slope 3**: a flat with water brings 3 knocks more. In C it brings only 1.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the two homes",
+         "o": [
+          "A and B",
+          "A and C",
+          "B and C"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "These two have the same intercept. Is that the number for the water?"
+          },
+          {
+           "v": 2,
+           "say": "How many knocks does one more flat with water bring in each of the two?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The line of C in words",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "With no water the line says **2 knocks**, and each further flat with water brings **1 more**."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "two numbers of a line",
+   "keeps": "the nights and the water"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Right on nine of ten nights",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The line is exactly right on **one night of five**. R² does not count how often a line is right.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "may you say it",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "On how many of the five nights is the error 0?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Nine tenths of the squares",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "may you say it",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "How large is the sum with the mean, and how much of it is left with the line?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "From 400 down to 40: 360 of 400 are gone.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Nine of ten knocks",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "R² compares nights and says nothing about single knocks. A line never says **what makes them**.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "may you say it",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does the line know anything about a single knock?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Any other line",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "may you say it",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "By what does the computer choose its line? What does that do to R²?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "The computer’s line has the smallest sum of squares, so every other line has more, and a smaller R².",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "what R² says",
+   "keeps": "the line and its R²"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 5,
+   "page": 6,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The two new lines",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "version 1, slope",
+         "o": [
+          "too large",
+          "too small",
+          "right"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Version 1, slope: which line is steeper, this one or the right one?"
+          },
+          {
+           "v": 2,
+           "say": "Version 1, slope: which line is steeper, this one or the right one?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "version 1, intercept",
+         "o": [
+          "too large",
+          "too small",
+          "right"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Version 1, intercept: where does this line begin at 0 flats, and where does the right one?"
+          },
+          {
+           "v": 2,
+           "say": "Version 1, intercept: where does this line begin at 0 flats, and where does the right one?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "version 2, slope",
+         "o": [
+          "too large",
+          "too small",
+          "right"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Version 2, slope: how many knocks does one more flat bring, here and in the right line?"
+          },
+          {
+           "v": 1,
+           "say": "Version 2, slope: how many knocks does one more flat bring, here and in the right line?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "version 2, intercept",
+         "o": [
+          "too large",
+          "too small",
+          "right"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Version 2, intercept: where does this line begin at 0 flats, and where does the right one?"
+          },
+          {
+           "v": 2,
+           "say": "Version 2, intercept: where does this line begin at 0 flats, and where does the right one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for each version.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "With no water",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "That many knocks **cannot be**. So something is wrong with the data.",
+       "f": [
+        {
+         "k": "num",
+         "l": "with no water, version 1 says",
+         "a": -18,
+         "u": "knocks",
+         "t": [
+          {
+           "v": 18,
+           "say": "Look at the sign."
+          },
+          {
+           "v": 8,
+           "say": "That is what one more flat brings."
+          },
+          {
+           "v": -10,
+           "say": "How many flats use water on such a night?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "At the edge, or in the middle",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "At the edge it pulls up **one end**, and the line tips like a see-saw. In the middle it lifts **both ends alike**."
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The higher R²",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "R² says how near the dots lie to the line, and not **whether the dots are right**. Version 2 keeps the right slope.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "do you take version 1",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Lay both lines beside the right one. Which of them would you trust on a night with 8 flats?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "can": [
+      2,
+      3
+     ]
+    }
+   ],
+   "tag": "one wrong point",
+   "keeps": "the other four nights",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The line for litres",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "knocks for each litre",
+         "a": 0.1,
+         "t": [
+          {
+           "v": 3,
+           "say": "Each litre: 3 knocks come with one flat. How many litres is that?"
+          },
+          {
+           "v": 90,
+           "say": "Each litre: a night with 300 litres had 34 knocks. Can one litre bring so many?"
+          },
+          {
+           "v": 10,
+           "say": "Each litre: you have the litres for one knock."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "knocks with no litre",
+         "a": 2,
+         "t": [
+          {
+           "v": 60,
+           "say": "No litre: does the unit matter when nobody uses water?"
+          },
+          {
+           "v": 0,
+           "say": "No litre: what did the line for flats say with no water?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A small slope",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The slope is for **one litre**, and one litre is very little. The line says the same as before for this night.",
+       "f": [
+        {
+         "k": "num",
+         "l": "7 flats use",
+         "a": 210,
+         "u": "litres",
+         "t": [
+          {
+           "v": 37,
+           "say": "7 flats: each of them uses 30 litres."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "and the line says",
+         "a": 23,
+         "u": "knocks",
+         "t": [
+          {
+           "v": 21,
+           "say": "The line says: what comes after the litres?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "R² in litres",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "For each night the line still says **the same number of knocks**, so no error changes.",
+       "f": [
+        {
+         "k": "num",
+         "l": "R² now",
+         "a": 0.9,
+         "t": [
+          {
+           "v": 0.03,
+           "say": "Does the line say another number of knocks for any of the five nights?"
+          },
+          {
+           "v": 27,
+           "say": "R² is never above 1."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "another unit",
+   "keeps": "the same five nights"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Predict",
+   "marks": 4,
+   "page": 7,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "No water on Sunday",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the line says",
+         "a": 2,
+         "u": "knocks",
+         "t": [
+          {
+           "v": 0,
+           "say": "The line says: 3 × 0 is 0. What comes after it?"
+          },
+          {
+           "v": 5,
+           "say": "The line says: how much is 3 × 0?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the error",
+         "a": 1,
+         "t": [
+          {
+           "v": -1,
+           "say": "The error: what was counted comes first."
+          },
+          {
+           "v": 3,
+           "say": "The error: that is what was counted."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "What Sunday tells",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Kaypoh counted knocks **without any water**. So not every knock comes from water.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "do all knocks come from water",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How much water ran in the block on Sunday after twelve?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The football night",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the line says",
+         "a": 122,
+         "u": "knocks",
+         "t": [
+          {
+           "v": 120,
+           "say": "What comes after 3 × 40?"
+          },
+          {
+           "v": 200,
+           "say": "Multiply first, then add."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "All five nights had between **2 and 10 flats** with water. Nobody has seen what happens at 40."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1,
+      3
+     ]
+    }
+   ],
+   "tag": "outside the points",
+   "keeps": "the computer's line"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 5,
+   "page": 7,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "One chair more",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "each chair adds",
+         "a": 8,
+         "u": "cm",
+         "t": [
+          {
+           "v": 48,
+           "say": "That is what all the further chairs add together. How many are they?"
+          },
+          {
+           "v": 26,
+           "say": "A pile of 4 is not 4 chairs on top of each other. Compare the two piles."
+          },
+          {
+           "v": 15.2,
+           "say": "A pile of 10 is not 10 chairs on top of each other. Compare the two piles."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The line",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "each chair",
+         "a": 8,
+         "t": [
+          {
+           "v": 48,
+           "say": "Each chair: that is for all the further chairs together."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "plus",
+         "a": 72,
+         "t": [
+          {
+           "v": 104,
+           "say": "Plus: try your line with 4 chairs. Does it say 104?"
+          },
+          {
+           "v": 80,
+           "say": "Plus: try your line with 4 chairs. Does it say 104?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "One chair by itself",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "one chair is",
+         "a": 80,
+         "u": "cm high",
+         "t": [
+          {
+           "v": 72,
+           "say": "What does your line say when you put in 1?"
+          },
+          {
+           "v": 26,
+           "say": "The chairs sit in one another. What does your line say when you put in 1?"
+          },
+          {
+           "v": 8,
+           "say": "A chair that is 8 cm high? What does your line say when you put in 1?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "No chairs at all",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Without a chair there is **no pile**. The line begins with one chair.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the line says",
+         "a": 72,
+         "u": "cm",
+         "t": [
+          {
+           "v": 0,
+           "say": "A floor without chairs is 0 cm high. But what does the line say?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "can": [
+      0,
+      3
+     ]
+    },
+    {
+     "say": "Through the door",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "chairs",
+         "a": 16,
+         "t": [
+          {
+           "v": 17,
+           "say": "How high is a pile of 17?"
+          },
+          {
+           "v": 16.5,
+           "say": "Nobody can take half a chair."
+          },
+          {
+           "v": 25,
+           "say": "You have left out the other number of the line."
+          },
+          {
+           "v": 19,
+           "say": "A pile of 10 is 152 cm high, not 100. Use the line."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "e",
+     "why": "8 × 16 + 72 = 200. With 17 chairs the pile is 208 cm high.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "from points to the line",
+   "keeps": "one straight line"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Trace",
+   "marks": 5,
+   "page": 7,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "All the steps",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the line says",
+         "a": [
+          "86",
+          "72",
+          "58",
+          "44",
+          "30"
+         ],
+         "d": "86, 72, 58, 44, 30",
+         "t": [
+          {
+           "v": [
+            "-14",
+            "-28",
+            "-42",
+            "-56",
+            "-70"
+           ],
+           "say": "The line says: you have left out the 100."
+          },
+          {
+           "v": [
+            "114",
+            "128",
+            "142",
+            "156",
+            "170"
+           ],
+           "say": "The line says: does the soap grow?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "errors",
+         "a": [
+          "2",
+          "-4",
+          "0",
+          "4",
+          "-2"
+         ],
+         "d": "2, −4, 0, 4, −2",
+         "t": [
+          {
+           "v": [
+            "-2",
+            "4",
+            "0",
+            "-4",
+            "2"
+           ],
+           "say": "Errors: what was weighed comes first, and then you take away."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "errors squared",
+         "a": [
+          "4",
+          "16",
+          "0",
+          "16",
+          "4"
+         ],
+         "d": "4, 16, 0, 16, 4",
+         "t": [
+          {
+           "v": [
+            "4",
+            "-16",
+            "0",
+            "16",
+            "-4"
+           ],
+           "say": "Errors squared: a number below 0, times itself, is above 0."
+          },
+          {
+           "v": [
+            "4",
+            "8",
+            "0",
+            "8",
+            "4"
+           ],
+           "say": "Errors squared: multiply each one by itself, not by 2."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "their sum",
+         "a": 40,
+         "t": [
+          {
+           "v": 0,
+           "say": "Their sum: no square is below 0."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "from the mean, squared",
+         "a": [
+          "900",
+          "100",
+          "0",
+          "100",
+          "900"
+         ],
+         "d": "900, 100, 0, 100, 900",
+         "t": [
+          {
+           "v": [
+            "30",
+            "10",
+            "0",
+            "-10",
+            "-30"
+           ],
+           "say": "From the mean: these are the distances. Square them."
+          },
+          {
+           "v": [
+            "30",
+            "10",
+            "0",
+            "10",
+            "30"
+           ],
+           "say": "From the mean: these are the distances. Square them."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the sum of these",
+         "a": 2000,
+         "t": [
+          {
+           "v": 0,
+           "say": "The sum of these: no square is below 0."
+          },
+          {
+           "v": 200,
+           "say": "The sum of these: how much is 30 × 30?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "week",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "sum"
+       ],
+       "rows": [
+        [
+         "the line says",
+         "86",
+         "72",
+         "58",
+         "44",
+         "30",
+         ""
+        ],
+        [
+         "error",
+         "2",
+         "−4",
+         "0",
+         "4",
+         "−2",
+         ""
+        ],
+        [
+         "squared",
+         "4",
+         "16",
+         "0",
+         "16",
+         "4",
+         "40"
+        ],
+        [
+         "from the mean, squared",
+         "900",
+         "100",
+         "0",
+         "100",
+         "900",
+         "2,000"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for what the line says with the errors, one for the squares with their sum, one for the last row with its sum.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "A line that falls",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "R²",
+         "a": 0.98,
+         "t": [
+          {
+           "v": 0.02,
+           "say": "R²: that is the part that is left. How much is gone?"
+          },
+          {
+           "v": 0.8,
+           "say": "R²: how often does 40 fit into the other sum?"
+          },
+          {
+           "v": 50,
+           "say": "R²: it is never above 1."
+          },
+          {
+           "v": -0.98,
+           "say": "R²: does the sign of the slope come into the formula?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "is it a weak line",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Weak: how near do the five dots lie to it? Does it matter which way the line goes?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "1 − 40 ÷ 2,000. A line that falls can fit as well as one that rises.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Week 0 and week 8",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A bar of soap can weigh this much when it is new. **Nothing weighs less than 0**: by then the soap is used up.",
+       "f": [
+        {
+         "k": "num",
+         "l": "week 0",
+         "a": 100,
+         "u": "grams",
+         "t": [
+          {
+           "v": 86,
+           "say": "Week 0: that is week 1."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "week 8",
+         "a": -12,
+         "u": "grams",
+         "t": [
+          {
+           "v": 12,
+           "say": "Week 8: look at the sign."
+          },
+          {
+           "v": 212,
+           "say": "Week 8: does the soap grow?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "this can be true",
+         "o": [
+          "week 0",
+          "week 8"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Can be true: put a bar of this weight on the scales."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "ml",
+       "items": [
+        {
+         "x": {
+          "name": "weeks",
+          "to": 8,
+          "step": 1,
+          "mm": 7
+         },
+         "y": {
+          "name": "grams",
+          "from": -20,
+          "to": 100,
+          "step": 20,
+          "mm": 0.42
+         },
+         "dots": [
+          {
+           "at": [
+            1,
+            88
+           ]
+          },
+          {
+           "at": [
+            2,
+            68
+           ]
+          },
+          {
+           "at": [
+            3,
+            58
+           ]
+          },
+          {
+           "at": [
+            4,
+            48
+           ]
+          },
+          {
+           "at": [
+            5,
+            28
+           ]
+          }
+         ],
+         "line": [
+          -14,
+          100
+         ],
+         "p": "dots",
+         "cap": "The line goes on. The soap does not."
+        }
+       ]
+      }
+     ],
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "all the steps",
+   "keeps": "every step, from line to R²"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 5,
+   "page": 8,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The errors",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "errors",
+         "a": [
+          "8",
+          "-4",
+          "-8",
+          "-4",
+          "8"
+         ],
+         "d": "8, −4, −8, −4, 8",
+         "t": [
+          {
+           "v": [
+            "-8",
+            "4",
+            "8",
+            "4",
+            "-8"
+           ],
+           "say": "The metres by the rule come first, and then you take away what the line says."
+          },
+          {
+           "v": [
+            "0",
+            "-4",
+            "-8",
+            "-4",
+            "8"
+           ],
+           "say": "From 4 down to −4: how far is that?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The shape of the dots",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The dots lie **above the line at both ends** and below it in the middle.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the dots lie on",
+         "o": [
+          "a straight line",
+          "a curve that opens upwards, like a bowl",
+          "a curve that opens downwards, like a hill"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "On a straight line no dot would have an error."
+          },
+          {
+           "v": 2,
+           "say": "Where are the dots higher than the line, at the ends or in the middle?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "ml",
+       "items": [
+        {
+         "x": {
+          "name": "speed in km/h",
+          "to": 120,
+          "step": 20,
+          "mm": 0.52
+         },
+         "y": {
+          "name": "metres",
+          "from": -40,
+          "to": 160,
+          "step": 20,
+          "mm": 0.26
+         },
+         "dots": [
+          {
+           "at": [
+            20,
+            4
+           ]
+          },
+          {
+           "at": [
+            40,
+            16
+           ]
+          },
+          {
+           "at": [
+            60,
+            36
+           ]
+          },
+          {
+           "at": [
+            80,
+            64
+           ]
+          },
+          {
+           "at": [
+            100,
+            100
+           ]
+          }
+         ],
+         "line": [
+          1.2,
+          -28
+         ],
+         "errors": true,
+         "p": "dots",
+         "cap": "The signs are plus, minus, minus, minus, plus"
+        }
+       ]
+      }
+     ],
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The poster",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the line says",
+         "a": 116,
+         "u": "metres",
+         "t": [
+          {
+           "v": 144,
+           "say": "The line says: and the rule? Put each number in its box."
+          },
+          {
+           "v": 172,
+           "say": "The line says: look at the sign before the 28."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the rule says",
+         "a": 144,
+         "u": "metres",
+         "t": [
+          {
+           "v": 116,
+           "say": "The rule: and the line? Put each number in its box."
+          },
+          {
+           "v": 1440,
+           "say": "The rule: a tenth of the speed comes first."
+          },
+          {
+           "v": 14400,
+           "say": "The rule: a tenth of the speed comes first."
+          },
+          {
+           "v": 24,
+           "say": "The rule: times itself, not times 2."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The car needs **28 metres more** than the poster says, so it does not stop in time."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1,
+      3
+     ]
+    },
+    {
+     "say": "Why R² did not warn you",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "R² adds up how far the dots are from the line. It does not ask whether the errors make **a pattern**."
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "a pattern in the errors",
+   "keeps": "a line and its R²"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 8,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The errors of each lift",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the old lift",
+         "o": [
+          "all above the line",
+          "all below the line",
+          "some above, some below"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The old lift: find its three dots. On which side of the line are they?"
+          },
+          {
+           "v": 2,
+           "say": "The old lift: find its three dots. On which side of the line are they?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the new lift",
+         "o": [
+          "all above the line",
+          "all below the line",
+          "some above, some below"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The new lift: find its three dots. On which side of the line are they?"
+          },
+          {
+           "v": 2,
+           "say": "The new lift: find its three dots. On which side of the line are they?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "One line cannot be right for both lifts.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "A line for each lift",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "old: seconds for each floor",
+         "a": 4,
+         "t": [
+          {
+           "v": 16,
+           "say": "Old, each floor: 16 seconds more are for four floors more."
+          },
+          {
+           "v": 9,
+           "say": "Old, each floor: 18 seconds for 2 floors. Is there nothing that every ride needs?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "old: plus",
+         "a": 10,
+         "t": [
+          {
+           "v": 18,
+           "say": "Old, plus: this is the time for 2 floors. Go back to none."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "new: seconds for each floor",
+         "a": 1,
+         "t": [
+          {
+           "v": 4,
+           "say": "New, each floor: 4 seconds more are for four floors more."
+          },
+          {
+           "v": 6,
+           "say": "New, each floor: 12 seconds for 2 floors. Is there nothing that every ride needs?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "new: plus",
+         "a": 10,
+         "t": [
+          {
+           "v": 12,
+           "say": "New, plus: this is the time for 2 floors. Go back to none."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "ml",
+       "items": [
+        {
+         "p": "dots",
+         "x": {
+          "name": "floors",
+          "to": 12,
+          "step": 2,
+          "mm": 3.6
+         },
+         "y": {
+          "name": "seconds",
+          "to": 56,
+          "step": 10,
+          "mm": 0.72
+         },
+         "words": {
+          "one": "old lift",
+          "two": "new lift"
+         },
+         "dots": [
+          {
+           "at": [
+            2,
+            18
+           ],
+           "is": "one"
+          },
+          {
+           "at": [
+            6,
+            34
+           ],
+           "is": "one"
+          },
+          {
+           "at": [
+            10,
+            50
+           ],
+           "is": "one"
+          },
+          {
+           "at": [
+            2,
+            12
+           ],
+           "is": "two"
+          },
+          {
+           "at": [
+            6,
+            16
+           ],
+           "is": "two"
+          },
+          {
+           "at": [
+            10,
+            20
+           ],
+           "is": "two"
+          }
+         ],
+         "lines": [
+          {
+           "m": 4,
+           "c": 10,
+           "name": "old"
+          },
+          {
+           "m": 1,
+           "c": 10,
+           "name": "new",
+           "dash": true
+          }
+         ],
+         "cap": "Two lines, and no error at all"
+        }
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The new lift, 8 floors",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "your line",
+         "a": 18,
+         "u": "seconds",
+         "t": [
+          {
+           "v": 42,
+           "say": "Your line: this is the old lift."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the one line",
+         "a": 30,
+         "u": "seconds",
+         "t": [
+          {
+           "v": 20,
+           "say": "The one line: what comes after 2.5 × floors?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The one line is 12 seconds too long for the new lift.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "two kinds in one",
+   "keeps": "six rides"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 9,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Identify predictor and response",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "predictor",
+         "o": [
+          "the length of the thigh bone",
+          "the height of the person",
+          "the age of the person"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which of the two do they know first?"
+          },
+          {
+           "v": 2,
+           "say": "Does the line use this at all?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "response",
+         "o": [
+          "the length of the thigh bone",
+          "the height of the person",
+          "the age of the person"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which of the two do they want to know?"
+          },
+          {
+           "v": 2,
+           "say": "Does the line use this at all?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Calculate the height",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "height",
+         "a": 170,
+         "u": "cm",
+         "t": [
+          {
+           "v": 110,
+           "say": "What comes after 2.5 × bone?"
+          },
+          {
+           "v": 260,
+           "say": "Multiply first, then add."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "2.5 × 44 + 60 = 170",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Calculate the error",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the line says",
+         "a": 180,
+         "u": "cm",
+         "t": [
+          {
+           "v": 176,
+           "say": "That is how tall he was. What does the line say for 48 cm?"
+          },
+          {
+           "v": 120,
+           "say": "What comes after 2.5 × bone?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the error",
+         "a": -4,
+         "u": "cm",
+         "t": [
+          {
+           "v": 4,
+           "say": "What was measured comes first, and then you take away."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "2.5 × 48 + 60 = 180, and 176 − 180 = −4",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Explain slope and intercept",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The slope.** With each centimetre more of thigh bone the line says 2.5 cm more height."
+      },
+      {
+       "pt": "**The intercept.** The intercept belongs to a thigh bone of 0 cm. Nobody has one, and all bones of the study were between 40 and 52 cm long."
+      }
+     ],
+     "p": "d",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Explain R² = 0.64",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "With this line the squared errors add up to **64% less** than with the mean height alone."
+      },
+      {
+       "pt": "So the bone tells much about the height, and not everything: **the rest hangs on other things**."
+      }
+     ],
+     "p": "e",
+     "can": [
+      1,
+      3
+     ]
+    },
+    {
+     "say": "Evaluate the line for this bone",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**For it.** The bone of 44 cm lies between 40 and 52, and the line does better than the mean height."
+      },
+      {
+       "pt": "**Against it.** All 600 were men of one country between 18 and 30. For a woman, a teenager or somebody from elsewhere the line can be wrong."
+      },
+      {
+       "pt": "**A judgement that follows.** For example: 170 cm is good for a first idea and not for a report. They should look for a line that was made from more kinds of people."
+      }
+     ],
+     "p": "f",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "Slope 0, and R² = 0",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A U.** This person sleeps best at 24 degrees, and wakes up more often when it is colder or warmer.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "does the temperature matter",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Draw the dots. Would you rather sleep at 24 or at 30 degrees?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "own",
+         "l": "five other numbers, with spaces",
+         "n": 5,
+         "sim": "level",
+         "want": {
+          "level": true,
+          "other": true
+         },
+         "tell": "{says}.",
+         "a": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1"
+         ],
+         "d": "one that works: 1, 3, 5, 3, 1"
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "ml",
+       "items": [
+        {
+         "p": "dots",
+         "x": {
+          "name": "degrees",
+          "to": 33,
+          "step": 3,
+          "mm": 2.0,
+          "from": 15
+         },
+         "y": {
+          "name": "times awake",
+          "to": 7,
+          "step": 1,
+          "mm": 2.3
+         },
+         "dots": [
+          {
+           "at": [
+            18,
+            6
+           ]
+          },
+          {
+           "at": [
+            21,
+            3
+           ]
+          },
+          {
+           "at": [
+            24,
+            2
+           ]
+          },
+          {
+           "at": [
+            27,
+            3
+           ]
+          },
+          {
+           "at": [
+            30,
+            6
+           ]
+          }
+         ],
+         "key": false,
+         "line": [
+          0,
+          4
+         ],
+         "cap": "The line is level, and the dots are not"
+        }
+       ]
+      }
+     ],
+     "why": "Any five numbers that read the same from both ends will do, and some others too."
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 8,
+   "parts": [
+    {
+     "say": "A notice for showers",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The slope times the flats.** The line goes down by this much for each flat without water.",
+       "f": [
+        {
+         "k": "num",
+         "l": "6 flats, each of them",
+         "a": 3,
+         "u": "knocks",
+         "t": [
+          {
+           "v": 2,
+           "say": "That is what stays when nobody uses water."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The five nights say what goes together **when nobody is asked for anything**. They do not say what happens when somebody changes it, and not every knock comes from water.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "can the boss promise it",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Has anybody counted knocks after such a notice?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Predict",
+   "marks": 3,
+   "page": 8,
+   "parts": [
+    {
+     "say": "Going back to the mean",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "parents 9 cm above: the child",
+         "a": 6,
+         "u": "cm above",
+         "t": [
+          {
+           "v": 13.5,
+           "say": "Two thirds of 9 is less than 9."
+          },
+          {
+           "v": 3,
+           "say": "That is how far they come closer to the mean. How far are they from it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "parents 6 cm below: the child",
+         "a": 4,
+         "u": "cm below",
+         "t": [
+          {
+           "v": 2,
+           "say": "That is how far they come closer to the mean. How far are they from it?"
+          },
+          {
+           "v": 9,
+           "say": "Two thirds of 6 is less than 6."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The line gives **the mean of many children**. The single ones lie above and below it, so in every generation some are very tall and some very short again."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "R² = 0.9: the line is right nine times out of ten.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The line takes away nine tenths of the squared errors that one has with the mean alone."
+    }
+   ]
+  },
+  {
+   "say": "The best line goes through the most dots.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The best line has the smallest sum of squared errors. It may miss every dot."
+    }
+   ]
+  },
+  {
+   "say": "R² near 1 shows that x causes y.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "R² near 1 shows that x and y go together. Why they do, it does not say."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.3.3",
+   "label": "Blk 5 #03-03 · Loops",
+   "marks": 1,
+   "page": 5,
+   "parts": [
+    {
+     "say": "total = 0 inside the loop",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "total",
+         "a": 34,
+         "t": [
+          {
+           "v": 100,
+           "say": "How often does the line total = 0 run?"
+          },
+          {
+           "v": 0,
+           "say": "What happens after total = 0 in the last turn?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Each turn begins again at 0, so only the last number is left."
+    }
+   ]
+  },
+  {
+   "from": "A3.3.4",
+   "label": "Blk 3 #03-04 · Aggregate functions",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "AVG with an empty cell",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "AVG gives",
+         "a": 16.5,
+         "t": [
+          {
+           "v": 13.2,
+           "say": "Does AVG take the empty cell for a 0?"
+          },
+          {
+           "v": 66,
+           "say": "That is the sum."
+          },
+          {
+           "v": 16,
+           "say": "This is a mean. It need not be a whole number."
+          },
+          {
+           "v": 17,
+           "say": "This is a mean. It need not be a whole number."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "66 ÷ 4. AVG leaves the empty cell out. It does not count it as 0."
+    }
+   ]
+  },
+  {
+   "from": "B2.1.1",
+   "label": "Blk 5 #01-01 · Variables and data types",
+   "marks": 1,
+   "page": 9,
+   "parts": [
+    {
+     "say": "A slope without its rest",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "slope",
+         "a": 2,
+         "t": [
+          {
+           "v": 2.4,
+           "say": "What does Java do when it divides one int by another? And what does // do in Python?"
+          },
+          {
+           "v": 3,
+           "say": "Is the rest rounded, or thrown away?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Both lines divide whole numbers and throw the rest away. As a fraction it is 2.4."
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

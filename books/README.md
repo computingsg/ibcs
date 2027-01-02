@@ -1,14 +1,14 @@
 # Books
 
-Plans and sample pages for a workbook series that goes with this site. The working title is
+A workbook series that goes with this site, and the pages on the site that mark it. Its title is
 **Same Same But Different**. The idea: each of the 112 understandings of the course is one unit of a housing
 estate, a flat in a block or a place in the playground, and a learner practises it by changing one thing at a
 time and by looking at it from other people's points of view.
 
-**What exists today:** a blueprint of all 112 units, the design of the pages, the booklets of Blk 1, of Blk 2, of Blk 3, of
-the playground, of Blk 5 and of Blk 6 with the problem sets of each, one typeset sample, and the pages on the site that mark
-them all. That is 95 units and 21 problem sets. The 77 units outside Blk 3 and seven units of Blk 3 (A3.2.1, A3.2.2,
-A3.2.3, A3.2.7, A3.3.1, A3.3.5 and A3.4.2) have fresh questions on the site as well, and Level 4 of Blk 5 has two labs.
+**What exists today:** the whole course. There is a blueprint of its 112 units, the design of the pages, the booklets of
+the six blocks and of the playground with their 25 problem sets, one typeset sample, and a page on the site for each unit
+and each problem set that marks it. 94 units have fresh questions on the site as well: all but A3.1.1 and the 17 units of
+Blk 4. Level 4 of Blk 5 has two labs.
 
 **Blk 1: Computer fundamentals (A1)**
 
@@ -85,6 +85,32 @@ A3.2.3, A3.2.7, A3.3.1, A3.3.5 and A3.4.2) have fresh questions on the site as w
   and 3, and for HL one for Level 4. Level 1 has one unit and so nothing to mix, and its set is the mixed review of the
   whole block.
 
+**Blk 4: Machine learning (A4)**
+
+- [Level 1: Fundamentals](booklets/same-same-but-different-blk-4-level-1.pdf): 16 pages. Two units: A4.1.1 types of machine
+  learning in six pages and A4.1.2 hardware for machine learning in four. The home of the block is a sound that many people
+  in Singapore know: at ten past twelve it is as if somebody upstairs had dropped a marble. The learner and the Auntie from
+  the floor above hang a small box on the ceiling, which counts knocks, keeps numbers and never a sound. The rows are in
+  `code/knocks.json`. They are made for the book and not measured, and the whole block works on them. No page of Levels 1
+  and 2 prints a program: `three_jobs.py` and `which_machine.py` work out what the pages show.
+- [Level 2: Preprocessing](booklets/same-same-but-different-blk-4-level-2.pdf): 23 pages, all HL. Three units: A4.2.1 data
+  cleaning and A4.2.2 feature selection in six pages each, A4.2.3 dimensionality reduction in four. `clean_log.py` takes a
+  log of nine lines through the steps in any order, `choose_columns.py` tries every cut and every set of columns, and
+  `fewer_columns.py` counts the squares of a field.
+- [Level 3: Approaches](booklets/same-same-but-different-blk-4-level-3.pdf): 74 pages, all HL. Ten units of six pages: A4.3.1
+  linear regression, A4.3.2 k-NN and decision trees, A4.3.3 evaluation and tuning, A4.3.4 clustering, A4.3.5 association
+  rules, A4.3.6 reinforcement learning, A4.3.7 genetic algorithms, A4.3.8 artificial neural networks, A4.3.9 convolutional
+  neural networks and A4.3.10 choosing a model. Each of them is worked out by hand first, and a small model in `code/` does
+  the same in plain Python, without a library: `straight_line.py`, `neighbours.py`, `cuts.py`, `four_counts.py`,
+  `groups.py`, `twelve_nights.py`, `marble_tray.py`, `breed_a_night.py`, `one_small_sum.py`, `window_of_nine.py` and
+  `three_boxes.py`. `typeset/learning.typ` and `typeset/neurons.typ` draw the fields of points, trees, curves, matrices and
+  networks from data, and `site/learning.js` and `site/neurons.js` draw them from the same data on the site.
+- [Level 4: Ethics](booklets/same-same-but-different-blk-4-level-4.pdf): 16 pages. Two units: A4.4.1 ethics of machine learning
+  in six pages and A4.4.2 living with everyday technology in four. The box may now write letters to people, and the learner
+  works out whom its mistakes hit (`month_of_letters.py`) and what a water meter tells about a flat (`meter_hours.py`).
+- [Level 5: Problems](booklets/same-same-but-different-blk-4-level-5.pdf): 14 pages. Four problem sets: one each for Levels 1
+  and 4, and for HL one each for Levels 2 and 3.
+
 **The playground: Computational thinking (B1)**
 
 - [The playground](booklets/same-same-but-different-playground.pdf): 37 pages. Four units (B1.1.1 writing a problem specification, B1.1.2 the
@@ -141,7 +167,7 @@ The QR code on a unit opens that unit's page on the site, such as
 [computing.sg/ibcs/books/?u=B2.4.2](https://computing.sg/ibcs/books/?u=B2.4.2). The learner types what is
 written in the book, and the page marks it: see [The site](#the-site).
 [computing.sg/ibcs/books/](https://computing.sg/ibcs/books/) takes a code or an address, shows the estate, and lists
-each booklet whose pages on the site are live.
+every booklet.
 
 ## The estate
 
@@ -192,7 +218,7 @@ for an SL build. Run `node books/tools/check.js` to see the table for each topic
 | `blueprint/parties/` | The plan of a problem set, the mixed review of a level: which units each question draws on, its form, its marks for SL and for HL, and the wrong ideas that come back |
 | `blueprint/settings.json` | The register of settings, so that no case from another computing.sg course is used again |
 | `code/` | The listings that the pages print, in Python and Java, the model of the doorbell in A1.3.4, and one script for each unit that runs them (`run_java.py` runs the Java beside the Python) |
-| `typeset/` | The page design (`theme.typ`), the builder that makes a unit's fixed parts from its plan (`flat.typ`), the drawing of a flowchart from a chart written as data (`flowchart.typ`, checked and walked by `code/flowchart_model.py`), the drawings of networks, of ladders of messages, of wrappers and of bits (`network.typ`), the drawings of lists, trees, hash tables and sets (`lists.typ`, `trees.typ`, `slots.typ` and `circles.typ`), the tables, schemas, joins and diagrams of a database (`tables.typ`), the picture cards of Blk 3, a cube of numbers and its layers (`cards.typ`), the pages that the booklets share (`front.typ`: the cover, the page of a block, the guide to the estate, the page on how it was made; `blocks.typ` has the words on the page of each block), one file for each unit that is written (`flats/`) and for each problem set (`parties/`), one file for each booklet (such as `blk-5-level-4.typ`, `blk-5-level-6.typ` and `playground.typ`), the sample (`sample.typ`), the art, and the generated data in `gen/` |
+| `typeset/` | The page design (`theme.typ`), the builder that makes a unit's fixed parts from its plan (`flat.typ`), the drawing of a flowchart from a chart written as data (`flowchart.typ`, checked and walked by `code/flowchart_model.py`), the drawings of networks, of ladders of messages, of wrappers and of bits (`network.typ`), the drawings of lists, trees, hash tables and sets (`lists.typ`, `trees.typ`, `slots.typ` and `circles.typ`), the tables, schemas, joins and diagrams of a database (`tables.typ`), the picture cards of Blk 3, a cube of numbers and its layers (`cards.typ`), the fields of points, trees of questions, curves, matrices and the cut through the block of machine learning (`learning.typ`), neurons, networks, windows over a sheet of numbers and trays with holes (`neurons.typ`), the pages that the booklets share (`front.typ`: the cover, the page of a block, the guide to the estate, the page on how it was made; `blocks.typ` has the words on the page of each block), one file for each unit that is written (`flats/`) and for each problem set (`parties/`), one file for each booklet (such as `blk-5-level-4.typ`, `blk-5-level-6.typ` and `playground.typ`), the sample (`sample.typ`), the art, and the generated data in `gen/` |
 | `tools/` | `build.sh` builds everything, `check.js` checks the blueprint, `check-pages.js` checks the made pages against the plans, `check-site.js` checks the site's marking data against the plans and its fresh questions against the printed code, `printed.py` and `fresh_answers.py` run the printed Python again for that check, `make-db.py` makes the rows that typed SQL runs on, `check-sql.js` runs every answer in SQL, `test-site.js` tests the site's pages in a browser, `add-settings.py` copies a plan's settings into the register, `make-qr.py` writes the QR codes, `make-cards.py` draws the picture cards of Blk 3, `get-fonts.sh` downloads the fonts, `make-web-fonts.py` cuts the fonts down for the site, `editions.py` puts back a PDF whose pages did not change and dates the others, `check-links.py` follows the links between the PDFs and the site |
 | `site/` | The pages on the site: `book.js` draws and marks a unit or a problem set, `places.js` knows where each one stands and reads what a learner types into the box, `book.css` is the look of the book on a screen, `sims.js` follows the printed code step by step, `chart.js` walks a flowchart written as data and draws it, `network.js` draws networks and messages from the data of the book, `adt.js` lists, trees, hash tables and sets, `neurons.js` neurons and networks, sheets of numbers with a window and trays with holes, `tables.js` the tables and diagrams of a database, `learning.js` the fields of dots, trees of questions, curves and matrices of machine learning, `sql.js` runs typed SQL, `fresh.js` and the scripts in `fresh/` make the fresh questions, `labs.js` holds the labs, `data/` has one file of marking data for each open unit and problem set, and `fonts/` has the web fonts. [site/README.md](site/README.md) describes the data |
 | `booklets/` | The built booklets: one for each level that is complete, one for the problem sets of a block, and one for the playground |
@@ -267,12 +293,15 @@ about the making. The name of the file is the name of the booklet in `booklets/e
   block and the guide), so that every unit starts on a left-hand page and its pages 1 and 2 face each other.
 - **The third notice** on the page of the block is the lift notice, a joke with an address at its end. With `lift-title`,
   `lift-by` and `lift-wide` it comes from somebody else and goes across the page: in Blk 2 the youth club puts up the
-  rules of its game there, and in Blk 3 the organizer of the card swaps puts up the rules and a calendar
-  (`swap-notice` in `blocks.typ`, the same for its four booklets).
+  rules of its game there, and in Blk 3 the organizer of the card swaps puts up the rules and a calendar with a page for
+  each level. In Blk 4 the Auntie leaves such a note under the learner's door. Both come from `calendar-notice` in
+  `blocks.typ` (`swap-notice` and `kaypoh-notice`), which marks the level of the booklet.
+- **The directory of the block** has one column for each level. A level with many units may take two of them: see
+  `two-columns` of Blk 4 in `blocks.typ`.
 - **The words of the level.** The guide page takes `floor-words`: the local words that the units of this level
   use and the estate's own list does not have. Add each one to `blueprint/registers.json` too. With `keep` it says how many
   facts stand under "Die die must know", for a level with a unit that has more than three. `like` and `moves` replace the
-  lines on the worked example and on "Translate", for a block whose code is SQL.
+  lines on the worked example and on "Translate", for a block whose code is SQL or that has no code.
 - **The key plans** come last but one, for the teacher. They hold no answers, and each takes one page.
 - **A level with no unit for HL only** has a problem set that is one paper for SL and HL: its title line and its key
   plan then show one count of marks, not two.
@@ -422,7 +451,7 @@ chart of a question must be drawn with words of 9 px or more, in a frame no wide
 many lines in words as it has shapes. At the width of a phone, a chart that does not fit must slide in its
 frame, with the keyboard too, until its far edge is in view.
 
-After a change to a script or a style sheet in `site/` or to the data, change the `?v=` stamp in `index.html`, in all ten places.
+After a change to a script or a style sheet in `site/` or to the data, change the `?v=` stamp in `index.html`, in every place where it stands.
 `python3 books/tools/make-web-fonts.py` makes `site/fonts/` again from the fonts of the book.
 
 ## Add a unit

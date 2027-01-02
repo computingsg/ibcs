@@ -1,0 +1,2341 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A4.2.1",
+ "door": "A4-0201",
+ "block": "A4",
+ "floor": 2,
+ "flat": 1,
+ "title": "Data cleaning",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  4,
+  9
+ ],
+ "goals": [
+  "find what is wrong with a line of a table, and say what to do",
+  "say what a filled or a deleted line costs",
+  "say what the order of the steps changes",
+  "bring columns to one scale with min-max and z-score, and go back",
+  "explain what a unit does to a comparison"
+ ],
+ "can": [
+  "find what is wrong with a line, and say what to do",
+  "say what a filled or a deleted line costs",
+  "work out min-max and z-score, and go back",
+  "say why columns need one scale"
+ ],
+ "marks": {
+  "stairs": 57,
+  "doors": 9,
+  "letters": 3,
+  "flat": 69
+ },
+ "next": "A4.2.2",
+ "agak": [
+  {
+   "say": "If nobody cleans up",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "more harm",
+       "o": [
+        "the 99",
+        "the empty box"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "A program that works out a mean skips an empty box. It takes the 99 for a number, and 99 is more than all the other lines have together."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Line D says 25:10",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "the boxes that you can use",
+       "o": [
+        "all five",
+        "all but the time",
+        "all but the knocks",
+        "none of them"
+       ],
+       "a": [
+        1
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "Read the five boxes of line D one by one. Which of them can nobody believe?"
+        },
+        {
+         "v": 2,
+         "say": "Read the five boxes of line D one by one. Which of them can nobody believe?"
+        },
+        {
+         "v": 3,
+         "say": "Read the five boxes of line D one by one. Which of them can nobody believe?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pt": "**The time.** There is no such time. Ask floor 5, and leave the box empty until you know. 01:10 is only a guess."
+    }
+   ]
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Translate",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Three times",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line C",
+         "a": [
+          "00:15",
+          "0:15"
+         ],
+         "d": "00:15",
+         "t": [
+          {
+           "v": "12:15",
+           "say": "Line C: that is a quarter past twelve at noon."
+          },
+          {
+           "v": "0015",
+           "say": "Line C: write hours and minutes with a colon, as in the example."
+          },
+          {
+           "v": "0015h",
+           "say": "Line C: write hours and minutes with a colon, as in the example."
+          },
+          {
+           "v": "00.15",
+           "say": "Line C: write hours and minutes with a colon, as in the example."
+          },
+          {
+           "v": "24:15",
+           "say": "Line C: which number does the clock show after 23:59?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "line E",
+         "a": [
+          "01:05",
+          "1:05"
+         ],
+         "d": "01:05",
+         "t": [
+          {
+           "v": "13:05",
+           "say": "Line E: in which half of the day is am?"
+          },
+          {
+           "v": "01.05",
+           "say": "Line E: write hours and minutes with a colon, as in the example."
+          },
+          {
+           "v": "1.05",
+           "say": "Line E: write hours and minutes with a colon, as in the example."
+          },
+          {
+           "v": "1:05am",
+           "say": "Line E: a 24-hour clock needs no am."
+          },
+          {
+           "v": "25:05",
+           "say": "Line E: is there such an hour on a clock?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "line H",
+         "a": [
+          "23:40"
+         ],
+         "d": "23:40",
+         "t": [
+          {
+           "v": "11:40",
+           "say": "Line H: in which half of the day is pm?"
+          },
+          {
+           "v": "23.40",
+           "say": "Line H: write hours and minutes with a colon, as in the example."
+          },
+          {
+           "v": "11:40pm",
+           "say": "Line H: a 24-hour clock needs no pm."
+          },
+          {
+           "v": "22:40",
+           "say": "Line H: how many hours after noon is it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Hours after ten",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "00:10",
+         "a": 2,
+         "t": [
+          {
+           "v": 0,
+           "say": "00:10: that is the hour of the clock. Begin to count at ten in the evening."
+          },
+          {
+           "v": 3,
+           "say": "00:10: only whole hours count. Has the third one gone by?"
+          },
+          {
+           "v": 1,
+           "say": "00:10: that is the number of 23:40. Is this later?"
+          },
+          {
+           "v": 14,
+           "say": "00:10: begin at ten in the evening, not in the morning."
+          },
+          {
+           "v": -22,
+           "say": "00:10: a night runs over midnight."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "02:30",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "02:30: that is the hour of the clock. Begin to count at ten in the evening."
+          },
+          {
+           "v": 5,
+           "say": "02:30: only whole hours count. Has the fifth one gone by?"
+          },
+          {
+           "v": 3,
+           "say": "02:30: count once more, hour by hour, from ten in the evening."
+          },
+          {
+           "v": 4.5,
+           "say": "02:30: only whole hours count."
+          },
+          {
+           "v": 16,
+           "say": "02:30: begin at ten in the evening, not in the morning."
+          },
+          {
+           "v": -20,
+           "say": "02:30: a night runs over midnight."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "From 10 in the evening to 00:10 two whole hours go by, and to 02:30 four."
+    },
+    {
+     "say": "Half an hour apart",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "by the hour of the clock",
+         "a": 23,
+         "t": [
+          {
+           "v": -23,
+           "say": "By the clock: how far apart, whichever comes first?"
+          },
+          {
+           "v": 1,
+           "say": "By the clock: take one of the two numbers away from the other, as a program would."
+          },
+          {
+           "v": 0.5,
+           "say": "By the clock: take one of the two numbers away from the other, as a program would."
+          },
+          {
+           "v": 0,
+           "say": "By the clock: take one of the two numbers away from the other, as a program would."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "on the scale of (b)",
+         "a": 1,
+         "t": [
+          {
+           "v": 0.5,
+           "say": "On the scale of (b): there are only whole numbers on it."
+          },
+          {
+           "v": 0,
+           "say": "On the scale of (b): which numbers do the two get?"
+          },
+          {
+           "v": 2,
+           "say": "On the scale of (b): you need the numbers of both, and then how far apart they are."
+          },
+          {
+           "v": 3,
+           "say": "On the scale of (b): take one number away from the other."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The hour of the clock jumps from 23 to 0 in the middle of the night. The count after ten goes on."
+    }
+   ],
+   "tag": "the way of writing a time",
+   "keeps": "the time that is meant"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Line B",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "delete line B",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Yes or no: lay the two lines side by side and read every box."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the reason",
+         "o": [
+          "B stands right under A on the sheet",
+          "every box of B says what A says",
+          "B writes the time partly in words",
+          "only floor 7 wrote down a knock at 00:10"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The reason: lay the two lines side by side and read every box."
+          },
+          {
+           "v": 2,
+           "say": "The reason: lay the two lines side by side and read every box."
+          },
+          {
+           "v": 3,
+           "say": "The reason: lay the two lines side by side and read every box."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The same floor handed in the same line twice. The second copy says nothing new."
+    },
+    {
+     "say": "Line H",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "delete line H",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Yes or no: lay the two lines side by side and read every box."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the reason",
+         "o": [
+          "H has the same gap as G",
+          "only line C has more knocks than H",
+          "a second floor heard the knock",
+          "H writes the time with pm"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The reason: lay the two lines side by side and read every box."
+          },
+          {
+           "v": 1,
+           "say": "The reason: lay the two lines side by side and read every box."
+          },
+          {
+           "v": 3,
+           "say": "The reason: lay the two lines side by side and read every box."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Another floor heard the same knock at the same minute. That one sound was heard on two floors is news. One line that names both floors is right too. On paper, “yes, because one sound must not be counted twice” earns one of the two marks."
+    }
+   ],
+   "tag": "two pairs of lines",
+   "keeps": "the log of nine lines"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Trace",
+   "marks": 5,
+   "page": 5,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Five scaled values",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "number 5: gap",
+         "a": 0.4,
+         "t": [
+          {
+           "v": 0.5,
+           "say": "Number 5, gap: take the smallest value away above the line, too."
+          },
+          {
+           "v": 0.45,
+           "say": "Number 5, gap: what stands below the line is the largest value minus the smallest."
+          },
+          {
+           "v": 0.36,
+           "say": "Number 5, gap: what stands below the line is the largest value minus the smallest."
+          },
+          {
+           "v": 4,
+           "say": "Number 5, gap: divide by the largest minus the smallest."
+          },
+          {
+           "v": 5,
+           "say": "Number 5, gap: that is the value as it was. Put it into the rule."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "number 7: gap",
+         "a": 0.6,
+         "t": [
+          {
+           "v": 0.7,
+           "say": "Number 7, gap: take the smallest value away above the line, too."
+          },
+          {
+           "v": 0.64,
+           "say": "Number 7, gap: what stands below the line is the largest value minus the smallest."
+          },
+          {
+           "v": 0.55,
+           "say": "Number 7, gap: what stands below the line is the largest value minus the smallest."
+          },
+          {
+           "v": 6,
+           "say": "Number 7, gap: divide by the largest minus the smallest."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "number 7: knocks",
+         "a": 0.8,
+         "t": [
+          {
+           "v": 1,
+           "say": "Number 7, knocks: take the smallest value away above the line, too."
+          },
+          {
+           "v": 0.83,
+           "say": "Number 7, knocks: take the smallest value away above the line, too."
+          },
+          {
+           "v": 0.67,
+           "say": "Number 7, knocks: what stands below the line is the largest value minus the smallest."
+          },
+          {
+           "v": 8,
+           "say": "Number 7, knocks: divide by the largest minus the smallest."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "number 5: loudness",
+         "a": -1.6,
+         "t": [
+          {
+           "v": 1.6,
+           "say": "Number 5, loudness: is 42 above the mean, or below it?"
+          },
+          {
+           "v": -8,
+           "say": "Number 5, loudness: how many standard deviations is that?"
+          },
+          {
+           "v": 8,
+           "say": "Number 5, loudness: how many standard deviations is that, and is 42 above the mean?"
+          },
+          {
+           "v": 8.4,
+           "say": "Number 5, loudness: take the mean away first."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "number 7: loudness",
+         "a": -0.2,
+         "t": [
+          {
+           "v": 0.2,
+           "say": "Number 7, loudness: is 49 above the mean, or below it?"
+          },
+          {
+           "v": -1,
+           "say": "Number 7, loudness: how many standard deviations is that?"
+          },
+          {
+           "v": 1,
+           "say": "Number 7, loudness: how many standard deviations is that, and is 49 above the mean?"
+          },
+          {
+           "v": 9.8,
+           "say": "Number 7, loudness: take the mean away first."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "knocks",
+        "gap",
+        "loudness"
+       ],
+       "rows": [
+        [
+         "number 5",
+         "(8 − 2) ÷ 10 = 0.6",
+         "(5 − 1) ÷ 10 = 0.4",
+         "(42 − 50) ÷ 5 = −1.6"
+        ],
+        [
+         "number 7",
+         "(10 − 2) ÷ 10 = 0.8",
+         "(7 − 1) ÷ 10 = 0.6",
+         "(49 − 50) ÷ 5 = −0.2"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for each column."
+    },
+    {
+     "say": "A z-score of 0",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "decibels",
+         "a": 50,
+         "t": [
+          {
+           "v": 0,
+           "say": "That is the z-score. Which loudness gets it?"
+          },
+          {
+           "v": 5,
+           "say": "That is one standard deviation."
+          },
+          {
+           "v": 55,
+           "say": "Work out the z-score of your answer. Is it 0?"
+          },
+          {
+           "v": 45,
+           "say": "Work out the z-score of your answer. Is it 0?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "A z-score of 0 is the mean."
+    },
+    {
+     "say": "A sound with 14 knocks",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "min-max",
+         "a": 1.2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Min-max: put 14 into the rule, and believe what comes out."
+          },
+          {
+           "v": 1.4,
+           "say": "Min-max: take the smallest value away above the line, too."
+          },
+          {
+           "v": 1.17,
+           "say": "Min-max: take the smallest value away above the line, too."
+          },
+          {
+           "v": 12,
+           "say": "Min-max: divide by the largest minus the smallest."
+          },
+          {
+           "v": 0.86,
+           "say": "Min-max: the smallest and the largest are those of the twelve sounds."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a mistake",
+         "o": [
+          "yes: min-max never goes above 1",
+          "yes: nobody can count so many",
+          "no: 12 was only the largest of the twelve",
+          "no: min-max begins again with every new sound"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The mistake: where does the 12 in the rule come from?"
+          },
+          {
+           "v": 1,
+           "say": "The mistake: how many knocks did floors 3 and 4 count? Is 14 so much more?"
+          },
+          {
+           "v": 3,
+           "say": "The mistake: which smallest and which largest value have you just used?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "No. 12 was the largest of the twelve sounds, and not the largest that there can be."
+    }
+   ],
+   "tag": "the scale of a column",
+   "keeps": "the twelve known sounds"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 5,
+   "page": 6,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The sums of number 6",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "gap in seconds",
+         "a": 4.04,
+         "t": [
+          {
+           "v": 2.2,
+           "say": "In seconds: square both differences before you add them."
+          },
+          {
+           "v": 4.2,
+           "say": "In seconds: square the difference in the gap as well."
+          },
+          {
+           "v": 4.4,
+           "say": "In seconds: 0.2 × 0.2 is less than 0.2."
+          },
+          {
+           "v": 4,
+           "say": "In seconds: the gaps differ, too."
+          },
+          {
+           "v": 0.04,
+           "say": "In seconds: the knocks differ, too."
+          },
+          {
+           "v": 4.004,
+           "say": "In seconds: count the places after the point in 0.2 × 0.2."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "gap in milliseconds",
+         "a": 40004,
+         "t": [
+          {
+           "v": 202,
+           "say": "In milliseconds: square both differences before you add them."
+          },
+          {
+           "v": 204,
+           "say": "In milliseconds: square the difference in the gap as well."
+          },
+          {
+           "v": 40000,
+           "say": "In milliseconds: the knocks differ, too."
+          },
+          {
+           "v": 4004,
+           "say": "In milliseconds: count the zeros of 200 × 200."
+          },
+          {
+           "v": 404,
+           "say": "In milliseconds: how many milliseconds are 0.2 seconds?"
+          },
+          {
+           "v": 4040,
+           "say": "In milliseconds: change the unit first, and square then."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "2² + 0.2² = 4 + 0.04, and 2² + 200² = 4 + 40,000."
+    },
+    {
+     "say": "The maker",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "with seconds",
+         "o": [
+          "the pipe",
+          "a person"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "With seconds: which of the two sums in this column is the smaller one?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "with milliseconds",
+         "o": [
+          "the pipe",
+          "a person"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "With milliseconds: which of the two sums in this column is the smaller one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "What decides",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Its numbers are a thousand times as large** in milliseconds, and the knocks no longer count.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "in milliseconds decides",
+         "o": [
+          "the knocks alone",
+          "the gap alone",
+          "both alike"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Look at the two parts of the sum of number 6. How large is each?"
+          },
+          {
+           "v": 2,
+           "say": "Look at the two parts of the sum of number 6. How large is each?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "On one scale",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**No more harm from the unit.** Min-max gives the same numbers from seconds and from milliseconds.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the maker",
+         "o": [
+          "the pipe",
+          "a person"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The maker: which of the two sums is the smaller one now?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the unit still matters",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The unit: write the three gaps and the two ends, 0.1 and 1.1 seconds, in milliseconds. What does min-max give?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "the unit of one column",
+   "keeps": "one new sound, two known ones"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 5,
+   "page": 6,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The line that stays",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "step 2 should take out",
+         "o": [
+          "line A",
+          "line B",
+          "line C",
+          "line D",
+          "line E"
+         ],
+         "a": [
+          1,
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Which line stands there twice, if you read what it means?"
+          },
+          {
+           "v": 3,
+           "say": "Which line stands there twice, if you read what it means?"
+          },
+          {
+           "v": 4,
+           "say": "Which line stands there twice, if you read what it means?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Why.** Its time is still written in another way, so the two lines do not look alike."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The filled number",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after the gecko",
+         "a": 29.75,
+         "t": [
+          {
+           "v": 7,
+           "say": "After the gecko: go through the steps one by one. Which numbers stand under knocks when step 4 works?"
+          },
+          {
+           "v": 23.8,
+           "say": "After the gecko: an empty box is not a 0. Divide by the boxes that have a number."
+          },
+          {
+           "v": 37.67,
+           "say": "After the gecko: did step 2 take a line out?"
+          },
+          {
+           "v": 6.67,
+           "say": "After the gecko: has step 3 had its turn yet?"
+          },
+          {
+           "v": 119,
+           "say": "After the gecko: that is the sum."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "in your order",
+         "a": 7,
+         "t": [
+          {
+           "v": 6.67,
+           "say": "In your order: how many lines are left after step 2?"
+          },
+          {
+           "v": 37.67,
+           "say": "In your order: what has step 3 done before step 4 works?"
+          },
+          {
+           "v": 29.75,
+           "say": "In your order: what have steps 2 and 3 done before step 4 works?"
+          },
+          {
+           "v": 4.67,
+           "say": "In your order: an empty box is not a 0. Divide by the boxes that have a number."
+          },
+          {
+           "v": 3.5,
+           "say": "In your order: an empty box is not a 0. Divide by the boxes that have a number."
+          },
+          {
+           "v": 14,
+           "say": "In your order: that is the sum."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "(6 + 6 + 99 + 8) ÷ 4 = 29.75, with both copies and the 99. In your order: (6 + 8) ÷ 2 = 7.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Line C in the end",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**It was full when step 4 worked.** The 99 goes only after the filling, and nobody fills the box any more.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "under knocks",
+         "o": [
+          "99",
+          "the same as in line E",
+          "a 0",
+          "nothing"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which step came last?"
+          },
+          {
+           "v": 1,
+           "say": "Was this box empty when step 4 worked?"
+          },
+          {
+           "v": 2,
+           "say": "What does step 3 do with a box?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the order of the steps",
+   "keeps": "lines A to E",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The worse guess",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the worse guess",
+         "o": [
+          "line C",
+          "line E"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What did floor 12 say when you asked?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Why.** Floor 12 gave up because there were so many. So the number is surely far larger than 7."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Delete whole lines",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines left",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Go through the times and the gaps of the lines that you keep."
+          },
+          {
+           "v": 3,
+           "say": "Go through the times and the gaps of the lines that you keep."
+          },
+          {
+           "v": 4,
+           "say": "Go through all the boxes of the lines that you keep."
+          },
+          {
+           "v": 5,
+           "say": "The copy is out. Which other lines have a box that is wrong or empty?"
+          },
+          {
+           "v": 0,
+           "say": "Go through line A once more. Is anything wrong with it?"
+          },
+          {
+           "v": 6,
+           "say": "Which lines have a box that is wrong or empty?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Only line A. C, D, E and F have a wrong or an empty box, and B is a copy."
+    },
+    {
+     "say": "What is lost",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**For example** that the longest burst was on floor 12, that floors 5, 9 and 12 heard anything, or what the nights of 4 and 5 March were like."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "fill in, or delete the line",
+   "keeps": "lines A to F"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 5,
+   "page": 7,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The count of a program",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Ten different texts, each once.** For a program AMK and Ang Mo Kio are two texts."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The count after the repair",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Ang Mo Kio",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Ang Mo Kio: one more text means this town."
+          },
+          {
+           "v": 2,
+           "say": "Ang Mo Kio: two more texts mean this town."
+          },
+          {
+           "v": 1,
+           "say": "Ang Mo Kio: which other texts mean this town?"
+          },
+          {
+           "v": 5,
+           "say": "Ang Mo Kio: one text too many."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Choa Chu Kang",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Choa Chu Kang: one more text means this town."
+          },
+          {
+           "v": 3,
+           "say": "Choa Chu Kang: one text too many."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Toa Payoh",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Toa Payoh: one more text means this town."
+          },
+          {
+           "v": 1,
+           "say": "Toa Payoh: which other texts mean this town?"
+          },
+          {
+           "v": 4,
+           "say": "Toa Payoh: one text too many. Are you sure of each of them?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "rule": "One mark for Ang Mo Kio, and one for the other two."
+    },
+    {
+     "say": "No repair",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Ask this member.** It can be Tampines or Toa Payoh.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the answer",
+         "o": [
+          "CCK",
+          "TP",
+          "TPY",
+          "Tao Payoh"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In which town do three words begin with these letters?"
+          },
+          {
+           "v": 2,
+           "say": "Say the names of the four towns. In which of them is a y?"
+          },
+          {
+           "v": 3,
+           "say": "Two letters have changed places. Which town is meant?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "A better form",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**For example** people pick their town from a list, or the form asks for the postal code."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "words in place of numbers",
+   "keeps": "one column, ten boxes"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 7,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The mean",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the mean",
+         "a": 2.1,
+         "u": "kg",
+         "t": [
+          {
+           "v": 8.4,
+           "say": "That is the sum. How many ropes were weighed?"
+          },
+          {
+           "v": 1.68,
+           "say": "How many ropes were weighed?"
+          },
+          {
+           "v": 2.3,
+           "say": "Add the four weights, and divide once more."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "8.4 ÷ 4 = 2.1."
+    },
+    {
+     "say": "From the length",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "from the length",
+         "a": 4.8,
+         "u": "kg",
+         "t": [
+          {
+           "v": 0.48,
+           "say": "Count the places after the point."
+          },
+          {
+           "v": 48,
+           "say": "Count the places after the point."
+          },
+          {
+           "v": 3,
+           "say": "That is the rope of 50 m."
+          },
+          {
+           "v": 4.5,
+           "say": "Work it out with 0.06 kg for each metre."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "80 × 0.06 = 4.8."
+    },
+    {
+     "say": "The median",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**It does not know either** that this rope is the longest.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the median",
+         "a": 2.1,
+         "u": "kg",
+         "t": [
+          {
+           "v": 1.9,
+           "say": "The median: with four values it lies between the two in the middle."
+          },
+          {
+           "v": 2.3,
+           "say": "The median: with four values it lies between the two in the middle."
+          },
+          {
+           "v": 4.2,
+           "say": "The median: that is the sum of the two in the middle."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a better guess",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The better guess: compare it with the one in (a), and look at the length of this rope."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The guess and the scales",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The weight grows with the length.** But this guess is close to the limit, and a filled number was never measured.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the guess that you trust most",
+         "o": [
+          "from the mean",
+          "from the length",
+          "from the median"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What do you know about the last rope, and which guess uses it?"
+          },
+          {
+           "v": 2,
+           "say": "What do you know about the last rope, and which guess uses it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "what a gap is filled from",
+   "keeps": "one gap, five rows"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 7,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Four sentences",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**1.** That nobody has found so little before does not make it impossible. And nobody can look again at a value that is gone.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "sentence 1",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Sentence 1: what can nobody do any more once a value is deleted?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**2.** Nothing is lost, and a second instrument can settle it.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "sentence 2",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Sentence 2: is anything lost? And what could settle the question?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**3.** Two instruments disagree. Either of them may be wrong.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "sentence 3",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Sentence 3: two instruments disagree. What do you know about the station?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**4.** Can: the values are still there, and everybody can read what was left out. “Cannot, because then the mean hides what is new” is right too."
+      }
+     ],
+     "why": "The satellite was right. At the South Pole the wrong channels had been read. British researchers wrote about the low values in Nature in May 1985.",
+     "rule": "One mark for each sentence, with a reason. Other reasons count when they fit."
+    }
+   ],
+   "tag": "a value that nobody expected",
+   "keeps": "a rule for odd values"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 5,
+   "page": 8,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Two T-scores",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "one year",
+         "a": 65,
+         "t": [
+          {
+           "v": 51.5,
+           "say": "One year: multiply by 10 before you add the 50."
+          },
+          {
+           "v": 1.5,
+           "say": "One year: that is the z-score. Go on with the rule."
+          },
+          {
+           "v": 15,
+           "say": "One year: the rule begins with 50."
+          },
+          {
+           "v": 90,
+           "say": "One year: multiply before you add."
+          },
+          {
+           "v": 35,
+           "say": "One year: is the mark above the mean, or below it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the year after",
+         "a": 60,
+         "t": [
+          {
+           "v": 51,
+           "say": "The year after: multiply by 10 before you add the 50."
+          },
+          {
+           "v": 1,
+           "say": "The year after: that is the z-score. Go on with the rule."
+          },
+          {
+           "v": 10,
+           "say": "The year after: the rule begins with 50."
+          },
+          {
+           "v": 40,
+           "say": "The year after: is the mark above the mean, or below it?"
+          },
+          {
+           "v": 65,
+           "say": "The year after: the mean is another one now."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "50 + 10 × 12 ÷ 8 = 65, and 50 + 10 × 8 ÷ 8 = 60."
+    },
+    {
+     "say": "From 45 back to the mark",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the mark",
+         "a": 67,
+         "t": [
+          {
+           "v": 73,
+           "say": "Is a T-score of 45 above the mean, or below it?"
+          },
+          {
+           "v": 69.5,
+           "say": "How many marks is one standard deviation?"
+          },
+          {
+           "v": 40,
+           "say": "How many points of a T-score is one standard deviation?"
+          },
+          {
+           "v": 65,
+           "say": "How many points of a T-score is one standard deviation, and how many marks?"
+          },
+          {
+           "v": 47,
+           "say": "How many points of a T-score is one standard deviation?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The working.** (45 − 50) ÷ 10 = −0.5, so the mark is half a standard deviation below the mean."
+      }
+     ],
+     "p": "b",
+     "why": "(45 − 50) ÷ 10 = −0.5, and 70 − 0.5 × 6 = 67."
+    },
+    {
+     "say": "The same T-score",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**You know** that each did equally well, compared with the others of the same year. **You do not know** whether the two know equally much."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "from the scaled value back",
+   "keeps": "mean and standard deviation"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 8,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "A row and a column",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the duplicate",
+         "o": [
+          "row 1",
+          "row 2",
+          "row 3",
+          "row 4",
+          "row 5",
+          "row 6"
+         ],
+         "a": [
+          4,
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The row: compare the persons first, and then every other box."
+          },
+          {
+           "v": 2,
+           "say": "The row: compare the persons first, and then every other box."
+          },
+          {
+           "v": 3,
+           "say": "The row: compare the persons first, and then every other box."
+          },
+          {
+           "v": 5,
+           "say": "The row: compare the persons first, and then every other box."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the column",
+         "o": [
+          "number of the person",
+          "date",
+          "age",
+          "hours slept",
+          "blood sugar",
+          "colour of the phone"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The column: how would the doctor know whom to call?"
+          },
+          {
+           "v": 1,
+           "say": "The column: does it matter when somebody measured?"
+          },
+          {
+           "v": 2,
+           "say": "The column: are older people ill more often?"
+          },
+          {
+           "v": 3,
+           "say": "The column: can a bad night change the blood?"
+          },
+          {
+           "v": 4,
+           "say": "The column: that is what the whole table is about."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "In mmol/L",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "mmol/L",
+         "a": 5.8,
+         "lo": 5.7,
+         "hi": 5.8,
+         "about": true,
+         "t": [
+          {
+           "v": 1872,
+           "say": "Multiply, or divide? Compare your answer with the other rows."
+          },
+          {
+           "v": 57.8,
+           "say": "Count the places after the point."
+          },
+          {
+           "v": 5.4,
+           "say": "That is row 1. Work out 104 in the other unit."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "104 ÷ 18 = 5.78.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "65 hours",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "hours that were meant",
+         "a": 6.5,
+         "t": [
+          {
+           "v": 6,
+           "say": "The hours: both numbers were typed. What can get lost between them?"
+          },
+          {
+           "v": 5,
+           "say": "The hours: both numbers were typed. What can get lost between them?"
+          },
+          {
+           "v": 7,
+           "say": "The hours: how can a 7 turn into 65?"
+          },
+          {
+           "v": 8,
+           "say": "The hours: how can an 8 turn into 65?"
+          },
+          {
+           "v": 56,
+           "say": "The hours: how many hours does a day have?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Before you change it.** Ask person 013, and keep the old value with a note."
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Row 6 stays",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The value is high, and it is possible."
+      },
+      {
+       "pt": "Such people are the ones whom the model has to find."
+      }
+     ],
+     "p": "d",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The gap in row 4",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A way.** Take the mean or the median of the others, after row 2 is repaired. Or ask person 014 to measure again."
+      },
+      {
+       "pt": "**Its disadvantage.** Nobody has measured a filled number: person 014 now looks healthy, or ill, and may be neither. A new measurement comes from another day."
+      }
+     ],
+     "p": "e",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Age and blood sugar",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "min-max of 62",
+         "a": 0.48,
+         "t": [
+          {
+           "v": 0.83,
+           "say": "Take the smallest age away above the line, too."
+          },
+          {
+           "v": 12,
+           "say": "Divide by the largest minus the smallest."
+          },
+          {
+           "v": 0.16,
+           "say": "What stands below the line is the largest age minus the smallest."
+          },
+          {
+           "v": 0.52,
+           "say": "Begin to count at the smallest age."
+          },
+          {
+           "v": 0.5,
+           "say": "Work it out to two places."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**How far apart.** The ages are up to 25 apart, and the blood sugar less than 10."
+      },
+      {
+       "pt": "**So** without one scale the age decides most, only because its numbers are larger."
+      }
+     ],
+     "p": "f",
+     "why": "12 ÷ 25 = 0.48.",
+     "can": [
+      2,
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Predict",
+   "marks": 3,
+   "page": 9,
+   "parts": [
+    {
+     "say": "What a check lets through",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**A wrong line gets through:** 17 knocks heard and 7 written, or 12:10 written for ten past midnight."
+      },
+      {
+       "pt": "**A true line is turned away:** 22 knocks in one burst, or a gap of 2.5 seconds."
+      },
+      {
+       "pt": "**The sentence:** It got through, so every value is possible."
+      }
+     ],
+     "rule": "One mark for each answer. Any numbers that fit are right."
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 9,
+   "parts": [
+    {
+     "say": "80, and 78",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**His count.** He is one at birth. From 1949 to 2027 there are 79 Lunar New Years: 1 + 79 = 80."
+      },
+      {
+       "pt": "**No repair.** An 80 looks like any other 80. Nothing in the box says how somebody counted."
+      },
+      {
+       "pt": "**Ask for** the date of birth."
+      }
+     ],
+     "rule": "One mark for each answer."
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Compare",
+   "marks": 3,
+   "page": 9,
+   "parts": [
+    {
+     "say": "Two answers",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "marks for A",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "A: an explanation needs a point, and what follows from it. Is one of the two here?"
+          },
+          {
+           "v": 2,
+           "say": "A: an explanation needs a point, and what follows from it. Are both here?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "marks for B",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "B: an explanation needs a point, and what follows from it. Are both here?"
+          },
+          {
+           "v": 0,
+           "say": "B: an explanation needs a point, and what follows from it. Are both here?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**A has to add** who is missing now, and what the model then gets wrong."
+      },
+      {
+       "pt": "**Little harm:** when the empty boxes have nothing to do with the people, and many rows are left."
+      }
+     ],
+     "rule": "One mark for both numbers, and one for each of the other answers."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A filled number is as good as a measured one.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A filled number was never measured. Write beside it that it is filled."
+    }
+   ]
+  },
+  {
+   "say": "An empty box and a 0 say the same.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "An empty box says that nobody knows. A 0 is a number: somebody looked, and there was nothing."
+    }
+   ]
+  },
+  {
+   "say": "Clean data is true data.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Clean data can still be untrue. It only fits the rules."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.1.3",
+   "label": "Blk 5 #01-03 · Handling exceptions",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "The block that runs",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the word",
+         "a": [
+          "except",
+          "catch"
+         ],
+         "d": "except, or catch in Java",
+         "t": [
+          {
+           "v": "finally",
+           "say": "That block always runs, also when nothing goes wrong."
+          },
+          {
+           "v": "else",
+           "say": "That block runs when nothing goes wrong."
+          },
+          {
+           "v": "try",
+           "say": "That one begins the block where it goes wrong."
+          },
+          {
+           "v": "if",
+           "say": "An if looks before something goes wrong. Which block catches it after?"
+          },
+          {
+           "v": "raise",
+           "say": "That line makes an error. Which block meets it?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A3.3.2",
+   "label": "Blk 3 #03-02 · Querying two tables",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "DISTINCT floors",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows",
+         "a": 7,
+         "t": [
+          {
+           "v": 9,
+           "say": "Nine lines stand in the log. Does DISTINCT give a floor twice?"
+          },
+          {
+           "v": 8,
+           "say": "Write down the floors, each only once."
+          },
+          {
+           "v": 6,
+           "say": "Write down the floors, each only once."
+          },
+          {
+           "v": 2,
+           "say": "Those are the floors that come more than once."
+          },
+          {
+           "v": 5,
+           "say": "Write down the floors, each only once. Some of them come twice in the log."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Nine lines from seven floors: 7 and 9 come twice."
+    }
+   ]
+  },
+  {
+   "from": "A3.2.5",
+   "label": "Blk 3 #02-05 · Normal forms: 1NF, 2NF and 3NF",
+   "marks": 1,
+   "page": 6,
+   "parts": [
+    {
+     "say": "A table of the towns",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "times",
+         "a": 1,
+         "t": [
+          {
+           "v": 40,
+           "say": "What does a row of the big table keep, once the towns have their own?"
+          },
+          {
+           "v": 38,
+           "say": "What does a row of the big table keep, once the towns have their own?"
+          },
+          {
+           "v": 41,
+           "say": "What does a row of the big table keep, once the towns have their own?"
+          },
+          {
+           "v": 2,
+           "say": "What does a row of the big table keep, once the towns have their own?"
+          },
+          {
+           "v": 0,
+           "say": "Somewhere it has to stand."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Every row keeps a short key, and the name stands once in the table of the towns. One correction mends them all."
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

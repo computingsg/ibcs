@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the sample and the booklets of Blk 1, of Blk 2, of Blk 3, of the playground, of Blk 5 and of Blk 6, from their sources.
+# Builds the sample, the booklets of the six blocks and the booklet of the playground, from their sources.
 # The comments below name a unit and a problem set by its number in the syllabus. blueprint/places.json has the address of each.
 #   sh books/tools/build.sh
 # Needs: Node, Python 3, a JDK (for the Java run), Typst 0.15, curl and sha256sum.
@@ -83,6 +83,26 @@ python3 code/make_a3_02_party_data.py   # the problem set of A3.2: six lines of 
 python3 code/make_a3_03_party_data.py   # the problem set of A3.3: one Saturday evening of buskers, from book_the_hour.py and buskers.json
 python3 code/make_a3_04_party_data.py   # the problem set of A3.4: a map with eight cases, from near_and_soon.py
 python3 code/make_a4_0101_data.py       # flat A4.1.1: four sounds with a maker, four without, three nights with points, the hours that names cost and three pictures of sounds, from three_jobs.py
+python3 code/make_a4_0102_data.py       # flat A4.1.2: the bytes of a night, the looks that learning and deciding take, three machines with their speeds, watts and prices, and a chip, from which_machine.py
+python3 code/make_a4_0201_data.py       # flat A4.2.1: a log of nine lines and its repairs, two scales, two units, the steps in another order, a form, five ropes and a satellite, from clean_log.py
+python3 code/make_a4_0202_data.py       # flat A4.2.2: every cut through five columns, every set of them, a list of cries, four signs on a train and two magnets, from choose_columns.py
+python3 code/make_a4_0203_data.py       # flat A4.2.3: the squares of a field with one, two and six columns, two boxes and one number for both, rows of chance and a swan of ice, from fewer_columns.py
+python3 code/make_a4_0301_data.py       # flat A4.3.1: five nights with the computer’s line, hers and two with a wrong number, the chairs, the soap, the braking rule, the lifts and the bone, from straight_line.py
+python3 code/make_a4_0302_data.py       # flat A4.3.2: five and twelve sounds on a field, votes of their neighbours, a tree of questions and the same tree after one wrong label, from neighbours.py and cuts.py
+python3 code/make_a4_0303_data.py       # flat A4.3.3: eight later sounds with one and with five neighbours, four values of k, forty more sounds, a fever study, a search and a camera over a beach, from four_counts.py
+python3 code/make_a4_0304_data.py       # flat A4.3.4: eight sounds without a maker and two centres that move, one sound far away, homes, lamps and the colours of a picture, from groups.py
+python3 code/make_a4_0305_data.py       # flat A4.3.5: the twelve nights with five things, two rules and the groups of the Apriori algorithm, from twelve_nights.py, and the counts of five other lists
+python3 code/make_a4_0306_data.py       # flat A4.3.6: a tray with its ways and numbers, three runs of a robot, twelve nights in three rooms and two towels, from marble_tray.py
+python3 code/make_a4_0307_data.py       # flat A4.3.7: four nights of eight hours, one round of breeding, a list of chance, a walk on a grid and two runs of one program, from breed_a_night.py
+python3 code/make_a4_0308_data.py       # flat A4.3.8: a neuron that judges sounds, one that learns from four sounds, two neurons in front of a third, one weight with four rates, from one_small_sum.py
+python3 code/make_a4_0309_data.py       # flat A4.3.9: small pictures of sounds, two filters that run over them, pooling, a photo on its way through seven stations, from window_of_nine.py
+python3 code/make_a4_0310_data.py       # flat A4.3.10: three models for one sound, a field with their borders, networks of several sizes on one test, from three_boxes.py
+python3 code/make_a4_0401_data.py       # flat A4.4.1: one month of sounds and its letters, three months, a picture and a term of essays, from month_of_letters.py
+python3 code/make_a4_0402_data.py       # flat A4.4.2: one flat’s water meter by the month and by the hour, and a box that remembers, from meter_hours.py and three_weeks.json
+python3 code/make_a4_01_party_data.py   # the problem set of A4.1: games of Chinese chess that a program plays against itself, two bills of a rented machine, and a phone with ten seconds for a move, from ten_seconds.py
+python3 code/make_a4_02_party_data.py   # the problem set of A4.2: ten loose buttons in their real size, measured in three units, a cabinet with a drawer for every kind, and a factory, from loose_buttons.py
+python3 code/make_a4_03_party_data.py   # the problem set of A4.3: sixteen jars of sambal, what a table says of them, two programs that look for another one, and a test on fifty, from can_tahan.py
+python3 code/make_a4_04_party_data.py   # the problem set of A4.4: a pair of glasses that write what people say, three guests and three lunches, from glasses_that_write.py
 python3 code/make_b2_0101_data.py       # flat B2.1.1: runs the printed listings in Python and in Java
 python3 code/make_b2_0102_data.py       # flat B2.1.2: runs the printed listings and cuts the lines of the chat
 python3 code/make_b2_0103_data.py       # flat B2.1.3: runs the printed listings to their end, or to the message that stops them
@@ -141,7 +161,8 @@ python3 tools/make-cards.py             # the eight picture cards of Blk 3 and t
 # A booklet of a level: cover, the page of its block, guide, every flat, the key plans, the page about the making.
 # A booklet of a top level, the problems: cover, the sets of the block, their key plans, the page about the making.
 # The pages are typeset and checked four booklets at a time.
-booklets='blk-1-level-1 blk-1-level-2 blk-1-level-3 blk-1-level-4 blk-1-level-5 blk-2-level-1 blk-2-level-2 blk-2-level-3 blk-2-level-4 blk-2-level-5 blk-3-level-1 blk-3-level-2 blk-3-level-3 blk-3-level-4 blk-3-level-5 playground
+booklets='blk-1-level-1 blk-1-level-2 blk-1-level-3 blk-1-level-4 blk-1-level-5 blk-2-level-1 blk-2-level-2 blk-2-level-3 blk-2-level-4 blk-2-level-5 blk-3-level-1 blk-3-level-2 blk-3-level-3 blk-3-level-4 blk-3-level-5
+  blk-4-level-1 blk-4-level-2 blk-4-level-3 blk-4-level-4 blk-4-level-5 playground
   blk-5-level-1 blk-5-level-2 blk-5-level-3 blk-5-level-4 blk-5-level-5 blk-5-level-6
   blk-6-level-1 blk-6-level-2 blk-6-level-3 blk-6-level-4'
 mkdir -p booklets

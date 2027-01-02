@@ -327,7 +327,7 @@
   function judgeSql(f, st, fk) { // what the database said of this text. It is kept with the answer, for a page that is loaded again
     var text = typedIn(f, st, fk), j = st.sql && st.sql[fk];
     if (!text.trim()) return { blank: true };
-    return j && j.t === text ? { ok: j.ok, hint: j.ok ? null : j.say, free: j.free } : { ok: false, hint: null, free: 1 };
+    return j && j.t === text ? { ok: j.ok, hint: j.ok ? null : j.say, free: j.free || j.same, stop: j.free } : { ok: false, hint: null, free: 1 };   // stop: it did not run
   }
   function rightSql(mk, pi, st) { var s = mk.by != null && st.st && st.st[pi + '.' + mk.by]; return s === 'r' || s === 'f'; }
   function answerOf(f) { // the right answer, as the page shows it
@@ -639,7 +639,7 @@
       if (fs !== 's') add(bar, add(verdict, [tick(), ' right']));
     } else if (last && last.hint !== null) {
       box.className = 'fld sql ' + (last.ok ? 'ok' : 'no');
-      add(bar, add(verdict, last.ok ? [tick(), ' right'] : last.free ? 'does not run' : 'not yet'));
+      add(bar, add(verdict, last.ok ? [tick(), ' right'] : last.stop ? 'does not run' : 'not yet'));
     }
     add(box, [bar, run.out]);
     if (fs && fs !== 's') {
@@ -937,7 +937,7 @@
       k[1].f.forEach(function (f, fi) {
         var fk = k[0] + '.' + fi, text = typedIn(f, st, fk), old = st.sql && st.sql[fk];
         if (!text.trim()) return;
-        if (old && old.t === text && !old.again) old.free = 1;   // the same text once more is no second slip
+        if (old && old.t === text && !old.again) old.same = 1;   // the same text once more is no second slip
         else jobs.push([f, fk, text]);
       });
     });
@@ -1551,12 +1551,13 @@
     var sets = INDEX.parties || [], done = function (list) { return list.filter(function (o) { return doneOn(o.code); }).length; };
     var skip = link('#floors', 'Skip the picture. The same units are in the list below it, with their titles.');
     skip.className = 'skip';
-    var key = el('ul', 'key', [['lit', 'marked'], ['', 'open, and not marked yet'], ['later', 'its pages are not here yet'], ['hlx', 'for HL only'], ['next-door', 'a neighbour who is not in the syllabus']].map(function (k) {
+    var all = INDEX.open.length === INDEX.flats.length;   // is every unit of the course open?
+    var key = el('ul', 'key', [['lit', 'marked'], ['', all ? 'not marked yet' : 'open, and not marked yet'], all ? null : ['later', 'its pages are not here yet'], ['hlx', 'for HL only'], ['next-door', 'a neighbour who is not in the syllabus']].filter(Boolean).map(function (k) {
       var i = el('i', k[0] === 'next-door' ? k[0] : 'bay ' + k[0]);
       i.setAttribute('aria-hidden', 'true');
       return el('li', '', [i, k[1]]);
     }));
-    add(slot, [skip, hood, key, el('p', 'tally', 'Marked so far: ' + done(INDEX.open) + ' of the ' + INDEX.open.length + ' units that are open, and ' + done(sets) + ' of the ' + sets.length + ' problem sets.')]);
+    add(slot, [skip, hood, key, el('p', 'tally', 'Marked so far: ' + done(INDEX.open) + ' of the ' + INDEX.open.length + (all ? ' units, and ' : ' units that are open, and ') + done(sets) + ' of the ' + sets.length + ' problem sets.')]);
     slot.hidden = false;
   }
 

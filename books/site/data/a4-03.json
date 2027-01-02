@@ -1,0 +1,1734 @@
+{
+ "v": 1,
+ "kind": "party",
+ "code": "A4.3",
+ "door": "A4-03",
+ "block": "A4",
+ "floor": 3,
+ "title": "Can tahan?",
+ "pages": 2,
+ "at": [
+  6,
+  7
+ ],
+ "time": {
+  "sl": "0 minutes",
+  "hl": "45 minutes"
+ },
+ "marks": {
+  "sl": 0,
+  "hl": 30
+ },
+ "boxes": {
+  "sl": 0,
+  "all": 859
+ },
+ "flats": [
+  "A4.3.1",
+  "A4.3.2",
+  "A4.3.3",
+  "A4.3.4",
+  "A4.3.5",
+  "A4.3.6",
+  "A4.3.7",
+  "A4.3.8",
+  "A4.3.9",
+  "A4.3.10"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "form": "Translate",
+   "marks": 4,
+   "page": 6,
+   "from": [
+    "A4.3.1",
+    "A4.3.8"
+   ],
+   "parts": [
+    {
+     "say": "Errors, squares and R²",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the errors, from 2 spoons to 10",
+         "a": [
+          "1",
+          "-2",
+          "0",
+          "2",
+          "-1"
+         ],
+         "d": "1, −2, 0, 2, −1",
+         "t": [
+          {
+           "v": [
+            "-1",
+            "2",
+            "0",
+            "-2",
+            "1"
+           ],
+           "say": "The errors: take what was counted, and then away what the line says."
+          },
+          {
+           "v": [
+            "1",
+            "2",
+            "0",
+            "2",
+            "1"
+           ],
+           "say": "The errors: some dots lie above the line, and some below it. Do both get the same sign?"
+          },
+          {
+           "v": [
+            "1",
+            "4",
+            "0",
+            "4",
+            "1"
+           ],
+           "say": "The errors: these are squares already."
+          },
+          {
+           "v": [
+            "4",
+            "6",
+            "8",
+            "10",
+            "12"
+           ],
+           "say": "The errors: that is what the line says. How far is it from what was counted?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the squares add up to",
+         "a": 10,
+         "t": [
+          {
+           "v": 0,
+           "say": "The squares: that is the sum of the errors with their signs. Square each one first."
+          },
+          {
+           "v": 6,
+           "say": "The squares: that is the sum of the sizes. Square each one first."
+          },
+          {
+           "v": 8,
+           "say": "The squares: what is −1 times −1?"
+          },
+          {
+           "v": 2,
+           "say": "The squares: what is −2 times −2, and −1 times −1?"
+          },
+          {
+           "v": 50,
+           "say": "The squares: that is with the mean. What is left with the line?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A4.3.1"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "R²",
+         "a": 0.8,
+         "t": [
+          {
+           "v": 0.2,
+           "say": "That share is left over. R² is the share that the line takes away."
+          },
+          {
+           "v": 5,
+           "say": "Divide the smaller sum by the larger one. Then there is one more step."
+          },
+          {
+           "v": 80,
+           "say": "R² is a number from 0 to 1."
+          },
+          {
+           "v": 20,
+           "say": "R² is a number from 0 to 1, and it is the share that the line takes away."
+          },
+          {
+           "v": 40,
+           "say": "That is the difference of the two sums. What share of the larger one is it?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.3.1"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "chilli",
+        "glasses",
+        "the line says",
+        "error",
+        "squared"
+       ],
+       "rows": [
+        [
+         "2",
+         "5",
+         "4",
+         "1",
+         "1"
+        ],
+        [
+         "4",
+         "4",
+         "6",
+         "−2",
+         "4"
+        ],
+        [
+         "6",
+         "8",
+         "8",
+         "0",
+         "0"
+        ],
+        [
+         "8",
+         "12",
+         "10",
+         "2",
+         "4"
+        ],
+        [
+         "10",
+         "11",
+         "12",
+         "−1",
+         "1"
+        ]
+       ],
+       "cap": "Five jars, and what the line leaves"
+      }
+     ],
+     "why": "1 − 10 ÷ 50 = 0.8. The line takes away four fifths of the squares."
+    },
+    {
+     "say": "The line as a neuron",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "weight",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Weight: which number is chilli multiplied by?"
+          },
+          {
+           "v": 0,
+           "say": "Weight: with this weight, chilli would not count at all."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "bias",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Bias: which number is added at the end?"
+          },
+          {
+           "v": 0,
+           "say": "Bias: what does the line say for a jar without chilli?"
+          },
+          {
+           "v": -2,
+           "say": "Bias: is the number added, or taken away?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A4.3.8"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "glasses = 1 × chilli + 2. The weight stands at the input, and the bias is added."
+    },
+    {
+     "say": "A jar with 40 spoons",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The line knows jars with 2 to 10 spoons.** 40 is far outside, and nobody knows whether the line goes on there.",
+       "src": [
+        "A4.3.1"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "After some glasses people simply stop."
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 2,
+   "form": "Trace",
+   "marks": 5,
+   "page": 6,
+   "from": [
+    "A4.3.2",
+    "A4.3.3"
+   ],
+   "parts": [
+    {
+     "say": "Four closed jars, and two kinds of vote",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "nearest to jar 13",
+         "a": [
+          "12",
+          "7",
+          "4"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "12",
+            "7",
+            "15"
+           ],
+           "say": "Jar 13: only jars with a verdict may vote."
+          },
+          {
+           "v": [
+            "12",
+            "15",
+            "7"
+           ],
+           "say": "Jar 13: only jars with a verdict may vote."
+          },
+          {
+           "v": [
+            "12",
+            "7",
+            "10"
+           ],
+           "say": "Jar 13: measure again to the third one."
+          },
+          {
+           "v": [
+            "12"
+           ],
+           "say": "Jar 13: name three jars."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "nearest to jar 14",
+         "a": [
+          "8",
+          "5",
+          "2"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "8",
+            "5",
+            "10"
+           ],
+           "say": "Jar 14: two jars are almost equally far. Work out both sums of squares."
+          },
+          {
+           "v": [
+            "8",
+            "5",
+            "3"
+           ],
+           "say": "Jar 14: measure again to the third one."
+          },
+          {
+           "v": [
+            "8"
+           ],
+           "say": "Jar 14: name three jars."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "nearest to jar 15",
+         "a": [
+          "7",
+          "12",
+          "10"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "7",
+            "12",
+            "13"
+           ],
+           "say": "Jar 15: only jars with a verdict may vote."
+          },
+          {
+           "v": [
+            "7",
+            "12",
+            "4"
+           ],
+           "say": "Jar 15: measure again to the third one."
+          },
+          {
+           "v": [
+            "7"
+           ],
+           "say": "Jar 15: name three jars."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "nearest to jar 16",
+         "a": [
+          "11",
+          "9",
+          "6"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "11",
+            "9",
+            "2"
+           ],
+           "say": "Jar 16: measure again to the third one."
+          },
+          {
+           "v": [
+            "11",
+            "9",
+            "5"
+           ],
+           "say": "Jar 16: measure again to the third one."
+          },
+          {
+           "v": [
+            "11"
+           ],
+           "say": "Jar 16: name three jars."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.3.2"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "k = 1 is right",
+         "a": 2,
+         "u": "times",
+         "t": [
+          {
+           "v": 4,
+           "say": "k = 1: only the nearest jar speaks. What does it say of each of the four?"
+          },
+          {
+           "v": 3,
+           "say": "k = 1: only the nearest jar speaks. What does it say of each of the four?"
+          },
+          {
+           "v": 1,
+           "say": "k = 1: only the nearest jar speaks. What does it say of each of the four?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "k = 3 is right",
+         "a": 4,
+         "u": "times",
+         "t": [
+          {
+           "v": 3,
+           "say": "k = 3: two of three votes are enough. Count them again for each jar."
+          },
+          {
+           "v": 2,
+           "say": "k = 3: two of three votes are enough. Count them again for each jar."
+          },
+          {
+           "v": 1,
+           "say": "k = 3: two of three votes are enough. Count them again for each jar."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A4.3.2",
+        "A4.3.3"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "jar",
+        "nearest first",
+        "k = 1",
+        "k = 3",
+        "tasters"
+       ],
+       "rows": [
+        [
+         "13",
+         "12, 7, 4",
+         "cannot",
+         "can",
+         "can"
+        ],
+        [
+         "14",
+         "8, 5, 2",
+         "can",
+         "cannot",
+         "cannot"
+        ],
+        [
+         "15",
+         "7, 12, 10",
+         "can",
+         "can",
+         "can"
+        ],
+        [
+         "16",
+         "11, 9, 6",
+         "cannot",
+         "cannot",
+         "cannot"
+        ]
+       ],
+       "cap": "What the votes say, and what the tasters say"
+      }
+     ]
+    },
+    {
+     "say": "The verdict on jar 12",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "you doubt it because",
+         "o": [
+          "it has more chilli in it than any other jar",
+          "the jar before it was the hottest, and its heat stays",
+          "there is belacan in it, and that hides the chilli",
+          "five tasters can never agree on one word"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read its slip. How many spoons are in it?"
+          },
+          {
+           "v": 2,
+           "say": "Other jars have belacan, too. What is different about the moment when this one was tasted?"
+          },
+          {
+           "v": 3,
+           "say": "The same five tasted all the jars. What is different about the moment when this one was tasted?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.3.3"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Jar 12 has only 3 spoons of chilli, and the jars around it in the picture are all “can tahan”."
+    },
+    {
+     "say": "The harm that jar 12 does",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "more harm with",
+         "o": [
+          "k = 1",
+          "k = 3"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "More harm: who else votes beside jar 12 there?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "because",
+         "o": [
+          "it then votes on more of the new jars",
+          "the third jar is always too far away",
+          "it decides alone where it is the nearest",
+          "its vote then counts more than the others"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Because: with which k does it vote on more jars, and does it win there?"
+          },
+          {
+           "v": 1,
+           "say": "Because: this is about jar 12. What can it do alone?"
+          },
+          {
+           "v": 3,
+           "say": "Because: each jar has one vote, whatever k is."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.3.2"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "At jar 13 it is the nearest. With k = 3, two other jars outvote it there."
+    },
+    {
+     "say": "A fair test of the choice",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "with",
+         "o": [
+          "jars 13 to 16 once more",
+          "jars 1 to 12, whose verdicts we know",
+          "all sixteen jars together",
+          "new jars that had no part in the choice"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What have these four decided already?"
+          },
+          {
+           "v": 1,
+           "say": "Where do the votes come from?"
+          },
+          {
+           "v": 2,
+           "say": "Some of them vote, and some have helped to choose k. Is that fair?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.3.3"
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 6,
+   "from": [
+    "A4.3.8",
+    "A4.3.9",
+    "A4.3.10"
+   ],
+   "parts": [
+    {
+     "say": "Four rows, each with its reason",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "jars 1 to 11",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Jars 1 to 11: lay a ruler on the picture. Can it part the two kinds?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "because",
+         "o": [
+          "one neuron can learn any table of numbers",
+          "one straight line parts the two kinds",
+          "eleven jars are few enough to remember",
+          "most of these jars are “can tahan”"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Why it can: think of a table that no ruler can part."
+          },
+          {
+           "v": 2,
+           "say": "Why it can: a neuron keeps its weights, and no jar."
+          },
+          {
+           "v": 3,
+           "say": "Why it can: then it would be wrong on all the others."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.3.8"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "all twelve",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "All twelve: where does jar 12 stand in the picture?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "because",
+         "o": [
+          "twelve jars are too few to learn from",
+          "it forgets the first jars when it learns on",
+          "its weights are still too small for that",
+          "no straight line cuts jar 12 out"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Why it cannot: would a thousand more jars move jar 12?"
+          },
+          {
+           "v": 1,
+           "say": "Why it cannot: it goes through all the jars again in every round. What is so special about jar 12?"
+          },
+          {
+           "v": 2,
+           "say": "Why it cannot: look at the picture, and at jar 12."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.3.8"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a chilli on a photo",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The chilli: does a filter stay at one place of the photo?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "because",
+         "o": [
+          "the same filter goes over the whole photo",
+          "there is one filter for each place",
+          "a chilli always lies in the middle",
+          "the network has seen this photo before"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Why it can: how many numbers would that need? One filter does it."
+          },
+          {
+           "v": 2,
+           "say": "Why it can: the row says anywhere."
+          },
+          {
+           "v": 3,
+           "say": "Why it can: it has to work with a new photo, too."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.3.9"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "what else is in jar 14",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Jar 14: what does its slip say?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "because",
+         "o": [
+          "a better model needs more rounds first",
+          "its chilli and its sugar say too little",
+          "no slip and no column says it",
+          "the tasters do not agree on it"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Why it cannot: where should it learn it from?"
+          },
+          {
+           "v": 1,
+           "say": "Why it cannot: that is a pity for a guess. But is there anything to read?"
+          },
+          {
+           "v": 3,
+           "say": "Why it cannot: the row asks for what is in it, and not for a verdict."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.3.10"
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "ml",
+       "items": [
+        {
+         "x": {
+          "name": "chilli, in spoons",
+          "to": 11
+         },
+         "y": {
+          "name": "sugar, in spoons",
+          "to": 8
+         },
+         "unit": 4.8,
+         "dots": [
+          {
+           "no": 1,
+           "at": [
+            8,
+            7
+           ],
+           "is": "two"
+          },
+          {
+           "no": 2,
+           "at": [
+            6,
+            1
+           ],
+           "is": "one"
+          },
+          {
+           "no": 3,
+           "at": [
+            5,
+            4
+           ],
+           "is": "two"
+          },
+          {
+           "no": 4,
+           "at": [
+            4,
+            5
+           ],
+           "is": "two"
+          },
+          {
+           "no": 5,
+           "at": [
+            5,
+            2
+           ],
+           "is": "one"
+          },
+          {
+           "no": 6,
+           "at": [
+            8,
+            4
+           ],
+           "is": "one"
+          },
+          {
+           "no": 7,
+           "at": [
+            1,
+            7
+           ],
+           "is": "two"
+          },
+          {
+           "no": 8,
+           "at": [
+            2,
+            1
+           ],
+           "is": "two"
+          },
+          {
+           "no": 9,
+           "at": [
+            7,
+            2
+           ],
+           "is": "one"
+          },
+          {
+           "no": 10,
+           "at": [
+            2,
+            4
+           ],
+           "is": "two"
+          },
+          {
+           "no": 11,
+           "at": [
+            10,
+            2
+           ],
+           "is": "one"
+          },
+          {
+           "no": 12,
+           "at": [
+            3,
+            6
+           ],
+           "is": "one",
+           "side": [
+            1,
+            -1
+           ]
+          }
+         ],
+         "words": {
+          "one": "cannot",
+          "two": "can tahan",
+          "?": "closed"
+         },
+         "p": "dots",
+         "cap": "One line between the jars",
+         "line": [
+          1,
+          -2.5
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Jar 12 is on the wrong side of this line, and of every other line that is right for the rest. What is in jar 14, only the cook can say. With an allergy nobody guesses."
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 4,
+   "form": "Compare",
+   "marks": 6,
+   "page": 7,
+   "from": [
+    "A4.3.2",
+    "A4.3.4",
+    "A4.3.5"
+   ],
+   "parts": [
+    {
+     "say": "The centre of group 2",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "chilli",
+         "a": 8,
+         "t": [
+          {
+           "v": 48,
+           "say": "Chilli: that is the sum. The centre is the mean."
+          },
+          {
+           "v": 7.8,
+           "say": "Chilli: a closed jar belongs to its group, too."
+          },
+          {
+           "v": 7,
+           "say": "Chilli: add the six numbers again."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "sugar",
+         "a": 3,
+         "t": [
+          {
+           "v": 18,
+           "say": "Sugar: that is the sum. The centre is the mean."
+          },
+          {
+           "v": 3.2,
+           "say": "Sugar: a closed jar belongs to its group, too."
+          },
+          {
+           "v": 2,
+           "say": "Sugar: take the mean, and not the number that comes most often."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A4.3.4"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "(8 + 6 + 8 + 7 + 10 + 9) ÷ 6 = 8 and (7 + 1 + 4 + 2 + 2 + 2) ÷ 6 = 3."
+    },
+    {
+     "say": "The sign on group 2",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The program saw chilli and sugar, and no verdict.** People look into a group and give it a name.",
+       "src": [
+        "A4.3.4"
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Two rules on jars 1 to 12",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "group 2: confidence",
+         "a": 80,
+         "u": "%",
+         "t": [
+          {
+           "v": 67,
+           "say": "Group 2, confidence: count jars 1 to 12 only, and start from the left side of the rule. How many jars are there?"
+          },
+          {
+           "v": 83,
+           "say": "Group 2, confidence: count jars 1 to 12 only."
+          },
+          {
+           "v": 33,
+           "say": "Group 2, confidence: that is out of all twelve. Start from the left side of the rule. How many jars are there?"
+          },
+          {
+           "v": 100,
+           "say": "Group 2, confidence: read the verdicts of these jars again."
+          },
+          {
+           "v": 50,
+           "say": "Group 2, confidence: that is how often “cannot” comes anyway."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "group 2: lift",
+         "a": 1.6,
+         "t": [
+          {
+           "v": 0.4,
+           "say": "Group 2, lift: divide the confidence by how often the right side comes in all twelve jars."
+          },
+          {
+           "v": 0.5,
+           "say": "Group 2, lift: that is how often “cannot” comes anyway. Now compare."
+          },
+          {
+           "v": 160,
+           "say": "Group 2, lift: take the confidence as a number from 0 to 1."
+          },
+          {
+           "v": 1,
+           "say": "Group 2, lift: divide the confidence by how often the right side comes in all twelve jars."
+          },
+          {
+           "v": 0.8,
+           "say": "Group 2, lift: that is the confidence. Divide the confidence by how often the right side comes in all twelve jars."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.3.4",
+        "A4.3.5"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "belacan: confidence",
+         "a": 83,
+         "u": "%",
+         "t": [
+          {
+           "v": 50,
+           "say": "Belacan, confidence: that is the rule the other way round. Start from the left side of the rule. How many jars are there?"
+          },
+          {
+           "v": 42,
+           "say": "Belacan, confidence: that is out of all twelve. Start from the left side of the rule. How many jars are there?"
+          },
+          {
+           "v": 86,
+           "say": "Belacan, confidence: count jars 1 to 12 only."
+          },
+          {
+           "v": 100,
+           "say": "Belacan, confidence: read the slips with a B again."
+          },
+          {
+           "v": 83.3,
+           "say": "Belacan, confidence: a whole number, please."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "belacan: lift",
+         "a": 1,
+         "d": "1.0",
+         "t": [
+          {
+           "v": 0.7,
+           "say": "Belacan, lift: divide the confidence by how often the right side comes in all twelve jars."
+          },
+          {
+           "v": 0.8,
+           "say": "Belacan, lift: that is how often lime comes anyway. Now compare."
+          },
+          {
+           "v": 100,
+           "say": "Belacan, lift: take the confidence as a number from 0 to 1."
+          },
+          {
+           "v": 1.2,
+           "say": "Belacan, lift: in how many of the twelve jars is there lime?"
+          },
+          {
+           "v": 1.7,
+           "say": "Belacan, lift: in how many of the twelve jars is there lime?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.3.5"
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the rule",
+        "left side",
+        "both",
+        "right side"
+       ],
+       "rows": [
+        [
+         "group 2, then “cannot”",
+         "5 jars",
+         "4",
+         "6 of 12"
+        ],
+        [
+         "belacan, then lime",
+         "6 jars",
+         "5",
+         "10 of 12"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The rule that tells nothing new",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is the rule about",
+         "o": [
+          "group 2",
+          "belacan"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The rule: how often does its right side come without it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "you see it by",
+         "o": [
+          "its confidence",
+          "its lift",
+          "the number of its jars",
+          "the order of its two sides"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "You see it by: that can be high in any case. Which number compares it with all the jars?"
+          },
+          {
+           "v": 2,
+           "say": "You see it by: a rule with many jars can tell something, or nothing."
+          },
+          {
+           "v": 3,
+           "say": "You see it by: which number compares the rule with all the jars?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.3.5"
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "Lime is in 10 of 12 jars anyway."
+    },
+    {
+     "say": "k = 2, once for groups and once for votes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "bad for votes because",
+         "o": [
+          "two jars take twice as long as one",
+          "the two voters may say one thing each",
+          "the second nearest is never near enough",
+          "k has to be another number each time"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Would that make a wrong verdict?"
+          },
+          {
+           "v": 2,
+           "say": "With k = 3, even the third nearest votes. What can go wrong with two?"
+          },
+          {
+           "v": 3,
+           "say": "Nothing says so. What happens when two jars vote?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.3.2",
+        "A4.3.4"
+       ]
+      }
+     ],
+     "p": "e",
+     "why": "In question 2, k counts the neighbours that vote. Here it counts the groups."
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 5,
+   "form": "Sabo",
+   "marks": 5,
+   "page": 7,
+   "from": [
+    "A4.3.6",
+    "A4.3.7"
+   ],
+   "parts": [
+    {
+     "say": "What the two programs do in the end",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Program A hands out the jar that makes visitors drink most**, so one of the hottest, and not one that they like.",
+       "src": [
+        "A4.3.6"
+       ]
+      },
+      {
+       "pt": "**Program B breeds hotter and hotter recipes.** A recipe that brings more glasses has more children.",
+       "src": [
+        "A4.3.7"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Both do what brings points. Neither knows what we want."
+    },
+    {
+     "say": "A better rule for the points",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Points for what visitors do when they like a jar**, such as one point for a second spoon, or for a jar that somebody takes home.",
+       "src": [
+        "A4.3.6",
+        "A4.3.7"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Your own rule is right, too, if it counts something that shows that they like it."
+    },
+    {
+     "say": "One visitor in ten",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it may miss",
+         "o": [
+          "nothing: the best jar so far stays the best",
+          "a visitor who would like to drink more",
+          "a better jar that it has hardly tried",
+          "the points for the jar that is best so far"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How much does it know about a jar that it has handed out once or twice?"
+          },
+          {
+           "v": 1,
+           "say": "This is about the jars that it knows well, and those that it does not."
+          },
+          {
+           "v": 3,
+           "say": "It gets these at nine visitors out of ten. What does it not get to know?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.3.6"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "A better jar may have had a bad start, with only one or two visitors."
+    },
+    {
+     "say": "Pots and strings",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "pots",
+         "a": 80,
+         "t": [
+          {
+           "v": 18,
+           "say": "Pots: eight in every round. Do you add, or multiply?"
+          },
+          {
+           "v": 8,
+           "say": "Pots: that is one round."
+          },
+          {
+           "v": 100,
+           "say": "Pots: how many are new in each round?"
+          },
+          {
+           "v": 88,
+           "say": "Pots: count the rounds again."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "strings of eight bits",
+         "a": 256,
+         "t": [
+          {
+           "v": 16,
+           "say": "Strings: one more bit doubles their number. Do you add, or multiply?"
+          },
+          {
+           "v": 64,
+           "say": "Strings: each bit is 0 or 1. Start with one bit, and then two."
+          },
+          {
+           "v": 128,
+           "say": "Strings: count the bits again. Each one doubles their number."
+          },
+          {
+           "v": 512,
+           "say": "Strings: count the bits again. Each one doubles their number."
+          },
+          {
+           "v": 255,
+           "say": "Strings: eight zeros are a string, too."
+          },
+          {
+           "v": 8,
+           "say": "Strings: how many are there with one bit, and with two?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A4.3.7"
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "To try every recipe takes 256 pots. Breeding cooks 80, and it may miss the best one."
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 6,
+   "form": "Exam style",
+   "marks": 6,
+   "page": 7,
+   "from": [
+    "A4.3.3",
+    "A4.3.10"
+   ],
+   "parts": [
+    {
+     "say": "Accuracy and recall on 50 new jars",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "tree: accuracy",
+         "a": 84,
+         "u": "%",
+         "t": [
+          {
+           "v": 36,
+           "say": "Tree, accuracy: that counts the right “cannot” only. The right “can tahan” count, too."
+          },
+          {
+           "v": 88,
+           "say": "Tree, accuracy: that is on the jars that it learned from."
+          },
+          {
+           "v": 42,
+           "say": "Tree, accuracy: that is a number of jars. What share of the 50 is it?"
+          },
+          {
+           "v": 48,
+           "say": "Tree, accuracy: that counts the right “can tahan” only. The right “cannot” count, too."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "tree: recall",
+         "a": 90,
+         "u": "%",
+         "t": [
+          {
+           "v": 75,
+           "say": "Tree, recall: you divide by what the model said. Divide by what is there."
+          },
+          {
+           "v": 18,
+           "say": "Tree, recall: that is a number of jars. What share of the jars to be found is it?"
+          },
+          {
+           "v": 36,
+           "say": "Tree, recall: not all 50 jars are to be found. How many are?"
+          },
+          {
+           "v": 60,
+           "say": "Tree, recall: these are the jars that people can stand. How many are to be found?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A4.3.3"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "neural network: accuracy",
+         "a": 86,
+         "u": "%",
+         "t": [
+          {
+           "v": 28,
+           "say": "Neural network, accuracy: that counts the right “cannot” only. The right “can tahan” count, too."
+          },
+          {
+           "v": 99,
+           "say": "Neural network, accuracy: that is on the jars that it learned from."
+          },
+          {
+           "v": 43,
+           "say": "Neural network, accuracy: that is a number of jars. What share of the 50 is it?"
+          },
+          {
+           "v": 58,
+           "say": "Neural network, accuracy: that counts the right “can tahan” only. The right “cannot” count, too."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "neural network: recall",
+         "a": 70,
+         "u": "%",
+         "t": [
+          {
+           "v": 93,
+           "say": "Neural network, recall: you divide by what the model said. Divide by what is there."
+          },
+          {
+           "v": 14,
+           "say": "Neural network, recall: that is a number of jars. What share of the jars to be found is it?"
+          },
+          {
+           "v": 28,
+           "say": "Neural network, recall: not all 50 jars are to be found. How many are?"
+          },
+          {
+           "v": 47,
+           "say": "Neural network, recall: these are the jars that people can stand. How many are to be found?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A4.3.3"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Tree: 18 + 24 of 50, and 18 of 20. Neural network: 14 + 29 of 50, and 14 of 20."
+    },
+    {
+     "say": "One model for the lids",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**A clear choice, and what matters on a lid.** For the tree: “can tahan” on a hot jar is the worse mistake.",
+       "src": [
+        "A4.3.10"
+       ]
+      },
+      {
+       "pt": "**The hot jars that are missed.** The tree misses 2 of 20, the neural network 6.",
+       "src": [
+        "A4.3.3"
+       ]
+      },
+      {
+       "pt": "**What speaks for the other one.** The tree says “cannot” on 6 jars that people can stand, the neural network on 1. And its accuracy is 2 points lower.",
+       "src": [
+        "A4.3.3",
+        "A4.3.10"
+       ]
+      },
+      {
+       "pt": "**A reason to read, or a limit of the test.** A cook can follow the tree and correct it. The neural network falls from 99% to 86% on new jars. And with 50 jars, 84% and 86% are one jar apart.",
+       "src": [
+        "A4.3.10"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The neural network can be recommended, too: 14 of its 15 “cannot” are true. Then say what 6 hot jars with “can tahan” on the lid mean."
+    }
+   ],
+   "hl": true
+  }
+ ]
+}

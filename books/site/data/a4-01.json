@@ -1,0 +1,967 @@
+{
+ "v": 1,
+ "kind": "party",
+ "code": "A4.1",
+ "door": "A4-01",
+ "block": "A4",
+ "floor": 1,
+ "title": "Ten seconds a move",
+ "pages": 2,
+ "at": [
+  2,
+  3
+ ],
+ "time": {
+  "sl": "45 minutes",
+  "hl": "45 minutes"
+ },
+ "marks": {
+  "sl": 29,
+  "hl": 0
+ },
+ "boxes": {
+  "sl": 14773,
+  "all": 14773
+ },
+ "flats": [
+  "A4.1.1",
+  "A4.1.2"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 2,
+   "from": [
+    "A4.1.1"
+   ],
+   "parts": [
+    {
+     "say": "Points after the six games",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "cannon",
+         "a": 5,
+         "t": [
+          {
+           "v": 7,
+           "say": "Cannon: what does a lost game cost?"
+          },
+          {
+           "v": 3,
+           "say": "Cannon: what does a game that was won bring?"
+          },
+          {
+           "v": 4,
+           "say": "Cannon: what does a draw change?"
+          },
+          {
+           "v": 6,
+           "say": "Cannon: count again, game by game. Is a draw in it, and is the last game in it?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "horse",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "Horse: what does a lost game cost?"
+          },
+          {
+           "v": 4,
+           "say": "Horse: who won each of these games? Read the last column."
+          },
+          {
+           "v": 3,
+           "say": "Horse: that is how many games it was in. What did each game bring?"
+          },
+          {
+           "v": 5,
+           "say": "Horse: count again, game by game. It was in three of them."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A4.1.1"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "elephant",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "Elephant: what does a lost game cost?"
+          },
+          {
+           "v": 4,
+           "say": "Elephant: look for it in all six games, also among the answers of black."
+          },
+          {
+           "v": 2,
+           "say": "Elephant: that is how many games it was in. What did each game bring?"
+          },
+          {
+           "v": 3,
+           "say": "Elephant: one of its two games was won. By whom?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "soldier",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "Soldier: it was in two games. What did each of them do?"
+          },
+          {
+           "v": 3,
+           "say": "Soldier: what does a draw change?"
+          },
+          {
+           "v": 6,
+           "say": "Soldier: who won game 2? Read the last column."
+          },
+          {
+           "v": 2,
+           "say": "Soldier: that is how many games it was in. What did each game bring?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.1.1"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "after game",
+        "cannon",
+        "horse",
+        "elephant",
+        "soldier"
+       ],
+       "rows": [
+        [
+         "start",
+         "5",
+         "5",
+         "5",
+         "5"
+        ],
+        [
+         "1",
+         "6",
+         "4",
+         "5",
+         "5"
+        ],
+        [
+         "2",
+         "7",
+         "4",
+         "5",
+         "4"
+        ],
+        [
+         "3",
+         "7",
+         "5",
+         "4",
+         "4"
+        ],
+        [
+         "4",
+         "7",
+         "5",
+         "4",
+         "4"
+        ],
+        [
+         "5",
+         "6",
+         "6",
+         "4",
+         "4"
+        ],
+        [
+         "6",
+         "5",
+         "6",
+         "5",
+         "4"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The move that it takes most often now",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the first move",
+         "o": [
+          "cannon",
+          "horse",
+          "elephant",
+          "soldier"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "It was played most often so far. What does the program go by?"
+          },
+          {
+           "v": 2,
+           "say": "Put your four numbers side by side."
+          },
+          {
+           "v": 3,
+           "say": "Put your four numbers side by side."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.1.1"
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Game 6, and a careless move near the end",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it does not find out",
+         "o": [
+          "who won game 6, red or black",
+          "which of its moves was the mistake",
+          "how many points a lost game costs",
+          "which first move red took in game 6"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The points come from the one who won. So does the program know who it was?"
+          },
+          {
+           "v": 2,
+           "say": "That is its own rule: one point less. What is missing?"
+          },
+          {
+           "v": 3,
+           "say": "It takes the point off red’s first move. So does it know that move?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.1.1"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The points come at the end, and count for the whole game. So a good beginning loses a point with it."
+    }
+   ]
+  },
+  {
+   "q": 2,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 2,
+   "from": [
+    "A4.1.1",
+    "A4.1.2"
+   ],
+   "parts": [
+    {
+     "say": "The four wishes",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**Which heap is the general: cannot.** A heap has no name. Somebody has to look at it and say which piece it is.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "learn from photos which heap is the general",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The general: what comes with these photos, and what does not?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.1.1"
+       ]
+      },
+      {
+       "pt": "**Learn on a GPU, name on the phone: can.** Learning and deciding may be done by two machines. The finished network moves to the phone.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "learn on a rented GPU, name on the phone",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "GPU and phone: which of the two jobs is the large one, and when is it over?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.1.2"
+       ]
+      },
+      {
+       "pt": "**Play in the park: can.** The network is on the phone, and nothing has to go out.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "play where the phone has no line",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The park: where is the network while the program chooses a move?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.1.2"
+       ]
+      },
+      {
+       "pt": "**A network with four times as many sums: cannot.** The phone would need 20 seconds for its 250 looks, and Ah Gong waits ten.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "four times as many sums, and still in time",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Four times as many sums: how many seconds does a move take now, and how many then?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.1.2"
+       ]
+      }
+     ],
+     "why": "With its own network, a move takes 5 seconds. In the last row, fewer looks would save the time. Then it is another program.",
+     "rule": "One mark for each row, for the tick with its reason."
+    }
+   ]
+  },
+  {
+   "q": 3,
+   "form": "Gostan",
+   "marks": 5,
+   "page": 2,
+   "from": [
+    "A4.1.1",
+    "A4.1.2"
+   ],
+   "parts": [
+    {
+     "say": "From the bills back to the looks",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "P",
+         "a": 2,
+         "u": "million",
+         "t": [
+          {
+           "v": 2000000,
+           "say": "P: the page asks for millions."
+          },
+          {
+           "v": 20,
+           "say": "P: every second brings 20,000 looks. How many seconds?"
+          },
+          {
+           "v": 200,
+           "say": "P: every second brings 20,000 looks. How many seconds?"
+          },
+          {
+           "v": 0.2,
+           "say": "P: every second brings 20,000 looks. How many seconds?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A4.1.2"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Q",
+         "a": 360,
+         "u": "million",
+         "t": [
+          {
+           "v": 360000000,
+           "say": "Q: the page asks for millions."
+          },
+          {
+           "v": 72,
+           "say": "Q: that is one hour."
+          },
+          {
+           "v": 6,
+           "say": "Q: an hour has 3,600 seconds."
+          },
+          {
+           "v": 0.1,
+           "say": "Q: an hour has 3,600 seconds."
+          },
+          {
+           "v": 36,
+           "say": "Q: count the zeros again."
+          },
+          {
+           "v": 3600,
+           "say": "Q: count the zeros again."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A4.1.2"
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The bill for the notebook",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the bill",
+         "o": [
+          "P",
+          "Q"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The bill: work out the looks for the notebook first. Which bill has as many?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "looks for the notebook",
+         "a": 2000000,
+         "t": [
+          {
+           "v": 40000,
+           "say": "The looks: how often did the network look at each board?"
+          },
+          {
+           "v": 25000,
+           "say": "The looks: how many boards are in one game?"
+          },
+          {
+           "v": 4000,
+           "say": "The looks: how many games are in the notebook?"
+          },
+          {
+           "v": 2,
+           "say": "The looks: write all of them, and not the millions."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.1.2"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the kind of learning",
+         "o": [
+          "supervised learning",
+          "unsupervised learning",
+          "reinforcement learning"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The kind: what does the notebook say about every board?"
+          },
+          {
+           "v": 2,
+           "say": "The kind: what does this version get with every board, points or something else?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.1.1"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "500 × 80 × 50 = 2,000,000. The move that was played comes with each board, and the network has to find it."
+    },
+    {
+     "say": "The version that played against itself",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "games",
+         "a": 14400,
+         "t": [
+          {
+           "v": 1440000,
+           "say": "That is how many moves. How many of them make one game?"
+          },
+          {
+           "v": 3600000,
+           "say": "How many looks does one move take?"
+          },
+          {
+           "v": 80,
+           "say": "Which bill belongs to this version?"
+          },
+          {
+           "v": 18000,
+           "say": "That is how many seconds the GPU ran."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A4.1.2"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "360,000,000 ÷ (100 × 250) = 14,400"
+    }
+   ]
+  },
+  {
+   "q": 4,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 3,
+   "from": [
+    "A4.1.1"
+   ],
+   "parts": [
+    {
+     "say": "What is paid, and what was wanted",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Two different things.** It gets points for winning. Wanted was a partner with whom Ah Gong likes to play again.",
+       "src": [
+        "A4.1.1"
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Your own rule",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Something that earns a point.** Such as: he sits down again the next evening, or he wins about half of the last ten games, or a game lasts more than 40 moves.",
+       "src": [
+        "A4.1.1"
+       ]
+      },
+      {
+       "pt": "**Something that costs a point.** Such as: a game is over in fewer than 20 moves, or a move takes longer than ten seconds.",
+       "src": [
+        "A4.1.1"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Both must be things that a phone can count or measure. “He is happy” is not."
+    },
+    {
+     "say": "The trick in your own rule",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A way to collect the points and still be no good partner.** It must fit your own rule.",
+       "src": [
+        "A4.1.1"
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the rule pays for",
+        "the trick"
+       ],
+       "rows": [
+        [
+         "games that he wins",
+         "it loses on purpose, and he notices"
+        ],
+        [
+         "long games",
+         "it moves one piece to and fro"
+        ],
+        [
+         "every evening that he plays",
+         "a loud ring calls him to the board"
+        ]
+       ]
+      }
+     ],
+     "why": "Every rule pays for something that can be counted. What you want is more than that."
+    }
+   ]
+  },
+  {
+   "q": 5,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 3,
+   "from": [
+    "A4.1.1",
+    "A4.1.2"
+   ],
+   "parts": [
+    {
+     "say": "The kind of learning, and the two groups of chips",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the kind of learning",
+         "o": [
+          "supervised learning",
+          "unsupervised learning",
+          "reinforcement learning"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The kind: did anybody show it the right move for a board?"
+          },
+          {
+           "v": 1,
+           "say": "The kind: what does every game end with?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.1.1"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the 64 chips",
+         "o": [
+          "training",
+          "inference"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The 64: does the network stay as it is while they work?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the 5,000 chips",
+         "o": [
+          "training",
+          "inference"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The 5,000: what does a network do when it chooses a move?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.1.2"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Nobody showed it a good move. It found out from the end of each game whether its moves had paid. The 64 did the training, because they changed the network. The 5,000 did inference: they only used it to choose moves."
+    },
+    {
+     "say": "Why playing needs so many more",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "because",
+         "o": [
+          "each look at a board takes longer while the network plays",
+          "every move takes 800 looks, and learning takes few for each board",
+          "the network that plays is much larger than the one that learns"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A look is a look. Count them: how many for one move?"
+          },
+          {
+           "v": 2,
+           "say": "It is one and the same network. How often does it look?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.1.2"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Every single move took 800 looks. When the network learns, it looks at each board only a few times."
+    },
+    {
+     "say": "Why 4 chips were enough in the match",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "because",
+         "o": [
+          "the network that plays in a match is a smaller one",
+          "nobody waits for a move in a match, so it may take long",
+          "there is one game at a time, and nothing more to learn"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "It is the network that has learned, as it is. What else is different in a match?"
+          },
+          {
+           "v": 1,
+           "say": "The other player waits, and a clock runs. What else is different in a match?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A4.1.2"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "There was one game at a time, and nothing more to learn."
+    }
+   ]
+  },
+  {
+   "q": 6,
+   "form": "Exam style",
+   "marks": 8,
+   "page": 3,
+   "from": [
+    "A4.1.1",
+    "A4.1.2"
+   ],
+   "parts": [
+    {
+     "say": "How a borrowed network saves work",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What is borrowed.** The firm begins with a network that has learned from many other photos. It already finds edges, lines and shapes.",
+       "src": [
+        "A4.1.1"
+       ]
+      },
+      {
+       "pt": "**What is still needed.** So a few photos of these pieces, each with its name, are enough to learn the 14 names.",
+       "src": [
+        "A4.1.1"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "No borrowed network knows these pieces. Without photos of them, it cannot name one."
+    },
+    {
+     "say": "Hardware for the decisions in the table",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Hardware in the table.** The table becomes an edge device: it decides on the spot, with the finished network on a chip of its own. That may be a small GPU, an FPGA or a ready-made chip for networks.",
+       "src": [
+        "A4.1.2"
+       ]
+      },
+      {
+       "pt": "**A fact from the case.** The Wi-Fi does not reach the corner, so a table that asks the cloud could not move.",
+       "src": [
+        "A4.1.2"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "An ASIC that is designed for this table alone would cost far too much for 80 tables. Another fact from the case is as good, such as: one game at a time needs few looks, so a small chip will do."
+    },
+    {
+     "say": "A table that goes on learning at night",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**For it.** The games come by themselves, and each ends with who won. The table could come to fit the people of its club.",
+       "src": [
+        "A4.1.1"
+       ]
+      },
+      {
+       "pt": "**What is hard about it.** One day gives a handful of games, and that is little to learn from. The chip in the table was chosen for deciding, and may be far too slow for learning.",
+       "src": [
+        "A4.1.2"
+       ]
+      },
+      {
+       "pt": "**What may go wrong.** It copies what it sees or what pays: careless moves, or winning at any price. 80 tables also become 80 different programs, and nobody has tested them.",
+       "src": [
+        "A4.1.1"
+       ]
+      },
+      {
+       "pt": "**A judgement that follows from these points.** One that works: no learning in the table. It keeps the results, if the players agree, and the firm trains one network for all tables on a rented machine and tests it before it goes back.",
+       "src": [
+        "A4.1.1",
+        "A4.1.2"
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ]
+  }
+ ]
+}

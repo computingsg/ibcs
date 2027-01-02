@@ -1,0 +1,1687 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A4.4.1",
+ "door": "A4-0401",
+ "block": "A4",
+ "floor": 4,
+ "flat": 1,
+ "title": "Ethics of machine learning",
+ "level": "SL and HL",
+ "pages": 6,
+ "at": [
+  4,
+  9
+ ],
+ "goals": [
+  "count how many people a machine accuses wrongly",
+  "say who is hurt by each kind of mistake",
+  "find where unfairness gets in: the examples, or the columns",
+  "say who answers for it, and what a person needs to object",
+  "discuss a use of machine learning with both sides and a judgement"
+ ],
+ "can": [
+  "count the wrong letters",
+  "say who is missing",
+  "say who answers for it",
+  "write a fair letter"
+ ],
+ "marks": {
+  "stairs": 58,
+  "doors": 8,
+  "letters": 3,
+  "flat": 69
+ },
+ "next": "A4.4.2",
+ "agak": [
+  {
+   "say": "The letters for a pipe",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "of every ten letters, for a pipe",
+       "a": 7,
+       "lo": 6.7,
+       "hi": 7,
+       "about": true,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "Of 140 letters, 95 blame somebody for the pipe. Kaypoh is wrong with only 1 pipe in 10, but there are so many pipes."
+  }
+ ],
+ "turn": [
+  {
+   "say": "A better Kaypoh: the table",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "people called “person”",
+       "a": 49,
+       "t": [
+        {
+         "v": 45,
+         "say": "People called “person”: that is the old Kaypoh. How often is the new one right?"
+        },
+        {
+         "v": 98,
+         "say": "People called “person”: there are only 50 people."
+        },
+        {
+         "v": 48,
+         "say": "People called “person”: 98 of every 100. How many is that of every 50?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "people called “pipe”",
+       "a": 1,
+       "t": [
+        {
+         "v": 2,
+         "say": "People called “pipe”: 2 of every 100. There are only 50 people."
+        },
+        {
+         "v": 5,
+         "say": "People called “pipe”: that is the old Kaypoh."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "pipes called “person”",
+       "a": 19,
+       "t": [
+        {
+         "v": 95,
+         "say": "Pipes called “person”: that is the old Kaypoh."
+        },
+        {
+         "v": 2,
+         "say": "Pipes called “person”: 2 of every 100. How many hundreds are there in 950?"
+        },
+        {
+         "v": 20,
+         "say": "Pipes called “person”: there are 950 pipes, and not 1,000."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "pipes called “pipe”",
+       "a": 931,
+       "t": [
+        {
+         "v": 855,
+         "say": "Pipes called “pipe”: that is the old Kaypoh."
+        },
+        {
+         "v": 980,
+         "say": "Pipes called “pipe”: there are 950 pipes, and not 1,000."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "98 of every 100. So 1 of the 50 people is missed, and 2 of every 100 pipes get the wrong word."
+  },
+  {
+   "say": "A better Kaypoh: the letters",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "letters that go out",
+       "a": 68,
+       "t": [
+        {
+         "v": 49,
+         "say": "Letters that go out: every “person” is a letter, whatever it was."
+        },
+        {
+         "v": 50,
+         "say": "Letters that go out: every “person” is a letter, whatever it was."
+        },
+        {
+         "v": 140,
+         "say": "Letters that go out: that is the old Kaypoh."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "for the pipe",
+       "a": 19,
+       "t": [
+        {
+         "v": 49,
+         "say": "For the pipe: these are the letters that are right."
+        },
+        {
+         "v": 95,
+         "say": "For the pipe: that is the old Kaypoh."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "of every ten, about",
+       "a": 3,
+       "lo": 2.7,
+       "hi": 3,
+       "about": true,
+       "t": [
+        {
+         "v": 7,
+         "say": "Of every ten: that is the old Kaypoh. Or are these the letters that are right?"
+        },
+        {
+         "v": 0.2,
+         "say": "Of every ten: 2 of every 100 is how often it is wrong with the sounds. Count the letters."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "49 + 19 = 68. And 19 of 68 is a little less than 3 of every ten."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Predict",
+   "marks": 5,
+   "page": 5,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Three months",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "500 people: found",
+         "a": 450,
+         "t": [
+          {
+           "v": 45,
+           "say": "500 people, found: that is the month with 50 people."
+          },
+          {
+           "v": 500,
+           "say": "500 people, found: Kaypoh misses some."
+          },
+          {
+           "v": 900,
+           "say": "500 people, found: how many of the sounds come from people?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "500 people: pipes called a person",
+         "a": 50,
+         "t": [
+          {
+           "v": 95,
+           "say": "500 people, pipes called a person: that is the month with 50 people. How many pipes are there now?"
+          },
+          {
+           "v": 100,
+           "say": "500 people, pipes called a person: how many pipes are there now?"
+          },
+          {
+           "v": 450,
+           "say": "500 people, pipes called a person: with how many of every 10 pipes is Kaypoh wrong?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "10 people: found",
+         "a": 9,
+         "t": [
+          {
+           "v": 45,
+           "say": "10 people, found: that is the month with 50 people."
+          },
+          {
+           "v": 10,
+           "say": "10 people, found: Kaypoh misses some."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "10 people: pipes called a person",
+         "a": 99,
+         "t": [
+          {
+           "v": 95,
+           "say": "10 people, pipes called a person: that is the month with 50 people. How many pipes are there now?"
+          },
+          {
+           "v": 100,
+           "say": "10 people, pipes called a person: not all of the 1,000 sounds are pipes."
+          },
+          {
+           "v": 891,
+           "say": "10 people, pipes called a person: with how many of every 10 pipes is Kaypoh wrong?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "500 people: letters",
+         "a": 500,
+         "t": [
+          {
+           "v": 450,
+           "say": "500 people, letters: every “person” is a letter, whatever it was."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "500 people: of every ten, for a pipe",
+         "a": 1,
+         "t": [
+          {
+           "v": 9,
+           "say": "500 people, of every ten: these are the letters that are right."
+          },
+          {
+           "v": 10,
+           "say": "500 people, of every ten: that is of every hundred."
+          },
+          {
+           "v": 50,
+           "say": "500 people, of every ten: how many is that of every ten letters?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "10 people: letters",
+         "a": 108,
+         "t": [
+          {
+           "v": 9,
+           "say": "10 people, letters: every “person” is a letter, whatever it was."
+          },
+          {
+           "v": 99,
+           "say": "10 people, letters: every “person” is a letter, whatever it was."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "10 people: of every ten, for a pipe",
+         "a": 9,
+         "lo": 9,
+         "hi": 9.2,
+         "about": true,
+         "t": [
+          {
+           "v": 1,
+           "say": "10 people, of every ten: these are the letters that are right."
+          },
+          {
+           "v": 92,
+           "say": "10 people, of every ten: that is of every hundred."
+          },
+          {
+           "v": 99,
+           "say": "10 people, of every ten: how many is that of every ten letters?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "With 500 people there are 500 pipes, and with 10 people 990. Kaypoh is wrong with one pipe in ten.",
+     "rule": "One mark for “found” and “pipes called a person” in the month with 500, one for the same two in the month with 10, one for the letters and the last column of both."
+    },
+    {
+     "say": "The good letters",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the month with",
+         "o": [
+          "500",
+          "50",
+          "10"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "This is the month of the worked example. How many of its ten letters are for a pipe?"
+          },
+          {
+           "v": 2,
+           "say": "Look at the last column of this month again."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "What the firm does not say",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**How many of the sounds really come from people.** In other words: how common the thing is that the box looks for."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "what comes in",
+   "keeps": "right 9 times in 10"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Who is hurt",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**By A:** somebody who did nothing. They get a letter, and have to defend themselves."
+      },
+      {
+       "pt": "**By B:** you, or whoever lies awake. It goes on, and nobody does anything about it."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "A more careful Kaypoh",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "becomes rarer",
+         "o": [
+          "A",
+          "B"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Becomes rarer: Kaypoh now says “person” less often. Which mistake begins with that word?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "becomes more common",
+         "o": [
+          "A",
+          "B"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Becomes more common: what does Kaypoh say now, when it is only a little sure?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "It says “person” less often. So fewer pipes are called a person, and more people are called a pipe."
+    },
+    {
+     "say": "A box with one word",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It finds **nobody at all**. It is right 950 times, more often than Kaypoh with its 900, and it is of no use."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "which of the two mistakes",
+   "keeps": "the month with 140 letters"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Stopped on the way",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "letters stopped",
+         "a": 0,
+         "t": [
+          {
+           "v": 95,
+           "say": "Look at the two steps that are left. Does a person read anything there?"
+          },
+          {
+           "v": 45,
+           "say": "Those are the people that Kaypoh found. Go through the plan with a pipe that was called a person."
+          },
+          {
+           "v": 855,
+           "say": "Those pipes never come as far as a letter."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Both steps that could stop a letter are struck out. All 95 go out.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Who has to answer",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The two of you.** You hung it up, and you let it write although nobody reads the letters."
+      },
+      {
+       "pt": "**Whoever struck out the two steps.** Or whoever built Kaypoh or taught it, and did not say how often it is wrong."
+      }
+     ],
+     "p": "b",
+     "rule": "One mark for each person, with what they did. “The machine” or “nobody” earns nothing.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Both steps are back",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "After “pipe” the plan stops. **Nobody looks at the row, and nobody goes up.** So only a wrong “person” can be caught.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "they catch",
+         "o": [
+          "A",
+          "B",
+          "both"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Kaypoh says “pipe”. What does step 1 do then?"
+          },
+          {
+           "v": 2,
+           "say": "Go through the plan once with “person” and once with “pipe”. Do you reach step 2 both times?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "two steps that are left out",
+   "keeps": "the way to a letter",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Compare",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "An answer to check",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**How:** She can ask whether others heard three knocks. Or she can think what she did at 12:10.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "she can check",
+         "o": [
+          "answer 1",
+          "answer 2"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Whom could she ask about this number?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Against the letter",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It cannot tell from which floor the sound came. So it cannot say that it was she."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "What a reason is good for",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**One thing.** Check whether it is true. Or: show that it is wrong, and have the letter taken back."
+      },
+      {
+       "pt": "**Another.** Change something, if it was she. Or: see that she is treated like everybody else."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "what it says when you ask why",
+   "keeps": "one sound, one letter"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 5,
+   "page": 6,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "What it may have heard",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A thing that it knows:** a real hammer. Or something heavy that fell, and it mixed the two up."
+      },
+      {
+       "pt": "**One that it does not:** a pipe that knocks. Or a marble, a ball, or anything else that is not on its list."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Never said",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "“A pipe.” Or “I do not know.” Or any other kind that is not on its list."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "A true line",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "For example: “With sounds of its own kinds from three homes. Not tested anywhere else.” The line has to say **where it was tested, or with which kinds**."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Before you trust it",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Collect sounds here, pipes too, each with its maker. Let it learn them, and test it with sounds from homes that it has not heard."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "where the program learned",
+   "keeps": "right 95 times in 100"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 5,
+   "page": 6,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The letter",
+     "m": 5,
+     "mk": [
+      {
+       "pt": "**What was heard, and when.** Three knocks, on Friday at 12:10 am, and nothing about who made them.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the first sentence",
+         "o": [
+          "We heard you again, as we do every night.",
+          "On Friday at 12:10 am we heard three knocks.",
+          "Somebody made a lot of noise again last week."
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The first sentence: does it say what, and when? And do you know that it was they?"
+          },
+          {
+           "v": 2,
+           "say": "The first sentence: could somebody look up in a diary what they did then?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The box, and that it can be wrong.** A bare “right 9 times in 10” does not do: it counts sounds, and not letters.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "about the box",
+         "o": [
+          "A box counted them, and it is often wrong.",
+          "A box counted them, and it is right 9 times in 10.",
+          "Our box knows a person when it hears one."
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "About the box: what do readers take from this number? You have counted what it means for the letters."
+          },
+          {
+           "v": 2,
+           "say": "About the box: may they doubt what it says?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What you do not know.** Who it was, and on which floor.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "what you do not know",
+         "o": [
+          "We do not know why you do this to us.",
+          "We know that it came from your floor.",
+          "We do not know who it was, or on which floor."
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What you do not know: this sentence takes one thing for certain. Which?"
+          },
+          {
+           "v": 1,
+           "say": "What you do not know: where could you have that from? Look at what the box counts."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**How they can answer.** A question to which they can say no, and a way to say it.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "how they can answer",
+         "o": [
+          "Please do not write back. We have to sleep.",
+          "Are we wrong? Please tell us, or write back.",
+          "Stop it, or we will write to somebody else."
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How they can answer: what can they do, if it was not they?"
+          },
+          {
+           "v": 2,
+           "say": "How they can answer: would you open the door to somebody who writes this?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Who wrote it, and a friendly word.** People sign this letter, and no machine.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the last line",
+         "o": [
+          "Kaypoh, the box that never sleeps and never lies",
+          "Somebody in this block who wants to sleep at last",
+          "Good night! The two from the third and fourth floor"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The last line: who can answer for this letter?"
+          },
+          {
+           "v": 1,
+           "say": "The last line: to whom could they write back?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "Dear neighbours,"
+       ],
+       "rows": [
+        [
+         "On Friday at 12:10 am we heard three knocks."
+        ],
+        [
+         "A small box on our ceiling counted them. It says that a person made them, and it is often wrong."
+        ],
+        [
+         "We do not know who it was, or on which floor."
+        ],
+        [
+         "Did you hear them, too? Are we wrong? Please tell us, or write back."
+        ],
+        [
+         "Thank you, and good night! The two from the third and the fourth floor"
+        ]
+       ],
+       "cap": "A letter that has all five"
+      }
+     ],
+     "why": "This letter accuses nobody, and everybody can answer it. What you pick here goes nowhere.",
+     "rule": "One mark for each box. Pick the sentence that would do, then tick what your own letter has. Your own words are as good."
+    }
+   ],
+   "tag": "what the letter says",
+   "keeps": "the same knock on Friday"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 5,
+   "page": 7,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The same mistake",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The family without the nationality gets the higher score, and somebody looks at them harder."
+      },
+      {
+       "pt": "That is unfair, because both made the same mistake. Nationality has nothing to do with it."
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Without the column",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The language at home tells nearly the same. The program finds the nationality again.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "fair then",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What can one guess about a family from the language that it speaks at home?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The clerk",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Why not:** the clerk did not know the reason, and could only believe the score."
+      },
+      {
+       "pt": "**What to change:** show the clerk which columns made it high, and let the clerk set it aside. Or: people without a high score are looked at, too."
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "which column counts",
+   "keeps": "a score that people believe"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Translate",
+   "marks": 5,
+   "page": 7,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Post 1 in plain English",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "“You really have to try the satay there.”"
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The post that hurts",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "hurts a person",
+         "o": [
+          "post 1",
+          "post 2",
+          "post 3"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read it to somebody who likes satay. Is anybody hurt?"
+          },
+          {
+           "v": 1,
+           "say": "Look at the last two words of this post."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Why it does not see that.** It learned that words such as “die” and “kill” stand in threats. It does not know this way of speaking, and it does not see an insult without a bad word."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Who writes like this every day",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It hides their posts, although they did nothing wrong. Some of them will stop writing."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Something better",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Teach it with posts from here, labelled by people who speak like that. Or a person looks before a post is hidden. Or a button, “this was no threat”, and somebody reads it."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "whose words it learned",
+   "keeps": "a filter for bad posts"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Compare",
+   "marks": 5,
+   "page": 7,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Two words",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the first post",
+         "o": [
+          "disinformation",
+          "misinformation"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The first post: did whoever wrote it believe in the crocodile?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the uncle’s",
+         "o": [
+          "disinformation",
+          "misinformation"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The uncle’s: why does he send it on?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The program of the site",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Who decided:** the people who run the site."
+      },
+      {
+       "pt": "**What else:** for example whether the page was caught with lies before, or whether somebody has checked the picture. Or it could wait before it shows a new picture to so many."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Without a name",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A good reason.** Somebody can ask about an illness, or tell about something wrong at work, without fear."
+      },
+      {
+       "pt": "**A harm.** Nobody answers for a lie or for cruel words."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "who sends it on, and why",
+   "keeps": "one picture of something false"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 8,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Charge the phone",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "times",
+         "a": 30,
+         "t": [
+          {
+           "v": 600,
+           "say": "Those are watt-hours. How many of them does one charge take?"
+          },
+          {
+           "v": 10,
+           "say": "That is 200 ÷ 20. How much does one picture take?"
+          },
+          {
+           "v": 60,
+           "say": "That is 3 × 20. Begin with all the tries."
+          },
+          {
+           "v": 12000,
+           "say": "Those are 200 × 3 × 20. Is a charge more than the pictures, or a part of them?"
+          },
+          {
+           "v": 0.15,
+           "say": "That is for one picture. How many did he try?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "200 × 3 = 600 watt-hours, and 600 ÷ 20 = 30.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "A customer orders",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "She expects a bowl that looks like this. The machine has never seen the noodles of this uncle."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "What a photographer could say",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "For example: “You use my work, my name is nowhere, and nobody asked me.” What is allowed is not always fair."
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Cheaper and honest",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A photo of his own bowl. Or a friend draws it."
+      }
+     ],
+     "p": "d",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "what one picture costs",
+   "keeps": "it learned from photos of others"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 8,
+   "can": [
+    0,
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Count the essays",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "by a machine, called “machine”",
+         "a": 38,
+         "t": [
+          {
+           "v": 40,
+           "say": "By a machine: the program misses some."
+          },
+          {
+           "v": 760,
+           "say": "By a machine: only 40 essays were."
+          },
+          {
+           "v": 2,
+           "say": "By a machine: those are the ones that it misses."
+          },
+          {
+           "v": 95,
+           "say": "By a machine: 95 of every 100. There are only 40."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "by a person, called “machine”",
+         "a": 38,
+         "t": [
+          {
+           "v": 40,
+           "say": "By a person: how many essays did people write? It is wrong with 5 of every 100 of these."
+          },
+          {
+           "v": 722,
+           "say": "By a person: with these it is right."
+          },
+          {
+           "v": 760,
+           "say": "By a person: that is how many essays people wrote. With how many of them is it wrong?"
+          },
+          {
+           "v": 5,
+           "say": "By a person: 5 of every 100. How many hundreds are there?"
+          },
+          {
+           "v": 2,
+           "say": "By a person: those are essays by a machine that it misses."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "called “machine” in all",
+         "a": 76,
+         "t": [
+          {
+           "v": 40,
+           "say": "In all: so many were written by a machine. How many get the word?"
+          },
+          {
+           "v": 38,
+           "say": "In all: add the two kinds."
+          },
+          {
+           "v": 760,
+           "say": "In all: 95 of every 100 of all 800 would be that. But the program does not say “machine” each time that it is right."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "95 of every 100 of the 40, and 5 of every 100 of the 760. 38 + 38 = 76. Half of those who lose their marks wrote every word themselves.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The learners’ essays",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The cause.** Learners use fewer words, and more common ones. That is what such a program takes for the work of a machine."
+      },
+      {
+       "pt": "**The name for it.** So its mistakes hit them more often than others. That is **bias**. Essays by learners were missing in its examples, or nobody had tested it with them."
+      }
+     ],
+     "p": "b",
+     "rule": "One mark for a cause, one for what follows from it.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "No excuse",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The college chose the program and made the rule that “machine” costs the marks. So its people answer for it."
+      },
+      {
+       "pt": "A program cannot give an account or hear an objection. Somebody has to look before marks are lost."
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Go on using it, or not",
+     "m": 5,
+     "mk": [
+      {
+       "pt": "**For.** It reads 800 essays quickly. Or: it finds 38 of the 40. Or: some may not try it, because they know of it."
+      },
+      {
+       "pt": "**Against.** Half of those it accuses did nothing wrong: 38 of 76."
+      },
+      {
+       "pt": "**Against.** It hits people who learn English more often."
+      },
+      {
+       "pt": "**Against.** It gives no reason, so nobody can object. Or: the essays go to a firm, and nobody asked the writers."
+      },
+      {
+       "pt": "**A judgement that follows.** For example: not as it is. It may point out essays for a talk, and no mark is lost without a person who has read the essay and heard the writer."
+      }
+     ],
+     "p": "d",
+     "rule": "One mark for each point that has a fact from the case, up to 4, and one for a judgement that follows. More than 3 marks need both sides.",
+     "can": [
+      0,
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 4,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 9,
+   "parts": [
+    {
+     "say": "The red lamp",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**He must be able to** say to a person nearby that the bottle is his own. Or press a button that calls somebody."
+      },
+      {
+       "pt": "**The screen.** For example: “We are not sure about one thing in your bag. Somebody is coming to help.”"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 9,
+   "parts": [
+    {
+     "say": "The words of a helper",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Why.** The airline chose the helper, put it on its page and earns with it. A program cannot pay, and nobody can ask it why. In 2024 the airline had to pay.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "not answer for it",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Who put the helper on the page?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Before it talks.** Test it with questions about the rules. Or let it answer only with the words of the rules."
+      },
+      {
+       "pt": "**So that it can stay.** For example: with every answer about money it shows the page with the rules, and a person confirms it."
+      }
+     ],
+     "rule": "One mark for the choice with a reason, one for each of the other two answers."
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Compare",
+   "marks": 3,
+   "page": 9,
+   "parts": [
+    {
+     "say": "Two answers",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "marks for A",
+         "a": 0,
+         "t": [
+          {
+           "v": 3,
+           "say": "Marks for A: three words. Which fact of the case stands beside them?"
+          },
+          {
+           "v": 1,
+           "say": "Marks for A: which of its three points has a fact from the case?"
+          },
+          {
+           "v": 4,
+           "say": "Marks for A: read again what each point needs."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "marks for B",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Marks for B: go through it sentence by sentence. What does each one earn?"
+          },
+          {
+           "v": 2,
+           "say": "Marks for B: is there a judgement, and does it follow?"
+          },
+          {
+           "v": 1,
+           "say": "Marks for B: count the points that have a fact."
+          }
+         ]
+        }
+       ],
+       "why": "A: three words, and no fact from the case. B: two points with a fact, one for and one against, and a judgement that follows."
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the judgement in B",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "The judgement: this sentence is a point, with a fact."
+          },
+          {
+           "v": 2,
+           "say": "The judgement: this sentence is a point, with a fact."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Transparency, as a point.** For example: whoever gets a no is not told that it was because of the car. So nobody can object."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "It is only a machine, so nobody is to blame.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The people who build it, choose it and use it answer for what it does."
+    }
+   ]
+  },
+  {
+   "say": "It is right 9 times in 10, so 9 of 10 letters are right.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It is right with 9 of 10 sounds. How many of the letters are right depends on how many of the sounds come from people."
+    }
+   ]
+  },
+  {
+   "say": "It keeps only numbers, so it can hurt nobody.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Numbers can accuse somebody, too. And they tell when somebody is awake."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B1.1.1",
+   "label": "Playground 1 · Writing a problem specification",
+   "marks": 1,
+   "page": 9,
+   "parts": [
+    {
+     "say": "What it must never do",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "For example: “Nothing goes to another person before one of us has read it.” One can check that. A line that nobody can check earns nothing."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.1.3",
+   "label": "Blk 5 #01-03 · Exceptions",
+   "marks": 1,
+   "page": 9,
+   "parts": [
+    {
+     "say": "A sound like no other",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "“I do not know.” Or a mark that somebody has to look. Not the word that is nearest."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A2.4.4",
+   "label": "Blk 2 #04-04 · Keys and certificates",
+   "marks": 1,
+   "page": 9,
+   "parts": [
+    {
+     "say": "From the box to the phone",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "it is",
+         "a": [
+          "encryption",
+          "encrypting",
+          "encrypted",
+          "encryptingthem",
+          "encryptingit",
+          "encrypt",
+          "encryptthem",
+          "cipher",
+          "acipher",
+          "wpa2",
+          "wpa3"
+         ],
+         "d": "encryption",
+         "t": [
+          {
+           "v": "password",
+           "say": "A password opens a door. What happens to the rows themselves, on their way through the air?"
+          },
+          {
+           "v": "apassword",
+           "say": "A password opens a door. What happens to the rows themselves, on their way through the air?"
+          },
+          {
+           "v": "firewall",
+           "say": "That stands at the edge of a network. What happens to the rows on their way through the air?"
+          },
+          {
+           "v": "afirewall",
+           "say": "That stands at the edge of a network. What happens to the rows on their way through the air?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

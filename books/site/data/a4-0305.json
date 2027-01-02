@@ -1,0 +1,2705 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A4.3.5",
+ "door": "A4-0305",
+ "block": "A4",
+ "floor": 3,
+ "flat": 5,
+ "title": "Association rules",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  28,
+  33
+ ],
+ "goals": [
+  "count support, confidence and lift, and say each as a sentence",
+  "follow the Apriori algorithm, and say which groups it leaves out",
+  "find a rule that only says that a thing is common",
+  "say what stands behind a rule: rows, people, or a third thing"
+ ],
+ "can": [
+  "count support, confidence and lift",
+  "say which groups Apriori leaves out",
+  "find a rule that says nothing new",
+  "say what together does not prove"
+ ],
+ "marks": {
+  "stairs": 57,
+  "doors": 9,
+  "letters": 3,
+  "flat": 69
+ },
+ "next": "A4.3.6",
+ "agak": [
+  {
+   "say": "Rainy nights with knocks",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 4,
+       "u": "of 8 nights",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "Nights 4, 5, 6 and 12."
+  },
+  {
+   "say": "What tells you more",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "about the knocks",
+       "o": [
+        "a shower",
+        "rain",
+        "both the same"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "With a shower it knocks 1.6 times as often as on any night. With rain it knocks as often as on any night."
+  }
+ ],
+ "turn": [
+  {
+   "say": "pump → shower",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "support",
+       "a": 0.33,
+       "lo": 0.33,
+       "hi": 0.34,
+       "about": true,
+       "t": [
+        {
+         "v": 4,
+         "say": "Support: that is a number of nights. Divide it by all nights."
+        },
+        {
+         "v": 0.8,
+         "say": "Support: which nights do you divide by?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "confidence",
+       "a": 0.8,
+       "t": [
+        {
+         "v": 0.33,
+         "say": "Confidence: which nights do you divide by?"
+        },
+        {
+         "v": 4,
+         "say": "Confidence: that is a number of nights. Divide it by the nights with the left side."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "lift",
+       "a": 1.92,
+       "lo": 1.9,
+       "hi": 1.93,
+       "about": true,
+       "t": [
+        {
+         "v": 1.6,
+         "say": "Lift: what stands on the right of this arrow? How often does that come on any night?"
+        },
+        {
+         "v": 0.8,
+         "say": "Lift: that is the confidence. How often does a shower come on any night? Divide by that."
+        },
+        {
+         "v": 0.33,
+         "say": "Lift: divide the confidence, and not by 12."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Both came on 4 nights: 4 ÷ 12. The pump ran on 5: 4 ÷ 5. A shower came on 5 of all 12 nights: 0.8 ÷ (5 ÷ 12) = 1.92."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Predict",
+   "marks": 5,
+   "page": 29,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Two machines",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "pump: nights with both",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "Pump: those are all nights with the pump. On how many of them did it knock?"
+          },
+          {
+           "v": 6,
+           "say": "Pump: those are all nights with knocks. On how many of them did the pump run?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "pump: support",
+         "a": 0.33,
+         "lo": 0.33,
+         "hi": 0.34,
+         "about": true,
+         "t": [
+          {
+           "v": 4,
+           "say": "Pump, support: that is a number of nights. Divide it by all nights."
+          },
+          {
+           "v": 0.8,
+           "say": "Pump, support: divide by all nights."
+          },
+          {
+           "v": 0.42,
+           "say": "Pump, support: that counts the nights with the pump. Count those with both."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "pump: confidence",
+         "a": 0.8,
+         "t": [
+          {
+           "v": 0.33,
+           "say": "Pump, confidence: divide by the nights with the left side."
+          },
+          {
+           "v": 0.67,
+           "say": "Pump, confidence: what stands on the left of the arrow?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "pump: lift",
+         "a": 1.6,
+         "lo": 1.59,
+         "hi": 1.61,
+         "about": true,
+         "t": [
+          {
+           "v": 0.8,
+           "say": "Pump, lift: that is the confidence. How often does it knock on any night? Divide by that."
+          },
+          {
+           "v": 0.4,
+           "say": "Pump, lift: divide by 0.5, and do not multiply."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "washing machine: nights with both",
+         "a": 2,
+         "t": [
+          {
+           "v": 6,
+           "say": "Washing machine: on how many of these nights did it knock as well?"
+          },
+          {
+           "v": 4,
+           "say": "Washing machine: put the row of the knocks beside the row of the washing machine."
+          },
+          {
+           "v": 3,
+           "say": "Washing machine: put the row of the knocks beside the row of the washing machine."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "washing machine: support",
+         "a": 0.17,
+         "lo": 0.16,
+         "hi": 0.17,
+         "about": true,
+         "t": [
+          {
+           "v": 0.33,
+           "say": "Washing machine, support: divide by all nights."
+          },
+          {
+           "v": 2,
+           "say": "Washing machine, support: that is a number of nights. Divide it by all nights."
+          },
+          {
+           "v": 0.5,
+           "say": "Washing machine, support: count the nights with both."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "washing machine: confidence",
+         "a": 0.33,
+         "lo": 0.33,
+         "hi": 0.34,
+         "about": true,
+         "t": [
+          {
+           "v": 0.17,
+           "say": "Washing machine, confidence: divide by the nights with the left side."
+          },
+          {
+           "v": 0.5,
+           "say": "Washing machine, confidence: on how many of its nights did it knock?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "washing machine: lift",
+         "a": 0.67,
+         "lo": 0.66,
+         "hi": 0.67,
+         "about": true,
+         "t": [
+          {
+           "v": 0.33,
+           "say": "Washing machine, lift: that is the confidence. How often does it knock on any night? Divide by that."
+          },
+          {
+           "v": 0.17,
+           "say": "Washing machine, lift: divide by 0.5, and do not multiply."
+          },
+          {
+           "v": 1.5,
+           "say": "Washing machine, lift: the other way round. How often does it knock on any night? Divide by that."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "pump → knocks",
+        "washing machine → knocks"
+       ],
+       "rows": [
+        [
+         "nights with both",
+         "4",
+         "2"
+        ],
+        [
+         "support",
+         "4 ÷ 12 = 0.33",
+         "2 ÷ 12 = 0.17"
+        ],
+        [
+         "confidence",
+         "4 ÷ 5 = 0.8",
+         "2 ÷ 6 = 0.33"
+        ],
+        [
+         "lift",
+         "0.8 ÷ 0.5 = 1.6",
+         "0.33 ÷ 0.5 = 0.67"
+        ]
+       ],
+       "cap": "Both machines beside the knocks"
+      }
+     ],
+     "rule": "For each machine: one mark for the count with the support, and one for the confidence with the lift.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Off the list",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "On nights with it, it knocks only **two thirds as often** as on any night. Any sentence counts that compares it with any night.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "off the list",
+         "o": [
+          "the pump",
+          "the washing machine"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "With which machine does it knock more often than on any night?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "what stands on the left",
+   "keeps": "twelve nights, three measures"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 29,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "knocks → shower",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "support",
+         "a": 0.33,
+         "lo": 0.33,
+         "hi": 0.34,
+         "about": true,
+         "t": [
+          {
+           "v": 0.67,
+           "say": "Support: divide by all nights."
+          },
+          {
+           "v": 4,
+           "say": "Support: that is a number of nights. Divide it by all nights."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "confidence",
+         "a": 0.67,
+         "lo": 0.66,
+         "hi": 0.67,
+         "about": true,
+         "t": [
+          {
+           "v": 0.8,
+           "say": "Confidence: what stands on the left now? Divide by these nights."
+          },
+          {
+           "v": 0.33,
+           "say": "Confidence: divide by the nights with the left side, not by all nights."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lift",
+         "a": 1.6,
+         "lo": 1.58,
+         "hi": 1.62,
+         "about": true,
+         "t": [
+          {
+           "v": 1.33,
+           "say": "Lift: what stands on the right now? How often does that come on any night?"
+          },
+          {
+           "v": 1.34,
+           "say": "Lift: what stands on the right now? How often does that come on any night?"
+          },
+          {
+           "v": 0.67,
+           "say": "Lift: that is the confidence. How often does a shower come on any night? Divide by that."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "4 ÷ 12 = 0.33, 4 ÷ 6 = 0.67, and 0.67 ÷ (5 ÷ 12) = 1.6.",
+     "rule": "One mark for the support with the confidence, and one for the lift."
+    },
+    {
+     "say": "What differs",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Now you divide by the **6 nights with knocks**. Before, you divided by the 5 nights with a shower.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "which one",
+         "o": [
+          "support",
+          "confidence",
+          "lift"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many nights hold both, and out of how many? Did the arrow change that?"
+          },
+          {
+           "v": 2,
+           "say": "Put your lift beside the one of the worked example."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "It knocks",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the rule",
+         "o": [
+          "shower → knocks",
+          "knocks → shower"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The rule: what do you know already? That stands on the left."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "it held on",
+         "a": 4,
+         "u": "nights",
+         "t": [
+          {
+           "v": 6,
+           "say": "It held on: how many nights had both?"
+          },
+          {
+           "v": 5,
+           "say": "It held on: how many nights had both?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "of",
+         "a": 6,
+         "u": "nights",
+         "t": [
+          {
+           "v": 5,
+           "say": "Of how many: on which nights could you use this rule?"
+          },
+          {
+           "v": 12,
+           "say": "Of how many: on which nights could you use this rule?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "You know that it knocks, so knocks stand on the left."
+    }
+   ],
+   "tag": "the other way round",
+   "keeps": "the shower and the knocks"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 29,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Both together",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "confidence",
+         "a": 1,
+         "t": [
+          {
+           "v": 0.33,
+           "say": "Confidence: divide by the nights that had both a shower and the pump."
+          },
+          {
+           "v": 4,
+           "say": "Confidence: that is a number of nights. Divide it by the nights with both on the left."
+          },
+          {
+           "v": 0.8,
+           "say": "Confidence: on how many nights came a shower and the pump together?"
+          },
+          {
+           "v": 0.67,
+           "say": "Confidence: divide by the left side."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "lift",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Lift: that is the confidence. How often does it knock on any night? Divide by that."
+          },
+          {
+           "v": 0.5,
+           "say": "Lift: divide by how often it knocks on any night."
+          },
+          {
+           "v": 1.6,
+           "say": "Lift: that is the rule with one thing on the left."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "4 of the 4 nights with both, and 1 ÷ 0.5 = 2.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "One alone",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the nights",
+         "a": [
+          "1",
+          "7"
+         ],
+         "set": true,
+         "d": "1 and 7",
+         "t": [
+          {
+           "v": [
+            "1"
+           ],
+           "say": "The nights: look at the row of the shower too."
+          },
+          {
+           "v": [
+            "7"
+           ],
+           "say": "The nights: look at the row of the pump too."
+          },
+          {
+           "v": [
+            "4",
+            "6",
+            "8",
+            "10"
+           ],
+           "say": "The nights: on these both came. Look for those with one of the two."
+          },
+          {
+           "v": [
+            "5",
+            "12"
+           ],
+           "say": "The nights: on these neither of the two came."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "did it knock",
+         "o": [
+          "on both nights",
+          "on one of them",
+          "on neither"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Did it knock: look at the row of the knocks on these nights."
+          },
+          {
+           "v": 1,
+           "say": "Did it knock: look at the row of the knocks on these nights."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Night 1 had the pump alone, night 7 a shower alone.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Neither of them",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the nights",
+         "a": [
+          "5",
+          "12"
+         ],
+         "set": true,
+         "d": "5 and 12",
+         "t": [
+          {
+           "v": [
+            "2",
+            "3",
+            "5",
+            "9",
+            "11",
+            "12"
+           ],
+           "say": "These are all nights without the two. On which of them did it knock?"
+          },
+          {
+           "v": [
+            "5"
+           ],
+           "say": "Is that the only one?"
+          },
+          {
+           "v": [
+            "12"
+           ],
+           "say": "Is that the only one?"
+          },
+          {
+           "v": [
+            "1",
+            "7"
+           ],
+           "say": "On these one of the two came."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "It knocked, and there was no shower and no pump.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "What the number says",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**It does not say** that it knocks only then. Nor does it say what the next night brings.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "it says",
+         "o": [
+          "it knocked each time both came",
+          "it knocks only when both come",
+          "the two together make the knocks"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Look at your nights from (c)."
+          },
+          {
+           "v": 2,
+           "say": "The number counts nights. Does it know what made the sound?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "two things on the left",
+   "keeps": "shower, pump and knocks"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Trace",
+   "marks": 5,
+   "page": 30,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The pairs that go",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the pairs, as they are written above",
+         "a": [
+          "KW",
+          "PW"
+         ],
+         "set": true,
+         "d": "KW and PW",
+         "t": [
+          {
+           "v": [
+            "SW",
+            "SR",
+            "PR",
+            "WR",
+            "KW",
+            "PW"
+           ],
+           "say": "These go when four nights are asked for. And now?"
+          },
+          {
+           "v": [
+            "SW",
+            "SR",
+            "PR",
+            "WR"
+           ],
+           "say": "These came on 3 nights. Is that enough now?"
+          },
+          {
+           "v": [
+            "KW"
+           ],
+           "say": "Is that the only one?"
+          },
+          {
+           "v": [
+            "PW"
+           ],
+           "say": "Is that the only one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Both came on 2 nights. The other eight came on 3 or 4."
+    },
+    {
+     "say": "The groups of three",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "to count, with K in them",
+         "a": [
+          "KSP",
+          "KSR",
+          "KPR"
+         ],
+         "set": true,
+         "d": "KSP, KSR, KPR",
+         "t": [
+          {
+           "v": [
+            "KSP",
+            "KSW",
+            "KSR",
+            "KPW",
+            "KPR",
+            "KWR"
+           ],
+           "say": "With K: does any of these hold a pair that has gone?"
+          },
+          {
+           "v": [
+            "KSP"
+           ],
+           "say": "With K: that was so for four nights. Which pairs are new?"
+          },
+          {
+           "v": [
+            "KSP",
+            "KSR",
+            "KPR",
+            "KSW"
+           ],
+           "say": "With K: take each pair out of KSW. Has one of them gone?"
+          },
+          {
+           "v": [
+            "KSP",
+            "KSR"
+           ],
+           "say": "With K: is there another one whose pairs have all stayed?"
+          },
+          {
+           "v": [
+            "KSP",
+            "KPR"
+           ],
+           "say": "With K: is there another one whose pairs have all stayed?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "to count, without K",
+         "a": [
+          "SPR",
+          "SWR"
+         ],
+         "set": true,
+         "d": "SPR, SWR",
+         "t": [
+          {
+           "v": [
+            "SPW",
+            "SPR",
+            "SWR",
+            "PWR"
+           ],
+           "say": "Without K: does any of these hold a pair that has gone?"
+          },
+          {
+           "v": [
+            "SPR"
+           ],
+           "say": "Without K: is there another one whose pairs have all stayed?"
+          },
+          {
+           "v": [
+            "SWR"
+           ],
+           "say": "Without K: is there another one whose pairs have all stayed?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Each pair in these five has stayed. The other five hold KW or PW.",
+     "rule": "One mark for the groups with K, and one for those without."
+    },
+    {
+     "say": "Counted in the table",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the group that came most often",
+         "a": 4,
+         "u": "nights",
+         "t": [
+          {
+           "v": 6,
+           "say": "Most often: that is a single thing or a pair. On how many nights did all three come?"
+          },
+          {
+           "v": 5,
+           "say": "Most often: that is a single thing or a pair. On how many nights did all three come?"
+          },
+          {
+           "v": 3,
+           "say": "Most often: go through the nights once more, one after the other."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "each other group",
+         "a": 2,
+         "u": "nights",
+         "t": [
+          {
+           "v": 3,
+           "say": "The others: that many nights can a pair have. On how many did all three come?"
+          },
+          {
+           "v": 1,
+           "say": "The others: go through the nights once more, one after the other."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "what stays",
+         "a": [
+          "KSP"
+         ],
+         "d": "KSP",
+         "t": [
+          {
+           "v": [
+            "KSP",
+            "KSR",
+            "KPR",
+            "SPR",
+            "SWR"
+           ],
+           "say": "These had to be counted. Which of them came on at least 3 nights?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "So there is no group of four to count: every one of them would hold a group of three that has gone."
+    }
+   ],
+   "tag": "how many rows are enough",
+   "keeps": "the same twelve nights"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 30,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Small groups first",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A large group can be left out only when **a small group in it** is known to be rare. So the small ones are counted first."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Pairs of 50 things",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "pairs",
+         "a": 1225,
+         "t": [
+          {
+           "v": 2450,
+           "say": "KS and SK are the same pair."
+          },
+          {
+           "v": 2500,
+           "say": "Does a thing make a pair with itself? And are KS and SK two pairs?"
+          },
+          {
+           "v": 1250,
+           "say": "Does a thing make a pair with itself?"
+          },
+          {
+           "v": 1275,
+           "say": "Does a thing make a pair with itself?"
+          },
+          {
+           "v": 25,
+           "say": "Each thing makes a pair with every other thing, not only with one."
+          },
+          {
+           "v": 100,
+           "say": "With how many other things does the first one make a pair?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "50 × 49 ÷ 2 = 1,225. Your five things make 5 × 4 ÷ 2 = 10."
+    },
+    {
+     "say": "Pairs that Apriori counts",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "pairs",
+         "a": 45,
+         "t": [
+          {
+           "v": 1225,
+           "say": "Which things can still stand in a pair?"
+          },
+          {
+           "v": 90,
+           "say": "KS and SK are the same pair."
+          },
+          {
+           "v": 100,
+           "say": "Does a thing make a pair with itself? And are KS and SK two pairs?"
+          },
+          {
+           "v": 50,
+           "say": "Does a thing make a pair with itself?"
+          },
+          {
+           "v": 55,
+           "say": "Does a thing make a pair with itself?"
+          },
+          {
+           "v": 5,
+           "say": "Each thing makes a pair with every other thing, not only with one."
+          },
+          {
+           "v": 10,
+           "say": "Those are the things. How many pairs do they make?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "10 × 9 ÷ 2 = 45, in place of 1,225."
+    },
+    {
+     "say": "At least six nights",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "With them goes **shower → knocks**. Or pump → knocks, or shower and pump → knocks. Whoever asks for too many nights loses good rules.",
+       "f": [
+        {
+         "k": "seq",
+         "l": "fall out, as letters",
+         "a": [
+          "S",
+          "P"
+         ],
+         "set": true,
+         "d": "S and P",
+         "t": [
+          {
+           "v": [
+            "K",
+            "W"
+           ],
+           "say": "Is 6 enough when at least 6 nights are asked for?"
+          },
+          {
+           "v": [
+            "S"
+           ],
+           "say": "Is that the only one?"
+          },
+          {
+           "v": [
+            "P"
+           ],
+           "say": "Is that the only one?"
+          },
+          {
+           "v": [
+            "K",
+            "S",
+            "P",
+            "W"
+           ],
+           "say": "Is 6 enough when at least 6 nights are asked for?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "how long the list is",
+   "keeps": "one reason to leave them out"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 30,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "One night is enough",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "groups",
+         "a": 31,
+         "t": [
+          {
+           "v": 5,
+           "say": "Those are the single things. And the pairs, and the larger groups?"
+          },
+          {
+           "v": 1,
+           "say": "What about the smaller groups inside that large one?"
+          },
+          {
+           "v": 16,
+           "say": "That was so for four nights. What came on night 4?"
+          },
+          {
+           "v": 30,
+           "say": "Count the group of all five too."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "On night 4 all five came together, and so did every group in them.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The new rule",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "confidence",
+         "a": 1,
+         "t": [
+          {
+           "v": 0.08,
+           "say": "Confidence: divide by the nights with the left side."
+          },
+          {
+           "v": 0.25,
+           "say": "Confidence: which three things stand on the left? On how many nights did they come together?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lift",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "Lift: that is the confidence. How often do the shower and the pump come together on any night?"
+          },
+          {
+           "v": 2,
+           "say": "Lift: what stands on the right this time?"
+          },
+          {
+           "v": 0.33,
+           "say": "Lift: divide, and do not multiply."
+          },
+          {
+           "v": 2.4,
+           "say": "Lift: on how many nights did the shower and the pump come together?"
+          },
+          {
+           "v": 12,
+           "say": "Lift: on how many nights did the shower and the pump come together?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "1 of 1 night. Shower and pump came together on 4 of all 12 nights: 1 ÷ (4 ÷ 12) = 3.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Why you trust yours more",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Yours held on **4 nights**. The gecko’s rule stands on **a single night**."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "one row is enough",
+   "keeps": "the same twelve nights",
+   "bug": true
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 5,
+   "page": 31,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "A wolf, so a forest",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "may you say it",
+         "o": [
+          "can",
+          "cannot: it is so in only some of these tales",
+          "cannot: it is so just as often in all tales"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "(a) In how many of the 8 tales with a wolf is there a forest?"
+          },
+          {
+           "v": 2,
+           "say": "(a) In how many of the 8 tales with a wolf is there a forest?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "8 of the 8 tales with a wolf have a forest.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A king, so more likely a forest",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "may you say it",
+         "o": [
+          "can",
+          "cannot: it is so in only some of these tales",
+          "cannot: it is so just as often in all tales"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "(b) How many of the tales with a king have a forest? And how many of all 40?"
+          },
+          {
+           "v": 1,
+           "say": "(b) How many of the tales with a king have a forest? And how many of all 40?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "10 of the 20 tales with a king have a forest, and so have 20 of all 40. Half and half: the lift is 1.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "A wolf, so less likely a king",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "may you say it",
+         "o": [
+          "can",
+          "cannot: it is so in only some of these tales",
+          "cannot: it is so just as often in all tales"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "(c) How many of the tales with a wolf have a king? And how many of all 40?"
+          },
+          {
+           "v": 2,
+           "say": "(c) How many of the tales with a wolf have a king? And how many of all 40?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "2 of 8, and in all tales 20 of 40. The lift is 0.5.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A forest, so a wolf",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "may you say it",
+         "o": [
+          "can",
+          "cannot: it is so in only some of these tales",
+          "cannot: it is so just as often in all tales"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "(d) Now the 20 tales with a forest count. In how many of them is there a wolf?"
+          },
+          {
+           "v": 2,
+           "say": "(d) Now the 20 tales with a forest count. In how many of them is there a wolf?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "Only 8 of the 20 tales with a forest have a wolf.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A ring tells more about a king",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "may you say it",
+         "o": [
+          "can",
+          "cannot: it is so in only some of these tales",
+          "cannot: it is so just as often in all tales"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "(e) How many of the tales with a ring have a king? And of those with a forest?"
+          },
+          {
+           "v": 2,
+           "say": "(e) How many of the tales with a ring have a king? And of those with a forest?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "e",
+     "why": "With a ring it is 9 of 10, with a forest 10 of 20.",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "reading a rule",
+   "keeps": "three measures"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 5,
+   "page": 31,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Three limits",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "over 4 km: long runs",
+         "a": 8,
+         "t": [
+          {
+           "v": 7,
+           "say": "Over 4 km, long runs: the run of 5 km is over 4 km too."
+          },
+          {
+           "v": 9,
+           "say": "Over 4 km, long runs: is a run of 4 km over 4 km?"
+          },
+          {
+           "v": 6,
+           "say": "Over 4 km, long runs: count every run from 5 km on."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "over 4 km: of these with a blister",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "Over 4 km, with a blister: look at the run of 8 km too."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "over 4 km: support",
+         "a": 0.5,
+         "t": [
+          {
+           "v": 5,
+           "say": "Over 4 km, support: divide by all ten runs."
+          },
+          {
+           "v": 0.625,
+           "say": "Over 4 km, support: divide by all ten runs."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "over 4 km: confidence",
+         "a": 0.625,
+         "lo": 0.62,
+         "hi": 0.63,
+         "about": true,
+         "t": [
+          {
+           "v": 0.5,
+           "say": "Over 4 km, confidence: divide by the long runs."
+          },
+          {
+           "v": 1.6,
+           "say": "Over 4 km, confidence: the other way round."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "over 4 km: lift",
+         "a": 1.25,
+         "lo": 1.24,
+         "hi": 1.26,
+         "about": true,
+         "t": [
+          {
+           "v": 0.63,
+           "say": "Over 4 km, lift: how often is there a blister after any run? Divide by that."
+          },
+          {
+           "v": 0.31,
+           "say": "Over 4 km, lift: divide, and do not multiply."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "over 9 km: long runs",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "Over 9 km, long runs: is a run of 9 km over 9 km?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "over 9 km: of these with a blister",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "Over 9 km, with a blister: the blister at 8 km does not belong to a long run now."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "over 9 km: support",
+         "a": 0.4,
+         "t": [
+          {
+           "v": 4,
+           "say": "Over 9 km, support: divide by all ten runs."
+          },
+          {
+           "v": 1.0,
+           "say": "Over 9 km, support: divide by all ten runs."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "over 9 km: confidence",
+         "a": 1.0,
+         "t": [
+          {
+           "v": 0.4,
+           "say": "Over 9 km, confidence: divide by the long runs."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "over 9 km: lift",
+         "a": 2.0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Over 9 km, lift: how often is there a blister after any run? Divide by that."
+          },
+          {
+           "v": 0.5,
+           "say": "Over 9 km, lift: divide, and do not multiply."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "over 13 km: long runs",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Over 13 km, long runs: is 12 over 13?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "over 13 km: of these with a blister",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Over 13 km, with a blister: is 12 over 13?"
+          },
+          {
+           "v": 5,
+           "say": "Over 13 km, with a blister: only the long runs count."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "over 13 km: support",
+         "a": 0.2,
+         "t": [
+          {
+           "v": 2,
+           "say": "Over 13 km, support: divide by all ten runs."
+          },
+          {
+           "v": 1.0,
+           "say": "Over 13 km, support: divide by all ten runs."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "over 13 km: confidence",
+         "a": 1.0,
+         "t": [
+          {
+           "v": 0.2,
+           "say": "Over 13 km, confidence: divide by the long runs."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "over 13 km: lift",
+         "a": 2.0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Over 13 km, lift: how often is there a blister after any run? Divide by that."
+          },
+          {
+           "v": 0.5,
+           "say": "Over 13 km, lift: divide, and do not multiply."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "long means",
+        "long runs",
+        "with a blister",
+        "support",
+        "confidence",
+        "lift"
+       ],
+       "rows": [
+        [
+         "over 4 km",
+         "8",
+         "5",
+         "0.5",
+         "0.625",
+         "1.25"
+        ],
+        [
+         "over 9 km",
+         "4",
+         "4",
+         "0.4",
+         "1",
+         "2"
+        ],
+        [
+         "over 13 km",
+         "2",
+         "2",
+         "0.2",
+         "1",
+         "2"
+        ]
+       ],
+       "cap": "long → blister. A blister came after 5 of 10 runs, so 0.5 on any run",
+       "stack": true
+      }
+     ],
+     "rule": "One mark for each limit, with all five numbers right."
+    },
+    {
+     "say": "The limit goes up",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Fewer runs count as long**, so fewer of the ten are long and end with a blister.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the support",
+         "o": [
+          "goes up",
+          "stays the same",
+          "goes down"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read down the column of the support."
+          },
+          {
+           "v": 1,
+           "say": "Read down the column of the support."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Who decides",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Whoever makes the rule.** For example over 9 km: each of these runs ended with a blister, and there are four of them, not two. Another limit is right with a reason from the table, such as: over 4 km rests on the most runs."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "from a number to a yes",
+   "keeps": "ten runs"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 31,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Both",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "receipts",
+         "a": 20,
+         "t": [
+          {
+           "v": 80,
+           "say": "Which of the three numbers is counted out of all receipts?"
+          },
+          {
+           "v": 0.1,
+           "say": "That is a share. How many receipts are that?"
+          },
+          {
+           "v": 2,
+           "say": "Work out 0.1 of 200 again."
+          },
+          {
+           "v": 400,
+           "say": "Which of the three numbers is counted out of all receipts?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "0.1 × 200 = 20"
+    },
+    {
+     "say": "Strings",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "receipts",
+         "a": 50,
+         "t": [
+          {
+           "v": 8,
+           "say": "The receipts with both are a part of those with strings. Which number must be larger?"
+          },
+          {
+           "v": 80,
+           "say": "The confidence is counted out of the receipts with strings, not out of all."
+          },
+          {
+           "v": 100,
+           "say": "Which number is counted out of the receipts with strings?"
+          },
+          {
+           "v": 20,
+           "say": "Those are the receipts with both."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "20 is 0.4 of them: 20 ÷ 0.4 = 50"
+    },
+    {
+     "say": "A plectrum",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "receipts",
+         "a": 40,
+         "t": [
+          {
+           "v": 80,
+           "say": "So often would it be with strings. How much more often is that than on any receipt?"
+          },
+          {
+           "v": 160,
+           "say": "With strings a plectrum comes more often than on any receipt. Did you multiply?"
+          },
+          {
+           "v": 100,
+           "say": "The lift compares two shares. Which one do you have?"
+          },
+          {
+           "v": 20,
+           "say": "Those are the receipts with both."
+          },
+          {
+           "v": 0.2,
+           "say": "That is a share. How many receipts are that?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The confidence is twice as high as the share of a plectrum on any receipt: 0.4 ÷ 2 = 0.2, and 0.2 × 200 = 40."
+    },
+    {
+     "say": "plectrum → strings",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "confidence",
+         "a": 0.5,
+         "t": [
+          {
+           "v": 0.4,
+           "say": "That is the arrow as it was. What do you divide by now?"
+          },
+          {
+           "v": 20,
+           "say": "That is a number of receipts. Divide it by those with a plectrum."
+          },
+          {
+           "v": 2,
+           "say": "The other way round."
+          },
+          {
+           "v": 0.1,
+           "say": "Divide by the receipts with a plectrum, not by all."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "20 ÷ 40 = 0.5"
+    }
+   ],
+   "tag": "from measures to counts",
+   "keeps": "one rule"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 5,
+   "page": 32,
+   "can": [
+    0,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "All customers",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "confidence",
+         "a": 0.7,
+         "t": [
+          {
+           "v": 0.28,
+           "say": "Confidence: divide by those who bought a walking stick."
+          },
+          {
+           "v": 0.14,
+           "say": "Confidence: divide by those who bought a walking stick, not by all."
+          },
+          {
+           "v": 28,
+           "say": "Confidence: that is a number of customers."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lift",
+         "a": 1.4,
+         "t": [
+          {
+           "v": 0.7,
+           "say": "Lift: that is the confidence. How many of all customers bought reading glasses? Divide by that share."
+          },
+          {
+           "v": 0.35,
+           "say": "Lift: divide, and do not multiply."
+          },
+          {
+           "v": 3.5,
+           "say": "Lift: how many of all customers bought reading glasses?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "28 ÷ 40 = 0.7, and 0.7 ÷ (100 ÷ 200) = 1.4.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Each group for itself",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "60 or older",
+         "a": 1,
+         "t": [
+          {
+           "v": 0.75,
+           "say": "60 or older: that is the confidence. How many of all customers in this group bought glasses? Divide by that share."
+          },
+          {
+           "v": 1.5,
+           "say": "60 or older: compare with the customers of this group only."
+          },
+          {
+           "v": 1.4,
+           "say": "60 or older: that was for all. Take only the first row."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "under 60",
+         "a": 1,
+         "t": [
+          {
+           "v": 0.25,
+           "say": "Under 60: that is the confidence. How many of all customers in this group bought glasses? Divide by that share."
+          },
+          {
+           "v": 0.5,
+           "say": "Under 60: compare with the customers of this group only."
+          },
+          {
+           "v": 1.4,
+           "say": "Under 60: that was for all. Take only the second row."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "customers",
+        "glasses, of those with a stick",
+        "glasses, of everybody in the row",
+        "lift"
+       ],
+       "rows": [
+        [
+         "60 or older",
+         "27 of 36",
+         "75 of 100",
+         "1"
+        ],
+        [
+         "under 60",
+         "1 of 4",
+         "25 of 100",
+         "1"
+        ],
+        [
+         "all",
+         "28 of 40",
+         "100 of 200",
+         "1.4"
+        ]
+       ],
+       "stack": true
+      }
+     ],
+     "why": "27 ÷ 36 = 0.75, and so is 75 ÷ 100. 1 ÷ 4 = 0.25, and so is 25 ÷ 100.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Bad for the eyes?",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Among people of **one age group** a stick tells you nothing about glasses. **Age** brings both."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "all rows, then in two groups",
+   "keeps": "sticks and glasses"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 33,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Transaction and item",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A transaction:** one report."
+      },
+      {
+       "pt": "**An item:** one sign, such as “there is a link”."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "parcel → fee",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "support",
+         "a": 0.28,
+         "t": [
+          {
+           "v": 0.7,
+           "say": "Support: divide by all reports."
+          },
+          {
+           "v": 280,
+           "say": "Support: that is a number of reports. Divide it by all."
+          },
+          {
+           "v": 0.4,
+           "say": "Support: count the reports with both signs."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "confidence",
+         "a": 0.7,
+         "t": [
+          {
+           "v": 0.8,
+           "say": "Confidence: what stands on the left of the arrow?"
+          },
+          {
+           "v": 0.28,
+           "say": "Confidence: divide by the reports with a parcel."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lift",
+         "a": 2,
+         "t": [
+          {
+           "v": 0.7,
+           "say": "Lift: that is the confidence. How often does a fee stand in any report? Divide by that."
+          },
+          {
+           "v": 1.75,
+           "say": "Lift: how often does a fee stand in any report?"
+          },
+          {
+           "v": 0.5,
+           "say": "Lift: the other way round."
+          },
+          {
+           "v": 0.245,
+           "say": "Lift: divide, and do not multiply."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "280 ÷ 1,000 = 0.28. 280 ÷ 400 = 0.7. 350 of 1,000 reports show a fee: 0.7 ÷ 0.35 = 2.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The poster",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lift of parcel → link",
+         "a": 1,
+         "t": [
+          {
+           "v": 0.8,
+           "say": "That is the confidence. How often does a link stand in any report? Divide by that."
+          },
+          {
+           "v": 0.64,
+           "say": "Divide, and do not multiply."
+          },
+          {
+           "v": 0.4,
+           "say": "How often does a link stand in any report?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "A link stands in 800 of **all** 1,000 reports. So it comes with a parcel **just as often as without**."
+      }
+     ],
+     "p": "c",
+     "why": "320 ÷ 400 = 0.8, and 800 ÷ 1,000 = 0.8.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Without counting all",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "It counts the **single signs** first, and leaves out those that stand in fewer than 100 reports."
+      },
+      {
+       "pt": "Then it counts only groups **whose smaller groups have all stayed**: pairs first, then groups of three, and so on."
+      }
+     ],
+     "p": "d",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "To block them all",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**For the plan.** The two signs stood together in 280 of 1,000 reports, so many scam messages would be stopped."
+      },
+      {
+       "pt": "**Against it.** The list holds only messages that somebody **reported**. It does not say how many honest messages speak of a parcel and a fee, such as a duty that has to be paid."
+      },
+      {
+       "pt": "**A judgement** that follows, such as: show a warning, and do not block. Or: look at honest messages first."
+      }
+     ],
+     "p": "e",
+     "why": "Also a point: people who noticed nothing, or who are ashamed, report nothing. Or: the senders will soon write something else.",
+     "rule": "One mark for each point. For all three, something must be said for the plan and something against it.",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 5,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 32,
+   "parts": [
+    {
+     "say": "A new pump",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**It cannot take away** the knocks of the two other nights: the pump did not run then.",
+       "f": [
+        {
+         "k": "num",
+         "l": "nights with knocks and the pump",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "Those are all nights with the pump. On how many of them did it knock?"
+          },
+          {
+           "v": 6,
+           "say": "Those are all nights with knocks. On how many of them did the pump run?"
+          },
+          {
+           "v": 2,
+           "say": "Those are the nights with knocks and no pump."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Can.** Let the pump run at another hour for two weeks, and go on counting. That costs next to nothing."
+      },
+      {
+       "pt": "**For a new pump would speak:** showers after midnight as before, and no more knocks with them."
+      }
+     ],
+     "why": "Other tests count too, if they cost little and change only the pump.",
+     "rule": "One mark for each answer."
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 32,
+   "parts": [
+    {
+     "say": "The notice at the lift",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Two jobs** that end late, such as bus driver, cook, cleaner or guard."
+      },
+      {
+       "pt": "**Your list does not say** whose shower it was. Nor does it say that this shower makes the knocks."
+      },
+      {
+       "pt": "**A fairer notice,** for example: “Please turn your tap slowly after midnight. The pipe may knock. We are looking for the cause.” It asks for something that everybody can do, and it accuses nobody."
+      }
+     ],
+     "rule": "One mark for each answer."
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 32,
+   "parts": [
+    {
+     "say": "Shower, pump, or both",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the night",
+         "a": 7,
+         "t": [
+          {
+           "v": 1,
+           "say": "The pump ran, and nobody showered. Which night is the other way round?"
+          },
+          {
+           "v": 5,
+           "say": "Was there a shower on this night?"
+          },
+          {
+           "v": 12,
+           "say": "Was there a shower on this night?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**One thing behind all three,** for example: many people come home late at the same time, and all of them use water."
+      },
+      {
+       "pt": "**A test:** a shower without the pump, the pump without a shower, and both together, each as often as the others. Count the knocks each time."
+      }
+     ],
+     "rule": "One mark for each answer."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A confidence of 1 makes a good rule.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A confidence of 1 makes a good rule only when it rests on enough rows, and when the right side does not come anyway."
+    }
+   ]
+  },
+  {
+   "say": "If A → B holds, then B → A holds too.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The other way round the confidence can be quite different. Count it anew."
+    }
+   ]
+  },
+  {
+   "say": "They always come together, so one brings the other.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A third thing can bring both, such as age, or people who come home late."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B4.1.5",
+   "label": "Blk 6 #03-05 · Sets",
+   "marks": 1,
+   "page": 32,
+   "parts": [
+    {
+     "say": "Two sets of nights",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "s - k",
+         "a": [
+          "{7}",
+          "7",
+          "set([7])"
+         ],
+         "d": "{7}",
+         "t": [
+          {
+           "v": "{5,12}",
+           "say": "Those are the nights with knocks and without a shower. Which set comes first?"
+          },
+          {
+           "v": "5,12",
+           "say": "Those are the nights with knocks and without a shower. Which set comes first?"
+          },
+          {
+           "v": "{4,6,8,10}",
+           "say": "Those nights are in both sets."
+          },
+          {
+           "v": "4,6,8,10",
+           "say": "Those nights are in both sets."
+          },
+          {
+           "v": "{5,7,12}",
+           "say": "Those are in one of the two sets only. What does the minus sign take away?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The nights with a shower and without knocks."
+    }
+   ]
+  },
+  {
+   "from": "A3.4.3",
+   "label": "Blk 3 #04-03 · OLAP and data mining",
+   "marks": 1,
+   "page": 29,
+   "parts": [
+    {
+     "say": "007 → 012",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lift",
+         "a": 1.11,
+         "lo": 1.11,
+         "hi": 1.12,
+         "about": true,
+         "t": [
+          {
+           "v": 0.67,
+           "say": "That is the confidence. How many of all albums have card 012? Divide by that share."
+          },
+          {
+           "v": 0.4,
+           "say": "That is the support, or the two shares multiplied. Divide the confidence by the share of all albums with card 012."
+          },
+          {
+           "v": 1,
+           "say": "Is four of six the same as six of ten?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "4 ÷ 6 = 0.67, and 6 ÷ 10 = 0.6. 0.67 ÷ 0.6 = 1.11: a little more often than in any album."
+    }
+   ]
+  },
+  {
+   "from": "B2.4.1",
+   "label": "Blk 5 #04-01 · Big O",
+   "marks": 1,
+   "page": 30,
+   "parts": [
+    {
+     "say": "Twice as many things",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the pairs",
+         "o": [
+          "it doubles",
+          "it gets about four times as large",
+          "it gets about 50 times as large"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Try it with small numbers: how many pairs do 5 things make, and how many do 10?"
+          },
+          {
+           "v": 2,
+           "say": "Try it with small numbers: how many pairs do 5 things make, and how many do 10?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "From 1,225 pairs to 4,950. Pairs grow with n × n."
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

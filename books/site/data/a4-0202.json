@@ -1,0 +1,2331 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A4.2.2",
+ "door": "A4-0202",
+ "block": "A4",
+ "floor": 2,
+ "flat": 2,
+ "title": "Feature selection",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  10,
+  15
+ ],
+ "goals": [
+  "score single columns by hand with one cut, as a filter method does",
+  "follow a wrapper method round by round, and count its models",
+  "tell filter, wrapper and embedded methods apart by what they do",
+  "judge columns together, and not only one by one",
+  "name a column that predicts well and still has to go, and say why"
+ ],
+ "can": [
+  "score a column by hand",
+  "follow a wrapper and count its models",
+  "tell the three ways of choosing apart",
+  "say which column has to go, and why"
+ ],
+ "marks": {
+  "stairs": 57,
+  "doors": 9,
+  "letters": 3,
+  "flat": 69
+ },
+ "next": "A4.2.3",
+ "agak": [
+  {
+   "say": "The loudness alone",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "mistakes that are left",
+       "o": [
+        "0 or 1",
+        "2 or 3",
+        "4 or 5"
+       ],
+       "a": [
+        2
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "The best cut is “57 or more”, and 4 mistakes are left. Without any column there are 5. So the loudness helps with a single sound."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The cut at 5",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "mistakes",
+       "a": 4,
+       "t": [
+        {
+         "v": 2,
+         "say": "That is the cut at 7. Draw the line on the left of the 5, and count both sides again."
+        },
+        {
+         "v": 1,
+         "say": "That is one side. What stands wrong on the other?"
+        },
+        {
+         "v": 3,
+         "say": "That is one side. What stands wrong on the other?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Left stand 1 pipe and 2 people: 1 mistake. Right stand 6 pipes and 3 people: 3 mistakes."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 5,
+   "page": 11,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The gap",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the gap: so many or more",
+         "a": 7,
+         "lo": 6,
+         "hi": 8,
+         "step": 1,
+         "t": [
+          {
+           "v": 4,
+           "say": "The cut: count the pipes on its right side. Does another cut leave fewer there?"
+          },
+          {
+           "v": 5,
+           "say": "The cut: two pipes stand under this number. On which side are they now?"
+          },
+          {
+           "v": 10,
+           "say": "The cut: look at the people on its left side."
+          },
+          {
+           "v": 11,
+           "say": "The cut: look at the people on its left side."
+          },
+          {
+           "v": 1,
+           "say": "The cut: then nobody stands on its left side."
+          },
+          {
+           "v": 2,
+           "say": "The cut: count the pipes on its right side. Does another cut leave fewer there?"
+          },
+          {
+           "v": 3,
+           "say": "The cut: count the pipes on its right side. Does another cut leave fewer there?"
+          },
+          {
+           "v": 9,
+           "say": "The cut: look at the people on its left side."
+          },
+          {
+           "v": 12,
+           "say": "The cut: then nobody stands on its right side."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the gap: mistakes",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "The mistakes: that is one side. What stands wrong on the other?"
+          },
+          {
+           "v": 3,
+           "say": "The mistakes: another cut makes fewer."
+          },
+          {
+           "v": 4,
+           "say": "The mistakes: another cut makes fewer."
+          },
+          {
+           "v": 5,
+           "say": "The mistakes: that is what you get with no cut at all."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Cut at 7: on the left 1 person among 6 pipes, on the right 1 pipe among 4 people. 6 makes the same cut. 8 makes 2 mistakes too."
+    },
+    {
+     "say": "The hour",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the hour: so many or more",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "The cut: hour 1 has more people than pipes. On which side is it now?"
+          },
+          {
+           "v": 3,
+           "say": "The cut: three pipes stand under one number. On which side are they now?"
+          },
+          {
+           "v": 6,
+           "say": "The cut: then a single sound stands on its right side."
+          },
+          {
+           "v": 4,
+           "say": "The cut: then a single sound stands on its right side."
+          },
+          {
+           "v": 5,
+           "say": "The cut: then a single sound stands on its right side."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the hour: mistakes",
+         "a": 4,
+         "t": [
+          {
+           "v": 1,
+           "say": "The mistakes: that is one side. What stands wrong on the other?"
+          },
+          {
+           "v": 3,
+           "say": "The mistakes: that is one side. What stands wrong on the other?"
+          },
+          {
+           "v": 5,
+           "say": "The mistakes: another cut makes fewer."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "On the left 3 pipes and 4 people: 3 mistakes. On the right 4 pipes and 1 person: 1 mistake."
+    },
+    {
+     "say": "What the filter keeps",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "two columns",
+         "o": [
+          "knocks and gap",
+          "knocks and hour",
+          "gap and loudness",
+          "hour and floor"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Write the mistakes of the best cut beside each of the five columns. You have all five numbers."
+          },
+          {
+           "v": 2,
+           "say": "Write the mistakes of the best cut beside each of the five columns. You have all five numbers."
+          },
+          {
+           "v": 3,
+           "say": "Write the mistakes of the best cut beside each of the five columns. You have all five numbers."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "column",
+        "mistakes of its best cut"
+       ],
+       "rows": [
+        [
+         "knocks",
+         "2"
+        ],
+        [
+         "gap",
+         "2"
+        ],
+        [
+         "loudness",
+         "4"
+        ],
+        [
+         "hour",
+         "4"
+        ],
+        [
+         "floor",
+         "4"
+        ]
+       ]
+      }
+     ],
+     "why": "They make 2 mistakes each, the other three 4 each."
+    }
+   ],
+   "tag": "the column",
+   "keeps": "one cut, twelve sounds"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Predict",
+   "marks": 5,
+   "page": 11,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Round 1",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it keeps",
+         "o": [
+          "knocks",
+          "gap",
+          "loudness",
+          "hour",
+          "floor"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Two columns make the fewest mistakes. What does the wrapper do at a tie?"
+          },
+          {
+           "v": 2,
+           "say": "How many mistakes does the best cut through this column make? Does another column make fewer?"
+          },
+          {
+           "v": 3,
+           "say": "How many mistakes does the best cut through this column make? Does another column make fewer?"
+          },
+          {
+           "v": 4,
+           "say": "How many mistakes does the best cut through this column make? Does another column make fewer?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Knocks and gap both make 2 mistakes, and knocks stands first."
+    },
+    {
+     "say": "Round 2",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it adds",
+         "o": [
+          "gap",
+          "loudness",
+          "hour",
+          "floor"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The column: take the rows of the first table that hold the column of round 1. Which number is the smallest?"
+          },
+          {
+           "v": 2,
+           "say": "The column: take the rows of the first table that hold the column of round 1. Which number is the smallest?"
+          },
+          {
+           "v": 3,
+           "say": "The column: take the rows of the first table that hold the column of round 1. Which number is the smallest?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "mistakes left",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "The mistakes: that was after round 1. Read the row that it has now."
+          },
+          {
+           "v": 0,
+           "say": "The mistakes: read the row of the first table that it has now."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Round 3",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "after round 3",
+         "o": [
+          "it adds one of the three that are left",
+          "it adds all three that are left",
+          "it stops with two columns",
+          "it takes one column out again"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does a third column leave fewer mistakes than the two that it has?"
+          },
+          {
+           "v": 1,
+           "say": "In each round it adds one column at most. Does that help here?"
+          },
+          {
+           "v": 3,
+           "say": "This wrapper only adds. Read its third rule."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "No column helps: each set of three with knocks and gap still makes 1 mistake. So it stops and keeps knocks and gap."
+    },
+    {
+     "say": "Models in three rounds",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "models",
+         "a": 12,
+         "t": [
+          {
+           "v": 5,
+           "say": "That is round 1."
+          },
+          {
+           "v": 9,
+           "say": "Did round 3 build models, too?"
+          },
+          {
+           "v": 3,
+           "say": "In each round it tries every column that is left."
+          },
+          {
+           "v": 15,
+           "say": "In round 2 one column is in already. How many are left to try?"
+          },
+          {
+           "v": 14,
+           "say": "In round 3 two columns are in already. How many are left to try?"
+          },
+          {
+           "v": 10,
+           "say": "Count the tries of each round: how many columns are left each time?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "5 + 4 + 3"
+    },
+    {
+     "say": "Every set",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "models",
+         "a": 31,
+         "t": [
+          {
+           "v": 32,
+           "say": "One of these sets has no column in it."
+          },
+          {
+           "v": 20,
+           "say": "Those are the two tables. Sets of one, of four and of five are still missing."
+          },
+          {
+           "v": 30,
+           "say": "How many sets have all five columns?"
+          },
+          {
+           "v": 26,
+           "say": "How many sets of one column are there?"
+          },
+          {
+           "v": 25,
+           "say": "Sets of one, two, three, four and five: one kind is missing."
+          },
+          {
+           "v": 120,
+           "say": "Knocks with gap is the same set as gap with knocks."
+          },
+          {
+           "v": 325,
+           "say": "Knocks with gap is the same set as gap with knocks."
+          },
+          {
+           "v": 5,
+           "say": "How many pairs are there alone?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "e",
+     "why": "5 + 10 + 10 + 5 + 1"
+    }
+   ],
+   "tag": "sets in place of single columns",
+   "keeps": "the twelve sounds"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Compare",
+   "marks": 4,
+   "page": 12,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "How many models",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "with the filter",
+         "a": 1,
+         "t": [
+          {
+           "v": 40,
+           "say": "With the filter: does a score build a model?"
+          },
+          {
+           "v": 41,
+           "say": "With the filter: does a score build a model?"
+          },
+          {
+           "v": 3,
+           "say": "With the filter: the three columns go into the model together."
+          },
+          {
+           "v": 0,
+           "say": "With the filter: read what happens after the scores."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "with the wrapper",
+         "a": 154,
+         "t": [
+          {
+           "v": 160,
+           "say": "With the wrapper: one column is in after round 1. How many are left to try in round 2?"
+          },
+          {
+           "v": 117,
+           "say": "With the wrapper: did round 4 build models, too?"
+          },
+          {
+           "v": 120,
+           "say": "With the wrapper: one column is in after round 1. And how many rounds were there?"
+          },
+          {
+           "v": 4,
+           "say": "With the wrapper: in each round it tries every column that is left."
+          },
+          {
+           "v": 40,
+           "say": "With the wrapper: that is round 1."
+          },
+          {
+           "v": 150,
+           "say": "With the wrapper: how many columns can it try in round 1?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The wrapper: 40 + 39 + 38 + 37",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "A minute each",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "hours",
+         "a": 2,
+         "t": [
+          {
+           "v": 154,
+           "say": "The hours: how many times do 60 minutes fit in?"
+          },
+          {
+           "v": 1,
+           "say": "The hours: how many times do 60 minutes fit in?"
+          },
+          {
+           "v": 3,
+           "say": "The hours: that is too many. What is left over are minutes."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "minutes",
+         "a": 34,
+         "t": [
+          {
+           "v": 154,
+           "say": "The minutes: take out the full hours."
+          },
+          {
+           "v": 54,
+           "say": "The minutes: an hour has 60 minutes, and not 100."
+          },
+          {
+           "v": 57,
+           "say": "The minutes: an hour has 60 minutes, and not 100."
+          },
+          {
+           "v": 94,
+           "say": "The minutes: there is one more full hour in it."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Another kind of model",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The reason.** It kept what was best for the old kind of model. The scores of the filter have nothing to do with a model.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "has to choose again",
+         "o": [
+          "the filter",
+          "the wrapper"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Did the scores of the filter depend on a model at any time?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "many columns in place of a few",
+   "keeps": "a filter and a wrapper"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 12,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Four more columns",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**What your visit found.** Nobody knows it before the visit. It is the answer itself.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "what your visit found",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What your visit found: when does Kaypoh need its columns, and when do you climb the stairs?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The pump hums.** Kaypoh knows it at once, and a pump can make pipes knock.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the pump hums",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The pump hums: is it known at once? Can it have to do with a knock in a pipe?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The name of the family.** It says who lives there, and not what knocked. A family that the model has never seen tells it nothing.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the name of the family",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The name of the family: does a name make a sound? And what about a family that moves in next year?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Colder or warmer.** It is known at once, and pipes knock when they cool or get warm.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "colder or warmer",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Colder or warmer: is it known at once? What does a pipe do when hot water has run through it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for each row, with a reason. Other reasons count when they fit."
+    }
+   ],
+   "tag": "one more column",
+   "keeps": "pipe or person"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 12,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The perfect cut",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "so many or more",
+         "a": 8,
+         "t": [
+          {
+           "v": 7,
+           "say": "Who made sound 7? On which side does it have to stand?"
+          },
+          {
+           "v": 6,
+           "say": "Who made sounds 6 and 7? On which side do they have to stand?"
+          },
+          {
+           "v": 9,
+           "say": "Who made sound 8? On which side does it have to stand?"
+          },
+          {
+           "v": 12,
+           "say": "Look down the last column of the table. Where does the maker change?"
+          },
+          {
+           "v": 5,
+           "say": "Look down the last column of the table. Where does the maker change?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Why it fits so well",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Somebody wrote down all the pipes first and then the people. The number says when a row was written, and not what knocked."
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Sounds 13, 14 and 15",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this model says",
+         "o": [
+          "pipe, three times",
+          "person, three times",
+          "pipe, then person, then pipe",
+          "it cannot say"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "On which side of the cut do 13, 14 and 15 stand?"
+          },
+          {
+           "v": 2,
+           "say": "This model looks at the number only. Does it change its mind between 13 and 15?"
+          },
+          {
+           "v": 3,
+           "say": "Each new sound gets a number. Which side of the cut is it on?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "13, 14 and 15 are all more than 8.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "A test",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**One test is enough.** Try it on new sounds whose maker is known. Or: mix the rows, number them again, and look at the cut once more."
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the first column of the table",
+   "keeps": "the same filter"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 12,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "26 models",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "columns",
+         "a": 8,
+         "t": [
+          {
+           "v": 7,
+           "say": "Begin with 7 and add up four rounds. Do you get enough models?"
+          },
+          {
+           "v": 9,
+           "say": "Begin with 9 and add up four rounds. Do you get too many models?"
+          },
+          {
+           "v": 6,
+           "say": "Begin with 6 and add up four rounds. Do you get enough models?"
+          },
+          {
+           "v": 10,
+           "say": "Begin with 10 and add up four rounds. Do you get too many models?"
+          },
+          {
+           "v": 5,
+           "say": "That may be the last round. With how many columns did the first one begin?"
+          },
+          {
+           "v": 3,
+           "say": "That is how many it kept."
+          },
+          {
+           "v": 4,
+           "say": "That is the number of rounds."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The sum of four rounds.** 8 + 7 + 6 + 5 = 26, by an equation or by trying numbers out."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "127 models",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "columns",
+         "a": 7,
+         "t": [
+          {
+           "v": 127,
+           "say": "That is the number of models."
+          },
+          {
+           "v": 8,
+           "say": "Each column is in a set or not in it. How many sets does that make with 8 columns?"
+          },
+          {
+           "v": 6,
+           "say": "Each column is in a set or not in it. How many sets does that make with 6 columns?"
+          },
+          {
+           "v": 5,
+           "say": "That was question 2(e). Here there are many more sets."
+          },
+          {
+           "v": 128,
+           "say": "That is close to the number of sets. How many columns make so many sets?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "2⁷ − 1 = 127"
+    }
+   ],
+   "tag": "from the models back to the columns",
+   "keeps": "one column more each round"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Sabo",
+   "marks": 5,
+   "page": 13,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "One sign alone",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "phone",
+         "a": 2,
+         "t": [
+          {
+           "v": 0,
+           "say": "Phone: count the evenings on which this person got off without this sign."
+          },
+          {
+           "v": 1,
+           "say": "Phone: count the evenings on which this person got off without this sign."
+          },
+          {
+           "v": 3,
+           "say": "Phone: count the evenings on which the rule and the last column differ."
+          },
+          {
+           "v": 4,
+           "say": "Phone: count the evenings on which the rule and the last column differ."
+          },
+          {
+           "v": 5,
+           "say": "Phone: count the evenings on which the rule and the last column differ."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "bag",
+         "a": 2,
+         "t": [
+          {
+           "v": 0,
+           "say": "Bag: count the evenings on which this person got off without this sign."
+          },
+          {
+           "v": 1,
+           "say": "Bag: count the evenings on which this person got off without this sign."
+          },
+          {
+           "v": 3,
+           "say": "Bag: count the evenings on which the rule and the last column differ."
+          },
+          {
+           "v": 4,
+           "say": "Bag: count the evenings on which the rule and the last column differ."
+          },
+          {
+           "v": 5,
+           "say": "Bag: count the evenings on which the rule and the last column differ."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "looks up",
+         "a": 4,
+         "t": [
+          {
+           "v": 1,
+           "say": "Looks up: the rule can also keep quiet, and this person gets off. How often is that?"
+          },
+          {
+           "v": 3,
+           "say": "Looks up: on which evening did the rule say “gets off”, and this person stayed?"
+          },
+          {
+           "v": 2,
+           "say": "Looks up: count the evenings on which the rule and the last column differ."
+          },
+          {
+           "v": 5,
+           "say": "Looks up: count the evenings on which the rule and the last column differ."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "earphones",
+         "a": 4,
+         "t": [
+          {
+           "v": 1,
+           "say": "Earphones: the rule can also keep quiet, and this person gets off. How often is that?"
+          },
+          {
+           "v": 3,
+           "say": "Earphones: on which evening did the rule say “gets off”, and this person stayed?"
+          },
+          {
+           "v": 2,
+           "say": "Earphones: count the evenings on which the rule and the last column differ."
+          },
+          {
+           "v": 5,
+           "say": "Earphones: count the evenings on which the rule and the last column differ."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for phone and bag, one for looks up and earphones.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The pair of the filter",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the two best signs",
+         "o": [
+          "phone and bag",
+          "phone and looks up",
+          "phone and earphones",
+          "bag and looks up",
+          "bag and earphones",
+          "looks up and earphones"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The pair: the filter looks at the four numbers of part (a) and at nothing else."
+          },
+          {
+           "v": 2,
+           "say": "The pair: the filter looks at the four numbers of part (a) and at nothing else."
+          },
+          {
+           "v": 3,
+           "say": "The pair: the filter looks at the four numbers of part (a) and at nothing else."
+          },
+          {
+           "v": 4,
+           "say": "The pair: the filter looks at the four numbers of part (a) and at nothing else."
+          },
+          {
+           "v": 5,
+           "say": "The pair: the filter looks at the four numbers of part (a) and at nothing else."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "their mistakes together",
+         "a": 2,
+         "t": [
+          {
+           "v": 4,
+           "say": "The mistakes: do not add them up. Go through the evenings again with both signs."
+          },
+          {
+           "v": 0,
+           "say": "The mistakes: on how many evenings did this person get off without either of the two?"
+          },
+          {
+           "v": 1,
+           "say": "The mistakes: on how many evenings did this person get off without either of the two?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A better pair",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the pair",
+         "o": [
+          "phone and bag",
+          "phone and looks up",
+          "phone and earphones",
+          "bag and looks up",
+          "bag and earphones",
+          "looks up and earphones"
+         ],
+         "a": [
+          1,
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The pair: go through the eight evenings with these two signs. Is that fewer than in part (b)?"
+          },
+          {
+           "v": 2,
+           "say": "The pair: go through the eight evenings with these two signs. Is that fewer than in part (b)?"
+          },
+          {
+           "v": 4,
+           "say": "The pair: go through the eight evenings with these two signs. Is that fewer than in part (b)?"
+          },
+          {
+           "v": 5,
+           "say": "The pair: go through the eight evenings with these two signs. Is that fewer than in part (b)?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "its mistakes",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "The mistakes: that is as many as in part (b)."
+          },
+          {
+           "v": 0,
+           "say": "The mistakes: look at each evening on which this person stayed."
+          },
+          {
+           "v": 6,
+           "say": "The mistakes: do not add them up. Go through the evenings again with both signs."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "What the filter did not see",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Phone and bag always come together, so the second one says nothing new."
+      }
+     ],
+     "p": "d",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "four signs, yes or no",
+   "keeps": "yes or no, count the mistakes",
+   "bug": true
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Translate",
+   "marks": 5,
+   "page": 13,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Which way",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "lamp",
+         "o": [
+          "filter",
+          "wrapper",
+          "embedded"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Lamp: what happens before its first learn?"
+          },
+          {
+           "v": 2,
+           "say": "Lamp: what happens before its first learn?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "chair",
+         "o": [
+          "filter",
+          "wrapper",
+          "embedded"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Chair: what does it do for every set that it tries?"
+          },
+          {
+           "v": 2,
+           "say": "Chair: what does it do for every set that it tries?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "collar",
+         "o": [
+          "filter",
+          "wrapper",
+          "embedded"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Collar: when does it decide which columns count?"
+          },
+          {
+           "v": 1,
+           "say": "Collar: when does it decide which columns count?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the lamp and the chair, one for the collar.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "How many models",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lamp",
+         "a": 1,
+         "t": [
+          {
+           "v": 4,
+           "say": "Lamp: which word builds a model?"
+          },
+          {
+           "v": 5,
+           "say": "Lamp: which word builds a model?"
+          },
+          {
+           "v": 2,
+           "say": "Lamp: count the lines that begin with learn."
+          },
+          {
+           "v": 6,
+           "say": "Lamp: that is every line of the log."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "chair",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "Chair: does its last line build a model?"
+          },
+          {
+           "v": 3,
+           "say": "Chair: that is round 1."
+          },
+          {
+           "v": 5,
+           "say": "Chair: count the lines that begin with learn, in every round."
+          },
+          {
+           "v": 1,
+           "say": "Chair: count the lines that begin with learn."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "collar",
+         "a": 1,
+         "t": [
+          {
+           "v": 4,
+           "say": "Collar: how many lines begin with learn?"
+          },
+          {
+           "v": 5,
+           "say": "Collar: how many lines begin with learn?"
+          },
+          {
+           "v": 2,
+           "say": "Collar: how many lines begin with learn?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "rule": "One mark for the lamp and the chair, one for the collar.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Two zeros",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The model does not use steps and height. The next collar can leave these two sensors out."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "from the log of a program to its way",
+   "keeps": "three ways of choosing"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 5,
+   "page": 13,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "One pole only",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "left pole only",
+         "a": 2,
+         "t": [
+          {
+           "v": 0,
+           "say": "Left pole only: take the two cases with N on this side. Can one word be right for both?"
+          },
+          {
+           "v": 1,
+           "say": "Left pole only: that is for N. What happens with S?"
+          },
+          {
+           "v": 3,
+           "say": "Left pole only: take the two cases with N on this side. Is one word wrong for both?"
+          },
+          {
+           "v": 4,
+           "say": "Left pole only: take the two cases with N on this side. Is one word wrong for both?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "right pole only",
+         "a": 2,
+         "t": [
+          {
+           "v": 0,
+           "say": "Right pole only: take the two cases with N on this side. Can one word be right for both?"
+          },
+          {
+           "v": 1,
+           "say": "Right pole only: that is for N. What happens with S?"
+          },
+          {
+           "v": 3,
+           "say": "Right pole only: take the two cases with N on this side. Is one word wrong for both?"
+          },
+          {
+           "v": 4,
+           "say": "Right pole only: take the two cases with N on this side. Is one word wrong for both?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Each pole stands once beside “push” and once beside “pull”.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "What a filter does",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It gives both the worst score, as good as a guess, and throws both out."
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "A rule for both poles",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "If the two poles are the same, they push. If not, they pull."
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "One new column",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Four values.** For example “same pole?”: yes, no, no, yes. Or “different poles?”: no, yes, yes, no."
+      },
+      {
+       "pt": "**The question** that goes with it. “Same pole?” Then they push. Or: “Different poles?” Then they pull."
+      }
+     ],
+     "p": "d",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "two columns, or one new one",
+   "keeps": "one question, count the mistakes"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 5,
+   "page": 14,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "One sign more in each round",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the signs that it keeps",
+         "a": [
+          "A",
+          "B",
+          "C"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "C",
+            "D"
+           ],
+           "say": "Which sign alone makes the fewest mistakes? This wrapper begins with it."
+          },
+          {
+           "v": [
+            "A",
+            "B"
+           ],
+           "say": "Go on: does a third sign help?"
+          },
+          {
+           "v": [
+            "A"
+           ],
+           "say": "Go on: does a second sign help?"
+          },
+          {
+           "v": [
+            "A",
+            "B",
+            "C",
+            "D"
+           ],
+           "say": "Did the last round make anything better?"
+          },
+          {
+           "v": [
+            "B",
+            "C",
+            "D"
+           ],
+           "say": "Which sign alone makes the fewest mistakes? This wrapper begins with it."
+          },
+          {
+           "v": [
+            "A",
+            "C",
+            "D"
+           ],
+           "say": "In round 2, compare the three pairs that hold the sign of round 1."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "A makes 3, AB makes 2, ABC makes 1. D brings nothing more.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "One sign less in each round",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the signs that are left",
+         "a": [
+          "C",
+          "D"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "A",
+            "B",
+            "C"
+           ],
+           "say": "That is the other way. Begin with all four, and take one out."
+          },
+          {
+           "v": [
+            "B",
+            "C",
+            "D"
+           ],
+           "say": "Go on: can one more sign go without more mistakes?"
+          },
+          {
+           "v": [
+            "A",
+            "C",
+            "D"
+           ],
+           "say": "At a tie, which sign goes first? And can one more go after that?"
+          },
+          {
+           "v": [
+            "C"
+           ],
+           "say": "How many mistakes are there with this one sign? It has stopped before."
+          },
+          {
+           "v": [
+            "D"
+           ],
+           "say": "How many mistakes are there with this one sign? It has stopped before."
+          },
+          {
+           "v": [
+            "A",
+            "B"
+           ],
+           "say": "Begin with all four signs. Which ones can go without more mistakes, and which goes first at a tie?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The rounds.** Without A there is still 1 mistake. Without B there is still 1. Without C there would be 5, without D 6: it stops."
+      }
+     ],
+     "p": "b",
+     "rule": "One mark for the signs, one for the rounds. With one slip in the rounds and the rule followed from there, the first mark still counts.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "For somebody new",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A set, and a reason that fits it.** For example C and D: two signs are enough, and a new person does not know when the last milk was."
+      },
+      {
+       "pt": "**A case for the other set.** For example A, B and C: nobody wants to wait and hear whether it gets louder."
+      }
+     ],
+     "p": "c",
+     "rule": "The other choice is right, too, with reasons that fit it.",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "take away in place of add",
+   "keeps": "four signs, twenty cries"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 14,
+   "can": [
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Identify the column",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "nobody knows it when the contract is signed",
+         "o": [
+          "age",
+          "kilometres driven in a year",
+          "man or woman",
+          "occupation",
+          "colour of the car",
+          "number of the contract",
+          "cost of the repair"
+         ],
+         "a": [
+          6
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Could somebody write this down on the day of the contract?"
+          },
+          {
+           "v": 1,
+           "say": "Could somebody write this down on the day of the contract?"
+          },
+          {
+           "v": 2,
+           "say": "Could somebody write this down on the day of the contract?"
+          },
+          {
+           "v": 3,
+           "say": "Could somebody write this down on the day of the contract?"
+          },
+          {
+           "v": 4,
+           "say": "Could somebody write this down on the day of the contract?"
+          },
+          {
+           "v": 5,
+           "say": "Could somebody write this down on the day of the contract?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "A filter method",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "It gives each column a score by itself, for how well it goes with the accidents in the old contracts."
+      },
+      {
+       "pt": "It keeps the columns with the best scores, before any model is built."
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Models in four rounds",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "models",
+         "a": 22,
+         "t": [
+          {
+           "v": 28,
+           "say": "After round 1 one column is in. How many are left to try?"
+          },
+          {
+           "v": 18,
+           "say": "Did round 4 build models, too?"
+          },
+          {
+           "v": 4,
+           "say": "In each round it tries every column that is left."
+          },
+          {
+           "v": 27,
+           "say": "That would be all seven rounds but the last. It stops earlier."
+          },
+          {
+           "v": 127,
+           "say": "That is every set. This wrapper goes round by round."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The sum:** 7 + 6 + 5 + 4"
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "For and against a wrapper",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**Advantage.** It tests columns together."
+      },
+      {
+       "pt": "**What comes of it.** So it finds sets that only help together, and it leaves out a column that says what another one says already."
+      },
+      {
+       "pt": "**Disadvantage.** It builds a model for every try."
+      },
+      {
+       "pt": "**What comes of it.** With many columns and 50,000 contracts this takes long. Or: its choice fits this kind of model only, and has to be made again for another."
+      }
+     ],
+     "p": "d",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Is deleting enough?",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The column is gone, and what it says is not.** Who reads “nurse” can guess “woman”, and is right 92 times in 100. So the model can still follow the deleted column."
+      },
+      {
+       "pt": "**What follows.** After the deletion somebody has to compare the prices of women and of men."
+      },
+      {
+       "pt": "**The other side, or your judgement.** The occupation may also say something of its own, for example how far or at what hour somebody drives. Leaving it out costs something, too. Or: a judgement that follows from your reasons."
+      }
+     ],
+     "p": "e",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 5,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 15,
+   "parts": [
+    {
+     "say": "One sensor more",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "for all boxes",
+         "a": 30000,
+         "u": "dollars",
+         "t": [
+          {
+           "v": 3,
+           "say": "That is for one box."
+          },
+          {
+           "v": 10000,
+           "say": "That is the number of boxes."
+          },
+          {
+           "v": 3000,
+           "say": "Count the zeros."
+          },
+          {
+           "v": 300000,
+           "say": "Count the zeros."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**No.** With knocks and gap one mistake is left, and with the loudness as well it is still one.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "can it pay off",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many mistakes are left with knocks and gap? And with the loudness as well?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What still costs more.** For example time to learn, memory, electricity, more sounds that somebody has to ask about."
+      }
+     ],
+     "rule": "One mark for each answer."
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 15,
+   "parts": [
+    {
+     "say": "Old complaints",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**It says** that somebody has complained often. **It does not say** who knocked, or whether the complaints were right."
+      },
+      {
+       "pt": "**The column and the next answer.** The number grows, so the model says “person” even more easily. The column proves itself right."
+      },
+      {
+       "pt": "**In one sentence.** For example: it counts who was blamed before, and nobody is to be blamed today because they were blamed yesterday."
+      }
+     ],
+     "rule": "One mark for each answer."
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Predict",
+   "marks": 3,
+   "page": 15,
+   "parts": [
+    {
+     "say": "Heads or tails",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "coin columns as good as the knocks",
+         "a": 4,
+         "lo": 3,
+         "hi": 5,
+         "about": true,
+         "t": [
+          {
+           "v": 158,
+           "say": "That is how many there are among all 4,096. You make only 100 of them."
+          },
+          {
+           "v": 2,
+           "say": "That is the number of mistakes. How many of 100 columns make so few?"
+          },
+          {
+           "v": 50,
+           "say": "Heads is as likely as tails. But a good column has to fit nearly all twelve sounds."
+          },
+          {
+           "v": 0,
+           "say": "Which share of all 4,096 columns is as good as the knocks? Take this share of 100."
+          }
+         ]
+        }
+       ],
+       "why": "100 × 158 ÷ 4,096 = 3.9"
+      },
+      {
+       "pt": "**What you say.** With so many tries and only twelve sounds, some look good by luck. Coins do it too."
+      },
+      {
+       "pt": "**What you ask.** How many columns did you try before you found this one? Or: does it also hold for new sounds?"
+      }
+     ],
+     "rule": "One mark for each answer."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The more columns, the better the model.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A column that brings nothing new costs time and memory and makes nothing better. With few rows it can even do harm."
+    }
+   ]
+  },
+  {
+   "say": "The two best columns make the best pair.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Two good columns may say the same. Judge columns together."
+    }
+   ]
+  },
+  {
+   "say": "A column without a single mistake is the one to keep.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Ask first why it is so good. It may know the answer itself, or only the order of the rows. Then try it on new rows."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A3.3.4",
+   "label": "Blk 3 #03-04 · Aggregate functions",
+   "marks": 1,
+   "page": 15,
+   "parts": [
+    {
+     "say": "A query on the twelve sounds",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "it gives",
+         "a": 0,
+         "t": [
+          {
+           "v": 5,
+           "say": "Count only rows for which both conditions hold."
+          },
+          {
+           "v": 2,
+           "say": "Look at the right side of the cut in the worked example."
+          },
+          {
+           "v": 7,
+           "say": "That is the 7 of the condition. What does COUNT count?"
+          },
+          {
+           "v": 12,
+           "say": "WHERE takes rows away before they are counted."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "No person stands on the right of the cut in the worked example."
+    }
+   ]
+  },
+  {
+   "from": "B2.4.1",
+   "label": "Blk 5 #04-01 · Big O: how algorithms scale",
+   "marks": 1,
+   "page": 12,
+   "parts": [
+    {
+     "say": "One column more",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the work",
+         "o": [
+          "grows by one model",
+          "about doubles",
+          "grows four times as large"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Take the sets of two columns, and write down those of three."
+          },
+          {
+           "v": 2,
+           "say": "Take the sets of two columns, and write down those of three."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Each old set comes back a second time, with the new column in it, and the new column alone is one more: 31 becomes 63."
+    }
+   ]
+  },
+  {
+   "from": "B1.1.2",
+   "label": "Playground 2 · The four big ideas of computational thinking",
+   "marks": 1,
+   "page": 10,
+   "parts": [
+    {
+     "say": "One word",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the word",
+         "a": [
+          "abstraction",
+          "abstracting"
+         ],
+         "d": "abstraction",
+         "t": [
+          {
+           "v": "decomposition",
+           "say": "That is to break a problem into parts."
+          },
+          {
+           "v": "patternrecognition",
+           "say": "That is to see what is alike."
+          },
+          {
+           "v": "algorithmicdesign",
+           "say": "That is to write down the steps."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

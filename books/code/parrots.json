@@ -1,0 +1,10 @@
+{
+ "about": "The keepers of a home for old parrots, and the parrots. Invented, for the fresh questions of unit A3.2.4. print = the rows for the table that the learner makes, second = some others. No answers.",
+ "create": [
+  "CREATE TABLE Keeper (\n  keeper_no INTEGER PRIMARY KEY,\n  called VARCHAR(20) NOT NULL\n);",
+  "CREATE TABLE Parrot (\n  parrot_no INTEGER PRIMARY KEY,\n  keeper_no INTEGER NOT NULL,\n  colour VARCHAR(10) NOT NULL,\n  FOREIGN KEY (keeper_no) REFERENCES Keeper(keeper_no)\n);"
+ ],
+ "cols": {"Keeper": ["keeper_no", "called"], "Parrot": ["parrot_no", "keeper_no", "colour"]},
+ "print": {"Keeper": [[1, "Keeper A"], [2, "Keeper B"], [3, "Keeper C"]], "Parrot": [[31, 2, "green"], [32, 1, "grey"], [35, 2, "red"]]},
+ "second": {"Keeper": [[5, "Keeper D"], [7, "Keeper E"]], "Parrot": [[41, 7, "blue"], [42, 5, "green"]]}
+}

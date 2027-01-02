@@ -1,0 +1,10 @@
+{
+ "about": "The owners of old clocks that a workshop looks after, and the clocks. Invented, for the fresh questions of unit A3.2.4. print = the rows for the table that the learner makes, second = some others. No answers.",
+ "create": [
+  "CREATE TABLE Owner (\n  owner_no INTEGER PRIMARY KEY,\n  called VARCHAR(20) NOT NULL\n);",
+  "CREATE TABLE Clock (\n  clock_no INTEGER PRIMARY KEY,\n  owner_no INTEGER NOT NULL,\n  made_in INTEGER NOT NULL,\n  FOREIGN KEY (owner_no) REFERENCES Owner(owner_no)\n);"
+ ],
+ "cols": {"Owner": ["owner_no", "called"], "Clock": ["clock_no", "owner_no", "made_in"]},
+ "print": {"Owner": [[1, "Owner A"], [2, "Owner B"], [3, "Owner C"]], "Clock": [[71, 1, 1890], [72, 3, 1804], [77, 3, 1921]]},
+ "second": {"Owner": [[6, "Owner D"], [9, "Owner E"]], "Clock": [[81, 9, 1875], [85, 6, 1930]]}
+}

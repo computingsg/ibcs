@@ -35,10 +35,11 @@
 // ---------- the page of a block: its question, its drawing, the house rules, the directory and the estate ----------
 // no: the number of the block. title-size: a smaller size for a name that is too long for one line at 31pt
 // level-columns: the widths of the directory's columns, one for each level, for a block whose levels differ much in size
+// two-columns: a level whose flats stand in two columns of the directory, for a level with ten, and the widths of the two
 // gecko: (level, bay, turn), the window that the gecko sits on. small-gap: the room above the small print
 // lift: the third notice. lift-title and lift-by: its heading and who signs it, when it does not come from the management.
 // lift-wide: a longer notice, which goes across the page under the drawing and not into the column beside it
-#let block-opener(no, kicker: none, question: none, what-for: none, lift: none, lift-title: [Lift notice], lift-by: [The management], lift-wide: false, here: none, done: (), gecko: none, small: none, title-size: 31pt, level-columns: none, small-gap: 0.6mm) = [
+#let block-opener(no, kicker: none, question: none, what-for: none, lift: none, lift-title: [Lift notice], lift-by: [The management], lift-wide: false, here: none, done: (), gecko: none, small: none, title-size: 31pt, level-columns: none, two-columns: none, small-gap: 0.6mm) = [
 #let B = block-no(no)
 #let topic = B.topics.first()
 #let c = blocks.at(topic)
@@ -102,12 +103,16 @@
       ..B.levels.enumerate(start: 1).map(((level, section)) => {
         set par(leading: 0.42em)
         block(below: 0.55em, stroke: (bottom: 0.8pt + c.deep), inset: (bottom: 2.5pt), width: 100%)[#cond([LEVEL #level], weight: 800, size: 8pt, fill: c.deep, track: 0.04em)#h(4pt)#cond(level-name(section), weight: 700, size: 8.2pt, track: 0em)]
-        for d in doors-on(no, level) { for u in d.units {
+        let lines = doors-on(no, level).map(d => d.units.map(u => {
           let me = is-here(here, u.code)
           block(above: 0.48em, below: 0.48em, grid(columns: (5.4mm, 1fr),
             text(font: "Fira Mono", size: 6.6pt, weight: if me { 700 } else { 400 }, fill: if me { c.deep } else { soft-ink }, two-digit(d.flat)),
             text(font: "Fira Sans", stretch: 75%, size: 8.3pt, weight: if me { 700 } else { 400 }, fill: if me { c.deep } else { ink })[#if u.hl [#box(fill: ink, radius: 0.8pt, inset: (x: 1.6pt, y: 0.7pt), baseline: 8%, text(weight: 700, size: 5.2pt, fill: white, "HL")) ]#u.title]))
-        } }
+        })).flatten()
+        if two-columns != none and level == two-columns.at(0) {
+          let half = calc.ceil(lines.len() / 2)
+          grid(columns: two-columns.at(1), column-gutter: 2.8mm, lines.slice(0, half).join(), lines.slice(half).join())
+        } else { lines.join() }
       })))
   // the top level: one problem set for each level below it
   block(width: 100%, above: 0pt, fill: c.tint, stroke: (top: 0.8pt + c.deep), inset: (x: 7pt, y: 4.4pt), {
@@ -420,12 +425,14 @@
     if gecko != none { place(top + left, dx: gecko.at(0), dy: gecko.at(1), cicak(h: 9.4mm, turn: gecko.at(2), fill: c.deep)) }
   })
   // ----- the directory -----
-  v(if tight { 6.5mm } else { 9mm })
+  // a level with ten flats has twelve lines here, so they stand closer still
+  let full = rows.len() > 11
+  v(if full { 4.6mm } else if tight { 6.5mm } else { 9mm })
   block(width: 100%, stroke: 1.1pt + ink, radius: 3pt, clip: true, {
     block(width: 100%, fill: ink, inset: (x: 9pt, y: 4.6pt), below: 0pt,
       grid(columns: (1fr, auto), cond([DIRECTORY#sep#directory], weight: 700, size: 9pt, fill: white, track: 0.14em), cond(if at-play(topic) [FOLLOW THE ARROW TO THE PAGE] else [TAKE THE LIFT TO THE PAGE], weight: 500, size: 7.2pt, fill: white, track: 0.1em)))
     block(width: 100%, inset: (x: 9pt, y: 3pt), above: 0pt,
-      table(columns: (17mm, 1fr, 25mm, 17mm, 15mm), inset: (x: 0pt, y: if tight { 2.1pt } else { 3.3pt }), stroke: (x, y) => (bottom: if y < rows.len() - 1 { 0.5pt + rule-grey }),
+      table(columns: (17mm, 1fr, 25mm, 17mm, 15mm), inset: (x: 0pt, y: if full { 1.35pt } else if tight { 2.1pt } else { 3.3pt }), stroke: (x, y) => (bottom: if y < rows.len() - 1 { 0.5pt + rule-grey }),
         ..rows.map(row => {
           let r = record-of(row)
           let to(body) = if r == none { body } else { link(r.location(), body) }

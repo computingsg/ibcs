@@ -173,6 +173,14 @@
 
   // ---------- B4.1.4: a search tree that grows, question 9 ----------
   var RACK = [20, 35, 46, 52, 64, 77, 90]; // the seven strips of the tidy rack
+  // Door 3 of A4.3.1: how often somebody wakes up at five temperatures. The slope of the computer's line through points is
+  // checked against code/straight_line.py.
+  var AWAKE = { degrees: [18, 21, 24, 27, 30], times: [6, 3, 2, 3, 6] };
+  function slope(xs, ys) {
+    var mx = xs.reduce(function (a, b) { return a + b; }, 0) / xs.length, up = 0, down = 0;
+    xs.forEach(function (x, i) { up += (x - mx) * ys[i]; down += (x - mx) * (x - mx); });
+    return up / down;
+  }
   function treeHeight(row) { // each key goes in as the printed insert puts it in: the links on the longest way down, and -1 for no key
     var root = null, most = -1;
     row.forEach(function (key) {
@@ -225,8 +233,18 @@
     var h = treeHeight(row);
     return { same: true, height: h, says: 'In your order the tree gets a height of ' + h };
   };
+  SIMS.joined = function (row) { // for "two pairs of your own" in A4.2.3: the one number that each pair is joined to, its middle
+    var first = (row[0] + row[1]) / 2, second = (row[2] + row[3]) / 2, two = row[0] !== row[2] || row[1] !== row[3];
+    return { first: first, second: second, two: two, says: two ? 'Your first pair is joined to ' + first + ', and your second one to ' + second : 'This is one pair, written twice' };
+  };
+  SIMS.level = function (row) { // for "five other numbers" at door 3 of A4.3.1: the computer's line through them has to be level
+    var m = slope(AWAKE.degrees, row), alike = row.every(function (x) { return x === row[0]; }), printed = row.join() === AWAKE.times.join();
+    if (Math.abs(m) < 1e-9) m = 0;
+    return { level: m === 0, other: !alike && !printed, says: alike ? 'All five numbers are the same' : printed ? 'These are the five numbers of the door' : 'On your five numbers the computer’s line has slope ' + String(Number(m.toPrecision(2))).replace('-', '\u2212') };
+  };
   SIMS.walk = { byTable: byTable };
   SIMS.trees = { height: treeHeight, rack: RACK };
+  SIMS.line = { slope: slope, awake: AWAKE };
   SIMS.steps = { asTheyCome: asTheyCome, trolley: TROLLEY };
   SIMS.sorts = { bubble: bubble, selection: selection, bubbleStop: bubbleStop, inOrder: inOrder };
   SIMS.count = { countDish: countDish, hasRepeat: hasRepeat, turns: turns, loop: loop };

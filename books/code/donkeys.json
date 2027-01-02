@@ -1,0 +1,23 @@
+{
+ "about": "The rows of a fresh question of unit A3.3.6: a home for old donkeys, and the people who pay for them. Invented. print = the rows on the page, second = other rows with which a typed answer is run once more. No answers.",
+ "create": [
+  "CREATE TABLE Donkey (\n  donkey_id INTEGER PRIMARY KEY,\n  stable VARCHAR(10) NOT NULL,\n  sponsors INTEGER NOT NULL DEFAULT 0\n);",
+  "CREATE TABLE Sponsor (\n  sponsor_id INTEGER PRIMARY KEY,\n  town VARCHAR(20) NOT NULL\n);",
+  "CREATE TABLE Gift (\n  donkey_id INTEGER NOT NULL,\n  sponsor_id INTEGER NOT NULL,\n  dollars INTEGER NOT NULL,\n  PRIMARY KEY (donkey_id, sponsor_id),\n  FOREIGN KEY (donkey_id) REFERENCES Donkey(donkey_id),\n  FOREIGN KEY (sponsor_id) REFERENCES Sponsor(sponsor_id)\n);"
+ ],
+ "cols": {
+  "Donkey": ["donkey_id", "stable", "sponsors"],
+  "Sponsor": ["sponsor_id", "town"],
+  "Gift": ["donkey_id", "sponsor_id", "dollars"]
+ },
+ "print": {
+  "Donkey": [[1, "north", 2], [2, "north", 1], [3, "south", 3], [4, "south", 0], [5, "west", 1], [6, "west", 1]],
+  "Sponsor": [[11, "York"], [12, "Leeds"], [13, "Bath"], [14, "Hull"], [15, "Derby"]],
+  "Gift": [[1, 11, 5], [1, 14, 10], [2, 12, 8], [3, 11, 6], [3, 12, 12], [3, 15, 20], [5, 13, 7], [6, 14, 15]]
+ },
+ "second": {
+  "Donkey": [[1, "south", 3], [2, "north", 2], [3, "west", 1], [4, "north", 1], [5, "south", 2], [6, "west", 2]],
+  "Sponsor": [[11, "Bath"], [12, "York"], [13, "Hull"], [14, "Derby"], [15, "Leeds"]],
+  "Gift": [[1, 11, 9], [1, 12, 7], [1, 14, 25], [2, 12, 7], [2, 13, 30], [3, 12, 4], [4, 15, 10], [5, 13, 14], [5, 15, 6], [6, 11, 8], [6, 14, 5]]
+ }
+}

@@ -274,7 +274,7 @@
 ]
 
 #let key = keyplan(
-  doors-note: [The other seven open along this level. The level shows all ten.],
+  doors-note: [The other seven open in the other flats of this block.],
   side: {
     kp([Time], [two lessons and one homework])[
       + Lesson 1: the three rounds (below), the guess, the worked example, Landing 1.
