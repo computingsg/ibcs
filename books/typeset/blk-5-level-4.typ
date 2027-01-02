@@ -52,7 +52,7 @@
 #pagebreak()
 // the words that this booklet uses and the estate's list does not have. A word and its meaning must fit on one line of its column
 #guide-page("B2", floor-words: (
-  ("agar-agar", [a firm jelly (Malay)]), ("auntie, uncle", [any older adult]), ("mala", [numbing and spicy (Mandarin)]),
+  ("cai png", [rice with dishes you pick]), ("catch no ball", [did not understand]), ("agar-agar", [a firm jelly (Malay)]), ("auntie, uncle", [any older adult]), ("mala", [numbing and spicy (Mandarin)]),
   ("prata", [a flat bread fried on a hot plate]), ("tingkat", [food tins in tiers (Malay)]), ("wet market", [a market for fresh food])))
 
 #parts(f1, f2, f3, f4, f5)

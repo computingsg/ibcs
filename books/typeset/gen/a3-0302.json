@@ -1,0 +1,904 @@
+{
+ "gecko": {
+  "query": [
+   "SELECT Collector.called, Collector.block",
+   "FROM Copy",
+   "JOIN Collector ON Copy.owner = Collector.collector_id",
+   "WHERE Copy.card_no = '007';"
+  ],
+  "steps": [
+   14,
+   14,
+   4,
+   4
+  ],
+  "columns": 7,
+  "join": {
+   "left": {
+    "name": "Copy",
+    "sub": "4 of 14 rows",
+    "cols": [
+     "_copy_id",
+     "card_no*",
+     "owner*"
+    ],
+    "rows": [
+     [
+      101,
+      "007",
+      1
+     ],
+     [
+      102,
+      "007",
+      1
+     ],
+     [
+      103,
+      "007",
+      3
+     ],
+     [
+      112,
+      "007",
+      5
+     ]
+    ],
+    "size": 7.6,
+    "row": 3.6
+   },
+   "right": {
+    "name": "Collector",
+    "cols": [
+     "_collector_id",
+     "called",
+     "block"
+    ],
+    "rows": [
+     [
+      1,
+      "Uncle",
+      "21"
+     ],
+     [
+      2,
+      "Auntie",
+      "23"
+     ],
+     [
+      3,
+      "Uncle",
+      "23"
+     ],
+     [
+      4,
+      "Kakak",
+      "21"
+     ],
+     [
+      5,
+      "Ah Boy",
+      "26"
+     ],
+     [
+      6,
+      "Paati",
+      "26"
+     ]
+    ],
+    "size": 7.6,
+    "row": 3.6
+   },
+   "on": [
+    "owner",
+    "collector_id"
+   ],
+   "lines": true,
+   "result": [
+    "called",
+    "block"
+   ]
+  }
+ },
+ "book": {
+  "copy": {
+   "name": "Copy",
+   "cols": [
+    "_copy_id",
+    "card_no*",
+    "owner*",
+    "state"
+   ],
+   "rows": [
+    [
+     101,
+     "007",
+     1,
+     "good"
+    ],
+    [
+     102,
+     "007",
+     1,
+     "worn"
+    ],
+    [
+     103,
+     "007",
+     3,
+     "new"
+    ],
+    [
+     104,
+     "012",
+     1,
+     "good"
+    ],
+    [
+     105,
+     "019",
+     2,
+     "new"
+    ],
+    [
+     106,
+     "003",
+     2,
+     "good"
+    ],
+    [
+     107,
+     "003",
+     2,
+     "new"
+    ],
+    [
+     108,
+     "023",
+     4,
+     "good"
+    ],
+    [
+     109,
+     "041",
+     4,
+     "new"
+    ],
+    [
+     110,
+     "028",
+     3,
+     "good"
+    ],
+    [
+     111,
+     "012",
+     5,
+     "worn"
+    ],
+    [
+     112,
+     "007",
+     5,
+     "good"
+    ],
+    [
+     113,
+     "034",
+     3,
+     "new"
+    ],
+    [
+     114,
+     "003",
+     4,
+     "worn"
+    ]
+   ],
+   "size": 7.6,
+   "row": 3.6
+  },
+  "card": {
+   "name": "Card",
+   "cols": [
+    "_card_no",
+    "title",
+    "series*",
+    "print_run"
+   ],
+   "rows": [
+    [
+     "003",
+     "Ice ball",
+     "Food",
+     200
+    ],
+    [
+     "007",
+     "House gecko",
+     "Animals",
+     200
+    ],
+    [
+     "012",
+     "Chapteh",
+     "Games",
+     200
+    ],
+    [
+     "019",
+     "Dragon playground",
+     "Places",
+     40
+    ],
+    [
+     "023",
+     "Five stones",
+     "Games",
+     200
+    ],
+    [
+     "028",
+     "Rice dumpling",
+     "Food",
+     120
+    ],
+    [
+     "034",
+     "Lift that skips floors",
+     "Places",
+     40
+    ],
+    [
+     "041",
+     "Myna with a chip",
+     "Animals",
+     120
+    ]
+   ],
+   "size": 7.6,
+   "row": 3.6
+  },
+  "collector": {
+   "name": "Collector",
+   "cols": [
+    "_collector_id",
+    "called",
+    "block"
+   ],
+   "rows": [
+    [
+     1,
+     "Uncle",
+     "21"
+    ],
+    [
+     2,
+     "Auntie",
+     "23"
+    ],
+    [
+     3,
+     "Uncle",
+     "23"
+    ],
+    [
+     4,
+     "Kakak",
+     "21"
+    ],
+    [
+     5,
+     "Ah Boy",
+     "26"
+    ],
+    [
+     6,
+     "Paati",
+     "26"
+    ]
+   ],
+   "size": 7.6,
+   "row": 3.6
+  },
+  "want": {
+   "name": "Want",
+   "sub": "1 of 7 rows",
+   "cols": [
+    "_collector_id*",
+    "_card_no*"
+   ],
+   "rows": [
+    [
+     5,
+     "003"
+    ]
+   ],
+   "size": 7.6,
+   "row": 3.6
+  }
+ },
+ "q1": [
+  "WHERE Copy.card_no = '003';",
+  "WHERE Copy.state = 'worn';",
+  "WHERE Collector.block = '26';"
+ ],
+ "q2": {
+  "all": "SELECT * FROM Copy JOIN Card;",
+  "on": "ON Copy.card_no = Card.card_no"
+ },
+ "q3": [
+  "SELECT Copy.copy_id, Copy.card_no, Copy.owner",
+  "FROM Want",
+  "JOIN Copy ON Want.collector_id = Copy.owner",
+  "WHERE Want.collector_id = 5;"
+ ],
+ "beside": {
+  "name": "Copy beside Card",
+  "cols": [
+   {
+    "id": "copy_id"
+   },
+   {
+    "id": "owner",
+    "align": "left"
+   },
+   {
+    "id": "state"
+   },
+   {
+    "id": "card_no"
+   },
+   {
+    "id": "title"
+   },
+   {
+    "id": "series"
+   },
+   {
+    "id": "print_run"
+   }
+  ],
+  "rows": [
+   [
+    101,
+    1,
+    "good",
+    "007",
+    "House gecko",
+    "Animals",
+    200
+   ],
+   [
+    102,
+    1,
+    "worn",
+    "007",
+    "House gecko",
+    "Animals",
+    200
+   ],
+   [
+    103,
+    3,
+    "new",
+    "007",
+    "House gecko",
+    "Animals",
+    200
+   ],
+   [
+    104,
+    1,
+    "good",
+    "012",
+    "Chapteh",
+    "Games",
+    200
+   ],
+   [
+    105,
+    2,
+    "new",
+    "019",
+    "Dragon playground",
+    "Places",
+    40
+   ],
+   [
+    106,
+    2,
+    "good",
+    "003",
+    "Ice ball",
+    "Food",
+    200
+   ],
+   [
+    107,
+    2,
+    "new",
+    "003",
+    "Ice ball",
+    "Food",
+    200
+   ],
+   [
+    108,
+    4,
+    "good",
+    "023",
+    "Five stones",
+    "Games",
+    200
+   ],
+   [
+    109,
+    4,
+    "new",
+    "041",
+    "Myna with a chip",
+    "Animals",
+    120
+   ],
+   [
+    110,
+    3,
+    "good",
+    "028",
+    "Rice dumpling",
+    "Food",
+    120
+   ],
+   [
+    111,
+    5,
+    "worn",
+    "012",
+    "Chapteh",
+    "Games",
+    200
+   ],
+   [
+    112,
+    5,
+    "good",
+    "007",
+    "House gecko",
+    "Animals",
+    200
+   ],
+   [
+    113,
+    3,
+    "new",
+    "034",
+    "Lift that skips floors",
+    "Places",
+    40
+   ],
+   [
+    114,
+    4,
+    "worn",
+    "003",
+    "Ice ball",
+    "Food",
+    200
+   ]
+  ],
+  "groups": [
+   [
+    "Copy",
+    1,
+    3
+   ],
+   [
+    "Card",
+    4,
+    7
+   ]
+  ],
+  "keys": false,
+  "size": 7.6,
+  "row": 3.6
+ },
+ "words": [
+  [
+   "BETWEEN 40 AND 120",
+   "from 40 to 120, both of them too"
+  ],
+  [
+   "LIKE 'Ice%'",
+   "begins with Ice. The sign % stands for any letters, or for none"
+  ],
+  [
+   "SELECT DISTINCT ...",
+   "rows that look the same are shown once"
+  ],
+  [
+   "ORDER BY block DESC",
+   "from large to small. Without DESC: from small to large"
+  ]
+ ],
+ "q4": [
+  "SELECT Collector.called",
+  "SELECT DISTINCT Collector.called",
+  "SELECT DISTINCT Collector.collector_id, Collector.called"
+ ],
+ "q5": [
+  "SELECT Copy.copy_id, Card.title, Copy.state",
+  "FROM Copy",
+  "JOIN Card ON Copy.card_no = Card.card_no",
+  "WHERE Card.title = 'House gecko' OR Card.title = 'Chapteh'",
+  "      AND Copy.state = 'new';"
+ ],
+ "q6": {
+  "table": {
+   "name": "the answer",
+   "cols": [
+    {
+     "id": "title"
+    },
+    {
+     "id": "copy_id"
+    }
+   ],
+   "rows": [
+    [
+     "Dragon playground",
+     105
+    ],
+    [
+     "Lift that skips floors",
+     113
+    ]
+   ],
+   "keys": false,
+   "size": 7.6,
+   "row": 3.6
+  }
+ },
+ "heaps": {
+  "query": [
+   "SELECT Card.series, COUNT(*)",
+   "FROM Copy",
+   "JOIN Card ON Copy.card_no = Card.card_no",
+   "GROUP BY Card.series;"
+  ],
+  "having": "HAVING COUNT(*) < 3",
+  "stays": "Places",
+  "table": {
+   "name": "in heaps",
+   "cols": [
+    {
+     "id": "series"
+    },
+    {
+     "id": "copies in the heap"
+    },
+    {
+     "id": "COUNT(*)"
+    }
+   ],
+   "rows": [
+    [
+     "Animals",
+     "101  102  103  109  112",
+     5
+    ],
+    [
+     "Food",
+     "106  107  110  114",
+     4
+    ],
+    [
+     "Games",
+     "104  108  111",
+     3
+    ],
+    [
+     "Places",
+     "105  113",
+     2
+    ]
+   ],
+   "keys": false,
+   "size": 7.6,
+   "row": 4
+  }
+ },
+ "q8": {
+  "batch": {
+   "name": "Batch",
+   "cols": [
+    "_batch_no",
+    "product",
+    "packed_on"
+   ],
+   "rows": [
+    [
+     31,
+     "Chilli paste",
+     "2026-11-02"
+    ],
+    [
+     32,
+     "Chilli paste",
+     "2026-11-03"
+    ],
+    [
+     33,
+     "Garlic paste",
+     "2026-11-03"
+    ],
+    [
+     34,
+     "Chilli paste",
+     "2026-11-05"
+    ],
+    [
+     35,
+     "Garlic paste",
+     "2026-11-05"
+    ],
+    [
+     36,
+     "Chilli paste",
+     "2026-11-06"
+    ]
+   ],
+   "size": 7.6,
+   "row": 3.6
+  },
+  "delivery": {
+   "name": "Delivery",
+   "cols": [
+    "_delivery_id",
+    "batch_no*",
+    "shop",
+    "jars"
+   ],
+   "rows": [
+    [
+     1,
+     31,
+     "Hilltop store",
+     24
+    ],
+    [
+     2,
+     32,
+     "Night market",
+     12
+    ],
+    [
+     3,
+     33,
+     "Corner shop",
+     24
+    ],
+    [
+     4,
+     32,
+     "Ferry kiosk",
+     6
+    ],
+    [
+     5,
+     34,
+     "Night market",
+     24
+    ],
+    [
+     6,
+     34,
+     "Deli by the lake",
+     12
+    ],
+    [
+     7,
+     35,
+     "Ferry kiosk",
+     12
+    ],
+    [
+     8,
+     36,
+     "Hilltop store",
+     48
+    ]
+   ],
+   "size": 7.6,
+   "row": 3.6
+  }
+ },
+ "q9": {
+  "line": "WHERE minutes BETWEEN 60 AND 90",
+  "others": [
+   "WHERE minutes >= 60 AND minutes <= 90",
+   "WHERE minutes > 60 AND minutes < 90",
+   "WHERE minutes >= 60 OR minutes <= 90",
+   "WHERE NOT (minutes < 60 OR minutes > 90)",
+   "WHERE minutes BETWEEN 90 AND 60"
+  ]
+ },
+ "q10": {
+  "lifts": 6,
+  "query": [
+   "SELECT Lift.lift_no, COUNT(*)",
+   "FROM Lift",
+   "JOIN Visit ON Lift.lift_no = Visit.lift_no",
+   "GROUP BY Lift.lift_no;"
+  ],
+  "table": {
+   "name": "November",
+   "cols": [
+    {
+     "id": "lift_no",
+     "align": "left"
+    },
+    {
+     "id": "COUNT(*)"
+    }
+   ],
+   "rows": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "keys": false,
+   "size": 7.6,
+   "row": 4.4
+  }
+ },
+ "q11": {
+  "event": {
+   "name": "Event",
+   "cols": [
+    {
+     "id": "event_no",
+     "align": "left"
+    },
+    "name",
+    "day",
+    "guests"
+   ],
+   "rows": [
+    [
+     1,
+     "Garden wedding",
+     "Sat",
+     120
+    ],
+    [
+     2,
+     "Night race",
+     "Sat",
+     900
+    ],
+    [
+     3,
+     "Book market",
+     "Sun",
+     300
+    ],
+    [
+     4,
+     "Open-air concert",
+     "Sun",
+     1500
+    ]
+   ],
+   "keys": false,
+   "size": 7.6,
+   "row": 3.6
+  },
+  "toilet": {
+   "name": "Toilet",
+   "cols": [
+    {
+     "id": "toilet_no",
+     "align": "left"
+    },
+    "kind",
+    {
+     "id": "event_no",
+     "align": "left"
+    }
+   ],
+   "rows": [
+    [
+     21,
+     "standard",
+     1
+    ],
+    [
+     22,
+     "accessible",
+     1
+    ],
+    [
+     23,
+     "standard",
+     2
+    ],
+    [
+     24,
+     "standard",
+     4
+    ],
+    [
+     25,
+     "standard",
+     2
+    ],
+    [
+     26,
+     "accessible",
+     2
+    ],
+    [
+     27,
+     "standard",
+     3
+    ],
+    [
+     28,
+     "standard",
+     4
+    ],
+    [
+     29,
+     "standard",
+     4
+    ],
+    [
+     30,
+     "accessible",
+     4
+    ]
+   ],
+   "keys": false,
+   "size": 7.6,
+   "row": 3.6
+  },
+  "query": [
+   "SELECT Event.name, COUNT(*)",
+   "FROM Event",
+   "JOIN Toilet ON Event.event_no = Toilet.event_no",
+   "GROUP BY Event.name",
+   "HAVING COUNT(*) >= 2;"
+  ]
+ },
+ "doors": {
+  "archive": {
+   "recordings": 9214,
+   "languages": 310,
+   "later": 9100
+  },
+  "search": {
+   "line": "WHERE title LIKE 'origami%'",
+   "finds": "origami for beginners",
+   "others": [
+    "paper and origami",
+    "folding letters",
+    "easy origami",
+    "origin of our streets"
+   ]
+  }
+ }
+}

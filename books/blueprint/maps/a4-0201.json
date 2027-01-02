@@ -1,0 +1,264 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A4.2.1",
+ "door": "A4-0201",
+ "title": "Data cleaning",
+ "level": "HL only",
+ "kind": "procedure",
+ "has_code": false,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": [
+  "A4.1.1"
+ ],
+ "decides": "what has to happen to a value before a machine may learn from it, and what that costs",
+ "goals": [
+  "find what is wrong in a table: another unit, another way of writing, a gap, a line too many, a value that cannot be",
+  "choose whether to repair, to fill in, to leave out or to ask, and say what it costs",
+  "say what the order of the steps changes",
+  "bring columns to one scale with min-max and with the z-score, and go back again",
+  "explain what a unit does to a comparison"
+ ],
+ "can": [
+  "find what is wrong with a line, and say what to do",
+  "say what a filled or a deleted line costs",
+  "work out min-max and z-score, and go back",
+  "say why columns need one scale"
+ ],
+ "shown_as": [
+  "table",
+  "table of repairs",
+  "steps in order",
+  "formula with its numbers"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Translate",
+   "dial": "the way of writing a time",
+   "keeps": "the time that is meant",
+   "marks": 4,
+   "setting": "times of the night in the log of the block, each written in somebody's own way"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "two pairs of lines",
+   "keeps": "the log of nine lines",
+   "marks": 4,
+   "setting": "two pairs of lines in the log, and a program that asks whether to delete"
+  },
+  {
+   "q": 3,
+   "landing": 2,
+   "form": "Trace",
+   "dial": "the scale of a column",
+   "keeps": "the twelve known sounds",
+   "marks": 5,
+   "setting": "two known sounds of the ceiling, brought to one scale in two ways"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "the unit of one column",
+   "keeps": "one new sound, two known ones",
+   "marks": 5,
+   "setting": "one new sound against two known ones, with the gap in seconds, in milliseconds and on one scale"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "the order of the steps",
+   "keeps": "lines A to E",
+   "marks": 5,
+   "setting": "four steps for cleaning a log, in an order that a gecko has changed",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Why like that?",
+   "dial": "fill in, or delete the line",
+   "keeps": "lines A to F",
+   "marks": 4,
+   "setting": "one filled number for floor 12 and for floor 9, and a friend who would rather delete whole lines"
+  },
+  {
+   "q": 7,
+   "landing": 3,
+   "form": "Zhng it",
+   "dial": "words in place of numbers",
+   "keeps": "one column, ten boxes",
+   "marks": 5,
+   "setting": "a ukulele group that asks its ten members in which town they live"
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Like that also can?",
+   "dial": "what a gap is filled from",
+   "keeps": "one gap, five rows",
+   "marks": 4,
+   "setting": "a climbing hall that sends five old ropes by post, one of them not weighed"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Can or not?",
+   "dial": "a value that nobody expected",
+   "keeps": "a rule for odd values",
+   "marks": 4,
+   "setting": "very low ozone over Antarctica in October 1983, and a program that marks low values"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Gostan",
+   "dial": "from the scaled value back",
+   "keeps": "mean and standard deviation",
+   "marks": 5,
+   "setting": "the T-scores of the Primary School Leaving Examination until 2020"
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "the case: blood sugar at home",
+   "keeps": "repair, fill in, one scale",
+   "marks": 12,
+   "setting": "blood sugar that people measure at home and send in by phone, in two units"
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Predict",
+   "marks": 3,
+   "setting": "a check for new lines of the log, with limits for time, knocks and gap"
+  },
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 3,
+   "setting": "a grandfather who is 80 by the old way of counting and 78 by his identity card"
+  },
+  {
+   "door": 10,
+   "form": "Compare",
+   "marks": 3,
+   "setting": "two answers about people who leave the question about their income empty"
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.1.3",
+   "as": "Handling exceptions",
+   "marks": 1
+  },
+  {
+   "from": "A3.3.2",
+   "as": "Querying two tables",
+   "marks": 1
+  },
+  {
+   "from": "A3.2.5",
+   "as": "Normal forms: 1NF, 2NF and 3NF",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "a number that stands for \"unknown\" does no harm",
+   "caught_at": [
+    "worked example",
+    "Q5(b)"
+   ]
+  },
+  {
+   "believes": "cleaning is work that a program can do without asking anybody",
+   "caught_at": [
+    "Q2",
+    "Q7(c)"
+   ]
+  },
+  {
+   "believes": "numbers from 0 to 1 are all that min-max can give",
+   "caught_at": [
+    "Q3(c)"
+   ]
+  },
+  {
+   "believes": "a unit is a matter of taste",
+   "caught_at": [
+    "Q4"
+   ]
+  },
+  {
+   "believes": "the mean is a fair filling for every gap",
+   "caught_at": [
+    "Q6(a)",
+    "Q8"
+   ]
+  },
+  {
+   "believes": "deleting whole lines is the safe way",
+   "caught_at": [
+    "Q6(c)"
+   ]
+  },
+  {
+   "believes": "a value that nobody expected is a mistake",
+   "caught_at": [
+    "Q9",
+    "Q11(d)"
+   ]
+  }
+ ],
+ "settings": [
+  "times of the night in the log of the block, each written in somebody's own way",
+  "two pairs of lines in the log, and a program that asks whether to delete",
+  "two known sounds of the ceiling, brought to one scale in two ways",
+  "one new sound against two known ones, with the gap in seconds, in milliseconds and on one scale",
+  "four steps for cleaning a log, in an order that a gecko has changed",
+  "one filled number for floor 12 and for floor 9, and a friend who would rather delete whole lines",
+  "a ukulele group that asks its ten members in which town they live",
+  "a climbing hall that sends five old ropes by post, one of them not weighed",
+  "very low ozone over Antarctica in October 1983, and a program that marks low values",
+  "the T-scores of the Primary School Leaving Examination until 2020",
+  "blood sugar that people measure at home and send in by phone, in two units",
+  "a check for new lines of the log, with limits for time, knocks and gap",
+  "a grandfather who is 80 by the old way of counting and 78 by his identity card",
+  "two answers about people who leave the question about their income empty"
+ ],
+ "built_on_the_site": "Lesson A4.2.1 on the site cleans the list of a coding camp (an age of 150, Yes and yes and Y, one child twice) and scales the heights of students. The flat leaves those behind. Here nine lines come from all over one block, each repair is asked what it costs, the order of the steps is changed, and a gap is written in two units.",
+ "facts": [
+  {
+   "claim": "A program of a NASA satellite marked ozone under 180 units over Antarctica, because nobody had measured less than 200 before 1983; the values were left out of the sums and not deleted; the South Pole station reported about 300 for October 1983 and later found that its instrument had been read wrongly; the loss was published in May 1985 by British researchers, and the satellite's view of it in 1986.",
+   "source": "RealClimate: What did NASA know? and when did they know it?, December 2017",
+   "seen_at": "2027-01-02",
+   "url": "https://www.realclimate.org/index.php/archives/2017/12/what-did-nasa-know-and-when-did-they-know-it"
+  },
+  {
+   "claim": "T-scores said how well pupils had done relative to the others; since 2021 the Achievement Levels say how well they have done relative to what was to be learned.",
+   "source": "Ministry of Education, Singapore: Changing the PSLE scoring system",
+   "seen_at": "2027-01-02",
+   "url": "https://www.moe.gov.sg/psle-fsbb/psle/changing-psle-scoring-system"
+  },
+  {
+   "claim": "T = 50 + 10 × (mark − mean) ÷ standard deviation, for one subject.",
+   "source": "T-Score, slides for parents (SlideShare)",
+   "seen_at": "2027-01-02",
+   "url": "https://www.slideshare.net/slideshow/tscore/7271425"
+  },
+  {
+   "claim": "In the old way of counting a baby is one at birth, and everybody gets one year older at Lunar New Year, so the number is up to two years higher.",
+   "source": "South China Morning Post, 8 October 2026",
+   "seen_at": "2027-01-02",
+   "url": "https://www.scmp.com/news/people-culture/trending-china/article/3370216/why-traditional-chinese-practice-nominal-age-makes-people-2-years-older"
+  }
+ ]
+}

@@ -139,7 +139,8 @@
 // floor-words: the words that this booklet uses and the estate's list does not have
 // code: false for a booklet that prints no code: three tags and the worked example are then told without it
 // keep: what the room "Die die must know" says about the number of its facts, for a booklet with a flat that has more than three
-#let guide-page(block-id, floor-words: (), code: true, keep: [Three at most.]) = [
+// like and moves: what the worked example does and what "Translate" moves between, for a block where the words for code or for no code do not fit
+#let guide-page(block-id, floor-words: (), code: true, keep: [Three at most.], like: none, moves: none) = [
 #let c = blocks.at(block-id)
 #let play = at-play(block-id)
 #let unit-word = if play { "unit" } else { "flat" }
@@ -172,7 +173,7 @@
   block(width: 100%, stroke: 2pt + ink, radius: 1pt, clip: true, table(columns: (1fr,) * 4, rows: (14.4mm,) * 4, stroke: 0.6pt + ink, inset: 0pt, align: left + top,
     room(1, [After this #unit-word], [you can ...], [Tick each line at the end.]),
     room(2, [Agak-agak], [guess first], [Two minutes, no marks.]),
-    table.cell(colspan: 2, room(3, [Like this], [a worked example], if code [First in pictures, then in code, with the steps numbered.] else if play [First as a story, then made exact, step by step.] else [First as a game, then as a computer does it, step by step.])),
+    table.cell(colspan: 2, room(3, [Like this], [a worked example], if like != none { like } else if code [First in pictures, then in code, with the steps numbered.] else if play [First as a story, then made exact, step by step.] else [First as a game, then as a computer does it, step by step.])),
     room(4, [Die die must know], [the facts to keep], keep),
     table.cell(colspan: 2, fill: c.tint, room(5, [Same same but different], [the stairs: four landings of questions], [The biggest room. Most of your time goes here.])),
     room(6, [Jio a friend], [set your own question], [Swap books and mark.]),
@@ -218,7 +219,7 @@
         ("Compare", [put two things side by side]),
         ("Sabo", [break it on purpose, then say why it broke]),
         ("Zhng it", if code [change working code so that it does more] else [change what works so that it does more]),
-        ("Translate", if code [move between Python, Java and pictures] else [move between words, pictures and tables]),
+        ("Translate", if moves != none { moves } else if code [move between Python, Java and pictures] else [move between words, pictures and tables]),
         ("Gostan", [work backwards from the answer]),
         ("Why like that?", [give the reason]),
         ("Can or not?", [decide, and defend your decision]),
@@ -264,20 +265,34 @@
   let w(term, meaning) = [*#term* #h(3pt) #meaning]
   // the words of the estate, and after them the words that this booklet uses: in the order of the alphabet, down each column
   let words = (
-    ("agak-agak", [a rough guess (Malay)]), ("cai png", [rice with dishes you pick]), ("catch no ball", [did not understand]),
-    ("chop", [a rubber stamp]), ("die die", [no matter what]), ("double confirm", [check it twice]),
+    ("agak-agak", [a rough guess (Malay)]), ("chop", [a rubber stamp]), ("die die", [no matter what]), ("double confirm", [check it twice]),
     ("gostan", [to reverse (from "go astern")]), ("jio", [to invite (Hokkien)]), ("kiasu", [afraid to lose out (Hokkien)]),
     ("last time", [in the past]), ("lobang", [a good tip (Malay for "hole")]), ("relak one corner", [take it easy for a while]),
     ("sabo", [to set someone up (from "sabotage")]), ("same same but different", [alike, with a twist]), ("zhng", [to upgrade (Hokkien)]),
     ..floor-words,
-  ).sorted(key: x => x.at(0))
-  let rows = calc.ceil(words.len() / 3)
-  // with the words of a booklet there are more rows, so the rows sit a little closer: the page holds eight, which is 24 words
+  ).sorted(key: x => lower(x.at(0)))
+  // the words of a booklet make more rows, so the rows sit a little closer: the page holds eight, which is 24 words
   let more = floor-words.len() > 0
-  let cells = range(rows).map(r => range(3).map(k => { let i = k * rows + r; if i < words.len() { w(..words.at(i)) } else { [] } }))
-  // each column is as wide as its longest line, and what is left of the width is shared out between them
   layout(size => {
-    let widths = range(3).map(k => calc.max(..cells.map(row => measure(row.at(k)).width)))
+    let lines = words.map(x => w(..x))
+    let long = lines.map(x => measure(x).width)
+    let longest(from, to) = if from < to { calc.max(..long.slice(from, to)) } else { 0pt }
+    // three columns as even as their longest lines allow: the first cut that leaves room between them, and else a row more
+    let n = lines.len()
+    let least = calc.ceil(n / 3)
+    let cut = none
+    for rows in range(least, calc.max(least, 8) + 1) {
+      for a in range(rows, calc.max(rows - 3, 0), step: -1) {
+        for b in range(rows, calc.max(rows - 3, 0), step: -1) {
+          if cut == none and n - a - b >= 1 and n - a - b <= rows and size.width - longest(0, a) - longest(a, a + b) - longest(a + b, n) >= 4mm { cut = (a, b, rows) }
+        }
+      }
+    }
+    let (a, b, rows) = if cut == none { (least, least, least) } else { cut }
+    let ends = ((0, a), (a, calc.min(a + b, n)), (calc.min(a + b, n), n))
+    let cells = range(rows).map(r => ends.map(e => if e.at(0) + r < e.at(1) { lines.at(e.at(0) + r) } else { [] }))
+    // each column is as wide as its longest line, and what is left of the width is shared out between them
+    let widths = ends.map(e => longest(..e))
     let left = (size.width - widths.sum()) / 2
     grid(columns: if left >= 2mm { widths.map(x => x + 0.1pt) } else { widths.map(x => x / 1mm * 1fr) }, column-gutter: if left >= 2mm { calc.min(left - 0.2pt, 9mm) } else { 3mm },
       row-gutter: if rows > 7 { 1.5mm } else if more { 1.75mm } else { 1.9mm },

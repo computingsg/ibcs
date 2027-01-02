@@ -1,0 +1,294 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A4.3.1",
+ "door": "A4-0301",
+ "title": "Linear regression",
+ "level": "HL",
+ "kind": "procedure",
+ "has_code": false,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": [
+  "A4.1.1",
+  "A4.2.1"
+ ],
+ "goals": [
+  "read the slope and the intercept of a line as sentences about its case",
+  "work out predictions, errors and R² for five points by hand",
+  "say what one wrong point does to a line, and how one would notice it",
+  "say where a line stops being true, and what R² does not tell"
+ ],
+ "can": [
+  "read a slope and an intercept as sentences",
+  "work out errors and R² for five points",
+  "find a point that bends the line",
+  "say where a line stops being true"
+ ],
+ "shown_as": [
+  "dots with a line",
+  "table of errors",
+  "formula",
+  "words"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "a line by hand, beside the computer's",
+   "keeps": "the same five nights",
+   "tag": "another line",
+   "marks": 5,
+   "setting": "a line with a ruler through three of the five dots"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Translate",
+   "dial": "three homes, three lines",
+   "keeps": "the nights and the water",
+   "tag": "two numbers of a line",
+   "marks": 4,
+   "setting": "three boxes in three homes, and a fridge that knocks as well"
+  },
+  {
+   "q": 3,
+   "landing": 1,
+   "form": "Can or not?",
+   "dial": "four sentences about one number",
+   "keeps": "the line and its R²",
+   "tag": "what R² says",
+   "marks": 4,
+   "setting": "four sentences about the R² of the five nights"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "50 too many, at the edge or in the middle",
+   "keeps": "the other four nights",
+   "tag": "one wrong point",
+   "marks": 5,
+   "bug": true,
+   "setting": "one number typed wrongly, on the last night or on the night in the middle"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Like that also can?",
+   "dial": "litres in place of flats",
+   "keeps": "the same five nights",
+   "tag": "another unit",
+   "marks": 4,
+   "setting": "30 litres for each flat, and the same nights once more"
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "no flat at all, and 40 flats",
+   "keeps": "the computer's line",
+   "tag": "outside the points",
+   "marks": 4,
+   "setting": "a night on which the water is turned off for a repair, and one after a football final"
+  },
+  {
+   "q": 7,
+   "landing": 3,
+   "form": "Gostan",
+   "dial": "backwards: from two heights to a line",
+   "keeps": "one straight line",
+   "tag": "from points to the line",
+   "marks": 5,
+   "setting": "plastic chairs in piles, and the door of a store room"
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Trace",
+   "dial": "a line that falls",
+   "keeps": "every step, from line to R²",
+   "tag": "all the steps",
+   "marks": 5,
+   "setting": "a bar of soap, weighed at the end of each week"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Why like that?",
+   "dial": "the shape of the dots",
+   "keeps": "a line and its R²",
+   "tag": "a pattern in the errors",
+   "marks": 5,
+   "setting": "a driving school's rule of thumb for braking, and a poster"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Zhng it",
+   "dial": "one line, or two",
+   "keeps": "six rides",
+   "tag": "two kinds in one",
+   "marks": 4,
+   "setting": "an old and a new lift of an office tower, timed with a stopwatch"
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "everything, for a bone and a height",
+   "keeps": "nothing: this is the exam",
+   "tag": "exam style",
+   "marks": 12,
+   "setting": "a thigh bone from an old grave, and how tall its owner was"
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 2,
+   "setting": "how often somebody wakes up in a room of 18, 21, 24, 27 and 30 degrees"
+  },
+  {
+   "door": 5,
+   "form": "Can or not?",
+   "marks": 2,
+   "setting": "a notice that asks for showers before midnight"
+  },
+  {
+   "door": 7,
+   "form": "Predict",
+   "marks": 3,
+   "setting": "the heights of parents and of their grown children, measured in the 1880s"
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.3.3",
+   "as": "Loops",
+   "marks": 1
+  },
+  {
+   "from": "A3.3.4",
+   "as": "Aggregate functions",
+   "marks": 1
+  },
+  {
+   "from": "B2.1.1",
+   "as": "Variables and data types",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "the best line goes through the most dots",
+   "caught_at": [
+    "Q1(d)"
+   ]
+  },
+  {
+   "believes": "errors that add up to 0 belong to a good line",
+   "caught_at": [
+    "Q1(c)"
+   ]
+  },
+  {
+   "believes": "R² = 0.9 means right nine times out of ten",
+   "caught_at": [
+    "Q3(a)"
+   ]
+  },
+  {
+   "believes": "a line says what makes the knocks",
+   "caught_at": [
+    "Q3(c)"
+   ]
+  },
+  {
+   "believes": "the line with the higher R² is the one to trust",
+   "caught_at": [
+    "Q4(d)",
+    "Q9(d)"
+   ]
+  },
+  {
+   "believes": "a small slope means a small influence",
+   "caught_at": [
+    "Q5(b)"
+   ]
+  },
+  {
+   "believes": "a line that falls is a weak line",
+   "caught_at": [
+    "Q8(b)"
+   ]
+  },
+  {
+   "believes": "a line goes on for ever",
+   "caught_at": [
+    "Q6(c)",
+    "Q8(c)"
+   ]
+  },
+  {
+   "believes": "an intercept always says something about the case",
+   "caught_at": [
+    "Q7(d)",
+    "Q11(d)"
+   ]
+  },
+  {
+   "believes": "one line fits everybody, whoever was measured",
+   "caught_at": [
+    "Q10(a)",
+    "Q11(f)"
+   ]
+  }
+ ],
+ "settings": [
+  "five nights in the block: how many flats use water between twelve and one, and how often it knocks",
+  "a line with a ruler through three of the five dots",
+  "three boxes in three homes, and a fridge that knocks as well",
+  "four sentences about the R² of the five nights",
+  "one number typed wrongly, on the last night or on the night in the middle",
+  "30 litres for each flat, and the same nights once more",
+  "a night on which the water is turned off for a repair, and one after a football final",
+  "plastic chairs in piles, and the door of a store room",
+  "a bar of soap, weighed at the end of each week",
+  "a driving school's rule of thumb for braking, and a poster",
+  "an old and a new lift of an office tower, timed with a stopwatch",
+  "a thigh bone from an old grave, and how tall its owner was",
+  "how often somebody wakes up in a room of 18, 21, 24, 27 and 30 degrees",
+  "a notice that asks for showers before midnight",
+  "the heights of parents and of their grown children, measured in the 1880s",
+  "a duel with a ruler: who lays the better line through five dots"
+ ],
+ "built_on_the_site": "Lesson A4.3.1 on the site lets the learner drag points and watch the line, its slope, its intercept and R², and then predict the cups of a bubble tea shop. The flat leaves that shop behind and does by hand what the lab does by itself. It begins with five nights and the flats that used water, and finds out what 'best' means: a line with a ruler goes through three dots, the computer's through one. Then one number is typed wrongly, once at the edge and once in the middle, the same nights are counted in litres, and the water is turned off. Chairs in a pile, a bar of soap, braking cars, two lifts and a bone from an old grave show an intercept that means nothing, a line that falls below zero, errors with a pattern, two kinds of things in one line, and people who were never measured. It repeats none of the site's activities.",
+ "facts": [
+  {
+   "claim": "In the first phase some 300,000 smart water meters go to homes and firms. They send their readings once a day, and a household sees its use by month, day and hour. What a neighbour uses is not shown to anybody else: the book lets the water company tell only how many flats.",
+   "source": "PUB, Singapore's water agency",
+   "seen_at": "2027-01-02",
+   "url": "https://pub.gov.sg/Public/KeyInitiatives/Smart-Water-Meter"
+  },
+  {
+   "claim": "A paper of 1886 on the heights of about 930 grown children of 205 families found that children of tall parents were on average two thirds as far from the middle as their parents, and called this regression.",
+   "source": "University of York, history of statistics, with the text of the paper",
+   "seen_at": "2027-01-02",
+   "url": "https://www.york.ac.uk/depts/maths/histstat/galton_reg.htm"
+  },
+  {
+   "claim": "Height can be estimated from the length of the thigh bone with a line. Such lines hold for the people from whom they were made: well-known ones come from American soldiers, and very short men are missing among them. In one newer set the correlation was 0.82 for men and 0.77 for women.",
+   "source": "Article at the National Library of Medicine, PMC10213042",
+   "seen_at": "2027-01-02",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10213042"
+  },
+  {
+   "claim": "A rule of thumb for the braking distance in metres: the speed in km/h divided by 10, multiplied by itself. At 100 km/h that gives 100 metres, and half of it in an emergency stop.",
+   "source": "TÜV Nord, stopping and braking distances",
+   "seen_at": "2027-01-02",
+   "url": "https://www.tuev-nord.de/en/knowledge/advice-and-tips-mobility/calculate-stopping-and-braking-distances/"
+  }
+ ]
+}

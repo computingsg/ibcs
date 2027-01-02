@@ -1,0 +1,771 @@
+{
+ "line": {
+  "boxes": {
+   "Collector": {
+    "at": [
+     0,
+     0
+    ],
+    "fields": [
+     "_collector_id",
+     "called",
+     "block"
+    ]
+   },
+   "Copy": {
+    "at": [
+     74,
+     0
+    ],
+    "fields": [
+     "_copy_id",
+     "card_no*",
+     "owner*",
+     "state"
+    ]
+   }
+  },
+  "links": [
+   {
+    "a": "Collector",
+    "b": "Copy",
+    "at-a": "one",
+    "at-b": "none-many",
+    "say": "owns"
+   }
+  ]
+ },
+ "signs": [
+  {
+   "words": "one and only one",
+   "line": {
+    "boxes": {
+     "Collector": {
+      "at": [
+       0,
+       0
+      ]
+     },
+     "Copy": {
+      "at": [
+       33,
+       0
+      ]
+     }
+    },
+    "links": [
+     {
+      "a": "Collector",
+      "b": "Copy",
+      "at-a": null,
+      "at-b": "one"
+     }
+    ]
+   }
+  },
+  {
+   "words": "none or one",
+   "line": {
+    "boxes": {
+     "Collector": {
+      "at": [
+       0,
+       0
+      ]
+     },
+     "Copy": {
+      "at": [
+       33,
+       0
+      ]
+     }
+    },
+    "links": [
+     {
+      "a": "Collector",
+      "b": "Copy",
+      "at-a": null,
+      "at-b": "none-one"
+     }
+    ]
+   }
+  },
+  {
+   "words": "one or many",
+   "line": {
+    "boxes": {
+     "Collector": {
+      "at": [
+       0,
+       0
+      ]
+     },
+     "Copy": {
+      "at": [
+       33,
+       0
+      ]
+     }
+    },
+    "links": [
+     {
+      "a": "Collector",
+      "b": "Copy",
+      "at-a": null,
+      "at-b": "many"
+     }
+    ]
+   }
+  },
+  {
+   "words": "none or many",
+   "line": {
+    "boxes": {
+     "Collector": {
+      "at": [
+       0,
+       0
+      ]
+     },
+     "Copy": {
+      "at": [
+       33,
+       0
+      ]
+     }
+    },
+    "links": [
+     {
+      "a": "Collector",
+      "b": "Copy",
+      "at-a": null,
+      "at-b": "none-many"
+     }
+    ]
+   }
+  }
+ ],
+ "turn": {
+  "boxes": {
+   "Series": {
+    "at": [
+     0,
+     0
+    ]
+   },
+   "Card": {
+    "at": [
+     52,
+     0
+    ]
+   }
+  },
+  "links": [
+   {
+    "a": "Series",
+    "b": "Card",
+    "at-a": "one",
+    "say": "has"
+   }
+  ],
+  "ask": [
+   "l1b"
+  ]
+ },
+ "book": {
+  "boxes": {
+   "Series": {
+    "at": [
+     0,
+     0
+    ],
+    "fields": [
+     "_series",
+     "border"
+    ]
+   },
+   "Card": {
+    "at": [
+     46,
+     0
+    ],
+    "fields": [
+     "_card_no",
+     "title",
+     "series*",
+     "print_run"
+    ]
+   },
+   "Copy": {
+    "at": [
+     99,
+     -8
+    ],
+    "fields": [
+     "_copy_id",
+     "card_no*",
+     "owner*",
+     "state"
+    ]
+   },
+   "Collector": {
+    "at": [
+     153,
+     0
+    ],
+    "fields": [
+     "_collector_id",
+     "called",
+     "block"
+    ]
+   },
+   "Want": {
+    "at": [
+     99,
+     22
+    ],
+    "fields": [
+     "_collector_id*",
+     "_card_no*"
+    ]
+   }
+  },
+  "links": [
+   {
+    "a": "Series",
+    "b": "Card",
+    "at-a": "one",
+    "at-b": "none-many"
+   },
+   {
+    "a": "Card",
+    "b": "Copy",
+    "at-a": "one",
+    "at-b": "none-many"
+   },
+   {
+    "a": "Collector",
+    "b": "Copy",
+    "at-a": "one",
+    "at-b": "none-many"
+   },
+   {
+    "a": "Collector",
+    "b": "Want",
+    "at-a": "one",
+    "at-b": "none-many"
+   },
+   {
+    "a": "Card",
+    "b": "Want",
+    "at-a": "one",
+    "at-b": "none-many"
+   }
+  ]
+ },
+ "q1": [
+  [
+   "One card has",
+   "copies."
+  ],
+  [
+   "One copy is of",
+   "card."
+  ],
+  [
+   "One wish belongs to",
+   "collector."
+  ],
+  [
+   "One collector has",
+   "wishes."
+  ]
+ ],
+ "q2": [
+  "Each series has two cards.",
+  "Each copy has one owner.",
+  "Each card has at least one copy in the book.",
+  "Nobody has more than three copies.",
+  "Each wish names one card."
+ ],
+ "q3": [
+  "Today she has no copy and wants two cards.",
+  "On Saturday she gets one, and crosses out this wish."
+ ],
+ "q4": {
+  "boxes": {
+   "Artist": {
+    "at": [
+     0,
+     0
+    ],
+    "fields": [
+     "_artist_id",
+     "called"
+    ]
+   },
+   "Card": {
+    "at": [
+     58,
+     0
+    ],
+    "fields": [
+     "_card_no",
+     "title",
+     "series*",
+     "print_run",
+     "artist_id*"
+    ]
+   },
+   "Story": {
+    "at": [
+     116,
+     0
+    ],
+    "fields": [
+     "_story_id",
+     "card_no*",
+     "told"
+    ]
+   }
+  },
+  "links": [
+   {
+    "a": "Artist",
+    "b": "Card",
+    "say": "drew"
+   },
+   {
+    "a": "Card",
+    "b": "Story",
+    "say": "has"
+   }
+  ],
+  "ask": [
+   "l1a",
+   "l1b",
+   "l2a",
+   "l2b"
+  ]
+ },
+ "q5": {
+  "boxes": {
+   "Collector": {
+    "at": [
+     0,
+     0
+    ]
+   },
+   "Copy": {
+    "at": [
+     60,
+     0
+    ]
+   }
+  },
+  "links": [
+   {
+    "a": "Collector",
+    "b": "Copy",
+    "at-a": "none-many",
+    "at-b": "one",
+    "say": "owns"
+   }
+  ]
+ },
+ "q6": {
+  "boxes": {
+   "Collector": {
+    "at": [
+     0,
+     0
+    ]
+   },
+   "Album": {
+    "at": [
+     46,
+     0
+    ]
+   },
+   "Page": {
+    "at": [
+     90,
+     0
+    ]
+   },
+   "Copy": {
+    "at": [
+     136,
+     0
+    ]
+   }
+  },
+  "links": [
+   {
+    "a": "Collector",
+    "b": "Album",
+    "at-a": "one",
+    "at-b": "none-many",
+    "say": "keeps"
+   },
+   {
+    "a": "Album",
+    "b": "Page",
+    "at-a": "one",
+    "at-b": "many",
+    "say": "has"
+   },
+   {
+    "a": "Page",
+    "b": "Copy",
+    "at-a": "none-one",
+    "at-b": "none-many",
+    "say": "shows"
+   }
+  ]
+ },
+ "can_it_be": [
+  "an album without a page",
+  "a page without a copy",
+  "a copy on two pages",
+  "a copy on no page",
+  "an album that two collectors keep together"
+ ],
+ "q7": {
+  "boxes": {
+   "Word": {
+    "at": [
+     0,
+     0
+    ]
+   },
+   "Sign": {
+    "at": [
+     52,
+     0
+    ]
+   },
+   "Clip": {
+    "at": [
+     104,
+     0
+    ]
+   },
+   "Signer": {
+    "at": [
+     156,
+     0
+    ]
+   }
+  },
+  "links": [
+   {
+    "a": "Word",
+    "b": "Sign",
+    "at-a": "many",
+    "at-b": "many",
+    "say": "means"
+   },
+   {
+    "a": "Sign",
+    "b": "Clip",
+    "at-a": "one",
+    "at-b": "one",
+    "say": "is in"
+   },
+   {
+    "a": "Signer",
+    "b": "Clip",
+    "at-a": "one",
+    "at-b": "many",
+    "say": "signs"
+   }
+  ],
+  "style": "diamond"
+ },
+ "q7_empty": {
+  "boxes": {
+   "Word": {
+    "at": [
+     0,
+     0
+    ]
+   },
+   "Sign": {
+    "at": [
+     52,
+     0
+    ]
+   },
+   "Clip": {
+    "at": [
+     104,
+     0
+    ]
+   },
+   "Signer": {
+    "at": [
+     156,
+     0
+    ]
+   }
+  },
+  "links": [
+   {
+    "a": "Word",
+    "b": "Sign",
+    "say": "means"
+   },
+   {
+    "a": "Sign",
+    "b": "Clip",
+    "say": "is in"
+   },
+   {
+    "a": "Signer",
+    "b": "Clip",
+    "say": "signs"
+   }
+  ],
+  "ask": [
+   "l1a",
+   "l1b",
+   "l2a",
+   "l2b",
+   "l3a",
+   "l3b"
+  ]
+ },
+ "q8": {
+  "boxes": {
+   "Violin": {
+    "at": [
+     0,
+     0
+    ],
+    "fields": [
+     "_violin_id",
+     "made_in",
+     "player_id*"
+    ]
+   },
+   "Player": {
+    "at": [
+     62,
+     0
+    ],
+    "fields": [
+     "_player_id",
+     "called"
+    ]
+   }
+  },
+  "links": [
+   {
+    "a": "Player",
+    "b": "Violin",
+    "say": "plays"
+   }
+  ],
+  "ask": [
+   "l1a",
+   "l1b"
+  ]
+ },
+ "q9": {
+  "boxes": {
+   "Film": {
+    "at": [
+     0,
+     0
+    ],
+    "fields": [
+     "_film_id",
+     "title",
+     "year"
+    ]
+   },
+   "X": {
+    "at": [
+     60,
+     0
+    ],
+    "name": null,
+    "fields": [
+     null,
+     null,
+     null
+    ],
+    "w": 40
+   },
+   "Actor": {
+    "at": [
+     122,
+     0
+    ],
+    "fields": [
+     "_actor_id",
+     "called"
+    ]
+   }
+  },
+  "links": [
+   {
+    "a": "Film",
+    "b": "X"
+   },
+   {
+    "a": "Actor",
+    "b": "X"
+   }
+  ],
+  "ask": [
+   "l1a",
+   "l1b",
+   "l2a",
+   "l2b",
+   "X",
+   "X.keys"
+  ]
+ },
+ "q10": {
+  "boxes": {
+   "Job": {
+    "at": [
+     0,
+     0
+    ],
+    "fields": [
+     "_job_id",
+     "pages",
+     "from_lang*",
+     "into_lang*"
+    ]
+   },
+   "Language": {
+    "at": [
+     70,
+     0
+    ],
+    "fields": [
+     "_lang",
+     "family"
+    ]
+   }
+  },
+  "links": [
+   {
+    "a": "Language",
+    "b": "Job",
+    "at-a": "one",
+    "at-b": "none-many",
+    "say": "from",
+    "slide-a": -5,
+    "slide-b": -5
+   },
+   {
+    "a": "Language",
+    "b": "Job",
+    "at-a": "one",
+    "at-b": "none-many",
+    "say": "into",
+    "slide-a": 5,
+    "slide-b": 5
+   }
+  ]
+ },
+ "needs": {
+  "name": "Needs",
+  "cols": [
+   "_job_id*",
+   "_lang*",
+   "side"
+  ]
+ },
+ "q11": {
+  "boxes": {
+   "Trench": {
+    "at": [
+     0,
+     0
+    ]
+   },
+   "Find": {
+    "at": [
+     60,
+     0
+    ]
+   },
+   "Photo": {
+    "at": [
+     120,
+     0
+    ]
+   },
+   "Digger": {
+    "at": [
+     60,
+     27
+    ]
+   }
+  },
+  "links": []
+ },
+ "door6": {
+  "boxes": {
+   "Voter": {
+    "at": [
+     0,
+     0
+    ]
+   },
+   "Address": {
+    "at": [
+     56,
+     0
+    ]
+   }
+  },
+  "links": [
+   {
+    "a": "Voter",
+    "b": "Address",
+    "at-a": "many",
+    "at-b": "one",
+    "say": "lives at"
+   }
+  ]
+ },
+ "door7": {
+  "boxes": {
+   "Person": {
+    "at": [
+     0,
+     0
+    ]
+   },
+   "Number": {
+    "at": [
+     48,
+     0
+    ]
+   }
+  },
+  "links": [
+   {
+    "a": "Person",
+    "b": "Number",
+    "say": "uses"
+   }
+  ],
+  "ask": [
+   "l1a",
+   "l1b"
+  ]
+ },
+ "want": {
+  "rows": 7,
+  "people": 6,
+  "cards": 8
+ }
+}

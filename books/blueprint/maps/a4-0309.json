@@ -1,0 +1,261 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A4.3.9",
+ "door": "A4-0309",
+ "title": "Convolutional neural networks",
+ "level": "HL",
+ "kind": "system",
+ "has_code": false,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": [
+  "A4.3.8",
+  "A1.2.2"
+ ],
+ "goals": [
+  "work out a feature map by hand, and say what a filter finds",
+  "follow a picture through filter, ReLU and pooling",
+  "say what a larger step, a larger filter and more layers change",
+  "say what each layer does on the way from dots to lines to shapes",
+  "say which data suit it, and what a high number at the end means"
+ ],
+ "can": [
+  "slide a filter over a small picture",
+  "say what pooling keeps and what it drops",
+  "name the layers and what they do",
+  "say what a larger step saves and costs"
+ ],
+ "shown_as": [
+  "picture made of dots",
+  "filter and feature map",
+  "table of stations",
+  "words"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "the filter, turned",
+   "keeps": "a knock and a hum",
+   "marks": 5,
+   "setting": "a knock and a hum under two filters"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "more lines in one picture",
+   "keeps": "the upright filter",
+   "marks": 6,
+   "setting": "two knocks and the hum in half a second"
+  },
+  {
+   "q": 3,
+   "landing": 1,
+   "form": "Predict",
+   "dial": "the place of the line",
+   "keeps": "filter, ReLU, pooling",
+   "marks": 4,
+   "setting": "one knock that comes a little earlier or later"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "rows and columns change places",
+   "keeps": "both filters",
+   "marks": 4,
+   "bug": true,
+   "setting": "a picture of a sound that lies on its side"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Why like that?",
+   "dial": "two steps at a time",
+   "keeps": "one filter, one knock",
+   "marks": 5,
+   "setting": "a box that saves battery and misses knocks"
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Gostan",
+   "dial": "from the map back to the picture",
+   "keeps": "the upright filter",
+   "marks": 4,
+   "setting": "two maps and the pictures that they came from"
+  },
+  {
+   "q": 7,
+   "landing": 3,
+   "form": "Like that also can?",
+   "dial": "two small filters for a large one",
+   "keeps": "one photo, one job",
+   "marks": 4,
+   "setting": "two teams that look for dark spots on the Sun"
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Translate",
+   "dial": "from plain words to names",
+   "keeps": "one photo, seven stations",
+   "marks": 6,
+   "setting": "an app that reads sheet music from a photo"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Can or not?",
+   "dial": "five kinds of data",
+   "keeps": "a filter adds up neighbours",
+   "marks": 5,
+   "setting": "ships from the air, pupils' data, a heart, words by the alphabet and the sea bed"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Zhng it",
+   "dial": "the step, and the number of layers",
+   "keeps": "one piece of a photo",
+   "marks": 5,
+   "setting": "thin broken wires in the steel rope of a cable car"
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "the case: what lies ahead",
+   "keeps": "nothing: this is the exam",
+   "marks": 12,
+   "setting": "an app that films raised bars and bumps in the ground"
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Zhng it",
+   "dial": "a line twice as wide",
+   "marks": 3,
+   "setting": "a builder whose lines are two dots wide"
+  },
+  {
+   "door": 3,
+   "form": "Predict",
+   "dial": "a line at the very edge",
+   "marks": 3,
+   "setting": "a tester who always begins at the edge"
+  },
+  {
+   "door": 4,
+   "form": "Why like that?",
+   "dial": "an answer that is too sure",
+   "marks": 3,
+   "setting": "an app that names knots, and a plate of noodles"
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.2.2",
+   "as": "Images in binary",
+   "marks": 1
+  },
+  {
+   "from": "B2.2.2",
+   "as": "Lists of lists",
+   "marks": 1
+  },
+  {
+   "from": "A1.1.8",
+   "as": "Compression",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "a filter sees the whole picture at once",
+   "caught_at": [
+    "worked example"
+   ]
+  },
+  {
+   "believes": "a filter finds lines in any direction",
+   "caught_at": [
+    "Q1(c)",
+    "Q4(b)"
+   ]
+  },
+  {
+   "believes": "a line that moves changes everything that follows",
+   "caught_at": [
+    "Q3(b)"
+   ]
+  },
+  {
+   "believes": "a larger step only saves work",
+   "caught_at": [
+    "Q5(c)",
+    "Q10(b)"
+   ]
+  },
+  {
+   "believes": "one filter tells all about a picture",
+   "caught_at": [
+    "Q6(b)",
+    "Q6(c)"
+   ]
+  },
+  {
+   "believes": "a bigger filter sees more, so it is better",
+   "caught_at": [
+    "Q7(c)"
+   ]
+  },
+  {
+   "believes": "such a network suits every kind of data",
+   "caught_at": [
+    "Q9"
+   ]
+  },
+  {
+   "believes": "a high number means that the answer is right",
+   "caught_at": [
+    "Q11(e)"
+   ]
+  }
+ ],
+ "settings": [
+  "half a second of sound as a picture, and a low hum behind the knocks",
+  "a knock and a hum under two filters",
+  "two knocks and the hum in half a second",
+  "one knock that comes a little earlier or later",
+  "a picture of a sound that lies on its side",
+  "a box that saves battery and misses knocks",
+  "two maps and the pictures that they came from",
+  "two teams that look for dark spots on the Sun",
+  "an app that reads sheet music from a photo",
+  "ships from the air, pupils' data, a heart, words by the alphabet and the sea bed",
+  "thin broken wires in the steel rope of a cable car",
+  "an app that films raised bars and bumps in the ground",
+  "a builder whose lines are two dots wide",
+  "a tester who always begins at the edge",
+  "an app that names knots, and a plate of noodles"
+ ],
+ "built_on_the_site": "Lesson A4.3.9 on the site finds a cat in a laundry basket, has a lab in which a filter slides over a photo, and lists the layers on cards. The flat leaves the cat behind. Half a second of sound becomes a picture of a few dots: a knock stands upright, a hum lies level. The learner slides the filter by hand, turns it, follows a picture through ReLU and pooling, moves the line by one column, lays the picture on its side, takes two steps at a time and loses a knock, and goes back from a map to its picture. Then two small filters stand against a large one, sheet music is explained without a technical word and translated, five kinds of data are tried, and a steel rope gets a better network. It repeats none of the site's activities.",
+ "facts": [
+  {
+   "claim": "In a picture of a sound time runs from left to right and pitch from the bottom to the top. A knock is an upright line, a hum a level one.",
+   "source": "ScienceInsights on how to read a spectrogram",
+   "seen_at": "2027-01-02",
+   "url": "https://scienceinsights.org/how-to-read-a-spectrogram-axes-scales-patterns/"
+  },
+  {
+   "claim": "On floors in stations, tiles with long bars show people who cannot see where to walk, and tiles with small round bumps warn them. They are laid in Singapore too.",
+   "source": "Wikipedia on tactile paving, and the Land Transport Authority of Singapore",
+   "seen_at": "2027-01-02",
+   "url": "https://en.wikipedia.org/wiki/Tactile_paving"
+  }
+ ]
+}

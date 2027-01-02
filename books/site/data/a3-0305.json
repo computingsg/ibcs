@@ -1,0 +1,1737 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A3.3.5",
+ "door": "A3-0305",
+ "block": "A3",
+ "floor": 3,
+ "flat": 5,
+ "title": "Database views",
+ "level": "HL",
+ "pages": 4,
+ "at": [
+  26,
+  29
+ ],
+ "goals": [
+  "write a view that gives a reader what they need, and no more",
+  "work out what a view and a kept answer show after a change",
+  "say which views can be changed, and which cannot",
+  "choose between asking anew and keeping the answer"
+ ],
+ "can": [
+  "write a view for one reader",
+  "say what a board shows",
+  "say which views can change",
+  "say when old is good enough"
+ ],
+ "marks": {
+  "stairs": 35,
+  "doors": 6,
+  "letters": 2,
+  "flat": 43
+ },
+ "next": "A3.3.6",
+ "agak": [
+  {
+   "say": "The screen and its board",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "the screen",
+       "o": [
+        "nothing",
+        "type two lines",
+        "start it again"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      },
+      {
+       "k": "pick",
+       "l": "lines that are stored",
+       "o": [
+        "none",
+        "five",
+        "six"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "The database keeps the question. Whenever the screen reads Board, it works the lines out again."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Copy 102 is lost",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "line",
+       "a": 1,
+       "t": [
+        {
+         "v": 3,
+         "say": "The line: in the example, the Uncle of Blk 23 gives a card away. Which line changes there?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "copies",
+       "a": 2,
+       "t": [
+        {
+         "v": 3,
+         "say": "The copies: the row of copy 102 is gone."
+        },
+        {
+         "v": 1,
+         "say": "The copies: how many did the board say before?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Line 3 is the Uncle of Blk 23, as the example shows. So the other Uncle has line 1, and two rows of Copy are left with owner 1."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 27,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The board after each of the four",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "1: the copies, line by line",
+         "a": [
+          "3",
+          "3",
+          "3",
+          "3",
+          "2"
+         ],
+         "t": [
+          {
+           "v": [
+            "2",
+            "4",
+            "3",
+            "3",
+            "2"
+           ],
+           "say": "1: how many copies does each of the two give, and how many does he or she get?"
+          },
+          {
+           "v": [
+            "2",
+            "3",
+            "3",
+            "3",
+            "2"
+           ],
+           "say": "1: how many copies does the Uncle get for his?"
+          },
+          {
+           "v": [
+            "4",
+            "2",
+            "3",
+            "3",
+            "2"
+           ],
+           "say": "1: how many copies does each of the two give, and how many does he or she get?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "2: the copies, line by line",
+         "a": [
+          "3",
+          "3",
+          "3",
+          "4",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "3",
+            "3",
+            "3",
+            "3",
+            "2"
+           ],
+           "say": "2: who had copy 112 before, and who has it now?"
+          },
+          {
+           "v": [
+            "3",
+            "3",
+            "3",
+            "4",
+            "2"
+           ],
+           "say": "2: whose copy was it before?"
+          },
+          {
+           "v": [
+            "3",
+            "3",
+            "3",
+            "3",
+            "1"
+           ],
+           "say": "2: who has it now?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "3: the copies, line by line",
+         "a": [
+          "3",
+          "3",
+          "3",
+          "3",
+          "2"
+         ],
+         "t": [
+          {
+           "v": [
+            "3",
+            "3",
+            "3",
+            "28",
+            "2"
+           ],
+           "say": "3: which column did you change? Look for it in the question of Board."
+          },
+          {
+           "v": [
+            "3",
+            "3",
+            "3",
+            "2"
+           ],
+           "say": "3: how many copies does Kakak have after she has moved?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "4: the copies, line by line",
+         "a": [
+          "3",
+          "3",
+          "3",
+          "3",
+          "2"
+         ],
+         "t": [
+          {
+           "v": [
+            "3",
+            "3",
+            "3",
+            "3",
+            "2",
+            "0"
+           ],
+           "say": "4: JOIN puts each person beside their copies. What is there to put beside Nenek?"
+          },
+          {
+           "v": [
+            "3",
+            "3",
+            "3",
+            "3",
+            "2",
+            "1"
+           ],
+           "say": "4: how many copies does Nenek have?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "cols": [
+          {
+           "id": "collector_id"
+          },
+          {
+           "id": "called"
+          },
+          {
+           "id": "copies"
+          }
+         ],
+         "rows": [
+          [
+           1,
+           "Uncle",
+           3
+          ],
+          [
+           2,
+           "Auntie",
+           3
+          ],
+          [
+           3,
+           "Uncle",
+           3
+          ],
+          [
+           4,
+           "Kakak",
+           4
+          ],
+          [
+           5,
+           "Ah Boy",
+           1
+          ]
+         ],
+         "keys": false,
+         "size": 8,
+         "name": "Board",
+         "sub": "after the second",
+         "p": "table",
+         "on": [
+          "r4",
+          "r5"
+         ],
+         "cap": "The only board that looks different"
+        }
+       ]
+      }
+     ],
+     "why": "**1.** Each of the two gives one copy and gets one. **2.** Kakak has one copy more, and Ah Boy has one less. **3.** The question does not ask for the block. **4.** JOIN finds no row of Copy to put beside her.",
+     "rule": "Write the copies of all lines from the top. At 19:00 they are 3 3 3 3 2, and if nobody can notice anything, they are the same again."
+    }
+   ],
+   "tag": "four things happen at the tables",
+   "keeps": "the view Board"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 5,
+   "page": 27,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "His line at the four times",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "screen A",
+         "a": [
+          "3",
+          "2",
+          "2",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "3",
+            "3",
+            "2",
+            "2"
+           ],
+           "say": "Screen A: does it wait for a refresh?"
+          },
+          {
+           "v": [
+            "3",
+            "2",
+            "1",
+            "1"
+           ],
+           "say": "Screen A: at what time does he give the second one away?"
+          },
+          {
+           "v": [
+            "3",
+            "3",
+            "2",
+            "1"
+           ],
+           "say": "Screen A: at what time does he give the first one away?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "screen B",
+         "a": [
+          "3",
+          "3",
+          "2",
+          "2"
+         ],
+         "t": [
+          {
+           "v": [
+            "3",
+            "2",
+            "2",
+            "1"
+           ],
+           "say": "Screen B: when was the answer worked out that it shows?"
+          },
+          {
+           "v": [
+            "3",
+            "3",
+            "3",
+            "3"
+           ],
+           "say": "Screen B: what happens at 20:00?"
+          },
+          {
+           "v": [
+            "3",
+            "3",
+            "2",
+            "1"
+           ],
+           "say": "Screen B: when is the next refresh after 20:40?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "Write the four numbers from left to right.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "An old number on screen B",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "minutes",
+         "a": 60,
+         "t": [
+          {
+           "v": 40,
+           "say": "That is one stretch. Does screen B know at once what happens at 20:40?"
+          },
+          {
+           "v": 20,
+           "say": "That is one stretch. What does screen B show at 19:30?"
+          },
+          {
+           "v": 80,
+           "say": "From when to when is the number of 19:00 wrong?"
+          },
+          {
+           "v": 120,
+           "say": "From 19:00 to 19:20 the number is right."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "From 19:20 to 20:00, and from 20:40 to 21:00: 40 + 20.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Rows that are read",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "screen A",
+         "a": 14400,
+         "t": [
+          {
+           "v": 720,
+           "say": "Screen A: that is how often it asks. How many rows are read each time?"
+          },
+          {
+           "v": 7200,
+           "say": "Screen A: for how many hours does it ask?"
+          },
+          {
+           "v": 4320,
+           "say": "Screen A: 14 rows are missing each time."
+          },
+          {
+           "v": 10080,
+           "say": "Screen A: 6 rows are missing each time."
+          },
+          {
+           "v": 240,
+           "say": "Screen A: six times a minute. How many minutes are two hours?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "screen B",
+         "a": 40,
+         "t": [
+          {
+           "v": 20,
+           "say": "Screen B: that is one refresh."
+          },
+          {
+           "v": 2,
+           "say": "Screen B: that is the number of refreshes. How many rows are read each time?"
+          },
+          {
+           "v": 28,
+           "say": "Screen B: 6 rows are missing each time."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "6 + 14 = 20 rows each time. Screen A asks 720 times, and screen B has two refreshes. With an index the database would look at fewer rows, for both screens.",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "asked anew, or kept",
+   "keeps": "one line of the board"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 27,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The line that is refused",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the line",
+         "o": [
+          "1",
+          "2",
+          "3",
+          "4"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which row of Copy is meant? Can the database find it?"
+          },
+          {
+           "v": 1,
+           "say": "Which row of Copy is meant? Can the database find it?"
+          },
+          {
+           "v": 3,
+           "say": "Which row of Copy is meant? Can the database find it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "because",
+         "o": [
+          "Board has too many lines",
+          "the number is counted",
+          "nobody has four copies",
+          "Board has no key"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Would it work with one line?"
+          },
+          {
+           "v": 2,
+           "say": "Somebody may have four copies tomorrow. In which table would you have to write it?"
+          },
+          {
+           "v": 3,
+           "say": "The number of each person stands in every line. In which table does the 3 stand?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "code",
+       "lang": "sql",
+       "lines": [
+        "UPDATE Board SET copies = 4 WHERE collector_id = 1;"
+       ],
+       "from": 3
+      }
+     ],
+     "why": "The 3 in this line of Board stands in no table. It is counted, so the database would have to invent a fourth copy."
+    },
+    {
+     "say": "After line 2",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is missing",
+         "o": [
+          "only a line of the view",
+          "the row of copy 111",
+          "the whole view"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does a view have rows of its own?"
+          },
+          {
+           "v": 2,
+           "say": "The line names one copy."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "in the table",
+         "o": [
+          "Worn",
+          "Copy",
+          "Collector"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The table: where do the rows of Worn come from?"
+          },
+          {
+           "v": 2,
+           "say": "The table: where do the rows of Worn come from?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "A view has no rows of its own, so the change goes into the table behind it."
+    },
+    {
+     "say": "Copy 114 after line 4",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "where it is",
+         "o": [
+          "in no table any more",
+          "in Copy, as a good one",
+          "hidden in Worn",
+          "with somebody else"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which word of line 4 would take a row away?"
+          },
+          {
+           "v": 2,
+           "say": "Does a view have a place to hide a row?"
+          },
+          {
+           "v": 3,
+           "say": "Which column does line 4 change?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Its state is good now, so it does not fit the question of Worn any more."
+    }
+   ],
+   "tag": "a change that goes through the view",
+   "keeps": "the table Copy behind it"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 27,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "What is true of each board",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "called: his own line today",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Called: how many lines say Uncle on this board?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "called: with one more Uncle",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Called: how many lines say Uncle on this board?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "called: nobody reads the block",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Called: which columns does this board show?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "called, block: his own line today",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Called, block: in which blocks do the two Uncles live?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "called, block: with one more Uncle",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Called, block: the new Uncle lives in Blk 21. Who else does?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "called, block: nobody reads the block",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Called, block: which columns does this board show?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "number, called: his own line today",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Number, called: may two people have the same number?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "number, called: with one more Uncle",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Number, called: may two people have the same number?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "number, called: nobody reads the block",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Number, called: which columns does this board show?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "cols": [
+          {
+           "id": "called"
+          },
+          {
+           "id": "copies"
+          }
+         ],
+         "rows": [
+          [
+           "Ah Boy",
+           2
+          ],
+          [
+           "Auntie",
+           3
+          ],
+          [
+           "Kakak",
+           3
+          ],
+          [
+           "Uncle",
+           6
+          ]
+         ],
+         "keys": false,
+         "size": 8,
+         "name": "Board",
+         "sub": "called",
+         "p": "table"
+        },
+        {
+         "cols": [
+          {
+           "id": "called"
+          },
+          {
+           "id": "block"
+          },
+          {
+           "id": "copies"
+          }
+         ],
+         "rows": [
+          [
+           "Ah Boy",
+           "26",
+           2
+          ],
+          [
+           "Auntie",
+           "23",
+           3
+          ],
+          [
+           "Kakak",
+           "21",
+           3
+          ],
+          [
+           "Uncle",
+           "21",
+           3
+          ],
+          [
+           "Uncle",
+           "23",
+           3
+          ]
+         ],
+         "keys": false,
+         "size": 8,
+         "name": "Board",
+         "sub": "called, block",
+         "p": "table"
+        }
+       ]
+      }
+     ],
+     "why": "The first board has one line for both Uncles: 6. With the block it works until two Uncles live in one block. The number is different for everybody."
+    },
+    {
+     "say": "What a thief learns",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it tells",
+         "o": [
+          "who owns the best cards",
+          "who is not at home",
+          "who lives alone",
+          "how somebody looks"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which cards somebody has does not stand on the board."
+          },
+          {
+           "v": 2,
+           "say": "Does the board know who lives in the same home?"
+          },
+          {
+           "v": 3,
+           "say": "Two columns and a number: what do they say about tonight?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Everybody on the board is down here tonight, and the board says in which block nobody will open the door."
+    }
+   ],
+   "tag": "three boards, other columns",
+   "keeps": "a count for each line"
+  },
+  {
+   "q": 5,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 28,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The view that the programs ask for",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "props",
+         "kind": "view",
+         "lines": [
+          "CREATE VIEW Prop AS",
+          "SELECT prop_id, what, Item.box, shelf",
+          "FROM Item",
+          "JOIN Box ON Box.box = Item.box;"
+         ],
+         "then": [
+          "INSERT INTO Item VALUES (8, 'Telephone', 9);",
+          "UPDATE Box SET shelf = 'D' WHERE box = 4;"
+         ],
+         "ask": "SELECT prop_id, what, box, shelf FROM Prop;",
+         "bad": [
+          [
+           "CREATE VIEW Prop AS\nSELECT prop_id, what, Item.box, shelf\nFROM Item\nJOIN Box;",
+           "extra",
+           "Every prop stands beside every box now. What has to be the same in both tables?"
+          ],
+          [
+           "CREATE VIEW Prop AS\nSELECT prop_id, what, Item.box, shelf\nFROM Item\nJOIN Box ON Box.box = prop_id;",
+           "missing",
+           "Which column of Item says in which box a prop lies?"
+          ]
+         ]
+        }
+       ],
+       "pt": "`CREATE VIEW Prop AS` The programs ask for this name.",
+       "by": 0
+      },
+      {
+       "pt": "`SELECT prop_id, what, Item.box, shelf` The four columns of the old table. Box.box does as well.",
+       "by": 0
+      },
+      {
+       "pt": "`FROM Item ... JOIN Box ON Box.box = Item.box` Each prop beside its box.",
+       "by": 0
+      }
+     ],
+     "why": "A box that moves changes one row of Box now, and Prop shows it for every prop inside.",
+     "rule": "One mark for each of the three steps. The page runs your view, changes the tables and asks again."
+    }
+   ],
+   "tag": "the table is split, the name stays",
+   "keeps": "what three programs ask"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Translate",
+   "marks": 3,
+   "page": 28,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The view for the judges",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "essays",
+         "kind": "view",
+         "lines": [
+          "CREATE VIEW ForJudges AS",
+          "SELECT essay_no, title, pages, age_group",
+          "FROM Essay",
+          "JOIN Writer ON Writer.writer_id = Essay.writer_id;"
+         ],
+         "start": [
+          "CREATE VIEW ForJudges AS",
+          "SELECT",
+          "FROM Essay",
+          "JOIN Writer ON Writer.writer_id = Essay.writer_id;"
+         ],
+         "then": [
+          "UPDATE Essay SET pages = pages + 1;",
+          "UPDATE Writer SET age_group = '16 to 19' WHERE age_group = '16 to 18' OR writer_id = 21;"
+         ],
+         "ask": "SELECT * FROM ForJudges;",
+         "bad": [
+          [
+           "CREATE VIEW ForJudges AS\nSELECT *\nFROM Essay\nJOIN Writer ON Writer.writer_id = Essay.writer_id;",
+           "columns"
+          ],
+          [
+           "CREATE VIEW ForJudges AS\nSELECT essay_no, title, pages, age_group, Essay.writer_id\nFROM Essay\nJOIN Writer ON Writer.writer_id = Essay.writer_id;",
+           "columns"
+          ],
+          [
+           "CREATE VIEW ForJudges AS\nSELECT essay_no, title, pages\nFROM Essay\nJOIN Writer ON Writer.writer_id = Essay.writer_id;",
+           "columns"
+          ]
+         ]
+        }
+       ],
+       "pt": "`SELECT essay_no, title, pages, age_group` What the judges need, and nothing else.",
+       "by": 0
+      }
+     ],
+     "p": "a",
+     "rule": "Three of the four lines are there already. Finish the second one."
+    },
+    {
+     "say": "A number in place of a name",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a judge finds out",
+         "o": [
+          "which school it is from",
+          "which essays belong together",
+          "how old the writer is",
+          "nothing at all"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In which table does the school stand? Is it in the view?"
+          },
+          {
+           "v": 2,
+           "say": "The age group is there with the number and without it."
+          },
+          {
+           "v": 3,
+           "say": "What if the same number stands beside two essays?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Two essays with the same number come from the same writer."
+    },
+    {
+     "say": "The table behind the view",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is missing",
+         "o": [
+          "a second view for the writers",
+          "a right for the view only",
+          "a longer password",
+          "a view without numbers"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The table can still be read, whatever views there are."
+          },
+          {
+           "v": 2,
+           "say": "The judges may use their account. What should it open?"
+          },
+          {
+           "v": 3,
+           "say": "The table can still be read, whatever the view shows."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The account may read ForJudges, and no table: a right, which the database gives with GRANT. Until then the view hides nothing."
+    }
+   ],
+   "tag": "from a job to a view",
+   "keeps": "hide what is not needed"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Predict",
+   "marks": 3,
+   "page": 28,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "By noon",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "crane driver",
+         "o": [
+          "goes wrong",
+          "works"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Crane driver: does the next container stay the same from night to noon?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "yearly report",
+         "o": [
+          "goes wrong",
+          "works"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Yearly report: can a month of last year still change?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "visitor",
+         "o": [
+          "goes wrong",
+          "works"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Visitor: can a day of last year still change?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "gate",
+         "o": [
+          "goes wrong",
+          "works"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Gate: what if somebody has paid for this container in the morning?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "office",
+         "o": [
+          "goes wrong",
+          "works"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Office: can a wait of last year still change?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "captain",
+         "o": [
+          "goes wrong",
+          "works"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Captain: what do the cranes do between night and noon?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Last year is over, so the answers of the report, the visitor and the office do not change any more. What happens in the yard changes every minute.",
+     "rule": "One mark for each row of two."
+    }
+   ],
+   "tag": "all answers come from last night",
+   "keeps": "one database, six readers"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 9,
+   "page": 28,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "What a view is",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A question** (a query) that is stored under a name."
+      },
+      {
+       "pt": "It is read like a table, and its rows are **worked out** from the tables each time."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The view OpenList",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "birds",
+         "kind": "view",
+         "lines": [
+          "CREATE VIEW OpenList AS",
+          "SELECT name, COUNT(*)",
+          "FROM Species",
+          "JOIN Sighting ON Sighting.species_id = Species.species_id",
+          "GROUP BY name;"
+         ],
+         "then": [
+          "INSERT INTO Sighting VALUES (9, 2, 'Pond, north side', '2027-03-06', 1);",
+          "DELETE FROM Sighting WHERE sighting_id = 4;"
+         ],
+         "ask": "SELECT * FROM OpenList;",
+         "bad": [
+          [
+           "CREATE VIEW OpenList AS\nSELECT name, SUM(birds)\nFROM Species\nJOIN Sighting ON Sighting.species_id = Species.species_id\nGROUP BY name;",
+           "extra",
+           "That adds up the birds. The question asks how often somebody saw them."
+          ],
+          [
+           "CREATE VIEW OpenList AS\nSELECT name, COUNT(*)\nFROM Species\nJOIN Sighting\nGROUP BY name;",
+           "extra",
+           "Every species stands beside every sighting now. What has to be the same in both tables?"
+          ],
+          [
+           "CREATE VIEW OpenList AS\nSELECT name, place, COUNT(*)\nFROM Species\nJOIN Sighting ON Sighting.species_id = Species.species_id\nGROUP BY name;",
+           "columns"
+          ]
+         ]
+        }
+       ],
+       "pt": "`CREATE VIEW OpenList AS` The question gets its name.",
+       "by": 0
+      },
+      {
+       "pt": "`SELECT name, COUNT(*)` Two columns. The place stays out.",
+       "by": 0
+      },
+      {
+       "pt": "`FROM Species ... JOIN Sighting ON Sighting.species_id = Species.species_id` Each sighting beside its species.",
+       "by": 0
+      },
+      {
+       "pt": "`GROUP BY name` One group for each species.",
+       "by": 0
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A kept answer for the report",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**What is kept.** The answer itself, with its rows."
+      },
+      {
+       "pt": "**The advantage.** So the database need not read twelve years of rows for each of the 300 readers."
+      },
+      {
+       "pt": "**The disadvantage.** Sightings since the last refresh are missing. Also right: the kept rows take up space, or each refresh costs work."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 4,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 29,
+   "parts": [
+    {
+     "say": "The list moved",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Why it moved.** Somebody changed a table, and the page asked its view again."
+      },
+      {
+       "pt": "**One way.** It shows “1 new line” and waits until you tap it. Or: new lines go to the end of the list."
+      },
+      {
+       "pt": "**Another way.** Before anything happens it asks: “Auntie, 3 copies?” Or: the tap sends the key of the line, and not its place."
+      }
+     ],
+     "rule": "One mark for the reason, and one for each of two ways. Any way will do that keeps the list new and lets you hit the line you want."
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 29,
+   "parts": [
+    {
+     "say": "The company register",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "times as many",
+         "a": 40,
+         "lo": 33,
+         "hi": 50,
+         "about": true,
+         "t": [
+          {
+           "v": 200,
+           "say": "That is all five days beside one usual day."
+          },
+          {
+           "v": 100000,
+           "say": "So many searches came on one day. How many times as many as on a usual day is that?"
+          },
+          {
+           "v": 8,
+           "say": "How many searches came on one of the five days?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What was wrong.** The question gave back something that its readers should not see."
+      },
+      {
+       "pt": "**What a view can do.** A view can leave the number out, or show a part of it. It does not decide who needs what: people have to do that, before the page opens."
+      }
+     ],
+     "why": "500,000 in 5 days are 100,000 a day, and 100,000 ÷ 2,500 is 40."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A view is a copy of the table.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It is a question about the table, kept under a name. It has no rows of its own."
+    }
+   ]
+  },
+  {
+   "say": "Who deletes a line in a view deletes only the line.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The row of the table is gone, where the product lets the change through."
+    }
+   ]
+  },
+  {
+   "say": "A view makes every question faster.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It is asked anew each time, so it takes as long as before. Only a kept answer saves the work."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B3.1.5",
+   "label": "Blk 6 #01-05 · Encapsulation",
+   "marks": 1,
+   "page": 29,
+   "parts": [
+    {
+     "say": "A class and a view",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "like the view",
+         "o": [
+          "the method",
+          "the private attribute"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The view: which of the two can others use?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "like the table",
+         "o": [
+          "the method",
+          "the private attribute"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The table: which of the two holds the data?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The method shows what it wants to show. The attribute behind it holds the data."
+    }
+   ]
+  },
+  {
+   "from": "A3.3.2",
+   "label": "#03-02 · Querying two tables",
+   "marks": 1,
+   "page": 29,
+   "parts": [
+    {
+     "say": "The most copies at the top",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "cards",
+         "kind": "query",
+         "lines": [
+          "SELECT * FROM Board ORDER BY copies DESC;"
+         ],
+         "order": [
+          2
+         ],
+         "before": [
+          "CREATE VIEW Board AS\nSELECT collector_id, called, COUNT(*) AS copies\nFROM Collector\nJOIN Copy ON owner = collector_id\nGROUP BY collector_id, called;"
+         ],
+         "bad": [
+          [
+           "SELECT * FROM Board ORDER BY copies;",
+           "order",
+           "Now the most copies stand at the foot."
+          ],
+          [
+           "SELECT * FROM Board;",
+           "second",
+           "Nothing here says in which order the lines come."
+          ]
+         ]
+        }
+       ],
+       "pt": "`SELECT * FROM Board ORDER BY copies DESC` A view is asked like a table.",
+       "by": 0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

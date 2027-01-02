@@ -1,0 +1,3476 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A3.2.2",
+ "door": "A3-0202",
+ "block": "A3",
+ "floor": 2,
+ "flat": 2,
+ "title": "Entity relationship diagrams",
+ "level": "SL and HL",
+ "pages": 6,
+ "at": [
+  8,
+  13
+ ],
+ "goals": [
+  "read both ends of a line aloud, with at least and at most",
+  "say which rows a diagram forbids",
+  "draw a diagram with its signs from sentences",
+  "put a table in the middle where both ends say many",
+  "read the same facts in diamonds, 1 and N"
+ ],
+ "can": [
+  "read both ends of a line",
+  "say which rows it forbids",
+  "draw a diagram from a text",
+  "read two ways of drawing"
+ ],
+ "marks": {
+  "stairs": 59,
+  "doors": 9,
+  "letters": 3,
+  "flat": 71
+ },
+ "next": "A3.2.3",
+ "agak": [
+  {
+   "say": "Paati, and one small sign",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "copies at the least",
+       "a": 0,
+       "guess": true
+      },
+      {
+       "k": "pick",
+       "l": "the sign stands",
+       "o": [
+        "at Collector",
+        "at Copy"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "One collector has none or many copies, and you read this at the far end of the line, at Copy. The ring lets Paati in."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The sign at Card",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "at Card",
+       "o": [
+        "two bars: one and only one",
+        "ring and bar: none or one",
+        "bar and toes: one or many",
+        "ring and toes: none or many"
+       ],
+       "a": [
+        3
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "How many cards does a series have later?"
+        },
+        {
+         "v": 1,
+         "say": "How many cards does a series have later?"
+        },
+        {
+         "v": 2,
+         "say": "How many cards does a series have while the organizer only thinks of it?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "show": [
+    {
+     "t": "db",
+     "items": [
+      {
+       "boxes": {
+        "Series": {
+         "at": [
+          0,
+          0
+         ]
+        },
+        "Card": {
+         "at": [
+          52,
+          0
+         ]
+        }
+       },
+       "links": [
+        {
+         "a": "Series",
+         "b": "Card",
+         "at-a": "one",
+         "say": "has",
+         "at-b": "none-many"
+        }
+       ],
+       "p": "er"
+      }
+     ]
+    }
+   ],
+   "why": "None at the least, because the series is there before its first card. Many at the most."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 9,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Four sentences from the drawing",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "One card: at least",
+         "o": [
+          "0",
+          "1",
+          "many"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "One card: look at the far end of the line, at Copy. Does the sign have a ring, or a bar in its place?"
+          },
+          {
+           "v": 2,
+           "say": "One card: look at the far end of the line, at Copy. Does the sign have a ring, or a bar in its place?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "at most",
+         "o": [
+          "0",
+          "1",
+          "many"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "One card: look at the far end of the line, at Copy. What touches the box, toes or a bar?"
+          },
+          {
+           "v": 1,
+           "say": "One card: look at the far end of the line, at Copy. What touches the box, toes or a bar?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "One copy: at least",
+         "o": [
+          "0",
+          "1",
+          "many"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "One copy: look at the far end of the line, at Card. Does the sign have a ring, or a bar in its place?"
+          },
+          {
+           "v": 2,
+           "say": "One copy: look at the far end of the line, at Card. Does the sign have a ring, or a bar in its place?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "at most",
+         "o": [
+          "0",
+          "1",
+          "many"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "One copy: look at the far end of the line, at Card. What touches the box, toes or a bar?"
+          },
+          {
+           "v": 2,
+           "say": "One copy: look at the far end of the line, at Card. What touches the box, toes or a bar?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "One wish: at least",
+         "o": [
+          "0",
+          "1",
+          "many"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "One wish: look at the far end of the line, at Collector. Does the sign have a ring, or a bar in its place?"
+          },
+          {
+           "v": 2,
+           "say": "One wish: look at the far end of the line, at Collector. Does the sign have a ring, or a bar in its place?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "at most",
+         "o": [
+          "0",
+          "1",
+          "many"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "One wish: look at the far end of the line, at Collector. What touches the box, toes or a bar?"
+          },
+          {
+           "v": 2,
+           "say": "One wish: look at the far end of the line, at Collector. What touches the box, toes or a bar?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "One collector: at least",
+         "o": [
+          "0",
+          "1",
+          "many"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "One collector: look at the far end of the line, at Want. Does the sign have a ring, or a bar in its place?"
+          },
+          {
+           "v": 2,
+           "say": "One collector: look at the far end of the line, at Want. Does the sign have a ring, or a bar in its place?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "at most",
+         "o": [
+          "0",
+          "1",
+          "many"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "One collector: look at the far end of the line, at Want. What touches the box, toes or a bar?"
+          },
+          {
+           "v": 1,
+           "say": "One collector: look at the far end of the line, at Want. What touches the box, toes or a bar?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "You begin at one box and read the sign at the other. One card has none or many copies, and one copy is of one and only one card.",
+     "rule": "One mark for the first sentence, one for the second, and one for the last two."
+    },
+    {
+     "say": "The foreign key",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the foreign key is",
+         "o": [
+          "at the two bars",
+          "at the toes"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Look at the line between Collector and Copy. In which of the two boxes is a foreign key that points at the other?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Each row at the toes says to which one row it belongs: a copy names its owner. The owner could not name all the copies in one cell."
+    }
+   ],
+   "tag": "the line that is read",
+   "keeps": "at least, at most"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 9,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Every day, or only today",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "two cards for each series",
+         "o": [
+          "every day",
+          "only today"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The series: what does the sign at Card say? Is the number two in it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "one owner for each copy",
+         "o": [
+          "every day",
+          "only today"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The owner: what does the sign at Collector let in?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "at least one copy of each card",
+         "o": [
+          "every day",
+          "only today"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The copy in the book: is there a ring in the sign at Copy?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "nobody has more than three",
+         "o": [
+          "every day",
+          "only today"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The three copies: how many does the sign at Copy let in at the most?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "one card for each wish",
+         "o": [
+          "every day",
+          "only today"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The wish: what does the sign at Card let in?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Two bars promise exactly one, every day. A ring with toes promises nothing: none or many.",
+     "rule": "One mark for the first two, one for the next two, and one for the last."
+    },
+    {
+     "say": "True no longer",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**What has to happen**, for one of the three. Two cards: the organizer prints one more card for a series. A copy of each card: a new card stands in Card before anybody has brought a copy of it. Three copies: the Uncle gets a fourth copy."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "a rule, or only today",
+   "keeps": "the rows of one Saturday"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 9,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The gecko, twice",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**In Want, the pair is the key.** The person and the card together name the row, and this pair stands there only once.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "Want can hold his wish twice",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which columns are underlined in Want? May two rows have the same values in them?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**In Copy, twice is no trouble.** Each row of Copy has a number of its own, copy_id, so two rows may name the same card."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The rows with Paati’s number",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "today: Collector",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Today, Collector: has Paati come?"
+          },
+          {
+           "v": 2,
+           "say": "Today, Collector: how often does one person stand in this table?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Copy",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Today, Copy: a row with her number would be a copy that she has."
+          },
+          {
+           "v": 2,
+           "say": "Today, Copy: a row with her number would be a copy that she has."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Want",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Today, Want: one row holds one card. How many cards does she want?"
+          },
+          {
+           "v": 0,
+           "say": "Today, Want: one row holds one card. How many cards does she want?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "on Saturday: Collector",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Saturday, Collector: does a swap take her out of this table?"
+          },
+          {
+           "v": 2,
+           "say": "Saturday, Collector: how often does one person stand in this table?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Copy",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Saturday, Copy: who is the owner of the card that she gets?"
+          },
+          {
+           "v": 2,
+           "say": "Saturday, Copy: how many cards does she get?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Want",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Saturday, Want: which row is crossed out?"
+          },
+          {
+           "v": 0,
+           "say": "Saturday, Want: has she got both cards?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Her number comes into owner of one copy, and one of her rows goes out of Want. In Collector she stands once, whatever she has.",
+     "rule": "One mark for each row of the table."
+    }
+   ],
+   "tag": "two ways between the same boxes",
+   "keeps": "people and cards"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 10,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Four signs",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "at Artist",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "At Artist: can a card be there that nobody has drawn?"
+          },
+          {
+           "v": 2,
+           "say": "At Artist: begin with one card. How many people drew it?"
+          },
+          {
+           "v": 3,
+           "say": "At Artist: begin with one card. How many people drew it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "at Card, from Artist",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "At Card: begin with one artist. How many cards can this artist draw?"
+          },
+          {
+           "v": 1,
+           "say": "At Card: begin with one artist. How many cards can this artist draw?"
+          },
+          {
+           "v": 3,
+           "say": "At Card: begin with one artist. What does the text say of the first card?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "at Card, from Story",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "At Card: begin with one story. Can it be there without a card?"
+          },
+          {
+           "v": 2,
+           "say": "At Card: begin with one story. To how many cards does it belong?"
+          },
+          {
+           "v": 3,
+           "say": "At Card: begin with one story. To how many cards does it belong?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "at Story",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "At Story: begin with one card. Does every card have a story?"
+          },
+          {
+           "v": 2,
+           "say": "At Story: begin with one card. Can it have two?"
+          },
+          {
+           "v": 3,
+           "say": "At Story: begin with one card. Can it have two?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "boxes": {
+          "Artist": {
+           "at": [
+            0,
+            0
+           ],
+           "fields": [
+            {
+             "id": "artist_id",
+             "key": "pk"
+            },
+            {
+             "id": "called"
+            }
+           ]
+          },
+          "Card": {
+           "at": [
+            58,
+            0
+           ],
+           "fields": [
+            {
+             "id": "card_no",
+             "key": "pk"
+            },
+            {
+             "id": "title"
+            },
+            {
+             "id": "series",
+             "key": "fk"
+            },
+            {
+             "id": "print_run"
+            },
+            {
+             "id": "artist_id",
+             "key": "fk"
+            }
+           ]
+          },
+          "Story": {
+           "at": [
+            116,
+            0
+           ],
+           "fields": [
+            {
+             "id": "story_id",
+             "key": "pk"
+            },
+            {
+             "id": "card_no",
+             "key": "fk"
+            },
+            {
+             "id": "told"
+            }
+           ]
+          }
+         },
+         "links": [
+          {
+           "a": "Artist",
+           "b": "Card",
+           "say": "drew",
+           "at-a": "one",
+           "at-b": "many"
+          },
+          {
+           "a": "Card",
+           "b": "Story",
+           "say": "has",
+           "at-a": "one",
+           "at-b": "none-one"
+          }
+         ],
+         "p": "er"
+        }
+       ]
+      }
+     ],
+     "why": "Artist: each card was drawn by one. Card: an artist is there only with a first card, so one or many. Card again: each story belongs to one. Story: some cards have none, and no card has two."
+    }
+   ],
+   "tag": "two new boxes",
+   "keeps": "the box in the middle"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 5,
+   "page": 10,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The two sentences",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "One collector has",
+         "o": [
+          "one and only one copy",
+          "none or one copy",
+          "one or many copies",
+          "none or many copies"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "One collector: read the sign at the other end, at Copy. Does it have a ring?"
+          },
+          {
+           "v": 2,
+           "say": "One collector: you begin at Collector, so read the sign at the other end, at Copy."
+          },
+          {
+           "v": 3,
+           "say": "One collector: you begin at Collector, so read the sign at the other end, at Copy."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "One copy belongs to",
+         "o": [
+          "one and only one collector",
+          "none or one collector",
+          "one or many collectors",
+          "none or many collectors"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "One copy: you begin at Copy, so read the sign at the other end, at Collector."
+          },
+          {
+           "v": 1,
+           "say": "One copy: you begin at Copy, so read the sign at the other end, at Collector."
+          },
+          {
+           "v": 2,
+           "say": "One copy: read the sign at the other end, at Collector. Does it have a ring?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Three copies",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The reason.** The bars at Copy give each collector exactly one copy, and he has three.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the drawing allows it",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many copies does your first sentence give to one collector?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The foreign key",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it stands in",
+         "o": [
+          "Collector",
+          "Copy"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "At which end are the toes in this drawing?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**In the row of the Uncle:** three numbers in one cell, 101, 102 and 104. A cell holds only one."
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "where the signs stand",
+   "keeps": "collector and copy",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 5,
+   "page": 10,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Can it be?",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "an album without a page",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The album: read the sign at Page. Does it have a ring?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a page without a copy",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The page: read the sign at Copy. Does it have a ring?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a copy on two pages",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The copy on two pages: you begin with a copy. What does the sign at Page let in at the most?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a copy on no page",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The copy on no page: you begin with a copy. What does the sign at Page say at the least?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "an album of two collectors",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The album of two: you begin with an album. What does the sign at Collector say?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "A ring lets in none, and a bar at the far end stops at one.",
+     "rule": "One mark for the first two, one for the next two, and one for the last.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Page and Copy",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "One page shows",
+         "o": [
+          "one and only one copy",
+          "none or one copy",
+          "one or many copies",
+          "none or many copies"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "One page: read the sign at Copy. Does it end in toes?"
+          },
+          {
+           "v": 1,
+           "say": "One page: read the sign at Copy. Does it end in toes?"
+          },
+          {
+           "v": 2,
+           "say": "One page: read the sign at Copy. Does it have a ring?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "One copy is on",
+         "o": [
+          "one and only one page",
+          "none or one page",
+          "one or many pages",
+          "none or many pages"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "One copy: read the sign at Page. Does it have a ring?"
+          },
+          {
+           "v": 2,
+           "say": "One copy: read the sign at Page. Does it end in toes?"
+          },
+          {
+           "v": 3,
+           "say": "One copy: read the sign at Page. Does it end in toes?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "from the drawing to the rows",
+   "keeps": "the four signs"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Translate",
+   "marks": 5,
+   "page": 11,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Six ends",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Word and Sign: at Word",
+         "o": [
+          "a bar",
+          "toes"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Word and Sign, at Word: does the drawing say 1 there, or a letter?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "at Sign",
+         "o": [
+          "a bar",
+          "toes"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Word and Sign, at Sign: does the drawing say 1 there, or a letter?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Sign and Clip: at Sign",
+         "o": [
+          "a bar",
+          "toes"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Sign and Clip, at Sign: does the drawing say 1 there, or a letter?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "at Clip",
+         "o": [
+          "a bar",
+          "toes"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Sign and Clip, at Clip: does the drawing say 1 there, or a letter?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Signer and Clip: at Signer",
+         "o": [
+          "a bar",
+          "toes"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Signer and Clip, at Signer: does the drawing say 1 there, or a letter?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "at Clip",
+         "o": [
+          "a bar",
+          "toes"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Signer and Clip, at Clip: does the drawing say 1 there, or a letter?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "boxes": {
+          "Word": {
+           "at": [
+            0,
+            0
+           ]
+          },
+          "Sign": {
+           "at": [
+            52,
+            0
+           ]
+          },
+          "Clip": {
+           "at": [
+            104,
+            0
+           ]
+          },
+          "Signer": {
+           "at": [
+            156,
+            0
+           ]
+          }
+         },
+         "links": [
+          {
+           "a": "Word",
+           "b": "Sign",
+           "say": "means",
+           "at-a": "foot",
+           "at-b": "foot"
+          },
+          {
+           "a": "Sign",
+           "b": "Clip",
+           "say": "is in",
+           "at-a": "bar",
+           "at-b": "bar"
+          },
+          {
+           "a": "Signer",
+           "b": "Clip",
+           "say": "signs",
+           "at-a": "bar",
+           "at-b": "foot"
+          }
+         ],
+         "p": "er"
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for each line: Word and Sign, Sign and Clip, Signer and Clip."
+    },
+    {
+     "say": "1, M and N",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "owns: beside Collector",
+         "o": [
+          "1",
+          "M",
+          "N"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Owns, beside Collector: how many owners does one copy have?"
+          },
+          {
+           "v": 2,
+           "say": "Owns, beside Collector: how many owners does one copy have?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "beside Copy",
+         "o": [
+          "1",
+          "M",
+          "N"
+         ],
+         "a": [
+          2,
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Owns, beside Copy: how many copies can one collector have?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "wants: beside Collector",
+         "o": [
+          "1",
+          "M",
+          "N"
+         ],
+         "a": [
+          1,
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Wants, beside Collector: how many people can want the same card?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "beside Card",
+         "o": [
+          "1",
+          "M",
+          "N"
+         ],
+         "a": [
+          2,
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Wants, beside Card: how many cards can one collector want?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "You read the number at the far end, as you read toes. N and M may change places: both mean many."
+    },
+    {
+     "say": "A word without a sign",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**How.** A ring at Sign says it: none or many. 1, M and N say only how many at the most.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the way that can say it",
+         "o": [
+          "the crow’s foot",
+          "the diamonds"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What do 1, M and N say about “at the least”?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "another way of drawing",
+   "keeps": "the same facts"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Compare",
+   "marks": 5,
+   "page": 11,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Today",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "at Violin",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "At Violin: begin with one player. Is there a player who is waiting?"
+          },
+          {
+           "v": 2,
+           "say": "At Violin: begin with one player. Can a player have two?"
+          },
+          {
+           "v": 3,
+           "say": "At Violin: begin with one player. Can a player have two?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "at Player",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "At Player: begin with one violin. Where are some violins just now?"
+          },
+          {
+           "v": 2,
+           "say": "At Player: begin with one violin. How many players have it at a time?"
+          },
+          {
+           "v": 3,
+           "say": "At Player: begin with one violin. How many players have it at a time?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "boxes": {
+          "Violin": {
+           "at": [
+            0,
+            0
+           ],
+           "fields": [
+            {
+             "id": "violin_id",
+             "key": "pk"
+            },
+            {
+             "id": "made_in"
+            },
+            {
+             "id": "player_id",
+             "key": "fk"
+            }
+           ]
+          },
+          "Player": {
+           "at": [
+            62,
+            0
+           ],
+           "fields": [
+            {
+             "id": "player_id",
+             "key": "pk"
+            },
+            {
+             "id": "called"
+            }
+           ]
+          }
+         },
+         "links": [
+          {
+           "a": "Player",
+           "b": "Violin",
+           "say": "plays",
+           "at-a": "none-one",
+           "at-b": "none-one"
+          }
+         ],
+         "p": "er"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Over the years",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "at both ends",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many players can one violin have had, one after the other?"
+          },
+          {
+           "v": 1,
+           "say": "How many players can one violin have had, one after the other?"
+          },
+          {
+           "v": 2,
+           "say": "Can there be a violin that nobody has had yet?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**A table with the numbers of both and two days**, whatever its name is."
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Loan",
+         "cols": [
+          "_violin_id*",
+          "player_id*",
+          "_from_day",
+          "to_day"
+         ],
+         "p": "rel",
+         "cap": "One way. A violin goes to one player at a time, so the violin and the first day name the row."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "What is lost",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Who had it before.** The new number is written over the old one."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "today, or over the years",
+   "keeps": "the same two boxes"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 6,
+   "page": 11,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "A column in the wrong box",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**In Actor.** There is one cell for each actor, and the same actor is the baker in one film and the king in another."
+      },
+      {
+       "pt": "**In Film.** There is one cell for each film, and the film has many actors, each with a part."
+      }
+     ],
+     "p": "a",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The table in the middle",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Three columns:** the number of the film, the number of the actor, and the part.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "film_id is",
+         "o": [
+          "in the primary key only",
+          "a foreign key only",
+          "both",
+          "no key"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "film_id: does it name a row of Film? And does it help to name this row?"
+          },
+          {
+           "v": 1,
+           "say": "film_id: does it name a row of Film? And does it help to name this row?"
+          },
+          {
+           "v": 3,
+           "say": "film_id: does it name a row of Film? And does it help to name this row?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "actor_id is",
+         "o": [
+          "in the primary key only",
+          "a foreign key only",
+          "both",
+          "no key"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "actor_id: does it name a row of Actor? And does it help to name this row?"
+          },
+          {
+           "v": 1,
+           "say": "actor_id: does it name a row of Actor? And does it help to name this row?"
+          },
+          {
+           "v": 3,
+           "say": "actor_id: does it name a row of Actor? And does it help to name this row?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "part is",
+         "o": [
+          "in the primary key only",
+          "a foreign key only",
+          "both",
+          "no key"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "part: does it point at a row of another table? And are film and actor not enough here?"
+          },
+          {
+           "v": 1,
+           "say": "part: does it point at a row of another table? And are film and actor not enough here?"
+          },
+          {
+           "v": 2,
+           "say": "part: does it point at a row of another table? And are film and actor not enough here?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "at Film",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "At Film: can a row of the middle be there without a film?"
+          },
+          {
+           "v": 2,
+           "say": "At Film: begin with one row of the middle. How many films does it name?"
+          },
+          {
+           "v": 3,
+           "say": "At Film: begin with one row of the middle. How many films does it name?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "at the middle, from Film",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          3,
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "At the middle, from Film: begin with one film. How many parts can it have?"
+          },
+          {
+           "v": 1,
+           "say": "At the middle, from Film: begin with one film. How many parts can it have?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "at the middle, from Actor",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          3,
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "At the middle, from Actor: begin with one actor. In how many rows can this actor stand?"
+          },
+          {
+           "v": 1,
+           "say": "At the middle, from Actor: begin with one actor. In how many rows can this actor stand?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "at Actor",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "At Actor: can a row of the middle be there without an actor?"
+          },
+          {
+           "v": 2,
+           "say": "At Actor: begin with one row of the middle. How many actors does it name?"
+          },
+          {
+           "v": 3,
+           "say": "At Actor: begin with one row of the middle. How many actors does it name?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "boxes": {
+          "Film": {
+           "at": [
+            0,
+            0
+           ],
+           "fields": [
+            {
+             "id": "film_id",
+             "key": "pk"
+            },
+            {
+             "id": "title"
+            },
+            {
+             "id": "year"
+            }
+           ]
+          },
+          "X": {
+           "at": [
+            60,
+            0
+           ],
+           "name": "Role",
+           "fields": [
+            {
+             "id": "film_id",
+             "key": "pk fk"
+            },
+            {
+             "id": "actor_id",
+             "key": "pk fk"
+            },
+            {
+             "id": "part",
+             "key": null
+            }
+           ],
+           "w": 40
+          },
+          "Actor": {
+           "at": [
+            122,
+            0
+           ],
+           "fields": [
+            {
+             "id": "actor_id",
+             "key": "pk"
+            },
+            {
+             "id": "called"
+            }
+           ]
+          }
+         },
+         "links": [
+          {
+           "a": "Film",
+           "b": "X",
+           "at-a": "one",
+           "at-b": "none-many"
+          },
+          {
+           "a": "Actor",
+           "b": "X",
+           "at-a": "one",
+           "at-b": "none-many"
+          }
+         ],
+         "p": "er",
+         "cap": "The table in the middle"
+        }
+       ]
+      }
+     ],
+     "why": "The name of the table is free: Role, Plays or Cast. At the middle “one or many” is right too, if you say that each film has somebody in it, and each actor a film.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The two twins",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the baker: film_id",
+         "a": 5,
+         "t": [
+          {
+           "v": 8,
+           "say": "The baker: 8 is the number of the actor."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "actor_id",
+         "a": 8,
+         "t": [
+          {
+           "v": 5,
+           "say": "The baker: 5 is the number of the film."
+          },
+          {
+           "v": 9,
+           "say": "The baker: both twins are played by the same actor."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the thief: film_id",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "The thief: is it another film?"
+          },
+          {
+           "v": 8,
+           "say": "The thief: 8 is the number of the actor."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "actor_id",
+         "a": 8,
+         "t": [
+          {
+           "v": 9,
+           "say": "The thief: both twins are played by the same actor."
+          },
+          {
+           "v": 5,
+           "say": "The thief: 5 is the number of the film."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "film_id is in the key",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "film_id: can the same actor play a thief in another film too?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "actor_id is in the key",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "actor_id: can one film have two guards?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "part is in the key",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "part: compare your two rows. In which column do they differ?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Role",
+         "cols": [
+          {
+           "id": "film_id",
+           "key": "pk fk"
+          },
+          {
+           "id": "actor_id",
+           "key": "pk fk"
+          },
+          {
+           "id": "part",
+           "key": "pk"
+          }
+         ],
+         "rows": [
+          [
+           5,
+           8,
+           "baker"
+          ],
+          [
+           5,
+           8,
+           "thief"
+          ]
+         ],
+         "p": "table",
+         "cap": "All three columns are in the key now."
+        }
+       ]
+      }
+     ],
+     "why": "Film and actor are the same in both rows, so the part has to be in the key. Film and part alone would not do: a film may have two guards.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "where a fact belongs",
+   "keeps": "many at both ends"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 5,
+   "page": 12,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Two lines",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "One job comes from",
+         "o": [
+          "one and only one language",
+          "none or one language",
+          "one or many languages",
+          "none or many languages"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "From: read the sign at Language. Does it have a ring?"
+          },
+          {
+           "v": 2,
+           "say": "From: read the sign at Language. Does it end in toes?"
+          },
+          {
+           "v": 3,
+           "say": "From: read the sign at Language. Does it end in toes?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "One job goes into",
+         "o": [
+          "one and only one language",
+          "none or one language",
+          "one or many languages",
+          "none or many languages"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Into: read the sign at Language. Does it have a ring?"
+          },
+          {
+           "v": 2,
+           "say": "Into: read the sign at Language. Does it end in toes?"
+          },
+          {
+           "v": 3,
+           "say": "Into: read the sign at Language. Does it end in toes?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Two lines between two boxes are two different facts, each with its own verb and its own foreign key.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Job 12 in plan B",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the row with side “from”: job_id",
+         "a": 12
+        },
+        {
+         "k": "pick",
+         "l": "lang",
+         "o": [
+          "Tamil",
+          "Malay"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "From: in which language is the text that comes in?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the row with side “into”: job_id",
+         "a": 12
+        },
+        {
+         "k": "pick",
+         "l": "lang",
+         "o": [
+          "Tamil",
+          "Malay"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Into: in which language does the text leave the office?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Without side:** which of the two is the language of the original."
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Needs",
+         "cols": [
+          {
+           "id": "job_id",
+           "key": "pk fk"
+          },
+          {
+           "id": "lang",
+           "key": "pk fk"
+          },
+          {
+           "id": "side"
+          }
+         ],
+         "rows": [
+          [
+           12,
+           "Tamil",
+           "from"
+          ],
+          [
+           12,
+           "Malay",
+           "into"
+          ]
+         ],
+         "p": "table"
+        }
+       ]
+      }
+     ],
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The guidebook",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it can go into",
+         "o": [
+          "plan A",
+          "plan B"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many languages can stand in the row of one job in plan A?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Plan A has one column for the language into which a job goes. Plan B takes a row for each of the six languages.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "A language to start from",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why.** from_lang stands in the row of the job itself, and the two bars say one and only one. In plan B nothing stops a job without such a row.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is promised by",
+         "o": [
+          "plan A",
+          "plan B"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "In which plan does the language stand in the row of the job itself?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "two lines, or one more box",
+   "keeps": "the same office"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 12,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The whole diagram",
+     "m": 6,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Trench and Find: at Trench",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "At Trench: begin with one find. Can it come from no trench?"
+          },
+          {
+           "v": 2,
+           "say": "At Trench: begin with one find. From how many trenches does it come?"
+          },
+          {
+           "v": 3,
+           "say": "At Trench: begin with one find. From how many trenches does it come?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Trench and Find: at Find",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "At Find, from Trench: how many finds can one trench give?"
+          },
+          {
+           "v": 1,
+           "say": "At Find, from Trench: how many finds can one trench give?"
+          },
+          {
+           "v": 2,
+           "say": "At Find, from Trench: has something come from every trench?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Digger and Find: at Digger",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "At Digger: begin with one find. Is it cleaned?"
+          },
+          {
+           "v": 2,
+           "say": "At Digger: begin with one find. How many diggers clean it?"
+          },
+          {
+           "v": 3,
+           "say": "At Digger: begin with one find. How many diggers clean it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Digger and Find: at Find",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "At Find, from Digger: how many finds can one digger clean?"
+          },
+          {
+           "v": 1,
+           "say": "At Find, from Digger: how many finds can one digger clean?"
+          },
+          {
+           "v": 2,
+           "say": "At Find, from Digger: what does the text say of a new digger?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Photo and Find: at Photo",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "At Photo: begin with one find. On how many photos can it be?"
+          },
+          {
+           "v": 1,
+           "say": "At Photo: begin with one find. On how many photos can it be?"
+          },
+          {
+           "v": 2,
+           "say": "At Photo: begin with one find. Is every find on a photo?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Photo and Find: at Find",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "At Find, from Photo: how many finds can one photo show?"
+          },
+          {
+           "v": 1,
+           "say": "At Find, from Photo: how many finds can one photo show?"
+          },
+          {
+           "v": 3,
+           "say": "At Find, from Photo: can a photo show no find at all?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "boxes": {
+          "Trench": {
+           "at": [
+            0,
+            0
+           ]
+          },
+          "Find": {
+           "at": [
+            60,
+            0
+           ]
+          },
+          "Photo": {
+           "at": [
+            120,
+            0
+           ]
+          },
+          "Digger": {
+           "at": [
+            60,
+            27
+           ]
+          }
+         },
+         "links": [
+          {
+           "a": "Trench",
+           "b": "Find",
+           "at-a": "one",
+           "at-b": "none-many",
+           "say": "gives"
+          },
+          {
+           "a": "Photo",
+           "b": "Find",
+           "at-a": "none-many",
+           "at-b": "many",
+           "say": "shows"
+          },
+          {
+           "a": "Digger",
+           "b": "Find",
+           "at-a": "one",
+           "at-b": "none-many",
+           "say": "cleans"
+          }
+         ],
+         "p": "er",
+         "cap": "One finished diagram"
+        }
+       ]
+      }
+     ],
+     "why": "If you drew the fifth table as well, that is right too: two bars at Photo and at Find, and at the table in the middle one or many for a photo, none or many for a find. You may choose other verbs.",
+     "rule": "One mark for each end, on a line between the right two boxes.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "A table between Find and Photo",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Many at both ends.** A find can be on several photos, and a photo can show several finds."
+      },
+      {
+       "pt": "**One value in a cell.** So neither table can hold all the numbers of the other."
+      },
+      {
+       "pt": "**Its columns:** the number of the photo and the number of the find. Both are foreign keys, and together they are the primary key."
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Shown",
+         "cols": [
+          "_photo_id*",
+          "_find_id*"
+         ],
+         "p": "rel"
+        }
+       ]
+      }
+     ],
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The new rule",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The answer.** It does not show this rule.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the diagram shows the rule",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which line of your diagram leads from a photo to a trench?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The reason.** Each line speaks of two boxes only. This rule compares several finds of one photo by the trench that each of them came from."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Draw first",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**One reason.** The diggers can read a drawing, and find a wrong rule before anything is built. Or: a line is changed faster than a table that is full of rows."
+      }
+     ],
+     "p": "d",
+     "can": [
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Trace",
+   "marks": 3,
+   "page": 13,
+   "parts": [
+    {
+     "say": "The first two",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "can come first",
+         "a": [
+          "Series",
+          "Collector"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "Series",
+            "Card"
+           ],
+           "say": "Card has a foreign key: where does it point?"
+          },
+          {
+           "v": [
+            "Card",
+            "Collector"
+           ],
+           "say": "Card has a foreign key: where does it point?"
+          },
+          {
+           "v": [
+            "Collector",
+            "Copy"
+           ],
+           "say": "Copy has two foreign keys: where do they point?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "All five",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "an order",
+         "a": [
+          "Series",
+          "Collector",
+          "Card",
+          "Copy",
+          "Want"
+         ],
+         "or": [
+          [
+           "Series",
+           "Card",
+           "Collector",
+           "Copy",
+           "Want"
+          ],
+          [
+           "Series",
+           "Card",
+           "Collector",
+           "Want",
+           "Copy"
+          ],
+          [
+           "Series",
+           "Collector",
+           "Card",
+           "Want",
+           "Copy"
+          ],
+          [
+           "Collector",
+           "Series",
+           "Card",
+           "Copy",
+           "Want"
+          ],
+          [
+           "Collector",
+           "Series",
+           "Card",
+           "Want",
+           "Copy"
+          ]
+         ],
+         "d": "Series, Collector, Card, Copy, Want. Any order is right in which each table comes after those that its foreign keys point at"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Series comes before Card. Card and Collector come before Copy and Want."
+    },
+    {
+     "say": "Away again",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The other way round:** first Copy and Want, because their foreign keys point at the others."
+      }
+     ],
+     "p": "c"
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 13,
+   "parts": [
+    {
+     "say": "Who cannot be there",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**People without a fixed address:** in a shelter, on a boat, or on the street."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "One other sign",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the sign at",
+         "o": [
+          "Voter",
+          "Address"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which end: you begin with one voter. At which end do you read how many addresses there are?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "becomes",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Becomes: how many addresses must a voter have at the least, so that nobody is left out?"
+          },
+          {
+           "v": 2,
+           "say": "Becomes: can a voter be in the register at two addresses? That was not asked for."
+          },
+          {
+           "v": 3,
+           "say": "Becomes: can a voter be in the register at two addresses? That was not asked for."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "boxes": {
+          "Voter": {
+           "at": [
+            0,
+            0
+           ]
+          },
+          "Address": {
+           "at": [
+            56,
+            0
+           ]
+          }
+         },
+         "links": [
+          {
+           "a": "Voter",
+           "b": "Address",
+           "at-a": "many",
+           "at-b": "none-one",
+           "say": "lives at"
+          }
+         ],
+         "p": "er"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The word behind the box",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Not where you live, but a place to which you belong** in some way. The drawing stays as it is, and the word behind it changes."
+      }
+     ],
+     "p": "c"
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Translate",
+   "marks": 3,
+   "page": 13,
+   "parts": [
+    {
+     "say": "1976",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "at Number",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "At Number, 1976: begin with one person. Could each of the seven use a telephone?"
+          },
+          {
+           "v": 2,
+           "say": "At Number, 1976: how many telephones did the house have?"
+          },
+          {
+           "v": 3,
+           "say": "At Number, 1976: how many telephones did the house have?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "at Person",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "At Person, 1976: begin with the number. How many people used it?"
+          },
+          {
+           "v": 1,
+           "say": "At Person, 1976: begin with the number. How many people used it?"
+          },
+          {
+           "v": 3,
+           "say": "At Person, 1976: begin with the number. Did nobody use it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "boxes": {
+          "Person": {
+           "at": [
+            0,
+            0
+           ]
+          },
+          "Number": {
+           "at": [
+            48,
+            0
+           ]
+          }
+         },
+         "links": [
+          {
+           "a": "Person",
+           "b": "Number",
+           "say": "uses",
+           "at-a": "many",
+           "at-b": "one"
+          }
+         ],
+         "p": "er",
+         "cap": "In 1976"
+        }
+       ]
+      }
+     ],
+     "why": "In 1976 one number was used by one or many people, and each person used one."
+    },
+    {
+     "say": "Today",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "at Number",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "At Number, today: begin with one person. What do some people have?"
+          },
+          {
+           "v": 1,
+           "say": "At Number, today: begin with one person. What do some people have?"
+          },
+          {
+           "v": 3,
+           "say": "At Number, today: begin with one person. Is there somebody without a number?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "at Person",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          0,
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "At Person, today: begin with one number. How many people use it?"
+          },
+          {
+           "v": 3,
+           "say": "At Person, today: begin with one number. How many people use it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "boxes": {
+          "Person": {
+           "at": [
+            0,
+            0
+           ]
+          },
+          "Number": {
+           "at": [
+            48,
+            0
+           ]
+          }
+         },
+         "links": [
+          {
+           "a": "Person",
+           "b": "Number",
+           "say": "uses",
+           "at-a": "one",
+           "at-b": "many"
+          }
+         ],
+         "p": "er",
+         "cap": "Today"
+        }
+       ]
+      }
+     ],
+     "why": "Today each person uses one or many numbers, and each number belongs to one person. A ring is right too, if the learner says why: today, a number that nobody has taken yet."
+    },
+    {
+     "say": "The foreign key",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "in 1976",
+         "o": [
+          "Person",
+          "Number"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "1976: at which end are the toes?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "today",
+         "o": [
+          "Person",
+          "Number"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Today: at which end are the toes?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The sign stands where my sentence begins.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It stands at the other end: you begin with one collector, and read the sign at Copy."
+    }
+   ]
+  },
+  {
+   "say": "If it is so in every row today, it is a rule.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A rule holds tomorrow as well. Ask the people, and not only the rows."
+    }
+   ]
+  },
+  {
+   "say": "Two lines between two boxes are a mistake.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "They are two different facts, each with a verb of its own: from, and into."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B3.1.2",
+   "label": "Blk 6 #01-02 · Designing classes with UML",
+   "marks": 1,
+   "page": 13,
+   "parts": [
+    {
+     "say": "The third part of a class",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it holds",
+         "o": [
+          "the keys",
+          "the methods",
+          "the attributes",
+          "the name"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which part of a class says what an object can do?"
+          },
+          {
+           "v": 2,
+           "say": "Which part of a class says what an object can do?"
+          },
+          {
+           "v": 3,
+           "say": "Which part of a class says what an object can do?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "What an object can do. A box of an ER diagram holds facts and keys only."
+    }
+   ]
+  },
+  {
+   "from": "B2.2.2",
+   "label": "Blk 5 #02-02 · Arrays and lists (1D and 2D)",
+   "marks": 2,
+   "page": 13,
+   "parts": [
+    {
+     "say": "Wishes as a 2D list",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "cells",
+         "a": 48,
+         "t": [
+          {
+           "v": 14,
+           "say": "Cells: six rows, and eight cells in each of them."
+          },
+          {
+           "v": 7,
+           "say": "Cells: that is how many wishes there are. How many cells does the whole list have?"
+          },
+          {
+           "v": 42,
+           "say": "Cells: one row for each person, and one column for each card."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "of them False",
+         "a": 41,
+         "t": [
+          {
+           "v": 7,
+           "say": "False: a wish makes a cell True. How many cells are left?"
+          },
+          {
+           "v": 48,
+           "say": "False: what do the cells of the wishes hold?"
+          },
+          {
+           "v": 40,
+           "say": "False: count the rows of Want again."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "6 × 8 = 48, and 48 − 7 = 41."
+    }
+   ]
+  }
+ ]
+}

@@ -139,28 +139,28 @@
   ],
   "wrong_ideas": [
     {
-      "believes": "a value that is written in digits is a number",
+      "believes": "what is written in digits is a number",
       "caught_at": [
-        "worked example",
-        "Q5(a)"
+        "Q5(a)",
+        "Q8(b)"
       ]
     },
     {
-      "believes": "the flexible type always takes less room",
+      "believes": "the flexible type always saves room",
       "caught_at": [
         "Q1(b)",
         "Q1(c)"
       ]
     },
     {
-      "believes": "a free text is kinder to the people who type",
+      "believes": "free text is kinder to those who type",
       "caught_at": [
         "Q2(a)",
         "Q2(c)"
       ]
     },
     {
-      "believes": "a list of allowed words can hold two at once",
+      "believes": "an ENUM can hold two words at once",
       "caught_at": [
         "Q3(a)"
       ]
@@ -173,19 +173,19 @@
       ]
     },
     {
-      "believes": "the types of two linked columns are a matter of taste",
+      "believes": "linked columns may differ in type",
       "caught_at": [
         "Q5(b)"
       ]
     },
     {
-      "believes": "a number with a point belongs in a FLOAT",
+      "believes": "numbers with a point belong in FLOAT",
       "caught_at": [
         "Q6(a)"
       ]
     },
     {
-      "believes": "if the sum is right, everybody reads it right",
+      "believes": "a right number is always read right",
       "caught_at": [
         "Q6(c)"
       ]
@@ -221,38 +221,38 @@
   "built_on_the_site": "Lesson A3.2.3 on the site chooses types for telephone numbers, codes, pages and fines, and tells how genes were turned into dates. The flat asks what a column keeps, changes and refuses, counts the places of two kinds of text, lets a laptop sort days as texts, and takes the types to a kiosk, a night with two one o’clocks and a low bridge. It repeats none of the site’s activities.",
   "facts": [
     {
-      "claim": "What MySQL 8.0 does with each value of this flat was tried in the program itself: private/wip/w147-models/types.sql and types.out.",
+      "claim": "What MySQL 8.0 does with each value of this flat was tried in the program itself. The small model in code/column_types.py gives the same answers.",
       "source": "MySQL 8.0.46",
       "seen_at": "2027-01-02"
     },
     {
-      "claim": "TIMESTAMP is kept in UTC and ends at 03:14:07 UTC on 19 January 2038. DATETIME is kept as it is typed.",
-      "source": "https://dev.mysql.com/doc/refman/8.4/en/datetime.html",
+      "claim": "TIMESTAMP is kept in UTC, as a count of seconds since the beginning of 1970, and ends when 31 bits are full. DATETIME is kept as it is typed.",
+      "source": "MySQL manual, dates and times", "url": "https://dev.mysql.com/doc/refman/8.4/en/datetime.html",
       "seen_at": "2027-01-02"
     },
     {
       "claim": "CHAR is filled up with spaces to its length. VARCHAR takes the letters and one byte for their number, up to 255 bytes.",
-      "source": "https://dev.mysql.com/doc/refman/8.4/en/char.html",
+      "source": "MySQL manual, CHAR and VARCHAR", "url": "https://dev.mysql.com/doc/refman/8.4/en/char.html",
       "seen_at": "2027-01-02"
     },
     {
       "claim": "On 6 November 2016 twins were born on Cape Cod, the first at 1.39 a.m., the second 31 minutes later, after the clocks had gone back.",
-      "source": "https://www.boston.com/culture/parenting/2016/11/12/meet-the-cape-cod-family-whose-newborn-twins-got-stuck-in-a-daylight-saving-time-paradox/",
+      "source": "Boston.com, 12 November 2016", "url": "https://www.boston.com/culture/parenting/2016/11/12/meet-the-cape-cod-family-whose-newborn-twins-got-stuck-in-a-daylight-saving-time-paradox/",
       "seen_at": "2027-01-02"
     },
     {
       "claim": "In December 2013 a city paid about 10,000 households 188 million euros of housing benefit in place of about 1.8 million. Its program had worked in cents, not in euros.",
-      "source": "https://www.dutchnews.nl/news/2014/01/software_and_staff_to_blame_fo/",
+      "source": "DutchNews, January 2014", "url": "https://www.dutchnews.nl/news/2014/01/software_and_staff_to_blame_fo/",
       "seen_at": "2027-01-02"
     },
     {
-      "claim": "In December 2004 the program for the crews of an airline stopped: it could count 32,768 changes in a month. About 1,100 flights were cancelled.",
-      "source": "https://www.informationweek.com/software-services/comair-downed-by-computer-counting-limit",
+      "claim": "In December 2004 the program for the crews of an airline stopped: it counted the changes of a month in 16 bits. About 1,100 flights were cancelled.",
+      "source": "InformationWeek: Comair, a counting limit", "url": "https://www.informationweek.com/software-services/comair-downed-by-computer-counting-limit",
       "seen_at": "2027-01-02"
     },
     {
-      "claim": "Some people have one name only. Forms that want two get a full stop, or Mr. One field for the full name and the question what to call somebody work better.",
-      "source": "https://w3.org/International/questions/qa-personal-names",
+      "claim": "Some people have one name only. The page tells what goes wrong with a form that wants two, and which columns work better.",
+      "source": "W3C: Personal names around the world", "url": "https://w3.org/International/questions/qa-personal-names",
       "seen_at": "2027-01-02"
     }
   ]

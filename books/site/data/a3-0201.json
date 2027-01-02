@@ -1,0 +1,1833 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A3.2.1",
+ "door": "A3-0201",
+ "block": "A3",
+ "floor": 2,
+ "flat": 1,
+ "title": "Schemas: conceptual, logical and physical",
+ "level": "SL and HL",
+ "pages": 4,
+ "at": [
+  4,
+  7
+ ],
+ "goals": [
+  "say what a conceptual, a logical and a physical schema show",
+  "write one rule on all three",
+  "say which schemas a change touches, and which it leaves alone",
+  "write a logical schema with its keys from a description"
+ ],
+ "can": [
+  "tell the schemas apart",
+  "write one rule on all three",
+  "say what a change touches",
+  "write a logical schema"
+ ],
+ "marks": {
+  "stairs": 31,
+  "doors": 6,
+  "letters": 3,
+  "flat": 40
+ },
+ "next": "A3.2.2",
+ "agak": [
+  {
+   "say": "The new disk",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "written again",
+       "o": [
+        "only the organizer’s",
+        "only yours",
+        "only the friend’s",
+        "the organizer’s and yours",
+        "the organizer’s and the friend’s",
+        "yours and the friend’s",
+        "all three"
+       ],
+       "a": [
+        2
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "Only the friend’s page says on which disk the files lie."
+  }
+ ],
+ "turn": [
+  {
+   "say": "A name of 30 letters",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "written again",
+       "o": [
+        "the organizer’s",
+        "yours",
+        "the friend’s"
+       ],
+       "a": [
+        2
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "Does this page say anything about letters?"
+        },
+        {
+         "v": 1,
+         "say": "Is there a new column, or a new name for one? On which page does the 20 stand?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "How long a text may be is a part of its type: VARCHAR(20) becomes VARCHAR(30). The column is still there, with the same name."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Translate",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The two signs",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "at Series stands",
+         "o": [
+          "a bar",
+          "toes"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "At Series: look at the line owns. How many owners has one copy, and which sign stands at that end?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "at Card stands",
+         "o": [
+          "a bar",
+          "toes"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "At Card: how many cards can one series have?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "boxes": {
+          "Series": {
+           "at": [
+            0,
+            0
+           ]
+          },
+          "Card": {
+           "at": [
+            52,
+            0
+           ]
+          }
+         },
+         "links": [
+          {
+           "a": "Series",
+           "b": "Card",
+           "say": "has",
+           "at-a": "bar",
+           "at-b": "foot"
+          }
+         ],
+         "p": "er"
+        }
+       ]
+      }
+     ],
+     "why": "One card has one series: the bar at Series. One series has many cards: the toes at Card."
+    },
+    {
+     "say": "The rule on your page",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the column and its table",
+         "o": [
+          "series, in Card",
+          "card_no, in Series",
+          "border, in Series",
+          "card_no, in Want"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "How many numbers would stand in the cell of one series?"
+          },
+          {
+           "v": 2,
+           "say": "Does this column say anything about a card?"
+          },
+          {
+           "v": 3,
+           "say": "Does this table say anything about a series?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Card",
+         "cols": [
+          "_card_no",
+          "title",
+          "series*",
+          "print_run"
+         ],
+         "p": "rel"
+        }
+       ]
+      }
+     ],
+     "why": "A card has one series, so one cell is enough for it. In Series, one cell would have to hold many cards."
+    },
+    {
+     "say": "A card that is turned away",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A card **without a series**, or a card of a series whose name has **more than ten letters**, such as Playgrounds. One of the two is enough."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "another rule",
+   "keeps": "three pages"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "How many of each",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "boxes",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "Boxes: count them on the organizer’s page, not the tables on yours."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "lines",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Lines: one of them has toes at both ends. Did you count it?"
+          },
+          {
+           "v": 5,
+           "say": "Lines: count them on the organizer’s page."
+          },
+          {
+           "v": 8,
+           "say": "Lines: each of them has two ends."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "tables",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "Tables: does each of them have a box on the organizer’s page?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "stars",
+         "a": 5,
+         "t": [
+          {
+           "v": 3,
+           "say": "Stars: a table can have more than one. Look at each of the five."
+          },
+          {
+           "v": 4,
+           "say": "Stars: a table can have more than one. Look at each of the five."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Your page has one table more than there are boxes: Want.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The line that is a table",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the line",
+         "o": [
+          "has, from Series to Card",
+          "has, from Card to Copy",
+          "owns",
+          "wants"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The line: which table has no box on the organizer’s page?"
+          },
+          {
+           "v": 1,
+           "say": "The line: which table has no box on the organizer’s page?"
+          },
+          {
+           "v": 2,
+           "say": "The line: which table has no box on the organizer’s page?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "at its ends stand",
+         "o": [
+          "a bar and toes",
+          "toes at both ends",
+          "a bar at both ends"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The ends: how many cards can one collector want, and how many collectors can want one card?"
+          },
+          {
+           "v": 2,
+           "say": "The ends: how many cards can one collector want, and how many collectors can want one card?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Want",
+         "cols": [
+          "_collector_id*",
+          "_card_no*"
+         ],
+         "p": "rel"
+        }
+       ]
+      }
+     ],
+     "why": "A collector can want many cards, and many collectors can want one card. So each wish gets a row of its own, in Want.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "A column for the wishes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "what goes wrong",
+         "o": [
+          "Paati has no number",
+          "the gecko has no number",
+          "one cell gets two numbers",
+          "two cells get one number"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Look at Collector. What does each person have there?"
+          },
+          {
+           "v": 1,
+           "say": "Look at Card. What does each card have there?"
+          },
+          {
+           "v": 3,
+           "say": "How many cells of this column belong to Paati?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "A second column is no way out: it stays empty for most people, and there is no third one.",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "what a line turns into",
+   "keeps": "the same book"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Four decisions",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "1: an index",
+         "o": [
+          "only the organizer’s",
+          "only yours",
+          "only the friend’s",
+          "the organizer’s and yours",
+          "the organizer’s and the friend’s",
+          "yours and the friend’s",
+          "all three"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "1: which page speaks of indexes? Do the tables and their columns change?"
+          },
+          {
+           "v": 1,
+           "say": "1: which page speaks of indexes? Do the tables and their columns change?"
+          },
+          {
+           "v": 3,
+           "say": "1: which page speaks of indexes? Do the tables and their columns change?"
+          },
+          {
+           "v": 4,
+           "say": "1: which page speaks of indexes? Do the tables and their columns change?"
+          },
+          {
+           "v": 5,
+           "say": "1: which page speaks of indexes? Do the tables and their columns change?"
+          },
+          {
+           "v": 6,
+           "say": "1: which page speaks of indexes? Do the tables and their columns change?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "2: since when",
+         "o": [
+          "only the organizer’s",
+          "only yours",
+          "only the friend’s",
+          "the organizer’s and yours",
+          "the organizer’s and the friend’s",
+          "yours and the friend’s",
+          "all three"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 6,
+           "say": "2: does the organizer’s page have columns?"
+          },
+          {
+           "v": 1,
+           "say": "2: what does every column need on the friend’s page?"
+          },
+          {
+           "v": 0,
+           "say": "2: where does a new fact about a copy go? And what does it need on the friend’s page?"
+          },
+          {
+           "v": 2,
+           "say": "2: where does a new fact about a copy go? And what does it need on the friend’s page?"
+          },
+          {
+           "v": 3,
+           "say": "2: where does a new fact about a copy go? And what does it need on the friend’s page?"
+          },
+          {
+           "v": 4,
+           "say": "2: where does a new fact about a copy go? And what does it need on the friend’s page?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "3: two people together",
+         "o": [
+          "only the organizer’s",
+          "only yours",
+          "only the friend’s",
+          "the organizer’s and yours",
+          "the organizer’s and the friend’s",
+          "yours and the friend’s",
+          "all three"
+         ],
+         "a": [
+          6
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "3: which sign of the line owns has to change now? Can a column still hold the owner?"
+          },
+          {
+           "v": 1,
+           "say": "3: which sign of the line owns has to change now? Can a column still hold the owner?"
+          },
+          {
+           "v": 2,
+           "say": "3: which sign of the line owns has to change now? Can a column still hold the owner?"
+          },
+          {
+           "v": 3,
+           "say": "3: which sign of the line owns has to change now? Can a column still hold the owner?"
+          },
+          {
+           "v": 4,
+           "say": "3: which sign of the line owns has to change now? Can a column still hold the owner?"
+          },
+          {
+           "v": 5,
+           "say": "3: which sign of the line owns has to change now? Can a column still hold the owner?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "4: the swaps",
+         "o": [
+          "only the organizer’s",
+          "only yours",
+          "only the friend’s",
+          "the organizer’s and yours",
+          "the organizer’s and the friend’s",
+          "yours and the friend’s",
+          "all three"
+         ],
+         "a": [
+          6
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "4: is there a box for a swap yet? What has to follow from it?"
+          },
+          {
+           "v": 1,
+           "say": "4: is there a box for a swap yet? What has to follow from it?"
+          },
+          {
+           "v": 2,
+           "say": "4: is there a box for a swap yet? What has to follow from it?"
+          },
+          {
+           "v": 3,
+           "say": "4: is there a box for a swap yet? What has to follow from it?"
+          },
+          {
+           "v": 4,
+           "say": "4: is there a box for a swap yet? What has to follow from it?"
+          },
+          {
+           "v": 5,
+           "say": "4: is there a box for a swap yet? What has to follow from it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "what is decided",
+        "organizer",
+        "you",
+        "friend"
+       ],
+       "rows": [
+        [
+         "The friend adds an index on state.",
+         "",
+         "",
+         "yes"
+        ],
+        [
+         "The book also says since when somebody has a copy.",
+         "",
+         "yes",
+         "yes"
+        ],
+        [
+         "A copy may belong to two people together.",
+         "yes",
+         "yes",
+         "yes"
+        ],
+        [
+         "The book keeps the swaps as well.",
+         "yes",
+         "yes",
+         "yes"
+        ]
+       ]
+      }
+     ],
+     "why": "1: the tables and the columns stay as they are. 2: a new column, and so a new type. The organizer’s page has no columns. 3: now there are toes at both ends of owns. That needs a table of its own, and types for its columns. 4: Swap is a new thing, so there is a new box, a new table and its types.",
+     "rule": "One mark for 1 and 2, and one for 3 and 4."
+    },
+    {
+     "say": "Up or down",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "work on the pages",
+         "o": [
+          "above it",
+          "below it"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Work: the second row in (a) begins on your page. Which other page got a tick?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "no work on the pages",
+         "o": [
+          "above it",
+          "below it"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "No work: the second row in (a) begins on your page. Which page got no tick?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The organizer’s page does not say how the tables look, and your page does not say how the laptop keeps them. So a change further down is not seen there."
+    }
+   ],
+   "tag": "what is decided",
+   "keeps": "the three pages"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Three copies of the Uncle in Blk 21",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "copy 101",
+         "o": [
+          "it is taken",
+          "it is turned away"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "101: it is the first one that you type. Which number stands in owner before it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "copy 102",
+         "o": [
+          "it is taken",
+          "it is turned away"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "102: which number goes into owner? Does it stand there already?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "copy 104",
+         "o": [
+          "it is taken",
+          "it is turned away"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "104: which number goes into owner? Does it stand there already?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "With 102 the number 1 would stand in owner a second time. So does 104."
+    },
+    {
+     "say": "The sign that it breaks",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the sign",
+         "o": [
+          "the bar of owns, at Collector",
+          "the toes of owns, at Copy",
+          "the toes of has, at Copy",
+          "the toes of wants, at Card"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The sign: who cannot have a second copy any more? Which line joins people and copies?"
+          },
+          {
+           "v": 2,
+           "say": "The sign: who cannot have a second copy any more? Which line joins people and copies?"
+          },
+          {
+           "v": 3,
+           "say": "The sign: who cannot have a second copy any more? Which line joins people and copies?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "it says",
+         "o": [
+          "one copy has one owner",
+          "one person can have many copies",
+          "one card can have many copies",
+          "one person can want many cards"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What it says: begin at the other end of your line, and say what one of these can have."
+          },
+          {
+           "v": 2,
+           "say": "What it says: begin at the other end of your line, and say what one of these can have."
+          },
+          {
+           "v": 3,
+           "say": "What it says: begin at the other end of your line, and say what one of these can have."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "What takes care of it already",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**copy_id is the primary key.** So each copy has one row, and this row has one cell for the owner."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "one word on the last page",
+   "keeps": "copies and their owners",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 6,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Photo on your page",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "photo_id is",
+         "o": [
+          "the primary key",
+          "a foreign key",
+          "no key"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "photo_id: what does the first line of the note say?"
+          },
+          {
+           "v": 2,
+           "say": "photo_id: what does the first line of the note say?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "card_no is",
+         "o": [
+          "the primary key",
+          "a foreign key",
+          "no key"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "card_no: what does the note say about the table Card?"
+          },
+          {
+           "v": 2,
+           "say": "card_no: what does the note say about the table Card?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "taken_on is",
+         "o": [
+          "the primary key",
+          "a foreign key",
+          "no key"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "taken_on: can two photos have the same day? Does it point at another table?"
+          },
+          {
+           "v": 1,
+           "say": "taken_on: can two photos have the same day? Does it point at another table?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Photo",
+         "cols": [
+          "_photo_id",
+          "card_no*",
+          "taken_on"
+         ],
+         "p": "rel"
+        }
+       ]
+      }
+     ],
+     "why": "The types stay with the friend.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Photos and cards",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "photos per card",
+         "o": [
+          "one",
+          "many"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Photos per card: may the same card_no stand in two rows of Photo?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "cards per photo",
+         "o": [
+          "one",
+          "many"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Cards per photo: how many cells for a card has the row of one photo?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "boxes": {
+          "Card": {
+           "at": [
+            0,
+            0
+           ]
+          },
+          "Photo": {
+           "at": [
+            52,
+            0
+           ]
+          }
+         },
+         "links": [
+          {
+           "a": "Card",
+           "b": "Photo",
+           "say": "has",
+           "at-a": "bar",
+           "at-b": "foot"
+          }
+         ],
+         "p": "er",
+         "cap": "The same for the organizer"
+        }
+       ]
+      }
+     ],
+     "why": "Each photo has one row with one cell for the card. In many rows the same card may stand.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Lines for the laptop only",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the numbers of the two lines",
+         "a": [
+          "4",
+          "5"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "1",
+            "2"
+           ],
+           "say": "Each name of a column is on your page too. Which two lines name no column of their own?"
+          },
+          {
+           "v": [
+            "1",
+            "3"
+           ],
+           "say": "Each name of a column is on your page too. Which two lines name no column of their own?"
+          },
+          {
+           "v": [
+            "2",
+            "3"
+           ],
+           "say": "Each name of a column is on your page too. Which two lines name no column of their own?"
+          },
+          {
+           "v": [
+            "3",
+            "4"
+           ],
+           "say": "Each name of a column is on your page too. Which two lines name no column of their own?"
+          },
+          {
+           "v": [
+            "3",
+            "5"
+           ],
+           "say": "Each name of a column is on your page too. Which two lines name no column of their own?"
+          },
+          {
+           "v": [
+            "1",
+            "4"
+           ],
+           "say": "Each name of a column is on your page too. Which two lines name no column of their own?"
+          },
+          {
+           "v": [
+            "1",
+            "5"
+           ],
+           "say": "Each name of a column is on your page too. Which two lines name no column of their own?"
+          },
+          {
+           "v": [
+            "2",
+            "4"
+           ],
+           "say": "Each name of a column is on your page too. Which two lines name no column of their own?"
+          },
+          {
+           "v": [
+            "2",
+            "5"
+           ],
+           "say": "Each name of a column is on your page too. Which two lines name no column of their own?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Lines 1 to 3 show on your page as columns. The index and the file matter to the laptop only.",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "from the last page to the first",
+   "keeps": "one new table"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Five changes at noon",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "1: an index on starts",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "1: does an index change a name that the app asks for?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "2: starts is called starts_at",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "2: which names does the app ask for? Are they all still there?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "3: a new column judge",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "3: the app asks for three columns by name. Does a fourth one take any of them away?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "4: two disks",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "4: does the app ask on which disk a table lies?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "5: team has moved out",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "5: which names does the app ask for? Are they all still in this table?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The app knows the names of a table and of three columns. As long as these are there, it gets its answer. One column more does no harm.",
+     "rule": "One mark for 1 and 2, one for 3, and one for 4 and 5.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The two that are physical",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the two",
+         "o": [
+          "the index and the two disks",
+          "the index and the new column",
+          "the new name and the new column",
+          "the new table and the two disks"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The two: which changes leave every table and every column as it was?"
+          },
+          {
+           "v": 2,
+           "say": "The two: which changes leave every table and every column as it was?"
+          },
+          {
+           "v": 3,
+           "say": "The two: which changes leave every table and every column as it was?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the app",
+         "o": [
+          "notices both of them",
+          "notices neither of them",
+          "has to ask in another way"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The app: look at your answers in (a) for these two."
+          },
+          {
+           "v": 2,
+           "say": "The app: look at your answers in (a) for these two."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "what an app notices",
+   "keeps": "the names that it asks for"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "One museum, three places",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "conceptual",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "Conceptual: are there other things, or other lines, on the handheld?"
+          },
+          {
+           "v": 2,
+           "say": "Conceptual: which two of the three places would differ? In their things, or in their rows?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "logical",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "Logical: do the three places have other tables or other columns?"
+          },
+          {
+           "v": 2,
+           "say": "Logical: the handheld has fewer rows. Does a schema hold rows?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "physical",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "Physical: is there an index on title in every place?"
+          },
+          {
+           "v": 2,
+           "say": "Physical: a laptop, a big computer and a handheld. Do two of them keep the tables in the same way?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The things and the tables are the same everywhere. Each machine keeps them in its own way. The handheld has fewer rows, and rows are not part of a schema.",
+     "rule": "One mark for conceptual and logical, and one for physical.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The width of the frame",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Once:** that there is such a column. It is decided in the logical schema."
+      },
+      {
+       "pt": "**Three times:** the column is put in, with its type, in each of the three places."
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "one plan, three places",
+   "keeps": "two tables"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 8,
+   "page": 6,
+   "can": [
+    0,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The conceptual schema",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The things**, or entities: bird and report."
+      },
+      {
+       "pt": "**The relationship** between them, with one and many: a report is about one bird, and about one bird there can be many reports."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The logical schema",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the foreign key stands in the table of",
+         "o": [
+          "the birds",
+          "the reports",
+          "both"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "One bird has many reports. In which of the two tables is one cell enough?"
+          },
+          {
+           "v": 2,
+           "say": "One bird has many reports. In which of the two tables is one cell enough?"
+          }
+         ]
+        }
+       ],
+       "why": "Each report names its bird."
+      },
+      {
+       "pt": "**Two tables** with columns that fit, three or more in each."
+      },
+      {
+       "pt": "**A primary key in each:** one column that is different in every row, such as the number on the ring."
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Bird",
+         "cols": [
+          "_ring_no",
+          "species",
+          "ringed_on"
+         ],
+         "p": "rel",
+         "cap": "One way to do it"
+        },
+        {
+         "name": "Report",
+         "cols": [
+          "_report_id",
+          "ring_no*",
+          "seen_on",
+          "place"
+         ],
+         "p": "rel"
+        }
+       ]
+      }
+     ],
+     "why": "Other columns are fine too. A table of birds with a column for its reports is not: one cell would have to hold many of them.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "A slower disk",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**What changes.** It says on which disk the data are kept.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the schema that changes",
+         "o": [
+          "the conceptual one",
+          "the logical one",
+          "the physical one"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which of the three says where the data are kept?"
+          },
+          {
+           "v": 1,
+           "say": "Which of the three says where the data are kept?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Tables, columns and keys stay** as they are, so the logical schema and the conceptual schema stay too."
+      },
+      {
+       "pt": "**The programs** ask by the names of tables and columns. They find the same rows, only more slowly."
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 7,
+   "parts": [
+    {
+     "say": "One weekend in April",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the page with the mistake",
+         "o": [
+          "the organizer’s",
+          "yours",
+          "the friend’s"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which page speaks of machines?"
+          },
+          {
+           "v": 1,
+           "say": "Which page speaks of machines?"
+          }
+         ]
+        }
+       ],
+       "why": "How the machines are set up is a part of the physical schema."
+      },
+      {
+       "pt": "**The logical schema** says nothing about machines."
+      },
+      {
+       "pt": "**What the test left out.** Many customers at the same time, on both data centres."
+      }
+     ],
+     "rule": "One mark each. For the test, either of the two is enough: many customers at once, or the second data centre."
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 7,
+   "parts": [
+    {
+     "say": "Copy 105 stands twice",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**A row** can be a mistake. Perhaps nobody took out the old line when the card changed hands.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "is it proved",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Who wrote the old list, and could it be wrong?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Ask.** The organizer: may a copy belong to two people? Or Kakak and Auntie: who has it now?"
+      },
+      {
+       "pt": "**Make sure.** copy_id becomes the primary key. Then the laptop turns a second row for copy 105 away."
+      }
+     ],
+     "rule": "One mark each. Whoever can know it is a good person to ask."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A schema holds the rows.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It holds the plan: what may stand there. The rows come later, and they change every Saturday."
+    }
+   ]
+  },
+  {
+   "say": "The physical schema is the computer.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It says how the tables are kept on the computer: types, indexes and files."
+    }
+   ]
+  },
+  {
+   "say": "The conceptual schema is a first sketch, to throw away later.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It is kept as long as the book. It is the one page that everybody can check."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B1.1.2",
+   "label": "Playground 2 · The four big ideas of computational thinking",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "What the pages leave out",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the idea",
+         "o": [
+          "decomposition",
+          "pattern recognition",
+          "abstraction",
+          "algorithmic thinking"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which of the four is about leaving things out?"
+          },
+          {
+           "v": 1,
+           "say": "Which of the four is about leaving things out?"
+          },
+          {
+           "v": 3,
+           "say": "Which of the four is about leaving things out?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What you win.** You can settle what matters on one page, and change the rest without touching it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A1.3.1",
+   "label": "Blk 1 #03-01 · The operating system: the computer’s stage manager",
+   "marks": 1,
+   "page": 7,
+   "parts": [
+    {
+     "say": "Where the file lies",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "who knows it",
+         "o": [
+          "your own program",
+          "the operating system",
+          "the computer’s CPU",
+          "the maker of the disk"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Who looks after all the files of a computer, for every program?"
+          },
+          {
+           "v": 2,
+           "say": "Who looks after all the files of a computer, for every program?"
+          },
+          {
+           "v": 3,
+           "say": "Who looks after all the files of a computer, for every program?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1099 @@
+{
+ "v": 1,
+ "kind": "party",
+ "code": "A3.4",
+ "door": "A3-04",
+ "block": "A3",
+ "floor": 4,
+ "title": "Two make a cluster",
+ "pages": 2,
+ "at": [
+  8,
+  9
+ ],
+ "time": {
+  "sl": "0 minutes",
+  "hl": "40 minutes"
+ },
+ "marks": {
+  "sl": 0,
+  "hl": 25
+ },
+ "boxes": {
+  "sl": 0,
+  "all": 211
+ },
+ "flats": [
+  "A3.4.1",
+  "A3.4.2",
+  "A3.4.3",
+  "A3.4.4"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "form": "Trace",
+   "marks": 5,
+   "page": 8,
+   "from": [
+    "A3.4.1"
+   ],
+   "parts": [
+    {
+     "say": "Two clusters, by the homes on the map",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "cases in the larger cluster",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Larger one: is anybody else linked with one of these two?"
+          },
+          {
+           "v": 4,
+           "say": "Larger one: measure from home to home. Places of work come later."
+          },
+          {
+           "v": 1,
+           "say": "Larger one: one case alone is no cluster."
+          },
+          {
+           "v": 8,
+           "say": "Larger one: check each pair, its metres and its days."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "seq",
+         "l": "the letters of the larger one",
+         "a": [
+          "A",
+          "B",
+          "C"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "A",
+            "B"
+           ],
+           "say": "Larger one: is anybody else linked with one of these two?"
+          },
+          {
+           "v": [
+            "B",
+            "C"
+           ],
+           "say": "Larger one: is anybody else linked with one of these two?"
+          },
+          {
+           "v": [
+            "ABC"
+           ],
+           "say": "Larger one: type a space between the letters."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.4.1"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "cases in the other cluster",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Other one: check each pair, its metres and its days."
+          },
+          {
+           "v": 1,
+           "say": "Other one: one case alone is no cluster."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "seq",
+         "l": "the letters of the other one",
+         "a": [
+          "F",
+          "G"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "D",
+            "E"
+           ],
+           "say": "Other one: these two are near each other. And their days?"
+          },
+          {
+           "v": [
+            "G",
+            "H"
+           ],
+           "say": "Other one: measure from one to the other, with the scale below the map."
+          },
+          {
+           "v": [
+            "FG"
+           ],
+           "say": "Other one: type a space between the letters."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.4.1"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "two cases",
+        "metres apart",
+        "days apart",
+        "linked?"
+       ],
+       "rows": [
+        [
+         "A and B",
+         "112",
+         "6",
+         "yes"
+        ],
+        [
+         "B and C",
+         "112",
+         "11",
+         "yes"
+        ],
+        [
+         "F and G",
+         "112",
+         "3",
+         "yes"
+        ],
+        [
+         "A and C",
+         "200",
+         "17",
+         "no"
+        ],
+        [
+         "D and E",
+         "71",
+         "20",
+         "no"
+        ]
+       ],
+       "cap": "Linked: at most 150 m and at most 14 days"
+      }
+     ]
+    },
+    {
+     "say": "D and E, two neighbours",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "they are no cluster because",
+         "o": [
+          "their homes are more than 150 m apart",
+          "they live in two different towns",
+          "they fell ill 20 days apart",
+          "a cluster needs three cases or more"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Measure it with the scale below the map."
+          },
+          {
+           "v": 1,
+           "say": "Read their homes in the table."
+          },
+          {
+           "v": 3,
+           "say": "How many people must be linked? Read the top of the page."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.4.1"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "D fell ill on the 4th, and E on the 24th. 14 days is the most."
+    },
+    {
+     "say": "More than 150 m apart, and in one cluster",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the two cases",
+         "a": [
+          "A",
+          "C"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "A",
+            "B"
+           ],
+           "say": "The two cases: measure these two again."
+          },
+          {
+           "v": [
+            "B",
+            "C"
+           ],
+           "say": "The two cases: measure these two again."
+          },
+          {
+           "v": [
+            "F",
+            "G"
+           ],
+           "say": "The two cases: measure these two again."
+          },
+          {
+           "v": [
+            "D",
+            "E"
+           ],
+           "say": "The two cases: are these two in a cluster?"
+          },
+          {
+           "v": [
+            "AC"
+           ],
+           "say": "The two cases: type a space between the letters."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "why both are in it",
+         "o": [
+          "one of them lives within 150 m of the other",
+          "both are linked with B",
+          "both live in Town West, and so does nobody else",
+          "both fell ill in the first half of March"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Why: the question says how far apart they live."
+          },
+          {
+           "v": 2,
+           "say": "Why: look for other homes in this town."
+          },
+          {
+           "v": 3,
+           "say": "Why: read the days of both in the table."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.4.1"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "A cluster is a chain: each case is linked with the next one."
+    },
+    {
+     "say": "E at work",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "cases in the larger cluster now",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Larger one: whose home is near the canteen?"
+          },
+          {
+           "v": 5,
+           "say": "Larger one: who else comes near because of this place of work?"
+          },
+          {
+           "v": 2,
+           "say": "Larger one: the links between the homes stay."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "pick",
+         "l": "at work, E is linked with",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "F"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "E’s link: measure from the canteen to this home."
+          },
+          {
+           "v": 1,
+           "say": "E’s link: measure from the canteen to this home. Is it 150 m or a little more?"
+          },
+          {
+           "v": 3,
+           "say": "E’s link: measure from the canteen to this home."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.4.1"
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "The canteen is within 150 m of C’s home, and 5 days lie between C and E."
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 8,
+   "from": [
+    "A3.4.1",
+    "A3.4.2"
+   ],
+   "parts": [
+    {
+     "say": "The cluster that does not exist",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "why",
+         "o": [
+          "the three patients fell ill on three different days",
+          "all three reports are about one patient",
+          "the three patients live in three different blocks",
+          "three cases are too few to be a cluster"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Each sender writes a day in its own way. Read the three days again."
+          },
+          {
+           "v": 2,
+           "say": "Each sender writes a block in its own way. Read the three homes again."
+          },
+          {
+           "v": 3,
+           "say": "How many people must be linked? Read the top of the page."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.4.1",
+        "A3.4.2"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Number, day and home are the same, only written in three ways."
+    },
+    {
+     "say": "The clean row, and three rules",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**One clean row**, such as WX-204, 2027-03-15, Blk 41. Another form is as good, if your rules make it from all three reports.",
+       "src": [
+        "A3.4.2"
+       ]
+      },
+      {
+       "pt": "**A rule for each column.** Case number: capital letters, no space, and a hyphen before the digits. Day: year, month, day, and the rule knows the order of each sender. Home: “Blk” and the number.",
+       "src": [
+        "A3.4.2"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Then three rows with one case number become one."
+    },
+    {
+     "say": "The laboratory’s 03/04/2027",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the day",
+         "o": [
+          "3 April 2027",
+          "4 March 2027",
+          "nobody can tell"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The day: in which order does this laboratory write a day?"
+          },
+          {
+           "v": 2,
+           "say": "The day: does another report of this laboratory help?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "how you know",
+         "o": [
+          "the hospital writes the day first, so the others do it as well",
+          "the program has loaded it, and it lets no wrong day in",
+          "in the other report, 03/15/2027, only the 15 can be the day"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How you know: do the three senders all write in one way?"
+          },
+          {
+           "v": 1,
+           "say": "How you know: would the program stop a day that exists, and is the wrong one?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.4.2"
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 3,
+   "form": "Predict",
+   "marks": 4,
+   "page": 9,
+   "from": [
+    "A3.4.2",
+    "A3.4.3"
+   ],
+   "parts": [
+    {
+     "say": "The last line, and what the leaders think",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Nothing much is happening**: about as many cases each week.",
+       "f": [
+        {
+         "k": "num",
+         "l": "all, week 9",
+         "a": 28,
+         "t": [
+          {
+           "v": 12,
+           "say": "Week 9: did you add all three towns?"
+          },
+          {
+           "v": 18,
+           "say": "Week 9: did you add all three towns?"
+          },
+          {
+           "v": 26,
+           "say": "Week 9: did you add all three towns?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "all, week 10",
+         "a": 26,
+         "t": [
+          {
+           "v": 14,
+           "say": "Week 10: did you add all three towns?"
+          },
+          {
+           "v": 16,
+           "say": "Week 10: did you add all three towns?"
+          },
+          {
+           "v": 22,
+           "say": "Week 10: did you add all three towns?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "all, week 11",
+         "a": 25,
+         "t": [
+          {
+           "v": 16,
+           "say": "Week 11: did you add all three towns?"
+          },
+          {
+           "v": 17,
+           "say": "Week 11: did you add all three towns?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "all, week 12",
+         "a": 29,
+         "t": [
+          {
+           "v": 13,
+           "say": "Week 12: did you add all three towns?"
+          },
+          {
+           "v": 20,
+           "say": "Week 12: did you add all three towns?"
+          },
+          {
+           "v": 25,
+           "say": "Week 12: did you add all three towns?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A3.4.2",
+        "A3.4.3"
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "From the sums to the towns",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the operation",
+         "o": [
+          "slice",
+          "dice",
+          "roll-up",
+          "drill-down",
+          "pivot"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That keeps one town or one week, and leaves out the others. Is anything left out here?"
+          },
+          {
+           "v": 1,
+           "say": "That keeps some towns and some weeks. Is anything left out here?"
+          },
+          {
+           "v": 2,
+           "say": "That goes from the towns to the sums. Which way do the leaders go?"
+          },
+          {
+           "v": 4,
+           "say": "That turns the table, and every number stays. Do the leaders see new numbers?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.4.3"
+       ]
+      },
+      {
+       "pt": "**In Hill, the cases double every week**, while they fall in West.",
+       "src": [
+        "A3.4.3"
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "One week later",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the sum in week 13",
+         "a": 41,
+         "t": [
+          {
+           "v": 45,
+           "say": "West has gone down by the same number each week. Where does it stand in week 13?"
+          },
+          {
+           "v": 33,
+           "say": "Look along the row of Hill: 2, 4, 8, 16. What comes next?"
+          },
+          {
+           "v": 37,
+           "say": "Look along the row of Hill: 2, 4, 8, 16. What comes next?"
+          },
+          {
+           "v": 29,
+           "say": "Work out each town first, and then the sum."
+          },
+          {
+           "v": 25,
+           "say": "Work out each town first, and then the sum."
+          },
+          {
+           "v": 27,
+           "say": "Work out each town first, and then the sum."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A3.4.3"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "32 in Hill, 9 in East, and none in West."
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 4,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 9,
+   "from": [
+    "A3.4.3"
+   ],
+   "parts": [
+    {
+     "say": "Why the program must find 100%",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "because",
+         "o": [
+          "still water always leads to a cluster, sooner or later",
+          "a program that looks for rules shows only the certain ones",
+          "it was given homes in clusters only",
+          "16 homes are too few for any other number"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What does the program know: how clusters begin, or only the rows that it gets?"
+          },
+          {
+           "v": 1,
+           "say": "Would it find another number if it got other homes?"
+          },
+          {
+           "v": 3,
+           "say": "Would 1,600 homes from the same clusters give another number?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.4.3"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Every home in its data is in a cluster, with still water or without."
+    },
+    {
+     "say": "With 200 homes outside the clusters",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "confidence of the rule",
+         "a": 53,
+         "u": "%",
+         "t": [
+          {
+           "v": 100,
+           "say": "Now there is still water outside the clusters, too. In how many homes?"
+          },
+          {
+           "v": 47,
+           "say": "That is the share outside the clusters. What does the rule say?"
+          },
+          {
+           "v": 88,
+           "say": "In how many of the 400 homes is there still water?"
+          },
+          {
+           "v": 50,
+           "say": "The rule speaks of homes with still water only. How many are there?"
+          },
+          {
+           "v": 8,
+           "say": "The rule speaks of homes with still water only. How many are there?"
+          },
+          {
+           "v": 4,
+           "say": "The rule speaks of homes with still water only. How many are there?"
+          },
+          {
+           "v": 53.3,
+           "say": "Round it to a whole number."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A3.4.3"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "16 of 30 homes with still water are in clusters: 53%."
+    },
+    {
+     "say": "A home picked without looking",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Next to nothing.** The rule is hardly better than a pick without looking.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "such a home is in a cluster",
+         "o": [
+          "4 times in 100",
+          "8 times in 100",
+          "50 times in 100",
+          "100 times in 100"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Forget the water here. How many of the 400 homes are in clusters?"
+          },
+          {
+           "v": 1,
+           "say": "Forget the water here. How many of the 400 homes are in clusters?"
+          },
+          {
+           "v": 3,
+           "say": "How many of the 400 homes are in clusters?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.4.3"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Half of the 400 homes are in clusters. The rule makes that 53 times in 100."
+    },
+    {
+     "say": "“So still water does no harm”",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The data do not say where the mosquitoes come from.** They say in which homes helpers found still water on one visit.",
+       "src": [
+        "A3.4.3"
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "This mosquito breeds in clean water that stands still, so the helpers are right to look. An answer that calls still water harmless earns nothing."
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 5,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 9,
+   "from": [
+    "A3.4.1",
+    "A3.4.4"
+   ],
+   "parts": [
+    {
+     "say": "The cluster that neither machine finds",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "its letters",
+         "a": [
+          "F",
+          "G"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "A",
+            "B",
+            "C"
+           ],
+           "say": "In which town do these three live?"
+          },
+          {
+           "v": [
+            "D",
+            "E"
+           ],
+           "say": "Are these two a cluster on the map?"
+          },
+          {
+           "v": [
+            "FG"
+           ],
+           "say": "Type a space between the letters."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.4.1",
+        "A3.4.4"
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What each machine must also hold",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the one in the west: also",
+         "o": [
+          "E",
+          "F",
+          "G",
+          "H"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "West: F lives in the west, so this machine holds F already."
+          },
+          {
+           "v": 0,
+           "say": "West: how far is E’s home from the canal?"
+          },
+          {
+           "v": 3,
+           "say": "West: how far is H’s home from the canal?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the one in the east: also",
+         "o": [
+          "B",
+          "C",
+          "F",
+          "G"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "East: G lives in the east, so this machine holds G already."
+          },
+          {
+           "v": 0,
+           "say": "East: how far is B’s home from the canal?"
+          },
+          {
+           "v": 1,
+           "say": "East: how far is C’s home from the canal?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.4.4"
+       ]
+      },
+      {
+       "pt": "**A rule by distance.** Each machine also holds the cases on the other side that are at most 150 m from the canal.",
+       "src": [
+        "A3.4.4"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "“Both machines hold all cases” works as well. It earns the mark for the rule, and not the one for the names."
+    },
+    {
+     "say": "The line between the machines is cut",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**New cases from the other side are missing.** So a cluster at the canal is found late or not at all, and the two machines may show different maps.",
+       "src": [
+        "A3.4.4"
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 6,
+   "form": "Exam style",
+   "marks": 4,
+   "page": 9,
+   "from": [
+    "A3.4.1",
+    "A3.4.3"
+   ],
+   "parts": [
+    {
+     "say": "Every cluster on a public map",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**Whom it helps.** Neighbours see that there is a cluster, and can look for still water at once. Open numbers also build trust.",
+       "src": [
+        "A3.4.1"
+       ]
+      },
+      {
+       "pt": "**Whom it may harm.** Where a block has one or two cases, people may guess who is ill, or avoid the block, without any name on the map.",
+       "src": [
+        "A3.4.3"
+       ]
+      },
+      {
+       "pt": "**What the map does not show.** Whoever sees no cluster near home may feel safe. The map knows reported cases only, and only up to today.",
+       "src": [
+        "A3.4.1"
+       ]
+      },
+      {
+       "pt": "**A judgement that follows from these points.** One that works: show it, with blocks and numbers and without homes or names, and say on the map what it cannot know.",
+       "src": [
+        "A3.4.1",
+        "A3.4.3"
+       ]
+      }
+     ],
+     "why": "“There are no names on it, so nobody can be hurt” leaves the second point out."
+    }
+   ],
+   "hl": true
+  }
+ ]
+}

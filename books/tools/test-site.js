@@ -55,9 +55,15 @@
 // address: of version 6 in every right form, the shortest and the full one, and of version 4 inside a network.
 // With "adt" it draws the lists, arrays, trees, hash tables and circles of tools/adt-samples.json, and those that the pages
 // print, through site/adt.js in the same way, and puts one of each kind into the model answer of a question.
+// With "nn" it draws the neurons, networks, sheets with a window and trays of tools/neurons-samples.json, and those that the
+// pages print, through site/neurons.js in the same way: every number, dot, line, frame, arrow and place to fill in against the
+// data, and the numbers of a map worked out here once more. One of each kind goes into the model answer of a question.
 // With "db" it draws the tables, schemas, joins and diagrams of entities of tools/db-samples.json, and those that the pages
 // print, through site/tables.js in the same way: every cell, key, blank, ring and sign against the data, as it is seen and as a
 // screen reader hears it, and every line of a join at the middle of its two rows. One of each kind goes into a model answer.
+// With "ml" it draws the fields of dots, trees of questions, matrices, curves and cuts of tools/learning-samples.json, and those
+// that the pages print, through site/learning.js in the same way: every dot, ring, line and box at the place that the data give it,
+// worked out here once more, and every cell of a matrix as it is seen and heard. One of each kind goes into a model answer.
 // With "phone" it opens every page, every set of fresh questions and every lab at the width of a small phone
 // (320 px) and of a common one (390 px), and checks that nothing makes the page wider than the screen. A row or
 // a table that is too wide must scroll inside its own box.
@@ -77,7 +83,9 @@ const UML = require(path.join(ROOT, 'books', 'site', 'uml.js'));
 const GATES = require(path.join(ROOT, 'books', 'site', 'gates.js'));
 const NETWORK = require(path.join(ROOT, 'books', 'site', 'network.js'));
 const ADT = require(path.join(ROOT, 'books', 'site', 'adt.js'));
+const NEURONS = require(path.join(ROOT, 'books', 'site', 'neurons.js'));
 const TABLES = require(path.join(ROOT, 'books', 'site', 'tables.js'));
+const LEARNING = require(path.join(ROOT, 'books', 'site', 'learning.js'));
 const INDEX = JSON.parse(fs.readFileSync(path.join(DATA, 'index.json'), 'utf8'));
 const PLACES = JSON.parse(fs.readFileSync(path.join(ROOT, 'books', 'blueprint', 'places.json'), 'utf8'));
 
@@ -1049,6 +1057,101 @@ async function adtsMarked(page, items, name) {
   return n;
 }
 
+// ---------- neurons, networks, sheets with a window and trays (site/neurons.js) ----------
+const nnShown = (page, where) => page.evaluate(NETWORK_SHOWN, [where, '.nn1']);
+// a picture against its data: every word once, as many marks of each kind as the data asks for, and nothing where the learner
+// is to write. Sums, outputs and maps are worked out here once more
+function nnSame(it, g, where) {
+  const no = what => { throw new Error(where + ': ' + what + ': ' + JSON.stringify({ texts: g.texts, count: g.count }).slice(0, 700)); }, list = v => v == null || v === false ? [] : Array.isArray(v) ? v : [v], flat = a => [].concat(...a), sum = a => a.reduce((t, x) => t + x, 0), range = n => [...Array(n).keys()];
+  const n = c => g.count[c] || 0, is = (c, want, what) => { if (n(c) !== want) no(what + ', ' + n(c) + ' in place of ' + want); }, out = [], put = (...a) => a.forEach(x => { if (x != null && x !== '') out.push(x); }), exact = v => Math.round(v * 1e4) / 1e4, num = v => typeof v === 'number' ? String(exact(v)).replace('-', '\u2212') : v;
+  const size = g.tall ? NEURONS.upright(it) : NEURONS.size(it), letters = Object.keys(it.mark || {});
+  if (JSON.stringify(g.words) !== JSON.stringify(NEURONS.inWords(it))) no('the words under the picture are not those of its data');
+  if (JSON.stringify(g.forms) !== (NEURONS.two(it) ? '[2,1]' : '[1,1]')) no('the forms of the picture, and those that are seen (' + g.forms + ')');
+  if (size.some((v, i) => Math.abs(v + 0.8 - g.size[i]) > 0.06)) no('its size');
+  if (g.met.length) no('words lie on each other (' + g.met.join(', ') + ')');
+  if (it.p === 'layers') {
+    const L = it.layers.map(x => typeof x === 'number' ? range(x).map(() => null) : list(x)), N = L.map(x => x.length), last = N.length - 1, one = last === 1 && N[1] === 1, inside = it.inside == null ? one : it.inside;
+    const every = k => flat(range(last).map(l => range(N[l + 1]).map(j => k + (l + 2) + '.' + (j + 1)))), into = flat(every('w').map(w => range(N[+w[1] - 2]).map(i => w + '.' + (i + 1))));
+    const full = s => s === 'w' ? into : 'bf'.includes(s) ? every(s) : /^sums?$/.test(s) ? every('s') : /^outs?$/.test(s) ? every('o') : 'ih'.includes(s) ? range(N[0]).map(i => s + (i + 1)) : one && /^w\d+$/.test(s) ? ['w2.1.' + s.slice(1)] : [s];
+    const ask = flat(list(it.ask).map(full)), print = flat(list(it.print).map(full)), told = {}, open = k => ask.filter(s => s.replace(/[\d.]+/, '') === k).length, at = s => s.slice(1).split('.').map(Number);
+    Object.entries(it.told || {}).forEach(([s, v]) => { told[full(s)[0]] = v; });
+    const drop = flat(list(it.drop).map(full)), W = l => it.w == null ? null : one && !Array.isArray(it.w[0]) ? [it.w] : N[l + 1] === 1 && !Array.isArray((it.w[l] || [0])[0]) ? [it.w[l]] : it.w[l], B = l => it.b == null ? range(N[l + 1]).map(() => null) : list(one && !Array.isArray(it.b) ? it.b : it.b[l] == null ? range(N[l + 1]).map(() => null) : it.b[l]), F = l => Array.isArray(it.f) ? it.f[l] : it.f;
+    const fire = { step: s => s > 0 ? 1 : 0, relu: s => s > 0 ? s : 0, sigmoid: s => Math.round(100 / (1 + Math.exp(-s))) / 100, tanh: s => Math.round(100 * Math.tanh(s)) / 100, line: s => s }, S = [], O = [list(it.at)];
+    range(last).forEach(l => { S.push(range(N[l + 1]).map(j => W(l) && W(l)[j] && O[l].length ? exact(sum(W(l)[j].map((w, i) => w * O[l][i])) + (B(l)[j] || 0)) : NaN)); O.push(S[l].map(s => F(l) ? fire[F(l)](s) : NaN)); });
+    const weights = into.filter(s => !drop.includes(s) && !ask.includes(s) && it.w != null).map(s => { const [l, j, i] = at(s); return (W(l - 2)[j - 1] || [])[i - 1]; }), bias = every('b').filter(s => ask.includes(s) || B(at(s)[0] - 2)[at(s)[1] - 1] != null), lead = every('o').filter(s => at(s)[0] <= last && (ask.includes(s) || print.includes(s) || s in told)), neurons = sum(N.slice(1)), busy = Math.max(...N.slice(0, last)) > 3;
+    put(...weights.map(num), ...list(it.heads), ...L[0], ...L[last], ...list(it.at).map(num), ...bias.map(() => 'bias'), ...bias.filter(s => !ask.includes(s)).map(s => num(B(at(s)[0] - 2)[at(s)[1] - 1])), ...letters);
+    if (inside) { put(...every('s').map(() => 'sum')); every('f').forEach(s => { if (!ask.includes(s)) put(F(at(s)[0] - 2)); }); }
+    print.concat(Object.keys(told)).forEach(s => { const [l, j] = at(s), v = s in told ? told[s] : s[0] === 's' ? S[l - 2][j - 1] : O[l - 1][j - 1]; if (Number.isNaN(v)) no('the number ' + s + ' cannot be told'); if (s[0] === 'o' || inside) put(num(v)); });
+    is('nn-cell', neurons, 'the neurons'); is('nn-half', inside ? neurons : 0, 'their halves'); is('nn-curve', inside ? every('f').filter(s => !ask.includes(s) && F(at(s)[0] - 2)).length : 0, 'the curves'); is('nn-in', N[0] + (inside ? every('o').filter(s => at(s)[0] === last + 1 && (print.includes(s) || s in told)).length : 0), 'the squares');
+    is('nn-in.open', open('i'), 'the inputs to fill in'); is('nn-box', open('w') + open('b') + (inside ? open('s') + open('o') : 0), 'the boxes to fill in'); is('nn-rule', open('h') + open('n') + open('head'), 'the lines to write on'); is('nn-ring', letters.length, 'the letters in circles');
+    const lines = into.length - drop.length + list(it.add).length, more = bias.length + N[last] + (inside ? lead.length : 0); is('nn-line', lines + more, 'the lines'); is('nn-head', (busy ? 0 : lines) + more, 'the arrowheads');
+  } else if (it.p === 'window') {
+    const P = it.rows, K = { p: P }, get = (a, r, c) => a[r] === undefined || a[r][c] === undefined ? null : a[r][c], turn = (rows, cols, f) => range(rows).map(r => range(cols).map(c => f(r, c)));
+    if (it.filter) {
+      const f = it.filter, s = it.step || 1, h = f.length, w = f[0].length; K.f = f;
+      K.m = it.map || turn(Math.floor((P.length - h) / s) + 1, Math.floor((P[0].length - w) / s) + 1, (r, c) => { const v = flat(turn(h, w, (i, j) => get(P, r * s + i, c * s + j) === null || f[i][j] === null ? NaN : P[r * s + i][c * s + j] * f[i][j])); return Number.isNaN(sum(v)) ? null : exact(sum(v)); });
+      if (it.relu) K.r = K.m.map(r => r.map(v => v === null ? null : v > 0 ? v : 0));
+    }
+    if (it.pool) {
+      const from = K.r || K.m || P, z = it.pool.size || 2, s = it.pool.step || z;
+      K.q = turn(Math.floor((from.length - z) / s) + 1, Math.floor((from[0].length - z) / s) + 1, (r, c) => { const v = flat(turn(z, z, (i, j) => from[r * s + i][c * s + j])); return v.includes(null) ? null : it.pool.by === 'average' ? Math.round(100 * sum(v) / v.length) / 100 : v.sort((a, b) => b - a)[0]; });
+    }
+    if (it.dense != null) K.d = flat(K.q || K.r || K.m || P).map(v => [v]);
+    const wins = list(it.window), w0 = wins[0]; if (it.products) K.s = turn(it.filter.length, it.filter[0].length, (i, j) => { const a = P[w0.row - 1 + i][w0.col - 1 + j], b = it.filter[i][j]; return a === null || b === null ? null : exact(a * b); });
+    const shown = ['p', 'f', 's', 'm', 'r', 'q', 'd'].filter(k => K[k] && !list(it.hide).includes(k)), ask = list(it.ask), names = Object.assign({ p: 'picture', f: 'filter', s: 'window \u00d7 filter', m: 'map', r: 'after relu', q: 'pooled map', d: 'one column' }, it.names), titles = it.titles == null ? shown.length > 1 || !!it.names : it.titles;
+    const open = (k, r, c) => ask.some(a => a === k || a === k + '.r' + (r + 1) || a === k + '.c' + (c + 1) || a === k + '.r' + (r + 1) + 'c' + (c + 1)), look = it.look || 'numbers', cells = flat(shown.map(k => flat(K[k].map((r, i) => r.map((v, j) => ({ k, v, open: open(k, i, j) }))))));
+    cells.forEach(x => { if (!x.open && x.v === null) no('a cell of ' + x.k + ' without a number'); if (!x.open && !(x.k === 'p' && look === 'dots')) put(num(x.v)); });
+    shown.forEach(k => { if (titles && names[k] != null) put(names[k], it.sizes === false ? null : K[k].length + ' by ' + K[k][0].length); if (it.index) put(...range(K[k].length).map(i => i + 1), ...range(K[k][0].length).map(i => i + 1)); });
+    if (shown.includes('s')) put('added up', ask.includes('sum') ? null : num(exact(sum(flat(K.s)))));
+    put(it.x, it.y, ...list(it.dense));
+    const on = w => (w.of || (!it.filter && it.pool ? 'q' : 'm')) === 'q' ? (it.relu ? 'r' : it.filter ? 'm' : 'p') : 'p', to = w => { const k = w.of || (!it.filter && it.pool ? 'q' : 'm'); return K[k] ? k : null; }, neurons = it.dense == null ? 0 : Array.isArray(it.dense) ? it.dense.length : 1;
+    is('nn-sheet', shown.length, 'the sheets'); is('nn-sq', cells.length, 'the cells'); is('nn-sq.open', cells.filter(x => x.open).length, 'the cells to fill in'); is('nn-sq.dark', look === 'numbers' ? 0 : cells.filter(x => x.k === 'p' && !x.open && x.v).length, 'the filled cells'); is('nn-win', sum(wins.map(w => shown.includes(on(w)) + shown.includes(to(w)))), 'the frames'); is('nn-win.two', sum(wins.slice(1).map(w => shown.includes(on(w)) + shown.includes(to(w)))), 'the dashed frames');
+    is('nn-loop', list(it.ring).length, 'the rings'); is('nn-box', ask.includes('sum') ? 1 : 0, 'the boxes to fill in'); is('nn-cell', neurons, 'the neurons'); is('nn-rule', list(it.dense).length < neurons ? no('the neurons') : (Array.isArray(it.dense) ? it.dense : []).filter(v => v == null).length, 'the lines to write on');
+    is('nn-line', shown.length - 1 + (it.x != null) + (it.y != null) + neurons * K[shown[shown.length - 1]].length * (neurons ? 1 : 0), 'the lines');
+  } else {
+    const G = it.rows.map(r => Array.isArray(r) ? r : [...r]), all = flat(G), many = c => all.filter(x => x === c).length, ask = list(it.ask), free = many('S') + many('.'), ways = list(it.way).concat(list(it.ways)).map(w => typeof w === 'string' ? w : w.way), grid = (v, f) => v == null ? [] : flat(v.map(r => Array.isArray(r) ? r : [...r].map(x => '. '.includes(x) ? null : x))).filter(x => x !== null);
+    put(...range(many('G')).map(() => 'goal'), ...grid(it.values).map(num), ...(it.index ? range(G.length).concat(range(G[0].length)).map(i => i + 1) : []), ...letters);
+    is('nn-marble', many('S'), 'the marble'); is('nn-goal', many('G'), 'the goal'); is('nn-hole', many('o'), 'the holes'); is('nn-wall', many('#'), 'the walls'); is('nn-grid', G.length + G[0].length - 2, 'the lines between the squares');
+    is('nn-way', ways.length, 'the ways'); is('nn-tip', ways.length, 'their arrowheads'); is('nn-stop', sum(ways.map(w => w.length - 1)), 'their stops'); is('nn-box', sum(ask.map(a => a === 'values' ? free : a[0] === 'r' ? 1 : 0)), 'the boxes to fill in'); is('nn-askring', sum(ask.map(a => a === 'arrows' ? free : /^a\d/.test(a) ? 1 : 0)), 'the rings to fill in');
+    is('nn-line.best', grid(it.arrows).length, 'the arrows'); is('nn-ring', letters.length, 'the letters in circles');
+  }
+  const want = out.map(String).sort(), got = g.texts.slice().sort(); if (JSON.stringify(got) !== JSON.stringify(want)) no('its words are not those of the data, ' + JSON.stringify(want));
+}
+// the least contrast between the words and lines of these pictures and what was painted last under them
+const NN_CONTRAST = () => {
+  const lum = c => { const v = c.match(/[\d.]+/g).map(Number).slice(0, 3).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }, out = [], css = e => getComputedStyle(e);
+  document.querySelectorAll('.nn1 .fcpic').forEach(f => {
+    const svg = [...f.querySelectorAll('svg')].find(s => s.getClientRects().length), card = css(f).backgroundColor, marks = [...svg.querySelectorAll('text, rect, circle, path, line')], p = svg.createSVGPoint(), wall = svg.querySelector('.nn-wall'), dark = svg.querySelector('.nn-sq.dark');
+    marks.forEach((t, i) => {
+      const name = t.getAttribute('class');
+      if (t.tagName === 'text') {
+        const b = t.getBBox(); p.x = b.x + b.width / 2; p.y = b.y + b.height / 2;
+        const under = marks.slice(0, i).filter(e => e.matches('rect, circle, path') && /^rgb/.test(css(e).fill) && e.isPointInFill(p)).pop();
+        out.push([ratio(css(t).fill, under ? css(under).fill : card), name + ' ' + t.textContent]);
+      } else if (/^rgb/.test(css(t).stroke) && !t.matches('.nn-halo')) {
+        const on = t.matches('.nn-hatch') ? [css(wall).fill] : t.matches('.pic') ? ['rgb(255, 255, 255)'] : t.matches('.nn-way') && wall ? [card, css(wall).fill] : [card];       // a picture of cells has its own white
+        on.forEach(c => out.push([ratio(css(t).stroke, c) * (t.matches('.nn-sq.pic') ? 1.5 : 1), name]));             // the thin lines between its cells are no words: 3 to 1, on white and on a filled cell
+        if (t.matches('.nn-sq.pic') && dark) out.push([1.5 * ratio(css(t).stroke, css(dark).fill), name + ' on a filled cell']);
+      }
+    });
+  });
+  return out.sort((a, b) => a[0] - b[0])[0];
+};
+// every picture of a neuron, a sheet or a tray that a marked item shows in its model answers, against the data
+async function nnsMarked(page, items, name) {
+  let n = 0;
+  for (const [id, item] of items) {
+    const want = [].concat(...item.parts.map(p => [].concat(...(p.show || []).filter(b => b.t === 'nn').map(b => b.items))));
+    if (!want.length) continue;
+    const got = await nnShown(page, sel(id));
+    if (got.length !== want.length) throw new Error(name + ' ' + id + ': ' + got.length + ' pictures of neurons, sheets and trays drawn for ' + want.length);
+    want.forEach((it, i) => { const where = name + ' ' + id + ', picture of a neuron, a sheet or a tray ' + (i + 1); nnSame(it, got[i], where); logicFits(got[i], where); });
+    n += want.length;
+  }
+  return n;
+}
+
 // ---------- tables, schemas, joins and diagrams of entities (site/tables.js) ----------
 // what each picture shows: its tables cell by cell, as they are seen and as they are heard, the lines of a join, its frame
 const DB_SHOWN = where => [...document.querySelectorAll(where + ' .d1')].map(fig => {
@@ -1188,6 +1291,133 @@ async function dbsMarked(page, items, name) {
   }
   return n;
 }
+// ---------- fields of dots, trees of questions, matrices, curves and cuts (site/learning.js) ----------
+// what each picture shows: every mark with its classes, its words and its room in millimetres, or the cells of a matrix as they are seen and heard
+const ML_SHOWN = where => [...document.querySelectorAll(where + ' .m1')].map(fig => {
+  const clean = (e, without) => { const c = e.cloneNode(true); c.querySelectorAll(without).forEach(x => x.remove()); return c.textContent; }, css = e => getComputedStyle(e);
+  const frame = fig.querySelector('.fcpic'), slide = fig.querySelector('.fcslide'), svg = fig.querySelector('svg.gk'), table = fig.querySelector('table.m-x'), cap = fig.querySelector('.fctag'), card = css(frame).backgroundColor;
+  const g = { cap: cap ? cap.textContent : null, group: frame.getAttribute('role'), named: frame.getAttribute('aria-label') || '', frame: frame.clientWidth, needs: frame.scrollWidth, slides: fig.classList.contains('slides'), says: css(slide).display !== 'none', tab: frame.tabIndex, words: [...fig.querySelectorAll('.fcwords li')].map(l => l.textContent), table: !!table, out: [] };
+  if (table) {
+    const texts = [...table.querySelectorAll('th, td, span:not(.vh)')].filter(e => [...e.childNodes].some(x => x.nodeType === 3 && x.textContent.trim()));
+    return Object.assign(g, { rows: [...table.rows].map(tr => [...tr.cells].map(c => ({ seen: clean(c, '.vh').trim(), heard: clean(c, '[aria-hidden]').trim(), scope: c.getAttribute('scope'), wide: c.colSpan, gap: c.querySelectorAll('.m-gap').length, sign: [...c.querySelectorAll('svg *')].map(x => x.getAttribute('class')).join(), lit: css(c).backgroundColor !== card && css(c).backgroundColor !== 'rgba(0, 0, 0, 0)', cut: c.scrollWidth > c.clientWidth + 1 }))), least: Math.min(99, ...texts.map(e => parseFloat(css(e).fontSize))) });
+  }
+  const box = svg.viewBox.baseVal, all = svg.getBoundingClientRect(), px = all.width / box.width, marks = [...svg.querySelectorAll('text, rect, circle, path, line')].map(e => { const b = e.getBoundingClientRect(); return { c: [...e.classList], t: e.tagName, text: e.textContent, cut: !!e.closest('.m-room'), size: e.tagName === 'text' ? parseFloat(e.getAttribute('font-size')) : 0, dash: css(e).strokeDasharray !== 'none', at: [(b.left - all.left) / px + box.x, (b.top - all.top) / px + box.y, (b.right - all.left) / px + box.x, (b.bottom - all.top) / px + box.y], ends: e.tagName === 'line' ? ['x1', 'y1', 'x2', 'y2'].map(k => e[k].baseVal.value) : null }; });
+  return Object.assign(g, { marks, size: [box.width, box.height], role: svg.getAttribute('role'), name: svg.getAttribute('aria-label') || '', least: Math.min(99, ...marks.filter(m => m.size).map(m => m.size * px)),
+    out: marks.filter(m => !m.cut && (m.at[0] < box.x - 0.3 || m.at[1] < box.y - 0.9 || m.at[2] > box.x + box.width + 0.3 || m.at[3] > box.y + box.height + 0.9)).map(m => m.c.join(' ') + ' ' + m.text) });
+});
+const mlShown = (page, where) => page.evaluate(ML_SHOWN, where);
+// a matrix is a table of the page, and its words are as large as those of other tables
+const mlFits = (g, where) => g.table && g.least < 11.9 ? (() => { throw new Error(where + ': its smallest words are ' + g.least + ' px'); })() : logicFits(g, where);
+// a picture against its data. Where a thing has to stand is worked out here from the numbers of the data, and not taken from the script
+function mlSame(it, g, where) {
+  const no = what => { throw new Error(where + ' (' + it.p + '): ' + what + ': ' + JSON.stringify(g).slice(0, 700)); }, list = v => v == null || v === false ? [] : Array.isArray(v) ? v : [v], num = v => typeof v === 'number' ? (v < 0 ? '\u2212' : '') + Math.round(Math.abs(v) * 10000) / 10000 : String(v), KINDS = ['pipe', 'person', '?', 'dot', 'one', 'two', 'three'];
+  if ((it.cap || null) !== g.cap) no('its label'); if (g.group !== 'group' || !g.named) no('its frame has no name');
+  if (it.p === 'matrix') {
+    const two = [it.yes || 'person', it.no || 'pipe'], left = it.left || 'the visit found', top = it.top || 'the box said', v = ['tp', 'fn', 'fp', 'tn'].map(k => it[k] == null ? null : it[k]), add = (...a) => a.some(x => x === null) ? null : a.reduce((s, x) => s + x, 0), full = ['true positive', 'false negative', 'false positive', 'true negative'];
+    const S = it.sums === true ? { rows: [add(v[0], v[1]), add(v[2], v[3])], cols: [add(v[0], v[2]), add(v[1], v[3])], all: add(...v) } : 'sums' in it && it.sums !== false ? Object.assign({ rows: [null, null], cols: [null, null], all: null }, it.sums || {}) : null, n = S ? 3 : 2;
+    if (!g.table || g.rows.length !== 2 + n) no('its rows'); const want = S ? two.concat('in all') : two;
+    if (JSON.stringify(g.rows[1].slice(1).map(c => c.seen)) !== JSON.stringify(want) || JSON.stringify(g.rows.slice(2).map(r => r[0].seen)) !== JSON.stringify(want)) no('its words at the edges');
+    if (g.rows[0][1].seen !== top || g.rows[0][1].wide !== 2 || g.rows[1][0].seen !== left) no('it does not say which side is which');
+    two.forEach((w, i) => { const a = g.rows[1][i + 1], b = g.rows[i + 2][0]; if (a.heard !== top + ': ' + w || b.heard !== left + ': ' + w || a.scope !== 'col' || b.scope !== 'row') no('the heads are not heard'); if (KINDS.includes(w) !== !!a.sign || KINDS.includes(w) !== !!b.sign) no('the sign beside ' + w); });
+    const cell = (c, value, say, what) => { if (c.cut) no(what + ' is cut off'); if (c.seen !== say || c.gap !== (value === null ? 1 : 0) || (value === null) !== /to fill in/.test(c.heard)) no(what + ' shows "' + c.seen + '" in place of "' + say + '"'); };
+    v.forEach((x, i) => { const c = g.rows[2 + (i >> 1)][1 + i % 2]; cell(c, x, (it.letters ? it.letters[i] : '') + (x === null ? '' : num(x)) + (it.names ? full[i] : ''), 'the cell ' + full[i]); if ((!it.plain && (i === 0 || i === 3)) !== c.lit) no('the tint of the cell ' + full[i]); });
+    return S && [[2, 3, S.rows[0]], [3, 3, S.rows[1]], [4, 1, S.cols[0]], [4, 2, S.cols[1]], [4, 3, S.all]].forEach(([r, c, x]) => cell(g.rows[r][c], x == null ? null : x, x == null ? '' : num(x), 'a sum'));
+  }
+  if (g.table || g.role !== 'img') no('its kind'); if (JSON.stringify(g.words) !== JSON.stringify(LEARNING.inWords(it))) no('the words under the picture are not those of its data');
+  const of = (...c) => g.marks.filter(m => c.every(x => m.c.includes('m-' + x))), without = (a, x) => a.filter(m => !m.c.includes('m-' + x)), is = (a, want, what) => { if (a.length !== want) no(what + ', ' + a.length + ' in place of ' + want); }, mid = m => [(m.at[0] + m.at[2]) / 2, (m.at[1] + m.at[3]) / 2], near = (a, b, far = 0.12) => Math.hypot(a[0] - b[0], a[1] - b[1]) < far;
+  const words = (a, want, what) => { if (JSON.stringify(a.map(m => m.text).sort()) !== JSON.stringify(want.map(num).sort())) no(what + ', ' + JSON.stringify(a.map(m => m.text)) + ' in place of ' + JSON.stringify(want)); }, run = (a, want, what) => { if (a.map(m => m.text).join(' ') !== want.join(' ')) no(what + ', "' + a.map(m => m.text).join(' ') + '"'); };
+  // no two words of a picture lie on each other: the letters of the browser are a little wider than those that the script planned with
+  const texts = g.marks.filter(m => m.t === 'text').map(m => { const c = mid(m)[1]; return { m, r: [m.at[0] + 0.1, c - m.size * 0.3, m.at[2] - 0.1, c + m.size * 0.3] }; });
+  texts.forEach((a, i) => texts.slice(i + 1).forEach(b => { if (a.r[0] < b.r[2] && b.r[0] < a.r[2] && a.r[1] < b.r[3] && b.r[1] < a.r[3]) no('the words "' + a.m.text + '" and "' + b.m.text + '" lie on each other'); }));
+  const inside = (m, box, what) => { if (m.at[0] < box.at[0] - 0.2 || m.at[2] > box.at[2] + 0.2 || mid(m)[1] < box.at[1] || mid(m)[1] > box.at[3]) no(what + ' "' + m.text + '" runs out of its box'); };
+  if (it.p === 'dots') {
+    const axis = a => ({ from: a.from || 0, to: a.to, step: a.step || 1, mm: a.mm || it.unit || 5 }), X = axis(it.x), Y = axis(it.y), low = of('axis', 'long').find(m => m.ends[1] === m.ends[3]), up = of('axis', 'long').find(m => m.ends[0] === m.ends[2]), names = [it.x.name, it.y.name];
+    if (!low || !up) no('its axes'); const O = [Math.min(low.ends[0], low.ends[2]), low.ends[1]], at = p => [O[0] + (p[0] - X.from) * X.mm, O[1] - (p[1] - Y.from) * Y.mm], back = (x, y) => [(x - O[0]) / X.mm + X.from, (O[1] - y) / Y.mm + Y.from], dots = list(it.dots).map(p => Array.isArray(p) ? { at: p } : p), asks = list(it.ask), edge = p => [X.from, X.to].some(v => Math.abs(p[0] - v) < 0.05) || [Y.from, Y.to].some(v => Math.abs(p[1] - v) < 0.05);
+    words(of('axname'), names.filter(Boolean), 'the names of the axes'); is(of('rule'), names.filter(n => n === null).length, 'the lines for the name of an axis');
+    if (Math.abs(Math.abs(low.ends[2] - low.ends[0]) - (X.to - X.from) * X.mm) > 0.02) no('the length of an axis');
+    const seen = [new Set(), new Set()];
+    of('num').forEach(m => { const v = m.text.replace('\u2212', '-') * 1, a = at([v, v]), b = mid(m), x = b[1] > O[1] + 1, T = x ? X : Y; if (x ? Math.abs(b[0] - a[0]) > 0.3 : Math.abs(b[1] - a[1]) > 0.5) no('the number ' + m.text + ' does not stand at its line'); if (Math.abs((v - T.from) / T.step - Math.round((v - T.from) / T.step)) > 0.001) no('the number ' + m.text + ' is no step of its axis'); seen[x ? 0 : 1].add(v); });
+    if (!seen[0].has(X.from) || !seen[1].has(Y.from) || seen.some(s => s.size < 2)) no('an axis without its numbers');
+    KINDS.forEach(k => { const mine = dots.filter(p => (p.is || 'dot') === k), got = without(k === '?' ? of('unknown') : of('sign', k), 'key'); is(got, mine.length, 'the dots of the kind ' + k); mine.forEach(p => { if (!got.some(m => near(mid(m), at(p.at), k === '?' || k === 'one' ? 0.9 : 0.12))) no('no mark of the kind ' + k + ' at ' + p.at); }); });
+    const numbered = dots.filter(p => p.no != null); words(of('no'), numbered.map(p => p.no), 'the numbers of the dots');
+    numbered.forEach(p => { const m = of('no').find(x => x.text === num(p.no)), far = dots.map(q => Math.hypot(mid(m)[0] - at(q.at)[0], mid(m)[1] - at(q.at)[1])), own = far[dots.indexOf(p)]; if (own > 7.5) no('the number ' + p.no + ' stands far from its dot'); });
+    is(of('askbox'), dots.filter(p => 'write' in p ? p.write : asks.includes('kinds')).length, 'the boxes to write in'); is(of('marked'), dots.filter(p => p.mark).length, 'the frames round a dot'); dots.filter(p => p.mark).forEach(p => { if (!of('marked').some(m => near(mid(m), at(p.at)))) no('no frame at ' + p.at); });
+    const rings = list(it.rings); is(of('ring'), rings.length, 'the rings'); rings.forEach((r, i) => { const m = of('ring')[i], c = mid(m), size = (m.at[2] - m.at[0]) / 2, holds = dots.filter(p => p.is !== '?' && String(p.at) !== String(r.at) && Math.hypot(at(p.at)[0] - c[0], at(p.at)[1] - c[1]) < size).length; if (!near(c, at(r.at)) || holds !== r.k || !m.dash) no('ring ' + (i + 1) + ' holds ' + holds + ' dots'); });
+    const lines = (it.line ? [it.line] : []).concat(list(it.lines)).map(l => Array.isArray(l) ? { m: l[0], c: l[1] } : l); is(of('fit'), lines.length, 'the lines'); lines.forEach((l, i) => { const e = of('fit')[i], a = back(e.ends[0], e.ends[1]), b = back(e.ends[2], e.ends[3]); [a, b].forEach(p => { if (Math.abs(l.m * p[0] + l.c - p[1]) > 0.05 / Y.mm || !edge(p)) no('line ' + (i + 1) + ' does not run as its numbers say: ' + p); }); if (!!l.dash !== e.dash) no('the dashes of line ' + (i + 1)); });
+    const known = dots.filter(p => p.is !== '?'), y = x => lines[0].m * x + lines[0].c, off = it.errors ? known.filter(p => Math.abs(y(p.at[0]) - p.at[1]) * Y.mm > 0.3) : []; is(of('error'), off.length, 'the errors'); off.forEach(p => { const a = at(p.at), b = at([p.at[0], y(p.at[0])]); if (!of('error').some(m => near(m.ends.slice(0, 2), a, 0.05) && near(m.ends.slice(2), b, 0.05))) no('no error line at ' + p.at); });
+    const cuts = list(it.cuts); is(of('cut'), cuts.length, 'the cuts'); cuts.forEach((c, i) => { const e = of('cut')[i].ends, a = (v, d) => v == null ? d : v, want = 'x' in c ? [at([c.x, a(c.from, Y.from)]), at([c.x, a(c.to, Y.to)])] : [at([a(c.from, X.from), c.y]), at([a(c.to, X.to), c.y])]; if (!near(e.slice(0, 2), want[0], 0.05) || !near(e.slice(2), want[1], 0.05)) no('cut ' + (i + 1)); });
+    const areas = list(it.areas); is(of('area'), areas.length, 'the tinted areas'); areas.forEach((a, i) => { const m = of('area')[i], xs = a.x || [X.from, X.to], ys = a.y || [Y.from, Y.to]; if (!near([m.at[0], m.at[3]], at([xs[0], ys[0]])) || !near([m.at[2], m.at[1]], at([xs[1], ys[1]]))) no('area ' + (i + 1)); });
+    const centres = list(it.centres), steps = list(it.steps); is(of('centre'), centres.length, 'the centres'); centres.forEach((c, i) => { if (!near(mid(of('centre')[i]), at(c.at))) no('no centre at ' + c.at); }); words(of('on'), centres.filter(c => c.name != null).map(c => c.name), 'the numbers of the centres'); is(of('was'), [].concat(...centres.map(c => list(c.path))).length, 'the earlier places');
+    is(of('step'), 2 * steps.length + [].concat(...centres.map(c => list(c.path))).length, 'the dashed ways');
+    words(of('said'), [].concat(lines.map(l => [l.name, l.above, l.below]), cuts.map(c => c.name), rings.map(r => r.name), areas.map(a => 'name' in a ? a.name : a.is), Array.isArray(it.errors) ? off.map(p => it.errors[known.indexOf(p)]) : [], steps.map(s => [s.x, s.y])).flat(2).filter(x => x != null), 'the names in the field');
+    const call = Object.assign({ pipe: 'pipe', person: 'person', '?': 'not known yet', one: 'group 1', two: 'group 2', three: 'group 3' }, it.words || {}), there = it.key === false ? [] : KINDS.filter(k => call[k] && dots.some(p => (p.is || 'dot') === k));
+    return run(of('keyword'), there.map(k => call[k]), 'the key');
+  }
+  if (it.p === 'questions') {
+    const asks = [], leaves = [], order = [], kinds = it.kinds || ['pipe', 'person'], walk = (n, path) => { (('leaf' in n) ? leaves : asks).push([n, path]); order.push([n, path]); if (!('leaf' in n)) ['no', 'yes'].forEach(k => walk(n[k], path.concat(k))); }; walk(it, []);
+    const numbers = order.filter(o => 'counts' in o[0]).map(o => o[0].counts || kinds.map(() => null)), way = it.way || null, hot = path => way && path.length <= way.length && path.every((p, i) => p === way[i]);
+    run(of('question'), asks.filter(a => a[0].ask !== null).map(a => a[0].ask), 'its questions'); run(of('leafname'), leaves.filter(a => a[0].leaf !== null).map(a => a[0].leaf), 'its ends'); run(of('count'), numbers.flat().filter(v => v !== null).map(num), 'its numbers'); words(of('way'), asks.flatMap(() => ['no', 'yes']), 'the words yes and no');
+    is(of('rule'), asks.filter(a => a[0].ask === null).length + leaves.filter(a => a[0].leaf === null).length + numbers.flat().filter(v => v === null).length, 'the lines to write on'); is(of('sign', 'of'), numbers.length * kinds.filter(k => KINDS.includes(k)).length, 'the signs beside the numbers'); is(of('sign', 'word'), leaves.filter(a => KINDS.includes(a[0].leaf)).length, 'the signs of the ends'); words(of('kind'), numbers.flatMap(() => kinds.filter(k => !KINDS.includes(k))), 'the words beside the numbers'); words(of('letter'), order.filter(o => o[0].mark).map(o => o[0].mark), 'its letters');
+    // the boxes come in the order of the tree, no before yes: what hangs under yes stands to the right of what hangs under no, and lower than its question
+    const A = of('ask'), L = of('leaf'), box = {}; is(A, asks.length, 'its boxes for a question'); is(L, leaves.length, 'its ends'); asks.forEach((a, i) => { box[a[1]] = A[i]; }); leaves.forEach((a, i) => { box[a[1]] = L[i]; });
+    order.forEach(([n, path]) => { if (!!hot(path) !== box[path].c.includes('m-hot')) no('the bold way at the box after ' + path); });
+    texts.forEach(({ m }) => { if (['question', 'leafname', 'count', 'kind'].some(c => m.c.includes('m-' + c))) { const own = Object.values(box).find(b => mid(m)[0] > b.at[0] && mid(m)[0] < b.at[2] && mid(m)[1] > b.at[1] && mid(m)[1] < b.at[3]); if (!own) no('the words "' + m.text + '" stand in no box'); inside(m, own, 'the line'); } });
+    return asks.forEach(([n, path]) => { const a = mid(box[path.concat('no')]), b = mid(box[path.concat('yes')]), m = mid(box[path]); if (!(a[0] < m[0] && m[0] < b[0] && box[path.concat('no')].at[1] > box[path].at[3] && box[path.concat('yes')].at[1] > box[path].at[3])) no('yes does not lead to the right, at "' + path + '"'); });
+  }
+  if (it.p === 'curves') {
+    const low = of('axis', 'long').find(m => m.ends[1] === m.ends[3]), up = of('axis', 'long').find(m => m.ends[0] === m.ends[2]), y0 = low.ends[1], high = y0 - Math.min(up.ends[1], up.ends[3]), lines = list(it.lines), part = l => l.at.map(v => v === null ? null : l.of ? v / l.of * 100 : v), Y = Object.assign({ name: '', from: 0, to: Math.max(...lines.map(part).flat().filter(v => v !== null)), step: 20 }, it.y || {}), tone = ['', 'two', 'three'];
+    run(of('axname'), [Y.name, it.x.name].filter(Boolean), 'the names of the axes'); const ticks = of('num').filter(m => m.at[1] > y0), sides = of('num').filter(m => m.at[1] <= y0); run(ticks, it.x.at.map(num), 'the steps'); sides.forEach(m => { if (Math.abs((y0 - mid(m)[1]) / high - (m.text.replace('\u2212', '-') - Y.from) / (Y.to - Y.from)) > 0.02) no('the number ' + m.text + ' does not stand at its line'); });
+    lines.forEach((l, k) => {
+      const mine = m => tone.every((t, i) => !t || m.c.includes('m-' + t) === (i === k)), spots = of('spot').filter(mine), v = part(l), there = v.map((x, i) => i).filter(i => v[i] !== null), pieces = of('curve').filter(mine);
+      is(spots, there.length, 'the dots of curve ' + (k + 1)); is(pieces, there.filter(i => there.includes(i + 1)).length, 'the pieces of curve ' + (k + 1)); there.forEach((i, j) => { const m = mid(spots[j]); if (Math.abs((y0 - m[1]) / high - (v[i] - Y.from) / (Y.to - Y.from)) > 0.004 || Math.abs(m[0] - mid(ticks[i])[0]) > 0.4) no('curve ' + (k + 1) + ' at ' + it.x.at[i]); });
+      if (pieces.some(m => m.dash !== ('dash' in l ? !!l.dash : k > 0))) no('the dashes of curve ' + (k + 1)); run(of('curvename').filter(mine), l.name ? [l.name] : [], 'the name of curve ' + (k + 1));
+    });
+    words(of('value'), it.values ? lines.map(part).flat().filter(v => v !== null).map(v => Math.round(v * 10) / 10) : [], 'the numbers at the dots'); is(of('mark'), list(it.marks).length, 'the marks'); list(it.marks).forEach((m, i) => { if (Math.abs(of('mark')[i].ends[0] - mid(ticks[it.x.at.indexOf(m.x)])[0]) > 0.4) no('the mark at ' + m.x); });
+    return words(of('said'), list(it.marks).filter(m => m.name != null).map(m => m.name), 'the names of the marks');
+  }
+  const n = it.floors || 12, heard = list(it.heard), quiet = list(it.quiet), asks = list(it.ask), v = (k, d) => k in it ? it[k] : d, you = v('you', 3), auntie = v('auntie', 4), marble = v('marble', null), box = asks.includes('box') ? null : v('box', 3), over = marble !== null && [you, auntie].includes(marble), plates = of('floorno'), lifts = plates.map(m => mid(m)[1]);
+  run(plates, [...Array(n)].map((x, i) => String(i + 1)), 'the numbers of the floors'); const floorOf = y => lifts.reduce((best, h, i) => Math.abs(h - y) < Math.abs(lifts[best] - y) ? i : best, 0) + 1, on = (a, want, what) => { const got = a.map(m => floorOf(mid(m)[1])).sort((x, y) => x - y).join(); if (got !== want.slice().sort((x, y) => x - y).join()) no(what + ' on floors ' + got); };
+  if (lifts.some((h, i) => i && h >= lifts[i - 1])) no('a floor does not stand on the one below it'); words(of('floorno', 'on'), heard, 'the black numbers'); on(of('home', 'on'), heard.flatMap(f => [f, f]), 'the yellow homes');
+  on(of('tok'), v('say', 'tok') === null ? [] : heard.flatMap(f => (over && f === marble ? [] : [f]).concat([you, auntie, marble].includes(f) ? [] : [f])), 'the word of the sound'); on(of('quiet'), quiet, 'the word quiet'); on(of('window', 'on'), list(it.lit).filter(f => !heard.includes(f) && ![you, auntie].includes(f) && (f !== marble || over)).flatMap(f => [f, f]), 'the lamps');
+  const ceiling = of('deep').filter(m => m.t === 'rect' && m.at[0] < plates[0].at[0] + 20); is(ceiling, box === null ? 0 : 1, 'the box'); if (box !== null && floorOf(mid(ceiling[0])[1] + 0.8) !== box) no('the box hangs on floor ' + floorOf(mid(ceiling[0])[1] + 0.8));
+  const all = { auntie: 'the Auntie', child: 'a child', ghost: 'a ghost', pipe: 'the pipe', pump: 'the pump', lift: 'the lift', chair: 'a chair', mortar: 'a mortar', washer: 'a washing machine', robot: 'a robot', slippers: 'slippers', marble: 'a marble' }, who = list(it.suspects);
+  run(of('name'), who.map(w => all[w]), 'the list'); run(of('name', 'gone'), who.filter(w => list(it.out).includes(w)).map(w => all[w]), 'who is off the list'); words(of('on').filter(m => m.t === 'text' && !m.c.includes('m-floorno')), list(it.new).map(() => 'new'), 'who is new'); is(of('askbox'), asks.includes('out') ? who.length : 0, 'the boxes to strike a name');
+  run(of('said'), (who.length ? [it.head || 'On the list'] : []).concat(box === null ? [] : [it.name || 'Kaypoh']), 'the head of the list');
+}
+// the least contrast between words, or lines, and what lies under them
+const ML_CONTRAST = () => {
+  const lum = c => { const v = c.match(/[\d.]+/g).map(Number).slice(0, 3).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }, text = [], line = [], solid = c => /^rgb\(/.test(c);
+  document.querySelectorAll('.m1 svg.gk').forEach(svg => {
+    const card = getComputedStyle(svg.closest('.fcpic')).backgroundColor, marks = [...svg.querySelectorAll('text, rect, circle, path, line')], under = (i, p) => { const own = marks[i].classList[0], e = marks.slice(0, i).filter(e => e.classList[0] !== own && e.matches('rect, circle, path') && solid(getComputedStyle(e).fill) && e.isPointInFill(p)).pop(); return e ? getComputedStyle(e).fill : card; };
+    marks.forEach((t, i) => {
+      const css = getComputedStyle(t), p = svg.createSVGPoint(), name = t.getAttribute('class').replace(/m-/g, '');
+      if (t.tagName === 'text') { const b = t.getBBox(); p.x = b.x + b.width / 2; p.y = b.y + b.height / 2; text.push([ratio(css.fill, under(i, p)), name + ' ' + t.textContent]); return; }
+      // the marks that say something. The pale lines of a field only help the eye, and the walls of the block are scenery
+      if (t.matches('.m-axis, .m-rule, .m-fit, .m-cut, .m-ring, .m-step, .m-was, .m-error, .m-end, .m-tick, .m-centre, .m-marked, .m-askbox, .m-sign, .m-branch, .m-ask, .m-leaf, .m-ringlet, .m-curve, .m-spot, .m-mark, .m-strike, .m-sound') && solid(css.stroke)) line.push([ratio(css.stroke, under(i, t.getPointAtLength(t.getTotalLength() / 2))), name]);
+      else if (t.matches('.m-sign, .m-numbered, .m-tag, .m-deep, .m-night')) { const b = t.getBBox(); p.x = b.x + b.width / 2; p.y = b.y + b.height / 2; line.push([ratio(css.fill, under(i, p)), name]); }
+    });
+  });
+  document.querySelectorAll('.m-x *').forEach(e => {
+    if (e.closest('.vh') || ![...e.childNodes].some(x => x.nodeType === 3 && x.textContent.trim())) return;
+    let a = e; while (a && !solid(getComputedStyle(a).backgroundColor)) a = a.parentElement;
+    text.push([ratio(getComputedStyle(e).color, getComputedStyle(a).backgroundColor), (e.className || e.tagName) + ' ' + e.textContent]);
+  });
+  return [text, line].map(a => a.sort((x, y) => x[0] - y[0])[0] || [99, '']);
+};
+// every drawing of machine learning that a marked item shows in its model answers, against the data
+async function mlsMarked(page, items, name) {
+  let n = 0;
+  for (const [id, item] of items) {
+    const want = [].concat(...item.parts.map(p => [].concat(...(p.show || []).filter(b => b.t === 'ml').map(b => b.items))));
+    if (!want.length) continue;
+    const got = await mlShown(page, sel(id));
+    if (got.length !== want.length) throw new Error(name + ' ' + id + ': ' + got.length + ' drawings of machine learning for ' + want.length);
+    want.forEach((it, i) => { const where = name + ' ' + id + ', drawing of machine learning ' + (i + 1); mlSame(it, got[i], where); mlFits(got[i], where); });
+    n += want.length;
+  }
+  return n;
+}
 
 // every picture of logic that a marked item shows in its model answers, against the data
 async function logicMarked(page, items, name) {
@@ -1220,7 +1450,9 @@ async function narrow(page, name) {
     if (logic) (await page.evaluate(LOGIC_SHOWN, 'body')).forEach((g, i) => logicFits(g, name + ': marked, at ' + width + ' px, picture of logic ' + (i + 1)));
     if (networks) (await page.evaluate(NETWORK_SHOWN, 'body')).forEach((g, i) => logicFits(g, name + ': marked, at ' + width + ' px, picture of a network ' + (i + 1)));
     (await adtShown(page, 'body')).forEach((g, i) => logicFits(g, name + ': marked, at ' + width + ' px, picture of a list or a tree ' + (i + 1)));
+    (await nnShown(page, 'body')).forEach((g, i) => logicFits(g, name + ': marked, at ' + width + ' px, picture of a neuron, a sheet or a tray ' + (i + 1)));
     (await dbShown(page, 'body')).forEach((g, i) => dbFits(g, name + ': marked, at ' + width + ' px, table or diagram of a database ' + (i + 1)));
+    (await mlShown(page, 'body')).forEach((g, i) => mlFits(g, name + ': marked, at ' + width + ' px, drawing of machine learning ' + (i + 1)));
     if (pictures) {
       (await page.evaluate(UML_SHOWN, 'body')).forEach((g, i) => umlFits(g, name + ': marked, at ' + width + ' px, class diagram ' + (i + 1)));
       if (width === 320) await umlSlides(page, name + ': marked, at 320 px');
@@ -1322,7 +1554,7 @@ async function narrow(page, name) {
             const n = p.mk.length, slow = late[q.q] && late[q.q].split('.')[0] === String(pi) ? 1 : 0, got = Math.min(p.m, n - slow);
             t.got += got; t.second += Math.min(p.m - got, slow); t.max += p.m;
           });
-          if (mine.length) t.from.push(q.q + (mine.length === q.parts.length ? '' : mine.every(([p]) => p.p) ? '(' + mine.map(([p]) => p.p).join(', ') + ')' : ' (in part)'));
+          if (mine.length) t.from.push(q.q + (mine.length === q.parts.length ? '' : mine.every(([p]) => p.p) ? '(' + [...new Set(mine.map(([p]) => p.p))].join(', ') + ')' : ' (in part)'));   // two parts may share a letter
         });
         const say = t.got / t.max >= 0.85 ? 'ready for a new example' : (t.got + t.second) / t.max >= 0.85 ? 'corrected' : 'marked';
         const r = rows[g], where = code + ', goal "' + goal + '"';
@@ -1355,7 +1587,7 @@ async function narrow(page, name) {
     await place(page, data, code);
     await onPaper(page, data, code);
     await waysOn(page, data, code);
-    const diagrams = await umlsMarked(page, itemsOf(data), code), logic = await logicMarked(page, itemsOf(data), code), networks = await networksMarked(page, itemsOf(data), code), adts = await adtsMarked(page, itemsOf(data), code), dbs = await dbsMarked(page, itemsOf(data), code);
+    const diagrams = await umlsMarked(page, itemsOf(data), code), logic = await logicMarked(page, itemsOf(data), code), networks = await networksMarked(page, itemsOf(data), code), adts = await adtsMarked(page, itemsOf(data), code), nns = await nnsMarked(page, itemsOf(data), code), dbs = await dbsMarked(page, itemsOf(data), code), mls = await mlsMarked(page, itemsOf(data), code);
     await narrow(page, code);
     await page.reload({ waitUntil: 'networkidle' });
     if ((await cellOf(page, 'The stairs', 2)) !== want.stairs + ' of ' + want.stairs || !(await page.locator('#confirm .window.lit').count())) throw new Error(code + ': the marks were lost on a reload');
@@ -1375,7 +1607,7 @@ async function narrow(page, name) {
     const blanks = itemsOf(data).reduce((n, x) => n + fieldsOf(x[1]).length, 0);
     console.log(code + '  full marks ' + rows.map(r => r[1]).join(' + ') + ' · ' + blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' items wrong, then shown, no marks' + exactSays(count) +
       (diagrams ? ' · ' + diagrams + ' class diagrams in the model answers: as the data says, words of 12 px or more at 320, 360 and 390 px' : '') + (logic ? ' · ' + logic + ' pictures of logic in the model answers: as the data says, words of 9 px or more at 320, 360 and 390 px' : '') +
-      (networks ? ' · ' + networks + ' pictures of networks in the model answers, in the same way' : '') + (adts ? ' · ' + adts + ' pictures of lists and trees in the model answers, in the same way' : '') + (dbs ? ' · ' + dbs + ' tables and diagrams of a database in the model answers, in the same way' : ''));
+      (networks ? ' · ' + networks + ' pictures of networks in the model answers, in the same way' : '') + (adts ? ' · ' + adts + ' pictures of lists and trees in the model answers, in the same way' : '') + (nns ? ' · ' + nns + ' pictures of neurons, sheets and trays in the model answers, in the same way' : '') + (dbs ? ' · ' + dbs + ' tables and diagrams of a database in the model answers, in the same way' : '') + (mls ? ' · ' + mls + ' drawings of machine learning in the model answers, in the same way' : ''));
   }
 
   // ---------- a problem set ----------
@@ -1398,7 +1630,9 @@ async function narrow(page, name) {
     await logicMarked(page, itemsOf(data), code);  // and pictures of logic
     await networksMarked(page, itemsOf(data), code);  // and of networks
     await adtsMarked(page, itemsOf(data), code);      // and of lists and trees
+    await nnsMarked(page, itemsOf(data), code);       // and of neurons, sheets and trays
     await dbsMarked(page, itemsOf(data), code);       // and tables and diagrams of a database
+    await mlsMarked(page, itemsOf(data), code);       // and drawings of machine learning
     if ((await cellOf(page, slRow, 2)) !== marks.sl + ' of ' + marks.sl) throw new Error(code + ': SL marks show ' + await cellOf(page, slRow, 2));
     if (hl.length && (await cellOf(page, hlRow, 2)) !== marks.hl + ' of ' + marks.hl) throw new Error(code + ': HL marks show ' + await cellOf(page, hlRow, 2));
     let w = await wins(page);
@@ -1696,12 +1930,12 @@ async function narrow(page, name) {
   // ---------- the flowcharts of a page ----------
   // what each figure shows: its name, how the picture names itself, the size of its words on the screen, and its frame
   // (a picture of checks in a row has two shapes, a wide one and an upright one for a phone: the one in sight is read)
-  const CHARTS_SHOWN = scope => Array.from((scope ? document.querySelector(scope) : document).querySelectorAll('figure.fc1:not(.g1):not(.d1)')).map(f => {
-    const svg = f.matches('.n1, .a1') ? Array.from(f.querySelectorAll('.fcpic svg')).find(v => v.getBoundingClientRect().width > 0) || f.querySelector('.fcpic svg') : f.querySelector('.fcpic svg.fc'), frame = f.querySelector('.fcpic'), words = f.querySelector('details.fold.fcwords'), cap = f.querySelector('figcaption.fctag'), hint = f.querySelector('.fcslide');
+  const CHARTS_SHOWN = scope => Array.from((scope ? document.querySelector(scope) : document).querySelectorAll('figure.fc1:not(.g1):not(.d1):not(.m1)')).map(f => {
+    const svg = f.matches('.n1, .a1, .nn1') ? Array.from(f.querySelectorAll('.fcpic svg')).find(v => v.getBoundingClientRect().width > 0) || f.querySelector('.fcpic svg') : f.querySelector('.fcpic svg.fc'), frame = f.querySelector('.fcpic'), words = f.querySelector('details.fold.fcwords'), cap = f.querySelector('figcaption.fctag'), hint = f.querySelector('.fcslide');
     const w = svg && svg.querySelector('text.fc-w'), wide = svg ? svg.getBoundingClientRect().width : 0;
-    return { net: f.matches('.n1, .a1'), cap: cap ? cap.textContent : '', label: svg ? svg.getAttribute('aria-label') : null, role: svg ? svg.getAttribute('role') : null,
+    return { net: f.matches('.n1, .a1, .nn1'), cap: cap ? cap.textContent : '', label: svg ? svg.getAttribute('aria-label') : null, role: svg ? svg.getAttribute('role') : null,
       wide, high: svg ? svg.getBoundingClientRect().height : 0, room: f.getBoundingClientRect().width, texts: svg ? svg.querySelectorAll('text').length : 0,
-      px: w ? parseFloat(w.getAttribute('font-size')) * wide / svg.viewBox.baseVal.width : f.matches('.n1, .a1') && svg ? Math.min(...Array.from(svg.querySelectorAll('text')).map(t => parseFloat(t.getAttribute('font-size')) * wide / svg.viewBox.baseVal.width)) : 0,   // a picture of a network: its smallest word
+      px: w ? parseFloat(w.getAttribute('font-size')) * wide / svg.viewBox.baseVal.width : f.matches('.n1, .a1, .nn1') && svg ? Math.min(...Array.from(svg.querySelectorAll('text')).map(t => parseFloat(t.getAttribute('font-size')) * wide / svg.viewBox.baseVal.width)) : 0,   // a picture of a network: its smallest word
       frame: frame ? frame.getBoundingClientRect().width : 0, inner: frame ? frame.clientWidth : 0, full: frame ? frame.scrollWidth : 0,
       reach: frame ? frame.getAttribute('tabindex') : null, group: frame ? frame.getAttribute('role') + ': ' + frame.getAttribute('aria-label') : '',
       hint: hint ? getComputedStyle(hint).display !== 'none' : null,
@@ -1807,6 +2041,15 @@ async function narrow(page, name) {
         want.forEach((it, i) => { adtSame(it, got[i], where + (i + 1)); logicFits(got[i], where + (i + 1)); });
         count.adtsDrawn = (count.adtsDrawn || 0) + want.length;
       };
+      // and for every neuron, network, sheet with a window and tray
+      const nns = async (q, n) => {
+        const want = [].concat(...q.stem.filter(b => b.t === 'nn').map(b => b.items));
+        if (!want.length) return;
+        const got = await nnShown(page, box + ' .stem'), where = at + ' No. ' + n + ', picture of a neuron, a sheet or a tray ';
+        if (got.length !== want.length) throw new Error(at + ' No. ' + n + ': ' + got.length + ' pictures of neurons, sheets and trays drawn for ' + want.length);
+        want.forEach((it, i) => { nnSame(it, got[i], where + (i + 1)); logicFits(got[i], where + (i + 1)); });
+        count.nnsDrawn = (count.nnsDrawn || 0) + want.length;
+      };
       // and for every table and diagram of a database
       const dbs = async (q, n) => {
         const want = [].concat(...q.stem.filter(b => b.t === 'db').map(b => b.items));
@@ -1816,11 +2059,20 @@ async function narrow(page, name) {
         want.forEach((it, i) => { dbSame(it, got[i], where + (i + 1)); dbFits(got[i], where + (i + 1)); });
         count.dbsDrawn = (count.dbsDrawn || 0) + want.length;
       };
+      // and for every drawing of machine learning
+      const mls = async (q, n) => {
+        const want = [].concat(...q.stem.filter(b => b.t === 'ml').map(b => b.items));
+        if (!want.length) return;
+        const got = await mlShown(page, box + ' .stem'), where = at + ' No. ' + n + ', drawing of machine learning ';
+        if (got.length !== want.length) throw new Error(at + ' No. ' + n + ': ' + got.length + ' drawings of machine learning for ' + want.length);
+        want.forEach((it, i) => { mlSame(it, got[i], where + (i + 1)); mlFits(got[i], where + (i + 1)); });
+        count.mlsDrawn = (count.mlsDrawn || 0) + want.length;
+      };
       // No. 1: the answers of site/fresh.js earn every mark
       if ((await no()) !== 'No. 1 of ' + k.of) throw new Error(at + ': it starts at ' + await no());
       let q = FRESH.make(code, k.id, 1);
       await charts(q, 1);
-      await diagrams(q, 1); await logic(q, 1); await networks(q, 1); await adts(q, 1); await dbs(q, 1);
+      await diagrams(q, 1); await logic(q, 1); await networks(q, 1); await adts(q, 1); await nns(q, 1); await dbs(q, 1); await mls(q, 1);
       const words = async () => (await page.locator(box + ' .stem, ' + box + ' .phead, ' + box + ' .fld > span:first-child').allInnerTexts()).join(' | ');
       const first = await words();
       await full(q, 1);
@@ -1900,7 +2152,7 @@ async function narrow(page, name) {
     await page.waitForSelector('#k-' + k.id);
     if (!/do=fresh/.test(page.url()) || !(await page.locator('#k-' + k.id).isVisible())) throw new Error(code + ': the link did not open the fresh questions');
     await page.context().close();
-    console.log(code + '  fresh: ' + kinds.length + ' kinds · ' + count.questions + ' questions answered in full, ' + count.blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' wrong, then shown, no marks' + (count.charts ? ' · ' + count.charts + ' flowcharts drawn, each with the same chart in words' : '') + (count.logicDrawn ? ' · ' + count.logicDrawn + ' pictures of logic as their data has them' : '') + (count.networksDrawn ? ' · ' + count.networksDrawn + ' pictures of networks as their data has them' : '') + (count.adtsDrawn ? ' · ' + count.adtsDrawn + ' pictures of lists and trees as their data has them' : '') + (count.dbsDrawn ? ' · ' + count.dbsDrawn + ' tables and diagrams of a database as their data has them' : '') + exactSays(count));
+    console.log(code + '  fresh: ' + kinds.length + ' kinds · ' + count.questions + ' questions answered in full, ' + count.blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' wrong, then shown, no marks' + (count.charts ? ' · ' + count.charts + ' flowcharts drawn, each with the same chart in words' : '') + (count.logicDrawn ? ' · ' + count.logicDrawn + ' pictures of logic as their data has them' : '') + (count.networksDrawn ? ' · ' + count.networksDrawn + ' pictures of networks as their data has them' : '') + (count.adtsDrawn ? ' · ' + count.adtsDrawn + ' pictures of lists and trees as their data has them' : '') + (count.nnsDrawn ? ' · ' + count.nnsDrawn + ' pictures of neurons, sheets and trays as their data has them' : '') + (count.dbsDrawn ? ' · ' + count.dbsDrawn + ' tables and diagrams of a database as their data has them' : '') + (count.mlsDrawn ? ' · ' + count.mlsDrawn + ' drawings of machine learning against their data' : '') + exactSays(count));
   }
 
   // ---------- the labs ----------
@@ -2560,6 +2812,66 @@ async function narrow(page, name) {
     console.log('db   ' + Object.keys(count.sorts).map(p => count.sorts[p] + ' ' + names[p]).join(', ') + ' (' + printed.length + ' of them as the pages print them), each against its data, as it is seen and as it is heard, in light and dark at 900, 390, 360 and 320 px: ' + count.views + ' views, ' + count.slides + ' slide in their frame, the smallest words are ' + count.least.toFixed(1) + ' px, the least contrast is ' + count.contrast[0].toFixed(1) + ' to 1 · joins with letters twice as large · ' + items.length + ' of them in the model answer of a question');
   }
 
+  // ---------- "ml": fields of dots, trees of questions, matrices, curves and cuts ----------
+  // the samples of the workshop, and every picture of this kind that the pages print
+  async function mlKit() {
+    const printed = require('./learning-printed.js')().map(x => x[1]), all = Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, 'books', 'tools', 'learning-samples.json'), 'utf8')).samples).concat(printed), blocks = all.map(it => ({ t: 'ml', items: [it] }));
+    const count = { views: 0, slides: 0, least: 99, text: [99, ''], line: [99, ''], sorts: {} };
+    all.forEach(it => { count.sorts[it.p] = (count.sorts[it.p] || 0) + 1; });
+    for (const scheme of ['light', 'dark']) {
+      const page = await open('', { colorScheme: scheme });
+      await page.evaluate(list => {
+        const wrap = document.querySelector('.wrap'), watch = new ResizeObserver(l => l.forEach(x => { const e = x.target, on = e.scrollWidth > e.clientWidth + 1; if (on) e.tabIndex = 0; else e.removeAttribute('tabindex'); e.parentNode.classList.toggle('slides', on); }));
+        wrap.textContent = ''; wrap.className = 'wrap blk-4';
+        list.forEach((block, i) => {
+          const q = document.createElement('div'), stem = document.createElement('div'), box = document.createElement('div');
+          q.className = 'q'; q.id = 'kit-' + i; stem.className = 'stem';
+          box.appendChild(window.SSBD_LEARNING.draw(block, f => watch.observe(f))); stem.appendChild(box); q.appendChild(stem); wrap.appendChild(q);
+        });
+      }, blocks);
+      await page.evaluate(() => document.fonts.ready);
+      for (const width of [900, 390, 360, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.waitForTimeout(150);
+        const wide = await page.evaluate(TOO_WIDE), got = await mlShown(page, 'body');
+        if (wide.length) throw new Error('ml: ' + scheme + ', at ' + width + ' px, the page is wider than the screen: ' + wide.join(' \u00b7 '));
+        if (got.length !== blocks.length) throw new Error('ml: ' + scheme + ', at ' + width + ' px, ' + got.length + ' pictures drawn for ' + blocks.length);
+        got.forEach((g, i) => {
+          const where = 'ml: ' + scheme + ', at ' + width + ' px, picture ' + (i + 1);
+          mlSame(all[i], g, where);
+          if (mlFits(g, where)) count.slides++;
+          count.least = Math.min(count.least, g.least); count.views++;
+        });
+        const c = await page.evaluate(ML_CONTRAST);
+        if (c[0][0] < count.text[0]) count.text = c[0]; if (c[1][0] < count.line[0]) count.line = c[1];
+      }
+      // letters made twice as large, as some readers have them
+      await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+      await page.setViewportSize({ width: 900, height: 900 });
+      await page.waitForTimeout(150);
+      (await mlShown(page, 'body')).forEach((g, i) => mlSame(all[i], g, 'ml: ' + scheme + ', with letters twice as large, picture ' + (i + 1)));
+      const wide = await page.evaluate(TOO_WIDE);
+      if (wide.length) throw new Error('ml: ' + scheme + ', with letters twice as large, the page is wider than the screen: ' + wide.join(' \u00b7 '));
+      await page.context().close();
+    }
+    if (count.text[0] < 4.5 || count.line[0] < 3) throw new Error('ml: the least contrast of words is ' + count.text[0].toFixed(2) + ' to 1, for ' + count.text[1] + ', and of lines ' + count.line[0].toFixed(2) + ' to 1, for ' + count.line[1]);
+    if (!count.slides) throw new Error('ml: no picture slides, so the sliding was not tried');
+    // a picture of each kind in the model answer of a question, in place of the first question of a unit
+    const first = INDEX.open[0], file = 'site/data/' + first.door.toLowerCase() + '.json', data = JSON.parse(fs.readFileSync(path.join(ROOT, 'books', file), 'utf8')), q = data.stairs[0], id = 'q' + q.q;
+    const items = Object.keys(count.sorts).map(p => all.find(it => it.p === p));
+    q.parts = [{ say: 'The number of sounds', m: 1, p: 'a', mk: [{ f: [{ k: 'num', l: 'sounds', a: 3 }] }], show: [{ t: 'ml', items }], why: 'Each dot is a sound.' }];
+    const page = await browser.newPage();
+    page.on('pageerror', e => errors.push('ml: pageerror: ' + e.message));
+    await page.route('**/' + file + '*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(data) }));
+    await page.goto(base + '?u=' + first.code, { waitUntil: 'networkidle' });
+    await page.locator(sel(id) + ' [data-fk="0.0.0"]').fill('3');
+    await page.locator(sel(id) + ' .btn.check').click();
+    if (await mlsMarked(page, [[id, q]], 'ml: the model answer') !== items.length) throw new Error('ml: the model answer does not show its pictures');
+    await page.context().close();
+    const names = { dots: 'fields of dots', questions: 'trees of questions', matrix: 'matrices', curves: 'pictures of curves', cut: 'cuts through the block' };
+    console.log('ml   ' + Object.keys(count.sorts).map(p => count.sorts[p] + ' ' + names[p]).join(', ') + ' (' + printed.length + ' of them as the pages print them), each against its data, in light and dark at 900, 390, 360 and 320 px: ' + count.views + ' views, ' + count.slides + ' slide in their frame, the smallest words are ' + count.least.toFixed(1) + ' px, the least contrast is ' + count.text[0].toFixed(1) + ' to 1 for words (' + count.text[1].trim() + ') and ' + count.line[0].toFixed(1) + ' to 1 for lines (' + count.line[1].trim() + ') · all with letters twice as large · ' + items.length + ' of them in the model answer of a question');
+  }
+
   // ---------- "adt": lists, arrays, trees, hash tables and circles ----------
   // the samples of the workshop, and every picture of this kind that the pages print
   async function adtKit() {
@@ -2609,6 +2921,58 @@ async function narrow(page, name) {
     if (await adtsMarked(page, [[id, q]], 'adt: the model answer') !== items.length) throw new Error('adt: the model answer does not show its pictures');
     await page.context().close();
     console.log('adt   ' + blocks.length + ' pictures of lists, arrays, trees, hash tables and circles (' + printed.length + ' of them as the pages print them), each against its data, in light and dark at 900, 390, 360 and 320 px: ' + count.views + ' views, ' + count.slides + ' slide in their frame, the smallest words are ' + count.least.toFixed(1) + ' px, the least contrast is ' + count.contrast[0].toFixed(1) + ' to 1 (' + count.contrast[1].trim() + '); ' + items.length + ' pictures in a model answer');
+  }
+
+  // ---------- "nn": neurons, networks, sheets with a window and trays ----------
+  // the samples of the workshop, and every picture of this kind that the pages print
+  async function nnKit() {
+    const printed = require('./neurons-printed.js')().map(x => x[1]), all = Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, 'books', 'tools', 'neurons-samples.json'), 'utf8')).samples).concat(printed), blocks = all.map((it, i) => ({ t: 'nn', items: [i % 3 ? it : Object.assign({ cap: 'Picture ' + (i + 1) }, it)] }));
+    const count = { views: 0, slides: 0, two: 0, least: 99, contrast: [99, ''] };
+    for (const scheme of ['light', 'dark']) {
+      const page = await open('', { colorScheme: scheme });
+      await page.evaluate(list => {
+        const wrap = document.querySelector('.wrap'), watch = new ResizeObserver(l => l.forEach(x => { const e = x.target, on = e.scrollWidth > e.clientWidth + 1; if (on) e.tabIndex = 0; else e.removeAttribute('tabindex'); e.parentNode.classList.toggle('slides', on); }));
+        wrap.textContent = ''; wrap.className = 'wrap blk-4';
+        list.forEach((block, i) => {
+          const q = document.createElement('div'), stem = document.createElement('div'), box = document.createElement('div');
+          q.className = 'q'; q.id = 'kit-' + i; stem.className = 'stem';
+          box.appendChild(window.SSBD_NEURONS.draw(block, f => watch.observe(f))); stem.appendChild(box); q.appendChild(stem); wrap.appendChild(q);
+        });
+      }, blocks);
+      await page.evaluate(() => document.fonts.ready);
+      for (const width of [900, 390, 360, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.waitForTimeout(150);
+        const wide = await page.evaluate(TOO_WIDE), got = await nnShown(page, 'body');
+        if (wide.length) throw new Error('nn: ' + scheme + ', at ' + width + ' px, the page is wider than the screen: ' + wide.join(' \u00b7 '));
+        if (got.length !== blocks.length) throw new Error('nn: ' + scheme + ', at ' + width + ' px, ' + got.length + ' pictures drawn for ' + blocks.length);
+        got.forEach((g, i) => {
+          const where = 'nn: ' + scheme + ', at ' + width + ' px, picture ' + (i + 1);
+          nnSame(blocks[i].items[0], g, where);
+          if (logicFits(g, where)) count.slides++;
+          if (g.tall) count.two++;
+          count.least = Math.min(count.least, g.least); count.views++;
+        });
+        const c = await page.evaluate(NN_CONTRAST);
+        if (c[0] < count.contrast[0]) count.contrast = c;
+      }
+      await page.context().close();
+    }
+    if (count.contrast[0] < 4.5) throw new Error('nn: the least contrast of words and lines is ' + count.contrast[0].toFixed(2) + ' to 1, for ' + count.contrast[1]);
+    if (!count.slides || !count.two) throw new Error('nn: no picture slides, or none has its second shape, so that was not tried');
+    // a picture of each kind in the model answer of a question, in place of the first question of a unit
+    const first = INDEX.open[0], file = 'site/data/' + first.door.toLowerCase() + '.json', data = JSON.parse(fs.readFileSync(path.join(ROOT, 'books', file), 'utf8')), q = data.stairs[0], id = 'q' + q.q;
+    const items = ['layers', 'window', 'tray'].map(p => all.find(it => it.p === p));
+    q.parts = [{ say: 'The number of inputs', m: 1, p: 'a', mk: [{ f: [{ k: 'num', l: 'inputs', a: 2 }] }], show: [{ t: 'nn', items }], why: 'A line leads out of each of them.' }];
+    const page = await browser.newPage();
+    page.on('pageerror', e => errors.push('nn: pageerror: ' + e.message));
+    await page.route('**/' + file + '*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(data) }));
+    await page.goto(base + '?u=' + first.code, { waitUntil: 'networkidle' });
+    await page.locator(sel(id) + ' [data-fk="0.0.0"]').fill('2');
+    await page.locator(sel(id) + ' .btn.check').click();
+    if (await nnsMarked(page, [[id, q]], 'nn: the model answer') !== items.length) throw new Error('nn: the model answer does not show its pictures');
+    await page.context().close();
+    console.log('nn    ' + blocks.length + ' pictures of neurons, networks, sheets and trays (' + printed.length + ' of them as the pages print them), each against its data, in light and dark at 900, 390, 360 and 320 px: ' + count.views + ' views, ' + count.slides + ' slide in their frame, ' + count.two + ' with two sheets side by side, the smallest words are ' + count.least.toFixed(1) + ' px, the least contrast is ' + count.contrast[0].toFixed(1) + ' to 1 (' + count.contrast[1].trim() + '); ' + items.length + ' pictures in a model answer');
   }
 
   // ---------- typed SQL: the samples of tools/sql-samples.json on the page of a unit, in place of its own questions ----------
@@ -2843,7 +3207,7 @@ async function narrow(page, name) {
   }
 
   const asked = process.argv.slice(2).map(a => a.toUpperCase());
-  const ALONE = ['FRESH', 'LABS', 'PHONE', 'UML', 'GATES', 'NETWORK', 'ADT', 'DB', 'SQL', 'CASES', 'GOALS'];            // these ask for that test alone ("fresh" and "goals" for all units or for the ones named)
+  const ALONE = ['FRESH', 'LABS', 'PHONE', 'UML', 'GATES', 'NETWORK', 'ADT', 'NN', 'DB', 'ML', 'SQL', 'CASES', 'GOALS'];            // these ask for that test alone ("fresh" and "goals" for all units or for the ones named)
   const only = ALONE.some(a => asked.includes(a));
   const named = asked.filter(a => !ALONE.includes(a));
   const wanted = code => only ? false : !asked.length || asked.includes(code);
@@ -2855,7 +3219,9 @@ async function narrow(page, name) {
     if (asked.includes('GATES') || !asked.length) await logicKit();
     if (asked.includes('NETWORK') || !asked.length) await networkKit();
     if (asked.includes('DB') || !asked.length) await dbKit();
+    if (asked.includes('ML') || !asked.length) await mlKit();
     if (asked.includes('ADT') || !asked.length) await adtKit();
+    if (asked.includes('NN') || !asked.length) await nnKit();
     if (asked.includes('SQL') || !asked.length) await sqlKit();
     if (asked.includes('CASES') || !asked.length) await cases();
     for (const o of INDEX.open) if (asked.includes('GOALS') ? !named.length || named.includes(o.code) : !asked.length) await goals(o.code, o.door);

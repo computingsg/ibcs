@@ -1,0 +1,16 @@
+{
+ "about": "Names of typhoons, and the storms that had them (A3.3.3, question 10). print = the rows on the page, second = other rows with which a typed answer is run once more. No answers.",
+ "create": [
+  "CREATE TABLE Name (\n  name_no INTEGER PRIMARY KEY,\n  name VARCHAR(20) NOT NULL\n);",
+  "CREATE TABLE Storm (\n  storm_id INTEGER PRIMARY KEY,\n  year INTEGER NOT NULL,\n  name_no INTEGER NOT NULL,\n  FOREIGN KEY (name_no) REFERENCES Name(name_no)\n);"
+ ],
+ "cols": {"Name": ["name_no", "name"], "Storm": ["storm_id", "year", "name_no"]},
+ "print": {
+  "Name": [[27, "Mangkhut"]],
+  "Storm": [[1, 2013, 27], [2, 2018, 27]]
+ },
+ "second": {
+  "Name": [[27, "Mangkhut"], [28, "Nesat"]],
+  "Storm": [[1, 2013, 27], [2, 2018, 27], [3, 2022, 28]]
+ }
+}

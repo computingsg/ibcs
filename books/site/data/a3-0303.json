@@ -1,0 +1,2740 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A3.3.3",
+ "door": "A3-0303",
+ "block": "A3",
+ "floor": 3,
+ "flat": 3,
+ "title": "Updating data with SQL",
+ "level": "SL and HL",
+ "pages": 6,
+ "at": [
+  14,
+  19
+ ],
+ "goals": [
+  "write INSERT, UPDATE and DELETE for one row, and no other",
+  "say before a change which rows it will meet",
+  "put changes in an order that the foreign keys allow",
+  "say what an index makes faster, and what each change pays for it",
+  "tell a correction from a new fact"
+ ],
+ "can": [
+  "change one row, and no other",
+  "look before I change",
+  "say what an index costs",
+  "tell a mistake from a new fact"
+ ],
+ "marks": {
+  "stairs": 55,
+  "doors": 9,
+  "letters": 3,
+  "flat": 67
+ },
+ "next": "A3.3.4",
+ "agak": [
+  {
+   "say": "The change of the helper in a hurry",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "rows that change",
+       "a": 14,
+       "guess": true
+      },
+      {
+       "k": "pick",
+       "l": "it asks first",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "No line says which rows are meant, so the change meets all of them. No database asks first."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Copy 104 goes to Kakak",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "sql",
+       "l": "your SQL",
+       "db": "cards-again",
+       "kind": "change",
+       "lines": [
+        "UPDATE Copy",
+        "SET owner = 4",
+        "WHERE copy_id = 104;"
+       ],
+       "bad": [
+        [
+         "UPDATE Copy SET owner = 4;",
+         "toomany",
+         "Which line picks the row of copy 104?"
+        ],
+        [
+         "UPDATE Copy SET owner = 4 WHERE card_no = '012';",
+         "toomany",
+         "Who else has a copy of this card?"
+        ],
+        [
+         "UPDATE Copy SET owner = 4 WHERE owner = 1;",
+         "toomany",
+         "How many copies does this Uncle have?"
+        ],
+        [
+         "UPDATE Copy SET owner = 4 WHERE owner = 1 AND card_no = '012';",
+         "second",
+         "On another Saturday this Uncle may have two copies of the card. Which column names one copy?"
+        ],
+        [
+         "UPDATE Copy SET owner = 104 WHERE copy_id = 4;",
+         "tables",
+         "Which of the two numbers is the copy, and which one is the person?"
+        ]
+       ]
+      }
+     ],
+     "pt": "`WHERE copy_id = 104` The number of a copy names one row.",
+     "by": 0
+    }
+   ],
+   "why": "Look before and after with `SELECT * FROM Copy WHERE copy_id = 104;`, as in the example."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Predict",
+   "marks": 4,
+   "page": 15,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "UPDATE Copy SET state = 'worn' WHERE card_no = '003';",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows that it meets",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Rows that it meets: does WHERE ask for the state?"
+          },
+          {
+           "v": 14,
+           "say": "Rows that it meets: which rows does WHERE pick?"
+          },
+          {
+           "v": 1,
+           "say": "Rows that it meets: read the column card_no to the foot of the table."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows that look different",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Rows that look different: what stood in state before the change?"
+          },
+          {
+           "v": 1,
+           "say": "Rows that look different: what stood in state before, in each row that it meets?"
+          },
+          {
+           "v": 0,
+           "say": "Rows that look different: what stood in state before the change?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Copies 106, 107 and 114 show an Ice ball. Copy 114 was worn already."
+    },
+    {
+     "say": "The wishes for card 007",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows left in Want",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "How many go, and how many stay?"
+          },
+          {
+           "v": 7,
+           "say": "Does this DELETE find no row at all?"
+          },
+          {
+           "v": 6,
+           "say": "How many people would like card 007?"
+          },
+          {
+           "v": 0,
+           "say": "Which rows does WHERE pick?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Three people would like a House gecko: 2, 4 and 6."
+    },
+    {
+     "say": "Collector 3 and card 007",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it says",
+         "o": [
+          "an error",
+          "a number of rows"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "It says: is anything in the statement written wrongly?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "rows",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Rows: which card would collector 3 like?"
+          },
+          {
+           "v": 3,
+           "say": "Rows: both halves of the line have to be true for one and the same row."
+          },
+          {
+           "v": 4,
+           "say": "Rows: both halves of the line have to be true for one and the same row."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Collector 3 would like card 012 and no other. A WHERE that finds nothing is no mistake in the SQL."
+    }
+   ],
+   "tag": "the line WHERE",
+   "keeps": "the rows at noon"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 15,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The second row",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "whose row is wrong",
+         "o": [
+          "the Uncle from Blk 21",
+          "Auntie",
+          "the Uncle from Blk 23",
+          "Kakak",
+          "Ah Boy",
+          "Paati"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Whose row: which two rows does line 3 meet?"
+          },
+          {
+           "v": 2,
+           "say": "Whose row: this one should change, and it did. Which other row did line 3 meet?"
+          },
+          {
+           "v": 3,
+           "say": "Whose row: which two rows does line 3 meet?"
+          },
+          {
+           "v": 4,
+           "say": "Whose row: which two rows does line 3 meet?"
+          },
+          {
+           "v": 5,
+           "say": "Whose row: which two rows does line 3 meet?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "it says",
+         "a": 28,
+         "t": [
+          {
+           "v": 21,
+           "say": "It says: that stood there before. What does line 2 write?"
+          },
+          {
+           "v": 23,
+           "say": "It says: what does line 2 write?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Line 3, mended",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "cards-again",
+         "kind": "change",
+         "lines": [
+          "UPDATE Collector",
+          "SET block = '28'",
+          "WHERE collector_id = 3;"
+         ],
+         "start": [
+          "UPDATE Collector",
+          "SET block = '28'",
+          "WHERE called = 'Uncle';"
+         ],
+         "bad": [
+          [
+           "UPDATE Collector SET block = '28' WHERE called = 'Uncle';",
+           "toomany",
+           "What is different in the rows of the two Uncles?"
+          ],
+          [
+           "UPDATE Collector SET block = '28' WHERE block = '23';",
+           "toomany",
+           "Who else lives in Blk 23?"
+          ],
+          [
+           "UPDATE Collector SET block = '28' WHERE called = 'Uncle' AND block = '23';",
+           "second",
+           "That works today. What if one more Uncle from Blk 23 joins?"
+          ],
+          [
+           "UPDATE Collector SET block = '28' WHERE collector_id = 1;",
+           "tables",
+           "Which Uncle has this number?"
+          ]
+         ]
+        }
+       ],
+       "pt": "`WHERE collector_id = 3` The key names one person.",
+       "by": 0
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "One row, however many join",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**collector_id is the primary key**, so no two rows have the same number. A new person gets a new one. A second Uncle from Blk 23 may come as well, and then `called` and `block` together meet two rows."
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "What the wrong row said before",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**No.** The change wrote over the old block, and the table does not keep it. Ask the Uncle, or look in a backup.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "can the book say it",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In which cell would the old block stand now?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "somebody moves to another block",
+   "keeps": "one UPDATE",
+   "bug": true
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 15,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Four looks",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Kakak’s copies: rows",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Kakak’s copies: that is the number of the person. How many rows have it as owner?"
+          },
+          {
+           "v": 2,
+           "say": "Kakak’s copies: read the column owner to the foot of the table."
+          },
+          {
+           "v": 1,
+           "say": "Kakak’s copies: does WHERE ask for one copy, or for a person?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Kakak’s copies: then",
+         "o": [
+          "go on",
+          "stop"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Kakak’s copies, then: are the two numbers the same?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the new Ice ball: rows",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "The new Ice ball: does this WHERE ask if a copy is new?"
+          },
+          {
+           "v": 2,
+           "say": "The new Ice ball: read the column card_no to the foot of the table."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the new Ice ball: then",
+         "o": [
+          "go on",
+          "stop"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The new Ice ball, then: are the two numbers the same?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "no Chapteh: rows",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "No Chapteh: does this WHERE ask for the card as well?"
+          },
+          {
+           "v": 7,
+           "say": "No Chapteh: whose wishes does this WHERE ask for?"
+          },
+          {
+           "v": 3,
+           "say": "No Chapteh: whose wishes does this WHERE ask for?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "no Chapteh: then",
+         "o": [
+          "go on",
+          "stop"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "No Chapteh, then: are the two numbers the same?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the fold: rows",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "The fold: look for the number that stands in the line, digit by digit."
+          },
+          {
+           "v": 113,
+           "say": "The fold: the question is how many rows it shows."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the fold: then",
+         "o": [
+          "go on",
+          "stop"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The fold, then: are the two numbers the same?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "what has happened",
+        "a line that works"
+       ],
+       "rows": [
+        [
+         "the new Ice ball is worn now",
+         "`copy_id = 107`"
+        ],
+        [
+         "Paati wants no Chapteh now",
+         "`collector_id = 6 AND card_no = '012'`"
+        ],
+        [
+         "copy 113 has got a fold",
+         "`copy_id = 113`"
+        ]
+       ]
+      }
+     ],
+     "why": "Card 003 has three copies, Paati has two wishes, and no copy has the number 131.",
+     "rule": "One mark for the first row, one for the second and third, and one for the last."
+    },
+    {
+     "say": "One row, and the wrong one",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A wrong number that exists.** You type 103 in place of 113, and copy 103 is there too. So read the row that it shows, and do not only count."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "go on, or stop",
+   "keeps": "SELECT first, then the change"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Trace",
+   "marks": 4,
+   "page": 16,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The number of cards",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "019, sent once",
+         "a": 80,
+         "t": [
+          {
+           "v": 40,
+           "say": "019, once: that is the number at noon. What does line 2 do with it?"
+          },
+          {
+           "v": 200,
+           "say": "019, once: does line 2 fill up to 200?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "028, sent once",
+         "a": 160,
+         "t": [
+          {
+           "v": 120,
+           "say": "028, once: that is the number at noon. What does line 2 do with it?"
+          },
+          {
+           "v": 40,
+           "say": "028, once: does line 2 write 40, or something with the number that is there?"
+          },
+          {
+           "v": 200,
+           "say": "028, once: does line 2 fill up to 200?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "034, sent once",
+         "a": 80,
+         "t": [
+          {
+           "v": 40,
+           "say": "034, once: that is the number at noon. What does line 2 do with it?"
+          },
+          {
+           "v": 200,
+           "say": "034, once: does line 2 fill up to 200?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "041, sent once",
+         "a": 160,
+         "t": [
+          {
+           "v": 120,
+           "say": "041, once: that is the number at noon. What does line 2 do with it?"
+          },
+          {
+           "v": 40,
+           "say": "041, once: does line 2 write 40, or something with the number that is there?"
+          },
+          {
+           "v": 200,
+           "say": "041, once: does line 2 fill up to 200?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "019, sent twice",
+         "a": 120,
+         "t": [
+          {
+           "v": 80,
+           "say": "019, twice: does the same row meet WHERE once more?"
+          },
+          {
+           "v": 40,
+           "say": "019, twice: that is the number at noon."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "028, sent twice",
+         "a": 200,
+         "t": [
+          {
+           "v": 160,
+           "say": "028, twice: does the same row meet WHERE once more?"
+          },
+          {
+           "v": 120,
+           "say": "028, twice: that is the number at noon."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "034, sent twice",
+         "a": 120,
+         "t": [
+          {
+           "v": 80,
+           "say": "034, twice: does the same row meet WHERE once more?"
+          },
+          {
+           "v": 40,
+           "say": "034, twice: that is the number at noon."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "041, sent twice",
+         "a": 200,
+         "t": [
+          {
+           "v": 160,
+           "say": "041, twice: does the same row meet WHERE once more?"
+          },
+          {
+           "v": 120,
+           "say": "041, twice: that is the number at noon."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Each time, 40 more for every row that is still below 200.",
+     "rule": "One mark for each column."
+    },
+    {
+     "say": "The third time",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows that it meets",
+         "a": 2,
+         "t": [
+          {
+           "v": 4,
+           "say": "Which of the four are still below 200?"
+          },
+          {
+           "v": 0,
+           "say": "Is 120 below 200?"
+          },
+          {
+           "v": 8,
+           "say": "How many rows of Card are below 200?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "028 and 041 have reached 200, and 200 is not below 200. Only 019 and 034 are left."
+    },
+    {
+     "say": "When nothing changes any more",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "number",
+         "a": 5,
+         "t": [
+          {
+           "v": 3,
+           "say": "What do 019 and 034 say after two sendings?"
+          },
+          {
+           "v": 4,
+           "say": "What do 019 and 034 say after three sendings?"
+          },
+          {
+           "v": 6,
+           "say": "Is there an earlier one at which nothing changes?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "019 and 034 go from 120 to 160 the third time, and to 200 the fourth time."
+    }
+   ],
+   "tag": "a new value made from the old one",
+   "keeps": "one UPDATE, sent again and again"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 5,
+   "page": 16,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "From the first picture to the second",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "cards-again",
+         "kind": "change",
+         "lines": [
+          "UPDATE Copy SET owner = 3 WHERE copy_id = 104;",
+          "UPDATE Copy SET state = 'worn' WHERE copy_id = 108;",
+          "DELETE FROM Copy WHERE copy_id = 111;",
+          "INSERT INTO Copy VALUES (127, '041', 5, 'new');"
+         ],
+         "bad": [
+          [
+           "UPDATE Copy SET owner = 3 WHERE copy_id = 104;\nUPDATE Copy SET state = 'worn' WHERE copy_id = 108;\nDELETE FROM Copy WHERE copy_id = 111;",
+           "tables",
+           "Which row stands in the second picture only?"
+          ],
+          [
+           "UPDATE Copy SET owner = 3 WHERE copy_id = 104;\nUPDATE Copy SET state = 'worn' WHERE copy_id = 108;\nINSERT INTO Copy VALUES (127, '041', 5, 'new');",
+           "tables",
+           "Which row stands in the first picture only?"
+          ],
+          [
+           "UPDATE Copy SET owner = 3 WHERE copy_id = 104;\nUPDATE Copy SET state = 'worn' WHERE copy_id = 108;\nDELETE FROM Copy WHERE owner = 5;\nINSERT INTO Copy VALUES (127, '041', 5, 'new');",
+           "toomany",
+           "Is copy 112 still there?"
+          ],
+          [
+           "UPDATE Copy SET owner = 3 WHERE copy_id = 104;\nUPDATE Copy SET state = 'worn' WHERE owner = 4;\nDELETE FROM Copy WHERE copy_id = 111;\nINSERT INTO Copy VALUES (127, '041', 5, 'new');",
+           "toomany",
+           "How many copies does Kakak have?"
+          ],
+          [
+           "UPDATE Copy SET owner = 3 WHERE card_no = '012';\nUPDATE Copy SET state = 'worn' WHERE copy_id = 108;\nDELETE FROM Copy WHERE copy_id = 111;\nINSERT INTO Copy VALUES (127, '041', 5, 'new');",
+           "second",
+           "May other people have this card too? The question says how to name a copy."
+          ]
+         ]
+        }
+       ],
+       "pt": "`UPDATE Copy SET owner = 3 WHERE copy_id = 104` Copy 104 has another owner.",
+       "by": 0
+      },
+      {
+       "pt": "`UPDATE Copy SET state = 'worn' WHERE copy_id = 108` Copy 108 is worn now.",
+       "by": 0
+      },
+      {
+       "pt": "`DELETE FROM Copy WHERE copy_id = 111` Copy 111 is gone.",
+       "by": 0
+      },
+      {
+       "pt": "`INSERT INTO Copy VALUES (127, '041', 5, 'new')` Copy 127 is new: one value for each column.",
+       "by": 0
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The order of the four",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**No.** Each statement meets a row of its own, so all 24 orders end with the same rows.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "can you tell",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Do two of the statements meet the same row?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "from two pictures to four statements",
+   "keeps": "four rows of Copy"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Like that also can?",
+   "marks": 5,
+   "page": 16,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Which orders work",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "P Q R",
+         "o": [
+          "it works",
+          "it fails"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "P Q R: which rows point to number 5 when R comes?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Q P R",
+         "o": [
+          "it works",
+          "it fails"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Q P R: which rows point to number 5 when R comes?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "R P Q",
+         "o": [
+          "it works",
+          "it fails"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "R P Q: which rows point to number 5 when R comes?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "P R Q",
+         "o": [
+          "it works",
+          "it fails"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "P R Q: which rows point to number 5 when R comes?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "R comes last. Until then P has to move both copies, and Q has to take the wish out.",
+     "rule": "One mark for the first two orders, and one for the last two."
+    },
+    {
+     "say": "An order that fails",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "With it, a row that points to number 5: **the wish 5, 003** in Want, while Q has not run. Or **copy 111 or 112**, while P has not run.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "an order that fails",
+         "o": [
+          "P Q R",
+          "P R Q",
+          "Q P R",
+          "Q R P",
+          "R P Q",
+          "R Q P"
+         ],
+         "a": [
+          1,
+          3,
+          4,
+          5
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which rows point to number 5 when R comes in this order?"
+          },
+          {
+           "v": 2,
+           "say": "Which rows point to number 5 when R comes in this order?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The rows afterwards",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Collector",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "Collector: what does R do?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Copy",
+         "a": 14,
+         "t": [
+          {
+           "v": 12,
+           "say": "Copy: does P take rows away, or does it change them?"
+          },
+          {
+           "v": 13,
+           "say": "Copy: does P take rows away, or does it change them?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Want",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "Want: what does Q do?"
+          },
+          {
+           "v": 5,
+           "say": "Want: how many wishes does Ah Boy have?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "One person goes, both copies change their owner, and one wish goes."
+    },
+    {
+     "say": "Rows that belong to nobody",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the copies",
+         "a": [
+          "111",
+          "112"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "111"
+           ],
+           "say": "The copies: read the column owner to the foot of the table."
+          },
+          {
+           "v": [
+            "112"
+           ],
+           "say": "The copies: read the column owner to the foot of the table."
+          },
+          {
+           "v": [
+            "5"
+           ],
+           "say": "The copies: that is the number of the person. Which copies have it as owner?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "and the wish for card",
+         "a": [
+          "003",
+          "03",
+          "3"
+         ],
+         "d": "003",
+         "t": [
+          {
+           "v": "5",
+           "say": "The wish: that is the person. Which card stands beside it in Want?"
+          },
+          {
+           "v": "007",
+           "say": "The wish: which card stands beside number 5 in Want?"
+          },
+          {
+           "v": "012",
+           "say": "The wish: which card stands beside number 5 in Want?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Copy",
+         "cols": [
+          {
+           "id": "copy_id",
+           "key": "pk"
+          },
+          {
+           "id": "card_no",
+           "key": "fk"
+          },
+          {
+           "id": "owner",
+           "key": "fk"
+          },
+          {
+           "id": "state"
+          }
+         ],
+         "rows": [
+          [
+           101,
+           "007",
+           1,
+           "good"
+          ],
+          [
+           102,
+           "007",
+           1,
+           "worn"
+          ],
+          [
+           103,
+           "007",
+           3,
+           "new"
+          ],
+          [
+           104,
+           "012",
+           1,
+           "good"
+          ],
+          [
+           105,
+           "019",
+           2,
+           "new"
+          ],
+          [
+           106,
+           "003",
+           2,
+           "good"
+          ],
+          [
+           107,
+           "003",
+           2,
+           "new"
+          ],
+          [
+           108,
+           "023",
+           4,
+           "good"
+          ],
+          [
+           109,
+           "041",
+           4,
+           "new"
+          ],
+          [
+           110,
+           "028",
+           3,
+           "good"
+          ],
+          [
+           111,
+           "012",
+           5,
+           "worn"
+          ],
+          [
+           112,
+           "007",
+           5,
+           "good"
+          ],
+          [
+           113,
+           "034",
+           3,
+           "new"
+          ],
+          [
+           114,
+           "003",
+           4,
+           "worn"
+          ]
+         ],
+         "size": 7.6,
+         "row": 3.5,
+         "p": "table",
+         "on": [
+          "r11",
+          "r12"
+         ],
+         "cap": "Copies 111 and 112 would point at nobody."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "tag": "the order of three statements",
+   "keeps": "somebody leaves the estate"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Translate",
+   "marks": 5,
+   "page": 17,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "From leva to euros",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "toys",
+         "kind": "change",
+         "lines": [
+          "UPDATE Toy",
+          "SET price = ROUND(price / 1.95583, 2),",
+          "  currency = 'EUR'",
+          "WHERE currency = 'BGN';"
+         ],
+         "bad": [
+          [
+           "UPDATE Toy SET price = ROUND(price / 1.95583, 2), currency = 'EUR';",
+           "toomany",
+           "Should every price change? Look at the last column."
+          ],
+          [
+           "UPDATE Toy SET price = ROUND(price / 1.95583, 2) WHERE currency = 'BGN';",
+           "tables",
+           "What does each row say about its money now?"
+          ],
+          [
+           "UPDATE Toy SET price = ROUND(price * 1.95583, 2), currency = 'EUR' WHERE currency = 'BGN';",
+           "tables",
+           "One euro is worth more than one lev. Is the new number larger or smaller?"
+          ],
+          [
+           "UPDATE Toy SET price = ROUND(price / 1.95583, 2), currency = 'EUR' WHERE currency = 'EUR';",
+           "tables",
+           "Which rows still have a price in leva?"
+          ],
+          [
+           "UPDATE Toy SET price = ROUND(price / 1.95583, 2), currency = 'EUR' WHERE toy_no < 3;",
+           "second",
+           "Those are the right toys today. Which column says it in any shop?"
+          ],
+          [
+           "UPDATE Toy SET price = price / 1.95583, currency = 'EUR' WHERE currency = 'BGN';",
+           "error"
+          ]
+         ]
+        }
+       ],
+       "pt": "`SET price = ROUND(price / 1.95583, 2)` Leva divided by 1.95583 are euros.",
+       "by": 0
+      },
+      {
+       "pt": "`currency = 'EUR'` One SET changes two columns, with a comma between them.",
+       "by": 0
+      },
+      {
+       "pt": "`WHERE currency = 'BGN'` A price that is in euros already stays as it is.",
+       "by": 0
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Toy",
+         "cols": [
+          {
+           "id": "toy_no",
+           "key": "pk"
+          },
+          {
+           "id": "name"
+          },
+          {
+           "id": "price",
+           "align": "right"
+          },
+          {
+           "id": "currency"
+          }
+         ],
+         "rows": [
+          [
+           1,
+           "kite",
+           "10.00",
+           "EUR"
+          ],
+          [
+           2,
+           "wooden train",
+           "30.00",
+           "EUR"
+          ],
+          [
+           3,
+           "spinning top",
+           "4.50",
+           "EUR"
+          ]
+         ],
+         "size": 8,
+         "row": 4.4,
+         "p": "table",
+         "cap": "The shop in euros",
+         "on": [
+          "r1c3",
+          "r1c4",
+          "r2c3",
+          "r2c4"
+         ]
+        }
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The kite",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "euros",
+         "a": 10,
+         "d": "10.00",
+         "t": [
+          {
+           "v": 38.26,
+           "say": "Divide, or multiply?"
+          },
+          {
+           "v": 19.56,
+           "say": "That is the price in leva."
+          },
+          {
+           "v": 9.78,
+           "say": "That is half the price. Is 1 euro 2 leva?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "19.56 ÷ 1.95583, rounded to two places.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "On 2 January",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "After the first time **no row says BGN** any more, so WHERE meets nothing.",
+       "f": [
+        {
+         "k": "num",
+         "l": "rows that change",
+         "a": 0,
+         "t": [
+          {
+           "v": 2,
+           "say": "What does currency say in these rows after the first time?"
+          },
+          {
+           "v": 3,
+           "say": "Which rows does WHERE pick?"
+          },
+          {
+           "v": 1,
+           "say": "Which rows does WHERE pick?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "new money for a whole shop",
+   "keeps": "one UPDATE"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 17,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Which statements the index feels",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "after 1",
+         "o": [
+          "the index changes",
+          "it stays"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "After 1: is there something that the index does not hold yet?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "after 2",
+         "o": [
+          "the index changes",
+          "it stays"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "After 2: which column does this statement change, and which one does the index hold?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "after 3",
+         "o": [
+          "the index changes",
+          "it stays"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "After 3: which column does this statement change, and which one does the index hold?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "after 4",
+         "o": [
+          "the index changes",
+          "it stays"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "After 4: what does a SELECT do with the table?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Statement 3 changes no height, and statement 4 changes nothing.",
+     "rule": "One mark for 1 and 2, and one for 3 and 4."
+    },
+    {
+     "say": "The index after all four",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the heights, from the top",
+         "a": [
+          "195",
+          "201",
+          "212",
+          "240",
+          "250"
+         ],
+         "t": [
+          {
+           "v": [
+            "168",
+            "195",
+            "201",
+            "212",
+            "240",
+            "250"
+           ],
+           "say": "The heights: how tall is flower 2 now?"
+          },
+          {
+           "v": [
+            "195",
+            "212",
+            "240",
+            "250",
+            "201"
+           ],
+           "say": "The heights: an index is kept in order."
+          },
+          {
+           "v": [
+            "250",
+            "195",
+            "212",
+            "240",
+            "201"
+           ],
+           "say": "The heights: an index is kept in order."
+          },
+          {
+           "v": [
+            "195",
+            "212",
+            "240",
+            "250"
+           ],
+           "say": "The heights: how many flowers are there now?"
+          },
+          {
+           "v": [
+            "168",
+            "195",
+            "201",
+            "212",
+            "240"
+           ],
+           "say": "The heights: what has statement 2 done?"
+          },
+          {
+           "v": [
+            "250",
+            "240",
+            "212",
+            "201",
+            "195"
+           ],
+           "say": "The heights: does this index begin with the smallest one, or with the tallest?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the flowers beside them",
+         "a": [
+          "4",
+          "5",
+          "1",
+          "3",
+          "2"
+         ],
+         "t": [
+          {
+           "v": [
+            "2",
+            "4",
+            "5",
+            "1",
+            "3"
+           ],
+           "say": "The flowers: where does flower 2 stand now?"
+          },
+          {
+           "v": [
+            "2",
+            "4",
+            "1",
+            "3",
+            "5"
+           ],
+           "say": "The flowers: each one stands beside its own height."
+          },
+          {
+           "v": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+           ],
+           "say": "The flowers: each one stands beside its own height."
+          },
+          {
+           "v": [
+            "4",
+            "1",
+            "3",
+            "2",
+            "5"
+           ],
+           "say": "The flowers: between which heights does the new one stand?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "by_height",
+         "sub": "then",
+         "cols": [
+          {
+           "id": "height"
+          },
+          {
+           "id": "flower"
+          }
+         ],
+         "rows": [
+          [
+           195,
+           4
+          ],
+          [
+           201,
+           5
+          ],
+          [
+           212,
+           1
+          ],
+          [
+           240,
+           3
+          ],
+          [
+           250,
+           2
+          ]
+         ],
+         "size": 7.6,
+         "write": 5.8,
+         "p": "table",
+         "on": [
+          "c1",
+          "c2"
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "168 goes out, and 250 comes in at the foot. 201 stands between 195 and 212.",
+     "rule": "One mark for the heights, and one for the flowers."
+    }
+   ],
+   "tag": "the second list is out of date",
+   "keeps": "four flowers and their heights"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Compare",
+   "marks": 4,
+   "page": 17,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Places written",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lightning, all in all",
+         "a": 240000,
+         "t": [
+          {
+           "v": 180000,
+           "say": "Lightning, all in all: a new row is written into the table too."
+          },
+          {
+           "v": 60000,
+           "say": "Lightning, all in all: into how many indexes does each new row go?"
+          },
+          {
+           "v": 120000,
+           "say": "Lightning, all in all: how many indexes are there?"
+          },
+          {
+           "v": 240050,
+           "say": "Lightning, all in all: does a search write anything?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "lightning, without indexes",
+         "a": 60000,
+         "t": [
+          {
+           "v": 0,
+           "say": "Lightning, without indexes: where does a new row go in any case?"
+          },
+          {
+           "v": 180000,
+           "say": "Lightning, without indexes: that is the indexes alone."
+          },
+          {
+           "v": 50,
+           "say": "Lightning, without indexes: does a search write anything?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "street names, all in all",
+         "a": 8,
+         "t": [
+          {
+           "v": 6,
+           "say": "Street names, all in all: a new row is written into the table too."
+          },
+          {
+           "v": 2,
+           "say": "Street names, all in all: into how many indexes does each new row go?"
+          },
+          {
+           "v": 30008,
+           "say": "Street names, all in all: does a search write anything?"
+          },
+          {
+           "v": 120000,
+           "say": "Street names, all in all: does a search write anything?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "street names, without indexes",
+         "a": 2,
+         "t": [
+          {
+           "v": 0,
+           "say": "Street names, without indexes: where does a new row go in any case?"
+          },
+          {
+           "v": 30000,
+           "say": "Street names, without indexes: does a search write anything?"
+          },
+          {
+           "v": 30002,
+           "say": "Street names, without indexes: does a search write anything?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Each new row is written four times: once into the table, and once into each of the three indexes.",
+     "rule": "One mark for each line."
+    },
+    {
+     "say": "Who should ask",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The lightning service.** In one day it writes 180,000 more places, and there are only 50 searches."
+      },
+      {
+       "pt": "**One still pays**, because each day brings 60,000 more rows, and without any index each of the 50 searches looks at every row."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "who writes much, who asks much",
+   "keeps": "three indexes each"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 5,
+   "page": 18,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The UPDATE of the helper",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Rows: does line 3 pick storms, or names?"
+          },
+          {
+           "v": 3,
+           "say": "Rows: in how many tables does one UPDATE work?"
+          },
+          {
+           "v": 140,
+           "say": "Rows: how many rows have the number 27 as their key?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "in the table",
+         "o": [
+          "Name",
+          "Storm"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The table: which word stands right after UPDATE?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The two storms keep their number 27. Only what the number leads to is different."
+    },
+    {
+     "say": "The list of storms",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the storm of 2013",
+         "o": [
+          "Mangkhut",
+          "Krathon"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The storm of 2013: which number does it have, and what stands beside this number now?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the storm of 2018",
+         "o": [
+          "Mangkhut",
+          "Krathon"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The storm of 2018: which number does it have, and what stands beside this number now?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Both rows of Storm still say 27, and 27 says Krathon now."
+    },
+    {
+     "say": "Right there, and wrong here",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Right** if somebody had typed the name wrongly. It was wrong for every storm then, and one change corrects them all."
+      },
+      {
+       "pt": "**Wrong here**, because the storms of 2013 and 2018 were called Mangkhut. The new name is for storms to come."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The new name",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "storms",
+         "kind": "change",
+         "lines": [
+          "INSERT INTO Name",
+          "VALUES (141, 'Krathon');"
+         ],
+         "bad": [
+          [
+           "UPDATE Name SET name = 'Krathon' WHERE name_no = 27;",
+           "toomany",
+           "Which name should the storms of 2013 and 2018 keep?"
+          ],
+          [
+           "INSERT INTO Name VALUES (27, 'Krathon');",
+           "error"
+          ],
+          [
+           "INSERT INTO Name VALUES (140, 'Krathon');",
+           "tables",
+           "The list has 140 names. Which number is free?"
+          ],
+          [
+           "INSERT INTO Name VALUES (141, 'Krathon');\nUPDATE Storm SET name_no = 141 WHERE year > 2018;",
+           "second",
+           "Has every storm since 2018 the same name?"
+          ]
+         ]
+        }
+       ],
+       "pt": "`INSERT INTO Name VALUES (141, 'Krathon')` A new fact is a new row. The old storms keep their name.",
+       "by": 0
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "a name that is taken off a list",
+   "keeps": "two tables and a foreign key"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 11,
+   "page": 18,
+   "can": [
+    0,
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Inspection 506",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "grounds",
+         "kind": "change",
+         "lines": [
+          "INSERT INTO Inspection",
+          "VALUES (506, 1, '2026-12-09', 'pass');"
+         ],
+         "bad": [
+          [
+           "INSERT INTO Inspection VALUES (1, 506, '2026-12-09', 'pass');",
+           "error"
+          ],
+          [
+           "INSERT INTO Inspection VALUES (506, 1, 'pass');",
+           "error"
+          ],
+          [
+           "INSERT INTO Inspection VALUES (506, 1, '9 December 2026', 'pass');",
+           "tables",
+           "How do the other rows write a day?"
+          ],
+          [
+           "INSERT INTO Inspection VALUES (506, 1, '2026-12-09', 'repair');",
+           "tables",
+           "How did this inspection end?"
+          ],
+          [
+           "INSERT INTO Inspection VALUES (506, 1, '2026-12-09', 'pass');\nUPDATE Playground SET is_open = 'yes' WHERE ground_no = 1;",
+           "second",
+           "The question asks for one new row. Does anything else have to change?"
+          ]
+         ]
+        }
+       ],
+       "pt": "`INSERT INTO Inspection` A new row, in the table of the inspections.",
+       "by": 0
+      },
+      {
+       "pt": "`VALUES (506, 1, '2026-12-09', 'pass')` One value for each column, in their order.",
+       "by": 0
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Playground 2 is closed",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "grounds",
+         "kind": "change",
+         "lines": [
+          "UPDATE Playground",
+          "SET is_open = 'no'",
+          "WHERE ground_no = 2;"
+         ],
+         "bad": [
+          [
+           "UPDATE Playground SET is_open = 'no';",
+           "toomany",
+           "How many playgrounds need a repair?"
+          ],
+          [
+           "UPDATE Playground SET is_open = 'no' WHERE place = 'old harbour';",
+           "second",
+           "Might another playground have this place one day? The question names it in another way."
+          ],
+          [
+           "DELETE FROM Playground WHERE ground_no = 2;",
+           "error"
+          ],
+          [
+           "UPDATE Playground SET is_open = 'no' WHERE ground_no = 3;",
+           "tables",
+           "Which playground needs a repair?"
+          ]
+         ]
+        }
+       ],
+       "pt": "`UPDATE Playground` The table whose row changes.",
+       "by": 0
+      },
+      {
+       "pt": "`SET is_open = 'no'` The column with its new value.",
+       "by": 0
+      },
+      {
+       "pt": "`WHERE ground_no = 2` The key names one playground.",
+       "by": 0
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "What DELETE FROM Inspection; does",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It takes out **every row**. The table stays, and it is empty."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The statement that is needed",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "grounds",
+         "kind": "change",
+         "lines": [
+          "DELETE FROM Inspection",
+          "WHERE inspection_id = 503;"
+         ],
+         "bad": [
+          [
+           "DELETE FROM Inspection;",
+           "toomany",
+           "How many inspections were entered by mistake?"
+          ],
+          [
+           "DELETE FROM Inspection WHERE ground_no = 3;",
+           "second",
+           "This playground may have other inspections. Which column names one inspection?"
+          ],
+          [
+           "DELETE FROM Inspection WHERE result = 'repair';",
+           "toomany",
+           "How many inspections ended like that?"
+          ]
+         ]
+        }
+       ],
+       "pt": "`DELETE FROM Inspection WHERE inspection_id = 503` One row goes, and its key names it.",
+       "by": 0
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "An index on ground_no",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**For.** With the index the rows of one playground are found without a look at all 50,000."
+      },
+      {
+       "pt": "**For.** That happens hundreds of times each day."
+      },
+      {
+       "pt": "**Against.** Each new row has to go into the index as well, and the index needs space."
+      },
+      {
+       "pt": "**Judgement.** 30 new rows a day are little against hundreds of searches, so the index pays."
+      }
+     ],
+     "p": "d",
+     "rule": "One mark for each point. Points for one side only earn two marks at most.",
+     "can": [
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 19,
+   "parts": [
+    {
+     "say": "With the four indexes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "minutes",
+         "a": 10,
+         "t": [
+          {
+           "v": 2,
+           "say": "That is the table alone. What else is written for each row?"
+          },
+          {
+           "v": 8,
+           "say": "That is the indexes alone."
+          },
+          {
+           "v": 600,
+           "say": "Those are seconds."
+          },
+          {
+           "v": 600000,
+           "say": "Those are milliseconds."
+          },
+          {
+           "v": 40,
+           "say": "How many indexes does the table have, and where else does a row go?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "600,000 rows and 4 × 600,000 entries make 3,000,000 places. At 0.2 milliseconds each that is 600 seconds."
+    },
+    {
+     "say": "Without them, and then built again",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "minutes",
+         "a": 6,
+         "t": [
+          {
+           "v": 2,
+           "say": "That is the rows alone."
+          },
+          {
+           "v": 4,
+           "say": "That is the building alone."
+          },
+          {
+           "v": 3,
+           "say": "One minute for each index. How many are there?"
+          },
+          {
+           "v": 14,
+           "say": "Is anything written into the indexes while they are away?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "2 minutes for the rows alone, and 4 minutes to build."
+    },
+    {
+     "say": "At noon on a Monday",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Without them **every search looks at every row**. At noon on a Monday many people are searching, and all of them would wait."
+      }
+     ],
+     "p": "c"
+    }
+   ]
+  },
+  {
+   "door": 3,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 19,
+   "parts": [
+    {
+     "say": "The test without WHERE",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Yes.** Every row says 12 Lake Road now, and so does row 7.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "does it still pass",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What does row 7 say after the change?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "One more check",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Look at **another member** too: that address has to stay as it was. Or check that only one row was changed."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The table of the test",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "members",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "In which row could you see then that too much has changed?"
+          },
+          {
+           "v": 7,
+           "say": "Member 7 is a number, and not a count."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "With one member alone, nothing can go wrong."
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 19,
+   "parts": [
+    {
+     "say": "Where the old block still stands",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "In a table of the firm that **brings** the medicine. The pharmacy gave it the old address."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What was forgotten in May",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "To tell everybody to whom it had given the old address."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "With the new address",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The number of the customer**, which is the key. A name can lead to two people."
+      }
+     ],
+     "p": "c"
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "If UPDATE finds no row, it adds one.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It changes 0 rows and adds nothing. Only INSERT adds a row."
+    }
+   ]
+  },
+  {
+   "say": "DELETE can empty one cell.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "DELETE takes out whole rows. To empty one cell, use UPDATE with SET and NULL."
+    }
+   ]
+  },
+  {
+   "say": "More indexes make a database faster.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Searches become faster, and every INSERT becomes slower, because each index has to be written too."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.5.1",
+   "label": "Blk 5 #05-01 · Files",
+   "marks": 1,
+   "page": 19,
+   "parts": [
+    {
+     "say": "A file, and a table",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The lines are **gone**, and the file is empty.",
+       "f": [
+        {
+         "k": "text",
+         "l": "the same to Want",
+         "a": [
+          "deletefromwant;",
+          "deletefromwant"
+         ],
+         "d": "DELETE FROM Want;",
+         "t": [
+          {
+           "v": "droptablewant;",
+           "say": "Should the table go, or only what stands in it?"
+          },
+          {
+           "v": "droptablewant",
+           "say": "Should the table go, or only what stands in it?"
+          },
+          {
+           "v": "delete*fromwant;",
+           "say": "DELETE takes whole rows, so it needs no star."
+          },
+          {
+           "v": "delete*fromwant",
+           "say": "DELETE takes whole rows, so it needs no star."
+          },
+          {
+           "v": "deletewant;",
+           "say": "One small word is missing before the name of the table."
+          },
+          {
+           "v": "deletewant",
+           "say": "One small word is missing before the name of the table."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.4.3",
+   "label": "Blk 5 #04-03 · Sorting",
+   "marks": 1,
+   "page": 19,
+   "parts": [
+    {
+     "say": "A new line at the top",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines",
+         "a": 1000,
+         "t": [
+          {
+           "v": 999,
+           "say": "Does the last line stay where it is?"
+          },
+          {
+           "v": 1,
+           "say": "Where do the lines go that stand there now?"
+          },
+          {
+           "v": 10,
+           "say": "That is how many looks it takes to find the place."
+          },
+          {
+           "v": 0,
+           "say": "Is there an empty line at the top?"
+          },
+          {
+           "v": 500,
+           "say": "That would be a line in the middle."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "All of them move by one place. A real database keeps the list in small pieces, so only a few lines move."
+    }
+   ]
+  },
+  {
+   "from": "A3.3.2",
+   "label": "#03-02 · Querying two tables",
+   "marks": 1,
+   "page": 19,
+   "parts": [
+    {
+     "say": "The line that both have",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the line with",
+         "o": [
+          "UPDATE",
+          "SET",
+          "WHERE"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which line says which rows are meant?"
+          },
+          {
+           "v": 1,
+           "say": "Which line says which rows are meant?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "It chooses the rows, in a SELECT, an UPDATE and a DELETE."
+    }
+   ]
+  }
+ ],
+ "sl": {
+  "code": "A3.3",
+  "from": 1,
+  "to": 5
+ }
+}

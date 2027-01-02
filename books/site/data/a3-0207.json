@@ -1,0 +1,1617 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A3.2.7",
+ "door": "A3-0207",
+ "block": "A3",
+ "floor": 2,
+ "flat": 7,
+ "title": "When to denormalize",
+ "level": "SL and HL",
+ "pages": 4,
+ "at": [
+  36,
+  39
+ ],
+ "goals": [
+  "count what a copied column saves and what it costs",
+  "say what goes wrong when only one of two places is corrected",
+  "tell a copy of a fact from a fact of its own",
+  "weigh both plans for a case, with another way out in mind, and decide",
+  "say who renews a copy, and when"
+ ],
+ "can": [
+  "count what a copied column saves",
+  "say who renews the copies, and when",
+  "tell a copy from a fact of its own",
+  "decide for a case, with both sides"
+ ],
+ "marks": {
+  "stairs": 32,
+  "doors": 6,
+  "letters": 2,
+  "flat": 40
+ },
+ "next": "A3.2",
+ "agak": [
+  {
+   "say": "The board, before the count",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "readings in three hours",
+       "o": [
+        "about 500",
+        "about 5,000",
+        "about 50,000"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      },
+      {
+       "k": "num",
+       "l": "rows saved in one reading",
+       "a": 14,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "Three hours are 10,800 seconds, so there are 5,400 readings. With the title in Copy, the machine leaves the 14 rows of Card alone."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The title of card 034 is corrected",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "rows in 3NF",
+       "a": 1,
+       "t": [
+        {
+         "v": 2,
+         "say": "3NF: in how many places does a title stand then?"
+        },
+        {
+         "v": 0,
+         "say": "3NF: where does the title stand?"
+        },
+        {
+         "v": 14,
+         "say": "3NF: in which table does the title stand? How many rows does card 034 have there?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "rows with the friend’s plan",
+       "a": 2,
+       "t": [
+        {
+         "v": 1,
+         "say": "The friend’s plan: is Card the only place now?"
+        },
+        {
+         "v": 5,
+         "say": "The friend’s plan: that is card 007. How many copies does card 034 have?"
+        },
+        {
+         "v": 4,
+         "say": "The friend’s plan: that is card 007. How many copies does card 034 have?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The row in Card, and with the copied title the one row of copy 113 as well."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 37,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "One reading of the board",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows for one reading",
+         "a": 14,
+         "t": [
+          {
+           "v": 28,
+           "say": "Which columns of Collector does the board still need?"
+          },
+          {
+           "v": 42,
+           "say": "That is 3NF. In which table does everything stand now?"
+          },
+          {
+           "v": 0,
+           "say": "In which table does the machine still look?"
+          },
+          {
+           "v": 7,
+           "say": "That is the number of columns. How many rows does Copy have?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "part of the 42",
+         "o": [
+          "a half",
+          "a third",
+          "a quarter",
+          "two thirds"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many times do the rows of this reading go into 42?"
+          },
+          {
+           "v": 2,
+           "say": "How many times do the rows of this reading go into 42?"
+          },
+          {
+           "v": 3,
+           "say": "How many times do the rows of this reading go into 42?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Everything that the board shows stands in Copy now: 14 rows, and 14 × 3 = 42."
+    },
+    {
+     "say": "A copy that moves",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the cells in 3NF",
+         "a": [
+          "owner"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "owner",
+            "called",
+            "block"
+           ],
+           "say": "In 3NF: in which table do called and block stand?"
+          },
+          {
+           "v": [
+            "collector_id"
+           ],
+           "say": "In 3NF: what is this column called in Copy?"
+          },
+          {
+           "v": [
+            "copy_id"
+           ],
+           "say": "In 3NF: the copy is the same thing as before. Who has it now?"
+          },
+          {
+           "v": [
+            "copy_id",
+            "owner"
+           ],
+           "say": "In 3NF: is it another copy now?"
+          },
+          {
+           "v": [
+            "owner",
+            "state"
+           ],
+           "say": "In 3NF: does a card get worn when it goes to somebody else?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "the cells in the friend’s table",
+         "a": [
+          "owner",
+          "called",
+          "block"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "owner"
+           ],
+           "say": "The friend’s table: what else does this row say about its owner?"
+          },
+          {
+           "v": [
+            "called",
+            "block"
+           ],
+           "say": "The friend’s table: one more cell says whose copy it is."
+          },
+          {
+           "v": [
+            "owner",
+            "called"
+           ],
+           "say": "The friend’s table: what else does this row say about its owner?"
+          },
+          {
+           "v": [
+            "owner",
+            "block"
+           ],
+           "say": "The friend’s table: what else does this row say about its owner?"
+          },
+          {
+           "v": [
+            "owner",
+            "title",
+            "called",
+            "block"
+           ],
+           "say": "The friend’s table: does the card change when the copy moves?"
+          },
+          {
+           "v": [
+            "title",
+            "called",
+            "block"
+           ],
+           "say": "The friend’s table: does the card change when the copy moves?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Copy",
+         "cols": [
+          {
+           "id": "copy_id",
+           "key": "pk"
+          },
+          {
+           "id": "card_no",
+           "key": "fk"
+          },
+          {
+           "id": "owner",
+           "key": "fk"
+          },
+          {
+           "id": "state"
+          },
+          {
+           "id": "title"
+          },
+          {
+           "id": "called"
+          },
+          {
+           "id": "block"
+          }
+         ],
+         "rows": [
+          [
+           104,
+           "012",
+           2,
+           "good",
+           "Chapteh",
+           "Auntie",
+           "23"
+          ]
+         ],
+         "p": "table",
+         "on": [
+          "r1c3",
+          "r1c6",
+          "r1c7"
+         ],
+         "cap": "Copy 104 goes from the Uncle in Blk 21 to Auntie: three cells are new"
+        }
+       ]
+      }
+     ],
+     "why": "The title stays: it belongs to the card, and the card does not change."
+    }
+   ],
+   "tag": "two more columns are copied",
+   "keeps": "the board and its 14 lines"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Predict",
+   "marks": 3,
+   "page": 37,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The gain is used up",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "corrections in one evening",
+         "a": 18900,
+         "t": [
+          {
+           "v": 75600,
+           "say": "That is the gain in rows. How much of it does one correction use up?"
+          },
+          {
+           "v": 15120,
+           "say": "In 3NF one row is written as well. By how many rows do the two plans differ?"
+          },
+          {
+           "v": 302400,
+           "say": "Does one correction use up a part of the gain, or add to it?"
+          },
+          {
+           "v": 5400,
+           "say": "That is the number of readings. How many rows does one correction use up?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "75,600 ÷ 4.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Would you copy the title?",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Either answer**, with a number that fits it. **Yes:** a title is corrected once in a while, and it would take 18,900 corrections in one evening to use up the gain. **No:** 226,800 rows in three hours are 21 rows in a second. That is very little for a machine, so there is nothing to gain."
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Auntie moves to Blk 26",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows to write",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Those are her copies. Where does the original of her block stand?"
+          },
+          {
+           "v": 1,
+           "say": "That is 3NF. Where does her block stand as well, with the plan of question 1?"
+          },
+          {
+           "v": 7,
+           "say": "How many cells change in each row? Count the rows."
+          },
+          {
+           "v": 6,
+           "say": "How many people move?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "1 row in Collector, and the block in each of the 3 rows of Copy.",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "how often the original changes",
+   "keeps": "75,600 rows saved"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 37,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "A reading every 10 seconds",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows in the evening",
+         "a": 45360,
+         "t": [
+          {
+           "v": 1080,
+           "say": "That is how often the board is read. How many rows does each reading look at?"
+          },
+          {
+           "v": 22680,
+           "say": "Each reading looks at 42 rows here. What did 21 stand for?"
+          },
+          {
+           "v": 30240,
+           "say": "That is 28 rows each time. Which columns does this plan copy?"
+          },
+          {
+           "v": 226800,
+           "say": "That is a reading every 2 seconds."
+          },
+          {
+           "v": 15120,
+           "say": "That is 14 rows each time. Is anything copied in this plan?"
+          },
+          {
+           "v": 453600,
+           "say": "How many seconds are there in three hours?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "10,800 ÷ 10 = 1,080 readings, with 42 rows each.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Two ways to fewer rows",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "fewer rows",
+         "o": [
+          "this plan",
+          "the copied title"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Put the two numbers of the evening side by side."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "45,360 rows against 151,200. No column was copied for it.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "In front of the board",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A swap shows **up to 10 seconds later**. The board can be a little behind."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "how often it is read",
+   "keeps": "tables in 3NF"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Trace",
+   "marks": 4,
+   "page": 37,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Three readings",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "step 2: lines with House gecko",
+         "a": 4,
+         "t": [
+          {
+           "v": 0,
+           "say": "Step 2, House gecko: which table did the organizer correct? And which one does the board read?"
+          },
+          {
+           "v": 1,
+           "say": "Step 2, House gecko: how many copies of card 007 are there?"
+          },
+          {
+           "v": 3,
+           "say": "Step 2, House gecko: how many copies of card 007 are there?"
+          },
+          {
+           "v": 5,
+           "say": "Step 2, House gecko: copy 115 is not there yet."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "step 2: lines with Wall gecko",
+         "a": 0,
+         "t": [
+          {
+           "v": 4,
+           "say": "Step 2, Wall gecko: which table did the organizer correct? And which one does the board read?"
+          },
+          {
+           "v": 1,
+           "say": "Step 2, Wall gecko: one row of Card says so. Does the board read Card?"
+          },
+          {
+           "v": 5,
+           "say": "Step 2, Wall gecko: copy 115 is not there yet."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "step 4: lines with House gecko",
+         "a": 4,
+         "t": [
+          {
+           "v": 0,
+           "say": "Step 4, House gecko: has anybody written the old rows of Copy again?"
+          },
+          {
+           "v": 5,
+           "say": "Step 4, House gecko: where does the title of copy 115 come from?"
+          },
+          {
+           "v": 3,
+           "say": "Step 4, House gecko: has anybody written the old rows of Copy again?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "step 4: lines with Wall gecko",
+         "a": 1,
+         "t": [
+          {
+           "v": 5,
+           "say": "Step 4, Wall gecko: has anybody written the old rows of Copy again?"
+          },
+          {
+           "v": 0,
+           "say": "Step 4, Wall gecko: where does the title of copy 115 come from?"
+          },
+          {
+           "v": 2,
+           "say": "Step 4, Wall gecko: does the board read Card as well?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "step 5: lines with House gecko",
+         "a": 0,
+         "t": [
+          {
+           "v": 4,
+           "say": "Step 5, House gecko: which titles does the friend write again?"
+          },
+          {
+           "v": 1,
+           "say": "Step 5, House gecko: which titles does the friend write again?"
+          },
+          {
+           "v": 5,
+           "say": "Step 5, House gecko: from which table does the friend take the titles?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "step 5: lines with Wall gecko",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "Step 5, Wall gecko: how many copies of card 007 are there now?"
+          },
+          {
+           "v": 1,
+           "say": "Step 5, Wall gecko: which titles does the friend write again?"
+          },
+          {
+           "v": 0,
+           "say": "Step 5, Wall gecko: from which table does the friend take the titles?"
+          },
+          {
+           "v": 6,
+           "say": "Step 5, Wall gecko: does the board read Card as well?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Card",
+         "cols": [
+          {
+           "id": "card_no",
+           "key": "pk"
+          },
+          {
+           "id": "title"
+          }
+         ],
+         "rows": [
+          [
+           "007",
+           "Wall gecko"
+          ]
+         ],
+         "p": "table",
+         "on": [
+          "r1c2"
+         ],
+         "cap": "Card after step 4"
+        },
+        {
+         "name": "Copy",
+         "cols": [
+          {
+           "id": "copy_id",
+           "key": "pk"
+          },
+          {
+           "id": "card_no",
+           "key": "fk"
+          },
+          {
+           "id": "title"
+          }
+         ],
+         "rows": [
+          [
+           101,
+           "007",
+           "House gecko"
+          ],
+          [
+           102,
+           "007",
+           "House gecko"
+          ],
+          [
+           103,
+           "007",
+           "House gecko"
+          ],
+          [
+           112,
+           "007",
+           "House gecko"
+          ],
+          [
+           115,
+           "007",
+           "Wall gecko"
+          ]
+         ],
+         "p": "table",
+         "on": [
+          "r5c3"
+         ],
+         "cap": "The rows of card 007 in Copy after step 4"
+        }
+       ]
+      }
+     ],
+     "why": "Step 1 changes Card and nothing else. The four rows of Copy keep the old title until step 5.",
+     "rule": "One mark for each reading, with both numbers."
+    },
+    {
+     "say": "Right after step 1",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The copies have to be written again **as soon as the original changes**, before anybody reads them.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the step",
+         "o": [
+          "step 2",
+          "step 3",
+          "step 4",
+          "step 5"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Then the board is read before anybody has changed Copy."
+          },
+          {
+           "v": 1,
+           "say": "Then one row of Copy is right. And the four old ones?"
+          },
+          {
+           "v": 2,
+           "say": "Then the board is read before anybody has changed Copy."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "one of two places is corrected",
+   "keeps": "card 007 and its four copies"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 38,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The original",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "When the two places differ, everybody knows **which one counts**."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Every night at 4:00",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A copy that somebody forgot **is right again** the next morning at the latest."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "From Saturday at 19:00",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "hours",
+         "a": 9,
+         "t": [
+          {
+           "v": 15,
+           "say": "Count from 19:00 on, over midnight."
+          },
+          {
+           "v": 5,
+           "say": "That takes you to midnight."
+          },
+          {
+           "v": 4,
+           "say": "How many hours pass before midnight?"
+          },
+          {
+           "v": 11,
+           "say": "From 19:00 to midnight, and then on to 4:00."
+          },
+          {
+           "v": 21,
+           "say": "The next time that it is 4:00 is on Sunday."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "From 19:00 to midnight are 5 hours, and 4 more to 4:00."
+    }
+   ],
+   "tag": "two sentences in the plan",
+   "keeps": "one title, two places"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 38,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The list of letters",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The letter went to the old address, and the list says where it went.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "must it change",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Where did the postman bring that letter?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The number of members",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The number can be counted from the rows at any time. It is a copy of what they say.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "must it change",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "How could you find this number without reading it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The page with the times",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It is the same title in both places.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "must it change",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What do people see who look for this film under its right title?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The times of the sports day",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It is the class in which the pupil ran. That does not change any more.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "must it change",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In which class did the pupil run?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "what the second place is for",
+   "keeps": "one value in two tables"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Compare",
+   "marks": 4,
+   "page": 38,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Rows for one day",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "1: rows saved in a day",
+         "a": 480000,
+         "t": [
+          {
+           "v": 40000,
+           "say": "1: that is how often it is read. How many rows does each reading save?"
+          },
+          {
+           "v": 40012,
+           "say": "1: each of the 40,000 readings saves 12 rows."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "1: extra, on the day of a change",
+         "a": 300,
+         "t": [
+          {
+           "v": 1,
+           "say": "1: that is the number of changes. How many rows does one change write?"
+          },
+          {
+           "v": 109500,
+           "say": "1: on how many days of the year is there a change?"
+          },
+          {
+           "v": 12000000,
+           "say": "1: how often does the name change on such a day?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "1: it pays",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "1: put the two numbers side by side."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "2: rows saved in a day",
+         "a": 200,
+         "t": [
+          {
+           "v": 120000,
+           "say": "2: how many rows does one reading save?"
+          },
+          {
+           "v": 1,
+           "say": "2: that is one reading. How many are there in a day?"
+          },
+          {
+           "v": 10000,
+           "say": "2: the 50 belongs to the changes."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "2: extra, on the day of a change",
+         "a": 30000,
+         "t": [
+          {
+           "v": 600,
+           "say": "2: that is one change. How many are there in a day?"
+          },
+          {
+           "v": 50,
+           "say": "2: how many rows does each change write?"
+          },
+          {
+           "v": 120000,
+           "say": "2: the 200 belongs to the readings."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "2: it pays",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "2: put the two numbers side by side."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "On all other days of the year the first copy costs nothing at all.",
+     "rule": "One mark for each row, with both numbers and the decision.",
+     "can": [
+      0,
+      3
+     ]
+    },
+    {
+     "say": "Without a calculation",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**3, the ward.** What a doctor writes at noon reaches the kitchen only the next day, and somebody can be hurt. How often it is read does not help here.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "3: keep this copy",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "3: what if the doctor changes something at noon?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**4, the firm.** The sales of last year do not change any more, so the sums stay right.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "4: keep this copy",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "4: can the sales of last year still change?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "how often read, how often changed",
+   "keeps": "one copied column"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 8,
+   "page": 39,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The word",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "To put **a second copy** of a fact, or what follows from other facts, into a table **on purpose**, so that reading gets faster."
+      }
+     ],
+     "p": "a",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The last Sunday",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows of Game for one opening",
+         "a": 132,
+         "t": [
+          {
+           "v": 264,
+           "say": "For one opening: how many games are there? Each of them is one row."
+          },
+          {
+           "v": 12,
+           "say": "For one opening: that is the number of teams. How many rows does Game have?"
+          },
+          {
+           "v": 144,
+           "say": "For one opening: the rows of Team are read with both plans."
+          },
+          {
+           "v": 66,
+           "say": "For one opening: every team plays every other team twice."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows saved on the last Sunday",
+         "a": 1188000,
+         "t": [
+          {
+           "v": 1296000,
+           "say": "On the last Sunday: the 12 rows of Team are read with both plans."
+          },
+          {
+           "v": 108000,
+           "say": "On the last Sunday: those are the rows of Team. Which ones need not be read?"
+          },
+          {
+           "v": 1080000,
+           "say": "On the last Sunday: the rows of Team are read with both plans, for the names."
+          },
+          {
+           "v": 2376000,
+           "say": "On the last Sunday: each game is one row."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Team is read with both plans, for the names.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "After the protest",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "It still shows **the old points**."
+      },
+      {
+       "pt": "It reads them from Team, and nobody has changed them there. So **Team and Game do not agree**."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "For and against",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**A point for it, from the case.** The page is read thousands of times in a day, and a result comes in only 132 times in a season. Or: a reading looks at the 12 rows of Team and nothing else: fewer joins."
+      },
+      {
+       "pt": "**A point against it, from the case.** Each result has to be written in Team as well. A forgotten one gives a wrong order of the teams."
+      },
+      {
+       "pt": "**A judgement that follows.** For example: store them, call Game the original, and count the points again after each day of games. “Count them each time” is right too, with a reason such as: 1,188,000 rows in a day are not many for a machine."
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 5,
+   "form": "Predict",
+   "marks": 3,
+   "page": 39,
+   "parts": [
+    {
+     "say": "The name of the country",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "megabytes",
+         "a": 60,
+         "t": [
+          {
+           "v": 57.2,
+           "say": "Megabytes: a megabyte has 1,000,000 bytes here."
+          },
+          {
+           "v": 57,
+           "say": "Megabytes: a megabyte has 1,000,000 bytes here."
+          },
+          {
+           "v": 60000000,
+           "say": "Megabytes: those are bytes. How many bytes are in a megabyte?"
+          },
+          {
+           "v": 60000,
+           "say": "Megabytes: those are kilobytes."
+          },
+          {
+           "v": 6,
+           "say": "Megabytes: count the zeros again."
+          },
+          {
+           "v": 480,
+           "say": "Megabytes: a name takes 20 bytes, not bits."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows with the copies",
+         "a": 15001,
+         "t": [
+          {
+           "v": 15000,
+           "say": "With the copies: where does the original of the name stand?"
+          },
+          {
+           "v": 3000000,
+           "say": "With the copies: how many places lie in this country?"
+          },
+          {
+           "v": 1,
+           "say": "With the copies: the places carry the name as well."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "rows without them",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Without them: the name stands in one place. Has it to change?"
+          },
+          {
+           "v": 15000,
+           "say": "Without them: do the places carry a name then?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**With a number.** Yes. The app saves 50 million look-ups a day, and a country takes a new name once in many years."
+      }
+     ],
+     "why": "A megabyte has 1,000,000 bytes."
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 39,
+   "parts": [
+    {
+     "say": "Two signs, one shop",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Which one.** Either, with a reason that asks which one is renewed first. For example the door, because the people of the shop pass it every day."
+      },
+      {
+       "pt": "**Alike.** One of them is the original, and the other is made from it. For example, the sign has only a code that opens the web page."
+      },
+      {
+       "pt": "**A copy of your own.** For example the numbers in a phone, a timetable on the fridge, a printed map."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A table in 3NF is slow.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Most of the time it is quick enough. Measure first, and look for other ways too, such as reading less often."
+    }
+   ]
+  },
+  {
+   "say": "A copy costs nothing: disks are cheap.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The room is the small part. Each change now has to be written in several places, and a forgotten one leaves two truths."
+    }
+   ]
+  },
+  {
+   "say": "Nobody ever corrects a title.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Seldom is not never. So say which place is the original, and when the copies are written again."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.1.4",
+   "label": "Blk 1 #01-04 · Primary memory",
+   "marks": 1,
+   "page": 37,
+   "parts": [
+    {
+     "say": "Found in the cache",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "it is called",
+         "a": [
+          "acachehit",
+          "cachehit",
+          "hit",
+          "ahit",
+          "acache-hit",
+          "cache-hit"
+         ],
+         "d": "a cache hit",
+         "t": [
+          {
+           "v": "cachemiss",
+           "say": "The value was there. What is the other word?"
+          },
+          {
+           "v": "acachemiss",
+           "say": "The value was there. What is the other word?"
+          },
+          {
+           "v": "miss",
+           "say": "The value was there. What is the other word?"
+          },
+          {
+           "v": "cache",
+           "say": "That is the place. What do you call it when the value is there?"
+          },
+          {
+           "v": "caching",
+           "say": "That is the whole idea. What do you call it when the value is there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A cache is a copy too, kept near for quick reading. It can also be old."
+    }
+   ]
+  },
+  {
+   "from": "B2.4.1",
+   "label": "Blk 5 #04-01 · Big O: time and space",
+   "marks": 1,
+   "page": 37,
+   "parts": [
+    {
+     "say": "Twice as many rows",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the work grows by the factor",
+         "a": 2,
+         "t": [
+          {
+           "v": 4,
+           "say": "Does it look at every row once, or at every pair of rows?"
+          },
+          {
+           "v": 1,
+           "say": "Are there more rows to look at?"
+          },
+          {
+           "v": 1000,
+           "say": "That is how many rows are new. How many times as much is it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Every row is looked at once: twice the rows, twice the work."
+    }
+   ]
+  }
+ ]
+}

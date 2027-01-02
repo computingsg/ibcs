@@ -1,0 +1,56 @@
+{
+ "about": "The tables of flat A3.3.4, question 11: the street lamps of a town, and their faults. Invented. print = the rows on the page, second = other rows with which a typed answer is run once more. No answers.",
+ "create": [
+  "CREATE TABLE Lamp (\n  lamp_id INTEGER PRIMARY KEY,\n  street VARCHAR(30) NOT NULL\n);",
+  "CREATE TABLE Fault (\n  fault_id INTEGER PRIMARY KEY,\n  lamp_id INTEGER NOT NULL,\n  reported DATE NOT NULL,\n  days INTEGER,\n  FOREIGN KEY (lamp_id) REFERENCES Lamp(lamp_id)\n);"
+ ],
+ "cols": {
+  "Lamp": ["lamp_id", "street"],
+  "Fault": ["fault_id", "lamp_id", "reported", "days"]
+ },
+ "print": {
+  "Lamp": [
+   [11, "Mill Lane"],
+   [12, "Mill Lane"],
+   [13, "Mill Lane"],
+   [21, "Quay Road"],
+   [22, "Quay Road"],
+   [31, "Park Way"]
+  ],
+  "Fault": [
+   [1, 11, "2027-02-03", 2],
+   [2, 12, "2027-02-05", null],
+   [3, 21, "2027-02-06", 5],
+   [4, 11, "2027-02-09", 4],
+   [5, 31, "2027-02-10", 1],
+   [6, 22, "2027-02-11", 6],
+   [7, 13, "2027-02-12", null],
+   [8, 21, "2027-02-20", 4],
+   [9, 31, "2027-02-21", 3]
+  ]
+ },
+ "second": {
+  "Lamp": [
+   [11, "Mill Lane"],
+   [12, "Mill Lane"],
+   [21, "Quay Road"],
+   [31, "Park Way"],
+   [41, "Hill Top"],
+   [42, "Hill Top"]
+  ],
+  "Fault": [
+   [1, 11, "2027-03-01", 7],
+   [2, 12, "2027-03-02", null],
+   [3, 11, "2027-03-03", null],
+   [4, 21, "2027-03-04", 3],
+   [5, 21, "2027-03-05", 3],
+   [6, 31, "2027-03-06", 2],
+   [7, 31, "2027-03-07", 9],
+   [8, 31, "2027-03-08", 4],
+   [9, 41, "2027-03-09", 8],
+   [10, 42, "2027-03-10", 2],
+   [11, 41, "2027-03-11", null],
+   [12, 42, "2027-03-12", 3]
+  ]
+ }
+}

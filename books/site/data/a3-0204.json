@@ -1,0 +1,2915 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A3.2.4",
+ "door": "A3-0204",
+ "block": "A3",
+ "floor": 2,
+ "flat": 4,
+ "title": "Building tables with keys",
+ "level": "SL and HL",
+ "pages": 6,
+ "at": [
+  18,
+  23
+ ],
+ "goals": [
+  "tell a candidate key from columns that only happen to differ today",
+  "choose a primary key of one or more columns, and give the reason",
+  "read and write keys, UNIQUE, NOT NULL and CHECK in SQL",
+  "say which rule turns a row down, and what the rules cannot notice",
+  "explain referential integrity, and what goes wrong without it"
+ ],
+ "can": [
+  "choose a key that still works next year",
+  "say which rule turns a row down",
+  "write keys and foreign keys in SQL",
+  "say what the rules cannot notice"
+ ],
+ "marks": {
+  "stairs": 57,
+  "doors": 9,
+  "letters": 3,
+  "flat": 69
+ },
+ "next": "A3.2.5",
+ "agak": [
+  {
+   "say": "Called with block",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "today",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      },
+      {
+       "k": "pick",
+       "l": "with a hundred collectors",
+       "o": [
+        "surely",
+        "perhaps not"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "Today the six pairs are all different. One more Uncle in Blk 21 is enough, and two rows look the same."
+  }
+ ],
+ "turn": [
+  {
+   "say": "A row that is sent twice",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "the line",
+       "a": 6,
+       "t": [
+        {
+         "v": 7,
+         "say": "Swap 3 stands in Swap. What is wrong with the second row?"
+        },
+        {
+         "v": 8,
+         "say": "Copy 104 stands in Copy. What is wrong with the second row?"
+        },
+        {
+         "v": 11,
+         "say": "Are giver and taker the same here?"
+        },
+        {
+         "v": 4,
+         "say": "Is a cell of this row empty?"
+        },
+        {
+         "v": 5,
+         "say": "Is a cell of this row empty?"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Without this line",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "That Ah Boy gave copy 104 to the Uncle in Blk 21 **twice** in one swap."
+    }
+   ]
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 5,
+   "page": 19,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Eight rows knock",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "A",
+         "o": [
+          "gets in",
+          "line 4",
+          "line 5",
+          "line 6",
+          "line 7",
+          "line 8"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A: The table is still empty when A arrives. Is a number of it unknown?"
+          },
+          {
+           "v": 2,
+           "say": "A: The table is still empty when A arrives. Is a number of it unknown?"
+          },
+          {
+           "v": 3,
+           "say": "A: The table is still empty when A arrives. Is a number of it unknown?"
+          },
+          {
+           "v": 4,
+           "say": "A: The table is still empty when A arrives. Is a number of it unknown?"
+          },
+          {
+           "v": 5,
+           "say": "A: The table is still empty when A arrives. Is a number of it unknown?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "B",
+         "o": [
+          "gets in",
+          "line 4",
+          "line 5",
+          "line 6",
+          "line 7",
+          "line 8"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "B: Have copy 101 and collector 4 stood together before?"
+          },
+          {
+           "v": 2,
+           "say": "B: Have copy 101 and collector 4 stood together before?"
+          },
+          {
+           "v": 3,
+           "say": "B: Have copy 101 and collector 4 stood together before?"
+          },
+          {
+           "v": 4,
+           "say": "B: Have copy 101 and collector 4 stood together before?"
+          },
+          {
+           "v": 5,
+           "say": "B: Have copy 101 and collector 4 stood together before?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "C",
+         "o": [
+          "gets in",
+          "line 4",
+          "line 5",
+          "line 6",
+          "line 7",
+          "line 8"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "C: Look at copy and collector together. Have they stood in a row before?"
+          },
+          {
+           "v": 1,
+           "say": "C: Look at copy and collector together. Have they stood in a row before?"
+          },
+          {
+           "v": 3,
+           "say": "C: Look at copy and collector together. Have they stood in a row before?"
+          },
+          {
+           "v": 4,
+           "say": "C: Look at copy and collector together. Have they stood in a row before?"
+          },
+          {
+           "v": 5,
+           "say": "C: Look at copy and collector together. Have they stood in a row before?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "D",
+         "o": [
+          "gets in",
+          "line 4",
+          "line 5",
+          "line 6",
+          "line 7",
+          "line 8"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "D: Is every cell of this row filled?"
+          },
+          {
+           "v": 2,
+           "say": "D: Is every cell of this row filled?"
+          },
+          {
+           "v": 3,
+           "say": "D: Is every cell of this row filled?"
+          },
+          {
+           "v": 4,
+           "say": "D: Is every cell of this row filled?"
+          },
+          {
+           "v": 5,
+           "say": "D: Is every cell of this row filled?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "E",
+         "o": [
+          "gets in",
+          "line 4",
+          "line 5",
+          "line 6",
+          "line 7",
+          "line 8"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "E: What stands in the table after D has knocked?"
+          },
+          {
+           "v": 2,
+           "say": "E: What stands in the table after D has knocked?"
+          },
+          {
+           "v": 3,
+           "say": "E: What stands in the table after D has knocked?"
+          },
+          {
+           "v": 4,
+           "say": "E: What stands in the table after D has knocked?"
+          },
+          {
+           "v": 5,
+           "say": "E: What stands in the table after D has knocked?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "F",
+         "o": [
+          "gets in",
+          "line 4",
+          "line 5",
+          "line 6",
+          "line 7",
+          "line 8"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "F: Which copies are there?"
+          },
+          {
+           "v": 1,
+           "say": "F: Which copies are there?"
+          },
+          {
+           "v": 2,
+           "say": "F: Which copies are there?"
+          },
+          {
+           "v": 4,
+           "say": "F: Which copies are there?"
+          },
+          {
+           "v": 5,
+           "say": "F: Which copies are there?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "G",
+         "o": [
+          "gets in",
+          "line 4",
+          "line 5",
+          "line 6",
+          "line 7",
+          "line 8"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "G: Which collectors are there?"
+          },
+          {
+           "v": 1,
+           "say": "G: Which collectors are there?"
+          },
+          {
+           "v": 2,
+           "say": "G: Which collectors are there?"
+          },
+          {
+           "v": 3,
+           "say": "G: Which collectors are there?"
+          },
+          {
+           "v": 5,
+           "say": "G: Which collectors are there?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "H",
+         "o": [
+          "gets in",
+          "line 4",
+          "line 5",
+          "line 6",
+          "line 7",
+          "line 8"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "H: What does this row promise? Can all three numbers of it be right?"
+          },
+          {
+           "v": 1,
+           "say": "H: What does this row promise? Can all three numbers of it be right?"
+          },
+          {
+           "v": 2,
+           "say": "H: What does this row promise? Can all three numbers of it be right?"
+          },
+          {
+           "v": 3,
+           "say": "H: What does this row promise? Can all three numbers of it be right?"
+          },
+          {
+           "v": 4,
+           "say": "H: What does this row promise? Can all three numbers of it be right?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "C: the pair 101, 2 is there already, whatever the minutes say. D left nothing behind, so the pair 114, 5 is still free for E.",
+     "rule": "One mark for two rows: A and B, C and D, E and F, G and H."
+    },
+    {
+     "say": "Offers at the end",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "offers",
+         "a": 3,
+         "t": [
+          {
+           "v": 8,
+           "say": "Count only the rows that got in."
+          },
+          {
+           "v": 5,
+           "say": "That is the number of rows that were turned down."
+          },
+          {
+           "v": 4,
+           "say": "One of these four was turned down. Look at D and E again."
+          },
+          {
+           "v": 2,
+           "say": "One more got in. Look at D and E again."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Offer",
+         "cols": [
+          {
+           "id": "copy_id",
+           "key": "pk fk"
+          },
+          {
+           "id": "collector_id",
+           "key": "pk fk"
+          },
+          {
+           "id": "minutes"
+          }
+         ],
+         "rows": [
+          [
+           101,
+           2,
+           10
+          ],
+          [
+           101,
+           4,
+           10
+          ],
+          [
+           114,
+           5,
+           15
+          ]
+         ],
+         "letters": [
+          "A",
+          "B",
+          "E"
+         ],
+         "p": "table",
+         "cap": "The table at the end"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "tag": "the table",
+   "keeps": "a key, two stars, a check"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 19,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Three ideas for the key",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "idea 1",
+         "o": [
+          "A",
+          "A and B",
+          "A and C",
+          "B and C",
+          "A, B and C"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Idea 1: is 101 with 4 the same pair as 101 with 2?"
+          },
+          {
+           "v": 4,
+           "say": "Idea 1: what do A and C have in common?"
+          },
+          {
+           "v": 2,
+           "say": "Idea 1: what do A and C have in common?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "idea 2",
+         "o": [
+          "A",
+          "A and B",
+          "A and C",
+          "B and C",
+          "A, B and C"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Idea 2: which copy do A and B offer?"
+          },
+          {
+           "v": 4,
+           "say": "Idea 2: which copy do the three rows offer?"
+          },
+          {
+           "v": 2,
+           "say": "Idea 2: which copy do A and C offer?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "idea 3",
+         "o": [
+          "A",
+          "A and B",
+          "A and C",
+          "B and C",
+          "A, B and C"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Idea 3: which number does row C get?"
+          },
+          {
+           "v": 0,
+           "say": "Idea 3: which numbers do the rows get?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for ideas 1 and 2, and one for idea 3.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "What it means for the estate",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "one person only",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "One person only: did B get in with idea 1?"
+          },
+          {
+           "v": 3,
+           "say": "One person only: did B get in with idea 3?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the same person twice",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "The same person twice: did C get in with idea 1?"
+          },
+          {
+           "v": 2,
+           "say": "The same person twice: did C get in with idea 2?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "several people, once to each",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Several people: did B get in with idea 2?"
+          },
+          {
+           "v": 3,
+           "say": "Once to each: did C get in with idea 3?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "rule": "One mark for the first two sentences, and one for the third.",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "the key",
+   "keeps": "the rows A, B and C"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Predict",
+   "marks": 5,
+   "page": 20,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Columns in Moved",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "way 1",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Way 1: how many columns does the key have?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "way 2",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Way 2: in how many columns does 007-4 stand?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "way 3",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Way 3: does the card number belong to the key?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "A foreign key has as many columns as the key that it points at."
+    },
+    {
+     "say": "A text to take apart",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the way",
+         "o": [
+          "1",
+          "2",
+          "3"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In which column does 007 stand in way 1? Is there anything else in that cell?"
+          },
+          {
+           "v": 2,
+           "say": "In which column does 007 stand in way 3? Is there anything else in that cell?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Rows of Moved that change",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "way 1",
+         "a": 2,
+         "t": [
+          {
+           "v": 0,
+           "say": "Way 1: does the card number stand in Moved?"
+          },
+          {
+           "v": 6,
+           "say": "Way 1: how many of the six copies are House geckos?"
+          },
+          {
+           "v": 4,
+           "say": "Way 1: count the copies that moved, and not all House geckos."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "way 2",
+         "a": 2,
+         "t": [
+          {
+           "v": 0,
+           "say": "Way 2: is the card number a part of the text in Moved?"
+          },
+          {
+           "v": 6,
+           "say": "Way 2: how many of the six copies are House geckos?"
+          },
+          {
+           "v": 4,
+           "say": "Way 2: count the copies that moved, and not all House geckos."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "way 3",
+         "a": 0,
+         "t": [
+          {
+           "v": 2,
+           "say": "Way 3: what stands in Moved for copy 112?"
+          },
+          {
+           "v": 6,
+           "say": "Way 3: what stands in Moved for copy 112?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Copies 101 and 112 moved, and both are House geckos. In way 3 only Card and Copy know the number of the card."
+    },
+    {
+     "say": "To read, and to choose",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**To read.** Which card it is, without asking the machine."
+      },
+      {
+       "pt": "**To choose.** Way 3: one column is enough, and nothing in other tables changes when a card gets another number. Way 1 or 2 is right as well if the reason fits, such as: a card keeps its number for ever, and people read it on the back."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "the number of a copy",
+   "keeps": "one copy, one key"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 20,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Rows that are turned down",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the rows",
+         "a": [
+          "2",
+          "4",
+          "6"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "1",
+            "3",
+            "5"
+           ],
+           "say": "These rows come first. Is their swap in the table before?"
+          },
+          {
+           "v": [
+            "2",
+            "4"
+           ],
+           "say": "Go on to the last swap."
+          },
+          {
+           "v": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+           ],
+           "say": "The table is empty at the start. What happens to row 1?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Moved",
+         "cols": [
+          {
+           "id": "swap",
+           "key": "pk fk"
+          },
+          {
+           "id": "copy_id",
+           "key": "fk"
+          },
+          {
+           "id": "giver",
+           "key": "fk"
+          },
+          {
+           "id": "taker",
+           "key": "fk"
+          }
+         ],
+         "rows": [
+          [
+           1,
+           101,
+           3,
+           1
+          ],
+          [
+           1,
+           113,
+           1,
+           3
+          ],
+          [
+           2,
+           105,
+           4,
+           2
+          ],
+          [
+           2,
+           109,
+           2,
+           4
+          ],
+          [
+           3,
+           112,
+           1,
+           5
+          ],
+          [
+           3,
+           104,
+           5,
+           1
+          ]
+         ],
+         "letters": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+         ],
+         "p": "table",
+         "gone": [
+          "r2",
+          "r4",
+          "r6"
+         ],
+         "cap": "Each swap may come only once, so its second copy finds no place"
+        }
+       ]
+      }
+     ],
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Swap 1 after that",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The Uncle from Blk 23 gave copy 101 to the Uncle from Blk 21, **and got nothing back**. Copy 113 is missing."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The other half",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Next Saturday **the same copy can move again**, and then its row would be turned down. Six rows that differ today do not make a key.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "would it do",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "It would do for these six rows. What about the next Saturday?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "half of the key is gone",
+   "keeps": "Moved and its six rows",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 20,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Five wishes",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a: 60 minutes",
+         "o": [
+          "NOT NULL",
+          "CHECK",
+          "UNIQUE",
+          "FOREIGN KEY",
+          "no rule can"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What does the rule have to look at: another row, another table, or how big a number is?"
+          },
+          {
+           "v": 2,
+           "say": "What does the rule have to look at: another row, another table, or how big a number is?"
+          },
+          {
+           "v": 3,
+           "say": "What does the rule have to look at: another row, another table, or how big a number is?"
+          },
+          {
+           "v": 4,
+           "say": "What does the rule have to look at: another row, another table, or how big a number is?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "b: names its Saturday",
+         "o": [
+          "NOT NULL",
+          "CHECK",
+          "UNIQUE",
+          "FOREIGN KEY",
+          "no rule can"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What does the cell look like in a row that breaks this wish?"
+          },
+          {
+           "v": 2,
+           "say": "What does the cell look like in a row that breaks this wish?"
+          },
+          {
+           "v": 3,
+           "say": "What does the cell look like in a row that breaks this wish?"
+          },
+          {
+           "v": 4,
+           "say": "What does the cell look like in a row that breaks this wish?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "c: in the table Saturdays",
+         "o": [
+          "NOT NULL",
+          "CHECK",
+          "UNIQUE",
+          "FOREIGN KEY",
+          "no rule can"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In which table does the rule have to look?"
+          },
+          {
+           "v": 1,
+           "say": "In which table does the rule have to look?"
+          },
+          {
+           "v": 2,
+           "say": "In which table does the rule have to look?"
+          },
+          {
+           "v": 4,
+           "say": "In which table does the rule have to look?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "d: no number twice",
+         "o": [
+          "NOT NULL",
+          "CHECK",
+          "UNIQUE",
+          "FOREIGN KEY",
+          "no rule can"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which rule compares a new row with all rows that are there?"
+          },
+          {
+           "v": 1,
+           "say": "Which rule compares a new row with all rows that are there?"
+          },
+          {
+           "v": 3,
+           "say": "Which rule compares a new row with all rows that are there?"
+          },
+          {
+           "v": 4,
+           "say": "Which rule compares a new row with all rows that are there?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "e: Kakak in place of Auntie",
+         "o": [
+          "NOT NULL",
+          "CHECK",
+          "UNIQUE",
+          "FOREIGN KEY",
+          "no rule can"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Is there a collector 4? What can a rule see of this row?"
+          },
+          {
+           "v": 1,
+           "say": "Is there a collector 4? What can a rule see of this row?"
+          },
+          {
+           "v": 2,
+           "say": "Is there a collector 4? What can a rule see of this row?"
+          },
+          {
+           "v": 3,
+           "say": "Is there a collector 4? What can a rule see of this row?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Collector 4 exists. A rule sees what was typed, and not what was meant.",
+     "rule": "One mark for each row that is right, and 4 at the most.",
+     "can": [
+      1,
+      3
+     ]
+    }
+   ],
+   "tag": "five more wishes",
+   "keeps": "the table Offer"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 5,
+   "page": 21,
+   "can": [
+    0,
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The key of Duty",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the key",
+         "o": [
+          "saturday",
+          "place",
+          "helper",
+          "saturday and place",
+          "saturday and helper",
+          "place and helper",
+          "all three"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Rows 1 and 2 have the same Saturday. Did both get in?"
+          },
+          {
+           "v": 1,
+           "say": "Rows 1 and 3 have the same place. Did both get in?"
+          },
+          {
+           "v": 2,
+           "say": "Rows 1 and 3 have the same helper. Did both get in?"
+          },
+          {
+           "v": 4,
+           "say": "Then row 5 would be turned down. Look at row 3."
+          },
+          {
+           "v": 5,
+           "say": "Then row 3 would be turned down. Look at row 1."
+          },
+          {
+           "v": 6,
+           "say": "Is there a row that is the same as row 4 in all three columns?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Each other column and each other group gives other answers. All three together would have let row 4 in.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "One column is not enough",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "saturday",
+         "o": [
+          "1 and 2",
+          "1 and 3",
+          "1 and 4",
+          "1 and 5",
+          "2 and 4",
+          "2 and 5",
+          "3 and 5"
+         ],
+         "a": [
+          0,
+          6
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "saturday: what happened to row 4?"
+          },
+          {
+           "v": 4,
+           "say": "saturday: what happened to row 4?"
+          },
+          {
+           "v": 1,
+           "say": "saturday: do these two rows say the same in this column?"
+          },
+          {
+           "v": 3,
+           "say": "saturday: do these two rows say the same in this column?"
+          },
+          {
+           "v": 5,
+           "say": "saturday: do these two rows say the same in this column?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "place",
+         "o": [
+          "1 and 2",
+          "1 and 3",
+          "1 and 4",
+          "1 and 5",
+          "2 and 4",
+          "2 and 5",
+          "3 and 5"
+         ],
+         "a": [
+          1,
+          5
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "place: what happened to row 4?"
+          },
+          {
+           "v": 4,
+           "say": "place: what happened to row 4?"
+          },
+          {
+           "v": 0,
+           "say": "place: do these two rows say the same in this column?"
+          },
+          {
+           "v": 3,
+           "say": "place: do these two rows say the same in this column?"
+          },
+          {
+           "v": 6,
+           "say": "place: do these two rows say the same in this column?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "helper",
+         "o": [
+          "1 and 2",
+          "1 and 3",
+          "1 and 4",
+          "1 and 5",
+          "2 and 4",
+          "2 and 5",
+          "3 and 5"
+         ],
+         "a": [
+          1,
+          3,
+          6
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "helper: what happened to row 4?"
+          },
+          {
+           "v": 4,
+           "say": "helper: what happened to row 4?"
+          },
+          {
+           "v": 0,
+           "say": "helper: do these two rows say the same in this column?"
+          },
+          {
+           "v": 5,
+           "say": "helper: do these two rows say the same in this column?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Both rows have the same value there, and both got in. For saturday that is 1 and 2, or 3 and 5. For place 1 and 3, or 2 and 5. For helper any two of 1, 3 and 5.",
+     "rule": "One mark for saturday and place, and one for helper.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A helper at two tables",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the row",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "This row breaks it, and it was turned down. Which one got in?"
+          },
+          {
+           "v": 3,
+           "say": "Was this helper at another table on that Saturday before row 3 came?"
+          },
+          {
+           "v": 2,
+           "say": "Was this helper at another table on that Saturday before row 2 came?"
+          },
+          {
+           "v": 1,
+           "say": "Row 1 came first."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "On Saturday 2 you sit at table 1 already: row 3.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The whole table, with both rules",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "clinic",
+         "kind": "table",
+         "lines": [
+          "CREATE TABLE Duty (",
+          "  saturday INT,",
+          "  place    INT,",
+          "  helper   VARCHAR(10),",
+          "  PRIMARY KEY (saturday, place),",
+          "  UNIQUE (saturday, helper)",
+          ");"
+         ],
+         "tries": [
+          [
+           "INSERT INTO Duty (saturday, place, helper) VALUES (1, 1, 'you')",
+           true,
+           "the first row, you at table 1 on Saturday 1"
+          ],
+          [
+           "INSERT INTO Duty (saturday, place, helper) VALUES (1, 2, 'the other')",
+           true,
+           "the other helper at table 2 on the same Saturday"
+          ],
+          [
+           "INSERT INTO Duty (saturday, place, helper) VALUES (2, 1, 'you')",
+           true,
+           "you at table 1 once more, on Saturday 2"
+          ],
+          [
+           "INSERT INTO Duty (saturday, place, helper) VALUES (2, 2, 'you')",
+           false,
+           "you at two tables on one Saturday"
+          ],
+          [
+           "INSERT INTO Duty (saturday, place, helper) VALUES (3, 1, 'the other')",
+           true,
+           "the other helper at table 1 on Saturday 3"
+          ],
+          [
+           "INSERT INTO Duty (saturday, place, helper) VALUES (3, 1, 'you')",
+           false,
+           "two helpers at one table on one Saturday"
+          ]
+         ],
+         "bad": [
+          [
+           "CREATE TABLE Duty (\nsaturday INT,\nplace INT,\nhelper VARCHAR(10),\nPRIMARY KEY (saturday, place)\n);",
+           "letin"
+          ],
+          [
+           "CREATE TABLE Duty (\nsaturday INT,\nplace INT,\nhelper VARCHAR(10),\nPRIMARY KEY (saturday, place),\nUNIQUE (helper)\n);",
+           "refused"
+          ],
+          [
+           "CREATE TABLE Duty (\nsaturday INT,\nplace INT,\nhelper VARCHAR(10),\nPRIMARY KEY (saturday, place),\nUNIQUE (place, helper)\n);",
+           "refused"
+          ],
+          [
+           "CREATE TABLE Duty (\nsaturday INT,\nplace INT,\nhelper VARCHAR(10),\nPRIMARY KEY (saturday, helper)\n);",
+           "letin"
+          ]
+         ]
+        }
+       ],
+       "pt": "`UNIQUE (saturday, helper)` A helper comes only once on each Saturday.",
+       "by": 0
+      }
+     ],
+     "p": "c",
+     "rule": "On paper one line is enough. Here, type the whole table: saturday, place and helper, with its key and the new rule.",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "from five answers back to the key",
+   "keeps": "a table and its key"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 5,
+   "page": 21,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Numbers that people live with",
+     "m": 5,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a: postal code",
+         "o": [
+          "can",
+          "cannot: it is not a number",
+          "cannot: it is used again later",
+          "cannot: several have it at once"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "How long does a block keep its code?"
+          },
+          {
+           "v": 3,
+           "say": "The table has one row for each block. Do two blocks share a code?"
+          },
+          {
+           "v": 1,
+           "say": "Does a key have to be a number?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "b: cloakroom ticket",
+         "o": [
+          "can",
+          "cannot: it is not a number",
+          "cannot: it is used again later",
+          "cannot: several have it at once"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The tickets go from 1 to 300. How many coats come in a year?"
+          },
+          {
+           "v": 3,
+           "say": "How many coats hang on one ticket at the same time?"
+          },
+          {
+           "v": 1,
+           "say": "Does a key have to be a number?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "c: number plate",
+         "o": [
+          "can",
+          "cannot: it is not a number",
+          "cannot: it is used again later",
+          "cannot: several have it at once"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What can an owner do with the number when the car is sold?"
+          },
+          {
+           "v": 3,
+           "say": "Do two cars drive with the same plate on one day?"
+          },
+          {
+           "v": 1,
+           "say": "Does a key have to be a number?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "d: bar code",
+         "o": [
+          "can",
+          "cannot: it is not a number",
+          "cannot: it is used again later",
+          "cannot: several have it at once"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Take two tins of the same soup. What do their bar codes say?"
+          },
+          {
+           "v": 2,
+           "say": "Look at two tins that stand on the shelf today."
+          },
+          {
+           "v": 1,
+           "say": "Does a key have to be a number?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "e: square of a board",
+         "o": [
+          "can",
+          "cannot: it is not a number",
+          "cannot: it is used again later",
+          "cannot: several have it at once"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Does a key have to be a number?"
+          },
+          {
+           "v": 2,
+           "say": "Does a square ever get another name?"
+          },
+          {
+           "v": 3,
+           "say": "How many squares are called e4?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The same 300 tickets are given out again on another evening, so one number stands for many coats. An owner can keep the number and put it on the next car, so one number stands for two cars.",
+     "rule": "One mark for each row. On paper “cannot” earns it only with the reason."
+    }
+   ],
+   "tag": "numbers that people live with",
+   "keeps": "one row, one key"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Translate",
+   "marks": 6,
+   "page": 21,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Bottle and Taken",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "primary key of Bottle",
+         "o": [
+          "bottle_no",
+          "name",
+          "opened_on",
+          "bottle_no and name"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Key of Bottle: may two bottles hold the same chemical?"
+          },
+          {
+           "v": 2,
+           "say": "Key of Bottle: may two bottles be opened on the same day?"
+          },
+          {
+           "v": 3,
+           "say": "Key of Bottle: can one of the two be left out?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "foreign key of Bottle",
+         "o": [
+          "bottle_no",
+          "name",
+          "opened_on",
+          "none"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Star in Bottle: is there another table in which this number is the key?"
+          },
+          {
+           "v": 2,
+           "say": "Star in Bottle: is there a table of days?"
+          },
+          {
+           "v": 3,
+           "say": "Star in Bottle: how does a bottle know which chemical it holds?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "primary key of Taken",
+         "o": [
+          "bottle_no",
+          "day",
+          "bottle_no and day",
+          "bottle_no, day and ml"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Key of Taken: how many rows does one bottle get in a week?"
+          },
+          {
+           "v": 1,
+           "say": "Key of Taken: how many bottles are used on one day?"
+          },
+          {
+           "v": 3,
+           "say": "Key of Taken: how many rows does a bottle get for one day? Can a column be left out?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "foreign key of Taken",
+         "o": [
+          "bottle_no",
+          "day",
+          "name",
+          "none"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Star in Taken: is there a table of days?"
+          },
+          {
+           "v": 2,
+           "say": "Star in Taken: where can you read which chemical a bottle holds?"
+          },
+          {
+           "v": 3,
+           "say": "Star in Taken: which other table has this bottle in it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Bottle",
+         "cols": [
+          "_bottle_no",
+          "name*",
+          "opened_on"
+         ],
+         "p": "rel"
+        },
+        {
+         "name": "Taken",
+         "cols": [
+          "_bottle_no*",
+          "_day",
+          "ml"
+         ],
+         "p": "rel"
+        }
+       ]
+      }
+     ],
+     "why": "Other names for the columns are right. In Taken, both columns of the key are underlined."
+    },
+    {
+     "say": "Two lines of SQL",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "PRIMARY KEY",
+         "o": [
+          "(bottle_no)",
+          "(bottle_no, day)",
+          "(day)",
+          "(bottle_no, day, ml)"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The key: then a bottle gets only one row for ever."
+          },
+          {
+           "v": 2,
+           "say": "The key: then a day gets only one row, for one bottle."
+          },
+          {
+           "v": 3,
+           "say": "The key: can one of the three be left out?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "FOREIGN KEY",
+         "o": [
+          "(name) REFERENCES Chemical(name)",
+          "(bottle_no) REFERENCES Bottle(bottle_no)",
+          "(bottle_no, day) REFERENCES Bottle(bottle_no)",
+          "(bottle_no) REFERENCES Taken(bottle_no)"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The foreign key: does Taken have a column for the chemical?"
+          },
+          {
+           "v": 2,
+           "say": "The foreign key: does Bottle know anything about this day?"
+          },
+          {
+           "v": 3,
+           "say": "The foreign key: in which other table does this number have to stand?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "from three sentences to three tables",
+   "keeps": "keys and stars"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 22,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The chip is read twice",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the second row",
+         "o": [
+          "both let it in",
+          "only plan A turns it down",
+          "only plan B turns it down",
+          "both turn it down"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Is there a row with walker 812 and post 3 already?"
+          },
+          {
+           "v": 1,
+           "say": "Read the second rule of plan B."
+          },
+          {
+           "v": 2,
+           "say": "Which two columns may come only once together in plan A?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "In plan B the line with UNIQUE does it, and not the key.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Plan B without UNIQUE",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the table holds",
+         "o": [
+          "walker 812 once, with the later time",
+          "walker 812 twice at post 3",
+          "no row, because the two rows clash",
+          "two rows with the same stamp_no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A new row does not write over an old one. Which number does it get?"
+          },
+          {
+           "v": 2,
+           "say": "Which rule is left, and does the second row break it?"
+          },
+          {
+           "v": 3,
+           "say": "The column counts 1, 2, 3 and so on. Which number does the second row get?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Walker 812 stands twice at post 3, under two numbers. A number of its own keeps nothing out.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "A photo points at a stamp",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "plan A",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Plan A: how many columns does its key have?"
+          },
+          {
+           "v": 3,
+           "say": "Plan A: does the time belong to the key?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "plan B",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Plan B: how many columns does its primary key have?"
+          },
+          {
+           "v": 3,
+           "say": "Plan B: how many columns does its primary key have?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Is plan A wrong?",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Plan A **keeps double rows out as well**, and it needs no extra column. A photo then shows at once which walker stands at which post.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "plan A is",
+         "o": [
+          "wrong",
+          "right as well"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Look at your answer to (a) again. What does plan A let in that it should not?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "a number of its own on top",
+   "keeps": "one walker, one post, one time"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 22,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Six digits",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "numbers",
+         "a": 1000000,
+         "t": [
+          {
+           "v": 999999,
+           "say": "Is 000000 a number too?"
+          },
+          {
+           "v": 100000,
+           "say": "How many digits are there? Each one can be 0 to 9."
+          },
+          {
+           "v": 60,
+           "say": "Each of the six digits can be 0 to 9. How many numbers are that?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The first number comes back",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "day",
+         "a": 17,
+         "t": [
+          {
+           "v": 16,
+           "say": "How many tags have been handed out at the end of day 16?"
+          },
+          {
+           "v": 18,
+           "say": "How many tags have been handed out at the end of day 17?"
+          },
+          {
+           "v": 1,
+           "say": "On day 1 it is given out for the first time."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "16 days take 960,000 numbers. On day 17 the rest is used up, and the first ones come back."
+    },
+    {
+     "say": "Beside the number",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the column",
+         "o": [
+          "the weight of the bag",
+          "the day",
+          "the colour of the bag",
+          "the kind of tag"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Two bags with the same number may have the same weight. What is never the same for them?"
+          },
+          {
+           "v": 2,
+           "say": "Two bags with the same number may have the same colour. What is never the same for them?"
+          },
+          {
+           "v": 3,
+           "say": "Two bags with the same number may have the same kind of tag. What is never the same for them?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The day on which the tag was handed out, or the day of the flight: a number comes only once in so short a time."
+    },
+    {
+     "say": "Three digits for the airline",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The airlines **need not agree** on who uses which numbers. Two bags of two airlines have different tags, even if the last six digits are the same."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "a number that begins again",
+   "keeps": "one bag, one number"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 23,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Birthday with phone number",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Twins** have the same birthday and the same parents, so both columns are the same for them."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The key of Weighing",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the key",
+         "o": [
+          "child_no",
+          "day",
+          "child_no and day",
+          "day and grams",
+          "all three columns"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Look at the first two rows of the table."
+          },
+          {
+           "v": 1,
+           "say": "Look at the first row and the third."
+          },
+          {
+           "v": 3,
+           "say": "May two babies have the same weight on one day?"
+          },
+          {
+           "v": 4,
+           "say": "How many weights does a baby get on one day? Can a column be left out?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "such a key is",
+         "o": [
+          "a composite key",
+          "a foreign key",
+          "a candidate table",
+          "a unique index"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Its name tells that it is made of parts. Which word did line 6 of Moved get?"
+          },
+          {
+           "v": 2,
+           "say": "Its name tells that it is made of parts. Which word did line 6 of Moved get?"
+          },
+          {
+           "v": 3,
+           "say": "Its name tells that it is made of parts. Which word did line 6 of Moved get?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Weighing",
+         "cols": [
+          "_child_no*",
+          "_day",
+          "grams"
+         ],
+         "p": "rel"
+        }
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The statement for Weighing",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "clinic",
+         "kind": "table",
+         "lines": [
+          "CREATE TABLE Weighing (",
+          "  child_no INT,",
+          "  day      DATE,",
+          "  grams    INT NOT NULL,",
+          "  PRIMARY KEY (child_no, day),",
+          "  FOREIGN KEY (child_no) REFERENCES Child(child_no),",
+          "  CHECK (grams > 0)",
+          ");"
+         ],
+         "tries": [
+          [
+           "INSERT INTO Weighing (child_no, day, grams) VALUES (1207, '2027-01-04', 4150)",
+           true,
+           "child 1207 on 4 January, the first weighing"
+          ],
+          [
+           "INSERT INTO Weighing (child_no, day, grams) VALUES (1207, '2027-01-11', 4390)",
+           true,
+           "child 1207 one week later"
+          ],
+          [
+           "INSERT INTO Weighing (child_no, day, grams) VALUES (1270, '2027-01-04', 5020)",
+           true,
+           "child 1270 on 4 January"
+          ],
+          [
+           "INSERT INTO Weighing (child_no, day, grams) VALUES (1207, '2027-01-04', 4200)",
+           false,
+           "child 1207 for the second time on one day"
+          ],
+          [
+           "INSERT INTO Weighing (child_no, day, grams) VALUES (1720, '2027-01-04', 4150)",
+           false,
+           "child 1720, whom the clinic does not have"
+          ],
+          [
+           "INSERT INTO Weighing (child_no, day, grams) VALUES (1270, '2027-01-11', NULL)",
+           false,
+           "a weighing without a weight"
+          ],
+          [
+           "INSERT INTO Weighing (child_no, day, grams) VALUES (1270, '2027-01-11', 0)",
+           false,
+           "a weight of 0 grams"
+          ]
+         ],
+         "bad": [
+          [
+           "CREATE TABLE Weighing (\nchild_no INT,\nday DATE,\ngrams INT NOT NULL,\nPRIMARY KEY (child_no, day),\nFOREIGN KEY (child_no) REFERENCES Child(child_no)\n);",
+           "letin"
+          ],
+          [
+           "CREATE TABLE Weighing (\nchild_no INT,\nday DATE,\ngrams INT,\nPRIMARY KEY (child_no, day),\nFOREIGN KEY (child_no) REFERENCES Child(child_no),\nCHECK (grams > 0)\n);",
+           "letin"
+          ],
+          [
+           "CREATE TABLE Weighing (\nchild_no INT,\nday DATE,\ngrams INT NOT NULL,\nPRIMARY KEY (child_no),\nFOREIGN KEY (child_no) REFERENCES Child(child_no),\nCHECK (grams > 0)\n);",
+           "refused"
+          ],
+          [
+           "CREATE TABLE Weighing (\nchild_no INT,\nday DATE,\ngrams INT NOT NULL,\nPRIMARY KEY (child_no, day),\nCHECK (grams > 0)\n);",
+           "letin"
+          ],
+          [
+           "CREATE TABLE Weighing (\nchild_no INT,\nday DATE,\ngrams INT NOT NULL,\nFOREIGN KEY (child_no) REFERENCES Child(child_no),\nCHECK (grams > 0)\n);",
+           "letin"
+          ]
+         ]
+        }
+       ],
+       "pt": "`child_no INT, day DATE, grams INT` Three columns with types that fit.",
+       "by": 0
+      },
+      {
+       "pt": "`NOT NULL, ... CHECK (grams > 0)` No weight is missing, and none is 0.",
+       "by": 0
+      },
+      {
+       "pt": "`PRIMARY KEY (child_no, day)` Both columns in one key.",
+       "by": 0
+      },
+      {
+       "pt": "`FOREIGN KEY (child_no) REFERENCES Child(child_no)` The column, the other table and the column there.",
+       "by": 0
+      }
+     ],
+     "p": "c",
+     "rule": "A rule may also stand behind its column. The page sends seven rows to your table.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Two slips of the finger",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "1720",
+         "o": [
+          "gets in",
+          "is turned down",
+          "gets in with an empty child_no",
+          "is mended to 1270"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "1720: in which table does the foreign key look, and what does it find?"
+          },
+          {
+           "v": 2,
+           "say": "1720: in which table does the foreign key look, and what does it find?"
+          },
+          {
+           "v": 3,
+           "say": "1720: in which table does the foreign key look, and what does it find?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "1207",
+         "o": [
+          "is turned down",
+          "is mended to 1270",
+          "gets in, for the wrong baby",
+          "gets in, for both babies"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "1207: is there a child with this number? Can the foreign key see whom the nurse means?"
+          },
+          {
+           "v": 1,
+           "say": "1207: is there a child with this number? Can the foreign key see whom the nurse means?"
+          },
+          {
+           "v": 3,
+           "say": "1207: is there a child with this number? Can the foreign key see whom the nurse means?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "1720: the row is turned down, because no row of Child has this key. 1207: the row gets in, because this child exists. The weight now belongs to the wrong baby.",
+     "can": [
+      1,
+      3
+     ]
+    },
+    {
+     "say": "Numbers made of birthdays",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**For it.** The staff see at once how old a baby is, or the numbers sort by age."
+      },
+      {
+       "pt": "**Against it.** A birthday that was typed wrong and is corrected changes the key, in every row of Weighing as well."
+      },
+      {
+       "pt": "**Against it.** Everybody who sees the number knows the birthday."
+      },
+      {
+       "pt": "**A judgement** that follows from a reason: keep the birthday in its own column, and let the number say nothing."
+      }
+     ],
+     "p": "e",
+     "rule": "One mark for each, and 3 at the most. For 3 marks both sides have to be there.",
+     "can": [
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Predict",
+   "marks": 3,
+   "page": 22,
+   "parts": [
+    {
+     "say": "Are the foreign keys awake?",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The row.** For example 200, 2, 10: no copy has this number, and nothing else is wrong. A collector who does not exist is right too. 0 minutes or none are not, because another line turns those down."
+      },
+      {
+       "pt": "**To the friend.** The foreign keys are asleep. Switch them on, and look for rows that point at nothing."
+      },
+      {
+       "pt": "**The second row.** Whether the table lets a right row in at all. A table that turns everything down would have passed the first test too."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 22,
+   "parts": [
+    {
+     "say": "The identity card number",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**What is right.** It tells people apart, and most people keep it all their lives."
+      },
+      {
+       "pt": "**Against it.** The key is copied into every table that points at a member, so the number would stand on many lists. Or: a guest from another country has none, and a key may never be empty."
+      },
+      {
+       "pt": "**Better.** A number that the club gives out itself."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Compare",
+   "marks": 3,
+   "page": 23,
+   "parts": [
+    {
+     "say": "Two answers",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "marks for A",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "A: does it name two rows that could not be told apart?"
+          },
+          {
+           "v": 2,
+           "say": "A: does it name two rows that could not be told apart?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "marks for B",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "B: does it say why one column is not enough? And what does it say about the pair?"
+          },
+          {
+           "v": 0,
+           "say": "B: does it say why one column is not enough? Which two rows does it name?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**In B.** First: a swimmer stands in several rows, and so does a race, so one column is not enough. Second: only the pair comes once."
+      },
+      {
+       "pt": "**For A.** For example: one swimmer swims in several races, so the same swimmer stands in several rows."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A primary key has to be a number.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It may be a text too, such as the name of a chemical, as long as no two rows have the same one."
+    }
+   ]
+  },
+  {
+   "say": "A foreign key may come only once.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It may stand in many rows: several copies can have the same owner."
+    }
+   ]
+  },
+  {
+   "say": "No two rows are the same today, so I have found the key.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A key has to tell the rows apart next year as well. The rows of today can only show that something is not a key."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.4.2",
+   "label": "Blk 5 #04-02 · Linear and binary search",
+   "marks": 1,
+   "page": 20,
+   "parts": [
+    {
+     "say": "A million keys in order",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "looks",
+         "a": 20,
+         "t": [
+          {
+           "v": 1000000,
+           "say": "That is what it takes from the first key to the last. What does a binary search do with half of them?"
+          },
+          {
+           "v": 500000,
+           "say": "What is left after the second look?"
+          },
+          {
+           "v": 19,
+           "say": "How many keys can 19 looks tell apart? Work out 2 to the power of 19."
+          },
+          {
+           "v": 21,
+           "say": "Work out 2 to the power of 20."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Every look halves what is left, and 2 to the power of 20 is 1,048,576."
+    }
+   ]
+  },
+  {
+   "from": "B2.1.3",
+   "label": "Blk 5 #01-03 · Exception handling",
+   "marks": 1,
+   "page": 22,
+   "parts": [
+    {
+     "say": "int(\"ten\") in Python",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the error",
+         "a": [
+          "valueerror"
+         ],
+         "d": "ValueError",
+         "t": [
+          {
+           "v": "typeerror",
+           "say": "The type is right, because int() takes a text. What is wrong with this text?"
+          },
+          {
+           "v": "nameerror",
+           "say": "The text stands in quotes, so it is no name."
+          },
+          {
+           "v": "syntaxerror",
+           "say": "The line is well written. The error comes when it runs."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A3.2.2",
+   "label": "#02-02 · Entity relationship diagrams",
+   "marks": 1,
+   "page": 19,
+   "parts": [
+    {
+     "say": "One collector, many copies",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the table",
+         "o": [
+          "Collector",
+          "Copy",
+          "both",
+          "neither"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many numbers would have to stand in one cell of Collector?"
+          },
+          {
+           "v": 2,
+           "say": "How many numbers would have to stand in one cell of Collector?"
+          },
+          {
+           "v": 3,
+           "say": "How many numbers would have to stand in one cell of Collector?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Each copy has one owner, so its row can hold the number. A collector with many copies would need many numbers in one cell."
+    }
+   ]
+  }
+ ]
+}

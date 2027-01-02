@@ -1,0 +1,330 @@
+{
+ "book": {
+  "tables": 5,
+  "columns": 15,
+  "rows": 39
+ },
+ "example": [
+  {
+   "sql": [
+    "CREATE TABLE Idea",
+    "  (title VARCHAR(30), votes INTEGER);"
+   ],
+   "now": [
+    6,
+    17,
+    39
+   ],
+   "new": [
+    true,
+    true,
+    false
+   ],
+   "touches": "the shape",
+   "says": "a new table, still empty"
+  },
+  {
+   "sql": [
+    "INSERT INTO Idea VALUES ('a test', 0);"
+   ],
+   "now": [
+    6,
+    17,
+    40
+   ],
+   "new": [
+    false,
+    false,
+    true
+   ],
+   "touches": "the rows",
+   "says": "one more"
+  },
+  {
+   "sql": [
+    "COMMIT;"
+   ],
+   "now": [
+    6,
+    17,
+    40
+   ],
+   "new": [
+    false,
+    false,
+    false
+   ],
+   "touches": "the moment",
+   "says": "slip 2 now counts for good"
+  },
+  {
+   "sql": [
+    "DELETE FROM Idea;"
+   ],
+   "now": [
+    6,
+    17,
+    39
+   ],
+   "new": [
+    false,
+    false,
+    true
+   ],
+   "touches": "the rows",
+   "says": "none left, the table stays"
+  },
+  {
+   "sql": [
+    "DROP TABLE Idea;"
+   ],
+   "now": [
+    5,
+    15,
+    39
+   ],
+   "new": [
+    true,
+    true,
+    false
+   ],
+   "touches": "the shape",
+   "says": "the table is gone"
+  },
+  {
+   "sql": [
+    "GRANT SELECT ON Card TO board;"
+   ],
+   "now": [
+    5,
+    15,
+    39
+   ],
+   "new": [
+    false,
+    false,
+    false
+   ],
+   "touches": "the rights",
+   "says": "board may read Card"
+  }
+ ],
+ "turn": "ALTER TABLE Want ADD since DATE;",
+ "four": [
+  {
+   "short": "DDL",
+   "long": "data definition language",
+   "touches": "the shape: tables, columns",
+   "words": [
+    "CREATE",
+    "ALTER",
+    "RENAME",
+    "TRUNCATE",
+    "DROP"
+   ]
+  },
+  {
+   "short": "DML",
+   "long": "data manipulation language",
+   "touches": "the rows",
+   "words": [
+    "SELECT",
+    "INSERT",
+    "UPDATE",
+    "DELETE"
+   ]
+  },
+  {
+   "short": "DCL",
+   "long": "data control language",
+   "touches": "the rights of a login",
+   "words": [
+    "GRANT",
+    "REVOKE"
+   ]
+  },
+  {
+   "short": "TCL",
+   "long": "transaction control language",
+   "touches": "the moment when it counts",
+   "words": [
+    "COMMIT",
+    "ROLLBACK"
+   ]
+  }
+ ],
+ "wishes": [
+  [
+   "Paati",
+   "Which cards show food?"
+  ],
+  [
+   "Kakak",
+   "I do not want the gecko any more. Take my wish out."
+  ],
+  [
+   "The organizer",
+   "In Series, also keep the day each one came out."
+  ],
+  [
+   "The friend",
+   "From today the other helper may correct copies."
+  ],
+  [
+   "Uncle",
+   "Copy 101 got wet. It is worn now."
+  ],
+  [
+   "You",
+   "All that I typed since the last COMMIT is wrong. Undo it."
+  ]
+ ],
+ "trace": [
+  [
+   "ALTER TABLE Card ADD note VARCHAR(40);"
+  ],
+  [
+   "INSERT INTO Collector",
+   "VALUES (7, 'Uncle', '28');"
+  ],
+  [
+   "SELECT title FROM Card",
+   "WHERE series = 'Food';"
+  ],
+  [
+   "DELETE FROM Want",
+   "WHERE card_no = '007';"
+  ],
+  [
+   "CREATE TABLE Helper (helper_id INTEGER,",
+   "  called VARCHAR(20), since DATE);"
+  ]
+ ],
+ "want": {
+  "name": "Want",
+  "sub": "7 rows",
+  "cols": [
+   "_collector_id*",
+   "_card_no*"
+  ],
+  "rows": [
+   [
+    1,
+    "019"
+   ],
+   [
+    2,
+    "007"
+   ],
+   [
+    3,
+    "012"
+   ],
+   [
+    4,
+    "007"
+   ],
+   [
+    5,
+    "003"
+   ],
+   [
+    6,
+    "007"
+   ],
+   [
+    6,
+    "012"
+   ]
+  ],
+  "size": 8,
+  "row": 4.5
+ },
+ "moments": [
+  "INSERT INTO Want VALUES (2, '012');",
+  "COMMIT;",
+  "DELETE FROM Want WHERE collector_id = 6;",
+  "INSERT INTO Want VALUES (1, '034');",
+  "ROLLBACK;",
+  "INSERT INTO Want VALUES (3, '019');",
+  "COMMIT;",
+  "ROLLBACK;"
+ ],
+ "asked": [
+  3,
+  5,
+  8
+ ],
+ "trial": [
+  "SELECT * FROM Want;",
+  "TRUNCATE TABLE Want;",
+  "SELECT * FROM Want;",
+  "ROLLBACK;",
+  "SELECT * FROM Want;"
+ ],
+ "score": [
+  "cake_no",
+  "judge_no",
+  "points"
+ ],
+ "rights": [
+  "GRANT INSERT ON Score TO judge1;",
+  "GRANT SELECT, INSERT, UPDATE ON Score TO office;"
+ ],
+ "late": "REVOKE INSERT ON Score FROM judge1;",
+ "tries": [
+  [
+   "judge1",
+   "INSERT INTO Score VALUES (12, 1, 6);"
+  ],
+  [
+   "judge1",
+   "UPDATE Score SET points = 9 WHERE cake_no = 12;"
+  ],
+  [
+   "office",
+   "UPDATE Score SET points = 9 WHERE cake_no = 12;"
+  ],
+  [
+   "office",
+   "ALTER TABLE Score ADD remark VARCHAR(40);"
+  ]
+ ],
+ "drinks": 48,
+ "grade": [
+  "UPDATE Drink SET grade = 'C' WHERE drink_no = 17;",
+  "ALTER TABLE Drink ADD grade CHAR(1);"
+ ],
+ "last": 412,
+ "empty": [
+  "DELETE FROM Xray;",
+  "TRUNCATE TABLE Xray;"
+ ],
+ "item": [
+  "item_no",
+  "kind",
+  "size",
+  "price"
+ ],
+ "statements": [
+  "SELECT kind, size FROM Item;",
+  "ALTER TABLE Item ADD colour VARCHAR(10);",
+  "CREATE TABLE Shelf (shelf_no INTEGER);",
+  "UPDATE Item SET price = 3;"
+ ],
+ "wrong": "DROP TABLE Item;",
+ "visit": [
+  "visit_no",
+  "pet",
+  "day",
+  "done"
+ ],
+ "choice": [
+  "SELECT",
+  "INSERT",
+  "UPDATE",
+  "DELETE",
+  "DROP"
+ ],
+ "read": "SELECT title FROM Card WHERE series = 'Food';"
+}

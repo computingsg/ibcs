@@ -1,0 +1,1617 @@
+{
+ "v": 1,
+ "kind": "party",
+ "code": "A3.3",
+ "door": "A3-03",
+ "block": "A3",
+ "floor": 3,
+ "title": "The underpass is taken",
+ "pages": 2,
+ "at": [
+  6,
+  7
+ ],
+ "time": {
+  "sl": "40 minutes",
+  "hl": "50 minutes"
+ },
+ "marks": {
+  "sl": 26,
+  "hl": 7
+ },
+ "boxes": {
+  "sl": 66,
+  "all": 219
+ },
+ "flats": [
+  "A3.3.1",
+  "A3.3.2",
+  "A3.3.3",
+  "A3.3.4",
+  "A3.3.5",
+  "A3.3.6"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "form": "Gostan",
+   "marks": 5,
+   "page": 6,
+   "from": [
+    "A3.3.2"
+   ],
+   "parts": [
+    {
+     "say": "The lost query",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "buskers",
+         "kind": "query",
+         "lines": [
+          "SELECT Act.stage_name, COUNT(*) AS slots",
+          "FROM Slot JOIN Act ON Slot.act_id = Act.act_id",
+          "GROUP BY Act.stage_name",
+          "HAVING COUNT(*) > 2",
+          "ORDER BY Act.stage_name;"
+         ],
+         "order": [
+          0
+         ],
+         "start": [
+          "SELECT Act.stage_name, COUNT(*) AS slots",
+          "FROM Slot JOIN Act ON",
+          "GROUP BY",
+          "HAVING",
+          "ORDER BY"
+         ],
+         "bad": [
+          [
+           "SELECT Act.stage_name, COUNT(*) AS slots FROM Slot JOIN Act ON Slot.act_id = Act.act_id GROUP BY Act.stage_name ORDER BY Act.stage_name",
+           "extra",
+           "The page asks for more than two slots. Which line keeps the other acts out?"
+          ],
+          [
+           "SELECT Act.stage_name, COUNT(*) AS slots FROM Slot JOIN Act ON Slot.act_id = Act.act_id GROUP BY Act.stage_name HAVING COUNT(*) = 3 ORDER BY Act.stage_name",
+           "second",
+           "More than two: does an act with four slots belong on the list?"
+          ],
+          [
+           "SELECT Act.stage_name, COUNT(*) AS slots FROM Slot JOIN Act ON Slot.act_id = Act.act_id GROUP BY Act.stage_name HAVING COUNT(*) > 3 ORDER BY Act.stage_name",
+           "missing",
+           "More than two: does an act with three slots belong on the list?"
+          ],
+          [
+           "SELECT Act.stage_name, COUNT(*) AS slots FROM Slot JOIN Act ON Slot.act_id = Act.act_id GROUP BY Act.stage_name HAVING COUNT(*) >= 2 ORDER BY Act.stage_name",
+           "extra",
+           "More than two: does an act with two slots belong on the list?"
+          ],
+          [
+           "SELECT Act.stage_name, COUNT(*) AS slots FROM Slot JOIN Act ON Slot.act_id = Act.act_id GROUP BY Act.stage_name HAVING COUNT(*) > 2 ORDER BY Act.stage_name DESC",
+           "order"
+          ],
+          [
+           "SELECT Act.stage_name, COUNT(*) AS slots FROM Slot JOIN Act ON Slot.act_id = Act.act_id GROUP BY Act.stage_name HAVING COUNT(*) > 2 ORDER BY slots",
+           "second",
+           "From A to Z: which column holds the letters?"
+          ],
+          [
+           "SELECT Act.stage_name, COUNT(*) AS slots FROM Slot JOIN Act GROUP BY Act.stage_name HAVING COUNT(*) > 2 ORDER BY Act.stage_name",
+           "extra",
+           "Every act now stands beside every slot. Which two numbers must be the same in a row?"
+          ],
+          [
+           "SELECT Act.stage_name, COUNT(*) AS slots FROM Slot JOIN Act ON Slot.act_id = Act.act_id WHERE COUNT(*) > 2 GROUP BY Act.stage_name ORDER BY Act.stage_name",
+           "error"
+          ]
+         ]
+        }
+       ],
+       "pt": "`ON Slot.act_id = Act.act_id` A slot belongs to the act whose number it holds.",
+       "by": 0,
+       "src": [
+        "A3.3.2"
+       ]
+      },
+      {
+       "pt": "`GROUP BY Act.stage_name` One line for each act. `GROUP BY Act.act_id` is as good.",
+       "by": 0,
+       "src": [
+        "A3.3.2"
+       ]
+      },
+      {
+       "pt": "`HAVING COUNT(*) > 2` It keeps or drops a whole group. `>= 3` is as good, and `= 3` is not: an act with four slots belongs on the list.",
+       "by": 0,
+       "src": [
+        "A3.3.2"
+       ]
+      },
+      {
+       "pt": "`ORDER BY Act.stage_name` From A to Z.",
+       "by": 0,
+       "src": [
+        "A3.3.2"
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "“More than two”, behind WHERE",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the database turns it down because",
+         "o": [
+          "it stands in the wrong line: WHERE has to come after GROUP BY",
+          "WHERE looks at single rows, before there are any groups",
+          "a count needs the name of a column, as in COUNT(act_id) > 2",
+          "the new name has to stand there, as in WHERE slots > 2"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Try it in the box of part (a). Does the database take it there?"
+          },
+          {
+           "v": 2,
+           "say": "Try it in the box of part (a). Does the database take it now?"
+          },
+          {
+           "v": 3,
+           "say": "Try it in the box of part (a). Does the database take it now?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.3.2"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "One row has no count. HAVING looks at the groups."
+    }
+   ]
+  },
+  {
+   "q": 2,
+   "form": "Sabo",
+   "marks": 5,
+   "page": 6,
+   "from": [
+    "A3.3.2",
+    "A3.3.3"
+   ],
+   "parts": [
+    {
+     "say": "The rain, and the gecko",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "slots that should go",
+         "a": 2,
+         "t": [
+          {
+           "v": 5,
+           "say": "Should go: 5 slots have no roof, and 5 slots are at 20:00 or later. Which slots are both?"
+          },
+          {
+           "v": 4,
+           "say": "Should go: count by the forecast, and not by what the gecko has typed."
+          },
+          {
+           "v": 1,
+           "say": "Should go: two places have no roof. Did you look at both?"
+          },
+          {
+           "v": 3,
+           "say": "Should go: read the hour of each of them. Is it 20 or later?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "slots that are gone",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "Gone: take the ten slots one by one, and ask line 2 about each."
+          },
+          {
+           "v": 5,
+           "say": "Gone: ask line 2 about the slot at the Bridge end at 19:00."
+          },
+          {
+           "v": 3,
+           "say": "Gone: ask line 2 about the slot at the Bridge end at 21:00."
+          },
+          {
+           "v": 1,
+           "say": "Gone: take the ten slots one by one, and ask line 2 about each."
+          },
+          {
+           "v": 10,
+           "say": "Gone: does line 2 speak of every place?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A3.3.2",
+        "A3.3.3"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The Left Shoes lose 20:00 on the Market steps and 21:00 at the Bridge end, as they should. Two more slots on the Market steps are gone."
+    },
+    {
+     "say": "Who has lost an hour for nothing, and where?",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "The Left Shoes",
+         "o": [
+          "no",
+          "yes"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The Left Shoes: at what hours do they play without a roof?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Kopi and Saw",
+         "o": [
+          "no",
+          "yes"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Kopi and Saw: do they play at a place without a roof?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Bubble Bureau",
+         "o": [
+          "no",
+          "yes"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Bubble Bureau: they have three slots. Ask line 2 about each of them."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Slow Magic",
+         "o": [
+          "no",
+          "yes"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Slow Magic: they have two slots. Ask line 2 about both."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the place",
+         "o": [
+          "Market steps",
+          "Bridge end",
+          "both of them"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The place: which slot is gone there, and at what hour?"
+          },
+          {
+           "v": 2,
+           "say": "The place: which slot is gone at the Bridge end, and at what hour?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.3.2"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Bubble Bureau at 18:00 and Slow Magic at 19:00, both on the Market steps."
+    },
+    {
+     "say": "How the database reads line 2",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it puts these together first",
+         "o": [
+          "spot_id = 2 OR spot_id = 3",
+          "spot_id = 3 AND hour >= 20",
+          "neither: it goes from left to right"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Then only slots at 20:00 or later would be gone. Are they?"
+          },
+          {
+           "v": 2,
+           "say": "Then only slots at 20:00 or later would be gone. Are they?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.3.2"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "It reads AND before OR. So everything at place 2 goes, and at place 3 only what is at 20:00 or later."
+    },
+    {
+     "say": "The line as the gecko meant it",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "buskers",
+         "kind": "change",
+         "lines": [
+          "DELETE FROM Slot",
+          "WHERE (spot_id = 2 OR spot_id = 3) AND hour >= 20;"
+         ],
+         "start": [
+          "DELETE FROM Slot",
+          "WHERE spot_id = 2 OR spot_id = 3 AND hour >= 20;"
+         ],
+         "bad": [
+          [
+           "DELETE FROM Slot\nWHERE spot_id = 2 OR spot_id = 3 AND hour >= 20;",
+           "toomany",
+           "Some slots before the rain are gone. Which two conditions belong together?"
+          ],
+          [
+           "DELETE FROM Slot WHERE spot_id = 2 OR (spot_id = 3 AND hour >= 20)",
+           "toomany",
+           "Some slots before the rain are gone. Which two conditions belong together?"
+          ],
+          [
+           "DELETE FROM Slot WHERE (spot_id = 2 OR spot_id = 3) AND hour BETWEEN 20 AND 21",
+           "second",
+           "From 20:00 on: could another evening go on for longer?"
+          ],
+          [
+           "DELETE FROM Slot WHERE hour >= 20",
+           "toomany",
+           "Do the places with a roof close, too?"
+          ],
+          [
+           "DELETE FROM Slot WHERE spot_id = 2 OR spot_id = 3",
+           "toomany",
+           "From what hour on must the slots go?"
+          ],
+          [
+           "DELETE FROM Slot WHERE spot_id = 2 AND spot_id = 3 AND hour >= 20",
+           "tables",
+           "Can one slot be at two places?"
+          ],
+          [
+           "DELETE FROM Slot WHERE (spot_id = 2 OR spot_id = 3) AND hour > 20",
+           "tables",
+           "From 20:00 on: does your line take in the slot at 20?"
+          ]
+         ]
+        }
+       ],
+       "pt": "`WHERE (spot_id = 2 OR spot_id = 3) AND hour >= 20` The brackets are read first. `WHERE spot_id IN (2, 3) AND hour >= 20` is as good.",
+       "by": 0,
+       "src": [
+        "A3.3.2",
+        "A3.3.3"
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Before every DELETE",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the gecko should",
+         "o": [
+          "wait until the database asks, and then read the question well",
+          "count all rows of the table, and count them again afterwards",
+          "run a SELECT with the same WHERE, and look at the rows",
+          "nothing: an UPDATE brings the rows back if they were wrong"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "At noon, did the database ask the gecko anything?"
+          },
+          {
+           "v": 1,
+           "say": "That tells how many rows are gone. When does the gecko learn which?"
+          },
+          {
+           "v": 3,
+           "say": "What can an UPDATE change once the rows are gone?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.3.3"
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "A copy of the table helps as well, if somebody looks at the rows in time."
+    }
+   ]
+  },
+  {
+   "q": 3,
+   "form": "Translate",
+   "marks": 4,
+   "page": 6,
+   "from": [
+    "A3.3.1",
+    "A3.3.3"
+   ],
+   "parts": [
+    {
+     "say": "Four wishes, and the word that each statement starts with",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "another hour: the first word",
+         "a": [
+          "update",
+          "updateslot"
+         ],
+         "d": "UPDATE",
+         "t": [
+          {
+           "v": "insert",
+           "say": "First word: the slot is in the table already. Do they want one slot more?"
+          },
+          {
+           "v": "alter",
+           "say": "First word: that changes the shape of a table. What changes here?"
+          },
+          {
+           "v": "altertable",
+           "say": "First word: that changes the shape of a table. What changes here?"
+          },
+          {
+           "v": "delete",
+           "say": "First word: after that, they have no hour at all."
+          },
+          {
+           "v": "set",
+           "say": "First word: this word stands in the same statement. Which one comes before it?"
+          },
+          {
+           "v": "change",
+           "say": "First word: SQL has another word for this."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "another hour: the language",
+         "o": [
+          "DDL",
+          "DML",
+          "DCL",
+          "TCL"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Language: does the shape of a table change, or a value in it?"
+          },
+          {
+           "v": 2,
+           "say": "Language: does anybody get a right here?"
+          },
+          {
+           "v": 3,
+           "say": "Language: its words are COMMIT and ROLLBACK."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.3.1",
+        "A3.3.3"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "a limit for the sound: the first word",
+         "a": [
+          "alter",
+          "altertable",
+          "altertablespot"
+         ],
+         "d": "ALTER",
+         "t": [
+          {
+           "v": "insert",
+           "say": "First word: that adds one more place. What do all the places need here?"
+          },
+          {
+           "v": "insertinto",
+           "say": "First word: that adds one more place. What do all the places need here?"
+          },
+          {
+           "v": "update",
+           "say": "First word: that changes a value. Is there a column for it yet?"
+          },
+          {
+           "v": "create",
+           "say": "First word: the table of places is there already."
+          },
+          {
+           "v": "createtable",
+           "say": "First word: the table of places is there already."
+          },
+          {
+           "v": "add",
+           "say": "First word: this word stands in the same statement. Which one comes before it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a limit for the sound: the language",
+         "o": [
+          "DDL",
+          "DML",
+          "DCL",
+          "TCL"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Language: do the values of a row change, or the shape of the table?"
+          },
+          {
+           "v": 2,
+           "say": "Language: does anybody get a right here?"
+          },
+          {
+           "v": 3,
+           "say": "Language: its words are COMMIT and ROLLBACK."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.3.1"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the new helper: the first word",
+         "a": [
+          "grant",
+          "grantselect",
+          "grantselecton",
+          "grantselectonslot"
+         ],
+         "d": "GRANT",
+         "t": [
+          {
+           "v": "select",
+           "say": "First word: that is what the helper may do. Which word gives the right to do it?"
+          },
+          {
+           "v": "revoke",
+           "say": "First word: that takes a right away."
+          },
+          {
+           "v": "create",
+           "say": "First word: nothing new is built here. What does the helper get?"
+          },
+          {
+           "v": "update",
+           "say": "First word: no row changes here. What does the helper get?"
+          },
+          {
+           "v": "allow",
+           "say": "First word: SQL has another word for this."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the new helper: the language",
+         "o": [
+          "DDL",
+          "DML",
+          "DCL",
+          "TCL"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Language: does the shape of a table change?"
+          },
+          {
+           "v": 1,
+           "say": "Language: does this statement show or change any rows?"
+          },
+          {
+           "v": 3,
+           "say": "Language: its words are COMMIT and ROLLBACK."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.3.1"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the Station hall: the first word",
+         "a": [
+          "select"
+         ],
+         "d": "SELECT",
+         "t": [
+          {
+           "v": "from",
+           "say": "First word: this word stands in the same statement. Which one comes before it?"
+          },
+          {
+           "v": "where",
+           "say": "First word: this word stands in the same statement. Which one comes before it?"
+          },
+          {
+           "v": "show",
+           "say": "First word: SQL has another word for this."
+          },
+          {
+           "v": "get",
+           "say": "First word: SQL has another word for this."
+          },
+          {
+           "v": "grant",
+           "say": "First word: that gives a right. Who asks for one here?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the Station hall: the language",
+         "o": [
+          "DDL",
+          "DML",
+          "DCL",
+          "TCL"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Language: does the shape of a table change?"
+          },
+          {
+           "v": 2,
+           "say": "Language: does anybody get a right here?"
+          },
+          {
+           "v": 3,
+           "say": "Language: its words are COMMIT and ROLLBACK."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.3.1"
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "code",
+       "lang": "sql",
+       "lines": [
+        "UPDATE Slot SET hour = 21 WHERE spot_id = 2 AND hour = 19;",
+        "ALTER TABLE Spot ADD limit_db INTEGER;",
+        "GRANT SELECT ON Slot TO helper;",
+        "SELECT Act.stage_name FROM Act JOIN Slot ON Act.act_id = Slot.act_id WHERE Slot.spot_id = 4;"
+       ],
+       "cap": "One statement for each wish"
+      }
+     ],
+     "why": "Some books give SELECT a language of its own, DQL. That is right as well.",
+     "rule": "One mark for each row, for the word and its language together."
+    }
+   ]
+  },
+  {
+   "q": 4,
+   "form": "Trace",
+   "marks": 4,
+   "page": 7,
+   "from": [
+    "A3.3.2"
+   ],
+   "parts": [
+    {
+     "say": "What the query shows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the hours, from the top",
+         "a": [
+          "21",
+          "20",
+          "19"
+         ],
+         "t": [
+          {
+           "v": [
+            "19",
+            "20",
+            "21"
+           ],
+           "say": "Hours: read line 4 to its end."
+          },
+          {
+           "v": [
+            "20"
+           ],
+           "say": "Hours: what does BETWEEN do with its two ends?"
+          },
+          {
+           "v": [
+            "21",
+            "20"
+           ],
+           "say": "Hours: what does BETWEEN do with its two ends?"
+          },
+          {
+           "v": [
+            "20",
+            "19"
+           ],
+           "say": "Hours: what does BETWEEN do with its two ends?"
+          },
+          {
+           "v": [
+            "21",
+            "20",
+            "19",
+            "18"
+           ],
+           "say": "Hours: read line 3 again. Where does it begin?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.3.2"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the first line",
+         "o": [
+          "The Left Shoes",
+          "Kopi and Saw",
+          "Bubble Bureau",
+          "Slow Magic",
+          "Nobody’s Choir"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The first line: find the hour of this line, and then place 1 in Slot."
+          },
+          {
+           "v": 1,
+           "say": "The first line: their slot at place 1 is at 18:00. Is that hour asked for?"
+          },
+          {
+           "v": 3,
+           "say": "The first line: find the hour of this line, and then place 1 in Slot."
+          },
+          {
+           "v": 4,
+           "say": "The first line: do they have a slot this evening?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the second line",
+         "o": [
+          "The Left Shoes",
+          "Kopi and Saw",
+          "Bubble Bureau",
+          "Slow Magic",
+          "Nobody’s Choir"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The second line: find the hour of this line, and then place 1 in Slot."
+          },
+          {
+           "v": 1,
+           "say": "The second line: their slot at place 1 is at 18:00. Is that hour asked for?"
+          },
+          {
+           "v": 2,
+           "say": "The second line: find the hour of this line, and then place 1 in Slot."
+          },
+          {
+           "v": 4,
+           "say": "The second line: do they have a slot this evening?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the third line",
+         "o": [
+          "The Left Shoes",
+          "Kopi and Saw",
+          "Bubble Bureau",
+          "Slow Magic",
+          "Nobody’s Choir"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The third line: their slot at place 1 is at 18:00. Is that hour asked for?"
+          },
+          {
+           "v": 2,
+           "say": "The third line: find the hour of this line, and then place 1 in Slot."
+          },
+          {
+           "v": 3,
+           "say": "The third line: find the hour of this line, and then place 1 in Slot."
+          },
+          {
+           "v": 4,
+           "say": "The third line: do they have a slot this evening?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.3.2"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "cols": [
+          {
+           "id": "hour"
+          },
+          {
+           "id": "stage_name"
+          }
+         ],
+         "rows": [
+          [
+           21,
+           "Bubble Bureau"
+          ],
+          [
+           20,
+           "Slow Magic"
+          ],
+          [
+           19,
+           "The Left Shoes"
+          ]
+         ],
+         "p": "table",
+         "cap": "Three rows"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Line 2, with ON and without it",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows with ON",
+         "a": 10,
+         "t": [
+          {
+           "v": 50,
+           "say": "With ON: does a slot keep all the acts beside it?"
+          },
+          {
+           "v": 11,
+           "say": "With ON: does an act without a slot get a row?"
+          },
+          {
+           "v": 5,
+           "say": "With ON: is there one row for each act, or one for each slot?"
+          },
+          {
+           "v": 4,
+           "say": "With ON: is there one row for each act, or one for each slot?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "rows without ON",
+         "a": 50,
+         "t": [
+          {
+           "v": 10,
+           "say": "Without ON: what tells the database which act fits a slot?"
+          },
+          {
+           "v": 15,
+           "say": "Without ON: how many acts stand beside the first slot? And beside the second?"
+          },
+          {
+           "v": 40,
+           "say": "Without ON: nothing keeps the choir out."
+          },
+          {
+           "v": 25,
+           "say": "Without ON: how many slots are there, in both halves of the table?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A3.3.2"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Each slot finds its one act: 10 rows. Without ON, each of the 10 slots stands beside each of the 5 acts: 10 × 5 = 50."
+    },
+    {
+     "say": "No row for Nobody’s Choir",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the reason",
+         "o": [
+          "JOIN shows one act for each place, and the places are all taken",
+          "an act without a slot has NULL for its number",
+          "no slot has the number of the choir",
+          "the choir stands last in Act, so its turn never comes"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Place 1 has four slots this evening. Does JOIN show one of them, or all?"
+          },
+          {
+           "v": 1,
+           "say": "Look at Act. Which number does the choir have?"
+          },
+          {
+           "v": 3,
+           "say": "Would the choir get a row if it stood first?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.3.2"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "JOIN keeps only the pairs that fit."
+    }
+   ]
+  },
+  {
+   "q": 5,
+   "form": "Exam style",
+   "marks": 8,
+   "page": 7,
+   "from": [
+    "A3.3.2",
+    "A3.3.3"
+   ],
+   "parts": [
+    {
+     "say": "Who makes music at 19:00 or later?",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "buskers",
+         "kind": "query",
+         "lines": [
+          "SELECT DISTINCT Act.stage_name",
+          "FROM Act JOIN Slot ON Act.act_id = Slot.act_id",
+          "WHERE Act.kind = 'music' AND Slot.hour >= 19",
+          "ORDER BY Act.stage_name;"
+         ],
+         "order": [
+          0
+         ],
+         "bad": [
+          [
+           "SELECT Act.stage_name FROM Act JOIN Slot ON Act.act_id = Slot.act_id WHERE Act.kind = 'music' AND Slot.hour >= 19 ORDER BY Act.stage_name",
+           "extra",
+           "Each name should come once."
+          ],
+          [
+           "SELECT DISTINCT Act.stage_name FROM Act JOIN Slot ON Act.act_id = Slot.act_id WHERE Act.kind = 'music' AND Slot.hour > 19 ORDER BY Act.stage_name",
+           "second",
+           "At 19:00 or later: does your query take in 19?"
+          ],
+          [
+           "SELECT DISTINCT Act.stage_name FROM Act JOIN Slot ON Act.act_id = Slot.act_id WHERE Act.kind = 'music' ORDER BY Act.stage_name",
+           "second",
+           "At 19:00 or later: where does your query say that?"
+          ],
+          [
+           "SELECT DISTINCT Act.stage_name FROM Act JOIN Slot ON Act.act_id = Slot.act_id WHERE Slot.hour >= 19 ORDER BY Act.stage_name",
+           "extra",
+           "Which kind of act does the question ask for?"
+          ],
+          [
+           "SELECT DISTINCT Act.stage_name FROM Act JOIN Slot ON Act.act_id = Slot.act_id WHERE Act.kind = 'music' OR Slot.hour >= 19 ORDER BY Act.stage_name",
+           "extra",
+           "Must one of the two be true for an act, or both?"
+          ],
+          [
+           "SELECT DISTINCT Act.stage_name FROM Act JOIN Slot ON Act.act_id = Slot.act_id WHERE Act.kind = 'music' AND Slot.hour >= 19",
+           "order"
+          ],
+          [
+           "SELECT DISTINCT Act.stage_name FROM Act WHERE Act.kind = 'music' ORDER BY Act.stage_name",
+           "extra",
+           "Does every act of this kind play? Where do the hours stand?"
+          ]
+         ]
+        }
+       ],
+       "pt": "`SELECT DISTINCT Act.stage_name` Each name comes once. `GROUP BY Act.stage_name` does it as well.",
+       "by": 0,
+       "src": [
+        "A3.3.2"
+       ]
+      },
+      {
+       "pt": "`FROM Act JOIN Slot ON Act.act_id = Slot.act_id` The kind stands in one table, and the hour in the other.",
+       "by": 0,
+       "src": [
+        "A3.3.2"
+       ]
+      },
+      {
+       "pt": "`WHERE Act.kind = 'music' AND Slot.hour >= 19` Both conditions, and 19 is taken in.",
+       "by": 0,
+       "src": [
+        "A3.3.2"
+       ]
+      },
+      {
+       "pt": "`ORDER BY Act.stage_name` The order of the alphabet.",
+       "by": 0,
+       "src": [
+        "A3.3.2"
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "An index on act_id in Slot",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**What gets faster.** The database finds the slots of one act without reading the whole table.",
+       "src": [
+        "A3.3.3"
+       ]
+      },
+      {
+       "pt": "**How often that counts.** The helpers ask for that all day long. A join with Act gains too.",
+       "src": [
+        "A3.3.3"
+       ]
+      },
+      {
+       "pt": "**What it costs.** Every new slot must be written into the index as well, and most of them come in one hour.",
+       "src": [
+        "A3.3.3"
+       ]
+      },
+      {
+       "pt": "**A judgement that follows from these points.** One that works: make it, because people look things up all day and book twice a month, and measure the hour of the bookings.",
+       "src": [
+        "A3.3.3"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "A good answer may also say that nobody notices an index on ten rows, and everybody does after a year of slots."
+    }
+   ]
+  },
+  {
+   "q": 6,
+   "form": "Compare",
+   "marks": 4,
+   "page": 7,
+   "from": [
+    "A3.3.2",
+    "A3.3.4"
+   ],
+   "parts": [
+    {
+     "say": "What the columns say",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Bubble Bureau: COUNT(watched)",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Bubble Bureau, COUNT(watched): is the cell with the 0 empty?"
+          },
+          {
+           "v": 120,
+           "say": "Bubble Bureau, COUNT(watched): that adds the numbers. What does COUNT do?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "Bubble Bureau: AVG(watched)",
+         "a": 40,
+         "t": [
+          {
+           "v": 60,
+           "say": "Bubble Bureau, AVG(watched): how many numbers stand in the column?"
+          },
+          {
+           "v": 120,
+           "say": "Bubble Bureau, AVG(watched): that is the sum. What comes next?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A3.3.2",
+        "A3.3.4"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "The Left Shoes: COUNT(*)",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "The Left Shoes, COUNT(*): does the star look into a column?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "The Left Shoes: COUNT(watched)",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "The Left Shoes, COUNT(watched): how many cells of this column hold a number?"
+          },
+          {
+           "v": 120,
+           "say": "The Left Shoes, COUNT(watched): that adds the numbers. What does COUNT do?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "The Left Shoes: AVG(watched)",
+         "a": 60,
+         "t": [
+          {
+           "v": 40,
+           "say": "The Left Shoes, AVG(watched): how many numbers stand in the column?"
+          },
+          {
+           "v": 120,
+           "say": "The Left Shoes, AVG(watched): that is the sum. What comes next?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A3.3.2",
+        "A3.3.4"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "cols": [
+          {
+           "id": "stage_name"
+          },
+          {
+           "id": "COUNT(*)"
+          },
+          {
+           "id": "COUNT(watched)"
+          },
+          {
+           "id": "AVG(watched)"
+          }
+         ],
+         "rows": [
+          [
+           "Bubble Bureau",
+           3,
+           3,
+           40
+          ],
+          [
+           "The Left Shoes",
+           3,
+           2,
+           60
+          ]
+         ],
+         "p": "table",
+         "cap": "One line for each act"
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for each act."
+    },
+    {
+     "say": "A 0, and a rule for all acts",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**AVG leaves NULL out.** It does not add it, and it does not count it.",
+       "f": [
+        {
+         "k": "num",
+         "l": "their average with a 0 in place of NULL",
+         "a": 40,
+         "t": [
+          {
+           "v": 60,
+           "say": "With a 0 in the cell, by how many does AVG divide?"
+          },
+          {
+           "v": 120,
+           "say": "That is the sum. What comes next?"
+          },
+          {
+           "v": 30,
+           "say": "The Left Shoes write 60, 60 and 0. How many numbers is that?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A3.3.4"
+       ]
+      },
+      {
+       "pt": "**A rule that tells 0 from “nobody has counted”.** One that works: write 0 if nobody watched, and leave the cell empty only if nobody has counted.",
+       "src": [
+        "A3.3.4"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "“Always write 0” is not fair to an act that forgot to count."
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 7,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 7,
+   "from": [
+    "A3.3.5",
+    "A3.3.6"
+   ],
+   "parts": [
+    {
+     "say": "Line 3 is turned down",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the reason",
+         "o": [
+          "the choir has no hours left, because line 1 has taken the last one",
+          "act 15 has no slot yet, and a foreign key needs one that is there",
+          "place 2 has an act at 21:00, and the two are the primary key",
+          "the values need the names of their columns in front of them"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The choir may book 3 hours this week. Does line 1 take them all?"
+          },
+          {
+           "v": 1,
+           "say": "Where does this foreign key look, and is act 15 there?"
+          },
+          {
+           "v": 3,
+           "say": "Slot has three columns, and here are three values in the same order."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.3.6"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Kopi and Saw have booked this hour a moment before."
+    },
+    {
+     "say": "The hours that are left",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "without a transaction",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Without a transaction: line 1 has run. Who takes it back?"
+          },
+          {
+           "v": 1,
+           "say": "Without a transaction: how many hours does line 1 take?"
+          },
+          {
+           "v": 0,
+           "say": "Without a transaction: how many hours does line 1 take?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "with a transaction, after ROLLBACK",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "With a transaction: how far back does ROLLBACK go?"
+          },
+          {
+           "v": 4,
+           "say": "With a transaction: does ROLLBACK give more than there was?"
+          },
+          {
+           "v": 1,
+           "say": "With a transaction: how far back does ROLLBACK go?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A3.3.6"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Without a transaction, line 1 has counted down to 2, and nothing brings the hour back. ROLLBACK takes line 1 back as well."
+    },
+    {
+     "say": "The board at the underpass",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "who keeps it up to date, and how",
+         "o": [
+          "a helper, who types each new slot into the view as well",
+          "the database: it copies each new slot into the rows of the view",
+          "the database: it asks Slot each time somebody looks",
+          "nobody: it shows the evening as it was when the view was made"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What does CREATE VIEW keep, rows or a query?"
+          },
+          {
+           "v": 1,
+           "say": "What does CREATE VIEW keep, rows or a query?"
+          },
+          {
+           "v": 3,
+           "say": "What does CREATE VIEW keep, rows or a query?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.3.5"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "A view keeps no rows, so there is nothing to type in."
+    }
+   ],
+   "hl": true
+  }
+ ]
+}

@@ -1,0 +1,1763 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A3.2.3",
+ "door": "A3-0203",
+ "block": "A3",
+ "floor": 2,
+ "flat": 3,
+ "title": "Data types",
+ "level": "SL and HL",
+ "pages": 4,
+ "at": [
+  14,
+  17
+ ],
+ "goals": [
+  "say whether a column keeps, changes or refuses a value",
+  "choose a type and justify it by a value",
+  "tell exact numbers from nearly right ones, and a day from its text",
+  "explain why a key and its foreign key need the same type"
+ ],
+ "can": [
+  "kept, changed or refused?",
+  "choose a type, say why",
+  "say when FLOAT will not do",
+  "give both keys one type"
+ ],
+ "marks": {
+  "stairs": 31,
+  "doors": 8,
+  "letters": 3,
+  "flat": 42
+ },
+ "next": "A3.2.4",
+ "agak": [
+  {
+   "say": "After you have typed 007",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "text",
+       "l": "the cell holds",
+       "a": [
+        "7"
+       ],
+       "d": "7",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "Row 1 of the worked example: an INT keeps the number and drops the zeros in front."
+  },
+  {
+   "say": "What happens to gd",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "gd",
+       "o": [
+        "stands there as gd",
+        "turns into good",
+        "is refused"
+       ],
+       "a": [
+        2
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "Row 4: the column has a list of three words, and gd is not one of them."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Two more values",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "text",
+       "l": "019 in the INT",
+       "a": [
+        "19"
+       ],
+       "d": "19",
+       "t": [
+        {
+         "v": "019",
+         "say": "The first cell: what became of 007 in row 1?"
+        },
+        {
+         "v": "nothing",
+         "say": "The first cell: is 019 a whole number?"
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "l": "worn in the ENUM",
+       "a": [
+        "worn"
+       ],
+       "d": "worn",
+       "t": [
+        {
+         "v": "nothing",
+         "say": "The second cell: is worn one of the three words?"
+        },
+        {
+         "v": "refused",
+         "say": "The second cell: is worn one of the three words?"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 15,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The eight titles",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "CHAR(30)",
+         "a": 240,
+         "t": [
+          {
+           "v": 30,
+           "say": "CHAR(30): that is one title."
+          },
+          {
+           "v": 105,
+           "say": "CHAR(30): does a short title take less room there?"
+          },
+          {
+           "v": 248,
+           "say": "CHAR(30): the length is noted only where it differs from title to title."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "VARCHAR(30)",
+         "a": 113,
+         "t": [
+          {
+           "v": 105,
+           "say": "VARCHAR(30): what does each title need besides its letters?"
+          },
+          {
+           "v": 106,
+           "say": "VARCHAR(30): how many titles have a length to note?"
+          },
+          {
+           "v": 240,
+           "say": "VARCHAR(30): it takes only what it needs."
+          },
+          {
+           "v": 248,
+           "say": "VARCHAR(30): it takes only what it needs."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "CHAR: 8 × 30. VARCHAR: 105 letters and spaces, and 8 lengths."
+    },
+    {
+     "say": "The eight card numbers",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "CHAR(3)",
+         "a": 24,
+         "t": [
+          {
+           "v": 3,
+           "say": "CHAR(3): that is one number. How many cards are there?"
+          },
+          {
+           "v": 32,
+           "say": "CHAR(3): is there a length to note?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "VARCHAR(3)",
+         "a": 32,
+         "t": [
+          {
+           "v": 4,
+           "say": "VARCHAR(3): that is one number. How many cards are there?"
+          },
+          {
+           "v": 24,
+           "say": "VARCHAR(3): what does each value need besides its digits?"
+          },
+          {
+           "v": 25,
+           "say": "VARCHAR(3): how many lengths are noted?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "CHAR: 8 × 3. VARCHAR: 8 × 4, because each length is noted although it is always 3."
+    },
+    {
+     "say": "When CHAR is better",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "CHAR is better",
+         "o": [
+          "for short texts",
+          "for texts of one length",
+          "for texts made of digits",
+          "for long texts"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Good and ok are both short. Would CHAR save room there?"
+          },
+          {
+           "v": 2,
+           "say": "The digits are not the reason. What is the same for all card numbers?"
+          },
+          {
+           "v": 3,
+           "say": "What does CHAR do with a long column in which most texts are short?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Then no place stays empty, and no length has to be noted."
+    }
+   ],
+   "tag": "fixed or flexible length",
+   "keeps": "eight texts"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 15,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Copies that come back",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "copies",
+         "a": 2,
+         "t": [
+          {
+           "v": 6,
+           "say": "The laptop compares the texts. Is gd the same text as good?"
+          },
+          {
+           "v": 3,
+           "say": "Is good! the same text as good?"
+          },
+          {
+           "v": 4,
+           "say": "Those are the ones that do not come back."
+          },
+          {
+           "v": 5,
+           "say": "The laptop compares the texts. Is ok the same text as good?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Only two rows hold exactly the text that you asked for. The other four are good copies too, and nobody finds them.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The type that refuses every slip",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the type",
+         "o": [
+          "CHAR(4)",
+          "ENUM",
+          "TEXT",
+          "VARCHAR(4)"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "It stops good!, which is too long. What does it do with ok?"
+          },
+          {
+           "v": 2,
+           "say": "Does TEXT refuse anything?"
+          },
+          {
+           "v": 3,
+           "say": "It stops good!, which is too long. What does it do with gd?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "With the words new, good and worn. Everything else is refused, with a message.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Who notices a slip",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The person who types**, at once, while the copy still lies there. Before, somebody with a wrong count found out much later, or nobody did."
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "a free text",
+   "keeps": "one column",
+   "bug": true
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 15,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "A copy with two words",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the right type",
+         "o": [
+          "BOOL",
+          "CHAR(20)",
+          "SET",
+          "TEXT"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many things can one cell with yes or no tell?"
+          },
+          {
+           "v": 1,
+           "say": "Would it refuse a word that is not on the list?"
+          },
+          {
+           "v": 3,
+           "say": "Would it refuse a word that is not on the list?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Why an ENUM is not enough.** It holds one of its words, and a copy can need two of them, or all three."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "How many values",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "with three words",
+         "a": 8,
+         "t": [
+          {
+           "v": 3,
+           "say": "Three words: a cell may hold two of them at once."
+          },
+          {
+           "v": 7,
+           "say": "Three words: count the empty cell too."
+          },
+          {
+           "v": 4,
+           "say": "Three words: a cell may hold two of them at once."
+          },
+          {
+           "v": 6,
+           "say": "Three words: signed with bent is the same as bent with signed."
+          },
+          {
+           "v": 15,
+           "say": "Three words: signed with bent is the same as bent with signed."
+          },
+          {
+           "v": 16,
+           "say": "Three words: that is for four words."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "with a fourth word",
+         "a": 16,
+         "t": [
+          {
+           "v": 4,
+           "say": "Four words: a cell may hold two of them at once."
+          },
+          {
+           "v": 9,
+           "say": "Four words: the new word can stand beside each of the others."
+          },
+          {
+           "v": 12,
+           "say": "Four words: with cut or without cut, how many cells is that?"
+          },
+          {
+           "v": 15,
+           "say": "Four words: count the empty cell too."
+          },
+          {
+           "v": 64,
+           "say": "Four words: each word is there or not."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "p",
+       "x": "With three words: (empty) · signed · bent · stamped · signed + bent · signed + stamped · bent + stamped · signed + bent + stamped."
+      }
+     ],
+     "why": "Each word is there or not: 2 × 2 × 2. A fourth word doubles that."
+    }
+   ],
+   "tag": "more than one word at once",
+   "keeps": "words from a list"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 15,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Six Saturdays as texts",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "first comes",
+         "o": [
+          "6/3",
+          "13/3",
+          "20/3",
+          "27/3",
+          "3/4",
+          "10/4"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "First: the laptop looks at the first sign. Which is the smallest?"
+          },
+          {
+           "v": 1,
+           "say": "First: two of the texts begin with 1. Look at their second sign."
+          },
+          {
+           "v": 4,
+           "say": "First: the laptop looks at the first sign. Which is the smallest?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "last comes",
+         "o": [
+          "6/3",
+          "13/3",
+          "20/3",
+          "27/3",
+          "3/4",
+          "10/4"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 5,
+           "say": "Last: the laptop looks at the first sign. Which is the greatest?"
+          },
+          {
+           "v": 3,
+           "say": "Last: the laptop looks at the first sign only, and not at 27 as a number."
+          },
+          {
+           "v": 4,
+           "say": "Last: the laptop looks at the first sign. Which is the greatest?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The laptop compares texts **sign by sign, from the left**: 1 comes before 2, 3 and 6. It does not know that these are days."
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "as texts",
+        "as dates"
+       ],
+       "rows": [
+        [
+         "1",
+         "10/4",
+         "6/3"
+        ],
+        [
+         "2",
+         "13/3",
+         "13/3"
+        ],
+        [
+         "3",
+         "20/3",
+         "20/3"
+        ],
+        [
+         "4",
+         "27/3",
+         "27/3"
+        ],
+        [
+         "5",
+         "3/4",
+         "3/4"
+        ],
+        [
+         "6",
+         "6/3",
+         "10/4"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "From 6/3 to 3/4",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "days",
+         "a": 28,
+         "t": [
+          {
+           "v": 4,
+           "say": "That is the number of weeks."
+          },
+          {
+           "v": 27,
+           "say": "From one Saturday to the next it is 7 days."
+          },
+          {
+           "v": 29,
+           "say": "From one Saturday to the next it is 7 days."
+          },
+          {
+           "v": 30,
+           "say": "March has 31 days."
+          },
+          {
+           "v": 35,
+           "say": "How many weeks are there between the two Saturdays?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Four weeks. With texts nobody can subtract one day from another."
+    }
+   ],
+   "tag": "days as texts",
+   "keeps": "six days"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 15,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Four columns of digits",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "print_run",
+         "o": [
+          "INT",
+          "CHAR(3)",
+          "TIME"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The prints: what happens to them tomorrow? Can you do that with texts?"
+          },
+          {
+           "v": 2,
+           "say": "The prints: are they times of the day?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "copy_id",
+         "o": [
+          "INT",
+          "CHAR(3)",
+          "TIME"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The copies: how does the laptop find the next number?"
+          },
+          {
+           "v": 2,
+           "say": "The copies: are they times of the day?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "block",
+         "o": [
+          "INT",
+          "CHAR(3)",
+          "TIME"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The block: does 26A fit into whole numbers?"
+          },
+          {
+           "v": 2,
+           "say": "The block: is it a time of the day?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "closes",
+         "o": [
+          "INT",
+          "CHAR(3)",
+          "TIME"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The end of a Saturday: what is 1750 plus 20, and is that a time?"
+          },
+          {
+           "v": 1,
+           "say": "The end of a Saturday: how many digits does it have? And can you add minutes to a text?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Counts are added up, and the next number is one more. 26A has a letter. As a number, 20 more than 1750 is 1770, and there is no such time.",
+     "rule": "One mark for print_run and copy_id, and one for block and closes.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "A foreign key that is refused",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "In Card the gecko is **007**, and in Copy it would be **7**. The two would never meet. MySQL says so at once, and not after a hundred copies."
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "digits, and what they are for",
+   "keeps": "columns of digits"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 16,
+   "can": [
+    0,
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Both together",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A FLOAT keeps 0.10 and 0.20 **only nearly**, and the sum shows it.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the plan",
+         "o": [
+          "A, FLOAT",
+          "B, DECIMAL(6,2)",
+          "C, INT"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "How many digits after the point does this type show?"
+          },
+          {
+           "v": 2,
+           "say": "Can a whole number of cents have a point?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The exact plans",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "exact are",
+         "o": [
+          "A and B",
+          "A and C",
+          "B and C",
+          "only B",
+          "only C"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Look again at the sum in (a)."
+          },
+          {
+           "v": 1,
+           "say": "Look again at the sum in (a)."
+          },
+          {
+           "v": 3,
+           "say": "How many cents is one sticker? Is that a whole number?"
+          },
+          {
+           "v": 4,
+           "say": "Two digits after the point: is there room for 0.10?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "B keeps two digits after the point, and C counts whole cents.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "A name for plan C",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a name that tells",
+         "o": [
+          "price",
+          "price_exact",
+          "price_in_cents",
+          "price_whole_number"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What would somebody think who finds 20 in this column?"
+          },
+          {
+           "v": 1,
+           "say": "Exact in what, cents or dollars?"
+          },
+          {
+           "v": 3,
+           "say": "This says the type again. What does the number count?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Any name that says cents is right. The type took 15,500 without a word, because it is a good whole number.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The highest price of plan B",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "dollars",
+         "a": 9999.99,
+         "d": "9,999.99",
+         "t": [
+          {
+           "v": 999999,
+           "say": "Two of the six digits stand after the point."
+          },
+          {
+           "v": 999999.99,
+           "say": "Six digits in all, also those after the point."
+          },
+          {
+           "v": 9999,
+           "say": "And the cents?"
+          },
+          {
+           "v": 99.99,
+           "say": "Six digits in all: how many stand before the point?"
+          },
+          {
+           "v": 999.99,
+           "say": "Six digits in all: how many stand before the point?"
+          },
+          {
+           "v": 10000,
+           "say": "How many digits does this need before the point?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "Six digits, two of them after the point, so four before it.",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "exact, or nearly",
+   "keeps": "two prices"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Compare",
+   "marks": 4,
+   "page": 16,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The second birth",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the clock showed",
+         "a": [
+          "1:10",
+          "1:10am",
+          "1:10a.m.",
+          "1.10",
+          "1.10am",
+          "1.10a.m.",
+          "01:10",
+          "01:10am",
+          "01:10a.m.",
+          "01.10",
+          "01.10am",
+          "01.10a.m.",
+          "0110",
+          "0110am",
+          "0110a.m."
+         ],
+         "d": "01:10",
+         "t": [
+          {
+           "v": "2:10",
+           "say": "What happened to the clock at 02:00?"
+          },
+          {
+           "v": "2:10am",
+           "say": "What happened to the clock at 02:00?"
+          },
+          {
+           "v": "2:10a.m.",
+           "say": "What happened to the clock at 02:00?"
+          },
+          {
+           "v": "2.10",
+           "say": "What happened to the clock at 02:00?"
+          },
+          {
+           "v": "2.10am",
+           "say": "What happened to the clock at 02:00?"
+          },
+          {
+           "v": "3:10",
+           "say": "Did the clock go back or forward?"
+          },
+          {
+           "v": "3:10am",
+           "say": "Did the clock go back or forward?"
+          },
+          {
+           "v": "3:10a.m.",
+           "say": "Did the clock go back or forward?"
+          },
+          {
+           "v": "3.10",
+           "say": "Did the clock go back or forward?"
+          },
+          {
+           "v": "3.10am",
+           "say": "Did the clock go back or forward?"
+          },
+          {
+           "v": "0:10",
+           "say": "By how much did the clock go back, and how many times?"
+          },
+          {
+           "v": "0:10am",
+           "say": "By how much did the clock go back, and how many times?"
+          },
+          {
+           "v": "0:10a.m.",
+           "say": "By how much did the clock go back, and how many times?"
+          },
+          {
+           "v": "0.10",
+           "say": "By how much did the clock go back, and how many times?"
+          },
+          {
+           "v": "0.10am",
+           "say": "By how much did the clock go back, and how many times?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "31 minutes after 01:39 would be 02:10, and the clock had gone back by an hour.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "In a DATETIME",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "looks older",
+         "o": [
+          "the first",
+          "the second"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Older: which of the two times comes first on a clock?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "by how many minutes",
+         "a": 29,
+         "t": [
+          {
+           "v": 31,
+           "say": "Minutes: that is the truth. What do the two times on the wall say?"
+          },
+          {
+           "v": 60,
+           "say": "Minutes: that is how far the clock went back."
+          },
+          {
+           "v": 71,
+           "say": "Minutes: how far apart are the two times on the wall?"
+          },
+          {
+           "v": 91,
+           "say": "Minutes: how far apart are the two times on the wall?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "01:10 comes before 01:39. In truth the second twin is 31 minutes younger.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "In world time",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the second twin",
+         "a": [
+          "6:10",
+          "6:10am",
+          "6:10a.m.",
+          "6.10",
+          "6.10am",
+          "6.10a.m.",
+          "06:10",
+          "06:10am",
+          "06:10a.m.",
+          "06.10",
+          "06.10am",
+          "06.10a.m.",
+          "0610",
+          "0610am",
+          "0610a.m."
+         ],
+         "d": "06:10",
+         "t": [
+          {
+           "v": "5:10",
+           "say": "World time does not go back."
+          },
+          {
+           "v": "5:10am",
+           "say": "World time does not go back."
+          },
+          {
+           "v": "5:10a.m.",
+           "say": "World time does not go back."
+          },
+          {
+           "v": "5.10",
+           "say": "World time does not go back."
+          },
+          {
+           "v": "5.10am",
+           "say": "World time does not go back."
+          },
+          {
+           "v": "7:10",
+           "say": "How many minutes lie between the two births?"
+          },
+          {
+           "v": "7:10am",
+           "say": "How many minutes lie between the two births?"
+          },
+          {
+           "v": "7:10a.m.",
+           "say": "How many minutes lie between the two births?"
+          },
+          {
+           "v": "7.10",
+           "say": "How many minutes lie between the two births?"
+          },
+          {
+           "v": "7.10am",
+           "say": "How many minutes lie between the two births?"
+          },
+          {
+           "v": "01:10",
+           "say": "That is the clock on the wall."
+          },
+          {
+           "v": "1:10",
+           "say": "That is the clock on the wall."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "05:39 and 31 minutes. In world time both births stand in their true order.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The concert",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Everybody means **20:00 on that wall**, whatever happens to the clocks until then.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the type",
+         "o": [
+          "DATETIME",
+          "TIMESTAMP"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What do the people in the hall look at: world time, or the clock on the wall?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "a clock that goes back",
+   "keeps": "a day and a time"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 8,
+   "page": 16,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Three types",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the day",
+         "o": [
+          "BOOL",
+          "CHAR(4)",
+          "DATE",
+          "ENUM",
+          "FLOAT",
+          "INT",
+          "TEXT",
+          "TIME",
+          "VARCHAR(6)"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 7,
+           "say": "The day: is the time of the day asked for?"
+          },
+          {
+           "v": 5,
+           "say": "The day: would it refuse 30 February?"
+          },
+          {
+           "v": 1,
+           "say": "The day: would it refuse 30 February?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the result",
+         "o": [
+          "BOOL",
+          "CHAR(4)",
+          "DATE",
+          "ENUM",
+          "FLOAT",
+          "INT",
+          "TEXT",
+          "TIME",
+          "VARCHAR(6)"
+         ],
+         "a": [
+          3,
+          8
+         ],
+         "t": [
+          {
+           "v": 6,
+           "say": "The result: three words are possible. Does it need whole pages?"
+          },
+          {
+           "v": 0,
+           "say": "The result: how many different results are there?"
+          },
+          {
+           "v": 1,
+           "say": "The result: does the longest of the three words fit?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the report",
+         "o": [
+          "BOOL",
+          "CHAR(4)",
+          "DATE",
+          "ENUM",
+          "FLOAT",
+          "INT",
+          "TEXT",
+          "TIME",
+          "VARCHAR(6)"
+         ],
+         "a": [
+          6
+         ],
+         "t": [
+          {
+           "v": 8,
+           "say": "The report: how many letters are there on two pages?"
+          },
+          {
+           "v": 1,
+           "say": "The report: how many letters are there on two pages?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "In full the type of the result is ENUM('safe', 'watch', 'closed'). A VARCHAR with its length is right too, and only the ENUM refuses a fourth word.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The code as an INT",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "0147 becomes **147**: the zero in front is lost."
+      },
+      {
+       "pt": "So the code is not the one on the bridge any more, and it does not match the code in **the other table**."
+      }
+     ],
+     "p": "b",
+     "can": [
+      0,
+      3
+     ]
+    },
+    {
+     "say": "4.60 in an INT",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the table holds",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "Does MySQL cut off what stands after the point, or does it round?"
+          },
+          {
+           "v": 4.6,
+           "say": "Can an INT hold a point?"
+          },
+          {
+           "v": 460,
+           "say": "The height was typed in metres."
+          },
+          {
+           "v": 4.5,
+           "say": "Can an INT hold a point?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The number was **rounded up**, and nobody got a message."
+      },
+      {
+       "pt": "The table now promises **more room than there is**. A lorry of 4.80 m is sent under a bridge of 4.60 m."
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 17,
+   "parts": [
+    {
+     "say": "A limit of 16 bits",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the smaller number",
+         "a": 32767,
+         "t": [
+          {
+           "v": 32766,
+           "say": "The smaller one: which is the last number that fits?"
+          },
+          {
+           "v": 32768,
+           "say": "The smaller one: does it fit?"
+          },
+          {
+           "v": 0,
+           "say": "The smaller one: a limit is tested right beside it."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the larger number",
+         "a": 32768,
+         "t": [
+          {
+           "v": 32767,
+           "say": "The larger one: this one still fits."
+          },
+          {
+           "v": 32769,
+           "say": "The larger one: which is the first number that does not fit?"
+          },
+          {
+           "v": 65536,
+           "say": "The larger one: a limit is tested right beside it."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**It is refused**, and a person who can do something gets a message. The rest goes on."
+      },
+      {
+       "pt": "With **the worst month** that anybody can think of, with many more changes than ever before."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 4,
+   "form": "Translate",
+   "marks": 2,
+   "page": 17,
+   "parts": [
+    {
+     "say": "A message for a new helper",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What has happened.** The word is longer than this box allows. Nothing was saved."
+      },
+      {
+       "pt": "**A better message** says what is allowed and what to do. Please choose new, good or worn. Nothing has been saved yet."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 17,
+   "parts": [
+    {
+     "say": "One name, two boxes",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the type that refuses it",
+         "o": [
+          "CHAR(30)",
+          "TEXT",
+          "VARCHAR(30)",
+          "none"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "People with one name type something into the second box. Is it too long for this type?"
+          },
+          {
+           "v": 1,
+           "say": "People with one name type something into the second box. Is it too long for this type?"
+          },
+          {
+           "v": 2,
+           "say": "People with one name type something into the second box. Is it too long for this type?"
+          }
+         ]
+        }
+       ],
+       "why": "All of it is text, and the table takes it."
+      },
+      {
+       "pt": "**What people type.** A full stop, a dash, or the same name twice."
+      },
+      {
+       "pt": "**Better columns.** One column for the full name, and if the form needs it, one for “What shall we call you?”."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "Text takes everything, so text is safe.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Text takes what is wrong too, such as 30 February, and the laptop cannot add it up or count its days."
+    }
+   ]
+  },
+  {
+   "say": "The table took it, so it is right.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A type looks at the form only: 999 is a fine CHAR(3), and there is no card 999."
+    }
+   ]
+  },
+  {
+   "say": "With more digits, FLOAT becomes exact.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It gets nearer, and most of these numbers still do not fit. For money take DECIMAL or whole cents."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.2.1",
+   "label": "Blk 1 #02-01 · Binary and hexadecimal: the secret number codes",
+   "marks": 2,
+   "page": 17,
+   "parts": [
+    {
+     "say": "The end of TIMESTAMP",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "2 to the power of",
+         "a": 31,
+         "t": [
+          {
+           "v": 30,
+           "say": "Each bit doubles the count. How many bits are there?"
+          },
+          {
+           "v": 32,
+           "say": "Each bit doubles the count. How many bits are there?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the year",
+         "a": 2038,
+         "t": [
+          {
+           "v": 68,
+           "say": "That is how many years it lasts. When did it begin?"
+          },
+          {
+           "v": 2037,
+           "say": "How much is left over after 67 years?"
+          },
+          {
+           "v": 2106,
+           "say": "That would be 32 bits."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "2³¹ is about 2,147 million. Divided by 31.56 million that is 68 years."
+    }
+   ]
+  },
+  {
+   "from": "B2.1.1",
+   "label": "Blk 5 #01-01 · Variables, data types and scope",
+   "marks": 1,
+   "page": 17,
+   "parts": [
+    {
+     "say": "There and back again",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "Python makes",
+         "a": [
+          "7",
+          "\"7\"",
+          "'7'"
+         ],
+         "d": "'7'",
+         "t": [
+          {
+           "v": "007",
+           "say": "int() makes a number of it first. What is left of the zeros?"
+          },
+          {
+           "v": "\"007\"",
+           "say": "int() makes a number of it first. What is left of the zeros?"
+          },
+          {
+           "v": "'007'",
+           "say": "int() makes a number of it first. What is left of the zeros?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "int() drops the zeros, and str() does not bring them back."
+    }
+   ]
+  }
+ ]
+}

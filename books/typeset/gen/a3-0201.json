@@ -1,0 +1,198 @@
+{
+ "organizer": {
+  "boxes": {
+   "Series": {
+    "at": [
+     0,
+     0
+    ]
+   },
+   "Card": {
+    "at": [
+     38,
+     0
+    ]
+   },
+   "Copy": {
+    "at": [
+     76,
+     0
+    ]
+   },
+   "Collector": {
+    "at": [
+     38,
+     21
+    ],
+    "w": 22
+   }
+  },
+  "links": [
+   {
+    "a": "Series",
+    "b": "Card",
+    "at-a": null,
+    "at-b": null,
+    "say": "has"
+   },
+   {
+    "a": "Card",
+    "b": "Copy",
+    "at-a": "bar",
+    "at-b": "foot",
+    "say": "has"
+   },
+   {
+    "a": "Collector",
+    "b": "Card",
+    "at-a": "foot",
+    "at-b": "foot",
+    "say": "wants"
+   },
+   {
+    "a": "Collector",
+    "b": "Copy",
+    "at-a": "bar",
+    "at-b": "foot",
+    "say": "owns",
+    "side-a": "right",
+    "side-b": "bottom"
+   }
+  ]
+ },
+ "yours": [
+  {
+   "name": "Series",
+   "cols": [
+    "_series",
+    "border"
+   ]
+  },
+  {
+   "name": "Card",
+   "cols": [
+    "_card_no",
+    "title",
+    "series*",
+    "print_run"
+   ]
+  },
+  {
+   "name": "Copy",
+   "cols": [
+    "_copy_id",
+    "card_no*",
+    "owner*",
+    "state"
+   ]
+  },
+  {
+   "name": "Collector",
+   "cols": [
+    "_collector_id",
+    "called",
+    "block"
+   ]
+  },
+  {
+   "name": "Want",
+   "cols": [
+    "_collector_id*",
+    "_card_no*"
+   ]
+  }
+ ],
+ "friend": {
+  "types": [
+   {
+    "column": "owner",
+    "type": "INT NOT NULL",
+    "says": "a whole number, never empty"
+   },
+   {
+    "column": "called",
+    "type": "VARCHAR(20) NOT NULL",
+    "says": "a text of at most 20 letters"
+   }
+  ],
+  "index": "owner"
+ },
+ "q1": {
+  "boxes": {
+   "Series": {
+    "at": [
+     0,
+     0
+    ]
+   },
+   "Card": {
+    "at": [
+     52,
+     0
+    ]
+   }
+  },
+  "links": [
+   {
+    "a": "Series",
+    "b": "Card",
+    "say": "has"
+   }
+  ],
+  "ask": [
+   "l1a",
+   "l1b"
+  ]
+ },
+ "text": {
+  "column": "series",
+  "type": "VARCHAR(10) NOT NULL",
+  "most": 10
+ },
+ "decided": [
+  "The friend adds an index on `state`.",
+  "The book also says since when somebody has a copy.",
+  "A copy may belong to two people together.",
+  "The book keeps the swaps as well."
+ ],
+ "note": {
+  "name": "Photo",
+  "lines": [
+   {
+    "code": "photo_id INT",
+    "says": "the primary key"
+   },
+   {
+    "code": "card_no CHAR(3) NOT NULL",
+    "says": "points at `Card`"
+   },
+   {
+    "code": "taken_on DATE NOT NULL",
+    "says": ""
+   },
+   {
+    "code": "",
+    "says": "an index on `taken_on`"
+   },
+   {
+    "code": "",
+    "says": "kept in a file of its own"
+   }
+  ]
+ },
+ "app": {
+  "table": "Debate",
+  "columns": [
+   "room",
+   "team",
+   "starts"
+  ]
+ },
+ "noon": [
+  "There is an index on `starts`.",
+  "`starts` is now called `starts_at`.",
+  "There is a new column `judge`.",
+  "The file of the table now lies on two disks.",
+  "`team` has moved out of `Debate`, into a table of its own."
+ ]
+}

@@ -2,7 +2,7 @@
     python3 books/tools/check-links.py
   in each PDF       a bookmark and a line of the cover for every unit and every problem set that blueprint/places.json puts there,
                     under its address and its title, on the page where it starts; a code to scan that opens its own page
-                    on the site; no other address on the web
+                    on the site; no other address on the web but that of a licence
   on the site       index.json names the file, its number of pages, its units and its problem sets, and the data of each of
                     them names the page where it starts
   on both           the date at the foot of the pages, on the cover and beside the link is the one in booklets/editions.json
@@ -17,6 +17,8 @@ from pypdf import PdfReader
 
 books = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://computing.sg/ibcs/books/'
+# the one address elsewhere: the licence of the six real lines in the problem set A3.2, which asks for this link
+LICENCE = {'https://data.gov.sg/open-data-licence': 'A3.2'}
 MONTHS = 'January February March April May June July August September October November December'.split()
 read = lambda path: json.loads((books / path).read_text(encoding='utf-8'))
 index = read('site/data/index.json')
@@ -128,7 +130,7 @@ def check(name):
         if uri is None:
             continue
         code = uri[len(SITE) + 3:] if uri.startswith(SITE + '?u=') else None
-        if uri == SITE:
+        if uri == SITE or starts.get(LICENCE.get(uri)) == n:
             continue
         if code not in starts:
             fault(file, 'page', n, 'opens', uri)

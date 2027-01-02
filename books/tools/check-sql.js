@@ -94,10 +94,11 @@ function run(blanks, fail) {
       const make = JUDGE.engine(SQL, database(b.f.db), b.f), w = b.want.sql || {}, order = b.want.order || null;
       if (JSON.stringify(order) !== JSON.stringify(b.f.order || null)) fail(b.at + ': the page asks for the order ' + JSON.stringify(b.f.order || null) + ', and the second answer for ' + JSON.stringify(order));
       for (const which of ['print', 'second']) {
-        const a = make(which), out = a.run(b.f.lines.join('\n')), rows = b.f.kind === 'query' ? out.filter(r => r.cols.length).pop().rows : (a.settle(), a.dump());
+        const a = make(which), out = a.run(b.f.lines.join('\n')), asked = b.f.kind === 'view' ? a.run(b.f.ask) : b.f.kind === 'query' ? out : null;   // a view is asked the page's question
+        const rows = asked ? asked.filter(r => r.cols.length).pop().rows : (a.settle(), a.dump());
         a.close();
         const eq = (x, y) => JSON.stringify(JUDGE.bag(x)) === JSON.stringify(JUDGE.bag(y || []));
-        const ok = b.f.kind === 'query' ? eq(rows, w[which]) && (!order || JSON.stringify(rows.map(r => order.map(i => r[i]))) === JSON.stringify(w[which].map(r => order.map(i => r[i])))) : w[which] && Object.keys(rows).every(t => eq(rows[t], w[which][t]));
+        const ok = asked ? eq(rows, w[which]) && (!order || JSON.stringify(rows.map(r => order.map(i => r[i]))) === JSON.stringify(w[which].map(r => order.map(i => r[i])))) : w[which] && Object.keys(rows).every(t => eq(rows[t], w[which][t]));
         if (!ok) fail(b.at + ': on the ' + (which === 'print' ? 'rows in the book' : 'second set of rows') + ' the model and the second answer differ: ' + JSON.stringify(rows).slice(0, 300) + ' and ' + JSON.stringify(w[which]).slice(0, 300));
       }
       count.again++;

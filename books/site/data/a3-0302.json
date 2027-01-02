@@ -1,0 +1,2801 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A3.3.2",
+ "door": "A3-0302",
+ "block": "A3",
+ "floor": 3,
+ "flat": 2,
+ "title": "Querying two tables",
+ "level": "SL and HL",
+ "pages": 6,
+ "at": [
+  8,
+  13
+ ],
+ "goals": [
+  "say which rows a query on two tables gives",
+  "write ON so that it says the right thing, and say what happens without it",
+  "choose rows with AND, OR, NOT, BETWEEN and LIKE",
+  "count heaps of rows with GROUP BY, and choose heaps with HAVING",
+  "turn the question of a person into a query on two tables"
+ ],
+ "can": [
+  "join two tables with ON",
+  "choose rows with WHERE",
+  "count heaps of rows",
+  "say what a list leaves out"
+ ],
+ "marks": {
+  "stairs": 56,
+  "doors": 7,
+  "letters": 3,
+  "flat": 66
+ },
+ "next": "A3.3.3",
+ "agak": [
+  {
+   "say": "Who has a gecko?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "rows",
+       "o": [
+        "4",
+        "3",
+        "1"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      },
+      {
+       "k": "num",
+       "l": "the Uncle from Blk 21 stands there",
+       "a": 2,
+       "u": "times",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "One row comes out for each copy that fits. Nobody puts the two rows of the Uncle together."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The Dragon playground",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "text",
+       "l": "in the quotes of line 4",
+       "a": [
+        "019"
+       ],
+       "d": "019",
+       "t": [
+        {
+         "v": "19",
+         "say": "Line 4: how does the table Card write this number?"
+        },
+        {
+         "v": "007",
+         "say": "Line 4: that is the gecko."
+        },
+        {
+         "v": "'019'",
+         "say": "The quotes stand there already."
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "called",
+       "o": [
+        "Uncle",
+        "Auntie",
+        "Kakak",
+        "Ah Boy",
+        "Paati"
+       ],
+       "a": [
+        1
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "The person: which number stands under owner in the row of copy 105?"
+        },
+        {
+         "v": 2,
+         "say": "The person: which number stands under owner in the row of copy 105?"
+        },
+        {
+         "v": 3,
+         "say": "The person: which number stands under owner in the row of copy 105?"
+        },
+        {
+         "v": 4,
+         "say": "The person: which number stands under owner in the row of copy 105?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "block",
+       "a": 23,
+       "t": [
+        {
+         "v": 21,
+         "say": "The block: look for the same number in the table Collector."
+        },
+        {
+         "v": 26,
+         "say": "The block: look for the same number in the table Collector."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Only line 4 changes: `WHERE Copy.card_no = '019';` One copy fits, number 105, and its owner is number 2."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 9,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Card 003",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the blocks, in any order",
+         "a": [
+          "21",
+          "23",
+          "23"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "21",
+            "23"
+           ],
+           "say": "A person with two copies that fit stands there twice. Have you written both rows?"
+          },
+          {
+           "v": [
+            "23",
+            "23"
+           ],
+           "say": "Three copies are of card 003. Who has the third?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the person from Blk 23",
+         "o": [
+          "Uncle",
+          "Auntie",
+          "Kakak",
+          "Ah Boy",
+          "Paati"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Two people live in Blk 23. Whose number stands beside the copies of card 003?"
+          },
+          {
+           "v": 2,
+           "say": "Two people live in Blk 23. Whose number stands beside the copies of card 003?"
+          },
+          {
+           "v": 3,
+           "say": "Two people live in Blk 23. Whose number stands beside the copies of card 003?"
+          },
+          {
+           "v": 4,
+           "say": "Two people live in Blk 23. Whose number stands beside the copies of card 003?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "cols": [
+          {
+           "id": "called"
+          },
+          {
+           "id": "block"
+          }
+         ],
+         "rows": [
+          [
+           "Auntie",
+           "23"
+          ],
+          [
+           "Auntie",
+           "23"
+          ],
+          [
+           "Kakak",
+           "21"
+          ]
+         ],
+         "keys": false,
+         "p": "table"
+        }
+       ]
+      }
+     ],
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The worn copies",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the blocks, in any order",
+         "a": [
+          "21",
+          "21",
+          "26"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "21",
+            "26"
+           ],
+           "say": "Three copies are worn. Do two of their owners live in one block?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the block of the Uncle",
+         "a": 21,
+         "t": [
+          {
+           "v": 23,
+           "say": "Two people are called Uncle. Which number stands beside copy 102?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "cols": [
+          {
+           "id": "called"
+          },
+          {
+           "id": "block"
+          }
+         ],
+         "rows": [
+          [
+           "Uncle",
+           "21"
+          ],
+          [
+           "Ah Boy",
+           "26"
+          ],
+          [
+           "Kakak",
+           "21"
+          ]
+         ],
+         "keys": false,
+         "p": "table"
+        }
+       ]
+      }
+     ],
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Blk 26",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "How many copies have an owner in Blk 26? Each of them gives a row."
+          },
+          {
+           "v": 3,
+           "say": "Which copies have the number of somebody in Blk 26 under owner?"
+          },
+          {
+           "v": 14,
+           "say": "That is before line 4 looks at them."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "called",
+         "o": [
+          "Uncle",
+          "Auntie",
+          "Kakak",
+          "Ah Boy",
+          "Paati"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Two people live in Blk 26. Which of their numbers stands under owner?"
+          },
+          {
+           "v": 1,
+           "say": "Two people live in Blk 26. Which of their numbers stands under owner?"
+          },
+          {
+           "v": 2,
+           "say": "Two people live in Blk 26. Which of their numbers stands under owner?"
+          },
+          {
+           "v": 4,
+           "say": "Two people live in Blk 26. Which of their numbers stands under owner?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "cols": [
+          {
+           "id": "called"
+          },
+          {
+           "id": "block"
+          }
+         ],
+         "rows": [
+          [
+           "Ah Boy",
+           "26"
+          ],
+          [
+           "Ah Boy",
+           "26"
+          ]
+         ],
+         "keys": false,
+         "p": "table"
+        }
+       ]
+      }
+     ],
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Two people in Blk 26",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Only Ah Boy. No copy has the number 6 under owner, so Paati has **no partner** in the JOIN.",
+       "f": [
+        {
+         "k": "num",
+         "l": "of the two",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Look for both of their numbers under owner."
+          },
+          {
+           "v": 0,
+           "say": "Look for both of their numbers under owner."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the last line of the query",
+   "keeps": "SELECT, FROM, JOIN and ON"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Predict",
+   "marks": 4,
+   "page": 9,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Copy beside Card",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "without ON",
+         "a": 112,
+         "t": [
+          {
+           "v": 14,
+           "say": "Without ON: who says that a copy meets its own card only?"
+          },
+          {
+           "v": 22,
+           "say": "Without ON: beside how many cards does copy 101 stand?"
+          },
+          {
+           "v": 8,
+           "say": "Without ON: that is for one copy. How many copies are there?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "with ON",
+         "a": 14,
+         "t": [
+          {
+           "v": 8,
+           "say": "With ON: may two copies stand beside the same card?"
+          },
+          {
+           "v": 112,
+           "say": "With ON: beside how many cards does copy 101 stand now?"
+          },
+          {
+           "v": 1,
+           "say": "With ON: that is for one copy. How many copies are there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "14 times 8 is 112. With ON each copy meets its own card, and no other."
+    },
+    {
+     "say": "The geckos without ON",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows",
+         "a": 24,
+         "t": [
+          {
+           "v": 4,
+           "say": "The rows: that is with ON. Beside how many people does each of the four geckos stand now?"
+          },
+          {
+           "v": 84,
+           "say": "The rows: line 4 is still there. How many copies are of card 007?"
+          },
+          {
+           "v": 10,
+           "say": "The rows: beside how many people does one gecko stand?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "say Paati",
+         "a": 4,
+         "t": [
+          {
+           "v": 0,
+           "say": "Paati: this time nothing asks who owns the copy."
+          },
+          {
+           "v": 1,
+           "say": "Paati: beside how many geckos does each person stand?"
+          },
+          {
+           "v": 14,
+           "say": "Paati: how many copies are left after line 4?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "4 geckos times 6 people. Each person stands beside each of the four."
+    },
+    {
+     "say": "Rows that are true",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "true",
+         "a": 4,
+         "t": [
+          {
+           "v": 24,
+           "say": "Is copy 101 a copy of everybody?"
+          },
+          {
+           "v": 1,
+           "say": "That is for one gecko. How many geckos are there?"
+          },
+          {
+           "v": 3,
+           "say": "Somebody has two geckos. Count copies, not people."
+          },
+          {
+           "v": 6,
+           "say": "That is the number of people. For each gecko, how many of them are its owner?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "One for each gecko: the row in which it stands beside its owner."
+    }
+   ],
+   "tag": "a query without ON",
+   "keeps": "the same tables"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 9,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Copies 111 and 112",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "they belong to",
+         "o": [
+          "Uncle",
+          "Auntie",
+          "Kakak",
+          "Ah Boy",
+          "Paati"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which number stands under owner in the rows of 111 and 112?"
+          },
+          {
+           "v": 1,
+           "say": "Which number stands under owner in the rows of 111 and 112?"
+          },
+          {
+           "v": 2,
+           "say": "Which number stands under owner in the rows of 111 and 112?"
+          },
+          {
+           "v": 4,
+           "say": "Which number stands under owner in the rows of 111 and 112?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The copies that should come out",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "copies",
+         "a": [
+          "106",
+          "107",
+          "114"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "111",
+            "112"
+           ],
+           "say": "Those came out already. Which card does Ah Boy want?"
+          },
+          {
+           "v": [
+            "106",
+            "107"
+           ],
+           "say": "Is that every copy of this card?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Ah Boy wants card 003. Copies 106 and 107 are Auntie’s, and 114 is Kakak’s."
+    },
+    {
+     "say": "Line 3 in words",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "… a copy that **this same person has**. The line compares a person with an owner, and no card with any other."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Line 3, mended",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "cards",
+         "kind": "query",
+         "lines": [
+          "SELECT Copy.copy_id, Copy.card_no, Copy.owner",
+          "FROM Want",
+          "JOIN Copy ON Want.card_no = Copy.card_no",
+          "WHERE Want.collector_id = 5;"
+         ],
+         "start": [
+          "SELECT Copy.copy_id, Copy.card_no, Copy.owner",
+          "FROM Want",
+          "JOIN Copy ON Want.collector_id = Copy.owner",
+          "WHERE Want.collector_id = 5;"
+         ],
+         "bad": [
+          [
+           "SELECT Copy.copy_id, Copy.card_no, Copy.owner\nFROM Want\nJOIN Copy\nWHERE Want.collector_id = 5;",
+           "extra",
+           "Every copy has come out. What tells the database which copy belongs to this wish?"
+          ],
+          [
+           "SELECT Copy.copy_id, Copy.card_no, Copy.owner\nFROM Want\nJOIN Copy ON Want.card_no = Copy.copy_id\nWHERE Want.collector_id = 5;",
+           "missing",
+           "Can the number of a card be the number of a copy?"
+          ],
+          [
+           "SELECT Copy.copy_id, Copy.card_no, Copy.owner\nFROM Want\nJOIN Copy ON Want.card_no = Copy.owner\nWHERE Want.collector_id = 5;",
+           "extra",
+           "Read line 3 aloud. Which two things does it compare?"
+          ]
+         ]
+        }
+       ],
+       "pt": "`ON Want.card_no = Copy.card_no` The two rows belong together when they name the same card.",
+       "by": 0
+      }
+     ],
+     "p": "d",
+     "why": "You still see whose copies they are: owner stands on line 1."
+    }
+   ],
+   "tag": "a question about a want",
+   "keeps": "two tables and one JOIN",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Compare",
+   "marks": 4,
+   "page": 10,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Three first lines",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "A",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "A: nothing here puts rows together. How many copies are of card 007?"
+          },
+          {
+           "v": 2,
+           "say": "A: which word would show rows that look the same once?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "B",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "B: what does the row of each of the three people look like now?"
+          },
+          {
+           "v": 4,
+           "say": "B: which rows look the same?"
+          },
+          {
+           "v": 1,
+           "say": "B: which two words stand in this list?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "C",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "C: two of the four rows are of one person."
+          },
+          {
+           "v": 2,
+           "say": "C: do the two Uncles have the same number?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "cols": [
+          {
+           "id": "A"
+          },
+          {
+           "id": "B"
+          },
+          {
+           "id": "C"
+          }
+         ],
+         "rows": [
+          [
+           "Uncle",
+           "Uncle",
+           "1 Uncle"
+          ],
+          [
+           "Uncle",
+           "Ah Boy",
+           "3 Uncle"
+          ],
+          [
+           "Uncle",
+           "",
+           "5 Ah Boy"
+          ],
+          [
+           "Ah Boy",
+           "",
+           ""
+          ]
+         ],
+         "keys": false,
+         "p": "table"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The chairs",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "No. **Three people** have a gecko. The rows of the two Uncles look the same in list B, so they share one, and one chair.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "enough",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many people have a gecko? Count them in the table Copy, by their numbers."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "one word more",
+   "keeps": "who has a gecko"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 10,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "What goes together first",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "first",
+         "o": [
+          "the OR",
+          "the AND"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Then every row would have to be new. Were the four geckos new?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What it looked for",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Any House gecko, or a Chapteh that is new.** The word new belongs to the Chapteh only."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "One pair of brackets",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "cards",
+         "kind": "query",
+         "lines": [
+          "SELECT Copy.copy_id, Card.title, Copy.state",
+          "FROM Copy",
+          "JOIN Card ON Copy.card_no = Card.card_no",
+          "WHERE (Card.title = 'House gecko' OR Card.title = 'Chapteh')",
+          "      AND Copy.state = 'new';"
+         ],
+         "start": [
+          "SELECT Copy.copy_id, Card.title, Copy.state",
+          "FROM Copy",
+          "JOIN Card ON Copy.card_no = Card.card_no",
+          "WHERE Card.title = 'House gecko' OR Card.title = 'Chapteh'",
+          "      AND Copy.state = 'new';"
+         ],
+         "bad": [
+          [
+           "SELECT Copy.copy_id, Card.title, Copy.state\nFROM Copy\nJOIN Card ON Copy.card_no = Card.card_no\nWHERE Card.title = 'House gecko' OR (Card.title = 'Chapteh'\nAND Copy.state = 'new');",
+           "extra",
+           "The brackets say what the database did already. Which two conditions does Nenek take together?"
+          ],
+          [
+           "SELECT Copy.copy_id, Card.title, Copy.state\nFROM Copy\nJOIN Card ON Copy.card_no = Card.card_no\nWHERE (Card.title = 'House gecko' OR Card.title = 'Chapteh'\nAND Copy.state = 'new');",
+           "extra"
+          ],
+          [
+           "SELECT Copy.copy_id, Card.title, Copy.state\nFROM Copy\nJOIN Card ON Copy.card_no = Card.card_no\nWHERE Card.title = 'House gecko' AND Card.title = 'Chapteh'\nAND Copy.state = 'new';",
+           "missing",
+           "Can one card have both titles?"
+          ],
+          [
+           "SELECT Copy.copy_id, Card.title, Copy.state\nFROM Copy\nJOIN Card ON Copy.card_no = Card.card_no\nWHERE Card.title = 'House gecko' AND Copy.state = 'new';",
+           "second",
+           "On another Saturday a new Chapteh is on the table. Would your query find it?"
+          ]
+         ]
+        }
+       ],
+       "pt": "`(Card.title = 'House gecko' OR Card.title = 'Chapteh')` Now the OR is worked out first, and new counts for both.",
+       "by": 0
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "What comes out now",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "copies",
+         "a": [
+          "103"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "101",
+            "102",
+            "103",
+            "112"
+           ],
+           "say": "Those came out before. Which of them are new?"
+          },
+          {
+           "v": [
+            "103",
+            "104"
+           ],
+           "say": "Is the Chapteh of copy 104 new?"
+          },
+          {
+           "v": [
+            "103",
+            "111"
+           ],
+           "say": "Is the Chapteh of copy 111 new?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "103 is the only new gecko, and no Chapteh is new."
+    }
+   ],
+   "tag": "OR and AND in one line",
+   "keeps": "copies beside their cards"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 10,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Two lines for two rows",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "A line on the series: `WHERE Card.series = 'Places'`"
+      },
+      {
+       "pt": "A line on the prints: `WHERE Card.print_run = 40`, or `< 120`, or any number that parts 40 from 120"
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for each line that gives copies 105 and 113 and none of the other twelve. Two lines on the same column earn one mark."
+    },
+    {
+     "say": "Which line was it?",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "No. **Both lines give exactly these two rows** today.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "can you tell",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Go down the 14 rows with one of your lines, then with the other. What is left each time?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "A card that tells them apart",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "For example a card of **Places with 150 prints**: the line on the series finds its copies, and the line on the prints does not. A card of Food with 40 prints does it too, the other way round."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "from the answer back to the query",
+   "keeps": "copies beside their cards"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 11,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Only new copies",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "cards",
+         "kind": "query",
+         "lines": [
+          "SELECT Card.series, COUNT(*)",
+          "FROM Copy",
+          "JOIN Card ON Copy.card_no = Card.card_no",
+          "WHERE Copy.state = 'new'",
+          "GROUP BY Card.series;"
+         ],
+         "start": [
+          "SELECT Card.series, COUNT(*)",
+          "FROM Copy",
+          "JOIN Card ON Copy.card_no = Card.card_no",
+          "GROUP BY Card.series;"
+         ],
+         "bad": [
+          [
+           "SELECT Card.series, COUNT(*)\nFROM Copy\nJOIN Card ON Copy.card_no = Card.card_no\nWHERE Copy.state <> 'worn'\nGROUP BY Card.series;",
+           "extra",
+           "A copy may be new, good or worn. Which copies has your line let in?"
+          ],
+          [
+           "SELECT Card.series, COUNT(*)\nFROM Copy\nJOIN Card ON Copy.card_no = Card.card_no\nGROUP BY Card.series\nHAVING Copy.state = 'new';",
+           "missing",
+           "HAVING looks at whole heaps. What looks at single copies, before there are heaps?"
+          ],
+          [
+           "SELECT Card.series, COUNT(*)\nFROM Copy\nJOIN Card ON Copy.card_no = Card.card_no\nGROUP BY Card.series\nWHERE Copy.state = 'new';",
+           "error"
+          ]
+         ]
+        }
+       ],
+       "pt": "`WHERE Copy.state = 'new'` It looks at single copies, so it is a WHERE.",
+       "by": 0
+      },
+      {
+       "pt": "`JOIN ... GROUP BY` The line stands between lines 3 and 4. The rows are chosen first, and what is left goes into heaps.",
+       "by": 0
+      }
+     ],
+     "p": "a",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The new copies in heaps",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Animals",
+         "o": [
+          "no row",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Animals: which of the five copies are new?"
+          },
+          {
+           "v": 1,
+           "say": "Animals: which of the five copies are new?"
+          },
+          {
+           "v": 2,
+           "say": "Animals: which of the five copies are new?"
+          },
+          {
+           "v": 4,
+           "say": "Animals: which of the five copies are new?"
+          },
+          {
+           "v": 5,
+           "say": "Animals: which of the five copies are new?"
+          },
+          {
+           "v": 6,
+           "say": "Animals: which of the five copies are new?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Food",
+         "o": [
+          "no row",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Food: which of the four copies are new?"
+          },
+          {
+           "v": 1,
+           "say": "Food: which of the four copies are new?"
+          },
+          {
+           "v": 3,
+           "say": "Food: which of the four copies are new?"
+          },
+          {
+           "v": 4,
+           "say": "Food: which of the four copies are new?"
+          },
+          {
+           "v": 5,
+           "say": "Food: which of the four copies are new?"
+          },
+          {
+           "v": 6,
+           "say": "Food: which of the four copies are new?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Games",
+         "o": [
+          "no row",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Games: which copies lie in this heap after WHERE? Who would make the heap?"
+          },
+          {
+           "v": 2,
+           "say": "Games: which copies lie in this heap after WHERE? Who would make the heap?"
+          },
+          {
+           "v": 3,
+           "say": "Games: which copies lie in this heap after WHERE? Who would make the heap?"
+          },
+          {
+           "v": 4,
+           "say": "Games: which copies lie in this heap after WHERE? Who would make the heap?"
+          },
+          {
+           "v": 5,
+           "say": "Games: which copies lie in this heap after WHERE? Who would make the heap?"
+          },
+          {
+           "v": 6,
+           "say": "Games: which copies lie in this heap after WHERE? Who would make the heap?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Places",
+         "o": [
+          "no row",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Places: look at copies 105 and 113."
+          },
+          {
+           "v": 1,
+           "say": "Places: look at copies 105 and 113."
+          },
+          {
+           "v": 2,
+           "say": "Places: look at copies 105 and 113."
+          },
+          {
+           "v": 4,
+           "say": "Places: look at copies 105 and 113."
+          },
+          {
+           "v": 5,
+           "say": "Places: look at copies 105 and 113."
+          },
+          {
+           "v": 6,
+           "say": "Places: look at copies 105 and 113."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Games has no new copy, so there is no heap and no row.",
+     "can": [
+      2,
+      3
+     ]
+    },
+    {
+     "say": "More than 3 copies",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "cards",
+         "kind": "query",
+         "lines": [
+          "SELECT Card.series, COUNT(*)",
+          "FROM Copy",
+          "JOIN Card ON Copy.card_no = Card.card_no",
+          "GROUP BY Card.series",
+          "HAVING COUNT(*) > 3;"
+         ],
+         "start": [
+          "SELECT Card.series, COUNT(*)",
+          "FROM Copy",
+          "JOIN Card ON Copy.card_no = Card.card_no",
+          "GROUP BY Card.series;"
+         ],
+         "bad": [
+          [
+           "SELECT Card.series, COUNT(*)\nFROM Copy\nJOIN Card ON Copy.card_no = Card.card_no\nGROUP BY Card.series\nHAVING COUNT(*) >= 3;",
+           "extra",
+           "Games has just 3. Is that more than 3?"
+          ],
+          [
+           "SELECT Card.series, COUNT(*)\nFROM Copy\nJOIN Card ON Copy.card_no = Card.card_no\nGROUP BY Card.series\nHAVING COUNT(*) = 4 OR COUNT(*) = 5;",
+           "second",
+           "And if somebody brings three more geckos?"
+          ],
+          [
+           "SELECT Card.series, COUNT(*)\nFROM Copy\nJOIN Card ON Copy.card_no = Card.card_no\nWHERE COUNT(*) > 3\nGROUP BY Card.series;",
+           "error"
+          ]
+         ]
+        }
+       ],
+       "pt": "`HAVING COUNT(*) > 3` A heap has a count, a single row has none. So the line stands behind GROUP BY.",
+       "by": 0
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "cols": [
+          {
+           "id": "series"
+          },
+          {
+           "id": "COUNT(*)"
+          }
+         ],
+         "rows": [
+          [
+           "Animals",
+           5
+          ],
+          [
+           "Food",
+           4
+          ]
+         ],
+         "keys": false,
+         "p": "table",
+         "cap": "what comes out"
+        }
+       ]
+      }
+     ],
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "which rows count, which heaps stay",
+   "keeps": "heaps by series"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Translate",
+   "marks": 7,
+   "page": 11,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The list of shops",
+     "m": 5,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "recall",
+         "kind": "query",
+         "lines": [
+          "SELECT DISTINCT Delivery.shop",
+          "FROM Delivery",
+          "JOIN Batch",
+          "ON Delivery.batch_no = Batch.batch_no",
+          "WHERE Batch.product = 'Chilli paste'",
+          "AND Batch.packed_on BETWEEN '2026-11-03' AND '2026-11-05'",
+          "ORDER BY Delivery.shop;"
+         ],
+         "order": [
+          0
+         ],
+         "bad": [
+          [
+           "SELECT Delivery.shop\nFROM Delivery\nJOIN Batch\nON Delivery.batch_no = Batch.batch_no\nWHERE Batch.product = 'Chilli paste'\nAND Batch.packed_on BETWEEN '2026-11-03' AND '2026-11-05'\nORDER BY Delivery.shop;",
+           "extra",
+           "How often is each shop rung up?"
+          ],
+          [
+           "SELECT DISTINCT Delivery.shop\nFROM Delivery\nJOIN Batch\nWHERE Batch.product = 'Chilli paste'\nAND Batch.packed_on BETWEEN '2026-11-03' AND '2026-11-05'\nORDER BY Delivery.shop;",
+           "extra",
+           "Every shop is on your list. Does ON say which batch a delivery is of? And must a batch meet one of the two conditions, or both?"
+          ],
+          [
+           "SELECT DISTINCT Delivery.shop\nFROM Delivery\nJOIN Batch\nON Delivery.batch_no = Batch.batch_no\nWHERE Batch.packed_on BETWEEN '2026-11-03' AND '2026-11-05'\nORDER BY Delivery.shop;",
+           "extra",
+           "Which shop on your list has no chilli paste of these days?"
+          ],
+          [
+           "SELECT DISTINCT Delivery.shop\nFROM Delivery\nJOIN Batch\nON Delivery.batch_no = Batch.batch_no\nWHERE Batch.product = 'Chilli paste'\nAND Batch.packed_on > '2026-11-03' AND Batch.packed_on < '2026-11-05'\nORDER BY Delivery.shop;",
+           "missing",
+           "Do the 3rd and the 5th of November belong to the days in the letter?"
+          ],
+          [
+           "SELECT DISTINCT Delivery.shop\nFROM Delivery\nJOIN Batch\nON Delivery.batch_no = Batch.batch_no\nWHERE Batch.product = 'Chilli paste'\nOR Batch.packed_on BETWEEN '2026-11-03' AND '2026-11-05'\nORDER BY Delivery.shop;",
+           "extra"
+          ],
+          [
+           "SELECT DISTINCT Delivery.shop\nFROM Delivery\nJOIN Batch\nON Delivery.batch_no = Batch.batch_no\nWHERE Batch.product = 'Chilli paste'\nAND Batch.packed_on BETWEEN '2026-11-03' AND '2026-11-05';",
+           "order"
+          ],
+          [
+           "SELECT DISTINCT Delivery.shop\nFROM Delivery\nJOIN Batch\nON Delivery.batch_no = Batch.batch_no\nWHERE Batch.product = 'Chilli paste'\nAND Batch.packed_on BETWEEN '2026-11-03' AND '2026-11-05'\nORDER BY Delivery.shop DESC;",
+           "order",
+           "Which letter stands at the top of a list that goes by the alphabet?"
+          ],
+          [
+           "SELECT DISTINCT Delivery.shop\nFROM Delivery\nJOIN Batch\nON Delivery.delivery_id = Batch.batch_no\nWHERE Batch.product = 'Chilli paste'\nAND Batch.packed_on BETWEEN '2026-11-03' AND '2026-11-05'\nORDER BY Delivery.shop;",
+           "missing",
+           "Which column of Delivery points to a batch?"
+          ],
+          [
+           "SELECT DISTINCT Delivery.shop\nFROM Delivery\nJOIN Batch\nON Delivery.batch_no = Batch.batch_no\nWHERE Batch.product = 'Chilli paste'\nAND Batch.packed_on IN ('2026-11-03', '2026-11-05')\nORDER BY Delivery.shop;",
+           "second",
+           "In the book no batch was packed on the 4th. What if there were one?"
+          ]
+         ]
+        }
+       ],
+       "pt": "`SELECT DISTINCT Delivery.shop` One column, and each shop once.",
+       "by": 0
+      },
+      {
+       "pt": "`FROM Delivery ... JOIN Batch ON Delivery.batch_no = Batch.batch_no` The shops stand in one table, the days in the other.",
+       "by": 0
+      },
+      {
+       "pt": "`WHERE Batch.product = 'Chilli paste'` The garlic paste is fine.",
+       "by": 0
+      },
+      {
+       "pt": "`AND Batch.packed_on BETWEEN '2026-11-03' AND '2026-11-05'` Both ends belong to it. Two comparisons, `>=` and `<=`, are as good.",
+       "by": 0
+      },
+      {
+       "pt": "`ORDER BY Delivery.shop` By the alphabet.",
+       "by": 0
+      }
+     ],
+     "p": "a",
+     "why": "`GROUP BY Delivery.shop` in place of DISTINCT is right too.",
+     "can": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "The shops, in order",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Corner shop",
+         "o": [
+          "on the list",
+          "not on it"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Corner shop: what is in its jars?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Deli by the lake",
+         "o": [
+          "on the list",
+          "not on it"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Deli by the lake: when was batch 34 packed? Is the last day one of the days?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Ferry kiosk",
+         "o": [
+          "on the list",
+          "not on it"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Ferry kiosk: it got two batches. What is in the first one?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Hilltop store",
+         "o": [
+          "on the list",
+          "not on it"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Hilltop store: on which days were its two batches packed?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Night market",
+         "o": [
+          "on the list",
+          "not on it"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Night market: it got batches 32 and 34. What is in them, and when were they packed?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the first on the list",
+         "o": [
+          "Corner shop",
+          "Deli by the lake",
+          "Ferry kiosk",
+          "Hilltop store",
+          "Night market"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The first: which of your shops comes first by the alphabet?"
+          },
+          {
+           "v": 2,
+           "say": "The first: which of your shops comes first by the alphabet?"
+          },
+          {
+           "v": 3,
+           "say": "The first: which of your shops comes first by the alphabet?"
+          },
+          {
+           "v": 4,
+           "say": "The first: which of your shops comes first by the alphabet?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "cols": [
+          {
+           "id": "shop"
+          }
+         ],
+         "rows": [
+          [
+           "Deli by the lake"
+          ],
+          [
+           "Ferry kiosk"
+          ],
+          [
+           "Night market"
+          ]
+         ],
+         "keys": false,
+         "p": "table"
+        }
+       ]
+      }
+     ],
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The Corner shop",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "No. Its jars are of batch 33, and that is **garlic paste**.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "is it rung up",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which batch did it get, and what is in this batch?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "from a letter to a query",
+   "keeps": "two tables and one JOIN"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 5,
+   "page": 11,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Five other lines",
+     "m": 5,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "(a) the same films",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "(a) Try 59, 60, 90 and 91 minutes with this line, then with BETWEEN."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "(b) Only **60 and 90** show it. This line leaves out both ends.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "(b) the same films",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "(b) Try 59, 60, 90 and 91 minutes with this line, then with BETWEEN."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "(c) The line lets in every film. Any length **below 60 or above 90** shows it, such as 45 or 120.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "(c) the same films",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "(c) Try 45 minutes. Is one of the two conditions true?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "(d) the same films",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "(d) Which films are in the brackets? NOT takes all the others."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "(e) Any length **from 60 to 90** shows it, such as 75. BETWEEN takes the small end first: nothing is at least 90 and at most 60.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "(e) the same films",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "(e) Try 75 minutes. Is it at least 90?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for each line. A “no” needs a length that one of the two lines lets in and the other does not."
+    }
+   ],
+   "tag": "five other lines for BETWEEN",
+   "keeps": "films from 60 to 90 minutes"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 12,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The boss and the list",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "is the boss right",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many lifts are there, and how many lines?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "which lifts show it",
+         "a": [
+          "3",
+          "6"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "3"
+           ],
+           "say": "The list ends with lift 5. Is that the last one?"
+          },
+          {
+           "v": [
+            "6"
+           ],
+           "say": "Go down the numbers one by one."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "A lift without a visit",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It does **not** show, not even with a 0. It has no row in Visit, so it finds no partner in the JOIN, and there is no heap to count."
+      }
+     ],
+     "p": "b",
+     "can": [
+      2,
+      3
+     ]
+    },
+    {
+     "say": "One second",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Count the lines.** There must be six."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "what a list can prove",
+   "keeps": "GROUP BY and COUNT(*)"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 12,
+   "can": [
+    0,
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The foreign key",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is",
+         "o": [
+          "event_no in Event",
+          "event_no in Toilet",
+          "toilet_no in Toilet",
+          "name in Event"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which column holds a number that is at home in the other table?"
+          },
+          {
+           "v": 2,
+           "say": "Which column holds a number that is at home in the other table?"
+          },
+          {
+           "v": 3,
+           "say": "Which column holds a number that is at home in the other table?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "It points to **the primary key of Event**, so the database knows at which event each toilet stands."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The toilets on Saturday",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "toilets",
+         "kind": "query",
+         "lines": [
+          "SELECT Toilet.toilet_no, Toilet.kind",
+          "FROM Toilet",
+          "JOIN Event ON Toilet.event_no = Event.event_no",
+          "WHERE Event.day = 'Sat'",
+          "ORDER BY Toilet.toilet_no DESC;"
+         ],
+         "order": [
+          0
+         ],
+         "bad": [
+          [
+           "SELECT Toilet.toilet_no, Toilet.kind\nFROM Toilet\nJOIN Event ON Toilet.event_no = Event.event_no\nWHERE Event.day = 'Sat'\nORDER BY Toilet.toilet_no;",
+           "order",
+           "Which number stands at the top?"
+          ],
+          [
+           "SELECT Toilet.toilet_no, Toilet.kind\nFROM Toilet\nJOIN Event\nWHERE Event.day = 'Sat'\nORDER BY Toilet.toilet_no DESC;",
+           "extra",
+           "Now every toilet stands at every event. What tells the database which rows belong together?"
+          ],
+          [
+           "SELECT Toilet.toilet_no, Toilet.kind\nFROM Toilet\nJOIN Event ON Toilet.event_no = Event.event_no\nWHERE Event.day = 'Sun'\nORDER BY Toilet.toilet_no DESC;",
+           "extra",
+           "Which day does the question ask for?"
+          ],
+          [
+           "SELECT Toilet.toilet_no, Toilet.kind\nFROM Toilet\nJOIN Event ON Toilet.event_no = Event.event_no\nWHERE Event.event_no < 3\nORDER BY Toilet.toilet_no DESC;",
+           "second",
+           "Today events 1 and 2 are on a Saturday. And next month?"
+          ]
+         ]
+        }
+       ],
+       "pt": "`SELECT Toilet.toilet_no, Toilet.kind` The number and the kind, and no other column.",
+       "by": 0
+      },
+      {
+       "pt": "`FROM Toilet ... JOIN Event ON Toilet.event_no = Event.event_no` Both tables, with ON.",
+       "by": 0
+      },
+      {
+       "pt": "`WHERE Event.day = 'Sat'` As the table writes it.",
+       "by": 0
+      },
+      {
+       "pt": "`ORDER BY Toilet.toilet_no DESC` The highest number first.",
+       "by": 0
+      }
+     ],
+     "p": "b",
+     "can": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "What comes out",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Garden wedding",
+         "o": [
+          "no row",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Garden wedding: which toilets have event 1?"
+          },
+          {
+           "v": 1,
+           "say": "Garden wedding: which toilets have event 1?"
+          },
+          {
+           "v": 2,
+           "say": "Garden wedding: which toilets have event 1?"
+          },
+          {
+           "v": 4,
+           "say": "Garden wedding: which toilets have event 1?"
+          },
+          {
+           "v": 5,
+           "say": "Garden wedding: which toilets have event 1?"
+          },
+          {
+           "v": 6,
+           "say": "Garden wedding: which toilets have event 1?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Night race",
+         "o": [
+          "no row",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Night race: which toilets have event 2?"
+          },
+          {
+           "v": 1,
+           "say": "Night race: which toilets have event 2?"
+          },
+          {
+           "v": 2,
+           "say": "Night race: which toilets have event 2?"
+          },
+          {
+           "v": 3,
+           "say": "Night race: which toilets have event 2?"
+          },
+          {
+           "v": 5,
+           "say": "Night race: which toilets have event 2?"
+          },
+          {
+           "v": 6,
+           "say": "Night race: which toilets have event 2?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Book market",
+         "o": [
+          "no row",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Book market: how many toilets have event 3, and what does line 5 want of a group?"
+          },
+          {
+           "v": 2,
+           "say": "Book market: how many toilets have event 3, and what does line 5 want of a group?"
+          },
+          {
+           "v": 3,
+           "say": "Book market: how many toilets have event 3, and what does line 5 want of a group?"
+          },
+          {
+           "v": 4,
+           "say": "Book market: how many toilets have event 3, and what does line 5 want of a group?"
+          },
+          {
+           "v": 5,
+           "say": "Book market: how many toilets have event 3, and what does line 5 want of a group?"
+          },
+          {
+           "v": 6,
+           "say": "Book market: how many toilets have event 3, and what does line 5 want of a group?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Open-air concert",
+         "o": [
+          "no row",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Open-air concert: which toilets have event 4?"
+          },
+          {
+           "v": 1,
+           "say": "Open-air concert: which toilets have event 4?"
+          },
+          {
+           "v": 2,
+           "say": "Open-air concert: which toilets have event 4?"
+          },
+          {
+           "v": 3,
+           "say": "Open-air concert: which toilets have event 4?"
+          },
+          {
+           "v": 4,
+           "say": "Open-air concert: which toilets have event 4?"
+          },
+          {
+           "v": 6,
+           "say": "Open-air concert: which toilets have event 4?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "cols": [
+          {
+           "id": "name"
+          },
+          {
+           "id": "COUNT(*)"
+          }
+         ],
+         "rows": [
+          [
+           "Garden wedding",
+           2
+          ],
+          [
+           "Night race",
+           3
+          ],
+          [
+           "Open-air concert",
+           4
+          ]
+         ],
+         "keys": false,
+         "p": "table"
+        }
+       ]
+      }
+     ],
+     "why": "Two marks for these three rows and no fourth, and one mark for two right rows.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "WHERE and HAVING",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**WHERE** chooses single rows, before they are grouped."
+      },
+      {
+       "pt": "**HAVING** chooses whole groups, once they are made. So it can look at a count."
+      }
+     ],
+     "p": "d",
+     "can": [
+      1,
+      2
+     ]
+    },
+    {
+     "say": "Events with 300 guests or more",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it stands",
+         "o": [
+          "after line 2",
+          "after line 3",
+          "after line 4",
+          "after line 5"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Its place: are the rows chosen before or after they are grouped? And have both tables been joined by then?"
+          },
+          {
+           "v": 2,
+           "say": "Its place: are the rows chosen before or after they are grouped? And have both tables been joined by then?"
+          },
+          {
+           "v": 3,
+           "say": "Its place: are the rows chosen before or after they are grouped? And have both tables been joined by then?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The line is `WHERE Event.guests >= 300`. Three hundred belongs to it."
+      }
+     ],
+     "p": "e",
+     "show": [
+      {
+       "t": "code",
+       "lang": "sql",
+       "lines": [
+        "SELECT Event.name, COUNT(*)",
+        "FROM Event",
+        "JOIN Toilet ON Event.event_no = Toilet.event_no",
+        "WHERE Event.guests >= 300",
+        "GROUP BY Event.name",
+        "HAVING COUNT(*) >= 2;"
+       ],
+       "mark": [
+        4
+       ]
+      }
+     ],
+     "can": [
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 13,
+   "parts": [
+    {
+     "say": "The lullabies",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "with ON",
+         "a": 9214,
+         "t": [
+          {
+           "v": 310,
+           "say": "With ON: how many languages does one recording have?"
+          },
+          {
+           "v": 9524,
+           "say": "With ON: a recording and its language make one row."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "without ON",
+         "a": 2856340,
+         "t": [
+          {
+           "v": 9524,
+           "say": "Without ON: beside how many languages does one recording stand?"
+          },
+          {
+           "v": 9214,
+           "say": "Without ON: beside how many languages does one recording stand?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The 114.** They have no number of a language, or one that the second table does not have. So they find no partner, and JOIN leaves them out."
+      }
+     ],
+     "why": "9,214 times 310 is 2,856,340."
+    }
+   ]
+  },
+  {
+   "door": 4,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 13,
+   "parts": [
+    {
+     "say": "The search for origami",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "paper and origami",
+         "o": [
+          "missed",
+          "rightly left out"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Paper and origami: with what does this title begin?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "folding letters",
+         "o": [
+          "missed",
+          "rightly left out"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Folding letters: is your word in this title?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "easy origami",
+         "o": [
+          "missed",
+          "rightly left out"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Easy origami: with what does this title begin?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "origin of our streets",
+         "o": [
+          "missed",
+          "rightly left out"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Origin of our streets: is the whole of your word in this title?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "between the quotes",
+         "a": [
+          "%origami%"
+         ],
+         "d": "%origami%",
+         "t": [
+          {
+           "v": "origami%",
+           "say": "That is the line of the page. What may stand in front of your word?"
+          },
+          {
+           "v": "%origami",
+           "say": "And a title that goes on after your word?"
+          },
+          {
+           "v": "origami",
+           "say": "Which sign stands for any letters?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The line is now `WHERE title LIKE '%origami%'`."
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Like that also can?",
+   "marks": 2,
+   "page": 13,
+   "parts": [
+    {
+     "say": "First row beside first row",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "copies that meet their owner",
+         "a": 2,
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare the number under owner with the number of the person, row by row."
+          },
+          {
+           "v": 1,
+           "say": "Look at all six rows."
+          },
+          {
+           "v": 6,
+           "say": "Does copy 102 stand beside its owner?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The place of a row says nothing.** Rows may stand in any order, and here 14 copies meet 6 people. Only the number under owner says whose copy it is."
+      }
+     ],
+     "why": "Copies 101 and 103 meet their owners, by luck."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "JOIN knows by itself which rows belong together.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "ON says which rows belong together. Without it, every row stands beside every row."
+    }
+   ]
+  },
+  {
+   "say": "DISTINCT gives me each person once.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "DISTINCT gives each row that looks different once. Two Uncles look the same."
+    }
+   ]
+  },
+  {
+   "say": "`WHERE COUNT(*) > 3` keeps the large heaps.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "`HAVING COUNT(*) > 3` keeps them. WHERE looks at single rows, before there are heaps."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.2.4",
+   "label": "Blk 1 #02-04 · Truth tables",
+   "marks": 1,
+   "page": 13,
+   "parts": [
+    {
+     "say": "NOT in front of brackets",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "equivalent",
+         "o": [
+          "the one with AND",
+          "the one with OR"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Try 45 in all three. Which one lets it in?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "45 is below 60, so the line must be false. The one with OR is true for 45."
+    }
+   ]
+  },
+  {
+   "from": "B2.4.2",
+   "label": "Blk 5 #04-02 · Linear and binary search",
+   "marks": 1,
+   "page": 13,
+   "parts": [
+    {
+     "say": "A linear search for geckos",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows",
+         "a": 14,
+         "t": [
+          {
+           "v": 1,
+           "say": "It looks for every gecko. Does it stop at the first?"
+          },
+          {
+           "v": 12,
+           "say": "The last gecko stands in row 12. Does the search know that it was the last?"
+          },
+          {
+           "v": 4,
+           "say": "Those are the geckos. How does the search know that the others are none?"
+          },
+          {
+           "v": 7,
+           "say": "May it stop half way?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "All of them: a gecko may still stand in the last row."
+    }
+   ]
+  },
+  {
+   "from": "A3.2.4",
+   "label": "#02-04 · Building tables with keys",
+   "marks": 1,
+   "page": 13,
+   "parts": [
+    {
+     "say": "The same value twice",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "In Copy card_no is a **foreign key**, and many copies may be of one card. In Card it is the **primary key**, and no value stands there twice.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "which side",
+         "o": [
+          "Copy",
+          "Card"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "May two cards have the same number?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

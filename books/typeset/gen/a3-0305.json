@@ -1,0 +1,284 @@
+{
+ "view": [
+  "CREATE VIEW Board AS",
+  "SELECT collector_id, called, COUNT(*) AS copies",
+  "FROM Collector",
+  "JOIN Copy ON owner = collector_id",
+  "GROUP BY collector_id, called;"
+ ],
+ "change": "UPDATE Copy SET owner = 6 WHERE copy_id = 110;",
+ "give": {
+  "copy": 110,
+  "by": 3,
+  "to": 6
+ },
+ "boards": {
+  "early": {
+   "cols": [
+    "collector_id",
+    "called",
+    "copies"
+   ],
+   "rows": [
+    [
+     1,
+     "Uncle",
+     3
+    ],
+    [
+     2,
+     "Auntie",
+     3
+    ],
+    [
+     3,
+     "Uncle",
+     3
+    ],
+    [
+     4,
+     "Kakak",
+     3
+    ],
+    [
+     5,
+     "Ah Boy",
+     2
+    ]
+   ],
+   "keys": false,
+   "size": 8,
+   "name": "Board",
+   "sub": "read at 19:00"
+  },
+  "late": {
+   "cols": [
+    "collector_id",
+    "called",
+    "copies"
+   ],
+   "rows": [
+    [
+     1,
+     "Uncle",
+     3
+    ],
+    [
+     2,
+     "Auntie",
+     3
+    ],
+    [
+     3,
+     "Uncle",
+     2
+    ],
+    [
+     4,
+     "Kakak",
+     3
+    ],
+    [
+     5,
+     "Ah Boy",
+     2
+    ],
+    [
+     6,
+     "Paati",
+     1
+    ]
+   ],
+   "keys": false,
+   "size": 8,
+   "name": "Board",
+   "sub": "read at 19:12",
+   "mark": [
+    "r3c3"
+   ],
+   "on": [
+    "r6c1",
+    "r6c2",
+    "r6c3"
+   ]
+  },
+  "paper": {
+   "cols": [
+    "collector_id",
+    "called",
+    "copies"
+   ],
+   "rows": [
+    [
+     1,
+     "Uncle",
+     3
+    ],
+    [
+     2,
+     "Auntie",
+     3
+    ],
+    [
+     3,
+     "Uncle",
+     3
+    ],
+    [
+     4,
+     "Kakak",
+     3
+    ],
+    [
+     5,
+     "Ah Boy",
+     2
+    ]
+   ],
+   "keys": false,
+   "size": 8
+  }
+ },
+ "lost": 102,
+ "events": [
+  "The Uncle of Blk 21 and Auntie swap copies 102 and 105.",
+  "Ah Boy gives Kakak copy 112.",
+  "Kakak moves to Blk 28, and you change `block`.",
+  "You write Nenek into Collector. She has no copy yet."
+ ],
+ "screens": {
+  "times": [
+   "19:10",
+   "19:30",
+   "20:10",
+   "20:50"
+  ],
+  "refreshed": [
+   "19:00",
+   "20:00"
+  ],
+  "gives": [
+   "19:20",
+   "20:40"
+  ],
+  "a_minute": 6,
+  "hours": 2,
+  "people": 6,
+  "copies": 14
+ },
+ "worn": {
+  "name": "Worn",
+  "cols": [
+   "copy_id",
+   "owner",
+   "state"
+  ],
+  "rows": [
+   [
+    102,
+    1,
+    "worn"
+   ],
+   [
+    111,
+    5,
+    "worn"
+   ],
+   [
+    114,
+    4,
+    "worn"
+   ]
+  ],
+  "keys": false,
+  "size": 8
+ },
+ "through": [
+  "UPDATE Worn SET owner = 2 WHERE copy_id = 102;",
+  "DELETE FROM Worn WHERE copy_id = 111;",
+  "UPDATE Board SET copies = 4 WHERE collector_id = 1;",
+  "UPDATE Worn SET state = 'good' WHERE copy_id = 114;"
+ ],
+ "three": [
+  "called, COUNT(*)",
+  "called, block, COUNT(*)",
+  "collector_id, called, COUNT(*)"
+ ],
+ "props": {
+  "old": [
+   "Prop",
+   "_prop_id",
+   "what",
+   "box",
+   "shelf"
+  ],
+  "item": [
+   "Item",
+   "_prop_id",
+   "what",
+   "box*"
+  ],
+  "box": [
+   "Box",
+   "_box",
+   "shelf"
+  ]
+ },
+ "essays": {
+  "essay": [
+   "Essay",
+   "_essay_no",
+   "writer_id*",
+   "title",
+   "pages"
+  ],
+  "writer": [
+   "Writer",
+   "_writer_id",
+   "name",
+   "school",
+   "age_group"
+  ]
+ },
+ "birds": {
+  "species": [
+   "Species",
+   "_species_id",
+   "name"
+  ],
+  "sighting": [
+   "Sighting",
+   "_sighting_id",
+   "species_id*",
+   "place",
+   "day",
+   "birds"
+  ]
+ },
+ "readers": [
+  [
+   "crane driver",
+   "which container comes next"
+  ],
+  [
+   "yearly report",
+   "last year, month by month"
+  ],
+  [
+   "visitor",
+   "the ten busiest days of last year"
+  ],
+  [
+   "gate",
+   "may this lorry take this container"
+  ],
+  [
+   "office",
+   "how long lorries waited last year"
+  ],
+  [
+   "captain",
+   "containers that still come on board"
+  ]
+ ]
+}

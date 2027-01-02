@@ -1,0 +1,1483 @@
+{
+ "v": 1,
+ "kind": "party",
+ "code": "A3.1",
+ "door": "A3-01",
+ "block": "A3",
+ "floor": 1,
+ "title": "Every tree has a number",
+ "pages": 2,
+ "at": [
+  2,
+  3
+ ],
+ "time": {
+  "sl": "35 minutes",
+  "hl": "50 minutes"
+ },
+ "marks": {
+  "sl": 24,
+  "hl": 9
+ },
+ "boxes": {
+  "sl": 32,
+  "all": 37
+ },
+ "flats": [
+  "A3.1.1",
+  "A3.2.1",
+  "A3.2.2",
+  "A3.2.3",
+  "A3.2.4",
+  "A3.2.5",
+  "A3.2.6",
+  "A3.2.7",
+  "A3.3.1",
+  "A3.3.2",
+  "A3.3.3",
+  "A3.3.4",
+  "A3.3.5",
+  "A3.3.6",
+  "A3.4.1",
+  "A3.4.2",
+  "A3.4.3",
+  "A3.4.4"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 2,
+   "from": [
+    "A3.1.1",
+    "A3.2.5"
+   ],
+   "parts": [
+    {
+     "say": "The three rows",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Two different years cannot be.** The year stands in one cell, in the one row of tree 14.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "two different years",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In how many rows of Tree does the number 14 stand?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.1.1",
+        "A3.2.5"
+       ]
+      },
+      {
+       "pt": "**A wrong year can be.** The database takes any year. It keeps out two years that do not agree, and not a mistake.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "a wrong year",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Somebody types 1959 for 1995. How would the database find out?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.1.1"
+       ]
+      },
+      {
+       "pt": "**There cannot be a line for the saga.** A line is a visit to a tree, and no saga stands here yet.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "a line for the saga",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What happened on a day that made somebody write a new line?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.1.1",
+        "A3.2.5"
+       ]
+      }
+     ],
+     "rule": "One mark for each row, for the tick with its reason."
+    }
+   ]
+  },
+  {
+   "q": 2,
+   "form": "Sabo",
+   "marks": 5,
+   "page": 2,
+   "from": [
+    "A3.2.3",
+    "A3.2.4"
+   ],
+   "parts": [
+    {
+     "say": "The rows of 2027, and line 6",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The key is the number of the tree alone,** and each of the three trees has its row of 2026 already. So no second visit fits in.",
+       "f": [
+        {
+         "k": "num",
+         "l": "rows that got in",
+         "a": 0,
+         "t": [
+          {
+           "v": 3,
+           "say": "Read line 6. Which of these three trees stand in the table already?"
+          },
+          {
+           "v": 2,
+           "say": "Take the three trees one by one. Which of them stand in the table already?"
+          },
+          {
+           "v": 1,
+           "say": "Take the three trees one by one. Which of them stand in the table already?"
+          },
+          {
+           "v": 5,
+           "say": "Those are the rows of 2026. How many of the new ones got in?"
+          },
+          {
+           "v": 8,
+           "say": "That would be all the rows of both years."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A3.2.4"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 6",
+         "a": [
+          "primarykey(tree_id,visited_on),",
+          "primarykey(tree_id,visited_on)",
+          "primarykey(visited_on,tree_id),",
+          "primarykey(visited_on,tree_id)"
+         ],
+         "d": "PRIMARY KEY (tree_id, visited_on),",
+         "t": [
+          {
+           "v": "primarykey(tree_id),",
+           "say": "That is the line of the gecko. What else tells two visits to one tree apart?"
+          },
+          {
+           "v": "primarykey(tree_id)",
+           "say": "That is the line of the gecko. What else tells two visits to one tree apart?"
+          },
+          {
+           "v": "primarykey(visited_on),",
+           "say": "How many trees does a helper visit in one day?"
+          },
+          {
+           "v": "primarykey(visited_on)",
+           "say": "How many trees does a helper visit in one day?"
+          },
+          {
+           "v": "primarykey(tree_id),primarykey(visited_on),",
+           "say": "A table has one primary key. Can one key have two columns?"
+          },
+          {
+           "v": "primarykey(tree_id),primarykey(visited_on)",
+           "say": "A table has one primary key. Can one key have two columns?"
+          },
+          {
+           "v": "primarykey(tree_id,visited_on,girth_cm),",
+           "say": "Which two of the three are enough?"
+          },
+          {
+           "v": "primarykey(tree_id,visited_on,girth_cm)",
+           "say": "Which two of the three are enough?"
+          },
+          {
+           "v": "primarykey(tree_id,girth_cm),",
+           "say": "A tree can have the same girth two years running. What is always different?"
+          },
+          {
+           "v": "primarykey(tree_id,girth_cm)",
+           "say": "A tree can have the same girth two years running. What is always different?"
+          },
+          {
+           "v": "primarykey(tree_idandvisited_on),",
+           "say": "What stands between two columns in a list?"
+          },
+          {
+           "v": "primarykey(tree_idandvisited_on)",
+           "say": "What stands between two columns in a list?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.2.4"
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The list that should begin with the thickest tree, and line 4",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "it begins with tree",
+         "a": 15,
+         "t": [
+          {
+           "v": 11,
+           "say": "That is the thickest tree. The list puts another one first. What does line 4 say about a girth?"
+          },
+          {
+           "v": 12,
+           "say": "How does the database compare two texts?"
+          },
+          {
+           "v": 14,
+           "say": "How does the database compare two texts?"
+          },
+          {
+           "v": 18,
+           "say": "DESC turns the order round. Look at the other end."
+          },
+          {
+           "v": 51,
+           "say": "That is the girth. Which tree has it?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A3.2.3"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 4",
+         "a": [
+          "girth_cmintegernotnull,",
+          "girth_cmintegernotnull",
+          "girth_cmintnotnull,",
+          "girth_cmintnotnull",
+          "girth_cmsmallintnotnull,",
+          "girth_cmsmallintnotnull",
+          "girth_cmdecimal(5,1)notnull,",
+          "girth_cmdecimal(5,1)notnull",
+          "girth_cmdecimal(4,1)notnull,",
+          "girth_cmdecimal(4,1)notnull",
+          "girth_cmdecimal(5)notnull,",
+          "girth_cmdecimal(5)notnull",
+          "girth_cmnumeric(5,1)notnull,",
+          "girth_cmnumeric(5,1)notnull"
+         ],
+         "d": "girth_cm INTEGER NOT NULL,",
+         "t": [
+          {
+           "v": "girth_cmvarchar(5)notnull,",
+           "say": "That is the line of the gecko. Is a girth a word?"
+          },
+          {
+           "v": "girth_cmvarchar(5)notnull",
+           "say": "That is the line of the gecko. Is a girth a word?"
+          },
+          {
+           "v": "girth_cmchar(3)notnull,",
+           "say": "CHAR holds texts as well."
+          },
+          {
+           "v": "girth_cmchar(3)notnull",
+           "say": "CHAR holds texts as well."
+          },
+          {
+           "v": "girth_cmchar(5)notnull,",
+           "say": "CHAR holds texts as well."
+          },
+          {
+           "v": "girth_cmchar(5)notnull",
+           "say": "CHAR holds texts as well."
+          },
+          {
+           "v": "girth_cmvarchar(3)notnull,",
+           "say": "It is still a text."
+          },
+          {
+           "v": "girth_cmvarchar(3)notnull",
+           "say": "It is still a text."
+          },
+          {
+           "v": "girth_cminteger,",
+           "say": "The type is right now. Which two words got lost at the end?"
+          },
+          {
+           "v": "girth_cminteger",
+           "say": "The type is right now. Which two words got lost at the end?"
+          },
+          {
+           "v": "girth_cmint,",
+           "say": "The type is right now. Which two words got lost at the end?"
+          },
+          {
+           "v": "girth_cmint",
+           "say": "The type is right now. Which two words got lost at the end?"
+          },
+          {
+           "v": "integer,",
+           "say": "Write the whole line: the column, its type, and the two words behind it."
+          },
+          {
+           "v": "integer",
+           "say": "Write the whole line: the column, its type, and the two words behind it."
+          },
+          {
+           "v": "girth_cminteger(5)notnull,",
+           "say": "Nearly. INTEGER stands alone, with no number behind it."
+          },
+          {
+           "v": "girth_cminteger(5)notnull",
+           "say": "Nearly. INTEGER stands alone, with no number behind it."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.2.3"
+       ]
+      },
+      {
+       "pt": "**The girths are texts, and texts are compared sign by sign.** The sign 5 comes after the signs 1 and 2, so 51 counts as more than 244.",
+       "src": [
+        "A3.2.3"
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "tree",
+        "girth as a text"
+       ],
+       "rows": [
+        [
+         "15",
+         "“51”"
+        ],
+        [
+         "11",
+         "“244”"
+        ],
+        [
+         "12",
+         "“228”"
+        ],
+        [
+         "14",
+         "“139”"
+        ],
+        [
+         "18",
+         "“116”"
+        ]
+       ],
+       "cap": "The list of the gecko"
+      }
+     ],
+     "why": "With numbers, the list begins with tree 11 and its 244 cm."
+    }
+   ]
+  },
+  {
+   "q": 3,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 2,
+   "from": [
+    "A3.2.4",
+    "A3.3.1",
+    "A3.3.3"
+   ],
+   "parts": [
+    {
+     "say": "Why the database says no",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Two rows of Visit point at tree 12 with their foreign key.** Without the tree they would point at nothing.",
+       "src": [
+        "A3.2.4"
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What is gone",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**That it leaned 4 degrees, and 9 degrees a year later.** Right too: that this tree ever stood there.",
+       "f": [
+        {
+         "k": "num",
+         "l": "rows gone",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "What stood in the way? Those rows are gone as well."
+          },
+          {
+           "v": 2,
+           "say": "Is the tree itself one of them?"
+          },
+          {
+           "v": 8,
+           "say": "Which rows of Visit belong to this tree?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A3.3.3"
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Add one column to Tree, and fill it for tree 12",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "trees",
+         "kind": "change",
+         "lines": [
+          "ALTER TABLE Tree ADD fell_on DATE;",
+          "UPDATE Tree SET fell_on = '2027-03-13' WHERE tree_id = 12;"
+         ],
+         "bad": [
+          [
+           "ALTER TABLE Tree ADD fell_on DATE; UPDATE Tree SET fell_on = '2027-03-13'",
+           "tables",
+           "Did all trees fall?"
+          ],
+          [
+           "ALTER TABLE Tree ADD fell_on DATE;",
+           "tables",
+           "The column is there. Which day stands in it, and for which tree?"
+          ],
+          [
+           "ALTER TABLE Tree ADD fell_on DATE; UPDATE Tree SET fell_on = '2027-03-13' WHERE tree_id IN (SELECT tree_id FROM Visit WHERE lean_deg = 9)",
+           "second",
+           "Another tree may lean as far. What do no two trees share?"
+          ],
+          [
+           "DELETE FROM Visit WHERE tree_id = 12; DELETE FROM Tree WHERE tree_id = 12",
+           "tables",
+           "Now the tree and its visits are gone. The question wants to keep them."
+          ],
+          [
+           "UPDATE Tree SET fell_on = '2027-03-13' WHERE tree_id = 12;",
+           "error"
+          ],
+          [
+           "ALTER TABLE Visit ADD fell_on DATE; UPDATE Visit SET fell_on = '2027-03-13' WHERE tree_id = 12",
+           "tables"
+          ]
+         ]
+        }
+       ],
+       "pt": "`ALTER TABLE Tree ADD fell_on DATE;` This changes the plan of a table, so it is DDL. Any name will do for the column.",
+       "by": 0,
+       "src": [
+        "A3.3.1"
+       ]
+      },
+      {
+       "pt": "`UPDATE Tree SET fell_on = '2027-03-13' WHERE tree_id = 12;` This changes a row, so it is DML. Without WHERE, every tree has fallen.",
+       "by": 0,
+       "src": [
+        "A3.3.3",
+        "A3.3.1"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Another way on paper: a new table for fallen trees, with CREATE TABLE (DDL) and INSERT (DML)."
+    }
+   ]
+  },
+  {
+   "q": 4,
+   "form": "Trace",
+   "marks": 4,
+   "page": 3,
+   "from": [
+    "A3.3.2"
+   ],
+   "parts": [
+    {
+     "say": "What is left after each line",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after line 2: rows",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "Line 2: which tree belongs to the saga?"
+          },
+          {
+           "v": 24,
+           "say": "Line 2: ON keeps the pairs that fit, and no others."
+          },
+          {
+           "v": 10,
+           "say": "Line 2: a join puts two rows side by side. It does not write them one under the other."
+          },
+          {
+           "v": 4,
+           "say": "Line 2: a row for each kind, or a row for each pair that fits?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "after line 3: rows",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "Line 3: read the column planted once more."
+          },
+          {
+           "v": 3,
+           "say": "Line 3: read the column planted once more."
+          },
+          {
+           "v": 2,
+           "say": "Line 3: it takes rows out. Which trees are too young?"
+          },
+          {
+           "v": 6,
+           "say": "Line 3: does it take nothing out?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A3.3.2"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after line 4: groups",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Line 4: can a kind without a row make a group?"
+          },
+          {
+           "v": 6,
+           "say": "Line 4: rows of the same kind go into one group."
+          },
+          {
+           "v": 1,
+           "say": "Line 4: it makes the groups and takes none of them out."
+          },
+          {
+           "v": 2,
+           "say": "Line 4: how many different kinds are left after line 3?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "after line 5: groups",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "Line 5: it takes groups out. How many rows has each?"
+          },
+          {
+           "v": 2,
+           "say": "Line 5: “> 1” means two or more rows in the group."
+          },
+          {
+           "v": 0,
+           "say": "Line 5: is there a group with two rows?"
+          },
+          {
+           "v": 4,
+           "say": "Line 5: it looks at groups, and not at rows."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A3.3.2"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "after line",
+        "what is left"
+       ],
+       "rows": [
+        [
+         "2",
+         "trees 11, 12, 14, 15, 18, 21, each beside its kind"
+        ],
+        [
+         "3",
+         "trees 11, 12, 14, 18"
+        ],
+        [
+         "4",
+         "rain tree: 11 and 12 · tembusu: 14 · sea apple: 18"
+        ],
+        [
+         "5",
+         "rain tree: 11 and 12"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "What the query shows",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "rain tree",
+         "o": [
+          "not there",
+          "1 tree",
+          "2 trees",
+          "3 trees"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Rain tree: how many of them are left after line 3?"
+          },
+          {
+           "v": 1,
+           "say": "Rain tree: count the rows of its group."
+          },
+          {
+           "v": 3,
+           "say": "Rain tree: count the rows of its group."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "tembusu",
+         "o": [
+          "not there",
+          "1 tree",
+          "2 trees",
+          "3 trees"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Tembusu: its group has one row. Does it get past line 5?"
+          },
+          {
+           "v": 2,
+           "say": "Tembusu: one of the two came in 2016."
+          },
+          {
+           "v": 3,
+           "say": "Tembusu: read the table Tree once more."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "sea apple",
+         "o": [
+          "not there",
+          "1 tree",
+          "2 trees",
+          "3 trees"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Sea apple: its group has one row. Does it get past line 5?"
+          },
+          {
+           "v": 2,
+           "say": "Sea apple: one of the two came in 2025."
+          },
+          {
+           "v": 3,
+           "say": "Sea apple: read the table Tree once more."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "saga",
+         "o": [
+          "not there",
+          "1 tree",
+          "2 trees",
+          "3 trees"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Saga: which tree is one?"
+          },
+          {
+           "v": 2,
+           "say": "Saga: which tree is one?"
+          },
+          {
+           "v": 3,
+           "say": "Saga: which tree is one?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.3.2"
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "cols": [
+          {
+           "id": "common"
+          },
+          {
+           "id": "trees"
+          }
+         ],
+         "rows": [
+          [
+           "rain tree",
+           2
+          ]
+         ],
+         "p": "table",
+         "cap": "One row"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "What it shows with 2017",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "rain tree",
+         "o": [
+          "not there",
+          "1 tree",
+          "2 trees",
+          "3 trees"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Rain tree: nothing has changed for it."
+          },
+          {
+           "v": 1,
+           "say": "Rain tree: nothing has changed for it."
+          },
+          {
+           "v": 3,
+           "say": "Rain tree: count the rows of its group."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "tembusu",
+         "o": [
+          "not there",
+          "1 tree",
+          "2 trees",
+          "3 trees"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Tembusu: tree 15 came in 2016. Does it get past line 3 now?"
+          },
+          {
+           "v": 1,
+           "say": "Tembusu: tree 15 came in 2016. Does it get past line 3 now?"
+          },
+          {
+           "v": 3,
+           "say": "Tembusu: read the table Tree once more."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "sea apple",
+         "o": [
+          "not there",
+          "1 tree",
+          "2 trees",
+          "3 trees"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Sea apple: its group has one row. Does it get past line 5?"
+          },
+          {
+           "v": 2,
+           "say": "Sea apple: one of the two came in 2025."
+          },
+          {
+           "v": 3,
+           "say": "Sea apple: read the table Tree once more."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "saga",
+         "o": [
+          "not there",
+          "1 tree",
+          "2 trees",
+          "3 trees"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Saga: which tree is one?"
+          },
+          {
+           "v": 2,
+           "say": "Saga: which tree is one?"
+          },
+          {
+           "v": 3,
+           "say": "Saga: which tree is one?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.3.2"
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "cols": [
+          {
+           "id": "common"
+          },
+          {
+           "id": "trees"
+          }
+         ],
+         "rows": [
+          [
+           "rain tree",
+           2
+          ],
+          [
+           "tembusu",
+           2
+          ]
+         ],
+         "p": "table",
+         "cap": "Two rows"
+        }
+       ]
+      }
+     ],
+     "why": "Tree 15 of 2016 now gets past line 3, so the group of the tembusu has two rows."
+    }
+   ]
+  },
+  {
+   "q": 5,
+   "form": "Exam style",
+   "marks": 8,
+   "page": 3,
+   "from": [
+    "A3.2.2",
+    "A3.2.7"
+   ],
+   "parts": [
+    {
+     "say": "The ER diagram",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**One line from Kind to Tree, and one from Tree to Visit.** There is no third line: a visit finds its kind through the tree.",
+       "src": [
+        "A3.2.2"
+       ]
+      },
+      {
+       "pt": "**One and only one** at Kind, and at Tree on the side of Visit. Each tree is of one kind, and each visit is to one tree.",
+       "src": [
+        "A3.2.2"
+       ]
+      },
+      {
+       "pt": "**Many** at Tree on the side of Kind, and at Visit. There can be many trees of one kind, and many visits to one tree.",
+       "src": [
+        "A3.2.2"
+       ]
+      },
+      {
+       "pt": "**The ring for none** at the same two ends. No saga stands here yet, and nobody has visited tree 21.",
+       "src": [
+        "A3.2.2"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "boxes": {
+          "Kind": {
+           "at": [
+            0,
+            0
+           ]
+          },
+          "Tree": {
+           "at": [
+            54,
+            0
+           ]
+          },
+          "Visit": {
+           "at": [
+            108,
+            0
+           ]
+          }
+         },
+         "links": [
+          {
+           "a": "Kind",
+           "b": "Tree",
+           "at-a": "one",
+           "at-b": "none-many"
+          },
+          {
+           "a": "Tree",
+           "b": "Visit",
+           "at-a": "one",
+           "at-b": "none-many"
+          }
+         ],
+         "p": "er"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The last girth, copied into Tree",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**For it: the map is read all day, and a girth changes once a year.**",
+       "src": [
+        "A3.2.7"
+       ]
+      },
+      {
+       "pt": "**For it: each reading needs no join,** and no search for the last visit.",
+       "src": [
+        "A3.2.7"
+       ]
+      },
+      {
+       "pt": "**Against it: the number stands in two places.** Whoever enters a visit must change Tree too, or the map shows an old one.",
+       "src": [
+        "A3.2.7"
+       ]
+      },
+      {
+       "pt": "**An end that follows from your reasons,** such as: copy it, and let one transaction write both places. Or: make all copies new every night.",
+       "src": [
+        "A3.2.7"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "“It costs one more column” is no good reason against it, because room is cheap. Two numbers that do not agree cost more.",
+     "rule": "Two marks for two reasons for the idea, one for a reason against it, and one for an end that follows."
+    }
+   ]
+  },
+  {
+   "q": 6,
+   "form": "Predict",
+   "marks": 5,
+   "page": 3,
+   "from": [
+    "A3.3.4",
+    "A3.3.5"
+   ],
+   "parts": [
+    {
+     "say": "The trees on the list",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "trees",
+         "a": [
+          "14",
+          "18"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "14",
+            "18",
+            "21"
+           ],
+           "say": "Which row of Visit fits tree 21 in line 3?"
+          },
+          {
+           "v": [
+            "14"
+           ],
+           "say": "One more tree had its last visit in 2026."
+          },
+          {
+           "v": [
+            "18"
+           ],
+           "say": "One more tree had its last visit in 2026."
+          },
+          {
+           "v": [
+            "21"
+           ],
+           "say": "Which row of Visit fits tree 21 in line 3?"
+          },
+          {
+           "v": [
+            "11",
+            "12",
+            "15"
+           ],
+           "say": "These three had a visit in 2027."
+          },
+          {
+           "v": [
+            "11",
+            "12",
+            "14",
+            "15",
+            "18"
+           ],
+           "say": "Line 5 looks at the last day of each tree, and not at each day."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.3.4"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "tree",
+        "last visit",
+        "before 2027?"
+       ],
+       "rows": [
+        [
+         "11",
+         "2027-02-06",
+         "no"
+        ],
+        [
+         "12",
+         "2027-02-06",
+         "no"
+        ],
+        [
+         "14",
+         "2026-02-07",
+         "yes"
+        ],
+        [
+         "15",
+         "2027-02-06",
+         "no"
+        ],
+        [
+         "18",
+         "2026-02-07",
+         "yes"
+        ]
+       ],
+       "cap": "After line 4"
+      }
+     ]
+    },
+    {
+     "say": "After the visit",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**No. A view keeps no rows.** It runs its query again each time somebody asks.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "does it still show the tree",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What does the database keep of a view: the rows, or the query?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.3.5"
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Tree 21",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**No. JOIN keeps only pairs that fit,** and no visit fits tree 21.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "is it on the list",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In which row of Visit does the number 21 stand?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.3.4"
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The query of the view, mended for tree 21",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "trees",
+         "kind": "query",
+         "lines": [
+          "SELECT Tree.tree_id, MAX(Visit.visited_on) AS last",
+          "FROM Tree LEFT JOIN Visit ON Tree.tree_id = Visit.tree_id",
+          "GROUP BY Tree.tree_id",
+          "HAVING MAX(Visit.visited_on) < '2027-01-01'",
+          "   OR MAX(Visit.visited_on) IS NULL;"
+         ],
+         "start": [
+          "SELECT Tree.tree_id, MAX(Visit.visited_on) AS last",
+          "FROM Tree LEFT JOIN Visit ON Tree.tree_id = Visit.tree_id",
+          "GROUP BY Tree.tree_id",
+          "HAVING MAX(Visit.visited_on) < '2027-01-01'"
+         ],
+         "bad": [
+          [
+           "SELECT Tree.tree_id, MAX(Visit.visited_on) AS last\nFROM Tree LEFT JOIN Visit ON Tree.tree_id = Visit.tree_id\nGROUP BY Tree.tree_id\nHAVING MAX(Visit.visited_on) < '2027-01-01' OR MAX(Visit.visited_on) = NULL",
+           "missing",
+           "Nothing is equal to a missing value. Two words ask for it."
+          ],
+          [
+           "SELECT Tree.tree_id, MAX(Visit.visited_on) AS last\nFROM Tree LEFT JOIN Visit ON Tree.tree_id = Visit.tree_id\nGROUP BY Tree.tree_id",
+           "extra",
+           "Trees that had their visit in 2027 are not due."
+          ],
+          [
+           "SELECT Tree.tree_id, MAX(Visit.visited_on) AS last\nFROM Tree LEFT JOIN Visit ON Tree.tree_id = Visit.tree_id\nWHERE Visit.visited_on < '2027-01-01' OR Visit.visited_on IS NULL\nGROUP BY Tree.tree_id",
+           "extra",
+           "WHERE looks at single visits: it takes out those of 2027 and then finds an older one."
+          ]
+         ]
+        }
+       ],
+       "pt": "`MAX(Visit.visited_on)` For tree 21 this is NULL. NULL is never smaller than a day, so the tree drops out at line 5.",
+       "by": 0,
+       "src": [
+        "A3.3.4"
+       ]
+      },
+      {
+       "pt": "`OR MAX(Visit.visited_on) IS NULL` `COUNT(Visit.visited_on) = 0` is right too, and `= NULL` never is.",
+       "by": 0,
+       "src": [
+        "A3.3.4"
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 7,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 3,
+   "from": [
+    "A3.4.1",
+    "A3.4.4"
+   ],
+   "parts": [
+    {
+     "say": "Machines that must answer",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "shared by town",
+         "a": 1,
+         "t": [
+          {
+           "v": 4,
+           "say": "How many towns stand within 100 m of somebody in the middle of one?"
+          },
+          {
+           "v": 2,
+           "say": "How many towns stand within 100 m of somebody in the middle of one?"
+          },
+          {
+           "v": 0,
+           "say": "Who holds the rows of this town?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A3.4.4",
+        "A3.4.1"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "shared by number",
+         "a": 4,
+         "t": [
+          {
+           "v": 1,
+           "say": "Trees 1, 2, 3 and 4 may stand side by side. Where are their rows?"
+          },
+          {
+           "v": 2,
+           "say": "Trees 1, 2, 3 and 4 may stand side by side. Where are their rows?"
+          },
+          {
+           "v": 100,
+           "say": "That is how far the question reaches. How many machines are there?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A3.4.4",
+        "A3.4.1"
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "When each way is better",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**By town: when most questions are about one place.** One machine answers them. Right too: when a town must go on working while the line to the others is cut.",
+       "src": [
+        "A3.4.4",
+        "A3.4.1"
+       ]
+      },
+      {
+       "pt": "**By number: when one town has far more trees or questions than the others,** such as after a storm. Then all four machines share the work.",
+       "src": [
+        "A3.4.4"
+       ]
+      }
+     ],
+     "p": "b",
+     "rule": "One mark for each case."
+    }
+   ],
+   "hl": true
+  }
+ ],
+ "whole": true
+}

@@ -677,6 +677,61 @@ svg.gk.tall { display: none; }
 .a-let, .a-num { font-family: var(--sans); font-weight: 700; }
 .a-num { fill: var(--on-deep); }
 
+/* ---------- neurons, sheets with a window and trays (site/neurons.js) in millimetres, as typeset/neurons.typ prints them, in
+   the frames of the flowcharts. Nothing is told by its colour alone: an input is a square and a neuron is round, a window has
+   a thick frame and the second one dashes, a wall has lines across it, a hole is dark with a rim, a goal says so in a word.
+   A picture of cells that are filled or empty keeps its own black and white in the dark look of the page, because the questions
+   speak of black cells ---------- */
+.nn-line { stroke: var(--ink); stroke-width: 0.265; }
+.nn-line.thin { stroke-width: 0.247; }
+.nn-line.out { stroke-width: 0.353; }
+.nn-line.best { stroke-width: 0.459; }
+.nn-head { fill: var(--ink); }
+.nn-ground, .nn-cell, .nn-box, .nn-in, .nn-ring, .nn-askring, .nn-floor, .nn-sq, .nn-stop, .nn-marble { fill: var(--card); stroke: var(--ink); stroke-width: 0.247; }
+.nn-ground { stroke: none; }
+.nn-cell { stroke-width: 0.388; }
+.nn-half, .nn-in, .nn-goal { fill: var(--tint); }
+.nn-in { stroke-width: 0.318; }
+.nn-in.open { fill: var(--card); }
+.nn-cut { stroke: var(--ink); stroke-width: 0.318; }
+.nn-axis { stroke: var(--soft); stroke-width: 0.176; }
+.nn-curve { fill: none; stroke: var(--ink); stroke-width: 0.459; stroke-linecap: round; stroke-linejoin: round; }
+.nn-rule { stroke: var(--soft); stroke-width: 0.3; stroke-dasharray: 0.01 0.8; stroke-linecap: round; }
+.nn-word { font-family: var(--xcond); font-weight: 800; fill: var(--ink); }
+.nn-word.soft { fill: var(--soft); }
+.nn-word.deep, .nn-let { fill: var(--deep); }
+.nn-num { font-family: var(--mono); font-variant-ligatures: none; fill: var(--ink); }
+.nn-num.on { fill: #ffffff; }
+.nn-num.off { fill: #1d1d24; }
+.nn-let { font-family: var(--sans); font-weight: 700; }
+.nn-ring { stroke: var(--deep); stroke-width: 0.282; }
+.nn-sq { stroke: var(--soft); stroke-width: 0.176; }
+.nn-sq.here { fill: var(--tint); }
+.nn-sq.pic { fill: #ffffff; stroke: #7e7c88; }
+.nn-sq.pic.here { fill: #e9e3f3; }
+.nn-sq.pic.dark { fill: #1d1d24; }
+.nn-sheet, .nn-win, .nn-loop, .nn-halo { fill: none; stroke: var(--ink); stroke-width: 0.318; }
+.nn-halo { stroke: #ffffff; stroke-width: 1.3; }
+.nn-win { stroke: var(--deep); stroke-width: 0.706; }
+.nn-win.pic { stroke: #6c38a0; }
+.nn-win.two { stroke-dasharray: 1.06 0.56; }
+.nn-loop { stroke-width: 0.459; }
+.nn-loop.pic { stroke: #6c38a0; stroke-width: 0.706; }
+.nn-rim { fill: var(--wall); stroke: var(--ink); stroke-width: 0.388; }
+.nn-grid { stroke: var(--soft); stroke-width: 0.176; stroke-dasharray: 0.56 0.56; }
+.nn-wall { fill: var(--rule); stroke: var(--ink); stroke-width: 0.318; }
+.nn-hatch { stroke: var(--soft); stroke-width: 0.212; }
+.nn-hole { fill: var(--dark-pane); stroke: var(--soft); stroke-width: 0.423; }
+.nn-goal { stroke: var(--deep); stroke-width: 0.423; }
+.nn-way { fill: none; stroke: var(--deep); stroke-width: 0.6; stroke-linecap: round; stroke-linejoin: round; }
+.nn-way.dashes { stroke-dasharray: 1.41 1.06; }
+.nn-way.dots { stroke-dasharray: 0.35 1.06; }
+.nn-tip { fill: var(--deep); }
+.nn-stop { stroke: var(--deep); stroke-width: 0.318; }
+.nn-marble { stroke-width: 0.388; }
+.nn-glint { fill: var(--ink); }
+.nn-askring { stroke-dasharray: 0.56 0.56; }
+
 /* ---------- databases (site/tables.js): tables with their keys, schemas and joins as text, and diagrams of entities in
    millimetres, as typeset/tables.typ prints them, in the frames of the flowcharts. A key is told by its tag and its line, a row
    that is picked, new or gone by the sign before it, and nothing by its colour alone. The script sets the heights of the rows ---------- */
@@ -777,6 +832,70 @@ svg.gk.tall { display: none; }
 .d-title.on { fill: var(--card); }
 .d-grey { stroke: var(--rule); stroke-width: 0.176; }
 .d-under-lane { stroke: var(--card); stroke-width: 1.9; }
+
+/* ---------- machine learning (site/learning.js): a field of dots, a tree of questions, curves and the cut through Blk 31 in
+   millimetres, as typeset/learning.typ prints them, and the matrix as a table of the page. The script gives every mark its place,
+   its width of stroke and its dashes; here are only the colours and the letters. A maker is told by its shape, a curve by its
+   dashes and its marks, a floor that heard the knock by its words and its black number, and nothing by its colour alone ---------- */
+.m-pic { position: relative; }
+.m-pic svg text { font-family: var(--cond); font-weight: 700; fill: var(--ink); }
+.m-area { fill: var(--tint); }
+.m-grid { stroke: var(--rule); }
+.m-rule, .m-faint, .m-lead { stroke: var(--soft); }
+.m-axis, .m-fit, .m-branch, .m-curve, .m-ink, .m-strike { fill: none; stroke: var(--ink); }
+.m-cut, .m-ring, .m-step, .m-error, .m-end, .m-tick, .m-mark, .m-marked, .m-under, .m-branch.m-hot, .m-curve.m-two { fill: none; stroke: var(--deep); }
+.m-was, .m-centre, .m-ringlet, .m-frame { fill: var(--card); stroke: var(--deep); }
+.m-back, .m-home { fill: var(--card); }
+.m-halo { stroke: var(--card); }
+.m-askbox { fill: var(--card); stroke: var(--soft); }
+.m-numbered, .m-tag, .m-deep { fill: var(--deep); }
+.m-sign.m-full, .m-spot, .m-black { fill: var(--ink); }
+.m-spot { stroke: var(--ink); }
+.m-sign.m-open, .m-ask, .m-white, .m-spot.m-open { fill: var(--card); stroke: var(--ink); }
+.m-sign.m-strokes { fill: none; stroke: var(--ink); }
+.m-spot.m-two { fill: var(--deep); stroke: var(--deep); }
+.m-spot.m-open.m-two { fill: var(--card); }
+.m-leaf, .m-tinted { fill: var(--tint); stroke: var(--ink); }
+.m-ask.m-hot, .m-leaf.m-hot { stroke: var(--deep); }
+.m-pic svg .m-said.m-deep, .m-pic svg .m-way.m-hot, .m-pic svg .m-letter, .m-pic svg .m-value.m-two, .m-pic svg .m-curvename.m-two { fill: var(--deep); }
+.m-pic svg .m-sign.m-unknown { font-family: var(--sans); fill: var(--deep); }
+.m-pic svg text.m-on { fill: var(--on-deep); }
+.m-pic svg text.m-floorno.m-on { fill: var(--card); }
+.m-pic svg .m-name.m-gone { fill: var(--soft); }
+.m-wall, .m-deck, .m-window { fill: var(--wall); }
+.m-wall, .m-wall2 { stroke: var(--ink); }
+.m-wall2, .m-blind { fill: var(--rule); }
+.m-window, .m-blind { stroke: var(--soft); }
+.m-dull { fill: var(--soft); }
+.m-main { fill: var(--main); }
+.m-eye { fill: var(--on-deep); }
+.m-home.m-on, .m-window.m-on { fill: var(--lit); }
+.m-pic svg .m-tok, .m-night { fill: #1d1d24; }          /* a floor that heard the knock is yellow by day and by night, and what stands on it stays dark */
+.m-sound { fill: none; stroke: #1d1d24; }
+.m-deep.m-late { fill: #6c38a0; }
+.m-eye.m-late { fill: #ffffff; }
+.m-x { border-collapse: collapse; font: 400 1rem/1.25 var(--sans); color: var(--ink); }
+.m-x th, .m-x td { padding: 0.35rem 0.6rem; text-align: center; }
+.m-x .m-head { font: 700 1rem/1.25 var(--cond); white-space: nowrap; }
+.m-x tbody .m-head { text-align: right; }
+.m-x .m-side { font: 700 0.92rem/1.25 var(--cond); color: var(--deep); text-align: left; vertical-align: bottom; max-width: 7rem; }
+.m-x .m-side.m-top { text-align: center; max-width: none; padding-bottom: 0; }
+.m-x .m-cell { border: 2px solid var(--ink); min-width: 5.4rem; height: 3.1rem; position: relative; font-size: 1.3rem; }
+.m-x .m-hit { background: var(--tint); }
+.m-x .m-full { display: block; font: 700 0.86rem/1.2 var(--cond); }
+.m-x .m-let { position: absolute; left: 0.25rem; top: 0.25rem; width: 1.25rem; height: 1.25rem; border: 1.5px solid var(--deep); border-radius: 50%; background: var(--card); color: var(--deep); font: 700 0.8rem/1.1rem var(--cond); }
+.m-x td.m-sum { border: 1px solid var(--soft); min-width: 3rem; }
+.m-x th.m-sum { font: 700 0.92rem/1.25 var(--cond); }
+.m-x tbody th.m-sum { text-align: right; }
+.m-kind { width: 0.95rem; height: 0.95rem; margin-right: 0.35rem; vertical-align: -0.12rem; }
+.m-gap { display: inline-block; width: 2.6rem; height: 1.3rem; border-bottom: 2px dotted var(--soft); vertical-align: baseline; }
+@media (max-width: 30rem) {
+  .m-x th, .m-x td { padding: 0.3rem 0.35rem; }
+  .m-x .m-side { max-width: 4.6rem; }
+  .m-x .m-cell { min-width: 3.9rem; }
+  .m-x td.m-sum { min-width: 2.3rem; }
+  .m-gap { width: 2rem; }
+}
 
 /* ---------- the labs ---------- */
 .ctrl { display: flex; flex-wrap: wrap; align-items: center; margin: 0 0 0.7rem; }

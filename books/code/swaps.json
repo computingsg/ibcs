@@ -1,0 +1,76 @@
+{
+ "about": "The table Swaps of A3.4.3 (Blk 3 #04-03): how many cards were swapped, by series, month and estate. Invented. print = January to March 2030, as on the page, second = October to December with other numbers, with which a typed query is run once more. No answers.",
+ "create": [
+  "CREATE TABLE Swaps (\n  series VARCHAR(10) NOT NULL,\n  month INTEGER NOT NULL,\n  estate CHAR(1) NOT NULL,\n  how_many INTEGER NOT NULL,\n  PRIMARY KEY (series, month, estate)\n);"
+ ],
+ "cols": {
+  "Swaps": [
+   "series",
+   "month",
+   "estate",
+   "how_many"
+  ]
+ },
+ "print": {
+  "Swaps": [
+   ["Food", 1, "A", 4],
+   ["Food", 1, "B", 2],
+   ["Food", 1, "C", 3],
+   ["Food", 2, "A", 5],
+   ["Food", 2, "B", 3],
+   ["Food", 2, "C", 1],
+   ["Food", 3, "A", 9],
+   ["Food", 3, "B", 2],
+   ["Food", 3, "C", 4],
+   ["Games", 1, "A", 2],
+   ["Games", 1, "B", 6],
+   ["Games", 1, "C", 1],
+   ["Games", 2, "A", 3],
+   ["Games", 2, "B", 5],
+   ["Games", 2, "C", 2],
+   ["Games", 3, "A", 1],
+   ["Games", 3, "B", 7],
+   ["Games", 3, "C", 2],
+   ["Animals", 1, "A", 3],
+   ["Animals", 1, "B", 3],
+   ["Animals", 1, "C", 3],
+   ["Animals", 2, "A", 2],
+   ["Animals", 2, "B", 4],
+   ["Animals", 2, "C", 6],
+   ["Animals", 3, "A", 5],
+   ["Animals", 3, "B", 1],
+   ["Animals", 3, "C", 8]
+  ]
+ },
+ "second": {
+  "Swaps": [
+   ["Food", 10, "A", 6],
+   ["Food", 10, "B", 1],
+   ["Food", 10, "C", 2],
+   ["Food", 11, "A", 2],
+   ["Food", 11, "B", 8],
+   ["Food", 11, "C", 5],
+   ["Food", 12, "A", 7],
+   ["Food", 12, "B", 3],
+   ["Food", 12, "C", 3],
+   ["Games", 10, "A", 4],
+   ["Games", 10, "B", 4],
+   ["Games", 10, "C", 9],
+   ["Games", 11, "A", 1],
+   ["Games", 11, "B", 6],
+   ["Games", 11, "C", 2],
+   ["Games", 12, "A", 8],
+   ["Games", 12, "B", 2],
+   ["Games", 12, "C", 5],
+   ["Animals", 10, "A", 5],
+   ["Animals", 10, "B", 7],
+   ["Animals", 10, "C", 1],
+   ["Animals", 11, "A", 3],
+   ["Animals", 11, "B", 2],
+   ["Animals", 11, "C", 10],
+   ["Animals", 12, "A", 2],
+   ["Animals", 12, "B", 9],
+   ["Animals", 12, "C", 4]
+  ]
+ }
+}

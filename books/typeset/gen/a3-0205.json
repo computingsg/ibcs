@@ -1,0 +1,477 @@
+{
+ "log": {
+  "name": "Log",
+  "cols": [
+   "_swap",
+   "time",
+   "_copy_id",
+   "card_no",
+   "title",
+   "series",
+   "border",
+   "giver",
+   "taker"
+  ],
+  "rows": [
+   [
+    1,
+    "19:05",
+    101,
+    "007",
+    "House gecko",
+    "Animals",
+    "green leaves",
+    3,
+    1
+   ],
+   [
+    1,
+    "19:05",
+    113,
+    "034",
+    "Lift that skips floors",
+    "Places",
+    "blue waves",
+    1,
+    3
+   ],
+   [
+    2,
+    "19:20",
+    105,
+    "019",
+    "Dragon playground",
+    "Places",
+    "blue waves",
+    4,
+    2
+   ],
+   [
+    2,
+    "19:20",
+    109,
+    "041",
+    "Myna with a chip",
+    "Animals",
+    "green leaves",
+    2,
+    4
+   ],
+   [
+    3,
+    "19:40",
+    112,
+    "007",
+    "House gecko",
+    "Animals",
+    "green leaves",
+    1,
+    5
+   ],
+   [
+    3,
+    "19:40",
+    104,
+    "012",
+    "Chapteh",
+    "Games",
+    "yellow zigzags",
+    5,
+    1
+   ]
+  ],
+  "sub": "last Saturday",
+  "letters": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ]
+ },
+ "lanes": {
+  "name": "Log",
+  "cols": [
+   "_swap",
+   "time",
+   "_copy_id",
+   "card_no",
+   "title",
+   "series",
+   "border",
+   "giver",
+   "taker"
+  ],
+  "deps": [
+   {
+    "from": "swap",
+    "to": "time",
+    "mark": "a"
+   },
+   {
+    "from": "copy_id",
+    "to": "card_no",
+    "mark": "b"
+   },
+   {
+    "from": "card_no",
+    "to": [
+     "title",
+     "series"
+    ],
+    "mark": "c"
+   },
+   {
+    "from": "series",
+    "to": "border",
+    "mark": "d"
+   },
+   {
+    "from": [
+     "swap",
+     "copy_id"
+    ],
+    "to": [
+     "giver",
+     "taker"
+    ],
+    "mark": "e"
+   }
+  ]
+ },
+ "border": {
+  "log": 3,
+  "alone": 1
+ },
+ "four": [
+  {
+   "name": "Swap",
+   "cols": [
+    "_swap",
+    "time",
+    "copies"
+   ],
+   "rows": [
+    [
+     1,
+     "19:05",
+     "101, 113"
+    ],
+    [
+     2,
+     "19:20",
+     "105, 109"
+    ]
+   ],
+   "sub": "table A"
+  },
+  {
+   "name": "Moved",
+   "cols": [
+    "_swap",
+    "_copy_id",
+    "giver",
+    "time"
+   ],
+   "rows": [
+    [
+     1,
+     101,
+     3,
+     "19:05"
+    ],
+    [
+     1,
+     113,
+     1,
+     "19:05"
+    ],
+    [
+     2,
+     105,
+     4,
+     "19:20"
+    ]
+   ],
+   "sub": "table B"
+  },
+  {
+   "name": "Card",
+   "cols": [
+    "_card_no",
+    "title",
+    "series",
+    "border"
+   ],
+   "rows": [
+    [
+     "007",
+     "House gecko",
+     "Animals",
+     "green leaves"
+    ],
+    [
+     "012",
+     "Chapteh",
+     "Games",
+     "yellow zigzags"
+    ],
+    [
+     "041",
+     "Myna with a chip",
+     "Animals",
+     "green leaves"
+    ]
+   ],
+   "sub": "table C"
+  },
+  {
+   "name": "Collector",
+   "cols": [
+    "_collector_id",
+    "called",
+    "block"
+   ],
+   "rows": [
+    [
+     1,
+     "Uncle",
+     "21"
+    ],
+    [
+     3,
+     "Uncle",
+     "23"
+    ],
+    [
+     4,
+     "Kakak",
+     "21"
+    ]
+   ],
+   "sub": "table D"
+  }
+ ],
+ "back": {
+  "swap": 2,
+  "rows": [
+   3,
+   4
+  ],
+  "facts": [
+   "the time of swap 2",
+   "the title of card 041",
+   "the border of Animals",
+   "which card copy 105 is",
+   "the border of Places",
+   "who gave copy 112"
+  ]
+ },
+ "gecko": {
+  "series": "Animals",
+  "border": "brown bark",
+  "row": 1
+ },
+ "fifth": {
+  "series": "Sounds",
+  "border": "grey rings"
+ },
+ "columns": 9,
+ "statements": [
+  "series → card_no",
+  "card_no → series",
+  "giver → taker",
+  "time → swap"
+ ],
+ "cut": [
+  {
+   "name": "Swap",
+   "cols": [
+    "_swap",
+    "time"
+   ]
+  },
+  {
+   "name": "Moved",
+   "cols": [
+    "_swap*",
+    "_copy_id",
+    "card_no",
+    "title",
+    "series",
+    "border",
+    "giver",
+    "taker"
+   ]
+  }
+ ],
+ "corrections": [
+  "Swap 3 was at 19:45.",
+  "In swap 1 it was copy 102, another House gecko, and not copy 101.",
+  "Card 007 gets the title Wall gecko.",
+  "The series Places gets a new border."
+ ],
+ "firm": {
+  "name": "Box",
+  "cols": [
+   "move",
+   "box",
+   "day",
+   "crew",
+   "phone",
+   "room"
+  ],
+  "decided": [
+   "day",
+   "crew",
+   "phone",
+   "room"
+  ]
+ },
+ "cells": [
+  {
+   "cell": "size",
+   "of": "a carpet, in cm",
+   "holds": "160 x 230",
+   "ask": "Which carpets are narrower than 150 cm?"
+  },
+  {
+   "cell": "days",
+   "of": "a swimming teacher",
+   "holds": "Mon, Wed, Sat",
+   "ask": "Who teaches on a Wednesday?"
+  },
+  {
+   "cell": "address",
+   "of": "at a printer of envelopes",
+   "holds": "Blk 12, #03-04",
+   "ask": "What is to stand on envelope 77?"
+  },
+  {
+   "cell": "built",
+   "of": "an old house",
+   "holds": "1894",
+   "ask": "Which houses are older than 1900?"
+  },
+  {
+   "cell": "address",
+   "of": "at a lift company",
+   "holds": "Blk 12, #03-04",
+   "ask": "How many homes are on each floor of Blk 12?"
+  }
+ ],
+ "room": {
+  "name": "Booking",
+  "cols": [
+   "_day",
+   "_start",
+   "_room",
+   "customer"
+  ],
+  "more": [
+   [
+    "seats",
+    "how many people fit into the room"
+   ],
+   [
+    "phone",
+    "the phone number of the customer"
+   ],
+   [
+    "minutes",
+    "how long these people took to get out"
+   ],
+   [
+    "helpers",
+    "the names of the two helpers of this booking"
+   ],
+   [
+    "weekday",
+    "Monday, Tuesday and so on"
+   ]
+  ]
+ },
+ "guide": {
+  "name": "Guide",
+  "cols": [
+   "_guide",
+   "_walk",
+   "_language"
+  ],
+  "no": 4,
+  "walks": [
+   "mangrove",
+   "birds",
+   "night"
+  ],
+  "languages": [
+   "Tamil",
+   "English"
+  ],
+  "learns": "Malay"
+ },
+ "sample": {
+  "name": "Sample",
+  "cols": [
+   "voyage",
+   "bottle",
+   "depth_m",
+   "ship",
+   "lab",
+   "lab_phone"
+  ],
+  "rows": [
+   [
+    7,
+    1,
+    5,
+    "Sandpiper",
+    "Salt",
+    4410
+   ],
+   [
+    7,
+    2,
+    5,
+    "Sandpiper",
+    "Plankton",
+    4425
+   ],
+   [
+    7,
+    3,
+    90,
+    "Sandpiper",
+    "Salt",
+    4410
+   ],
+   [
+    8,
+    1,
+    5,
+    "Kingfisher",
+    "Salt",
+    4410
+   ],
+   [
+    9,
+    1,
+    40,
+    "Sandpiper",
+    "Plankton",
+    4425
+   ]
+  ],
+  "keys": false
+ },
+ "shops": {
+  "name": "Delivery",
+  "cols": [
+   "_delivery_no",
+   "shop",
+   "shop_city",
+   "day"
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "about": "The playgrounds of a town and their inspections (A3.3.3, question 11). Invented. print = the rows on the page, second = other rows with which a typed answer is run once more. No answers.",
+ "create": [
+  "CREATE TABLE Playground (\n  ground_no INTEGER PRIMARY KEY,\n  place VARCHAR(30) NOT NULL,\n  is_open CHAR(3) NOT NULL CHECK (is_open IN ('yes', 'no'))\n);",
+  "CREATE TABLE Inspection (\n  inspection_id INTEGER PRIMARY KEY,\n  ground_no INTEGER NOT NULL,\n  day DATE NOT NULL,\n  result VARCHAR(6) NOT NULL CHECK (result IN ('pass', 'repair')),\n  FOREIGN KEY (ground_no) REFERENCES Playground(ground_no)\n);"
+ ],
+ "cols": {"Playground": ["ground_no", "place", "is_open"], "Inspection": ["inspection_id", "ground_no", "day", "result"]},
+ "print": {
+  "Playground": [[1, "river park", "yes"], [2, "old harbour", "yes"], [3, "school lane", "no"], [4, "market square", "yes"]],
+  "Inspection": [[501, 1, "2026-12-01", "pass"], [502, 2, "2026-12-01", "pass"], [503, 3, "2026-12-02", "repair"], [504, 4, "2026-12-03", "pass"], [505, 2, "2026-12-08", "repair"]]
+ },
+ "second": {
+  "Playground": [[1, "river park", "no"], [2, "old harbour", "yes"], [3, "school lane", "no"], [4, "market square", "yes"], [5, "old harbour", "yes"]],
+  "Inspection": [[501, 1, "2026-12-01", "repair"], [503, 3, "2026-12-02", "repair"], [504, 4, "2026-12-03", "pass"], [505, 3, "2026-12-08", "pass"]]
+ }
+}

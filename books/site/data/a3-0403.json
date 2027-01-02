@@ -1,0 +1,2927 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A3.4.3",
+ "door": "A3-0403",
+ "block": "A3",
+ "floor": 4,
+ "flat": 3,
+ "title": "OLAP and data mining",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  14,
+  19
+ ],
+ "goals": [
+  "move through a small cube by hand, and say which move answers a question",
+  "read a star schema and its query",
+  "count support and confidence of a rule, and say what they leave open",
+  "choose a technique of data mining for a job",
+  "say who is missing from the data, and who can be picked out"
+ ],
+ "can": [
+  "roll up, slice and drill down",
+  "count support and confidence",
+  "choose a technique",
+  "say what numbers do not prove"
+ ],
+ "marks": {
+  "stairs": 57,
+  "doors": 9,
+  "letters": 3,
+  "flat": 69
+ },
+ "next": "A3.4.4",
+ "agak": [
+  {
+   "say": "The favourite of estate B",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "most swapped in B",
+       "o": [
+        "Food",
+        "Games",
+        "Animals"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "18 of the 33 swaps there. In all estates together, Games come last."
+  },
+  {
+   "say": "Numbers about March",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 9,
+       "u": "numbers",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "Three series in three estates."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Estate B in February",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "swaps",
+       "a": 12,
+       "t": [
+        {
+         "v": 33,
+         "say": "Those are all three months. Which of the three small tables is February?"
+        },
+        {
+         "v": 10,
+         "say": "That is one series. Which others are there?"
+        },
+        {
+         "v": 31,
+         "say": "Those are all three estates. Which column is B?"
+        },
+        {
+         "v": 11,
+         "say": "In which month are these?"
+        },
+        {
+         "v": 9,
+         "say": "Which column is B?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "3 + 5 + 4, from the column B of the table for February."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 15,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The three estates added up",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Food, January",
+         "a": 9,
+         "t": [
+          {
+           "v": 18,
+           "say": "January: that sum goes over the months. Which three numbers stand in the small table for January?"
+          },
+          {
+           "v": 7,
+           "say": "January: that sum goes over the months. Which three numbers stand in the small table for January?"
+          },
+          {
+           "v": 8,
+           "say": "January: that sum goes over the months. Which three numbers stand in the small table for January?"
+          },
+          {
+           "v": 33,
+           "say": "January: that sum goes over the months. Which three numbers stand in the small table for January?"
+          },
+          {
+           "v": 5,
+           "say": "January: has every estate come in?"
+          },
+          {
+           "v": 6,
+           "say": "January: has every estate come in?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Food, February",
+         "a": 9,
+         "t": [
+          {
+           "v": 18,
+           "say": "February: that sum goes over the months. Which three numbers stand in the small table for February?"
+          },
+          {
+           "v": 7,
+           "say": "February: that sum goes over the months. Which three numbers stand in the small table for February?"
+          },
+          {
+           "v": 8,
+           "say": "February: that sum goes over the months. Which three numbers stand in the small table for February?"
+          },
+          {
+           "v": 33,
+           "say": "February: that sum goes over the months. Which three numbers stand in the small table for February?"
+          },
+          {
+           "v": 4,
+           "say": "February: has every estate come in?"
+          },
+          {
+           "v": 6,
+           "say": "February: has every estate come in?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Food, March",
+         "a": 15,
+         "t": [
+          {
+           "v": 18,
+           "say": "March: that sum goes over the months. Which three numbers stand in the small table for March?"
+          },
+          {
+           "v": 7,
+           "say": "March: that sum goes over the months. Which three numbers stand in the small table for March?"
+          },
+          {
+           "v": 8,
+           "say": "March: that sum goes over the months. Which three numbers stand in the small table for March?"
+          },
+          {
+           "v": 33,
+           "say": "March: that sum goes over the months. Which three numbers stand in the small table for March?"
+          },
+          {
+           "v": 6,
+           "say": "March: has every estate come in?"
+          },
+          {
+           "v": 13,
+           "say": "March: has every estate come in?"
+          },
+          {
+           "v": 11,
+           "say": "March: has every estate come in?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Games, January",
+         "a": 9,
+         "t": [
+          {
+           "v": 6,
+           "say": "January: that sum goes over the months. Which three numbers stand in the small table for January?"
+          },
+          {
+           "v": 18,
+           "say": "January: that sum goes over the months. Which three numbers stand in the small table for January?"
+          },
+          {
+           "v": 5,
+           "say": "January: that sum goes over the months. Which three numbers stand in the small table for January?"
+          },
+          {
+           "v": 29,
+           "say": "January: that sum goes over the months. Which three numbers stand in the small table for January?"
+          },
+          {
+           "v": 7,
+           "say": "January: has every estate come in?"
+          },
+          {
+           "v": 3,
+           "say": "January: has every estate come in?"
+          },
+          {
+           "v": 8,
+           "say": "January: has every estate come in?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Games, February",
+         "a": 10,
+         "t": [
+          {
+           "v": 6,
+           "say": "February: that sum goes over the months. Which three numbers stand in the small table for February?"
+          },
+          {
+           "v": 18,
+           "say": "February: that sum goes over the months. Which three numbers stand in the small table for February?"
+          },
+          {
+           "v": 5,
+           "say": "February: that sum goes over the months. Which three numbers stand in the small table for February?"
+          },
+          {
+           "v": 29,
+           "say": "February: that sum goes over the months. Which three numbers stand in the small table for February?"
+          },
+          {
+           "v": 7,
+           "say": "February: has every estate come in?"
+          },
+          {
+           "v": 8,
+           "say": "February: has every estate come in?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Games, March",
+         "a": 10,
+         "t": [
+          {
+           "v": 6,
+           "say": "March: that sum goes over the months. Which three numbers stand in the small table for March?"
+          },
+          {
+           "v": 18,
+           "say": "March: that sum goes over the months. Which three numbers stand in the small table for March?"
+          },
+          {
+           "v": 5,
+           "say": "March: that sum goes over the months. Which three numbers stand in the small table for March?"
+          },
+          {
+           "v": 29,
+           "say": "March: that sum goes over the months. Which three numbers stand in the small table for March?"
+          },
+          {
+           "v": 9,
+           "say": "March: has every estate come in?"
+          },
+          {
+           "v": 3,
+           "say": "March: has every estate come in?"
+          },
+          {
+           "v": 8,
+           "say": "March: has every estate come in?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Animals, January",
+         "a": 9,
+         "t": [
+          {
+           "v": 10,
+           "say": "January: that sum goes over the months. Which three numbers stand in the small table for January?"
+          },
+          {
+           "v": 8,
+           "say": "January: that sum goes over the months. Which three numbers stand in the small table for January?"
+          },
+          {
+           "v": 17,
+           "say": "January: that sum goes over the months. Which three numbers stand in the small table for January?"
+          },
+          {
+           "v": 35,
+           "say": "January: that sum goes over the months. Which three numbers stand in the small table for January?"
+          },
+          {
+           "v": 6,
+           "say": "January: has every estate come in?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Animals, February",
+         "a": 12,
+         "t": [
+          {
+           "v": 10,
+           "say": "February: that sum goes over the months. Which three numbers stand in the small table for February?"
+          },
+          {
+           "v": 8,
+           "say": "February: that sum goes over the months. Which three numbers stand in the small table for February?"
+          },
+          {
+           "v": 17,
+           "say": "February: that sum goes over the months. Which three numbers stand in the small table for February?"
+          },
+          {
+           "v": 35,
+           "say": "February: that sum goes over the months. Which three numbers stand in the small table for February?"
+          },
+          {
+           "v": 6,
+           "say": "February: has every estate come in?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Animals, March",
+         "a": 14,
+         "t": [
+          {
+           "v": 10,
+           "say": "March: that sum goes over the months. Which three numbers stand in the small table for March?"
+          },
+          {
+           "v": 8,
+           "say": "March: that sum goes over the months. Which three numbers stand in the small table for March?"
+          },
+          {
+           "v": 17,
+           "say": "March: that sum goes over the months. Which three numbers stand in the small table for March?"
+          },
+          {
+           "v": 35,
+           "say": "March: that sum goes over the months. Which three numbers stand in the small table for March?"
+          },
+          {
+           "v": 9,
+           "say": "March: has every estate come in?"
+          },
+          {
+           "v": 13,
+           "say": "March: has every estate come in?"
+          },
+          {
+           "v": 6,
+           "say": "March: has every estate come in?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "all estates",
+        "January",
+        "February",
+        "March"
+       ],
+       "rows": [
+        [
+         "Food",
+         "9",
+         "9",
+         "15"
+        ],
+        [
+         "Games",
+         "9",
+         "10",
+         "10"
+        ],
+        [
+         "Animals",
+         "9",
+         "12",
+         "14"
+        ],
+        [
+         "all",
+         "27",
+         "31",
+         "39"
+        ]
+       ],
+       "cap": "A roll-up over the estates"
+      }
+     ],
+     "why": "The numbers of a row lie in three small tables, one for each month. All nine come to 97 again.",
+     "rule": "One mark for each row."
+    },
+    {
+     "say": "A smaller cube",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "swaps",
+         "a": 35,
+         "t": [
+          {
+           "v": 44,
+           "say": "Is estate C wanted?"
+          },
+          {
+           "v": 49,
+           "say": "Is January wanted?"
+          },
+          {
+           "v": 47,
+           "say": "Are Animals wanted?"
+          },
+          {
+           "v": 62,
+           "say": "Is estate C wanted? Is January?"
+          },
+          {
+           "v": 97,
+           "say": "That is the whole cube. Which of the 27 numbers are wanted?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "5 + 3 + 9 + 2 + 3 + 5 + 1 + 7 = 35: two series, two months and two estates make eight numbers."
+    }
+   ],
+   "tag": "the side that you add up",
+   "keeps": "the 27 numbers"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Translate",
+   "marks": 5,
+   "page": 15,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Four wishes",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "wish 1",
+         "o": [
+          "roll-up",
+          "drill-down",
+          "slice",
+          "dice",
+          "pivot"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Wish 1: how many series does this person want, and how many months?"
+          },
+          {
+           "v": 1,
+           "say": "Wish 1: how many series does this person want, and how many months?"
+          },
+          {
+           "v": 3,
+           "say": "Wish 1: how many series does this person want, and how many months?"
+          },
+          {
+           "v": 4,
+           "say": "Wish 1: how many series does this person want, and how many months?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "wish 2",
+         "o": [
+          "roll-up",
+          "drill-down",
+          "slice",
+          "dice",
+          "pivot"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Wish 2: does this person want other numbers, or another place for them?"
+          },
+          {
+           "v": 1,
+           "say": "Wish 2: does this person want other numbers, or another place for them?"
+          },
+          {
+           "v": 2,
+           "say": "Wish 2: does this person want other numbers, or another place for them?"
+          },
+          {
+           "v": 3,
+           "say": "Wish 2: does this person want other numbers, or another place for them?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "wish 3",
+         "o": [
+          "roll-up",
+          "drill-down",
+          "slice",
+          "dice",
+          "pivot"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Wish 3: is one value taken from one side, or a few from each side?"
+          },
+          {
+           "v": 1,
+           "say": "Wish 3: is one value taken from one side, or a few from each side?"
+          },
+          {
+           "v": 2,
+           "say": "Wish 3: is one value taken from one side, or a few from each side?"
+          },
+          {
+           "v": 4,
+           "say": "Wish 3: is one value taken from one side, or a few from each side?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "wish 4",
+         "o": [
+          "roll-up",
+          "drill-down",
+          "slice",
+          "dice",
+          "pivot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Wish 4: does this person want one number more, or what it was made from?"
+          },
+          {
+           "v": 2,
+           "say": "Wish 4: does this person want one number more, or what it was made from?"
+          },
+          {
+           "v": 3,
+           "say": "Wish 4: does this person want one number more, or what it was made from?"
+          },
+          {
+           "v": 4,
+           "say": "Wish 4: does this person want one number more, or what it was made from?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "One value of one side is a **slice**. The same numbers in another place are a **pivot**. A part of every side is a **dice**. From a sum to its parts is a **drill-down**: 4, 5 and 9 for the 18.",
+     "rule": "One mark for wishes 1 and 2, and one for 3 and 4."
+    },
+    {
+     "say": "The nine numbers by SQL",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "swaps",
+         "kind": "query",
+         "lines": [
+          "SELECT series, month, SUM(how_many)",
+          "FROM Swaps",
+          "GROUP BY series, month;"
+         ],
+         "bad": [
+          [
+           "SELECT series, month, SUM(how_many) FROM Swaps",
+           "extra",
+           "How many rows should come out? What makes one sum for each series in each month?"
+          ],
+          [
+           "SELECT series, month, SUM(how_many) FROM Swaps GROUP BY series",
+           "extra",
+           "How many rows should come out? For which two sides is there a sum?"
+          ],
+          [
+           "SELECT series, month, COUNT(how_many) FROM Swaps GROUP BY series, month",
+           "extra",
+           "COUNT counts rows. What adds up the numbers in them?"
+          ],
+          [
+           "SELECT series, month, SUM(how_many) FROM Swaps WHERE month <= 3 GROUP BY series, month",
+           "second"
+          ]
+         ]
+        }
+       ],
+       "pt": "`SELECT series, month, SUM(how_many)` Two columns say what the sum is about, and SUM adds up.",
+       "by": 0
+      },
+      {
+       "pt": "`GROUP BY series, month` One sum for each series in each month. The estate is not named, so it is added up.",
+       "by": 0
+      }
+     ],
+     "p": "b",
+     "why": "The FROM line names the table. The same query also works for the next quarter."
+    },
+    {
+     "say": "Only Games",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the line",
+         "o": [
+          "WHERE series = 'Games'",
+          "WHERE estate = 'Games'",
+          "SELECT series = 'Games'",
+          "GROUP BY series = 'Games'"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The line: which column holds the word?"
+          },
+          {
+           "v": 2,
+           "say": "The line: which word lets only some rows through?"
+          },
+          {
+           "v": 3,
+           "say": "The line: which word lets only some rows through?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "its place",
+         "o": [
+          "right under SELECT",
+          "right under FROM",
+          "right under GROUP BY"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The place: is the table named by then?"
+          },
+          {
+           "v": 2,
+           "say": "The place: are the rows chosen before or after they are added up?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "code",
+       "lang": "sql",
+       "lines": [
+        "SELECT series, month, SUM(how_many)",
+        "FROM Swaps",
+        "WHERE series = 'Games'",
+        "GROUP BY series, month;"
+       ],
+       "mark": [
+        3
+       ]
+      }
+     ],
+     "why": "The rows are chosen first, and added up after that. `HAVING series = 'Games'` behind GROUP BY gives the same three rows here, and earns the mark too."
+    }
+   ],
+   "tag": "from a wish to a move, and to SQL",
+   "keeps": "the 27 numbers"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 15,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "July to September",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "at B",
+         "a": 11,
+         "t": [
+          {
+           "v": 10,
+           "say": "That is A and C. What is missing to 21?"
+          },
+          {
+           "v": 17,
+           "say": "Has C been taken off as well?"
+          },
+          {
+           "v": 15,
+           "say": "Has A been taken off as well?"
+          },
+          {
+           "v": 31,
+           "say": "Is 21 a part, or the sum of all three?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "21 − 4 − 6."
+    },
+    {
+     "say": "Two sets of four",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "one set: Food A, Food B, Games A, Games B",
+         "a": [
+          "7",
+          "4",
+          "5",
+          "9"
+         ],
+         "or": [
+          [
+           "0",
+           "11",
+           "12",
+           "2"
+          ],
+          [
+           "1",
+           "10",
+           "11",
+           "3"
+          ],
+          [
+           "2",
+           "9",
+           "10",
+           "4"
+          ],
+          [
+           "3",
+           "8",
+           "9",
+           "5"
+          ],
+          [
+           "4",
+           "7",
+           "8",
+           "6"
+          ],
+          [
+           "5",
+           "6",
+           "7",
+           "7"
+          ],
+          [
+           "6",
+           "5",
+           "6",
+           "8"
+          ],
+          [
+           "8",
+           "3",
+           "4",
+           "10"
+          ],
+          [
+           "9",
+           "2",
+           "3",
+           "11"
+          ],
+          [
+           "10",
+           "1",
+           "2",
+           "12"
+          ],
+          [
+           "11",
+           "0",
+           "1",
+           "13"
+          ]
+         ],
+         "d": "7, 4, 5, 9, or any other set in the table below",
+         "t": [
+          {
+           "v": [
+            "6",
+            "5",
+            "7",
+            "7"
+           ],
+           "say": "The rows come right. Does the column of A?"
+          },
+          {
+           "v": [
+            "5",
+            "6",
+            "8",
+            "6"
+           ],
+           "say": "The rows come right. Does the column of A?"
+          },
+          {
+           "v": [
+            "7",
+            "4",
+            "5",
+            "8"
+           ],
+           "say": "Add up the row of Games, with the 3 in C."
+          },
+          {
+           "v": [
+            "6",
+            "6",
+            "6",
+            "8"
+           ],
+           "say": "Add up the row of Food, with the 6 in C."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Another set, in which **the numbers are others**.",
+       "f": [
+        {
+         "k": "seq",
+         "l": "another set",
+         "a": [
+          "6",
+          "5",
+          "6",
+          "8"
+         ],
+         "or": [
+          [
+           "0",
+           "11",
+           "12",
+           "2"
+          ],
+          [
+           "1",
+           "10",
+           "11",
+           "3"
+          ],
+          [
+           "2",
+           "9",
+           "10",
+           "4"
+          ],
+          [
+           "3",
+           "8",
+           "9",
+           "5"
+          ],
+          [
+           "4",
+           "7",
+           "8",
+           "6"
+          ],
+          [
+           "5",
+           "6",
+           "7",
+           "7"
+          ],
+          [
+           "7",
+           "4",
+           "5",
+           "9"
+          ],
+          [
+           "8",
+           "3",
+           "4",
+           "10"
+          ],
+          [
+           "9",
+           "2",
+           "3",
+           "11"
+          ],
+          [
+           "10",
+           "1",
+           "2",
+           "12"
+          ],
+          [
+           "11",
+           "0",
+           "1",
+           "13"
+          ]
+         ],
+         "d": "6, 5, 6, 8, or any other set in the table below",
+         "t": [
+          {
+           "v": [
+            "6",
+            "5",
+            "7",
+            "7"
+           ],
+           "say": "The rows come right. Does the column of A?"
+          },
+          {
+           "v": [
+            "5",
+            "6",
+            "8",
+            "6"
+           ],
+           "say": "The rows come right. Does the column of A?"
+          },
+          {
+           "v": [
+            "7",
+            "4",
+            "5",
+            "8"
+           ],
+           "say": "Add up the row of Games, with the 3 in C."
+          },
+          {
+           "v": [
+            "6",
+            "6",
+            "6",
+            "8"
+           ],
+           "say": "Add up the row of Food, with the 6 in C."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "Food, A",
+        "Food, B",
+        "Games, A",
+        "Games, B"
+       ],
+       "rows": [
+        [
+         "0",
+         "11",
+         "12",
+         "2"
+        ],
+        [
+         "1",
+         "10",
+         "11",
+         "3"
+        ],
+        [
+         "2",
+         "9",
+         "10",
+         "4"
+        ],
+        [
+         "3",
+         "8",
+         "9",
+         "5"
+        ],
+        [
+         "4",
+         "7",
+         "8",
+         "6"
+        ],
+        [
+         "5",
+         "6",
+         "7",
+         "7"
+        ],
+        [
+         "6",
+         "5",
+         "6",
+         "8"
+        ],
+        [
+         "7",
+         "4",
+         "5",
+         "9"
+        ],
+        [
+         "8",
+         "3",
+         "4",
+         "10"
+        ],
+        [
+         "9",
+         "2",
+         "3",
+         "11"
+        ],
+        [
+         "10",
+         "1",
+         "2",
+         "12"
+        ],
+        [
+         "11",
+         "0",
+         "1",
+         "13"
+        ]
+       ],
+       "cap": "All sets that fit: there are twelve"
+      }
+     ],
+     "rule": "One mark for each set that fits all the sums. The second set must not be the first one again."
+    },
+    {
+     "say": "How many you have to ask for",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "numbers",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Say you know Food in A. Which sums have only one hole left?"
+          },
+          {
+           "v": 4,
+           "say": "Say you know one of them. Which sums have only one hole left?"
+          },
+          {
+           "v": 3,
+           "say": "Say you know one of them. Which sums have only one hole left?"
+          },
+          {
+           "v": 0,
+           "say": "Your two sets both fit. So can you know them without asking?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "With one number, the sums of its row and its column give two more, and these give the fourth."
+    }
+   ],
+   "tag": "backwards",
+   "keeps": "a table of sums"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 16,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Swaps by series and month",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Swap",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Swap: where do the numbers stand?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Card",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Card: where does the series of a card stand?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Day",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Day: where does the month of a day stand?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Estate",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Estate: does the wish ask for an estate?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The series stands in Card, the month in Day, and the numbers in Swap. Estate is not needed."
+    },
+    {
+     "say": "A border that stands there many times",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**No harm.** Nobody changes old rows in a warehouse, so no border can be changed in one row and forgotten in another."
+      },
+      {
+       "pt": "**What it saves.** It saves a join in every question about a border."
+      }
+     ],
+     "p": "b",
+     "rule": "One mark for each half."
+    },
+    {
+     "say": "Joins for swaps by border",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "here",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Here: in which table does the border stand?"
+          },
+          {
+           "v": 3,
+           "say": "Here: which tables does this wish need?"
+          },
+          {
+           "v": 0,
+           "say": "Here: does the border stand beside the numbers?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "if the series had its own table",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "If the series had its own table: how do you get from Swap to the border then?"
+          },
+          {
+           "v": 3,
+           "say": "If the series had its own table: three tables would stand in a row. How many joins link them?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Swap and Card. Then Swap, Card and Series."
+    }
+   ],
+   "tag": "tables made for questions",
+   "keeps": "the same swaps"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Predict",
+   "marks": 4,
+   "page": 16,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Support and confidence",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Support, albums",
+         "a": 4,
+         "t": [
+          {
+           "v": 6,
+           "say": "Support: who has both cards?"
+          },
+          {
+           "v": 3,
+           "say": "Support: does an album with a third card count too?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Support, of",
+         "a": 10,
+         "t": [
+          {
+           "v": 6,
+           "say": "Support: are all albums meant, or only some of them?"
+          },
+          {
+           "v": 4,
+           "say": "Support: are all albums meant, or only some of them?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Support, %",
+         "a": 40,
+         "t": [
+          {
+           "v": 67,
+           "say": "Support: of which albums is this a share?"
+          },
+          {
+           "v": 60,
+           "say": "Support: who has both cards?"
+          },
+          {
+           "v": 4,
+           "say": "Support: how many is that of a hundred?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Confidence, albums",
+         "a": 4,
+         "t": [
+          {
+           "v": 6,
+           "say": "Confidence: how many of the albums with 007 have 012 as well?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Confidence, of",
+         "a": 6,
+         "t": [
+          {
+           "v": 10,
+           "say": "Confidence: do the albums without 007 count here?"
+          },
+          {
+           "v": 4,
+           "say": "Confidence: how many albums have 007?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Confidence, %",
+         "a": 67,
+         "lo": 66,
+         "hi": 67,
+         "about": true,
+         "t": [
+          {
+           "v": 40,
+           "say": "Confidence: do the albums without 007 count here?"
+          },
+          {
+           "v": 60,
+           "say": "Confidence: of which albums is this a share?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Albums 1, 2, 4 and 7 have both cards. Albums 1, 2, 4, 5, 7 and 9 have 007.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The eleventh album",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "albums",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "Does the new album have 012?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "of",
+         "a": 7,
+         "t": [
+          {
+           "v": 6,
+           "say": "Does the new album have 007?"
+          },
+          {
+           "v": 11,
+           "say": "Do the albums without 007 count here?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "%",
+         "a": 57,
+         "lo": 57,
+         "hi": 57.2,
+         "about": true,
+         "t": [
+          {
+           "v": 67,
+           "say": "How many albums have 007 now?"
+          },
+          {
+           "v": 71,
+           "say": "Does the new album have 012?"
+          },
+          {
+           "v": 36,
+           "say": "Do the albums without 007 count here?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "One album more has card 007, and it has no 012.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "A rule with 100%",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It rests on **two albums** only. The next album with 028 can break it."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "one album more",
+   "keeps": "ten albums and one rule"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 16,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Chapteh in all ten albums",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "albums",
+         "a": 6,
+         "t": [
+          {
+           "v": 4,
+           "say": "Do albums without the House gecko count here?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "of",
+         "a": 10,
+         "t": [
+          {
+           "v": 6,
+           "say": "Which albums does the question ask about?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "%",
+         "a": 60,
+         "t": [
+          {
+           "v": 67,
+           "say": "That is a share of the albums with the House gecko."
+          },
+          {
+           "v": 40,
+           "say": "Do albums without the House gecko count here?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Albums 1, 2, 4, 6, 7 and 10.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "What the House gecko tells",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Hardly anything.** With the House gecko 67 of 100 have Chapteh, and of all albums 60 of 100 have it."
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The word that does not fit",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "An album shows what somebody **has**. Whoever has Chapteh may have found it in the letterbox.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the word",
+         "o": [
+          "Whoever",
+          "has",
+          "wants",
+          "Chapteh"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What can you see in an album, and what not?"
+          },
+          {
+           "v": 1,
+           "say": "What can you see in an album, and what not?"
+          },
+          {
+           "v": 3,
+           "say": "What can you see in an album, and what not?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "A true poster",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It says what the albums **have**, and how many they were. Of ten albums six have Chapteh, and of the six with the House gecko four do."
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "what the number is compared with",
+   "keeps": "ten albums and one rule",
+   "bug": true
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 6,
+   "page": 17,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Six jobs",
+     "m": 6,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "1: the bank notes",
+         "o": [
+          "it can",
+          "cannot: classification",
+          "cannot: clustering",
+          "cannot: regression",
+          "cannot: association rules",
+          "cannot: sequential patterns",
+          "cannot: anomaly detection"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Job 1: what does each old note carry, and what will a new one get?"
+          },
+          {
+           "v": 2,
+           "say": "Job 1: that is the one that somebody has chosen already."
+          },
+          {
+           "v": 3,
+           "say": "Job 1: what does each old note carry, and what will a new one get?"
+          },
+          {
+           "v": 4,
+           "say": "Job 1: what does each old note carry, and what will a new one get?"
+          },
+          {
+           "v": 5,
+           "say": "Job 1: what does each old note carry, and what will a new one get?"
+          },
+          {
+           "v": 6,
+           "say": "Job 1: what does each old note carry, and what will a new one get?"
+          }
+         ]
+        }
+       ],
+       "why": "**1** Every note that the machine has seen carries one of two names, and a new one gets one of them."
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "2: the lemonade",
+         "o": [
+          "it can",
+          "cannot: classification",
+          "cannot: clustering",
+          "cannot: regression",
+          "cannot: association rules",
+          "cannot: sequential patterns",
+          "cannot: anomaly detection"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Job 2: what does the answer look like: a name, a group or a number?"
+          },
+          {
+           "v": 2,
+           "say": "Job 2: what does the answer look like: a name, a group or a number?"
+          },
+          {
+           "v": 3,
+           "say": "Job 2: that is the one that somebody has chosen already."
+          },
+          {
+           "v": 4,
+           "say": "Job 2: what does the answer look like: a name, a group or a number?"
+          },
+          {
+           "v": 5,
+           "say": "Job 2: what does the answer look like: a name, a group or a number?"
+          },
+          {
+           "v": 6,
+           "say": "Job 2: what does the answer look like: a name, a group or a number?"
+          }
+         ]
+        }
+       ],
+       "why": "**2** What is asked for is a number."
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "3: the escalator",
+         "o": [
+          "it can",
+          "cannot: classification",
+          "cannot: clustering",
+          "cannot: regression",
+          "cannot: association rules",
+          "cannot: sequential patterns",
+          "cannot: anomaly detection"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Job 3: is the question about all of them, or about the one that is not like the others?"
+          },
+          {
+           "v": 2,
+           "say": "Job 3: is the question about all of them, or about the one that is not like the others?"
+          },
+          {
+           "v": 3,
+           "say": "Job 3: is the question about all of them, or about the one that is not like the others?"
+          },
+          {
+           "v": 4,
+           "say": "Job 3: is the question about all of them, or about the one that is not like the others?"
+          },
+          {
+           "v": 5,
+           "say": "Job 3: is the question about all of them, or about the one that is not like the others?"
+          },
+          {
+           "v": 6,
+           "say": "Job 3: that is the one that somebody has chosen already."
+          }
+         ]
+        }
+       ],
+       "why": "**3** One of 3,000 no longer behaves as it did before Monday."
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "4: the tin of paint",
+         "o": [
+          "it can",
+          "cannot: classification",
+          "cannot: clustering",
+          "cannot: regression",
+          "cannot: association rules",
+          "cannot: sequential patterns",
+          "cannot: anomaly detection"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Job 4: does a basket have an order? What stands together in it?"
+          },
+          {
+           "v": 1,
+           "say": "Job 4: that is the one that somebody has chosen already."
+          },
+          {
+           "v": 2,
+           "say": "Job 4: does a basket have an order? What stands together in it?"
+          },
+          {
+           "v": 3,
+           "say": "Job 4: does a basket have an order? What stands together in it?"
+          },
+          {
+           "v": 5,
+           "say": "Job 4: does a basket have an order? What stands together in it?"
+          },
+          {
+           "v": 6,
+           "say": "Job 4: does a basket have an order? What stands together in it?"
+          }
+         ]
+        }
+       ],
+       "why": "**4** Things that lie in the same basket, in no order."
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "5: the learners",
+         "o": [
+          "it can",
+          "cannot: classification",
+          "cannot: clustering",
+          "cannot: regression",
+          "cannot: association rules",
+          "cannot: sequential patterns",
+          "cannot: anomaly detection"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Job 5: would the answer change, if the steps came in another order?"
+          },
+          {
+           "v": 2,
+           "say": "Job 5: would the answer change, if the steps came in another order?"
+          },
+          {
+           "v": 3,
+           "say": "Job 5: would the answer change, if the steps came in another order?"
+          },
+          {
+           "v": 4,
+           "say": "Job 5: would the answer change, if the steps came in another order?"
+          },
+          {
+           "v": 5,
+           "say": "Job 5: that is the one that somebody has chosen already."
+          },
+          {
+           "v": 6,
+           "say": "Job 5: would the answer change, if the steps came in another order?"
+          }
+         ]
+        }
+       ],
+       "why": "**5** The order of the steps is what counts."
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "6: the listeners",
+         "o": [
+          "it can",
+          "cannot: classification",
+          "cannot: clustering",
+          "cannot: regression",
+          "cannot: association rules",
+          "cannot: sequential patterns",
+          "cannot: anomaly detection"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Job 6: has anybody given these groups a name before the program starts?"
+          },
+          {
+           "v": 1,
+           "say": "Job 6: has anybody given these groups a name before the program starts?"
+          },
+          {
+           "v": 3,
+           "say": "Job 6: that is the one that somebody has chosen already."
+          },
+          {
+           "v": 4,
+           "say": "Job 6: has anybody given these groups a name before the program starts?"
+          },
+          {
+           "v": 5,
+           "say": "Job 6: has anybody given these groups a name before the program starts?"
+          },
+          {
+           "v": 6,
+           "say": "Job 6: has anybody given these groups a name before the program starts?"
+          }
+         ]
+        }
+       ],
+       "why": "**6** Nobody has named these groups yet, so the program has to find them."
+      }
+     ],
+     "rule": "One mark for each row. A row with cannot needs the other name."
+    }
+   ],
+   "tag": "the technique for the job",
+   "keeps": "many rows, one question"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Compare",
+   "marks": 4,
+   "page": 17,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Reports for each 100 phones",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "North",
+         "a": 20,
+         "t": [
+          {
+           "v": 5,
+           "say": "North: that is phones for each report. How many reports come from 100 phones?"
+          },
+          {
+           "v": 180,
+           "say": "North: that is from 900 phones. How many is that for 100?"
+          },
+          {
+           "v": 0.2,
+           "say": "North: that is for one phone."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "South",
+         "a": 40,
+         "t": [
+          {
+           "v": 2.5,
+           "say": "South: that is phones for each report. How many reports come from 100 phones?"
+          },
+          {
+           "v": 60,
+           "say": "South: that is from 150 phones. How many is that for 100?"
+          },
+          {
+           "v": 0.4,
+           "say": "South: that is for one phone."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "180 ÷ 9 and 60 ÷ 1.5."
+    },
+    {
+     "say": "Where the workers go",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "by the reports alone",
+         "o": [
+          "North",
+          "South"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The reports: which part sends more of them?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "by your numbers",
+         "o": [
+          "North",
+          "South"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Your numbers: where does a phone meet more holes?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The North has six times as many phones. So it sends more reports, although its roads are better."
+    },
+    {
+     "say": "Holes that nobody finds",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Those in streets where **nobody drives with the app**."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "who sends the data",
+   "keeps": "holes in the road, one app"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 5,
+   "page": 17,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The hidden number",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**30 − 12 − 9 − 8.** The sum gives it away.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the hidden number",
+         "a": 1,
+         "t": [
+          {
+           "v": 4,
+           "say": "That is how many people the team has."
+          },
+          {
+           "v": 9,
+           "say": "Has Packing been taken off as well?"
+          },
+          {
+           "v": 29,
+           "say": "That is what the three others come to."
+          },
+          {
+           "v": 0,
+           "say": "What do the three others come to, and what does the sum say?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Who can be hurt",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The one person** who thinks of leaving. In a team of four, people soon guess who it is."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Packing is hidden too",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What you still know:** the two teams together.",
+       "f": [
+        {
+         "k": "num",
+         "l": "Eyes and Packing together",
+         "a": 9,
+         "t": [
+          {
+           "v": 1,
+           "say": "That was when Packing stood in the table."
+          },
+          {
+           "v": 8,
+           "say": "That was Packing alone. What is missing from the sum of 30?"
+          },
+          {
+           "v": 21,
+           "say": "Those are Cutting and Sewing. What is missing to 30?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What you do not know:** how the 9 are shared out between the two teams."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Without a hidden number",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Put **Eyes together with another team**. With Cutting it makes 44 people, and 13 of them think of leaving."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "what the report may show",
+   "keeps": "one small team"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 18,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Three rings",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "points in the left ring",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "The left ring: does a point close by stand outside it?"
+          },
+          {
+           "v": 5,
+           "say": "The left ring: does one of its points lie nearer to another ring?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "points in the middle ring",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "The middle ring: does a point close by stand outside it?"
+          },
+          {
+           "v": 5,
+           "say": "The middle ring: does one of its points lie nearer to another ring?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "points in the right ring",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "The right ring: does a point close by stand outside it?"
+          },
+          {
+           "v": 5,
+           "say": "The right ring: does one of its points lie nearer to another ring?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The hands of the three groups are 16 to 17 cm long, 18.5 to 19.5 cm, and 21 to 22 cm."
+    },
+    {
+     "say": "The new hand",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "its group",
+         "o": [
+          "the one at the left",
+          "the one in the middle",
+          "the one at the right"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Draw the point. Which points lie nearest to it?"
+          },
+          {
+           "v": 2,
+           "say": "Draw the point. Which points lie nearest to it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The points of this group lie nearest to it."
+    },
+    {
+     "say": "Three groups, or four",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**For four:** the hands in each group are closer to each other, so the gloves fit better."
+      },
+      {
+       "pt": "**For three:** every size has to be made and kept, and that costs money."
+      }
+     ],
+     "p": "c",
+     "why": "The program cannot know how many groups are right. The firm decides."
+    }
+   ],
+   "tag": "three groups, or four",
+   "keeps": "twelve hands"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 13,
+   "page": 18,
+   "can": [
+    0,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Roll-up and drill-down",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Roll-up** adds up along one side, from the parts to a sum."
+      },
+      {
+       "pt": "**Drill-down** goes from a sum to its parts."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Late bags of 1,000",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "X",
+         "a": 8.4,
+         "t": [
+          {
+           "v": 84,
+           "say": "X: that is of 10,000 bags."
+          },
+          {
+           "v": 12,
+           "say": "X: have both journeys been added up first? Bags and late ones?"
+          },
+          {
+           "v": 6,
+           "say": "X: do both journeys have the same number of bags?"
+          },
+          {
+           "v": 0.84,
+           "say": "X: that is of 100 bags."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Y",
+         "a": 4.8,
+         "t": [
+          {
+           "v": 48,
+           "say": "Y: that is of 10,000 bags."
+          },
+          {
+           "v": 15,
+           "say": "Y: have both journeys been added up first? Bags and late ones?"
+          },
+          {
+           "v": 7.5,
+           "say": "Y: do both journeys have the same number of bags?"
+          },
+          {
+           "v": 0.48,
+           "say": "Y: that is of 100 bags."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "X: 84 of 10,000. Y: 48 of 10,000.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Does airport X work worse?",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Direct:** X is better.",
+       "f": [
+        {
+         "k": "num",
+         "l": "X",
+         "a": 2,
+         "t": [
+          {
+           "v": 4,
+           "say": "X: that is of 2,000 bags."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Y",
+         "a": 3,
+         "t": [
+          {
+           "v": 24,
+           "say": "Y: that is of 8,000 bags."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**With a change of plane:** X is better again.",
+       "f": [
+        {
+         "k": "num",
+         "l": "X",
+         "a": 10,
+         "t": [
+          {
+           "v": 80,
+           "say": "X: that is of 8,000 bags."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Y",
+         "a": 12,
+         "t": [
+          {
+           "v": 24,
+           "say": "Y: that is of 2,000 bags."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**So the manager is wrong.** The sum of X is worse only because 8 of 10 of its bags change planes. At Y only 2 of 10 do."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "late, of 1,000",
+        "airport X",
+        "airport Y"
+       ],
+       "rows": [
+        [
+         "direct",
+         "2",
+         "3"
+        ],
+        [
+         "with a change of plane",
+         "10",
+         "12"
+        ],
+        [
+         "all journeys",
+         "8.4",
+         "4.8"
+        ]
+       ],
+       "cap": "The sums, and their parts"
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A technique for the next flight",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the technique",
+         "o": [
+          "classification",
+          "clustering",
+          "regression",
+          "association rules",
+          "sequential patterns",
+          "anomaly detection"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What does each old bag carry, and what will a new one get?"
+          },
+          {
+           "v": 2,
+           "say": "What does each old bag carry, and what will a new one get?"
+          },
+          {
+           "v": 3,
+           "say": "What does each old bag carry, and what will a new one get?"
+          },
+          {
+           "v": 4,
+           "say": "What does each old bag carry, and what will a new one get?"
+          },
+          {
+           "v": 5,
+           "say": "What does each old bag carry, and what will a new one get?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Each old bag is marked as **late or in time**, and a new bag gets one of these two."
+      }
+     ],
+     "p": "d",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Should the staff go by it?",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**For it:** bags with a short change can be carried first. Or: the staff can stand where they will be needed."
+      },
+      {
+       "pt": "**Against it:** the model knows the past only, and a new building or a new timetable changes everything. Or: a bag without a mark gets less attention, and some of these will be late too."
+      },
+      {
+       "pt": "**One point more**, from either side."
+      },
+      {
+       "pt": "**An end that follows from both sides:** as a help, yes, if the staff may decide otherwise, and if somebody checks every month how often it was right."
+      }
+     ],
+     "p": "e",
+     "rule": "One mark for each point, at most two from one side. The last one is only for an end that follows from both sides.",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 19,
+   "parts": [
+    {
+     "say": "Trains that stopped again and again",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The cause moves.** It passes a station every three minutes, as a train does."
+      },
+      {
+       "pt": "**A fault at station 4:** one under the other, all at station 4."
+      },
+      {
+       "pt": "**The test:** leave this train in the depot for a day. Do the cases end?"
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "station",
+        "1",
+        "2",
+        "3",
+        "5",
+        "6",
+        "8"
+       ],
+       "rows": [
+        [
+         "time",
+         "18:02",
+         "18:05",
+         "18:08",
+         "18:14",
+         "18:17",
+         "18:23"
+        ]
+       ],
+       "cap": "The six points on the line"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 19,
+   "parts": [
+    {
+     "say": "Three of ten homes",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**It tells:** about three of ten homes there sort their rubbish."
+      },
+      {
+       "pt": "**It does not tell** which homes these are. So it says nothing about this neighbour."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 18,
+   "parts": [
+    {
+     "say": "Bicycles and swaps",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The third thing:** more homes. More people have more bicycles, and they swap more cards."
+      },
+      {
+       "pt": "**What to compare:** the swaps for each 100 homes, or only blocks with the same number of homes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Compare",
+   "marks": 2,
+   "page": 19,
+   "parts": [
+    {
+     "say": "Two answers about OLAP",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**P** says the name once more, and not what OLAP is used for."
+      },
+      {
+       "pt": "**Q** says what it does, and what for: it adds up from several sides, to go from a sum to its parts."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A rule with a confidence of 100% is always true.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It was true in the albums so far. The next one can break it."
+    }
+   ]
+  },
+  {
+   "say": "Two things come together, so one brings the other.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A third thing may bring both. Together is not because."
+    }
+   ]
+  },
+  {
+   "say": "To hide the names is enough.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "In a small group, a number can point at one person."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.2.2",
+   "label": "Blk 5 #02-02 · Lists of lists",
+   "marks": 1,
+   "page": 19,
+   "parts": [
+    {
+     "say": "A list of lists of lists",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "swaps[1][2][1]",
+         "a": 7,
+         "t": [
+          {
+           "v": 5,
+           "say": "Which series has the number 0?"
+          },
+          {
+           "v": 2,
+           "say": "In which order do series, month and estate stand?"
+          },
+          {
+           "v": 4,
+           "say": "In which order do series, month and estate stand?"
+          },
+          {
+           "v": 1,
+           "say": "Which estate has the number 0?"
+          },
+          {
+           "v": 6,
+           "say": "Which month has the number 0?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Series 1 is Games, month 2 is March, estate 1 is B."
+    }
+   ]
+  },
+  {
+   "from": "B1.1.2",
+   "label": "Playground 2 · The four big ideas",
+   "marks": 1,
+   "page": 19,
+   "parts": [
+    {
+     "say": "One of the four ideas",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the idea",
+         "o": [
+          "abstraction",
+          "decomposition",
+          "pattern recognition",
+          "algorithmic design"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does it leave something out, or does it look for something?"
+          },
+          {
+           "v": 1,
+           "say": "Does it cut a job into parts, or does it look for something?"
+          },
+          {
+           "v": 3,
+           "say": "The program follows steps that are there already. What is it looking for?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "It looks for what comes back again and again in many albums."
+    }
+   ]
+  },
+  {
+   "from": "A3.3.4",
+   "label": "#03-04 · Aggregate functions",
+   "marks": 1,
+   "page": 19,
+   "parts": [
+    {
+     "say": "More than 30 swaps",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the line",
+         "a": [
+          "havingsum(how_many)>30",
+          "havingsum(how_many)>30;",
+          "havingsum(how_many)>=31",
+          "havingsum(how_many)>=31;",
+          "having30<sum(how_many)",
+          "having30<sum(how_many);"
+         ],
+         "d": "HAVING SUM(how_many) > 30",
+         "t": [
+          {
+           "v": "wheresum(how_many)>30",
+           "say": "Has the sum been made when this line is read?"
+          },
+          {
+           "v": "havingsum(how_many)>=30",
+           "say": "Is 30 more than 30?"
+          },
+          {
+           "v": "havinghow_many>30",
+           "say": "Is that one row, or all rows of a series?"
+          },
+          {
+           "v": "wherehow_many>30",
+           "say": "Is that one row, or all rows of a series?"
+          },
+          {
+           "v": "havingcount(*)>30",
+           "say": "Are rows counted here, or swaps?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "HAVING looks at the groups, after the sums are made. WHERE looks at single rows."
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

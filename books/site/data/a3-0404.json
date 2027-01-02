@@ -1,0 +1,2352 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A3.4.4",
+ "door": "A3-0404",
+ "block": "A3",
+ "floor": 4,
+ "flat": 4,
+ "title": "Distributed databases",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  20,
+  25
+ ],
+ "goals": [
+  "place rows by a rule, and count how many machines a question wakes",
+  "follow a change over two machines, and say what silence means",
+  "say what each city sees when the line is cut",
+  "choose how right an answer has to be for a case"
+ ],
+ "can": [
+  "place rows by a rule",
+  "follow a two-phase commit",
+  "say what a cut line does",
+  "choose a promise for a case"
+ ],
+ "marks": {
+  "stairs": 58,
+  "doors": 9,
+  "letters": 3,
+  "flat": 70
+ },
+ "next": "A3.4",
+ "agak": [
+  {
+   "say": "Which rule spreads the rows more evenly?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "more evenly",
+       "o": [
+        "by the number of the card",
+        "by the number of the copy"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "By the copy the machines have 5, 4 and 5 rows. By the card they have 9, 3 and 2."
+  },
+  {
+   "say": "Can one machine be enough for copy 105?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "one machine",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "With rule 2 the number of the copy is enough: you work out the machine. With rule 1 you would need its card first."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Copy 110, a card 028",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "by rule 1, machine",
+       "a": 1,
+       "t": [
+        {
+         "v": 0,
+         "say": "Rule 1: between which two cards does 028 lie?"
+        },
+        {
+         "v": 2,
+         "say": "Rule 1: between which two cards does 028 lie?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "by rule 2, machine",
+       "a": 2,
+       "t": [
+        {
+         "v": 0,
+         "say": "Rule 2: divide the number of the copy by 3. What is left over?"
+        },
+        {
+         "v": 1,
+         "say": "Rule 2: divide the number of the copy by 3. What is left over?"
+        },
+        {
+         "v": 36,
+         "say": "Rule 2: that is how often 3 goes in. What is left over?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "028 is the last card of machine 1. And 110 = 36 × 3 + 2, so 2 is left over."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 21,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Three new copies",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "115, by rule 1",
+         "a": 2,
+         "t": [
+          {
+           "v": 0,
+           "say": "115, rule 1: between which two cards does 034 lie?"
+          },
+          {
+           "v": 1,
+           "say": "115, rule 1: between which two cards does 034 lie?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "115, by rule 2",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "115, rule 2: divide 115 by 3. What is left over?"
+          },
+          {
+           "v": 2,
+           "say": "115, rule 2: divide 115 by 3. What is left over?"
+          },
+          {
+           "v": 38,
+           "say": "115, rule 2: that is how often 3 goes in. What is left over?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "116, by rule 1",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "116, rule 1: between which two cards does 007 lie?"
+          },
+          {
+           "v": 2,
+           "say": "116, rule 1: between which two cards does 007 lie?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "116, by rule 2",
+         "a": 2,
+         "t": [
+          {
+           "v": 0,
+           "say": "116, rule 2: divide 116 by 3. What is left over?"
+          },
+          {
+           "v": 1,
+           "say": "116, rule 2: did you divide the number of the copy, or the number of the card?"
+          },
+          {
+           "v": 38,
+           "say": "116, rule 2: that is how often 3 goes in. What is left over?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "117, by rule 1",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "117, rule 1: between which two cards does 019 lie?"
+          },
+          {
+           "v": 2,
+           "say": "117, rule 1: between which two cards does 019 lie?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "117, by rule 2",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "117, rule 2: did you divide the number of the copy, or the number of the card?"
+          },
+          {
+           "v": 2,
+           "say": "117, rule 2: divide 117 by 3. What is left over?"
+          },
+          {
+           "v": 39,
+           "say": "117, rule 2: that is how often 3 goes in. What is left over?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "034 is the first card of machine 2, 007 belongs to machine 0, and 019 is the first card of machine 1. By rule 2: 115 = 38 × 3 + 1, 116 = 38 × 3 + 2, and 117 = 39 × 3.",
+     "rule": "One mark for each copy, if both numbers are right."
+    },
+    {
+     "say": "How many rows each machine has now",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "by rule 1",
+         "a": [
+          "10",
+          "4",
+          "3"
+         ],
+         "t": [
+          {
+           "v": [
+            "9",
+            "3",
+            "2"
+           ],
+           "say": "By rule 1: those are the rows from before. Where did the new ones go?"
+          },
+          {
+           "v": [
+            "3",
+            "4",
+            "10"
+           ],
+           "say": "By rule 1: in which order does the question want them?"
+          },
+          {
+           "v": [
+            "10",
+            "3",
+            "3"
+           ],
+           "say": "By rule 1: how many copies are there in all now?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "by rule 2",
+         "a": [
+          "6",
+          "5",
+          "6"
+         ],
+         "t": [
+          {
+           "v": [
+            "5",
+            "4",
+            "5"
+           ],
+           "say": "By rule 2: those are the rows from before. Where did the new ones go?"
+          },
+          {
+           "v": [
+            "5",
+            "5",
+            "6"
+           ],
+           "say": "By rule 2: how many copies are there in all now?"
+          },
+          {
+           "v": [
+            "6",
+            "5",
+            "5"
+           ],
+           "say": "By rule 2: how many copies are there in all now?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Both rows add up to 17."
+    }
+   ],
+   "tag": "three new copies",
+   "keeps": "two rules, three machines"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 21,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "How many machines you have to ask at worst",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "copy 105, rule 1",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "Copy 105, rule 1: what does the rule need, and what do you know?"
+          },
+          {
+           "v": 2,
+           "say": "Copy 105, rule 1: say the first two do not have it. Who can tell you which card it is?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "copy 105, rule 2",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "Copy 105, rule 2: what does the rule need, and what do you know?"
+          },
+          {
+           "v": 2,
+           "say": "Copy 105, rule 2: what does the rule need, and what do you know?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "card 007, rule 1",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "Card 007, rule 1: what does the rule need, and what do you know?"
+          },
+          {
+           "v": 2,
+           "say": "Card 007, rule 1: what does the rule need, and what do you know?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "card 007, rule 2",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "Card 007, rule 2: where do the copies of one card go?"
+          },
+          {
+           "v": 2,
+           "say": "Card 007, rule 2: where do the copies of one card go?"
+          },
+          {
+           "v": 4,
+           "say": "Card 007, rule 2: that is the number of copies. On which machines do they lie?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "all copies, rule 1",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "All copies, rule 1: does one machine know what the others have?"
+          },
+          {
+           "v": 2,
+           "say": "All copies, rule 1: does one machine know what the others have?"
+          },
+          {
+           "v": 14,
+           "say": "All copies, rule 1: that is the number of copies. How many machines have to be asked?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "all copies, rule 2",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "All copies, rule 2: does one machine know what the others have?"
+          },
+          {
+           "v": 2,
+           "say": "All copies, rule 2: does one machine know what the others have?"
+          },
+          {
+           "v": 14,
+           "say": "All copies, rule 2: that is the number of copies. How many machines have to be asked?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "By rule 1 you may be lucky with the first machine. At worst copy 105 lies on the last one that you ask, and only its row says which card it is.",
+     "rule": "One mark for each question, if both numbers are right."
+    },
+    {
+     "say": "A rule for “Who has this card?”",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Rule 1:** the question wakes only one machine. Not so nice: machine 0 has 9 of the 14 rows, so it has more to do than the others. Rule 2 earns the mark too, if you say that each question then wakes all three."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "what people ask",
+   "keeps": "14 copies, two rules"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Zhng it",
+   "marks": 5,
+   "page": 21,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "By 4 in place of by 3",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "107",
+         "o": [
+          "stays",
+          "has to move"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "107: what is left over by 3, and what by 4?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "108",
+         "o": [
+          "stays",
+          "has to move"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "108: what is left over by 3, and what by 4?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "109",
+         "o": [
+          "stays",
+          "has to move"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "109: what is left over by 3, and what by 4?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "110",
+         "o": [
+          "stays",
+          "has to move"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "110: what is left over by 3, and what by 4?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "111",
+         "o": [
+          "stays",
+          "has to move"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "111: what is left over by 3, and what by 4?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "112",
+         "o": [
+          "stays",
+          "has to move"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "112: what is left over by 3, and what by 4?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "copy",
+        "107",
+        "108",
+        "109",
+        "110",
+        "111",
+        "112"
+       ],
+       "rows": [
+        [
+         "mod 3",
+         "2",
+         "0",
+         "1",
+         "2",
+         "0",
+         "1"
+        ],
+        [
+         "mod 4",
+         "3",
+         "0",
+         "1",
+         "2",
+         "3",
+         "0"
+        ],
+        [
+         "moves",
+         "yes",
+         "no",
+         "no",
+         "no",
+         "yes",
+         "yes"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for 107 to 109, and one for 110 to 112."
+    },
+    {
+     "say": "Twelve slots",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the copy in slot 3",
+         "a": 111,
+         "t": [
+          {
+           "v": 103,
+           "say": "Slot 3: 103 is 8 × 12 and something. How much is the something?"
+          },
+          {
+           "v": 107,
+           "say": "Slot 3: divide by 12. Which of the 14 copies leaves 3 over?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the copy in slot 7",
+         "a": 103,
+         "t": [
+          {
+           "v": 107,
+           "say": "Slot 7: 107 is 8 × 12 and something. How much is the something?"
+          },
+          {
+           "v": 111,
+           "say": "Slot 7: divide by 12. Which of the 14 copies leaves 7 over?"
+          },
+          {
+           "v": 115,
+           "say": "Slot 7: the question is about the 14 copies of the first page again."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the copy in slot 11",
+         "a": 107,
+         "t": [
+          {
+           "v": 111,
+           "say": "Slot 11: 111 is 9 × 12 and something. How much is the something?"
+          },
+          {
+           "v": 103,
+           "say": "Slot 11: divide by 12. Which of the 14 copies leaves 11 over?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "111 = 9 × 12 + 3, 103 = 8 × 12 + 7, and 107 = 8 × 12 + 11.",
+     "rule": "Three right: 2 marks. Two right: 1 mark. A copy too many costs one mark."
+    },
+    {
+     "say": "Why so few move",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A copy **never changes its slot**. Only whole slots change their machine, and only three of the twelve do."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "a fourth machine",
+   "keeps": "14 copies, by the copy's number"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 5,
+   "page": 22,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Messages on a good day",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "two cities",
+         "a": 8,
+         "t": [
+          {
+           "v": 4,
+           "say": "Two cities: those are the kinds of message. Does one message reach both cities?"
+          },
+          {
+           "v": 6,
+           "say": "Two cities: does the last message count too?"
+          },
+          {
+           "v": 7,
+           "say": "Two cities: count the arrows in the picture once more."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "three cities",
+         "a": 12,
+         "t": [
+          {
+           "v": 8,
+           "say": "Three cities: who is new, and what does the desk say to this city?"
+          },
+          {
+           "v": 9,
+           "say": "Three cities: how many messages does one city get and send?"
+          },
+          {
+           "v": 10,
+           "say": "Three cities: how many messages does one city get and send?"
+          },
+          {
+           "v": 16,
+           "say": "Three cities: how many messages does one city get and send?"
+          },
+          {
+           "v": 24,
+           "say": "Three cities: the 8 were for two cities. How many is that for one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Four messages for each city: two that it gets, and two that it sends."
+    },
+    {
+     "say": "Penang does not answer",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the desk says",
+         "o": [
+          "do it",
+          "leave it",
+          "ready?"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The desk: how many of the two have said yes?"
+          },
+          {
+           "v": 2,
+           "say": "The desk: Singapore has answered that one already. What does it wait for now?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "at the end",
+         "o": [
+          "both as before",
+          "both have changed",
+          "only Singapore has changed"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "At the end: may Penang change a row, if it never said yes?"
+          },
+          {
+           "v": 2,
+           "say": "At the end: is that all, or nothing?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "network",
+       "items": [
+        {
+         "p": "ladder",
+         "who": [
+          "Singapore",
+          "the desk",
+          "Penang"
+         ],
+         "gap": 36,
+         "row": 6.2,
+         "steps": [
+          {
+           "from": 1,
+           "to": 0,
+           "at": 0,
+           "say": "ready?"
+          },
+          {
+           "from": 1,
+           "to": 2,
+           "at": 0,
+           "say": "ready?"
+          },
+          {
+           "from": 0,
+           "to": 1,
+           "at": 1,
+           "say": "yes"
+          },
+          {
+           "from": 1,
+           "to": 0,
+           "at": 2,
+           "say": "leave it"
+          },
+          {
+           "from": 1,
+           "to": 2,
+           "at": 2,
+           "say": "leave it"
+          }
+         ],
+         "cap": "Penang may get the last message, or not: it has changed nothing"
+        }
+       ]
+      }
+     ],
+     "why": "Everybody keeps what they had: Kakak has copy 108, and Nenek has copy 640."
+    },
+    {
+     "say": "An hour of silence",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The desk may have said “do it” long ago. Then copy 108 **belongs to Nenek** in Penang.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "in Penang by now",
+         "o": [
+          "it has not got the question",
+          "its row may have changed",
+          "it must have said no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In Penang: can you be sure of that, if messages get lost?"
+          },
+          {
+           "v": 2,
+           "say": "In Penang: can you be sure of that, if messages get lost?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "It has said yes, and **keeps the copy** until it hears what the desk has decided.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "may Singapore give it away",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Say the message from the desk got lost. How many owners would copy 108 have?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Silence after “do it”",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the desk",
+         "o": [
+          "tell both to leave it",
+          "ask “ready?” again",
+          "say “do it” again",
+          "wait, and say nothing"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What has Singapore done by now?"
+          },
+          {
+           "v": 1,
+           "say": "Has Penang answered this question before?"
+          },
+          {
+           "v": 3,
+           "say": "How does Penang hear of it, if the message got lost?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "It goes on until Penang answers. Penang has written down its yes, so it does it as soon as it is back."
+    }
+   ],
+   "tag": "when somebody falls silent",
+   "keeps": "a swap between two cities"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 5,
+   "page": 22,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Ten past two",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "in Singapore",
+         "o": [
+          "Ah Boy",
+          "Nenek",
+          "nobody"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "In Singapore: which line of the timetable happens there?"
+          },
+          {
+           "v": 2,
+           "say": "In Singapore: which line of the timetable happens there?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "in Penang",
+         "o": [
+          "Ah Boy",
+          "Nenek",
+          "nobody"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In Penang: which line of the timetable happens there?"
+          },
+          {
+           "v": 2,
+           "say": "In Penang: which line of the timetable happens there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Neither city can hear of the other promise."
+    },
+    {
+     "say": "After 14:20",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it counts for",
+         "o": [
+          "Ah Boy",
+          "Nenek",
+          "nobody"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "It counts for: which of the two changes came later?"
+          },
+          {
+           "v": 2,
+           "say": "It counts for: which of the two changes came later?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "unfair to",
+         "o": [
+          "Ah Boy",
+          "Nenek",
+          "nobody"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Unfair to: who loses something without being told?"
+          },
+          {
+           "v": 2,
+           "say": "Unfair to: who loses something without being told?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Ah Boy had a promise first and loses it, and nobody tells Ah Boy."
+    },
+    {
+     "say": "A better rule",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Any rule by which **one copy never gets two promises**. For example: only the city in which a copy lies may promise it, and the others say: ask again later."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "What the rules cost",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Yours:** some people get no answer as long as the line is cut. With the rule above these are the people in Penang."
+      },
+      {
+       "pt": "**The gecko’s:** everybody gets an answer at once, and it can be wrong."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "a rule for a cut line",
+   "keeps": "one copy, two cities",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 22,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Surabaya has slept",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Surabaya says",
+         "a": 7,
+         "t": [
+          {
+           "v": 8,
+           "say": "Surabaya: has it heard of the change?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Penang says",
+         "a": 8,
+         "t": [
+          {
+           "v": 7,
+           "say": "Penang: did it sleep too?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "it counts: version",
+         "a": 8,
+         "t": [
+          {
+           "v": 7,
+           "say": "It counts: which of the two does a reader take?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Any two will do",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Two machines have it, so **only one has not**. Of any two, at least one has it."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "One and one",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The question can meet a machine that **has not heard of the change**, and the answer is old."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "One machine for good",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "people can",
+         "o": [
+          "only read",
+          "only change",
+          "read and change",
+          "nothing at all"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many machines have to hear of a change?"
+          },
+          {
+           "v": 1,
+           "say": "How many machines does a reader ask?"
+          },
+          {
+           "v": 3,
+           "say": "How many machines are left, and how many does the rule want?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "Two machines are left, and two are enough for both."
+    }
+   ],
+   "tag": "how many machines must have heard",
+   "keeps": "three machines with every row"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Translate",
+   "marks": 5,
+   "page": 23,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Three wishes",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "wish 1",
+         "o": [
+          "by rows",
+          "by columns",
+          "copied"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Wish 1: draw the table, and shade what one country keeps."
+          },
+          {
+           "v": 2,
+           "say": "Wish 1: draw the table, and shade what one country keeps."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "wish 2",
+         "o": [
+          "by rows",
+          "by columns",
+          "copied"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Wish 2: draw the table, and shade what the head office keeps."
+          },
+          {
+           "v": 2,
+           "say": "Wish 2: draw the table, and shade what the head office keeps."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "wish 3",
+         "o": [
+          "by rows",
+          "by columns",
+          "copied"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Wish 3: what does a country need when it cannot reach the others?"
+          },
+          {
+           "v": 1,
+           "say": "Wish 3: what does a country need when it cannot reach the others?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "Three right: 2 marks. Two right: 1 mark."
+    },
+    {
+     "say": "The column that stands in both",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Only with it can the two halves of a row **be put together again**.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the column",
+         "o": [
+          "trainer_no",
+          "name",
+          "country",
+          "phone",
+          "pay"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Can two trainers have the same name?"
+          },
+          {
+           "v": 2,
+           "say": "How many trainers can one country have?"
+          },
+          {
+           "v": 3,
+           "say": "Can a telephone number change, or be shared?"
+          },
+          {
+           "v": 4,
+           "say": "Can two trainers earn the same?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Names and pay side by side",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "JOIN",
+         "a": [
+          "pay",
+          "trainer"
+         ],
+         "d": "Pay",
+         "t": [
+          {
+           "v": "trainer.pay",
+           "say": "JOIN: here stands a table. What is the new one called?"
+          },
+          {
+           "v": "pay.trainer_no",
+           "say": "JOIN: here stands a table. What is the new one called?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "ON",
+         "a": [
+          "trainer.trainer_no=pay.trainer_no",
+          "pay.trainer_no=trainer.trainer_no",
+          "trainer.trainer_no=pay.trainer_no;",
+          "pay.trainer_no=trainer.trainer_no;"
+         ],
+         "d": "Trainer.trainer_no = Pay.trainer_no",
+         "t": [
+          {
+           "v": "trainer_no=trainer_no",
+           "say": "ON: two tables have a column with this name. Which one is meant on each side?"
+          },
+          {
+           "v": "trainer_no",
+           "say": "ON: what has to be equal to what?"
+          },
+          {
+           "v": "trainer.trainer_no",
+           "say": "ON: what has to be equal to what?"
+          },
+          {
+           "v": "pay.trainer_no",
+           "say": "ON: what has to be equal to what?"
+          },
+          {
+           "v": "trainer.name=pay.name",
+           "say": "ON: does the new table have the names?"
+          },
+          {
+           "v": "trainer.pay=pay.pay",
+           "say": "ON: does the old table still have the pay?"
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The two sides of the = may change places. After FROM Pay the line begins with JOIN Trainer."
+    },
+    {
+     "say": "A machine that is broken into",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**They can read** the names and telephone numbers of this country’s trainers. **They cannot read** what anybody earns, and nothing about the other countries."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "from a wish to a cut",
+   "keeps": "one table, three countries"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 5,
+   "page": 23,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "When the change arrived",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Lima, after",
+         "o": [
+          "10:00",
+          "10:01",
+          "10:03",
+          "10:06"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Lima: when does it show the old price for the last time?"
+          },
+          {
+           "v": 2,
+           "say": "Lima: when does it show the old price for the last time?"
+          },
+          {
+           "v": 3,
+           "say": "Lima: when does it show the old price for the last time?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Lima, and before",
+         "o": [
+          "10:00",
+          "10:01",
+          "10:03",
+          "10:06"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Lima: when does it show the new price for the first time?"
+          },
+          {
+           "v": 1,
+           "say": "Lima: when does it show the new price for the first time?"
+          },
+          {
+           "v": 3,
+           "say": "Lima: when does it show the new price for the first time?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Perth, after",
+         "o": [
+          "10:00",
+          "10:01",
+          "10:03",
+          "10:06"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Perth: when does it show the old price for the last time?"
+          },
+          {
+           "v": 1,
+           "say": "Perth: when does it show the old price for the last time?"
+          },
+          {
+           "v": 3,
+           "say": "Perth: when does it show the old price for the last time?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Perth, and before",
+         "o": [
+          "10:00",
+          "10:01",
+          "10:03",
+          "10:06"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Perth: when does it show the new price for the first time?"
+          },
+          {
+           "v": 1,
+           "say": "Perth: when does it show the new price for the first time?"
+          },
+          {
+           "v": 2,
+           "say": "Perth: when does it show the new price for the first time?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for each city.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "A promise that was not made",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the promise",
+         "o": [
+          "strong",
+          "causal",
+          "eventual"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The promise: is there a question and its answer among the five lines?"
+          },
+          {
+           "v": 2,
+           "say": "The promise: has any copy kept the old price in the end?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the line",
+         "o": [
+          "10:01, Oslo, 34",
+          "10:01, Lima, 30",
+          "10:03, Lima, 34",
+          "10:03, Perth, 30",
+          "10:06, Perth, 34"
+         ],
+         "a": [
+          1,
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The line: in which one does somebody read, and not see the last change?"
+          },
+          {
+           "v": 2,
+           "say": "The line: in which one does somebody read, and not see the last change?"
+          },
+          {
+           "v": 4,
+           "say": "The line: in which one does somebody read, and not see the last change?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The price was changed at 10:00. At 10:01 Lima still shows 30, and at 10:03 Perth does. Each of these two lines is enough.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Enough, and no more",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the last free bed",
+         "o": [
+          "strong",
+          "causal",
+          "eventual"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The last free bed: what happens if two cities both think that it is free?"
+          },
+          {
+           "v": 2,
+           "say": "The last free bed: what happens if two cities both think that it is free?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "questions, and answers",
+         "o": [
+          "strong",
+          "causal",
+          "eventual"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Questions: who is harmed if an answer comes some minutes later?"
+          },
+          {
+           "v": 2,
+           "say": "Questions: what does somebody think who sees the answer alone?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "how many people looked",
+         "o": [
+          "strong",
+          "causal",
+          "eventual"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Visitors: who is harmed if this number is a little old?"
+          },
+          {
+           "v": 1,
+           "say": "Visitors: who is harmed if this number is a little old?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Two people must not get the same bed. An answer without its question makes no sense. And if the number of visitors is a little old, nobody is harmed.",
+     "rule": "Three right: 2 marks. Two right: 1 mark.",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "backwards",
+   "keeps": "one price, three cities"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 23,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Can, or cannot?",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**1** The questions are shared out between more machines.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "1: more people read",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 1: who answers the questions of the new people?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**2** Every change has to go to every copy. So each machine has all the changes to make, and one copy more means one more to tell.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "2: more people write",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 2: how many machines have to write down one change?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**3** A program between them takes each question, and puts it into the words of each product.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "3: three products",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 3: do the people have to know which product answers them?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**4** Neither half hears what the other one takes. As soon as one of them changes a row, they differ.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "4: the line is cut",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 4: how would one half hear what the other half takes?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for each row: the tick, with a reason.",
+     "can": [
+      0,
+      2
+     ]
+    }
+   ],
+   "tag": "one machine more, one line less",
+   "keeps": "copies on several machines"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 24,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The second change",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "version",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "Was the second change saved?"
+          },
+          {
+           "v": 5,
+           "say": "What happens to the number when a change is saved?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "It **is refused**, because the room has version 6 now. The second person opens the room again, looks, and decides anew."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "A room that is shut",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The second person meets **a room that is shut**, and has to wait."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The way for this plan",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Look again at the end.** With 4,000 rooms nobody ever has to wait, and once a month somebody does a small thing twice. Whoever chooses the other way needs a reason that fits these numbers too."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "shut the door, or look again at the end",
+   "keeps": "two people, one row"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 13,
+   "page": 24,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Location transparency",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Whoever asks the database need not know on which machine a row lies."
+      },
+      {
+       "pt": "The system finds it: a clerk in Spain writes the same query for a car that stands in France."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The rows lie where the car is picked up",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**Advantage:** most questions about a booking come from the country where the car is picked up."
+      },
+      {
+       "pt": "So they are answered near by, without the long way to another country."
+      },
+      {
+       "pt": "**Disadvantage:** a question about all bookings has to go to all the data centres. Or: a car that is given back elsewhere concerns two of them."
+      },
+      {
+       "pt": "So it takes as long as the slowest of them, and it fails when one does not answer."
+      }
+     ],
+     "p": "b",
+     "rule": "One mark for the advantage and one for its reason. The same for the disadvantage.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "France and Spain",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "A coordinator asks both data centres whether they are ready."
+      },
+      {
+       "pt": "Each of them writes down what it will do, and answers yes or no."
+      },
+      {
+       "pt": "Only if both say yes, the coordinator tells both to do it. Otherwise both leave it."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Price in all 12 countries",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**For it:** prices are read all day, and the answer comes from near by. Or: people still see prices when a line is cut."
+      },
+      {
+       "pt": "**Against it:** for some minutes two countries show two prices. Or: each change has to go to twelve places."
+      },
+      {
+       "pt": "**One point more**, from either side."
+      },
+      {
+       "pt": "**An end that follows from both sides:** good enough, if the price that stands in the confirmation is the one that counts."
+      }
+     ],
+     "p": "d",
+     "rule": "One mark for each point, at most two from one side. The last one is only for an end that follows from both sides.",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 25,
+   "parts": [
+    {
+     "say": "A line that was cut for 43 seconds",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**When the line was back,** each coast had changes that the other one did not have."
+      },
+      {
+       "pt": "**Only one coast:** then everything would be lost that people had saved on the other one. They chose right data before a quick return."
+      },
+      {
+       "pt": "**A rule** that stops 43 seconds from starting it. For example: the writing never goes to the other coast by itself, or only when the line has been cut for some minutes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 3,
+   "form": "Trace",
+   "marks": 3,
+   "page": 25,
+   "parts": [
+    {
+     "say": "The same swap, in a room and between cities",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "between cities",
+         "a": 80,
+         "u": "ms",
+         "t": [
+          {
+           "v": 20,
+           "say": "Between cities: that is one way. What comes after “ready?”"
+          },
+          {
+           "v": 40,
+           "say": "Between cities: that is there and back once. What comes after the two yeses?"
+          },
+          {
+           "v": 160,
+           "say": "Between cities: does the second city have to wait for the first?"
+          },
+          {
+           "v": 60,
+           "say": "Between cities: does the last message count too?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "in the room",
+         "a": 0.4,
+         "u": "ms",
+         "t": [
+          {
+           "v": 0.1,
+           "say": "In the room: that is one way. What comes after “ready?”"
+          },
+          {
+           "v": 0.2,
+           "say": "In the room: that is there and back once. What comes after the two yeses?"
+          },
+          {
+           "v": 0.8,
+           "say": "In the room: does the second city have to wait for the first?"
+          },
+          {
+           "v": 0.3,
+           "say": "In the room: does the last message count too?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What is missing:** how long everybody else waits for these two rows. **The change:** hold back every message by 20 ms in the test."
+      }
+     ],
+     "why": "Four ways, one after another: 4 × 20 and 4 × 0.1. Both cities are asked at the same time, so the second one costs no more."
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Compare",
+   "marks": 3,
+   "page": 25,
+   "parts": [
+    {
+     "say": "Now and old, or later and right",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The shop** loses no order this way. A thing too many can be taken out before you pay."
+      },
+      {
+       "pt": "**An old answer now.** For example: the way to the exit, for somebody who stands in the smoke. Later may be too late."
+      },
+      {
+       "pt": "**The right one later.** For example: how much of a medicine somebody has had today. An old number may lead to a second dose."
+      }
+     ],
+     "why": "Any case earns its mark that says who would be harmed the other way round."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "With more copies every change gets quicker.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Every change has to go to every copy. Only the questions get quicker."
+    }
+   ]
+  },
+  {
+   "say": "The best rule spreads the rows evenly.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The best rule is the one with which the usual questions wake few machines."
+    }
+   ]
+  },
+  {
+   "say": "Even when the line is cut, a good database gives everybody the right answer at once.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "As long as a line is cut, it either waits or may be wrong."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A2.2.3",
+   "label": "Blk 2 #02-03 · Clients and peers",
+   "marks": 1,
+   "page": 25,
+   "parts": [
+    {
+     "say": "31 computers, or one server",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "for sure",
+         "o": [
+          "with the 31 computers",
+          "with the one server",
+          "with both",
+          "with neither"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "In each of the two cases: which computer may be the one that is off?"
+          },
+          {
+           "v": 2,
+           "say": "In each of the two cases: which computer may be the one that is off?"
+          },
+          {
+           "v": 3,
+           "say": "In each of the two cases: which computer may be the one that is off?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "With the 31, 30 others still have the file. And the one server may be the computer that is off."
+    }
+   ]
+  },
+  {
+   "from": "A2.1.4",
+   "label": "Blk 2 #01-04 · Transport protocols",
+   "marks": 1,
+   "page": 25,
+   "parts": [
+    {
+     "say": "A segment that gets lost",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**No receipt comes**, so the sender sends the segment again."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A3.3.6",
+   "label": "#03-06 · Transactions and ACID",
+   "marks": 1,
+   "page": 25,
+   "parts": [
+    {
+     "say": "All of it, or nothing",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the letter",
+         "o": [
+          "A",
+          "C",
+          "I",
+          "D"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "C: do the rules hold before and after?"
+          },
+          {
+           "v": 2,
+           "say": "I: do two people disturb each other?"
+          },
+          {
+           "v": 3,
+           "say": "D: is it still there after the power was off?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A, for atomicity."
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

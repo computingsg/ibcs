@@ -1,0 +1,13 @@
+{
+ "about": "A toy shop in Sofia on the day of the euro (A3.3.3, question 7). Invented. print = the rows on the page, second = other rows with which a typed answer is run once more. No answers.",
+ "create": [
+  "CREATE TABLE Toy (\n  toy_no INTEGER PRIMARY KEY,\n  name VARCHAR(30) NOT NULL,\n  price DECIMAL(8,2) NOT NULL CHECK (price = ROUND(price, 2)),\n  currency CHAR(3) NOT NULL\n);"
+ ],
+ "cols": {"Toy": ["toy_no", "name", "price", "currency"]},
+ "print": {
+  "Toy": [[1, "kite", 19.56, "BGN"], [2, "wooden train", 58.67, "BGN"], [3, "spinning top", 4.5, "EUR"]]
+ },
+ "second": {
+  "Toy": [[1, "kite", 9.78, "BGN"], [2, "puzzle", 12.0, "EUR"], [3, "yo-yo", 3.91, "BGN"], [4, "drum", 39.12, "BGN"], [5, "doll", 20.0, "EUR"]]
+ }
+}

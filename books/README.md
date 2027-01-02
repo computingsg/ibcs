@@ -5,10 +5,10 @@ Plans and sample pages for a workbook series that goes with this site. The worki
 estate, a flat in a block or a place in the playground, and a learner practises it by changing one thing at a
 time and by looking at it from other people's points of view.
 
-**What exists today:** a blueprint of all 112 units, the design of the pages, the booklets of Blk 1, of Blk 2, of the
-playground, of Blk 5 and of Blk 6 with the problem sets of each, one typeset sample, and the pages on the site that mark
-them all. That is 77 units and 17 problem sets. Every one of these units has fresh questions on the site as well, and
-Level 4 of Blk 5 has two labs.
+**What exists today:** a blueprint of all 112 units, the design of the pages, the booklets of Blk 1, of Blk 2, of Blk 3, of
+the playground, of Blk 5 and of Blk 6 with the problem sets of each, one typeset sample, and the pages on the site that mark
+them all. That is 95 units and 21 problem sets. The 77 units outside Blk 3 and seven units of Blk 3 (A3.2.1, A3.2.2,
+A3.2.3, A3.2.7, A3.3.1, A3.3.5 and A3.4.2) have fresh questions on the site as well, and Level 4 of Blk 5 has two labs.
 
 **Blk 1: Computer fundamentals (A1)**
 
@@ -56,6 +56,34 @@ Level 4 of Blk 5 has two labs.
   other for a pair of keys (`first_fit.py`, `spoilers.py`, `two_checks.py` and `two_keys.py`). An attack is told by what
   people see and what they lose, and no page gives a tool or a command for one.
 - [Level 5: Problems](booklets/same-same-but-different-blk-2-level-5.pdf): 14 pages. Four problem sets, one each for Levels 1 to 4.
+
+**Blk 3: Databases (A3)**
+
+- [Level 1: Fundamentals](booklets/same-same-but-different-blk-3-level-1.pdf): 9 pages. One unit, A3.1.1: relational
+  databases, their features, benefits and limits. Its home is an estate that turns fifty and prints picture cards of things
+  that everybody there knows. People swap them on Saturdays, and the learner is one of the two helpers who keep the book.
+  The rows are in `code/cards.json` (4 series, 8 cards, 6 people, 14 copies and 7 wishes), and the whole block works on
+  them. `typeset/cards.typ` draws the cards, and `typeset/tables.typ` draws tables, schemas, joins and diagrams from data.
+  `site/tables.js` draws them from the same data on the site.
+- [Level 2: Design](booklets/same-same-but-different-blk-3-level-2.pdf): 47 pages. Seven units: A3.2.1 conceptual, logical
+  and physical schemas, A3.2.3 data types and A3.2.7 when to denormalize in four pages each, A3.2.2 entity relationship
+  diagrams, A3.2.4 building tables with keys, A3.2.5 normal forms and A3.2.6 normalizing to 3NF in six. In the week after
+  the first Saturday the book gets its plan. `rows_that_knock.py` sends rows to a table in SQLite and says which line of the
+  plan turns one down, `normal_forms.py` tries every set of columns for a key, and `first_saturday.py` cuts a log into
+  tables and joins them again. `column_types.py` is a small model of the types of MySQL, compared with MySQL 8.0 value by
+  value.
+- [Level 3: Programming](booklets/same-same-but-different-blk-3-level-3.pdf): 42 pages. Six units: A3.3.1 the languages of
+  SQL in four pages, A3.3.2 querying two tables and A3.3.3 updating data in six each, and for HL A3.3.4 aggregate functions
+  and A3.3.6 transactions and ACID in six and A3.3.5 database views in four. A query on a page is run in SQLite and worked
+  out once more in plain Python. On the site a learner types SQL, and the page marks it by running it on two sets of rows
+  (`site/sql.js`, `tools/make-db.py`).
+- [Level 4: Other databases](booklets/same-same-but-different-blk-3-level-4.pdf): 30 pages, all HL. Four units: A3.4.1
+  NoSQL, cloud, spatial and in-memory databases, A3.4.3 OLAP and data mining and A3.4.4 distributed databases in six pages
+  each, A3.4.2 data warehouses in four. Three years later other estates and other cities swap cards too: `three_estates.py`
+  reads their lists, `swap_cube.py` adds up a cube of swaps, and `three_cities.py` shares the copies out over three machines.
+- [Level 5: Problems](booklets/same-same-but-different-blk-3-level-5.pdf): 14 pages. Four problem sets: one each for Levels 2
+  and 3, and for HL one for Level 4. Level 1 has one unit and so nothing to mix, and its set is the mixed review of the
+  whole block.
 
 **The playground: Computational thinking (B1)**
 
@@ -166,7 +194,7 @@ for an SL build. Run `node books/tools/check.js` to see the table for each topic
 | `code/` | The listings that the pages print, in Python and Java, the model of the doorbell in A1.3.4, and one script for each unit that runs them (`run_java.py` runs the Java beside the Python) |
 | `typeset/` | The page design (`theme.typ`), the builder that makes a unit's fixed parts from its plan (`flat.typ`), the drawing of a flowchart from a chart written as data (`flowchart.typ`, checked and walked by `code/flowchart_model.py`), the drawings of networks, of ladders of messages, of wrappers and of bits (`network.typ`), the drawings of lists, trees, hash tables and sets (`lists.typ`, `trees.typ`, `slots.typ` and `circles.typ`), the tables, schemas, joins and diagrams of a database (`tables.typ`), the picture cards of Blk 3, a cube of numbers and its layers (`cards.typ`), the pages that the booklets share (`front.typ`: the cover, the page of a block, the guide to the estate, the page on how it was made; `blocks.typ` has the words on the page of each block), one file for each unit that is written (`flats/`) and for each problem set (`parties/`), one file for each booklet (such as `blk-5-level-4.typ`, `blk-5-level-6.typ` and `playground.typ`), the sample (`sample.typ`), the art, and the generated data in `gen/` |
 | `tools/` | `build.sh` builds everything, `check.js` checks the blueprint, `check-pages.js` checks the made pages against the plans, `check-site.js` checks the site's marking data against the plans and its fresh questions against the printed code, `printed.py` and `fresh_answers.py` run the printed Python again for that check, `make-db.py` makes the rows that typed SQL runs on, `check-sql.js` runs every answer in SQL, `test-site.js` tests the site's pages in a browser, `add-settings.py` copies a plan's settings into the register, `make-qr.py` writes the QR codes, `make-cards.py` draws the picture cards of Blk 3, `get-fonts.sh` downloads the fonts, `make-web-fonts.py` cuts the fonts down for the site, `editions.py` puts back a PDF whose pages did not change and dates the others, `check-links.py` follows the links between the PDFs and the site |
-| `site/` | The pages on the site: `book.js` draws and marks a unit or a problem set, `places.js` knows where each one stands and reads what a learner types into the box, `book.css` is the look of the book on a screen, `sims.js` follows the printed code step by step, `chart.js` walks a flowchart written as data and draws it, `network.js` draws networks and messages from the data of the book, `adt.js` lists, trees, hash tables and sets, `tables.js` the tables and diagrams of a database, `sql.js` runs typed SQL, `fresh.js` and the scripts in `fresh/` make the fresh questions, `labs.js` holds the labs, `data/` has one file of marking data for each open unit and problem set, and `fonts/` has the web fonts. [site/README.md](site/README.md) describes the data |
+| `site/` | The pages on the site: `book.js` draws and marks a unit or a problem set, `places.js` knows where each one stands and reads what a learner types into the box, `book.css` is the look of the book on a screen, `sims.js` follows the printed code step by step, `chart.js` walks a flowchart written as data and draws it, `network.js` draws networks and messages from the data of the book, `adt.js` lists, trees, hash tables and sets, `neurons.js` neurons and networks, sheets of numbers with a window and trays with holes, `tables.js` the tables and diagrams of a database, `learning.js` the fields of dots, trees of questions, curves and matrices of machine learning, `sql.js` runs typed SQL, `fresh.js` and the scripts in `fresh/` make the fresh questions, `labs.js` holds the labs, `data/` has one file of marking data for each open unit and problem set, and `fonts/` has the web fonts. [site/README.md](site/README.md) describes the data |
 | `booklets/` | The built booklets: one for each level that is complete, one for the problem sets of a block, and one for the playground |
 | `sample/` | The built sample pages |
 | `index.html` | The one page of the site. With `?u=B2.4.2` it is the page of that unit, and with no code it is the landing page |
@@ -239,10 +267,12 @@ about the making. The name of the file is the name of the booklet in `booklets/e
   block and the guide), so that every unit starts on a left-hand page and its pages 1 and 2 face each other.
 - **The third notice** on the page of the block is the lift notice, a joke with an address at its end. With `lift-title`,
   `lift-by` and `lift-wide` it comes from somebody else and goes across the page: in Blk 2 the youth club puts up the
-  rules of its game there.
+  rules of its game there, and in Blk 3 the organizer of the card swaps puts up the rules and a calendar
+  (`swap-notice` in `blocks.typ`, the same for its four booklets).
 - **The words of the level.** The guide page takes `floor-words`: the local words that the units of this level
   use and the estate's own list does not have. Add each one to `blueprint/registers.json` too. With `keep` it says how many
-  facts stand under "Die die must know", for a level with a unit that has more than three.
+  facts stand under "Die die must know", for a level with a unit that has more than three. `like` and `moves` replace the
+  lines on the worked example and on "Translate", for a block whose code is SQL.
 - **The key plans** come last but one, for the teacher. They hold no answers, and each takes one page.
 - **A level with no unit for HL only** has a problem set that is one paper for SL and HL: its title line and its key
   plan then show one count of marks, not two.
@@ -274,7 +304,7 @@ or the address, types what is in the book and presses Check.
 - **Double confirm.** The page adds up the marks by landing, and sets them against the unit's "I can" lines.
   The window of a unit lights when its stairs are marked. In the playground it is a lamp. A problem set says which
   unit each mark came from, and the window of a unit lights there only when every mark from that unit is won. A level
-  may have one unit and nothing to mix (Level 5 of Blk 5, Level 4 of Blk 1). Its problem set then mixes the whole
+  may have one unit and nothing to mix (Level 5 of Blk 5, Level 4 of Blk 1, Level 1 of Blk 3). Its problem set then mixes the whole
   block: it has a window for each level in place of one for each unit, and a window lights when every mark from that
   level is won.
 - **Fresh questions.** A unit's page has a second tab, "Fresh questions". Each kind follows one question of

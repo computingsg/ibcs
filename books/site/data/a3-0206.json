@@ -1,0 +1,3036 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A3.2.6",
+ "door": "A3-0206",
+ "block": "A3",
+ "floor": 2,
+ "flat": 6,
+ "title": "Normalizing a real database to 3NF",
+ "level": "SL and HL",
+ "pages": 6,
+ "at": [
+  30,
+  35
+ ],
+ "goals": [
+  "bring a typed sheet to 1NF, 2NF and 3NF, one step after the other",
+  "leave behind in each table what puts the rows together again",
+  "tell two facts with the same name apart",
+  "check a plan: the rows come back, keys and stars are right",
+  "say what normalizing gains, and what it does not"
+ ],
+ "can": [
+  "take a sheet apart",
+  "leave the right key behind",
+  "get the old rows back",
+  "say what is gained"
+ ],
+ "marks": {
+  "stairs": 57,
+  "doors": 9,
+  "letters": 3,
+  "flat": 69
+ },
+ "next": "A3.2.7",
+ "agak": [
+  {
+   "say": "Your guesses",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "tables",
+       "a": 6,
+       "guess": true
+      }
+     ]
+    },
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "cells that say House gecko",
+       "a": 1,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "Six tables, and the title stands in Card only. Two copies of this card moved on that evening, and both lead to it by the number 007."
+  }
+ ],
+ "turn": [
+  {
+   "say": "What nobody can find out any more",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "**Which card a copy is.** Copy 101 would stand there with its number only, and nothing would lead from it to a title."
+    }
+   ],
+   "show": [
+    {
+     "t": "db",
+     "items": [
+      {
+       "name": "Copy",
+       "cols": [
+        "_copy_id",
+        "card_no*"
+       ],
+       "p": "rel"
+      },
+      {
+       "name": "Card",
+       "cols": [
+        "_card_no",
+        "title",
+        "series*"
+       ],
+       "p": "rel"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Predict",
+   "marks": 5,
+   "page": 31,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The rows of last Saturday",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Swap",
+         "a": 3,
+         "t": [
+          {
+           "v": 6,
+           "say": "Swap: what does one row of this table stand for?"
+          },
+          {
+           "v": 2,
+           "say": "Swap: at how many different times did people swap?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Moved",
+         "a": 6,
+         "t": [
+          {
+           "v": 3,
+           "say": "Moved: how many copies change hands in one swap?"
+          },
+          {
+           "v": 12,
+           "say": "Moved: giver and taker stand in the same row."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Copy",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "Copy: are two copies of one card the same thing?"
+          },
+          {
+           "v": 3,
+           "say": "Copy: how many copies change hands in one swap?"
+          },
+          {
+           "v": 14,
+           "say": "Copy: that is the whole book. Which copies does the log name?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Card",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "Card: compare the titles in the log."
+          },
+          {
+           "v": 8,
+           "say": "Card: that is the whole book. Which cards does the log name?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Series",
+         "a": 3,
+         "t": [
+          {
+           "v": 5,
+           "say": "Series: compare the series in the log."
+          },
+          {
+           "v": 6,
+           "say": "Series: compare the series in the log."
+          },
+          {
+           "v": 4,
+           "say": "Series: that is the whole book. Which series does the log name?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Collector",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "Collector: who of them stands in the log?"
+          },
+          {
+           "v": 12,
+           "say": "Collector: how often does the Uncle from Blk 21 stand in the log?"
+          },
+          {
+           "v": 10,
+           "say": "Collector: does a person who gives and takes need two rows?"
+          },
+          {
+           "v": 4,
+           "say": "Collector: are two Uncles one person?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Copy",
+         "cols": [
+          {
+           "id": "copy_id",
+           "key": "pk"
+          },
+          {
+           "id": "card_no",
+           "key": "fk"
+          }
+         ],
+         "rows": [
+          [
+           101,
+           "007"
+          ],
+          [
+           113,
+           "034"
+          ],
+          [
+           105,
+           "019"
+          ],
+          [
+           109,
+           "041"
+          ],
+          [
+           112,
+           "007"
+          ],
+          [
+           104,
+           "012"
+          ]
+         ],
+         "p": "table"
+        },
+        {
+         "name": "Card",
+         "cols": [
+          {
+           "id": "card_no",
+           "key": "pk"
+          },
+          {
+           "id": "title"
+          },
+          {
+           "id": "series",
+           "key": "fk"
+          }
+         ],
+         "rows": [
+          [
+           "007",
+           "House gecko",
+           "Animals"
+          ],
+          [
+           "034",
+           "Lift that skips floors",
+           "Places"
+          ],
+          [
+           "019",
+           "Dragon playground",
+           "Places"
+          ],
+          [
+           "041",
+           "Myna with a chip",
+           "Animals"
+          ],
+          [
+           "012",
+           "Chapteh",
+           "Games"
+          ]
+         ],
+         "p": "table"
+        },
+        {
+         "name": "Series",
+         "cols": [
+          {
+           "id": "series",
+           "key": "pk"
+          },
+          {
+           "id": "border"
+          }
+         ],
+         "rows": [
+          [
+           "Animals",
+           "green leaves"
+          ],
+          [
+           "Places",
+           "blue waves"
+          ],
+          [
+           "Games",
+           "yellow zigzags"
+          ]
+         ],
+         "p": "table"
+        }
+       ]
+      }
+     ],
+     "why": "Copies 101 and 112 are both card 007, so there are five cards. They belong to three series: Animals, Places and Games. Uncle from Blk 21 stands in four rows of the log, and in one row of Collector.",
+     "rule": "One mark for each pair: Swap and Moved, Copy and Card, Series and Collector."
+    },
+    {
+     "say": "The new rows of next Saturday",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Swap",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Swap: two people, two copies, and how many swaps?"
+          },
+          {
+           "v": 0,
+           "say": "Swap: where would the new time stand?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Moved",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Moved: how many copies change hands?"
+          },
+          {
+           "v": 0,
+           "say": "Moved: where would it stand who gives what to whom?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Copy",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Copy: is there a copy on that evening that the table does not have yet?"
+          },
+          {
+           "v": 2,
+           "say": "Copy: is there a copy on that evening that the table does not have yet?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Card",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Card: is there a card on that evening that the table does not have yet?"
+          },
+          {
+           "v": 2,
+           "say": "Card: is there a card on that evening that the table does not have yet?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Series",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Series: is there a series on that evening that the table does not have yet?"
+          },
+          {
+           "v": 2,
+           "say": "Series: is there a series on that evening that the table does not have yet?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Collector",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Collector: is there a person on that evening that the table does not have yet?"
+          },
+          {
+           "v": 2,
+           "say": "Collector: is there a person on that evening that the table does not have yet?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The copies, the cards, the series and the people are known already. Only what happened is new.",
+     "rule": "One mark for Swap and Moved, and one for the other four."
+    }
+   ],
+   "tag": "tables that nobody has filled yet",
+   "keeps": "the log of last Saturday"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 31,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The line of swap 11, with the lower of the two people’s numbers first",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "time",
+         "o": [
+          "19:05",
+          "19:10",
+          "19:20",
+          "19:40"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The time: that is swap 10."
+          },
+          {
+           "v": 2,
+           "say": "The time: look for swap 11 in Swap."
+          },
+          {
+           "v": 3,
+           "say": "The time: look for swap 11 in Swap."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "place",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "The place: that is swap 10."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "one",
+         "o": [
+          "1 Uncle, Blk 21",
+          "2 Auntie, Blk 23",
+          "5 Ah Boy, Blk 26"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The first person: which two numbers stand under giver in Moved?"
+          },
+          {
+           "v": 2,
+           "say": "The first person: which two numbers stand under giver in Moved?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "other",
+         "o": [
+          "1 Uncle, Blk 21",
+          "2 Auntie, Blk 23",
+          "5 Ah Boy, Blk 26"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The other person: which two numbers stand under giver in Moved?"
+          },
+          {
+           "v": 1,
+           "say": "The other person: which two numbers stand under giver in Moved?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "gives",
+         "o": [
+          "101 House gecko",
+          "106 Chapteh",
+          "106 Ice ball",
+          "111 Chapteh",
+          "111 Ice ball"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The first copy: find the row of Moved with this giver. Then go by copy_id to Copy, and by card_no to Card."
+          },
+          {
+           "v": 1,
+           "say": "The first copy: find the row of Moved with this giver. Then go by copy_id to Copy, and by card_no to Card."
+          },
+          {
+           "v": 3,
+           "say": "The first copy: find the row of Moved with this giver. Then go by copy_id to Copy, and by card_no to Card."
+          },
+          {
+           "v": 4,
+           "say": "The first copy: find the row of Moved with this giver. Then go by copy_id to Copy, and by card_no to Card."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "gives_back",
+         "o": [
+          "101 House gecko",
+          "106 Chapteh",
+          "106 Ice ball",
+          "111 Chapteh",
+          "111 Ice ball"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The other copy: find the row of Moved with this giver. Then go by copy_id to Copy, and by card_no to Card."
+          },
+          {
+           "v": 1,
+           "say": "The other copy: find the row of Moved with this giver. Then go by copy_id to Copy, and by card_no to Card."
+          },
+          {
+           "v": 2,
+           "say": "The other copy: find the row of Moved with this giver. Then go by copy_id to Copy, and by card_no to Card."
+          },
+          {
+           "v": 4,
+           "say": "The other copy: find the row of Moved with this giver. Then go by copy_id to Copy, and by card_no to Card."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Sheet",
+         "cols": [
+          {
+           "id": "swap",
+           "key": "pk"
+          },
+          {
+           "id": "time"
+          },
+          {
+           "id": "place",
+           "align": "left"
+          },
+          {
+           "id": "one"
+          },
+          {
+           "id": "gives"
+          },
+          {
+           "id": "other"
+          },
+          {
+           "id": "gives_back"
+          }
+         ],
+         "rows": [
+          [
+           11,
+           "19:10",
+           2,
+           "2 Auntie, Blk 23",
+           "106 Ice ball",
+           "5 Ah Boy, Blk 26",
+           "111 Chapteh"
+          ]
+         ],
+         "p": "table"
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for time and place, one for both people, and one for each copy beside the one who gives it. On paper either person may stand first."
+    }
+   ],
+   "tag": "from the tables back to the sheet",
+   "keeps": "one swap, one line"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Compare",
+   "marks": 4,
+   "page": 32,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The two columns",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Auntie’s column",
+         "o": [
+          "Swap",
+          "Moved",
+          "Copy",
+          "Card",
+          "Series",
+          "Collector"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "Auntie: does every House gecko look equally good?"
+          },
+          {
+           "v": 1,
+           "say": "Auntie: does she ask about today, or about one evening?"
+          },
+          {
+           "v": 5,
+           "say": "Auntie: is it the person who is new or worn?"
+          },
+          {
+           "v": 0,
+           "say": "Auntie: does she ask about today, or about one evening?"
+          },
+          {
+           "v": 4,
+           "say": "Auntie: do all cards of a series look equally good?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Ah Boy’s column",
+         "o": [
+          "Swap",
+          "Moved",
+          "Copy",
+          "Card",
+          "Series",
+          "Collector"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Ah Boy: the copy goes on to somebody else next week. What happens to a value in Copy then?"
+          },
+          {
+           "v": 0,
+           "say": "Ah Boy: how many copies change hands in one swap?"
+          },
+          {
+           "v": 3,
+           "say": "Ah Boy: does he ask about the card, or about one copy?"
+          },
+          {
+           "v": 5,
+           "say": "Ah Boy: how many copies does one person get in a year?"
+          },
+          {
+           "v": 4,
+           "say": "Ah Boy: does he ask about a series, or about one copy?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "How good a copy is now depends on the copy alone. How good it was when it moved depends on the copy and the swap."
+    },
+    {
+     "say": "After three more moves",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "in Auntie’s column",
+         "a": 1,
+         "t": [
+          {
+           "v": 4,
+           "say": "Auntie: how many rows does copy 112 have in her table?"
+          },
+          {
+           "v": 3,
+           "say": "Auntie: how many rows does copy 112 have in her table?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "in Ah Boy’s column",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Ah Boy: had copy 112 moved before these weeks?"
+          },
+          {
+           "v": 1,
+           "say": "Ah Boy: how many rows does copy 112 have in his table by then?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Why this is no fact that stands twice",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "They are **two facts**: how good the copy is now, and how good it was at one swap. When the one changes, the other must stay."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the same word, asked by two people",
+   "keeps": "six tables"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 32,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The new rows",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "in Swap",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "Swap: how many swaps is it?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "in Moved",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Moved: how many copies change hands?"
+          },
+          {
+           "v": 6,
+           "say": "Moved: giver and taker stand in the same row."
+          },
+          {
+           "v": 1,
+           "say": "Moved: how many copies change hands?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The new columns",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "columns",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Which fact about the third person has no place yet?"
+          },
+          {
+           "v": 2,
+           "say": "Which fact about the third person has no place yet?"
+          },
+          {
+           "v": 3,
+           "say": "Which fact about the three people has no place yet?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Moved",
+         "cols": [
+          {
+           "id": "swap",
+           "key": "pk fk"
+          },
+          {
+           "id": "copy_id",
+           "key": "pk fk"
+          },
+          {
+           "id": "giver",
+           "key": "fk"
+          },
+          {
+           "id": "taker",
+           "key": "fk"
+          }
+         ],
+         "rows": [
+          [
+           4,
+           108,
+           4,
+           6
+          ],
+          [
+           4,
+           120,
+           6,
+           5
+          ],
+          [
+           4,
+           112,
+           5,
+           4
+          ]
+         ],
+         "p": "table",
+         "cap": "With made-up numbers: three rows, and no new column"
+        }
+       ]
+      }
+     ],
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The typed sheet",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**More columns**, for a third person and a third copy. It would also have to say who gives to whom, because “gives back” is not true any more."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "One row of Moved",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**One copy** that moves in one swap, from one person to another."
+      }
+     ],
+     "p": "d",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "a ring of three people",
+   "keeps": "one swap, the six tables"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Trace",
+   "marks": 5,
+   "page": 32,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Last Saturday",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the log",
+         "a": 84,
+         "t": [
+          {
+           "v": 42,
+           "say": "The log: the typed sheet had three lines. How many rows does the log have?"
+          },
+          {
+           "v": 98,
+           "say": "The log: that is another sheet. Count its rows and its columns here."
+          },
+          {
+           "v": 54,
+           "say": "The log: how many columns does it have?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "all six",
+         "a": 81,
+         "t": [
+          {
+           "v": 28,
+           "say": "All six: that is the number of rows. How many cells does each row have?"
+          },
+          {
+           "v": 84,
+           "say": "All six: has one of your tables a row too many?"
+          },
+          {
+           "v": 87,
+           "say": "All six: have some of your tables a row too many?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "table",
+        "cells"
+       ],
+       "rows": [
+        [
+         "Swap",
+         "3 × 3 = 9"
+        ],
+        [
+         "Moved",
+         "6 × 4 = 24"
+        ],
+        [
+         "Copy",
+         "6 × 2 = 12"
+        ],
+        [
+         "Card",
+         "5 × 3 = 15"
+        ],
+        [
+         "Series",
+         "3 × 2 = 6"
+        ],
+        [
+         "Collector",
+         "5 × 3 = 15"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for each number."
+    },
+    {
+     "say": "After a year",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the log",
+         "a": 2800,
+         "t": [
+          {
+           "v": 1400,
+           "say": "The log: how many rows does one swap need?"
+          },
+          {
+           "v": 840,
+           "say": "The log: how many copies change hands in 100 swaps?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "all six",
+         "a": 1372,
+         "t": [
+          {
+           "v": 972,
+           "say": "All six: how many rows of Moved does one swap need?"
+          },
+          {
+           "v": 508,
+           "say": "All six: that is the number of rows. How many cells does each row have?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "table",
+        "cells"
+       ],
+       "rows": [
+        [
+         "Swap",
+         "100 × 3 = 300"
+        ],
+        [
+         "Moved",
+         "200 × 4 = 800"
+        ],
+        [
+         "Copy",
+         "60 × 2 = 120"
+        ],
+        [
+         "Card",
+         "8 × 3 = 24"
+        ],
+        [
+         "Series",
+         "4 × 2 = 8"
+        ],
+        [
+         "Collector",
+         "40 × 3 = 120"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Is room the reason",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Last Saturday it is 84 against 81, nearly the same. The reason is that **each fact stands in one cell**. The room that is saved after a year comes on top.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "room is the reason",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare your two numbers of last Saturday."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the cells of one table and of six",
+   "keeps": "rows times columns"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 5,
+   "page": 32,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The rows that come out",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows",
+         "a": 10,
+         "t": [
+          {
+           "v": 6,
+           "say": "Is that the log again? Which swaps were at place 1?"
+          },
+          {
+           "v": 18,
+           "say": "Only rows with the same place go together."
+          },
+          {
+           "v": 8,
+           "say": "Is there a swap at place 2 as well?"
+          },
+          {
+           "v": 5,
+           "say": "Each row of Swap meets how many rows of Gone?"
+          },
+          {
+           "v": 12,
+           "say": "How many rows of Gone have place 2?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "4 for swap 1, 2 for swap 2, 4 for swap 3.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "What never happened",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "of these moves",
+         "a": 4,
+         "t": [
+          {
+           "v": 8,
+           "say": "Place 1 gives eight rows. Are they all untrue?"
+          },
+          {
+           "v": 2,
+           "say": "Look at swap 1, and then at swap 3 as well."
+          },
+          {
+           "v": 6,
+           "say": "Six is what did happen."
+          },
+          {
+           "v": 0,
+           "say": "In which swap did copy 112 move? Look at the log."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "one of them: swap, copy",
+         "a": [
+          "1",
+          "112"
+         ],
+         "or": [
+          [
+           "1",
+           "104"
+          ],
+          [
+           "3",
+           "101"
+          ],
+          [
+           "3",
+           "113"
+          ]
+         ],
+         "d": "swap 1 with copy 104 or 112, or swap 3 with copy 101 or 113",
+         "t": [
+          {
+           "v": [
+            "1",
+            "101"
+           ],
+           "say": "This one did happen: look at the log."
+          },
+          {
+           "v": [
+            "1",
+            "113"
+           ],
+           "say": "This one did happen: look at the log."
+          },
+          {
+           "v": [
+            "2",
+            "105"
+           ],
+           "say": "This one did happen: look at the log."
+          },
+          {
+           "v": [
+            "2",
+            "109"
+           ],
+           "say": "This one did happen: look at the log."
+          },
+          {
+           "v": [
+            "3",
+            "112"
+           ],
+           "say": "This one did happen: look at the log."
+          },
+          {
+           "v": [
+            "3",
+            "104"
+           ],
+           "say": "This one did happen: look at the log."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "put together",
+         "cols": [
+          {
+           "id": "swap",
+           "align": "left"
+          },
+          {
+           "id": "time",
+           "align": "left"
+          },
+          {
+           "id": "place",
+           "align": "left"
+          },
+          {
+           "id": "copy_id",
+           "align": "left"
+          },
+          {
+           "id": "giver",
+           "align": "left"
+          },
+          {
+           "id": "taker",
+           "align": "left"
+          }
+         ],
+         "rows": [
+          [
+           1,
+           "19:05",
+           1,
+           101,
+           3,
+           1
+          ],
+          [
+           1,
+           "19:05",
+           1,
+           113,
+           1,
+           3
+          ],
+          [
+           1,
+           "19:05",
+           1,
+           112,
+           1,
+           5
+          ],
+          [
+           1,
+           "19:05",
+           1,
+           104,
+           5,
+           1
+          ],
+          [
+           2,
+           "19:20",
+           2,
+           105,
+           4,
+           2
+          ],
+          [
+           2,
+           "19:20",
+           2,
+           109,
+           2,
+           4
+          ],
+          [
+           3,
+           "19:40",
+           1,
+           101,
+           3,
+           1
+          ],
+          [
+           3,
+           "19:40",
+           1,
+           113,
+           1,
+           3
+          ],
+          [
+           3,
+           "19:40",
+           1,
+           112,
+           1,
+           5
+          ],
+          [
+           3,
+           "19:40",
+           1,
+           104,
+           5,
+           1
+          ]
+         ],
+         "gone": [
+          "r3",
+          "r4",
+          "r7",
+          "r8"
+         ],
+         "p": "table",
+         "cap": "The ten rows. Four of them are untrue."
+        }
+       ]
+      }
+     ],
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Copy 112",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "nobody can say",
+         "o": [
+          "who gave it away",
+          "who took it home",
+          "at which table it was",
+          "in which swap it was"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Is that not in the row of copy 112 in Gone?"
+          },
+          {
+           "v": 1,
+           "say": "Is that not in the row of copy 112 in Gone?"
+          },
+          {
+           "v": 2,
+           "say": "Is that not in the row of copy 112 in Gone?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "So nobody can say at what time either: 19:05 or 19:40.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "What the gecko forgot",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the column",
+         "o": [
+          "swap",
+          "time",
+          "card_no",
+          "title"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The column: the time would do by luck only. Two swaps can happen in the same minute."
+          },
+          {
+           "v": 2,
+           "say": "The column: would the card say which swap it was?"
+          },
+          {
+           "v": 3,
+           "say": "The column: would the title say which swap it was?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "in the table",
+         "o": [
+          "Swap",
+          "Gone"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The table: in which of the two is this column missing?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Swap",
+         "cols": [
+          "_swap",
+          "time",
+          "place"
+         ],
+         "p": "rel"
+        },
+        {
+         "name": "Moved",
+         "cols": [
+          "_swap*",
+          "_copy_id*",
+          "giver*",
+          "taker*"
+         ],
+         "p": "rel"
+        }
+       ]
+      }
+     ],
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "one column that was forgotten",
+   "keeps": "three swaps, six copies",
+   "bug": true
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 33,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The January order in June",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "price, in dollars",
+         "a": 42,
+         "t": [
+          {
+           "v": 48,
+           "say": "What did the customer pay in January?"
+          },
+          {
+           "v": 90,
+           "say": "Only one of the two prices stands in this line."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "On what the price in Line depends",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "on",
+         "o": [
+          "order_no",
+          "product_no",
+          "both together"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "May teapot 30 have another price in another order?"
+          },
+          {
+           "v": 0,
+           "say": "May one order hold two teapots with two prices?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "It is the price of this teapot in this order.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The price only in Product",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The order from January now says **$48**, which the customer never paid."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The form of Line",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Line has reached",
+         "o": [
+          "1NF",
+          "2NF",
+          "3NF"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does the price depend on a part of the key only?"
+          },
+          {
+           "v": 1,
+           "say": "Which column that is no key decides another one here?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "Quantity and price depend on the whole key, and on nothing else.",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "one name, two tables",
+   "keeps": "one value, its key"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 33,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The tables of plan A",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "each has reached",
+         "o": [
+          "1NF",
+          "2NF",
+          "3NF"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The key has one column. Can something depend on a part of it?"
+          },
+          {
+           "v": 1,
+           "say": "Does the phone depend on what somebody is called?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A new phone",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "cells in plan A",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Plan A: this teacher is a learner too. In which tables does the phone stand?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "cells in plan B",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Plan B: does the phone stand in Teaches?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Does every fact stand once",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The forms look at **one table at a time**. Here one phone stands in two tables, and each of them is in 3NF.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "is it right",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Look at your two numbers in part (b)."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "When plan A does as well",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "For a school in which **no teacher may take a course**. Then nobody stands in both tables."
+      }
+     ],
+     "p": "d",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "two right ways to keep people",
+   "keeps": "teachers and learners"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Translate",
+   "marks": 6,
+   "page": 33,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "In which table each column stands",
+     "m": 6,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "play",
+         "o": [
+          "Play",
+          "Prop",
+          "Shelf",
+          "Uses"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The name of the play: on which number does it depend?"
+          },
+          {
+           "v": 2,
+           "say": "The name of the play: on which number does it depend?"
+          },
+          {
+           "v": 3,
+           "say": "The name of the play: on which number does it depend?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "opens_on",
+         "o": [
+          "Play",
+          "Prop",
+          "Shelf",
+          "Uses"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The day: on which number does it depend?"
+          },
+          {
+           "v": 2,
+           "say": "The day: on which number does it depend?"
+          },
+          {
+           "v": 3,
+           "say": "The day: on which number does it depend?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "prop",
+         "o": [
+          "Play",
+          "Prop",
+          "Shelf",
+          "Uses"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The name of the prop: on which number does it depend?"
+          },
+          {
+           "v": 2,
+           "say": "The name of the prop: on which number does it depend?"
+          },
+          {
+           "v": 3,
+           "say": "The name of the prop: on which number does it depend?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "shelf",
+         "o": [
+          "Prop only",
+          "Shelf only",
+          "Prop and Shelf",
+          "Shelf and Uses"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The shelf: what is the key of the table with the rooms?"
+          },
+          {
+           "v": 1,
+           "say": "The shelf: how do you find out where prop 14 lies?"
+          },
+          {
+           "v": 3,
+           "say": "The shelf: does a prop change its place with the play?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "room",
+         "o": [
+          "Play",
+          "Prop",
+          "Shelf",
+          "Uses"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The room: what do you have to know first, before you can say the room?"
+          },
+          {
+           "v": 1,
+           "say": "The room: what do you have to know first, before you can say the room?"
+          },
+          {
+           "v": 3,
+           "say": "The room: what do you have to know first, before you can say the room?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "scene",
+         "o": [
+          "Play",
+          "Prop",
+          "Shelf",
+          "Uses"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The scene: is it enough to know the prop, or the play?"
+          },
+          {
+           "v": 1,
+           "say": "The scene: is it enough to know the prop, or the play?"
+          },
+          {
+           "v": 2,
+           "say": "The scene: is it enough to know the prop, or the play?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the star in Prop",
+         "o": [
+          "at prop_no",
+          "at prop",
+          "at shelf",
+          "there is none"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Prop: which of its columns is the key of another table?"
+          },
+          {
+           "v": 1,
+           "say": "Prop: which of its columns is the key of another table?"
+          },
+          {
+           "v": 3,
+           "say": "Prop: which of its columns is the key of another table?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the key of Uses",
+         "o": [
+          "play_no alone",
+          "prop_no alone",
+          "both together"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The key of Uses: may a play use two props, and a prop serve in two plays?"
+          },
+          {
+           "v": 1,
+           "say": "The key of Uses: may a play use two props, and a prop serve in two plays?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the stars in Uses",
+         "o": [
+          "at play_no",
+          "at prop_no",
+          "at both",
+          "there is none"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The stars of Uses: to which tables do its columns lead?"
+          },
+          {
+           "v": 1,
+           "say": "The stars of Uses: to which tables do its columns lead?"
+          },
+          {
+           "v": 3,
+           "say": "The stars of Uses: to which tables do its columns lead?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Play",
+         "cols": [
+          "_play_no",
+          "play",
+          "opens_on"
+         ],
+         "p": "rel"
+        },
+        {
+         "name": "Prop",
+         "cols": [
+          "_prop_no",
+          "prop",
+          "shelf*"
+         ],
+         "p": "rel"
+        },
+        {
+         "name": "Shelf",
+         "cols": [
+          "_shelf",
+          "room"
+         ],
+         "p": "rel"
+        },
+        {
+         "name": "Uses",
+         "cols": [
+          "_play_no*",
+          "_prop_no*",
+          "scene"
+         ],
+         "p": "rel"
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for each of the four tables, one for the star in Prop, and one for the keys and stars in Uses.",
+     "can": [
+      0,
+      1
+     ]
+    }
+   ],
+   "tag": "from a list to four tables",
+   "keeps": "three steps, keys and stars"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 34,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The singing circle",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The three columns hold one kind of fact, and one day somebody has a fourth number. **One table** is enough, with a row for each number.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the advice",
+         "o": [
+          "follow it",
+          "do not"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What would you do with a member who has four numbers?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Phone",
+         "cols": [
+          "_member_no*",
+          "_phone"
+         ],
+         "p": "rel"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The cashier",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The key has **no parts**, and there is **no other column** on which the name could depend.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the advice",
+         "o": [
+          "follow it",
+          "do not"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "On what else could the name depend?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The tortoises",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The age **follows from the day of birth**, and after the next birthday it is wrong.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the advice",
+         "o": [
+          "follow it",
+          "do not"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What happens to the age on a birthday?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The cat café",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "What counts is what **can** repeat, not what repeats today. The same cats and guests will come again.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the advice",
+         "o": [
+          "follow it",
+          "do not"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What will the table look like after a month?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "advice before the cut",
+   "keeps": "one fact, one place"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 34,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The primary key",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "its columns",
+         "a": [
+          "report_no",
+          "item_no"
+         ],
+         "set": true,
+         "d": "report_no with item_no",
+         "t": [
+          {
+           "v": [
+            "report_no"
+           ],
+           "say": "How many rows does report 31 have?"
+          },
+          {
+           "v": [
+            "item_no"
+           ],
+           "say": "How many rows have item_no 1?"
+          },
+          {
+           "v": [
+            "report_no",
+            "day"
+           ],
+           "say": "Do the two rows of report 31 differ in these columns?"
+          },
+          {
+           "v": [
+            "report_no",
+            "item"
+           ],
+           "say": "May one report name two bicycles?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Two columns",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "depends on a part of the key",
+         "o": [
+          "report_no",
+          "item_no",
+          "day",
+          "post",
+          "phone",
+          "officer",
+          "rank",
+          "item",
+          "colour"
+         ],
+         "a": [
+          2,
+          5,
+          3,
+          4,
+          6
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The first column: that is a part of the key itself."
+          },
+          {
+           "v": 1,
+           "say": "The first column: that is a part of the key itself."
+          },
+          {
+           "v": 7,
+           "say": "The first column: is the number of the report enough to know it?"
+          },
+          {
+           "v": 8,
+           "say": "The first column: is the number of the report enough to know it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "depends on a column that is no key",
+         "o": [
+          "report_no",
+          "item_no",
+          "day",
+          "post",
+          "phone",
+          "officer",
+          "rank",
+          "item",
+          "colour"
+         ],
+         "a": [
+          4,
+          6
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "The second column: which two things does the text say of a post and of an officer?"
+          },
+          {
+           "v": 3,
+           "say": "The second column: which two things does the text say of a post and of an officer?"
+          },
+          {
+           "v": 5,
+           "say": "The second column: which two things does the text say of a post and of an officer?"
+          },
+          {
+           "v": 7,
+           "say": "The second column: which two things does the text say of a post and of an officer?"
+          },
+          {
+           "v": 8,
+           "say": "The second column: which two things does the text say of a post and of an officer?"
+          },
+          {
+           "v": 0,
+           "say": "The second column: that is a part of the key itself."
+          },
+          {
+           "v": 1,
+           "say": "The second column: that is a part of the key itself."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "day, post and officer depend on report_no. phone depends on post, and rank on officer, so both of them hang on report_no too, but by way of a column that is no key.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The tables in 3NF",
+     "m": 5,
+     "mk": [
+      {
+       "pt": "**Reports:** report_no is the key, with day, post and officer."
+      },
+      {
+       "pt": "**Things:** report_no and item_no together are the key, with item and colour."
+      },
+      {
+       "pt": "**Posts:** post is the key, with phone."
+      },
+      {
+       "pt": "**Officers:** officer is the key, with rank."
+      },
+      {
+       "pt": "**All keys are underlined, and all stars are there:** at post and officer in the first table, and at report_no in the second."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Report",
+         "cols": [
+          "_report_no",
+          "day",
+          "post*",
+          "officer*"
+         ],
+         "p": "rel"
+        },
+        {
+         "name": "Item",
+         "cols": [
+          "_report_no*",
+          "_item_no",
+          "item",
+          "colour"
+         ],
+         "p": "rel"
+        },
+        {
+         "name": "Post",
+         "cols": [
+          "_post",
+          "phone"
+         ],
+         "p": "rel"
+        },
+        {
+         "name": "Officer",
+         "cols": [
+          "_officer",
+          "rank"
+         ],
+         "p": "rel"
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for each table, and one for all keys and stars. Other names for the tables are right.",
+     "can": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "The telephone of a new post",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Your tables.** There is a row for each post, and its key, the post, is known."
+      },
+      {
+       "pt": "**The old table.** A row needs a report and an item, and the new post has neither yet. No part of a key may stay empty."
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The old rows again",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The way.** Things and reports meet on report_no. What comes out meets posts on post, and officers on officer."
+      },
+      {
+       "pt": "**Why it works.** Each of these columns stayed behind as a foreign key. So every row finds exactly one partner, and no row is lost or added."
+      }
+     ],
+     "p": "e",
+     "can": [
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Predict",
+   "marks": 3,
+   "page": 35,
+   "parts": [
+    {
+     "say": "One home in a list of orders",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows for this home",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "Does a program know that the three mean the same?"
+          },
+          {
+           "v": 2000,
+           "say": "How many different addresses does this home have in the list?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Why more than once.** For the program these are three different values. A normal form cannot see that they mean the same home."
+      },
+      {
+       "pt": "**What, and when.** All addresses are brought into one way of writing, **before** the table is cut. Somebody has to look at the doubtful ones."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 2,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 35,
+   "parts": [
+    {
+     "say": "A number for every row",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "cells to change",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "How many rows of the log belong to swap 1?"
+          },
+          {
+           "v": 6,
+           "say": "How many rows of the log belong to swap 1?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the key that notices",
+         "o": [
+          "swap with copy_id",
+          "line_no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which number would the second row get?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**One cell for each time.** `time` and `place` move out into a table of their own, with `swap` as its key."
+      }
+     ],
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Swap",
+         "cols": [
+          "_swap",
+          "time",
+          "place"
+         ],
+         "p": "rel"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 35,
+   "parts": [
+    {
+     "say": "The trainers of the members",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "what is missing",
+         "o": [
+          "member_no",
+          "called",
+          "trainer",
+          "trainer_phone"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The column: which one stood between the member and the phone?"
+          },
+          {
+           "v": 1,
+           "say": "The column: which one stood between the member and the phone?"
+          },
+          {
+           "v": 3,
+           "say": "The column: which one stood between the member and the phone?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "in the table",
+         "o": [
+          "Member",
+          "Trainer"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The table: which of the two has lost a column that it needs?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "marks",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Put the two tables together again. Does the old table come back?"
+          },
+          {
+           "v": 0,
+           "say": "Look at each table alone. Is one of them right?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What nobody can find out.** Who trains whom."
+      }
+     ],
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Member",
+         "cols": [
+          "_member_no",
+          "called",
+          "trainer*"
+         ],
+         "p": "rel"
+        },
+        {
+         "name": "Trainer",
+         "cols": [
+          "_trainer",
+          "trainer_phone"
+         ],
+         "p": "rel"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "Six tables are better than five.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "How many tables there are is no aim. A table is cut where a column hangs on something else than its key, and nowhere else."
+    }
+   ]
+  },
+  {
+   "say": "Start with the third form: that saves two steps.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Each form builds on the one before: a table that is not in 2NF cannot be in 3NF."
+    }
+   ]
+  },
+  {
+   "say": "A giver and a taker need two tables, because they have two names.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Both are people, and the same person gives and takes in one swap. One table Collector is enough, and two foreign keys point at it."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B1.1.2",
+   "label": "Playground 2 · The four big ideas",
+   "marks": 1,
+   "page": 35,
+   "parts": [
+    {
+     "say": "A problem in parts",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the word",
+         "a": [
+          "decomposition",
+          "decomposing",
+          "decompose"
+         ],
+         "d": "decomposition",
+         "t": [
+          {
+           "v": "abstraction",
+           "say": "That is leaving out what does not matter."
+          },
+          {
+           "v": "normalization",
+           "say": "That is the word for tables. What is it called for problems of every kind?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The same word as for tables, with the same risk: the parts have to fit together again."
+    }
+   ]
+  },
+  {
+   "from": "A1.1.8",
+   "label": "Blk 1 #01-08 · Compression",
+   "marks": 1,
+   "page": 35,
+   "parts": [
+    {
+     "say": "The whole file comes back",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the word",
+         "a": [
+          "lossless",
+          "losslesscompression"
+         ],
+         "d": "lossless",
+         "t": [
+          {
+           "v": "lossy",
+           "say": "After that kind, something is missing for good."
+          },
+          {
+           "v": "losless",
+           "say": "Look at how you write it: loss, and then less."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Books use the same word for a cut after which the old rows come back."
+    }
+   ]
+  },
+  {
+   "from": "A3.2.5",
+   "label": "#02-05 · Normal forms",
+   "marks": 1,
+   "page": 35,
+   "parts": [
+    {
+     "say": "The form that is not reached",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the form",
+         "o": [
+          "1NF",
+          "2NF",
+          "3NF"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Do its cells hold one value each?"
+          },
+          {
+           "v": 2,
+           "say": "That is true as well, but an earlier form fails first."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

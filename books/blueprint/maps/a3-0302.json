@@ -5,7 +5,8 @@
  "title": "Querying two tables",
  "level": "SL and HL",
  "kind": "procedure",
- "has_code": true,
+ "has_code": false,
+ "sql": true,
  "pages": 6,
  "time": "two lessons and one homework",
  "before": [
@@ -111,7 +112,7 @@
    "q": 9,
    "landing": 3,
    "form": "Like that also can?",
-   "dial": "five ways to write one line",
+   "dial": "five other lines for BETWEEN",
    "keeps": "films from 60 to 90 minutes",
    "marks": 5,
    "setting": "the evening films of a festival"
@@ -153,18 +154,12 @@
    "form": "Like that also can?",
    "marks": 2,
    "setting": "a classmate who lays two tables side by side, first row beside first row"
-  },
-  {
-   "door": 10,
-   "form": "Zhng it",
-   "marks": 3,
-   "setting": "an answer to an exam question with one line that is not complete"
   }
  ],
  "letters": [
   {
    "from": "A1.2.4",
-   "as": "Truth tables and simplifying logic",
+   "as": "Truth tables",
    "marks": 1
   },
   {
@@ -186,14 +181,14 @@
    ]
   },
   {
-   "believes": "JOIN knows by itself which rows belong together",
+   "believes": "JOIN finds the pairs by itself",
    "caught_at": [
     "Q2(a)",
     "Q2(b)"
    ]
   },
   {
-   "believes": "ON may join any two columns with numbers that fit",
+   "believes": "ON may join any two columns of numbers",
    "caught_at": [
     "Q3(a)",
     "Q3(c)"
@@ -215,7 +210,7 @@
   {
    "believes": "the rows tell which question was asked",
    "caught_at": [
-    "Q6(c)"
+    "Q6(b)"
    ]
   },
   {
@@ -239,9 +234,15 @@
    ]
   },
   {
-   "believes": "the smallest number in the list is the smallest there is",
+   "believes": "every lift stands on the list",
    "caught_at": [
     "Q10(a)"
+   ]
+  },
+  {
+   "believes": "rows belong together by their place",
+   "caught_at": [
+    "Q1(a)"
    ]
   }
  ],
@@ -260,16 +261,16 @@
    "url": "https://www1.bca.gov.sg/safety-and-standards/lifts-escalators-and-mechanised-car-parking-systems/fixed-installations-legislations/periodic-maintenance-requirements/"
   },
   {
-   "claim": "MySQL 8.0 takes JOIN without ON and gives every row beside every row, refuses COUNT(*) in WHERE (error 1111), and refuses a column beside COUNT(*) that GROUP BY does not name (error 1055). Tried on 2 January 2027.",
-   "source": "MySQL 8.0, tried",
+   "claim": "In MySQL, JOIN without ON puts every row of the first table beside every row of the second. In standard SQL an INNER JOIN has an ON. Tried in MySQL 8.0 on 2 January 2027 as well.",
+   "source": "MySQL manual, JOIN clause",
    "seen_at": "2027-01-02",
-   "url": "https://dev.mysql.com/doc/refman/8.4/en/truncate-table.html"
+   "url": "https://dev.mysql.com/doc/refman/8.4/en/join.html"
   },
   {
-   "claim": "SQLite gives a row for a column that is neither counted nor grouped, and takes texts for numbers. So the site marks these by choices.",
-   "source": "SQLite, quirks",
+   "claim": "WHERE cannot use COUNT(*), HAVING can. The clauses have to stand in a fixed order: HAVING after GROUP BY and before ORDER BY. In MySQL 8.0, COUNT(*) in WHERE was refused with error 1111 when it was tried on 2 January 2027.",
+   "source": "MySQL manual, SELECT statement",
    "seen_at": "2027-01-02",
-   "url": "https://www.sqlite.org/quirks.html"
+   "url": "https://dev.mysql.com/doc/refman/8.4/en/select.html"
   }
  ],
  "settings": [
@@ -287,7 +288,6 @@
   "a firm that sets up portable toilets at weddings, races and concerts",
   "an archive with 9,214 lullabies in 310 languages",
   "a page of evening courses on which a search for origami finds one course",
-  "a classmate who lays two tables side by side, first row beside first row",
-  "an answer to an exam question with one line that is not complete"
+  "a classmate who lays two tables side by side, first row beside first row"
  ]
 }

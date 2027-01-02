@@ -1,0 +1,269 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A4.3.3",
+ "door": "A4-0303",
+ "title": "Evaluation metrics and hyperparameter tuning",
+ "level": "HL only",
+ "kind": "procedure",
+ "has_code": false,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": [
+  "A4.3.2"
+ ],
+ "goals": [
+  "fill in a confusion matrix and work out accuracy, precision, recall and F1 score",
+  "choose the measure that fits the harm a mistake does",
+  "tell overfitting from underfitting by two numbers",
+  "choose a hyperparameter with examples that the last test does not see"
+ ],
+ "can": [
+  "count the four kinds of answer",
+  "say what a measure looks at",
+  "notice that a model has learned by heart",
+  "keep examples back for the last test"
+ ],
+ "shown_as": [
+  "table",
+  "confusion matrix",
+  "field of dots",
+  "report in words",
+  "table of scores"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "k: from 1 to 5",
+   "keeps": "the eight later sounds",
+   "marks": 6,
+   "setting": "the eight later sounds, with one neighbour and with five"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Predict",
+   "dial": "the positive case: from person to pipe",
+   "keeps": "the same eight answers",
+   "marks": 3,
+   "setting": "the same eight answers, read by a plumber"
+  },
+  {
+   "q": 3,
+   "landing": 2,
+   "form": "Why like that?",
+   "dial": "one learned sound: the marble",
+   "keeps": "the eight later sounds",
+   "marks": 4,
+   "setting": "the one real marble among the twelve learned sounds"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Can or not?",
+   "dial": "k: 1, 3, 5 and 11",
+   "keeps": "twelve learned, eight later",
+   "marks": 4,
+   "setting": "four values of k, tested on learned and on later sounds"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Zhng it",
+   "dial": "votes needed: from 3 to 4 of 5",
+   "keeps": "k = 5, forty more sounds",
+   "marks": 5,
+   "setting": "forty more sounds, with three votes of five or with four"
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "a loose wire: always pipe",
+   "keeps": "the forty sounds",
+   "marks": 3,
+   "setting": "the gecko sits on a wire, and the box says pipe to everything",
+   "bug": true
+  },
+  {
+   "q": 7,
+   "landing": 3,
+   "form": "Trace",
+   "dial": "ten parts take turns",
+   "keeps": "test with what was not learned",
+   "marks": 4,
+   "setting": "a fever study in Singapore and Vietnam, 1,200 patients in ten parts"
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Gostan",
+   "dial": "from a report back to the matrix",
+   "keeps": "the four kinds of answer",
+   "marks": 6,
+   "setting": "a rule of a Canadian hospital for twisted ankles, 689 X-rays"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Translate",
+   "dial": "from a report to a matrix and back",
+   "keeps": "what was said, what was there",
+   "marks": 5,
+   "setting": "a cat flap that locks when the cat brings a mouse"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Like that also can?",
+   "dial": "two numbers to choose, not one",
+   "keeps": "try out, compare, test last",
+   "marks": 5,
+   "setting": "a radar at an airport, birds or rain"
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "the case: a camera over a beach",
+   "keeps": "the matrix, and the cost",
+   "marks": 12,
+   "setting": "a camera over a beach that looks for rip currents"
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "setting": "a program in Korea that names noises from the floor above"
+  },
+  {
+   "door": 6,
+   "form": "Gostan",
+   "marks": 3,
+   "setting": "a letter from the floor above about four wrong answers"
+  },
+  {
+   "door": 10,
+   "form": "Compare",
+   "marks": 3,
+   "setting": "two answers about the word hyperparameter"
+  }
+ ],
+ "letters": [
+  {
+   "from": "A2.4.3",
+   "as": "Countermeasures",
+   "marks": 1
+  },
+  {
+   "from": "A1.3.7",
+   "as": "Control systems in the real world",
+   "marks": 1
+  },
+  {
+   "from": "B2.1.4",
+   "as": "Debugging like a detective",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "a high score on the learned examples is good news",
+   "caught_at": [
+    "worked example",
+    "Q4(a)"
+   ]
+  },
+  {
+   "believes": "precision and recall say the same thing twice",
+   "caught_at": [
+    "Q1(c)",
+    "Q9(b)"
+   ]
+  },
+  {
+   "believes": "accuracy is enough",
+   "caught_at": [
+    "Q6(c)",
+    "Q11(c)"
+   ]
+  },
+  {
+   "believes": "positive means good",
+   "caught_at": [
+    "Q2(a)"
+   ]
+  },
+  {
+   "believes": "a wrong answer always comes from a wrong label",
+   "caught_at": [
+    "Q3(b)"
+   ]
+  },
+  {
+   "believes": "the best in the table is the best there is",
+   "caught_at": [
+    "Q10(b)"
+   ]
+  },
+  {
+   "believes": "the last test may help to choose",
+   "caught_at": [
+    "Q10(d)",
+    "Q11(e)"
+   ]
+  }
+ ],
+ "settings": [
+  "the eight later sounds, with one neighbour and with five",
+  "the same eight answers, read by a plumber",
+  "the one real marble among the twelve learned sounds",
+  "four values of k, tested on learned and on later sounds",
+  "forty more sounds, with three votes of five or with four",
+  "the gecko sits on a wire, and the box says pipe to everything",
+  "a fever study in Singapore and Vietnam, 1,200 patients in ten parts",
+  "a rule of a Canadian hospital for twisted ankles, 689 X-rays",
+  "a cat flap that locks when the cat brings a mouse",
+  "a radar at an airport, birds or rain",
+  "a camera over a beach that looks for rip currents",
+  "a program in Korea that names noises from the floor above",
+  "a letter from the floor above about four wrong answers",
+  "two answers about the word hyperparameter"
+ ],
+ "built_on_the_site": "Lesson A4.3.3 on the site has a laboratory for the matrix with a thousand patients, a mail filter to score, and a report card to program. The flat leaves them behind. Eight sounds that the box has not learned come in, and somebody asks about every one. The learner counts the four kinds of answer, changes the number of neighbours, lets a plumber read the same list from the other side, finds the one sound that was learned by heart, and decides how many votes it takes before a box may say person. A fever study in ten parts, a rule for twisted ankles, a cat flap with a lock and a radar that cannot tell birds from rain take it elsewhere, and a camera over a beach is the long question. It repeats none of the site's activities.",
+ "facts": [
+  {
+   "claim": "1,200 patients in the first 72 hours of a fever, 1,012 from Singapore and 188 from Vietnam, 364 of them with dengue. A decision tree was tested with cross-validation in ten parts.",
+   "source": "PLoS Neglected Tropical Diseases, 2008, decision tree algorithms for dengue fever",
+   "seen_at": "2027-01-02",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2263124"
+  },
+  {
+   "claim": "A rule for ankle injuries found all 70 breaks in 689 X-rayed ankles and would have spared 40.1% of the other patients the X-ray, 36.0% fewer X-rays in all.",
+   "source": "Study of 1992 on decision rules for ankle injuries, abstract",
+   "seen_at": "2027-01-02",
+   "url": "https://www.qxmd.com/r/1554175"
+  },
+  {
+   "claim": "A camera at a cat flap was tried for five weeks: 180 ways in without prey, and the flap locked six times, once without a reason. It locks for a quarter of an hour.",
+   "source": "Gizmodo, 2019",
+   "seen_at": "2027-01-02",
+   "url": "https://gizmodo.com/this-ai-powered-cat-door-is-a-brilliant-way-to-keep-a-k-1836013702"
+  },
+  {
+   "claim": "The cat came six times with prey and was stopped every time but one.",
+   "source": "I Programmer, 2019",
+   "seen_at": "2027-01-02",
+   "url": "https://i-programmer.info/news/105-artificial-intelligence/12912-machine-learning-for-cat-control.html"
+  },
+  {
+   "claim": "A program that names noises from the floor above reached 95.27% in a test with sounds from three homes. The authors ask for tests in more places.",
+   "source": "PLoS ONE, 2020, inter-floor noise classification",
+   "seen_at": "2027-01-02",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7755197/"
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "about": "The store of a theatre, after its table Prop was split into Item and Box (A3.3.5). Invented. print = the rows that the site shows, second = other rows with which a typed answer is run once more. No answers.",
+ "create": [
+  "CREATE TABLE Box (\n  box INTEGER PRIMARY KEY,\n  shelf CHAR(1) NOT NULL\n);",
+  "CREATE TABLE Item (\n  prop_id INTEGER PRIMARY KEY,\n  what VARCHAR(30) NOT NULL,\n  box INTEGER NOT NULL,\n  FOREIGN KEY (box) REFERENCES Box(box)\n);"
+ ],
+ "cols": {
+  "Box": [
+   "box",
+   "shelf"
+  ],
+  "Item": [
+   "prop_id",
+   "what",
+   "box"
+  ]
+ },
+ "print": {
+  "Box": [
+   [
+    4,
+    "B"
+   ],
+   [
+    7,
+    "C"
+   ],
+   [
+    9,
+    "B"
+   ]
+  ],
+  "Item": [
+   [
+    1,
+    "Crown",
+    4
+   ],
+   [
+    2,
+    "Paper lantern",
+    4
+   ],
+   [
+    3,
+    "Wooden sword",
+    7
+   ],
+   [
+    4,
+    "Umbrella",
+    9
+   ]
+  ]
+ },
+ "second": {
+  "Box": [
+   [
+    4,
+    "C"
+   ],
+   [
+    7,
+    "A"
+   ],
+   [
+    9,
+    "B"
+   ],
+   [
+    11,
+    "A"
+   ]
+  ],
+  "Item": [
+   [
+    1,
+    "Crown",
+    4
+   ],
+   [
+    2,
+    "Paper lantern",
+    7
+   ],
+   [
+    3,
+    "Wooden sword",
+    7
+   ],
+   [
+    5,
+    "Mask",
+    11
+   ],
+   [
+    6,
+    "Fan",
+    9
+   ]
+  ]
+ }
+}

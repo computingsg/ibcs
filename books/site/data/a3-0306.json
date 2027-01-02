@@ -1,0 +1,2646 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A3.3.6",
+ "door": "A3-0306",
+ "block": "A3",
+ "floor": 3,
+ "flat": 6,
+ "title": "Transactions and ACID",
+ "level": "HL",
+ "pages": 6,
+ "at": [
+  30,
+  35
+ ],
+ "goals": [
+  "write a change of several rows as one transaction",
+  "work out what stands in the book after a power cut at any line",
+  "say which promise of ACID an accident has broken",
+  "explain how two programs that are each right can be wrong together, and what a lock costs"
+ ],
+ "can": [
+  "say where BEGIN and COMMIT belong",
+  "trace a power cut",
+  "name the broken promise",
+  "find what two at once can spoil"
+ ],
+ "marks": {
+  "stairs": 56,
+  "doors": 10,
+  "letters": 3,
+  "flat": 69
+ },
+ "next": "A3.3",
+ "agak": [
+  {
+   "say": "The book after the first line",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "the gecko",
+       "o": [
+        "the Uncle’s",
+        "Auntie’s"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      },
+      {
+       "k": "pick",
+       "l": "the playground",
+       "o": [
+        "the Uncle’s",
+        "Auntie’s"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      },
+      {
+       "k": "pick",
+       "l": "the other line first helps",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "Only the first line is in the book: the gecko is Auntie’s now, and the playground is still hers. The other way round, both would be the Uncle’s."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The power goes after line 3",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "102 belongs to",
+       "a": 1,
+       "t": [
+        {
+         "v": 2,
+         "say": "102: which line is still missing, and what does the database do without it?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "105 belongs to",
+       "a": 2,
+       "t": [
+        {
+         "v": 1,
+         "say": "105: which line is still missing, and what does the database do without it?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "without lines 1 and 4, 102",
+       "a": 2,
+       "t": [
+        {
+         "v": 1,
+         "say": "Without lines 1 and 4, 102: when does a line count that is typed on its own?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "without lines 1 and 4, 105",
+       "a": 1,
+       "t": [
+        {
+         "v": 2,
+         "say": "Without lines 1 and 4, 105: when does a line count that is typed on its own?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Without COMMIT the database takes both changes back. Typed on their own, each line counts at once, so the swap is done."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 31,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Half a swap",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "helper A",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A: which of the two changes stand between BEGIN and COMMIT?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "helper B",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "B: which of the two changes stand between BEGIN and COMMIT?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "helper C",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "C: which of the two changes stand between BEGIN and COMMIT?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for A, and one for B and C.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The line after which it has to go dark",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "A",
+         "o": [
+          "after no line",
+          "after line 1",
+          "after line 2",
+          "after line 3"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A: one change waits for no COMMIT here. Which one?"
+          },
+          {
+           "v": 1,
+           "say": "A: what has changed in the book by then?"
+          },
+          {
+           "v": 2,
+           "say": "A: what happens to a change that has no COMMIT yet?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "B",
+         "o": [
+          "after no line",
+          "after line 1",
+          "after line 2",
+          "after line 3"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "B: what does the database do with a change that has no COMMIT yet?"
+          },
+          {
+           "v": 2,
+           "say": "B: what does the database do with a change that has no COMMIT yet?"
+          },
+          {
+           "v": 3,
+           "say": "B: what does the database do with a change that has no COMMIT yet?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "C",
+         "o": [
+          "after no line",
+          "after line 1",
+          "after line 2",
+          "after line 3"
+         ],
+         "a": [
+          1,
+          2,
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "C: one change stands outside the transaction. When does it count?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "rule": "Where more than one line is right, choose the one that you wrote.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The two changes the other way round",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**No.** Either both changes count or none of them, so there is no moment at which anybody could see their order.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "does it matter",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "From which moment on does the first change of B count, and the second one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "three ways to type one swap",
+   "keeps": "the swap of 102 and 105",
+   "bug": true
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 31,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Whose are 102, 105 and 104",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "after line 7",
+         "a": [
+          "2",
+          "1",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "2",
+            "1",
+            "2"
+           ],
+           "say": "After line 7: which change stands between the savepoint and line 6?"
+          },
+          {
+           "v": [
+            "1",
+            "2",
+            "1"
+           ],
+           "say": "After line 7: how far back does line 6 go?"
+          },
+          {
+           "v": [
+            "1",
+            "2",
+            "2"
+           ],
+           "say": "After line 7: which changes does line 6 take back, those before the savepoint or those after it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "line 6 is only ROLLBACK",
+         "a": [
+          "1",
+          "2",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "2",
+            "1",
+            "1"
+           ],
+           "say": "Only ROLLBACK: how far back does it go when it names no place?"
+          },
+          {
+           "v": [
+            "2",
+            "1",
+            "2"
+           ],
+           "say": "Only ROLLBACK: what does it do with the changes since BEGIN?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "dark after line 6",
+         "a": [
+          "1",
+          "2",
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "2",
+            "1",
+            "1"
+           ],
+           "say": "Dark after line 6: which line has not been typed yet?"
+          },
+          {
+           "v": [
+            "2",
+            "1",
+            "2"
+           ],
+           "say": "Dark after line 6: which line has not been typed yet?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Line 6 takes back line 5 only. ROLLBACK alone forgets everything since BEGIN, and so does a power cut before COMMIT.",
+     "rule": "Write the three owners in the order of the table on the page: 102, 105, 104. One mark for each row."
+    },
+    {
+     "say": "What the word promises",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It seems to promise that what stands before it is safe. It saves nothing for after a power cut: until COMMIT, none of it counts."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "a place to go back to",
+   "keeps": "the same swap"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 31,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The swaps that count",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "dark after line 3",
+         "o": [
+          "none",
+          "1",
+          "1 and 2",
+          "1 and 3",
+          "all three"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "After line 3: which swap has its COMMIT by then?"
+          },
+          {
+           "v": 2,
+           "say": "After line 3: which swap has its COMMIT by then?"
+          },
+          {
+           "v": 3,
+           "say": "After line 3: which swap has its COMMIT by then?"
+          },
+          {
+           "v": 4,
+           "say": "After line 3: which swap has its COMMIT by then?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "dark after line 7",
+         "o": [
+          "none",
+          "1",
+          "1 and 2",
+          "1 and 3",
+          "all three"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "After line 7: which swap has its COMMIT by then?"
+          },
+          {
+           "v": 2,
+           "say": "After line 7: which swap has its COMMIT by then?"
+          },
+          {
+           "v": 3,
+           "say": "After line 7: which swap has its COMMIT by then?"
+          },
+          {
+           "v": 4,
+           "say": "After line 7: which swap has its COMMIT by then?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "dark after line 11",
+         "o": [
+          "none",
+          "1",
+          "1 and 2",
+          "1 and 3",
+          "all three"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "After line 11: which swap has its COMMIT by then?"
+          },
+          {
+           "v": 2,
+           "say": "After line 11: which swap has its COMMIT by then?"
+          },
+          {
+           "v": 3,
+           "say": "After line 11: which swap has its COMMIT by then?"
+          },
+          {
+           "v": 4,
+           "say": "After line 11: which swap has its COMMIT by then?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "dark after line 12",
+         "o": [
+          "none",
+          "1",
+          "1 and 2",
+          "1 and 3",
+          "all three"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "After line 12: two lines say COMMIT, and one says ROLLBACK. Which swap has which?"
+          },
+          {
+           "v": 2,
+           "say": "After line 12: two lines say COMMIT, and one says ROLLBACK. Which swap has which?"
+          },
+          {
+           "v": 4,
+           "say": "After line 12: two lines say COMMIT, and one says ROLLBACK. Which swap has which?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for lines 3 and 7, and one for lines 11 and 12.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Six UPDATEs in one transaction",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "what is left",
+         "o": [
+          "nothing",
+          "the first swap",
+          "the two swaps that were meant",
+          "all but the last line"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Where does the COMMIT of the first swap stand now?"
+          },
+          {
+           "v": 2,
+           "say": "How many COMMITs have been typed by then?"
+          },
+          {
+           "v": 3,
+           "say": "How many COMMITs have been typed by then?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Every swap of the evening has to be typed again.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "How long",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**One swap:** its two changes belong together. A single UPDATE would leave half a swap, and with a whole evening a power cut would take back swaps that were done.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "as long as",
+         "o": [
+          "one UPDATE",
+          "one swap",
+          "one evening"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What stands in the book between the two UPDATEs of a swap?"
+          },
+          {
+           "v": 2,
+           "say": "What is left when it goes dark at the end of the evening?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "three transactions, or one",
+   "keeps": "three swaps, twelve lines"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 5,
+   "page": 32,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The other five orders",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "those that begin with AL",
+         "a": [
+          "ALBLAWBW",
+          "ALBLBWAW"
+         ],
+         "set": true,
+         "d": "AL BL AW BW · AL BL BW AW",
+         "t": [
+          {
+           "v": [
+            "ALBLBWAW"
+           ],
+           "say": "With AL first: one is missing. Whose writing may come next, when both have looked?"
+          },
+          {
+           "v": [
+            "ALBLAWBW"
+           ],
+           "say": "With AL first: one is missing. Whose writing may come next, when both have looked?"
+          },
+          {
+           "v": [
+            "ALAWBLBW",
+            "ALBLAWBW",
+            "ALBLBWAW"
+           ],
+           "say": "With AL first: leave out the order that the page has already."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "those that begin with BL",
+         "a": [
+          "BLALAWBW",
+          "BLALBWAW",
+          "BLBWALAW"
+         ],
+         "set": true,
+         "d": "BL AL AW BW · BL AL BW AW · BL BW AL AW",
+         "t": [
+          {
+           "v": [
+            "BLALBWAW",
+            "BLBWALAW"
+           ],
+           "say": "With BL first: one is missing. Do for B what the page does for A."
+          },
+          {
+           "v": [
+            "BLALAWBW",
+            "BLBWALAW"
+           ],
+           "say": "With BL first: one is missing. Do for B what the page does for A."
+          },
+          {
+           "v": [
+            "BLALAWBW",
+            "BLALBWAW"
+           ],
+           "say": "With BL first: one is missing. Do for B what the page does for A."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "Type each order as one word, such as ALAWBLBW for the first one, with a space between two orders. One mark for each box."
+    },
+    {
+     "say": "Promised twice",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "orders with a tick",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "The ticks: in how many of the six does one helper look and write before the other one looks?"
+          },
+          {
+           "v": 5,
+           "say": "The ticks: one of these is no harm. In which one is the first helper done before the other one looks?"
+          },
+          {
+           "v": 6,
+           "say": "The ticks: look at the order that the page has already. What does helper B see?"
+          },
+          {
+           "v": 3,
+           "say": "The ticks: go through all six once more. What does the second helper see when he or she looks?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "in all of them",
+         "o": [
+          "helper A looks first",
+          "both look before one writes",
+          "the one who looks first writes last",
+          "one helper does both steps in a row"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In common: is that so in every order that has a tick?"
+          },
+          {
+           "v": 2,
+           "say": "In common: is that so in every order that has a tick?"
+          },
+          {
+           "v": 3,
+           "say": "In common: what does the other helper see then?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "With a lock",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the orders that are left",
+         "a": [
+          "ALAWBLBW",
+          "BLBWALAW"
+         ],
+         "set": true,
+         "d": "AL AW BL BW · BL BW AL AW",
+         "t": [
+          {
+           "v": [
+            "ALAWBLBW"
+           ],
+           "say": "One is missing. May helper B be the first one too?"
+          },
+          {
+           "v": [
+            "BLBWALAW"
+           ],
+           "say": "One is missing. Look at the order that the page has already."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Whoever looks first goes on to the end, and only then may the other one look.",
+     "rule": "Type them as one word each again."
+    },
+    {
+     "say": "The one who had to wait",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the row says",
+         "o": [
+          "the gecko is still free",
+          "somebody else has it now",
+          "both of them have it",
+          "nothing, for it is locked"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What has the first helper done before the lock went away?"
+          },
+          {
+           "v": 2,
+           "say": "How many owners does one row have?"
+          },
+          {
+           "v": 3,
+           "say": "What happens to the lock at the COMMIT of the first helper?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "That the gecko is taken: it belongs to somebody else now. So it is promised only once."
+    }
+   ],
+   "tag": "two helpers, one gecko",
+   "keeps": "copy 103, new"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Compare",
+   "marks": 5,
+   "page": 32,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The wait of another helper",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "way 1, in minutes",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Way 1: one minute is over already."
+          },
+          {
+           "v": 0,
+           "say": "Way 1: does the row stand on grey while the Uncle thinks?"
+          },
+          {
+           "v": 1,
+           "say": "Way 1: that is the time that is over."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "way 2, in minutes",
+         "a": 0,
+         "t": [
+          {
+           "v": 2,
+           "say": "Way 2: does the row stand on grey while the Uncle thinks?"
+          },
+          {
+           "v": 3,
+           "say": "Way 2: does the row stand on grey while the Uncle thinks?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Two looks",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "because",
+         "o": [
+          "the first look may be out of date",
+          "BEGIN makes the database forget the first look",
+          "a lock needs two looks",
+          "the Uncle may have said no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The helper still knows what it said. Is it still so?"
+          },
+          {
+           "v": 2,
+           "say": "In way 1 the helper locks the row with one look."
+          },
+          {
+           "v": 3,
+           "say": "The helper has his answer. What about the row?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "In these three minutes somebody else may have taken the gecko."
+    },
+    {
+     "say": "Twenty people",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "way 1, in minutes",
+         "a": 60,
+         "t": [
+          {
+           "v": 3,
+           "say": "Way 1: that is one person."
+          },
+          {
+           "v": 40,
+           "say": "Way 1: how long is the row locked for one person?"
+          },
+          {
+           "v": 20,
+           "say": "Way 1: how long is the row locked for one person?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "way 2, in seconds",
+         "a": 40,
+         "t": [
+          {
+           "v": 2,
+           "say": "Way 2: that is one person."
+          },
+          {
+           "v": 60,
+           "say": "Way 2: the grey steps together take two seconds."
+          },
+          {
+           "v": 120,
+           "say": "Way 2: the two seconds are for the grey steps together."
+          },
+          {
+           "v": 20,
+           "say": "Way 2: how long is the row locked for one person?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "While a transaction is open",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Nobody **waits for a person**. Also right: nobody thinks, nobody asks somebody, nobody goes for coffee."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "who thinks while the row is locked",
+   "keeps": "copy 103, two ways to work"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Trace",
+   "marks": 5,
+   "page": 32,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The owners after the cut",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "copy 102",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Copy 102: which transaction changed it, and how far did that one get in the log?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "copy 105",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Copy 105: which transaction changed it, and how far did that one get in the log?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "copy 112",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "Copy 112: which transaction changed it, and how far did that one get in the log?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "copy 114",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "Copy 114: which transaction changed it, and how far did that one get in the log?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "T1 has its COMMIT, so its two changes stay. T2 has none, so its changes go back to the old owner.",
+     "rule": "One mark for 102 and 105, and one for 112 and 114."
+    },
+    {
+     "say": "The column of the log",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a change that has to go",
+         "o": [
+          "the old value",
+          "the new value"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "To go: what has to stand in the row again?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a change that has to stay",
+         "o": [
+          "the old value",
+          "the new value"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "To stay: what has to stand in the row at the end?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The log first",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "otherwise",
+         "o": [
+          "nobody would know the old value",
+          "two people could change the same row",
+          "the log would be too long",
+          "the change would take twice as long"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What if it goes dark between the two?"
+          },
+          {
+           "v": 2,
+           "say": "What if it goes dark between the two?"
+          },
+          {
+           "v": 3,
+           "say": "What if it goes dark between the two?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The power may go between the two. If the change came first, nobody would know what had stood there before."
+    },
+    {
+     "say": "Right after a COMMIT",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is no danger, because",
+         "o": [
+          "memory keeps its content for a while",
+          "the log is on the disk already",
+          "somebody can type it once more",
+          "the rows are locked"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What is left in memory when the battery is empty?"
+          },
+          {
+           "v": 2,
+           "say": "The database has promised that it stays. What does it read when it starts again?"
+          },
+          {
+           "v": 3,
+           "say": "What is left of a lock when the machine stops?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "The log with its COMMIT is on the disk, so the changes can be made once more."
+    }
+   ],
+   "tag": "from the log to the book",
+   "keeps": "two swaps, one plug"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 33,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "What the sum had read",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "130",
+         "a": [
+          "80",
+          "50"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "100",
+            "30"
+           ],
+           "say": "130: what may stand in the north store, and what in the south store?"
+          },
+          {
+           "v": [
+            "80",
+            "20"
+           ],
+           "say": "130: what do these two make?"
+          },
+          {
+           "v": [
+            "50",
+            "50"
+           ],
+           "say": "130: what do these two make?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "70",
+         "a": [
+          "50",
+          "20"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "40",
+            "30"
+           ],
+           "say": "70: what may stand in the north store, and what in the south store?"
+          },
+          {
+           "v": [
+            "80",
+            "20"
+           ],
+           "say": "70: what do these two make?"
+          },
+          {
+           "v": [
+            "50",
+            "50"
+           ],
+           "say": "70: what do these two make?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "100, both before the move",
+         "a": [
+          "80",
+          "20"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "50",
+            "50"
+           ],
+           "say": "100, before: what stood in the two stores at first?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "100, both after the move",
+         "a": [
+          "50",
+          "50"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "80",
+            "20"
+           ],
+           "say": "100, after: 30 of the beds have gone south."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "Write the two numbers of each sum. One mark for 130 and 70, and one for the two ways to 100.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The missing promise",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is",
+         "o": [
+          "Atomicity",
+          "Consistency",
+          "Isolation",
+          "Durability"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "At the end the move was done as a whole."
+          },
+          {
+           "v": 1,
+           "say": "Is there a rule of the two tables that 130 breaks?"
+          },
+          {
+           "v": 3,
+           "say": "Was anything lost after a COMMIT?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The sum sees the move half done.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "All rows as they were when it began",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the sum says",
+         "a": 100,
+         "t": [
+          {
+           "v": 130,
+           "say": "The sum: may it still read one number before the move and one after it?"
+          },
+          {
+           "v": 70,
+           "say": "The sum: may it still read one number before the move and one after it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "who has to wait",
+         "o": [
+          "the sum",
+          "the move",
+          "both of them",
+          "neither of them"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Who waits: does the sum still need the row that the move is changing?"
+          },
+          {
+           "v": 1,
+           "say": "Who waits: does the sum still need the row that the move is changing?"
+          },
+          {
+           "v": 2,
+           "say": "Who waits: does the sum still need the row that the move is changing?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "back from a wrong sum",
+   "keeps": "a move between two stores"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 33,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Nobody is left",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "your order",
+         "a": [
+          "AC",
+          "BC",
+          "AO",
+          "BO"
+         ],
+         "or": [
+          [
+           "AC",
+           "BC",
+           "BO",
+           "AO"
+          ],
+          [
+           "BC",
+           "AC",
+           "AO",
+           "BO"
+          ],
+          [
+           "BC",
+           "AC",
+           "BO",
+           "AO"
+          ]
+         ],
+         "d": "AC BC AO BO · AC BC BO AO · BC AC AO BO · BC AC BO AO: one of the four",
+         "t": [
+          {
+           "v": [
+            "AC",
+            "AO",
+            "BC",
+            "BO"
+           ],
+           "say": "How many does B count after A has signed off?"
+          },
+          {
+           "v": [
+            "BC",
+            "BO",
+            "AC",
+            "AO"
+           ],
+           "say": "How many does A count after B has signed off?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "Type the four steps with a space between two of them."
+    },
+    {
+     "say": "Two proposals",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Proposal 1.** The two programs change different rows, so neither has to wait for the other.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "proposal 1: the second program",
+         "o": [
+          "waits for the first one",
+          "does not have to wait"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Proposal 1: which row does A’s program change, and which one B’s?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Proposal 2.** The second program waits, then counts one person, and this person stays.",
+       "f": [
+        {
+         "k": "num",
+         "l": "proposal 2: the second program counts",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Proposal 2: when may it count, and who has signed off by then?"
+          },
+          {
+           "v": 0,
+           "say": "Proposal 2: who is still on duty when it counts?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Weeks of tests",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the mistake needs",
+         "o": [
+          "a pharmacy with more people on duty",
+          "two taps at the same moment",
+          "a few more weeks",
+          "a power cut"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What could this tester not do alone?"
+          },
+          {
+           "v": 2,
+           "say": "What could this tester not do alone?"
+          },
+          {
+           "v": 3,
+           "say": "What could this tester not do alone?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "It happens only when two people tap at the same moment, and there was one tester."
+    }
+   ],
+   "tag": "at least one has to stay",
+   "keeps": "count first, then change"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 33,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "BEGIN and COMMIT, or not",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "job 1",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "1: can this statement be cut in half?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "job 2",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "2: how many statements belong together here?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "job 3",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "3: can this statement be cut in half?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "job 4",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "4: how many statements belong together here?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "One statement is a transaction by itself. Two that belong together need BEGIN and COMMIT.",
+     "rule": "One mark for jobs 1 and 2, and one for jobs 3 and 4.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The prices of job 1",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "new prices",
+         "a": 0,
+         "t": [
+          {
+           "v": 1500,
+           "say": "The power goes somewhere in the middle. Does one statement ever count half?"
+          },
+          {
+           "v": 3000,
+           "say": "Had the statement come to its end?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "One statement is all or nothing by itself.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The top ten",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "what stands there",
+         "o": [
+          "two albums at one place",
+          "one album twice",
+          "the same as before",
+          "all ten in a new order"
+         ],
+         "a": [
+          0,
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "The first UPDATE stood on its own. Does it count?"
+          },
+          {
+           "v": 3,
+           "say": "How many of the ten rows does one of the two UPDATEs change?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Two albums stand at the same place, and one place is empty. Or, if each place has a row of its own: one album stands there twice, and the other one is gone.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "with BEGIN and COMMIT, or without",
+   "keeps": "four jobs of one shop"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Translate",
+   "marks": 5,
+   "page": 33,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Five reports, four letters",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "report 1",
+         "o": [
+          "A",
+          "C",
+          "I",
+          "D"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "1: how much of the booking has been done?"
+          },
+          {
+           "v": 2,
+           "say": "1: how much of the booking has been done?"
+          },
+          {
+           "v": 3,
+           "say": "1: how much of the booking has been done?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "report 2",
+         "o": [
+          "A",
+          "C",
+          "I",
+          "D"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "2: what had the screen said before the cut?"
+          },
+          {
+           "v": 1,
+           "say": "2: what had the screen said before the cut?"
+          },
+          {
+           "v": 2,
+           "say": "2: what had the screen said before the cut?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "report 3",
+         "o": [
+          "A",
+          "C",
+          "I",
+          "D"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "3: what did each of the two see when they looked at the room?"
+          },
+          {
+           "v": 1,
+           "say": "3: what did each of the two see when they looked at the room?"
+          },
+          {
+           "v": 3,
+           "say": "3: what did each of the two see when they looked at the room?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "report 4",
+         "o": [
+          "A",
+          "C",
+          "I",
+          "D"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "4: would this booking be right if nobody else were there, and nothing had stopped?"
+          },
+          {
+           "v": 2,
+           "say": "4: would this booking be right if nobody else were there, and nothing had stopped?"
+          },
+          {
+           "v": 3,
+           "say": "4: would this booking be right if nobody else were there, and nothing had stopped?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "report 5",
+         "o": [
+          "A",
+          "C",
+          "I",
+          "D"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "5: at what moment was the list printed?"
+          },
+          {
+           "v": 1,
+           "say": "5: at what moment was the list printed?"
+          },
+          {
+           "v": 3,
+           "say": "5: at what moment was the list printed?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for reports 1 and 2, one for 3 and 4, and one for 5."
+    },
+    {
+     "say": "How far the work had got",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "in report 1",
+         "o": [
+          "still waiting for its turn",
+          "half done",
+          "done and confirmed"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "1: what did the music school have by then, and what was still missing?"
+          },
+          {
+           "v": 2,
+           "say": "1: what did the music school have by then, and what was still missing?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "in report 2",
+         "o": [
+          "still waiting for its turn",
+          "half done",
+          "done and confirmed"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "2: what did the screen say?"
+          },
+          {
+           "v": 1,
+           "say": "2: what did the screen say?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Half a job breaks the A. A job that was confirmed and is gone breaks the D."
+    },
+    {
+     "say": "A booking like that of report 4",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it needs",
+         "o": [
+          "a CHECK in the table",
+          "a lock on the row",
+          "BEGIN and COMMIT",
+          "a log on the disk"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A lock keeps other people away. What is wrong with this booking by itself?"
+          },
+          {
+           "v": 2,
+           "say": "The booking was written as a whole. What is wrong with it all the same?"
+          },
+          {
+           "v": 3,
+           "say": "The log notes what happens. Does it turn anything down?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "With a rule in the table, a CHECK: the end has to be later than the beginning."
+    }
+   ],
+   "tag": "from a complaint to a letter",
+   "keeps": "A, C, I and D"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 34,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Student 212 votes for candidate 3",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "election",
+         "kind": "whole",
+         "lines": [
+          "BEGIN TRANSACTION;",
+          "UPDATE Voter SET has_voted = TRUE WHERE voter_id = 212;",
+          "UPDATE Candidate SET votes = votes + 1 WHERE candidate_id = 3;",
+          "COMMIT;"
+         ],
+         "bad": [
+          [
+           "UPDATE Voter SET has_voted = TRUE WHERE voter_id = 212;\nUPDATE Candidate SET votes = votes + 1 WHERE candidate_id = 3;",
+           "half"
+          ],
+          [
+           "BEGIN TRANSACTION;\nUPDATE Voter SET has_voted = TRUE WHERE voter_id = 212;\nCOMMIT;\nUPDATE Candidate SET votes = votes + 1 WHERE candidate_id = 3;",
+           "half"
+          ],
+          [
+           "BEGIN TRANSACTION;\nUPDATE Voter SET has_voted = TRUE WHERE voter_id = 212;\nUPDATE Candidate SET votes = votes + 1 WHERE candidate_id = 3;",
+           "open"
+          ],
+          [
+           "BEGIN TRANSACTION;\nUPDATE Voter SET has_voted = TRUE WHERE voter_id = 212;\nUPDATE Candidate SET votes = 121 WHERE candidate_id = 3;\nCOMMIT;",
+           "second",
+           "Your 121 is right today only. How do you say: one more than stands there?"
+          ],
+          [
+           "BEGIN TRANSACTION;\nUPDATE Voter SET has_voted = TRUE WHERE voter_id = 212;\nUPDATE Candidate SET votes = votes + 1;\nCOMMIT;",
+           "toomany",
+           "Who has got a vote now? Look at all the rows of Candidate."
+          ],
+          [
+           "BEGIN TRANSACTION;\nUPDATE Voter SET has_voted = TRUE;\nUPDATE Candidate SET votes = votes + 1 WHERE candidate_id = 3;\nCOMMIT;",
+           "toomany",
+           "Who has voted now? Look at all the rows of Voter."
+          ]
+         ]
+        }
+       ],
+       "pt": "`BEGIN TRANSACTION; ... COMMIT;` The first line and the last one.",
+       "by": 0
+      },
+      {
+       "pt": "`UPDATE Voter SET has_voted = TRUE` The student has voted.",
+       "by": 0
+      },
+      {
+       "pt": "`UPDATE Candidate SET votes = votes + 1` One more than stood there.",
+       "by": 0
+      },
+      {
+       "pt": "`WHERE voter_id = 212 ... WHERE candidate_id = 3` Each UPDATE has its own condition.",
+       "by": 0
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for BEGIN and COMMIT at their places, one for each UPDATE, and one for both conditions. The two UPDATEs may stand in any order.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "After the power cut",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The tables.** The first UPDATE has been taken back: student 212 has not voted, and candidate 3 has the old number of votes."
+      },
+      {
+       "pt": "**The student.** So for the database nothing has happened yet, and the student can vote."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Two votes, and only 121",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Both read.** Both programs read 120."
+      },
+      {
+       "pt": "**Both write.** Each of them adds 1 and writes 121. The second one writes over the first one."
+      },
+      {
+       "pt": "**What is missing.** One vote is lost, because nothing keeps the two apart: isolation is missing, such as a lock on the row."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Thank you, your vote counts",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**When.** After the COMMIT, when the database has reported that it is done."
+      },
+      {
+       "pt": "**Durability.** Only from then on does the change stay, whatever happens to the server: that is durability."
+      },
+      {
+       "pt": "**Not earlier.** Before it, a power cut would take back a vote that the student believes to have cast."
+      }
+     ],
+     "p": "d",
+     "can": [
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 34,
+   "parts": [
+    {
+     "say": "COMMITs on a turning disk",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "each INSERT by itself, in seconds",
+         "a": 20,
+         "t": [
+          {
+           "v": 50,
+           "say": "Each by itself: that is how many the disk manages in one second."
+          },
+          {
+           "v": 1000,
+           "say": "Each by itself: the disk manages 50 of them in one second."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "all in one, in seconds",
+         "a": 0.02,
+         "t": [
+          {
+           "v": 20,
+           "say": "All in one: how many COMMITs are there now?"
+          },
+          {
+           "v": 1,
+           "say": "All in one: how long does one COMMIT take, when 50 fit into a second?"
+          },
+          {
+           "v": 0.2,
+           "say": "All in one: how many COMMITs are there now?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "every 100 cards, in seconds",
+         "a": 0.2,
+         "t": [
+          {
+           "v": 2,
+           "say": "Every 100 cards: how many COMMITs are that for 1,000 cards?"
+          },
+          {
+           "v": 0.02,
+           "say": "Every 100 cards: that is one COMMIT. How many are there?"
+          },
+          {
+           "v": 10,
+           "say": "Every 100 cards: that is the number of COMMITs. How long do they take?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "cards that may be lost",
+         "a": 100,
+         "t": [
+          {
+           "v": 1,
+           "say": "Lost cards: how many of them may wait for the same COMMIT?"
+          },
+          {
+           "v": 1000,
+           "say": "Lost cards: how many of them may wait for the same COMMIT?"
+          },
+          {
+           "v": 10,
+           "say": "Lost cards: that is the number of COMMITs."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Why a COMMIT takes long.** A COMMIT waits until its lines of the log are on the disk. That is the D."
+      }
+     ],
+     "rule": "One mark for the first line, one for the last line and one for the reason."
+    }
+   ]
+  },
+  {
+   "door": 3,
+   "form": "Predict",
+   "marks": 2,
+   "page": 35,
+   "parts": [
+    {
+     "say": "A sword for a friend",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "swords after the first one",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "After the first one: whose bag has it, and has it left yours?"
+          },
+          {
+           "v": 0,
+           "say": "After the first one: whose bag has it, and has it left yours?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the other way round",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "The other way round: it has left your bag. Where is it?"
+          },
+          {
+           "v": 2,
+           "say": "The other way round: it has left your bag. Where is it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The number of the tester.** The swords in both bags together. It has to be 1 before the test and after it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 35,
+   "parts": [
+    {
+     "say": "The post offices",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Atomicity.** The move was not done exactly once and as a whole.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the promise",
+         "o": [
+          "Atomicity",
+          "Consistency",
+          "Isolation",
+          "Durability"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The sum was wrong afterwards. But what had happened to the move itself?"
+          },
+          {
+           "v": 2,
+           "say": "Had anybody else looked at the books in the middle?"
+          },
+          {
+           "v": 3,
+           "say": "Was something lost that had been confirmed, or was something done twice?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What a log shows.** That the machine stopped in the middle of the move, and what was written twice after that."
+      },
+      {
+       "pt": "**A question to ask first.** For example: can the program make such a gap by itself? Has it happened anywhere else? Who may look into the log?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Sabo",
+   "marks": 2,
+   "page": 34,
+   "parts": [
+    {
+     "say": "Two answers on isolation",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**P.** P says the word once more, and nothing that it means.",
+       "f": [
+        {
+         "k": "num",
+         "l": "marks for P",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "P: take the word itself out of the answer. What is left?"
+          },
+          {
+           "v": 2,
+           "say": "P: take the word itself out of the answer. What is left?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Q.** Q says what is promised, and shows it on an example.",
+       "f": [
+        {
+         "k": "num",
+         "l": "marks for Q",
+         "a": 2,
+         "t": [
+          {
+           "v": 0,
+           "say": "Q: does it say what somebody else sees?"
+          },
+          {
+           "v": 1,
+           "say": "Q: count the points. What is promised, and is there an example?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "When every line is typed, the change is safe.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The change is safe when COMMIT has succeeded."
+    }
+   ]
+  },
+  {
+   "say": "A savepoint saves what has been done so far.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It marks a place to go back to. Nothing is saved until COMMIT."
+    }
+   ]
+  },
+  {
+   "say": "Two programs that are each right are right together.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "They are right together only if neither sees the other one half done."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.3.5",
+   "label": "Blk 1 #03-05 · Multitasking and deadlock",
+   "marks": 1,
+   "page": 35,
+   "parts": [
+    {
+     "say": "Two helpers, two locks",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Each waits for the other one, and neither can go on: **a deadlock**. Everybody locks the rows in the same order, the smaller number first."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A2.1.4",
+   "label": "Blk 2 #01-04 · Protocols",
+   "marks": 1,
+   "page": 35,
+   "parts": [
+    {
+     "say": "A vote without an answer",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The tablet cannot know: the vote or only the answer may be lost. It asks the server first, and does not simply send the vote again."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A3.2.7",
+   "label": "#02-07 · When to denormalize",
+   "marks": 1,
+   "page": 35,
+   "parts": [
+    {
+     "say": "A new title for card 007",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "One row in Card and four in Copy. After a power cut in between, one card would have two titles.",
+       "f": [
+        {
+         "k": "num",
+         "l": "rows",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "In which table does the title stand once more?"
+          },
+          {
+           "v": 1,
+           "say": "The title stands beside each copy now."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

@@ -1,0 +1,274 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A4.3.5",
+ "door": "A4-0305",
+ "title": "Association rules",
+ "level": "HL",
+ "kind": "procedure",
+ "has_code": false,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": [
+  "A3.4.3",
+  "B4.1.5"
+ ],
+ "goals": [
+  "count support, confidence and lift, and say each as a sentence",
+  "follow the Apriori algorithm, and say which groups it leaves out",
+  "find a rule that only says that a thing is common",
+  "say what stands behind a rule: rows, people, or a third thing"
+ ],
+ "can": [
+  "count support, confidence and lift",
+  "say which groups Apriori leaves out",
+  "find a rule that says nothing new",
+  "say what together does not prove"
+ ],
+ "shown_as": [
+  "table of ticks",
+  "groups of letters, level by level",
+  "rule with an arrow",
+  "words"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Predict",
+   "dial": "the washing machine, and the pump",
+   "keeps": "twelve nights, three measures",
+   "tag": "three measures",
+   "marks": 5,
+   "setting": "a washing machine and the pump on the roof, each beside the knocks"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Like that also can?",
+   "dial": "the arrow turned round",
+   "keeps": "the shower and the knocks",
+   "tag": "the other way round",
+   "marks": 4,
+   "setting": "knocks that tell of a shower, and a shower that tells of knocks"
+  },
+  {
+   "q": 3,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "both together, or one alone",
+   "keeps": "shower, pump and knocks",
+   "tag": "two things on the left",
+   "marks": 4,
+   "setting": "a shower without the pump, and the pump without a shower"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Trace",
+   "dial": "three nights are enough",
+   "keeps": "the same twelve nights",
+   "tag": "the steps of Apriori",
+   "marks": 5,
+   "setting": "five things in twelve nights, when three nights together are enough"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Why like that?",
+   "dial": "how many things are on the list",
+   "keeps": "one reason to leave them out",
+   "tag": "what need not be counted",
+   "marks": 4,
+   "setting": "a list of 50 things for each night, and the pairs in it"
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "one night is enough",
+   "keeps": "the same twelve nights",
+   "tag": "too few rows",
+   "marks": 4,
+   "bug": true,
+   "setting": "a rule that rests on a single night"
+  },
+  {
+   "q": 7,
+   "landing": 3,
+   "form": "Can or not?",
+   "dial": "what a rule lets you say",
+   "keeps": "three measures",
+   "tag": "reading a rule",
+   "marks": 5,
+   "setting": "forty fairy tales, and who comes in them: a wolf, a king, a forest, a ring"
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Zhng it",
+   "dial": "where long begins",
+   "keeps": "ten runs",
+   "tag": "from a number to a yes",
+   "marks": 5,
+   "setting": "a runner's ten runs, and after which of them there was a blister"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Gostan",
+   "dial": "backwards: from measures to counts",
+   "keeps": "one rule",
+   "tag": "from measures to counts",
+   "marks": 4,
+   "setting": "200 receipts of a music shop: guitar strings and plectrums"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Why like that?",
+   "dial": "all customers, then by age",
+   "keeps": "sticks and glasses",
+   "tag": "a third thing",
+   "marks": 5,
+   "setting": "walking sticks and reading glasses in one shop, by the age of the customers"
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "everything, for reports of scams",
+   "keeps": "nothing: this is the exam",
+   "tag": "exam style",
+   "marks": 12,
+   "setting": "reports of scam messages, and the signs that stand in them"
+  }
+ ],
+ "doors": [
+  {
+   "door": 5,
+   "form": "Can or not?",
+   "marks": 3,
+   "setting": "the pump on the roof, to be mended because of four nights"
+  },
+  {
+   "door": 6,
+   "form": "Zhng it",
+   "marks": 3,
+   "setting": "a notice against showers after midnight, and a nurse who comes home at one"
+  },
+  {
+   "door": 9,
+   "form": "Why like that?",
+   "marks": 3,
+   "setting": "a shower, the pump and the knocks on the same four nights, and a test that would settle it"
+  }
+ ],
+ "letters": [
+  {
+   "from": "B4.1.5",
+   "as": "Sets",
+   "marks": 1
+  },
+  {
+   "from": "A3.4.3",
+   "as": "OLAP and data mining",
+   "marks": 1
+  },
+  {
+   "from": "B2.4.1",
+   "as": "Big O",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "two rules that held equally often say equally much",
+   "caught_at": [
+    "worked example"
+   ]
+  },
+  {
+   "believes": "a rule works both ways",
+   "caught_at": [
+    "Q2(b)"
+   ]
+  },
+  {
+   "believes": "a rule that always held holds only then",
+   "caught_at": [
+    "Q3(c)"
+   ]
+  },
+  {
+   "believes": "every group has to be counted",
+   "caught_at": [
+    "Q4(b)",
+    "Q5(c)"
+   ]
+  },
+  {
+   "believes": "the smaller the smallest number, the more one learns",
+   "caught_at": [
+    "Q6(c)"
+   ]
+  },
+  {
+   "believes": "a high confidence makes a good rule",
+   "caught_at": [
+    "Q7(b)",
+    "Q11(c)"
+   ]
+  },
+  {
+   "believes": "the limit between yes and no is given",
+   "caught_at": [
+    "Q8(c)"
+   ]
+  },
+  {
+   "believes": "what comes together, one brings the other",
+   "caught_at": [
+    "Q10(c)"
+   ]
+  },
+  {
+   "believes": "a list of reports shows what messages are like",
+   "caught_at": [
+    "Q11(e)"
+   ]
+  }
+ ],
+ "settings": [
+  "twelve nights with knocks, a shower, the pump on the roof, a washing machine and rain",
+  "a washing machine and the pump on the roof, each beside the knocks",
+  "knocks that tell of a shower, and a shower that tells of knocks",
+  "a shower without the pump, and the pump without a shower",
+  "five things in twelve nights, when three nights together are enough",
+  "a list of 50 things for each night, and the pairs in it",
+  "a rule that rests on a single night",
+  "forty fairy tales, and who comes in them: a wolf, a king, a forest, a ring",
+  "a runner's ten runs, and after which of them there was a blister",
+  "200 receipts of a music shop: guitar strings and plectrums",
+  "walking sticks and reading glasses in one shop, by the age of the customers",
+  "reports of scam messages, and the signs that stand in them",
+  "the pump on the roof, to be mended because of four nights",
+  "a notice against showers after midnight, and a nurse who comes home at one",
+  "a shower, the pump and the knocks on the same four nights, and a test that would settle it",
+  "ten questions with yes or no for a class, and the rule with the highest lift"
+ ],
+ "built_on_the_site": "Lesson A4.3.5 on the site puts the steps of the Apriori algorithm in order, changes the limits in a lab with a canteen's receipts, and works out support, confidence and lift for toast and milo. The flat leaves the canteen behind. It starts from the two measures that A3.4.3 counted in ten albums and adds the third. Twelve nights show two rules with the same support, of which one says nothing. Then the arrow is turned round, the pump is taken away, and the smallest number of nights goes down from four to three and to one. Fairy tales, receipts of a music shop, a runner's diary and a shop with walking sticks ask what a rule lets you say, how to get from measures back to counts, who decides where long begins, and which third thing brings both. At the end stand reports of scam messages, and the question of which messages never come into such a list. It repeats none of the site's activities.",
+ "facts": [
+  {
+   "claim": "In messages about a parcel that were reported since 24 June 2026, people saw a sender from abroad or a strange address, a short deadline, a link and a small fee for a new delivery. At least 251 cases were reported by 5 August 2026.",
+   "source": "Singapore Police Force, advisory of 5 August 2026",
+   "seen_at": "2027-01-02",
+   "url": "https://www.police.gov.sg/media-hub/news/2026/08/20260805_police_advisory_on_phishing_scams_impersonating_courier_companies_via_apple_imessage"
+  },
+  {
+   "claim": "If a group of things is rare, every larger group that holds it is at least as rare. The Apriori algorithm, published in 1994, leaves such groups out.",
+   "source": "Fast Algorithms for Mining Association Rules, VLDB 1994",
+   "seen_at": "2027-01-02",
+   "url": "https://vldb.org/conf/1994/P487.PDF"
+  }
+ ]
+}

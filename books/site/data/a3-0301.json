@@ -1,0 +1,2391 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A3.3.1",
+ "door": "A3-0301",
+ "block": "A3",
+ "floor": 3,
+ "flat": 1,
+ "title": "SQL’s languages: DDL, DML, DCL and TCL",
+ "level": "SL and HL",
+ "pages": 4,
+ "at": [
+  4,
+  7
+ ],
+ "goals": [
+  "say what a statement touches",
+  "name the language of a statement from its first word",
+  "tell DELETE, TRUNCATE and DROP apart",
+  "say what COMMIT and ROLLBACK do to the changes before them",
+  "say who needs which right, and why"
+ ],
+ "can": [
+  "name the four languages",
+  "say what a slip touches",
+  "tell DELETE from DROP",
+  "say who needs which right"
+ ],
+ "marks": {
+  "stairs": 33,
+  "doors": 5,
+  "letters": 2,
+  "flat": 40
+ },
+ "next": "A3.3.2",
+ "agak": [
+  {
+   "say": "The first real idea",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "it can be written down at once after",
+       "o": [
+        "DELETE FROM Idea;",
+        "DROP TABLE Idea;",
+        "both"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "After DELETE the table is still there, and it is empty. After DROP there is no table to write in."
+  },
+  {
+   "say": "A right for the notice board",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "rows that change",
+       "a": 0,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "GRANT touches the rights and no row."
+  }
+ ],
+ "turn": [
+  {
+   "say": "One more slip: `ALTER TABLE Want ADD since DATE;`",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "tables",
+       "a": 5,
+       "t": [
+        {
+         "v": 6,
+         "say": "Tables: does this slip make a table, or does it work on one that is there?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "columns",
+       "a": 16,
+       "t": [
+        {
+         "v": 15,
+         "say": "Columns: what does ADD bring to Want?"
+        },
+        {
+         "v": 17,
+         "say": "Columns: how many names does this slip bring?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "rows",
+       "a": 39,
+       "t": [
+        {
+         "v": 40,
+         "say": "Rows: has anybody written down a new wish?"
+        },
+        {
+         "v": 46,
+         "say": "Rows: the seven rows of Want are counted already."
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "language",
+       "o": [
+        "DDL",
+        "DML",
+        "DCL",
+        "TCL"
+       ],
+       "a": [
+        0
+       ],
+       "t": [
+        {
+         "v": 1,
+         "say": "Language: in which line of the table of languages does the first word stand?"
+        },
+        {
+         "v": 2,
+         "say": "Language: in which line of the table of languages does the first word stand?"
+        },
+        {
+         "v": 3,
+         "say": "Language: in which line of the table of languages does the first word stand?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "One more column in Want. Nothing stands in it yet, and no row has come in."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Translate",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Six wishes",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a, first word",
+         "o": [
+          "CREATE",
+          "ALTER",
+          "RENAME",
+          "TRUNCATE",
+          "DROP",
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "GRANT",
+          "REVOKE",
+          "COMMIT",
+          "ROLLBACK"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A: does anything in the book have to change for this wish?"
+          },
+          {
+           "v": 1,
+           "say": "A: does anything in the book have to change for this wish?"
+          },
+          {
+           "v": 2,
+           "say": "A: does anything in the book have to change for this wish?"
+          },
+          {
+           "v": 3,
+           "say": "A: does anything in the book have to change for this wish?"
+          },
+          {
+           "v": 4,
+           "say": "A: does anything in the book have to change for this wish?"
+          },
+          {
+           "v": 6,
+           "say": "A: does anything in the book have to change for this wish?"
+          },
+          {
+           "v": 7,
+           "say": "A: does anything in the book have to change for this wish?"
+          },
+          {
+           "v": 8,
+           "say": "A: does anything in the book have to change for this wish?"
+          },
+          {
+           "v": 9,
+           "say": "A: does anything in the book have to change for this wish?"
+          },
+          {
+           "v": 10,
+           "say": "A: does anything in the book have to change for this wish?"
+          },
+          {
+           "v": 11,
+           "say": "A: does anything in the book have to change for this wish?"
+          },
+          {
+           "v": 12,
+           "say": "A: does anything in the book have to change for this wish?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a, language",
+         "o": [
+          "DDL",
+          "DML",
+          "DCL",
+          "TCL"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A, language: in which line of the table of languages does your first word stand?"
+          },
+          {
+           "v": 2,
+           "say": "A, language: in which line of the table of languages does your first word stand?"
+          },
+          {
+           "v": 3,
+           "say": "A, language: in which line of the table of languages does your first word stand?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "b, first word",
+         "o": [
+          "CREATE",
+          "ALTER",
+          "RENAME",
+          "TRUNCATE",
+          "DROP",
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "GRANT",
+          "REVOKE",
+          "COMMIT",
+          "ROLLBACK"
+         ],
+         "a": [
+          8
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "B: what has to happen to the row of this wish?"
+          },
+          {
+           "v": 1,
+           "say": "B: what has to happen to the row of this wish?"
+          },
+          {
+           "v": 2,
+           "say": "B: what has to happen to the row of this wish?"
+          },
+          {
+           "v": 3,
+           "say": "B: only one wish has to go. What would happen to the other six?"
+          },
+          {
+           "v": 4,
+           "say": "B: only one wish has to go. What would happen to the other six?"
+          },
+          {
+           "v": 5,
+           "say": "B: what has to happen to the row of this wish?"
+          },
+          {
+           "v": 6,
+           "say": "B: what has to happen to the row of this wish?"
+          },
+          {
+           "v": 7,
+           "say": "B: should the row stay, with another card in it?"
+          },
+          {
+           "v": 9,
+           "say": "B: what has to happen to the row of this wish?"
+          },
+          {
+           "v": 10,
+           "say": "B: this word takes a right back, and not a wish."
+          },
+          {
+           "v": 11,
+           "say": "B: what has to happen to the row of this wish?"
+          },
+          {
+           "v": 12,
+           "say": "B: what has to happen to the row of this wish?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "b, language",
+         "o": [
+          "DDL",
+          "DML",
+          "DCL",
+          "TCL"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "B, language: in which line of the table of languages does your first word stand?"
+          },
+          {
+           "v": 2,
+           "say": "B, language: in which line of the table of languages does your first word stand?"
+          },
+          {
+           "v": 3,
+           "say": "B, language: in which line of the table of languages does your first word stand?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "c, first word",
+         "o": [
+          "CREATE",
+          "ALTER",
+          "RENAME",
+          "TRUNCATE",
+          "DROP",
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "GRANT",
+          "REVOKE",
+          "COMMIT",
+          "ROLLBACK"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "C: there is a table of the series already. What is missing in it?"
+          },
+          {
+           "v": 2,
+           "say": "C: what is missing in the table Series?"
+          },
+          {
+           "v": 3,
+           "say": "C: what is missing in the table Series?"
+          },
+          {
+           "v": 4,
+           "say": "C: what is missing in the table Series?"
+          },
+          {
+           "v": 5,
+           "say": "C: what is missing in the table Series?"
+          },
+          {
+           "v": 6,
+           "say": "C: would one more row have room for the days of the other series?"
+          },
+          {
+           "v": 7,
+           "say": "C: in which column should the day stand? Is it there yet?"
+          },
+          {
+           "v": 8,
+           "say": "C: what is missing in the table Series?"
+          },
+          {
+           "v": 9,
+           "say": "C: what is missing in the table Series?"
+          },
+          {
+           "v": 10,
+           "say": "C: what is missing in the table Series?"
+          },
+          {
+           "v": 11,
+           "say": "C: what is missing in the table Series?"
+          },
+          {
+           "v": 12,
+           "say": "C: what is missing in the table Series?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "c, language",
+         "o": [
+          "DDL",
+          "DML",
+          "DCL",
+          "TCL"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "C, language: in which line of the table of languages does your first word stand?"
+          },
+          {
+           "v": 2,
+           "say": "C, language: in which line of the table of languages does your first word stand?"
+          },
+          {
+           "v": 3,
+           "say": "C, language: in which line of the table of languages does your first word stand?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "d, first word",
+         "o": [
+          "CREATE",
+          "ALTER",
+          "RENAME",
+          "TRUNCATE",
+          "DROP",
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "GRANT",
+          "REVOKE",
+          "COMMIT",
+          "ROLLBACK"
+         ],
+         "a": [
+          9
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "D: what does the login of the other helper need first?"
+          },
+          {
+           "v": 1,
+           "say": "D: what does the login of the other helper need first?"
+          },
+          {
+           "v": 2,
+           "say": "D: what does the login of the other helper need first?"
+          },
+          {
+           "v": 3,
+           "say": "D: what does the login of the other helper need first?"
+          },
+          {
+           "v": 4,
+           "say": "D: what does the login of the other helper need first?"
+          },
+          {
+           "v": 5,
+           "say": "D: what does the login of the other helper need first?"
+          },
+          {
+           "v": 6,
+           "say": "D: what does the login of the other helper need first?"
+          },
+          {
+           "v": 7,
+           "say": "D: the friend corrects nothing now. What does the other helper need first?"
+          },
+          {
+           "v": 8,
+           "say": "D: what does the login of the other helper need first?"
+          },
+          {
+           "v": 10,
+           "say": "D: this word takes a right back."
+          },
+          {
+           "v": 11,
+           "say": "D: what does the login of the other helper need first?"
+          },
+          {
+           "v": 12,
+           "say": "D: what does the login of the other helper need first?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "d, language",
+         "o": [
+          "DDL",
+          "DML",
+          "DCL",
+          "TCL"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "D, language: in which line of the table of languages does your first word stand?"
+          },
+          {
+           "v": 1,
+           "say": "D, language: in which line of the table of languages does your first word stand?"
+          },
+          {
+           "v": 3,
+           "say": "D, language: in which line of the table of languages does your first word stand?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "e, first word",
+         "o": [
+          "CREATE",
+          "ALTER",
+          "RENAME",
+          "TRUNCATE",
+          "DROP",
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "GRANT",
+          "REVOKE",
+          "COMMIT",
+          "ROLLBACK"
+         ],
+         "a": [
+          7
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "E: the row of copy 101 stays. What in it is not true any more?"
+          },
+          {
+           "v": 1,
+           "say": "E: does the table need another shape, or is it one value that is wrong?"
+          },
+          {
+           "v": 2,
+           "say": "E: the row of copy 101 stays. What in it is not true any more?"
+          },
+          {
+           "v": 3,
+           "say": "E: the row of copy 101 stays. What in it is not true any more?"
+          },
+          {
+           "v": 4,
+           "say": "E: the row of copy 101 stays. What in it is not true any more?"
+          },
+          {
+           "v": 5,
+           "say": "E: the row of copy 101 stays. What in it is not true any more?"
+          },
+          {
+           "v": 6,
+           "say": "E: copy 101 has a row already."
+          },
+          {
+           "v": 8,
+           "say": "E: the copy is still there. What is different now?"
+          },
+          {
+           "v": 9,
+           "say": "E: the row of copy 101 stays. What in it is not true any more?"
+          },
+          {
+           "v": 10,
+           "say": "E: the row of copy 101 stays. What in it is not true any more?"
+          },
+          {
+           "v": 11,
+           "say": "E: the row of copy 101 stays. What in it is not true any more?"
+          },
+          {
+           "v": 12,
+           "say": "E: the row of copy 101 stays. What in it is not true any more?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "e, language",
+         "o": [
+          "DDL",
+          "DML",
+          "DCL",
+          "TCL"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "E, language: in which line of the table of languages does your first word stand?"
+          },
+          {
+           "v": 2,
+           "say": "E, language: in which line of the table of languages does your first word stand?"
+          },
+          {
+           "v": 3,
+           "say": "E, language: in which line of the table of languages does your first word stand?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "f, first word",
+         "o": [
+          "CREATE",
+          "ALTER",
+          "RENAME",
+          "TRUNCATE",
+          "DROP",
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "GRANT",
+          "REVOKE",
+          "COMMIT",
+          "ROLLBACK"
+         ],
+         "a": [
+          12
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "F: which words are about the moment that counts?"
+          },
+          {
+           "v": 1,
+           "say": "F: which words are about the moment that counts?"
+          },
+          {
+           "v": 2,
+           "say": "F: which words are about the moment that counts?"
+          },
+          {
+           "v": 3,
+           "say": "F: which words are about the moment that counts?"
+          },
+          {
+           "v": 4,
+           "say": "F: which words are about the moment that counts?"
+          },
+          {
+           "v": 5,
+           "say": "F: which words are about the moment that counts?"
+          },
+          {
+           "v": 6,
+           "say": "F: which words are about the moment that counts?"
+          },
+          {
+           "v": 7,
+           "say": "F: you typed more than one slip. Which word goes back over all of them?"
+          },
+          {
+           "v": 8,
+           "say": "F: you typed more than one slip. Which word goes back over all of them?"
+          },
+          {
+           "v": 9,
+           "say": "F: which words are about the moment that counts?"
+          },
+          {
+           "v": 10,
+           "say": "F: which words are about the moment that counts?"
+          },
+          {
+           "v": 11,
+           "say": "F: after this word, all that is wrong would count."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "f, language",
+         "o": [
+          "DDL",
+          "DML",
+          "DCL",
+          "TCL"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "F, language: in which line of the table of languages does your first word stand?"
+          },
+          {
+           "v": 1,
+           "say": "F, language: in which line of the table of languages does your first word stand?"
+          },
+          {
+           "v": 2,
+           "say": "F, language: in which line of the table of languages does your first word stand?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "c is the one to watch: one more fact about every series is a new column, and a column is part of the shape. INSERT brings a new row.",
+     "rule": "One mark for a and b, one for c and d, and one for e and f."
+    }
+   ],
+   "tag": "from a wish to its first word",
+   "keeps": "the five tables of the book"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Five slips at noon",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a, tables",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "A, tables: is Card new?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a, columns",
+         "a": 16,
+         "t": [
+          {
+           "v": 15,
+           "say": "A, columns: what does ADD bring?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a, rows",
+         "a": 39,
+         "t": [
+          {
+           "v": 40,
+           "say": "A, rows: has a new row come in?"
+          },
+          {
+           "v": 47,
+           "say": "A, rows: the eight rows of Card get one more cell each. Do they become more rows?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "b, tables",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "B, tables: does INSERT make a table?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "b, columns",
+         "a": 16,
+         "t": [
+          {
+           "v": 19,
+           "say": "B, columns: a collector has three columns already."
+          },
+          {
+           "v": 18,
+           "say": "B, columns: start from your line a."
+          },
+          {
+           "v": 15,
+           "say": "B, columns: start from your line a."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "b, rows",
+         "a": 40,
+         "t": [
+          {
+           "v": 39,
+           "say": "B, rows: what does INSERT bring?"
+          },
+          {
+           "v": 42,
+           "say": "B, rows: three values stand in one row."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "c, tables",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "C, tables: has anything been made?"
+          },
+          {
+           "v": 4,
+           "say": "C, tables: has anything been taken out?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "c, columns",
+         "a": 16,
+         "t": [
+          {
+           "v": 15,
+           "say": "C, columns: start from line b."
+          },
+          {
+           "v": 17,
+           "say": "C, columns: has anything been made?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "c, rows",
+         "a": 40,
+         "t": [
+          {
+           "v": 38,
+           "say": "C, rows: does a title leave the book when somebody looks at it?"
+          },
+          {
+           "v": 39,
+           "say": "C, rows: does a title leave the book when somebody looks at it?"
+          },
+          {
+           "v": 42,
+           "say": "C, rows: does the book write down what it has shown?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "d, tables",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "D, tables: does Want go, or something in it?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "d, columns",
+         "a": 16,
+         "t": [
+          {
+           "v": 14,
+           "say": "D, columns: does Want lose a column?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "d, rows",
+         "a": 37,
+         "t": [
+          {
+           "v": 40,
+           "say": "D, rows: for whom does card 007 stand in Want?"
+          },
+          {
+           "v": 39,
+           "say": "D, rows: how many of the seven wishes are for card 007?"
+          },
+          {
+           "v": 33,
+           "say": "D, rows: which of the seven wishes does WHERE pick?"
+          },
+          {
+           "v": 36,
+           "say": "D, rows: start from line c."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "e, tables",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "E, tables: what does CREATE TABLE do?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "e, columns",
+         "a": 19,
+         "t": [
+          {
+           "v": 16,
+           "say": "E, columns: how many columns does Helper have?"
+          },
+          {
+           "v": 17,
+           "say": "E, columns: how many columns does Helper have?"
+          },
+          {
+           "v": 18,
+           "say": "E, columns: how many columns does Helper have?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "e, rows",
+         "a": 37,
+         "t": [
+          {
+           "v": 38,
+           "say": "E, rows: what stands in a table that has just been made?"
+          },
+          {
+           "v": 40,
+           "say": "E, rows: what stands in a table that has just been made?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "slip",
+        "statement",
+        "tables",
+        "columns",
+        "rows"
+       ],
+       "rows": [
+        [
+         "none",
+         "the book at noon",
+         "5",
+         "15",
+         "39"
+        ],
+        [
+         "a",
+         "`ALTER TABLE Card ADD note VARCHAR(40);`",
+         "5",
+         "16",
+         "39"
+        ],
+        [
+         "b",
+         "`INSERT INTO Collector VALUES (7, 'Uncle', '28');`",
+         "5",
+         "16",
+         "40"
+        ],
+        [
+         "c",
+         "`SELECT title FROM Card WHERE series = 'Food';`",
+         "5",
+         "16",
+         "40"
+        ],
+        [
+         "d",
+         "`DELETE FROM Want WHERE card_no = '007';`",
+         "5",
+         "16",
+         "37"
+        ],
+        [
+         "e",
+         "`CREATE TABLE Helper (helper_id INTEGER, called VARCHAR(20), since DATE);`",
+         "6",
+         "19",
+         "37"
+        ]
+       ],
+       "stack": true
+      }
+     ],
+     "why": "c shows two titles and takes nothing out. d meets the wishes of collectors 2, 4 and 6.",
+     "rule": "One mark for a, one for b and c together, one for d, and one for e."
+    }
+   ],
+   "tag": "the slips",
+   "keeps": "tables, columns and rows"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The rows of Want",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after line 3",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "After line 3: what has line 1 done?"
+          },
+          {
+           "v": 7,
+           "say": "After line 3: how many wishes does collector 6 have?"
+          },
+          {
+           "v": 8,
+           "say": "After line 3: which rows does the DELETE meet?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after line 5",
+         "a": 8,
+         "t": [
+          {
+           "v": 6,
+           "say": "After line 5: that takes back one line only. How far back does ROLLBACK go?"
+          },
+          {
+           "v": 7,
+           "say": "After line 5: where does ROLLBACK stop on its way back?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after line 8",
+         "a": 9,
+         "t": [
+          {
+           "v": 8,
+           "say": "After line 8: what has line 7 done for the row of line 6?"
+          },
+          {
+           "v": 7,
+           "say": "After line 8: what have lines 2 and 7 done?"
+          },
+          {
+           "v": 10,
+           "say": "After line 8: is the row of line 4 still there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "line",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ],
+       "rows": [
+        [
+         "rows",
+         "8",
+         "8",
+         "6",
+         "7",
+         "8",
+         "9",
+         "9",
+         "9"
+        ]
+       ]
+      }
+     ],
+     "why": "Line 5 takes back lines 3 and 4, back to the COMMIT of line 2. Line 7 makes the 9 rows count, so line 8 finds nothing to take back."
+    }
+   ],
+   "tag": "where COMMIT stands",
+   "keeps": "one line, one change"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Three looks at Want",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "line 1",
+         "a": 7,
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 1: nothing has happened yet."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "line 3",
+         "a": 0,
+         "t": [
+          {
+           "v": 7,
+           "say": "Line 3: what has line 2 done?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "line 5",
+         "a": 0,
+         "t": [
+          {
+           "v": 7,
+           "say": "Line 5: to which language does line 2 belong, and when does this language count?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Line 4",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**TRUNCATE is DDL**, and in our database DDL counts at once. So nothing is left that ROLLBACK could take back.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "it does not help, because",
+         "o": [
+          "ROLLBACK stands too late",
+          "line 2 counted at once",
+          "line 3 has used up the change",
+          "Want has no rows to give back"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "ROLLBACK goes back to the last COMMIT, however late it stands."
+          },
+          {
+           "v": 2,
+           "say": "Line 3 only looks."
+          },
+          {
+           "v": 3,
+           "say": "It had seven at the start."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The friend’s own line",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "line",
+         "a": 2,
+         "t": [
+          {
+           "v": 4,
+           "say": "The line: ROLLBACK is the right word for taking something back. Which line does it fail to take back?"
+          },
+          {
+           "v": 3,
+           "say": "The line: looking does no harm."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "it was",
+         "a": [
+          "deletefromwant;",
+          "deletefromwant"
+         ],
+         "d": "DELETE FROM Want;",
+         "t": [
+          {
+           "v": "droptablewant;",
+           "say": "The statement: what would line 3 find then?"
+          },
+          {
+           "v": "droptablewant",
+           "say": "The statement: what would line 3 find then?"
+          },
+          {
+           "v": "delete*fromwant;",
+           "say": "The statement: DELETE takes whole rows, so it needs no star."
+          },
+          {
+           "v": "delete*fromwant",
+           "say": "The statement: DELETE takes whole rows, so it needs no star."
+          },
+          {
+           "v": "deletewant;",
+           "say": "The statement: one small word is missing before the name of the table."
+          },
+          {
+           "v": "deletewant",
+           "say": "The statement: one small word is missing before the name of the table."
+          },
+          {
+           "v": "deletetablewant;",
+           "say": "The statement: should the table go, or what stands in it?"
+          },
+          {
+           "v": "deletetablewant",
+           "say": "The statement: should the table go, or what stands in it?"
+          },
+          {
+           "v": "truncatetablewant;",
+           "say": "The statement: that is how the gecko left it."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Then line 5 shows 7 rows again."
+    }
+   ],
+   "tag": "a trial run at noon",
+   "keeps": "the list of wants",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Who can do what",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "judge1, INSERT: before four",
+         "o": [
+          "can",
+          "not"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Judge1, INSERT, before four: which slip speaks of this login, and what does it give?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "judge1, INSERT: after four",
+         "o": [
+          "can",
+          "not"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Judge1, INSERT, after four: what does the slip of four o’clock take back?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "judge1, UPDATE: before four",
+         "o": [
+          "can",
+          "not"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Judge1, UPDATE, before four: does a slip give this login that word?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "judge1, UPDATE: after four",
+         "o": [
+          "can",
+          "not"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Judge1, UPDATE, after four: has a slip given this login that word since?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "office, UPDATE: before four",
+         "o": [
+          "can",
+          "not"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Office, UPDATE, before four: which words does the second slip give to the office?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "office, UPDATE: after four",
+         "o": [
+          "can",
+          "not"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Office, UPDATE, after four: from whom does the slip of four o’clock take something?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "office, ALTER: before four",
+         "o": [
+          "can",
+          "not"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Office, ALTER, before four: does a slip give the office that word?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "office, ALTER: after four",
+         "o": [
+          "can",
+          "not"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Office, ALTER, after four: does a slip give the office that word?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "judge1 may add points and never correct them: that is a right of its own. The office may change the rows, and a new column is a change of the table.",
+     "rule": "One mark for each row. You choose here and type nothing, because SQLite, the database of this page, has no logins."
+    }
+   ],
+   "tag": "who may do what, and until when",
+   "keeps": "one table of points"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "P and Q",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "first",
+         "o": [
+          "P",
+          "Q"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "First: does Drink have a column with the name grade yet?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "then",
+         "o": [
+          "P",
+          "Q"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Then: which slip can only work when the other one is done?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "P is",
+         "o": [
+          "DDL",
+          "DML",
+          "DCL",
+          "TCL"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "P: what does it change, the columns or a value?"
+          },
+          {
+           "v": 2,
+           "say": "P: what does it change, the columns or a value?"
+          },
+          {
+           "v": 3,
+           "say": "P: what does it change, the columns or a value?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Q is",
+         "o": [
+          "DDL",
+          "DML",
+          "DCL",
+          "TCL"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Q: what does it change, the columns or a value?"
+          },
+          {
+           "v": 2,
+           "say": "Q: what does it change, the columns or a value?"
+          },
+          {
+           "v": 3,
+           "say": "Q: what does it change, the columns or a value?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The other way round the database answers that there is no column grade.",
+     "rule": "One mark for the order, and one for both languages.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "After both, and next month",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "columns",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Columns: what has Q done?"
+          },
+          {
+           "v": 5,
+           "say": "Columns: does P bring one as well?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "rows",
+         "a": 48,
+         "t": [
+          {
+           "v": 49,
+           "say": "Rows: has a new drink come in?"
+          },
+          {
+           "v": 47,
+           "say": "Rows: which drink has gone?"
+          },
+          {
+           "v": 96,
+           "say": "Rows: does a new column bring new rows?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the next new drink needs",
+         "o": [
+          "DDL",
+          "DML",
+          "DCL",
+          "TCL"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The next new drink: what does it bring to the table, a row or a column?"
+          },
+          {
+           "v": 2,
+           "say": "The next new drink: what does it bring to the table, a row or a column?"
+          },
+          {
+           "v": 3,
+           "say": "The next new drink: what does it bring to the table, a row or a column?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The column is there already. A new drink is an INSERT, with its grade in it.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "a new rule, and a table without room",
+   "keeps": "one table of drinks"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Compare",
+   "marks": 3,
+   "page": 6,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The first number of the new year",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after DELETE",
+         "a": 413,
+         "t": [
+          {
+           "v": 1,
+           "say": "After DELETE: is it still the same table? How long does its count live?"
+          },
+          {
+           "v": 412,
+           "say": "After DELETE: 412 is taken. Which number comes next?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after TRUNCATE",
+         "a": 1,
+         "t": [
+          {
+           "v": 413,
+           "say": "After TRUNCATE: what does this word do with the old table?"
+          },
+          {
+           "v": 412,
+           "say": "After TRUNCATE: what does this word do with the old table?"
+          },
+          {
+           "v": 0,
+           "say": "After TRUNCATE: with which number did the count begin in the first year?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "DELETE takes the rows, and the table lives on with its count. TRUNCATE builds a new table, so the count begins again."
+    },
+    {
+     "say": "The one that is wrong here",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The new X-rays get numbers that stand in the archive already. So **one number belongs to two animals**.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the wrong one",
+         "o": [
+          "DELETE",
+          "TRUNCATE"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which numbers stand in the archive already?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "two ways to empty a table",
+   "keeps": "numbers given by the database"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 8,
+   "page": 6,
+   "can": [
+    0,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "DDL and DML",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**DDL** defines or changes the structure, such as tables and their columns."
+      },
+      {
+       "pt": "**DML** works with the data in it: it reads, adds, changes or removes rows."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Four statements",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "(i) SELECT",
+         "o": [
+          "DDL",
+          "DML"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "(i) Does a reader change the table?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "(ii) ALTER",
+         "o": [
+          "DDL",
+          "DML"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "(ii) What is added here, a row or a column?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "(iii) CREATE",
+         "o": [
+          "DDL",
+          "DML"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "(iii) What is there afterwards that was not there before?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "(iv) UPDATE",
+         "o": [
+          "DDL",
+          "DML"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "(iv) What is different afterwards, the columns or the values in them?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "rule": "One mark for (i) and (ii), and one for (iii) and (iv).",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "What DROP TABLE Item; does",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It removes **the whole table**, with all its rows and its columns."
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The statement that is needed",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "thrift",
+         "kind": "change",
+         "lines": [
+          "DELETE FROM Item WHERE item_no = 208;"
+         ],
+         "bad": [
+          [
+           "DELETE FROM Item;",
+           "toomany",
+           "Which of the clothes has been sold?"
+          ],
+          [
+           "DELETE FROM Item WHERE kind = 'coat';",
+           "toomany",
+           "How many coats does the shop have?"
+          ],
+          [
+           "DELETE FROM Item WHERE price = 4;",
+           "toomany",
+           "May two things have the same price?"
+          ],
+          [
+           "DELETE FROM Item WHERE kind = 'coat' AND price = 4;",
+           "second",
+           "Next week another coat may have this price. Which column is different in every row?"
+          ],
+          [
+           "DELETE FROM Item WHERE item_no = 210;",
+           "tables",
+           "Which number does the coat have that was sold?"
+          ]
+         ]
+        }
+       ],
+       "pt": "`DELETE FROM Item WHERE item_no = 208` One row goes, and its key names it.",
+       "by": 0
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Item",
+         "cols": [
+          {
+           "id": "item_no",
+           "key": "pk"
+          },
+          {
+           "id": "kind"
+          },
+          {
+           "id": "size"
+          },
+          {
+           "id": "price"
+          }
+         ],
+         "rows": [
+          [
+           206,
+           "scarf",
+           "one",
+           2
+          ],
+          [
+           207,
+           "shirt",
+           "M",
+           3
+          ],
+          [
+           208,
+           "coat",
+           "L",
+           4
+          ],
+          [
+           209,
+           "skirt",
+           "S",
+           4
+          ],
+          [
+           210,
+           "coat",
+           "M",
+           9
+          ]
+         ],
+         "p": "table",
+         "gone": [
+          "r3"
+         ],
+         "cap": "The rows on which the page tries it: one goes."
+        }
+       ]
+      }
+     ],
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "DML, but not DDL",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What they need.** The volunteers add, change and remove rows, and DML is enough for that."
+      },
+      {
+       "pt": "**What could go wrong.** DDL changes or removes the table itself, so one wrong statement would stop everybody who works with it."
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 5,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 7,
+   "parts": [
+    {
+     "say": "Who did it",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**No.** The database knows only the login, and all nine have the same one."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The rights of the sitters",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "SELECT",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "SELECT: how do the sitters find out where to go?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "INSERT",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "INSERT: who adds the new visits?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "UPDATE",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "UPDATE: how does a visit become “done”?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "DELETE",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "DELETE: who would miss a visit that is gone?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "DROP",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "DROP: what was gone on Monday?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "They read, and they change the column done."
+    },
+    {
+     "say": "The price, and the reason",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**For example:** when a visit is called off, a sitter has to ask the office to take it out. All the same, a mistake can now touch only what this login may do, and the login says whose it was."
+      }
+     ],
+     "p": "c",
+     "rule": "One mark for something that is slower, with a reason."
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "What is left out",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The statement says what you want and where it stands. The database finds its own way.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "left out is",
+         "o": [
+          "what is wanted",
+          "where it stands",
+          "how to find it"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which word stands right after SELECT?"
+          },
+          {
+           "v": 1,
+           "say": "Which word stands right after FROM?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The bus in the app",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "In **the program behind the screen**. It writes the statement for you."
+      }
+     ],
+     "p": "b"
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "`DELETE FROM Want;` takes the table away.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It empties the table. The table stays, with its columns."
+    }
+   ]
+  },
+  {
+   "say": "Whoever may read a table may also change it.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "To read is one right, to change is another: SELECT alone changes nothing."
+    }
+   ]
+  },
+  {
+   "say": "A ROLLBACK can undo a COMMIT.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "ROLLBACK goes back to the last COMMIT, and never past it."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A2.4.1",
+   "label": "Blk 2 #04-01 · Firewalls and NAT",
+   "marks": 1,
+   "page": 7,
+   "parts": [
+    {
+     "say": "A rule that says the same",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The last one:** anything else, block. What no rule allows is not allowed."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.2.2",
+   "label": "Blk 5 #02-02 · Arrays and lists (1D and 2D)",
+   "marks": 1,
+   "page": 7,
+   "parts": [
+    {
+     "say": "An empty list",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The list is there, and it is empty. After DROP there would be nothing to append to.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is like",
+         "o": [
+          "DELETE",
+          "DROP"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "After this line, is there still a list with the name wants?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

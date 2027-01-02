@@ -5,7 +5,7 @@
 `places.js` knows where each of them stands in the estate (`P.address('A1.3.4')` is `Blk 1 #03-04`), what it is called,
 and what a learner means who types a code or an address (`P.find('1-0304')` is `{ go: 'A1.3.4' }`).
 `book.css` is the look of the book on a screen. `sims.js` follows the printed sorts, searches and recursive
-functions step by step, and loads the trolley of B1.1.2 by the steps on its page, `chart.js` walks a flowchart and draws it, `uml.js` draws the class boxes of Blk 6 and reads a typed line of one, `gates.js` draws circuits, truth tables and Karnaugh maps and judges a typed expression of logic, `network.js` draws maps of networks, ladders of messages, labels inside labels, bits with a prefix, the letterboxes of a block, strips of minutes, rounds, the front of a switch, checks in a row and a medium with its signals, and judges a typed address of a network and the letterboxes that a learner chooses, `adt.js` draws linked lists, arrays, trees, hash tables and sets as circles, `tables.js` draws the tables of a database with their keys, schemas, joins, diagrams of entities and what hangs on what, `sql.js` runs typed SQL in a worker (`sql-worker.js`), where SQLite answers and `sql-judge.js` marks, `fresh.js` makes the fresh questions, and `labs.js` holds the labs. Nothing here is
+functions step by step, and loads the trolley of B1.1.2 by the steps on its page, `chart.js` walks a flowchart and draws it, `uml.js` draws the class boxes of Blk 6 and reads a typed line of one, `gates.js` draws circuits, truth tables and Karnaugh maps and judges a typed expression of logic, `network.js` draws maps of networks, ladders of messages, labels inside labels, bits with a prefix, the letterboxes of a block, strips of minutes, rounds, the front of a switch, checks in a row and a medium with its signals, and judges a typed address of a network and the letterboxes that a learner chooses, `adt.js` draws linked lists, arrays, trees, hash tables and sets as circles, `neurons.js` draws a neuron with its two halves, networks, sheets of numbers with a window, a filter and a map, and trays with holes, `tables.js` draws the tables of a database with their keys, schemas, joins, diagrams of entities and what hangs on what, `learning.js` draws the fields of dots, trees of questions, matrices, curves and the cut through Blk 31 of Blk 4, `sql.js` runs typed SQL in a worker (`sql-worker.js`), where SQLite answers and `sql-judge.js` marks, `fresh.js` makes the fresh questions, and `labs.js` holds the labs. Nothing here is
 built: the files are served as they are.
 
 A unit's page has up to three views, as tabs under its title: `?u=B2.4.2` marks the book, `?u=B2.4.2&do=fresh`
@@ -259,6 +259,24 @@ questions it has (`of`). `FRESH.make(code, id, n)` makes question `n` of a kind:
   its end only where its nodes already stand in that order. Any other picture is told box by box, as it is read, so that the
   words do not put the list in order. A tree has one line for each node.
   `tools/check-site.js` compares the sizes and the places with those of the printed half on `tools/adt-samples.json`.
+- An `nn` block draws neurons and networks, sheets of numbers with a window, and trays with holes, in a model answer
+  (`show`) or in a stem: `items` is a list of pictures, each with `p` and, if wanted, `cap`. The keys are those of
+  `layers-of`, `window-of` and `tray-of` in `typeset/neurons.typ`, whose head says what each of them does, so a page and its
+  marking draw one picture from one dictionary. Lengths are plain numbers of millimetres, and `null` is Typst's `none`.
+  What can be worked out is worked out by the drawing (sums, outputs, maps, the squares of a way) and does not stand in the data.
+  `layers`: `layers` (the inputs by name or how many, then for each layer how many neurons or the names of what they give out),
+  `w` and `b` (one entry for each layer of neurons), `f` (`step`, `relu`, `sigmoid`, `tanh`, `line`), `inside` (a neuron as a
+  capsule with its sum and its function, or as a circle), `at` (the values of the inputs), `print` (`sum`, `out`, `s2.1`,
+  `o2.1`), `told` (a sum or an output by hand, compared with the data unless `check` is false), `heads`, `mark`, `drop` and `add` for a sketch with a fault, and `gap`, `dy`, `t` by hand.
+  `window`: `rows`, `filter`, `step`, `window` (`row`, `col`, `of`, `size`; a second one has dashes), `products`, `relu`,
+  `pool` (`size`, `step`, `by`), `dense`, `map` by hand, `look` (`numbers`, `dots`, `both`), `hide`, `ring`, `names`, `sizes`,
+  `titles`, `x`, `y`, `index`, `u`, `write`, `gap`. `tray`: `rows` (`S` the start, `G` the goal, `o` a hole, `#` a wall, `.` a
+  free square), `way` and `ways` (`N`, `E`, `S`, `W` and `J`, a hop over one wall), `values`, `arrows`, `mark`, `index`, `u`.
+  `ask` names the places to fill in: `w1`, `b`, `sum`, `out`, `f`, `i1`, `h1` of one neuron, `w2.1.3`, `b2.1`, `o2.1`, `head2` of
+  a network, `m.r1c2`, `m.r1`, `m` and `sum` of sheets, `r2c3` (a value) and `a2c3` (an arrow) of a tray. An answer that stands
+  in the data, or beside its own place, is refused with a sentence, and so is a key that is not known. More than two sheets
+  that are too wide for a phone stand two side by side there. A picture with `look` `dots` or `both` keeps its black and white
+  in the dark look of the page, because questions speak of black cells. Each picture is given in words under it.
 - A `db` block draws a database, in a model answer (`show`) or in a stem: `items` is a list, and `tables.js` draws each from
   the dictionary that the printed drawing takes. The head of each part of `typeset/tables.typ` is the manual for both, and
   `null` is Typst's `none`. `{ p: "table", name, cols, rows, ... }` is a table, `{ p: "rel", name, cols }` a schema in one
@@ -280,6 +298,25 @@ questions it has (`of`). `FRESH.make(code, id, n)` makes question `n` of a kind:
   `tools/check-site.js` compares the boxes, the lines, the lanes and the pairs with those of the printed half on
   `tools/db-samples.json`. After a change in `typeset/tables.typ` or in the samples, write `tools/db-sizes.json` again with
   the command at the head of `tools/db-sizes.typ`.
+- An `ml` block draws machine learning, in a model answer (`show`) or in a stem: `items` is a list, and `learning.js` draws
+  each from the dictionary that the printed drawing takes. The head of each part of `typeset/learning.typ` names the keys for
+  both, and `null` is Typst's `none`. `{ p: "dots", x, y, dots, ... }` is a field of dots, with `line`, `lines`, `errors`,
+  `cuts`, `areas`, `rings`, `centres` and `steps` on it, `{ p: "questions", ask, yes, no }` a tree in which yes always goes to
+  the right, `{ p: "matrix", tp, fn, fp, tn, sums, ... }` the four numbers of what was found against what was said,
+  `{ p: "curves", x, y, lines, ... }` one to three curves over the same steps, and `{ p: "cut", heard, suspects, out, ... }`
+  the block with the floors that heard the knock and the list of who it may be. Any picture may have a `cap`.
+  A maker is told by its shape (a full square, an empty circle), a curve by its dashes and its dots, and nothing by colour
+  alone. A matrix is a real table of the page, so a screen reader hears "the box said: person" over its column and "to fill
+  in" in an open cell, and it has no second form in words. The words of the other pictures tell what the eye sees: where a
+  dot lies, where a line begins and ends, which dots a ring holds in the order of their numbers. They do not say what that
+  means, because a question may ask for it. What only print needs in a matrix (`cw`) changes nothing here.
+  The script finds the place of every word itself, as the page does, and refuses data in one sentence: a key or a kind that
+  it does not know, a dot outside its field or on another one, a cut through a dot, a ring whose edge would run through two
+  dots that are equally far, a number or a name without a free place, a sum that does not agree, and an answer that stands
+  beside its own blank: what `ask` names is `null` or not there.
+  `tools/check-site.js` compares the dots, lines, rings, boxes, points, floors and sums with those of the printed half on
+  `tools/learning-samples.json`. After a change in `typeset/learning.typ` or in the samples, write `tools/learning-sizes.json`
+  again with the command at the head of `tools/learning-sizes.typ`. The samples hold no numbers of a unit.
 - `parts` are parts as above, with blanks only. A question that needs a point to be ticked stays in the book.
 - `spec` is the question as plain data: the row, the target, the changed line. It is all that
   `tools/fresh_answers.py` is given when it answers the question again.
@@ -307,7 +344,7 @@ computing.sg sites share one origin, so the key has its own prefix and holds not
 ## Tests
 
 ```sh
-node books/tools/check-site.js              # the data against the plans; sims.js and fresh.js against the printed Python; chart.js against the model of a flowchart; uml.js against the class boxes of the pages; gates.js against the model of logic; network.js against the sizes and flaws that typeset/network.typ gives, and its reading of addresses against Python's library; adt.js against the sizes and the places that the printed drawings of lists, trees, hash tables and circles give; tables.js against the boxes, lines, lanes and pairs that typeset/tables.typ gives
+node books/tools/check-site.js              # the data against the plans; sims.js and fresh.js against the printed Python; chart.js against the model of a flowchart; uml.js against the class boxes of the pages; gates.js against the model of logic; network.js against the sizes and flaws that typeset/network.typ gives, and its reading of addresses against Python's library; adt.js against the sizes and the places that the printed drawings of lists, trees, hash tables and circles give; neurons.js against the networks, sheets and trays of typeset/neurons.typ; tables.js against the boxes, lines, lanes and pairs that typeset/tables.typ gives; learning.js against the dots, lines, rings, boxes, points and floors that typeset/learning.typ gives
 node books/tools/test-site.js               # every open page, the landing page and the keyboard, in a browser
 node books/tools/test-site.js B2.4 keys     # only the problem set B2.4 and the keyboard test
 node books/tools/test-site.js fresh labs    # only the fresh questions and the labs
@@ -315,7 +352,9 @@ node books/tools/test-site.js uml           # the class boxes, objects, arrows a
 node books/tools/test-site.js gates         # the circuits, gates, truth tables, Karnaugh maps and human gates of gates.js, in the same way, and expressions typed into a question
 node books/tools/test-site.js network       # all pictures of network.js, in the same way, ten of them in a model answer, with addresses and letterboxes typed and tapped in a question
 node books/tools/test-site.js adt           # the lists, arrays, trees, hash tables and circles of adt.js, in the same way, five of them in a model answer
+node books/tools/test-site.js nn            # the neurons, networks, sheets and trays of neurons.js, in the same way, one of each kind in a model answer
 node books/tools/test-site.js db            # the tables, schemas, joins, diagrams and lanes of tables.js, in the same way, as they are seen and as they are heard, one of each kind in a model answer
+node books/tools/test-site.js ml            # the fields of dots, trees, matrices, curves and cuts of learning.js, in the same way: every place is worked out from the data once more, no two words lie on each other, one of each kind in a model answer
 node books/tools/test-site.js sql           # typed SQL: the answers of tools/sql-samples.json on a page, a query without an end, a reload, a browser without a worker, files that do not come, the keyboard, light and dark at 900, 390 and 320 px
 node books/tools/check-sql.js               # the same answers without a browser, in a second: each gets the code that the file names
 python3 books/tools/make-db.py --check      # the rows for typed SQL against code/

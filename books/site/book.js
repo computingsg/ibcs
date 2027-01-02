@@ -404,7 +404,7 @@
         if (done) t.n++;
         t.got += x.got; t.second += x.second; t.max += x.max;
       });
-      if (here.length) t.names.push(q.q + (here.length === q.parts.length ? '' : here.every(Boolean) ? '(' + here.join(', ') + ')' : ' (in part)'));   // some questions have parts without letters
+      if (here.length) t.names.push(q.q + (here.length === q.parts.length ? '' : here.every(Boolean) ? '(' + here.filter(function (x, i) { return here.indexOf(x) === i; }).join(', ') + ')' : ' (in part)'));   // some questions have parts without letters
     });
     return t;
   }
@@ -804,8 +804,12 @@
       add(box, window.SSBD_NETWORK ? window.SSBD_NETWORK.draw(b, watchFrame) : el('p', 'hand', 'The picture did not load. Load the page again.'));
     } else if (b.t === 'adt') {       // lists, arrays, trees, hash tables, sets as circles: site/adt.js draws them
       add(box, window.SSBD_ADT ? window.SSBD_ADT.draw(b, watchFrame) : el('p', 'hand', 'The picture did not load. Load the page again.'));
+    } else if (b.t === 'nn') {        // neurons and networks, sheets of numbers with a window, trays with holes: site/neurons.js draws them
+      add(box, window.SSBD_NEURONS ? window.SSBD_NEURONS.draw(b, watchFrame) : el('p', 'hand', 'The picture did not load. Load the page again.'));
     } else if (b.t === 'db') {        // tables with their keys, schemas, joins, diagrams of entities: site/tables.js draws them
       add(box, window.SSBD_TABLES ? window.SSBD_TABLES.draw(b, watchFrame) : el('p', 'hand', 'The picture did not load. Load the page again.'));
+    } else if (b.t === 'ml') {        // dots, trees of questions, tables of hits and misses, curves, the cut through Blk 31: site/learning.js draws them
+      add(box, window.SSBD_LEARNING ? window.SSBD_LEARNING.draw(b, watchFrame) : el('p', 'hand', 'The picture did not load. Load the page again.'));
     }
     return box;
   }

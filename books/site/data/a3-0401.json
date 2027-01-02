@@ -1,0 +1,2711 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A3.4.1",
+ "door": "A3-0401",
+ "block": "A3",
+ "floor": 4,
+ "flat": 1,
+ "title": "Beyond relational: NoSQL, cloud, spatial, in-memory",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  4,
+  9
+ ],
+ "goals": [
+  "write the same facts as rows and as documents, and say what each way costs",
+  "match data and their main question to a kind of store",
+  "say what is given up with each choice",
+  "say what a rented database takes off your hands, and what it does not"
+ ],
+ "can": [
+  "write rows as documents",
+  "choose a store for a question",
+  "say what is given up",
+  "say what a cloud does not do"
+ ],
+ "marks": {
+  "stairs": 57,
+  "doors": 9,
+  "letters": 3,
+  "flat": 69
+ },
+ "next": "A3.4.2",
+ "agak": [
+  {
+   "say": "Empty cells in one table",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "cells that stay empty",
+       "a": 24,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "4 rows × 10 columns are 40 cells, and the four backs fill only 16 of them."
+  },
+  {
+   "say": "Four backs without a table",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "can a database do it",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "A document store keeps each back as a text of names and values."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The seconds of card 019",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "in the table",
+       "o": [
+        "0",
+        "an empty cell",
+        "no such column"
+       ],
+       "a": [
+        1
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "The table: does 0 stand there? A back without a sound has no number of seconds."
+        },
+        {
+         "v": 2,
+         "say": "The table: read the heads of the columns to the end."
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "in the document",
+       "o": [
+        "0",
+        "an empty field",
+        "no such field"
+       ],
+       "a": [
+        2
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "The document: look for the word seconds in the text of this card."
+        },
+        {
+         "v": 1,
+         "say": "The document: look for the word seconds in the text of this card."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The table has the column for every card, so the cell is there, with nothing in it. The document has no field of this name."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "A fifth row",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "cells",
+         "a": 55,
+         "t": [
+          {
+           "v": 50,
+           "say": "The cells: in which of the ten columns would the film stand?"
+          },
+          {
+           "v": 44,
+           "say": "The cells: how many rows are there now?"
+          },
+          {
+           "v": 40,
+           "say": "The cells: that is the table before card 007 came."
+          },
+          {
+           "v": 11,
+           "say": "The cells: that is one row."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "empty cells",
+         "a": 35,
+         "t": [
+          {
+           "v": 24,
+           "say": "The empty ones: that is the table before card 007 came."
+          },
+          {
+           "v": 31,
+           "say": "The empty ones: go down the new column as well, from top to bottom."
+          },
+          {
+           "v": 28,
+           "say": "The empty ones: go along the new row as well, from left to right."
+          },
+          {
+           "v": 30,
+           "say": "The empty ones: in which of the ten columns would the film stand?"
+          },
+          {
+           "v": 20,
+           "say": "The empty ones: those are the cells that are filled."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "5 rows × 11 columns, because the film needs a column of its own. Card 007 fills 4 of its 11 cells, and the four old rows get one more empty cell each."
+    },
+    {
+     "say": "The document of card 007",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The four fields with their values, in any order, and nothing else. No field is left empty."
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "code",
+       "lang": "text",
+       "lines": [
+        "{ \"card_no\": \"007\", \"title\": \"House gecko\",",
+        "  \"film\": \"gecko on a lamp\", \"seconds\": 20 }"
+       ],
+       "cap": "One way to write it"
+      }
+     ]
+    },
+    {
+     "say": "What happens to the old ones",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "old rows with a new cell",
+         "a": 4,
+         "t": [
+          {
+           "v": 0,
+           "say": "The rows: what does the head of the new column stand over?"
+          },
+          {
+           "v": 1,
+           "say": "The rows: where does a column begin, and where does it end?"
+          },
+          {
+           "v": 5,
+           "say": "The rows: only the old ones count."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "old documents that change",
+         "a": 0,
+         "t": [
+          {
+           "v": 4,
+           "say": "The documents: does the chapteh need to say that it has no film?"
+          },
+          {
+           "v": 1,
+           "say": "The documents: does the myna need to say that it has no film?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "one more thing to keep",
+   "keeps": "a table and four documents"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The page out of tables",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows",
+         "a": 7,
+         "t": [
+          {
+           "v": 3,
+           "say": "Those are the rows of Copy. Where do the titles come from?"
+          },
+          {
+           "v": 4,
+           "say": "Does a row of Copy hold the title of its card?"
+          },
+          {
+           "v": 6,
+           "say": "In which table do you read the name and the block?"
+          },
+          {
+           "v": 1,
+           "say": "That is the row of the person. What else stands on the page?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "1 row of Collector, 3 of Copy and 3 of Card.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A title is mended",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "documents",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "The documents: there is one for each person, not one for each copy."
+          },
+          {
+           "v": 1,
+           "say": "The documents: on whose pages does the title stand?"
+          },
+          {
+           "v": 2,
+           "say": "The documents: on whose pages does the title stand? Go through the four copies."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "places",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "The places: read the two copies of the Uncle in Blk 21 once more."
+          },
+          {
+           "v": 1,
+           "say": "The places: that was so in the tables."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The Uncle in Blk 21 has two copies, so the title stands twice in one document.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Which way fits better",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The way, and why.** Documents: one look gives a whole page, and this happens 2,000 times every Saturday. (Tables can be right as well, with a reason: 7 rows are soon found.)"
+      },
+      {
+       "pt": "**What you give up.** With documents, a mended title has to be found in every place where it stands. If one is missed, two pages say different things. (With tables, you give up the one look for each page.)"
+      }
+     ],
+     "p": "c",
+     "can": [
+      0,
+      2
+     ]
+    }
+   ],
+   "tag": "one page to show, one title to mend",
+   "keeps": "who has which copy"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "What the store gives",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it gives",
+         "o": [
+          "neither of the two",
+          "only 007",
+          "only 041",
+          "both 007 and 041"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "The store looks for a field with just this name. Read letter by letter."
+          },
+          {
+           "v": 2,
+           "say": "For how many seconds does the film run?"
+          },
+          {
+           "v": 0,
+           "say": "For how many seconds does the film run?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The document of card 041 has no field with the name that the app asks for.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The word that is the reason",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the word",
+         "a": [
+          "second",
+          "\"second\"",
+          "'second'"
+         ],
+         "d": "second",
+         "t": [
+          {
+           "v": "seconds",
+           "say": "The app asks for a field with this name. Which card does not have it?"
+          },
+          {
+           "v": "sound",
+           "say": "Cards with a sound had this field before, too. What did the app ask for?"
+          },
+          {
+           "v": "film",
+           "say": "This card was found. What about the other one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Does anybody notice",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "There is **no error message**, and a list that is one card short looks as good as any other.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "on this day",
+         "o": [
+          "yes, at once",
+          "hardly"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What does the screen show, and what would look wrong on it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Who has to check, and when",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The program** that writes the document, before it writes. (Or a rule that somebody gives to the store beforehand: these fields, of this kind, must be there.)"
+      }
+     ],
+     "p": "d",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "who types the documents",
+   "keeps": "two cards with a sound or a film",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 6,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The other helper’s table",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows",
+         "a": 8,
+         "t": [
+          {
+           "v": 4,
+           "say": "The rows: one card has more than one detail on its back."
+          },
+          {
+           "v": 12,
+           "say": "The rows: in which table do the titles stand?"
+          },
+          {
+           "v": 16,
+           "say": "The rows: the number and the title of a card need no row here."
+          },
+          {
+           "v": 9,
+           "say": "The rows: how many rows does the table print for the rules of the chapteh?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "empty cells",
+         "a": 0,
+         "t": [
+          {
+           "v": 24,
+           "say": "The empty ones: that was the wide table. For what does this table get a row?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Extra",
+         "cols": [
+          {
+           "id": "card_no",
+           "key": "pk fk"
+          },
+          {
+           "id": "what",
+           "key": "pk"
+          },
+          {
+           "id": "value",
+           "align": "left"
+          }
+         ],
+         "rows": [
+          [
+           "012",
+           "players",
+           "2"
+          ],
+          [
+           "012",
+           "rules",
+           "feet only, count aloud"
+          ],
+          [
+           "019",
+           "made_of",
+           "mosaic"
+          ],
+          [
+           "019",
+           "slides",
+           "2"
+          ],
+          [
+           "034",
+           "stops",
+           "1, 5, 9"
+          ],
+          [
+           "034",
+           "people",
+           "8"
+          ],
+          [
+           "041",
+           "sound",
+           "call of a myna"
+          ],
+          [
+           "041",
+           "seconds",
+           "12"
+          ]
+         ],
+         "more": false,
+         "size": 8,
+         "p": "table",
+         "cap": "The table Extra, whole"
+        }
+       ]
+      }
+     ],
+     "why": "Two details for each card. The titles stay in Card.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "What gets worse",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Every value is a text.** So 8 comes after 12, and nobody checks that a number is a number."
+      },
+      {
+       "pt": "**One back lies in several rows**, and they have to be collected before you can show it."
+      }
+     ],
+     "p": "b",
+     "rule": "One mark for each thing that gets worse. It counts as well that the two rules still stand in one cell.",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "one table for every kind of back",
+   "keeps": "the four backs"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Predict",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Who waits for which copy",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the copies",
+         "a": [
+          "107",
+          "112"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "103",
+            "107",
+            "112"
+           ],
+           "say": "Compare the last column with the clock of the question."
+          },
+          {
+           "v": [
+            "103"
+           ],
+           "say": "When does this promise end?"
+          },
+          {
+           "v": [
+            "107"
+           ],
+           "say": "There is one more. Compare the last column with the clock."
+          },
+          {
+           "v": [
+            "112"
+           ],
+           "say": "There is one more. Compare the last column with the clock."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The promise for copy 103 ended at 11:16.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "After the power cut",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the store about copy 107",
+         "o": [
+          "Ah Boy, until 11:25",
+          "that a promise has ended",
+          "nothing at all"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The store: where did this line lie when the power went?"
+          },
+          {
+           "v": 1,
+           "say": "The store: where would it know that from? Where did this line lie?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the disk about copy 107",
+         "o": [
+          "its card and its owner",
+          "its card, its owner and the promise",
+          "nothing at all"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The disk: in which table on the disk did the promise stand?"
+          },
+          {
+           "v": 2,
+           "say": "The disk: does a disk need power to keep what is on it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "RAM forgets everything when the power goes. On the disk, copy 107 is still an Ice ball (003) of the Auntie in Blk 23.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Promises, and the list of owners",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A promise** would have ended soon in any case, and it can be made again in a moment. **Who owns what** cannot be found out again once it is lost."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1,
+      2
+     ]
+    }
+   ],
+   "tag": "the time, and then a power cut",
+   "keeps": "three promises with an end"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 5,
+   "page": 6,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "One wish each",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "person 3 wants",
+         "a": [
+          "012",
+          "12"
+         ],
+         "d": "012",
+         "t": [
+          {
+           "v": "003",
+           "say": "Person 3: follow every arrow of this person. Does each of them end at somebody with this card?"
+          },
+          {
+           "v": "007",
+           "say": "Person 3: does this person have that card already?"
+          },
+          {
+           "v": "019",
+           "say": "Person 3: follow every arrow of this person. Does each of them end at somebody with this card?"
+          },
+          {
+           "v": "023",
+           "say": "Person 3: follow every arrow of this person. Does each of them end at somebody with this card?"
+          },
+          {
+           "v": "028",
+           "say": "Person 3: does this person have that card already?"
+          },
+          {
+           "v": "034",
+           "say": "Person 3: does this person have that card already?"
+          },
+          {
+           "v": "041",
+           "say": "Person 3: follow every arrow of this person. Does each of them end at somebody with this card?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "person 5 wants",
+         "a": [
+          "003",
+          "3"
+         ],
+         "d": "003",
+         "t": [
+          {
+           "v": "007",
+           "say": "Person 5: does this person have that card already?"
+          },
+          {
+           "v": "012",
+           "say": "Person 5: does this person have that card already?"
+          },
+          {
+           "v": "019",
+           "say": "Person 5: follow every arrow of this person. Does each of them end at somebody with this card?"
+          },
+          {
+           "v": "023",
+           "say": "Person 5: follow every arrow of this person. Does each of them end at somebody with this card?"
+          },
+          {
+           "v": "028",
+           "say": "Person 5: follow every arrow of this person. Does each of them end at somebody with this card?"
+          },
+          {
+           "v": "034",
+           "say": "Person 5: follow every arrow of this person. Does each of them end at somebody with this card?"
+          },
+          {
+           "v": "041",
+           "say": "Person 5: follow every arrow of this person. Does each of them end at somebody with this card?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Person 3: both 1 and 5 have 007 and 012, and person 3 has 007 already. Person 5: only 003 lies with both 2 and 4."
+    },
+    {
+     "say": "Two and two",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "person 1 can swap with",
+         "a": [
+          "2"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "2",
+            "3"
+           ],
+           "say": "Person 1: has the line to person 3 a head at both ends?"
+          },
+          {
+           "v": [
+            "3"
+           ],
+           "say": "Person 1: has the line to person 3 a head at both ends?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "person 2 can swap with",
+         "a": [
+          "1",
+          "5"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "1"
+           ],
+           "say": "Person 2: there is one more."
+          },
+          {
+           "v": [
+            "5"
+           ],
+           "say": "Person 2: there is one more."
+          },
+          {
+           "v": [
+            "1",
+            "3",
+            "5"
+           ],
+           "say": "Person 2: does the arrow to person 3 come back?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "person 4 can swap with",
+         "a": [
+          "5"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "1",
+            "3",
+            "5"
+           ],
+           "say": "Person 4: which of these arrows come back?"
+          },
+          {
+           "v": [
+            "1",
+            "5"
+           ],
+           "say": "Person 4: which of these arrows come back?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "pairs in all",
+         "a": 3,
+         "t": [
+          {
+           "v": 6,
+           "say": "The pairs: 1 with 2 is the same pair as 2 with 1."
+          },
+          {
+           "v": 8,
+           "say": "The pairs: that is the number of lines. Which of them have two heads?"
+          },
+          {
+           "v": 2,
+           "say": "The pairs: look for lines with a head at both ends."
+          },
+          {
+           "v": 4,
+           "say": "The pairs: look for lines with a head at both ends."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "network",
+       "items": [
+        {
+         "p": "net",
+         "nodes": {
+          "1": {
+           "at": [
+            0,
+            0
+           ],
+           "kind": "dot",
+           "in": "1",
+           "name": "Uncle, Blk 21",
+           "sub": "has 007, 012",
+           "side": "left"
+          },
+          "2": {
+           "at": [
+            100,
+            0
+           ],
+           "kind": "dot",
+           "in": "2",
+           "name": "Auntie, Blk 23",
+           "sub": "has 003, 019",
+           "side": "right"
+          },
+          "3": {
+           "at": [
+            50,
+            17
+           ],
+           "kind": "dot",
+           "in": "3",
+           "name": "Uncle, Blk 23",
+           "sub": "has 007, 028, 034",
+           "side": "below"
+          },
+          "4": {
+           "at": [
+            0,
+            34
+           ],
+           "kind": "dot",
+           "in": "4",
+           "name": "Kakak, Blk 21",
+           "sub": "has 003, 023, 041",
+           "side": "left"
+          },
+          "5": {
+           "at": [
+            100,
+            34
+           ],
+           "kind": "dot",
+           "in": "5",
+           "name": "Ah Boy, Blk 26",
+           "sub": "has 007, 012",
+           "side": "right"
+          }
+         },
+         "links": [
+          {
+           "a": "1",
+           "b": "2",
+           "arrow": "both",
+           "on": true
+          },
+          {
+           "a": "2",
+           "b": "3",
+           "arrow": "to"
+          },
+          {
+           "a": "2",
+           "b": "5",
+           "arrow": "both",
+           "on": true
+          },
+          {
+           "a": "3",
+           "b": "1",
+           "arrow": "to"
+          },
+          {
+           "a": "3",
+           "b": "5",
+           "arrow": "to"
+          },
+          {
+           "a": "4",
+           "b": "1",
+           "arrow": "to"
+          },
+          {
+           "a": "4",
+           "b": "3",
+           "arrow": "to"
+          },
+          {
+           "a": "4",
+           "b": "5",
+           "arrow": "both",
+           "on": true
+          }
+         ],
+         "cap": "The three pairs"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "A ring of three",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the ring, in the order of the sentence",
+         "a": [
+          "1",
+          "2",
+          "3"
+         ],
+         "or": [
+          [
+           "2",
+           "3",
+           "1"
+          ],
+          [
+           "2",
+           "3",
+           "5"
+          ],
+          [
+           "3",
+           "1",
+           "2"
+          ],
+          [
+           "3",
+           "5",
+           "2"
+          ],
+          [
+           "3",
+           "5",
+           "4"
+          ],
+          [
+           "4",
+           "3",
+           "5"
+          ],
+          [
+           "5",
+           "2",
+           "3"
+          ],
+          [
+           "5",
+           "4",
+           "3"
+          ]
+         ],
+         "d": "for example 1, 2, 3: 1 gets from 2, who gets from 3, who gets from 1",
+         "t": [
+          {
+           "v": [
+            "3",
+            "2",
+            "1"
+           ],
+           "say": "This ring runs against the arrows. An arrow goes to the person who has the card."
+          },
+          {
+           "v": [
+            "1",
+            "3",
+            "2"
+           ],
+           "say": "This ring runs against the arrows. An arrow goes to the person who has the card."
+          },
+          {
+           "v": [
+            "5",
+            "3",
+            "2"
+           ],
+           "say": "This ring runs against the arrows. An arrow goes to the person who has the card."
+          },
+          {
+           "v": [
+            "2",
+            "1",
+            "3"
+           ],
+           "say": "This ring runs against the arrows. An arrow goes to the person who has the card."
+          },
+          {
+           "v": [
+            "2",
+            "5",
+            "3"
+           ],
+           "say": "This ring runs against the arrows. An arrow goes to the person who has the card."
+          },
+          {
+           "v": [
+            "4",
+            "5",
+            "3"
+           ],
+           "say": "This ring runs against the arrows. An arrow goes to the person who has the card."
+          },
+          {
+           "v": [
+            "5",
+            "3",
+            "4"
+           ],
+           "say": "This ring runs against the arrows. An arrow goes to the person who has the card."
+          },
+          {
+           "v": [
+            "3",
+            "2",
+            "5"
+           ],
+           "say": "This ring runs against the arrows. An arrow goes to the person who has the card."
+          },
+          {
+           "v": [
+            "3",
+            "4",
+            "5"
+           ],
+           "say": "This ring runs against the arrows. An arrow goes to the person who has the card."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "network",
+       "items": [
+        {
+         "p": "net",
+         "nodes": {
+          "1": {
+           "at": [
+            0,
+            0
+           ],
+           "kind": "dot",
+           "in": "1",
+           "name": "Uncle, Blk 21",
+           "sub": "has 007, 012",
+           "side": "left"
+          },
+          "2": {
+           "at": [
+            100,
+            0
+           ],
+           "kind": "dot",
+           "in": "2",
+           "name": "Auntie, Blk 23",
+           "sub": "has 003, 019",
+           "side": "right"
+          },
+          "3": {
+           "at": [
+            50,
+            17
+           ],
+           "kind": "dot",
+           "in": "3",
+           "name": "Uncle, Blk 23",
+           "sub": "has 007, 028, 034",
+           "side": "below"
+          },
+          "4": {
+           "at": [
+            0,
+            34
+           ],
+           "kind": "dot",
+           "in": "4",
+           "name": "Kakak, Blk 21",
+           "sub": "has 003, 023, 041",
+           "side": "left"
+          },
+          "5": {
+           "at": [
+            100,
+            34
+           ],
+           "kind": "dot",
+           "in": "5",
+           "name": "Ah Boy, Blk 26",
+           "sub": "has 007, 012",
+           "side": "right"
+          }
+         },
+         "links": [
+          {
+           "a": "1",
+           "b": "2",
+           "arrow": "both",
+           "on": true
+          },
+          {
+           "a": "2",
+           "b": "3",
+           "arrow": "to",
+           "on": true
+          },
+          {
+           "a": "2",
+           "b": "5",
+           "arrow": "both"
+          },
+          {
+           "a": "3",
+           "b": "1",
+           "arrow": "to",
+           "on": true
+          },
+          {
+           "a": "3",
+           "b": "5",
+           "arrow": "to"
+          },
+          {
+           "a": "4",
+           "b": "1",
+           "arrow": "to"
+          },
+          {
+           "a": "4",
+           "b": "3",
+           "arrow": "to"
+          },
+          {
+           "a": "4",
+           "b": "5",
+           "arrow": "both"
+          }
+         ],
+         "cap": "The ring 1, 2, 3"
+        }
+       ]
+      }
+     ],
+     "why": "Right as well: 2, 3, 5 and 3, 5, 4. Each ring may begin with any of its three."
+    },
+    {
+     "say": "What does Paati want",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Several lists of wishes give the same arrows:** 007 alone, or 012 and 028. On each arrow, write **the number of the card**."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "backwards",
+   "keeps": "five people, 11 arrows"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 7,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Tables that are measured",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "tables",
+         "a": 4,
+         "t": [
+          {
+           "v": 1,
+           "say": "That is the one in your own square. Which squares does the app take as well?"
+          },
+          {
+           "v": 2,
+           "say": "Go round C3 once more, with the corners."
+          },
+          {
+           "v": 3,
+           "say": "Go round C3 once more, with the corners."
+          },
+          {
+           "v": 12,
+           "say": "Which squares does the app take first?"
+          },
+          {
+           "v": 9,
+           "say": "That is the number of the squares. How many dots lie in them?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Not only your own square",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The nearest table stands **in the next square**, B3. It is 50 metres away, and the one in C3 is 78 metres away."
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "B",
+        "C",
+        "D"
+       ],
+       "rows": [
+        [
+         "2",
+         "160 m",
+         "",
+         ""
+        ],
+        [
+         "3",
+         "50 m",
+         "78 m from you",
+         ""
+        ],
+        [
+         "4",
+         "",
+         "170 m",
+         ""
+        ]
+       ],
+       "cap": "The nine squares, and how far each table in them is"
+      }
+     ]
+    },
+    {
+     "say": "Why it still measures",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A table in the nine squares can still be **too far**: the one in C4 is 170 metres away."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "A whole city",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It still takes **nine squares** and measures what lies in them. How large the map is makes no difference."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "nine squares, not the whole map",
+   "keeps": "12 tables on one estate"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Translate",
+   "marks": 5,
+   "page": 7,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The missing arrows",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "new from B to",
+         "a": [
+          "C"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "A"
+           ],
+           "say": "From B: read the table downwards. Whom does the donor of B fit?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "new from C to",
+         "a": [
+          "E"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "A",
+            "E"
+           ],
+           "say": "From C: one of the two is drawn on the page already."
+          },
+          {
+           "v": [
+            "A"
+           ],
+           "say": "From C: this one is drawn on the page already."
+          },
+          {
+           "v": [
+            "B"
+           ],
+           "say": "From C: an arrow starts at the pair that gives."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "new from D to",
+         "a": [
+          "E"
+         ],
+         "set": true
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "new from E to",
+         "a": [
+          "B",
+          "D"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "B"
+           ],
+           "say": "From E: there is one more."
+          },
+          {
+           "v": [
+            "D"
+           ],
+           "say": "From E: there is one more."
+          },
+          {
+           "v": [
+            "C",
+            "D"
+           ],
+           "say": "From E: an arrow starts at the pair that gives."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "network",
+       "items": [
+        {
+         "p": "net",
+         "nodes": {
+          "A": {
+           "at": [
+            24,
+            0
+           ],
+           "kind": "dot",
+           "in": "A"
+          },
+          "B": {
+           "at": [
+            48,
+            16
+           ],
+           "kind": "dot",
+           "in": "B"
+          },
+          "C": {
+           "at": [
+            38,
+            36
+           ],
+           "kind": "dot",
+           "in": "C"
+          },
+          "E": {
+           "at": [
+            76,
+            30
+           ],
+           "kind": "dot",
+           "in": "E"
+          },
+          "D": {
+           "at": [
+            100,
+            30
+           ],
+           "kind": "dot",
+           "in": "D"
+          }
+         },
+         "links": [
+          {
+           "a": "A",
+           "b": "B",
+           "arrow": "to"
+          },
+          {
+           "a": "C",
+           "b": "A",
+           "arrow": "to"
+          },
+          {
+           "a": "B",
+           "b": "C",
+           "arrow": "to",
+           "on": true
+          },
+          {
+           "a": "C",
+           "b": "E",
+           "arrow": "to",
+           "on": true
+          },
+          {
+           "a": "D",
+           "b": "E",
+           "arrow": "to",
+           "on": true
+          },
+          {
+           "a": "E",
+           "b": "B",
+           "arrow": "to",
+           "on": true
+          },
+          {
+           "a": "E",
+           "b": "D",
+           "arrow": "to",
+           "on": true
+          }
+         ],
+         "cap": "All seven arrows"
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for the arrows from B, C and D, and one for the two from E."
+    },
+    {
+     "say": "The rings that help the most",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the rings",
+         "o": [
+          "A, B, C",
+          "B, C, E",
+          "A, B, C and D, E",
+          "A, B, C and B, C, E"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The rings: who is left over? Look at their arrows."
+          },
+          {
+           "v": 1,
+           "say": "The rings: who is left over? Look at their arrows."
+          },
+          {
+           "v": 3,
+           "say": "The rings: how often would the donor of B have to give?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "patients",
+         "a": 5,
+         "t": [
+          {
+           "v": 3,
+           "say": "The patients: who is left over? Look at their arrows."
+          },
+          {
+           "v": 2,
+           "say": "The patients: who is left over? Look at their arrows."
+          },
+          {
+           "v": 4,
+           "say": "The patients: count the pairs in your rings."
+          },
+          {
+           "v": 6,
+           "say": "The patients: no pair may be in two rings."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "All at the same time",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**So that nobody changes their mind** after their own patient has been helped. Each pair gives because it also gets."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "from a list to arrows",
+   "keeps": "who can help whom"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 6,
+   "page": 7,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The readings of this minute",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "they go to",
+         "o": [
+          "one machine",
+          "two or three",
+          "all ten"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "In which part of the order do the newest times stand?"
+          },
+          {
+           "v": 2,
+           "say": "In which part of the order do the newest times stand?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Why.** The newest times stand together, at the end of the order. So one machine has to write everything, and nine have nothing to do."
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "A better key",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the new key",
+         "o": [
+          "the time",
+          "the time, then the number",
+          "the number",
+          "the number, then the time"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The key: 3,000 readings have the same time."
+          },
+          {
+           "v": 1,
+           "say": "The key: that is the old one."
+          },
+          {
+           "v": 2,
+           "say": "The key: would the next reading of this escalator get a key of its own?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "they go to now",
+         "o": [
+          "one machine",
+          "two or three",
+          "all ten"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The machines: where do the rows of 0471 stand now, and where those of 2900?"
+          },
+          {
+           "v": 1,
+           "say": "The machines: where do the rows of 0471 stand now, and where those of 2900?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "`0471 / 2030-03-02 19:00:10`. Each machine has the rows of 300 escalators.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Two questions",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "quick is",
+         "o": [
+          "escalator 0471 in the last hour",
+          "all escalators at 19:00:10"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which rows stand side by side in the order of your key?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Why not the other.** Its 3,000 rows stand in 3,000 places, on all ten machines. The 3,600 readings of one escalator stand together."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1,
+      2
+     ]
+    }
+   ],
+   "tag": "the key of each row",
+   "keeps": "3,000 escalators, ten machines"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 5,
+   "page": 8,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Days of a machine",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "way 1",
+         "a": 2920,
+         "t": [
+          {
+           "v": 2912,
+           "say": "Way 1: the evening of the final is a day of the year, too."
+          },
+          {
+           "v": 8,
+           "say": "Way 1: the eight stand there for how long?"
+          },
+          {
+           "v": 365,
+           "say": "Way 1: that is one machine."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "way 2",
+         "a": 372,
+         "t": [
+          {
+           "v": 373,
+           "say": "Way 2: is the day of the final counted twice?"
+          },
+          {
+           "v": 365,
+           "say": "Way 2: one day takes more than one machine."
+          },
+          {
+           "v": 364,
+           "say": "Way 2: the day of the final is missing."
+          },
+          {
+           "v": 2912,
+           "say": "Way 2: on how many days does the club need eight?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "8 × 365 and 364 + 8."
+    },
+    {
+     "say": "Can, or cannot",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Updates.** The firm that runs the database does this.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "no updates any more",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Updates: who looks after the machines and the database now?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The addresses.** They are still the club’s data. The club says who gets in.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "no need to decide who may read",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The addresses: how should the firm know who is a helper of the club?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The list of dancers.** Every copy follows every change, so the list is gone from all of them. It takes a back-up from before.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the copies bring it back",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The list: what does a copy do when something is changed or deleted?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "rule": "One mark for each row: the tick and its reason."
+    }
+   ],
+   "tag": "who does the work, and what it costs",
+   "keeps": "one busy evening in a year"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 13,
+   "page": 8,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Jobs in a document store",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Each job keeps only the details that its kind of thing needs, so there are no empty cells."
+      },
+      {
+       "pt": "A new kind of thing brings its own fields, and no old job changes."
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The places",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the kind of store",
+         "o": [
+          "document store",
+          "key-value store",
+          "graph database",
+          "spatial database",
+          "column-family store"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The clients always ask the same: one thing, and where it is. What is the simplest store for that?"
+          },
+          {
+           "v": 2,
+           "say": "Does a client ask for a way with several steps?"
+          },
+          {
+           "v": 3,
+           "say": "Does a client ask what is near, or where one thing is?"
+          },
+          {
+           "v": 4,
+           "say": "Only the last place counts here, not every reading of a year."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The key** is the number of the job."
+      },
+      {
+       "pt": "**The value** is the last place, with the time."
+      }
+     ],
+     "p": "b",
+     "why": "In memory, so that it is quick.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "From Cebu to Oslo",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the way",
+         "a": [
+          "Cebu",
+          "Singapore",
+          "Dubai",
+          "Oslo"
+         ],
+         "or": [
+          [
+           "C",
+           "S",
+           "D",
+           "O"
+          ]
+         ],
+         "d": "Cebu, Singapore, Dubai, Oslo: three planes",
+         "t": [
+          {
+           "v": [
+            "Cebu",
+            "Hanoi",
+            "Singapore",
+            "Dubai",
+            "Oslo"
+           ],
+           "say": "That works, with four planes. Can you do without one of them?"
+          },
+          {
+           "v": [
+            "C",
+            "H",
+            "S",
+            "D",
+            "O"
+           ],
+           "say": "That works, with four planes. Can you do without one of them?"
+          },
+          {
+           "v": [
+            "Singapore",
+            "Dubai"
+           ],
+           "say": "Write the two ends as well."
+          },
+          {
+           "v": [
+            "S",
+            "D"
+           ],
+           "say": "Write the two ends as well."
+          },
+          {
+           "v": [
+            "Cebu",
+            "Singapore",
+            "Frankfurt",
+            "Oslo"
+           ],
+           "say": "Where do the planes from Frankfurt go?"
+          },
+          {
+           "v": [
+            "C",
+            "S",
+            "F",
+            "O"
+           ],
+           "say": "Where do the planes from Frankfurt go?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "A graph database follows the arrows from city to city."
+      },
+      {
+       "pt": "In tables, every plane on the way needs one more join, and nobody knows beforehand how many there are."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "network",
+       "items": [
+        {
+         "p": "net",
+         "nodes": {
+          "C": {
+           "at": [
+            0,
+            20
+           ],
+           "kind": "dot",
+           "in": "C",
+           "name": "Cebu"
+          },
+          "H": {
+           "at": [
+            30,
+            2
+           ],
+           "kind": "dot",
+           "in": "H",
+           "name": "Hanoi",
+           "side": "above"
+          },
+          "S": {
+           "at": [
+            58,
+            20
+           ],
+           "kind": "dot",
+           "in": "S",
+           "name": "Singapore"
+          },
+          "F": {
+           "at": [
+            92,
+            2
+           ],
+           "kind": "dot",
+           "in": "F",
+           "name": "Frankfurt",
+           "side": "above"
+          },
+          "D": {
+           "at": [
+            92,
+            24
+           ],
+           "kind": "dot",
+           "in": "D",
+           "name": "Dubai"
+          },
+          "O": {
+           "at": [
+            124,
+            24
+           ],
+           "kind": "dot",
+           "in": "O",
+           "name": "Oslo"
+          }
+         },
+         "links": [
+          {
+           "a": "C",
+           "b": "S",
+           "arrow": "to",
+           "on": true
+          },
+          {
+           "a": "C",
+           "b": "H",
+           "arrow": "to"
+          },
+          {
+           "a": "H",
+           "b": "S",
+           "arrow": "to"
+          },
+          {
+           "a": "S",
+           "b": "F",
+           "arrow": "both"
+          },
+          {
+           "a": "S",
+           "b": "D",
+           "arrow": "to",
+           "on": true
+          },
+          {
+           "a": "D",
+           "b": "O",
+           "arrow": "both",
+           "on": true
+          }
+         ],
+         "cap": "The way with the fewest planes"
+        }
+       ]
+      }
+     ],
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Invoices in the document store",
+     "m": 5,
+     "mk": [
+      {
+       "pt": "**For.** One system less to look after and to learn."
+      },
+      {
+       "pt": "**For.** An invoice and its lines are read together, and they can be one document."
+      },
+      {
+       "pt": "**Against.** A payment changes several things at once, all of them or none. Tables do this with a transaction."
+      },
+      {
+       "pt": "**Against.** Nothing in the store checks that a payment belongs to an invoice, or that an amount is a number."
+      },
+      {
+       "pt": "**Against.** For every new question about the money, such as who still has to pay, SQL is short, and it adds up over all rows."
+      },
+      {
+       "pt": "**The end.** For example: invoices all have the same fields, and they have to be right. So they stay in tables, and only the jobs move."
+      }
+     ],
+     "p": "d",
+     "rule": "One mark for each point with its reason, at most three from one side. The last mark is for an end that follows from both sides, whichever way it goes.",
+     "can": [
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 9,
+   "parts": [
+    {
+     "say": "What is promised to me",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Why it cannot.** The store finds a value by its key only, and Ah Boy stands in the value."
+      },
+      {
+       "pt": "**What is missing.** A second pair: the person is the key, and the copies promised to them are the value. Every promise is now written twice and ended twice."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 4,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 9,
+   "parts": [
+    {
+     "say": "A canal in between",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What it measured.** The straight line between two points.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "it measured",
+         "o": [
+          "the way on foot",
+          "the straight line",
+          "the way over the next bridge"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The store knows two points here, you and the table. What does it know of the ground between them?"
+          },
+          {
+           "v": 2,
+           "say": "The store knows two points here, you and the table. What does it know of the ground between them?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What it would have to know.** The ways: paths and bridges, each with its length. Those are points and lines between them, so **a graph database** fits."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Compare",
+   "marks": 3,
+   "page": 9,
+   "parts": [
+    {
+     "say": "Ten machines, bought or rented",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "ten of our own, a year",
+         "a": 3650,
+         "t": [
+          {
+           "v": 365,
+           "say": "Our own: that is one machine."
+          },
+          {
+           "v": 3640,
+           "say": "Our own: a year has 365 days."
+          },
+          {
+           "v": 10,
+           "say": "Our own: that is one day."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "ten rented ones, a year",
+         "a": 10950,
+         "t": [
+          {
+           "v": 1095,
+           "say": "The rented ones: that is one machine."
+          },
+          {
+           "v": 30,
+           "say": "The rented ones: that is one day."
+          },
+          {
+           "v": 3650,
+           "say": "The rented ones: each of them costs three times as much."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Why not here.** The escalators never rest, so there is no quiet time in which a machine is given back."
+      },
+      {
+       "pt": "**A reason to rent.** One of these: updates and repairs are done by others, copies lie in several places, or more machines can be had within a day."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 9,
+   "parts": [
+    {
+     "say": "Forget SQL",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The name.** Not only SQL."
+      },
+      {
+       "pt": "**Still useful.** One of these: invoices and payments stay in tables, or some of the stores take a language that is much like SQL."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "NoSQL is quicker than SQL.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Each store is quick at the question that it was made for, and slow or helpless at others."
+    }
+   ]
+  },
+  {
+   "say": "Without a schema there is nothing to plan.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "You plan which fields a document has, and which question will come most often. Nobody else checks it."
+    }
+   ]
+  },
+  {
+   "say": "In the cloud, the firm there is responsible.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The firm looks after the machines. What is in the tables, and who may see it, is still yours to answer for."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B4.1.6",
+   "label": "Blk 6 #03-06 · Hash tables",
+   "marks": 1,
+   "page": 9,
+   "parts": [
+    {
+     "say": "40 million keys",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It works out **the place from the key**, with a hash function. So it need not look at the others."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A1.1.4",
+   "label": "Blk 1 #01-04 · Primary memory",
+   "marks": 1,
+   "page": 9,
+   "parts": [
+    {
+     "say": "When the power goes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "these two forget",
+         "a": [
+          "RAM",
+          "cache"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "RAM",
+            "ROM"
+           ],
+           "say": "The program that starts a computer is there again every morning. Where does it lie?"
+          },
+          {
+           "v": [
+            "RAM",
+            "SSD"
+           ],
+           "say": "Your photographs are still there after a power cut. Where do they lie?"
+          },
+          {
+           "v": [
+            "RAM"
+           ],
+           "say": "There is one more, and it is even nearer to the CPU."
+          },
+          {
+           "v": [
+            "cache"
+           ],
+           "say": "There is one more, and it is much larger."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A3.3.2",
+   "label": "#03-02 · SQL queries",
+   "marks": 1,
+   "page": 9,
+   "parts": [
+    {
+     "say": "Copy and Card",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "`JOIN Card ON Copy.card_no = Card.card_no`. The two sides of the `=` may change places."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

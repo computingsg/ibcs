@@ -528,9 +528,11 @@
   // (the set of a whole block is done last, so it leads to the next home, also when it stands for Level 1)
   let on = if home != none and not whole { home.levels.at(level, default: none) }
   let down = if on != none { flat-list.find(x => section-of(x) == on) }
+  // where the review of the whole block stands first, as in Blk 3, the set of the last level leads back to it
+  let review = if on == none and not whole and home != none { home.levels.find(whole-set) }
   let along = homes.at(home-place(block-id) + 1, default: none)
-  let next-word = if down != none { [DOWN TO LEVEL #(level + 1)] } else if along == none { [THE LAST STOP] } else if at-play(along) { [NEXT ALONG] } else { [NEXT BLOCK ALONG] }
-  let next-stop = if down != none [#miniplate(number-of(down.code)) #h(3pt) #text(weight: 700, down.title)#if down.hl [ #h(2pt) #hl-tag]] else if along != none [#miniplate(tile-of(along)) #h(3pt) #text(weight: 700, if at-play(along) { places.playground.title } else { block-of(along).title })]
+  let next-word = if down != none { [DOWN TO LEVEL #(level + 1)] } else if review != none { [LAST OF ALL] } else if along == none { [THE LAST STOP] } else if at-play(along) { [NEXT ALONG] } else { [NEXT BLOCK ALONG] }
+  let next-stop = if down != none [#miniplate(number-of(down.code)) #h(3pt) #text(weight: 700, down.title)#if down.hl [ #h(2pt) #hl-tag]] else if review != none [#miniplate(number-of(review)) #h(3pt) #text(weight: 700)[The whole block]] else if along != none [#miniplate(tile-of(along)) #h(3pt) #text(weight: 700, if at-play(along) { places.playground.title } else { block-of(along).title })]
   let next-floor(body, slim: false) = block(width: 100%, above: if slim { 0.3em } else { 0.8em }, fill: pale, radius: 3pt, inset: (x: 9pt, y: if slim { 2.6pt } else { 5pt }))[#cond(next-word, weight: 700, size: 7.4pt, fill: soft-ink, track: 0.1em) #h(5pt) #next-stop#if body != [] [ #h(1fr) #text(size: 9pt, body)]]
 
   // ---------- the key plan of the set, with its whole level on the same page ----------

@@ -1,0 +1,906 @@
+{
+ "noon": {
+  "copy": {
+   "name": "Copy",
+   "cols": [
+    "_copy_id",
+    "card_no*",
+    "owner*",
+    "state"
+   ],
+   "rows": [
+    [
+     101,
+     "007",
+     1,
+     "good"
+    ],
+    [
+     102,
+     "007",
+     1,
+     "worn"
+    ],
+    [
+     103,
+     "007",
+     3,
+     "new"
+    ],
+    [
+     104,
+     "012",
+     1,
+     "good"
+    ],
+    [
+     105,
+     "019",
+     2,
+     "new"
+    ],
+    [
+     106,
+     "003",
+     2,
+     "good"
+    ],
+    [
+     107,
+     "003",
+     2,
+     "new"
+    ],
+    [
+     108,
+     "023",
+     4,
+     "good"
+    ],
+    [
+     109,
+     "041",
+     4,
+     "new"
+    ],
+    [
+     110,
+     "028",
+     3,
+     "good"
+    ],
+    [
+     111,
+     "012",
+     5,
+     "worn"
+    ],
+    [
+     112,
+     "007",
+     5,
+     "good"
+    ],
+    [
+     113,
+     "034",
+     3,
+     "new"
+    ],
+    [
+     114,
+     "003",
+     4,
+     "worn"
+    ]
+   ],
+   "size": 7.6,
+   "row": 3.5
+  },
+  "card": {
+   "name": "Card",
+   "sub": "2 of 4 columns",
+   "cols": [
+    "_card_no",
+    "title"
+   ],
+   "rows": [
+    [
+     "003",
+     "Ice ball"
+    ],
+    [
+     "007",
+     "House gecko"
+    ],
+    [
+     "012",
+     "Chapteh"
+    ],
+    [
+     "019",
+     "Dragon playground"
+    ],
+    [
+     "023",
+     "Five stones"
+    ],
+    [
+     "028",
+     "Rice dumpling"
+    ],
+    [
+     "034",
+     "Lift that skips floors"
+    ],
+    [
+     "041",
+     "Myna with a chip"
+    ]
+   ],
+   "size": 7.6,
+   "row": 3.5
+  },
+  "collector": {
+   "name": "Collector",
+   "cols": [
+    "_collector_id",
+    "called",
+    "block"
+   ],
+   "rows": [
+    [
+     1,
+     "Uncle",
+     "21"
+    ],
+    [
+     2,
+     "Auntie",
+     "23"
+    ],
+    [
+     3,
+     "Uncle",
+     "23"
+    ],
+    [
+     4,
+     "Kakak",
+     "21"
+    ],
+    [
+     5,
+     "Ah Boy",
+     "26"
+    ],
+    [
+     6,
+     "Paati",
+     "26"
+    ]
+   ],
+   "size": 7.6,
+   "row": 3.5
+  },
+  "want": {
+   "name": "Want",
+   "cols": [
+    "_collector_id*",
+    "_card_no*"
+   ],
+   "rows": [
+    [
+     1,
+     "019"
+    ],
+    [
+     2,
+     "007"
+    ],
+    [
+     3,
+     "012"
+    ],
+    [
+     4,
+     "007"
+    ],
+    [
+     5,
+     "003"
+    ],
+    [
+     6,
+     "007"
+    ],
+    [
+     6,
+     "012"
+    ]
+   ],
+   "size": 7.6,
+   "row": 3.5
+  }
+ },
+ "steps": [
+  {
+   "word": "look",
+   "sql": [
+    "SELECT *",
+    "FROM Copy",
+    "WHERE copy_id = 110;"
+   ],
+   "says": "110, 028, 3, good"
+  },
+  {
+   "word": "change",
+   "sql": [
+    "UPDATE Copy",
+    "SET owner = 6",
+    "WHERE copy_id = 110;"
+   ],
+   "says": "1 row changed"
+  },
+  {
+   "word": "look again",
+   "sql": [
+    "SELECT *",
+    "FROM Copy",
+    "WHERE copy_id = 110;"
+   ],
+   "says": "110, 028, 6, good"
+  }
+ ],
+ "everybody": 14,
+ "moved": {
+  "name": "Copy",
+  "sub": "after the change",
+  "cols": [
+   "_copy_id",
+   "card_no*",
+   "owner*",
+   "state"
+  ],
+  "rows": [
+   [
+    108,
+    "023",
+    4,
+    "good"
+   ],
+   [
+    109,
+    "041",
+    4,
+    "new"
+   ],
+   [
+    110,
+    "028",
+    6,
+    "good"
+   ],
+   [
+    111,
+    "012",
+    5,
+    "worn"
+   ],
+   [
+    112,
+    "007",
+    5,
+    "good"
+   ]
+  ],
+  "on": [
+   "r3"
+  ],
+  "mark": [
+   "r3c3"
+  ],
+  "size": 7.6,
+  "row": 4.1
+ },
+ "more": [
+  "INSERT INTO Want VALUES (6, '019');"
+ ],
+ "less": [
+  "DELETE FROM Want",
+  "WHERE collector_id = 5",
+  "  AND card_no = '003';"
+ ],
+ "want": {
+  "name": "Want",
+  "sub": "after both",
+  "cols": [
+   "_collector_id*",
+   "_card_no*"
+  ],
+  "rows": [
+   [
+    1,
+    "019"
+   ],
+   [
+    2,
+    "007"
+   ],
+   [
+    3,
+    "012"
+   ],
+   [
+    4,
+    "007"
+   ],
+   [
+    5,
+    "003"
+   ],
+   [
+    6,
+    "007"
+   ],
+   [
+    6,
+    "012"
+   ],
+   [
+    6,
+    "019"
+   ]
+  ],
+  "new": [
+   "r8"
+  ],
+  "gone": [
+   "r5"
+  ],
+  "size": 7.6,
+  "row": 4.1
+ },
+ "one": {
+  "a": [
+   "UPDATE Copy",
+   "SET state = 'worn'",
+   "WHERE card_no = '003';"
+  ],
+  "b": [
+   "DELETE FROM Want",
+   "WHERE card_no = '007';"
+  ],
+  "c": [
+   "DELETE FROM Want",
+   "WHERE collector_id = 3",
+   "  AND card_no = '007';"
+  ]
+ },
+ "move": [
+  "UPDATE Collector",
+  "SET block = '28'",
+  "WHERE called = 'Uncle';"
+ ],
+ "looks": [
+  {
+   "what": "Kakak’s copies all got wet",
+   "table": "Copy",
+   "where": "owner = 4",
+   "should": 3
+  },
+  {
+   "what": "the new Ice ball is worn now",
+   "table": "Copy",
+   "where": "card_no = '003'",
+   "should": 1
+  },
+  {
+   "what": "Paati wants no Chapteh now",
+   "table": "Want",
+   "where": "collector_id = 6",
+   "should": 1
+  },
+  {
+   "what": "copy 113 has got a fold",
+   "table": "Copy",
+   "where": "copy_id = 131",
+   "should": 1
+  }
+ ],
+ "again": [
+  "UPDATE Card",
+  "SET print_run = print_run + 40",
+  "WHERE print_run < 200;"
+ ],
+ "runs": {
+  "name": "print_run",
+  "cols": [
+   {
+    "id": "card_no"
+   },
+   {
+    "id": "at noon"
+   },
+   {
+    "id": "sent once"
+   },
+   {
+    "id": "sent twice"
+   }
+  ],
+  "rows": [
+   [
+    "019",
+    40,
+    null,
+    null
+   ],
+   [
+    "028",
+    120,
+    null,
+    null
+   ],
+   [
+    "034",
+    40,
+    null,
+    null
+   ],
+   [
+    "041",
+    120,
+    null,
+    null
+   ]
+  ],
+  "ask": [
+   "c3",
+   "c4"
+  ],
+  "keys": false,
+  "size": 8
+ },
+ "pair": [
+  {
+   "name": "Copy",
+   "sub": "before",
+   "cols": [
+    "_copy_id",
+    "card_no*",
+    "owner*",
+    "state"
+   ],
+   "rows": [
+    [
+     104,
+     "012",
+     1,
+     "good"
+    ],
+    [
+     108,
+     "023",
+     4,
+     "good"
+    ],
+    [
+     111,
+     "012",
+     5,
+     "worn"
+    ],
+    [
+     112,
+     "007",
+     5,
+     "good"
+    ]
+   ],
+   "size": 8
+  },
+  {
+   "name": "Copy",
+   "sub": "after",
+   "cols": [
+    "_copy_id",
+    "card_no*",
+    "owner*",
+    "state"
+   ],
+   "rows": [
+    [
+     104,
+     "012",
+     3,
+     "good"
+    ],
+    [
+     108,
+     "023",
+     4,
+     "worn"
+    ],
+    [
+     112,
+     "007",
+     5,
+     "good"
+    ],
+    [
+     127,
+     "041",
+     5,
+     "new"
+    ]
+   ],
+   "size": 8
+  }
+ ],
+ "leave": {
+  "P": "UPDATE Copy SET owner = 6 WHERE owner = 5;",
+  "Q": "DELETE FROM Want WHERE collector_id = 5;",
+  "R": "DELETE FROM Collector WHERE collector_id = 5;"
+ },
+ "orders": [
+  "PQR",
+  "QPR",
+  "RPQ",
+  "PRQ"
+ ],
+ "make": [
+  "CREATE INDEX by_card",
+  "ON Copy (card_no);"
+ ],
+ "index": {
+  "left": {
+   "name": "by_card",
+   "cols": [
+    {
+     "id": "card_no"
+    },
+    {
+     "id": "copy"
+    }
+   ],
+   "rows": [
+    [
+     "003",
+     106
+    ],
+    [
+     "007",
+     101
+    ],
+    [
+     "007",
+     102
+    ],
+    [
+     "007",
+     103
+    ],
+    [
+     "012",
+     104
+    ],
+    [
+     "019",
+     105
+    ]
+   ],
+   "size": 7.6,
+   "row": 3.6
+  },
+  "right": {
+   "name": "Copy",
+   "sub": "6 of 14 rows",
+   "cols": [
+    "_copy_id",
+    "card_no*",
+    "owner*",
+    "state"
+   ],
+   "rows": [
+    [
+     101,
+     "007",
+     1,
+     "good"
+    ],
+    [
+     102,
+     "007",
+     1,
+     "worn"
+    ],
+    [
+     103,
+     "007",
+     3,
+     "new"
+    ],
+    [
+     104,
+     "012",
+     1,
+     "good"
+    ],
+    [
+     105,
+     "019",
+     2,
+     "new"
+    ],
+    [
+     106,
+     "003",
+     2,
+     "good"
+    ]
+   ],
+   "size": 7.6,
+   "row": 3.6
+  },
+  "on": [
+   "copy",
+   "copy_id"
+  ],
+  "lines": true,
+  "gap": 26
+ },
+ "halving": {
+  "rows": 1000,
+  "looks": 10
+ },
+ "toy": {
+  "name": "Toy",
+  "cols": [
+   "_toy_no",
+   "name",
+   {
+    "id": "price",
+    "align": "right"
+   },
+   "currency"
+  ],
+  "rows": [
+   [
+    1,
+    "kite",
+    "19.56",
+    "BGN"
+   ],
+   [
+    2,
+    "wooden train",
+    "58.67",
+    "BGN"
+   ],
+   [
+    3,
+    "spinning top",
+    "4.50",
+    "EUR"
+   ]
+  ],
+  "size": 8,
+  "row": 4.4
+ },
+ "by_height": {
+  "name": "by_height",
+  "sub": "now",
+  "cols": [
+   {
+    "id": "height"
+   },
+   {
+    "id": "flower"
+   }
+  ],
+  "rows": [
+   [
+    168,
+    2
+   ],
+   [
+    195,
+    4
+   ],
+   [
+    212,
+    1
+   ],
+   [
+    240,
+    3
+   ]
+  ],
+  "size": 7.6,
+  "row": 4.4
+ },
+ "comes": [
+  "INSERT INTO Flower VALUES (5, 'clinic', 201);",
+  "UPDATE Flower SET height = 250 WHERE flower_no = 2;",
+  "UPDATE Flower SET grower = 'old bakery'\nWHERE flower_no = 2;",
+  "SELECT grower FROM Flower WHERE height > 200;"
+ ],
+ "to_write": {
+  "name": "by_height",
+  "sub": "then",
+  "cols": [
+   {
+    "id": "height"
+   },
+   {
+    "id": "flower"
+   }
+  ],
+  "rows": [
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ]
+  ],
+  "ask": [
+   "rows"
+  ],
+  "size": 7.6,
+  "write": 5.8
+ },
+ "day": {
+  "indexes": 3,
+  "rows": [
+   [
+    "a service for flashes of lightning",
+    60000,
+    50
+   ],
+   [
+    "a page about the names of streets",
+    2,
+    30000
+   ]
+  ]
+ },
+ "rename": [
+  "UPDATE Name",
+  "SET name = 'Krathon'",
+  "WHERE name_no = 27;"
+ ],
+ "name": {
+  "name": "Name",
+  "sub": "1 of 140 rows",
+  "cols": [
+   "_name_no",
+   "name"
+  ],
+  "rows": [
+   [
+    27,
+    "Mangkhut"
+   ]
+  ],
+  "size": 8
+ },
+ "storm": {
+  "name": "Storm",
+  "sub": "2 of many rows",
+  "cols": [
+   "_storm_id",
+   "year",
+   "name_no*"
+  ],
+  "rows": [
+   [
+    1,
+    2013,
+    27
+   ],
+   [
+    2,
+    2018,
+    27
+   ]
+  ],
+  "size": 8
+ },
+ "ground": {
+  "name": "Playground",
+  "cols": [
+   "_ground_no",
+   "place",
+   "is_open"
+  ],
+  "rows": [
+   [
+    1,
+    "river park",
+    "yes"
+   ],
+   [
+    2,
+    "old harbour",
+    "yes"
+   ],
+   [
+    3,
+    "school lane",
+    "no"
+   ],
+   [
+    4,
+    "market square",
+    "yes"
+   ]
+  ],
+  "size": 7.6,
+  "row": 4.2
+ },
+ "inspection": {
+  "name": "Inspection",
+  "cols": [
+   "_inspection_id",
+   "ground_no*",
+   "day",
+   "result"
+  ],
+  "rows": [
+   [
+    501,
+    1,
+    "2026-12-01",
+    "pass"
+   ],
+   [
+    502,
+    2,
+    "2026-12-01",
+    "pass"
+   ],
+   [
+    503,
+    3,
+    "2026-12-02",
+    "repair"
+   ],
+   [
+    504,
+    4,
+    "2026-12-03",
+    "pass"
+   ],
+   [
+    505,
+    2,
+    "2026-12-08",
+    "repair"
+   ]
+  ],
+  "size": 7.6,
+  "row": 4.2
+ },
+ "night": {
+  "rows": 600000,
+  "indexes": 4,
+  "ms": 0.2,
+  "build": 1
+ }
+}

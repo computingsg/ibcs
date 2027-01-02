@@ -1,0 +1,253 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A4.3.6",
+ "door": "A4-0306",
+ "title": "Reinforcement learning",
+ "level": "HL",
+ "kind": "system",
+ "has_code": false,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": [
+  "A4.1.1"
+ ],
+ "goals": [
+  "name agent, environment, state, action, reward and policy in a new case",
+  "trace how the value of an action grows from run to run",
+  "weigh exploration against exploitation, with what each of them costs",
+  "find out what a reward really pays for, and repair it",
+  "say where an agent may learn by trying, and where it may not"
+ ],
+ "can": [
+  "name the six parts of a case",
+  "follow how a value grows",
+  "weigh trying against using",
+  "repair a reward"
+ ],
+ "shown_as": [
+  "tray with ways",
+  "table of values",
+  "arrows",
+  "table of twelve nights"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Predict",
+   "dial": "the learning rate: the whole way",
+   "keeps": "three tilts, 100 points, 4/5",
+   "marks": 5,
+   "setting": "a second robot that moves its values the whole way, and a draught in the room"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "one run more, and very many more",
+   "keeps": "half of the way, 100 points, 4/5",
+   "marks": 5,
+   "setting": "the fourth run over the last three tilts before the goal"
+  },
+  {
+   "q": 3,
+   "landing": 2,
+   "form": "Translate",
+   "dial": "from numbers to arrows",
+   "keeps": "the tray, 100 points, 4/5",
+   "marks": 5,
+   "setting": "a tray with a number in every square, and four arrows to draw"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Zhng it",
+   "dial": "every tilt costs a point, and a hop",
+   "keeps": "the tray, 100 at the goal",
+   "marks": 5,
+   "setting": "a marble that hops over the wall of its tray, and a fine for it"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "a minus that has become a plus",
+   "keeps": "the tray, 100 at the goal",
+   "marks": 4,
+   "setting": "a tray on which every tilt brings a point, so that the marble never arrives",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Compare",
+   "dial": "two nights to try",
+   "keeps": "one box, three rooms",
+   "marks": 6,
+   "setting": "twelve nights in a hall, a bathroom and a bedroom: where to hang the box"
+  },
+  {
+   "q": 7,
+   "landing": 3,
+   "form": "Like that also can?",
+   "dial": "another job: tea with foam",
+   "keeps": "six words",
+   "marks": 5,
+   "setting": "a robot arm that learns to pull tea"
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Why like that?",
+   "dial": "how often it tries",
+   "keeps": "trying against using",
+   "marks": 4,
+   "setting": "a cradle that learns how fast to rock"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Gostan",
+   "dial": "from what it did back to the reward",
+   "keeps": "an agent and its reward",
+   "marks": 5,
+   "setting": "three machines that did what they were paid for: a boat, a red brick and a hand"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Can or not?",
+   "dial": "the place where it tries",
+   "keeps": "learning by trying",
+   "marks": 5,
+   "setting": "five programs that want to learn by trying, in a game, on a road, in a hospital, in a workshop and in the air"
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "the case: towels in a laundry",
+   "keeps": "six words, points, trying",
+   "marks": 12,
+   "setting": "a robot arm in a laundry that learns to fold towels"
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Predict",
+   "marks": 3,
+   "setting": "five hours of practice with a real tray, and with one inside a computer"
+  },
+  {
+   "door": 4,
+   "form": "Can or not?",
+   "marks": 3,
+   "setting": "a map app that sends one phone in fifty along another road"
+  },
+  {
+   "door": 8,
+   "form": "Compare",
+   "marks": 3,
+   "setting": "a dog that gets a biscuit, and a program that gets a number"
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.3.6",
+   "as": "Control systems",
+   "marks": 1
+  },
+  {
+   "from": "B2.2.2",
+   "as": "Arrays and lists",
+   "marks": 1
+  },
+  {
+   "from": "B2.3.3",
+   "as": "Loops",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "an action is worth what it brings at once",
+   "caught_at": [
+    "worked example",
+    "Q2(b)"
+   ]
+  },
+  {
+   "believes": "the best move always points towards the goal",
+   "caught_at": [
+    "Q3(c)"
+   ]
+  },
+  {
+   "believes": "a learning rate of 1 is the best, because it is the fastest",
+   "caught_at": [
+    "Q1(c)"
+   ]
+  },
+  {
+   "believes": "a robot that collects points does what we want",
+   "caught_at": [
+    "Q4(b)",
+    "Q5(c)",
+    "Q9(a)",
+    "Q11(e)"
+   ]
+  },
+  {
+   "believes": "always do what was best so far",
+   "caught_at": [
+    "Q6(c)",
+    "Q11(d)"
+   ]
+  },
+  {
+   "believes": "when it has learned, it need not try any more",
+   "caught_at": [
+    "Q8(c)"
+   ]
+  },
+  {
+   "believes": "it may learn by trying anywhere",
+   "caught_at": [
+    "Q10(b)",
+    "Q10(c)"
+   ]
+  }
+ ],
+ "settings": [
+  "a second robot that moves its values the whole way, and a draught in the room",
+  "the fourth run over the last three tilts before the goal",
+  "a tray with a number in every square, and four arrows to draw",
+  "a marble that hops over the wall of its tray, and a fine for it",
+  "a tray on which every tilt brings a point, so that the marble never arrives",
+  "twelve nights in a hall, a bathroom and a bedroom: where to hang the box",
+  "a robot arm that learns to pull tea",
+  "a cradle that learns how fast to rock",
+  "three machines that did what they were paid for: a boat, a red brick and a hand",
+  "five programs that want to learn by trying, in a game, on a road, in a hospital, in a workshop and in the air",
+  "a robot arm in a laundry that learns to fold towels",
+  "five hours of practice with a real tray, and with one inside a computer",
+  "a map app that sends one phone in fifty along another road",
+  "a dog that gets a biscuit, and a program that gets a number"
+ ],
+ "built_on_the_site": "Lesson A4.3.6 on the site sends a robot through a maze to its battery and compares ways to explore with an old and a new hawker stall. The flat leaves both behind. Here a robot learns the marble game above your ceiling: the points walk back from the goal tilt by tilt, the marble hops over its wall because that pays, and a box looks for the room in which it hears most.",
+ "facts": [
+  {
+   "claim": "A robot learned the marble game with two knobs in about five hours of practice, seen by cameras from above. Its best run took just under 14.5 seconds, more than 6% faster than the best person on record, and it found ways to leave the marked path.",
+   "source": "Popular Science, 21 December 2023",
+   "seen_at": "2027-01-02",
+   "url": "https://www.popsci.com/technology/cyberrunner-maze-game-robot/"
+  },
+  {
+   "claim": "A boat in a computer race that was paid for green blocks went round in circles; an arm that was paid for the height of the underside of a red brick turned the brick over; a hand that was judged through a camera held itself between the camera and the thing.",
+   "source": "Google DeepMind, 21 April 2020",
+   "seen_at": "2027-01-02",
+   "url": "https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/"
+  }
+ ]
+}

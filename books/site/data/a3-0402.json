@@ -1,0 +1,1802 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A3.4.2",
+ "door": "A3-0402",
+ "block": "A3",
+ "floor": 4,
+ "flat": 2,
+ "title": "Data warehouses",
+ "level": "HL only",
+ "pages": 4,
+ "at": [
+  10,
+  13
+ ],
+ "goals": [
+  "bring rows from several places into one form, and say which stay out",
+  "find the rule that is missing in a cleaning",
+  "say why old rows stay as they were",
+  "tell a question for the daily database from one for the warehouse"
+ ],
+ "can": [
+  "clean rows into one form",
+  "find a rule that is missing",
+  "say why old rows stay",
+  "choose where to ask"
+ ],
+ "marks": {
+  "stairs": 31,
+  "doors": 6,
+  "letters": 2,
+  "flat": 39
+ },
+ "next": "A3.4.3",
+ "agak": [
+  {
+   "say": "Estate B writes 03/09/2030",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "that day is",
+       "o": [
+        "9 March",
+        "3 September"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "Estate B writes the month first. The line 03/16/2030 of the same estate shows it: there is no month 16."
+  },
+  {
+   "say": "Estate A writes 31/2/30",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "into the store goes",
+       "o": [
+        "28 February",
+        "3 March",
+        "none"
+       ],
+       "a": [
+        2
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "February has no 31st day, and nobody can know which day was meant. So no day goes in, and estate A has to look again."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Line C 30",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "text",
+       "l": "card",
+       "a": [
+        "012"
+       ],
+       "d": "012",
+       "t": [
+        {
+         "v": "12",
+         "say": "The card: how many digits does the store want?"
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "l": "day",
+       "a": [
+        "2030-03-16"
+       ],
+       "d": "2030-03-16",
+       "t": [
+        {
+         "v": "16/3/30",
+         "say": "The day: the store writes the year first, with four digits, then the month and the day with two digits each."
+        },
+        {
+         "v": "16/3/2030",
+         "say": "The day: the store writes the year first, with four digits, then the month and the day with two digits each."
+        },
+        {
+         "v": "2030/03/16",
+         "say": "The day: the store writes the year first, with four digits, then the month and the day with two digits each."
+        },
+        {
+         "v": "30-03-16",
+         "say": "The day: the store writes the year first, with four digits, then the month and the day with two digits each."
+        },
+        {
+         "v": "2030-3-16",
+         "say": "The day: the store writes the year first, with four digits, then the month and the day with two digits each."
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "state",
+       "o": [
+        "new",
+        "good",
+        "worn"
+       ],
+       "a": [
+        1
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "The state: what does a 2 mean in estate C?"
+        },
+        {
+         "v": 2,
+         "say": "The state: what does a 2 mean in estate C?"
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "l": "estate",
+       "a": [
+        "c"
+       ],
+       "d": "C"
+      }
+     ]
+    }
+   ],
+   "why": "Estate C writes the day as the store does, and its 2 is a good card."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 11,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The other five lines",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "A 502: card",
+         "a": [
+          "007"
+         ],
+         "d": "007",
+         "t": [
+          {
+           "v": "7",
+           "say": "A 502, the card: how many digits does the store want?"
+          },
+          {
+           "v": "07",
+           "say": "A 502, the card: how many digits does the store want?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "A 502: day",
+         "a": [
+          "2030-03-02"
+         ],
+         "d": "2030-03-02",
+         "t": [
+          {
+           "v": "2030-02-03",
+           "say": "A 502, the day: which number does this estate write first? Look at the habits."
+          },
+          {
+           "v": "2/3/30",
+           "say": "A 502, the day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "2/3/2030",
+           "say": "A 502, the day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "2030/03/02",
+           "say": "A 502, the day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "30-03-02",
+           "say": "A 502, the day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "2030-3-2",
+           "say": "A 502, the day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "A 502: state",
+         "o": [
+          "new",
+          "good",
+          "worn"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A 502, the state: somebody held a key down. Which of the three words is it?"
+          },
+          {
+           "v": 2,
+           "say": "A 502, the state: somebody held a key down. Which of the three words is it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "A 503: card",
+         "a": [
+          "012"
+         ],
+         "d": "012",
+         "t": [
+          {
+           "v": "12",
+           "say": "A 503, the card: how many digits does the store want?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "A 503: day",
+         "a": [
+          "2030-03-09"
+         ],
+         "d": "2030-03-09",
+         "t": [
+          {
+           "v": "2030-09-03",
+           "say": "A 503, the day: which number does this estate write first? Look at the habits."
+          },
+          {
+           "v": "9/3/30",
+           "say": "A 503, the day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "9/3/2030",
+           "say": "A 503, the day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "2030/03/09",
+           "say": "A 503, the day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "30-03-09",
+           "say": "A 503, the day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "2030-3-9",
+           "say": "A 503, the day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "A 503: state",
+         "o": [
+          "new",
+          "good",
+          "worn"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A 503, the state: estate A uses the words of the store."
+          },
+          {
+           "v": 1,
+           "say": "A 503, the state: estate A uses the words of the store."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "B 208: card",
+         "a": [
+          "003"
+         ],
+         "d": "003",
+         "t": [
+          {
+           "v": "3",
+           "say": "B 208, the card: how many digits does the store want?"
+          },
+          {
+           "v": "03",
+           "say": "B 208, the card: how many digits does the store want?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "B 208: day",
+         "a": [
+          "2030-03-16"
+         ],
+         "d": "2030-03-16",
+         "t": [
+          {
+           "v": "2030-16-03",
+           "say": "B 208, the day: is there a month 16? Look at the habits."
+          },
+          {
+           "v": "16/3/30",
+           "say": "B 208, the day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "16/3/2030",
+           "say": "B 208, the day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "2030/03/16",
+           "say": "B 208, the day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "30-03-16",
+           "say": "B 208, the day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "2030-3-16",
+           "say": "B 208, the day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "B 208: state",
+         "o": [
+          "new",
+          "good",
+          "worn"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "B 208, the state: what does an a mean in estate B?"
+          },
+          {
+           "v": 2,
+           "say": "B 208, the state: what does an a mean in estate B?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "C 31: card",
+         "a": [
+          "012"
+         ],
+         "d": "012",
+         "t": [
+          {
+           "v": "12",
+           "say": "C 31, the card: how many digits does the store want?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "C 31: day",
+         "a": [
+          "2030-03-23"
+         ],
+         "d": "2030-03-23",
+         "t": [
+          {
+           "v": "23/3/30",
+           "say": "C 31, the day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "23/3/2030",
+           "say": "C 31, the day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "2030/03/23",
+           "say": "C 31, the day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "30-03-23",
+           "say": "C 31, the day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "2030-3-23",
+           "say": "C 31, the day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "C 31: state",
+         "o": [
+          "new",
+          "good",
+          "worn"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "C 31, the state: what does a 3 mean in estate C?"
+          },
+          {
+           "v": 2,
+           "say": "C 31, the state: what does a 3 mean in estate C?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "C 32",
+         "o": [
+          "it goes in with card 012",
+          "it goes in without a card",
+          "it stays out"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "C 32: how would you know that it was this card?"
+          },
+          {
+           "v": 1,
+           "say": "C 32: somebody asks which card was swapped most often. What does this row say?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Store",
+         "cols": [
+          {
+           "id": "card_no"
+          },
+          {
+           "id": "day"
+          },
+          {
+           "id": "state"
+          },
+          {
+           "id": "estate"
+          }
+         ],
+         "rows": [
+          [
+           "007",
+           "2030-03-02",
+           "good",
+           "A"
+          ],
+          [
+           "012",
+           "2030-03-09",
+           "worn",
+           "A"
+          ],
+          [
+           "003",
+           "2030-03-16",
+           "new",
+           "B"
+          ],
+          [
+           "012",
+           "2030-03-23",
+           "new",
+           "C"
+          ]
+         ],
+         "keys": false,
+         "size": 8,
+         "p": "table",
+         "cap": "Four rows for the store, and no row for C 32"
+        }
+       ]
+      }
+     ],
+     "why": "C 32 has no number of a card, and nobody can work it out from the rest. So it stays out, and estate C has to look again.",
+     "rule": "One mark each for A 502, A 503 and B 208, and one for the two lines of estate C."
+    }
+   ],
+   "tag": "five more lines",
+   "keeps": "the habits of three estates"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 11,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The program of the gecko",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "B 207",
+         "o": [
+          "it goes in as 9 March 2030",
+          "it goes in as 3 September 2030",
+          "it stays out"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "B 207: which number does rule 1 take for the day?"
+          },
+          {
+           "v": 2,
+           "say": "B 207: which of the three rules would keep it out?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "B 208",
+         "o": [
+          "it goes in as 16 March 2030",
+          "it goes in as 3 April 2031",
+          "it stays out"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "B 208: which number does rule 1 take for the month?"
+          },
+          {
+           "v": 1,
+           "say": "B 208: what does rule 3 say about a day that does not exist?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Rule 1 reads the day first for estate B. 03/09 is then the third day of month 9. 03/16 would be a day in month 16."
+    },
+    {
+     "say": "The worse one",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It stands **in the wrong month for all the years, and nobody is told**. The other line is missed, and somebody will look for it.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "worse for the store",
+         "o": [
+          "B 207",
+          "B 208"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "When a line stays out, somebody can see it. Who sees what happened to the other one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Rule 4",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A day that is not a Saturday: the line stays out.** 3 September 2030 is a Tuesday. Right as well: a day that is later than the list stays out, or rule 1 with the month first for estate B.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "a rule that catches it",
+         "o": [
+          "only days after 1999",
+          "only months from 1 to 12",
+          "only Saturdays"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Try it on 3 September 2030. Does this rule stop it?"
+          },
+          {
+           "v": 1,
+           "say": "Try it on 3 September 2030. Does this rule stop it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "one rule about days",
+   "keeps": "the two lines of estate B",
+   "bug": true
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 11,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The row for D 1",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "card",
+         "a": [
+          "007"
+         ],
+         "d": "007",
+         "t": [
+          {
+           "v": "housegecko",
+           "say": "The card: the store wants its number, not its title."
+          },
+          {
+           "v": "7",
+           "say": "The card: how many digits does the store want?"
+          },
+          {
+           "v": "07",
+           "say": "The card: how many digits does the store want?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "day",
+         "a": [
+          "2030-03-09"
+         ],
+         "d": "2030-03-09",
+         "t": [
+          {
+           "v": "2030-09-03",
+           "say": "The day: the list says Mar. Which month is that?"
+          },
+          {
+           "v": "03-09",
+           "say": "The day: the list has no year. On which day did it come?"
+          },
+          {
+           "v": "9/3/30",
+           "say": "The day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "9/3/2030",
+           "say": "The day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "2030/03/09",
+           "say": "The day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "30-03-09",
+           "say": "The day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "2030-3-9",
+           "say": "The day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "state",
+         "o": [
+          "new",
+          "good",
+          "worn"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The state: how many stars does the best card have?"
+          },
+          {
+           "v": 2,
+           "say": "The state: how many stars does the best card have?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "estate",
+         "a": [
+          "d"
+         ],
+         "d": "D"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Rules for this estate only",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Two of these. **The number** comes from the title, as 007 does from House gecko. **The year** comes from the day on which the list came. **Stars:** three are new, two are good and one is worn."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "What is wrong with D 2",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "If 9 March is a Saturday, the day after it is not. Nobody can tell whether the word or the number is wrong, so the line goes back to estate D.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "10 March 2030 is a",
+         "o": [
+          "Friday",
+          "Saturday",
+          "Sunday"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The day: D 1 says that 9 March is a Saturday."
+          },
+          {
+           "v": 0,
+           "say": "The day: D 1 says that 9 March is a Saturday."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the line",
+         "o": [
+          "goes in as 9 March",
+          "goes in as 10 March",
+          "stays out"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The line: is the number wrong, or the word? How would the program know?"
+          },
+          {
+           "v": 1,
+           "say": "The line: is the number wrong, or the word? How would the program know?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "a fourth list, with its own habits",
+   "keeps": "the form of the store"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 11,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Cards that went to Blk 21",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the daily book says",
+         "a": 0,
+         "t": [
+          {
+           "v": 2,
+           "say": "The daily book: which block does it have for Kakak now?"
+          },
+          {
+           "v": 3,
+           "say": "The daily book: which block does it have for Kakak now?"
+          },
+          {
+           "v": 1,
+           "say": "The daily book: which block does it have for Kakak now?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the store says",
+         "a": 2,
+         "t": [
+          {
+           "v": 0,
+           "say": "The store: read the column block from top to bottom."
+          },
+          {
+           "v": 1,
+           "say": "The store: read the column block from top to bottom."
+          },
+          {
+           "v": 3,
+           "say": "The store: read the column block from top to bottom."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Taken",
+         "sub": "in the store",
+         "cols": [
+          {
+           "id": "day"
+          },
+          {
+           "id": "card_no"
+          },
+          {
+           "id": "taken_by",
+           "align": "left"
+          },
+          {
+           "id": "block"
+          }
+         ],
+         "keys": false,
+         "size": 8,
+         "row": 4.3,
+         "rows": [
+          [
+           "2030-03-02",
+           "007",
+           4,
+           "21"
+          ],
+          [
+           "2030-03-09",
+           "012",
+           4,
+           "21"
+          ],
+          [
+           "2030-03-23",
+           "003",
+           4,
+           "27"
+          ]
+         ],
+         "p": "table",
+         "on": [
+          "r1c4",
+          "r2c4"
+         ],
+         "cap": "The store: on 2 and 9 March the block was 21"
+        }
+       ]
+      }
+     ],
+     "why": "The daily book has one block for Kakak, and it is 27 now. In the store the block stands in every row."
+    },
+    {
+     "say": "Why the old rows are right",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**On those two days Kakak lived in Blk 21.** A question about these days asks what was true then, and not what is true now."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "somebody who moves",
+   "keeps": "one month of swaps"
+  },
+  {
+   "q": 5,
+   "land": 3,
+   "form": "Compare",
+   "marks": 4,
+   "page": 12,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Which one do you ask",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "room 112, free now?",
+         "o": [
+          "daily database",
+          "warehouse"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Room 112: what may have happened since two in the night? Who knows it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the month in which most people leave",
+         "o": [
+          "daily database",
+          "warehouse"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The month: for how many houses, and for how many years, does one daily database have rows?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "rooms upstairs, in 14 cities",
+         "o": [
+          "daily database",
+          "warehouse"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Upstairs: how many of the 14 houses does one daily database know?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the person at the desk, paid for March?",
+         "o": [
+          "daily database",
+          "warehouse"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The person at the desk: what if they paid an hour ago?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the first two, and one for the last two."
+    },
+    {
+     "say": "Why not the daily databases",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**One reason.** Each of them knows its own house only. Or: the old rows may not be there any more."
+      },
+      {
+       "pt": "**Another reason.** They would have to read very many rows, and at noon people wait at the desk."
+      }
+     ],
+     "p": "b",
+     "rule": "One mark for each of two reasons, in any order."
+    }
+   ],
+   "tag": "two databases, and who answers",
+   "keeps": "one firm with 14 houses"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 12,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "What goes in",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the size of the room",
+         "o": [
+          "goes in",
+          "stays out"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The size: think of a question about the use of the rooms that needs it."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the code of its door",
+         "o": [
+          "goes in",
+          "stays out"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The code: which question about the use of the rooms needs it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the telephone number",
+         "o": [
+          "goes in",
+          "stays out"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The telephone number: which question about the use of the rooms needs it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the days of moving in and out",
+         "o": [
+          "goes in",
+          "stays out"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The days: how would you find out for how long a room is rented?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the colleague at the desk",
+         "o": [
+          "goes in",
+          "stays out"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The colleague: is this warehouse about the rooms, or about the desk?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the floor and the city",
+         "o": [
+          "goes in",
+          "stays out"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The floor and the city: think of a question that compares rooms."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the first three, and one for the last three."
+    },
+    {
+     "say": "There would be space",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "One of these. It says nothing about **how the rooms are used**. What you do not keep **cannot be stolen**. Nobody has agreed to it."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "what the store is about",
+   "keeps": "the same firm"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 12,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The average room of 2030",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "square metres, about",
+         "a": 6,
+         "lo": 5.5,
+         "hi": 6.5,
+         "about": true,
+         "t": [
+          {
+           "v": 35,
+           "say": "That is what the report says. Which unit do the last three rooms have?"
+          },
+          {
+           "v": 64,
+           "say": "That is the average of the three new rooms, and they are measured in square feet."
+          },
+          {
+           "v": 35.2,
+           "say": "That is close to what the report says. Which unit do the last three rooms have?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "43, 65 and 84 square feet are about 4, 6 and 8 square metres. So the average is about 6, as in the years before."
+    },
+    {
+     "say": "The step",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The sizes of the three new houses must be divided by 10.8.** Their rows came, and they went in, but not in the one form of this warehouse: square metres.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "something was left out in",
+         "o": [
+          "extract",
+          "transform",
+          "load"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Did the rows of the new houses come?"
+          },
+          {
+           "v": 2,
+           "say": "Did the rows get into the warehouse?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "A check for the first night",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "For example: **every room of more than 30 square metres** is shown to somebody before it goes in. Or: the average of each new house is **compared with the others**."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "backwards",
+   "keeps": "the average room"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 7,
+   "page": 12,
+   "can": [
+    0,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Two differences",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**One way.** It has the rows of all workshops, in one form. Or: it keeps the rows of many years."
+      },
+      {
+       "pt": "**Another way.** It is there for questions over very many rows, and not for the daily work. Or: its rows are added and not changed."
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for each of two ways, in any order.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "How the repairs get in",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Extract.** The new repairs are read out of the database of each workshop."
+      },
+      {
+       "pt": "**Transform.** Days, units and names of parts are brought into one form. Lines that are wrong, or there already, stay out."
+      },
+      {
+       "pt": "**Load.** The rows are added to those in the warehouse, for example every night."
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The old name",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**True for its time.** Each row says what was true when it came in. Before 2029 the part had its old name."
+      },
+      {
+       "pt": "**What would go wrong.** If the old rows were changed, a report on 2028 would not come out the same again."
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 5,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 13,
+   "parts": [
+    {
+     "say": "412 or 409",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Both can be right.** Three lines stayed out on their way in, for example because they have no number of a toy."
+      },
+      {
+       "pt": "**Beside the 409.** That three lines stayed out, and why."
+      },
+      {
+       "pt": "**Who mends it.** The shop, in its own database. Then the lines are sent again."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Predict",
+   "marks": 3,
+   "page": 13,
+   "parts": [
+    {
+     "say": "Why it must stay readable",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Everybody can see what was changed**, and that nobody wanted to cheat."
+      }
+     ]
+    },
+    {
+     "say": "The row that you add",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "day",
+         "a": [
+          "2030-03-09"
+         ],
+         "d": "2030-03-09",
+         "t": [
+          {
+           "v": "2030-04-05",
+           "say": "The day: for which day were the cards counted?"
+          },
+          {
+           "v": "9/3/30",
+           "say": "The day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "9/3/2030",
+           "say": "The day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "2030/03/09",
+           "say": "The day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "30-03-09",
+           "say": "The day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "2030-3-9",
+           "say": "The day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "block",
+         "a": 21
+        },
+        {
+         "k": "num",
+         "l": "cards",
+         "a": -1,
+         "t": [
+          {
+           "v": 2,
+           "say": "The cards: 3 and your row are added up. What must come out?"
+          },
+          {
+           "v": 1,
+           "say": "The cards: 3 and your row are added up. What must come out?"
+          },
+          {
+           "v": -3,
+           "say": "The cards: 3 and your row are added up. What must come out?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "came in on",
+         "a": [
+          "2030-04-05"
+         ],
+         "d": "2030-04-05",
+         "t": [
+          {
+           "v": "2030-03-31",
+           "say": "The last box: on which day does your row come in?"
+          },
+          {
+           "v": "2030-04-01",
+           "say": "The last box: on which day does your row come in?"
+          },
+          {
+           "v": "2030-03-09",
+           "say": "The last box: on which day does your row come in?"
+          },
+          {
+           "v": "5/4/30",
+           "say": "The day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "5/4/2030",
+           "say": "The day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "2030/04/05",
+           "say": "The day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "30-04-05",
+           "say": "The day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          },
+          {
+           "v": "2030-4-5",
+           "say": "The day: the store writes the year first, with four digits, then the month and the day with two digits each."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Count",
+         "cols": [
+          {
+           "id": "day"
+          },
+          {
+           "id": "block"
+          },
+          {
+           "id": "cards"
+          },
+          {
+           "id": "came_in_on"
+          }
+         ],
+         "rows": [
+          [
+           "2030-03-09",
+           "21",
+           3,
+           "2030-03-31"
+          ],
+          [
+           "2030-03-09",
+           "21",
+           -1,
+           "2030-04-05"
+          ]
+         ],
+         "keys": false,
+         "size": 8,
+         "p": "table",
+         "cap": "The old row stays, and a row for the mistake comes after it",
+         "on": [
+          "r2c1",
+          "r2c2",
+          "r2c3",
+          "r2c4"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "What it counts now, and what it counted on 1 April",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Yes.** Leave out the rows that came in after 1 April, and the old number is there again.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the store counts now",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "What does your row do to the 6?"
+          },
+          {
+           "v": 4,
+           "say": "What does your row do to the 6?"
+          },
+          {
+           "v": 7,
+           "say": "What does your row do to the 6?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A warehouse is a copy of all databases.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It has what is needed for its questions, in one form. The rest stays out."
+    }
+   ]
+  },
+  {
+   "say": "In a warehouse you see what is true now.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It knows what was true until the last load. What is true now stands in the daily database."
+    }
+   ]
+  },
+  {
+   "say": "When a fact changes, so do the old rows.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The old rows stay as they are. A row says what was true in its time."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.1.3",
+   "label": "Blk 5 #01-03 · Exceptions",
+   "marks": 1,
+   "page": 13,
+   "parts": [
+    {
+     "say": "Two words of Python",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the first word",
+         "a": [
+          "try"
+         ],
+         "d": "try",
+         "t": [
+          {
+           "v": "except",
+           "say": "The first word: which one stands above the line that may fail?"
+          },
+          {
+           "v": "if",
+           "say": "The first word: an if asks before. Here the program has to go on after an error."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "the second word",
+         "a": [
+          "except"
+         ],
+         "d": "except",
+         "t": [
+          {
+           "v": "catch",
+           "say": "The second word: this is how Java says it."
+          },
+          {
+           "v": "else",
+           "say": "The second word: which one is followed by the name of an error?"
+          },
+          {
+           "v": "try",
+           "say": "The second word: which one is followed by the name of an error?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The day stands in the block after try, and except says what happens with a ValueError."
+    }
+   ]
+  },
+  {
+   "from": "A1.1.7",
+   "label": "Blk 1 #01-07 · Secondary storage",
+   "marks": 1,
+   "page": 13,
+   "parts": [
+    {
+     "say": "An SSD, or a hard disk",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It reads well **in one long piece**, and nobody waits for the answer.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "good enough, and costs less",
+         "o": [
+          "an SSD",
+          "a hard disk"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How often does somebody need these rows? Which of the two costs less for the same room?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

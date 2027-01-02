@@ -1,0 +1,244 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A4.3.2",
+ "door": "A4-0302",
+ "title": "Classification: k-NN and decision trees",
+ "level": "HL only",
+ "kind": "procedure",
+ "has_code": true,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": [
+  "A4.1.1"
+ ],
+ "goals": [
+  "label a new thing with k-nearest neighbours by hand, for several k",
+  "read a decision tree and choose its first question",
+  "say what another k, a wrong label or a new column does to the answer",
+  "explain where both are used, and how somebody can check the reason"
+ ],
+ "can": [
+  "find the nearest neighbours and let them vote",
+  "say what k changes",
+  "choose the first question of a tree",
+  "tell somebody where an answer comes from"
+ ],
+ "shown_as": [
+  "field of dots",
+  "table",
+  "tree",
+  "Python and Java",
+  "words"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "a new sound: 9 knocks, gap 8",
+   "keeps": "the twelve sounds, the sums",
+   "marks": 5,
+   "setting": "a sound of 9 knocks with a gap of 8, and its six nearest"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "two ways, three new sounds",
+   "keeps": "k = 3, and the same tree",
+   "marks": 4,
+   "setting": "three sounds, what their three nearest say and what the tree says"
+  },
+  {
+   "q": 3,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "k: from 3 to 2, 4 and 12",
+   "keeps": "tonight's sound",
+   "marks": 4,
+   "setting": "tonight's sound with 2, 4 and 12 neighbours"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Why like that?",
+   "dial": "which question comes first",
+   "keeps": "the twelve sounds",
+   "marks": 5,
+   "setting": "two ways to split the twelve sounds, by the knocks or by the gap"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "one wrong maker",
+   "keeps": "tonight's sound, the questions",
+   "marks": 4,
+   "setting": "the gecko turns the maker of sound 6 into a person",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Translate",
+   "dial": "from the drawing to a program",
+   "keeps": "the tree",
+   "marks": 3,
+   "setting": "the tree of the worked example as a program and as one sentence"
+  },
+  {
+   "q": 7,
+   "landing": 3,
+   "form": "Zhng it",
+   "dial": "a column of your own",
+   "keeps": "one column for each question",
+   "marks": 4,
+   "setting": "footprints of dinosaurs, hunters or plant eaters, by length and width"
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Like that also can?",
+   "dial": "people instead of sounds",
+   "keeps": "the sums, the nearest",
+   "marks": 6,
+   "setting": "an app for people who oversleep, which guesses the alarm that gets you up"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Can or not?",
+   "dial": "four questions in a hospital",
+   "keeps": "start at the root, end in a leaf",
+   "marks": 5,
+   "setting": "four questions about patients with a heart attack"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Gostan",
+   "dial": "from the answers back to the questions",
+   "keeps": "one column for each question",
+   "marks": 5,
+   "setting": "may the boat go out, by its length and the wind"
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "the case: rubies from three mines",
+   "keeps": "distance, vote, questions",
+   "marks": 12,
+   "setting": "rubies from three mines, sorted by iron and vanadium"
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Predict",
+   "marks": 3,
+   "setting": "ten lines that find the nearest sound"
+  },
+  {
+   "door": 4,
+   "form": "Compare",
+   "marks": 3,
+   "setting": "a neighbour at your door, and two reasons that the box can print"
+  },
+  {
+   "door": 8,
+   "form": "Sabo",
+   "marks": 3,
+   "setting": "k = 3, so there are three kinds"
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.4.3",
+   "as": "Bubble sort and selection sort",
+   "marks": 1
+  },
+  {
+   "from": "B2.3.2",
+   "as": "Selection",
+   "marks": 1
+  },
+  {
+   "from": "B4.1.4",
+   "as": "Binary search trees",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "the nearest one decides",
+   "caught_at": [
+    "worked example",
+    "Q1(b)"
+   ]
+  },
+  {
+   "believes": "a larger k is always safer",
+   "caught_at": [
+    "Q3(c)",
+    "Q3(d)"
+   ]
+  },
+  {
+   "believes": "k is the number of kinds",
+   "caught_at": [
+    "Q1(b)"
+   ]
+  },
+  {
+   "believes": "a tree looks at every column",
+   "caught_at": [
+    "Q2(b)",
+    "Q9(a)"
+   ]
+  },
+  {
+   "believes": "one wrong label among many does no harm",
+   "caught_at": [
+    "Q5(a)"
+   ]
+  },
+  {
+   "believes": "only the number of mistakes counts for the first question",
+   "caught_at": [
+    "Q4(c)"
+   ]
+  },
+  {
+   "believes": "what is not in the table can still be found",
+   "caught_at": [
+    "Q10(c)"
+   ]
+  }
+ ],
+ "settings": [
+  "a sound of 9 knocks with a gap of 8, and its six nearest",
+  "three sounds, what their three nearest say and what the tree says",
+  "tonight's sound with 2, 4 and 12 neighbours",
+  "two ways to split the twelve sounds, by the knocks or by the gap",
+  "the gecko turns the maker of sound 6 into a person",
+  "the tree of the worked example as a program and as one sentence",
+  "footprints of dinosaurs, hunters or plant eaters, by length and width",
+  "an app for people who oversleep, which guesses the alarm that gets you up",
+  "four questions about patients with a heart attack",
+  "may the boat go out, by its length and the wind",
+  "rubies from three mines, sorted by iron and vanadium",
+  "ten lines that find the nearest sound",
+  "a neighbour at your door, and two reasons that the box can print",
+  "k = 3, so there are three kinds"
+ ],
+ "built_on_the_site": "Lesson A4.3.2 on the site sorts songs for resting and for running, lets the learner place a new song among them, and has the vote of three programmed. The flat leaves the songs behind. It begins with a sound in the night that has no maker yet, and two ways to give it one: ask the sounds that are most like it, or ask questions. The learner works out distances, lets more or fewer neighbours vote, sees why a tree begins with one question and not with another, and turns the tree into a program and into a sentence. One wrong label changes an answer. Then footprints need a column that the learner invents, an app guesses which alarm gets you up, four questions sort patients in a hospital, and twelve mornings in a harbour are turned back into a tree. Rubies from three mines are the long question. It repeats none of the site's activities.",
+ "facts": [
+  {
+   "claim": "From 21 facts about 5,385 patients whose blocked vessel was opened after a heart attack (New York State, 1999 and 2000) a program kept three: shock, heart failure and age. The tree sorts into five groups of risk. It was tested on 7,414 patients of the next two years.",
+   "source": "American Heart Journal, 2007, tree-structured risk stratification",
+   "seen_at": "2027-01-02",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2277513"
+  }
+ ]
+}

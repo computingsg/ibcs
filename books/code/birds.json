@@ -1,0 +1,137 @@
+{
+ "about": "Sightings of rare birds, collected by a nature group (A3.3.5). The birds are real, the sightings are invented. print = the rows that the site shows, second = other rows with which a typed answer is run once more. No answers.",
+ "create": [
+  "CREATE TABLE Species (\n  species_id INTEGER PRIMARY KEY,\n  name VARCHAR(40) NOT NULL\n);",
+  "CREATE TABLE Sighting (\n  sighting_id INTEGER PRIMARY KEY,\n  species_id INTEGER NOT NULL,\n  place VARCHAR(40) NOT NULL,\n  day DATE NOT NULL,\n  birds INTEGER NOT NULL,\n  FOREIGN KEY (species_id) REFERENCES Species(species_id)\n);"
+ ],
+ "cols": {
+  "Species": [
+   "species_id",
+   "name"
+  ],
+  "Sighting": [
+   "sighting_id",
+   "species_id",
+   "place",
+   "day",
+   "birds"
+  ]
+ },
+ "print": {
+  "Species": [
+   [
+    1,
+    "Straw-headed bulbul"
+   ],
+   [
+    2,
+    "Buffy fish owl"
+   ],
+   [
+    3,
+    "Mangrove pitta"
+   ]
+  ],
+  "Sighting": [
+   [
+    1,
+    1,
+    "Track 4, second bridge",
+    "2027-01-09",
+    3
+   ],
+   [
+    2,
+    2,
+    "Pond, big fig tree",
+    "2027-01-09",
+    1
+   ],
+   [
+    3,
+    1,
+    "Track 4, second bridge",
+    "2027-01-16",
+    2
+   ],
+   [
+    4,
+    3,
+    "Boardwalk, post 12",
+    "2027-01-17",
+    1
+   ],
+   [
+    5,
+    1,
+    "Old quarry",
+    "2027-01-23",
+    4
+   ]
+  ]
+ },
+ "second": {
+  "Species": [
+   [
+    1,
+    "Straw-headed bulbul"
+   ],
+   [
+    2,
+    "Buffy fish owl"
+   ],
+   [
+    3,
+    "Mangrove pitta"
+   ],
+   [
+    4,
+    "Oriental pied hornbill"
+   ]
+  ],
+  "Sighting": [
+   [
+    1,
+    2,
+    "Pond",
+    "2027-02-01",
+    1
+   ],
+   [
+    2,
+    2,
+    "Pond",
+    "2027-02-02",
+    2
+   ],
+   [
+    3,
+    3,
+    "Boardwalk",
+    "2027-02-02",
+    1
+   ],
+   [
+    4,
+    4,
+    "Old quarry",
+    "2027-02-06",
+    5
+   ],
+   [
+    5,
+    4,
+    "Track 1",
+    "2027-02-07",
+    2
+   ],
+   [
+    6,
+    4,
+    "Track 1",
+    "2027-02-08",
+    2
+   ]
+  ]
+ }
+}

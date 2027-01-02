@@ -1,0 +1,971 @@
+{
+ "v": 1,
+ "kind": "party",
+ "code": "A3.2",
+ "door": "A3-02",
+ "block": "A3",
+ "floor": 2,
+ "title": "One line for each sale",
+ "pages": 2,
+ "at": [
+  4,
+  5
+ ],
+ "time": {
+  "sl": "40 minutes",
+  "hl": "40 minutes"
+ },
+ "marks": {
+  "sl": 26,
+  "hl": 0
+ },
+ "boxes": {
+  "sl": 624,
+  "all": 624
+ },
+ "flats": [
+  "A3.2.1",
+  "A3.2.2",
+  "A3.2.3",
+  "A3.2.4",
+  "A3.2.5",
+  "A3.2.6",
+  "A3.2.7"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 4,
+   "from": [
+    "A3.2.4"
+   ],
+   "parts": [
+    {
+     "say": "The four ideas",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**`block` and `street_name` cannot.** E and F are both block 447 in the same street. A block has many flats, and a flat can be sold again.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "block and street_name",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Block and street: how many flats does one block have?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.2.4"
+       ]
+      },
+      {
+       "pt": "**All columns but the price cannot.** E and F are the same in all ten. Two flats that are alike can be sold in one month.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "all columns but resale_price",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "All but the price: cover the last column with your thumb. Are all six lines still different?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.2.4"
+       ]
+      },
+      {
+       "pt": "**The price cannot.** These six differ, but two flats can cost the same tomorrow.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "resale_price",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The price: these six differ. And the next thousand?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.2.4"
+       ]
+      },
+      {
+       "pt": "**A new column that numbers the lines can.** Every line gets a number of its own and keeps it.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "a new column with a number",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A new column: when would two lines get the same number?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.2.4"
+       ]
+      }
+     ],
+     "why": "The eleven columns of the file hold no key. A database that takes the file in has to make one.",
+     "rule": "One mark for each row, for the tick with its reason."
+    }
+   ]
+  },
+  {
+   "q": 2,
+   "form": "Gostan",
+   "marks": 5,
+   "page": 4,
+   "from": [
+    "A3.2.3",
+    "A3.2.6"
+   ],
+   "parts": [
+    {
+     "say": "The months in which the two leases began",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "block 406 (line A): month",
+         "a": 5,
+         "t": [
+          {
+           "v": 9,
+           "say": "The lease ran for some time before January 2017. How long? Then count back from January."
+          },
+          {
+           "v": 8,
+           "say": "Eight months come off. Off which month?"
+          },
+          {
+           "v": 4,
+           "say": "Those are the months that were left. How many months were over?"
+          },
+          {
+           "v": 1,
+           "say": "The years alone lead to January. The months come off as well."
+          },
+          {
+           "v": 6,
+           "say": "One month back from January is December."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A3.2.3"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "block 447 (line E): month",
+         "a": 7,
+         "t": [
+          {
+           "v": 6,
+           "say": "Six months come off. Off which month?"
+          },
+          {
+           "v": 8,
+           "say": "One month back from January is December."
+          },
+          {
+           "v": 1,
+           "say": "The years alone lead to January. The months come off as well."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A3.2.3"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "block",
+        "left in January 2017",
+        "over by then",
+        "began"
+       ],
+       "rows": [
+        [
+         "406",
+         "61 years 04 months",
+         "37 years 8 months",
+         "1979-05"
+        ],
+        [
+         "447",
+         "61 years 06 months",
+         "37 years 6 months",
+         "1979-07"
+        ]
+       ]
+      }
+     ],
+     "why": "99 years less 61 years 4 months is 37 years 8 months. Count 37 years back from January 2017, and then 8 months: May 1979."
+    },
+    {
+     "say": "With the year alone",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "wrong by up to",
+         "a": 11,
+         "u": "months",
+         "t": [
+          {
+           "v": 12,
+           "say": "The year is right. How far apart can two months of one year be?"
+          },
+          {
+           "v": 6,
+           "say": "That is a middle. What is the worst case?"
+          },
+          {
+           "v": 1,
+           "say": "That is the best that can go wrong. What is the worst case?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A3.2.3"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Somebody takes January, and the lease began in December. Or the other way round."
+    },
+    {
+     "say": "The one column about the lease",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "what it holds for block 406",
+         "a": [
+          "1979-05-01",
+          "'1979-05-01'",
+          "1979-5-1",
+          "1may1979",
+          "01may1979",
+          "may1,1979",
+          "1/5/1979",
+          "01/05/1979"
+         ],
+         "d": "1979-05-01",
+         "t": [
+          {
+           "v": "1979-05",
+           "say": "What it holds: a day has three parts. Take the first day of the month."
+          },
+          {
+           "v": "may1979",
+           "say": "What it holds: a day has three parts. Take the first day of the month."
+          },
+          {
+           "v": "1979",
+           "say": "What it holds: the year alone is not enough. Look at (b)."
+          },
+          {
+           "v": "61years04months",
+           "say": "What it holds: next month this would be wrong."
+          },
+          {
+           "v": "61years4months",
+           "say": "What it holds: next month this would be wrong."
+          },
+          {
+           "v": "99years",
+           "say": "What it holds: that is the same for all. When does the lease begin?"
+          },
+          {
+           "v": "99",
+           "say": "What it holds: that is the same for all. When does the lease begin?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "its data type",
+         "o": [
+          "CHAR(7)",
+          "DATE",
+          "INTEGER",
+          "VARCHAR(20)"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Its data type: can the database count months with a text?"
+          },
+          {
+           "v": 3,
+           "say": "Its data type: can the database count months with a text?"
+          },
+          {
+           "v": 2,
+           "say": "Its data type: as a number, one month after 197912 would be 197913."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.2.3"
+       ]
+      },
+      {
+       "pt": "**It can be worked out for any day** from the start and the 99 years. A stored one is wrong a month later.",
+       "src": [
+        "A3.2.6"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "“It takes room” does not earn the second mark."
+    }
+   ]
+  },
+  {
+   "q": 3,
+   "form": "Predict",
+   "marks": 4,
+   "page": 5,
+   "from": [
+    "A3.2.5",
+    "A3.2.7"
+   ],
+   "parts": [
+    {
+     "say": "Cells that must change",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "in the file",
+         "a": 600,
+         "t": [
+          {
+           "v": 300,
+           "say": "The year is one. Which other column says something about the lease?"
+          },
+          {
+           "v": 1,
+           "say": "In how many lines of the file does this block stand?"
+          },
+          {
+           "v": 2,
+           "say": "That is right for one line. How many lines are there?"
+          },
+          {
+           "v": 3300,
+           "say": "Not every column is about the lease."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A3.2.5",
+        "A3.2.7"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "in your database",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Do you keep what can be worked out?"
+          },
+          {
+           "v": 300,
+           "say": "How many rows are there for the block itself?"
+          },
+          {
+           "v": 600,
+           "say": "How many rows are there for the block itself?"
+          },
+          {
+           "v": 0,
+           "say": "The start of the lease stands somewhere. Where?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A3.2.5"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The year and the remaining lease are wrong in each of the 300 lines. In the database, the start of the lease stands once, in the row of the block."
+    },
+    {
+     "say": "A new block without a sale",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A line of the file is a sale, and there is none yet.** So there is no line in which the lease could stand.",
+       "src": [
+        "A3.2.5"
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The line that is deleted",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**That this block exists,** with its street, its town and its lease.",
+       "src": [
+        "A3.2.5"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "“Only the sale is gone” is right for your database, and not for the file."
+    }
+   ]
+  },
+  {
+   "q": 4,
+   "form": "Zhng it",
+   "marks": 5,
+   "page": 5,
+   "from": [
+    "A3.2.1",
+    "A3.2.2",
+    "A3.2.4"
+   ],
+   "parts": [
+    {
+     "say": "The table in the middle",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "at Block",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "At Block: one row in the middle is about one pair. How many of them does it name?"
+          },
+          {
+           "v": 2,
+           "say": "At Block: one row in the middle is about one pair. How many of them does it name?"
+          },
+          {
+           "v": 3,
+           "say": "At Block: one row in the middle is about one pair. How many of them does it name?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "at the middle, on the side of Block",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          3,
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "On the side of Block: how many schools can lie near one block?"
+          },
+          {
+           "v": 1,
+           "say": "On the side of Block: how many schools can lie near one block?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "at the middle, on the side of School",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          3,
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "On the side of School: how many blocks can lie near one school?"
+          },
+          {
+           "v": 1,
+           "say": "On the side of School: how many blocks can lie near one school?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "at School",
+         "o": [
+          "two bars: one and only one",
+          "ring and bar: none or one",
+          "bar and toes: one or many",
+          "ring and toes: none or many"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "At School: one row in the middle is about one pair. How many of them does it name?"
+          },
+          {
+           "v": 2,
+           "say": "At School: one row in the middle is about one pair. How many of them does it name?"
+          },
+          {
+           "v": 3,
+           "say": "At School: one row in the middle is about one pair. How many of them does it name?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.2.2"
+       ]
+      },
+      {
+       "pt": "**How far it is stands in the middle,** because it is a fact about a pair.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the distance stands in",
+         "o": [
+          "Block",
+          "the middle",
+          "School"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Then a block has room for one school only."
+          },
+          {
+           "v": 2,
+           "say": "Then a school has room for one block only."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.2.2"
+       ]
+      },
+      {
+       "pt": "**A name, and two foreign keys, one to Block and one to School.** The two together are the primary key.",
+       "src": [
+        "A3.2.2",
+        "A3.2.4"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "boxes": {
+          "Block": {
+           "at": [
+            0,
+            0
+           ],
+           "fields": [
+            {
+             "id": "block_id",
+             "key": "pk"
+            },
+            {
+             "id": "block"
+            },
+            {
+             "id": "street_name"
+            }
+           ]
+          },
+          "Near": {
+           "at": [
+            62,
+            0
+           ],
+           "fields": [
+            {
+             "id": "block_id",
+             "key": "pk fk"
+            },
+            {
+             "id": "school_id",
+             "key": "pk fk"
+            },
+            {
+             "id": "km"
+            }
+           ]
+          },
+          "School": {
+           "at": [
+            124,
+            0
+           ],
+           "fields": [
+            {
+             "id": "school_id",
+             "key": "pk"
+            },
+            {
+             "id": "name"
+            }
+           ]
+          }
+         },
+         "links": [
+          {
+           "a": "Block",
+           "b": "Near",
+           "at-a": "one",
+           "at-b": "none-many"
+          },
+          {
+           "a": "Near",
+           "b": "School",
+           "at-a": "none-many",
+           "at-b": "one"
+          }
+         ],
+         "p": "er"
+        }
+       ]
+      }
+     ],
+     "why": "The ring for none is right for a block with no school close to it. One or many is right too, if the schools are entered together with the block."
+    },
+    {
+     "say": "Where each change begins",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "an index on the price",
+         "o": [
+          "C",
+          "L",
+          "P"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "An index: would you draw the plan of the tables in another way?"
+          },
+          {
+           "v": 1,
+           "say": "An index: would you draw the plan of the tables in another way?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the schools, and how far away they are",
+         "o": [
+          "C",
+          "L",
+          "P"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The schools: did the plan know any schools before?"
+          },
+          {
+           "v": 2,
+           "say": "The schools: did the plan know any schools before?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.2.1"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the key of Block becomes a number",
+         "o": [
+          "C",
+          "L",
+          "P"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The key: is a block another thing now?"
+          },
+          {
+           "v": 2,
+           "say": "The key: would you draw the plan of the tables in another way?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a faster disk for the same tables",
+         "o": [
+          "C",
+          "L",
+          "P"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A faster disk: would you draw the plan of the tables in another way?"
+          },
+          {
+           "v": 1,
+           "say": "A faster disk: would you draw the plan of the tables in another way?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A3.2.1"
+       ]
+      }
+     ],
+     "p": "b",
+     "rule": "One mark for the upper two boxes, and one for the lower two."
+    }
+   ]
+  },
+  {
+   "q": 5,
+   "form": "Exam style",
+   "marks": 8,
+   "page": 5,
+   "from": [
+    "A3.2.5",
+    "A3.2.6",
+    "A3.2.7"
+   ],
+   "parts": [
+    {
+     "say": "The schema in third normal form",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**Block, with its key:** a number, or `block` and `street_name` together. The town and the start of the lease stand here.",
+       "src": [
+        "A3.2.5",
+        "A3.2.6"
+       ]
+      },
+      {
+       "pt": "**Sale, with a key of its own,** such as a number for each sale.",
+       "src": [
+        "A3.2.5",
+        "A3.2.6"
+       ]
+      },
+      {
+       "pt": "**A star in Sale that leads to Block, and nothing of Block a second time.** The street, the town and the lease are not in Sale.",
+       "src": [
+        "A3.2.5",
+        "A3.2.6"
+       ]
+      },
+      {
+       "pt": "**Two numbers for the storeys, and no remaining lease.** It can be worked out.",
+       "src": [
+        "A3.2.6"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Block",
+         "cols": [
+          "_block_id",
+          "block",
+          "street_name",
+          "town",
+          "lease_start"
+         ],
+         "p": "rel"
+        },
+        {
+         "name": "Sale",
+         "cols": [
+          "_sale_id",
+          "month",
+          "block_id*",
+          "flat_type",
+          "flat_model",
+          "floor_area_sqm",
+          "storey_from",
+          "storey_to",
+          "resale_price"
+         ],
+         "p": "rel"
+        }
+       ]
+      }
+     ],
+     "why": "A table Flat would be a guess: the file does not say which flat was sold. And `block` alone in Sale is not enough, because a block in another street can have the same number.",
+     "rule": "Other names are right too, and so is a third table, if the answer says what hangs on what."
+    },
+    {
+     "say": "One file, or tables",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**For the file: anybody can open it at once,** without a join.",
+       "src": [
+        "A3.2.7"
+       ]
+      },
+      {
+       "pt": "**For the file: its readers change nothing,** so a fact that stands there many times cannot go wrong with them.",
+       "src": [
+        "A3.2.7"
+       ]
+      },
+      {
+       "pt": "**Against it: one mistake about a lease stands in hundreds of lines.** Or: a block without a sale is not there at all.",
+       "src": [
+        "A3.2.7"
+       ]
+      },
+      {
+       "pt": "**An end that follows from your reasons,** such as: one file is a good form for giving data away, if the office keeps tables and makes the file new from them.",
+       "src": [
+        "A3.2.7"
+       ]
+      }
+     ],
+     "p": "b",
+     "rule": "Two marks for two reasons for the file, one for a reason against it, and one for an end that follows."
+    }
+   ]
+  }
+ ]
+}

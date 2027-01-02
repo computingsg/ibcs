@@ -1,0 +1,19 @@
+{
+ "about": "The tables of question 8 in flat A3.3.2: a maker of chilli paste calls jars back. Invented. print = the rows on the page, second = other rows with which a typed answer is run once more. No answers.",
+ "create": [
+  "CREATE TABLE Batch (batch_no INTEGER PRIMARY KEY, product VARCHAR(20) NOT NULL, packed_on DATE NOT NULL)",
+  "CREATE TABLE Delivery (delivery_id INTEGER PRIMARY KEY, batch_no INTEGER NOT NULL REFERENCES Batch(batch_no), shop VARCHAR(30) NOT NULL, jars INTEGER NOT NULL)"
+ ],
+ "cols": {
+  "Batch": ["batch_no", "product", "packed_on"],
+  "Delivery": ["delivery_id", "batch_no", "shop", "jars"]
+ },
+ "print": {
+  "Batch": [[31, "Chilli paste", "2026-11-02"], [32, "Chilli paste", "2026-11-03"], [33, "Garlic paste", "2026-11-03"], [34, "Chilli paste", "2026-11-05"], [35, "Garlic paste", "2026-11-05"], [36, "Chilli paste", "2026-11-06"]],
+  "Delivery": [[1, 31, "Hilltop store", 24], [2, 32, "Night market", 12], [3, 33, "Corner shop", 24], [4, 32, "Ferry kiosk", 6], [5, 34, "Night market", 24], [6, 34, "Deli by the lake", 12], [7, 35, "Ferry kiosk", 12], [8, 36, "Hilltop store", 48]]
+ },
+ "second": {
+  "Batch": [[31, "Chilli paste", "2026-11-01"], [32, "Garlic paste", "2026-11-03"], [33, "Chilli paste", "2026-11-03"], [34, "Chilli paste", "2026-11-04"], [35, "Chilli paste", "2026-11-05"], [36, "Chilli paste", "2026-11-09"], [37, "Garlic paste", "2026-11-04"]],
+  "Delivery": [[1, 35, "Station kiosk", 12], [2, 33, "Corner shop", 12], [3, 34, "Corner shop", 6], [4, 31, "Hilltop store", 24], [5, 32, "Island store", 24], [6, 34, "Ferry kiosk", 6], [7, 36, "Night market", 12], [8, 37, "Deli by the lake", 6], [9, 35, "Corner shop", 48]]
+ }
+}

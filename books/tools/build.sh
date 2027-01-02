@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the sample and the booklets of Blk 1, of Blk 2, of the playground, of Blk 5 and of Blk 6, from their sources.
+# Builds the sample and the booklets of Blk 1, of Blk 2, of Blk 3, of the playground, of Blk 5 and of Blk 6, from their sources.
 # The comments below name a unit and a problem set by its number in the syllabus. blueprint/places.json has the address of each.
 #   sh books/tools/build.sh
 # Needs: Node, Python 3, a JDK (for the Java run), Typst 0.15, curl and sha256sum.
@@ -57,7 +57,32 @@ python3 code/make_a2_0404_data.py       # flat A2.4.4: one key and two keys by r
 python3 code/make_a2_04_party_data.py   # the problem set of A2.4: five messages, a list that comes late and the log of a bank, from one_evening.py
 python3 code/picture_cards.py           # the rows of Blk 3, an estate's picture cards: its own checks, each count by SQL and again in plain Python
 python3 tools/make-db.py                # the rows that typed SQL runs on, each database with a second set of rows
+python3 code/first_saturday.py           # the log of the first Saturday in fourteen columns, cut into tables and joined again: its own checks
+python3 code/normal_forms.py            # rules between the columns of a table: what a column decides, the keys, and the form that is reached: its own checks
+python3 code/three_estates.py           # the lists of swaps of three estates, each with its own way to write a day and a state: its own checks, each row by SQL and again in plain Python
 python3 code/make_a3_0101_data.py       # flat A3.1.1: one sheet and three tables with the same facts, a table of wishes, four places that had to do without, five kinds of data and the pots of a kiln, from picture_cards.py
+python3 code/make_a3_0201_data.py       # flat A3.2.1: the plan of the book on three pages, a note about a new table and five changes at noon, from three_pages.py
+python3 code/make_a3_0202_data.py       # flat A3.2.2: the boxes, lines and signs of every diagram, checked against the rows of the cards by er_lines.py
+python3 code/make_a3_0203_data.py       # flat A3.2.3: what a column does with a value that somebody types into it, from column_types.py, a small model of the types of MySQL 8.0
+python3 code/make_a3_0204_data.py       # flat A3.2.4: the plans of two tables, and rows that knock at them, sent to SQLite by rows_that_knock.py
+python3 code/make_a3_0205_data.py       # flat A3.2.5: the log of the first Saturday, its rules with an arrow and small tables, from first_saturday.py and normal_forms.py
+python3 code/make_a3_0206_data.py       # flat A3.2.6: the same evening as a typed sheet and as a log, and the tables of the questions, from first_saturday.py
+python3 code/make_a3_0207_data.py       # flat A3.2.7: the board on the wall, and how many rows one reading of it looks at, from copied_title.py
+python3 code/make_a3_0301_data.py       # flat A3.3.1: slips for the laptop and what each of them touches, from slips.py
+python3 code/make_a3_0302_data.py       # flat A3.3.2: two tables side by side and rows in heaps, from two_tables.py, recall.json and toilets.json
+python3 code/make_a3_0303_data.py       # flat A3.3.3: tables before and after a change, from change_rows.py, grounds.json, storms.json and toys.json
+python3 code/make_a3_0304_data.py       # flat A3.3.4: groups of rows and their totals, from nobody_has_six.py, corals.json, cameras.json and lamps.json
+python3 code/make_a3_0305_data.py       # flat A3.3.5: the board at two moments and the list on paper, from wall_board.py
+python3 code/make_a3_0306_data.py       # flat A3.3.6: a swap typed into the book line by line, with a power cut after each, from half_a_swap.py
+python3 code/make_a3_0401_data.py       # flat A3.4.1: the back of a card as rows and as a document, and a map in squares, from store_shapes.py
+python3 code/make_a3_0402_data.py       # flat A3.4.2: a month of swaps from three estates, each written in another way, from three_estates.py
+python3 code/make_a3_0403_data.py       # flat A3.4.3: a cube of swaps and its sums, some albums and some points, from swap_cube.py
+python3 code/make_a3_0404_data.py       # flat A3.4.4: fourteen copies on the machines of three cities, from three_cities.py
+python3 code/make_a3_01_party_data.py   # the problem set of A3.1, the mixed review of Blk 3: an estate whose trees have numbers, from tree_book.py
+python3 code/make_a3_02_party_data.py   # the problem set of A3.2: six lines of the public file of resale flats, from resale_lines.py
+python3 code/make_a3_03_party_data.py   # the problem set of A3.3: one Saturday evening of buskers, from book_the_hour.py and buskers.json
+python3 code/make_a3_04_party_data.py   # the problem set of A3.4: a map with eight cases, from near_and_soon.py
+python3 code/make_a4_0101_data.py       # flat A4.1.1: four sounds with a maker, four without, three nights with points, the hours that names cost and three pictures of sounds, from three_jobs.py
 python3 code/make_b2_0101_data.py       # flat B2.1.1: runs the printed listings in Python and in Java
 python3 code/make_b2_0102_data.py       # flat B2.1.2: runs the printed listings and cuts the lines of the chat
 python3 code/make_b2_0103_data.py       # flat B2.1.3: runs the printed listings to their end, or to the message that stops them
@@ -116,7 +141,7 @@ python3 tools/make-cards.py             # the eight picture cards of Blk 3 and t
 # A booklet of a level: cover, the page of its block, guide, every flat, the key plans, the page about the making.
 # A booklet of a top level, the problems: cover, the sets of the block, their key plans, the page about the making.
 # The pages are typeset and checked four booklets at a time.
-booklets='blk-1-level-1 blk-1-level-2 blk-1-level-3 blk-1-level-4 blk-1-level-5 blk-2-level-1 blk-2-level-2 blk-2-level-3 blk-2-level-4 blk-2-level-5 playground
+booklets='blk-1-level-1 blk-1-level-2 blk-1-level-3 blk-1-level-4 blk-1-level-5 blk-2-level-1 blk-2-level-2 blk-2-level-3 blk-2-level-4 blk-2-level-5 blk-3-level-1 blk-3-level-2 blk-3-level-3 blk-3-level-4 blk-3-level-5 playground
   blk-5-level-1 blk-5-level-2 blk-5-level-3 blk-5-level-4 blk-5-level-5 blk-5-level-6
   blk-6-level-1 blk-6-level-2 blk-6-level-3 blk-6-level-4'
 mkdir -p booklets

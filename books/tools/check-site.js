@@ -58,6 +58,11 @@
       size, the boxes, the arrows and the rows that the printed half gives it (tools/adt-sizes.json), the planted faults
       are turned down with the sentence that says why, and every picture of this kind in the data of the printed pages is
       one that the site can draw too.
+  15. site/neurons.js, the neurons, networks, sheets with a window and trays of Blk 4: a block of type "nn" is one that the
+      page can draw, said in words too, with no answer to a blank in its data. Every picture of tools/neurons-samples.json
+      has the size and the places that typeset/neurons.typ gives it, and every map that a window makes has the same numbers
+      (tools/neurons-sizes.json). The planted faults are turned down with the sentence that says why, and every picture of
+      this kind in the data of the printed pages is one that the site can draw too.
   12. Typed SQL, in Blk 3: every blank for SQL is run here in the SQLite that the page uses, by tools/check-sql.js. The model
       is right on the rows in the book and on a second set of rows, and its answer depends on that second set. Each wrong
       query that a blank lists gets its code and its hint. The second answer to a fresh question, which Python finds without
@@ -67,6 +72,10 @@
       page can draw, with no answer to a blank in its data. In every picture of tools/db-samples.json the boxes, lines and
       words of a diagram stand where typeset/tables.typ puts them (tools/db-sizes.json), a join finds the same rows, the
       planted faults are turned down, and every picture of this kind in the data of the printed pages can be drawn.
+  14. site/learning.js, the fields of dots, trees of questions, matrices, curves and the cut of Blk 4: a block of type "ml" is
+      one that the page can draw, with no answer to a blank in its data. In every picture of tools/learning-samples.json the
+      dots, lines, boxes and rings stand where typeset/learning.typ puts them (tools/learning-sizes.json), the planted faults
+      are turned down, and every picture of this kind in the data of the printed pages can be drawn.
    It stops with an error at the first difference. */
 'use strict';
 const fs = require('fs');
@@ -81,7 +90,9 @@ const UML = require(path.join(books, 'site', 'uml.js'));
 const GATES = require(path.join(books, 'site', 'gates.js'));
 const NETWORK = require(path.join(books, 'site', 'network.js'));
 const TABLES = require(path.join(books, 'site', 'tables.js'));
+const LEARNING = require(path.join(books, 'site', 'learning.js'));
 const ADT = require(path.join(books, 'site', 'adt.js'));
+const NEURONS = require(path.join(books, 'site', 'neurons.js'));
 const SQLCHECK = require('./check-sql.js');
 
 const index = read('site/data/index.json');
@@ -109,7 +120,7 @@ const listed = index.open.map(o => o.door.toLowerCase() + '.json').concat((index
 if (!same(dataFiles, listed)) fail('site/data holds ' + dataFiles.join(', ') + ' and index.json opens ' + listed.join(', '));
 
 // ---------- 4 and 5. blanks and words ----------
-const count = { steps: 0, rows: 0, progs: 0, blanks: 0, points: 0, traps: 0, owns: 0, picks: 0, umlLines: 0, umlBlocks: 0, classes: 0, objects: 0, names: 0, lines: 0, diagrams: 0, logicBlocks: 0, logicPictures: 0, expressions: 0, networkBlocks: 0, networkPictures: 0, typedAddresses: 0, adtBlocks: 0, adtPictures: 0, dbBlocks: 0, dbPictures: 0 };
+const count = { steps: 0, rows: 0, progs: 0, blanks: 0, points: 0, traps: 0, owns: 0, picks: 0, umlLines: 0, umlBlocks: 0, classes: 0, objects: 0, names: 0, lines: 0, diagrams: 0, logicBlocks: 0, logicPictures: 0, expressions: 0, networkBlocks: 0, networkPictures: 0, typedAddresses: 0, adtBlocks: 0, adtPictures: 0, nnBlocks: 0, nnPictures: 0, dbBlocks: 0, dbPictures: 0, mlBlocks: 0, mlPictures: 0 };
 // An address that a text names is one of the estate, and no text has an address of the first booklets. Blk 12 or Blk 204A in a
 // story is somebody's home, and not a place of the estate
 const ADDRESSES = new Set([...index.flats.map(f => f[0]), ...Object.keys(floors)].map(P.address)), stale = new Map();
@@ -274,7 +285,9 @@ function block(where, b) {
   else if (b.t === 'gates') logicBlock(where, b);
   else if (b.t === 'network') networkBlock(where, b);
   else if (b.t === 'adt') adtBlock(where, b);
+  else if (b.t === 'nn') nnBlock(where, b);
   else if (b.t === 'db') dbBlock(where, b);
+  else if (b.t === 'ml') mlBlock(where, b);
   else fail(where + ': a block of kind "' + b.t + '"');
 }
 // a typed expression of logic: judged by its truth table, so the answers and the traps are tried as the page tries them
@@ -378,6 +391,20 @@ function adtBlock(where, b) {
   b.items.forEach((it, i) => { adtPicture(where + ', picture ' + (i + 1), it); count.adtPictures++; });
   count.adtBlocks++;
 }
+// a block of neurons, networks, sheets with a window or trays: one that site/neurons.js can draw, with a name and with its
+// content in sentences for a reader who cannot see it
+function nnPicture(at, it) {
+  try { NEURONS.check({ t: 'nn', items: [it] }); } catch (e) { fail(at + ': ' + e.message); }
+  if (it.cap) words(at + ' label', it.cap);
+  words(at + ' name', NEURONS.label(it));
+  if (!NEURONS.inWords(it).length) fail(at + ': the picture is not said in words');
+  NEURONS.inWords(it).forEach(line => words(at + ' in words', line));
+}
+function nnBlock(where, b) {
+  if (!Array.isArray(b.items) || !b.items.length) fail(where + ': a block of neurons and sheets without items');
+  b.items.forEach((it, i) => { nnPicture(where + ', picture ' + (i + 1), it); count.nnPictures++; });
+  count.nnBlocks++;
+}
 // a block of tables, schemas, joins or diagrams of entities: one that site/tables.js can draw. A table and a schema are text of
 // the page, and the other kinds have a name and sentences for a reader who cannot see them
 function dbPicture(at, it) {
@@ -392,6 +419,21 @@ function dbBlock(where, b) {
   if (!Array.isArray(b.items) || !b.items.length) fail(where + ': a block of tables without items');
   b.items.forEach((it, i) => { dbPicture(where + ', picture ' + (i + 1), it); count.dbPictures++; });
   count.dbBlocks++;
+}
+// a block of drawings of machine learning: one that site/learning.js can draw. A matrix is a table of the page, and the other
+// kinds have a name and sentences for a reader who cannot see them
+function mlPicture(at, it) {
+  try { LEARNING.check({ t: 'ml', items: [it] }); } catch (e) { fail(at + ': ' + e.message); }
+  if (it.cap) words(at + ' label', it.cap);
+  if (it.p === 'matrix') return;
+  words(at + ' name', LEARNING.label(it));
+  if (!LEARNING.inWords(it).length) fail(at + ': the picture is not said in words');
+  LEARNING.inWords(it).forEach(line => words(at + ' in words', line));
+}
+function mlBlock(where, b) {
+  if (!Array.isArray(b.items) || !b.items.length) fail(where + ': a block of drawings without items');
+  b.items.forEach((it, i) => { mlPicture(where + ', picture ' + (i + 1), it); count.mlPictures++; });
+  count.mlBlocks++;
 }
 // a block of class boxes, object boxes, names with their objects, single lines, or diagrams of several classes: one
 // that site/uml.js can draw, with a name for a screen reader, and the arrows or the lines between boxes in sentences
@@ -1215,6 +1257,43 @@ const CHART = require(path.join(books, 'site', 'chart.js'));
   console.log(`site/adt.js draws as the printed half does: ${names.length} pictures of one size in both, ${rows.length} rows and ${trees.length} trees with every box in one place, ${faults.length} planted faults turned down; the pages print ${pages.length} lists, trees, tables and circles that the site can draw`);
 }
 
+// ---------- 15. site/neurons.js against typeset/neurons.typ, and the printed pages ----------
+{
+  const { samples, faults } = read('tools/neurons-samples.json'), printed = read('tools/neurons-sizes.json'), names = Object.keys(samples);
+  const near = (a, b, by) => typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) <= by : Array.isArray(a) && Array.isArray(b) ? a.length === b.length && a.every((x, i) => near(x, b[i], by)) : a === b;
+  const other = (k, what, mine, theirs, by) => { if (!near(mine, theirs, by || 0.011)) fail('site/neurons.js gives the picture "' + k + '" other ' + what + ' than typeset/neurons.typ: ' + JSON.stringify(mine).slice(0, 300) + ' / ' + JSON.stringify(theirs).slice(0, 300)); };
+  const cells = (rows, open, say) => [].concat(...rows.map((r, i) => r.map((v, j) => open(i, j) ? say + (i + 1) + 'c' + (j + 1) : null))).filter(x => x !== null);
+  if (!same(Object.keys(printed), names)) fail('tools/neurons-sizes.json does not belong to these samples: write it again as tools/neurons-sizes.typ says');
+  names.forEach(k => {
+    const it = samples[k], want = printed[k], P = NEURONS.plan(it);
+    nnPicture('tools/neurons-samples.json, ' + k, it);
+    other(k, 'sizes', NEURONS.size(it), want.size, 0.5);      // print measures its words, the site counts the width of their letters
+    if (it.p === 'layers') {
+      ['xs', 'ys', 'under', 'sums'].forEach(x => other(k, { xs: 'places of its layers', ys: 'places of its neurons', under: 'room under its neurons', sums: 'sums' }[x], P[x], want[x]));
+      other(k, 'boxes', P.boxes.map(b => [b.w, b.h, b.a || 0]), want.boxes); other(k, 'boxes', P.outW, want.out); other(k, 'outputs', P.outs.slice(1), want.outs);
+      other(k, 'lines', P.lines.map(q => q.a.concat(q.b)), want.lines); other(k, 'lines', P.extra.map(q => q.a.concat(q.b)), want.added);
+      other(k, 'places for its weights', P.labels.map(x => [x.id, x.x, x.y, x.w, x.h]), want.weights); other(k, 'places to fill in', P.asks, want.asks);
+    } else if (it.p === 'window') {
+      other(k, 'sheets', P.sheets.map(s => [s.k, s.rows, s.u, s.size, s.sum]), want.sheets.map(s => [s.k, s.rows, s.u, s.size, s.sum]));
+      other(k, 'places to fill in', P.sheets.map(s => cells(s.rows, (i, j) => P.open(s.k, i + 1, j + 1), 'r')), want.sheets.map(s => s.open));
+      other(k, 'windows', P.wins.map(w => [w.on, [w.r, w.c, w.h, w.l], w.to]), want.windows.map(w => [w.on, w.at, w.to]));
+    } else {
+      other(k, 'squares', P.u, want.u); other(k, 'ways', P.ways.map(w => [w.line, w.stops.map(s => [s[0] + 1, s[1] + 1])]), want.ways.map(w => [w.line, w.stops]));
+      other(k, 'places to fill in', cells(P.G, (i, j) => P.open('v', i, j), 'r').concat(cells(P.G, (i, j) => P.open('a', i, j), 'a')), want.open);
+    }
+  });
+  // data that is not sound is refused, and the sentence says why: the same list and the same sentences as in print
+  faults.forEach(([why, it], i) => {
+    let said = null;
+    try { NEURONS.check({ t: 'nn', items: [it] }); } catch (e) { said = e.message; }
+    if (said === null || !said.includes(why)) fail('tools/neurons-samples.json, fault ' + (i + 1) + ': site/neurons.js ' + (said === null ? 'takes this picture' : 'says "' + said + '"') + ', and it should say "' + why + '"');
+  });
+  // what the pages print: a picture of this kind in typeset/gen is one that the site draws too, and holds no answer to its blanks
+  const pages = require(path.join(__dirname, 'neurons-printed.js'))(), of = p => names.filter(k => samples[k].p === p).length;
+  pages.forEach(([at, it]) => nnPicture('typeset/gen/' + at, it));
+  console.log(`site/neurons.js draws as typeset/neurons.typ does: ${of('layers')} networks with every neuron, line, weight and sum in one place, ${of('window')} sheets with the same maps and windows, ${of('tray')} trays with the same ways, ${faults.length} planted faults turned down; the pages print ${pages.length} networks, sheets and trays that the site can draw`);
+}
+
 // ---------- 13. site/tables.js against typeset/tables.typ, and the printed pages ----------
 {
   const { samples, faults } = read('tools/db-samples.json'), printed = read('tools/db-sizes.json'), names = Object.keys(samples);
@@ -1239,6 +1318,40 @@ const CHART = require(path.join(books, 'site', 'chart.js'));
   const pages = require(path.join(__dirname, 'db-printed.js'))(), of = p => names.filter(k => p.includes(samples[k].p)).length;
   pages.forEach(([at, it]) => dbPicture('typeset/gen/' + at, it));
   console.log(`site/tables.js draws as typeset/tables.typ does: ${of(['er', 'star'])} diagrams with every box, line and word in one place, ${of(['depends'])} tables with their lanes, ${of(['join'])} joins with the same rows, ${of(['table'])} tables and ${of(['rel'])} schemas, ${faults.length} planted faults turned down; the pages print ${pages.length} tables, joins and diagrams that the site can draw`);
+}
+
+// ---------- 14. site/learning.js against typeset/learning.typ, and the printed pages ----------
+{
+  const { samples, faults } = read('tools/learning-samples.json'), printed = read('tools/learning-sizes.json'), names = Object.keys(samples);
+  // where the width of a word decides, the two may differ by a quarter of a millimetre: the page knows its letters one by one, and the print file also knows pairs of them
+  const near = (a, b, far) => typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) < far : Array.isArray(a) && Array.isArray(b) ? a.length === b.length && a.every((x, i) => near(x, b[i], far)) : a && b && typeof a === 'object' ? same(Object.keys(a).sort(), Object.keys(b).sort()) && Object.keys(a).every(k => near(a[k], b[k], far)) : a === b;
+  if (!same(Object.keys(printed), names)) fail('tools/learning-sizes.json does not belong to these samples: write it again as tools/learning-sizes.typ says');
+  names.forEach(k => {
+    const it = samples[k], want = printed[k];
+    mlPicture('tools/learning-samples.json, ' + k, it);
+    const mine = LEARNING.plan(it), far = it.p === 'questions' || it.p === 'curves' ? 0.35 : 0.011;
+    Object.keys(want).filter(x => it.p !== 'matrix' || x === 'sums').forEach(x => { if (!near(mine[x], want[x], far)) fail('site/learning.js gives the picture "' + k + '" other ' + x + ' than typeset/learning.typ: ' + JSON.stringify(mine[x]).slice(0, 300) + ' / ' + JSON.stringify(want[x]).slice(0, 300)); });
+  });
+  // data that is not sound is refused, and the sentence says why. The second list holds what only the page has to look at, because JSON does not stop it earlier
+  const nine = { p: 'dots', x: { to: 9 }, y: { to: 9 }, dots: [[2, 4], [8, 7]] }, tree = { p: 'questions', ask: 'a?', yes: { leaf: 'b' }, no: { leaf: 'c' } }, four = { p: 'matrix', tp: 1, fn: 2, fp: 3, tn: 4 }, curve = { p: 'curves', x: { at: [1, 2] }, y: { to: 10 }, lines: [{ at: [1, 2] }] }, cut = { p: 'cut', suspects: ['pipe', 'pump'] }, put = (o, more) => Object.assign({}, o, more);
+  const more = [
+    ['there is no picture "tree"', { p: 'tree' }], ['cap is a line of words', put(nine, { cap: 3 })], ['dot 1 of the list: there is no key "colour"', put(nine, { dots: [{ at: [1, 1], colour: 'red' }] })], ['takes two numbers', put(nine, { dots: [{ at: [1] }] })],
+    ['two dots have the number 3', put(nine, { dots: [{ no: 3, at: [2, 4] }, { no: 3, at: [8, 7] }] })], ['ask: there is no place "circles"', put(nine, { ask: ['circles'] })], ['does not meet the field', put(nine, { line: [0, 20] })], ['a line takes two numbers', put(nine, { line: [2] })],
+    ['a cut stands on x or on y', put(nine, { cuts: [{ name: 'here' }] })], ['k is a whole number', put(nine, { rings: [{ at: [5, 5], k: 1.5 }] })], ['words: nobody knows the kind "cat"', put(nine, { words: { cat: 'cat' } })],
+    ['the box after yes: there is no key "answer"', put(tree, { yes: { leaf: 'b', answer: 1 } })], ['counts takes whole numbers', put(tree, { yes: { leaf: 'b', counts: [1, -2] } })], ['qw, the width of a question, is at least 20', put(tree, { qw: 8 })], ['way is a list of the words yes and no', put(tree, { way: ['left'] })],
+    ['yes and no are two different words', put(four, { yes: 'x', no: 'x' })], ['the cell tn is a whole number from 0', put(four, { tn: -1 })], ['letters has one letter for each', put(four, { letters: ['a'] })], ['the sum of the whole is 10 and not 11', put(four, { sums: { all: 11 } })],
+    ['three curves at most', put(curve, { lines: [1, 2, 3, 4].map(v => ({ at: [v, v] })) })], ['x needs at, a list of two steps or more', put(curve, { x: { at: [1] } })], ['marks: there is no step 7', put(curve, { marks: [{ x: 7 }] })], ['the learner draws the curves, and lines stands in the data', put(curve, { ask: ['lines'] })],
+    ['somebody stands on the list twice', put(cut, { suspects: ['pipe', 'pipe'] })], ['the learner hangs up the box, and box stands in the data', put(cut, { ask: ['box'], box: 3 })], ['There are 4 to 16', put(cut, { floors: 30 })], ['the floor is quiet', put(cut, { marble: 5, quiet: [5] })]
+  ];
+  [...faults, ...more].forEach(([why, it], i) => {
+    let said = null;
+    try { LEARNING.check({ t: 'ml', items: [it] }); } catch (e) { said = e.message; }
+    if (said === null || !said.includes(why)) fail('machine learning, planted fault ' + (i + 1) + ': site/learning.js ' + (said === null ? 'takes this picture' : 'says "' + said + '"') + ', and it should say "' + why + '"');
+  });
+  // what the pages print: a picture of this kind in typeset/gen is one that the site draws too, and holds no answer to its blanks
+  const pages = require(path.join(__dirname, 'learning-printed.js'))(), of = p => names.filter(k => samples[k].p === p).length;
+  pages.forEach(([at, it]) => mlPicture('typeset/gen/' + at, it));
+  console.log(`site/learning.js draws as typeset/learning.typ does: ${of('dots')} fields of dots, ${of('questions')} trees of questions, ${of('curves')} pictures of curves and ${of('cut')} cuts with everything in one place, ${of('matrix')} matrices with the same sums, ${faults.length + more.length} planted faults turned down; the pages print ${pages.length} pictures that the site can draw`);
 }
 
 // ---------- 7. the fresh questions ----------
@@ -1456,7 +1569,9 @@ console.log(`All the site's data agrees with the plans: ${index.open.length} uni
   (count.logicBlocks || count.expressions ? ` Logic: ${count.logicPictures} pictures and tables in ${count.logicBlocks} blocks, and ${count.expressions} typed expressions.` : '') +
   (count.networkBlocks || count.typedAddresses ? ` Networks: ${count.networkPictures} pictures in ${count.networkBlocks} blocks, and ${count.typedAddresses} blanks for an address.` : '') +
   (count.dbBlocks ? ` Databases: ${count.dbPictures} tables and diagrams in ${count.dbBlocks} blocks.` : '') +
-  (count.adtBlocks ? ` Lists and trees: ${count.adtPictures} pictures in ${count.adtBlocks} blocks.` : ''));
+  (count.mlBlocks ? ` Machine learning: ${count.mlPictures} drawings in ${count.mlBlocks} blocks.` : '') +
+  (count.adtBlocks ? ` Lists and trees: ${count.adtPictures} pictures in ${count.adtBlocks} blocks.` : '') +
+  (count.nnBlocks ? ` Neurons, sheets and trays: ${count.nnPictures} pictures in ${count.nnBlocks} blocks.` : ''));
 
 // ---------- 12. typed SQL ----------
 try { execFileSync('python3', [path.join(__dirname, 'make-db.py'), '--check'], { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] }); } catch (e) { fail('tools/make-db.py: ' + String(e.stderr || e.message).trim().split('\n').pop()); }

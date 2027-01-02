@@ -1,0 +1,4124 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A3.2.5",
+ "door": "A3-0205",
+ "block": "A3",
+ "floor": 2,
+ "flat": 5,
+ "title": "Normal forms: 1NF, 2NF and 3NF",
+ "level": "SL and HL",
+ "pages": 6,
+ "at": [
+  24,
+  29
+ ],
+ "goals": [
+  "say which column depends on which, and write it with an arrow",
+  "tell the highest normal form of a table, and what stops the next",
+  "explain with a case what an update, a new row or a deletion can spoil",
+  "tell a value that stands twice from a fact that stands twice",
+  "say what the rows of today can show about a rule, and what they cannot"
+ ],
+ "can": [
+  "say which column depends on which",
+  "name the highest form, and what stops the next",
+  "tell what an update, a new row or a deletion can spoil",
+  "say when a repeated value is no repeated fact"
+ ],
+ "marks": {
+  "stairs": 57,
+  "doors": 9,
+  "letters": 3,
+  "flat": 69
+ },
+ "next": "A3.2.6",
+ "agak": [
+  {
+   "say": "The border of Animals",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "cells of the log",
+       "a": 3,
+       "guess": true
+      },
+      {
+       "k": "num",
+       "l": "cells that would be enough",
+       "a": 1,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "It stands in rows 1, 4 and 5. In a table Series it would stand in one cell, and nobody could miss one."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The column title",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "title depends on",
+       "o": [
+        "swap",
+        "time",
+        "copy_id",
+        "card_no",
+        "series",
+        "border",
+        "giver",
+        "taker"
+       ],
+       "a": [
+        3
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "title: rows 1 and 2 have the same swap. Do they have the same title?"
+        },
+        {
+         "v": 1,
+         "say": "title: rows 1 and 2 have the same time. Do they have the same title?"
+        },
+        {
+         "v": 4,
+         "say": "title: rows 1 and 4 have the same series. Do they have the same title?"
+        },
+        {
+         "v": 5,
+         "say": "title: rows 1 and 4 have the same border. Do they have the same title?"
+        },
+        {
+         "v": 6,
+         "say": "title: rows 2 and 5 have the same giver. Do they have the same title?"
+        },
+        {
+         "v": 7,
+         "say": "title: rows 1 and 6 have the same taker. Do they have the same title?"
+        },
+        {
+         "v": 2,
+         "say": "title: that is true, and it goes by way of another column. Where does the lane begin that ends at title?"
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "that column is",
+       "o": [
+        "the whole key",
+        "a part of it",
+        "neither"
+       ],
+       "a": [
+        2
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "That column: which two columns are underlined in the log?"
+        },
+        {
+         "v": 1,
+         "say": "That column: which two columns are underlined in the log?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Lane c begins at card_no, and card_no is no column of the key. So title breaks the third form, as border does."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 25,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The highest form",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "table A",
+         "o": [
+          "none yet",
+          "1NF",
+          "2NF",
+          "3NF"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Table A: ask the first of the three questions for every cell."
+          },
+          {
+           "v": 2,
+           "say": "Table A: ask the first of the three questions for every cell."
+          },
+          {
+           "v": 3,
+           "say": "Table A: ask the first of the three questions for every cell."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "table B",
+         "o": [
+          "none yet",
+          "1NF",
+          "2NF",
+          "3NF"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Table B: how many values stand in each cell? And it has a key."
+          },
+          {
+           "v": 2,
+           "say": "Table B: does every other column need both columns of the key?"
+          },
+          {
+           "v": 3,
+           "say": "Table B: does every other column need both columns of the key?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "table C",
+         "o": [
+          "none yet",
+          "1NF",
+          "2NF",
+          "3NF"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Table C: how many values stand in each cell? And it has a key."
+          },
+          {
+           "v": 1,
+           "say": "Table C: how many columns has its key? Can anything depend on a part of it?"
+          },
+          {
+           "v": 3,
+           "say": "Table C: do the other columns leave each other alone? Look at the lanes of the log."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "table D",
+         "o": [
+          "none yet",
+          "1NF",
+          "2NF",
+          "3NF"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Table D: how many values stand in each cell? And it has a key."
+          },
+          {
+           "v": 1,
+           "say": "Table D: how many columns has its key? Can anything depend on a part of it?"
+          },
+          {
+           "v": 2,
+           "say": "Table D: two people are called Uncle. Do they have to live in the same block?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "D is in 3NF, although Uncle stands twice, and so does 21. Each time it is a fact about somebody else.",
+     "rule": "One mark for A and B, and one for C and D.",
+     "can": [
+      1,
+      3
+     ]
+    },
+    {
+     "say": "What stops the next form",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "table A",
+         "o": [
+          "swap",
+          "time",
+          "copies",
+          "none"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "Table A: which of the three questions gets a no?"
+          },
+          {
+           "v": 0,
+           "say": "Table A: what would you have to cut apart?"
+          },
+          {
+           "v": 1,
+           "say": "Table A: what would you have to cut apart?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "table B",
+         "o": [
+          "swap",
+          "copy_id",
+          "giver",
+          "time",
+          "none"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "Table B: does every other column need both columns of the key?"
+          },
+          {
+           "v": 0,
+           "say": "Table B: this one is in the key. Which other column needs only a part of it?"
+          },
+          {
+           "v": 1,
+           "say": "Table B: this one is in the key. Which other column needs only a part of it?"
+          },
+          {
+           "v": 2,
+           "say": "Table B: two people give in one swap. So how much of the key does giver need?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "table C",
+         "o": [
+          "card_no",
+          "title",
+          "series",
+          "border",
+          "none"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "Table C: do the other columns leave each other alone?"
+          },
+          {
+           "v": 0,
+           "say": "Table C: this one is the key. Which other column hangs on one that is no key?"
+          },
+          {
+           "v": 1,
+           "say": "Table C: where does the lane begin that ends at title?"
+          },
+          {
+           "v": 2,
+           "say": "Table C: take the column at the end of the arrow, and not the one in front of it."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "table D",
+         "o": [
+          "collector_id",
+          "called",
+          "block",
+          "none"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Table D: this one is the key."
+          },
+          {
+           "v": 1,
+           "say": "Table D: two rows have the same block. Do they have the same name?"
+          },
+          {
+           "v": 2,
+           "say": "Table D: two rows have the same name. Do they have the same block?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Swap",
+         "cols": [
+          {
+           "id": "swap",
+           "key": "pk"
+          },
+          {
+           "id": "time"
+          },
+          {
+           "id": "copies"
+          }
+         ],
+         "rows": [
+          [
+           1,
+           "19:05",
+           "101, 113"
+          ],
+          [
+           2,
+           "19:20",
+           "105, 109"
+          ]
+         ],
+         "sub": "table A",
+         "p": "table",
+         "on": [
+          "c3"
+         ],
+         "cap": "A cell of copies holds two values."
+        },
+        {
+         "name": "Moved",
+         "cols": [
+          {
+           "id": "swap",
+           "key": "pk"
+          },
+          {
+           "id": "copy_id",
+           "key": "pk"
+          },
+          {
+           "id": "giver"
+          },
+          {
+           "id": "time"
+          }
+         ],
+         "rows": [
+          [
+           1,
+           101,
+           3,
+           "19:05"
+          ],
+          [
+           1,
+           113,
+           1,
+           "19:05"
+          ],
+          [
+           2,
+           105,
+           4,
+           "19:20"
+          ]
+         ],
+         "sub": "table B",
+         "p": "table",
+         "on": [
+          "c4"
+         ],
+         "cap": "time needs only swap, a part of the key."
+        },
+        {
+         "name": "Card",
+         "cols": [
+          {
+           "id": "card_no",
+           "key": "pk"
+          },
+          {
+           "id": "title"
+          },
+          {
+           "id": "series"
+          },
+          {
+           "id": "border"
+          }
+         ],
+         "rows": [
+          [
+           "007",
+           "House gecko",
+           "Animals",
+           "green leaves"
+          ],
+          [
+           "012",
+           "Chapteh",
+           "Games",
+           "yellow zigzags"
+          ],
+          [
+           "041",
+           "Myna with a chip",
+           "Animals",
+           "green leaves"
+          ]
+         ],
+         "sub": "table C",
+         "p": "table",
+         "on": [
+          "c4"
+         ],
+         "cap": "The key has one column, so no part of it. But border depends on series."
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for A and B, and one for C and D.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the table",
+   "keeps": "three questions"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 25,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "After rows 3 and 4 have gone",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "P the time of swap 2",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "P: in which rows of the log did this stand, and which of them are left?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Q the title of card 041",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Q: in which rows of the log did this stand, and which of them are left?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "R the border of Animals",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "R: in which rows of the log did this stand, and which of them are left?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "S which card copy 105 is",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "S: in which rows of the log did this stand, and which of them are left?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "T the border of Places",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "T: in which rows of the log did this stand, and which of them are left?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "U who gave copy 112",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "U: in which rows of the log did this stand, and which of them are left?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Log",
+         "cols": [
+          {
+           "id": "swap",
+           "key": "pk"
+          },
+          {
+           "id": "time"
+          },
+          {
+           "id": "copy_id",
+           "key": "pk"
+          },
+          {
+           "id": "card_no"
+          },
+          {
+           "id": "title"
+          },
+          {
+           "id": "series"
+          },
+          {
+           "id": "border"
+          },
+          {
+           "id": "giver"
+          },
+          {
+           "id": "taker"
+          }
+         ],
+         "rows": [
+          [
+           1,
+           "19:05",
+           101,
+           "007",
+           "House gecko",
+           "Animals",
+           "green leaves",
+           3,
+           1
+          ],
+          [
+           1,
+           "19:05",
+           113,
+           "034",
+           "Lift that skips floors",
+           "Places",
+           "blue waves",
+           1,
+           3
+          ],
+          [
+           2,
+           "19:20",
+           105,
+           "019",
+           "Dragon playground",
+           "Places",
+           "blue waves",
+           4,
+           2
+          ],
+          [
+           2,
+           "19:20",
+           109,
+           "041",
+           "Myna with a chip",
+           "Animals",
+           "green leaves",
+           2,
+           4
+          ],
+          [
+           3,
+           "19:40",
+           112,
+           "007",
+           "House gecko",
+           "Animals",
+           "green leaves",
+           1,
+           5
+          ],
+          [
+           3,
+           "19:40",
+           104,
+           "012",
+           "Chapteh",
+           "Games",
+           "yellow zigzags",
+           5,
+           1
+          ]
+         ],
+         "sub": "last Saturday",
+         "letters": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+         ],
+         "p": "table",
+         "gone": [
+          "r3",
+          "r4"
+         ],
+         "on": [
+          "r1c7",
+          "r5c7",
+          "r2c7",
+          "r5c8"
+         ],
+         "cap": "The log without swap 2"
+        }
+       ]
+      }
+     ],
+     "why": "Animals is in rows 1 and 5 too, Places in row 2, and copy 112 in row 5.",
+     "rule": "One mark for each pair: P and Q, R and S, T and U."
+    },
+    {
+     "say": "Lost, and no fact about the swap",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "letters",
+         "a": [
+          "Q",
+          "S"
+         ],
+         "or": [
+          [
+           "S",
+           "Q"
+          ],
+          [
+           "Q",
+           "and",
+           "S"
+          ],
+          [
+           "S",
+           "and",
+           "Q"
+          ],
+          [
+           "QS"
+          ],
+          [
+           "SQ"
+          ]
+         ],
+         "d": "Q and S",
+         "t": [
+          {
+           "v": [
+            "P",
+            "Q",
+            "S"
+           ],
+           "say": "One of the three is about the swap itself."
+          },
+          {
+           "v": [
+            "Q"
+           ],
+           "say": "There is one more."
+          },
+          {
+           "v": [
+            "S"
+           ],
+           "say": "There is one more."
+          },
+          {
+           "v": [
+            "P"
+           ],
+           "say": "That is a fact about the swap itself."
+          },
+          {
+           "v": [
+            "P",
+            "Q"
+           ],
+           "say": "One of these two is about the swap itself."
+          },
+          {
+           "v": [
+            "P",
+            "S"
+           ],
+           "say": "One of these two is about the swap itself."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "What card 041 is called, and which card copy 105 is, stays true whoever swaps."
+    }
+   ],
+   "tag": "two rows leave the log",
+   "keeps": "the log of last Saturday"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 26,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "After the gecko",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "rows with brown bark, or none",
+         "a": [
+          "1"
+         ],
+         "t": [
+          {
+           "v": [
+            "none"
+           ],
+           "say": "Brown bark: into which row did the gecko write?"
+          },
+          {
+           "v": [
+            "1",
+            "4",
+            "5"
+           ],
+           "say": "Brown bark: into how many rows did the gecko write?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "rows with green leaves, or none",
+         "a": [
+          "4",
+          "5"
+         ],
+         "or": [
+          [
+           "5",
+           "4"
+          ],
+          [
+           "4",
+           "and",
+           "5"
+          ],
+          [
+           "5",
+           "and",
+           "4"
+          ]
+         ],
+         "d": "4 and 5",
+         "t": [
+          {
+           "v": [
+            "1",
+            "4",
+            "5"
+           ],
+           "say": "Green leaves: one of these cells was changed."
+          },
+          {
+           "v": [
+            "none"
+           ],
+           "say": "Green leaves: which other rows hold a card of the series Animals?"
+          },
+          {
+           "v": [
+            "4"
+           ],
+           "say": "Green leaves: one is missing."
+          },
+          {
+           "v": [
+            "5"
+           ],
+           "say": "Green leaves: one is missing."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Two answers stand in the log:** brown bark and green leaves."
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Log",
+         "cols": [
+          {
+           "id": "swap",
+           "key": "pk"
+          },
+          {
+           "id": "time"
+          },
+          {
+           "id": "copy_id",
+           "key": "pk"
+          },
+          {
+           "id": "card_no"
+          },
+          {
+           "id": "title"
+          },
+          {
+           "id": "series"
+          },
+          {
+           "id": "border"
+          },
+          {
+           "id": "giver"
+          },
+          {
+           "id": "taker"
+          }
+         ],
+         "rows": [
+          [
+           1,
+           "19:05",
+           101,
+           "007",
+           "House gecko",
+           "Animals",
+           "brown bark",
+           3,
+           1
+          ],
+          [
+           1,
+           "19:05",
+           113,
+           "034",
+           "Lift that skips floors",
+           "Places",
+           "blue waves",
+           1,
+           3
+          ],
+          [
+           2,
+           "19:20",
+           105,
+           "019",
+           "Dragon playground",
+           "Places",
+           "blue waves",
+           4,
+           2
+          ],
+          [
+           2,
+           "19:20",
+           109,
+           "041",
+           "Myna with a chip",
+           "Animals",
+           "green leaves",
+           2,
+           4
+          ],
+          [
+           3,
+           "19:40",
+           112,
+           "007",
+           "House gecko",
+           "Animals",
+           "green leaves",
+           1,
+           5
+          ],
+          [
+           3,
+           "19:40",
+           104,
+           "012",
+           "Chapteh",
+           "Games",
+           "yellow zigzags",
+           5,
+           1
+          ]
+         ],
+         "sub": "last Saturday",
+         "letters": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+         ],
+         "p": "table",
+         "mark": [
+          "r4c7",
+          "r5c7"
+         ],
+         "cap": "One fact, two answers",
+         "on": [
+          "r1c7"
+         ]
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for the rows, and one for the two answers."
+    },
+    {
+     "say": "The rule that would have helped",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is",
+         "o": [
+          "NOT NULL",
+          "PRIMARY KEY",
+          "FOREIGN KEY",
+          "none of them"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Is the cell empty now?"
+          },
+          {
+           "v": 1,
+           "say": "Is border a column of the key?"
+          },
+          {
+           "v": 2,
+           "say": "At which table does border point?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "No cell is empty, no key stands twice and none points at nothing. To these rules brown bark is a good value."
+    },
+    {
+     "say": "A month later",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Nothing in the log says which border is newer**, and both are good ones. Counting does not help: here the old one stands more often.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "can the log show it",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which row would you believe, and why that one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "one cell out of three",
+   "keeps": "the log and its facts",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 26,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The new row",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "cells that stay empty",
+         "a": 7,
+         "t": [
+          {
+           "v": 2,
+           "say": "Those are the cells that can be filled."
+          },
+          {
+           "v": 0,
+           "say": "What do you know about a swap of this series?"
+          },
+          {
+           "v": 1,
+           "say": "Which facts does the organizer give you? They fill very few cells."
+          },
+          {
+           "v": 8,
+           "say": "Count the facts that are known. The name of the series is one of them."
+          },
+          {
+           "v": 9,
+           "say": "Count the facts that are known. The name of the series is one of them."
+          },
+          {
+           "v": 5,
+           "say": "Is there a card already, with a number and a title?"
+          },
+          {
+           "v": 6,
+           "say": "Is there a card already, with a number and a title?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Only series and border are known."
+    },
+    {
+     "say": "The rule that turns it down",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is",
+         "o": [
+          "the primary key",
+          "a foreign key",
+          "the data type of border",
+          "none, the row goes in"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "May a foreign key stay empty?"
+          },
+          {
+           "v": 2,
+           "say": "Is “grey rings” a good value for this column?"
+          },
+          {
+           "v": 3,
+           "say": "Which columns have to be filled in every row?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Its columns are swap and copy_id, and they may not be empty. Who writes “NOT NULL for these two” has the mark too."
+    },
+    {
+     "say": "Swap 0 and copy 0",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The log then tells of a swap that never was.** Whoever counts the swaps or the copies gets a wrong number."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "A table of its own",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Its key is series, and that is known.** So both cells can be filled."
+      }
+     ],
+     "p": "d",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Series",
+         "cols": [
+          {
+           "id": "series",
+           "key": "pk"
+          },
+          {
+           "id": "border"
+          }
+         ],
+         "rows": [
+          [
+           "Animals",
+           "green leaves"
+          ],
+          [
+           "Food",
+           "red dots"
+          ],
+          [
+           "Games",
+           "yellow zigzags"
+          ],
+          [
+           "Places",
+           "blue waves"
+          ],
+          [
+           "Sounds",
+           "grey rings"
+          ]
+         ],
+         "p": "table",
+         "new": [
+          "r5"
+         ],
+         "cap": "No card and no swap is needed"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "tag": "a series that nobody has swapped yet",
+   "keeps": "one new fact, one log"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 5,
+   "page": 26,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Rows that break a rule",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "series → card_no: two rows, or none",
+         "a": [
+          "1",
+          "4"
+         ],
+         "or": [
+          [
+           "4",
+           "1"
+          ],
+          [
+           "1",
+           "and",
+           "4"
+          ],
+          [
+           "4",
+           "and",
+           "1"
+          ],
+          [
+           "2",
+           "3"
+          ],
+          [
+           "3",
+           "2"
+          ],
+          [
+           "2",
+           "and",
+           "3"
+          ],
+          [
+           "3",
+           "and",
+           "2"
+          ],
+          [
+           "4",
+           "5"
+          ],
+          [
+           "5",
+           "4"
+          ],
+          [
+           "4",
+           "and",
+           "5"
+          ],
+          [
+           "5",
+           "and",
+           "4"
+          ]
+         ],
+         "d": "rows 1 and 4, or 2 and 3, or 4 and 5",
+         "t": [
+          {
+           "v": [
+            "1",
+            "2"
+           ],
+           "say": "series → card_no: rows 1 and 2 do not have the same series."
+          },
+          {
+           "v": [
+            "1",
+            "3"
+           ],
+           "say": "series → card_no: rows 1 and 3 do not have the same series."
+          },
+          {
+           "v": [
+            "1",
+            "5"
+           ],
+           "say": "series → card_no: rows 1 and 5 have the same series, and the same card_no too."
+          },
+          {
+           "v": [
+            "1",
+            "6"
+           ],
+           "say": "series → card_no: rows 1 and 6 do not have the same series."
+          },
+          {
+           "v": [
+            "2",
+            "4"
+           ],
+           "say": "series → card_no: rows 2 and 4 do not have the same series."
+          },
+          {
+           "v": [
+            "2",
+            "5"
+           ],
+           "say": "series → card_no: rows 2 and 5 do not have the same series."
+          },
+          {
+           "v": [
+            "2",
+            "6"
+           ],
+           "say": "series → card_no: rows 2 and 6 do not have the same series."
+          },
+          {
+           "v": [
+            "3",
+            "4"
+           ],
+           "say": "series → card_no: rows 3 and 4 do not have the same series."
+          },
+          {
+           "v": [
+            "3",
+            "5"
+           ],
+           "say": "series → card_no: rows 3 and 5 do not have the same series."
+          },
+          {
+           "v": [
+            "3",
+            "6"
+           ],
+           "say": "series → card_no: rows 3 and 6 do not have the same series."
+          },
+          {
+           "v": [
+            "4",
+            "6"
+           ],
+           "say": "series → card_no: rows 4 and 6 do not have the same series."
+          },
+          {
+           "v": [
+            "5",
+            "6"
+           ],
+           "say": "series → card_no: rows 5 and 6 do not have the same series."
+          },
+          {
+           "v": [
+            "none"
+           ],
+           "say": "series → card_no: which series stands in more than one row? Look at the cards beside it."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "card_no → series: two rows, or none",
+         "a": [
+          "none"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "2"
+           ],
+           "say": "card_no → series: rows 1 and 2 do not have the same card_no."
+          },
+          {
+           "v": [
+            "1",
+            "3"
+           ],
+           "say": "card_no → series: rows 1 and 3 do not have the same card_no."
+          },
+          {
+           "v": [
+            "1",
+            "4"
+           ],
+           "say": "card_no → series: rows 1 and 4 do not have the same card_no."
+          },
+          {
+           "v": [
+            "1",
+            "5"
+           ],
+           "say": "card_no → series: rows 1 and 5 have the same card_no, and the same series too."
+          },
+          {
+           "v": [
+            "1",
+            "6"
+           ],
+           "say": "card_no → series: rows 1 and 6 do not have the same card_no."
+          },
+          {
+           "v": [
+            "2",
+            "3"
+           ],
+           "say": "card_no → series: rows 2 and 3 do not have the same card_no."
+          },
+          {
+           "v": [
+            "2",
+            "4"
+           ],
+           "say": "card_no → series: rows 2 and 4 do not have the same card_no."
+          },
+          {
+           "v": [
+            "2",
+            "5"
+           ],
+           "say": "card_no → series: rows 2 and 5 do not have the same card_no."
+          },
+          {
+           "v": [
+            "2",
+            "6"
+           ],
+           "say": "card_no → series: rows 2 and 6 do not have the same card_no."
+          },
+          {
+           "v": [
+            "3",
+            "4"
+           ],
+           "say": "card_no → series: rows 3 and 4 do not have the same card_no."
+          },
+          {
+           "v": [
+            "3",
+            "5"
+           ],
+           "say": "card_no → series: rows 3 and 5 do not have the same card_no."
+          },
+          {
+           "v": [
+            "3",
+            "6"
+           ],
+           "say": "card_no → series: rows 3 and 6 do not have the same card_no."
+          },
+          {
+           "v": [
+            "4",
+            "5"
+           ],
+           "say": "card_no → series: rows 4 and 5 do not have the same card_no."
+          },
+          {
+           "v": [
+            "4",
+            "6"
+           ],
+           "say": "card_no → series: rows 4 and 6 do not have the same card_no."
+          },
+          {
+           "v": [
+            "5",
+            "6"
+           ],
+           "say": "card_no → series: rows 5 and 6 do not have the same card_no."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "giver → taker: two rows, or none",
+         "a": [
+          "2",
+          "5"
+         ],
+         "or": [
+          [
+           "5",
+           "2"
+          ],
+          [
+           "2",
+           "and",
+           "5"
+          ],
+          [
+           "5",
+           "and",
+           "2"
+          ]
+         ],
+         "d": "rows 2 and 5",
+         "t": [
+          {
+           "v": [
+            "1",
+            "2"
+           ],
+           "say": "giver → taker: rows 1 and 2 do not have the same giver."
+          },
+          {
+           "v": [
+            "1",
+            "3"
+           ],
+           "say": "giver → taker: rows 1 and 3 do not have the same giver."
+          },
+          {
+           "v": [
+            "1",
+            "4"
+           ],
+           "say": "giver → taker: rows 1 and 4 do not have the same giver."
+          },
+          {
+           "v": [
+            "1",
+            "5"
+           ],
+           "say": "giver → taker: rows 1 and 5 do not have the same giver."
+          },
+          {
+           "v": [
+            "1",
+            "6"
+           ],
+           "say": "giver → taker: rows 1 and 6 do not have the same giver."
+          },
+          {
+           "v": [
+            "2",
+            "3"
+           ],
+           "say": "giver → taker: rows 2 and 3 do not have the same giver."
+          },
+          {
+           "v": [
+            "2",
+            "4"
+           ],
+           "say": "giver → taker: rows 2 and 4 do not have the same giver."
+          },
+          {
+           "v": [
+            "2",
+            "6"
+           ],
+           "say": "giver → taker: rows 2 and 6 do not have the same giver."
+          },
+          {
+           "v": [
+            "3",
+            "4"
+           ],
+           "say": "giver → taker: rows 3 and 4 do not have the same giver."
+          },
+          {
+           "v": [
+            "3",
+            "5"
+           ],
+           "say": "giver → taker: rows 3 and 5 do not have the same giver."
+          },
+          {
+           "v": [
+            "3",
+            "6"
+           ],
+           "say": "giver → taker: rows 3 and 6 do not have the same giver."
+          },
+          {
+           "v": [
+            "4",
+            "5"
+           ],
+           "say": "giver → taker: rows 4 and 5 do not have the same giver."
+          },
+          {
+           "v": [
+            "4",
+            "6"
+           ],
+           "say": "giver → taker: rows 4 and 6 do not have the same giver."
+          },
+          {
+           "v": [
+            "5",
+            "6"
+           ],
+           "say": "giver → taker: rows 5 and 6 do not have the same giver."
+          },
+          {
+           "v": [
+            "none"
+           ],
+           "say": "giver → taker: which collector gave more than one copy? Look at who took them."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "time → swap: two rows, or none",
+         "a": [
+          "none"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "2"
+           ],
+           "say": "time → swap: rows 1 and 2 have the same time, and the same swap too."
+          },
+          {
+           "v": [
+            "1",
+            "3"
+           ],
+           "say": "time → swap: rows 1 and 3 do not have the same time."
+          },
+          {
+           "v": [
+            "1",
+            "4"
+           ],
+           "say": "time → swap: rows 1 and 4 do not have the same time."
+          },
+          {
+           "v": [
+            "1",
+            "5"
+           ],
+           "say": "time → swap: rows 1 and 5 do not have the same time."
+          },
+          {
+           "v": [
+            "1",
+            "6"
+           ],
+           "say": "time → swap: rows 1 and 6 do not have the same time."
+          },
+          {
+           "v": [
+            "2",
+            "3"
+           ],
+           "say": "time → swap: rows 2 and 3 do not have the same time."
+          },
+          {
+           "v": [
+            "2",
+            "4"
+           ],
+           "say": "time → swap: rows 2 and 4 do not have the same time."
+          },
+          {
+           "v": [
+            "2",
+            "5"
+           ],
+           "say": "time → swap: rows 2 and 5 do not have the same time."
+          },
+          {
+           "v": [
+            "2",
+            "6"
+           ],
+           "say": "time → swap: rows 2 and 6 do not have the same time."
+          },
+          {
+           "v": [
+            "3",
+            "4"
+           ],
+           "say": "time → swap: rows 3 and 4 have the same time, and the same swap too."
+          },
+          {
+           "v": [
+            "3",
+            "5"
+           ],
+           "say": "time → swap: rows 3 and 5 do not have the same time."
+          },
+          {
+           "v": [
+            "3",
+            "6"
+           ],
+           "say": "time → swap: rows 3 and 6 do not have the same time."
+          },
+          {
+           "v": [
+            "4",
+            "5"
+           ],
+           "say": "time → swap: rows 4 and 5 do not have the same time."
+          },
+          {
+           "v": [
+            "4",
+            "6"
+           ],
+           "say": "time → swap: rows 4 and 6 do not have the same time."
+          },
+          {
+           "v": [
+            "5",
+            "6"
+           ],
+           "say": "time → swap: rows 5 and 6 have the same time, and the same swap too."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "No two rows with the same card have different series, and no two rows with the same time have different swaps.",
+     "rule": "One mark for the first two rules, and one each for the other two."
+    },
+    {
+     "say": "A rule by luck",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the rule",
+         "o": [
+          "series → card_no",
+          "card_no → series",
+          "giver → taker",
+          "time → swap"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Look at this one again in (a)."
+          },
+          {
+           "v": 1,
+           "say": "Is a card ever printed in two series?"
+          },
+          {
+           "v": 2,
+           "say": "Look at this one again in (a)."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What could happen:** two swaps in the same minute, at two tables. Then one time stands beside two swaps."
+      }
+     ],
+     "p": "b",
+     "why": "No row breaks card_no → series either, and that is no luck: each card is printed in one series. The rows cannot tell you which is which. The estate can."
+    }
+   ],
+   "tag": "from the rows back to the rules",
+   "keeps": "the six rows of the log"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Predict",
+   "marks": 4,
+   "page": 27,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Cells to change",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "K in the log",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "K: in how many rows does swap 3 stand?"
+          },
+          {
+           "v": 3,
+           "say": "K: in how many rows does swap 3 stand?"
+          },
+          {
+           "v": 6,
+           "say": "K: only swap 3 was at another time."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "L in the log",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "L: which of the two rows of swap 1 is about copy 101?"
+          },
+          {
+           "v": 0,
+           "say": "L: in which row does copy 101 stand?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "M in the log",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "M: in how many rows does card 007 stand?"
+          },
+          {
+           "v": 3,
+           "say": "M: count the rows of card 007, and not those of its series."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "N in the log",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "N: in how many rows does Places stand?"
+          },
+          {
+           "v": 3,
+           "say": "N: count the rows of Places only."
+          },
+          {
+           "v": 6,
+           "say": "N: count the rows of Places only."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "K after the cut",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "K: which table holds the time now? How many rows has it for swap 3?"
+          },
+          {
+           "v": 3,
+           "say": "K: does the time stand in both tables?"
+          },
+          {
+           "v": 0,
+           "say": "K: which table holds the time now?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "L after the cut",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "L: does copy_id stand in both tables?"
+          },
+          {
+           "v": 0,
+           "say": "L: which table holds copy_id now?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "M after the cut",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "M: which table holds the title now? How many of its rows are about card 007?"
+          },
+          {
+           "v": 4,
+           "say": "M: does the title stand in both tables?"
+          },
+          {
+           "v": 0,
+           "say": "M: which table holds the title now?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "N after the cut",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "N: which table holds the border now? How many of its rows are about Places?"
+          },
+          {
+           "v": 4,
+           "say": "N: does the border stand in both tables?"
+          },
+          {
+           "v": 0,
+           "say": "N: which table holds the border now?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Swap",
+         "cols": [
+          {
+           "id": "swap",
+           "key": "pk"
+          },
+          {
+           "id": "time"
+          }
+         ],
+         "rows": [
+          [
+           1,
+           "19:05"
+          ],
+          [
+           2,
+           "19:20"
+          ],
+          [
+           3,
+           "19:40"
+          ]
+         ],
+         "p": "table",
+         "on": [
+          "r3c2"
+         ],
+         "cap": "K: one cell"
+        },
+        {
+         "name": "Moved",
+         "cols": [
+          {
+           "id": "swap",
+           "key": "pk fk"
+          },
+          {
+           "id": "copy_id",
+           "key": "pk"
+          },
+          {
+           "id": "card_no"
+          },
+          {
+           "id": "title"
+          },
+          {
+           "id": "series"
+          },
+          {
+           "id": "border"
+          },
+          {
+           "id": "giver"
+          },
+          {
+           "id": "taker"
+          }
+         ],
+         "rows": [
+          [
+           1,
+           101,
+           "007",
+           "House gecko",
+           "Animals",
+           "green leaves",
+           3,
+           1
+          ],
+          [
+           1,
+           113,
+           "034",
+           "Lift that skips floors",
+           "Places",
+           "blue waves",
+           1,
+           3
+          ],
+          [
+           2,
+           105,
+           "019",
+           "Dragon playground",
+           "Places",
+           "blue waves",
+           4,
+           2
+          ],
+          [
+           2,
+           109,
+           "041",
+           "Myna with a chip",
+           "Animals",
+           "green leaves",
+           2,
+           4
+          ],
+          [
+           3,
+           112,
+           "007",
+           "House gecko",
+           "Animals",
+           "green leaves",
+           1,
+           5
+          ],
+          [
+           3,
+           104,
+           "012",
+           "Chapteh",
+           "Games",
+           "yellow zigzags",
+           5,
+           1
+          ]
+         ],
+         "p": "table",
+         "on": [
+          "r1c4",
+          "r5c4",
+          "r2c6",
+          "r3c6"
+         ],
+         "cap": "M and N: two cells each"
+        }
+       ]
+      }
+     ],
+     "why": "The time has found a place of its own. Title and border still stand beside every copy.",
+     "rule": "One mark for the log, one for K and L after the cut, and one for M and N after the cut.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The number 1 in giver",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**They are two facts:** collector 1 gave copy 113, and collector 1 gave copy 112. If one of them is wrong, the other one stays as it is.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "one fact that stands twice",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "If one of the two cells is wrong, does the other one have to change as well?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "one cut with two tables",
+   "keeps": "four corrections"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Translate",
+   "marks": 6,
+   "page": 27,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "In front of each arrow",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "→ day",
+         "o": [
+          "move",
+          "box",
+          "crew",
+          "move with box",
+          "box with crew"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "day: a crew may do two moves, each with a box 1. Are they on one day?"
+          },
+          {
+           "v": 1,
+           "say": "day: every move has a box 1. Do all moves take place on one day?"
+          },
+          {
+           "v": 2,
+           "say": "day: may a crew work on more than one day?"
+          },
+          {
+           "v": 3,
+           "say": "day: can two boxes of one move travel on two days?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "→ crew",
+         "o": [
+          "move",
+          "box",
+          "day",
+          "move with box",
+          "box with day"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "crew: two moves on one day both have a box 1. Does one crew do both?"
+          },
+          {
+           "v": 1,
+           "say": "crew: every move has a box 1. Does one crew do them all?"
+          },
+          {
+           "v": 2,
+           "say": "crew: can two crews work on the same day?"
+          },
+          {
+           "v": 3,
+           "say": "crew: can two boxes of one move have two crews?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "→ phone",
+         "o": [
+          "move",
+          "box",
+          "crew",
+          "move with box",
+          "box with crew"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "phone: does another box have another phone?"
+          },
+          {
+           "v": 0,
+           "say": "phone: that is true, and it goes by way of another column. Whose phone is it?"
+          },
+          {
+           "v": 1,
+           "say": "phone: whose phone is it?"
+          },
+          {
+           "v": 3,
+           "say": "phone: whose phone is it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "→ room",
+         "o": [
+          "move",
+          "box",
+          "crew",
+          "move with box",
+          "box with crew"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "room: a crew may do two moves, each with a box 1. Do both go into one room?"
+          },
+          {
+           "v": 0,
+           "say": "room: do all boxes of a move go into one room?"
+          },
+          {
+           "v": 1,
+           "say": "room: every move has a box 1. Does it always go into the same room?"
+          },
+          {
+           "v": 2,
+           "say": "room: does a crew carry everything into one room?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Box",
+         "cols": [
+          "_move",
+          "_box",
+          "day",
+          "crew",
+          "phone",
+          "room"
+         ],
+         "deps": [
+          {
+           "from": "move",
+           "to": [
+            "day",
+            "crew"
+           ]
+          },
+          {
+           "from": "crew",
+           "to": "phone"
+          },
+          {
+           "from": [
+            "move",
+            "box"
+           ],
+           "to": "room"
+          }
+         ],
+         "p": "depends"
+        }
+       ]
+      }
+     ],
+     "why": "“Every crew has one phone”: the phone hangs on the crew, and only by way of the crew on the move.",
+     "rule": "One mark for day and crew, and one each for phone and room.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The primary key",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is",
+         "o": [
+          "move",
+          "box",
+          "move with box",
+          "move with crew",
+          "box with room"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many rows has a move with 40 boxes?"
+          },
+          {
+           "v": 1,
+           "say": "How many rows hold box number 1?"
+          },
+          {
+           "v": 3,
+           "say": "How many rows has a move with 40 boxes?"
+          },
+          {
+           "v": 4,
+           "say": "Box 1 goes into the kitchen in many moves."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "What stands in the way",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "two columns that depend directly on a part of the key",
+         "a": [
+          "day",
+          "crew"
+         ],
+         "or": [
+          [
+           "crew",
+           "day"
+          ],
+          [
+           "day",
+           "and",
+           "crew"
+          ],
+          [
+           "crew",
+           "and",
+           "day"
+          ]
+         ],
+         "d": "day and crew",
+         "t": [
+          {
+           "v": [
+            "day",
+            "phone"
+           ],
+           "say": "phone: on which column does it depend directly?"
+          },
+          {
+           "v": [
+            "phone",
+            "day"
+           ],
+           "say": "phone: on which column does it depend directly?"
+          },
+          {
+           "v": [
+            "crew",
+            "phone"
+           ],
+           "say": "phone: on which column does it depend directly?"
+          },
+          {
+           "v": [
+            "phone",
+            "crew"
+           ],
+           "say": "phone: on which column does it depend directly?"
+          },
+          {
+           "v": [
+            "day",
+            "room"
+           ],
+           "say": "room: how much of the key does it need?"
+          },
+          {
+           "v": [
+            "room",
+            "day"
+           ],
+           "say": "room: how much of the key does it need?"
+          },
+          {
+           "v": [
+            "crew",
+            "room"
+           ],
+           "say": "room: how much of the key does it need?"
+          },
+          {
+           "v": [
+            "room",
+            "crew"
+           ],
+           "say": "room: how much of the key does it need?"
+          },
+          {
+           "v": [
+            "day"
+           ],
+           "say": "There is one more."
+          },
+          {
+           "v": [
+            "crew"
+           ],
+           "say": "There is one more."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the column that depends on a column that is no key",
+         "o": [
+          "day",
+          "crew",
+          "phone",
+          "room"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What stands in front of the arrow to day?"
+          },
+          {
+           "v": 1,
+           "say": "What stands in front of the arrow to crew?"
+          },
+          {
+           "v": 3,
+           "say": "What stands in front of the arrow to room?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "So this table is in 1NF only.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "from four sentences to the rules",
+   "keeps": "A → B, and a key"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 5,
+   "page": 27,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Can the cell stay as it is?",
+     "m": 5,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "V size: 160 x 230",
+         "o": [
+          "can",
+          "cannot: a column for each part",
+          "cannot: a table with a row for each"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "V: can the table put the carpets in order by the shorter side?"
+          },
+          {
+           "v": 2,
+           "say": "V: every carpet has two sides, and never a third one."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "W days: Mon, Wed, Sat",
+         "o": [
+          "can",
+          "cannot: a column for each part",
+          "cannot: a table with a row for each"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "W: how would you look for Wed inside the text?"
+          },
+          {
+           "v": 1,
+           "say": "W: in which of the columns would you look for Wednesday? And who teaches on five days?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "X address: Blk 12, #03-04",
+         "o": [
+          "can",
+          "cannot: a column for each part",
+          "cannot: a table with a row for each"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "X: does anybody want to know the parts?"
+          },
+          {
+           "v": 2,
+           "say": "X: does anybody want to know the parts?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Y built: 1894",
+         "o": [
+          "can",
+          "cannot: a column for each part",
+          "cannot: a table with a row for each"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Y: how many values stand in this cell?"
+          },
+          {
+           "v": 2,
+           "say": "Y: how many values stand in this cell?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Z address: Blk 12, #03-04",
+         "o": [
+          "can",
+          "cannot: a column for each part",
+          "cannot: a table with a row for each"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Z: where does the floor stand? Can the table count by it?"
+          },
+          {
+           "v": 2,
+           "say": "Z: every address has the same parts, and they do not grow."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "the cell",
+        "the answer"
+       ],
+       "rows": [
+        [
+         "V",
+         "size: 160 x 230",
+         "Cannot. Two columns, one for each side."
+        ],
+        [
+         "W",
+         "days: Mon, Wed, Sat",
+         "Cannot. A table of its own, with one row for each teacher and day."
+        ],
+        [
+         "X",
+         "address: Blk 12, #03-04",
+         "Can. It is printed as it stands."
+        ],
+        [
+         "Y",
+         "built: 1894",
+         "Can. It is one number."
+        ],
+        [
+         "Z",
+         "address: Blk 12, #03-04",
+         "Cannot. A column each for block, floor and unit."
+        ]
+       ]
+      }
+     ],
+     "why": "X and Z hold the same text. What makes the difference is the question that somebody puts to the table.",
+     "rule": "One mark each. “Cannot” earns it only with a better way. On paper any way counts that lets the table answer without cutting a text."
+    }
+   ],
+   "tag": "what the table is asked for",
+   "keeps": "one cell, one value"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 28,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The first form that breaks",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "seats",
+         "o": [
+          "1NF",
+          "2NF",
+          "3NF",
+          "none"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "seats: how many values stand in this cell?"
+          },
+          {
+           "v": 2,
+           "say": "seats: is the column that it depends on a part of the key?"
+          },
+          {
+           "v": 3,
+           "say": "seats: does it need the whole key?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "phone",
+         "o": [
+          "1NF",
+          "2NF",
+          "3NF",
+          "none"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "phone: how many values stand in this cell?"
+          },
+          {
+           "v": 1,
+           "say": "phone: is the column that it depends on a part of the key?"
+          },
+          {
+           "v": 3,
+           "say": "phone: two bookings of one customer stand in two rows. What do you see in phone?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "minutes",
+         "o": [
+          "1NF",
+          "2NF",
+          "3NF",
+          "none"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "minutes: how many values stand in this cell?"
+          },
+          {
+           "v": 1,
+           "say": "minutes: does the same room always take as long?"
+          },
+          {
+           "v": 2,
+           "say": "minutes: does the same customer always take as long?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "helpers",
+         "o": [
+          "1NF",
+          "2NF",
+          "3NF",
+          "none"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "helpers: how many values stand in this cell?"
+          },
+          {
+           "v": 2,
+           "say": "helpers: how many values stand in this cell?"
+          },
+          {
+           "v": 3,
+           "say": "helpers: how many values stand in this cell?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "weekday",
+         "o": [
+          "1NF",
+          "2NF",
+          "3NF",
+          "none"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "weekday: how many values stand in this cell?"
+          },
+          {
+           "v": 2,
+           "say": "weekday: is the column that it depends on a part of the key?"
+          },
+          {
+           "v": 3,
+           "say": "weekday: does it need the whole key?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "column",
+        "breaks",
+        "why"
+       ],
+       "rows": [
+        [
+         "seats",
+         "2NF",
+         "needs only room"
+        ],
+        [
+         "phone",
+         "3NF",
+         "depends on customer, which is no key"
+        ],
+        [
+         "minutes",
+         "none",
+         "needs the whole key"
+        ],
+        [
+         "helpers",
+         "1NF",
+         "two names in one cell"
+        ],
+        [
+         "weekday",
+         "2NF",
+         "needs only day"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark each for seats, phone and weekday, and one for minutes and helpers."
+    }
+   ],
+   "tag": "one column more",
+   "keeps": "a table in 3NF"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 5,
+   "page": 28,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Guide 4",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows",
+         "a": 6,
+         "t": [
+          {
+           "v": 3,
+           "say": "In how many languages can each walk be booked?"
+          },
+          {
+           "v": 2,
+           "say": "How many walks does the guide lead in each language?"
+          },
+          {
+           "v": 5,
+           "say": "Each of the walks can be booked in each of the languages."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "3 walks with 2 languages each.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Malay as well",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "new rows in this table",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "This table: which walks can now be booked in Malay?"
+          },
+          {
+           "v": 9,
+           "say": "This table: that is how many it has in the end. How many are new?"
+          },
+          {
+           "v": 6,
+           "say": "This table: that is how many it had before."
+          },
+          {
+           "v": 2,
+           "say": "This table: which walks can now be booked in Malay?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "new rows in the two tables",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "The two tables: does the one for the walks change?"
+          },
+          {
+           "v": 4,
+           "say": "The two tables: does the one for the walks change?"
+          },
+          {
+           "v": 2,
+           "say": "The two tables: does the one for the walks change?"
+          },
+          {
+           "v": 0,
+           "say": "The two tables: where would you write Malay?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Guide",
+         "cols": [
+          {
+           "id": "guide",
+           "key": "pk"
+          },
+          {
+           "id": "walk",
+           "key": "pk"
+          },
+          {
+           "id": "language",
+           "key": "pk"
+          }
+         ],
+         "rows": [
+          [
+           4,
+           "mangrove",
+           "Tamil"
+          ],
+          [
+           4,
+           "birds",
+           "Tamil"
+          ],
+          [
+           4,
+           "night",
+           "Tamil"
+          ],
+          [
+           4,
+           "mangrove",
+           "English"
+          ],
+          [
+           4,
+           "birds",
+           "English"
+          ],
+          [
+           4,
+           "night",
+           "English"
+          ],
+          [
+           4,
+           "mangrove",
+           "Malay"
+          ],
+          [
+           4,
+           "birds",
+           "Malay"
+          ],
+          [
+           4,
+           "night",
+           "Malay"
+          ]
+         ],
+         "p": "table",
+         "new": [
+          "r7",
+          "r8",
+          "r9"
+         ],
+         "cap": "One language more, three rows more"
+        }
+       ]
+      }
+     ],
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The form, and the repeat",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the form",
+         "o": [
+          "1NF",
+          "2NF",
+          "3NF"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which column stands outside the key?"
+          },
+          {
+           "v": 1,
+           "say": "Which column stands outside the key?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**That guide 4 speaks English** stands in three rows, one for each walk. Or: that guide 4 leads the night walk stands in two.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "a fact that stands more than once",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "In how many rows do you read that the guide speaks English?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "3NF looks only at columns outside the key, and here there is none.",
+     "can": [
+      1,
+      3
+     ]
+    },
+    {
+     "say": "When one table is right",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**When the language depends on the walk**, for example if guide 4 leads the night walk in Tamil only. Then each row tells something of its own."
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "two lists for one guide",
+   "keeps": "all columns are the key"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 29,
+   "can": [
+    0,
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "A functional dependency",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What it is.** Two rows with the same value in one column, or in a group of columns, must have the same value in another column."
+      },
+      {
+       "pt": "**An example.** voyage → ship, or lab → lab_phone, or voyage with bottle → depth_m."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The primary key",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "its columns",
+         "a": [
+          "voyage",
+          "bottle"
+         ],
+         "or": [
+          [
+           "bottle",
+           "voyage"
+          ],
+          [
+           "voyage",
+           "and",
+           "bottle"
+          ],
+          [
+           "bottle",
+           "and",
+           "voyage"
+          ],
+          [
+           "voyage",
+           "with",
+           "bottle"
+          ],
+          [
+           "bottle",
+           "with",
+           "voyage"
+          ]
+         ],
+         "d": "voyage with bottle",
+         "t": [
+          {
+           "v": [
+            "voyage"
+           ],
+           "say": "Voyage 7 stands in three rows."
+          },
+          {
+           "v": [
+            "bottle"
+           ],
+           "say": "Bottle 1 stands in three rows."
+          },
+          {
+           "v": [
+            "voyage",
+            "depth_m"
+           ],
+           "say": "Two bottles of voyage 7 come from the same depth."
+          },
+          {
+           "v": [
+            "voyage",
+            "lab"
+           ],
+           "say": "Two bottles of voyage 7 went to the same laboratory."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "1NF, and not 2NF",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**1NF:** each cell holds one value, and there is a primary key."
+      },
+      {
+       "pt": "**Not 2NF:** ship depends on voyage alone, and voyage is only a part of the key."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "A new telephone",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The number stands beside every bottle that goes to Salt:** in three rows, so three cells have to be changed.",
+       "f": [
+        {
+         "k": "num",
+         "l": "rows with Salt",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Count the rows of the table."
+          },
+          {
+           "v": 1,
+           "say": "Count the rows of the table."
+          },
+          {
+           "v": 5,
+           "say": "Those are all the rows."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**If one of them is missed**, the table has two numbers for the same laboratory."
+      }
+     ],
+     "p": "d",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Voyage 10",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**bottle is a part of the primary key.**"
+      },
+      {
+       "pt": "**A column of the primary key may not be empty**, and no bottle has a number yet."
+      }
+     ],
+     "p": "e",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The way to 3NF",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "ship",
+         "o": [
+          "it stays",
+          "leaves with voyage",
+          "leaves with bottle",
+          "leaves with lab"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "ship: does it need the whole key?"
+          },
+          {
+           "v": 2,
+           "say": "ship: every voyage has a bottle 1. Was it always the same ship?"
+          },
+          {
+           "v": 3,
+           "say": "ship: what has the laboratory to do with the ship?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "lab_phone",
+         "o": [
+          "it stays",
+          "leaves with voyage",
+          "leaves with bottle",
+          "leaves with lab"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "lab_phone: does it depend on a column that is no key?"
+          },
+          {
+           "v": 1,
+           "say": "lab_phone: whose telephone is it?"
+          },
+          {
+           "v": 2,
+           "say": "lab_phone: whose telephone is it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the columns of Sample",
+         "a": [
+          "voyage",
+          "bottle",
+          "depth_m",
+          "lab"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "bottle",
+            "depth_m",
+            "lab"
+           ],
+           "say": "A bottle 1 is there in every voyage. What is the key?"
+          },
+          {
+           "v": [
+            "voyage",
+            "bottle",
+            "depth_m"
+           ],
+           "say": "To which laboratory did the bottle go?"
+          },
+          {
+           "v": [
+            "bottle",
+            "depth_m"
+           ],
+           "say": "How would you find the ship and the laboratory of a bottle?"
+          },
+          {
+           "v": [
+            "voyage",
+            "bottle",
+            "depth_m",
+            "ship",
+            "lab"
+           ],
+           "say": "One of these has left."
+          },
+          {
+           "v": [
+            "voyage",
+            "bottle",
+            "depth_m",
+            "lab",
+            "lab_phone"
+           ],
+           "say": "One of these has left."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "f",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "name": "Voyage",
+         "cols": [
+          "_voyage",
+          "ship"
+         ],
+         "p": "rel"
+        },
+        {
+         "name": "Lab",
+         "cols": [
+          "_lab",
+          "lab_phone"
+         ],
+         "p": "rel"
+        },
+        {
+         "name": "Sample",
+         "cols": [
+          "_voyage*",
+          "_bottle",
+          "depth_m",
+          "lab*"
+         ],
+         "p": "rel"
+        }
+       ]
+      }
+     ],
+     "why": "voyage and lab stand in Sample too, as foreign keys. So nothing is lost.",
+     "can": [
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 28,
+   "parts": [
+    {
+     "say": "The customer who moved",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "cards to correct",
+         "a": 12,
+         "t": [
+          {
+           "v": 1,
+           "say": "On how many cards does the address stand?"
+          },
+          {
+           "v": 11,
+           "say": "That is how many he did correct. He missed one."
+          },
+          {
+           "v": 13,
+           "say": "One card for each repair."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The next time** the radio, or the bill, goes to the old address."
+      },
+      {
+       "pt": "**In the new drawer:** one card for each customer, with a number, the name and the address. **On a repair card from then on:** only the number of the customer."
+      }
+     ],
+     "why": "One address, one card. Grandfather had found the third normal form, with two drawers."
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 25,
+   "parts": [
+    {
+     "say": "Three sentences",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the first sentence",
+         "o": [
+          "yes, 2NF is the same as 1NF",
+          "yes, such a key has no parts",
+          "yes, a table with a key is in 2NF",
+          "no, 2NF needs a key of two columns"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The first sentence: what does 2NF ask for that 1NF does not?"
+          },
+          {
+           "v": 2,
+           "say": "The first sentence: the log has a key. Is it in 2NF?"
+          },
+          {
+           "v": 3,
+           "say": "The first sentence: read again what 2NF forbids. Can it happen here?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the table",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Is this table in 2NF?"
+          },
+          {
+           "v": 1,
+           "say": "How many columns has the key of this table?"
+          },
+          {
+           "v": 3,
+           "say": "Which is the highest form of this table?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**It is a form that keeps a rule.** Each rule keeps one kind of fact from standing twice. How many tables have it does not matter."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Compare",
+   "marks": 3,
+   "page": 28,
+   "parts": [
+    {
+     "say": "Three sentences for two marks",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "they are",
+         "o": [
+          "1 and 2",
+          "1 and 3",
+          "2 and 3"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which sentence names no column of this table?"
+          },
+          {
+           "v": 1,
+           "say": "Which sentence names no column of this table?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the kind of dependency",
+         "a": [
+          "transitive",
+          "transitivedependency",
+          "atransitivedependency",
+          "atransitiveone"
+         ],
+         "d": "a transitive dependency",
+         "t": [
+          {
+           "v": "partial",
+           "say": "Read the last of the three sentences again. Is shop a part of the key?"
+          },
+          {
+           "v": "partial-key",
+           "say": "Read the last of the three sentences again. Is shop a part of the key?"
+          },
+          {
+           "v": "partialkey",
+           "say": "Read the last of the three sentences again. Is shop a part of the key?"
+          },
+          {
+           "v": "partial-keydependency",
+           "say": "Read the last of the three sentences again. Is shop a part of the key?"
+          },
+          {
+           "v": "partialdependency",
+           "say": "Read the last of the three sentences again. Is shop a part of the key?"
+          },
+          {
+           "v": "partialkeydependency",
+           "say": "Read the last of the three sentences again. Is shop a part of the key?"
+          },
+          {
+           "v": "apartial-keydependency",
+           "say": "Read the last of the three sentences again. Is shop a part of the key?"
+          },
+          {
+           "v": "functional",
+           "say": "Every one of them is called that. Which kind is this one?"
+          },
+          {
+           "v": "functionaldependency",
+           "say": "Every one of them is called that. Which kind is this one?"
+          },
+          {
+           "v": "afunctionaldependency",
+           "say": "Every one of them is called that. Which kind is this one?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**It says nothing about this table.** It would stand under any question about 3NF, and so it earns nothing."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "3NF means that there are three tables.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "One table alone can be in 3NF. The form says what depends on what in a table, and not how many tables there are."
+    }
+   ]
+  },
+  {
+   "say": "A long table cannot be in 3NF.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The number of columns does not matter. A long table is in 3NF as long as every other column needs the whole key and leaves the others alone."
+    }
+   ]
+  },
+  {
+   "say": "A partial-key dependency holds in some rows only.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It holds in every row. “Partial” is about the key: a part of it is enough."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.3.4",
+   "label": "Blk 5 #03-04 · Functions",
+   "marks": 1,
+   "page": 29,
+   "parts": [
+    {
+     "say": "The same mistake",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "places, without a function",
+         "a": 3,
+         "t": [
+          {
+           "v": 12,
+           "say": "How many times do the four lines stand there?"
+          },
+          {
+           "v": 4,
+           "say": "How many times do the four lines stand there?"
+          },
+          {
+           "v": 1,
+           "say": "How many times do the four lines stand there?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "places, with one",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "With a function: how many times do the lines stand there now?"
+          },
+          {
+           "v": 4,
+           "say": "With a function: how many times do the lines stand there now?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "It is the same idea as in this flat: one thing, one place."
+    }
+   ]
+  },
+  {
+   "from": "B2.1.2",
+   "label": "Blk 5 #01-02 · Strings and substrings",
+   "marks": 1,
+   "page": 29,
+   "parts": [
+    {
+     "say": "A slice of a text",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "cell[0:3]",
+         "a": [
+          "101",
+          "\"101\"",
+          "'101'"
+         ],
+         "d": "\"101\"",
+         "t": [
+          {
+           "v": "101,",
+           "say": "Count the characters from 0. Where does the slice stop?"
+          },
+          {
+           "v": "\"101,\"",
+           "say": "Count the characters from 0. Where does the slice stop?"
+          },
+          {
+           "v": "113",
+           "say": "At which character does the slice begin?"
+          },
+          {
+           "v": "10",
+           "say": "How many characters are there from 0 up to 3?"
+          },
+          {
+           "v": "1",
+           "say": "How many characters are there from 0 up to 3?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Characters 0, 1 and 2. The program has to cut the cell apart, and that is what 1NF spares you."
+    }
+   ]
+  },
+  {
+   "from": "A3.2.4",
+   "label": "#02-04 · Building tables with keys",
+   "marks": 1,
+   "page": 29,
+   "parts": [
+    {
+     "say": "A key of two columns",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "its name",
+         "a": [
+          "compositekey",
+          "acompositekey",
+          "composite",
+          "compositeprimarykey",
+          "acompositeprimarykey",
+          "compoundkey",
+          "acompoundkey"
+         ],
+         "d": "a composite key",
+         "t": [
+          {
+           "v": "primarykey",
+           "say": "It can be one. What do you call it because it has two columns?"
+          },
+          {
+           "v": "aprimarykey",
+           "say": "It can be one. What do you call it because it has two columns?"
+          },
+          {
+           "v": "candidatekey",
+           "say": "It can be one. What do you call it because it has two columns?"
+          },
+          {
+           "v": "acandidatekey",
+           "say": "It can be one. What do you call it because it has two columns?"
+          },
+          {
+           "v": "foreignkey",
+           "say": "That one points at another table."
+          },
+          {
+           "v": "aforeignkey",
+           "say": "That one points at another table."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

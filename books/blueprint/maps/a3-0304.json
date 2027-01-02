@@ -6,16 +6,17 @@
  "level": "HL",
  "kind": "procedure",
  "has_code": false,
+ "sql": true,
  "pages": 6,
  "time": "two lessons and one homework",
  "before": ["A3.3.2", "A3.2.1"],
  "goals": [
-  "work out COUNT, SUM, AVG, MIN and MAX for the groups of a small table by hand",
+  "work out COUNT, SUM, AVG, MIN and MAX by hand",
   "write a query with two tables, groups and a limit for the groups",
-  "say what NULL does to a count and to an average, and how somebody without a row comes back",
+  "say what NULL does to a count and to an average",
   "explain which question a total answers, and whom it leaves out"
  ],
- "can": ["say which rows are counted together", "tell an empty cell from a zero", "choose between WHERE and HAVING", "say who is missing from a total"],
+ "can": ["count group by group", "choose WHERE or HAVING", "tell NULL from 0", "say who is missing"],
  "shown_as": ["tables", "listing", "stations of a query", "words"],
  "questions": [
   {"q": 1, "landing": 1, "form": "Compare", "dial": "three queries, one COUNT(*)", "keeps": "COUNT(*) and GROUP BY", "marks": 4, "setting": "the copies in the book by state and by block, and the collectors by block"},
@@ -42,14 +43,14 @@
  ],
  "wrong_ideas": [
   {"believes": "one word in a column is one person", "caught_at": ["worked example"]},
-  {"believes": "COUNT(*) always counts the same thing", "caught_at": ["Q1(c)"]},
+  {"believes": "COUNT(*) always counts the same thing", "caught_at": ["Q1(b)"]},
   {"believes": "an empty cell counts as 0", "caught_at": ["Q3(b)", "Q11(d)"]},
-  {"believes": "the average of the averages is the average", "caught_at": ["Q3(c)", "Q7(a)"]},
-  {"believes": "COUNT(*) of somebody who has nothing is 0", "caught_at": ["Q4(c)"]},
+  {"believes": "an average of averages is right", "caught_at": ["Q3(c)", "Q7(a)"]},
+  {"believes": "COUNT(*) gives 0 where no row is", "caught_at": ["Q4(c)"]},
   {"believes": "HAVING is a WHERE that stands later", "caught_at": ["Q5(c)", "Q9(b)"]},
   {"believes": "DISTINCT mends a sum after a join", "caught_at": ["Q6(c)"]},
-  {"believes": "a total without names gives nobody away", "caught_at": ["Q8(a)", "Q8(b)", "Q8(c)"]},
-  {"believes": "MAX gives the row, and not only the number", "caught_at": ["Q10(a)", "Q10(b)"]}
+  {"believes": "a total gives nobody away", "caught_at": ["Q8(a)", "Q8(b)", "Q8(c)"]},
+  {"believes": "MAX brings its row along", "caught_at": ["Q10(a)", "Q10(b)"]}
  ],
  "settings": [
   "the organizer looks for whoever has the most cards in the book, and the answer says Uncle, 6",
@@ -69,10 +70,10 @@
   "two answers on each street's longest repair, and how they are marked",
   "two friends who guess each other's five numbers from a count, a sum, a smallest and a largest"
  ],
- "built_on_the_site": "Lesson A3.3.4 on the site lets the learner sort the sales of a stall into groups and try the five functions on them. The flat leaves that stall behind. It begins with a wrong answer that is not a mistake in the counting: two people share one word, so six cards seem to belong to one person. Then the learner says for each query which rows are counted together, traces a count from station to station, sees an empty cell and a zero make two different averages, brings back somebody who has no row, and finds a sum that a join has made too large. Three totals of dog pools make one or do not, a school's board gives a student away, corals are counted by kind and by reef, and lamps that are still dark are missing from an average. It repeats none of the site's activities.",
+ "built_on_the_site": "Lesson A3.3.4 on the site lets the learner sort the sales of a stall into groups and try the five functions on them. The flat leaves that stall behind. It begins with a wrong answer that is not a mistake in the counting: two people share one word, so six cards seem to belong to one person. Then the learner says for each query which rows are counted together, traces a count from station to station, sees an empty cell and a zero make two different averages, brings back somebody who has no row, and finds a sum that a join has made too large. Three totals of dog pools make one or do not, a school's board gives a student away, corals are counted by kind and by reef, and the lamps of a town show how little an average can say. It repeats none of the site's activities.",
  "facts": [
-  {"claim": "COUNT gives 0 when no row is there, and the other functions give NULL. AVG is the mean of all values that are not NULL.", "source": "PostgreSQL documentation, aggregate functions", "seen_at": "2027-01-02", "url": "https://www.postgresql.org/docs/current/functions-aggregate.html"},
-  {"claim": "A column that stands in SELECT, outside a function and not in GROUP BY, is refused by most products. SQLite gives the value of some row, and with MAX or MIN that of a row which has it.", "source": "SQLite documentation, quirks, section 6", "seen_at": "2027-01-02", "url": "https://www.sqlite.org/quirks.html"},
-  {"claim": "The average interruption time is the minutes without electricity of all homes added up and divided by the number of all homes, with and without a cut.", "source": "Energy Market Authority, Singapore, on the index SAIDI", "seen_at": "2027-01-02", "url": "https://ema.gov.sg/resources/statistics/system-average-interruption-duration-index-system-average-interruption-frequency-index"}
+  {"claim": "COUNT gives 0 when no row is there, and the other functions give NULL. AVG is the mean of all values that are not NULL.", "source": "PostgreSQL manual, aggregate functions", "seen_at": "2027-01-02", "url": "https://www.postgresql.org/docs/current/functions-aggregate.html"},
+  {"claim": "A column that stands in SELECT, outside a function and not in GROUP BY, is refused by most products. SQLite gives the value of some row, and with MAX or MIN that of a row which has it.", "source": "SQLite manual, quirks, section 6", "seen_at": "2027-01-02", "url": "https://www.sqlite.org/quirks.html"},
+  {"claim": "The average interruption time is the minutes without electricity of all homes added up and divided by the number of all homes, with and without a cut.", "source": "Energy Market Authority, index SAIDI", "seen_at": "2027-01-02", "url": "https://ema.gov.sg/resources/statistics/system-average-interruption-duration-index-system-average-interruption-frequency-index"}
  ]
 }

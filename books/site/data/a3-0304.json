@@ -1,0 +1,3544 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A3.3.4",
+ "door": "A3-0304",
+ "block": "A3",
+ "floor": 3,
+ "flat": 4,
+ "title": "Aggregate functions",
+ "level": "HL",
+ "pages": 6,
+ "at": [
+  20,
+  25
+ ],
+ "goals": [
+  "work out COUNT, SUM, AVG, MIN and MAX by hand",
+  "write a query with two tables, groups and a limit for the groups",
+  "say what NULL does to a count and to an average",
+  "explain which question a total answers, and whom it leaves out"
+ ],
+ "can": [
+  "count group by group",
+  "choose WHERE or HAVING",
+  "tell NULL from 0",
+  "say who is missing"
+ ],
+ "marks": {
+  "stairs": 60,
+  "doors": 8,
+  "letters": 3,
+  "flat": 71
+ },
+ "next": "A3.3.5",
+ "agak": [
+  {
+   "say": "Whose cards are the six",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "they belong to",
+       "o": [
+        "one person",
+        "two people",
+        "three people"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "The worked example shows it: two people are called Uncle, and each of them has three."
+  },
+  {
+   "say": "The rows of the right answer",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "rows",
+       "a": 5,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "One for each person who has a copy. Paati has none yet."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The query without line 4",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "rows in the answer",
+       "a": 1,
+       "t": [
+        {
+         "v": 4,
+         "say": "Rows: line 4 made the four groups, and it is gone."
+        },
+        {
+         "v": 8,
+         "say": "Rows: eight rows go in. How many groups do they make now?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "COUNT(*)",
+       "a": 8,
+       "t": [
+        {
+         "v": 2,
+         "say": "COUNT: that was one series. Which rows are counted together now?"
+        },
+        {
+         "v": 4,
+         "say": "COUNT: it counts rows of Card, not series."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "SUM",
+       "a": 1120,
+       "t": [
+        {
+         "v": 320,
+         "say": "SUM: that was one series. Add up all of them."
+        },
+        {
+         "v": 400,
+         "say": "SUM: that was one series. Add up all of them."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "AVG",
+       "a": 140,
+       "t": [
+        {
+         "v": 280,
+         "say": "AVG: how many cards are there?"
+        },
+        {
+         "v": 160,
+         "say": "AVG: that was one series. Divide the whole sum by the number of cards."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "MIN",
+       "a": 40,
+       "t": [
+        {
+         "v": 120,
+         "say": "MIN: is there a smaller one in another series?"
+        },
+        {
+         "v": 80,
+         "say": "MIN: that is a sum. What is the smallest print run?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "MAX",
+       "a": 200,
+       "t": [
+        {
+         "v": 400,
+         "say": "MAX: that is a sum. What is the largest print run?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Without GROUP BY all eight cards are one group. The one row says 8, 1,120, 140, 40 and 200."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 21,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The answers of A, B and C",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "A: good",
+         "a": 6,
+         "t": [
+          {
+           "v": 3,
+           "say": "A, good: rows 8 to 14 of Copy count as well."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "A: new",
+         "a": 5,
+         "t": [
+          {
+           "v": 3,
+           "say": "A, new: rows 8 to 14 of Copy count as well."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "A: worn",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "A, worn: rows 8 to 14 of Copy count as well."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "B: Blk 21",
+         "a": 6,
+         "t": [
+          {
+           "v": 2,
+           "say": "B, Blk 21: that counts people. What is a row after the JOIN?"
+          },
+          {
+           "v": 3,
+           "say": "B, Blk 21: who else lives there?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "B: Blk 23",
+         "a": 6,
+         "t": [
+          {
+           "v": 2,
+           "say": "B, Blk 23: that counts people. What is a row after the JOIN?"
+          },
+          {
+           "v": 3,
+           "say": "B, Blk 23: who else lives there?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "B: Blk 26",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "B, Blk 26: that counts people who have a copy. What is a row after the JOIN?"
+          },
+          {
+           "v": 3,
+           "say": "B, Blk 26: does everybody there have a copy?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "C: Blk 21",
+         "a": 2,
+         "t": [
+          {
+           "v": 6,
+           "say": "C, Blk 21: this query has no JOIN. What is a row of Collector?"
+          },
+          {
+           "v": 3,
+           "say": "C, Blk 21: this query has no JOIN. What is a row of Collector?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "C: Blk 23",
+         "a": 2,
+         "t": [
+          {
+           "v": 6,
+           "say": "C, Blk 23: this query has no JOIN. What is a row of Collector?"
+          },
+          {
+           "v": 3,
+           "say": "C, Blk 23: this query has no JOIN. What is a row of Collector?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "C: Blk 26",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "C, Blk 26: does C ask whether somebody has a copy?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "cols": [
+          {
+           "id": "state"
+          },
+          {
+           "id": "COUNT(*)"
+          }
+         ],
+         "rows": [
+          [
+           "good",
+           6
+          ],
+          [
+           "worn",
+           3
+          ],
+          [
+           "new",
+           5
+          ]
+         ],
+         "keys": false,
+         "size": 7.8,
+         "p": "table",
+         "cap": "A: a row is a copy"
+        },
+        {
+         "cols": [
+          {
+           "id": "block"
+          },
+          {
+           "id": "COUNT(*)"
+          }
+         ],
+         "rows": [
+          [
+           "21",
+           6
+          ],
+          [
+           "23",
+           6
+          ],
+          [
+           "26",
+           2
+          ]
+         ],
+         "keys": false,
+         "size": 7.8,
+         "p": "table",
+         "cap": "B: a row is a copy, beside its owner"
+        },
+        {
+         "cols": [
+          {
+           "id": "block"
+          },
+          {
+           "id": "COUNT(*)"
+          }
+         ],
+         "rows": [
+          [
+           "21",
+           2
+          ],
+          [
+           "23",
+           2
+          ],
+          [
+           "26",
+           2
+          ]
+         ],
+         "keys": false,
+         "size": 7.8,
+         "p": "table",
+         "cap": "C: a row is a person"
+        }
+       ]
+      }
+     ],
+     "why": "The rows of an answer may come in any order.",
+     "rule": "One mark for A, and one for B and C."
+    },
+    {
+     "say": "The number beside Blk 26",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "in B it counts",
+         "o": [
+          "blocks",
+          "copies",
+          "people"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In B: one group is one block. What are the rows in it?"
+          },
+          {
+           "v": 2,
+           "say": "In B: the JOIN makes a row for each copy. So what does COUNT(*) count?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "in C it counts",
+         "o": [
+          "blocks",
+          "copies",
+          "people"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In C: one group is one block. What are the rows in it?"
+          },
+          {
+           "v": 1,
+           "say": "In C: is the table Copy in this query?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "In B they are the two copies of Ah Boy, in C they are Ah Boy and Paati. COUNT(*) counts rows, and the rows are different things."
+    },
+    {
+     "say": "The same sum",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Every copy has **one state and one owner**. So it is in exactly one group of A, and in exactly one group of B.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the sum",
+         "a": 14,
+         "t": [
+          {
+           "v": 6,
+           "say": "That is the sum of C. Which two queries does the sentence name?"
+          },
+          {
+           "v": 7,
+           "say": "Rows 8 to 14 of Copy count as well."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "three queries, one COUNT(*)",
+   "keeps": "COUNT(*) and GROUP BY"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Why like that?",
+   "marks": 5,
+   "page": 21,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "What is left after each line",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "line 2: rows",
+         "a": 14,
+         "t": [
+          {
+           "v": 7,
+           "say": "Line 2: rows 8 to 14 of Copy count as well."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "line 3: rows",
+         "a": 11,
+         "t": [
+          {
+           "v": 3,
+           "say": "Line 3: those are the rows that go out."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "line 4: groups",
+         "a": 8,
+         "t": [
+          {
+           "v": 11,
+           "say": "Line 4: that many rows come in. How many different card numbers do they have?"
+          },
+          {
+           "v": 7,
+           "say": "Line 4: go through the card numbers once more, from 003 to 041."
+          },
+          {
+           "v": 2,
+           "say": "Line 4: one copy makes a group as well."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "line 5: groups",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Line 5: does one of your groups still have a worn copy in it?"
+          },
+          {
+           "v": 6,
+           "say": "Line 5: those are the groups that go out."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "card_no",
+        "copies that are left"
+       ],
+       "rows": [
+        [
+         "003",
+         "106, 107"
+        ],
+        [
+         "007",
+         "101, 103, 112"
+        ],
+        [
+         "012",
+         "104"
+        ],
+        [
+         "019",
+         "105"
+        ],
+        [
+         "023",
+         "108"
+        ],
+        [
+         "028",
+         "110"
+        ],
+        [
+         "034",
+         "113"
+        ],
+        [
+         "041",
+         "109"
+        ]
+       ],
+       "cap": "The eight groups after line 4"
+      }
+     ],
+     "rule": "One mark for the rows, and one for the groups.",
+     "can": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "The answer",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the cards, the smaller number first",
+         "a": [
+          "003",
+          "007"
+         ],
+         "t": [
+          {
+           "v": [
+            "003",
+            "007",
+            "012"
+           ],
+           "say": "The cards: what has line 3 done to card 012?"
+          },
+          {
+           "v": [
+            "007",
+            "003"
+           ],
+           "say": "The cards: 003 is the smaller number."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "their COUNT(*), in the same order",
+         "a": [
+          "2",
+          "3"
+         ],
+         "t": [
+          {
+           "v": [
+            "3",
+            "4"
+           ],
+           "say": "COUNT(*): are the worn copies still there?"
+          },
+          {
+           "v": [
+            "3",
+            "2"
+           ],
+           "say": "COUNT(*): which of the two cards comes first?"
+          },
+          {
+           "v": [
+            "3",
+            "4",
+            "2"
+           ],
+           "say": "COUNT(*): are the worn copies still there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "cols": [
+          {
+           "id": "card_no"
+          },
+          {
+           "id": "COUNT(*)"
+          }
+         ],
+         "rows": [
+          [
+           "003",
+           2
+          ],
+          [
+           "007",
+           3
+          ]
+         ],
+         "keys": false,
+         "size": 7.8,
+         "p": "table",
+         "cap": "The answer"
+        }
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Where card 012 gets lost",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "this line takes away a copy",
+         "a": 3,
+         "t": [
+          {
+           "v": 5,
+           "say": "The copy: which line looks at one row at a time?"
+          },
+          {
+           "v": 4,
+           "say": "The copy: line 4 makes groups and takes nothing away."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the copy",
+         "a": 111,
+         "t": [
+          {
+           "v": 104,
+           "say": "The copy: in which state is 104?"
+          },
+          {
+           "v": 12,
+           "say": "The copy: that is the card. Which number does the copy have?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "because it",
+         "o": [
+          "has no owner",
+          "is the second one",
+          "is worn"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The copy: what does line 3 look at?"
+          },
+          {
+           "v": 1,
+           "say": "The copy: what does line 3 look at?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "this line takes away the card",
+         "a": 5,
+         "t": [
+          {
+           "v": 3,
+           "say": "The card: it still has copy 104 after line 3."
+          },
+          {
+           "v": 4,
+           "say": "The card: line 4 makes groups and takes nothing away."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "because",
+         "o": [
+          "none of its copies is left",
+          "one is not more than one",
+          "it has two copies"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The card: and copy 104?"
+          },
+          {
+           "v": 2,
+           "say": "The card: how many of them come as far as line 4?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "rule": "One mark for each line.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "a limit for rows, a limit for groups",
+   "keeps": "the fourteen copies"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Trace",
+   "marks": 5,
+   "page": 21,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Two tables, five numbers each",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "place 1: COUNT(*)",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Place 1, COUNT(*): is a row with NULL still a row?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "place 1: COUNT(people)",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Place 1, COUNT(people): is something written in every row?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "place 1: SUM",
+         "a": 24,
+         "t": [
+          {
+           "v": 30,
+           "say": "Place 1, SUM: one of your numbers belongs to place 2."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "place 1: AVG",
+         "a": 8,
+         "t": [
+          {
+           "v": 6,
+           "say": "Place 1, AVG: by how many have you divided? NULL is left out."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "place 1: MIN",
+         "a": 4,
+         "t": [
+          {
+           "v": 0,
+           "say": "Place 1, MIN: NULL is not a zero."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "place 2: COUNT(*)",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Place 2, COUNT(*): is a row with NULL still a row?"
+          },
+          {
+           "v": 4,
+           "say": "Place 2, COUNT(*): when did this table open?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "place 2: COUNT(people)",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Place 2, COUNT(people): is something written in every row?"
+          },
+          {
+           "v": 1,
+           "say": "Place 2, COUNT(people): somebody has counted at 20:30, and written it down."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "place 2: SUM",
+         "a": 6
+        },
+        {
+         "k": "num",
+         "l": "place 2: AVG",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Place 2, AVG: by how many have you divided? NULL is left out."
+          },
+          {
+           "v": 6,
+           "say": "Place 2, AVG: what about 20:30?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "place 2: MIN",
+         "a": 0,
+         "t": [
+          {
+           "v": 6,
+           "say": "Place 2, MIN: what about 20:30?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "cols": [
+          {
+           "id": "place"
+          },
+          {
+           "id": "COUNT(*)"
+          },
+          {
+           "id": "COUNT(people)"
+          },
+          {
+           "id": "SUM(people)"
+          },
+          {
+           "id": "AVG(people)"
+          },
+          {
+           "id": "MIN(people)"
+          }
+         ],
+         "rows": [
+          [
+           1,
+           4,
+           3,
+           24,
+           8,
+           4
+          ],
+          [
+           2,
+           3,
+           2,
+           6,
+           3,
+           0
+          ]
+         ],
+         "keys": false,
+         "size": 7.8,
+         "p": "table",
+         "cap": "The answer",
+         "on": [
+          "r1c2",
+          "r1c3",
+          "r1c4",
+          "r1c5",
+          "r1c6",
+          "r2c2",
+          "r2c3",
+          "r2c4",
+          "r2c5",
+          "r2c6"
+         ]
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for each row."
+    },
+    {
+     "say": "The row of place 1, with a 0 for NULL",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "COUNT(*), now",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "COUNT(*): is there a new row?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "COUNT(people), now",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "COUNT(people): a 0 is a value that somebody has written."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "MIN, now",
+         "a": 0,
+         "t": [
+          {
+           "v": 4,
+           "say": "MIN: is there a smaller value in the column now?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "SUM, now",
+         "a": 24
+        },
+        {
+         "k": "num",
+         "l": "AVG, now",
+         "a": 6,
+         "t": [
+          {
+           "v": 8,
+           "say": "AVG: how many values are there now?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "COUNT(people) goes from 3 to 4, AVG from 8 to 6 and MIN from 4 to 0. The other two stay. NULL says that nobody knows. A 0 says that nobody was there.",
+     "rule": "One mark for the counts and MIN, and one for SUM and AVG."
+    },
+    {
+     "say": "Why 5.5 is wrong",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "One average stands for three counts, the other one for two, and the helper gives both **the same weight**.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the two averages",
+         "o": [
+          "come from the wrong column",
+          "count NULL as a zero",
+          "stand for unequal numbers"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many counts stand behind each of them?"
+          },
+          {
+           "v": 1,
+           "say": "How many counts stand behind each of them?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "All counts together: (24 + 6) ÷ 5 = 6."
+    }
+   ],
+   "tag": "nothing written down, or a zero",
+   "keeps": "one small table"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 5,
+   "page": 22,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The rows of LEFT JOIN",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rows",
+         "a": 15,
+         "t": [
+          {
+           "v": 14,
+           "say": "Who gets a row now and had none before?"
+          },
+          {
+           "v": 6,
+           "say": "Six people are there. How many rows do the others have?"
+          },
+          {
+           "v": 20,
+           "say": "Does everybody get one row more, or only somebody without a partner?"
+          },
+          {
+           "v": 84,
+           "say": "That would be every person beside every copy."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The fourteen rows from before, and one for Paati.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The row of Paati",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "copy_id",
+         "o": [
+          "0",
+          "115",
+          "NULL"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In copy_id: is there a copy with the number 0?"
+          },
+          {
+           "v": 1,
+           "say": "In copy_id: is there a copy 115 in the book?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "card_no",
+         "o": [
+          "000",
+          "007",
+          "NULL"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In card_no: is there a card 000?"
+          },
+          {
+           "v": 1,
+           "say": "In card_no: does Paati have a gecko?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "owner",
+         "o": [
+          "0",
+          "6",
+          "NULL"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In owner: is there a person with the number 0?"
+          },
+          {
+           "v": 1,
+           "say": "In owner: this column belongs to Copy. Does a row of Copy say 6 there?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "state",
+         "o": [
+          "good",
+          "new",
+          "NULL"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In state: which copy is this the state of?"
+          },
+          {
+           "v": 1,
+           "say": "In state: which copy is this the state of?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "cols": [
+          {
+           "id": "collector_id",
+           "key": "pk"
+          },
+          {
+           "id": "called"
+          },
+          {
+           "id": "block"
+          },
+          {
+           "id": "copy_id",
+           "key": "pk"
+          },
+          {
+           "id": "card_no",
+           "key": "fk"
+          },
+          {
+           "id": "owner",
+           "key": "fk"
+          },
+          {
+           "id": "state"
+          }
+         ],
+         "rows": [
+          [
+           6,
+           "Paati",
+           "26",
+           "NULL",
+           "NULL",
+           "NULL",
+           "NULL"
+          ]
+         ],
+         "groups": [
+          [
+           "Collector",
+           1,
+           3
+          ],
+          [
+           "Copy",
+           4,
+           7
+          ]
+         ],
+         "keys": false,
+         "size": 8,
+         "p": "table",
+         "cap": "Row 15",
+         "on": [
+          "r1c4",
+          "r1c5",
+          "r1c6",
+          "r1c7"
+         ]
+        }
+       ]
+      }
+     ],
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "COUNT(*) for Paati",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Paati **has a row** now, and COUNT(*) counts rows, whatever stands in them.",
+       "f": [
+        {
+         "k": "num",
+         "l": "COUNT(*) prints",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "How many rows does the group of Paati have now?"
+          },
+          {
+           "v": 4,
+           "say": "Does it count cells, or rows?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "What to count in its place",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "COUNT(copy_id)",
+         "o": [
+          "tick",
+          "no tick"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Look at copy_id in the row of Paati. What does COUNT leave out?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "COUNT(owner)",
+         "o": [
+          "tick",
+          "no tick"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Look at owner in the row of Paati. What does COUNT leave out?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "COUNT(called)",
+         "o": [
+          "tick",
+          "no tick"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Is called empty in the row of Paati?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "COUNT(block)",
+         "o": [
+          "tick",
+          "no tick"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Is block empty in the row of Paati?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "Any column of Copy does it, because all of them are NULL in the row of Paati. The columns of Collector are filled in every row.",
+     "rule": "One mark for the two ticks, and one for no other tick.",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "one word more",
+   "keeps": "a count for each person"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 22,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The answers at noon",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "A: good",
+         "a": [
+          "6"
+         ],
+         "d": "6",
+         "t": [
+          {
+           "v": "3",
+           "say": "A, good: count in both halves of Copy."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "A: new",
+         "a": [
+          "5"
+         ],
+         "d": "5",
+         "t": [
+          {
+           "v": "3",
+           "say": "A, new: count in both halves of Copy."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "A: worn",
+         "a": [
+          "none"
+         ],
+         "d": "none",
+         "t": [
+          {
+           "v": "3",
+           "say": "A, worn: read the line with WHERE or HAVING once more."
+          },
+          {
+           "v": "0",
+           "say": "A, worn: is there a row that says 0, or no such row?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "B: good",
+         "a": [
+          "6"
+         ],
+         "d": "6",
+         "t": [
+          {
+           "v": "3",
+           "say": "B, good: count in both halves of Copy."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "B: new",
+         "a": [
+          "5"
+         ],
+         "d": "5",
+         "t": [
+          {
+           "v": "3",
+           "say": "B, new: count in both halves of Copy."
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "B: worn",
+         "a": [
+          "none"
+         ],
+         "d": "none",
+         "t": [
+          {
+           "v": "3",
+           "say": "B, worn: read the line with WHERE or HAVING once more."
+          },
+          {
+           "v": "0",
+           "say": "B, worn: is there a row that says 0, or no such row?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "cols": [
+          {
+           "id": "state"
+          },
+          {
+           "id": "COUNT(*)"
+          }
+         ],
+         "rows": [
+          [
+           "good",
+           6
+          ],
+          [
+           "new",
+           5
+          ]
+         ],
+         "keys": false,
+         "size": 7.8,
+         "p": "table",
+         "cap": "A and B at noon"
+        }
+       ]
+      }
+     ],
+     "why": "A throws the worn rows out before it makes groups. B makes three groups and throws one out, because it has only three rows."
+    },
+    {
+     "say": "The answers at night",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "A: good",
+         "a": [
+          "5"
+         ],
+         "d": "5",
+         "t": [
+          {
+           "v": "6",
+           "say": "A, good: and copy 108?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "A: new",
+         "a": [
+          "5"
+         ],
+         "d": "5",
+         "t": [
+          {
+           "v": "6",
+           "say": "A, new: did copy 108 say new at noon?"
+          },
+          {
+           "v": "4",
+           "say": "A, new: did copy 108 say new at noon?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "A: worn",
+         "a": [
+          "none"
+         ],
+         "d": "none",
+         "t": [
+          {
+           "v": "4",
+           "say": "A, worn: which rows does WHERE let in?"
+          },
+          {
+           "v": "0",
+           "say": "A, worn: is there a row that says 0, or no such row?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "B: good",
+         "a": [
+          "5"
+         ],
+         "d": "5",
+         "t": [
+          {
+           "v": "6",
+           "say": "B, good: and copy 108?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "B: new",
+         "a": [
+          "5"
+         ],
+         "d": "5",
+         "t": [
+          {
+           "v": "6",
+           "say": "B, new: did copy 108 say new at noon?"
+          },
+          {
+           "v": "4",
+           "say": "B, new: did copy 108 say new at noon?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "B: worn",
+         "a": [
+          "4"
+         ],
+         "d": "4",
+         "t": [
+          {
+           "v": "none",
+           "say": "B, worn: how many worn copies are there now? What does the last line of B ask?"
+          },
+          {
+           "v": "3",
+           "say": "B, worn: and copy 108?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "cols": [
+          {
+           "id": "state"
+          },
+          {
+           "id": "COUNT(*)"
+          }
+         ],
+         "rows": [
+          [
+           "good",
+           5
+          ],
+          [
+           "new",
+           5
+          ]
+         ],
+         "keys": false,
+         "size": 7.8,
+         "p": "table",
+         "cap": "A at night"
+        },
+        {
+         "cols": [
+          {
+           "id": "state"
+          },
+          {
+           "id": "COUNT(*)"
+          }
+         ],
+         "rows": [
+          [
+           "good",
+           5
+          ],
+          [
+           "new",
+           5
+          ],
+          [
+           "worn",
+           4
+          ]
+         ],
+         "keys": false,
+         "size": 7.8,
+         "p": "table",
+         "cap": "B at night"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "What B really asks",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Which states have **more than three copies**? The word worn stands nowhere in B. At noon it came right by luck.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "B wants the states",
+         "o": [
+          "that are not worn",
+          "with more than three copies",
+          "that came with the last copies"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the last line of B aloud. Which word is not in it?"
+          },
+          {
+           "v": 2,
+           "say": "Read the last line of B aloud. Which word is not in it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "WHERE, or HAVING on the same column",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "No. All rows of a group have the same state, so **a whole group** goes or stays, and no number changes.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "C and A",
+         "o": [
+          "always agree",
+          "sometimes differ"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Can one group have a worn copy and a good one in it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "A has less work: its worn rows never reach a group."
+    }
+   ],
+   "tag": "WHERE in one, HAVING in the other",
+   "keeps": "the copies by state"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 5,
+   "page": 22,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Where the 920 comes from",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "how many times 200",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "Times 200: are all five copies of card 007?"
+          },
+          {
+           "v": 1,
+           "say": "Times 200: beside how many copies does card 007 stand?"
+          },
+          {
+           "v": 3,
+           "say": "Times 200: count card 007 in both halves of Copy."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "how many times 120",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Times 120: how many copies of card 041 are in the book?"
+          },
+          {
+           "v": 0,
+           "say": "Times 120: one of the five copies is of card 041."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The join puts the card beside each of its copies, so the print run of 007 is there four times."
+    },
+    {
+     "say": "The sum that is right",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Each of its two cards has **exactly one copy**, so no print run is there twice.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the series",
+         "o": [
+          "Animals",
+          "Food",
+          "Games",
+          "Places"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many copies does each card of this series have?"
+          },
+          {
+           "v": 1,
+           "say": "How many copies does each card of this series have?"
+          },
+          {
+           "v": 2,
+           "say": "How many copies does each card of this series have?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "80, as in the worked example."
+    },
+    {
+     "say": "DISTINCT as a patch",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Animals, now",
+         "o": [
+          "right",
+          "wrong"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Animals: which print runs do its two cards have?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Food, now",
+         "o": [
+          "right",
+          "wrong"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Food: which print runs do its two cards have?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Games, now",
+         "o": [
+          "right",
+          "wrong"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Games: which print runs do its two cards have?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Places, now",
+         "o": [
+          "right",
+          "wrong"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Places: which print runs do its two cards have?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Two cards can have the same print run.** Both cards of Games have 200. DISTINCT keeps one of them, so a card is lost."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "series",
+        "with DISTINCT",
+        "printed"
+       ],
+       "rows": [
+        [
+         "Animals",
+         "320",
+         "320"
+        ],
+        [
+         "Food",
+         "320",
+         "320"
+        ],
+        [
+         "Games",
+         "200",
+         "400"
+        ],
+        [
+         "Places",
+         "40",
+         "80"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for the four words, and one for the reason."
+    },
+    {
+     "say": "The line that goes out",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "line",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "Line 1 asks for the sum. Without it there is no answer."
+          },
+          {
+           "v": 2,
+           "say": "Which table knows the print runs?"
+          },
+          {
+           "v": 4,
+           "say": "Without line 4 there is one row for all series."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "show": [
+      {
+       "t": "code",
+       "lang": "sql",
+       "lines": [
+        "SELECT series, SUM(print_run)",
+        "FROM Card",
+        "GROUP BY series;"
+       ]
+      }
+     ],
+     "why": "Without the JOIN each card stands there once."
+    }
+   ],
+   "tag": "one column more in line 1",
+   "keeps": "a query that was right",
+   "bug": true
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 5,
+   "page": 23,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The whole chain",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "visits",
+         "a": [
+          "40"
+         ],
+         "d": "40",
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "minutes in all",
+         "a": [
+          "1400",
+          "1,400"
+         ],
+         "d": "1,400",
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "shortest visit",
+         "a": [
+          "5"
+         ],
+         "d": "5",
+         "t": [
+          {
+           "v": "10",
+           "say": "Shortest visit: which of the three is the shortest?"
+          },
+          {
+           "v": "30",
+           "say": "Shortest visit: does it help to add these up?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "longest visit",
+         "a": [
+          "90"
+         ],
+         "d": "90",
+         "t": [
+          {
+           "v": "185",
+           "say": "Longest visit: does it help to add these up?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "average visit",
+         "a": [
+          "35"
+         ],
+         "d": "35",
+         "t": [
+          {
+           "v": "31.3",
+           "say": "Average visit: do the three pools have equally many visits?"
+          },
+          {
+           "v": "31.33",
+           "say": "Average visit: do the three pools have equally many visits?"
+          },
+          {
+           "v": "31",
+           "say": "Average visit: do the three pools have equally many visits?"
+          },
+          {
+           "v": "94",
+           "say": "Average visit: do the three pools have equally many visits?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "different dogs",
+         "a": [
+          "cannot"
+         ],
+         "d": "cannot",
+         "t": [
+          {
+           "v": "36",
+           "say": "Different dogs: may one dog go to two pools?"
+          },
+          {
+           "v": "17",
+           "say": "Different dogs: do all dogs of A and B go to C as well?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "1,400 ÷ 40 = 35, and not the average of 30, 20 and 44. From the lines alone the chain had 17 to 36 different dogs: a dog may go to more than one pool.",
+     "rule": "One mark for the two sums, one for the shortest and the longest, and one for the last two.",
+     "can": [
+      0,
+      3
+     ]
+    },
+    {
+     "say": "A column that need not be sent",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "One of these, with its rule: **average** = minutes ÷ visits, **minutes** = visits × average, **visits** = minutes ÷ average.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "a column",
+         "o": [
+          "visits",
+          "minutes in all",
+          "shortest visit",
+          "longest visit",
+          "average visit",
+          "different dogs"
+         ],
+         "a": [
+          0,
+          1,
+          4
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Which two others would tell you the shortest visit?"
+          },
+          {
+           "v": 3,
+           "say": "Which two others would tell you the longest visit?"
+          },
+          {
+           "v": 5,
+           "say": "Which two others would tell you how many dogs there were?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "In place of “cannot”",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The dogs themselves,** for example a number for each dog. Then the office counts each of them once.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the pools would send",
+         "o": [
+          "how many dogs were new",
+          "how many dogs came twice",
+          "which dogs came"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Would the office find out that one dog was at A and at B?"
+          },
+          {
+           "v": 1,
+           "say": "Would the office find out that one dog was at A and at B?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "three totals make one, or they do not",
+   "keeps": "all five functions"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 5,
+   "page": 23,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "One grade, off the board",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "grade",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "How many students stand behind this average?"
+          },
+          {
+           "v": 5.5,
+           "say": "How many students stand behind this average?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "One student takes Music, so the average is that student’s own grade.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The other one in Latin",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**2 × 5.5 = 11,** and 11 − 4 = 7.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the other grade",
+         "a": 7,
+         "t": [
+          {
+           "v": 6,
+           "say": "4 and 6 have the average 5."
+          },
+          {
+           "v": 5,
+           "say": "4 and 5 have the average 4.5."
+          },
+          {
+           "v": 11,
+           "say": "That is what both have together."
+          },
+          {
+           "v": 5.5,
+           "say": "That is the average of both."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The one who left Physics",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "grade",
+         "a": 3,
+         "t": [
+          {
+           "v": 5,
+           "say": "Would the average change if a 5 goes?"
+          },
+          {
+           "v": 45,
+           "say": "That is the total before. What is the total after Tuesday?"
+          },
+          {
+           "v": 42,
+           "say": "That is the total after Tuesday. What was it before?"
+          },
+          {
+           "v": 7,
+           "say": "The average went up. Was this grade above it or below?"
+          },
+          {
+           "v": 6,
+           "say": "The average went up. Was this grade above it or below?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "9 × 5 = 45 before, 8 × 5.25 = 42 after, and 45 − 42 = 3.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The clause",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the clause",
+         "o": [
+          "WHERE COUNT(*) >= 5",
+          "HAVING COUNT(*) >= 5",
+          "HAVING AVG(grade) >= 5",
+          "LIMIT 5"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "WHERE looks at one row. Does one row know how large its group is?"
+          },
+          {
+           "v": 2,
+           "say": "That looks at the grades. What does the sentence look at?"
+          },
+          {
+           "v": 3,
+           "say": "That keeps five rows of the answer. What does the sentence want to keep?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "`HAVING COUNT(*) > 4` does the same.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "What is still possible",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "still possible",
+         "o": [
+          "(a)",
+          "(b)",
+          "(c)"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many students are in this group?"
+          },
+          {
+           "v": 1,
+           "say": "How many students are in this group?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "e",
+     "why": "Physics still has eight students, so it stays on the board, and the two totals can still be compared.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "backwards",
+   "keeps": "COUNT and AVG"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Translate",
+   "marks": 6,
+   "page": 23,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Kind, how many, the longest",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "corals",
+         "kind": "query",
+         "lines": [
+          "SELECT kind, COUNT(*), MAX(cm)",
+          "FROM Coral",
+          "GROUP BY kind;"
+         ],
+         "bad": [
+          [
+           "SELECT kind, COUNT(*), MAX(cm) FROM Coral",
+           "extra",
+           "How many rows should come out? What makes one for each kind?"
+          ],
+          [
+           "SELECT kind, COUNT(*), SUM(cm) FROM Coral GROUP BY kind",
+           "extra",
+           "Which function finds the longest one?"
+          ],
+          [
+           "SELECT coral_id, COUNT(*), MAX(cm) FROM Coral GROUP BY coral_id",
+           "extra",
+           "How many kinds are there? What should one group be?"
+          ],
+          [
+           "SELECT kind, COUNT(*), MAX(cm) FROM Coral WHERE cm > 5 GROUP BY kind",
+           "second"
+          ]
+         ]
+        }
+       ],
+       "pt": "`SELECT kind, COUNT(*), MAX(cm)` The column of the group, the number of its rows, and the largest value.",
+       "by": 0
+      },
+      {
+       "pt": "`GROUP BY kind` One row for each kind. Everything is in one table.",
+       "by": 0
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Reef and average, over 12 cm",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "corals",
+         "kind": "query",
+         "lines": [
+          "SELECT reef, AVG(cm)",
+          "FROM Frame",
+          "JOIN Coral ON Coral.frame_id = Frame.frame_id",
+          "GROUP BY reef",
+          "HAVING AVG(cm) > 12;"
+         ],
+         "bad": [
+          [
+           "SELECT reef, AVG(cm) FROM Frame JOIN Coral ON Coral.frame_id = Frame.frame_id WHERE cm > 12 GROUP BY reef",
+           "extra",
+           "Your averages leave out the short corals. Is the limit for a coral, or for a reef?"
+          ],
+          [
+           "SELECT reef, AVG(cm) FROM Frame JOIN Coral ON Coral.frame_id = Frame.frame_id GROUP BY reef",
+           "extra",
+           "One reef should not be there. Which clause looks at groups?"
+          ],
+          [
+           "SELECT reef, AVG(cm) FROM Frame JOIN Coral ON Coral.frame_id = Frame.frame_id GROUP BY Frame.frame_id HAVING AVG(cm) > 12",
+           "extra",
+           "May one reef have two frames? What should one group be?"
+          ],
+          [
+           "SELECT reef, AVG(cm) FROM Frame JOIN Coral GROUP BY reef HAVING AVG(cm) > 12",
+           "extra",
+           "Every reef has the same average. What says which frame a coral sits on?"
+          ],
+          [
+           "SELECT reef, SUM(cm) / COUNT(*) FROM Frame JOIN Coral ON Coral.frame_id = Frame.frame_id GROUP BY reef HAVING AVG(cm) > 12",
+           "extra",
+           "A whole number divided by a whole number stays whole here, and the rest is lost. Which function makes an average?"
+          ],
+          [
+           "SELECT reef, AVG(cm) FROM Frame JOIN Coral ON Coral.frame_id = Frame.frame_id GROUP BY reef HAVING AVG(cm) >= 12",
+           "second"
+          ]
+         ]
+        }
+       ],
+       "pt": "`SELECT reef, AVG(cm)` The column of the group and the average.",
+       "by": 0
+      },
+      {
+       "pt": "`JOIN Coral ON Coral.frame_id = Frame.frame_id` Only Frame knows the reef, and only Coral the length. ON puts each coral beside its frame.",
+       "by": 0
+      },
+      {
+       "pt": "`GROUP BY reef` A reef can have two frames, so the frame is not the group.",
+       "by": 0
+      },
+      {
+       "pt": "`HAVING AVG(cm) > 12` The limit is for the average of a reef, and not for a coral.",
+       "by": 0
+      }
+     ],
+     "p": "b",
+     "why": "Long only just gets in, with 12.5.",
+     "can": [
+      0,
+      1
+     ]
+    }
+   ],
+   "tag": "from a sentence to a query",
+   "keeps": "two tables and a limit"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Predict",
+   "marks": 4,
+   "page": 24,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The answer of P",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the price",
+         "a": 380
+        },
+        {
+         "k": "num",
+         "l": "cameras with this price",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "The cameras: read the column price down to the last row."
+          },
+          {
+           "v": 6,
+           "say": "The cameras: how many of them have the highest price?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Why Q has no answer",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "MAX makes **one value** out of six rows, so the answer has one row. Six names would fit beside it, and only one can stand there.",
+       "f": [
+        {
+         "k": "num",
+         "l": "rows that MAX(price) gives",
+         "a": 1,
+         "t": [
+          {
+           "v": 6,
+           "say": "What does P answer? How many rows is that?"
+          },
+          {
+           "v": 2,
+           "say": "What does P answer? How many rows is that?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "SQLite answers Q all the same, with Twin-lens camera and 380, and does not say that a second camera has this price."
+    },
+    {
+     "say": "The answer of R",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Every name is **a group of one row**, so the highest price in it is the camera’s own price. The shop gets its whole list back.",
+       "f": [
+        {
+         "k": "num",
+         "l": "rows",
+         "a": 6,
+         "t": [
+          {
+           "v": 1,
+           "say": "R has a GROUP BY. How many groups does it make?"
+          },
+          {
+           "v": 2,
+           "say": "R has a GROUP BY. How many groups does it make?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Name and price, the dearest first",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "cameras",
+         "kind": "query",
+         "lines": [
+          "SELECT name, price",
+          "FROM Camera",
+          "ORDER BY price DESC;"
+         ],
+         "order": [
+          1
+         ],
+         "bad": [
+          [
+           "SELECT name, price FROM Camera ORDER BY price",
+           "order",
+           "Which end of the list comes first?"
+          ],
+          [
+           "SELECT name, price FROM Camera",
+           "order",
+           "Which clause puts the rows in order?"
+          ],
+          [
+           "SELECT name, MAX(price) FROM Camera",
+           "missing",
+           "That is Q again. The shop wants to see the list."
+          ],
+          [
+           "SELECT name, price FROM Camera WHERE price < 500 ORDER BY price DESC",
+           "second"
+          ]
+         ]
+        }
+       ],
+       "pt": "`ORDER BY price DESC` DESC puts the largest price at the top, and both cameras with this price stand there.",
+       "by": 0
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "one value, six names",
+   "keeps": "MAX"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 24,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The whole table Fault",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "COUNT(*)",
+         "a": 9,
+         "t": [
+          {
+           "v": 7,
+           "say": "COUNT(*): is a row with NULL still a row?"
+          },
+          {
+           "v": 6,
+           "say": "COUNT(*): that is the number of lamps."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "COUNT(days)",
+         "a": 7,
+         "t": [
+          {
+           "v": 9,
+           "say": "COUNT(days): is something written in every row?"
+          },
+          {
+           "v": 2,
+           "say": "COUNT(days): those are the rows without a value."
+          },
+          {
+           "v": 25,
+           "say": "COUNT(days): that is the sum."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Street, faults, average, over two faults",
+     "m": 5,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "sql",
+         "l": "your SQL",
+         "db": "lamps",
+         "kind": "query",
+         "lines": [
+          "SELECT street, COUNT(*), AVG(days)",
+          "FROM Lamp",
+          "JOIN Fault ON Fault.lamp_id = Lamp.lamp_id",
+          "GROUP BY street",
+          "HAVING COUNT(*) > 2;"
+         ],
+         "bad": [
+          [
+           "SELECT street, COUNT(*), AVG(days) FROM Lamp JOIN Fault ON Fault.lamp_id = Lamp.lamp_id GROUP BY street HAVING COUNT(days) > 2",
+           "missing",
+           "A street is missing. Which faults does COUNT(days) leave out?"
+          ],
+          [
+           "SELECT street, COUNT(days), AVG(days) FROM Lamp JOIN Fault ON Fault.lamp_id = Lamp.lamp_id GROUP BY street HAVING COUNT(*) > 2",
+           "extra",
+           "The number of faults is too small in one street. What does COUNT(days) leave out?"
+          ],
+          [
+           "SELECT street, COUNT(*), AVG(days) FROM Lamp JOIN Fault ON Fault.lamp_id = Lamp.lamp_id GROUP BY street",
+           "extra",
+           "One street has only two faults. Which clause looks at groups, and is two more than two?"
+          ],
+          [
+           "SELECT street, COUNT(*), SUM(days) / COUNT(days) FROM Lamp JOIN Fault ON Fault.lamp_id = Lamp.lamp_id GROUP BY street HAVING COUNT(*) > 2",
+           "second",
+           "A whole number divided by a whole number stays whole here, and the rest is lost. Which function makes an average?"
+          ],
+          [
+           "SELECT street, COUNT(*), AVG(days) FROM Lamp JOIN Fault ON Fault.lamp_id = Lamp.lamp_id WHERE days IS NOT NULL GROUP BY street HAVING COUNT(*) > 2",
+           "missing",
+           "A street is missing. Which rows does your WHERE take out before they are counted?"
+          ],
+          [
+           "SELECT street, COUNT(*), AVG(days) FROM Lamp JOIN Fault ON Fault.lamp_id = Lamp.lamp_id GROUP BY street HAVING COUNT(*) <> 2 OR street = 'Quay Road'",
+           "second"
+          ]
+         ]
+        }
+       ],
+       "pt": "`SELECT street, COUNT(*)` The column of the group and the number of its rows.",
+       "by": 0
+      },
+      {
+       "pt": "`AVG(days)` It leaves out the faults that are not mended.",
+       "by": 0
+      },
+      {
+       "pt": "`JOIN Fault ON Fault.lamp_id = Lamp.lamp_id` Only Lamp knows the street. ON puts each fault beside its lamp.",
+       "by": 0
+      },
+      {
+       "pt": "`GROUP BY street` One row for each street, and not for each lamp.",
+       "by": 0
+      },
+      {
+       "pt": "`HAVING COUNT(*) > 2` The limit is for the number of faults in a street.",
+       "by": 0
+      }
+     ],
+     "p": "b",
+     "can": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "The rows of the answer",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Mill Lane: faults",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "Mill Lane, faults: is a row with NULL still a row?"
+          },
+          {
+           "v": 3,
+           "say": "Mill Lane, faults: that is the number of its lamps."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Mill Lane: average",
+         "a": 3,
+         "t": [
+          {
+           "v": 1.5,
+           "say": "Mill Lane, average: by how many have you divided? NULL is left out."
+          },
+          {
+           "v": 6,
+           "say": "Mill Lane, average: that is the sum."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Quay Road: faults",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Quay Road, faults: that is the number of its lamps."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Quay Road: average",
+         "a": 5,
+         "t": [
+          {
+           "v": 15,
+           "say": "Quay Road, average: that is the sum."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Park Way is",
+         "o": [
+          "in the answer",
+          "not there"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Park Way: how many faults does it have?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "cols": [
+          {
+           "id": "street"
+          },
+          {
+           "id": "COUNT(*)"
+          },
+          {
+           "id": "AVG(days)"
+          }
+         ],
+         "rows": [
+          [
+           "Mill Lane",
+           4,
+           3.0
+          ],
+          [
+           "Quay Road",
+           3,
+           5.0
+          ]
+         ],
+         "keys": false,
+         "size": 7.8,
+         "p": "table",
+         "cap": "The answer"
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for Mill Lane, and one for Quay Road with no other street.",
+     "can": [
+      0,
+      2
+     ]
+    },
+    {
+     "say": "Faster in Mill Lane?",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**AVG leaves out** every row in which days is NULL."
+      },
+      {
+       "pt": "In Mill Lane these are two of its four faults. **Two lamps are still dark,** one for 24 days and the other for 17."
+      },
+      {
+       "pt": "So the 3 is the average of **what was quick to mend**. The town should say beside it how many lamps are still dark."
+      }
+     ],
+     "p": "d",
+     "why": "If you count the days until today for the two dark lamps, Mill Lane comes to 11.75 days.",
+     "can": [
+      2,
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 6,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 25,
+   "parts": [
+    {
+     "say": "Twelve seconds, and half an hour",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The check.** 10,000 × 30 = 300,000 minutes, and 300,000 ÷ 1,500,000 = 0.2 minutes = 12 seconds.",
+       "f": [
+        {
+         "k": "num",
+         "l": "minutes without power, all homes together",
+         "a": 300000,
+         "t": [
+          {
+           "v": 10000,
+           "say": "All together: that is the number of homes. For how long was each of them dark?"
+          },
+          {
+           "v": 30,
+           "say": "All together: that is one home. How many were dark?"
+          },
+          {
+           "v": 45000000,
+           "say": "All together: were all the homes dark?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**MAX,** the longest cut. **COUNT** of the homes that were dark is right as well.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "beside AVG",
+         "o": [
+          "COUNT",
+          "SUM",
+          "MIN",
+          "MAX"
+         ],
+         "a": [
+          3,
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Does a reader learn from it how bad it was in one home?"
+          },
+          {
+           "v": 2,
+           "say": "What is the shortest cut in all those homes?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The 1,490,000 homes without a cut** are missing: they have no row, so no function can see them.",
+       "f": [
+        {
+         "k": "num",
+         "l": "AVG(minutes) says",
+         "a": 30,
+         "t": [
+          {
+           "v": 0.2,
+           "say": "That average has all the homes in it. Which homes have a row?"
+          },
+          {
+           "v": 12,
+           "say": "That average has all the homes in it. Which homes have a row?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Compare",
+   "marks": 3,
+   "page": 25,
+   "parts": [
+    {
+     "say": "Two averages",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Paati makes the difference:** in the book, and without a copy.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the organizer divided by",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "The organizer: 2.8 times your number should give 14."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the other helper divided by",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "The other helper: 2.33 times your number should come near 14."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**2.8** answers it. 2.33 says how many copies a person in the book has, also counting those who have none.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "somebody who has any",
+         "o": [
+          "2.8",
+          "2.33"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Is Paati somebody who has any?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The book knows only **the copies that somebody has brought** to the tables. The others are still at home."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Sabo",
+   "marks": 2,
+   "page": 25,
+   "parts": [
+    {
+     "say": "How the two are marked",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**GROUP BY street is missing** in the first answer. It makes one row for the whole town.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the first answer, of 3",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "The first answer: how many rows will it give?"
+          },
+          {
+           "v": 1,
+           "say": "The first answer: are the two tables right? Is SELECT right?"
+          },
+          {
+           "v": 0,
+           "say": "The first answer: are the two tables right? Is SELECT right?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**street is missing in SELECT** in the second answer. Three numbers come out, and nobody can see whose they are.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the second answer, of 3",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "The second answer: what will you see beside each number?"
+          },
+          {
+           "v": 1,
+           "say": "The second answer: are the two tables right? Are the groups right?"
+          },
+          {
+           "v": 0,
+           "say": "The second answer: are the two tables right? Are the groups right?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "db",
+       "items": [
+        {
+         "cols": [
+          {
+           "id": "street"
+          },
+          {
+           "id": "MAX(days)"
+          }
+         ],
+         "rows": [
+          [
+           "Mill Lane",
+           4
+          ],
+          [
+           "Quay Road",
+           6
+          ],
+          [
+           "Park Way",
+           3
+          ]
+         ],
+         "keys": false,
+         "size": 7.8,
+         "p": "table",
+         "cap": "What the town should get"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "COUNT(*) gives 0 for somebody who has no row.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Somebody without a row is not in the answer at all. After a LEFT JOIN, COUNT(*) gives 1, and only COUNT of a column of the other table gives 0."
+    }
+   ]
+  },
+  {
+   "say": "AVG counts an empty cell as 0.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "AVG leaves an empty cell out. It divides by the number of values that are there."
+    }
+   ]
+  },
+  {
+   "say": "HAVING is a WHERE that stands at the end.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "WHERE looks at rows before the groups are made. HAVING looks at whole groups after counting."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.3.3",
+   "label": "Blk 5 #03-03 · Loops",
+   "marks": 1,
+   "page": 25,
+   "parts": [
+    {
+     "say": "AVG with a loop",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A counter** of how many numbers there were. And it must check **that the counter is not 0**: without a number there is no average. SQL answers NULL then."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B4.1.5",
+   "label": "Blk 6 #03-05 · Sets",
+   "marks": 1,
+   "page": 25,
+   "parts": [
+    {
+     "say": "What DISTINCT makes",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A set:** every word is in it once, however often it comes.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the 14 words became",
+         "o": [
+          "a queue",
+          "a set",
+          "a stack"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In which of them can a word be only once?"
+          },
+          {
+           "v": 2,
+           "say": "In which of them can a word be only once?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A3.3.2",
+   "label": "#03-02 · Querying two tables",
+   "marks": 1,
+   "page": 25,
+   "parts": [
+    {
+     "say": "Without ON",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "beside every name",
+         "a": 14,
+         "t": [
+          {
+           "v": 3,
+           "say": "Without ON, which copies are put beside a person?"
+          },
+          {
+           "v": 84,
+           "say": "That is the number of all rows. How many are in one group?"
+          },
+          {
+           "v": 6,
+           "say": "That is the number of people. What is counted in one group?"
+          },
+          {
+           "v": 1,
+           "say": "Without ON, which copies are put beside a person?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Without ON every person stands beside all fourteen copies, and Paati too."
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

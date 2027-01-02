@@ -1,0 +1,180 @@
+{
+ "act": {
+  "name": "Act",
+  "cols": [
+   "_act_id",
+   "stage_name",
+   "kind"
+  ],
+  "rows": [
+   [
+    11,
+    "The Left Shoes",
+    "music"
+   ],
+   [
+    12,
+    "Kopi and Saw",
+    "music"
+   ],
+   [
+    13,
+    "Bubble Bureau",
+    "bubbles"
+   ],
+   [
+    14,
+    "Slow Magic",
+    "magic"
+   ],
+   [
+    15,
+    "Nobody’s Choir",
+    "music"
+   ]
+  ]
+ },
+ "spot": {
+  "name": "Spot",
+  "cols": [
+   "_spot_id",
+   "place",
+   "roof"
+  ],
+  "rows": [
+   [
+    1,
+    "River underpass",
+    "yes"
+   ],
+   [
+    2,
+    "Market steps",
+    "no"
+   ],
+   [
+    3,
+    "Bridge end",
+    "no"
+   ],
+   [
+    4,
+    "Station hall",
+    "yes"
+   ]
+  ]
+ },
+ "slot": {
+  "name": "Slot",
+  "cols": [
+   "_spot_id*",
+   "_hour",
+   "act_id*"
+  ],
+  "rows": [
+   [
+    1,
+    18,
+    12
+   ],
+   [
+    1,
+    19,
+    11
+   ],
+   [
+    1,
+    20,
+    14
+   ],
+   [
+    1,
+    21,
+    13
+   ],
+   [
+    2,
+    18,
+    13
+   ],
+   [
+    2,
+    19,
+    14
+   ],
+   [
+    2,
+    20,
+    11
+   ],
+   [
+    3,
+    19,
+    13
+   ],
+   [
+    3,
+    21,
+    11
+   ],
+   [
+    4,
+    20,
+    12
+   ]
+  ]
+ },
+ "busy": {
+  "name": null,
+  "cols": [
+   "stage_name",
+   "slots"
+  ],
+  "rows": [
+   [
+    "Bubble Bureau",
+    3
+   ],
+   [
+    "The Left Shoes",
+    3
+   ]
+  ]
+ },
+ "rain": 20,
+ "gecko": [
+  "DELETE FROM Slot",
+  "WHERE spot_id = 2 OR spot_id = 3 AND hour >= 20;"
+ ],
+ "trace": [
+  "SELECT Slot.hour, Act.stage_name",
+  "FROM Slot JOIN Act ON Slot.act_id = Act.act_id",
+  "WHERE Slot.spot_id = 1 AND Slot.hour BETWEEN 19 AND 21",
+  "ORDER BY Slot.hour DESC;"
+ ],
+ "lines": 4,
+ "kind": "music",
+ "late": 19,
+ "watched": {
+  "Bubble Bureau": [
+   20,
+   100,
+   0
+  ],
+  "The Left Shoes": [
+   60,
+   60,
+   null
+  ]
+ },
+ "free": [
+  2,
+  21
+ ],
+ "hours": 3,
+ "booking": [
+  "UPDATE Act SET hours_left = hours_left - 1",
+  "WHERE act_id = 15;",
+  "INSERT INTO Slot VALUES (2, 21, 15);"
+ ]
+}

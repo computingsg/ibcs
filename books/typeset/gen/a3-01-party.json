@@ -1,0 +1,191 @@
+{
+ "kind": {
+  "name": "Kind",
+  "cols": [
+   "_kind_id",
+   "common",
+   "latin"
+  ],
+  "rows": [
+   [
+    1,
+    "rain tree",
+    "Samanea saman"
+   ],
+   [
+    2,
+    "tembusu",
+    "Cyrtophyllum fragrans"
+   ],
+   [
+    3,
+    "sea apple",
+    "Syzygium grande"
+   ],
+   [
+    4,
+    "saga",
+    "Adenanthera pavonina"
+   ]
+  ],
+  "size": 7.6,
+  "pad": 1.1,
+  "row": 4.1
+ },
+ "tree": {
+  "name": "Tree",
+  "cols": [
+   "_tree_id",
+   "kind_id*",
+   "place",
+   "planted"
+  ],
+  "rows": [
+   [
+    11,
+    1,
+    "car park",
+    1987
+   ],
+   [
+    12,
+    1,
+    "car park",
+    1987
+   ],
+   [
+    14,
+    2,
+    "Blk 3",
+    1995
+   ],
+   [
+    15,
+    2,
+    "playground",
+    2016
+   ],
+   [
+    18,
+    3,
+    "bus stop",
+    1995
+   ],
+   [
+    21,
+    3,
+    "playground",
+    2025
+   ]
+  ],
+  "size": 7.6,
+  "pad": 1.1,
+  "row": 4.1
+ },
+ "visit": {
+  "name": "Visit",
+  "cols": [
+   "_tree_id*",
+   "_visited_on",
+   "girth_cm",
+   "lean_deg"
+  ],
+  "rows": [
+   [
+    11,
+    "2026-02-07",
+    244,
+    2
+   ],
+   [
+    12,
+    "2026-02-07",
+    228,
+    4
+   ],
+   [
+    14,
+    "2026-02-07",
+    139,
+    0
+   ],
+   [
+    15,
+    "2026-02-07",
+    51,
+    0
+   ],
+   [
+    18,
+    "2026-02-07",
+    116,
+    3
+   ],
+   [
+    11,
+    "2027-02-06",
+    248,
+    2
+   ],
+   [
+    12,
+    "2027-02-06",
+    231,
+    9
+   ],
+   [
+    15,
+    "2027-02-06",
+    57,
+    0
+   ]
+  ],
+  "size": 7.6,
+  "pad": 1.1,
+  "row": 4.1
+ },
+ "visits": [
+  5,
+  3
+ ],
+ "years": [
+  2026,
+  2027
+ ],
+ "kind_asked": "saga",
+ "tree_asked": 14,
+ "gecko": [
+  "CREATE TABLE Visit (",
+  "  tree_id INTEGER NOT NULL,",
+  "  visited_on DATE NOT NULL,",
+  "  girth_cm VARCHAR(5) NOT NULL,",
+  "  lean_deg INTEGER NOT NULL,",
+  "  PRIMARY KEY (tree_id),",
+  "  FOREIGN KEY (tree_id)",
+  "    REFERENCES Tree(tree_id)",
+  ");"
+ ],
+ "sort": "ORDER BY girth_cm DESC",
+ "storm": "13 March 2027",
+ "fell": 12,
+ "delete": "DELETE FROM Tree WHERE tree_id = 12;",
+ "count": [
+  "SELECT Kind.common, COUNT(*) AS trees",
+  "FROM Kind JOIN Tree ON Kind.kind_id = Tree.kind_id",
+  "WHERE Tree.planted < 2000",
+  "GROUP BY Kind.common",
+  "HAVING COUNT(*) > 1;"
+ ],
+ "before": 2000,
+ "later": 2017,
+ "due": [
+  "CREATE VIEW Due AS",
+  "SELECT Tree.tree_id, MAX(Visit.visited_on) AS last",
+  "FROM Tree JOIN Visit ON Tree.tree_id = Visit.tree_id",
+  "GROUP BY Tree.tree_id",
+  "HAVING MAX(Visit.visited_on) < '2027-01-01';"
+ ],
+ "never": 21,
+ "towns": 4,
+ "reach": 100
+}
