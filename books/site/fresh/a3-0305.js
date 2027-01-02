@@ -58,7 +58,7 @@
     }[e.e];
   }
   kind('A3.3.5', {
-    id: 'shows', q: 1, land: 1, form: 'Can or not?', tag: 'four things happen at the tables', keeps: 'one view, and what it asks', list: range(0, 60),
+    id: 'shows', q: 1, land: 1, form: 'Can or not?', tag: 'four things that happen', keeps: 'one view, and what it asks', list: range(0, 60),
     make: function (r, item) {
       var sort = ['all', 'ripe', 'valley'][item % 3], seen = [2, 1, 3, 2, 2, 3, 1, 2, 2, 3][Math.floor(item / 3) % 10];
       var it = until(function () {
