@@ -1,0 +1,126 @@
+{
+ "offers": {
+  "copper": {
+   "reach": 100,
+   "mbit": 1000,
+   "metre": 4,
+   "boxes": 0,
+   "power": true,
+   "shared": false
+  },
+  "fibre": {
+   "reach": 10000,
+   "mbit": 10000,
+   "metre": 4,
+   "boxes": 600,
+   "power": false,
+   "shared": false
+  },
+  "radio": {
+   "reach": 50,
+   "mbit": 120,
+   "metre": 0,
+   "boxes": 90,
+   "power": false,
+   "shared": true
+  }
+ },
+ "example": {
+  "metres": 60,
+  "camera": 8,
+  "rest": [
+   {
+    "medium": "copper",
+    "dollars": 240,
+    "socket_missing": false
+   },
+   {
+    "medium": "fibre",
+    "dollars": 840,
+    "socket_missing": true
+   }
+  ]
+ },
+ "line": {
+  "nodes": {
+   "s": {
+    "at": [
+     10,
+     12
+    ],
+    "kind": "switch",
+    "name": "the club’s room",
+    "sub": "Blk 16"
+   },
+   "c": {
+    "at": [
+     82,
+     12
+    ],
+    "kind": "camera",
+    "name": "the cupboard at the table",
+    "sub": "Blk 14"
+   }
+  },
+  "links": [
+   {
+    "a": "s",
+    "b": "c",
+    "say": "60 m"
+   }
+  ]
+ },
+ "turn": {
+  "metres": 30
+ },
+ "far": {
+  "metres": 150
+ },
+ "cameras": {
+  "many": 20,
+  "metres": 30
+ },
+ "card": {
+  "gigabytes": 64,
+  "minutes": 1
+ },
+ "tokyo": {
+  "km": 5300,
+  "satellite": 35786
+ },
+ "jobs": [
+  {
+   "medium": "copper",
+   "metres": 90
+  },
+  {
+   "medium": "copper",
+   "metres": 900
+  },
+  {
+   "medium": "fibre",
+   "metres": 70
+  }
+ ],
+ "park": {
+  "films": 400,
+  "gate": 40
+ },
+ "wall": {
+  "metres": 130
+ },
+ "flats": {
+  "many": 12,
+  "channels": 3
+ },
+ "photo": {
+  "megabytes": 8,
+  "smaller": 2,
+  "mbit": 16
+ },
+ "sound": {
+  "samples": 44100,
+  "bits": 16,
+  "ears": 2
+ }
+}

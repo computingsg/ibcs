@@ -1,0 +1,298 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A2.2.4",
+ "door": "A2-0204",
+ "title": "Network segmentation: subnets, VLANs and CIDR",
+ "level": "SL and HL",
+ "kind": "representation",
+ "has_code": false,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": [
+  "A2.1.3",
+  "A1.2.1"
+ ],
+ "goals": [
+  "find the part of a number from its first bits",
+  "give the first and the last address of a subnet, and its devices",
+  "choose the smallest subnet that fits a group",
+  "say what a split of a network keeps apart, and what it does not"
+ ],
+ "can": [
+  "find the part from the bits",
+  "give a subnet’s edges",
+  "choose the smallest fit",
+  "say what a split does"
+ ],
+ "shown_as": [
+  "picture",
+  "bits",
+  "table",
+  "words"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "the box",
+   "keeps": "two bits of prefix",
+   "marks": 4,
+   "setting": "three more letterboxes of one block, the part of each, and a slip for all boxes that begin with 0"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Predict",
+   "dial": "the prefix: one bit more each time",
+   "keeps": "box 27",
+   "marks": 3,
+   "setting": "slips for the first one, two, three and four bits of one letterbox"
+  },
+  {
+   "q": 3,
+   "landing": 2,
+   "form": "Compare",
+   "dial": "how many parts",
+   "keeps": "64 boxes and one question each",
+   "marks": 3,
+   "setting": "every flat of a block has a question and puts it into all the other boxes of its part: one part, four parts, eight parts"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Translate",
+   "dial": "from boxes to addresses",
+   "keeps": "one device, 203.0.113.140",
+   "marks": 5,
+   "setting": "one device and its address, in subnets of three sizes"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "where a part begins",
+   "keeps": "boxes in one row",
+   "marks": 3,
+   "bug": true,
+   "setting": "somebody wants one slip for the 16 boxes from 20 to 35"
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Gostan",
+   "dial": "from two devices to the prefix",
+   "keeps": "no router between them",
+   "marks": 3,
+   "setting": "three pairs of devices that reach each other without a router"
+  },
+  {
+   "q": 7,
+   "landing": 3,
+   "form": "Translate",
+   "dial": "from the boxes to the devices",
+   "keeps": "parts, numbers and calls",
+   "marks": 3,
+   "setting": "three sentences that are true for letterboxes, for devices or for both"
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Zhng it",
+   "dial": "how many devices",
+   "keeps": "the smallest part that fits",
+   "marks": 4,
+   "setting": "a big board game cafe that puts its tills, cameras, tablets and guests into subnets of their own"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Compare",
+   "dial": "which ports belong together",
+   "keeps": "one switch with 12 ports",
+   "marks": 5,
+   "setting": "the one switch of a kindergarten, with a VLAN for the cameras at the doors and one for the office"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Why like that?",
+   "dial": "what a broken device can reach",
+   "keeps": "the number of devices",
+   "marks": 4,
+   "setting": "an old filling machine in a paint factory that calls to all without a stop, and two firewalls that shared one machine in October 2024"
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "addresses, sizes and reasons together",
+   "keeps": "nothing: this is the exam",
+   "marks": 10,
+   "setting": "a conference centre that gives its guests, cameras and office computers subnets of one /24"
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Zhng it",
+   "marks": 3,
+   "setting": "a builder who begins with the smallest of three subnets, for 6, 20 and 50 devices"
+  },
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 3,
+   "setting": "a grandfather who remembers networks in three sizes only, and a firm with 300 devices"
+  },
+  {
+   "door": 8,
+   "form": "Predict",
+   "marks": 3,
+   "setting": "a new kid who takes a /28 for bigger than a /24"
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.2.1",
+   "as": "Binary and hexadecimal",
+   "marks": 1
+  },
+  {
+   "from": "B2.1.2",
+   "as": "Strings",
+   "marks": 1
+  },
+  {
+   "from": "A2.2.1",
+   "as": "Topologies",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "6 is 110, so box 6 begins with 11",
+   "caught_at": [
+    "Q1(a)"
+   ]
+  },
+  {
+   "believes": "a longer prefix means a bigger part",
+   "caught_at": [
+    "Q2"
+   ]
+  },
+  {
+   "believes": "a split only makes things better",
+   "caught_at": [
+    "Q3(b)",
+    "Q11(d)"
+   ]
+  },
+  {
+   "believes": "a network address always ends in 0",
+   "caught_at": [
+    "Q4(a)"
+   ]
+  },
+  {
+   "believes": "any 16 numbers in a row are a part",
+   "caught_at": [
+    "Q5"
+   ]
+  },
+  {
+   "believes": "close numbers are in one small subnet",
+   "caught_at": [
+    "Q6"
+   ]
+  },
+  {
+   "believes": "15 devices fit into 16 addresses",
+   "caught_at": [
+    "Q8"
+   ]
+  },
+  {
+   "believes": "one switch is always one network",
+   "caught_at": [
+    "Q9"
+   ]
+  },
+  {
+   "believes": "what has two names fails on its own",
+   "caught_at": [
+    "Q10(c)"
+   ]
+  }
+ ],
+ "settings": [
+  "three more letterboxes of one block, the part of each, and a slip for all boxes that begin with 0",
+  "slips for the first one, two, three and four bits of one letterbox",
+  "every flat of a block has a question and puts it into all the other boxes of its part: one part, four parts, eight parts",
+  "one device and its address, in subnets of three sizes",
+  "somebody wants one slip for the 16 boxes from 20 to 35",
+  "three pairs of devices that reach each other without a router",
+  "three sentences that are true for letterboxes, for devices or for both",
+  "a big board game cafe that puts its tills, cameras, tablets and guests into subnets of their own",
+  "the one switch of a kindergarten, with a VLAN for the cameras at the doors and one for the office",
+  "an old filling machine in a paint factory that calls to all without a stop, and two firewalls that shared one machine in October 2024",
+  "a conference centre that gives its guests, cameras and office computers subnets of one /24",
+  "a builder who begins with the smallest of three subnets, for 6, 20 and 50 devices",
+  "a grandfather who remembers networks in three sizes only, and a firm with 300 devices",
+  "a new kid who takes a /28 for bigger than a /24",
+  "a slip about music behind a block for the letterboxes that begin with 10, and no list of boxes",
+  "a neighbour who asks why there is a slip in box 45"
+ ],
+ "built_on_the_site": "Lesson A2.2.4 on the site has a slow school network that Mira cuts into parts, a calculator for prefixes, and four blanks with usable hosts. The flat leaves the school behind. A block has 64 letterboxes, and a slip for some of them needs no list, because their numbers begin with the same two bits. The learner finds the part of a box, makes it smaller bit by bit, counts the slips that go round in it, moves on to addresses, and goes back from two devices to the prefix. Then come a board game cafe, one switch with two VLANs, a paint factory, and a conference centre. It repeats none of the site's addresses and activities.",
+ "facts": [
+  {
+   "claim": "Before 1993 a network came in one of three sizes. The smallest had at most 254 host addresses, the middle one up to 65,534 and the largest about 16.7 million. The middle one was too large for most organizations but the best fit there was, and it began to run out. A prefix with a slash and a number from 0 to 32 took the place of the three sizes.",
+   "source": "RFC 4632: Classless Inter-domain Routing (CIDR)",
+   "seen_at": "2027-01-02",
+   "url": "https://www.rfc-editor.org/rfc/rfc4632.txt"
+  },
+  {
+   "claim": "The plan for prefixes in place of the three sizes is dated September 1993. It says that the small size, with at most 254 host addresses, is too small, and the middle one too large for most organizations.",
+   "source": "RFC 1519: Classless Inter-Domain Routing",
+   "seen_at": "2027-01-02",
+   "url": "https://datatracker.ietf.org/doc/html/rfc1519"
+  },
+  {
+   "claim": "A subnet mask says which bits of an address name the network and which the host. In a subnet, the address whose host bits are all 0 is the network number, and the one whose host bits are all 1 is for broadcasts, so neither belongs to a host.",
+   "source": "Cisco: Host and subnet quantities",
+   "seen_at": "2027-01-02",
+   "url": "https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13790-8.html"
+  },
+  {
+   "claim": "A VLAN is a logical group of devices that is set up in the switches. Devices of one VLAN talk as if they were on one LAN, and devices of different VLANs need a router to reach each other.",
+   "source": "IBM: Virtual LAN",
+   "seen_at": "2027-01-02",
+   "url": "https://www.ibm.com/support/knowledgecenter/SSLTBW_2.4.0/com.ibm.zos.v2r4.halz002/ip_virtual_lan.htm"
+  },
+  {
+   "claim": "A VLAN groups devices even if they do not stand in one place. A link between two switches can carry the traffic of many VLANs, and extends them across the whole network.",
+   "source": "Cisco: Configuring VLANs",
+   "seen_at": "2027-01-02",
+   "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_53_se/configuration/guide/2960scg/swvlan.html"
+  },
+  {
+   "claim": "VLANs divide a large network into several broadcast domains, so a call to all stays in its own VLAN. Each frame carries the number of its VLAN, which has 12 bits. That is enough for up to 4,094 VLANs.",
+   "source": "RFC 7348, section 3.1",
+   "seen_at": "2027-01-02",
+   "url": "https://datatracker.ietf.org/doc/rfc7348/"
+  },
+  {
+   "claim": "On 8 October 2024 two virtual firewalls of a provider in Singapore ran on the same hardware and shared its memory. One served the fixed phone lines, the other a system that manages routers and TV boxes at home. Traffic of that system used up the shared memory, and calls dropped again and again. It took more than four hours and affected about 500,000 users.",
+   "source": "Mothership: IMDA's fine for the disruption of fixed phone lines in October 2024 (11 December 2025)",
+   "seen_at": "2027-01-02",
+   "url": "https://mothership.sg/2025/12/imda-fines-singtel-1-million/"
+  },
+  {
+   "claim": "The same account of the two firewalls, the shared memory and the calls that dropped.",
+   "source": "The Star, 11 December 2025",
+   "seen_at": "2027-01-02",
+   "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2025/12/11/singtel-fined-s1mil-for-fixed-line-voice-outage-that-disrupted-emergency-call-services-in-oct-2024"
+  }
+ ]
+}

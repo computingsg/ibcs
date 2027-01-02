@@ -1,0 +1,79 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A2.3.4",
+ "door": "A2-0304",
+ "title": "Static and dynamic routing",
+ "level": "HL only",
+ "kind": "procedure",
+ "has_code": false,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": ["A2.1.3", "A2.3.1", "A2.3.3"],
+ "decides": "Who fills in the list: a person once, or the routers again and again?",
+ "goals": [
+  "read a routing table, and follow a packet from list to list",
+  "say what a cut does, with static and with dynamic routing",
+  "weigh the two by size, change, load and control",
+  "choose one of them for each part of a network"
+ ],
+ "can": ["read a routing table", "say what a cut line does", "weigh static and dynamic", "choose one for a place"],
+ "shown_as": ["map", "list", "strip of minutes", "table", "words"],
+ "questions": [
+  {"q": 1, "landing": 1, "form": "Trace", "dial": "whose list it is: the Kite's, not yours", "keeps": "the map and its minutes", "marks": 4, "setting": "the list of the Kite, and a letter from there to the Pond"},
+  {"q": 2, "landing": 1, "form": "Compare", "dial": "what counts: steps, or minutes", "keeps": "the map, and your list", "marks": 4, "setting": "two ways from the Clock to the Kite, and a list that counts steps"},
+  {"q": 3, "landing": 1, "form": "Gostan", "dial": "backwards: from the list to the cut", "keeps": "your list, one way closed", "marks": 4, "setting": "three evenings on which one way was closed, and what your list said"},
+  {"q": 4, "landing": 2, "form": "Sabo", "dial": "the news: one table has not heard it", "tag": "who knows of the change", "keeps": "the way Mural to Bridge: closed", "marks": 4, "bug": true, "setting": "a letter between two tables, one with a new list and one with an old one"},
+  {"q": 5, "landing": 2, "form": "Predict", "dial": "the time: news every ten minutes", "tag": "how fast news travels", "keeps": "the way Mural to Bridge: closed", "marks": 5, "setting": "who knows at 7.10, who at 7.20, and how many messages an evening without news costs"},
+  {"q": 6, "landing": 2, "form": "Zhng it", "dial": "the list: one line for all others", "tag": "how long the list is", "keeps": "the map, and the next hops", "marks": 4, "setting": "a seventh table at the end of one way, and the Pond's list in three lines"},
+  {"q": 7, "landing": 3, "form": "Translate", "dial": "from the game to the network", "keeps": "the lists, and the next hops", "marks": 5, "setting": "sentences of the game in the words of a network, and a short line with a high cost"},
+  {"q": 8, "landing": 3, "form": "Why like that?", "dial": "two lines fit: which one counts?", "keeps": "a table, and the next hop", "marks": 6, "setting": "24 February 2008: a provider announces a part of the addresses of a video site"},
+  {"q": 9, "landing": 3, "form": "Can or not?", "dial": "the network: how large, how safe", "keeps": "the choice, static or dynamic", "marks": 4, "setting": "a sheep farm in the hills, a provider with 900 routers, a payment network and the pumping stations of a town"},
+  {"q": 10, "landing": 3, "form": "Like that also can?", "dial": "the place: a branch, the main building", "tag": "the place in the network", "keeps": "the choice, static or dynamic", "marks": 4, "setting": "a library with eight branches and two providers"},
+  {"q": 11, "landing": 4, "form": "Exam style", "dial": "table, cut, comparison and advice", "keeps": "nothing: this is the exam", "marks": 13, "setting": "the fire stations of a town and their control room"}
+ ],
+ "doors": [
+  {"door": 1, "form": "Can or not?", "marks": 2, "setting": "cables in the Red Sea that were cut in September 2025"},
+  {"door": 5, "form": "Why like that?", "marks": 2, "setting": "the rent for a way that nobody uses"},
+  {"door": 10, "form": "Zhng it", "marks": 2, "setting": "a student's answer that explains two terms with the same words"}
+ ],
+ "letters": [
+  {"from": "B2.4.1", "as": "Big O", "marks": 1},
+  {"from": "A2.1.5", "as": "The TCP/IP model", "marks": 1},
+  {"from": "A2.3.1", "as": "IP addresses", "marks": 1}
+ ],
+ "wrong_ideas": [
+  {"believes": "the first router decides the whole way", "caught_at": ["Q1(b)", "Q4(a)"]},
+  {"believes": "the best way is the one with the fewest routers", "caught_at": ["Q2(b)"]},
+  {"believes": "dynamic is always the better choice", "caught_at": ["Q9(a)"]},
+  {"believes": "with dynamic routing nothing gets lost", "caught_at": ["Q4(c)"]},
+  {"believes": "static routing means a static IP address", "caught_at": ["Q7(c)"]},
+  {"believes": "a spare line helps as soon as it is there", "caught_at": ["Q10(d)"]}
+ ],
+ "settings": [
+  "clubs in six estates that pass each other's letters on, with a list at each of six tables (Clock, Mural, Pond, Bridge, Fern, Kite)",
+  "the list of the Kite, and a letter from there to the Pond",
+  "two ways from the Clock to the Kite, and a list that counts steps",
+  "three evenings on which one way was closed, and what your list said",
+  "a letter between two tables, one with a new list and one with an old one",
+  "who knows at 7.10, who at 7.20, and how many messages an evening without news costs",
+  "a seventh table at the end of one way, and the Pond's list in three lines",
+  "sentences of the game in the words of a network, and a short line with a high cost",
+  "24 February 2008: a provider announces a part of the addresses of a video site",
+  "a sheep farm in the hills, a provider with 900 routers, a payment network and the pumping stations of a town",
+  "a library with eight branches and two providers",
+  "the fire stations of a town and their control room",
+  "cables in the Red Sea that were cut in September 2025",
+  "the rent for a way that nobody uses",
+  "a student's answer that explains two terms with the same words"
+ ],
+ "built_on_the_site": "Lesson A2.3.4 on the site cuts a fibre with a digger and compares what static and dynamic routers A to F do. It shows the lists of three routing protocols, tells of an outage in 2021, and asks what false news about ways could do. The flat leaves the digger and the protocols behind. Six tables in six estates pass letters on, and each has a list of next hops. The learner fills in another table's list, counts steps in place of minutes, finds a closed way from a list, sees what an old list and a new one do to a letter, draws how the news travels, and shortens a list. Then the same ideas explain a mistake of 2008, and the learner chooses static or dynamic for four kinds of network, for a library and for the fire stations of a town. It repeats none of the site's activities.",
+ "facts": [
+  {"claim": "On 24 February 2008 a provider announced a part of the addresses of a large video site. It was seen from 18:47 to 21:01 UTC. Of two lines that fit, routers follow the one with the longer prefix.", "source": "RIPE NCC, case study of 24 February 2008", "seen_at": "2027-01-02", "url": "https://www.ripe.net/about-us/news/youtube-hijacking-a-ripe-ncc-ris-case-study/"},
+  {"claim": "The provider wanted to keep users in its own country away from the site. Announcing it to the whole internet was a mistake.", "source": "Steven M. Bellovin, blog of 24 February 2008", "seen_at": "2027-01-02", "url": "https://www.cs.columbia.edu/~smb/blog/2008-02/2008-02-24.html"},
+  {"claim": "On 5 and 6 September 2025 several cables in the Red Sea were cut. Providers in the Gulf moved to other lines, and messages between Bahrain and Singapore took longer.", "source": "Kentik, 9 September 2025", "seen_at": "2027-01-02", "url": "https://www.kentik.com/blog/subsea-cables-parted-in-red-sea-again"},
+  {"claim": "A ship has to lift a broken cable from the sea floor and join it again, which takes days or weeks.", "source": "Gulf News, 1 October 2025", "seen_at": "2027-01-02", "url": "https://gulfnews.com/technology/red-sea-cable-chaos-subsea-cable-repairs-are-not-an-easy-fix-1.500290675"},
+  {"claim": "In the routing protocol RIP a metric of 16 means infinity: the destination cannot be reached. Every 30 seconds a router sends its whole table to its neighbours.", "source": "RFC 2453 (November 1998)", "seen_at": "2027-01-02", "url": "https://www.rfc-editor.org/rfc/rfc2453.txt"},
+  {"claim": "Every router makes the time to live of an IP packet smaller by at least 1. At zero the packet is destroyed, so that packets that cannot be delivered do not stay for ever.", "source": "RFC 791 (September 1981)", "seen_at": "2027-01-02", "url": "https://www.rfc-editor.org/rfc/rfc791.txt"},
+  {"claim": "192.168.0.0 to 192.168.255.255 is private. Routers of providers do not pass on news about private networks.", "source": "RFC 1918 (February 1996)", "seen_at": "2027-01-02", "url": "https://www.rfc-editor.org/rfc/rfc1918.txt"}
+ ]
+}

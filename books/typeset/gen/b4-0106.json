@@ -1,0 +1,470 @@
+{
+ "note": "Made by code/make_b4_0106_data.py from the printed programs. The tables are dictionaries for typeset/slots.typ. This file holds no answers.",
+ "py": {
+  "entry": [
+   "class Entry:",
+   "    def __init__(self, key, value):",
+   "        self.key = key",
+   "        self.value = value"
+  ],
+  "table": [
+   "def __init__(self, size):",
+   "    self.size = size",
+   "    self.slots = [None] * size",
+   "",
+   "def home(self, key):",
+   "    return key % self.size"
+  ],
+  "put": [
+   "def put(self, key, value):",
+   "    i = self.home(key)",
+   "    while self.slots[i] is not None:",
+   "        if self.slots[i].key == key:",
+   "            self.slots[i].value = value",
+   "            return",
+   "        i = (i + 1) % self.size",
+   "    self.slots[i] = Entry(key, value)"
+  ],
+  "get": [
+   "def get(self, key):",
+   "    i = self.home(key)",
+   "    while self.slots[i] is not None:",
+   "        if self.slots[i].key == key:",
+   "            return self.slots[i].value",
+   "        i = (i + 1) % self.size",
+   "    return None"
+  ],
+  "list_get": [
+   "def get(self, key):",
+   "    here = self.slots[self.home(key)]",
+   "    while here is not None:",
+   "        if here.key == key:",
+   "            return here.value",
+   "        here = here.next",
+   "    return None"
+  ],
+  "word_home": [
+   "def home(self, word):",
+   "    h = 0",
+   "    for c in word:",
+   "        h = 2 * h + (ord(c) - 96)",
+   "        h = h % self.size",
+   "    return h"
+  ],
+  "grow": [
+   "def grow(self):",
+   "    old = self.slots",
+   "    self.size = 2 * self.size",
+   "    self.slots = [None] * self.size",
+   "    for entry in old:",
+   "        # (a) two lines"
+  ],
+  "counts": [
+   "counts = {}",
+   "counts[\"Moon\"] = 1",
+   "counts[\"Rain\"] = 1",
+   "counts[\"Blue\"] = 1",
+   "counts[\"Moon\"] = 2",
+   "print(list(counts))"
+  ]
+ },
+ "jv": {
+  "entry": [
+   "class Entry {",
+   "    int key;",
+   "    String value;",
+   "",
+   "    Entry(int key, String value) {",
+   "        this.key = key;",
+   "        this.value = value;",
+   "    }",
+   "}"
+  ],
+  "table": [
+   "int size;",
+   "Entry[] slots;",
+   "",
+   "Table(int size) {",
+   "    this.size = size;",
+   "    slots = new Entry[size];",
+   "}",
+   "",
+   "int home(int key) {",
+   "    return key % size;",
+   "}"
+  ],
+  "put": [
+   "void put(int key, String value) {",
+   "    int i = home(key);",
+   "    while (slots[i] != null) {",
+   "        if (slots[i].key == key) {",
+   "            slots[i].value = value;",
+   "            return;",
+   "        }",
+   "        i = (i + 1) % size;",
+   "    }",
+   "    slots[i] = new Entry(key, value);",
+   "}"
+  ],
+  "get": [
+   "String get(int key) {",
+   "    int i = home(key);",
+   "    while (slots[i] != null) {",
+   "        if (slots[i].key == key) {",
+   "            return slots[i].value;",
+   "        }",
+   "        i = (i + 1) % size;",
+   "    }",
+   "    return null;",
+   "}"
+  ],
+  "word_home": [
+   "int home(String word) {",
+   "    int h = 0;",
+   "    for (char c : word.toCharArray()) {",
+   "        h = 2 * h + (c - 96);",
+   "        h = h % size;",
+   "    }",
+   "    return h;",
+   "}"
+  ],
+  "grow": [
+   "void grow() {",
+   "    Entry[] old = slots;",
+   "    size = 2 * size;",
+   "    slots = new Entry[size];",
+   "    for (Entry entry : old) {",
+   "        // (a) two lines",
+   "    }",
+   "}"
+  ],
+  "list_get": [
+   "String get(int key) {",
+   "    Node here = __________________;",
+   "    while (__________________) {",
+   "        if (here.key == key) {",
+   "            return here.value;",
+   "        }",
+   "        here = here.next;",
+   "    }",
+   "    return null;",
+   "}"
+  ]
+ },
+ "worked": {
+  "first": [
+   26,
+   45,
+   19
+  ],
+  "comes": 34,
+  "load": 0.5,
+  "met": {
+   "chaining": [
+    26
+   ],
+   "probing": [
+    26,
+    19
+   ]
+  },
+  "before": {
+   "keys": [
+    [],
+    [],
+    [
+     26
+    ],
+    [
+     19
+    ],
+    [],
+    [
+     45
+    ],
+    [],
+    []
+   ]
+  },
+  "chaining": {
+   "keys": [
+    [],
+    [],
+    [
+     26,
+     34
+    ],
+    [
+     19
+    ],
+    [],
+    [
+     45
+    ],
+    [],
+    []
+   ],
+   "kind": "chain",
+   "new": [
+    34
+   ]
+  },
+  "probing": {
+   "keys": [
+    [],
+    [],
+    [
+     26
+    ],
+    [
+     19
+    ],
+    [
+     34
+    ],
+    [
+     45
+    ],
+    [],
+    []
+   ],
+   "new": [
+    34
+   ],
+   "under": {
+    "2": "taken",
+    "3": "taken",
+    "4": "free"
+   }
+  }
+ },
+ "agak": {
+  "plants": 1000,
+  "slots": 2048,
+  "average": 1.2
+ },
+ "q1": {
+  "order": [
+   42,
+   34,
+   45,
+   19,
+   26
+  ],
+  "area": {
+   "keys": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "ask": "all"
+  }
+ },
+ "q2": {
+  "a": {
+   "keys": [
+    [],
+    [
+     33,
+     41
+    ],
+    [
+     50
+    ],
+    [],
+    [
+     12,
+     60
+    ],
+    [
+     77
+    ],
+    [],
+    []
+   ],
+   "kind": "chain"
+  },
+  "b": {
+   "keys": [
+    [],
+    [
+     33
+    ],
+    [
+     41
+    ],
+    [
+     50
+    ],
+    [
+     12
+    ],
+    [
+     60
+    ],
+    [
+     77
+    ],
+    []
+   ]
+  }
+ },
+ "q3": {
+  "order": [
+   49,
+   74,
+   33,
+   90,
+   14
+  ],
+  "table": {
+   "keys": [
+    [],
+    [
+     49
+    ],
+    [
+     74
+    ],
+    [
+     33
+    ],
+    [
+     90
+    ],
+    [],
+    [
+     14
+    ],
+    []
+   ]
+  }
+ },
+ "q5": {
+  "old": {
+   "keys": [
+    [
+     64
+    ],
+    [
+     25
+    ],
+    [],
+    [
+     11
+    ],
+    [
+     51
+    ],
+    [
+     37
+    ],
+    [
+     93
+    ],
+    []
+   ]
+  },
+  "area": {
+   "keys": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "ask": "all"
+  }
+ },
+ "q6": {
+  "keys": [
+   [
+    72
+   ],
+   [
+    33
+   ],
+   [
+    50
+   ],
+   [
+    18
+   ],
+   [
+    44
+   ],
+   [
+    21
+   ],
+   [
+    62
+   ],
+   []
+  ]
+ },
+ "q8": {
+  "keys": [
+   [],
+   [
+    57
+   ],
+   [
+    50
+   ],
+   [
+    18
+   ],
+   [
+    41
+   ],
+   [],
+   [
+    70
+   ],
+   []
+  ]
+ },
+ "q14": {
+  "order": [
+   125,
+   147,
+   130,
+   158,
+   164,
+   141
+  ],
+  "area": {
+   "keys": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "ask": "all",
+   "w": 12
+  }
+ }
+}

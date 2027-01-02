@@ -1,11 +1,12 @@
 // Networks drawn from data: a map of devices and lines, a ladder of messages, labels inside labels, bits with a prefix, a
-// nest of letterboxes, a certificate, a lock with two keys, and a line of distances. Made for Blk 2.
+// nest of letterboxes, a certificate, a lock with two keys, a line of distances, the front of a switch, copies round by
+// round, bars over minutes, and three media. Made for Blk 2. The manual of 1 to 7 stands here, that of 8 to 11 over each.
 //
 //   #import "../network.typ": *
 //   #net(D.four_ways)   #ladder(D.tick)   #wrap(D.labels)   #bits(D.box45)   #nest(D.parts)   ...
 //
 // Every picture is one dictionary, written in the page or read from the JSON of a data script, and site/network.js draws
-// net, ladder, wrap, bits and nest from the same dictionaries. All places and sizes are numbers in millimetres; u: 0.85mm
+// all but the certificate, the locks and the distances from the same dictionaries. All places and sizes are numbers in millimetres; u: 0.85mm
 // makes the whole picture smaller. A picture that is wider than its place stops the build and says by how much. Every one
 // can be read without its colours. For planning a page net-size(d), ladder-size(d), wrap-size(d), bits-size(d) and
 // nest-size(d) give (width, height) in mm. An item for the site has its kind beside its data, (p: "ladder", who: ...):
@@ -716,11 +717,6 @@
   }))
 }
 
-// ---------- one item as site/network.js takes it: its picture, its size in mm, its flaws ----------
-#let net-item(it, u: 1mm) = (net: net, ladder: ladder, wrap: wrap, bits: bits, nest: nest).at(it.p)(it, u: u)
-#let net-item-size(it) = (net: net-size, ladder: ladder-size, wrap: wrap-size, bits: bits-size, nest: nest-size).at(it.p)(it)
-#let net-item-flaws(it) = if it.p == "net" { net-flaws(it) } else if it.p == "ladder" { ladder-flaws(it) } else if it.p == "wrap" { wrap-flaws(it) } else { () }
-
 // ---------- 6. a certificate, a lock and its two keys ----------
 #let certificate(d, ask: (), stamp: true, u: 1mm) = context {
   let c = blocks.at(blk.get())
@@ -796,3 +792,362 @@
     }
   }))
 }
+
+
+// ---------- 8. the front of a switch ----------
+// 8. A SWITCH       #ports((n: 12, groups: ((name: "cameras", ports: (1, 2, 3, 4)), (name: "office", ports: (5, 6, 7, 8, 9, 10, 11, 12))), plugs: ("2": "camera")))
+//   the front of a switch: a case with n sockets (4 to 24) and the number of each. More than 12 stand in two rows
+//   groups  which ports belong together. Each group has a ground of its own behind its sockets: plain, hatched, dotted, barred, in
+//           this order. Its name stands over them under a bracket, and under the lower row of two. name: "" leaves the words out
+//   plugs   a small device at a socket, on a cable: ("2": "camera"). Any kind of a map, but only with one row of sockets
+//   mark    a letter in a circle at a socket: ("3": "a")
+//   ask     (6, 7): a box over these sockets, to write their group in. They have no ground, and stand in no group of the data
+//   joined  a second switch at the right, and a cable between the two: (n: 4, groups: ..., say: "trunk"). A group with the same
+//           name has the same ground in both. gap: 18, the millimetres between the two
+//   Width: 9 mm for a socket, and 5. Height: 5.8 mm for the names, 12.8 for a row of sockets (23.2 for two), and 10 to 11 for the devices
+#let pt-tile(c, body) = tiling(size: (1.8mm, 1.8mm), { place(top + left, rect(width: 1.8mm, height: 1.8mm, fill: white)); body })
+#let pt-grounds = (
+  c => white,
+  c => nk-hatch(c),
+  c => pt-tile(c, place(top + left, dx: 0.5mm, dy: 0.5mm, circle(radius: 0.38mm, fill: c.deep))),
+  c => pt-tile(c, place(top + left, dy: 0.5mm, rect(width: 1.8mm, height: 0.7mm, fill: c.deep.lighten(45%)))),
+)
+// neighbours of one group in one row, as (first, last)
+#let pt-runs(list, per) = {
+  let out = ()
+  for p in list.sorted() {
+    if out.len() > 0 and out.last().at(1) == p - 1 and calc.rem(p - 1, per) != 0 { let (a, b) = out.pop(); out.push((a, p)) } else { out.push((p, p)) }
+  }
+  out
+}
+// one case: its ports and its measures in mm
+#let pt-case(d) = {
+  let n = d.n
+  assert(type(n) == int and n >= 4 and n <= 24, message: "a switch here has 4 to 24 ports, and not " + repr(n))
+  let rows = if n > 12 { 2 } else { 1 }
+  let per = calc.ceil(n / rows)
+  let (groups, ask, plugs, mark) = (d.at("groups", default: ()), nk-list(d.at("ask", default: ())), d.at("plugs", default: (:)), d.at("mark", default: (:)))
+  let all = groups.map(g => g.ports).flatten() + ask
+  assert(all.all(p => p >= 1 and p <= n) and all.dedup().len() == all.len(), message: "a port stands in two groups, or this switch has no such port: " + repr(all))
+  assert((plugs.keys() + mark.keys()).all(k => int(k) >= 1 and int(k) <= n), message: "a plug or a letter stands at a port that this switch does not have")
+  assert(rows == 1 or plugs.len() == 0, message: "devices hang only under a single row of ports")
+  for g in groups {
+    let name = g.at("name", default: "")
+    let room = calc.max(..pt-runs(g.ports, per).map(((a, b)) => (b - a + 1) * 9))
+    assert(name == "" or nk-wide(name, 8.4pt) <= room, message: "the name " + repr(name) + " is wider than its ports: " + repr(room) + " mm")
+  }
+  let over = if ask.len() > 0 or groups.any(g => g.at("name", default: "") != "") { 5.8 } else { 0.5 }
+  let deep = plugs.values().map(k => { assert(k in NETS, message: "there is no shape called " + repr(k)); NETS.at(k).h * 0.66 })
+  (n: n, rows: rows, per: per, groups: groups, ask: ask, plugs: plugs, mark: mark, over: over, case: rows * 10.4 + 2.4, under: if rows == 2 { over } else if deep.len() > 0 { 4.4 + calc.max(..deep) } else { 0.5 }, w: per * 9 + 5)
+}
+#let pt-plan(d) = {
+  let cases = (pt-case(d),) + if "joined" in d { (pt-case(d.joined),) } else { () }
+  let gap = if cases.len() == 2 { d.joined.at("gap", default: 18) } else { 0 }
+  let names = cases.map(c => c.groups).flatten().map(g => g.at("name", default: "")).filter(x => x != "").dedup()
+  assert(names.len() <= pt-grounds.len() and cases.all(c => c.groups.len() <= pt-grounds.len()), message: "there are four grounds, so four groups at most")
+  let over = calc.max(..cases.map(c => c.over))
+  (cases: cases, gap: gap, names: names, over: over, w: cases.map(c => c.w).sum() + gap, h: over + calc.max(..cases.map(c => c.case + c.under)))
+}
+#let ports-size(d) = { let p = pt-plan(d); (calc.round(p.w, digits: 1), calc.round(p.h, digits: 1)) }
+#let ports(d, u: 1mm) = context {
+  let c = blocks.at(blk.get())
+  let p = pt-plan(d)
+  let k = calc.max(u / 1mm, 0.85)
+  nk-fits(p.w * u, "this switch", box(width: p.w * u, height: p.h * u, {
+    let x0 = 0.5
+    for (number, s) in p.cases.enumerate() {
+      nk-at(x0 * u, p.over * u, rect(width: (s.w - 1) * u, height: s.case * u, radius: 1.2 * u, fill: pale, stroke: 1.1pt + ink))
+      let at(i) = (x0 + 2 + calc.rem(i - 1, s.per) * 9, p.over + 1.2 + calc.quo(i - 1, s.per) * 10.4)
+      // the grounds and the names
+      for (j, g) in s.groups.enumerate() {
+        let name = g.at("name", default: "")
+        let ground = pt-grounds.at(if name == "" { j } else { p.names.position(x => x == name) })
+        for (a, b) in pt-runs(g.ports, s.per) {
+          let ((x, y), wide) = (at(a), (b - a + 1) * 9)
+          nk-at(x * u, y * u, rect(width: wide * u, height: 10.4 * u, fill: ground(c), stroke: 0.7pt + ink))
+          if name != "" {
+            let low = s.rows == 2 and y > p.over + 2
+            let line = if low { p.over + s.case + 1.4 } else { p.over - 1.4 }
+            for e in (x + 0.8, x + wide - 0.8) { nk-line((e * u, line * u), (e * u, (if low { line - 0.9 } else { line + 0.9 }) * u), 1pt + ink) }
+            nk-line(((x + 0.8) * u, line * u), ((x + wide - 0.8) * u, line * u), 1pt + ink)
+            if nk-wide(name, 8.4pt) <= wide { nk-mid((x + wide / 2) * u, (if low { line + 2.3 } else { line - 2.3 }) * u, calc.max(wide, 10) * u, 4 * u, nk-name(size: 8.4pt * k, name)) }
+          }
+        }
+      }
+      // the sockets, and what hangs on them
+      for i in range(1, s.n + 1) {
+        let (x, y) = at(i)
+        let plug = s.plugs.at(str(i), default: none)
+        let free = not s.groups.any(g => i in g.ports)
+        if free { nk-at(x * u, y * u, rect(width: 9 * u, height: 10.4 * u, fill: white, stroke: 0.7pt + ink)) }
+        nk-mid((x + 4.5) * u, (y + 2.1) * u, 7 * u, 3.2 * u, box(fill: white, radius: 0.5 * u, inset: (x: 0.7 * u, y: 0.5 * u), text(font: "Fira Sans", stretch: 75%, weight: 700, size: 7.8pt * k, top-edge: "cap-height", bottom-edge: "baseline", fill: ink, str(i))))
+        if plug != none {
+          let (foot, h) = (p.over + s.case + 4, NETS.at(plug).h * 0.66)
+          nk-line(((x + 4.5) * u, (y + 7) * u), ((x + 4.5) * u, (foot + 0.3) * u), 1.3pt + ink)
+          nk-shape(plug, (x + 4.5) * u, (foot + h / 2) * u, c, u: 0.66 * u)
+        }
+        let q(a, b) = ((x + 1.9 + a) * u, (y + 4.3 + b) * u)
+        place(top + left, polygon(fill: if plug != none { ink } else { white }, stroke: 0.9pt + ink, q(0, 0), q(5.2, 0), q(5.2, 3.7), q(3.8, 3.7), q(3.8, 4.8), q(1.4, 4.8), q(1.4, 3.7), q(0, 3.7)))
+        if i in s.ask { nk-mid((x + 4.5) * u, (if s.rows == 2 and y > p.over + 2 { p.over + s.case + 3.1 } else { p.over - 3.1 }) * u, 8 * u, 5 * u, nk-field(7.6, 4.8, u: u)) }
+        if str(i) in s.mark { nk-mid((x + 7.6) * u, (y + 4.6) * u, 5 * u, 5 * u, nk-letter(s.mark.at(str(i)), r: 1.9 * u, size: 7.2pt * k)) }
+      }
+      if number == 0 and p.cases.len() == 2 {
+        let (a, b, y) = (x0 + s.w - 1, x0 + s.w + p.gap, p.over + 6.4)
+        nk-line((a * u, y * u), (b * u, y * u), 2.2pt + ink)
+        let say = d.joined.at("say", default: "")
+        if say != "" { nk-mid((a + b) / 2 * u, (y - 2.6) * u, (b - a) * u, 4 * u, nk-name(size: 8pt * k, say)) }
+      }
+      x0 += s.w + p.gap
+    }
+  }))
+}
+
+
+// ---------- 9. who has a copy after each round ----------
+// 9. ROUNDS            #rounds((rounds: 5, every: 2, labels: "after {t} min", ask: (4,), legend: ("there before", "just written")))
+//   one line for each round, from round 0 on, with a small sheet for every copy: 1, 2, 4, 8, 16, 32. In each round
+//   everybody who has a sheet makes one more. Sheets that were there before are filled, new ones are white, and the
+//   number stands at the right. Height: 5.7 mm for a line of up to 16 sheets, 4.7 for each line more, 5 for the legend
+//   start   copies in round 0 (1); rounds: how many rounds (5); most: never more copies than this
+//   labels  words before a line: {n} is the round and {t} the round times `every` ("round {n}"); first: words of round 0 ("at the start")
+//   one-by-one  true: only the first sheet is copied, so there is one more in each round: 1, 2, 3, 4
+//   wrong   ((2, 1),): in round 2 a slip on the first of the new sheets. It gets a cross, and so does every copy of it:
+//           new sheet number i is made from old sheet number i
+//   ask     rounds whose number is a line to write on
+//   kind    "sheet" (as it stands) or "dot"; per: 16 sheets in a line; legend: words for a filled and for a white sheet
+#let nk-rounds-of(d) = {
+  let alone = d.at("one-by-one", default: false)
+  let (have, bad) = (d.at("start", default: 1), ())
+  let out = ((n: have, new: 0, bad: ()),)
+  for r in range(1, d.at("rounds", default: 5) + 1) {
+    let add = if alone { 1 } else { have }
+    if "most" in d { add = calc.max(0, calc.min(add, d.most - have)) }
+    let copied = range(add).filter(i => (if alone { 0 } else { i }) in bad).map(i => have + i)
+    let slips = nk-list(d.at("wrong", default: ())).filter(w => w.at(0) == r).map(w => { assert(w.at(1) >= 1 and w.at(1) <= add, message: "round " + str(r) + " has " + str(add) + " new sheets, and no number " + str(w.at(1))); have + w.at(1) - 1 })
+    bad = (bad + copied + slips).dedup().sorted()
+    have += add
+    out.push((n: have, new: add, bad: bad))
+  }
+  out
+}
+#let nk-rounds-plan(d) = {
+  let rows = nk-rounds-of(d)
+  let (per, dot) = (d.at("per", default: 16), d.at("kind", default: "sheet") == "dot")
+  let (cw, ch) = if dot { (3.1, 3.5) } else { (3.5, 4.7) }
+  let words = range(rows.len()).map(r => if r == 0 { d.at("first", default: "at the start") } else { d.at("labels", default: "round {n}").replace("{n}", str(r)).replace("{t}", str(r * d.at("every", default: 1))) })
+  let lead = calc.max(..words.map(s => nk-wide(s, 8.4pt))) + 1.6
+  let cols = calc.min(per, calc.max(..rows.map(r => r.n)))
+  let (y, ys) = (0, ())
+  for r in rows { ys.push(y); y += calc.ceil(r.n / per) * ch + 1 }
+  let legend = d.at("legend", default: none)
+  (rows: rows, per: per, dot: dot, cw: cw, ch: ch, words: words, lead: lead, cols: cols, ys: ys, legend: legend,
+    w: lead + cols * cw + 10, h: y - 1 + if legend == none { 0 } else { 6 })
+}
+#let rounds-size(d) = { let p = nk-rounds-plan(d); (calc.round(p.w, digits: 1), calc.round(p.h, digits: 1)) }
+#let rounds(d, u: 1mm) = context {
+  let c = blocks.at(blk.get())
+  let p = nk-rounds-plan(d)
+  let k = calc.max(u / 1mm, 0.85)
+  let ask = nk-list(d.at("ask", default: ()))
+  // one copy: a sheet with a folded corner, or a dot. (x, y) is its upper left corner in mm
+  let copy(x, y, old, bad) = {
+    let fill = if old { c.main } else { white }
+    if p.dot { nk-at((x + 0.3) * u, (y + 0.5) * u, circle(radius: 1.25 * u, fill: fill, stroke: 0.7pt * k + ink)) } else {
+      nk-at(0mm, 0mm, polygon(fill: fill, stroke: 0.7pt * k + ink, (x * u, y * u), ((x + 1.9) * u, y * u), ((x + 2.8) * u, (y + 0.9) * u), ((x + 2.8) * u, (y + 3.9) * u), (x * u, (y + 3.9) * u)))
+    }
+    if bad { let (mx, my) = if p.dot { (x + 1.55, y + 1.75) } else { (x + 1.4, y + 2) }
+      nk-cross(mx * u, my * u, r: (if p.dot { 1.3 } else { 1.5 }) * u, thick: 1.7pt * k) }
+  }
+  nk-fits(p.w * u, "this picture of rounds", box(width: p.w * u, height: p.h * u, {
+    for (r, row) in p.rows.enumerate() {
+      let (y, lines) = (p.ys.at(r), calc.ceil(row.n / p.per))
+      nk-at(0mm, y * u, box(width: (p.lead - 1.6) * u, height: (p.ch - 0.8) * u, align(left + horizon, nk-name(size: 8.4pt * k, p.words.at(r)))))
+      for i in range(row.n) { copy(p.lead + calc.rem(i, p.per) * p.cw, y + calc.quo(i, p.per) * p.ch, i < row.n - row.new, i in row.bad) }
+      let x = p.lead + calc.min(row.n, p.per) * p.cw + 0.8
+      nk-at(x * u, y * u, box(height: (lines * p.ch - 0.8) * u, align(left + horizon, if r in ask { nk-rule(8 * u, h: 4.2 * u) } else { nk-name(size: 9.6pt * k, str(row.n)) })))
+    }
+    if p.legend != none {
+      let y = p.h - 3.9
+      let x = p.lead
+      for (i, words) in p.legend.enumerate() {
+        copy(x, y, i == 0, false)
+        nk-at((x + 4) * u, y * u, box(height: 3.9 * u, align(left + horizon, nk-note(size: 8pt * k, words))))
+        x += 4 + nk-wide(words, 8pt) + 5
+      }
+    }
+  }))
+}
+
+
+// ---------- 10. bars or cells over one scale of minutes ----------
+// 10. MINUTES        #minutes((from: 1, to: 13, rows: ((name: "card 1", bars: ((from: 1, to: 6, say: "underpass"),)), (name: "card 2", bars: ((from: 2, to: 5),))), rule: ((6, "both there"),)))
+//   rows under each other over one scale of minutes: bars from leaving to arriving, or cells with a number in them
+//   Height: 5.4 mm for each row, 6 for the scale, and 4.6 more with a rule. minutes-size(d) gives (width, height) in mm
+//   from, to  the first and the last number of the scale        unit: "minute", the word beside the numbers
+//   every     1: under how many minutes a number stands. 10 gives 10, 20, 30        scale: ((0, "7.00"), (10, "7.10")) words in place of the numbers
+//   u         9.4: mm for one minute; head: 18, room for the names; row: 5.4 mm for a row, 7 if the learner draws in it
+//   rows      each: name: its words at the left, and bars or cells (one picture has bars or cells, not both)
+//     bars    from, to: where it leaves and where its tip stands; say: words inside; on: true, a thick edge and a darker field
+//             lost: true: it ends in a cross and never arrives
+//             ask: true: an empty dashed place over the whole row, to draw in. Its from and to are the answer and are not drawn
+//     cells   (none, 1, 2, "ask"): one for each minute from `from` on, with a number or a short word in it; "ask": an empty box.
+//             With cells a number of the scale stands under the middle of its cell, and `to` is the last cell
+//   rule      ((12, "all there"),): a thin upright line with words over it
+//   The build stops when words do not fit into their bar, cell or head, when two bars of a row meet, or when two words meet
+#let nk-minutes-plan(d) = {
+  let (from, to) = (d.from, d.to)
+  let rows = d.rows.map(r => (name: r.at("name", default: ""), bars: r.at("bars", default: ()), cells: r.at("cells", default: ())))
+  let celled = rows.any(r => r.cells.len() > 0)
+  let (step, head, row) = (d.at("u", default: 9.4), d.at("head", default: 18), d.at("row", default: 5.4))
+  let rule = d.at("rule", default: ())
+  let every = d.at("every", default: 1)
+  let scale = d.at("scale", default: range(from, to + 1).filter(m => calc.rem(m, every) == 0).map(m => (m, str(m))))
+  let top = if rule.len() > 0 { 4.6 } else { 0 }
+  let x(m) = head + (m - from) * step
+  (from: from, to: to, rows: rows, celled: celled, step: step, head: head, row: row, rule: rule, scale: scale, top: top, x: x, y: i => top + row * i, end: x(to) + if celled { step } else { 0 }, foot: top + row * rows.len(), w: x(to) + if celled { step + 0.4 } else { 2.4 }, h: top + row * rows.len() + 6, unit: d.at("unit", default: "minute"), mid: if celled { step / 2 } else { 0 })
+}
+#let minutes-size(d) = { let p = nk-minutes-plan(d); (calc.round(p.w, digits: 1), calc.round(p.h, digits: 1)) }
+// where the words over a rule stand: over the line, but never beyond the edges of the picture
+#let nk-over(L, m, words) = { let half = nk-wide(words, 7.8pt) / 2; calc.max(half, calc.min(L.w - half, (L.x)(m) + L.mid)) }
+#let minutes-flaws(d) = {
+  let L = nk-minutes-plan(d)
+  let bad = ()
+  let mm(v) = str(calc.round(v, digits: 1)) + " mm"
+  for r in L.rows {
+    if r.bars.len() > 0 and L.celled { bad.push("the row " + repr(r.name) + " has bars, and another row has cells") }
+    if nk-wide(r.name, 8.2pt) > L.head - 1 { bad.push("the name " + repr(r.name) + " needs a head of " + mm(nk-wide(r.name, 8.2pt) + 1)) }
+    for b in r.bars {
+      if b.at("ask", default: false) == true { continue }
+      let wide = (b.to - b.from) * L.step
+      if b.from < L.from or b.to > L.to or b.to <= b.from { bad.push("the bar " + str(b.from) + " to " + str(b.to) + " of " + repr(r.name) + " does not lie on the scale") }
+      let need = nk-wide(b.at("say", default: ""), 7.8pt) + if b.at("lost", default: false) == true { 3.6 } else { 2.6 }
+      if b.at("say", default: "") != "" and need > wide { bad.push("the words " + repr(b.say) + " need " + mm(need) + ", and their bar has " + mm(wide)) }
+    }
+    let bars = r.bars.filter(b => b.at("ask", default: false) != true).sorted(key: b => b.from)
+    for i in range(calc.max(0, bars.len() - 1)) { if bars.at(i).to > bars.at(i + 1).from { bad.push("two bars of " + repr(r.name) + " lie on each other") } }
+    for v in r.cells { if v != none and v != "ask" and nk-wide(str(v), 8pt) > L.step - 0.8 { bad.push("the cell " + repr(v) + " of " + repr(r.name) + " is too narrow for it") } }
+    if r.cells.len() > L.to - L.from + 1 { bad.push("the row " + repr(r.name) + " has more cells than the scale has minutes") }
+  }
+  let meet(words, what) = range(calc.max(0, words.len() - 1)).map(i => (words.at(i), words.at(i + 1))).filter(((a, b)) => b.at(0) - a.at(0) < (nk-wide(a.at(1), 7.8pt) + nk-wide(b.at(1), 7.8pt)) / 2 + 0.8).map(((a, b)) => repr(a.at(1)) + " and " + repr(b.at(1)) + " meet " + what)
+  bad += meet(L.scale.map(p => ((L.x)(p.at(0)) + L.mid, p.at(1))), "on the scale")
+  bad += meet(L.rule.map(p => (nk-over(L, p.at(0), p.at(1)), p.at(1))).sorted(key: p => p.at(0)), "over the rows")
+  if L.scale.len() > 0 and nk-wide(L.unit, 7.8pt) > (L.x)(L.scale.first().at(0)) + L.mid - nk-wide(L.scale.first().at(1), 7.8pt) / 2 - 0.8 { bad.push("the word " + repr(L.unit) + " needs more room before the first number") }
+  bad
+}
+#let minutes(d, u: 1mm) = context {
+  let c = blocks.at(blk.get())
+  let L = nk-minutes-plan(d)
+  let bad = minutes-flaws(d)
+  let called = "the strip of " + L.unit + "s with " + repr(L.rows.first().name)
+  assert(bad.len() == 0 or d.at("loose", default: false), message: "in " + called + " " + bad.slice(0, calc.min(3, bad.len())).join("; "))
+  let small = calc.max(u / 1mm, 0.85)
+  let P(x, y) = (x * u, y * u)
+  let words(x, y, w, h, body, where: center) = nk-at(..P(x, y), box(width: w * u, height: h * u, align(where + horizon, body)))
+  nk-fits(L.w * u, called, box(width: L.w * u, height: L.h * u, {
+    if not L.celled { for (m, _) in L.scale { nk-line(P((L.x)(m), L.top), P((L.x)(m), L.foot + 0.6), (paint: rule-grey, thickness: 0.6pt, dash: (1pt, 1.6pt))) } }
+    for (m, say) in L.rule {
+      let x = (L.x)(m) + L.mid
+      nk-line(P(x, L.top - 0.5), P(x, L.foot + 0.6), (paint: c.deep, thickness: 1.1pt))
+      words(nk-over(L, m, say) - 30, 0, 60, 4, nk-name(size: 7.8pt * small, fill: c.deep, say))
+    }
+    for (i, r) in L.rows.enumerate() {
+      let y = (L.y)(i)
+      let (a, b) = (y + 0.65, y + L.row - 0.65)
+      words(0, y, L.head, L.row, nk-name(size: 8.2pt * small, r.name), where: left)
+      for s in r.bars {
+        if s.at("ask", default: false) == true { nk-at(..P(L.head, a), rect(width: (L.end - L.head) * u, height: (b - a) * u, radius: 0.6 * u, fill: none, stroke: (paint: ink, thickness: 0.9pt, dash: (2.4pt, 1.8pt)))); continue }
+        let (x0, x1) = ((L.x)(s.from), (L.x)(s.to))
+        let (on, lost) = (s.at("on", default: false) == true, s.at("lost", default: false) == true)
+        let edge = (paint: ink, thickness: if on { 2pt } else { 1pt }, join: "round")
+        let neck = x1 - if lost { 3.2 } else { 1.9 }
+        let shape = if lost { (P(x0, a), P(neck, a), P(neck, b), P(x0, b)) } else { (P(x0, a), P(neck, a), P(x1, (a + b) / 2), P(neck, b), P(x0, b)) }
+        place(top + left, polygon(fill: if on { c.tint.darken(14%) } else { c.tint }, stroke: edge, ..shape))
+        if lost { nk-cross(..P(x1 - 1.3, (a + b) / 2), r: 1.3 * u, thick: 1.7pt) }
+        if s.at("say", default: "") != "" { words(x0, y, neck - x0, L.row, nk-name(size: 7.8pt * small, s.say)) }
+      }
+      for (k, v) in r.cells.enumerate() {
+        if v == none { continue }
+        let x = (L.x)(L.from + k)
+        nk-at(..P(x, a - 0.25), rect(width: L.step * u, height: (b - a + 0.5) * u, fill: if v == "ask" { white } else { c.tint }, stroke: 0.9pt + ink))
+        if v != "ask" { words(x, y, L.step, L.row, nk-name(size: 8pt * small, str(v))) }
+      }
+    }
+    nk-line(P(L.head, L.foot + 0.6), P(L.end, L.foot + 0.6), 1.2pt + ink)
+    for (m, say) in L.scale {
+      let x = (L.x)(m) + L.mid
+      if not L.celled { nk-line(P(x, L.foot + 0.6), P(x, L.foot + 1.8), 1pt + ink) }
+      words(x - 15, L.foot + 1.9, 30, 3.8, nk-name(size: 7.8pt * small, say))
+    }
+    words(0, L.foot + 1.9, L.head + 20, 3.8, nk-note(size: 7.8pt * small, L.unit), where: left)
+  }))
+}
+
+
+// ---------- 11. copper, fibre and radio ----------
+// 11. THREE MEDIA     #medium("copper")  #medium("fibre")  #medium("radio", w: 30mm)
+//   one strip of 42 x 13 mm for each way to carry bits, without words: two pairs of wires, each twisted round the other, and a square
+//   pulse over them; a glass fibre with a ray that goes zigzag inside it; two aerials and a wall, with thinner waves behind it.
+//   w: its width, and the height follows (13/42 of it). As an item for the site: (p: "medium", kind: "copper")
+//   All numbers below are places on a field of 42 x 13
+#let nk-arc(cx, cy, r, half) = {     // the middle, the radius, and half the angle that it opens to the right
+  let (k, a) = (4 / 3 * calc.tan(half / 2), r * calc.cos(half))
+  let b = r * calc.sin(half)
+  ((cx + a, cy + b), (cx + a + k * b, cy + b - k * a), (cx + a + k * b, cy - b + k * a), (cx + a, cy - b))
+}
+#let medium(kind, w: 42mm) = context {
+  let c = blocks.at(blk.get())
+  let (kind, w) = if type(kind) == dictionary { (kind.kind, kind.at("w", default: 42) * 1mm) } else { (kind, w) }
+  assert(kind in ("copper", "fibre", "radio"), message: "there is no medium called " + repr(kind))
+  let u = w / 42
+  let k = calc.max(u / 1mm, 0.6)
+  let p((x, y)) = (x * u, y * u)
+  let path(pts, pen, fill: none, shut: false) = place(top + left, curve(stroke: pen, fill: fill, curve.move(p(pts.first())), ..pts.slice(1).map(q => curve.line(p(q))), ..if shut { (curve.close(mode: "straight"),) }))
+  let bow(q, pen) = place(top + left, curve(stroke: pen, curve.move(p(q.at(0))), curve.cubic(p(q.at(1)), p(q.at(2)), p(q.at(3)))))
+  let pen(t, paint: ink) = (paint: paint, thickness: t * k * 1pt, cap: "round", join: "round")
+  // the jacket, from the left edge to x = 13, and its cut end
+  let jacket(y, h) = {
+    path(((0.2, y), (13, y), (13, y + h), (0.2, y + h)), none, fill: c.main, shut: true)
+    path(((0.2, y), (13, y)), pen(0.9)); path(((0.2, y + h), (13, y + h)), pen(0.9))
+    nk-at(11.7 * u, y * u, ellipse(width: 2.6 * u, height: h * u, fill: white, stroke: pen(0.9)))
+  }
+  box(width: w, height: 13 * u, {
+    if kind == "copper" {
+      path(((15.5, 3.4), (18.5, 3.4), (18.5, 0.6), (21.5, 0.6), (21.5, 3.4), (24.5, 3.4), (24.5, 0.6), (30.5, 0.6), (30.5, 3.4), (36.5, 3.4), (36.5, 0.6), (39.5, 0.6), (39.5, 3.4), (41.6, 3.4)), pen(1.3, paint: c.deep) + (cap: "butt", join: "miter"))
+      jacket(5, 7.6)
+      // each half turn is a wave from crest to trough. The wire that lies on top changes from one crossing to the next
+      let (half, high) = (3.4, 1.15)
+      for yc in (6.9, 10.7) { for n in range(8) {
+        let (x0, x1) = (13 + n * half, 13 + (n + 1) * half)
+        let side = if calc.even(n) { 1 } else { -1 }
+        let wave(s) = ((x0, yc + s * high), (x0 + 0.3642 * half, yc + s * high), (x1 - 0.3642 * half, yc - s * high), (x1, yc - s * high))
+        let dark(s) = { bow(wave(s), pen(3) + (paint: white, cap: "butt")); bow(wave(s), pen(1.9)) }
+        let light(s) = { bow(wave(s), pen(3) + (paint: white, cap: "butt")); bow(wave(s), pen(2.3) + (cap: "butt")); bow(wave(s), pen(1.1, paint: white) + (cap: "butt")) }
+        if calc.even(n) { light(-side); dark(side) } else { dark(side); light(-side) }
+      } }
+    } else if kind == "fibre" {
+      jacket(2.7, 7.6)
+      // the glass, and the light in it
+      path(((13, 4.5), (35.4, 4.5), (35.4, 8.5), (13, 8.5)), none, fill: c.tint, shut: true)
+      path(((13, 4.5), (35.4, 4.5)), pen(0.9)); path(((13, 8.5), (35.4, 8.5)), pen(0.9))
+      nk-at(34.5 * u, 4.5 * u, ellipse(width: 1.8 * u, height: 4 * u, fill: white, stroke: pen(0.9)))
+      path(((13.4, 6.5), (15.6, 4.8), (20.4, 8.2), (25.2, 4.8), (30, 8.2), (34.2, 5.2), (35.4, 6.1), (39.6, 6.5)), pen(1.5, paint: c.deep))
+      nk-head(41.8 * u, 6.7 * u, 0.999, 0.04, paint: c.deep, long: 2.6 * u)
+    } else {
+      let aerial(x) = { path(((x, 12.6), (x, 6.2)), pen(1.3)); path(((x - 1.9, 12.6), (x, 8.2), (x + 1.9, 12.6)), pen(1)); nk-at((x - 0.8) * u, 5.4 * u, circle(radius: 0.8 * u, fill: ink)) }
+      aerial(3); aerial(39)
+      // waves of 32 degrees to each side, less where they would leave the field. Behind the wall they are thin
+      for r in (4, 7.5, 11, 14.5) { bow(nk-arc(3, 6.2, r, if r < 10.6 { 32deg } else { calc.asin(5.6 / r) }), pen(1.7, paint: c.deep)) }
+      for r in (24.5, 28, 31.5) { bow(nk-arc(3, 6.2, r, calc.asin(5 / r)), pen(0.6, paint: c.deep)) }
+      // the wall, in bricks
+      nk-at(19.4 * u, 0.4 * u, rect(width: 4 * u, height: 12.2 * u, fill: pale, stroke: pen(0.9)))
+      for i in range(1, 5) { path(((19.4, 0.4 + i * 2.44), (23.4, 0.4 + i * 2.44)), pen(0.6)) }
+      for i in range(5) { let x = if calc.even(i) { 21.9 } else { 20.9 }; path(((x, 0.4 + i * 2.44), (x, 0.4 + (i + 1) * 2.44)), pen(0.6)) }
+    }
+  })
+}
+
+
+// ---------- one item as site/network.js takes it: its picture, its size in mm, its flaws. This stands last, because it names every picture above ----------
+#let net-item(it, u: 1mm) = (net: net, ladder: ladder, wrap: wrap, bits: bits, nest: nest, minutes: minutes, rounds: rounds, ports: ports, medium: (d, u: 1mm) => medium(d.kind, w: d.at("w", default: 42) * u)).at(it.p)(it, u: u)
+#let net-item-size(it) = (net: net-size, ladder: ladder-size, wrap: wrap-size, bits: bits-size, nest: nest-size, minutes: minutes-size, rounds: rounds-size, ports: ports-size, medium: d => (d.at("w", default: 42), calc.round(d.at("w", default: 42) * 13 / 42, digits: 1))).at(it.p)(it)
+#let net-item-flaws(it) = if it.p in ("net", "ladder", "wrap", "minutes") { (net: net-flaws, ladder: ladder-flaws, wrap: wrap-flaws, minutes: minutes-flaws).at(it.p)(it) } else { () }

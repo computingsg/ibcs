@@ -1,0 +1,80 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A2.2.2",
+ "door": "A2-0202",
+ "title": "Servers: DNS, DHCP, file, mail, proxy and web",
+ "level": "HL only",
+ "kind": "system",
+ "has_code": false,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": ["A2.1.3", "A2.1.4"],
+ "goals": [
+  "say which server does which job, from what it is asked",
+  "follow a name to its address, with a cache and without one",
+  "weigh few questions against old answers",
+  "find the servers that failed, from what still works"
+ ],
+ "can": ["say which server is asked", "trace a name to its address", "choose a time to live", "find a server that failed"],
+ "shown_as": ["picture", "table", "ladder of messages", "numbers", "words"],
+ "questions": [
+  {"q": 1, "landing": 1, "form": "Trace", "dial": "the time to live: 1, 2 or 7 evenings", "keeps": "20 notes, one week, one move", "marks": 4, "setting": "the same week of 20 notes with slips for 1, 2 and 7 evenings, and a move one evening later"},
+  {"q": 2, "landing": 1, "form": "Trace", "dial": "what the cache holds already", "keeps": "how a name is read", "marks": 4, "setting": "www.tide.example, maps.tide.example and www.kite.example, looked up one after the other with a cache"},
+  {"q": 3, "landing": 2, "form": "Compare", "dial": "a server that is off", "keeps": "one evening, 21:10", "marks": 3, "setting": "a coin collector who writes to a coin dealer at 21:10, and a mail server that is off all night"},
+  {"q": 4, "landing": 2, "form": "Zhng it", "dial": "who asks: one helper for everybody", "keeps": "the same pages, the same place", "marks": 4, "setting": "the helper who goes to the notice board at the bus stop for six players, and 24 tablets at a cooking school that open one picture"},
+  {"q": 5, "landing": 2, "form": "Sabo", "dial": "who gives out numbers: two, not one", "keeps": "a list, and guests who come", "marks": 4, "bug": true, "setting": "number tags for guests at the club's open evening, from two helpers with the same list"},
+  {"q": 6, "landing": 2, "form": "Translate", "dial": "from the game to the network", "keeps": "a name, a list, an answer", "marks": 4, "setting": "four sentences about the list of pen names, and one to put into the words of a network"},
+  {"q": 7, "landing": 3, "form": "Predict", "dial": "two people at one file", "keeps": "open, change, save", "marks": 3, "setting": "two makers of chocolate who change one recipe on a file server, and an apprentice who may only read it"},
+  {"q": 8, "landing": 3, "form": "Gostan", "dial": "backwards: from reports to servers", "keeps": "six servers, one job each", "marks": 6, "setting": "five reports on one morning in the firm of the chocolate makers, and six servers"},
+  {"q": 9, "landing": 3, "form": "Like that also can?", "dial": "how many servers share one name", "keeps": "a site, and its visitors", "marks": 5, "setting": "a maker of enamel pins on the morning when a new set goes on sale, with 500 requests a second"},
+  {"q": 10, "landing": 3, "form": "Can or not?", "dial": "what a server could find out", "keeps": "one visit to one page", "marks": 3, "setting": "what a DNS server, a proxy server and a DHCP server could find out about one visit to one page"},
+  {"q": 11, "landing": 4, "form": "Exam style", "dial": "all in one: names, addresses, copies", "keeps": "nothing: this is the exam", "marks": 10, "setting": "a street food festival that rents an empty hall for ten days"}
+ ],
+ "doors": [
+  {"door": 3, "form": "Predict", "marks": 3, "setting": "three tests for a new DHCP server with ten addresses, on the Sunday before it goes on duty"},
+  {"door": 4, "form": "Why like that?", "marks": 3, "setting": "the web page of a hotel for cats that moved to a new server at noon"},
+  {"door": 10, "form": "Zhng it", "marks": 3, "setting": "a student's answer on a proxy server that says the question again"}
+ ],
+ "letters": [
+  {"from": "A1.1.4", "as": "Cache memory", "marks": 2},
+  {"from": "A2.1.4", "as": "Protocols", "marks": 1}
+ ],
+ "wrong_ideas": [
+  {"believes": "a longer time to live is always better", "caught_at": ["Q1(a)"]},
+  {"believes": "a rule that worked for one week is proved", "caught_at": ["Q1(b)"]},
+  {"believes": "every look-up starts at the root", "caught_at": ["Q2(a)"]},
+  {"believes": "a mail goes from laptop to laptop", "caught_at": ["Q3(b)"]},
+  {"believes": "a proxy hides me from everybody", "caught_at": ["Q4(b)", "Q10(b)"]},
+  {"believes": "two DHCP servers with the same list are safer", "caught_at": ["Q5"]},
+  {"believes": "a shared file puts two changes together", "caught_at": ["Q7(a)"]},
+  {"believes": "no page by name means no internet", "caught_at": ["Q8"]},
+  {"believes": "five servers can do it, so five are enough", "caught_at": ["Q9(b)"]},
+  {"believes": "every server is a machine of its own", "caught_at": ["Q6(a)", "Q11(d)"]}
+ ],
+ "settings": [
+  "a slip with the number of a pen name, good for 3 evenings, and the player who sleeps at an aunt's from Friday on",
+  "the same week of 20 notes with slips for 1, 2 and 7 evenings, and a move one evening later",
+  "www.tide.example, maps.tide.example and www.kite.example, looked up one after the other with a cache",
+  "a coin collector who writes to a coin dealer at 21:10, and a mail server that is off all night",
+  "the helper who goes to the notice board at the bus stop for six players, and 24 tablets at a cooking school that open one picture",
+  "number tags for guests at the club's open evening, from two helpers with the same list",
+  "four sentences about the list of pen names, and one to put into the words of a network",
+  "two makers of chocolate who change one recipe on a file server, and an apprentice who may only read it",
+  "five reports on one morning in the firm of the chocolate makers, and six servers",
+  "a maker of enamel pins on the morning when a new set goes on sale, with 500 requests a second",
+  "what a DNS server, a proxy server and a DHCP server could find out about one visit to one page",
+  "a street food festival that rents an empty hall for ten days",
+  "three tests for a new DHCP server with ten addresses, on the Sunday before it goes on duty",
+  "the web page of a hotel for cats that moved to a new server at noon",
+  "a student's answer on a proxy server that says the question again",
+  "a friend with a sheet of paper as a cache, eight names, and one address that changes"
+ ],
+ "built_on_the_site": "Lesson A2.2.2 on the site has a card for each of the six servers, puts the steps of a DNS look-up and the four messages of DHCP in order, and asks where a school's filter should stop. The flat leaves those behind. Here the learner keeps an answer for some evenings and counts what that saves and what it costs, sends a mail to a server that is off, meets two helpers with one list, two people at one file, five reports that tell which servers failed, and a sale that needs more than one web server. It repeats none of the site's activities.",
+ "facts": [
+  {"claim": "The time to live of an answer is a number of seconds. Whoever looks after the name sets it. If a change is planned, it can be made smaller before the change and larger again afterwards.", "source": "RFC 1034 (DNS)", "seen_at": "2027-01-02", "url": "https://www.rfc-editor.org/rfc/rfc1034.txt"},
+  {"claim": "A mail server that cannot deliver a mail should wait at least 30 minutes before it tries again, and should go on trying for at least four to five days.", "source": "RFC 1123 (mail)", "seen_at": "2027-01-02", "url": "https://www.freesoft.org/CIE/RFC/1123/107.htm"},
+  {"claim": "DHCP must see to it that no address is in use by two clients at the same time. An address is lent for some time, so that it can be given to another client when it is no longer needed.", "source": "RFC 2131 (DHCP)", "seen_at": "2027-01-02", "url": "https://www.rfc-editor.org/rfc/rfc2131"},
+  {"claim": "A proxy is chosen by the client, usually in its settings. Groups use proxies for security and to share copies of what they fetched.", "source": "RFC 9110 (HTTP)", "seen_at": "2027-01-02", "url": "https://www.rfc-editor.org/rfc/rfc9110.html"},
+  {"claim": "On 22 and 24 October 2016, home customers of one provider in Singapore had trouble with the internet, for 130 and 55 minutes. More questions than usual had come to its DNS servers, and nearly all of them were honest ones. Customers who tried again and again may have made it worse.", "source": "IMDA and CSA, media release of 21 April 2017", "seen_at": "2027-01-02", "url": "https://links.sgx.com/1.0.0/corporate-announcements/FPCLDDTMREZ602GH/449579_IMDAMR210417.pdf"}
+ ]
+}

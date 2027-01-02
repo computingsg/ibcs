@@ -1,0 +1,320 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. This plan holds no answers.",
+ "code": "B4.1.6",
+ "door": "B4-0106",
+ "title": "Hash tables and core ADT principles",
+ "level": "HL only",
+ "kind": "procedure",
+ "has_code": true,
+ "pages": 8,
+ "time": "four lessons and one homework",
+ "before": [
+  "B4.1.1",
+  "B4.1.2",
+  "B4.1.4"
+ ],
+ "goals": [
+  "put keys into a hash table, with chaining and with linear probing",
+  "find an entry again, remove one, and let a table grow",
+  "say which keys crowd together, and what the load factor tells you",
+  "choose an implementation by the operations that a job needs, and tell it from the promise of the ADT"
+ ],
+ "can": [
+  "put keys in, both ways",
+  "remove, and let it grow",
+  "say which keys crowd",
+  "choose by the operations"
+ ],
+ "shown_as": [
+  "rows of slots",
+  "code",
+  "tables",
+  "words"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "the order of the keys",
+   "keeps": "the five plants and the rule",
+   "marks": 4
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "the way to handle a collision",
+   "keeps": "the six plants and their order",
+   "marks": 3,
+   "setting": "the same six plants on two benches, one with lists and one with a single plant to a place"
+  },
+  {
+   "q": 3,
+   "landing": 1,
+   "form": "Sabo",
+   "dial": "one entry is removed",
+   "keeps": "the plants, and `get` as it is",
+   "marks": 4,
+   "bug": true,
+   "setting": "a gecko whose `remove` leaves an empty slot behind"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "the keys: some are too much alike",
+   "keeps": "chaining, and the remainder",
+   "marks": 4,
+   "setting": "a club in which every member has an even number"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Trace",
+   "dial": "the number of slots: 8 become 16",
+   "keeps": "the entries and linear probing",
+   "marks": 4,
+   "setting": "the school holidays: many plants come, and the bench becomes too short"
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "how full the table is",
+   "keeps": "`put` and `get`, and 8 slots",
+   "marks": 3
+  },
+  {
+   "q": 7,
+   "landing": 2,
+   "form": "Zhng it",
+   "dial": "the job: the same entries, twice the slots",
+   "keeps": "`put`, as it is",
+   "marks": 4
+  },
+  {
+   "q": 8,
+   "landing": 2,
+   "form": "Gostan",
+   "dial": "the direction: from the table to the order",
+   "keeps": "the rule and linear probing",
+   "marks": 3
+  },
+  {
+   "q": 9,
+   "landing": 2,
+   "form": "Can or not?",
+   "dial": "the implementation",
+   "keeps": "the promise of three operations",
+   "marks": 4
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Why like that?",
+   "dial": "the tool",
+   "keeps": "a key, a value and a home slot",
+   "marks": 3,
+   "setting": "the names that people send in for a new ferry, in Java's `HashMap` and Python's `dict`"
+  },
+  {
+   "q": 11,
+   "landing": 3,
+   "form": "Can or not?",
+   "dial": "the job",
+   "keeps": "the two ways to keep entries",
+   "marks": 4,
+   "setting": "four jobs: the tags of the players of a game, a website that notes each visit, sea shells from Japan, words that a crowd sends to a screen"
+  },
+  {
+   "q": 12,
+   "landing": 3,
+   "form": "Translate",
+   "dial": "the language: Python to Java",
+   "keeps": "a search with chaining",
+   "marks": 3,
+   "setting": "the fossils of a university, by number"
+  },
+  {
+   "q": 13,
+   "landing": 3,
+   "form": "Trace",
+   "dial": "the key: a word",
+   "keeps": "the remainder at the end",
+   "marks": 4,
+   "setting": "the scents of a soap maker: lemon and melon have the same letters"
+  },
+  {
+   "q": 14,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "the setting, the data and the wording",
+   "keeps": "nothing: this is the exam",
+   "marks": 10,
+   "setting": "tags with numbers on sea turtles, and the beach where each one got its tag"
+  }
+ ],
+ "doors": [
+  {
+   "door": 5,
+   "form": "Predict",
+   "marks": 2,
+   "setting": "a nationwide club whose members have numbers of eight digits"
+  },
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 2,
+   "setting": "paper records of a hospital, on shelves in 100 sections by the last two digits of their number"
+  },
+  {
+   "door": 9,
+   "form": "Why like that?",
+   "marks": 2,
+   "setting": "a thinker who asks why a search may stop at an empty slot"
+  },
+  {
+   "door": 10,
+   "form": "Exam style",
+   "marks": 2,
+   "setting": "a candidate's answer on linear probing that divides by the number of entries"
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.4.1",
+   "as": "Big O: how algorithms scale",
+   "marks": 1
+  },
+  {
+   "from": "B4.1.5",
+   "as": "Sets",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "a collision throws the old entry out",
+   "caught_at": [
+    "Q1(a)",
+    "Q1(c)"
+   ]
+  },
+  {
+   "believes": "the order of arrival does not matter",
+   "caught_at": [
+    "Q1(a)",
+    "Q8(c)"
+   ]
+  },
+  {
+   "believes": "only keys with one home slot collide",
+   "caught_at": [
+    "Q2(a)",
+    "Q2(b)"
+   ]
+  },
+  {
+   "believes": "an empty slot always means not there",
+   "caught_at": [
+    "Q3(a)",
+    "Q3(d)"
+   ]
+  },
+  {
+   "believes": "keys that are different spread out",
+   "caught_at": [
+    "Q4(a)",
+    "Q4(d)"
+   ]
+  },
+  {
+   "believes": "an entry keeps its slot for ever",
+   "caught_at": [
+    "Q5(b)",
+    "Q5(c)"
+   ]
+  },
+  {
+   "believes": "a full table is only slower",
+   "caught_at": [
+    "Q6(b)"
+   ]
+  },
+  {
+   "believes": "a new implementation, a new program",
+   "caught_at": [
+    "Q9(c)"
+   ]
+  },
+  {
+   "believes": "the same key twice makes two entries",
+   "caught_at": [
+    "Q10(b)",
+    "letter B4.1.5"
+   ]
+  },
+  {
+   "believes": "a hash table makes every search fast",
+   "caught_at": [
+    "Q11(b)",
+    "Q11(c)",
+    "letter B2.4.1"
+   ]
+  },
+  {
+   "believes": "a good hash function never collides",
+   "caught_at": [
+    "Q13(c)"
+   ]
+  }
+ ],
+ "settings": [
+  "plants on holiday: while the members of a gardeners' club travel, the club looks after their plants, and a rule gives each plant its place on a bench with 8 numbered places",
+  "the same six plants on two benches, one with lists and one with a single plant to a place",
+  "a gecko whose `remove` leaves an empty slot behind",
+  "a club in which every member has an even number",
+  "the school holidays: many plants come, and the bench becomes too short",
+  "the names that people send in for a new ferry, in Java's `HashMap` and Python's `dict`",
+  "four jobs: the tags of the players of a game, a website that notes each visit, sea shells from Japan, words that a crowd sends to a screen",
+  "the fossils of a university, by number",
+  "the scents of a soap maker: lemon and melon have the same letters",
+  "tags with numbers on sea turtles, and the beach where each one got its tag",
+  "a nationwide club whose members have numbers of eight digits",
+  "paper records of a hospital, on shelves in 100 sections by the last two digits of their number",
+  "a thinker who asks why a search may stop at an empty slot",
+  "a candidate's answer on linear probing that divides by the number of entries",
+  "a notice on a bench for plants that is too short"
+ ],
+ "built_on_the_site": "Lesson B4.1.6 on the site tells of star codes and a magic filing cabinet, has a lab with both ways to handle a collision, asks for keys mod 7 by hand, asks what a table with 9 entries in 10 buckets should do, lists four core principles of ADTs, and runs a tiny table with five stars and a goal on its load factor. The flat follows plants on a bench with 8 places, and counts the keys that each search compares. It repeats none of the site's activities: no stars, no cabinet, no keys mod 7, no lab, no sum of character codes and no goal of 0.625.",
+ "facts": [
+  {
+   "claim": "HashMap: an empty map has the default initial capacity (16) and the default load factor (0.75). When the number of entries exceeds the product of the load factor and the current capacity, the table is rehashed so that it has approximately twice the number of buckets. get and put take constant time if the hash function spreads the elements properly among the buckets.",
+   "source": "Java SE 21 API: HashMap",
+   "seen_at": "2027-01-02",
+   "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html",
+   "note": "The manual says approximately twice. In Java 21 itself the array inside had 16 places after 12 entries and 32 after 13."
+  },
+  {
+   "claim": "Dictionaries preserve insertion order, and replacing the value of a key does not change the order. Values that contain lists are not acceptable as keys, because the implementation needs the hash value of a key to stay constant.",
+   "source": "Python 3.13 documentation: Data model",
+   "seen_at": "2027-01-02",
+   "url": "https://docs.python.org/3.13/reference/datamodel.html",
+   "note": "The part on __hash__ speaks of the wrong hash bucket, if the hash value of an object changes."
+  },
+  {
+   "claim": "Terminal digit filing: the filing area is divided into 100 primary sections, 00 to 99, by the last two digits of the record number. Numbers are given out in sequence, so 346371, 346372 and 346373 go to the sections 71, 72 and 73. Records are spread evenly, and crowding in active areas is relieved.",
+   "source": "Hospital Unit Administration, eCampusOntario",
+   "seen_at": "2027-01-02",
+   "url": "https://ecampusontario.pressbooks.pub/hospitalunitadministration/?p=1091",
+   "note": "An open textbook for clerks in hospitals. It describes the system and does not say how many hospitals used it. The record numbers on our page are our own."
+  },
+  {
+   "claim": "1,000 different keys in a table of 2,048 slots with chaining: a search that finds its key compares 1.2 keys on average. The expected number is 1 + 999 / 4096. The plants, the clubs, the names for a ferry, the website, the museum, the fossils, the soap maker and the turtles are invented.",
+   "source": "our own programs, on GitHub",
+   "seen_at": "2027-01-02",
+   "url": "https://github.com/computingsg/ibcs/tree/main/books/code"
+  }
+ ]
+}

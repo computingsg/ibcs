@@ -55,5 +55,7 @@ for source, name, features in FILES:
 licence = '\n\n'.join(f'===== {family} =====\n\n' + (src / f).read_text(encoding='utf-8').strip()
                       for family, f in [('Fira Sans, Fira Sans Condensed, Fira Sans Extra Condensed', 'OFL-FiraSans.txt'), ('Fira Mono', 'OFL-FiraMono.txt'), ('Shantell Sans', 'OFL-ShantellSans.txt')])
 (out / 'LICENSE.txt').write_text('The fonts in this folder are subsets of the fonts below, made by books/tools/make-web-fonts.py.\n'
-                                 'Each is under the SIL Open Font License 1.1.\n\n' + licence + '\n', encoding='utf-8')
+                                 'Each is under the SIL Open Font License 1.1.\n'
+                                 'The two files ssbd-signs-400.woff2 and ssbd-signs-700.woff2 are no subsets. They hold three signs for sets, drawn for this\n'
+                                 'workbook by books/tools/make-signs.py, and are shared like its pages, under CC BY-NC-SA 4.0.\n\n' + licence + '\n', encoding='utf-8')
 print(f'{len(FILES)} files, {total:,} bytes in all, and LICENSE.txt')

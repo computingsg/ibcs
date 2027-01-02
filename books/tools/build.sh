@@ -40,6 +40,14 @@ python3 code/make_a2_0103_data.py       # flat A2.1.3: two notes of the club and
 python3 code/make_a2_0104_data.py       # flat A2.1.4: a note on five cards by two rules, a lost tick, two lists, a greeting, a song, an address for seven days and 50 segments, from cards.py
 python3 code/make_a2_0105_data.py       # flat A2.1.5: the way of a clue, its wrappers in bytes, one key pressed and the reading of a noise meter, from labels.py
 python3 code/make_a2_01_party_data.py   # the problem set of A2.1: two rules for one channel, a lamp and a page that differ, a button that stays down and two totals of bytes, from night_walk.py
+python3 code/make_a2_0201_data.py       # flat A2.2.1: three plans for eight blocks, three drawings of six stops, nine lamps and a ring, from three_plans.py
+python3 code/make_a2_0202_data.py       # flat A2.2.2: a week of notes with a slip, five names and a cache, a mail at night, two lists of tags, one recipe saved twice and five reports, from servers.py
+python3 code/make_a2_0203_data.py       # flat A2.2.3: 32 sheets by one writer and by everybody, a slip of the pen, strips, and an update for 200 computers, from hand_it_on.py
+python3 code/make_a2_0204_data.py       # flat A2.2.4: parts of a nest and of a network, from first_bits.py
+python3 code/make_a2_0301_data.py       # flat A2.3.1: one postbox for 31 players, two answers from one club, a rude note, addresses of version 6, a museum, three devices and three sites, from one_postbox.py
+python3 code/make_a2_0302_data.py       # flat A2.3.2: three offers for one camera, twenty cameras on one radio, a memory card against a cable, the way to Tokyo and three jobs, from media.py
+python3 code/make_a2_0303_data.py       # flat A2.3.3: a long letter on seven cards by three ways, tables that copy it, a list of arrivals, labels, a queue and the size of a card, from long_letter.py
+python3 code/make_a2_0304_data.py       # flat A2.3.4: the map and the lists of six tables, the closed ways, who hears the news when, a part of a range of addresses and the lines of a fire service, from six_tables.py
 python3 code/make_b2_0101_data.py       # flat B2.1.1: runs the printed listings in Python and in Java
 python3 code/make_b2_0102_data.py       # flat B2.1.2: runs the printed listings and cuts the lines of the chat
 python3 code/make_b2_0103_data.py       # flat B2.1.3: runs the printed listings to their end, or to the message that stops them
@@ -86,7 +94,11 @@ python3 code/make_b4_0102_data.py       # flat B4.1.2: one queue as numbered cha
 python3 code/make_b4_0103_data.py       # flat B4.1.3: the insert in three kinds of linked list with its drawings, the listings of the questions in both languages, and the drawings of a ring, of two walks and of a museum's list
 python3 code/tree_model.py              # search trees as plain tuples: its own checks
 python3 code/make_b4_0104_data.py       # flat B4.1.4: the search tree in both languages, the worked tree while a strip comes in and while one goes out, and the trees and lists of the questions
+python3 code/make_b4_0105_data.py       # flat B4.1.5: the photos of a phone and of its back-up as two circles, and six listings run in both languages, two of them on every pair of small sets
+python3 code/slots_model.py             # hash tables as plain lists, both ways to handle a collision: its own checks
+python3 code/make_b4_0106_data.py       # flat B4.1.6: the hash table in both languages, the worked table with both ways to handle a collision, and the tables of the questions
 sh tools/get-fonts.sh                   # the open fonts, checked by checksum
+python3 tools/make-signs.py             # the signs for union, intersection and subset, drawn for print and for the site (needs fonttools and brotli)
 
 # The plans are read from blueprint/, so the root of every Typst run is the books folder.
 # A booklet of a level: cover, the page of its block, guide, every flat, the key plans, the page about the making.
