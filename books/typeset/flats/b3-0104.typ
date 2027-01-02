@@ -352,7 +352,7 @@ Write four secret statements for the pony: coins and ticks, in an order of your 
 ][The new line of the constructor, in Python or Java: #blank(w: 46mm) \ A ride has 60 seconds left, and #k("tick(150)") runs. Seconds that the ride really moves: #blank(w: 10mm) \ A careless new line adds `passed` to `ran`. Then `ran` grows by #blank(w: 10mm).]
 #v(1fr)
 #K(3)[
-  A tester tries what nobody planned. The shop has room for a fourth ride that has not come: #k("spare = None"), or #k("Ride spare = null;") in Java. The name holds no object. The tester calls #k("spare.insert_coin()") all the same, and then rides the rocket without a coin: #k(D.door3.free).
+  A tester tries what nobody planned. The shop has room for a fourth ride that has not come: #k("spare = None"), or #k("Ride spare = null;") in Java. The name holds no object. The tester calls #k("spare.insert_coin()") anyway, and then rides the rocket without a coin: #k(D.door3.free).
 ][Both languages stop at the first call: no #blank(w: 16mm) stands before the dot. \ On a new rocket, the second call leaves `left` at #blank(w: 12mm) and `coins` at #blank(w: 9mm). \ `tick` checks that `left` is not below 0. It never checks #blank(w: 18mm).]
 #v(1fr)
 #K(8)[

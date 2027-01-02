@@ -39,7 +39,7 @@
   agak-note: [1 minute. No marks.],
   agak: [*An estate turns fifty and prints picture cards* of things that everybody there knows, such as the house gecko. Every home finds five in its letterbox, and no card is for sale. On Saturdays people swap them, and you keep the book.
 
-    Last Saturday a line in the book said: Uncle gives House gecko to Uncle. Both have one now, and nobody can say who gave one to whom. This week you plan tables in which no row can be taken for another.])
+    Last Saturday a line in the book said: Uncle gives House gecko to Uncle. Both have one now, and nobody can say who gave one to whom. This week you plan tables in which no two rows can be mixed up.])
 #block(width: 100%, above: 0.65em, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 4pt, bottom: 4.6pt), {
   set text(size: 9.6pt)
   grid(columns: (auto, 1fr), column-gutter: 4mm, row-gutter: 1.3mm, align: left + horizon,
@@ -141,7 +141,7 @@
     [The gecko has eaten half of line 6. Now the plan of Moved says #sq("PRIMARY KEY (swap)"). The table is empty, and the six rows of last Saturday come in again, from the top.
       #part("a", m: 1)[Which rows are turned down? #rest]
       #part("b", m: 1)[What does the table say about swap 1 after that? #ln(2)]
-      #part("c", m: 1)[In these six rows, no copy comes twice. Would #sq("PRIMARY KEY (copy_id)") do? Give a reason. #ln(1)]],
+      #part("c", m: 1)[In these six rows, no copy comes twice. Would #sq("PRIMARY KEY (copy_id)") be enough? Give a reason. #ln(1)]],
     move(dx: 9mm, table-of(D.moved + (keys: false))))
 ]
 #Q(5)[
@@ -161,16 +161,16 @@
 
 #page-end()
 #Q(6, parts: true)[
-  A friend has made a table Duty: which helper sits at which table by the playground, on which Saturday. You do not see its plan. Its only rule is the primary key. Five rows arrive, from the top.
+  A friend has made a table Duty. It says which helper sits at which card table, on which Saturday. You do not see its plan. Its only rule is the primary key. Five rows arrive, from the top.
   #block(above: 0.7em, below: 0.4em, ruled((10mm, 24mm, 24mm, 30mm, 1fr), ([row], [saturday], [place], [helper], [what happens]), D.duty.enumerate().map(((i, r)) => (dot(i + 1), [#r.at(0)], [#r.at(1)], r.at(2), if r.at(3) [gets in] else [*is turned down*])).flatten(), lefts: (3, 4), row-h: 5.4mm))
   #part("a", m: 1)[Which columns make the primary key? #h(4mm) #pick[`saturday`] #h(4mm) #pick[`place`] #h(4mm) #pick[`helper`]]
   #part("b", m: 2)[No column can be the key alone. Which two rows show it, for each column? \ `saturday`: #blank(w: 11mm) and #blank(w: 11mm) #h(1fr) `place`: #blank(w: 11mm) and #blank(w: 11mm) #h(1fr) `helper`: #blank(w: 11mm) and #blank(w: 11mm)]
-  #part("c", m: 2)[On a real Saturday, each helper stays at one table. Which row breaks this, and got in? #blank(w: 12mm) \ Write the line of SQL that would have turned it down. #rest]
+  #part("c", m: 2)[On a real Saturday, each helper has one card table. Which row breaks this, and got in? #blank(w: 12mm) \ Write the line of SQL that would have turned it down. #rest]
 ]
 
 #land(3)
 #Q(7)[
-  Would the number do as a primary key? If not, say what goes wrong.
+  Can this number be the primary key? If not, say what goes wrong.
   #block(above: 0.7em, below: 0.2em, ruled((8mm, 44mm, 47mm, 1fr), ([], [the number], [one row for each], [can, or cannot because]), D.numbers.enumerate().map(((i, r)) => (dot("abcde".at(i)), r.at(0), r.at(1), [])).flatten(), lefts: (1, 2, 3), write: (3,), row-h: 7.4mm))
 ]
 #Q(8, parts: true)[
@@ -197,13 +197,13 @@
 #Q(10, parts: true)[
   The tag on a suitcase has ten digits: one for the kind of tag, three for the airline, and six that count its bags. The count begins on day 1 with 000000, and after 999999 it begins again.
   #part("a", m: 1)[How many numbers do six digits give? #blank(w: 26mm)]
-  #part("b", m: 1)[It hands out #num(D.tags.a_day) tags a day. On which day does the first number come back? #h(1fr) #blank(w: 18mm)]
+  #part("b", m: 1)[The airline uses #num(D.tags.a_day) a day. On which day does the first number come back? #h(1fr) #blank(w: 18mm)]
   #part("c", m: 1)[A table keeps every tag of a year, one row for each. Which column has to stand in the key beside the number? #rest]
-  #part("d", m: 1)[Three digits name the airline. What does this save the airlines? #ln(1)]
+  #part("d", m: 1)[Three digits name the airline. Why does this help when many airlines hand out tags? #ln(1)]
 ]
 #sec([Knock next door], [other points of view], note: [Knock on at least two of the three doors. The last one is on the next page.])
 #K(3)[In one widely used database product, foreign keys count only after somebody has switched them on. A friend has made the table Offer of question 1 there, and you send it rows. \
-  Write a row that is turned down if the foreign keys are awake, and only then. #rest \
+  Write a row that is turned down if the foreign keys are switched on, and only then. #rest \
   Your row gets in. What do you tell the friend? #rest \
   On another machine your row is turned down. Now you send a row with nothing wrong in it. What do you find out from that one? #rest]
 #K(5)[“Everybody has an identity card number, and no two are the same,” says the boss of a swimming club. “That is our key.” What is right about this? #rest \
@@ -218,7 +218,7 @@
   #part("a", m: 1)[State why `born_on` together with `parent_phone` cannot be the primary key of Child. #ln(1)]
   #part("b", m: 2)[Identify the primary key of Weighing, and state what such a key is called. #ln(1)]
   #part("c", m: 4)[Construct the SQL statement that makes the table Weighing with all its keys. A weight may not be missing, and it has to be more than 0. #block(above: 0.5em, grid(columns: (1fr, auto), column-gutter: 7mm, align: (left + top, right + horizon), lines(7, gap: 6.3mm), table-of(D.weighing)))]
-  #part("d", m: 2)[A nurse means child 1270 and types 1720, a number that no child has. Another time it is 1207. Explain what the foreign key does in each case. #ln(2)]
+  #part("d", m: 2)[A nurse means child 1270 and types 1720, a number that no child has. Another time the nurse types 1207. Explain what the foreign key does in each case. #ln(2)]
   #part("e", m: 3)[A clerk suggests numbers that are made of the birthday and a running number, such as 270104-02. Evaluate this suggestion. #ln(3)]
 ]
 #K(10)[“Explain why the key of the table #box(rel("Result", "swimmer", "race", "seconds")) has two columns.” [2] \

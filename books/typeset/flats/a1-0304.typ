@@ -89,7 +89,7 @@ Seen at minute #blank(w: 11mm) #h(1fr) Minutes outside #blank(w: 11mm) #h(1fr) T
 #sec([Die die must know], [three facts to keep])
 #grid(columns: (1fr, 1fr, 1fr), column-gutter: 4mm,
   ..(
-    ([Polling.], [The CPU asks the device at fixed times. Most checks find nothing, and an event may wait for a whole gap.]),
+    ([Polling.], [The CPU asks the device at fixed times. Many checks find nothing, and an event may wait for a whole gap.]),
     ([An interrupt.], [The device signals the CPU, which saves its place, runs the handler and carries on. Each one costs time.]),
     ([Neither always wins.], [Six factors decide: how often, how predictable, the CPU's work, the power, the longest wait, and security.]),
   ).map(((a, b)) => block(width: 100%, height: 21mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.2pt); #set par(leading: 0.5em); *#a* #b]))
@@ -147,7 +147,7 @@ A doorbell is a small computer, here on a wall plug. *Version P* polls: its CPU 
 #Q(7, parts: true)[
   The network card of a web server interrupts the CPU once for every packet that arrives. One interrupt takes #D.server.interrupt_us millionths of a second.
   #part("a", m: 1)[On an ordinary day #D.server.ordinary packets arrive each second. Interrupts take #blank(w: 15mm) millionths of every second, which is #blank(w: 9mm) %.]
-  #part("b", m: 1)[An attacker sends #D.server.flood packets a second. Can or not: can the CPU still do its real work? Show the sum. #ln(1)]
+  #part("b", m: 1)[An attacker sends #D.server.flood packets a second. Can or not: can the CPU still do its real work? Show your working. #ln(1)]
   #part("c", m: 1)[Suppose the CPU checks the card every thousandth of a second instead. Which cost can an attacker no longer raise, and which cost can an attacker still raise? #ln(1)]
 ]
 #tint-note([Like that also can])[Linux uses both. A network card begins with interrupts. When packets pour in, Linux turns the card's interrupt off and polls the card, taking many packets on each visit. When the rush is over, it goes back to interrupts. #text(size: 7.4pt, fill: soft-ink)[Source: Linux kernel documentation, NAPI.]]
@@ -163,10 +163,10 @@ A doorbell is a small computer, here on a wall plug. *Version P* polls: its CPU 
 
 // ---------- page 4
 #sec([Knock next door], [other points of view], note: [The same choice looks different from each flat. Knock on at least one door.])
-#K(5)[A company sells #D.boss.bells coin-cell doorbells. Version P’s cells last as in question 4(a), version I’s for years. In #D.boss.span days, how many cells do they use in all? \
+#K(5)[A company sells #D.boss.bells coin-cell doorbells. Version P’s cells last as in question 4(a), version I’s for five years. In #D.boss.span days, how many cells do they use in all? \
   Version P #blank(w: 17mm) #h(3mm) Version I #blank(w: 17mm) #h(6mm) A cost of version P that is not money: #box(width: 30fr, height: 6mm, baseline: 22%, stroke: (bottom: 0.7pt + ink)) #h(2mm)]
 #K(8)[The karung guni man, who buys old newspapers, sounds his horn as he walks through the estate. Nobody goes downstairs every ten minutes to look for him. Find a pair in your own day: one thing that you poll, and one thing that interrupts you.][#ln(2)]
-#K(9)[Textbooks say that a mouse interrupts the CPU. Yet a USB mouse never speaks first: the computer’s USB controller asks it for news, about 125 times a second. Both are true. Who does the asking, and who is told only when there is news?][#ln(2)]
+#K(9)[Textbooks say that a mouse interrupts the CPU. Yet a USB mouse never speaks first: the computer’s USB controller asks it for news, about 125 times a second. Both are true. Who polls whom, and who interrupts whom?][#ln(2)]
 
 #grid(columns: (1fr, 1fr), column-gutter: 8mm, align: (left + top, left + top),
   {

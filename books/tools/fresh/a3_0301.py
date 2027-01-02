@@ -74,7 +74,7 @@ ASKS = {
                               'The login guest should no longer see who has which horn.', 'The login guard has changed rooms by mistake. From now on it should only read them.',
                               'The login tourist_office has typed in walks that do not exist. It may still read them, and no longer add any.'],
     'what was typed counts': ['I have read through all that I typed today. It is right, so it should count.', 'A storm is coming, and the power may fail. What I typed so far must not get lost.',
-                              'All the new dates are right. They should stay, whatever happens next.', 'I have checked every new room. Now all these changes should count for good.',
+                              'All the new dates are right. They should stay, whatever happens next.', 'I have checked every new room. Now all these changes should be permanent.',
                               'That is the plan for March. From now on nobody should be able to take it back.'],
     'what was typed is undone': ['The last three lines that I typed are wrong. Go back to where the last COMMIT was.', 'I had the wrong day in front of me. Forget all that I typed since the last COMMIT.',
                                  'Those were the dates of last year. Undo everything since the last COMMIT.', 'I have mixed up two rooms, in ten lines. It should be as it was at the last COMMIT.',
@@ -221,7 +221,7 @@ NEXT = {
             'For each model the list should say if it squeaks. There is no place for that yet.'],
     'DCL': ['The new helper should be able to look at the banjos.', 'The shop next to the workshop should no longer see the list.', 'The electrician should be allowed to correct the list.',
             'The harbour office may read the list from now on.', 'The school should not change the list any more, only read it.', 'The login of a former partner should not see the models any more.'],
-    'TCL': ['All that was typed today should count for good.', 'The last lines were typed by mistake. Undo them.', 'The list is right now. It should stay like that, whatever comes.',
+    'TCL': ['All that was typed today should be permanent.', 'The last lines were typed by mistake. Undo them.', 'The list is right now. It should stay like that, whatever comes.',
             'Half of the lines were wrong. Go back to the last moment that counts.', 'These new numbers are checked. Make them count.', 'Somebody else needs the laptop now, and these changes should not be lost.'],
 }
 

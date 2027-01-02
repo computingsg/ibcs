@@ -89,7 +89,7 @@
     [the cable from switch A to switch C], tick(), tick(),
     [switch B], tick(), tick(),
     [switch C], tick(), tick())
-  #near("b", m: 1)[What is the new cable good for, and what not? #dotted()]
+  #near("b", m: 1)[When does the new cable help, and when does it not? #dotted()]
 ]
 
 #Q(2)[
@@ -108,7 +108,7 @@
   #rows(columns: (1fr,) * 5, rows: (auto, 5.6mm), align: center + horizon,
     ..thead([recorder], [camera 1], [camera 2], [camera 3], [camera 4]),
     addr(D.recorder), ..D.at.map(addr))
-  #near("a", m: 1)[“Buy a new switch!” What speaks against this? #dotted()]
+  #near("a", m: 1)[“Buy a new switch!” What shows that the old one works? #dotted()]
   #near("b", m: 2)[Camera 4 gets a new cable and another port, and still there is no picture. Find the cause, and prove it with the parts that /#D.prefix makes. #dotted() #linebreak() #dotted()]
   #near("c", m: 1)[The smallest address that works for camera 4 is #mono(size: 9pt, D.gate)#h(1pt)#tick()#h(1pt).]
 ]
@@ -123,12 +123,12 @@
 
 #Q(5)[
   #near("a", m: 2)[The #D.cranes cranes are in #mono(size: 9pt, D.crane_part). *Calculate* how many more devices can join. #linebreak() #dotted() #tick()]
-  #near("b", m: 6)[“One network for everybody,” says the manager. “The guests’ Wi-Fi, the office and the cranes use the same switches and the same addresses. That saves money.” *Discuss* this plan. #lines(6, gap: 6.2mm)]
+  #near("b", m: 6)[“One network for everybody,” says the manager. “The guests’ Wi-Fi, the office and the cranes share the switches and one range of addresses. That saves money.” *Discuss* this plan. #lines(6, gap: 6.2mm)]
 ]
 
 #Q(6)[
   At 03:00, the port’s DNS server starts again with an empty cache. Then, every ten seconds, the next vehicle asks it for #D.names.map(n => mono(size: 8.8pt, n)).join([, ], last: [ and ]). By 03:10, all #D.vehicles have asked, and no answer in the cache has run out.
-  #near("a", m: 2)[By then, the vehicles have asked it #tick() questions, and it has asked others #tick()#h(1pt).]
+  #near("a", m: 2)[By then, the vehicles have asked it #tick() questions, and it has asked other servers #tick()#h(1pt).]
   #near("b", m: 1)[Each vehicle keeps its answers for ten minutes, and then it asks again. At 03:40, the server is off for two minutes. In this time, #tick() vehicles get no answer.]
   #near("c", m: 1)[“Let them keep the answers for a whole day!” What is good about this, and what is bad? #linebreak() #dotted()]
 ]

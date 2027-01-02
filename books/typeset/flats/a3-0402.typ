@@ -76,7 +76,7 @@ The store wants every row in one form: the number of the card with three digits,
   came(D.worked.enumerate().map(((i, w)) => (..w.line, if w.store != none { stored(w.store) } else {
     set text(size: 9pt)
     set par(leading: 0.42em)
-    if i == 2 [*nothing:* February has no 31st day. \ Estate A has to look again.] else [*nothing:* the list has this line twice, \ and it is there already.]
+    if i == 2 [*nothing:* February has no 31st day. \ Estate A has to look again.] else [*nothing:* the list has this line twice, \ and only the first one goes in.]
   })), w: (15mm, 10mm, 21mm, 10mm, 1fr), row-h: 9.7mm))
 
 A store that brings rows from many places into one form, and keeps them for years of questions, is a *data warehouse*. The way into it has three steps, for short *ETL*:
@@ -99,7 +99,7 @@ A store that brings rows from many places into one form, and keeps them for year
 #page-end()
 #sec([Same same but different], [the stairs], note: [Each landing keeps most things the same and changes a little more.])
 #land(1)
-#Q(1)[Clean the other five lines. Write the row for the store, or why the line stays out.
+#Q(1)[Each line number is one swap. Write the row for the store, or why the line stays out.
   #came(D.five.map(l => (..l, [])), last: [what goes into the store, or why the line stays out], row-h: 7.2mm)]
 #Q(2, parts: true)[
   #block(above: 0.5em, below: 0.6em, width: 100%, stroke: 0.9pt + ink, radius: 2.5pt, inset: (x: 7pt, top: 4.4pt, bottom: 4.8pt), {
@@ -127,13 +127,13 @@ A store that brings rows from many places into one form, and keeps them for year
   #place(top + right, dx: 9mm, dy: -2.6mm, table-of(D.taken))
   #box(width: 100% - 56mm)[On 17 March 2030 Kakak moves from Blk 21 to Blk 27. The daily book has one row for Kakak, now #D.mover, Kakak, Blk 27. In the store each row has a day and a block of its own: it is *time-variant*.]
   #part("a", m: 2)[How many of the three cards went to Blk 21? The daily book says #blank(w: 11mm), and the store #blank(w: 11mm).]
-  #part("b", m: 1)[Somebody wants to write 27 into the two old rows as well. Why are they right as they stand? #ln(1)]
+  #part("b", m: 1)[Somebody wants to write 27 into the old rows as well. Why are they right as they stand? #ln(1)]
 ]
 
 #page-end()
 #land(3)
 #Q(5, parts: true)[
-  A firm rents out rooms in storage houses in 14 cities. Each house has a database for the daily work. At two in the night all new rows go into one warehouse, which has those of eight years.
+  A firm rents out rooms in storage houses in 14 cities. Each house has a database for the daily work. At two in the morning all new rows go into one warehouse, which has those of eight years.
   #table-part("a", m: 2, {
     set text(size: 9.6pt)
     ruled((1fr, 24mm, 20mm), ([which one do you ask?], [daily database], [warehouse]), D.asked.map(a => (a, tick-box, tick-box)).flatten(), row-h: 5.4mm)
@@ -143,14 +143,14 @@ A store that brings rows from many places into one form, and keeps them for year
 #Q(6, parts: true)[
   This warehouse is *subject-oriented*. Its one subject is how the rooms are used. Tick what goes in.
   #table-part("a", m: 2, grid(columns: (58mm, 49mm, 1fr), row-gutter: 2mm, ..D.keep.map(pick)))
-  #part("b", m: 1)[There would be space for all six. Give one reason to leave something out all the same. #ln(1, gap: 6mm)]
+  #part("b", m: 1)[There would be space for all six. Give one reason to leave something out anyway. #ln(1, gap: 6mm)]
 ]
 #Q(7, parts: true)[
   #place(top + right, dx: 9mm, dy: -1.6mm, bars([REPORT: AVERAGE ROOM IN SQUARE METRES], D.report))
   #box(width: 100% - 46mm)[In 2030 the firm buys three houses in a country that measures in square feet: #D.feet of them make one square metre. To keep it short, 2030 has only six rooms here: #D.rooms.map(str).join(", ", last: " and ").]
   #part("a", m: 1)[About how large is the average room of 2030 really? #blank(w: 16mm) square metres]
   #part("b", m: 1)[In which step was something left out: extract, transform or load? What was it? #ln(1, gap: 6mm)]
-  #part("c", m: 1)[No program showed an error. Write a check that would have found it in the first night. #ln(1, gap: 6mm)]
+  #part("c", m: 1)[No program showed an error. Write a check that would have found it on the first night. #ln(1, gap: 6mm)]
 ]
 
 #land(4)
@@ -168,7 +168,7 @@ A store that brings rows from many places into one form, and keeps them for year
 #K(7)[“An encyclopaedia of 1823 tells you what to do with a mistake in your account book: draw a light line through it, so that the old writing can still be read.” Why is that so important?][
   #ln(1)
   #grid(columns: (1fr, auto), column-gutter: 7mm, align: (left + top, right + top),
-    [In your store nobody changes a row either, and this one is wrong: it was only 2 cards. Today is 5 April. Write the row that you add. \ On 1 April the store counted 6 cards for Blk 21 in March. What does it count now? #blank(w: 12mm)],
+    [In your store nobody changes a row either, and this one is wrong: it was only 2 cards. Today is 5 April. Write the row that you add. \ On 1 April the store added up March for Blk 21: 6 cards. What does it count now? #blank(w: 12mm)],
     table-of(D.count))
   Can you still find out what it counted on 1 April? #ln(1)]
 #v(2mm)
@@ -219,6 +219,6 @@ A store that brings rows from many places into one form, and keeps them for year
     ]
     kp([Jio a friend], [slips, before the guess])[Everybody writes the day of last Saturday on a slip, and says nothing. Put all slips into a box. Two of you are the program: bring them into one form, and ask nobody. Which slips can be read in two ways? Who wrote no year?]
     kp([Also can], [more than one right answer])[In question 2(c), whoever mends one of the three rules in place of adding a fourth earns the mark too. 19 Saturdays of 2030 can be read with day and month in either order, and a good rule 4 stops every one. In questions 5(b), 6(b), 7(c) and 8, and at both doors, the marks are for the reason.]
-    kp([Two speeds], [same flat])[*More time:* cut out the lines, and do one estate after the other. \ *Flying:* write the habits as a program. What does it do with 29/2/30, and what with 29/2/28? \ Our tables are small, so that you can hold them in your eye. A real one has millions of rows.]
+    kp([Two speeds], [same flat])[*More time:* cut out the lines, and do one estate after the other. \ *Flying:* write the habits as a program. What does it do with 29/2/30, and what with 29/2/28? \ Our tables are small, so that you can see every row. A real one has millions of rows.]
   },
   foot: kp([Sources], [for the facts])[#text(size: 8.4pt, F.map.facts.map(x => x.source).dedup().join([ #h(2pt)·#h(2pt) ]))])

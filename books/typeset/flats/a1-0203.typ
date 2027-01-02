@@ -120,7 +120,7 @@
   ..(
     ([One bit out:], [a gate gives one bit. The same bits at its inputs always give the same bit.]),
     ([N means NOT, at the end:], [NAND is AND, then NOT. NOR is OR, then NOT. XNOR is XOR, then NOT.]),
-    ([Three jobs:], [in a CPU, gates decide (are two numbers equal?), calculate (add them) and remember (keep a bit).]),
+    ([Three jobs:], [in a CPU, gates decide (which part works next?), calculate (add two bits) and remember (keep a bit).]),
   ).map(((a, b)) => block(width: 100%, height: 18.2mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.2pt); #set par(leading: 0.5em); *#a* #b]))
 
 #page-end()
@@ -129,7 +129,7 @@
 #Q(1, parts: true)[
   #grid(columns: (auto, 1fr), column-gutter: 7mm, align: (left + top, left + top), logic-table(D.q1, blank: ("OR", "XOR"), h: 5.1mm), {
     v(1mm)
-    [OR and XOR look alike, and nearly always they do the same.]
+    [OR and XOR look alike, and in most cases they do the same.]
     part("a", m: 2)[Fill in both columns.]
     part("b", m: 1)[Q wears one of these two bibs. One whistle settles it, if A is #blank(w: 15mm) and B is #blank(w: 15mm) (up or down).]
   })
@@ -160,7 +160,7 @@
 #Q(4, parts: true)[
   “Uncle says” is a game. If a move starts with “Uncle says”, you must do it. If it does not, you must not. One mistake and you are out. S is 1 if he said it, and D is 1 if you did it.
   #part("a", m: 2)[Write one gate in each gap. #h(4mm) out = S #blank(w: 20mm) D #h(8mm) safe = S #blank(w: 20mm) D]
-  #part("b", m: 1)[A boy of six does it every time. Which gate, with S alone, tells when he is out? #blank(w: 18mm)]
+  #part("b", m: 1)[A six-year-old boy does every move. Which gate, with S alone, tells when he is out? #blank(w: 18mm)]
 ]
 #Q(5, parts: true)[
   Player Q wears the AND bib. Q looks only when the whistle blows, and holds the flag like that until the next one. An AND gate gets the same inputs.

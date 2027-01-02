@@ -125,7 +125,7 @@ A model whose reasons people can follow is *interpretable*. Comparing and choosi
 #Q(5)[
   Three people in the block have a wish each. Which of the three models fits it best, and why? The table of the worked example helps, and a model may fit two wishes. The last wish is your own.
   #block(above: 0.6em, below: 0.3em, ruled((66mm, 30mm, 1fr), ([the wish], [the model], [because]),
-    ([“You asked me today. My answer has to count tonight, without any new learning.”], [“Learn from my visit, then throw the sound away. Never ask for it again.”], [“When it says person, I want to see which old sounds it was thinking of.”], text(fill: soft-ink)[yours:]).map(x => (x, [], [])).flatten(), lefts: (0,), row-h: 9mm))
+    ([“I told you today what it was. That has to count tonight, without any new learning.”], [“Learn from my visit, then throw the sound away. Never ask for it again.”], [“When it says person, I want to see which old sounds it was thinking of.”], text(fill: soft-ink)[yours:]).map(x => (x, [], [])).flatten(), lefts: (0,), row-h: 9mm))
 ]
 
 #Q(6, parts: true)[

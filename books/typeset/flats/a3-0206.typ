@@ -70,7 +70,7 @@
 #grid(columns: (auto, 1fr), column-gutter: 5mm, align: (left + top, left + top),
   table-of(D.sheet),
   { set text(size: 9.3pt); set par(leading: 0.52em)
-    [One line is one swap. In `one` and in `other` stand three facts, a number, a word and a block, and in `gives` and `gives_back` two.] })
+    [One line is one swap. `one` and `other` hold three facts each, a number, a word and a block. `gives` and `gives_back` hold two each.] })
 #v(1.6mm)
 #take(1, [1NF], [One value in each cell, one row for each copy that moves.], [Two people and two copies in one line were a *repeating group*. The log has #D.size.rows rows, #D.size.columns columns and a key of two: `swap` with `copy_id`, since a copy may move again.],
   line-of("Log", "_swap", "_copy_id", "~time", "~place", "~card_no", "~title", "~series", "~border", "giver", "g_called", "g_block", "taker", "t_called", "t_block"))
@@ -134,7 +134,7 @@
   “Six tables need far more room,” says the other helper. Count the cells, rows times columns, without the heads. After a year there are #D.year.swaps swaps of two copies each, #D.year.copies copies, #D.year.cards cards, #D.year.series series and #D.year.people people. The marks are for the two columns on a tint.
   #row-part("a", 2, [last Saturday], heads: true)
   #row-part("b", 2, [after a year])
-  #part("c", m: 1)[Is room the reason for cutting the log? Use your numbers. #ln(1)]
+  #part("c", m: 1)[Was room the reason for cutting the log of last Saturday? Use your numbers. #ln(1)]
 ]
 
 #Q(6, parts: true)[
@@ -161,9 +161,9 @@
   Plan A: #box(rel("Teacher", "_teacher_no", "called", "phone")) #h(3mm) #box(rel("Learner", "_learner_no", "called", "phone")) \
   Plan B: #box(rel("Person", "_person_no", "called", "phone")) #h(3mm) #box(rel("Teaches", "_person_no*", "since"))
   #part("a", m: 1)[Look at each table of plan A alone. Which is the highest form that it has reached? #blank(w: 16mm)]
-  #part("b", m: 1)[A teacher who takes a course gets a new phone. Cells to change: in A #blank(w: 11mm) , in B #blank(w: 11mm)]
+  #part("b", m: 1)[A teacher who takes a course gets a new phone number. Cells to change: in A #blank(w: 9mm) , in B #blank(w: 9mm)]
   #part("c", m: 1)[“Normalize every table, and every fact stands once.” Is this right? Give a reason. #ln(1)]
-  #part("d", m: 1)[For which school would plan A do as well? #rest]
+  #part("d", m: 1)[For which school would plan A be just as good? #rest]
 ]
 
 #Q(9, parts: false)[
@@ -174,12 +174,12 @@
 ]
 
 #sec([Jio a friend], [what nobody ate])
-One of you lists ten meals at a food centre in one table: who, dish, stall, and in which row the stall stands. The other takes it apart in three steps. Put it together again, and look for meals that nobody ate.
+One of you lists ten meals at a food centre in one table: who, dish, stall, and on which floor the stall is. The other takes it apart in three steps. Put it together again, and look for meals that nobody ate.
 
 #page-end()
 #Q(10, parts: true)[
   Follow the advice, or not? One mark for each, and only with a reason.
-  #let case(l, what, advice) = part(l, m: 1)[#what #text(weight: 600)[“#advice”] \ #pick[follow it] #h(3mm) #pick[do not], because #rest]
+  #let case(l, what, advice) = part(l, m: 1)[#what #text(weight: 600)[“#advice”] \ #pick[follow it] #h(3mm) #pick[do not follow it] #h(3mm) because #rest]
   #case("a", [A singing circle keeps `phone_1`, `phone_2` and `phone_3`.], [Make three tables, one for each.])
   #case("b", [A cashier has #box(rel("Currency", "_code", "name")).], [One value in each cell: this is in 3NF. Leave it.])
   #case("c", [A home for tortoises keeps `born_on` and `age`.], [Take `age` out.])

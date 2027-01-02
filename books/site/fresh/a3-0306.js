@@ -428,7 +428,7 @@
       };
       var far = it.two.map(function (i) { var a = five[i][0] === 'A' ? 1 : 2; return pick('report ' + (i + 1), FAR, FAR[a], FAR.filter(function (f, j) { return j !== a; }).map(function (f) { return [f, (i + 1) + ': ' + (a === 1 ? 'what is there by now, and what is missing?' : 'what had been said or sent before the power went?')]; })); });
       var z = five[it.z][0], order = r.shuffle(['A', 'C', 'I', 'D']), why = {
-        C: { A: 'It was written as a whole. What is wrong with it all the same?', I: 'A lock makes others wait. Was anybody else there?', D: 'The log notes what happens. Does it turn anything down?' },
+        C: { A: 'It was written as a whole. What is still wrong with it?', I: 'A lock makes others wait. Was anybody else there?', D: 'The log notes what happens. Does it turn anything down?' },
         I: { A: 'Each of the two did its own work to the end. What came between them?', C: 'Is there anything wrong with one of the rows by itself?', D: 'The log notes what happens. Does it make anybody wait?' },
         D: { A: 'It was done as a whole, and confirmed. What does the machine need when it starts again?', C: 'Was there anything wrong with the row itself?', I: 'A lock makes others wait. Was anybody else there?' }
       }[z];

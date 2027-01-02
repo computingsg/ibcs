@@ -165,7 +165,7 @@
     v(3.5mm)
     notice([Rules of the desk], turn: -0.7deg, fill: c.tint)[
       #set par(leading: 0.5em)
-      1 Turn over? Back to the end of the line. \
+      1 Time up? Back to the end of the line. \
       2 Done early? The next team starts at once. \
       3 A team that comes just as a turn ends stands *in front of* the team whose turn is over. \
       4 The gecko gets no number.
@@ -229,7 +229,7 @@
     ruled((15mm,) + (1fr,) * 5 + (12.5mm,), ([team], ..D.q1.order.map(t => [#t]), [average]), ([waits], [], [], [], [], [], []), row-h: 5.8mm, size: 8.6pt)
   })
   #part("a", m: 2)[Fill in the row, the waiting times and their average.]
-  #part("b", m: 1)[Each short team waits #blank(w: 10mm) minutes less than on the first court, and team C #blank(w: 10mm) more.]
+  #part("b", m: 1)[Team C waits #blank(w: 10mm) minutes more than on the first court, and each other team #blank(w: 10mm) less.]
 ]
 #Q(2, parts: true)[
   Back to the first court: C, S, T, W, E. Everybody has turns, and only the length of a turn is new. A change of team costs nothing yet.
@@ -301,7 +301,7 @@
     [the editor waits for its next slice, switches left out (ms)], ha(D.q9.shown.wait), [], [], [],
     [share of the time that goes to switches, about (%)], ha(D.q9.shown.lost), [], [], []), row-h: 6.2mm))
   #part("a", m: 2)[Fill in the table.]
-  #part("b", m: 2)[After a key is pressed, the editor must get the core within #D.q9.key ms. The longest of these slices that keeps the promise: #blank(w: 13mm) ms. Why not simply take the shortest one? #ln(1)]
+  #part("b", m: 2)[After a key is pressed, the editor must get the core within #D.q9.key ms. The longest of these slices that is short enough: #blank(w: 13mm) ms. Why not simply take the shortest one? #ln(1)]
   #part("c", m: 1)[“Our laptop runs 21 programs on this core at the same moment.” Mend the sentence. #ln(1)]
 ]
 #Q(10, parts: true)[
@@ -312,8 +312,8 @@
     [*film*], [stores the next pictures], [3 ms], [every 20 ms], [2],
     [*lamp*], [switches the lamp on or off], [1 ms], [every 1,000 ms], [3]), row-h: 5.2mm, others: left))
   #part("a", m: 2)[In each second, level needs #blank(w: 10mm) ms, film #blank(w: 10mm) ms and lamp #blank(w: 10mm) ms. So the core is free for #blank(w: 10mm) ms.]
-  #part("b", m: 1)[At the end of a long clip, film needs the core for #D.q10.long ms, and nobody is cut short. Level is due 4 ms after film starts, and then every 4 ms. While film has the core, level is due #blank(w: 10mm) times.]
-  #part("c", m: 1)[Level has number 1 and is late all the same. What must the scheduler be allowed to do? #ln(1)]
+  #part("b", m: 1)[At the end of a long clip, film needs the core for #D.q10.long ms, and nobody is cut short. Level is due 4~ms after film starts, and then every 4~ms. While film has the core, level is due #blank(w: 10mm) times.]
+  #part("c", m: 1)[Level has number 1 and is still late. What must the scheduler be allowed to do? #ln(1)]
   #part("d", m: 1)[The lamp has the worst number. Can it starve here? Use your numbers from (a). #ln(1)]
 ]
 
@@ -335,14 +335,14 @@
 ]
 
 #sec([Jio a friend], [set your own question])
-Invent five teams and the minutes that they need. A friend looks for the order with the smallest average waiting time, first come, first served. Find your own best order first. Is there a rule that always finds it?
+Invent five teams and the minutes that they need. A friend looks for the order with the smallest average waiting time, first come, first served. Work out the best order yourself first. Is there a rule that always finds it?
 #jio-box(q-lines: 2, a-lines: 2)
 
 #sec([Knock next door], [other points of view], note: [Whose turn is it? Each flat has its own answer. Knock on at least two doors.])
-#K(5)[Six keys to cut, in the order of the line: house, car, house, car, house, car. A key takes #D.door5.key minutes, and a change of the wheel between the two kinds takes #D.door5.wheel. The last key is ready at minute #D.door5.mixed. \ All house keys first, then the car keys: the last one is ready at minute #blank(w: 10mm). \ Who pays for that, and how much? #blank(w: 94mm)]
+#K(5)[Six keys to cut, in the order of the line: house, car, house, car, house, car. A key takes #D.door5.key minutes, and to change the machine from one kind to the other takes #D.door5.wheel. The last key is ready at minute #D.door5.mixed. \ All house keys first, then the car keys: the last one is ready at minute #blank(w: 10mm). \ Which key is ready later than before, and by how many minutes? #blank(w: 44mm)]
 
 #page-end()
-#K(8)[One bathroom, five people, one school morning. Which approach is each note on the door? \ “Whoever has to leave first goes in first.” #blank(w: 62mm) \ “Five minutes, then out. Not done? Join the line again.” #blank(w: 42mm) \ What does the second note cost this family, as it costs a core? #blank(w: 50mm)]
+#K(8)[One bathroom, five people, one school morning. Which approach is each note on the door? \ “Whoever has to leave first goes in first.” #blank(w: 62mm) \ “Five minutes, then out. Not done? Join the line again.” #blank(w: 42mm) \ Why does the second note cost time, in this family and in a core? #blank(w: 50mm)]
 #K(10)[“Compare round robin and priority scheduling.” A student writes: “*1* In round robin, each process gets a slice of the same length in turn. *2* Round robin is fair. *3* In priority scheduling, the important process runs faster.” \ Sentence #blank(w: 8mm) is exact enough to earn a mark. Mend sentence 3: #lines(1, gap: 7.6mm) One more sentence, about *both*, that earns a mark: #lines(1, gap: 7.6mm)]
 
 #grid(columns: (1fr, 78mm), column-gutter: 7mm, align: (left + top, left + top),
@@ -370,7 +370,7 @@ Invent five teams and the minutes that they need. A friend looks for the order w
     v(0.6mm)
     M("A1.1.5")[A process stops at PC = 62 with AC = 28. The note leaves out AC. What goes wrong when it runs again? \ #blank(w: 72mm)]
     v(0.6mm)
-    M("A1.3.4")[A loop never ends, and its program never gives the core back. Which interrupt takes it back, and when? \ #blank(w: 72mm)]
+    M("A1.3.4")[A loop never ends, and its program never gives the core back. An interrupt must take it back. What sends it, and when? \ #blank(w: 72mm)]
   },
   {
     sec([Double confirm], [before you move on])

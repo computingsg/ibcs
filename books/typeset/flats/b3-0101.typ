@@ -190,7 +190,7 @@
 #K(5)[The owner has three machines, and Program A works. Work backwards from the choice of Program B: what would have to be true of the row, or of the program, before the class is worth its extra lines? Give two things.][#said([one]) #said([two])]
 #K(7)[Last time, in 1972, Alan Kay's team at Xerox PARC began the language Smalltalk. Kay called its design object-oriented. He pictured a program as many little computers that send each other messages. Line 4 of Program B is such a message. \ Who receives it? #blank(w: 24mm) #h(3mm) What does it ask for? #blank(w: 50mm)]
 #v(1.4mm)
-#K(9)[A poster says: "Programs with classes are always easier to change." One question of this flat speaks for the poster: question #blank(w: 9mm). One speaks against it: question #blank(w: 9mm).][#said([one case against is enough, because]) #said([a poster that is true])]
+#K(9)[A poster says: "Programs with classes are always easier to change." One question of this flat supports the poster: question #blank(w: 9mm). One is a case against it: question #blank(w: 9mm).][#said([one case against is enough, because]) #said([a poster that is true])]
 
 #grid(columns: (1fr, 1fr), column-gutter: 8mm, align: (left + top, left + top),
   {

@@ -61,7 +61,7 @@
 
     *A document* names its own fields. Nothing is empty, and a list is a value like any other.]
   }))
-#block(above: 0.5em, below: 0.5em, text(size: 8.4pt, fill: soft-ink)[Our tables are small, so that you can hold them in your eye. A real one has millions of rows.])
+#block(above: 0.5em, below: 0.5em, text(size: 8.4pt, fill: soft-ink)[Our tables are small, so that you can see every row. A real one has millions of rows.])
 #named[A database that keeps each thing as such a text of names and values is a *document store*. It is one of the four kinds of *NoSQL* database. They do not keep their data in linked tables. You meet the other three on the next pages.]
 #tint-note([Your turn])[Look up the `seconds` of card 019. In the table: #blank(w: 1fr) In the document: #blank(w: 34mm)]
 
@@ -95,7 +95,7 @@
   #part("a", m: 1)[Which cards does the store give? #blank(w: 40mm)]
   #part("b", m: 1)[Which word in the listing is the reason? #blank(w: 40mm)]
   #part("c", m: 1)[Does anybody notice it on this day? Say why, or why not. #ln(1)]
-  #part("d", m: 1)[In a table, the gecko would get an error message at once. Who has to check here, and when? #ln(1)]
+  #part("d", m: 1)[A table has fixed names for its columns. Who has to check the names here, and when? #ln(1)]
 ]
 
 #page-end()
@@ -129,7 +129,7 @@
 #page-end()
 #Q(7, parts: true)[
   #beside(cols: (auto, 1fr), gap: 4mm, squares(D.squares + (cell: 8.4mm)), [
-    Each dot is a table where people swap. The app looks for tables within 100 metres of you, without working out all distances. First it takes your square and the eight round it. Then it measures only what lies in these nine.
+    Each dot is a stone table where people swap. The app looks for tables within 100 metres of you, without working out all distances. First it takes your square and the eight round it. Then it measures only what lies in these nine.
     #part("a", m: 1)[For how many of the 12 tables does it measure? #h(1fr) #blank(w: 12mm)]
     #part("b", m: 1)[You stand in C3. Why does it not stop after C3? #lines(1, gap: 6.4mm)]
     #part("c", m: 1)[It has the nine squares. Why does it still measure? #lines(1, gap: 6.4mm)]
@@ -139,16 +139,16 @@
 ]
 #land(3)
 #Q(8, parts: true)[
-  A person can live with one kidney and give the other one away. Five patients each have a willing donor, but the two do not fit. So a donor helps the patient of another pair, and in return somebody helps their own. Pairs that help each other all round, two or more, are a ring.
+  A person can live with one kidney and give the other one away. Five patients each have a willing donor, but the two do not fit. So a donor helps the patient of another pair, and in return somebody helps their own. Two or more pairs that help each other in a circle are a ring.
   #beside(cols: (auto, 1fr), gap: 6mm, net(D.pairs.picture, u: 0.84mm), [
     #ruled((33mm,) + (1fr,) * 5, ([the donor of pair], ..D.pairs.fits.map(f => f.at(0))), ([fits the patient of], ..D.pairs.fits.map(f => [#f.at(1)])), row-h: 5.2mm, size: 9pt)
     #part("a", m: 2)[Draw the missing arrows, from the pair that gives to the pair that gets. Two are there.]
-    #part("b", m: 2)[No pair is in two rings. Which rings help the most patients? How many is that? #lines(1, gap: 6.4mm)]
+    #part("b", m: 2)[No pair may be in two rings. Which rings help the most patients, and how many? #lines(1, gap: 6.4mm)]
   ])
   #part("c", m: 1)[The operations of one ring usually take place at the same time. Why? #lines(1, gap: 6.4mm)]
 ]
 #Q(9, parts: true)[
-  A firm looks after #num(D.escalators.many) escalators, and each of them sends a reading every second. The store spreads the rows over ten machines. It keeps them in the order of their key, and each machine has one stretch of that order. The first key was the time, then the number of the escalator:
+  A firm looks after #num(D.escalators.many) escalators, and each of them sends a reading every second. The store spreads the rows over ten machines. It keeps them in the order of their key, and each machine has one stretch of that order. The old key is the time, followed by the number of the escalator:
   #block(above: 0.7em, below: 0.5em, row-bar(D.escalators.reading))
   #part("a", m: 2)[It is 19:00. To which machines do the readings of this minute go, and why? #lines(1, gap: 6.4mm)]
   #part("b", m: 2)[Write a better key for the same reading: #blank(w: 1fr) \ To which machines do the readings of this minute go now? #blank(w: 1fr)]
@@ -175,7 +175,7 @@
   #block(width: 100%, above: 0.66em, below: 0.4em, grid(columns: (1fr, auto), column-gutter: 4mm, align: (left + top, left + top),
     [*Planes.* Who flies from where to where. There is not always a way straight back. \ *Invoices and payments.* They are in tables so far.], net(D.planes, u: 0.64mm)))
   #part("a", m: 2)[Outline why a document store suits the jobs. #lines(2, gap: 6.4mm)]
-  #part("b", m: 3)[Identify the kind of store that suits the places, and state its key and its value. #lines(2, gap: 6.4mm)]
+  #part("b", m: 3)[Identify the kind of store for the places. State what you look up and what comes back. #lines(2, gap: 6.4mm)]
   #part("c", m: 3)[No plane flies from Cebu to Oslo. State the way with the fewest planes, and explain why a graph database suits this question better than tables. #lines(3, gap: 6.4mm)]
   #part("d", m: 5)[The firm wants its invoices and payments in the document store, too. Discuss this plan. #lines(5, gap: 6.4mm)]
 ]
@@ -184,7 +184,7 @@
 #sec([Knock next door], [other points of view], note: [Knock on at least two doors.])
 #K(2)[“I made the store for the promises. The key is the copy, the value is the person. Now Ah Boy asks: what is promised to me? And the store cannot say.” \ Why can it not? #blank(w: 1fr) Add what is missing: #blank(w: 1fr) \ What do you have to do twice from now on? #blank(w: 85mm)]
 #K(4)[“Your app said: the nearest table is 50 metres away. I walked 700. There is a canal in between!” \ What did the app measure? #blank(w: 1fr) \ What would it have to know to do better, and which store fits that? #blank(w: 46mm)]
-#K(5)[“Our 3,000 escalators send day and night, all year. That takes ten machines. Now we should rent: pay only for what you use! For a day, a rented one costs three times as much as our own.” \ If one of our own costs 1 a day, ten cost #blank(w: 17mm) a year. Ten rented ones: #blank(w: 17mm) \ For the dancers, renting was the better way. Why not here? #blank(w: 1fr) \ One good reason to rent all the same: #blank(w: 70mm)]
+#K(5)[“Our 3,000 escalators send day and night, all year. That takes ten machines. Now we should rent: pay only for what you use! For a day, a rented one costs three times as much as our own.” \ If one of our own costs 1 a day, ten cost #blank(w: 17mm) a year. Ten rented ones: #blank(w: 17mm) \ For the dancers, renting was the better way. Why not here? #blank(w: 1fr) \ One good reason to rent anyway: #blank(w: 70mm)]
 #K(8)[“NoSQL means no SQL. So now I can forget SQL.” \ What does the name mean today? #blank(w: 1fr) \ One reason why a firm with such a store still needs SQL: #blank(w: 60mm)]
 #grid(columns: (1fr, 84mm), column-gutter: 6mm, align: (left + top, left + top),
   {

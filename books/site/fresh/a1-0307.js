@@ -151,7 +151,7 @@
 
   // ---------- question 4: a float in the wrong trough ----------
   // The cows drink more in 30 questions, and the goats in 30. Their trough is empty for the first time on morning 3, 4 or 5, 20 questions each
-  var WRONG = ['it is right, but it speaks for one trough only', 'it lies halfway between the two troughs', 'it is too high for both troughs', 'it comes a day too late'];
+  var WRONG = ['it is right, but for one trough only', 'it lies halfway between the two troughs', 'it is too high for both troughs', 'it comes a day too late'];
   kind('A1.3.7', {
     id: 'troughs', q: 4, land: 2, form: 'Sabo', tag: 'the place of the probe', bug: true, keeps: 'one pump, two troughs', list: range(0, 60),
     make: function (r, item) {

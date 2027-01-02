@@ -58,7 +58,7 @@ A knock is over in a moment, and it has low and high pitches at once: an upright
 #grid(columns: (82mm, 1fr), column-gutter: 6mm, align: (left + horizon, left + horizon),
   ruled((1fr, 36mm, 13mm), ([the window lies on], [the black dots lie under], [sum]),
     D.example.under.enumerate().map(((i, u)) => ([columns #(i + 1) to #(i + 3)], u.map(num).join([, ]), strong(num(D.example.row.at(i))))).flatten(), row-h: 5.4mm),
-  [One row further down the picture looks the same. So every row of the map is #D.example.row.map(num).join([, ]). Then *ReLU* turns every number below 0 into 0. What is left is #D.example.after.map(num).join([, ]): here is an upright line.])
+  [One row further down, the picture looks the same. So every row of the map is #D.example.row.map(num).join([, ]). Then *ReLU* turns every number below 0 into 0. What is left is #D.example.after.map(num).join([, ]): here is an upright line.])
 In a real network nobody writes the nine numbers. They are weights, and the network learns them.
 #tint-note([Your turn])[The knock comes a little later, in column 4. Write one row of the map. #blank(w: 34mm)]
 
@@ -128,7 +128,7 @@ In a real network nobody writes the nine numbers. They are weights, and the netw
 #Q(7, parts: true)[
   Two teams look for dark spots on photos of the Sun. Team A takes one filter of 5 by 5. Team B takes one of 3 by 3, and lays a second one of 3 by 3 over the map of the first. Each filter has one bias as well.
   #part("a", m: 2)[How many numbers does each team have to learn? #h(3mm) A: #blank(w: 24mm) #h(3mm) B: #blank(w: 24mm)]
-  #part("b", m: 1)[How many dots of the photo stand behind one number of team B’s second map? #rest]
+  #part("b", m: 1)[How many dots of the photo does one number of team B’s second map depend on? #rest]
   #part("c", m: 1)[“A bigger filter sees more, so team A is better.” What do you say? #ln(1)]
 ]
 #Q(8, parts: true)[

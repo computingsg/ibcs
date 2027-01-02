@@ -58,7 +58,7 @@
 #grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + top, right + top), map(), table-of(D.patient + (size: 8)))
 
 #Q(1)[
-  #near("a", m: 2)[Find the two clusters by the homes on the map. The larger one has #tick(w: 11mm) cases: #dotted(w: 34mm)#h(1pt), and the other one has #tick(w: 11mm) cases: #dotted(w: 24mm)#h(1pt).]
+  #near("a", m: 2)[Use the homes only, and find the two clusters on the map. The larger one has #tick(w: 11mm) cases: #dotted(w: 34mm)#h(1pt), and the other one has #tick(w: 11mm) cases: #dotted(w: 24mm)#h(1pt).]
   #near("b", m: 1)[D and E are neighbours. Why are they not a cluster? #dotted()]
   #near("c", m: 1)[Two cases of one cluster live more than #D.near m apart. Which two, and why are both in it? #linebreak() #dotted()]
   #near("d", m: 1)[E works at the canteen. With places of work, the larger cluster has #tick(w: 11mm) cases. Why? #linebreak() #dotted()]

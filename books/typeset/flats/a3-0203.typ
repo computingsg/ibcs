@@ -79,8 +79,8 @@ This is how MySQL answers. If it refuses one value, the whole row stays out. Oth
 #Q(2, parts: true)[
   The gecko makes #mono("state") a #mono("VARCHAR(10)"): now everybody can type as they like. Two people type in six good copies: #typed(..D.states). You ask for all copies with the state good.
   #part("a", m: 1)[How many of the six come back? #blank(w: 14mm)]
-  #part("b", m: 1)[Nobody got a message. Which type would have refused every slip? #blank(w: 32mm)]
-  #part("c", m: 1)[Who notices a slip with that type, and why is that better? #ln(1)]
+  #part("b", m: 1)[Nobody got a message. Which type would have refused every wrong word? #blank(w: 32mm)]
+  #part("c", m: 1)[With that type, who notices a wrong word, and why is that better? #ln(1)]
 ]
 #land(2)
 #Q(3, parts: true)[
@@ -94,7 +94,7 @@ This is how MySQL answers. If it refuses one value, the whole row stays out. Oth
   #part("b", m: 1)[As dates they stand in order, and the laptop can count. From #D.days.at(0) to #D.days.at(4) it is #blank(w: 12mm) days.]
 ]
 #Q(5, parts: true)[
-  Today these four columns hold digits only. Tick a type for each that will do tomorrow as well.
+  Today these four columns hold digits only. For each, tick the type that still works tomorrow.
   #table-part("a", m: 2, ruled((21mm, 46mm, 1fr, 12mm, 16mm, 12mm), ([column], [today], [tomorrow], [INT], [CHAR(3)], [TIME]), D.digits.map(((n, t, m)) => (mono(n), t, m, ..ticks(3))).flatten(), row-h: 5mm, lefts: (0, 1, 2)))
   #part("b", m: 1)[In #mono("Copy"), #mono("card_no") is now an #mono("INT"). MySQL refuses the foreign key to #mono("Card"). Why is that good? #ln(1)]
 ]
@@ -105,7 +105,7 @@ This is how MySQL answers. If it refuses one value, the whole row stays out. Oth
   The kiosk of a swimming pool sells stickers for \$#D.prices.at(0) and a cup of ice for \$#D.prices.at(1). There are three plans for the column #mono("price"): #h(1mm) A~#mono("FLOAT") #h(2mm) B~#mono("DECIMAL(6,2)") #h(2mm) C~#mono("INT"), in cents.
   #part("a", m: 1)[One plan says that both together cost #D.nearly. Which one, and why? #ln(1)]
   #part("b", m: 1)[Which plans are exact? #h(2mm) #pick[A] #h(4mm) #pick[B] #h(4mm) #pick[C]]
-  #part("c", m: 1)[In December 2013 a city paid about 10,000 households a hundred times too much, such as 15,500 euros in place of 155. Its program had worked in cents. No type can tell cents from euros, but a name can. Name the column of plan C: #blank(w: 40mm)]
+  #part("c", m: 1)[In December 2013 a city paid about 10,000 households a hundred times too much, such as 15,500 euros in place of 155. Its program had worked in cents. No type says whether a number means cents or euros, but a name can. Name the column of plan C: #blank(w: 40mm)]
   #part("d", m: 1)[What is the highest price that plan B can hold? #blank(w: 26mm)]
 ]
 #Q(7, parts: true)[

@@ -146,7 +146,7 @@ In this month “right #E.right times in 10” is true for the sounds, and not f
     strike[One of you goes up in the daytime, greets, and asks.],
     [A letter goes out.]).enumerate().map(((i, x)) => (strong(str(i + 1)), x)).flatten()) })
   #part("a", m: 1)[Of the #E.blamed letters for a pipe, how many are stopped before somebody opens them? #blank(w: 16mm)]
-  #part("b", m: 2)[“Then nobody is to blame,” says the gecko. “It was only the machine.” Who has to answer for such a letter all the same? Name two people, and say for what. #ln(2)]
+  #part("b", m: 2)[“Then nobody is to blame,” says the gecko. “It was only the machine.” Who is still responsible for such a letter? Name two people, and say for what. #ln(2)]
   #part("c", m: 1)[You put both steps back. Which mistake of question 2 do they catch: A, B, or both? Why? #ln(1)]
 ]
 
@@ -205,7 +205,7 @@ In this month “right #E.right times in 10” is true for the sounds, and not f
     signboard))
   #part("a", m: 1)[How many times could he charge a phone instead? #rest]
   #part("b", m: 1)[A customer sees it and orders. What does she expect? What has the machine never seen? #ln(1)]
-  #part("c", m: 1)[Nobody asked the photographers for their yes, their *consent*. In Singapore the law allows this if the access to the photos was lawful (as of 2 January 2027). What could a photographer say all the same? #ln(1)]
+  #part("c", m: 1)[Nobody asked the photographers for their yes, their *consent*. In Singapore the law allows this if the access to the photos was lawful (as of 2 January 2027). What could a photographer still say against it? #ln(1)]
   #part("d", m: 1)[Find another way that costs less and is honest. #rest]
 ]
 
@@ -235,7 +235,7 @@ In this month “right #E.right times in 10” is true for the sounds, and not f
     list(
       [Bias: say who is missing in the examples, and what happens to them.],
       [*Discuss* wants both sides, then a judgement.],
-      [Ask of every case: who is missing, who sees it, who can object, who answers for it?])
+      [Ask of every case: who is missing, who sees it, who can object, who is responsible?])
     v(2.5mm)
     notice([Relak one corner], turn: -0.8deg, fill: c.tint)[
       The Auntie pins the first letter to her fridge. “In forty years,” she says, “this is the first one with a signature.”

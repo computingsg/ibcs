@@ -86,7 +86,7 @@
       text(size: 8.2pt, fill: soft-ink)[Cover the worked example first.]
       v(-1.2mm)
       grid(columns: (1fr, auto), align: (left + bottom, right + bottom), row-gutter: 2mm,
-        [(a) How few shouts for #caps(W.row, w: 4.5mm, gap: 0.2mm)?], blank(w: 20mm),
+        [(a) The fewest shouts for #caps(W.row, w: 4.5mm, gap: 0.2mm)], blank(w: 20mm),
         grid.cell(colspan: 2)[(b) Next, they copy the shape of a rope, and the judges sit far away. What can you leave out? #blank(w: 52mm)])
     })])
 
@@ -105,7 +105,7 @@
     called(big(W.call), [*#W.shouts shouts*, not #W.one_by_one]),
     { caps(W.row, w: 4.9mm, gap: 0.3mm); v(-1.2mm); [the same twelve caps] },
     grid.hline(stroke: 0.6pt + ink),
-    rule[*Round 2, the rope.* Near enough is right. In each pair, the first hand is a *step* above the *average*, and the second is the same step below it. The judges cannot see a difference of 1, so you call only steps of #D.keep or more.],
+    rule[*Round 2, the rope.* Nearly right is good enough. In each pair, the first hand is a *step* above the *average*, and the second is the same step below it. The judges cannot see a difference of 1, so you call only steps of #D.keep or more.],
     { rope(W.rope, pitch: 7.6mm, u: 1.25mm); v(-2.8mm); under(7.6mm, (W.rope.map(num), W.averages.map(a => [average #num(a)]), W.steps.map(s => [step #num(s)]))) },
     called(big(W.averages.map(str).join(" ")), [the averages], big(W.called.at(0).map(str).join(" ")), [pair #W.called.at(0).at(0), step #W.called.at(0).at(1)], [*#W.rope_shouts shouts*, not #W.rope.len()]),
     { rope(W.far, ghost: W.rope, pitch: 7.6mm, u: 1.25mm); v(-2.8mm); under(7.6mm, (W.far.map(num),)); v(-1mm); [no hand is off by more than #W.off] })
@@ -156,7 +156,7 @@
 
 #land(2)
 #Q(3, parts: true)[
-  The far team reads a digit, then a letter. So a count stops at #D.q3.most, and a longer run needs more calls.
+  The far team hears a digit, then a letter. So a count stops at #D.q3.most, and a longer run needs more calls.
   #block(width: 100%, above: 0.6em, below: 0.2em, breakable: false, {
     set text(size: 9.4pt)
     ruled((52mm,) + (1fr,) * D.q3.lengths.len(), ([white caps in one run], ..D.q3.lengths.map(n => [#n])), (
@@ -238,7 +238,7 @@
   {
     sec([Down the chute], [ideas to throw away])
     text(size: 8.6pt, fill: soft-ink)[Each sounds right and is wrong. Write a true one under it.]
-    chute([The smallest file is always the best one.], [A JPEG saved as a PNG gets its detail back.], [If a copy looks sharp, nothing was lost.])
+    chute([The smallest file is always the best one.], [A JPEG saved as a PNG gets its detail back.], [Lossless is always the better choice.])
     sec([Double confirm], [before you move on])
     can-table(inset-y: 2.4pt, widths: (1fr, 11.5mm, 11.5mm, 18.5mm))
   },

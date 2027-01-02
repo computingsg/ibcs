@@ -172,7 +172,7 @@
       [#R.at(3).at], [#R.at(3).who asks for two, and gets them.], [], []), row-h: 5.4mm, lefts: (1,))
   })
   #part("b", m: 1)[At #D.morning.last.at, #D.morning.last.who asks for three. The desk says #blank(w: 12mm), and #D.morning.last.who gets this many: #blank(w: 10mm).]
-  #part("c", m: 1)[Let the cupboard be main memory. Why may an app not just take some that looks free? #ln(1)]
+  #part("c", m: 1)[The same in a computer: why may an app not just take a part of main memory that looks free? #ln(1)]
 ]
 
 #land(2)
@@ -187,7 +187,7 @@
       [#X.at(2).askers team, #X.at(2).kinds kinds of things], [], [],
       [#X.at(3).askers apps, #X.at(3).kinds kinds of devices], [], []), row-h: 5.6mm)
   })
-  #part("b", m: 1)[In one row, the desk costs more lessons than it saves. Why there? #ln(1)]
+  #part("b", m: 1)[In one row, there are more lessons with the desk than without it. Why? #ln(1)]
 ]
 #Q(4, parts: true)[
   A, B and C want the same thing: A for four minutes, B for three, C for two. Three ways to share it:
@@ -208,7 +208,7 @@
     ruled((1fr, 18mm, 34mm), ([what somebody says], [the desk], [operating system]), (
       [It may say no.], ..ticks(2),
       [A team or a program can take things without asking it.], ..ticks(2),
-      [It cannot work without using what it shares out.], ..ticks(2),
+      [It needs some of what it shares out for its own work.], ..ticks(2),
       [When it stops, nobody can go on with anything.], ..ticks(2)), row-h: 5.4mm)
   })
 ]
@@ -217,7 +217,7 @@
 #Q(6, parts: true)[
   A games console of #D.console.old has no operating system. The game works the hardware itself.
   #part("a", m: 2)[Why was that good enough? Use the two jobs of an operating system. \ It ran one game at a time, so there was nothing to #blank(w: 30mm). \ Every console had the same parts, so there were no differences to #blank(w: 30mm).]
-  #part("b", m: 2)[A console of #D.console.new has #D.console.memory GB of main memory, but its games were reported to get only #D.console.games GB. What takes the rest, and what does the player gain from it? #ln(1)]
+  #part("b", m: 2)[A console of #D.console.new has #D.console.memory GB of main memory, but its games were reported to be sure of only #D.console.games~GB. What takes the rest, and what does the player gain from it? #ln(1)]
 ]
 #Q(7, parts: true)[
   A new app on a phone wants to use the camera for the first time.

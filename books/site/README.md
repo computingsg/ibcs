@@ -153,7 +153,9 @@ questions it has (`of`). `FRESH.make(code, id, n)` makes question `n` of a kind:
   with a line break between them. A `row` block draws its
   `cells` in boxes: `what` is `doors`, `items` (a list with the index under each item, in narrower boxes when it
   has more than 18 items), `chars` (a string on a ruler: one character in each box, a grey
-  box for a space, and the position under each box) or `letters` (the same with no positions).
+  box for a space, and the position under each box), `letters` (the same with no positions) or `hours` (24 whole
+  numbers below 100, one for each hour of a day: each with a bar and its hour under it, where `top` is the number of
+  the highest bar, so that several rows have one scale).
 - A `chart` block draws one to three flowcharts side by side: `charts` is a list of `{ d, cap, numbers }`.
   `cap` names the chart (each needs a name when two or three stand together), and `numbers: false` leaves
   the numbers off its boxes. `d` is the chart as data, in the form that `typeset/flowchart.typ` draws for the

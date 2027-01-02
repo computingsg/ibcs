@@ -63,7 +63,7 @@
 #grid(columns: (1fr, 1fr, 1fr), column-gutter: 4mm,
   ..(
     ([Client and server are roles.], [One computer can ask here and answer there.]),
-    ([One giver is easy to find,], [and easy to overrun. Everybody asks at the same place.]),
+    ([One giver is easy to find,], [and easy to overload. Everybody asks at the same place.]),
     ([With peers,], [more takers soon mean more givers.]),
   ).map(((a, b)) => block(width: 100%, height: 13.4mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.1pt); #set par(leading: 0.5em); *#a* #b]))
 
@@ -81,7 +81,7 @@
   #part("b", m: 1)[From 100 to 1,000 sheets is ten times as many. What does that do to the time in each way? #ln(1)]
 ]
 #Q(2, parts: true)[
-  Everybody who has a sheet writes, for five rounds. One clue says “Look behind box #D.q2.clue.” In round~#D.q2.round, one player slips and writes #D.q2.slip on one copy. After that, everybody copies what stands on their own sheet.
+  Everybody who has a sheet writes, for five rounds. One clue says “Look behind box #D.q2.clue.” In round~#D.q2.round, one player slips and writes #D.q2.slip on one copy. After that, everybody copies their own sheet.
   #part("a", m: 1)[How many sheets say #D.q2.slip? After round 2: #blank(w: 11mm) #h(1fr) round 3: #blank(w: 11mm) #h(1fr) round 4: #blank(w: 11mm) #h(1fr) round 5: #blank(w: 11mm)]
   #part("b", m: 2)[A player finds the #D.q2.slip on their own sheet, and nobody remembers who copied from whom, or when. How many of the other 30 players must show their sheets, and why? \
     If only the organizer had written, and had slipped once: #ln(1) Now: #ln(1)]
@@ -95,10 +95,10 @@
   ], strips-pic)
   #part("a", m: 1)[The organizer copies every strip for every player. That takes #blank(w: 12mm) minutes.]
   #part("b", m: 1)[The organizer copies only one strip for each player, a different one for each. Then the players copy for each other, all at the same time: in half a minute, each of them gives one strip and gets one. That takes #blank(w: 12mm) minutes in all.]
-  #part("c", m: 1)[Player 3 goes home before they start to copy. What do the others miss, and who can help? #ln(1)]
+  #part("c", m: 1)[Player 3 goes home before they start to copy. What is missing now, and who can help? #ln(1)]
 ]
 #Q(4)[
-  Where does the club stop being like a network? Tick all that fit.
+  Where is each sentence true? Tick all that fit.
   #block(width: 100%, above: 0.6em, below: 0.2em, breakable: false, {
     set text(size: 9.4pt)
     ruled((1fr, 24mm, 24mm), ([what somebody says], [the club], [a network]), (
@@ -112,7 +112,7 @@
 #land(3)
 #Q(5, parts: true)[
   A publishing house has #D.q5.computers computers and a #D.q5.speed Mbps line to the internet. Today each computer needs an update of #D.q5.megabytes MB. How much comes over the line? (1 MB is 8 megabits, 1 GB is 1,000 MB.)
-  #part("a", m: 2)[Each computer fetches it from its maker's server: #blank(w: 14mm) GB, in at least #blank(w: 14mm) minutes.]
+  #part("a", m: 2)[Each computer fetches it from the maker's server: #blank(w: 14mm) GB, in at least #blank(w: 14mm) minutes.]
   #part("b", m: 1)[One computer fetches it, and the others take it from each other: #blank(w: 14mm) GB.]
   #part("c", m: 1)[Which part of the network has more to do in (b) than in (a), and why? #ln(1)]
 ]
@@ -124,13 +124,13 @@
       [sheets of music, which never change], ..ticks(2), [],
       [who has voted, at 50 polling places], ..ticks(2), [],
       [which train may enter a single track], ..ticks(2), [],
-      [supper places, to which 30 friends add], ..ticks(2), []), row-h: 9.4mm)
+      [supper places, added by 30 friends], ..ticks(2), []), row-h: 9.4mm)
   })
 ]
 #Q(7, parts: true)[
-  In a call app, the voice goes straight from phone to phone. Its firm still runs servers.
+  In a call app, the voice mostly goes straight from phone to phone. Its firm still runs servers.
   #part("a", m: 1)[Why must your phone ask a server first, before it can reach a friend's phone? #ln(1)]
-  #part("b", m: 1)[Some firewalls let in nothing that was not asked for. How can the voice still arrive? #ln(1)]
+  #part("b", m: 1)[Some firewalls let in only what was asked for. How can the voice still arrive? #ln(1)]
   #part("c", m: 1)[Most calls do go straight. What does the firm save? #ln(1)]
 ]
 

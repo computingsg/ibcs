@@ -116,7 +116,7 @@ This is the court after the first whistle. Cover the table below, and say its fo
     [the champion], [#D.flags ÷ #D.pace = #D.worked.flags.champion], [#D.boxes ÷ #D.pace = #(D.boxes / D.pace), so *#D.worked.tower.champion*],
     [the forty], [#D.flags ÷ #D.children = *#D.worked.flags.forty*], [#D.worked.tower.forty, because only one box goes up at each whistle])
 }
-The teams are the same in both jobs. A flag does not wait for any other flag, so forty pairs of hands work at once. A box waits for the box under it, so one child works and #(D.children - 1) stand by. A computer has both teams:
+The teams are the same in both jobs. A flag does not wait for any other flag, so all forty children work at once. A box waits for the box under it, so one child works and #(D.children - 1) wait. A computer has both teams:
 #v(-0.4mm)
 #{
   set text(size: 9.5pt)
@@ -135,7 +135,7 @@ The teams are the same in both jobs. A flag does not wait for any other flag, so
 #grid(columns: (1fr, 1fr, 1fr), column-gutter: 4mm,
   ..(
     ([A GPU], [has thousands of small, simple cores. They do the same calculation on many items at the same time.]),
-    ([It suits], [jobs in which no item waits for another: *graphics rendering*, *machine learning*, *simulation*.]),
+    ([It suits], [jobs in which no item waits for another: *graphics rendering* (drawing each frame), *machine learning*, *simulation*.]),
     ([It does not suit], [a chain. When each step needs the one before, most of its cores wait, and a CPU core is faster.]),
   ).map(((a, b)) => block(width: 100%, height: 19.6mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.2pt); #set par(leading: 0.5em); *#a* #b]))
 
@@ -195,7 +195,7 @@ The teams are the same in both jobs. A flag does not wait for any other flag, so
 
 #page-end()
 #Q(5, parts: true)[
-  The game masters zhng the court into the screen of a game. It has about #D.screen.million million pixels, and the colour of each one is worked out #D.screen.per_second times a second. One child works out one colour in a second.
+  The game masters turn the court into the screen of a game. It has about #D.screen.million million pixels, and the colour of each one is worked out #D.screen.per_second times a second. One child works out one colour in a second.
   #part("a", m: 1)[Each second, #blank(w: 12mm) million colours are worked out. The court needs #blank(w: 12mm) million children.]
   #part("b", m: 1)[Singapore has about #D.screen.people_million million people. The court needs every one of them #blank(w: 11mm) times over.]
   #part("c", m: 1)[A GPU does it with #th(D.screen.cores) cores. So one small core works out #blank(w: 17mm) colours in a second.]
@@ -217,7 +217,7 @@ The teams are the same in both jobs. A flag does not wait for any other flag, so
 ]
 #Q(7, parts: true)[
   #grid(columns: (1fr, auto), column-gutter: 6mm, align: (left + top, right + top),
-    [A simulation forecasts a flash flood on a map of #th(D.flood.squares) squares. From the water in a square and in the four beside it, it works out the water there one minute later. When every square is done, it starts again from the new map.],
+    [A simulation forecasts a flash flood on a map of #th(D.flood.squares) squares. From the water in a square and in the four beside it, the program works out the water there one minute later. When every square is done, it starts again from the new map.],
     map-square)
   #part("a", m: 1)[Why can the squares of one minute be shared out among thousands of cores? #ln(1)]
   #part("b", m: 1)[However many cores there are, a forecast for one hour takes at least #blank(w: 11mm) rounds. Why? #ln(1)]
@@ -232,7 +232,7 @@ The teams are the same in both jobs. A flag does not wait for any other flag, so
 
 #page-end()
 #sec([Knock next door], [other points of view], note: [The same chip looks different from each flat. Knock on at least one door.])
-#K(4)[In a video call, you blur the room behind you. For every frame, the laptop must decide which pixels are you, and blur the rest. On a slow laptop, one such app decides more roughly, and your hair melts into the wall. Why does the app not just take longer over each frame?][#ln(2)]
+#K(4)[In a video call, you blur the room behind you. For every frame, the laptop must decide which pixels are you, and blur the rest. On a slow laptop, one such app decides less exactly, and some of your hair is blurred too. Why does the app not just take longer over each frame?][#ln(2)]
 #K(6)[In 2021, graphics cards ran short. Miners of digital coins and resellers with bots bought them as soon as they were on sale. One online shop then sold its cards by lottery. For each way of selling, name somebody who gains and somebody who loses.][#said([to the fastest click]) #said([by lottery, one card for each person])]
 
 #v(3.5mm)
@@ -246,7 +246,7 @@ The teams are the same in both jobs. A flag does not wait for any other flag, so
   },
   {
     sec([Letterbox], [mail from other flats])
-    M("A1.1.1")[In a football game, which one decides that it is a goal: the CPU, or its #box[co-processor], the GPU? Which one draws the net? \ goal #blank(w: 15mm) #h(1fr) net #blank(w: 15mm) #h(1fr)]
+    M("A1.1.1")[In a football video game, which one decides that it is a goal: the CPU, or its #box[co-processor], the GPU? Which one draws the net? \ goal #blank(w: 15mm) #h(1fr) net #blank(w: 15mm) #h(1fr)]
     M("B2.3.3")[Two loops run through every place #k("i") of an array. Loop 1 does #k("new[i] = old[i] + 20"). Loop 2 does #k("row[i] = row[i - 1] * 2"). \ The loop that a GPU can share out: #blank(w: 11mm) \ Copy what makes the other loop wait: \ #blank(w: 34mm)]
     v(1.5mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),

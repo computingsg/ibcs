@@ -100,7 +100,7 @@ On Thursday the files move to the new disk. That changes the friend’s page, an
   #part("b", m: 1)[Lay the organizer’s page at the top and the friend’s at the bottom. As a rule, a change on one page also means work on the pages #blank(w: 20mm) it, and no work on the pages #blank(w: 20mm) it.]
 ]
 #Q(4, parts: true)[
-  The friend writes #mono("owner INT NOT NULL UNIQUE"). #mono("UNIQUE") means: no value twice in this column. It is well meant: no copy shall have two owners.
+  The friend writes #mono("owner INT NOT NULL UNIQUE"). #mono("UNIQUE") means: no value twice in this column. The friend wants to help: no copy may have two owners.
   #part("a", m: 1)[The Uncle in Blk 21 is number 1 and has the copies 101, 102 and 104. You type them in this order. Which of them does the laptop take? #blank(w: 30mm)]
   #part("b", m: 1)[Which sign on the organizer’s page does this word break, and what does the sign say? #ln(1)]
   #part("c", m: 1)[What on your page already takes care that a copy has one owner only? #ln(1)]
@@ -108,7 +108,7 @@ On Thursday the files move to the new disk. That changes the friend’s page, an
 
 #page-end()
 #Q(5, parts: true)[
-  People send in photos of the real things, such as the myna with its chip. The friend has already made a table for them, and nobody else knows about it.
+  People send in photos of the real things, such as a house gecko. The friend has already made a table for them, and nobody else knows about it.
   #grid(columns: (69mm, 1fr), column-gutter: 3.5mm,
     box(stroke: 0.8pt + ink, inset: (x: 5pt, y: 6pt), radius: 1.5pt, width: 100%)[
       #set text(size: 8.7pt)
@@ -118,7 +118,7 @@ On Thursday the files move to the new disk. That changes the friend’s page, an
         text(fill: soft-ink, size: 8pt, str(i + 1)),
         [#if l.code != "" { mono(l.code) }#if l.code != "" and l.says != "" [, ]#said(l.says)])).flatten())],
     [#part("a", m: 1)[Write #mono(D.note.name) as on your page, with its keys. #ln(1)]
-     #part("b", m: 1)[Photos per card: #blank(w: 11mm) Cards per photo: #blank(w: 11mm)]
+     #part("b", m: 1)[Photos per card: #h(2mm) #pick[one] #h(4mm) #pick[many] \ Cards per photo: #h(1.6mm) #pick[one] #h(4mm) #pick[many]]
     ])
   #v(-2.8mm)
   #part("c", m: 1)[Which two lines of the note never show on the other two pages? #blank(w: 10mm) and #blank(w: 10mm)]
@@ -131,7 +131,7 @@ On Thursday the files move to the new disk. That changes the friend’s page, an
   #part("b", m: 1)[Which two of the five belong to the physical schema? What do they have in common? #ln(1)]
 ]
 #Q(7, parts: true)[
-  A museum has the same two tables, #mono("Picture") and #mono("Loan"), in three places: on a laptop, on a big computer with an index on #mono("title"), and on a handheld with the pictures of one hall only.
+  A museum has the same two tables, #mono("Picture") and #mono("Loan"), in three places: on a laptop, on a big computer with an index on #mono("title"), and on a tablet with the pictures of one hall only.
   #part("a", m: 2)[How many schemas are there? #h(1mm) conceptual: #blank(w: 12mm) #h(1mm) logical: #blank(w: 12mm) #h(1mm) physical: #blank(w: 12mm)]
   #part("b", m: 2)[“Three places, so every decision is made three times.” The museum wants a column for the width of the frame. What is decided once, and what is done three times? \
     once: #blank(w: 60mm) #h(1fr) three times: #blank(w: 60mm)]
@@ -139,7 +139,7 @@ On Thursday the files move to the new disk. That changes the friend’s page, an
 
 #land(4)
 #Q(8, parts: true)[
-  A centre puts light rings with numbers on the legs of shorebirds. People report where they see one. Each report is about one bird, and about one bird many reports can come in.
+  A centre puts small rings with numbers on the legs of shorebirds. People report where they see such a bird. Each report is about one bird, and one bird can have many reports.
   #part("a", m: 2)[Describe the conceptual schema of this centre. #lines(1, gap: 6.4mm)]
   #part("b", m: 3)[Construct the logical schema: two tables with their keys, each with three columns or more. #lines(2, gap: 6.4mm)]
   #part("c", m: 3)[All reports from before 2000 move to a slower and cheaper disk. Explain which of the three schemas changes, and why the programs of the centre need no change. #lines(3, gap: 6.4mm)]
@@ -148,7 +148,7 @@ On Thursday the files move to the new disk. That changes the friend’s page, an
 #page-end()
 #sec([Knock next door], [other points of view], note: [The same plan looks different from each flat. Knock on at least one door.])
 #K(1)[In April 2018 a British bank moved its 5.2 million customers to new machines in one weekend. Every balance arrived, to the penny, but branches, telephone and app failed at once. The machines stood in two data centres. They had been set up in different ways, and only one of them had been tested. \
-  On which of the three pages would this mistake have stood? #blank(w: 40mm) \
+  On which of the three pages would you look for this mistake? #blank(w: 40mm) \
   Why could nobody find it in the logical schema? #blank(w: 76mm) \
   “We have compared every balance.” What did this test leave out? #ln(1)]
 #K(9)[The organizer’s drawing says: every copy has one owner. In an old list, copy 105 stands twice, once with Kakak and once with Auntie. \
@@ -165,7 +165,7 @@ On Thursday the files move to the new disk. That changes the friend’s page, an
   },
   {
     sec([Letterbox], [mail from other flats])
-    M("B1.1.2")[The organizer’s page leaves out the columns, and yours leaves out the types. Which of the four big ideas is this? #blank(w: 26mm) What do you win by it? #ln(1)]
+    M("B1.1.2")[The organizer’s page leaves out the columns, and yours leaves out the types. Which of the four big ideas is this? #blank(w: 26mm) \ How does this help you? #ln(1)]
     M("A1.3.1")[Your program opens #mono("cards.db") by its name, and never asks where on the disk it lies. Who knows that? #blank(w: 34mm)]
     v(1.5mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
@@ -178,7 +178,7 @@ On Thursday the files move to the new disk. That changes the friend’s page, an
   {
     sec([Lobang], [exam tips])
     [- “Describe a schema”: say what stands in it, and then one thing that does not.
-     - A logical schema without marked keys is only half of it.
+     - A logical schema without its keys is only half done.
      - “Explain which schema changes”: say what changes in it, and why the other two can stay.]
   },
   {

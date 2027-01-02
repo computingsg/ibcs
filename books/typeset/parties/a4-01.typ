@@ -78,7 +78,7 @@
   Ah Gong does not want to type. So the camera must read the board, and a second network has to name its pieces: 14 kinds, carved in wood. Tick, and give the reason.
   #block(above: 0.5em, below: 0.3em, width: 100%, pad(left: 6mm, table(columns: (72mm, 11mm, 14mm, 1fr), rows: (auto,) + (9.2mm,) * 4, align: (x, y) => (if x in (1, 2) { center } else { left }) + horizon, inset: (x: 4pt, y: 2pt), stroke: grey-lines,
     ..thead([is this possible?], [can], [cannot], [because]),
-    ..([let a network learn from photos without names which heap is the general], [learn the names on a rented GPU, and name the pieces on the phone], [play in the park, where the phone has no line to the outside], [take a network with four times as many sums in each look, and still move in time]).map(x => ({ set par(leading: 0.46em); text(size: 9.8pt, x) }, tick-box, tick-box, [])).flatten())))
+    ..([learn from photos without names, and say which heap is the general], [learn the names on a rented GPU, and name the pieces on the phone], [play in the park, where the phone has no internet], [take a network with four times as many sums in each look, and still move in time]).map(x => ({ set par(leading: 0.46em); text(size: 9.8pt, x) }, tick-box, tick-box, [])).flatten())))
 ]
 
 #Q(3)[
@@ -106,14 +106,14 @@
 #Q(5)[
   This one is real. In 2017, a program learned Western chess from the rules alone, in nine hours and 44 million games against itself. 5,000 chips played these games, and 64 chips used them to change the network. Each move took 800 looks. Later, it played a match on just 4 chips.
   #near("a", m: 2)[Which kind of learning was it? Which chips did the training, and which did inference? #linebreak() #dotted(h: 6.6mm)]
-  #near("b", m: 1)[Why did the playing need so many more chips than the changing? #linebreak() #dotted(h: 6.6mm)]
+  #near("b", m: 1)[Why did the playing need so many more chips than changing the network? #linebreak() #dotted(h: 6.6mm)]
   #near("c", m: 1)[Why were 4 chips enough in the match? #dotted()]
 ]
 
 #Q(6)[
   A firm builds a table that plays Chinese chess, with a camera and a small screen. 80 community clubs want one each. In many of them, the Wi-Fi does not reach the corner where people play.
   #near("a", m: 2)[*Outline* how transfer learning saves the firm work when the table has to name the pieces. #lines(2, gap: 6.8mm)]
-  #near("b", m: 2)[*Suggest* hardware for the decisions in the table. Justify it with a fact from the case. #lines(2, gap: 6.8mm)]
+  #near("b", m: 2)[*Suggest* hardware for choosing the moves. Justify it with a fact from the case. #lines(2, gap: 6.8mm)]
   #near("c", m: 4)[At night, each table could go on learning from the games of the day. *Discuss* this idea. #lines(5, gap: 6.8mm)]
 ]
 
@@ -136,7 +136,7 @@
       + Learners add up their boxes before any marking.
       + Somebody who plays Chinese chess can show the four first moves. Nobody needs the rules.
     ],
-    kp([For real], [question 5])[The program is AlphaZero. It learned Western chess, Japanese chess (shogi) and Go in the same way. Its chips were TPUs: 5,000 of the first kind, 64 of the second. What we call a look, the paper calls a simulation.],
+    kp([For real], [question 5])[The program is AlphaZero. It learned Western chess, Japanese chess (shogi) and Go in the same way. Its chips were TPUs: 5,000 of the first kind, 64 of the second. The later paper in _Science_ (2018) says 16 in place of 64, and the answers stay the same. What we call a look, the paper calls a simulation.],
     kp([New here], [Q1])[Some learners count how often a first move was played, and leave out who won. Ask them to write +1 and −1 beside each game, and then to add up.]),
   foot: block(width: 100%, above: 0pt, { set par(leading: 0.42em); text(size: 7.8pt, fill: soft-ink)[*Sources for the facts.* #P.facts.map(x => x.source).dedup().join([ #h(2pt)·#h(2pt) ])] }),
 )

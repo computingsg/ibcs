@@ -86,7 +86,7 @@
 #title-block()
 #v(1.6mm)
 #grid(columns: (1fr, 42mm), column-gutter: 5mm, align: (left + horizon, left + horizon),
-  [*Gecko Goes Up came out in 1989, and now it is back, as an app.* Its makers did not write it anew. The app holds a copy of the cartridge and an *emulator*: a program that takes the old instructions, one by one, and does what the old processor did. The questions come from Levels 1 to 4.],
+  [*Gecko Goes Up came out in 1989, and now it is back, as an app.* Its makers did not write it again. The app holds a copy of the cartridge and an *emulator*: a program that takes the old instructions, one by one, and does what the old processor did. The questions come from Levels 1 to 4.],
   notice([On the box, 1989], turn: -1deg)[#D.rooms rooms! No saving. \ Dinner must wait.])
 #v(0.4mm)
 #scene
@@ -133,7 +133,7 @@
 
 #v(-0.8mm)
 #Q(4)[
-  The box says “No saving”. The app can save, even in mid jump: it copies the handheld into a file.
+  The box says “No saving”. The app can save, even during a jump: it copies the handheld into a file.
   #near("a", m: 3)[What must go into this file, so that the gecko lands where it should? Tick, and give the reason.]
   #v(0.5mm)
   #pad(left: 6mm, table(columns: (60mm, 14mm, 17mm, 1fr), rows: (auto,) + (6.5mm,) * 3, align: (x, y) => (if x in (1, 2) { center } else { left }) + horizon, inset: (x: 4pt, y: 2pt), stroke: grey-lines,
@@ -148,18 +148,18 @@
 
 #v(-0.8mm)
 #Q(5, parts: false)[
-  In mid jump, the phone rings: dinner. After the meal, the gecko is still in the air, at the same dot. *Explain* how the operating system of the phone makes this possible.
+  During a jump, the phone rings: dinner. After the meal, the gecko is still in the air, at the same dot. *Explain* how the operating system of the phone makes this possible.
   #lines(4, gap: 6.3mm)
 ]
 
 #v(-0.8mm)
 #Q(6)[
-  The game runs well, but the phone grows warm in the hand. Two ideas give its CPU less to do.
+  The game runs well, but the phone gets warm in the hand. Two ideas give its CPU less to do.
   #near("a", m: 2)[*The first idea.* Until now, an old instruction takes #D.each instructions of the phone every time. Translating it when it first comes takes #num(D.translate). The result is kept, and each run of it takes #D.again.]
   #v(0.5mm)
   #pad(left: 6mm, table(columns: (1fr, 42mm, 42mm), rows: (auto,) + (6.8mm,) * 2, align: (x, y) => (if x == 0 { left } else { center }) + horizon, inset: (x: 4pt, y: 1.6pt), stroke: grey-lines,
     ..thead([instructions of the phone for an old one that comes], [#if D.runs.at(0) == 1 [once]], [#num(D.runs.at(1)) times]),
-    [worked out anew every time], count-box(w: 20mm, h: 5.4mm), count-box(w: 20mm, h: 5.4mm),
+    [worked out again every time], count-box(w: 20mm, h: 5.4mm), count-box(w: 20mm, h: 5.4mm),
     [translated once, then kept], count-box(w: 20mm, h: 5.4mm), count-box(w: 20mm, h: 5.4mm)))
   #v(-0.4mm)
   #near("b", m: 1)[Translating is less work if the old instruction comes at least #count(12mm) times.]

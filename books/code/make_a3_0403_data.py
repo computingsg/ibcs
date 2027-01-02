@@ -56,7 +56,7 @@ WORDS = [('Classification', 'puts each new row into a known class.'), ('Clusteri
          ('Association rules', 'say what comes together.'), ('Sequential patterns', 'say what comes after what.'), ('Anomaly detection', 'finds the row that does not fit.')]
 JOBS = [('A machine has seen 10,000 bank notes, each marked real or false. Is a new note real?', 'clustering'),
         ('How much lemonade does a fair sell at 31 degrees?', 'regression'),
-        ('One of 3,000 escalators has behaved unlike itself since Monday. Which one?', 'anomaly detection'),
+        ('One of 3,000 escalators has not behaved as usual since Monday. Which one?', 'anomaly detection'),
         ('What else do people buy with a tin of paint?', 'classification'),
         ('What do learners of an online course do, one thing after another, in the weeks before they give up?', 'sequential patterns'),
         ('A radio station wonders if there are kinds of listeners that nobody has named yet.', 'regression')]

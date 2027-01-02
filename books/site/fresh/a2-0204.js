@@ -142,7 +142,7 @@
       return {
         spec: { address: net + host, prefix: p },
         stem: [
-          P(at + ' has the address `' + net + host + '/' + p + '`. Here is its last number in eight bits. The line stands behind the last bit of the prefix.'),
+          P(at + ' has the address `' + net + host + '/' + p + '`. Here is its last number in eight bits. The line comes after the last bit of the prefix.'),
           pic({ p: 'bits', n: 8, prefix: p - 24, cap: 'The last number of the address', rows: [{ value: host }] })
         ],
         parts: [

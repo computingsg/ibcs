@@ -112,8 +112,8 @@
   #near("a", m: 1)[How many drawers is that? #tick() #h(4mm) And with ten colours as well? #tick()]
   #near("b", m: 1)[Put all ten known buttons in. At least #tick() drawers of the larger cabinet hold none of them.]
   #near("c", m: 1)[To be as full of known buttons as the smaller one, the larger cabinet needs #tick() of them.]
-  #near("d", m: 1)[Which column of the smaller cabinet can the program do without, and why? #linebreak() #dotted()]
-  #near("e", m: 1)[“Then the cabinet can do without it, too.” Why does the tailor say no? #linebreak() #dotted()]
+  #near("d", m: 1)[Which column of the smaller cabinet is of least use to the program, and why? #linebreak() #dotted()]
+  #near("e", m: 1)[“Then the cabinet can do without it.” Why does the tailor say no? #linebreak() #dotted()]
 ]
 
 #Q(5)[

@@ -966,6 +966,12 @@
           "if after is not None:",
           "if after!=None:",
           "if after:",
+          "if not after is None:",
+          "if not(after is None):",
+          "if not(after==None):",
+          "elif after is not None:",
+          "elif after!=None:",
+          "elif after:",
           "if node.next is not None:",
           "if node.next!=None:",
           "if node.next:",
@@ -976,7 +982,13 @@
           "if(after!=null)",
           "if(null!=after){",
           "if(node.next!=null){",
-          "if(node.next!=null)"
+          "if(node.next!=null)",
+          "if(!(after==null)){",
+          "if(!(after==null))",
+          "else if(after!=null){",
+          "else if(after!=null)",
+          "}else if(after!=null){",
+          "}else if(after!=null)"
          ],
          "d": "Python: else: · Java: else {",
          "code": true,
@@ -1007,7 +1019,7 @@
           }
          ],
          "w": "wide",
-         "in": "pppppppjjjjjjjj",
+         "in": "pppppppppppppjjjjjjjjjjjjjj",
          "prog": "mend"
         },
         {
@@ -2922,7 +2934,8 @@
          "l": "line 4",
          "a": [
           "here!=null",
-          "null!=here"
+          "null!=here",
+          "!(here==null)"
          ],
          "d": "here != null",
          "code": true,
@@ -2973,7 +2986,10 @@
           "data.equals(here.data)",
           "here.data.equals(data)==true",
           "here.data.compareTo(data)==0",
-          "Objects.equals(here.data,data)"
+          "data.compareTo(here.data)==0",
+          "Objects.equals(here.data,data)",
+          "Objects.equals(data,here.data)",
+          "here.data.contentEquals(data)"
          ],
          "d": "here.data.equals(data)",
          "code": true,

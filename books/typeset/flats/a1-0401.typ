@@ -228,7 +228,7 @@
   Three potatoes again. Three things are wrong. *1* A gecko has left a present on line 5 of the book, and nobody can read the line. *2* The court has no spoons. *3* Line 2 says “with your hand”, and its author meant “with the spoon”.
   #beside(ruled((17mm,) + (12mm,) * 3, ([fault], [1], [2], [3]), ([way A], [], [], [], [way B], [], [], []), row-h: 6mm), gap: 6mm, {
     part("a", m: 3)[When does each fault show? Write *D*: the day before, *L*: on the day, when the game comes to that line, or *N*: not at all.]
-    part("b", m: 1)[In way A, fault 1 stops the game after #blank(w: 10mm) cells.]
+    part("b", m: 1)[In way A, the game comes to line 5 after #blank(w: 10mm) cells.]
   })
   #part("c", m: 2)[The translator has no question about the page. What does the committee know now, and what does it not know? #lines(2, gap: 7.2mm)]
 ]
@@ -240,7 +240,7 @@
   #block(width: 100%, above: 0.6em, below: 0.3em, ruled((1fr, 52mm, 52mm), ([all cells], [the week: #D.q4.tries tries], [Saturday: #D.q4.teams teams]), ([way A], [], [], [way B, with the whole book], [], []), row-h: 5.9mm))
   #part("a", m: 2)[Fill in the table: one mark for each column.]
   #part("b", m: 1)[In the week, the translator has a better idea. Now a try takes only #D.q4.one cells in all. What is still written before a try? \ #blank(w: 110mm)]
-  #part("c", m: 2)[For a year, a group of programmers changes its program many times a day. Then the program is sold. Which way suits the year, and which one the shop? Give a reason for each. #lines(2, gap: 7.4mm)]
+  #part("c", m: 2)[For a year, a group of programmers changes its program many times a day. Then a shop sells it. Which way suits the year, and which one the shop? Give a reason for each. #lines(2, gap: 7.4mm)]
 ]
 #Q(5, parts: true)[
   Way C waits until a line comes for the second time. Why not write it down the first time? Count only the cells for saying and writing.
@@ -260,7 +260,7 @@
     [“No voice left. For every team I said the same three lines ten times.”], [],
     [“Two slow rounds. Then the players read, and I had almost nothing more to do.”], []), row-h: 5.9mm))
   #part("a", m: 2)[Write the letter of the way beside each message.]
-  #part("b", m: 2)[You drag a map on a web page. First it moves in jerks, and a moment later smoothly, though nothing new has been loaded. Which of the four ways is this, and what has happened? #lines(2, gap: 7.4mm)]
+  #part("b", m: 2)[You drag a map on a web page. First it moves in small jumps, and a moment later smoothly, though nothing new has been loaded. Which of the four ways is this, and what has happened? #lines(2, gap: 7.4mm)]
 ]
 
 #page-end()
@@ -273,7 +273,7 @@
     badge("R"), [the drawings of way D, and the key in English], tick-box, [],
     badge("S"), [the drawings of way D, and a key in Japanese], tick-box, []).enumerate().map(((i, x)) => if calc.rem(i, 4) == 1 { align(left, x) } else { x }), row-h: 5.9mm))
   #part("a", m: 2)[Tick the packs with which Osaka can play.]
-  #part("b", m: 2)[A laptop is sent four programs. Which one is each pack like? Write 1 to 4 in the last column.
+  #part("b", m: 2)[A laptop gets four programs. Which one is each pack like? Write 1 to 4 in the last column.
     #block(above: 0.5em, below: 0pt, grid(columns: (auto, 1fr), column-gutter: 2.5mm, row-gutter: 1.9mm,
       [*1*], [source code, and an interpreter for laptops], [*2*], [machine code for the processor of a phone],
       [*3*], [bytecode, and a virtual machine for laptops], [*4*], [bytecode, and a virtual machine for phones]))]
@@ -301,7 +301,7 @@
 
 #page-end()
 #Q(10, parts: true)[
-  A program against nerves before an exam, in two versions. Each has one mistake, in line 3.
+  A program that calms you before an exam, in two versions. Each has one mistake, in line 3.
   #block(width: 100%, above: 0.6em, below: 0.4em, grid(columns: (53mm, 53mm, 1fr), column-gutter: 4mm, align: left + top,
     ..D.q10.enumerate().map(((i, v)) => listing(v, title: [version #(i + 1)], mark: (3,))),
     { part("a", m: 1)[Until it stops, version 1 prints #blank(w: 9mm) lines, and version 2 prints #blank(w: 9mm).] }))

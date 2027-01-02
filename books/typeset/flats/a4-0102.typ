@@ -156,7 +156,7 @@
     set text(size: 9.1pt)
     set par(leading: 0.52em)
     list([“Use a GPU” is half an answer. Which fact asks for it?],
-      [Name the stage. The machine that learns seldom decides.],
+      [Name the stage. Learning and deciding can use two machines.],
       [“Faster” is a reason only when somebody waits.])
   },
   {

@@ -145,7 +145,7 @@ The chairs are an *array*. Way 2 is a *linked list* of *nodes*: objects with `wh
 #page-end()
 #Q(3, parts: true)[
   #grid(columns: (1fr, 86mm), column-gutter: 7mm, align: (left + top, left + top),
-    [The bag, the cap, the fan and the flute wait, in this order. The stick joins behind the cap: `before` is the cap and `guest` is the stick. Two lines do it. The gecko has been at them.
+    [The bag, the cap, the fan and the flute wait, in this order. The stick joins behind the cap: `before` is the cap and `guest` is the stick. Two lines do it. The gecko has changed them.
      #block(above: 0.7em, below: 0pt, listing(D.q3.py, lang: "python", title: "Python (in Java, with semicolons)", size: 7.2pt))],
     {
       shown(linked(D.q3.picture), [Two arrows are missing in the picture.])
@@ -280,7 +280,7 @@ The chairs are an *array*. Way 2 is a *linked list* of *nodes*: objects with `wh
 ]
 
 #let key = keyplan(
-  doors-note: [The other five open in flats of this level.],
+  doors-note: [Seven more on this level.],
   side: {
     kp([Time], [three lessons and one homework])[
       + Agak-agak, Play it out, both listings, questions 1 and 2.

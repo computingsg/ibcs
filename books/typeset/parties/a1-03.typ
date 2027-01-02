@@ -175,7 +175,7 @@
     table.cell(align: left + horizon, stroke: none, cond([time], size: 8pt)), ..D.times.map(t => cond(t, size: 7.4pt, weight: 500, fill: soft-ink)),
     table.cell(align: left + horizon, stroke: none, cond([reading, °C], size: 8pt)), ..D.readings.map(r => text(size: 9.4pt, degrees(r))),
     table.cell(align: left + horizon, stroke: none, cond([cooler], size: 8pt)), ..D.times.map(t => if t == D.times.first() { hand(D.begins, size: 9.5pt) })))
-  #part("b", m: 1)[At noon the drinks are warm. Is this a false alarm or a miss? #ul(20mm) In which cool box is the other one worse? #h(2pt) #tick-box #h(1pt) ice cream #h(4pt) #tick-box #h(1pt) medicine that must never freeze]
+  #part("b", m: 1)[At noon the drinks are warm. Is this a false alarm or a miss? #ul(20mm) In which cool box would the other mistake be worse? #h(2pt) #tick-box #h(1pt) ice cream #h(4pt) #tick-box #h(1pt) medicine that must never freeze]
   #part("c", m: 1)[What should #proc("cool") do with a reading that cannot be true? #dotted()]
 ]
 
@@ -202,6 +202,6 @@
       + For an encore, pairs act out question 5 with a bell and a board.
     ],
     kp([For real], [inside a sound chip])[Most sound chips call with an interrupt when a part of their store is empty. Many apps refill it every 10 ms. A larger store forgives a slow schedule, but then a press on “pause” is heard later.],
-    kp([New here], [Q4 and Q5])[In question 4, interrupts mend one fault and bring another. Ask which method is better before anyone reads part (c). In question 5, ask what a process gives back after its turn, and what it keeps. Then ask why #mono("names") now runs faster.]),
+    kp([New here], [Q4 and Q5])[In question 4, interrupts mend one fault and bring another. Ask which method is better before anyone reads part (c). In question 5, ask what a process gives back after its turn, and what it keeps. Then ask why #mono("names") is now done sooner.]),
   foot: block(width: 100%, above: 0pt, { set par(leading: 0.42em); text(size: 7.8pt, fill: soft-ink)[*Sources for the facts.* #P.facts.map(x => x.source).join([ #h(2pt)·#h(2pt) ])] }),
 )

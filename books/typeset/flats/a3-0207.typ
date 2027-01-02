@@ -87,11 +87,11 @@ To keep a second copy of a fact on purpose, so that reading gets shorter, is cal
 #Q(1, parts: true)[
   “Then put `called` and `block` of the owner into Copy as well,” says the friend. Copy would be \
   #rel("Copy", "_copy_id", "card_no*", "owner*", "state", "title", "called", "block")
-  #part("a", m: 2)[Rows looked at for one reading now: #blank(w: 14mm) #h(3mm) Which part of the #D.plans.at(0).one is that? #blank(w: 24mm)]
+  #part("a", m: 2)[Rows looked at for one reading now: #blank(w: 14mm) #h(3mm) What fraction of the #D.plans.at(0).one is that? #blank(w: 20mm)]
   #part("b", m: 1)[All evening copies go from hand to hand. Which cells of Copy have to be written for each copy that moves? In 3NF: #blank(w: 26mm) #h(2mm) In the friend’s table: #blank(w: 50mm)]
 ]
 #Q(2, parts: true)[
-  When does the copied title stop paying? Count a row that is written like a row that is looked at.
+  A copy pays if it saves more rows than it costs. Count a written row like one that is looked at.
   #part("a", m: 1)[Each correction of card #D.cost.card writes #D.cost.copies rows more than in 3NF. How many corrections in one evening would use up the #num(D.saved) rows that it saves? #blank(w: 24mm)]
   #part("b", m: 1)[Would you copy the title for the board? Give a reason with a number. #ln(2)]
   #part("c", m: 1)[#D.moves.called, with #D.moves.copies copies, moves to Blk #D.moves.to. Rows to write with the plan of question 1: #blank(w: 14mm)]
@@ -164,7 +164,7 @@ To keep a second copy of a fact on purpose, so that reading gets shorter, is cal
   })
   #part("b", m: 2)[Would you keep these copies as they are? Decide without a calculation, and give a reason.
     #grid(columns: (6.4mm, 1fr), row-gutter: 1.2mm, align: (left + top, left + top),
-      move(dy: -0.6mm, step-no(3)), [A ward copies what each patient must not eat into the table of the kitchen, every night. #ln(1)],
+      move(dy: -0.6mm, step-no(3)), [Every night a hospital copies what each patient must not eat into its kitchen’s database. #ln(1)],
       move(dy: -0.6mm, step-no(4)), [A firm adds up its sales of last year, month by month, and keeps the twelve sums. #ln(1)])]
 ]
 #grid(columns: (1fr, 60mm), column-gutter: 7mm, align: (left + top, left + top),
@@ -186,7 +186,7 @@ To keep a second copy of a fact on purpose, so that reading gets shorter, is cal
   #part("a", m: 1)[State what is meant by denormalization. #lines(1, gap: 6.4mm)]
   #part("b", m: 2)[Calculate how many rows of Game the stored points save on the last Sunday. #lines(1, gap: 6.4mm)]
   #part("c", m: 2)[The points are stored. After a protest the result of one game is changed in Game, and nowhere else. Explain what the web page shows now. #lines(2, gap: 6.4mm)]
-  #part("d", m: 3)[Evaluate the idea to store the points. #lines(4, gap: 6.4mm)]
+  #part("d", m: 3)[Evaluate the idea of storing the points. #lines(4, gap: 6.4mm)]
 ]
 
 #sec([Knock next door], [other points of view], note: [Knock on at least one door.])
@@ -223,6 +223,6 @@ To keep a second copy of a fact on purpose, so that reading gets shorter, is cal
     ]
     kp([Jio a friend], [which one is the original?])[Find a fact that your school keeps in two places. Your friend says which of them is the original. Who would notice first if they differ?]
     kp([Also can], [more than one right answer])[In question 2(b) both answers can be right, if the number fits the reason. In questions 6 and 7(b) the mark is for the reason, and at door \#09 for a reason that asks which place is renewed.]
-    kp([Two speeds], [same flat])[*More time:* act one reading out. One learner is the board and calls every row of Copy, two others hold Card and Collector, and a fourth counts the rows that somebody looks at. \ *Flying:* the tables stay in 3NF. From how many seconds between two readings on do they need fewer rows than the copied title with a reading every #D.every seconds?]
+    kp([Two speeds], [same flat])[*More time:* act one reading out. One learner is the board and calls every row of Copy, two others hold Card and Collector, and a fourth counts the rows that somebody looks at. \ *Flying:* the tables stay in 3NF. How many seconds must lie between two readings, so that they need fewer rows than the copied title with a reading every #D.every seconds?]
   },
   foot: kp([Sources], [for the facts])[#text(size: 8.4pt, F.map.facts.map(x => x.source).dedup().join([ #h(2pt)·#h(2pt) ]))])

@@ -77,7 +77,7 @@
     [A, and Posts #D.missed.map(str).join(" and ") miss their first call], count-box(w: 15mm, h: 5.5mm), count-box(w: 15mm, h: 5.5mm),
     [B, and Posts #D.missed.map(str).join(" and ") miss the call], count-box(w: 15mm, h: 5.5mm), count-box(w: 15mm, h: 5.5mm))
   #near("b", m: 2)[Every five minutes, the tent says how many walkers are still out. Which rule fits this news, and which protocol works like it? #blank(w: 12mm) #blank(w: 18mm) Why? #dotted()]
-  #near("c", m: 2)[A child in a red raincoat is missing, and all posts must know it fast. Write a rule that is quicker than A and surer than B. #dotted() #linebreak() #dotted() If every call is heard, it takes #blank(w: 14mm) seconds.]
+  #near("c", m: 2)[A child in a red raincoat is missing, and all posts must know it fast. Write a rule that is quicker than A and more reliable than B. #dotted() #linebreak() #dotted() If every call is heard, it takes #blank(w: 14mm) seconds.]
 ]
 
 #Q(3)[

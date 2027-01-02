@@ -95,7 +95,7 @@ small = [(f'2030-03-02 19:{m:02}:{t:02}', f'{e * 100:04}') for m in range(10) fo
 last = [k for k in small if k[0][14:16] == '09']
 by_time, by_escalator = s.stretches(small, MACHINES), s.stretches([k[::-1] for k in small], MACHINES)
 assert len({by_time[k] for k in last}) != len({by_escalator[k[::-1]] for k in last})
-reading = dict(key=f'{SECOND} / 0471', groups=[['steps', [['speed', '0.5'], ['people', 'yes']]], ['motor', [['watt', '6200'], ['warm', '41']]]])
+reading = dict(key=f'{SECOND} / 0471', groups=[['steps', [['speed', '0.5'], ['people', 'yes']]], ['motor', [['watt', '6200'], ['degrees', '41']]]])
 
 # ---------- question 10: one busy evening in a year ----------
 MANY, DAYS = 8, 365

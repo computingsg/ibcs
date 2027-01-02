@@ -37,7 +37,7 @@ TOUCHES = {'DDL': 'the shape', 'DML': 'the rows', 'DCL': 'the rights', 'TCL': 't
 SLIPS = [
     (['CREATE TABLE Idea', '  (title VARCHAR(30), votes INTEGER);'], 'the shape', 'a new table, still empty'),
     (["INSERT INTO Idea VALUES ('a test', 0);"], 'the rows', 'one more'),
-    (['COMMIT;'], 'the moment', 'slip 2 now counts for good'),
+    (['COMMIT;'], 'the moment', 'slip 2 is now permanent'),
     (['DELETE FROM Idea;'], 'the rows', 'none left, the table stays'),
     (['DROP TABLE Idea;'], 'the shape', 'the table is gone'),
     (['GRANT SELECT ON Card TO board;'], 'the rights', 'board may read Card'),

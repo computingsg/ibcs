@@ -101,7 +101,7 @@
 #let pages = flat-pages[
 #opener(
   before: (("A1.2.3", [AND, OR and NOT as gates]), ("A1.2.1", [counting up in binary])),
-  story: [The site waters a greenhouse with the same tools, in lesson A1.2.4.],
+  story: [Lesson A1.2.4 on the site waters a greenhouse with the same tools.],
   side: {
     v(3.5mm)
     notice([On the referee’s back], turn: -0.7deg, fill: c.tint)[
@@ -300,7 +300,7 @@ Write a rule with three inputs for a game that you know, and use AND, OR and NOT
 #K(3)[In 1994 a processor left the factory with five wrong cells in a table of 1,066. Random sums would find them about once in nine billion divisions. A tester who knows the likely slips needs only a few rows. Here are four slips in the rule (C AND S) OR F: \ #D.door3.map(s => ex(s)).join(h(5mm)) \ Three rows can show all four slips: #blank(w: 13mm) #blank(w: 13mm) #blank(w: 13mm) \ To be sure that there is no other slip, you test #blank(w: 9mm) rows.]
 
 #page-end()
-#K(5)[In 1975 a maker of arcade games offered its designer #D.door5.bonus US dollars for every chip fewer than 50. A chip held gates of one kind only: six NOT, four AND or four OR. The long rule of the worked example has #D.door5.long.NOT NOT gates, #D.door5.long.AND AND gates and #D.door5.long.OR OR gates. \ Chips for the long rule: #blank(w: 11mm) #h(3mm) Chips for the short rule: #blank(w: 11mm) \ Today a gate costs next to nothing. One reason why designers still look for the short rule: #ln(1)]
+#K(5)[In 1975 a maker of arcade games offered its designer #D.door5.bonus US dollars for every chip fewer than 50. A chip held gates of one kind only: six NOT, four AND or four OR. The long rule of the worked example has #D.door5.long.NOT NOT gates, #D.door5.long.AND AND gates and #D.door5.long.OR OR gates. \ Chips for the long rule: #blank(w: 11mm) #h(3mm) Chips for the short rule: #blank(w: 11mm) \ Today a gate costs almost nothing. One reason why designers still look for the short rule: #ln(1)]
 #K(10)[A student simplifies the table on the left. Be the examiner: each part earns 1 mark or 0.
   #block(width: 100%, above: 0.7em, below: 0.5em, breakable: false, grid(columns: (auto, auto, 1fr), column-gutter: 7mm, align: left + top,
     logic-table(D.door10.table, h: 4.5mm, in-w: 6mm, out-w: 7mm, size: 9pt),
@@ -319,7 +319,7 @@ Write a rule with three inputs for a game that you know, and use AND, OR and NOT
     sec([Lobang], [exam tips])
     set text(size: 9.6pt)
     list(
-      [Count the rows before you start: 2 for one input, and twice as many for each input more.],
+      [Count the rows before you start: 2 for one input, then double for every new input.],
       [Write the labels of a map first. Every group depends on them.],
       [“Simplify” asks for the way as well. Draw the groups, or name the laws.])
     v(2.5mm)

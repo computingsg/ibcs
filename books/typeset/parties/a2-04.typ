@@ -61,13 +61,13 @@
 #title-block()
 #v(0.4mm)
 #grid(columns: (1fr, 66mm), column-gutter: 6mm, align: (left + horizon, right + horizon),
-  [*On Thursday at eight in the evening, thousands of phones get the same text message.* Where the sender’s number usually stands, it shows the name of a bank. On each phone it stands right under the bank’s real messages. It speaks of a problem with the account, and its link opens a page that looks like the bank’s. Some people type in their password there. The bank, the telephone company and all numbers are made up. The questions come from Level 4.],
+  [*On Thursday at eight in the evening, thousands of phones get the same text message.* Where the sender’s number usually stands, it shows the name of a bank. On each phone it stands right under the bank’s real messages. It says that there is a problem with the account, and its link opens a page that looks like the bank’s. Some people type in their password there. The bank, the telephone company and all numbers are made up. The questions come from Level 4.],
   evening())
 
 #Q(1)[
   #near("a", m: 2)[Your phone puts the false message under the bank’s real ones. What does it go by, and why is that no proof of who sent it? #dotted() #linebreak() #dotted()]
   #near("b", m: 1)[Suppose that the bank signs each of its messages. The key that makes the signature is #blank(w: 38mm) and the key that checks it is #blank(w: 38mm)#h(1pt).]
-  #near("c", m: 1)[Strangers can sign as well, with keys of their own. A phone checks their message as one from the bank. What comes out, and why? #dotted()]
+  #near("c", m: 1)[Strangers can sign as well, with keys of their own. A phone checks their message as if it came from the bank. What comes out, and why? #dotted()]
 ]
 
 #Q(2)[
@@ -112,7 +112,7 @@
   #near("a", m: 1)[How many people reach the page? #num-box #h(4mm) How many does the list save? #num-box]
   #near("b", m: 1)[Next time, the page gets a new name every #D.change hours, and the old name leads nowhere. Each name needs #D.listed hours to get onto the list. How many people does the list save now? #num-box]
   #near("c", m: 1)[What would an allow list for all pages mean for you? #dotted()]
-  #near("d", m: 1)[For your bank alone, an allow list with one line works well. What do you do if you keep to it? #linebreak() #dotted()]
+  #near("d", m: 1)[For your bank alone, an allow list with one line works well. How do you open its page then? #linebreak() #dotted()]
 ]
 
 #Q(5)[

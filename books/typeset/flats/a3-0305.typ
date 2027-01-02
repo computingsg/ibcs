@@ -74,14 +74,14 @@
   ..(
     ([A view is a question with a name.], [It is asked again whenever somebody reads the view.]),
     ([A materialized view keeps the answer], [as well, as it was at the last refresh.]),
-    ([Who reads a view gets what its question gives,], [and no other row or column of the tables.]),
+    ([Whoever reads a view gets what its question gives,], [and no other row or column of the tables.]),
   ).map(((a, b)) => block(width: 100%, height: 13.4mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.1pt); #set par(leading: 0.5em); *#a* #b]))
 
 #page-end()
 #sec([Same same but different], [the stairs], note: [Each landing keeps most things the same and changes a little more.])
 #land(1)
 #Q(1)[
-  Somebody sees only the board on the wall. Can they notice what has happened? If they can, write the lines that change, as they look afterwards. Begin each time again with the board of 19:00.
+  Somebody sees only the board on the wall. Can they notice what has happened? If they can, write the lines that change, as they look afterwards. Start each time from the board of 19:00.
   #v(-0.6mm)
   #{
     set text(size: 9.4pt)
@@ -100,7 +100,7 @@
 
 #land(2)
 #Q(3, parts: true)[
-  The view Worn shows all worn copies. In many products you can change a table through a view. Begin each time again with these three rows.
+  The view Worn shows all worn copies. In many products you can change a table through a view. Each line starts again from these three rows.
   #block(above: 0.6em, below: 0.5em, grid(columns: (1fr, auto), column-gutter: 14mm, align: (left + top, right + top),
     [#sql(D.through.join("\n"), width: 100%)
       #part("a", m: 2)[The database refuses one of these lines. Which one, and why? #ln(1)]],
@@ -128,8 +128,8 @@
 ]
 #Q(6, parts: true)[
   The judges of an essay contest need the number, the title and the pages of each essay, and the age group of its writer. Who wrote it must not reach them. \ #schemas(D.essays.essay, D.essays.writer)
-  #part("a", m: 1)[#sq("CREATE VIEW ForJudges AS SELECT") #blank(w: 1fr)]
-  #part("b", m: 1)[“Add `writer_id` to it. A number is no name.” What can a judge find out all the same? #ln(1)]
+  #part("a", m: 1)[#sq("CREATE VIEW ForJudges AS SELECT") #blank(w: 1fr) #sq("FROM ...")]
+  #part("b", m: 1)[“Add `writer_id` to it. A number is no name.” What can a judge still find out? #ln(1)]
   #part("c", m: 1)[The judges’ account may still read the table Writer. What is missing? #ln(1)]
 ]
 #Q(7)[
@@ -151,7 +151,7 @@
 
 #page-end()
 #sec([Knock next door], [other points of view], note: [The same board looks different from each flat. Knock on at least one door.])
-#K(4)[You want to tap line 3 of a list. In this moment a new line moves in above it, and your finger hits somebody else. Nobody has touched your screen: why did the list move? Name *two* ways to keep the list new and the finger safe.][#ln(3)]
+#K(4)[You want to tap line 3 of a list. At that moment a new line moves in above it, and your finger hits somebody else. Nobody has touched your screen: why did the list move? Name *two* ways to keep the list new and the finger safe.][#ln(3)]
 #v(2mm)
 #K(6)[From 9 to 13 December 2024, the search page of Singapore’s company register showed everybody full identity card numbers. Before that, it had shown only a part of each number. The numbers in the table were right. So what was wrong? What could a view have done here, and what not? #ln(2) In these five days there were more than 500,000 searches. On a usual day there are 2,000 to 3,000. On each of the five days there were about #blank(w: 14mm) times as many.]
 #v(2mm)
@@ -160,7 +160,7 @@
   {
     sec([Down the chute], [ideas to throw away])
     text(size: 8.6pt, fill: soft-ink)[Each sounds right and is wrong. Write a true one under it.]
-    chute([A view is a copy of the table.], [Who deletes a line in a view deletes only the line.], [A view makes every question faster.])
+    chute([A view is a copy of the table.], [Deleting a line in a view harms nothing.], [A view makes every question faster.])
     sec([Double confirm], [before you move on])
     can-table(inset-y: 2.4pt, widths: (1fr, 11mm, 11mm, 17.5mm))
   },

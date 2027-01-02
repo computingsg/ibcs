@@ -115,7 +115,7 @@
 #sec([Die die must know], [three facts about a firewall])
 #grid(columns: (1fr, 1fr, 1fr), column-gutter: 4mm,
   ..(
-    (1, [The first rule that fits decides.], [A firewall reads its rules from the top. The rest are not read.]),
+    (1, [The first rule that fits decides.], [Most firewalls read their rules from the top, and skip the rest.]),
     (2, [The last rule is for everything else.], [It says what happens to a packet that no other rule names. Usually it is blocked.]),
     (3, [It goes by what stands on a packet.], [That is the addresses, the ports, and the direction: in or out.]),
   ).map(((n, a, b)) => block(width: 100%, height: 18.8mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.5pt); #set par(leading: 0.53em); #box(width: 4.5mm, height: 0pt, place(left + bottom, dy: 0.8mm, goal(n)))*#a* #b]))
@@ -136,12 +136,12 @@
   #part("c", m: 2)[Finish the rule. The order of two neighbours on a list matters only if \ there is a note that #rest, and the two rules #rest.]
 ]
 #Q(3, parts: true)[
-  Postbox 198 is a friend, but its gifts are sweets, and they melt. Gifts from there shall go back, and everything else shall stay as it was. A helper writes the new rule as number 4.
+  Postbox 198 is a friend, but its gifts are sweets, and they melt. Gifts from there must go back, and everything else must stay as it was. A helper writes the new rule as number 4.
   #beside({ v(1mm); board(D.q3, hand-row: 4) }, {
     part("a", m: 1)[A gift comes from Postbox 198. Which rule decides, and what does the guard do? #rest]
     part("b", m: 1)[Which of the notes A to I does rule 4 decide? #rest]
   })
-  #part("c", m: 1)[As which numbers on the board would the new rule do its work? Name them all. #rest]
+  #part("c", m: 1)[In which places on the board would the new rule work? Write all the numbers. #rest]
   #part("d", m: 1)[Finish the rule. A rule for one special case stands #rest]
 ]
 #sec([Jio a friend], [guess my list])
@@ -192,9 +192,9 @@ One of you writes four rules for three postboxes and three boxes, and shows nobo
   The router in the hut of an oyster farm does NAT, and nobody has written any rules for it. Its table has one line: #adr(D.q8.laptop) talks with #adr(D.q8.server), port 443, through port #D.q8.port.
   #block(width: 100%, above: 0.8em, below: 0.6em, align(center, net(D.q8.map, u: 0.95mm)))
   #part("a", m: 1)[The stranger finds out that the camera is #adr(D.q8.camera), and sends a packet to port #D.q8.tries of the router. Does the camera get it? Say why. #rest]
-  #part("b", m: 1)[To see the racks from home, the farmer adds a line for good: port #D.q8.login.at(0) leads to the camera. Who on the internet can open the camera’s login page now? #rest]
+  #part("b", m: 1)[To see the racks from home, the farmer adds a permanent line: port #D.q8.login.at(0) leads to the camera. Who on the internet can open the camera’s login page now? #rest]
   #part("c", m: 1)[Write two rules for port #D.q8.login.at(0) that let only the farmer in, from #adr(D.q8.farmer) at home. \ 1 from #rest: #blank(w: 20mm) #h(4mm) 2 from #rest: #blank(w: 20mm)]
-  #part("d", m: 1)[A harmful program on the laptop calls a server of its owner. What does NAT do about that? #ln(1)]
+  #part("d", m: 1)[A harmful program on the laptop calls the server of its maker. What does NAT do about that? #ln(1)]
 ]
 #Q(9, parts: true)[
   The firewall at the edge of an estate agent’s office goes by addresses, ports, and who started a talk. In: only answers. Out: only to port 443, because the office reads even its mail in the browser.
@@ -214,7 +214,7 @@ One of you writes four rules for three postboxes and three boxes, and shows nobo
 #v(1mm)
 #land(4)
 #Q(11, parts: true)[
-  Behind the firewall of a film archive stand a server with its public catalogue, port 443, a server with the films, from which two studios fetch copies on port 22, and an office with #D.q11.computers computers. The office reaches the internet by network address translation (NAT). These are the inbound rules.
+  A film archive has three things behind its firewall: a server with the public catalogue (port 443), a server with the films (port 22), and an office with #D.q11.computers computers. Two studios fetch copies of films. The office reaches the internet by network address translation (NAT). The inbound rules are:
   #block(width: 100%, above: 0.7em, below: 0.3em, packet-rules(D.q11.rules, w: (12mm, 48mm, 40mm, 24mm)))
   #part("a", m: 2)[Outline what a firewall does. #lines(2, gap: 6.9mm)]
   #part("b", m: 3)[State whether each packet is allowed or blocked, and which rule decides. One mark for each.
@@ -280,6 +280,6 @@ One of you writes four rules for three postboxes and three boxes, and shows nobo
       + Next lesson, 20 minutes: Landing 4.
     ]
     kp([Jio a friend], [play it, before question 1])[Hang the four rules on the board, one under the other. One student is the guard and reads aloud, rule by rule. The others come with cards: a postbox, and one of the three boxes. The guard says the number of the rule first, and then “in” or “back”. Before question 2, two rules change places, and the same cards come again.]
-    kp([Two speeds], [same flat])[*More time:* lay a sheet of paper over the list and pull it down, one rule at a time. \ *Flying:* can a list of three rules do the same as the guard’s four? Try, and say why or why not.]
+    kp([Two speeds], [same flat])[*More time:* lay a sheet of paper over the list and pull it down, one rule at a time. \ *Flying:* can a list of three rules do the same as the guard’s four? Try, and say why or why not. \ *If somebody asks:* the firewall that comes with Windows has no order. There, a rule that blocks wins.]
     kp([Sources], [for the facts])[#text(size: 8.4pt, F.map.facts.map(x => x.source).dedup().map(tx).join([ #h(2pt)·#h(2pt) ]))]
   })

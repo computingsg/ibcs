@@ -778,7 +778,7 @@
     } else if (b.t === 'code') {
       add(box, codeBlock(b));
     } else if (b.t === 'row') {
-      add(box, strip(b.cells, b.what));
+      add(box, strip(b.cells, b.what, b.top));
     } else if (b.t === 'table') {
       var t = el('table', b.stack ? 't stack' : 't');   // "stack": on a narrow screen each row stands as a small card, cell under cell, so that long code is not cut inside a word
       var isNumber = function (c) { return /^[-\u2212]?[\d,]+(\.\d+)?$/.test(c); };
@@ -852,17 +852,25 @@
   // a row of doors, pairs or items, each with its index below it.
   // "chars" is a string on a ruler: one character in each box, a grey box for a space, the position below.
   // "letters" is the same with no positions, for a learner who must count them.
-  function strip(cells, what) {
-    var text = what === 'chars' || what === 'letters';
+  // "hours" is a number for each hour of a day: a bar, the number, and the hour under it. top is the number of the highest bar, so that several rows have one scale.
+  function strip(cells, what, top) {
+    var text = what === 'chars' || what === 'letters', hours = what === 'hours';
+    if (hours) top = top || Math.max.apply(null, cells.map(Number)) || 1;
     var ol = el('ol', 'strip ' + (what || 'doors') + (what === 'items' && cells.length > 18 ? ' many' : ''));   // a long list gets narrow boxes, so that its last indexes are in view on a computer
     cells.forEach(function (c, i) {
-      var v = el('span', c === ' ' ? 'v sp' : 'v', c === ' ' ? el('span', 'vh', 'space') : String(c));
+      var v = el('span', c === ' ' ? 'v sp' : 'v', c === ' ' ? el('span', 'vh', 'space') : String(c)), bar;
+      if (hours) {
+        bar = el('span', 'bar');
+        bar.style.height = (3.4 * Number(c) / top).toFixed(2) + 'rem';
+        add(ol, el('li', '', [v, bar, el('span', 'i', [el('span', 'vh', ', hour '), String(i)])]));
+        return;
+      }
       add(ol, el('li', '', what === 'letters' ? v : [v, el('span', 'i', [el('span', 'vh', text ? ', position ' : ', index '), String(i)])]));
     });
-    var wrap = el('div', text ? 'stripwrap ruler' : 'stripwrap', ol);
-    if (!text) wrap.tabIndex = 0;   // it scrolls sideways on a narrow screen, so the keyboard must reach it. A ruler wraps
+    var wrap = el('div', text || hours ? 'stripwrap ruler' : 'stripwrap', ol);
+    if (!text && !hours) wrap.tabIndex = 0;   // it scrolls sideways on a narrow screen, so the keyboard must reach it. A ruler wraps
     wrap.setAttribute('role', 'group');
-    wrap.setAttribute('aria-label', text ? 'The text, one character in each box' + (what === 'chars' ? ', with its position' : '')
+    wrap.setAttribute('aria-label', hours ? 'One number for each hour, from 0 to 23' : text ? 'The text, one character in each box' + (what === 'chars' ? ', with its position' : '')
       : (what === 'pairs' ? 'The row' : what === 'items' ? 'The list' : 'The corridor') + ', from left to right');
     return wrap;
   }

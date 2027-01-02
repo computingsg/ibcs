@@ -22,7 +22,7 @@ const left = (ends) => ends.map(([n, y]) => `${n}: ${Math.round(277 - y)}`).join
 // the records of one Typst file, as its pages leave them
 const recordsOf = (file) => new Promise((resolve) => execFile('typst', ['eval', 'query(<plan>).map(it => it.value)', '--in', path.join(books, file), '--root', books,
   '--font-path', path.join(books, 'typeset/fonts/ttf'), '--ignore-system-fonts'], { encoding: 'utf8', maxBuffer: 1 << 26 },
-(error, out, said) => (error ? fail(`${file}: ${said || error.message}`) : resolve(JSON.parse(out)))));
+(error, out, said) => (error || /unknown font family/.test(said) ? fail(`${file}: ${said || error.message}`) : resolve(JSON.parse(out)))));   // without the book's fonts every height is wrong
 let checked = 0, parties = 0, keys = 0;
 const check = (file, records) => {
   const bound = /bound: true/.test(fs.readFileSync(path.join(books, file), 'utf8'));

@@ -79,7 +79,7 @@
   #pad(left: 6mm, lease)
   #near("a", m: 2)[Work back to the month in which the lease began, in whole months. Write it as a number. \ #D.back.map(x => [Block #x.at(0) (line #x.at(1)): month #tick() of #x.at(2).]).join(h(6mm))]
   #near("b", m: 1)[The file keeps only the year of the start. Somebody who works out the remaining lease from this year alone can be wrong by up to #tick() months.]
-  #near("c", m: 2)[For your database, one column about the lease is enough. What does it hold for block #D.back.at(0).at(0), and which data type has it? Why is #col("remaining_lease") not needed? #dotted() #linebreak() #dotted() #linebreak() #dotted()]
+  #near("c", m: 2)[For your database, one column about the lease is enough. What does it hold for block #D.back.at(0).at(0), and what is its data type? Why is #col("remaining_lease") not needed? #dotted() #linebreak() #dotted() #linebreak() #dotted()]
 ]
 #page-end()
 
@@ -91,7 +91,7 @@
 ]
 
 #Q(4)[
-  Buyers ask about schools. When places are short, most primary schools look at whether a child lives within 1 km. So the database must know how far each block is from the schools around it.
+  Buyers ask about schools. When there are too few places, most primary schools ask whether a child lives within 1 km. So the database must know how far each block is from the schools near it.
   #near("a", m: 3)[Complete the drawing: a name and the columns for the table in the middle, with its key, and the signs at all four ends.]
   #pad(left: 6mm, schools)
   #near("b", m: 2)[Where does each change begin? Write C for the conceptual, L for the logical and P for the physical schema.]

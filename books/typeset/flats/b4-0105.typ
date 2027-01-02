@@ -101,7 +101,7 @@
     set par(leading: 0.56em, spacing: 0.9em)
     [A *set* holds *items*. An item is in it, or it is not. That is all that a set keeps: no order, and no repeats. A photo that a friend sends twice is in the set once.
 
-    The phone holds #whole(D.phone). The back-up holds #whole(D.backup). In these brackets the order means nothing: #whole((12, 25)) and #whole((25, 12)) are the same set. In signs and in code it is #k("backup").
+    The phone holds #whole(D.phone). The back-up holds #whole(D.backup). In these brackets the order means nothing: #whole((12, 25)) and #whole((25, 12)) are the same set. In signs and in code, the back-up is written #k("backup").
 
     In this app, deleting a photo on the phone changes nothing in the back-up. Some real services delete it in both places, so read the help page first.]
   })
@@ -125,7 +125,7 @@
     set par(leading: 0.53em, spacing: 0.75em)
     [#goal(1) Walk through a set. #goal(2) Look an item up in the other set. #goal(3) Add it to a new set. The two sets stay as they are.
 
-    A set promises what it does, and not how it is built. The tree of #to-flat("B4.1.4") is one way, the table of #to-flat("B4.1.6") the next.
+    A set promises what it does, and not how it is built. The tree of #to-flat("B4.1.4") is one way, and the table of #to-flat("B4.1.6") is another.
 
     It promises no order. So the programs print a set sorted (Java: as a #k("TreeSet")). You may write a set in any order.]
   },

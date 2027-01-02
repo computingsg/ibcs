@@ -24,7 +24,7 @@
 #let pages = party-pages[
 #title-block()
 #v(0.2mm)
-*This set looks back at the whole block, so do it last.* In this estate, every tree has a number. Once a year, a helper visits it and measures the girth, round the trunk, and how far it leans. The old sheet had one line for each visit, with all about the tree written out again. Now there are three tables. The estate is invented.
+*This set looks back at the whole block, so do it last.* In this estate, every tree has a number. Once a year, a helper visits it and measures the girth, round the trunk, and how far it leans. The old sheet had one line for each visit, with everything about the tree again. Now there are three tables. The estate is invented.
 #v(0.4mm)
 #grid(columns: (auto, auto, auto), column-gutter: 1fr, align: top,
   [#table-of(D.kind)#v(0.4mm)#notice([On tree 12], turn: -1deg, w: 50mm)[I have grown 3 cm since last year. Have you?]],

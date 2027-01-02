@@ -196,7 +196,7 @@ Team A has one bucket on its way at a time: #W.n × 4 = #W.one whistles. In team
   #part("c", m: 1)[Can a round be so long that the overlap is *exactly* four times as fast? Explain. #ln(1)]
 ]
 #Q(3, parts: true)[
-  In round 2 the card of bucket 2 says “up to twice the mark of bucket 1”. The card can be read only if that mark went on the board at an earlier whistle. A bucket that waits blocks its station.
+  In round 2, card 2 says “up to twice the mark of bucket 1”. It can be read only if that mark went on the board at an earlier whistle. A bucket that waits stays where it is and blocks that station.
   #block(width: 100%, above: 0.6em, below: 0.3em, breakable: false, grid(columns: (auto, auto), column-gutter: 1fr, align: left + top,
     [#caption[round 1: no card needs a mark] #pipe(range(1, 4), D.q3.end, rows: D.q3.free, w: 8mm)],
     [#caption[round 2: card 2 needs the mark of bucket 1] #pipe(range(1, 4), D.q3.wide, rows: D.q3.shown, w: 8mm)]))
@@ -254,7 +254,7 @@ Team A has one bucket on its way at a time: #W.n × 4 = #W.one whistles. In team
   #part("c", m: 1)[“A processor with four cores is one lane with four players.” #ln(1)]
 ]
 #Q(9, parts: true)[
-  Four instructions run in one core. #k("R1") to #k("R8") are registers. An instruction can be decoded only after every result that it uses was written back, in an earlier cycle.
+  Four instructions run in one core. #k("R1") to #k("R8") are registers. An instruction can be decoded only after every result it uses has been written back, in an earlier cycle. Until then it stays in the fetch stage.
   #block(width: 100%, above: 0.7em, below: 0.3em, breakable: false, pipe(D.q9.code.map(i => i.n), D.q9.wide, rows: D.q9.shown, says: core, w: 9.6mm, name-w: 42mm, head: [clock cycle],
     label: n => [#text(weight: 700, fill: c.deep, str(n)) #h(3mm) #mono(D.q9.code.at(n - 1).says, size: 8.8pt)]))
   #part("a", m: 1)[Instruction #blank(w: 9mm) uses a result of instruction #blank(w: 9mm), and #blank(w: 9mm) uses a result of #blank(w: 9mm).]

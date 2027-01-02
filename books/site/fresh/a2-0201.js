@@ -74,7 +74,7 @@
       var place = PARTIES[item % 3], one = place[0], more = place[1], k = 2 + Math.floor(item / 3) % 3, m = 1 + (item + Math.floor(item / 9)) % 3, spare = Math.floor(item / 2) % 2 === 1;
       var n = 6 + Math.floor(item / 9), groups = shareOut(r, letters(n), k, k === 4 ? 1 : 2, k === 2 ? 6 : k === 3 ? 5 : 3), joins = r.pick(JOINS[k]), between = joins.length;
       var far = until(function () { var x = r.int(5, 13); return x !== n && x !== n + m && x; }), lot = mesh(far) + (spare ? r.int(1, far - 1) : 0), twice = until((function (x) { return function () { x -= 1; return x * (x - 1) <= lot && x; }; })(lot + 2));
-      var A = 'Plan A: ', B = 'Plan B: ', C = 'Plan C: ', AT = 'At the most: ', THEN = 'that is how many there are then. How many are new?', every = mesh(n + m) - mesh(n);
+      var A = 'Plan A: ', B = 'Plan B: ', C = 'Plan C: ', AT = 'At most: ', THEN = 'that is how many there are then. How many are new?', every = mesh(n + m) - mesh(n);
       return {
         spec: { devices: n, groups: groups, joins: joins, more: m, lot: lot },
         stem: [
@@ -93,8 +93,8 @@
             num('new, plan B', every, [[mesh(n + m), 'New, plan B: ' + THEN], [m * n, 'New, plan B: do the new ' + more + ' also reach each other?'], [m, 'New, plan B: with one cable, how many others does a new ' + one + ' reach?'], [m * (n + m - 1), 'New, plan B: is a cable between two new ' + more + ' counted twice?'], [m * (n + m), 'New, plan B: does a new ' + one + ' need a cable to itself?'], [m * (n - 1), 'New, plan B: how many ' + more + ' are there already?'], [mesh(n), 'New, plan B: that is how many there are now. How many are new?']]),
             num('new, plan C', m, [[n + between + m, 'New, plan C: ' + THEN], [m * k, 'New, plan C: on how many of the switches is a new ' + one + '?'], [m + between, 'New, plan C: are the cables between the switches new?'], [m + 1, 'New, plan C: which cable comes on top of those of the new ' + more + '?'], [m * n, 'New, plan C: to what does a new ' + one + ' need a cable when there is a switch?']])
           ]], { why: m === 1 ? 'Plan B: the new ' + one + ' needs a cable to each of the ' + n + ' others.' : 'Plan B: each new ' + one + ' needs a cable to each of the ' + n + ' old ones, ' + m + ' × ' + n + ' = ' + m * n + ', and the new ones need ' + (m === 2 ? 'one between them' : 'three among themselves') + '.' }),
-          part(place[3] + ' has ' + lot + ' cables and no switch. How many ' + more + ' can it link as in plan B, at the most?', [[
-            num('at the most', far, [[far - 1, AT + 'that leaves some cables over. Are they enough for one more?'], [far + 1, AT + 'how many cables does plan B need for ' + (far + 1) + ' ' + more + '?'], [twice, AT + 'does each cable count twice, once at each end?'], [lot, AT + 'with one cable for each, how many others does a ' + one + ' reach?'], [Math.floor(lot / 2), AT + 'two ' + more + ' share one cable. How many cables do three need?']])
+          part(place[3] + ' has ' + lot + ' cables and no switch. How many ' + more + ' can it link as in plan B, at most?', [[
+            num('at most', far, [[far - 1, AT + 'that leaves some cables over. Are they enough for one more?'], [far + 1, AT + 'how many cables does plan B need for ' + (far + 1) + ' ' + more + '?'], [twice, AT + 'does each cable count twice, once at each end?'], [lot, AT + 'with one cable for each, how many others does a ' + one + ' reach?'], [Math.floor(lot / 2), AT + 'two ' + more + ' share one cable. How many cables do three need?']])
           ]], { why: 'For ' + far + ' ' + more + ': ' + far + ' × ' + (far - 1) + ' ÷ 2 = ' + mesh(far) + ' cables. For ' + (far + 1) + ': ' + mesh(far + 1) + '.' })
         ]
       };

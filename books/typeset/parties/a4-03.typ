@@ -41,7 +41,7 @@
   dots-of(D.plot))
 
 #Q(1)[
-  Somebody counted the glasses of water at five jars. The computer’s line: glasses = chilli + #D.glasses.start.
+  Somebody counted the glasses of water drunk at five jars. The computer’s line: glasses = chilli + #D.glasses.start.
   #v(-0.6mm)
   #grid(columns: (84mm, 1fr), column-gutter: 4mm, align: (left + top, left + top),
     pad(left: 6mm, table(columns: (38mm,) + (1fr,) * 5, rows: (5.1mm,) * 4, align: (x, y) => (if x == 0 { left } else { center }) + horizon, inset: (x: 3pt, y: 1.6pt), stroke: (x, y) => (bottom: 0.6pt + if y == 0 { ink } else { rule-grey }, top: if y == 0 { 0.6pt + ink } else { none }),
@@ -55,7 +55,7 @@
 ]
 
 #Q(2)[
-  The nearest jars with a verdict vote on jars 13 to 16, by chilli and sugar. Then the tasters try them.
+  By chilli and sugar, the nearest tasted jars vote on jars 13 to 16. Then the tasters try them.
   #v(-0.6mm)
   #grid(columns: (106mm, 1fr), column-gutter: 4mm, align: (left + top, left + top),
     pad(left: 6mm, table(columns: (9mm, 28mm, 21mm, 21mm, 1fr), rows: (auto,) + (5mm,) * 4, align: (x, y) => (if x == 0 { center } else { left }) + horizon, inset: (x: 3pt, y: 1.6pt), stroke: grey-lines,

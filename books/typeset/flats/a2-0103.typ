@@ -71,7 +71,7 @@
       v(0.8mm)
     })])
 
-#sec([Like this], [one note, six helpers, one label each])
+#sec([Like this], [one note, six helpers: who reads what?])
 A note for the same block leaves with the badge of its receiver. All others leave with yours: #h(0.6mm) #badge(W.table)
 #block(width: 100%, above: 0.7em, below: 1em, {
   way(stop([#W.from], [writes]), hop(W.table), stop([Blk 12’s helper], [reads the badge]), hop(W.table), stop([the table], [reads #W.to]), hop(W.to_badge), stop([Blk 17’s helper], [reads the badge]), hop(W.to_badge), stop([#W.to], [“My badge!”]))
@@ -123,7 +123,7 @@ A note for the same block leaves with the badge of its receiver. All others leav
 #Q(3, parts: true)[
   A *hub* is an older kind of box. It keeps no list, and always copies everything to all the others.
   #part("a", m: 2)[The same six notes: a hub makes #blank(w: 11mm) copies, a helper with a complete list #blank(w: 11mm).]
-  #part("b", m: 2)[One of #D.q3.laptops laptops on a box sends another a film of #D.q3.film MB. How much leaves the box? \ A hub: #blank(w: 18mm) MB #h(6mm) A switch that knows them all: #blank(w: 18mm) MB]
+  #part("b", m: 2)[One of #D.q3.laptops laptops on a box sends a film of #D.q3.film MB to another one. How much leaves the box? \ A hub: #blank(w: 18mm) MB #h(6mm) A switch that knows them all: #blank(w: 18mm) MB]
   #part("c", m: 1)[One teacher sends another a report about a pupil. Why is a hub a bad idea, even if it is fast? #ln(1)]
 ]
 
@@ -166,7 +166,7 @@ A note for the same block leaves with the badge of its receiver. All others leav
 #page-end()
 #land(3)
 #Q(8, parts: true)[
-  A network is like the club, but not in everything. Where is it true? Tick one box or both.
+  A network is like the club, but not in everything. Where is each sentence true? Tick one or both.
   #let boxes = [#h(1fr) #tick-box #h(1pt) in the club #h(4mm) #tick-box #h(1pt) in a network]
   #part("a", m: 1)[Each stop reads only what its job needs. #boxes]
   #part("b", m: 1)[A helper who cannot read a label asks what was meant. #boxes]
@@ -186,14 +186,14 @@ A note for the same block leaves with the badge of its receiver. All others leav
   The maker of a network interface card gives it a MAC address. The first 24 of its 48 bits stand for the maker. The other 24 are different for each card.
   #part("a", m: 2)[One first half is enough for #blank(w: 27mm) cards. A firm makes 40 million phones in a year, so it needs at least #blank(w: 11mm) first halves.]
   #part("b", m: 1)[You read the MAC address of an old printer. Tick all that it can tell you. \ #tick-box who made its card #h(6mm) #tick-box in which town it stands #h(6mm) #tick-box whose it is]
-  #part("c", m: 1)[Most phones now show each network another MAC address, which they have made up. Its second digit is then 2, 6, A or E. Tick the made-up ones. \ #D.q10.macs.map(m => [#tick-box #h(1pt) #mono(size: 8.4pt, m)]).join(h(1fr))]
+  #part("c", m: 1)[Most phones now make up a different MAC address for each network. Its second digit is then 2, 6, A or E. Tick the made-up ones. \ #D.q10.macs.map(m => [#tick-box #h(1pt) #mono(size: 8.4pt, m)]).join(h(1fr))]
   #part("d", m: 1)[Two malls used to compare the lists of phones that their access points had heard. What could they find out, and why does that fail now? #ln(1)]
 ]
 
 #page-end()
 #land(4)
 #Q(11, parts: true)[
-  The network of a small theatre. The provider’s line ends at i, and ii keeps out what nobody asked for. The stage lights understand only the protocol DMX. The crew works them from tablets.
+  The network of a small theatre. The provider’s line ends at i, and ii keeps out what nobody asked for. The stage lights understand only the protocol DMX. The crew controls them from tablets.
   #block(above: 0.6em, below: 0.6em, net(D.q11.map, u: 0.95mm))
   #part("a", m: 4)[Identify the devices. #h(3mm) i #blank(w: 48mm) #h(1fr) ii #blank(w: 48mm) \ iii #blank(w: 67mm) #h(1fr) iv #blank(w: 67mm)]
   #part("b", m: 2)[Distinguish between the roles of the router and the switch in this network. #lines(2, gap: 6.4mm)]
@@ -212,8 +212,8 @@ Write three lines for the helpers’ books, as in question 6. A friend names the
   In home D all four are on, and no page opens. What do they not show? #blank(w: 34mm)]
 
 #page-end()
-#K(4)[By the door stand a fibre box and a router box with Wi-Fi. An extra access point in your bedroom hangs on a cable from the router box. In the bedroom no page opens. In the living room, on the Wi-Fi of the router box, a film goes on. \ Which box do you restart? #blank(w: 56mm) \ One day the film stops too. Now you restart the fibre box first, and the router box after it. Why in this order? #lines(1, gap: 7.4mm)]
-#K(8)[“Full bars! So the internet is fine.” In the club, that means: you hear the window well. \ What can be wrong all the same? #blank(w: 84mm) \ The line to the provider is dead. What still works at home over the Wi-Fi? #lines(1, gap: 7.4mm)]
+#K(4)[By the door stand a fibre box and a router box with Wi-Fi. An extra access point in your bedroom is joined to the router box by cable. In the bedroom no page opens. In the living room, on the Wi-Fi of the router box, a film goes on. \ Which box do you restart? #blank(w: 56mm) \ One day the film stops too. Now you restart the fibre box first, and the router box after it. Why in this order? #lines(1, gap: 7.4mm)]
+#K(8)[“Full bars! So the internet is fine.” In the club, that means: you hear the window well. \ What can still be wrong? #blank(w: 84mm) \ The line to the provider is dead. What still works at home over the Wi-Fi? #lines(1, gap: 7.4mm)]
 
 #grid(columns: (1fr, 78mm), column-gutter: 7mm, align: (left + top, left + top),
   {

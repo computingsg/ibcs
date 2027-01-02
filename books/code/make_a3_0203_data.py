@@ -47,7 +47,7 @@ assert len(written[0]) < len(written[-1])                                       
 
 # ---- question 5: four columns that hold digits only
 DIGITS = [('print_run', '200, 40, 120 prints', 'the organizer adds them up'), ('block', '21, 23, 26', 'a new block, 26A'),
-          ('closes', '1750, the end of a Saturday', 'it ends 20 minutes later'), ('copy_id', '101, 102, 103', 'the laptop counts on')]
+          ('closes', '1750, the end of a Saturday', 'it ends 20 minutes later'), ('copy_id', '101, 102, 103', 'the laptop adds 1 each time')]
 assert {c['print_run'] for c in pc.rows('Card')} >= {200, 40, 120} and {p['block'] for p in pc.rows('Collector')} == {'21', '23', '26'}
 assert [c['copy_id'] for c in pc.rows('Copy')][:3] == [101, 102, 103]
 

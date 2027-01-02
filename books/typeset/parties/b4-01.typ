@@ -208,7 +208,7 @@
   #grid(columns: (1fr, 84mm), column-gutter: 5mm, align: left + top,
     near("b")[If no hook is free, it should return #k("None") (Java: #k("null")). Write the two lines to add, with an arrow to their place.],
     with-marks(2, { v(1mm); code-paper(rows: 2, gap: 6.6mm) }))
-  #near("c", m: 1)[For the same reason, another structure of the shop must never be full. Which one is it, and what does it do in time? #dotted()]
+  #near("c", m: 1)[For the same reason, another structure of the shop must never be full. Which one is it, and what does it do before it is full? #dotted()]
 ]
 
 #Q(6)[

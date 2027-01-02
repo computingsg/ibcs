@@ -55,12 +55,12 @@ CLUB = ["Check 1 compares the pen name with the club's list.",
         'On a slip for a gift, the field for the block takes only 11 to 18.',
         'A helper watches how the notes come in, and reports what looks odd.',
         'The organizer asks a friend to get a false note past the checks.']
-OPEN = [['every night a copy, then unplugged', 'After an attack, the work of a year is gone for good.'],
+OPEN = [['every night a copy, then unplugged', 'After an attack, the work of a year is lost for ever.'],
         ['HTTPS on every page', 'Somebody types the password into a false page.'],
         ['a password, and a code from an app', 'Somebody gets in with only a stolen password.'],
         ['every update, on its first day', 'Somebody uses a hole unknown to its maker.'],
         ["a policy: only the site’s own scripts", 'A planted script is loaded from another address.'],
-        ['training for all the staff', 'On a busy day, somebody presses on a false link.']]
+        ['training for all the staff', 'On a busy day, somebody clicks on a false link.']]
 MACHINES, FIRST, DAYS, A_DAY = 1000, 50, 3, 19
 report = c.update(MACHINES, FIRST, DAYS, A_DAY, fault=True)
 other = c.update(MACHINES, MACHINES, DAYS, A_DAY, fault=True)

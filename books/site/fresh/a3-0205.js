@@ -140,7 +140,7 @@
         stem: [
           P(s.say),
           DB([{ p: 'depends', name: s.name, pad: 1.6, cols: s.cols.map(function (c, i) { return (i < 2 ? '_' : '') + c; }), deps: s.rules.map(function (x, i) { return { from: x[0].split(', '), to: x[1], mark: 'abcd'.charAt(i) }; }) }]),
-          P('Four small tables take some of their columns from this sheet. The lanes hold for them too.'),
+          P('Four small tables take some of their columns from this sheet. The lanes are right for them too.'),
           DB(T.map(function (t) { return t.item; }))
         ],
         parts: [

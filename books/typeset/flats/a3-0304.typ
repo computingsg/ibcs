@@ -78,7 +78,7 @@
     ruled((14mm, 1fr, 14.6mm, 14.4mm, 12.4mm, 13mm, 12.4mm), ([series], [its cards, and \ the print run of each], [COUNT(\*) \ rows], [SUM \ added up], [AVG \ average], [MIN \ smallest], [MAX \ largest]),
       D.five.rows.map(r => r.map(x => [#x])).flatten(), row-h: 4.5mm, lefts: (0, 1), size: 8.8pt)
   }, {
-    small-print[COUNT is one of five *aggregate functions*. Each of them makes one value out of many rows. The print run says how many of a card were printed. In words, AVG is also AVERAGE.]
+    small-print[COUNT is one of five *aggregate functions*. Each of them makes one value out of many rows. The print run says how many of a card were printed. Some books write AVERAGE for AVG.]
     tint-note([Your turn])[#set text(size: 9.4pt); #set par(leading: 0.54em); Leave out line 4, and the word `series` in line 1. What is the answer now, and how many rows has it? #ln(1)]
   })
 
@@ -120,7 +120,7 @@
 #page-end()
 #land(2)
 #Q(4, parts: true)[
-  Paati has no copy yet, but she shall be on the list, with a 0. The helper writes one word more.
+  Paati has no copy yet, but she should be on the list, with a 0. The helper adds one word.
   #beside(sql(D.q4.sql.join("\n"), width: 78mm), {
     [*LEFT JOIN* keeps every row of the table at its left, here Collector. Where the other table has no partner for a row, its columns get NULL.]
     part("a", m: 1)[JOIN gives #D.q4.all rows. How many does line 3 give now? #rest]
@@ -143,15 +143,15 @@
   #part("a", m: 1)[What do A and B answer at noon? Write “none” where an answer has no such row.]
   #part("b", m: 1)[During the evening copy #D.q5.crease gets a crease, so it is worn now. What do they answer at night?]
   #part("c", m: 1)[Say in words what B really asks. #rest]
-  #part("d", m: 1)[C is B with the last line #sq(D.q5.C) Can C ever answer something else than A? Say why. #rest]
+  #part("d", m: 1)[C is B with the last line #sq(D.q5.C) Can C ever give a different answer from A? Say why. #rest]
 ]
 #Q(6, parts: true)[
   The query of \#03-02 that counts the copies of each series is right. Now the organizer also asks how many cards were printed for each series, and the helper adds SUM(print_run) to line 1.
   #beside(sql(D.q6.sql.join("\n"), width: 82mm), align(center, table-of(D.q6.answer)))
   #part("a", m: 1)[Animals had 320 in the worked example. Show where the 920 comes from. #rest]
-  #part("b", m: 1)[Which series has the right sum all the same, and why? #rest]
+  #part("b", m: 1)[One series still has the right sum. Which one, and why? #rest]
   #part("c", m: 2)[The helper writes #sq("SUM(DISTINCT print_run)"), so each number is added only once. Which two series are right now? Why does this not mend the others? #ln(2)]
-  #part("d", m: 1)[So two queries are needed. Which line goes out of the one for the print runs? #rest]
+  #part("d", m: 1)[So two queries are needed. Which line must the query for the print runs leave out? #rest]
 ]
 
 #page-end()
@@ -166,13 +166,13 @@
   #part("c", m: 1)[What would the pools have to send, so that nobody needs to write “cannot”? \ #rest]
 ]
 #Q(8, parts: true)[
-  A school hangs up how its groups did: a query with #sq("GROUP BY subject") fills the board every day. Grades are whole numbers from 1 to 7, and no name stands there.
+  A school hangs up how its groups did: a query with #sq("GROUP BY subject") fills the board every day. Grades are whole numbers from 1 to 7, and the board shows no names.
   #beside({ v(1mm); ruled((19mm, 17mm, 21mm), ([subject], [COUNT(\*)], [AVG(grade)]), D.q8.rows.map(r => r.map(x => [#x])).flatten(), row-h: 5.2mm) }, {
     part("a", m: 1)[Everybody can read the grade of one student off the board. Which grade is it? #rest]
     part("b", m: 1)[One of the two in Latin has a 4. What does this student find out, and how? #rest]
   })
   #part("c", m: 1)[On Tuesday somebody gives up Physics. Now the board says #D.q8.tuesday.at(0) and #D.q8.tuesday.at(1). Which grade did this student have? #rest]
-  #part("d", m: 1)[From now on only groups of at least five stand there. Write the clause. #rest]
+  #part("d", m: 1)[From now on the board shows only groups of at least five. Write the clause. #rest]
   #part("e", m: 1)[Which of (a), (b) and (c) is still possible with this clause? #rest]
 ]
 #Q(9, parts: true)[
@@ -193,7 +193,7 @@
     part("b", m: 1)[Most products refuse Q. Why can they not answer it? #ln(1)]
   })
   #part("c", m: 1)[How many rows does R give, and why does it not help the shop? \ #rest]
-  #part("d", m: 1)[Write a query with the clauses of \#03-02 that puts the dearest cameras at the top. #ln(1)]
+  #part("d", m: 1)[Write a query with the clauses of \#03-02: name and price of all cameras, the dearest first. #ln(1)]
 ]
 #land(4)
 #Q(11, parts: true)[
@@ -209,7 +209,7 @@
 #page-end()
 #sec([Knock next door], [other points of view], note: [Who is counted looks different from each flat. Knock on at least two doors.])
 #K(6)[A report: “On average a home had no power for 12 seconds last year.” In yours it was half an hour. \ Say there are #num(D.d6.homes) homes, and all year there was only your power cut: #num(D.d6.dark) homes for #D.d6.minutes minutes. Show that the report is right. #rest \ Which of the five functions should stand in the report beside AVG? #rest \ A table Cut has a row only for a home that had a power cut. What does AVG(minutes) say there, and who is missing? #rest]
-#K(9)[The organizer writes: “On average a collector has #D.d9.organizer copies in the book.” The other helper has worked out #D.d9.helper. Both have divided #D.d9.copies. By what, and who makes the difference? #rest \ Which of the two answers the question “How many copies does somebody have who has any?” And what does the other one answer? #rest \ Every home found five cards. Why is neither of them 5? #rest]
+#K(9)[The organizer writes: “On average a collector has #D.d9.organizer copies in the book.” The other helper has worked out #D.d9.helper. Both have divided #D.d9.copies. By what, and who makes the difference? #rest \ Which of the two is the average of those who have at least one copy? And of whom is the other one? #rest \ Every home found five cards. Why is neither of them 5? #rest]
 #K(10)[“Construct an SQL query that returns each street with its longest repair in days. [3]” One mark is for SELECT, one for the two tables, one for the groups. Mark two answers. \ #sq(D.d10.P.join(" "), size: 7.6pt) \ It gets #blank(w: 9mm) of 3, because #rest \ #sq(D.d10.Q.join(" "), size: 7.6pt) \ It gets #blank(w: 9mm) of 3, because #rest]
 
 #grid(columns: (1fr, 78mm), column-gutter: 7mm, align: (left + top, left + top),

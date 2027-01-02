@@ -1424,7 +1424,12 @@ const strings = (x, out) => { if (typeof x === 'string') out.push(x); else if (x
 function freshBlock(where, b) {
   if (b.t === 'row') {
     if (b.cap) words(where + ' caption', b.cap);
-    if (!['doors', 'pairs', 'items', 'chars', 'letters'].includes(b.what)) fail(where + ': a row of "' + b.what + '"');
+    if (!['doors', 'pairs', 'items', 'chars', 'letters', 'hours'].includes(b.what)) fail(where + ': a row of "' + b.what + '"');
+    if (b.what === 'hours') {   // a number for each hour of a day, with a bar for it. top: the number of the highest bar, the same in all the rows of a stem
+      if (!Array.isArray(b.cells) || b.cells.length !== 24 || b.cells.some(c => !/^\d{1,2}$/.test(c))) fail(where + ': a row of hours needs 24 whole numbers below 100');
+      else if (!(b.top >= Math.max(...b.cells.map(Number)))) fail(where + ': a bar of a row of hours is higher than its top');
+      return;
+    }
     const text = b.what === 'chars' || b.what === 'letters';   // a string on a ruler: one character in each cell, and a space is a character
     if (!Array.isArray(b.cells) || b.cells.length < 2 || b.cells.some(c => text ? !(typeof c === 'string' && c.length === 1 && !/[\t\n\u2013\u2014]/.test(c)) : !pageItem(c))) fail(where + ': a row needs two cells or more, each ' + (text ? 'one character' : 'one item'));
     return;

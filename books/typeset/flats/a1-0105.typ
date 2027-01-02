@@ -125,7 +125,7 @@ Pail 8 holds the points won, pail 9 the points lost and pail 10 those for the ch
 
 #land(2)
 #Q(3, parts: true)[
-  After each fetch, PC goes up by 1. The gecko writes another rule on the back of the board.
+  At the end of each fetch, PC goes up by 1. The gecko writes another rule on the back of the board.
   #part("a", m: 2)[The cards and the numbers of team A3 are in their right pails. What happens now?]
   #block(width: 100%, above: 0.5em, below: 0.3em, breakable: false, {
     set text(size: 9.4pt)
@@ -136,7 +136,7 @@ Pail 8 holds the points won, pail 9 the points lost and pail 10 those for the ch
   #part("b", m: 1)[The committee looks in pail 11 after ten minutes. What does it find in each game, and why? #ln(1)]
 ]
 #Q(4)[
-  A gust of wind empties some pails of team A3, and a boy of six fills them again. The crew plays until it is stuck. Say where: in the fetch, decode or execute stage.
+  The wind empties some pails of team A3, and a six-year-old boy fills them again. The crew plays until it is stuck. Say where: in the fetch, decode or execute stage.
   #block(width: 100%, above: 0.6em, below: 0.2em, breakable: false, {
     set text(size: 9.4pt)
     table(columns: (1fr, 24mm, 30mm, 20mm), rows: (auto, 6.2mm, 6.2mm, 6.2mm), align: (x, y) => (if x == 0 { left } else { center }) + horizon, inset: (x: 4pt, y: 2.2pt), stroke: 0.7pt + ink,
@@ -147,7 +147,7 @@ Pail 8 holds the points won, pail 9 the points lost and pail 10 those for the ch
   })
 ]
 #Q(5, parts: true)[
-  When #k("SUB 9") is done, the committee calls the crew away. It runs another program in other pails, and then comes back to team A3. A CPU does this all the time when several apps are open.
+  When #k("SUB 9") is done, the committee calls the crew away. The crew runs another program in other pails, and then comes back to team A3. A CPU does this all the time when several apps are open.
   #part("a", m: 2)[Two boards must be written down first: #blank(w: 13mm) shows #blank(w: 10mm), and #blank(w: 13mm) shows #blank(w: 10mm).]
   #part("b", m: 1)[Why is nothing lost when the other three boards are wiped clean? #ln(1)]
 ]
@@ -185,7 +185,7 @@ Pail 8 holds the points won, pail 9 the points lost and pail 10 those for the ch
       #part("a", m: 2)[State what these registers hold when the next instruction has been fetched. \ PC #blank(w: 24mm) #h(4mm) IR #blank(w: 30mm)]],
     cpu(zoom: 0.84, names: false, boards: D.q8.boards, memory: (..D.q8.memory.slice(0, 4), none, ..D.q8.memory.slice(4))))
   #part("b", m: 3)[Later, the instruction at address 63 is executed. Describe how the result is written to memory. Refer to the address bus, the data bus and the control bus. #ln(3)]
-  #part("c", m: 2)[Determine how often the CPU reads from memory, and how often it writes to memory, while the four instructions are fetched and executed. #h(4mm) reads: #blank(w: 12mm) #h(6mm) writes: #blank(w: 12mm)]
+  #part("c", m: 2)[Determine how many times the CPU reads from memory and writes to memory while the four instructions are fetched and executed. #h(4mm) reads: #blank(w: 12mm) #h(6mm) writes: #blank(w: 12mm)]
 ]
 
 #page-end()

@@ -138,12 +138,12 @@ def canbe(spec):
 
 
 # ---------- question 7: another way of drawing ----------
-SAID = {('Team', 'Jeep'): (('a team has one jeep at the most', 'a team can have two jeeps', 'a team can be without a jeep', 'every team has a jeep'),
-                           ('a jeep has one team at the most', 'two teams can share a jeep', 'a jeep can be without a team', 'every jeep has a team')),
-        ('Student', 'Tent'): (('a student has one tent at the most', 'a student can have two tents', 'a student can be without a tent', 'every student has a tent'),
-                              ('a tent is for one student at the most', 'two students can share a tent', 'a tent can stay empty', 'every tent has a student')),
-        ('Mast', 'Sensor'): (('a mast has one sensor at the most', 'a mast can have two sensors', 'a mast can be without a sensor', 'every mast has a sensor'),
-                             ('a sensor is on one mast at the most', 'a sensor can be on two masts', 'a sensor can be without a mast', 'every sensor is on a mast'))}
+SAID = {('Team', 'Jeep'): (('a team has one jeep at most', 'a team can have two jeeps', 'a team can be without a jeep', 'every team has a jeep'),
+                           ('a jeep has one team at most', 'two teams can share a jeep', 'a jeep can be without a team', 'every jeep has a team')),
+        ('Student', 'Tent'): (('a student has one tent at most', 'a student can have two tents', 'a student can be without a tent', 'every student has a tent'),
+                              ('a tent is for one student at most', 'two students can share a tent', 'a tent can stay empty', 'every tent has a student')),
+        ('Mast', 'Sensor'): (('a mast has one sensor at most', 'a mast can have two sensors', 'a mast can be without a sensor', 'every mast has a sensor'),
+                             ('a sensor is on one mast at most', 'a sensor can be on two masts', 'a sensor can be without a mast', 'every sensor is on a mast'))}
 
 
 def diamond(spec):

@@ -7,8 +7,8 @@ time and by looking at it from other people's points of view.
 
 **What exists today:** the whole course. There is a blueprint of its 112 units, the design of the pages, the booklets of
 the six blocks and of the playground with their 25 problem sets, one typeset sample, and a page on the site for each unit
-and each problem set that marks it. 94 units have fresh questions on the site as well: all but A3.1.1 and the 17 units of
-Blk 4. Level 4 of Blk 5 has two labs.
+and each problem set that marks it. Every unit has fresh questions on the site as well, in 3 to 13 kinds, and Level 4 of
+Blk 5 has two labs.
 
 **Blk 1: Computer fundamentals (A1)**
 

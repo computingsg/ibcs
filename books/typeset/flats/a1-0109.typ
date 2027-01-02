@@ -137,14 +137,14 @@
 #v(0.8mm)
 From left to right, 4, 3, 2 and 1 of the four are your job. Even a company that runs everything cannot know who is coming. In the cloud, the company is the cloud provider, and you are its customer.
 #v(-1mm)
-#tint-note([Your turn])[You rent the court with tents and sound. A loudspeaker dies. Whose job is that? #blank(w: 30mm) \ Nobody can follow the rules of a game. Whose job is that? #blank(w: 30mm)]
+#tint-note([Your turn])[You rent the court with tents and sound. A loudspeaker breaks. Whose job is that? #blank(w: 30mm) \ Nobody understands the rules of a game. Whose job is that? #blank(w: 30mm)]
 
 #sec([Die die must know], [three facts])
 #grid(columns: (1fr, 1fr, 1fr), column-gutter: 4mm,
   ..(
     ([The cloud is rented computers.], [They stand in data centres. You reach them over the internet, when you need them, and you pay for what you use.]),
     ([Three things to rent.], [*IaaS*: virtual servers, storage, networks. *PaaS*: a place that runs your code. *SaaS*: a finished app, such as mail in a browser.]),
-    ([Four words to compare them.], [*Control*: what may I change? *Flexibility*: can it grow and shrink? *Resource management*: who looks after it? *Resource availability*: is it there when needed?]),
+    ([Four words to compare them.], [*Control*: what may I change? *Flexibility*: can I fit it to my job? *Resource management*: who looks after it? *Resource availability*: is there enough when needed?]),
   ).map(((a, b)) => block(width: 100%, height: 25.4mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.1pt); #set par(leading: 0.5em); *#a* #b]))
 
 #page-end()
@@ -234,7 +234,7 @@ From left to right, 4, 3, 2 and 1 of the four are your job. Even a company that 
 #Q(7, parts: true)[
   After that fire, some services were back the same morning. Others were gone for days.
   #part("a", m: 1)[The customers of the first kind had paid for #blank(w: 78mm).]
-  #part("b", m: 2)[In 2024, a cloud company deleted the servers of a pension fund in Australia by mistake. The fund had paid for the same thing as in (a). Why did it not help, and what would have? #lines(2, gap: 6.2mm)]
+  #part("b", m: 2)[In 2024, a cloud company deleted the servers of a pension fund in Australia by mistake. The fund had paid for the same thing as in (a). Why did it not help, and what did help in the end? #lines(2, gap: 6.2mm)]
 ]
 
 #land(4)
@@ -292,7 +292,7 @@ From left to right, 4, 3, 2 and 1 of the four are your job. Even a company that 
 ]
 
 #let key = keyplan(
-  first: kp([Exam words], [where each is asked])[Resource management in question 1, control in 2, flexibility in 3, resource availability in 7 and 8(b).],
+  first: kp([Exam words], [where each is asked])[Resource management in question 1, control and flexibility in 2 and 4, resource availability in 3, 7 and 8(b).],
   doors-note: [The other seven open in the other flats of this level.],
   side: {
     kp([Time], [half a lesson and one homework])[

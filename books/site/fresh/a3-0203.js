@@ -108,9 +108,9 @@
           ]]),
           part('The park asks for each of the three colours in turn. How many rows come back in none of the three answers?', [[num('rows', it.slips, [[lost, 'That is for ' + ask + ' alone. What about the other two colours?'], [N - it.slips, 'Those are the rows that come back.'], [0, 'Is every text exactly one of the three words?'], [N, 'Some texts are exactly one of the three words.']])]]),
           part('Another type would have refused some of these texts at once. How many?', [[
-            num(V, it.big, [[close, V + ': does a text with ' + long + ' signs fit?'], [it.slips, V + ': is every slip too long for it?'], [N - it.big, V + ': those are the texts that it takes.'], [0, V + ': count the signs of each text, also a space and a dot.']]),
+            num(V, it.big, [[close, V + ': does a text with ' + long + ' signs fit?'], [it.slips, V + ': is every wrong word too long for it?'], [N - it.big, V + ': those are the texts that it takes.'], [0, V + ': count the signs of each text, also a space and a dot.']]),
             num('ENUM with the three words', it.slips, [[it.big, 'ENUM: does it look at the length of a text?'], [N - it.slips, 'ENUM: those are the texts that it takes.'], [0, 'ENUM: is every text one of its words?'], [lost, 'ENUM: that is for ' + ask + ' alone.']])
-          ]], { show: [TABLE(['colour', 'comes back', V, 'ENUM'], it.rows.map(function (x) { return [x.t, has(COATS, x.t) ? 'for ' + x.t : 'never', has(wide, x) ? 'refuses' : 'takes', has(COATS, x.t) ? 'takes' : 'refuses']; }))], why: 'A limit on the length stops only some of the slips. A list of words stops them all.' })
+          ]], { show: [TABLE(['colour', 'comes back', V, 'ENUM'], it.rows.map(function (x) { return [x.t, has(COATS, x.t) ? 'for ' + x.t : 'never', has(wide, x) ? 'refuses' : 'takes', has(COATS, x.t) ? 'takes' : 'refuses']; }))], why: 'A limit on the length stops only some of the wrong words. A list of words stops them all.' })
         ]
       };
     }
@@ -270,7 +270,7 @@
           P('`CHAR` stands here for a `CHAR` of the right length.')
         ],
         parts: [
-          part('Which type does each of the four columns need, so that it will do tomorrow as well? One mark for the first two, and one for the other two.', [[type(four[0]), type(four[1])], [type(four[2]), type(four[3])]], { why: 'Signs that must stay as they are need `CHAR`. What is counted or added up needs `INT`. A time of the day that moves by minutes needs `TIME`.' }),
+          part('Which type does each of the four columns need, so that it still works tomorrow? One mark for the first two, and one for the other two.', [[type(four[0]), type(four[1])], [type(four[2]), type(four[3])]], { why: 'Signs that must stay as they are need `CHAR`. What is counted or added up needs `INT`. A time of the day that moves by minutes needs `TIME`.' }),
           part('The four columns now have the right types. Does MySQL take each foreign key?', [links.map(function (l) { return pick(mono(l.n) + ' in ' + mono(l.at), ['taken', 'refused'], l.taken ? 'taken' : 'refused', [[l.taken ? 'refused' : 'taken', mono(l.at) + ': which type does ' + mono(l.n) + ' need in the four columns? Is this the same type?']]); })], { why: 'A foreign key needs the type of the key that it points at.' })
         ]
       };

@@ -95,10 +95,10 @@
   The other helper is in a hurry and leaves ON out. Some databases refuse this. Ours does not.
   #part("a", m: 2)[How many rows come out of #sb(D.q2.all)? #blank(w: 16mm) \ How many, when #sb(D.q2.on) is added? #blank(w: 16mm)]
   #part("b", m: 1)[Now the query of the geckos, where line 3 is only #sb("JOIN Collector"). \ Rows that come out: #blank(w: 16mm) #h(6mm) Rows that say Paati: #blank(w: 16mm)]
-  #part("c", m: 1)[Each of these rows is a copy beside a person. How many of them are true? #blank(w: 1fr)]
+  #part("c", m: 1)[Each of these rows is a copy beside a person. In how many is this person the owner? #blank(w: 1fr)]
 ]
 #Q(3, parts: true)[
-  Ah Boy, number 5, asks: “Somebody here has the card that I want. Which copies are there, and who has them?” The query runs. Out come copies 111 and 112.
+  Ah Boy, number 5, asks: “Somebody here has the card that I want. Which copies are there, and who has them?” The query runs, and copies 111 and 112 come out.
   #v(-0.6mm)
   #grid(columns: (92mm, 1fr), column-gutter: 5mm, align: (left + horizon, left + horizon),
     sql(D.q3),
@@ -106,7 +106,7 @@
       part("a", m: 1)[Whose copies are 111 and 112? \ #blank(w: 1fr)]
       part("b", m: 1)[Which copies should come out? \ #blank(w: 1fr)]
     })
-  #part("c", m: 1)[Say line 3 in words: “Beside the one who wants stands a copy that #blank(w: 1fr)”]
+  #part("c", m: 1)[Say line 3 in words: “It puts each wish beside a copy that #blank(w: 1fr)”]
   #part("d", m: 1)[Write line 3 so that it says what Ah Boy asks. #blank(w: 1fr)]
 ]
 
@@ -120,17 +120,17 @@
     set par(leading: 0.45em)
     ruled((34mm, 1fr), ([you write], [it means]), D.words.map(((a, b)) => (sq(a, size: 8pt), b)).flatten(), row-h: auto, pad-y: 3.4pt, lefts: (0, 1))
     v(1mm)
-    [On the left stands every copy beside its card. Questions 5 to 7 begin with this table.]
+    [On the left, every copy stands beside its card. Questions 5 to 7 begin with this table.]
   })
 #Q(4, parts: true)[
-  Everybody who has a gecko shall come to the photo, and the organizer needs a list. In the query of the geckos, only the first line changes.
+  Everybody who has a gecko is invited to the photo, and the organizer needs a list. In the query of the geckos, only the first line changes.
   #table-part("a", m: 3, {
     ruled((8mm, 1fr, 34mm), ([], [first line], [how many rows?]), D.q4.enumerate().map(((i, l)) => ([*#"ABC".at(i)*], sq(l), [])).flatten(), row-h: 6.4mm, lefts: (1,))
   })
   #part("b", m: 1)[The organizer puts out one chair for each row of list B. Is that enough? Say why. #lines(1, gap: 6.4mm)]
 ]
 #Q(5, parts: true)[
-  Nenek says: “I would like a House gecko or a Chapteh, and it must be new.” The other helper types it just like that. Out come 101, 102, 103 and 112: four geckos, and most of them are not new.
+  Nenek says: “I would like a House gecko or a Chapteh, and it must be new.” The other helper types it just like that. Copies 101, 102, 103 and 112 come out: four geckos, and most of them are not new.
   #v(-0.6mm)
   #grid(columns: (116mm, 1fr), column-gutter: 5mm, align: (left + top, left + top),
     sql(D.q5),
@@ -140,7 +140,7 @@
   #part("d", m: 1)[Which copies come out now? #blank(w: 1fr)]
 ]
 #Q(6, parts: true)[
-  On a piece of paper stands an answer without its query. Somebody had asked Copy beside Card.
+  Here is an answer without its query. Somebody had asked Copy beside Card.
   #wide(part("a", m: 2)[Write two WHERE lines that give just these two rows. They look at different columns. #sql-lines(("WHERE", "WHERE"), gap: 6.8mm)],
     move(dy: 1mm, table-of(D.q6.table)))
   #part("b", m: 1)[Can you tell from the two rows which of your lines it was? Say why. #blank(w: 1fr)]
@@ -165,19 +165,19 @@
 #Q(7, parts: true)[
   #wide({
       part("a", m: 2)[Now count only new copies. Write the line that is missing. \ #blank(w: 1fr) between lines #blank(w: 8mm) and #blank(w: 8mm)]
-      part("c", m: 1)[Back to all #D.book.copy.rows.len() copies. Only series with more than 3 of them shall stay. The database refuses #sb("WHERE COUNT(*) > 3"). Which line works? #blank(w: 1fr)]
+      part("c", m: 1)[Back to all #D.book.copy.rows.len() copies. Only series with more than 3 of them should stay. The database refuses #sb("WHERE COUNT(*) > 3"). Which line works? #blank(w: 1fr)]
     },
     beside-part("b", [What comes out of (a)?], result-of(("series", "COUNT(*)"), 4, w: 40), m: 1))
 ]
 
 #land(3)
 #Q(8, parts: true)[
-  #wide(gutter: 11mm)[*There may be glass in the jars.* The maker calls back all chilli paste that was packed from 3 to 5 November 2026. The garlic paste is fine. Every shop that got such jars is rung up, once. The list of shops goes by the alphabet.
+  #wide(gutter: 11mm)[*There may be glass in the jars.* The maker takes back all chilli paste that was packed from 3 to 5 November 2026. The garlic paste is fine. Every shop that got such jars is phoned, once. The list of shops is in alphabetical order.
     #part("a", m: 5)[Write the query that makes the list.
       #sql-lines(("SELECT", "FROM", "JOIN", "ON", "WHERE", "AND", none, "ORDER BY"), gap: 6.5mm, end: true)]][
     #stack(dir: ttb, spacing: 2.6mm, table-of(D.q8.batch), table-of(D.q8.delivery))]
   #part("b", m: 1)[Which shops come out, in order? #blank(w: 1fr)]
-  #part("c", m: 1)[The Corner shop has jars of 3 November. Is it rung up? Say why. #blank(w: 1fr)]
+  #part("c", m: 1)[The Corner shop has jars of 3 November. Is it phoned? Say why. #blank(w: 1fr)]
 ]
 #Q(9)[
   At a film festival, films of medium length start at 8 p.m.: #sb(D.q9.line). Which lines choose the same films, whatever is in the table? If not, which length shows it?
@@ -186,7 +186,7 @@
 
 #page-end()
 #Q(10, parts: true)[
-  As a rule, a lift in Singapore is serviced at least once a month. A firm looks after six lifts, numbers 1 to #D.q10.lifts. Each visit is a row of #box(rel("Visit", "_visit_id", "lift_no*", "day")). This is the list for November.
+  As a rule, a lift in Singapore is serviced at least once a month. A firm looks after six lifts, numbers 1 to #D.q10.lifts. #box(rel("Visit", "_visit_id", "lift_no*", "day")) holds the visits of a month. This is the list for November.
   #grid(columns: (85.5mm, auto, 1fr), column-gutter: 5mm, align: (left + top, left + top, left + horizon),
     sql(D.q10.query), table-of(D.q10.table), [“The smallest number is 1,” says the boss. “So every lift has had its visit.”])
   #part("a", m: 2)[Is the boss right? Say how you know. #ln(1)]
@@ -204,17 +204,17 @@
     sql(D.q11.query),
     part("c", m: 2)[State the output of this query. #lines(3, gap: 6.4mm)])
   #part("d", m: 2)[Distinguish between WHERE and HAVING. #lines(2, gap: 6.4mm)]
-  #part("e", m: 2)[The query of part (c) shall count only toilets at events with 300 guests or more. State the line that has to be added, and where it stands. #lines(1, gap: 6.4mm)]
+  #part("e", m: 2)[The query of part (c) should count only toilets at events with 300 guests or more. State the line that has to be added, and where it stands. #lines(1, gap: 6.4mm)]
 ]
 
 #page-end()
 #sec([Knock next door], [other points of view], note: [The same query looks different from each door. Knock on at least two doors.])
 #K(2, gap: 0mm)[
   You are building an archive of lullabies, with #num(D.doors.archive.recordings) recordings in #D.doors.archive.languages languages. Each recording has the number of its language, and the names of the languages stand in a second table.
-][Rows that the JOIN gives with the right ON: #blank(w: 24mm) #h(1fr) without ON: #blank(w: 32mm) \ Next day, the same query with ON gives #num(D.doors.archive.later) rows. No recording was deleted. How come? #ln(1)]
+][Rows that the JOIN gives with the right ON: #blank(w: 24mm) #h(1fr) without ON: #blank(w: 32mm) \ Next day, the same query with ON gives #num(D.doors.archive.later) rows. No recording was deleted. Why are some missing? #ln(1)]
 #K(4, gap: 0mm)[
   You type origami into the search of a page with evening courses. One course comes out: “#D.doors.search.finds”. The page asks with #sb(D.doors.search.line).
-][Tick the titles that have your word in them and are missed all the same: \ #D.doors.search.others.map(x => pick(x)).join(h(1fr)) \ Mend the line. #blank(w: 1fr)]
+][Tick the titles that have your word in them but are missed: \ #D.doors.search.others.map(x => pick(x)).join(h(1fr)) \ Mend the line. #blank(w: 1fr)]
 #K(8, gap: 0mm)[
   “Why do you need ON?” asks somebody who is new in class. “I lay the two tables side by side: the first row beside the first row, the second beside the second.”
 ][With copies 101 to 106 and the six collectors, how many copies meet their owner? #blank(w: 1fr) \ What is wrong with the idea? #blank(w: 1fr)]

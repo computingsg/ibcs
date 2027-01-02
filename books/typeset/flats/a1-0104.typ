@@ -140,7 +140,7 @@ The latest call goes into the top pocket, and the others keep their order below 
     grid(columns: (1fr, 1fr), column-gutter: 5mm, round([ROUND 1], D.round_1), round([ROUND 2], D.round_2))
   })
   #part("a", m: 2)[Fill in both tables. The first letter of each thing is enough: #D.round_2.calls.slice(0, 4).map(x => [*#x.first()*#x.slice(1)]).join([, ]).]
-  #part("b", m: 2)[Round 1 takes #blank(w: 12mm) seconds, and round 2 takes #blank(w: 12mm) seconds. The calls are the same. What is it about their order that makes the difference? #ln(2)]
+  #part("b", m: 2)[Round 1 takes #blank(w: 12mm) seconds, and round 2 takes #blank(w: 12mm) seconds. The calls are the same. Why does their order make a difference? #ln(2)]
 ]
 #Q(2)[
   A computer is switched off for the night, and on again in the morning. Fill in the table.
@@ -246,7 +246,7 @@ The latest call goes into the top pocket, and the others keep their order below 
 ]
 
 #let key = keyplan(
-  doors-note: [The other eight open along this level. The level shows all ten.],
+  doors-note: [The other seven open along this level. The level shows all ten.],
   side: {
     kp([Time], [one lesson and one homework])[
       + Lesson: Agak-agak, the worked example, Landings 1 and 2.

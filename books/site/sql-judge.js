@@ -98,6 +98,7 @@
     if (e && e.most) return 'That is more than ' + String(MOST).replace(/(\d)(\d{3})$/, '$1,$2') + ' rows, so it was stopped. Is a condition missing?';
     if ((x = /^near "([\s\S]*)": syntax error$/.exec(raw))) {
       if (/^(GRANT|REVOKE|TRUNCATE)$/i.test(x[1])) say = 'SQLite has no ' + word(x[1].toUpperCase()) + '.';
+      else if (/^START$/i.test(x[1])) say = 'SQLite writes ' + word('BEGIN TRANSACTION') + ', not ' + word('START TRANSACTION') + '.';
       else {
         var lines = tidy(text).split('\n'), on = lines.map(function (l, i) { return code(l).indexOf(x[1]) >= 0 ? i + 1 : 0; }).filter(Boolean);
         say = 'The database cannot read on at ' + word(x[1]) + (lines.length > 1 && on.length === 1 ? ' in line ' + on[0] : '') + '. Look there, and just before it.';

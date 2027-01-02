@@ -61,7 +61,7 @@
               [up(flags, letters), 'How many flags go up at each whistle? Read how far to the left a child looks.']]))]
           ], { rule: 'One mark for each rule.',
             show: [TABLE(['rule', 'flags at a whistle', 'whistles'], [['A', '40', String(a)], ['B', String(back), String(b)]])],
-            why: 'With rule A, no flag waits for another, and all forty peg at every whistle. With rule B, a flag waits for the one ' + back + ' places to its left. So only ' + back + ' flags go up at a whistle, and ' + (40 - back) + ' children stand by.' }),
+            why: 'With rule A, no flag waits for another, and all forty peg at every whistle. With rule B, a flag waits for the one ' + back + ' places to its left. So only ' + back + ' flags go up at a whistle, and ' + (40 - back) + ' children wait.' }),
           part('Both teams follow rule B', [[
             num('whistles: the champion', champion, over(flags, 5, 'flag', 'flags', 'on the ground').concat([
               [flags, 'The champion pegs 5 flags at each whistle.'],

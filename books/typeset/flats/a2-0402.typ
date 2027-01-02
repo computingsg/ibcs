@@ -172,7 +172,7 @@
 ]
 #Q(5, parts: true)[
   On the table lie #D.q5.pens free pens, one for each player. They write well, but each leaves a mark of its own, too small to see. You use yours for your notes, and to sign a list with your real name.
-  #part("a", m: 1)[Your notes carry only your pen name. What can whoever left the pens find out now, and how? #lines(2, gap: 6.4mm)]
+  #part("a", m: 1)[Your notes carry only your pen name. What can the giver of the pens find out now, and how? #lines(2, gap: 6.4mm)]
   #part("b", m: 1)[What does the pen do for you, and what for somebody else? #lines(1, gap: 6.4mm)]
   #part("c", m: 1)[Write a better habit for things that somebody leaves for the club. #lines(1, gap: 6.4mm)]
   #part("d", m: 1)[A program that hides a second job like this is a *Trojan horse*, one kind of *malware*. Three other kinds are *ransomware*, *spyware* and a *worm*. Which is which?
@@ -203,19 +203,19 @@
     [The table takes whatever lies on it.], [],
     [Notes go round on open cards.], []), row-h: 6.2mm))
   #part("b", m: 1)[To put #D.q1.many cards on the table, #D.q1.hands people have to walk there. What is different in a network? #lines(1, gap: 6.4mm)]
-  #part("c", m: 1)[A note that is taken is missed. Why may you never notice that a file of yours was copied? #lines(1, gap: 6.4mm)]
+  #part("c", m: 1)[You notice when a note is taken. Why may you never notice that a file of yours was copied? #lines(1, gap: 6.4mm)]
 ]
 #Q(8, parts: true)[
   On a site for pen friends, somebody writes something in three places that does not belong there.
   #block(width: 100%, above: 0.7em, below: 0.6em, grid(columns: (1fr, 1fr, 1fr), column-gutter: 4mm,
     ..(
-      ([A], [the search box], [In place of a name stands a piece of the language of the database.]),
+      ([A], [the search box], [In place of a name stands a piece of SQL.]),
       ([B], [the lines about people], [Everybody can write a few lines about themselves. Among the lines of one person stands a small script.]),
-      ([C], [the letters], [An assistant sums up your letters. In one of them stands a sentence for the assistant, and not for you.]),
+      ([C], [the letters], [An assistant sums up your letters. In one of them stands a sentence that is not meant for you.]),
     ).map(((n, a, b)) => block(width: 100%, height: 22mm, radius: 3pt, stroke: 0.9pt + ink, inset: (x: 7pt, y: 5pt))[#set text(size: 9.4pt); #set par(leading: 0.52em); #text(fill: c.deep, weight: 700)[#n] #h(1mm) *#a* \ #b])))
   #part("a", m: 3)[Who does what the planted words say? \ A #blank(w: 42mm) #h(1fr) B #blank(w: 50mm) #h(1fr) C #blank(w: 42mm)]
   #part("b", m: 1)[In all three, something that came in as #blank(w: 28mm) was taken as #blank(w: 28mm).]
-  #part("c", m: 1)[For A there is a clean way out: the program hands the database its question first, and what the visitor typed in a piece of its own. Why is that not so easy for C? #lines(1, gap: 6.4mm)]
+  #part("c", m: 1)[For A there is a safe way: the program sends its own question first, and then, separately, what the visitor typed. Why is that not so easy for C? #lines(1, gap: 6.4mm)]
   A is SQL injection, B is *cross-site scripting*, and C is prompt injection. You may not need this last word in the exam.
 ]
 #Q(9, parts: true)[
@@ -234,7 +234,7 @@
   #block(width: 100%, above: 0.8em, below: 0.7em, align(center, minutes(D.q10.strip)))
   #part("a", m: 1)[For how many days was there no update that could have helped? #h(1fr) #blank(w: 14mm) days]
   #part("b", m: 1)[For how many days was there an update that this school had not installed? #h(1fr) #blank(w: 14mm) days]
-  #part("c", m: 1)[One of these two stretches is called a *zero-day*, the other *unpatched software*. \ #h(1fr) The stretch in (a): #blank(w: 36mm) #h(4mm) in (b): #blank(w: 36mm)]
+  #part("c", m: 1)[In one stretch the hole is a *zero-day*, in the other the school has *unpatched software*. \ #h(1fr) The stretch in (a): #blank(w: 36mm) #h(4mm) in (b): #blank(w: 36mm)]
   #part("d", m: 1)[After day #D.q10.update there are more break-ins than before, not fewer. Why? #ln(1)]
   #part("e", m: 1)[On day #D.q10.ahead the maker warns all schools. The update is a week away. What can the school do? #ln(1)]
   In 2026 Singapore heard of a zero-day that let somebody past a telephone company’s firewall.

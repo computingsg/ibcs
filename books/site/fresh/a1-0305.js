@@ -180,7 +180,7 @@
           part('Now every group tries to go on. Who has the thing that it waits for?', [GROUPS.map(function (n, k) {
             return choose('the thing that ' + n + ' waits for is with', GROUPS.filter(function (m) { return m !== n; }), GROUPS[waitsFor[k]], n + ': which thing does it need next, and which group took that one first?');
           })], { why: GROUPS.map(function (n, k) { return n + ' waits for the ' + (ring.indexOf(k) >= 0 ? wants[k][1] : x) + ', which ' + GROUPS[waitsFor[k]] + ' has.'; }).join(' ') }),
-          part('One change, and the lesson begins anew. Can groups still get stuck?', [[ask(changes[0]), ask(changes[1])], [ask(changes[2]), ask(changes[3])]], {
+          part('One change, and the lesson begins again. Can groups still get stuck?', [[ask(changes[0]), ask(changes[1])], [ask(changes[2]), ask(changes[3])]], {
             show: [TABLE(['the change', 'stuck?', 'why'], changes.map(function (c) { return [c.say, c.yes ? 'yes' : 'no', c.why]; }))], why: 'A deadlock needs a ring. Look for it in the new orders.' })
         ]
       };

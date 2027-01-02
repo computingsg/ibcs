@@ -42,7 +42,7 @@
   {"from": "A2.1.4", "as": "Protocols", "marks": 1}
  ],
  "wrong_ideas": [
-  {"believes": "the strictest rule that fits decides", "caught_at": ["Q1(a)"]},
+  {"believes": "the strictest rule that fits decides", "caught_at": ["Q2(a)", "Q3(a)"]},
   {"believes": "a new rule works wherever it stands", "caught_at": ["Q3(b)", "Q3(c)"]},
   {"believes": "a note that says it is an answer is one", "caught_at": ["Q4(b)"]},
   {"believes": "a block list stops everything dangerous", "caught_at": ["Q5(b)"]},
@@ -74,6 +74,7 @@
  "built_on_the_site": "Lesson A2.4.1 on the site opens with the logs of a school and thousands of strangers who knock, lets the learner open and close ports until the traffic of the school passes, lists strengths and limits, shows NAT as a shield that comes for free, and answers somebody who feels safe because there is a firewall. The flat leaves those behind. The learner writes the list for the guard of a club: notes are traced from rule to rule, two rules change places, an exception hangs too low or not, a notebook takes the place of the list, and a washed-off list is put together again from the guard’s book. Then the real networks follow: the hut of an oyster farm, the office of an estate agent, a laptop in a café and a film archive. It repeats none of the site’s activities.",
  "facts": [
   {"claim": "A firewall should block all traffic that is not expressly permitted, for what comes in and for what goes out. Stateful firewalls keep track of connections in a state table and compare each packet with it. Host-based firewalls run on the hosts that they protect. Attacks from one inside host on another often do not pass the network firewall. Rules are reviewed again and again.", "source": "NIST ITL Bulletin, October 2009 (firewalls)", "seen_at": "2027-01-02", "url": "https://csrc.nist.gov/files/pubs/shared/itlb/itlbul2009-10.pdf"},
+  {"claim": "The firewall that comes with Windows has no order of rules. A rule that blocks wins over a rule that allows, and a more exact rule wins over a wider one.", "source": "Microsoft Learn (rules of Windows Firewall)", "seen_at": "2027-01-02", "url": "https://learn.microsoft.com/windows/security/operating-system-security/network-security/windows-firewall/rules"},
   {"claim": "Translating addresses gives no security in itself. What keeps strangers out is that no state exists for a packet that nobody inside asked for. Harmful programs get through NAT.", "source": "RFC 4864, section 2.2 (NAT and security)", "seen_at": "2027-01-02", "url": "https://www.rfc-editor.org/rfc/rfc4864"},
   {"claim": "With NAT, talks are started from inside. From outside a device can be reached only through a fixed line of the table that somebody has written for it.", "source": "RFC 3022 (NAT)", "seen_at": "2027-01-02", "url": "https://www.rfc-editor.org/rfc/rfc3022.txt"},
   {"claim": "Port 22 is registered for SSH, port 25 for SMTP and port 443 for HTTPS.", "source": "IANA port registry", "seen_at": "2027-01-02", "url": "https://www.iana.org/assignments/service-names-port-numbers"}

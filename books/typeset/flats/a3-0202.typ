@@ -33,18 +33,18 @@
 #block(width: 100%, above: 0.9em, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 5pt, bottom: 5.4pt), {
   set text(size: 9.6pt)
   cond([YOUR GUESS], weight: 700, size: 7.6pt, fill: c.deep, track: 0.08em)
-  [ \ How many copies must a collector have at the least, so that Paati can stand in the book? #blank(w: 14mm) \
-    At which end of the line stands the sign that says so? #h(2mm) #pick[at #mono("Collector")] #h(4mm) #pick[at #mono("Copy")]]
+  [ \ How many copies must a collector have at least, so that Paati can stand in the book? #blank(w: 14mm) \
+    At which end of the line is the sign that says so? #h(2mm) #pick[at #mono("Collector")] #h(4mm) #pick[at #mono("Copy")]]
 })
 
 #sec([Like this], [ask twice, once from each end])
 #ruled((25mm, 35mm, 35mm, 45mm, 1fr), ([begin with], [ask], [at least], [at most], [so you draw]), (
   [one collector], [How many copies?], [0: Paati has none], [many: one Uncle has three], [a ring and toes, *at #mono("Copy")*],
-  [one copy], [How many collectors?], [1: it is somebody’s], [1: it lies in one hand], [two bars, *at #mono("Collector")*]), row-h: 5.8mm, lefts: (0, 1, 2, 3, 4))
+  [one copy], [How many collectors?], [1: it has an owner], [1: it has no second owner], [two bars, *at #mono("Collector")*]), row-h: 5.8mm, lefts: (0, 1, 2, 3, 4))
 #v(1.5mm)
 #grid(columns: (99mm, 1fr), column-gutter: 5mm, align: (left + horizon, left + horizon),
   er(D.line),
-  [So you read the sign at the *far end*. The part that touches the box says how many at the most. This is the *cardinality*. The part behind it says none or one at the least. This is the *modality*, or optionality.])
+  [So you read the sign at the *far end*. The part that touches the box says how many at most: one or many. This is the *cardinality*. The part behind it says how many at least: none or one. This is the *modality*, or optionality.])
 #v(1.5mm)
 In words: one collector has none or many copies, and one copy belongs to one and only one collector.
 
@@ -75,7 +75,7 @@ A bar is one, a ring is none, and toes are many. Because of the toes, the notati
 #Q(2, parts: true)[
   These five sentences are all true today. Which of them does the drawing promise for every day?
   #table-part("a", m: 3, ruled((1fr, 22mm, 22mm), ([], [every day], [only today]), D.q2.map(s => (s, ..ticks(2))).flatten()))
-  #part("b", m: 1)[Choose one that is true only today. What has to happen so that it is true no longer? #ln(1)]
+  #part("b", m: 1)[Choose one that is true only today. What has to happen so that it is no longer true? #ln(1)]
 ]
 #Q(3, parts: true)[
   From people to cards there are two ways: over #mono("Copy") and over #mono("Want").
@@ -99,7 +99,7 @@ A bar is one, a ring is none, and toes are many. Because of the toes, the notati
   #part("c", m: 2)[Your rule from question 1 says where a foreign key stands. In which table would it stand here, and what would have to stand in the row of this Uncle? #lines(2, gap: 6.4mm)]
 ]
 #Q(6, parts: true)[
-  Some people put their copies into albums. The other helper sends you this drawing and not a word more.
+  Some people put their copies into albums. The other helper sends you only this drawing.
   #v(0.5mm)
   #er(D.q6)
   #table-part("a", m: 3, ruled((1fr, 18mm, 18mm), ([Can it be?], [yes], [no]), D.can_it_be.map(s => (s, ..ticks(2))).flatten()))
@@ -117,7 +117,7 @@ A bar is one, a ring is none, and toes are many. Because of the toes, the notati
   #part("a", m: 3)[Draw the same with two plain ends: a bar for one, toes for many.]
   #wide(er(D.q7_empty))
   #part("b", m: 1)[Write 1, M or N: #h(1mm) Collector #blank(w: 9mm) owns #blank(w: 9mm) Copy #h(5mm) Collector #blank(w: 9mm) wants #blank(w: 9mm) Card]
-  #part("c", m: 1)[A new word has no sign yet. Which way of drawing can say that it may stand there, and how? #ln(1)]
+  #part("c", m: 1)[A new word has no sign yet. Which way of drawing can show this, and how? #ln(1)]
 ]
 #Q(8, parts: true)[
   A fund lends old violins to young players. A violin is with one player at a time, and nobody has two. Some violins are being mended, and some players are still waiting.
@@ -126,7 +126,7 @@ A bar is one, a ring is none, and toes are many. Because of the toes, the notati
   #part("c", m: 1)[Without this table: what is lost each time a violin goes to the next player? #ln(1)]
 ]
 #Q(9, parts: true)[
-  An actor plays in many films, and a film has many actors. In each film the actor is somebody else: the baker, the ghost, the king. Where does this word stand, the #mono("part")?
+  An actor plays in many films, and a film has many actors. In each film the actor is somebody else: the baker, the ghost, the king. This word is the #mono("part"). In which table does it belong?
   #part("a", m: 2)[One helper puts a column #mono("part") into #mono("Actor"), the other into #mono("Film"). What goes wrong in each case? #lines(2, gap: 6.4mm)]
   #part("b", m: 2)[Draw the table in the middle: its name, three columns, their keys, and the four signs.
     #er(D.q9)]
@@ -142,7 +142,7 @@ A bar is one, a ring is none, and toes are many. Because of the toes, the notati
     [Job 12 goes from Tamil into Malay. Write its rows in plan B. #v(0.5mm) #ruled((18mm, 21mm, 18mm), (mono("job_id"), mono("lang"), mono("side")), empty(6), row-h: 6mm)],
     [What would nobody know without #mono("side")? #lines(2, gap: 7mm)]))
   #part("c", m: 1)[A guidebook goes from English into five languages, as one job. \ Which plan can take it? #h(2mm) #pick[plan A] #h(4mm) #pick[plan B]]
-  #part("d", m: 1)[No job without a language to start from: which plan promises this by itself, and why? #ln(1)]
+  #part("d", m: 1)[Each job needs a language to start from. Which plan promises this by itself, and why? #ln(1)]
 ]
 
 #land(4)
@@ -168,7 +168,7 @@ A bar is one, a ring is none, and toes are many. Because of the toes, the notati
   (b) Change one sign so that they can. Which one, into what? #blank(w: 46mm) \
   (c) In Britain they may name a place where they spend much of their time. \
   #h(5mm) So what does the box #mono("Address") mean there? #blank(w: 72mm)]
-#K(7)[In 1976 our house had one telephone, in the hall, for all seven of us. Today each of us has a number, and some have two. Draw the signs: (a) at the left for 1976, (b) at the right for today. \
+#K(7)[In 1976 our house had one telephone, in the hall, for all seven of us. Today each of us has a number, and some have two. Draw the signs: (a) left for 1976, (b) right for today. \
   #grid(columns: (auto, auto), column-gutter: 6mm, er(D.door7), er(D.door7))
   (c) In which table does the foreign key stand? #h(2mm) In 1976: #blank(w: 22mm) #h(2mm) Today: #blank(w: 22mm)]
 

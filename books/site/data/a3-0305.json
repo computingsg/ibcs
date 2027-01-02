@@ -17,7 +17,7 @@
   "write a view that gives a reader what they need, and no more",
   "work out what a view and a kept answer show after a change",
   "say which views can be changed, and which cannot",
-  "choose between asking anew and keeping the answer"
+  "choose between asking again and keeping the answer"
  ],
  "can": [
   "write a view for one reader",
@@ -571,7 +571,7 @@
      ]
     }
    ],
-   "tag": "asked anew, or kept",
+   "tag": "asked again, or kept",
    "keeps": "one line of the board"
   },
   {
@@ -1465,7 +1465,7 @@
          ],
          "then": [
           "INSERT INTO Sighting VALUES (9, 2, 'Pond, north side', '2027-03-06', 1);",
-          "DELETE FROM Sighting WHERE sighting_id = 4;"
+          "DELETE FROM Sighting WHERE sighting_id = 5;"
          ],
          "ask": "SELECT * FROM OpenList;",
          "bad": [
@@ -1494,7 +1494,7 @@
        "by": 0
       },
       {
-       "pt": "`FROM Species ... JOIN Sighting ON Sighting.species_id = Species.species_id` Each sighting beside its species.",
+       "pt": "`FROM Species ... JOIN Sighting ON Sighting.species_id = Species.species_id` Each sighting beside its species. `LEFT JOIN` with `COUNT(sighting_id)` is right as well: it also lists a species without a sighting, with a 0.",
        "by": 0
       },
       {
@@ -1613,7 +1613,7 @@
    ]
   },
   {
-   "say": "Who deletes a line in a view deletes only the line.",
+   "say": "Deleting a line in a view harms nothing.",
    "m": 0,
    "mk": [
     {
@@ -1626,7 +1626,7 @@
    "m": 0,
    "mk": [
     {
-     "pt": "It is asked anew each time, so it takes as long as before. Only a kept answer saves the work."
+     "pt": "It is asked again each time, so it takes as long as before. Only a kept answer saves the work."
     }
    ]
   }

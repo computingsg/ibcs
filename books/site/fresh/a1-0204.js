@@ -276,7 +276,7 @@
     OLD.push([flip(k), [k, v[0], v[1]], v[2]]);
   }); }); });
   kind('A1.2.4', {
-    id: 'fourth', q: 7, land: 2, form: 'Zhng it', tag: 'one more input, so 16 rows', keeps: 'the old rule, plus one line', list: range(0, 60),
+    id: 'fourth', q: 7, land: 2, form: 'Zhng it', tag: 'one more input', keeps: 'the old rule, plus one line', list: range(0, 60),
     make: function (r, item) {
       var n = FOURTH[item % 4], old = OLD[(Math.floor(item / 4) * 11 + item % 4 * 5) % 42], add = n[3] === 'off' ? (n[2] ? NOT(n[0]) : n[0]) : n[2] ? n[0] : NOT(n[0]), gate = n[3] === 'off' ? 'AND' : 'OR', x = [gate, old, add], vars = 'DVM' + n[0], col = column(x, vars), was = column(old, 'DVM');
       function line(a) { var c = mapRow(col, a, 4, GRAY), name = 'DV = ' + a + ': '; return cellRow('DV = ' + a, c, [[mapRow(col, a, 4, COUNTED), name + 'these are the values for 00, 01, 10 and 11. Look at the order of the labels.'], [turned(c), name + 'every value is turned round.'], [GRAY.map(function (b) { return was[parseInt(a + b.charAt(0), 2)]; }), name + 'that is the old rule. What does ' + n[0] + ' change?']]); }

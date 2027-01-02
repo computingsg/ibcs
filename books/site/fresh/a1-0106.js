@@ -76,7 +76,7 @@
         spec: { n: n, one: { card: c, needs: [a] }, two: { card: d, needs: marks } },
         stem: [
           P('Two rounds of ' + n + ' buckets go through the four stations, one whistle at each. ' + (two ? 'In round 1 one card names a mark, and in round 2 one card names two. A card can be read only if every mark that it names went on the board at an earlier whistle.'
-            : 'In each round one card names the mark of another bucket. It can be read only if that mark went on the board at an earlier whistle.') + ' A bucket that waits blocks its station.'),
+            : 'In each round one card names the mark of another bucket. It can be read only if that mark went on the board at an earlier whistle.') + ' A bucket that waits stays where it is and blocks that station.'),
           TABLE(['', 'the card of', 'says'], [['round 1', 'bucket ' + c, '\u201c' + says1 + '\u201d'], ['round 2', 'bucket ' + d, '\u201c' + says2 + '\u201d']])
         ],
         parts: [
@@ -349,7 +349,7 @@
       return {
         spec: { code: code.map(says), ask: lone.map(function (k) { return k + 1; }), swaps: [a + 1, b + 1] },
         stem: [
-          P('Five instructions run in one core of four stages. `R1` to `R9` are registers. An instruction can be decoded only after every result that it uses was written back, in an earlier cycle.'),
+          P('Five instructions run in one core of four stages. `R1` to `R9` are registers. An instruction can be decoded only after every result that it uses has been written back, in an earlier cycle. Until then it stays in the fetch stage.'),
           TABLE(['', 'instruction'], code.map(function (i, k) { return [String(k + 1), '`' + says(i) + '`']; }))
         ],
         parts: [

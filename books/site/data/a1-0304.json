@@ -354,7 +354,9 @@
           "0%",
           "zero",
           "nothing",
-          "notime"
+          "notime",
+          "0ms",
+          "0millionths"
          ],
          "d": "none",
          "t": [
@@ -1041,7 +1043,7 @@
       }
      ],
      "p": "a",
-     "rule": "Any two of these four earn the two marks.",
+     "rule": "One mark for each step, and two at most.",
      "can": [
       0
      ]
@@ -1163,7 +1165,7 @@
        "f": [
         {
          "k": "pick",
-         "l": "does the asking",
+         "l": "who polls",
          "o": [
           "the USB mouse",
           "the computer's CPU",
@@ -1175,11 +1177,33 @@
          "t": [
           {
            "v": 1,
-           "say": "Read the second sentence of the question again."
+           "say": "Read the second sentence of the question again. Who asks for news?"
           },
           {
            "v": 0,
            "say": "A USB mouse never speaks first."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "who is polled",
+         "o": [
+          "the USB mouse",
+          "the computer's CPU",
+          "the USB controller"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Who is asked for news, 125 times a second?"
+          },
+          {
+           "v": 2,
+           "say": "Who is asked for news, 125 times a second?"
           }
          ]
         }
@@ -1189,7 +1213,29 @@
        "f": [
         {
          "k": "pick",
-         "l": "is told only when there is news",
+         "l": "who interrupts",
+         "o": [
+          "the USB mouse",
+          "the computer's CPU",
+          "the USB controller"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A USB mouse never speaks first. Who has heard the news and passes it on?"
+          },
+          {
+           "v": 1,
+           "say": "Who has heard the news and passes it on?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "who is interrupted",
          "o": [
           "the USB mouse",
           "the computer's CPU",
@@ -1274,7 +1320,7 @@
    "page": 21,
    "parts": [
     {
-     "say": "The loop that sleeps for 0.1 seconds",
+     "say": "A loop for the doorbell",
      "m": 1,
      "mk": [
       {

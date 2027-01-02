@@ -88,7 +88,7 @@ READERS = [('crane driver', 'which container comes next'),
            ('visitor', 'the ten busiest days of last year'),
            ('gate', 'may this lorry take this container'),
            ('office', 'how long lorries waited last year'),
-           ('captain', 'containers that still come on board')]
+           ('captain', 'containers still to be loaded')]
 
 out = dict(view=wb.BOARD, change=CHANGE, give=GIVE, boards=boards, lost=LOST, events=EVENTS, screens=screens, worn=WORN, through=THROUGH,
            three=[', '.join(c + ['COUNT(*)']) for c in THREE], props=props, essays=essays, birds=birds, readers=[list(r) for r in READERS])

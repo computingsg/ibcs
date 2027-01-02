@@ -128,7 +128,7 @@
 #let pages = flat-pages[
 #opener(
   before: (("A1.2.1", [rows of bits as numbers from 0 to 255]),),
-  story: [The site opens a selfie, a voice note and a video, in lesson A1.2.2.],
+  story: [Lesson A1.2.2 on the site opens a selfie, a voice note and a video.],
   side: {
     v(3.5mm)
     notice([Rules for the run], turn: -0.7deg, fill: c.tint)[
@@ -169,7 +169,7 @@ Bigger things take many rows. To get a size, count what is stored and multiply. 
     [a photo], [#com(p.at(0)) by #com(p.at(1)) pixels, 3 bytes each], [#com(p.at(0)) × #com(p.at(1)) × 3], [#com(D.sizes.bytes.photo)],
     [10 s of film], [30 pictures a second, #com(f.at(0)) by #com(f.at(1)) pixels], [#com(f.at(0)) × #com(f.at(1)) × 3 × 30 × 10], [#com(D.sizes.bytes.film)]), row-h: 5.4mm, lefts: (1, 2), others: right)
 })
-Ten seconds of sound take fewer bytes than one photo. Ten seconds of film take as many as about #calc.round(D.sizes.bytes.film / D.sizes.bytes.photo) photos.
+Ten seconds of sound take fewer bytes than one photo. Ten seconds of film take about as many as #calc.round(D.sizes.bytes.film / D.sizes.bytes.photo) photos.
 #tint-note([Your turn])[The row #bits(D.turn) runs from desk to desk. Number: #blank(w: 12mm) Letter: #blank(w: 10mm) Black mats: #blank(w: 10mm)]
 
 #page-end()
@@ -266,7 +266,7 @@ Ten seconds of sound take fewer bytes than one photo. Ten seconds of film take a
   On the court, a game master calls out the next desk. In a computer, nobody does. A file with a picture of the telematch begins with these three bytes: #D.q8.begins.map(r => box(mono(r, size: 9.8pt, weight: 600))).join(h(2.6mm))
   #part("a", m: 1)[At the letter desk they say #range(3).map(_ => blank(w: 10mm)).join(h(1.6mm)).]
   #part("b", m: 1)[What does a program learn from these three characters, before it reads the rest? #ln(1)]
-  #part("c", m: 1)[Opened as plain text, the file is full of strange characters. Have the bits changed? Explain. #ln(1)]
+  #part("c", m: 1)[Opened as plain text, the file is full of strange characters. Have the bits changed? Say why. #ln(1)]
   #part("d", m: 1)[Mend this sentence: “The computer can see that the file is a picture.” #ln(1)]
 ]
 #Q(9, parts: true)[
@@ -304,7 +304,7 @@ Lay a picture with 30 mats, black and white, in a rectangle of your choice. Writ
 #jio-box(q-lines: 2, a-lines: 2)
 
 #sec([Knock next door], [other points of view], note: [The same bits look different from each flat. Knock on at least two doors.])
-#K(1)[An ordinary telephone line takes #com(D.door1.at(0)) samples a second of #D.door1.at(1) bits each. \ Bits in a second: #blank(w: 18mm) #h(3mm) Bytes in a minute: #blank(w: 20mm) \ It leaves out high sounds, and those are what tells an S from an F. So what do people have to do when they spell a name, and why?][#lines(1, gap: 6.6mm)]
+#K(1)[An ordinary telephone line takes #com(D.door1.at(0)) samples a second of #D.door1.at(1) bits each. \ Bits in a second: #blank(w: 18mm) #h(3mm) Bytes in a minute: #blank(w: 20mm) \ It leaves out high sounds, and you need them to tell an S from an F. So what do people do when they spell a name, and why?][#lines(1, gap: 6.6mm)]
 
 #page-end()
 #K(5)[#grid(columns: (1fr, auto), column-gutter: 5mm, align: (left + top, right + top), [The price labels of a supermarket are made of electronic paper. Each has #D.door5.size.at(0) by #D.door5.size.at(1) pixels in black, white or red. A new picture reaches it by radio, and the battery should last for five years. \ Bits for one pixel, at least: #blank(w: 11mm) \ Bytes for one picture: #blank(w: 19mm) \ The boss wants yellow as well, and then green. \ Extra bytes for yellow: #blank(w: 17mm) \ Extra bytes for yellow and green: #blank(w: 17mm)], label)]

@@ -185,7 +185,7 @@
   },
   {
     sec([Letterbox], [mail from other flats])
-    M("B2.5.1")[The sheet is a text file, with the names of the columns in line 1. A program looks for copy 110 from the top. It reads #blank(w: 16mm) lines. \ To correct one title, what does it do with the file?][#ln(1)]
+    M("B2.5.1")[The sheet is a text file, with the names of the columns in line 1. A program looks for copy 110 from the top. It reads #blank(w: 16mm) lines. \ How does it correct one title in the file?][#ln(1)]
     M("B3.1.4")[In a program, the object of the Uncle in Blk 21 has a list `copies`: 101, 102 and 104. Which column of Collector holds it? #blank(w: 24mm) \ How does the database know which copies belong to this Uncle?][#ln(1)]
     v(1.5mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),

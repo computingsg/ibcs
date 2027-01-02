@@ -51,7 +51,7 @@ assert TRACE['copy'] == max(r['copy_id'] for r in pc.rows('Copy')) + 1
 # ---- question 6: four pairs of places, and what happens in the first one
 PLACES = [('the address of each patient of a clinic', 'A patient moves house.', 'the list of all letters that went out, each with its address'),
           ('the members of a singing circle, a row for each', 'Somebody joins.', 'the number of members, beside the name of the circle'),
-          ('the title of each film of a cinema', 'A slip in one title is corrected.', 'the page with the times, with the title beside each show'),
+          ('the title of each film of a cinema', 'One title is corrected.', 'the page with the times, with the title beside each show'),
           ('the class of each pupil of a school', 'A new school year begins.', 'the times of the last sports day, each with the class of the runner')]
 
 # ---- question 7: how often read, how often changed. The numbers are made up

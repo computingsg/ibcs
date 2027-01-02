@@ -253,7 +253,7 @@ A ride does more than count when a coin drops: it adds seconds. So `Ride` writes
 ]
 #Q(12, parts: true)[
   On a flag day, a volunteer’s tin takes coins for a charity. For the charity’s program, a classmate writes #k(D.q12.py), “because a tin counts coins too”. It runs: after #D.q12.coins coins, #k("tin.get_coins()") gives #D.q12.coins. (Java: with a constructor that passes the label on.)
-  #part("a", m: 1)[A tin has no button. All the same, #k("tin.press()") gives #blank(w: 24mm).]
+  #part("a", m: 1)[A tin has no button. Even so, #k("tin.press()") gives #blank(w: 24mm).]
   #part("b", m: 1)[Can `FlagTin` give up `press()`, so that a tin has none? #h(3mm) #tick-box #h(1mm) can #h(3mm) #tick-box #h(1mm) cannot]
   #part("c", m: 1)[Is a tin a kind of coin machine? #blank(w: 12mm) #h(2mm) Better to write: #blank(w: 44mm)]
 ]

@@ -68,7 +68,7 @@
       grid(columns: (1fr, auto), row-gutter: 2.6mm, align: (left + bottom, right + bottom),
         [(a) A letter is for the Bridge. To whom do you give it?], blank(w: 22mm),
         [(b) The way from the Mural to the Bridge is closed. How many of the five lines of your list have to change?], blank(w: 13mm),
-        [(c) Nobody tells you. Where does a letter for the Bridge end?], blank(w: 22mm))
+        [(c) Nobody tells you. Where does a letter for the Bridge stop?], blank(w: 22mm))
       v(0.8mm)
     })])
 
@@ -77,7 +77,7 @@
 #block(width: 100%, above: 0.8em, below: 0.6em)[#set par(leading: 0.55em, spacing: 0.7em)
   *1 A letter for the Kite.* Your list says: Mural. The Mural's list says: Bridge. The Bridge's list says: Kite. That takes 3 + 2 + 2 = 7 minutes. Each list says only who gets the letter next: the *next hop*.
 
-  *2 The way from the Mural to the Bridge is closed.* If somebody wrote your list once and for all, you go on giving letters for the Bridge to the Mural, and there they lie. That is *static routing*. If the tables tell each other the news and write their lists again, two of your lines change. That is *dynamic routing*.
+  *2 The way from the Mural to the Bridge is closed.* If somebody wrote your list once and for all, you go on giving letters for the Bridge to the Mural, and they get no further. That is *static routing*. If the tables tell each other the news and write their lists again, two of your lines change. That is *dynamic routing*.
 
   In a network, the list is the *routing table* of a router, the minutes are the *cost* of a way, and the rules for telling the news are a *routing protocol*.]
 #tint-note([Your turn])[All ways are open again, but the one from the Clock to the Pond is closed. Two lines of your list change: \
@@ -107,18 +107,18 @@
   One routing protocol adds up minutes. Another one counts steps, from one table to the next.
   #part("a", m: 1)[From the Clock to the Kite by the fewest steps: #blank(w: 42mm), in #blank(w: 9mm) minutes.]
   #part("b", m: 1)[The way in your own list has #blank(w: 10mm) steps, and it saves #blank(w: 10mm) minutes.]
-  #part("c", m: 1)[Your list is written again, by steps. In which lines do you now give the letter to somebody else, and to whom? (If two ways have as few steps, the line stays as it is.) #ln(1)]
+  #part("c", m: 1)[Your list is written again, by steps. In which lines do you now give the letter to somebody else, and to whom? (If two ways have the same number of steps, the line stays as it is.) #ln(1)]
   #part("d", m: 1)[When is it good enough to count steps? #ln(1)]
 ]
 #Q(3, parts: true)[
-  On three evenings one way is closed, each time another one. Your own new list tells you which.
+  On three evenings one way is closed, a different one each time. Your new list tells you which.
   #part("a", m: 1)[Monday: only the line for the Fern is new. It says: Mural, 7 minutes. #h(1fr) #blank(w: 17mm) to #blank(w: 17mm)]
   #part("b", m: 1)[Tuesday: only the line for the Kite is new. It says: Pond, 8 minutes. #h(1fr) #blank(w: 17mm) to #blank(w: 17mm)]
-  #part("c", m: 2)[Wednesday: nothing is new. Name two ways that it can have been. \ #blank(w: 17mm) to #blank(w: 17mm) #h(5mm) or #h(5mm) #blank(w: 17mm) to #blank(w: 17mm)]
+  #part("c", m: 2)[Wednesday: nothing is new. Which way may be closed? Name two. \ #blank(w: 17mm) to #blank(w: 17mm) #h(5mm) or #h(5mm) #blank(w: 17mm) to #blank(w: 17mm)]
 ]
 
 #sec([Jio a friend], [set your own question])
-Do it to a friend. Choose another table, not the Clock, and close one way on the map. Write only the lines of its list that are new. Your friend finds out which way you closed.
+Make one for a friend. Choose another table, not the Clock, and close one way on the map. Write only the lines of its list that are new. Your friend finds out which way you closed.
 #jio-box(q-lines: 1, a-lines: 1)
 
 #page-end()
@@ -127,18 +127,18 @@ Do it to a friend. Choose another table, not the Clock, and close one way on the
   The way from the Mural to the Bridge is closed. The Mural knows it and has a new list. The slip with the news for you was eaten by a gecko, so your list is the old one.
   #beside(net(D.q4.map, u: 0.72mm), gap: 5mm, [
     For the Bridge, the Mural's list now says: #D.q4.theirs. Yours still says: #D.q4.mine.
-    #part("a", m: 1)[You give a letter for the Bridge to the Mural. Write the next four tables that get it. \ #blank(w: 15mm) #h(1fr) #blank(w: 15mm) #h(1fr) #blank(w: 15mm) #h(1fr) #blank(w: 15mm)]
+    #part("a", m: 1)[You give a letter for the Bridge to the Mural. Write the next four tables after the Mural. \ #blank(w: 15mm) #h(1fr) #blank(w: 15mm) #h(1fr) #blank(w: 15mm) #h(1fr) #blank(w: 15mm)]
     #part("b", m: 1)[Each list makes sense on its own. Why do the two not work together? #lines(2, gap: 6.4mm)]
   ])
   #part("c", m: 1)[Every table that gets this letter from another table makes a stroke on it. The table that makes the sixth stroke throws the letter away. Which table is that? #blank(w: 22mm)]
   #part("d", m: 1)[An IP packet has such a number in its header, the time to live. Each router makes it smaller by~1. What would happen without it? #ln(1)]
 ]
 #Q(5, parts: true)[
-  The way is closed at 7.00, and the two tables at its ends notice it at once. At 7.10, 7.20 and so on, all tables tell their neighbours what they know. Whoever hears of it writes a new list.
+  The way from the Mural to the Bridge is closed at 7.00, and both notice it at once. At 7.10, 7.20 and so on, all tables tell their neighbours what they know. Whoever hears of it writes a new list.
   #beside(minutes(D.q5.bars), gap: 5mm, [
     #part("a", m: 2)[Draw the other four bars. Each begins when its table knows of the change.]
     #part("b", m: 1)[Now all lists fit together again. This *convergence* took #blank(w: 10mm) minutes.]
-    #part("c", m: 1)[Without a change, the news goes round all the same, on all #D.q5.ways ways and in both directions. That makes #blank(w: 12mm) messages an hour.]
+    #part("c", m: 1)[Even without a change, the news goes round, on all #D.q5.ways ways and in both directions. That makes #blank(w: 12mm) messages an hour.]
   ])
   #part("d", m: 1)[The clubs want to tell the news every minute. What gets better, and what does it cost? #ln(1)]
 ]

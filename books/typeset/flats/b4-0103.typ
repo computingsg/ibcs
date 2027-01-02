@@ -79,7 +79,7 @@ A train line is a linked list: each station knows the next one, and perhaps the 
 #kind-row([Singly linked], D.worked.singly)[Each node has `next`. A walk goes one way, from `head` to #k("None"). (Java says #k("null").)]
 #kind-row([Doubly linked], D.worked.doubly)[Each node has `next`, and `prev` for the node before. A walk can go both ways, from `head` or from `tail`. Arrows 1 and 4 are `prev`.]
 #kind-row([Circular, a ring], D.worked.ring)[The last node leads to the first. This ring is singly linked, and the track from Khatib back is made up. A real ring comes in question 6.]
-*How to count.* Count every reference that is different afterwards: `next`, `prev`, `head` and `tail`. A new node arrives with #k("None") in its own. From here on, a reference that holds #k("None") is not drawn.
+*How to count.* Count every reference that is different afterwards: `next`, `prev`, `head` and `tail`. A new node arrives with #k("None") in its own references. From here on, a reference that holds #k("None") is not drawn.
 
 *Your turn.* Sembawang was NS11 and Yishun NS13 already, so the number 12 was free. Suppose that it had not been free, as in an array with no gaps. Then every station from Yishun (NS13) to the end of the line (NS28) would have moved up by one: #blank(w: 12mm) stations. A linked list has no such numbers: only neighbours change.
 
@@ -120,7 +120,7 @@ This walk is for lists that end. A search is the same walk, and looks at #k("her
       (([(b)], [singly:], "node.next = before.next"), ([(c)], [singly:], "before.next = node"), ([(d)], [doubly:], "after.prev = node")).map(((l, kind, row)) =>
         ([#l #h(1mm) #kind #k(row)], [], [], row-mark(1))).flatten(), row-h: 6.3mm)
   })
-  #part("e", m: 1)[A new node arrives with #k("None") in its own. New nodes made: #h(1mm) singly #blank(w: 9mm) #h(1mm) doubly #blank(w: 9mm) \ References that are different afterwards: #h(1mm) singly #blank(w: 9mm) #h(1mm) doubly #blank(w: 9mm)]
+  #part("e", m: 1)[A new node arrives with #k("None") in its references. New nodes made: #h(1mm) singly #blank(w: 9mm) #h(1mm) doubly #blank(w: 9mm) \ References that are different afterwards: #h(1mm) singly #blank(w: 9mm) #h(1mm) doubly #blank(w: 9mm)]
 ]
 #Q(2, parts: true)[
   The list is Admiralty, Sembawang, Canberra, Yishun, Khatib. Yishun must be taken out. The program holds a reference to the node of Yishun and nothing else, not even `head`. It first has to reach the node before Yishun. Can it? If so, how many references does it follow to get there?

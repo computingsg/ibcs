@@ -244,7 +244,7 @@ Questions 4, 5 and 6 use the tally of the worked example, with the same two orde
     {
       part("a", m: 1)[During `play(32)`, `drain` is #blank(w: 10mm) and `left` is #blank(w: 10mm).]
       part("b", m: 1)[The program prints #blank(w: 24mm).]
-      part("c", m: 1)[`play` has no line with `global`. Why does line 5 work all the same? #ln(1)]
+      part("c", m: 1)[`play` has no line with `global`. Why does line 5 still work? #ln(1)]
     })
   #part("d", m: 1)[A classmate adds #k("print(drain)") as line 10. What happens, and why? #ln(1)]
 ]

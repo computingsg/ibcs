@@ -61,7 +61,7 @@
   story: [This is the first door of Blk 4. \ On the site, lesson A4.1.1 shows the kinds of learning in a greenhouse.],
   agak: [*At ten past twelve it sounds as if somebody upstairs dropped a marble.* Everybody who lives in a block of flats here knows it. You and the Auntie from the floor above hang a small box on your ceiling. It counts knocks and keeps only numbers, never a sound. You call it *Kaypoh*.
 
-    For years people have scolded the Auntie for this noise, and she hears it too. So who is it? In its first night Kaypoh counts #D.one_night sounds. A box does not imagine things, so the ghost is off the list.
+    For years people have scolded the Auntie for this noise, and she hears it too. So who is it? On its first night Kaypoh counts #D.one_night sounds. A box does not imagine things, so the ghost is off the list.
     #block(width: 100%, above: 1em, below: 0pt, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 6pt, bottom: 7pt), {
       set text(size: 9.6pt)
       set par(leading: 0.62em)
@@ -87,7 +87,7 @@
       for (i, y) in (4.1mm, 13.5mm).enumerate() { place(top + left, dx: 0.4mm, dy: y, clip-of(8.5mm)); place(top + left, dx: 3.6mm, dy: y + 2.9mm, text(size: 8.6pt)[heap #(i + 1)]) }),
     [The #D.one_night sounds of the first night. Nobody has asked who made them. Here are four.
 
-      Kaypoh puts alike ones together. Which heap is the pipe, it cannot say.],
+      Kaypoh puts alike ones together. It cannot say which heap is the pipe.],
     [Unsupervised learning]),
   job([*Points* come for what it did],
     ruled((13mm, 11mm, 1fr, 10.5mm), ([ear], [caught], [for nothing], [points]), (..D.nights.map(((e, a, b, p)) => (e, [#a], [#b], strong(num(p)))).flatten(), D.third.at(0), [#D.third.at(1)], [#D.third.at(2)], []), row-h: (4.7mm, 4.7mm, 6.4mm), size: 9.2pt),
@@ -108,7 +108,7 @@
     set par(leading: 0.56em)
     [*Who decides what to look at?* Knocks and gap were our idea. A picture of the sound shows much more. Time runs to the right and pitch goes up, so a knock is an upright line and a hum is a level one. With #D.side by #D.side squares that makes #num(D.numbers) numbers. A network with many layers takes them all, and finds out by itself what matters. This is *deep learning*. It needs thousands of examples.
 
-    *Where does it begin?* At nothing, or with a network that has learned something else. One that knows photos can already see edges, lines and spots. To teach it further, with a few examples of your own, is *transfer learning*. A team in Korea did it with pictures of sounds. #D.ask.each of each kind were enough to name 95 in 100 rightly, in the homes where they were recorded.]
+    *Where does it begin?* At nothing, or with a borrowed network, which has learned something else. One that knows photos can already see edges, lines and spots. To teach it further, with a few examples of your own, is *transfer learning*. A team in Korea did it with pictures of sounds. #D.ask.each of each kind were enough to name 95 in 100 rightly, in the homes where they were recorded.]
   })
 
 #sec([Die die must know], [three questions, five names])
@@ -120,7 +120,7 @@
     [*2* #h(1mm) Who decides what to look at?], [people, who choose the columns], table.cell(colspan: 2, cell([a network with many layers], [deep (DL)])),
     [*3* #h(1mm) Where does it begin?], [at nothing], table.cell(colspan: 2, cell([with a network that has learned something else], [transfer (TL)]))) })
 #v(-1mm)
-#text(size: 9.6pt)[And before all three: can somebody write down the rule? Then nothing has to learn.]
+#text(size: 9.6pt)[And before all three: can somebody write down the rule? Then the machine does not have to learn.]
 
 #sec([Same same but different], [the stairs], note: [Each landing keeps most things the same and changes a little more.])
 #land(1)
@@ -148,14 +148,14 @@
 
 #land(2)
 #Q(4, parts: true)[
-  Six more wishes for the box. Some are done by a rule that somebody writes down. The others it has to learn.
+  Six more wishes for the box. For some, a written rule will do. The others it has to learn.
   #table-part("a", m: 3, ruled((7mm, 1fr, 22mm, 22mm), ([], [the wish], [a rule will do], [it has to learn]),
     ([beep when the battery is below 10%], [say whether a chair was pushed in or a nail went into a wall], [tell by the sound whether it rains or somebody showers], [count the sounds between midnight and one o’clock], [say from the sound how old a pipe is], [sleep from 6 in the morning to 10 in the evening]).enumerate().map(((i, x)) => (strong(str(i + 1)), x, tick-box, tick-box)).flatten(), lefts: (1,), row-h: 5.4mm))
-  #part("b", m: 1)[Take wish 2. Why can nobody write down the rule? #rest]
+  #part("b", m: 1)[Take one wish that the box has to learn. Why can nobody write down the rule for it? #ln(1)]
 ]
 #Q(5)[
-  The Auntie has four wishes. Make each one into an order for a machine. What comes out is a *name*, a *number*, *heaps* or a *move*. What comes with the examples is the *right answer*, *nothing* or *points*.
-  #block(above: 0.6em, below: 0.3em, ruled((62mm, 38mm, 22mm, 1fr), ([her wish], [goes in], [comes out], [comes with the examples]),
+  Make four wishes into orders for a machine. What comes out is a *name*, a *number*, *heaps* or a *move*, each once. What comes with the examples is the *right answer*, *nothing* or *points*.
+  #block(above: 0.6em, below: 0.3em, ruled((62mm, 38mm, 22mm, 1fr), ([the Auntie’s wish], [goes in], [comes out], [comes with the examples]),
     (([Which nights are like each other?], [the knocks of each hour]), ([Is this the pump, or the lift?], [one sound]), ([Where should the empty lift wait, so that nobody stands there long?], [the hour, and where it is]), ([How many knocks will there be tonight?], [rain, and the water used])).map(((a, b)) => (a, b, [], [])).flatten(), lefts: (0, 1), row-h: (7.4mm, 7.4mm, 9.6mm, 7.4mm), size: 9.1pt))
 ]
 
@@ -172,7 +172,7 @@
 #land(3)
 #Q(7, parts: true)[
   In a port, customs officers open a container of planks. The papers name one kind of wood. Is it true? Some kinds are protected, and few people can tell them apart with a magnifying glass. A team took about 2,300 pictures of ten kinds, and experts named each one. Then it taught a network further with them. This network has many layers, and had learned from photos of everyday things.
-  #part("a", m: 2)[Which of the five are in it? Tick all. \ #pick[supervised] #h(3mm) #pick[unsupervised] #h(3mm) #pick[reinforcement] #h(3mm) #pick[deep] #h(3mm) #pick[transfer]]
+  #part("a", m: 2)[Which of the five names fit this network? Tick all that do. \ #pick[supervised] #h(3mm) #pick[unsupervised] #h(3mm) #pick[reinforcement] #h(3mm) #pick[deep] #h(3mm) #pick[transfer]]
   #part("b", m: 2)[What did the network know before, and what did it not know at all? #ln(2)]
   #part("c", m: 1)[Another network has learned from millions of sentences which word comes next. Why does the team not borrow that one? #ln(1)]
 ]
@@ -183,7 +183,7 @@
     slip("A", mono(size: 7.8pt)[Row K, seat 14: \ broken (93%)], turn: -0.8deg),
     slip("B", [#mono(size: 7.8pt)[Group 3: \ 4,120 visitors] \ #hand(size: 8.6pt)[early, eat twice]], turn: 0.5deg),
     slip("C", mono(size: 7.8pt)[On Saturday: \ 18,400 visitors], turn: -0.4deg),
-    slip("D", mono(size: 7.8pt)[Mow left now. \ Points: 86], turn: 0.7deg)))
+    slip("D", mono(size: 7.8pt)[Mower: turn left. \ Points: 86], turn: 0.7deg)))
   #table-part("a", m: 4, ruled((9mm, 1fr, 1fr), ([slip], [one example that the machine may have learned from], [what came with this example]),
     ("A", "B", "C", "D").map(l => (strong(l), [], [])).flatten(), lefts: (), row-h: 7.2mm))
   #part("b", m: 1)[Who wrote the words in pen on slip B, and why not the machine? #rest]

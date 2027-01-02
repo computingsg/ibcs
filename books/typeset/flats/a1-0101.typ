@@ -16,7 +16,7 @@
   let v = row.at(b)
   if v == none { [] } else if row.changed.contains(b) { hand(size: 9.4pt, str(v)) } else { mono(str(v), size: 8pt) }
 }
-// four runners abreast, seen from above, each with a flag that is up or down
+// four runners side by side, seen from above, each with a flag that is up or down
 #let flags(bits, w: 34mm) = box(width: w, height: 23.6mm, {
   place(top + left, rect(width: w, height: 23.6mm, radius: 1mm, fill: pale, stroke: 0.7pt + concrete))
   for (i, b) in bits.enumerate() {
@@ -38,7 +38,7 @@
     (a) Boards that will change, of five: #blank(w: 9mm) #h(3mm) (b) Slips carried: #blank(w: 9mm)])
 
 #sec([Like this], [one card is fetched], note: [The numbers 1 to 5 mean the same in both pictures and in the table.])
-The cards count the eggs of an egg and spoon race. Pail 12 holds the eggs that are left, #D.eggs. Pail 13 holds the eggs broken in this race, #D.broken. A slip is always a copy, so a pail keeps what is in it.
+The cards count the eggs of an egg and spoon race. Pail 12 holds the number of eggs before the race, #D.eggs. Pail~13 holds the number broken in the race, #D.broken. A slip is a copy, so a pail that is read keeps what it holds.
 #v(-0.6mm)
 #grid(columns: (96mm, 1fr), row-gutter: 1mm, align: (left + top, right + top),
   caption[The game, from above], align(left, h(3mm) + caption[The same parts in a computer]),
@@ -114,7 +114,7 @@ The cards count the eggs of an egg and spoon race. Pail 12 holds the eggs that a
       ..thead([can it], [crew], [CPU]), ..rows.map(r => (r, tick-box, tick-box)).flatten())
     grid(columns: (1fr, 1fr), column-gutter: 7mm,
       half(([wonder whether an instruction makes sense], [send a whole number at once, each bit on a wire of its own], [read a pail or an address without emptying it])),
-      half(([keep instructions and numbers in the same place], [remember the old number after a board has changed], [start more than a billion steps in one second])))
+      half(([keep instructions and numbers in the same memory], [remember the old number after a board has changed], [start more than a billion steps in one second])))
   })
 ]
 
@@ -127,7 +127,7 @@ The cards count the eggs of an egg and spoon race. Pail 12 holds the eggs that a
 ]
 #Q(7, parts: true)[
   #grid(columns: (1fr, 56mm), column-gutter: 5mm, align: (left + top, right + top),
-    [A *core* is a whole crew: all that a CPU needs to run instructions. A chip with one core is *single-core*. This chip, from a phone, is *multi-core*. Its GPU and its neural engine are *co-processors*: each takes over one kind of job.],
+    [A *core* is a whole crew: all that a CPU needs to run instructions. A *single-core* chip has one. This phone chip is *multi-core*. Its GPU (for graphics) and its neural engine (for AI) are *co-processors*: each takes over one kind of job.],
     chip(w: 56mm, h: 20mm))
   #part("a", m: 1)[Which does each core have for itself (E), and which do all eight share (S)? Write E or S. \ control unit #blank(w: 9mm) #h(1fr) PC #blank(w: 9mm) #h(1fr) ALU #blank(w: 9mm) #h(1fr) main memory (RAM) #blank(w: 9mm) #h(8mm)]
   #part("b", m: 1)[Which part suits each job best? Drawing the next picture of a game: #blank(w: 27mm) \ Finding a face in a photo: #blank(w: 27mm) #h(2mm) Adding up a bill: #blank(w: 27mm)]
@@ -148,9 +148,9 @@ The cards count the eggs of an egg and spoon race. Pail 12 holds the eggs that a
 #sec([Knock next door], [other points of view], note: [The same crew looks different from each flat. Knock on at least one door.])
 #K(1)[
   #grid(columns: (1fr, 34mm), column-gutter: 5mm, align: (left + top, right + top),
-    [A bus is a row of wires, side by side. Suppose that four runners run abreast in the address lane. Each has a flag that is up (1) or down (0), and together the four flags name one pail. Four flags can name #D.pails.len() pails. With #D.door1.pails pails, the crew needs #blank(w: 10mm) runners abreast, and with #{ let n = str(D.door1.more); n.slice(0, 1) + "," + n.slice(1) } pails #blank(w: 10mm). Home computers around 1980 had #D.door1.wires address wires, so they could reach #blank(w: 20mm) places in memory.],
+    [A bus is a row of wires, side by side. Suppose that four runners run side by side in the address lane. Each has a flag that is up (1) or down (0), and together the four flags name one pail. Four flags can name #D.pails.len() pails. With #D.door1.pails pails, the crew needs #blank(w: 10mm) runners, and with #{ let n = str(D.door1.more); n.slice(0, 1) + "," + n.slice(1) } pails #blank(w: 10mm). Many home computers around 1980 had #D.door1.wires address wires, so they could reach #blank(w: 20mm) places in memory.],
     flags(D.door1.flags))]
-#K(7)[In 1935, five women became the first team of computers at a laboratory for aircraft in the United States. "Computer" was the name of their job. Each worked with a calculating machine and a worksheet. Which part of a CPU does the work of each? \
+#K(7)[In 1935, five women became the first team of computers at a laboratory for aircraft in the United States. "Computer" was the name of their job. Each worked with a calculating machine and a worksheet. Which part of a CPU does the work of each of these? \
   The calculating machine: #blank(w: 50mm) \ The result so far, on her worksheet: #blank(w: 50mm) \ The woman, who reads the next step and gets it done: #blank(w: 50mm)]
 
 #grid(columns: (1fr, 1fr), column-gutter: 8mm, align: (left + top, left + top),

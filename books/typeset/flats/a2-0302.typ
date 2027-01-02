@@ -105,10 +105,10 @@ What harms a line follows from what it carries: electricity, light or radio wave
 
 #land(3)
 #Q(6, parts: true)[
-  Your call to Tokyo goes through about #num(D.tokyo.km) km of glass on the sea floor, and not by a satellite. Light needs 5 microseconds for a kilometre of glass. One kind of satellite stands #num(D.tokyo.satellite) km above the equator, and radio waves go 300,000 km in a second.
-  #part("a", m: 1)[How long is a word on its way through the glass? 1,000 microseconds are 1 ms. #h(1fr) #blank(w: 20mm) ms]
+  Your call to Tokyo goes through at least #num(D.tokyo.km) km of glass on the sea floor, and not by a satellite. Light needs 5 microseconds for a kilometre of glass. One kind of satellite stays #num(D.tokyo.satellite) km above the equator, and radio waves go 300,000 km in a second. 1,000 microseconds are 1 ms.
+  #part("a", m: 1)[How long is a word on its way through the glass, at least? #h(1fr) #blank(w: 20mm) ms]
   #part("b", m: 1)[And up to this satellite and down again, at least? #h(1fr) #blank(w: 20mm) ms]
-  #part("c", m: 1)[For whom is the satellite the right line all the same? Say why. #ln(1)]
+  #part("c", m: 1)[For whom is the satellite still the right line? Say why. #ln(1)]
 ]
 #Q(7, parts: true)[
   Can this line do its job? Give the reason. Where it cannot, name a better line.
@@ -128,9 +128,9 @@ What harms a line follows from what it carries: electricity, light or radio wave
 
 #page-end()
 #sec([Knock next door], [other points of view], note: [The same media, seen from other flats. Knock on at least one door.])
-#K(1)[#D.wall.metres m of copper lie in a wall already, and nothing arrives at the far end. The wall may be opened again, at one place only. \ What do you put there, and after how many metres? What does it do with the signal? What must there be at that place as well, so that it works?][#ln(3)]
+#K(1)[#D.wall.metres m of copper lie in a wall already, and nothing arrives at the far end. The wall may be opened again, at one place only. \ What do you put there, and after how many metres? What does it do with the signal? What else does this place need, so that it works?][#ln(3)]
 #v(1.6mm)
-#K(6)[Twelve flats near each other have Wi-Fi at 2.4 GHz. In the usual plan three channels leave each other alone: 1, 6 and 11. Radios on one channel that hear each other must take turns. \ If all choose well, how many flats share a channel? You turn your router up to full power, so that your signal wins. Who pays for that, and how? What could you do in your own flat that helps you and them?][#ln(3)]
+#K(6)[Twelve flats near each other have Wi-Fi at 2.4 GHz. In the usual plan three channels do not disturb each other: 1, 6 and 11. Radios on one channel that hear each other must take turns. \ If all choose well, how many flats share a channel? You turn your router up to full power, so that your signal wins. Who pays for that, and how? What could you do in your own flat that helps you and them?][#ln(3)]
 
 #grid(columns: (1fr, 1fr), column-gutter: 8mm, align: (left + top, left + top),
   {

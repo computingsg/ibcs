@@ -95,7 +95,7 @@
   #grid(columns: (1fr, auto), column-gutter: 13mm, align: (left + top, right + top),
     [The field shows the twelve sounds that Kaypoh has learned. Numbers 14 and 17 came later. Both were pipes, and with #kn(1) Kaypoh said “person” both times.
       #part("a", m: 1)[Which learned sound is the nearest to both? #blank(w: 12mm)]
-      #part("b", m: 2)[It was the real marble, so its maker, “person”, is right. Explain why this sound does harm here all the same. #ln(3)]],
+      #part("b", m: 2)[It was the real marble, so its maker, “person”, is right. Explain why this sound still does harm here. #ln(3)]],
     move(dx: 9mm, dots-of((p: "dots", x: (name: "knocks", to: 13), y: (name: "gap", to: 12), unit: 3.2, words: (three: "later"),
       dots: D.field.map(((no, a, b, m)) => (no: no, at: (a, b), is: m)) + D.two.map(((no, a, b)) => (no: no, at: (a, b), is: "three"))))))
   #part("c", m: 1)[Why does it do no harm with #kn(5)? #rest]
@@ -142,7 +142,7 @@
   #grid(columns: (58mm, 1fr), column-gutter: 13mm, align: (left + top, left + top),
     [#part("a", m: 3)[Go back to the matrix. “Broken” is the positive case.] #v(0.4mm) #matrix-of(D.fill.ankle)],
     [#part("b", m: 1)[What is the precision of the rule? #rest]
-      #part("c", m: 2)[The accuracy of the rule is only 0.46. Explain why a hospital may use it all the same. #ln(3)]])
+      #part("c", m: 2)[The accuracy of the rule is only 0.46. Explain why a hospital may still use it. #ln(3)]])
 ]
 #Q(9, parts: true)[
   #grid(columns: (1fr, 53.4mm), column-gutter: 13mm, align: (left + top, left + top),
@@ -180,7 +180,7 @@
 
 #page-end()
 #sec([Knock next door], [other points of view], note: [Knock on at least two doors.])
-#K(3)[A program in Korea listens to noises from the floor above and names them. In the test, 95.27% of its answers were right. All the sounds came from three homes, and the test used other recordings from the same three homes. \ What does the test show? #rest \ What does it not show? #rest \ The three homes are all you have. How could you still test what your last answer leaves open? \ #last]
+#K(3)[A program in Korea listens to noises from the floor above and names them. In the test, 95.27% of its answers were right. All the sounds came from three homes, and the test used other recordings from the same three homes. \ What does the test show? #rest \ What does it not show? #rest \ You have only these three homes. How could you still find that out? \ #last]
 #K(6)[A letter hangs at the lift: “Your box has said ‘person’ ten times about my home. Four times I was asleep.” \ What is the name of this mistake? #rest \ Which measure does the writer want you to raise, and what is its value for this home? #rest \ The box prints “person”. Write something better for it to print, which says how sure it is. \ #last]
 #K(10)[The question was: “Distinguish between a hyperparameter and a value that a model learns.” [2] \ Answer A: “A hyperparameter is a bigger and more important parameter.” \ Answer B: “k is a hyperparameter, because people set it before the learning. The limit ‘7 knocks or more’ is learned, because the tree finds it in the examples.” \ How many marks does A get, and how many does B get? #rest \ Chosen or learned? How deep a tree may grow: #blank(w: 24mm) The question at its root: #rest \ Write one sentence with which A would get its first mark. #last]
 #v(1fr)

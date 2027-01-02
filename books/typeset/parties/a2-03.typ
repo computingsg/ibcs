@@ -74,7 +74,7 @@
 
 #Q(1)[
   Each house numbers its desks from 1. Desk 4 in Singapore writes to desk 4 in London.
-  #near("a", m: 1)[“To desk 4” is too little on the cover. What is missing, and why? #dotted()]
+  #near("a", m: 1)[“To desk 4” on the cover is not enough. What is missing, and why? #dotted()]
   #near("b", m: 1)[The answer comes back. Its cover names the house in Singapore, and no desk. How can the doorkeeper still know which desk it is for? #dotted()]
   #near("c", m: 2)[Give each one the name that it would have in a network.]
   #rows(columns: (1fr, 1fr, 1fr), rows: (4.8mm, 7mm),
@@ -92,7 +92,7 @@
     near("a", m: 1)[An order has ten words: “#D.order” By telegraph: #small-box() dollars.])
   #near("b", m: 1)[The accounts of the year have #num(D.accounts) words. By telegraph, they take #small-box() days.]
   #near("c", m: 2)[For each day of its voyage, the steamer carries #small-box() words (to the nearest whole number). Which of the two has the larger bandwidth? #blank(w: 23mm) The smaller latency? #blank(w: 23mm)]
-  #near("d", m: 1)[All the same, the accounts go by telegraph. On the second day, an order comes in. How can the office send it at once, and the accounts as well? #dotted()]
+  #near("d", m: 1)[Even so, the accounts go by telegraph. On the second day, an order comes in. How can the office send it at once, and the accounts as well? #dotted()]
 ]
 
 #Q(3)[
@@ -100,7 +100,7 @@
   #rows(columns: (1fr, 34mm, 28mm, 28mm, 34mm), rows: (auto,) + (6.3mm,) * 3, align: (x, y) => (if x == 4 { center } else { left }) + horizon,
     ..thead([the ship], [its pages], [it leaves on], [it needs], [it arrives on day]),
     ..D.ships.map(s => ([#s.name], [#s.pages.map(str).join(", ")], [day #s.leaves], [#s.days days], small-box())).flatten())
-  #near("b", m: 1)[The first ship is in. Which pages can London read now, and how does London see that some are missing? #dotted()]
+  #near("b", m: 1)[The first ship is in. Which pages does London have now, and how does it see that some are missing? #dotted()]
   #near("c", m: 1)[All six pages are there on day #small-box()#h(1.5pt). If the clipper sinks, it is day #small-box()#h(1.5pt).]
   #near("d", m: 1)[All three ships are in. What does London do with the pages from the last one, and how does it know? #dotted()]
 ]
@@ -108,7 +108,7 @@
 
 #Q(4)[
   Another letter of six pages has to go. One of the three ships will sink, and nobody knows which.
-  #near("a", m: 2)[The clerk has three plans. Try each one three times, with another ship lost each time.]
+  #near("a", m: 2)[The clerk has three plans. Try each one three times, with a different ship lost each time.]
   #rows(columns: (1fr,) + (40mm,) * 3, rows: (auto, 6.3mm, 6.3mm), align: (x, y) => (if x == 0 { left } else { center }) + horizon,
     ..thead([], ..D.plans.map(p => [#p.letter: #p.says])),
     [it arrives whole in], ..(1, 2, 3).map(_ => [#small-box(w: 12mm) of 3 cases]),
@@ -145,7 +145,7 @@
     { set par(leading: 0.4em); site-page(P.code, text(size: 7.8pt)[code \ #text(font: "Fira Mono", weight: 700, size: 8.2pt, P.code)]) },
     qr(width: 13.5mm)))
 #v(1fr)
-#next-floor(slim: true)[There, somebody minds the door.]
+#next-floor(slim: true)[There, somebody guards the door.]
 ]
 
 #let key = key(

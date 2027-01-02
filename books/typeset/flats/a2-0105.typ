@@ -85,7 +85,7 @@
   },
   agak: [*Angel and Mortal:* for a month, each player of the club is the secret angel of another player, and sends notes and small gifts under a pen name. You run the table in Blk 14.
     #v(0.5mm)
-    Tonight the organizer sends a clue to K7, who sleeps at a grandmother's in the next estate this week. The clue lies in an envelope, that one in a second envelope, and that one in a pouch.
+    Tonight the organizer sends a clue to K7, who sleeps at a grandmother's in the next estate this week. The clue is in an envelope, that envelope is in a second one, and the second one is in a pouch.
     #block(above: 0.9em, below: 0.7em, net(D.net))
     Three helpers stand on the way. Each one takes the envelope out of its pouch, reads what is on it, and puts it into a new pouch for the next stop.
     #block(width: 100%, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 5pt, bottom: 5pt), above: 0.7em, {
@@ -135,7 +135,7 @@
     [on the pouch], ..range(1, D.q1.n + 1).map(i => if i == D.q1.given { pair(..D.q1.row, 0mm) } else { pair(none, none, 10mm) }),
     [on envelope 2], ..range(1, D.q1.n + 1).map(i => if i == D.q1.given { pair(..D.q1.numbers, 0mm) } else { pair(none, none, 13mm) })), row-h: 8mm))
   #part("a", m: 3)[Fill in the other three columns.]
-  #part("b", m: 1)[The clue itself came to K7 in pouch 4. Whose badge was on that pouch, beside K7? #blank(w: 12mm) Which wrapper told K7 who had sent the clue? #blank(w: 26mm)]
+  #part("b", m: 1)[The clue itself came to K7 in pouch 4. Which badge stood beside K7 on that pouch? #blank(w: 12mm) Which wrapper told K7 who had sent the clue? #blank(w: 26mm)]
 ]
 #Q(2, parts: true)[
   From now on a bicycle goes between G4 and X3. It carries tins and no pouches, with the two badges on the lid. The other three parts of the way keep their pouches.
@@ -194,7 +194,7 @@
 #Q(8, parts: true)[
   The wrappers of a network are like those of the game, but not in everything. Where is each sentence true? Tick one box or both.
   #let boxes = [#h(1fr) #tick-box #h(1pt) in the game #h(4mm) #tick-box #h(1pt) in a network]
-  #part("a", m: 1)[What arrives is the very thing that was sent, not a copy. #boxes]
+  #part("a", m: 1)[What arrives is the same thing that was sent, not a copy. #boxes]
   #part("b", m: 1)[Both ends have to use the same rules for a wrapper. #boxes]
   #part("c", m: 1)[One stop passes on thousands in a second. #boxes]
   #part("d", m: 2)[Put this into the words of a network: “X3 takes the envelope out of the pouch, reads the second number, and puts the envelope into a new pouch for K7.” #lines(2, gap: 6.6mm)]
@@ -203,7 +203,7 @@
   A phone reads a web page. A switch, a router and the firewall of the site stand on the way. This firewall lets in only what comes for port 443. A device begins at the lowest layer, and it reads only as far up as its job needs.
   #block(above: 0.7em, below: 0.4em, stacks((("phone", [phone]), ("switch", [switch]), ("router", [router]), ("firewall", [firewall]), ("server", [web server])), full: (0, 4)))
   #part("a", m: 3)[The phone and the server use all four layers. Shade the layers whose headers the other three devices read.]
-  #part("b", m: 1)[The firewall shall also stop messages that contain a certain word. Why is that harder if the page comes by HTTPS? #ln(1)]
+  #part("b", m: 1)[The firewall should also stop messages that contain a certain word. Why is that harder if the page comes by HTTPS? #ln(1)]
 ]
 #Q(10, parts: true)[
   A town shows its notices on screens in the lift lobbies. The screens fetch them from one server. This morning four screens show nothing new. In which layer is the fault?
@@ -237,8 +237,8 @@ Draw a way with two or three helpers, and give everybody a badge and the two end
 #K(1)[A program sends every key as soon as you press it: one letter, 1 byte, by TCP. The headers of TCP and of IP have 20 bytes each. An Ethernet frame carries at least #D.door1.least bytes, so the network card fills up what is missing. \ The packet has #blank(w: 10mm) bytes, so the card adds #blank(w: 10mm). With 18 more, the frame has #blank(w: 10mm) bytes.]
 
 #page-end()
-#K(9)[Two books draw the same network. One has the four layers of this flat. The other one has seven: physical, data link, network, transport, session, presentation and application. Must one of the books be wrong? Say why. #lines(1, gap: 7.6mm) If not by the number of its layers, how would you judge such a model? #lines(1, gap: 7.6mm)]
-#K(10)[“Distinguish between a segment and a packet. [2]” A student writes: “A segment carries port numbers. A packet goes over the internet.” That earns one mark: the second sentence is not about the same point as the first. Write a second one that is: #lines(1, gap: 7.6mm) “The internet layer connects you to the internet.” Write a sentence that says what this layer does: #lines(1, gap: 7.6mm)]
+#K(9)[Two books draw the same network. One has the four layers of this flat. The other one has seven: physical, data link, network, transport, session, presentation and application. Must one of the books be wrong? Say why. #lines(1, gap: 7.6mm) How would you judge such a model, if not by the number of its layers? #lines(1, gap: 7.6mm)]
+#K(10)[“Distinguish between a segment and a packet. [2]” A student writes: “A segment carries port numbers. A packet goes over the internet.” That earns one mark: the second sentence is not about the same point as the first. Write a second sentence about the same point: #lines(1, gap: 7.6mm) “The internet layer connects you to the internet.” Write a sentence that says what this layer does: #lines(1, gap: 7.6mm)]
 
 #grid(columns: (1fr, 78mm), column-gutter: 7mm, align: (left + top, left + top),
   {

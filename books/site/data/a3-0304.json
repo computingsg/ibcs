@@ -2687,6 +2687,11 @@
           [
            "SELECT reef, AVG(cm) FROM Frame JOIN Coral ON Coral.frame_id = Frame.frame_id GROUP BY reef HAVING AVG(cm) >= 12",
            "second"
+          ],
+          [
+           "SELECT reef, ROUND(AVG(cm), 1) FROM Frame JOIN Coral ON Coral.frame_id = Frame.frame_id GROUP BY reef HAVING AVG(cm) > 12",
+           "second",
+           "Your groups are right, and your averages are rounded. Show them as AVG gives them."
           ]
          ]
         }
@@ -2785,7 +2790,7 @@
       }
      ],
      "p": "b",
-     "why": "SQLite answers Q all the same, with Twin-lens camera and 380, and does not say that a second camera has this price."
+     "why": "SQLite answers Q anyway, with Twin-lens camera and 380, and does not say that a second camera has this price."
     },
     {
      "say": "The answer of R",
@@ -2863,7 +2868,7 @@
      "p": "d"
     }
    ],
-   "tag": "one value, six names",
+   "tag": "what stands beside MAX",
    "keeps": "MAX"
   },
   {
@@ -3283,11 +3288,11 @@
        ]
       },
       {
-       "pt": "**2.8** answers it. 2.33 says how many copies a person in the book has, also counting those who have none.",
+       "pt": "**2.8** is theirs. 2.33 is the average of everybody in the book, also of those who have none.",
        "f": [
         {
          "k": "pick",
-         "l": "somebody who has any",
+         "l": "of those with a copy",
          "o": [
           "2.8",
           "2.33"
@@ -3298,7 +3303,7 @@
          "t": [
           {
            "v": 1,
-           "say": "Is Paati somebody who has any?"
+           "say": "Is Paati one of those with a copy?"
           }
          ]
         }

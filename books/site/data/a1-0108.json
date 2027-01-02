@@ -505,10 +505,11 @@
          "o": [
           "shrinks a lot",
           "shrinks a little",
-          "does not shrink"
+          "stays the same",
+          "grows"
          ],
          "a": [
-          2
+          3
          ],
          "t": [
           {
@@ -518,6 +519,10 @@
           {
            "v": 1,
            "say": "How long are the runs, when each pixel differs from the next?"
+          },
+          {
+           "v": 2,
+           "say": "What does RLE store for a run of one pixel, besides its value?"
           }
          ]
         }
@@ -525,7 +530,7 @@
       }
      ],
      "p": "b",
-     "why": "With a count for nearly every pixel, the file may even grow.",
+     "why": "Each pixel then costs a count as well as its own value.",
      "can": [
       1
      ]
@@ -604,7 +609,7 @@
           },
           {
            "v": 3,
-           "say": "After a digit, the far team reads a letter. It cannot hear 1 and 2 as twelve."
+           "say": "After a digit, the far team expects a letter. It cannot hear 1 and 2 as twelve."
           },
           {
            "v": 12,
@@ -623,7 +628,7 @@
           },
           {
            "v": 3,
-           "say": "After a digit, the far team reads a letter. It cannot hear 2 and 4 as twenty-four."
+           "say": "After a digit, the far team expects a letter. It cannot hear 2 and 4 as twenty-four."
           },
           {
            "v": 4,
@@ -1694,11 +1699,11 @@
    ]
   },
   {
-   "say": "If a copy looks sharp, nothing was lost.",
+   "say": "Lossless is always the better choice.",
    "m": 0,
    "mk": [
     {
-     "pt": "A copy can look sharp and still have lost detail, or show a wrong number."
+     "pt": "It depends on the job. A photo may lose fine detail that people hardly notice, and its file is then far smaller."
     }
    ]
   }

@@ -403,7 +403,7 @@
               ..range(1, 5).map(n => if qs.any(x => x.landing == n and x.form == fm.name) { dot } else { nodot }),
               if map.doors.any(x => x.form == fm.name) { dot } else { nodot })).flatten())
           v(-1.2mm)
-          text(size: 8.2pt, fill: soft-ink, if registers.forms.all(fm => qs.any(x => x.form == fm.name) or map.doors.any(x => x.form == fm.name)) [Every form is used in this #unit-word.] else [An empty row is a form that this #unit-word leaves to its neighbours. The build lists them for every #unit-word.])
+          text(size: 8.2pt, fill: soft-ink, if registers.forms.all(fm => qs.any(x => x.form == fm.name) or map.doors.any(x => x.form == fm.name)) [Every form is used in this #unit-word.] else [An empty row is a form that this #unit-word leaves to its neighbours.])
         }
       },
       {

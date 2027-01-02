@@ -81,7 +81,7 @@
       TRUNCATE: ['All repairs are done. Clear their list, and give the next repair the number 1.', 'TRUNCATE TABLE Repair;'],
       GRANT: ['The workshop has a login of its own now. It should be able to read the repairs.', 'GRANT SELECT ON Repair TO workshop;'],
       REVOKE: ['The login guard has changed rooms by mistake. From now on it should only read them.', 'REVOKE UPDATE ON Figure FROM guard;'],
-      COMMIT: ['I have checked every new room. Now all these changes should count for good.', 'COMMIT;'],
+      COMMIT: ['I have checked every new room. Now all these changes should be permanent.', 'COMMIT;'],
       ROLLBACK: ['I have mixed up two rooms, in ten lines. It should be as it was at the last COMMIT.', 'ROLLBACK;'] },
     { say: 'A farm takes visitors for walks with its alpacas.', rels: [['Alpaca', ['alpaca_no', 'colour', 'age']], ['Walk', ['walk_no', 'day', 'guests']], ['Path', ['path_no', 'km']]],
       SELECT: ['How old is alpaca #a?', 'SELECT age FROM Alpaca WHERE alpaca_no = #a;'],
@@ -389,7 +389,7 @@
       }).join(' ');
       return {
         spec: { table: w.name, cols: w.cols, rows: q.rows, lines: q.lines, asks: asks },
-        stem: [P(w.say + ' This is its table ' + tick(w.name) + '. All its rows count for good.'), shown(w, q.rows), P('Then these lines come in, and every one of them works.'), SQL(q.lines)],
+        stem: [P(w.say + ' This is its table ' + tick(w.name) + '. All its rows are committed.'), shown(w, q.rows), P('Then these lines come in, and every one of them works.'), SQL(q.lines)],
         parts: [part('How many rows does ' + tick(w.name) + ' have after each of these lines?', asks.map(function (line) { return [blank(line)]; }), {
           show: [TABLE(['line'].concat(range(1, 9).map(String)), [['rows'].concat(q.after.map(String))])], why: why })]
       };
@@ -398,7 +398,7 @@
 
   // ---------- question 4: the friend's trial, and the line that the gecko changed ----------
   // Of the 60, TRUNCATE stands where a DELETE stood in 20, COMMIT where ROLLBACK stood in 20, and the WHERE is gone in 20
-  var HOW = ['takes line 2 back, so all is as before', 'is too late: line 2 counted at once', 'makes line 2 count for good', 'takes back line 3, but not line 2'];
+  var HOW = ['takes line 2 back, so all is as before', 'is too late: line 2 counted at once', 'makes line 2 permanent', 'takes back line 3, but not line 2'];
   kind('A3.3.1', {
     id: 'trial', q: 4, land: 2, form: 'Sabo', tag: 'a trial run at noon', keeps: 'one table, and three looks at it', bug: true, list: range(0, 60),
     make: function (r, item) {
@@ -509,7 +509,7 @@
   // each scene: its table with a number, a second and a third column; a column that is missing, a table that is missing, and a next wish for each language
   var SHOPS = [
     { say: 'A shop sells banjos.', T: 'Banjo', cols: ['banjo_no', 'strings', 'price'], lo: [4, 6], hi: [90, 900], add: ['wood', 'VARCHAR(12)', 'maple'], made: ['Repair', 'repair_no INTEGER, banjo_no INTEGER, hours INTEGER', 3],
-      DML: 'One more banjo comes in.', DDL: 'The year in which a banjo was made should stand beside its price.', DCL: 'The new helper should be able to look at the banjos.', TCL: 'All that was typed today should count for good.' },
+      DML: 'One more banjo comes in.', DDL: 'The year in which a banjo was made should stand beside its price.', DCL: 'The new helper should be able to look at the banjos.', TCL: 'All that was typed today should be permanent.' },
     { say: 'A workshop builds kaleidoscopes.', T: 'Scope', cols: ['scope_no', 'mirrors', 'length_cm'], lo: [2, 5], hi: [12, 40], add: ['colour', 'VARCHAR(12)', 'blue'], made: ['Mirror', 'mirror_no INTEGER, width_mm INTEGER', 2],
       DML: 'Scope 12 was sold, so its row can go.', DDL: 'A list of the customers is needed as well, and there is none.', DCL: 'The shop next to the workshop should no longer see the list.', TCL: 'The last lines were typed by mistake. Undo them.' },
     { say: 'A theatre looks after its chandeliers.', T: 'Chandelier', cols: ['lamp_no', 'arms', 'height_m'], lo: [6, 24], hi: [5, 19], add: ['cleaned', 'DATE', '2027-01-04'], made: ['Bulb', 'bulb_no INTEGER, lamp_no INTEGER, watts INTEGER', 3],

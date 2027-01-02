@@ -189,7 +189,7 @@ Of twelve sounds you know the maker. Their knocks go from #D.known.knocks.at(0) 
   #part("a", m: 1)[Fill the gap with the mean of the four weights. #blank(w: 20mm) kg]
   #part("b", m: 1)[One metre of rope weighs about #D.ropes.metre kg. Fill the gap from the length. #blank(w: 20mm) kg]
   #part("c", m: 1)[“Then take the median in place of the mean.” Like that also can? Work it out. #blank(w: 20mm) kg \ Is it a better guess? Say why, or why not. #rest]
-  #part("d", m: 1)[Which guess do you trust most? Why does somebody have to weigh the rope all the same? #ln(1)]
+  #part("d", m: 1)[Which guess do you trust most? Why does somebody still have to weigh the rope? #ln(1)]
 ]
 
 #Q(9)[

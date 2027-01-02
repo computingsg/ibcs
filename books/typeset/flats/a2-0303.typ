@@ -100,7 +100,7 @@
       v(0.8mm)
     })])
 
-#sec([Like this], [seven cards, three ways], note: [A bar begins when the card leaves, and its tip stands where it arrives.])
+#sec([Like this], [seven cards, three ways], note: [A bar begins when the card leaves, and its tip shows when it arrives.])
 #grid(columns: (auto, 1fr), column-gutter: 4mm, align: left + top, minutes(W.strip), {
   set text(size: 9.2pt)
   set par(leading: 0.5em, spacing: 0.7em)
@@ -200,7 +200,7 @@ Write a sentence with one word on each card, and no numbers. Shuffle it. Can a f
   #part("a", m: 1)[How many bytes are #D.q8.ms.at(0) ms of voice? #blank(w: 15mm)]
   #part("b", m: 1)[With #D.q8.ms.at(0) ms of voice in a packet, the headers are #blank(w: 13mm) per cent of the whole packet.]
   #part("c", m: 1)[And with #D.q8.ms.at(1) ms of voice in a packet? About #blank(w: 13mm) per cent.]
-  #part("d", m: 2)[All the same, calls usually take #D.q8.ms.at(0) ms. Give two reasons. #lines(2, gap: 6.6mm)]
+  #part("d", m: 2)[Even so, calls usually take #D.q8.ms.at(0) ms. Give two reasons. #lines(2, gap: 6.6mm)]
 ]
 #Q(9, parts: true)[
   A row of houseboats shares one radio link to the shore. It carries 1~Mbit/s. Each boat needs all of it, but only for #D.q9.needs seconds in each minute.
@@ -236,7 +236,7 @@ Write a sentence with one word on each card, and no numbers. Shuffle it. Can a f
   #v(0.5mm)
   1 #h(1mm) cards #blank(w: 40mm) could find #blank(w: 76mm) \
   2 #h(1mm) cards #blank(w: 40mm) could find #blank(w: 76mm)]
-#K(9)[You send numbered packets to a friend, and the friend writes down in which order they arrive. \ They arrive as #D.door9.came.map(str).join(", "). What does that prove about their ways? #ln(1) They arrive as 1, 2, 3, 4, 5. Does that prove that all of them went the same way? Say why. #ln(1)]
+#K(9)[You send numbered packets to a friend, each of them once, and the friend writes down in which order they arrive. Suppose that packets on the same way never overtake each other. \ They arrive as #D.door9.came.map(str).join(", "). What does that prove about their ways? #ln(1) They arrive as 1, 2, 3, 4, 5. Does that prove that all of them went the same way? Say why. #ln(1)]
 
 #grid(columns: (1fr, 78mm), column-gutter: 7mm, align: (left + top, left + top),
   {

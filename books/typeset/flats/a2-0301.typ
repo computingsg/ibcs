@@ -28,10 +28,9 @@
 // ---------- a letter that came by post ----------
 #let complaint(w: 62mm) = box(width: w, {
   rect(width: 100%, radius: 1mm, fill: white, stroke: 0.9pt + ink, inset: (x: 3mm, top: 2.4mm, bottom: 2.8mm), {
-    grid(columns: (1fr, auto), align: (left + top, right + top), cond([TO POSTBOX 203], weight: 700, size: 7.4pt, track: 0.05em), box(stroke: (paint: c.deep, thickness: 0.9pt), radius: 50%, inset: (x: 1.6mm, y: 1mm), cond([FRI 7.12 PM], weight: 700, size: 6.4pt, fill: c.deep, track: 0.04em)))
-    v(-0.6mm)
+    cond([TO POSTBOX 203], weight: 700, size: 7.4pt, track: 0.05em)
     set par(leading: 0.42em)
-    hand(size: 9.2pt)[Somebody of Postbox 203 sent us a rude note. From today on we throw away everything that comes from Postbox 203.]
+    hand(size: 9.2pt)[We got a rude note from Postbox 203. Its stamp says Friday, #box(D.q6.time). From now on we throw away everything that comes from Postbox 203.]
   })
 })
 
@@ -111,7 +110,7 @@
       text(size: 8.2pt, fill: soft-ink)[The worked example settles them.]
       v(-0.4mm)
       grid(columns: 1fr, row-gutter: 1.1mm,
-        [(a) #W.who writes to the club at #W.club. Which sender must stand on the envelope, so that an answer comes back? #h(1fr) #blank(w: 34mm)],
+        [(a) #W.who writes to the club at #W.club. Which sender must be on the envelope, so that an answer comes back? #h(1fr) #blank(w: 34mm)],
         [(b) All #D.players players write. How many senders does the post see? #h(1fr) #blank(w: 13mm)],
         [(c) How do you know for whom the answer is? #rest])
       v(0.8mm)
@@ -155,7 +154,7 @@
 #land(1)
 #Q(1, parts: true)[
   Your notebook is empty. 12-08 writes to Postbox 198, and then 15-23 writes to Postbox 192. The answer from Postbox 192 comes first.
-  #part("a", m: 1)[Which sender stands on the two envelopes, out in the post? #blank(w: 22mm) and #blank(w: 22mm)]
+  #part("a", m: 1)[Which sender is on the two envelopes, out in the post? #blank(w: 22mm) and #blank(w: 22mm)]
   #part("b", m: 1)[Your notebook: #blank(w: 16mm) wrote to #blank(w: 24mm), and #blank(w: 16mm) wrote to #blank(w: 24mm).]
   #part("c", m: 1)[Which number do you write on the answer that comes first? #blank(w: 20mm)]
   #part("d", m: 1)[Somebody at the post office sees both envelopes and says: “One person wrote both.” Can the envelopes show that? Say why. #rest]
@@ -163,7 +162,7 @@
 #Q(2, parts: true)[
   In another week, your notebook has one line only: #ha[15-23 wrote to Postbox 192.] Two letters come to Postbox 203: letter A from Postbox 192, and letter B from Postbox 198.
   #part("a", m: 1)[For whom is letter A, and how do you know? #rest]
-  #part("b", m: 1)[Why can you give letter B to nobody? #rest]
+  #part("b", m: 1)[Why can you not give letter B to anybody? #rest]
   #part("c", m: 1)[Other clubs send clues all month, marked “clues”. The organizer, 14-11, collects them. Which line must the notebook have from the first day on? #rest]
   #part("d", m: 1)[Then the organizer sleeps at an aunt’s in Blk 18 for a week, and has a number there. What goes wrong with the clues? #rest]
 ]
@@ -179,7 +178,7 @@
 #land(2)
 #Q(4, parts: true)[
   A new helper at your table sends letters on as they are. 12-08 writes to Postbox 198, and the envelope goes out into the post with #ha[from 12-08] on it.
-  #part("a", m: 1)[The other club writes an answer to 12-08. Who gets it? #rest]
+  #part("a", m: 1)[The other club writes an answer to 12-08. Who may get it? #rest]
   #part("b", m: 1)[In a network, a packet leaves a home with #adr(D.q4.source) as its source address. It may even reach the server. Why does no answer come back? #rest #ln(1)]
   #part("c", m: 1)[Mend the rule of the helper. Before a letter goes out, #rest #ln(1)]
   #part("d", m: 1)[Mend the sentence of the helper: “Two players have the number 12-08, so one is wrong.” #ln(1)]
@@ -190,7 +189,7 @@
   #part("b", m: 1)[The camera: #adr(D.q5.long.camera). The short way: #rest]
   #part("c", m: 1)[#D.q5.short.at(0): #adr(D.q5.short.at(1)). In full: #rest]
   #part("d", m: 1)[In #adr(D.q5.twice), #blank(w: 9mm) groups are missing. Share them out in two ways. \ First :: has #blank(w: 9mm) and second :: has #blank(w: 9mm), or first :: has #blank(w: 9mm) and second :: has #blank(w: 9mm).]
-  #part("e", m: 1)[So why may :: stand only once in an address? #ln(1)]
+  #part("e", m: 1)[So why may :: appear only once in an address? #ln(1)]
 ]
 #Q(6, parts: true)[
   On Saturday this letter comes from the club at Postbox 198. Beside it is your notebook of Friday. One player of yours wrote the rude note.
@@ -233,7 +232,7 @@ Write five IPv4 addresses: two private, two public, one impossible. Swap. Which 
   #part("a", m: 2)[The lamp cannot open #rest, and the thermostat cannot open #rest.]
   #part("b", m: 1)[A shop wants everybody as a customer. What should its server speak? #blank(w: 30mm)]
   #part("c", m: 1)[One more bit doubles the number of addresses. What is the smallest number of extra bits that gives at least #D.q10.times times as many? #blank(w: 12mm)]
-  #part("d", m: 1)[Every device and every router had to learn the new version, whether it had a few more bits or #D.q10.more. What speaks for #D.q10.more? #rest]
+  #part("d", m: 1)[Every device and every router had to learn the new version, whether it had a few more bits or #D.q10.more. Give one reason for #D.q10.more. #rest]
   #part("e", m: 1)[In April 2011, the last large block of IPv4 addresses for Asia and the Pacific was opened. How can so many devices there still go online with version 4? #rest]
 ]
 #v(1mm)

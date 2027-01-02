@@ -216,7 +216,7 @@
   },
   [#set text(size: 9.8pt); #set par(leading: 0.56em); After five breaks the counter says 5, and 5 people are inside. That was luck: the beam missed two people, and it counted the boy three times. When he goes home, it says 6, and 4 are inside.
 
-    The beam sees light, or no light. Its reading only *stands in for* people, and sometimes the two come apart.])
+    The sensor sees light, or no light. Its reading only *stands in for* people, and sometimes the two differ.])
 #block(above: 0.7em, below: 0.45em)[A machine for each of the five jobs has the same parts:]
 #job-table
 #tint-note([Your turn])[A thermostat hangs beside a sunny window. It measures how warm it is #blank(w: 30mm), and that stands in for how warm it is #blank(w: 34mm). So the air-con makes the room too #blank(w: 18mm).]
@@ -224,8 +224,8 @@
 #sec([Die die must know], [three facts])
 #grid(columns: (1fr, 1fr, 1fr), column-gutter: 4mm,
   ..(
-    ([A reading stands in for something.], [A break in a beam stands in for a person, and a change in warmth for a burglar. Ask when the two come apart.]),
-    ([Two kinds of mistake.], [A *false alarm*: the machine acts when it should not. A *miss*: it does not act when it should. A new limit swaps one kind for the other.]),
+    ([A reading stands in for something.], [A break in a beam stands in for a person, and a change in warmth for a burglar. Ask when the two differ.]),
+    ([Two kinds of mistake.], [A *false alarm*: the machine acts when it should not. A *miss*: it does not act when it should. A new limit often swaps one kind for the other.]),
     ([Plan for the fault.], [Parts break, and power fails. A *fail-safe* machine then does what harms least. A cat’s bowl with a lid stays open when its batteries are flat.]),
   ).map(((a, b)) => block(width: 100%, height: 22mm, breakable: false, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.1pt); #set par(leading: 0.5em); *#a* #b]))
 
@@ -253,9 +253,9 @@
 
 #land(2)
 #Q(3, parts: true)[
-  Job 5, the tents. A sensor gives a number to whatever moves, and *above* the limit a siren sounds. Here is one week. The three people had no business there.
+  Job 5, the tents. A sensor gives a number to whatever moves, and *above* the limit a siren sounds. Here is one week. The three people were not allowed to be there.
   #block(above: 0.4em, below: 0em, week-pic)
-  #part("a", m: 2)[Each broken line is a limit. Count its false alarms (F) and its misses (M).
+  #part("a", m: 2)[Each dashed line is a limit. Count its false alarms (F) and its misses (M).
     #v(-0.6mm)
     #grid(columns: (1fr, 1fr, 1fr), ..D.alarm.limits.map(l => [*limit #l:* #h(1.5mm) F #blank(w: 11mm) #h(1mm) M #blank(w: 11mm)]))]
   #part("b", m: 1)[No limit is free of mistakes. Which two numbers show it? #blank(w: 12mm) and #blank(w: 12mm)]
@@ -294,18 +294,18 @@
     set text(size: 9.3pt)
     ruled((76mm, 1fr, 1fr), ([what you see], [what it has measured], [its rule]), (
       [A lift is full of balloons, up to the ceiling, and still stops for people who wait.], [], [],
-      [A washing machine should spin now. It takes in water again and turns gently to and fro.], [], [],
+      [A washing machine should spin now. It takes in water again and turns gently, left and right.], [], [],
       [A bowl reads one cat’s chip and opens for her alone. A second cat eats with her.], [], []), row-h: 9.2mm, others: left)
   })
 ]
 #Q(7, parts: true)[
   A real case. One night in March 2018, in the USA, a car on test drove itself. A woman was pushing her bicycle across the road. The car hit her, and she died. The investigators found:
   #block(above: 0.5em, below: 0.4em, inset: (left: 2mm))[#set text(size: 9.5pt); #set par(leading: 0.5em)
-    - The sensors noticed something 5.6 seconds before. The program never took it for a person on foot.
+    - The sensors noticed something 5.6 seconds before. The program never recognized a person on foot.
     - In an emergency the program waited one second before it braked. Its makers feared false alarms.
     - Somebody sat behind the wheel, to take over if needed, and was looking at a phone.]
   #part("a", m: 2)[That second was meant to prevent #blank(w: 40mm). It made #blank(w: 40mm) worse, because #box(width: 1fr, height: 6mm, baseline: 22%, stroke: (bottom: 0.7pt + ink))]
-  #part("b", m: 2)[A court sentenced the person behind the wheel. Name two others who built, ran or allowed the test, and say what each could have done. #lines(2, gap: 6.6mm)]
+  #part("b", m: 2)[A court sentenced the person behind the wheel. Name two others who built the car, ran the test or allowed it, and say what each could have done. #lines(2, gap: 6.6mm)]
 ]
 
 #land(4)
@@ -323,7 +323,7 @@
 #K(3)[The barrier of a car park has a beam of light under it. As long as something breaks the beam, the barrier stays up. “I have driven my car through ten times,” says the builder. “It works.” \ Write two tests that are more likely to find a fault.][
   #block(above: 0.5em, below: 0em, { set text(size: 9.3pt); ruled((1fr, 1fr), ([my test], [what should happen]), ([], [], [], []), row-h: 6.6mm) })]
 #v(1.6mm)
-#K(10)[An exam asks: “Explain one risk of a car that brakes by itself. [2]” \ *A*: “The sensor could fail, and then people could get hurt.” \ *B*: “It could take a low bridge for an obstacle and brake hard. The car behind could run into it.” \ Which answer earns both marks, and what does the other one lack? #ln(1) Write a risk of an automatic door that would earn both marks.][#ln(1)]
+#K(10)[An exam asks: “Explain one risk of a car that brakes by itself. [2]” \ *A*: “The sensor could fail, and then people could get hurt.” \ *B*: “It could mistake a low bridge for an obstacle and brake hard. The car behind could run into it.” \ Which answer earns both marks, and what does the other one lack? #ln(1) Write a risk of an automatic door that would earn both marks.][#ln(1)]
 
 #grid(columns: (1fr, 1fr), column-gutter: 8mm, align: (left + top, left + top),
   {
@@ -341,7 +341,7 @@
     sec([Letterbox], [mail from other flats])
     M("A4.3.3")[A model looks at a picture and says: a person, 0.72. The bus brakes from 0.50 up. \ Which number did people choose? #blank(w: 13mm) \ A higher one means more #blank(w: 25mm)]
     M("B2.3.2")[*If* the reading is below 30, start the pump. Today the probe’s wire is loose, and the reading is 0. What happens? Mend the rule. #ln(2)]
-    M("A1.2.3")[Two sensors watch a door. Should the siren ring when both say yes, or when one does? Name the logic gate for \ fewer false alarms: #blank(w: 20mm) \ fewer misses: #blank(w: 20mm)]
+    M("A1.2.3")[Two sensors watch a door. Should the siren ring when both say yes, or when at least one does? Name the logic gate for \ fewer false alarms: #blank(w: 20mm) \ fewer misses: #blank(w: 20mm)]
     v(2mm)
     text(size: 8.8pt)[#tick-box #h(2pt) Marked on the site. #h(1fr) Date #blank(w: 20mm)]
   })
@@ -352,7 +352,7 @@
     sec([Lobang], [exam tips])
     [- Four questions fit every machine: what it measures, by which rule, what moves, and what a mistake costs.
      - “Suggest, with a reason” wants one idea and its reason.
-     - “Who answers for it?” A role, and what it could have done.]
+     - “Who is responsible?” A role, and what it could have done.]
   },
   {
     v(5mm)

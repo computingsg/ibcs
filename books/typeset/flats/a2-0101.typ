@@ -50,7 +50,7 @@
     dot(1), [from your hand to the player beside you], [yours], [you two], [*PAN*, personal area network: the devices close to one person, such as a laptop and its Bluetooth mouse],
     dot(2), [with the club’s helpers, to Blk 17], [the club’s], [the helpers], [*LAN*, local area network: the cables and the Wi-Fi of one owner, in a home, a school or an office],
     dot(3), [with the post, to Japan], [the post’s, and you pay], [the people of the post], [*WAN*, wide area network: it joins LANs that lie far apart, over the lines of a provider],
-    dot(4), [with the same post, in a locked pouch], [the post’s, as before], [only you and that player], [*VPN*, virtual private network: a *tunnel* (the pouch) through somebody else’s network, and it is *encrypted* (the lock). The far end is as good as inside your LAN.])
+    dot(4), [with the same post, in a locked pouch], [the post’s, as before], [only you and that player], [*VPN*, virtual private network: a *tunnel* (the pouch) through somebody else’s network, and it is *encrypted* (the lock). The far end works like a part of your LAN.])
 }
 #v(0.4mm)
 #text(size: 9.6pt)[What decides is *whose way it is* and what it is for, not the distance alone. And your guess? The post cannot read note 4. It still sees a pouch go from your table to one house in Japan, evening after evening.]
@@ -137,17 +137,17 @@
 
 #land(4)
 #Q(8, parts: true)[
-  A family makes soya sauce. The jars stand in the north of the island, the shop is in town, and the store is in the west. Each place has computers, a printer and cameras on one LAN. All three use one list of stock over the internet. The list lies on a computer in the shop.
+  A family makes soya sauce. The jars stand in the north of the island, the shop is in town, and the warehouse is in the west. Each place has computers, a printer and cameras on one LAN. All three use one list of stock over the internet. The list lies on a computer in the shop.
   #part("a", m: 2)[Distinguish between a LAN and a WAN, with reference to this firm. #lines(2, gap: 6.4mm)]
   #part("b", m: 3)[Explain how a VPN lets the people in the north use the list over the internet, and keeps it from everybody else. #lines(3, gap: 6.4mm)]
-  #part("c", m: 1)[State *one* danger to the list against which the VPN does not help. #lines(1, gap: 6.4mm)]
+  #part("c", m: 1)[State *one* danger to the list that a VPN does not stop. #lines(1, gap: 6.4mm)]
 ]
 
 #page-end()
 #sec([Knock next door], [other points of view], note: [The same networks look different from each flat. Knock on at least one door.])
 #K(4)[You are in the lift, and a song from the web plays on your earbuds. The doors close. The song goes on for half a minute and stops. Then your phone’s alarm rings in your ears. \ Which network has stopped: #blank(w: 34mm) Which one has not: #blank(w: 34mm) \ Why did the song go on at first?][#ln(1)]
 #v(3mm)
-#K(5)[Your firm opens a second office for twelve people. You get two offers (prices made up): \ *A line for you alone*, from a provider: \$#num(O.line) a month, #O.speed Mbps at every hour. \ *A VPN* over the internet lines that both offices have: \$#O.vpn a month, as fast as the hour allows. \ In a year the line costs \$#blank(w: 22mm) more. Who should pay that, who should not, and why?][#ln(2)]
+#K(5)[Your firm opens a second office for twelve people. You get two offers (prices made up): \ *A line for you alone*, from a provider: \$#num(O.line) a month, #O.speed Mbps at every hour. \ *A VPN* over the internet lines that both offices have: \$#O.vpn a month, and its speed changes from hour to hour. \ In a year the line costs \$#blank(w: 22mm) more. Who should pay that, who should not, and why?][#ln(2)]
 #v(3mm)
 
 #grid(columns: (1fr, 1fr), column-gutter: 8mm, align: (left + top, left + top),

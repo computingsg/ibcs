@@ -16,7 +16,7 @@
   function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
   var NUMBER = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
 
-  // ---------- the four signs: at the least, at the most (null: no end), and their parts in words ----------
+  // ---------- the four signs: at the least, at most (null: no end), and their parts in words ----------
   var SIGNS = ['one', 'none-one', 'many', 'none-many'];
   var LEAST = { one: 1, 'none-one': 0, many: 1, 'none-many': 0 }, MOST = { one: 1, 'none-one': 1, many: null, 'none-many': null };
   var PARTS = { one: 'two bars: one and only one', 'none-one': 'ring and bar: none or one', many: 'bar and toes: one or many', 'none-many': 'ring and toes: none or many' };
@@ -35,7 +35,7 @@
     }), more);
   }
   function plain(mid, lines) { return lines.map(function (l) { return [l.box, l.out, mid, l.mid]; }); }
-  function signBlank(label, lead, right, least, most) {   // one of the four signs. A wrong one differs at the least or at the most
+  function signBlank(label, lead, right, least, most) {   // one of the four signs. A wrong one differs at the least or at most
     return pick(label, SIGNS.map(function (s) { return PARTS[s]; }), PARTS[right], others(SIGNS, right).map(function (w) { return [PARTS[w], lead + (MOST[w] !== MOST[right] ? most : least)]; }));
   }
 
@@ -92,7 +92,7 @@
             why: 'You begin at one box and read the sign at the other end of the line.'
           }),
           part('Look at the line between ' + mono(k.box) + ' and ' + mono(mid) + '. In which of the two boxes is its foreign key?', [[pick('the foreign key is in', [k.box, mid], home, [[away, 'One row of ' + away + ' can have many rows of ' + home + '. Would all their numbers fit in one cell?']])]], {
-            why: 'The foreign key is at the toes: each row of ' + mono(home) + ' names ' + (fits(home === mid ? k.out : k.mid, 0) ? 'one row of ' + mono(away) + ' at the most, or none.' : 'its one row of ' + mono(away) + '.')
+            why: 'The foreign key is at the toes: each row of ' + mono(home) + ' names ' + (fits(home === mid ? k.out : k.mid, 0) ? 'one row of ' + mono(away) + ' at most, or none.' : 'its one row of ' + mono(away) + '.')
           })
         ]
       };
@@ -251,7 +251,7 @@
       });
       function can(c) {
         var right = c.can ? 'yes' : 'no';
-        return pick(c.say, ['yes', 'no'], right, [[c.can ? 'no' : 'yes', cap(c.say) + ': begin at ' + c.from + ' and read the sign beside ' + c.to + '. ' + (c.n ? 'How many does it let in at the most?' : 'Does it have a ring?')]]);
+        return pick(c.say, ['yes', 'no'], right, [[c.can ? 'no' : 'yes', cap(c.say) + ': begin at ' + c.from + ' and read the sign beside ' + c.to + '. ' + (c.n ? 'How many does it let in at most?' : 'Does it have a ring?')]]);
       }
       function sentence(l, out) {
         var sign = out ? l.mid : l.out, near = out ? l.out : l.mid, word = out ? 'twister' : l.g.many, from = out ? l.box : mid, to = out ? mid : l.box;
@@ -285,14 +285,14 @@
   // two boxes, and what the signs say of them. first begins at the left box and reads the sign at the right one
   var CAMP = [
     { a: 'Team', say: 'drives', b: 'Jeep', as: SIGNS, bs: SIGNS,
-      first: { one: 'a team has one jeep at the most', many: 'a team can have two jeeps', none: 'a team can be without a jeep', some: 'every team has a jeep' },
-      second: { one: 'a jeep has one team at the most', many: 'two teams can share a jeep', none: 'a jeep can be without a team', some: 'every jeep has a team' } },
+      first: { one: 'a team has one jeep at most', many: 'a team can have two jeeps', none: 'a team can be without a jeep', some: 'every team has a jeep' },
+      second: { one: 'a jeep has one team at most', many: 'two teams can share a jeep', none: 'a jeep can be without a team', some: 'every jeep has a team' } },
     { a: 'Student', say: 'sleeps in', b: 'Tent', as: SIGNS, bs: ['one', 'none-one'],
-      first: { one: 'a student has one tent at the most', many: 'a student can have two tents', none: 'a student can be without a tent', some: 'every student has a tent' },
-      second: { one: 'a tent is for one student at the most', many: 'two students can share a tent', none: 'a tent can stay empty', some: 'every tent has a student' } },
+      first: { one: 'a student has one tent at most', many: 'a student can have two tents', none: 'a student can be without a tent', some: 'every student has a tent' },
+      second: { one: 'a tent is for one student at most', many: 'two students can share a tent', none: 'a tent can stay empty', some: 'every tent has a student' } },
     { a: 'Mast', say: 'holds', b: 'Sensor', as: ['one', 'none-one'], bs: SIGNS,
-      first: { one: 'a mast has one sensor at the most', many: 'a mast can have two sensors', none: 'a mast can be without a sensor', some: 'every mast has a sensor' },
-      second: { one: 'a sensor is on one mast at the most', many: 'a sensor can be on two masts', none: 'a sensor can be without a mast', some: 'every sensor is on a mast' } }
+      first: { one: 'a mast has one sensor at most', many: 'a mast can have two sensors', none: 'a mast can be without a sensor', some: 'every mast has a sensor' },
+      second: { one: 'a sensor is on one mast at most', many: 'a sensor can be on two masts', none: 'a sensor can be without a mast', some: 'every sensor is on a mast' } }
   ];
   kind('A3.2.2', {
     id: 'diamond', q: 7, land: 3, form: 'Translate', tag: 'another way of drawing', keeps: 'the same facts', list: range(0, 60),
@@ -309,9 +309,9 @@
         var sign = out ? l.out : l.mid, box = out ? l.box : mid, lead = l.box + ' and ' + mid, right = sign === 'one' ? 'a bar' : 'toes';
         return pick((out ? lead + ': ' : '') + 'at ' + box, ['a bar', 'toes'], right, [[right === 'toes' ? 'a bar' : 'toes', lead + ', at ' + box + ': what stands beside this box, 1 or a letter?']]);
       }
-      function letter(sign, box, of) { var right = MOST[sign] === null ? LETTER : '1'; return pick('beside ' + box, ['1', LETTER], right, [[right === '1' ? LETTER : '1', 'Beside ' + box + ': how many can one ' + of + ' have at the most?']]); }
+      function letter(sign, box, of) { var right = MOST[sign] === null ? LETTER : '1'; return pick('beside ' + box, ['1', LETTER], right, [[right === '1' ? LETTER : '1', 'Beside ' + box + ': how many can one ' + of + ' have at most?']]); }
       var A = camp.a.toLowerCase(), B = camp.b.toLowerCase();
-      // four facts: for one end what is so at the least and what is not so at the most, for the other end what is so at the most and what is not so at the least
+      // four facts: for one end what is so at the least and what is not so at most, for the other end what is so at most and what is not so at the least
       var mine = [camp.first, it.b], other = [camp.second, it.a], swap;
       if (!it.first) { swap = mine; mine = other; other = swap; }
       var right = mine[0][LEAST[mine[1]] ? 'some' : 'none'], close = other[0][MOST[other[1]] === null ? 'many' : 'one'];
@@ -328,7 +328,7 @@
         parts: [
           part('Draw the first plan with two plain ends, a bar for one and toes for many. Which end stands at each box?', it.lines.map(function (l) { return [end(l, true), end(l, false)]; }), { show: [round(mid, bars, {}, 58, 27)], why: '1 becomes a bar. M and N become toes, for both mean many.' }),
           part('Now the other way round: what stands beside each box of the second plan, if the verb goes into a diamond?', [[letter(it.a, camp.a, B), letter(it.b, camp.b, A)]], { why: 'Only the part of the sign that touches the box counts: a bar becomes 1, and toes become a letter.' }),
-          part('Which of these facts does the second plan show, though 1, M and N cannot say it?', [[pick('the fact', facts, right, others(facts, right).map(function (f) { return [f, cap(f) + ': ' + (f === close ? 'do 1, M and N say this too?' : 'is it so in the second plan? ' + (has(ring, f) ? 'Look for the ring.' : 'Look at what touches the box.'))]; }))]], { why: '1, M and N say how many there are at the most. Whether there can be none is in the other part of the sign, the ring or the bar.' })
+          part('Which of these facts does the second plan show, though 1, M and N cannot say it?', [[pick('the fact', facts, right, others(facts, right).map(function (f) { return [f, cap(f) + ': ' + (f === close ? 'do 1, M and N say this too?' : 'is it so in the second plan? ' + (has(ring, f) ? 'Look for the ring.' : 'Look at what touches the box.'))]; }))]], { why: '1, M and N say how many there are at most. Whether there can be none is in the other part of the sign, the ring or the bar.' })
         ]
       };
     }

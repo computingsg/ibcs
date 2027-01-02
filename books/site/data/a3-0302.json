@@ -585,14 +585,14 @@
      "why": "4 geckos times 6 people. Each person stands beside each of the four."
     },
     {
-     "say": "Rows that are true",
+     "say": "Rows with the real owner",
      "m": 1,
      "mk": [
       {
        "f": [
         {
          "k": "num",
-         "l": "true",
+         "l": "rows",
          "a": 4,
          "t": [
           {
@@ -719,7 +719,7 @@
      "m": 1,
      "mk": [
       {
-       "pt": "… a copy that **this same person has**. The line compares a person with an owner, and no card with any other."
+       "pt": "… a copy that **the same person has already**. The line compares a person with an owner, and no card with any other."
       }
      ],
      "p": "c"
@@ -1524,7 +1524,7 @@
           [
            "SELECT Delivery.shop\nFROM Delivery\nJOIN Batch\nON Delivery.batch_no = Batch.batch_no\nWHERE Batch.product = 'Chilli paste'\nAND Batch.packed_on BETWEEN '2026-11-03' AND '2026-11-05'\nORDER BY Delivery.shop;",
            "extra",
-           "How often is each shop rung up?"
+           "How often is each shop phoned?"
           ],
           [
            "SELECT DISTINCT Delivery.shop\nFROM Delivery\nJOIN Batch\nWHERE Batch.product = 'Chilli paste'\nAND Batch.packed_on BETWEEN '2026-11-03' AND '2026-11-05'\nORDER BY Delivery.shop;",
@@ -1552,12 +1552,12 @@
           [
            "SELECT DISTINCT Delivery.shop\nFROM Delivery\nJOIN Batch\nON Delivery.batch_no = Batch.batch_no\nWHERE Batch.product = 'Chilli paste'\nAND Batch.packed_on BETWEEN '2026-11-03' AND '2026-11-05'\nORDER BY Delivery.shop DESC;",
            "order",
-           "Which letter stands at the top of a list that goes by the alphabet?"
+           "Which letter stands at the top of a list in alphabetical order?"
           ],
           [
            "SELECT DISTINCT Delivery.shop\nFROM Delivery\nJOIN Batch\nON Delivery.delivery_id = Batch.batch_no\nWHERE Batch.product = 'Chilli paste'\nAND Batch.packed_on BETWEEN '2026-11-03' AND '2026-11-05'\nORDER BY Delivery.shop;",
            "missing",
-           "Which column of Delivery points to a batch?"
+           "Which column of Delivery points to a batch? And do the text and the dates stand in single quotes, just as in the table?"
           ],
           [
            "SELECT DISTINCT Delivery.shop\nFROM Delivery\nJOIN Batch\nON Delivery.batch_no = Batch.batch_no\nWHERE Batch.product = 'Chilli paste'\nAND Batch.packed_on IN ('2026-11-03', '2026-11-05')\nORDER BY Delivery.shop;",
@@ -1583,7 +1583,7 @@
        "by": 0
       },
       {
-       "pt": "`ORDER BY Delivery.shop` By the alphabet.",
+       "pt": "`ORDER BY Delivery.shop` In alphabetical order.",
        "by": 0
       }
      ],
@@ -1701,19 +1701,19 @@
          "t": [
           {
            "v": 0,
-           "say": "The first: which of your shops comes first by the alphabet?"
+           "say": "The first: which of your shops comes first in alphabetical order?"
           },
           {
            "v": 2,
-           "say": "The first: which of your shops comes first by the alphabet?"
+           "say": "The first: which of your shops comes first in alphabetical order?"
           },
           {
            "v": 3,
-           "say": "The first: which of your shops comes first by the alphabet?"
+           "say": "The first: which of your shops comes first in alphabetical order?"
           },
           {
            "v": 4,
-           "say": "The first: which of your shops comes first by the alphabet?"
+           "say": "The first: which of your shops comes first in alphabetical order?"
           }
          ]
         }
@@ -1761,7 +1761,7 @@
        "f": [
         {
          "k": "pick",
-         "l": "is it rung up",
+         "l": "is it phoned",
          "o": [
           "yes",
           "no"
@@ -2109,6 +2109,11 @@
            "SELECT Toilet.toilet_no, Toilet.kind\nFROM Toilet\nJOIN Event ON Toilet.event_no = Event.event_no\nWHERE Event.day = 'Sun'\nORDER BY Toilet.toilet_no DESC;",
            "extra",
            "Which day does the question ask for?"
+          ],
+          [
+           "SELECT Toilet.toilet_no, Toilet.kind\nFROM Toilet\nJOIN Event ON Toilet.event_no = Event.event_no\nWHERE Event.day = 'Saturday'\nORDER BY Toilet.toilet_no DESC;",
+           "missing",
+           "How does the table Event write this day?"
           ],
           [
            "SELECT Toilet.toilet_no, Toilet.kind\nFROM Toilet\nJOIN Event ON Toilet.event_no = Event.event_no\nWHERE Event.event_no < 3\nORDER BY Toilet.toilet_no DESC;",

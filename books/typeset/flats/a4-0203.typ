@@ -102,7 +102,7 @@
     v(0.6mm)
     [Each column is one *dimension* of the field. Each new one makes the field ten times as large, and the twelve sounds stay twelve.
 
-    With six columns nearly every square is empty: the data are *sparse*. No known sound lies near a new one. This is the *curse of dimensionality*.]
+    With six columns nearly every square is empty: the data are *sparse*. Hardly any known sound lies near a new one. This is the *curse of dimensionality*.]
   })
 #sec([Like this], [one column less])
 A second box hangs beside Kaypoh. Both measure how loud a sound is. For the first sound they say #box-1.at(0) and #box-2.at(0), nearly the same. Making columns fewer is called *dimensionality reduction*. There are two ways:
@@ -117,7 +117,7 @@ A second box hangs beside Kaypoh. Both measure how loud a sound is. For the firs
   ..(
     ([Each new column makes the field many times larger.], [It then takes many times as many rows to fill it as before.]),
     ([With too many columns], [a model learns chance by heart (overfitting), distances say less, work and memory grow, and nobody can draw the field.]),
-    ([To make columns fewer,], [leave some out, or join some into a new one. Either way something is lost.]),
+    ([To make columns fewer,], [leave some out, or join some into a new one. Either way something can be lost.]),
   ).map(((a, b)) => block(width: 100%, height: 17.8mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 4.6pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9pt); #set par(leading: 0.48em); *#a* #b]))
 
 #page-end()
@@ -139,7 +139,7 @@ A second box hangs beside Kaypoh. Both measure how loud a sound is. For the firs
     #part("b", m: 1)[Keep box 1, and use its number for box 2 as well. By how much is that wrong at most? #blank(w: 13mm)]
     #part("c", m: 1)[Keep the joined number, and use it for both boxes. By how much is that wrong at most? #blank(w: 13mm)]
   ]
-  #part("d", m: 1)[How far is each number from #D.two.mean, the mean of its column? Square this, and add up. Box 1 gives #D.two.spread, and so does box 2. The joined column gives #blank(w: 13mm), and that is #blank(w: 13mm) % of #D.two.spread.]
+  #part("d", m: 1)[How far is each number from #D.two.mean, the mean of its column? Square this, and add up. This *spread* is #D.two.spread for each box. For the joined column it is #blank(w: 13mm), and that is #blank(w: 13mm) % of #D.two.spread.]
 ]
 
 #land(2)

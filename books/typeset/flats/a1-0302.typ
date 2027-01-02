@@ -120,7 +120,7 @@ Four times somebody came and asked. The desk did the other six jobs by itself. A
       [While one program makes a film, even the pointer stands still.], [],
       [A game counts its points, and letters change in another program’s essay.], [],
       [All the photos are still on the drive, but the computer cannot say where.], [],
-      [Old leftovers fill the drive, and the last update came in June.], []), row-h: 5.5mm)
+      [Old files that nobody needs fill the drive, and the last update is a year old.], []), row-h: 5.5mm)
   })
 ]
 
@@ -183,8 +183,8 @@ Four times somebody came and asked. The desk did the other six jobs by itself. A
       set text(size: 9.3pt)
       ruled((1fr, 11.5mm, 13.5mm, 20mm), ([started by], [a pupil], [a teacher], [the technician]), (
         [change the timetable], ..ticks(3),
-        [open work in Hand in], ..ticks(3),
-        [add rubbish to Hand in], ..ticks(3),
+        [open work in “Hand in”], ..ticks(3),
+        [add rubbish to “Hand in”], ..ticks(3),
         [change a mark], ..ticks(3)), row-h: 5.3mm)
     }))
   #part("b", m: 1)[The technician likes the same game. Which habit keeps the damage small? #ln(1)]
@@ -206,7 +206,7 @@ Four times somebody came and asked. The desk did the other six jobs by itself. A
 
 #page-end()
 #sec([Knock next door], [other points of view], note: [The same day looks different from each flat. Knock on at least one door.])
-#K(3)[On 19 July 2024 about 8.5 million computers stopped, and at Changi Airport some boarding passes were written by hand. The cause was an update of one security program, a part of which runs inside the operating system itself. Why did the whole computer stop, and not only the program? #ln(2) It is the day before. Which test of the update do you ask for?][#ln(1)]
+#K(3)[On 19 July 2024 about 8.5 million computers stopped, and at Changi Airport some airlines had to check people in by hand. The cause was an update of one security program, a part of which runs inside the operating system itself. Why did the whole computer stop, and not only the program? #ln(2) It is the day before. Which test of the update do you ask for?][#ln(1)]
 #v(1.6mm)
 #K(4)[A grandmother makes the text on her phone larger, once. It grows in every app but one. Why is one setting enough for all the others? #ln(1) What must the maker of the last app change?][#ln(1)]
 
@@ -214,7 +214,7 @@ Four times somebody came and asked. The desk did the other six jobs by itself. A
   {
     sec([Down the chute], [ideas to throw away])
     text(size: 8.6pt, fill: soft-ink)[Each sounds right and is wrong. Write a true one under it.]
-    chute([A deleted file is gone from the drive.], [Virtual memory makes a computer faster.], [An app may do the same, whoever starts it.])
+    chute([A deleted file is gone from the drive.], [Virtual memory makes a computer faster.], [An app has the same rights, whoever starts it.])
     sec([Double confirm], [before you move on])
     can-table(inset-y: 2.4pt, widths: (1fr, 11.5mm, 11.5mm, 18.5mm))
   },

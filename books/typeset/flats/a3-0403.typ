@@ -36,7 +36,7 @@
   },
   agak: [*An estate turns fifty and prints picture cards* of things that everybody there knows, such as the house gecko. Every home finds five in its letterbox, and no card is for sale. On Saturdays people swap them, and three years later other estates do it too.
 
-    Three estates have counted their swaps from January to March 2030, for three series of cards. That makes #D.numbers numbers, and everybody wants something else from them. One asks which series people like best, one only about estate B, and one only about March.
+    Three estates have counted their swaps from January to March 2030, for three series of cards. That makes #D.numbers numbers, and everybody wants something different from them. One asks which series people like best, one only about estate B, and one only about March.
     #block(width: 100%, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 5pt, bottom: 5pt), above: 1em, {
       set text(size: 9.4pt)
       cond([YOUR GUESSES], weight: 700, size: 7.6pt, fill: c.deep, track: 0.08em)
@@ -99,10 +99,10 @@ Working with numbers in this way is called *OLAP*, online analytical processing.
   #block(width: 100%, above: 0.5em, below: 0.3em, ruled((7mm, 1fr, 34mm), ([], [the wish], [the move]), D.wishes.enumerate().map(((i, w)) => ([#(i + 1)], [“#w”], [])).flatten(), lefts: (1,), row-h: 7.2mm))
   #part("b", m: 2)[The cube is a table as well: #rel(D.swaps.name, ..D.swaps.cols), with #D.swaps.rows rows. The months are 1, 2 and 3. Write the query that gives your nine numbers of question 1(a).]
   #pad(left: 6mm, sql-lines(("SELECT", "FROM", "GROUP BY"), gap: 8.2mm, end: true))
-  #part("c", m: 1)[Wish 1 needs one line more. Which line, and where does it stand? #ln(1)]
+  #part("c", m: 1)[Wish 1 needs one more line. Which line, and where does it stand? #ln(1)]
 ]
 #Q(3, parts: true)[
-  Rain has got at two reports.
+  Two reports got wet in the rain.
   #part("a", m: 1)[July to September, Games: #D.wet.july.at(1) in A, #wet in B, #D.wet.july.at(3) in C, and #D.wet.july.at(4) in all. What stood at B? #h(1fr) #blank(w: 16mm)]
   #part("b", m: 2)[April to June: four numbers are gone. Write two different sets of four that both fit every sum.]
   #beside(ruled((24mm, 12mm, 12mm, 12mm, 12mm), ([April to June], ..D.wet.cols.map(x => [#x])), D.wet.april.map(r => r.map(cell-of)).flatten(), row-h: 5.8mm),
@@ -158,15 +158,15 @@ Working with numbers in this way is called *OLAP*, online analytical processing.
   ], above: 0em)
   #part("a", m: 2)[Work out the reports for each 100 phones. #h(1fr) North: #blank(w: 16mm) #h(4mm) South: #blank(w: 16mm)]
   #part("b", m: 1)[Where do the workers go first, by the reports alone? #blank(w: 18mm) #h(1fr) By your numbers? #blank(w: 18mm)]
-  #part("c", m: 1)[Which holes does neither of the two find? #blank(w: 1fr)]
+  #part("c", m: 1)[Which holes do both ways miss? #blank(w: 1fr)]
 ]
 #Q(9, parts: true)[
   #beside(ruled((20mm, 15mm, 30mm), ([team], [people], [think of leaving]), D.teddy.rows.map(((a, b, d)) => (a, str(b), if d == none { text(size: 8.6pt, fill: soft-ink)[hidden] } else { str(d) })).flatten() + ([*all*], [*#D.teddy.all.at(0)*], [*#D.teddy.all.at(1)*]), row-h: 5mm), [
     A maker of teddy bears has asked its #D.teddy.all.at(0) people if they think of leaving (made up, too). No name is in the report, and the number of a team with fewer than five people is hidden.
-    #part("a", m: 1)[Which number was to stay hidden? #blank(w: 12mm) \ How do you find it all the same? #lines(1, gap: 6.4mm)]
+    #part("a", m: 1)[Which number did the firm want to hide? #blank(w: 12mm) \ How do you find it anyway? #lines(1, gap: 6.4mm)]
   ], above: 0em)
   #part("b", m: 1)[Nobody’s name stands there. Who can be hurt by this number, and how? #lines(1, gap: 6.4mm)]
-  #part("c", m: 2)[The firm hides the number of Packing as well. What can one still work out, and what not? #lines(2, gap: 6.4mm)]
+  #part("c", m: 2)[The firm hides the number of Packing as well. What can you still work out, and what not? #lines(2, gap: 6.4mm)]
   #part("d", m: 1)[Zhng it in another way, without any hidden number. #lines(1, gap: 6.4mm)]
 ]
 
@@ -186,7 +186,7 @@ Working with numbers in this way is called *OLAP*, online analytical processing.
     #part("a", m: 1)[Draw a ring round each group.]
     #part("b", m: 1)[A new hand is 18 cm long and 8 cm wide. Which group does it get? #lines(1, gap: 6.4mm)]
   ], above: 0em)
-  #part("c", m: 2)[A colleague wants four groups. Like that also can? What speaks for four, and what for three? #lines(2, gap: 6.4mm)]
+  #part("c", m: 2)[A colleague wants four groups. Like that also can? Give a reason for four, and one for three. #lines(2, gap: 6.4mm)]
 ]
 #land(4)
 #Q(11, parts: true)[
@@ -197,10 +197,10 @@ Working with numbers in this way is called *OLAP*, online analytical processing.
   #part("b", m: 2)[Calculate for each airport how many of 1,000 bags are late, all journeys together. #lines(1, gap: 6.1mm)]
   #part("c", m: 3)[A manager says that airport X works worse. Evaluate this with the help of a drill-down. #lines(3, gap: 6.1mm)]
   #part("d", m: 2)[Identify a data mining technique that tells before a flight which bags may be late. Justify it. #lines(2, gap: 6.1mm)]
-  #part("e", m: 4)[Discuss whether the staff should go by this prediction. #lines(4, gap: 6.1mm)]
+  #part("e", m: 4)[Discuss whether the staff should rely on this prediction. #lines(4, gap: 6.1mm)]
 ]
 #sec([Knock next door], [other points of view], note: [Knock on at least two doors. Three more are on the next page.])
-#K(9)[“Blocks with more bicycles at the rail swap more cards. So bicycles make people swap.” Do they? \ Which third thing can bring both? #blank(w: 1fr) \ What would you compare, to leave this third thing out? #blank(w: 66mm)]
+#K(9)[“Blocks with more bicycles swap more cards. So bicycles make people swap.” Do they? \ Which third thing can bring both? #blank(w: 1fr) \ What would you compare, to leave this third thing out? #blank(w: 66mm)]
 
 #page-end()
 #K(3)[#beside(field((x: (1, D.train.stations), y: (0, 30), every: (1, 10), pad: (0.5, 2), size: (62mm, 33mm), down: true, names: ("station", none), y-words: ("18:00", "18:10", "18:20", "18:30"), points: D.train.points)), [
@@ -210,7 +210,7 @@ Working with numbers in this way is called *OLAP*, online analytical processing.
   How would the points lie, if the fault were at station 4? #blank(w: 1fr) \
   How could you test your idea within one day? #blank(w: 80mm)]
 #K(6)[“The town’s map says that in our block only 3 of 10 homes sort their rubbish. Now everybody looks at me. But I do sort it!” \ What can this number tell about the block? #blank(w: 1fr) \ What can it not tell? #blank(w: 114mm)]
-#K(10)[“Outline what OLAP is used for. [2]” *P* writes: “OLAP is online analytical processing. It is used for analysing data online.” *Q* writes: “It adds up many rows from several sides, such as late bags by airport and by month, so that a manager can go from a sum to its parts.” \ P earns no mark. Why? #blank(w: 1fr) \ Where does Q earn its two? #blank(w: 106mm)]
+#K(10)[“Outline what OLAP is used for. [2]” *P* writes: “OLAP is online analytical processing. It is used for analysing data online.” *Q* writes: “It adds up many rows from several sides, such as late bags by airport and by month, so that a manager can go from a sum to its parts.” \ P earns no mark. Why? #blank(w: 1fr) \ Where does Q earn the two marks? #blank(w: 106mm)]
 
 #sec([Down the chute], [ideas to throw away], note: [Each sounds right and is wrong. Write a true one under it.])
 #grid(columns: (1fr,) * 3, column-gutter: 5mm, align: left + top, ..([A rule with a confidence of 100% is always true.], [Two things come together, so one brings the other.], [To hide the names is enough.]).map(s => {

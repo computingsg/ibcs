@@ -164,13 +164,13 @@
 #times
 Light needs 1 ms for 200 km of glass fibre, so 16,000 km take 80 ms there and 80 ms back. The machines on the way add 10 ms, near or far. The nearest place is not the first to answer, because the chip is small. All three keep the limit, so the line decides: the door must open when the line is cut, too.
 #grid(columns: (1fr, 1fr), column-gutter: 4mm,
-  fact([Edge computing], [means working close to where the data is made. The picture stays at the table, and no line is needed. The price: the computer is small, and each cupboard needs one of its own.]),
-  fact([Cloud computing], [means renting computers in data centres, over the internet. They are fast, and you get ten more in minutes. The price: no line, no answer, and the picture goes to somebody else’s computer.]))
+  fact([Edge computing], [means working close to where the data is made. The picture stays at the table, and no line is needed. The limitation: the computer is small, and each cupboard needs one of its own.]),
+  fact([Cloud computing], [means renting computers in data centres, over the internet. They are fast, and you get ten more in minutes. The limitation: no line, no answer, and the picture goes to somebody else’s computer.]))
 #tint-note([Your turn])[The same computer in Japan, 6,000 km away. There and back: #blank(w: 12mm) ms. Together: #blank(w: 12mm) ms.]
 
 #sec([Die die must know], [the other three of the five kinds])
 #grid(columns: (1.3fr, 1fr, 1.1fr), column-gutter: 4mm,
-  ..(([The internet], [joins the networks of many owners by common rules, so that any device can reach any other. The web, email and calls all run over it.]),
+  ..(([The internet], [joins the networks of many owners by common rules, so that their devices can reach each other. The web, email and calls all run over it.]),
     ([A distributed system], [is many computers that share one job. From outside they look like one.]),
     ([A mobile network], [joins phones by radio. Each mast serves one area, a *cell*, and all phones in the cell share it.])).map(((a, b)) => fact(a, b, h: 16.8mm)))
 
@@ -203,7 +203,7 @@ Light needs 1 ms for 200 km of glass fibre, so 16,000 km take 80 ms there and 80
 
 #land(2)
 #Q(3, parts: true)[
-  The bot gets popular. On the last evening, 1,000 clubs send 500 photos a second to the data centre. A computer there takes one photo after the other, 40 ms for each.
+  The bot gets popular. On the last evening, 1,000 clubs together send 500 photos a second to the data centre. A computer there takes one photo after the other, 40 ms for each.
   #part("a", m: 1)[One computer checks #blank(w: 12mm) photos a second, so #blank(w: 12mm) computers must share the job.]
   #part("b", m: 1)[One breaks down. Photos left over each second: #blank(w: 11mm). With one more from the start: #blank(w: 11mm).]
   #part("c", m: 1)[The next day brings 50 photos in all. Why is it good now that these computers are rented? #ln(1)]
@@ -211,7 +211,7 @@ Light needs 1 ms for 200 km of glass fibre, so 16,000 km take 80 ms there and 80
 #Q(4, parts: true)[
   On the last evening, cupboards with drinks stand in Blk 14 and in Blk 17. Each player has one code, for one drink at either. Both cupboards keep a list of the used codes, and tell each other at once. Then the gecko lies down on the cable, and they cannot talk.
   #part("a", m: 1)[A player takes a drink in Blk 14, then shows the same code in Blk 17. What happens, and why? #ln(1)]
-  #part("b", m: 2)[Two rules for such an evening. What does each one cost the club?
+  #part("b", m: 2)[Two rules for such an evening. Give one disadvantage of each.
     #v(-1.2mm)
     #grid(columns: (auto, 1fr), column-gutter: 3mm, row-gutter: 0.6mm, align: bottom, ..for r in ([“Go on opening, and compare the lists later.”], [“Open nothing until the lists are the same.”]) { (r, box(width: 100%, height: 6.6mm, stroke: (bottom: (paint: soft-ink, thickness: 0.7pt, dash: "dotted")))) })]
 ]
@@ -250,7 +250,7 @@ Light needs 1 ms for 200 km of glass fibre, so 16,000 km take 80 ms there and 80
   #{
     set text(size: 9pt)
     grid(columns: (auto, auto, auto), column-gutter: 1fr, row-gutter: 1.4mm,
-      [*P* #h(2pt) No line, no service.], [*Q* #h(2pt) It is small, so heavy work is slow.], [*R* #h(2pt) Anybody can reach you, also to do harm.],
+      [*P* #h(2pt) No line, no service.], [*Q* #h(2pt) It is small, so heavy work is slow.], [*R* #h(2pt) Strangers can reach you too, and do harm.],
       [*S* #h(2pt) The parts must keep in step.], [*T* #h(2pt) Thick walls make it weak.], [])
   }
 ]
@@ -266,7 +266,7 @@ Light needs 1 ms for 200 km of glass fibre, so 16,000 km take 80 ms there and 80
 
 #page-end()
 #sec([Knock next door], [other points of view], note: [The same five kinds look different from each flat. Knock on at least one door.])
-#K(1)[On 14 October 2023 the cooling of a data centre failed, the computers of two banks shut down, and about 2.5 million payments did not go through. Each bank had a second data centre. At one bank, a wrong setting in the network kept it from taking over. \ Why do computers shut down when it gets too hot? Why had nobody seen the wrong setting before? What would you do on a quiet night, so that it cannot happen again?][#ln(3)]
+#K(1)[On 14 October 2023 the cooling of a data centre failed, the computers of two banks shut down, and about 2.5 million payments and ATM transactions failed. Each bank had a second data centre. At one bank, a wrong setting in the network kept it from taking over in full. \ Why do computers shut down when it gets too hot? Why had nobody seen the wrong setting before? What would you do on a quiet night, so that it cannot happen again?][#ln(3)]
 #v(1.6mm)
 #K(6)[Since 31 July 2024, providers in Singapore may switch off 3G and use its radio room for newer networks. A neighbour of 78 has a phone with big keys that knows only 3G, and it works well. Providers rang older customers, took new SIM cards to those who cannot walk far, and had phones for \$0 with their cheapest plans. \ Who gains from the change, and who pays for it? What would be fair?][#ln(3)]
 
@@ -293,13 +293,13 @@ Light needs 1 ms for 200 km of glass fibre, so 16,000 km take 80 ms there and 80
 #grid(columns: (1fr, 62mm), column-gutter: 7mm, align: (left + top, left + top),
   {
     sec([Lobang], [exam tips])
-    [- "Describe" asks what it is for, one benefit and one limitation, each tied to the device in the question.
+    [- "Describe cloud computing" asks for what it does, one benefit and one limitation, each about the case in the question.
      - "It is faster" earns little. Say which part gets shorter: the way, the sending or the work.
      - Ask what still works when the line is cut. The answer often decides between edge and cloud.]
   },
   {
     v(5mm)
-    notice([From the bot], turn: -0.6deg, fill: c.tint)[I am not slow. I am 16,000 km away, and you are holding your code upside down. Kindly turn it, and wait 180 ms.]
+    notice([From the bot], turn: -0.6deg, fill: c.tint)[I am not slow. I am 16,000 km away, and your thumb is on the code. Kindly move it, and wait 180 ms.]
   })
 
 #v(1fr)

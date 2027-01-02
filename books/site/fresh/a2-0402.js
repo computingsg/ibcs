@@ -415,7 +415,7 @@
       ['The results page of a dog show has waited for its update since spring. Through a hole that everybody can read about, somebody changes the winner.', 'I'],
       ['The maker has sent the update twice, but a cinema has not installed it. Through the known hole somebody switches off all its tills.', 'A']]],
     ['zero-day', [
-      ['The mail server of a publisher has every update. Somebody reads the letters all the same, through a hole of which not even its maker knows.', 'C'],
+      ['The mail server of a publisher has every update. Somebody still reads the letters, through a hole of which not even its maker knows.', 'C'],
       ['For weeks somebody copies the plans of engines. Only then does the maker of the firewall hear that it has a hole. Until now there has been no update.', 'C'],
       ['Every update is installed. Yet somebody has changed the list of winners of a contest, through a hole that its maker has never heard of.', 'I'],
       ['All machines of a bakery stand still, though every update was installed. Somebody has used a hole of which the maker hears only today.', 'A'],

@@ -53,7 +53,7 @@
   story: [On the site, lesson A3.4.4 follows a messaging app in three countries.],
   agak: [*An estate turns fifty and prints picture cards* of things that everybody there knows, such as the house gecko. Every home finds five in its letterbox, and no card is for sale. On Saturdays people swap them, and three years later two other cities do it too.
 
-    Singapore, Penang and Surabaya swap by post. One machine is too small and too far away for everybody, so the book lies on three. But nobody wants to know which machine has a card. Which rows go where?
+    Singapore, Penang and Surabaya swap by post. One machine is too small and too far away for everybody, so the book lies on three. But nobody should have to know which machine has a card. Which rows go where?
     #block(width: 100%, above: 0.9em, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 5pt, bottom: 5.4pt), {
       set text(size: 9.4pt)
       set par(leading: 0.5em)
@@ -86,7 +86,7 @@
       says[*Where is copy #D.looked_for?* You work it out: #D.looked_for mod 3 = 0. So you ask machine 0.]
     }))
 }
-#block(above: 0.7em, text(size: 8.6pt, fill: soft-ink)[Our tables are small, so that you can take them in at a glance. A real one has millions of rows.])
+#block(above: 0.7em, text(size: 8.6pt, fill: soft-ink)[Our tables are small, so that you can see every row. A real one has millions of rows.])
 #block(above: 0.9em, below: 0.6em)[*In the words of the exam.* A database that lies on several machines and looks like one is a *distributed database*. To share out its rows is *partitioning*: rule 1 goes by *range*, and rule 2 by *hash*. A third rule goes by a *list*, such as all owners from Penang on the machine in Penang. A fourth deals the rows out in turn, like cards: *round-robin*.]
 #tint-note([Your turn])[Work it out, then look: copy 110 is a card 028. #h(1fr) By rule 1 on machine #blank(w: 9mm), by rule 2 on machine #blank(w: 9mm).]
 
@@ -113,7 +113,7 @@
 #Q(2, parts: true)[
   You know the rule, but not the rows. At worst, how many of the three machines must you ask?
   #table-part("a", m: 3, ruled((1fr, 42mm, 42mm), ([the question], [rule 1, by the card], [rule 2, by the copy]), ([Which card is copy #D.looked_for?], [], [], [Who has a card 007?], [], [], [How many copies are there in all?], [], []), row-h: 7mm))
-  #part("b", m: 1)[At the tables people ask all day: who has this card? Which rule do you choose for that, and what is not so nice about it? #ln(2)]
+  #part("b", m: 1)[On Saturdays people ask all day: who has this card? Which rule do you choose for that, and what is not so nice about it? #ln(2)]
 ]
 #Q(3, parts: true)[
   The book grows, and a fourth machine joins: machine 3.
@@ -152,15 +152,14 @@
   ])
   #part("c", m: 1)[Copy 107 itself lies in Singapore. Write a better rule for the time when the line is cut. #w1]
   #part("d", m: 2)[Each rule has a price. What does yours cost? #rest \ And what does the gecko’s cost? #rest]
-  #word[As long as a line is cut, no store can do both: answer everybody at once, and be right everywhere.]
 ]
 #Q(6, parts: true)[
   Now every row stands on all three machines. *The rule of two:* a change counts as soon as two machines have it. Whoever reads asks two, and takes the row with the higher version number.
-  #part("a", m: 1)[Surabaya sleeps while copy 103 gets version 8, and wakes up with version 7. Somebody asks both Surabaya and Penang. Surabaya says #blank(w: 9mm), Penang says #blank(w: 9mm), and version #blank(w: 9mm) counts.]
+  #part("a", m: 1)[The machine in Surabaya is off while copy 103 gets version 8, and comes back with version 7. You ask two machines. Surabaya says #blank(w: 9mm), and Penang says #blank(w: 9mm). Version #blank(w: 9mm) counts.]
   #part("b", m: 1)[Why does a reader always meet the newest version, whichever two are asked? #w1]
   #part("c", m: 1)[“One is enough for a change, and one for a question.” What can happen? #rest]
-  #part("d", m: 1)[One machine breaks down for good. What can people still do? #rest]
-  #word[To go on although a part is broken is *fault tolerance*.]
+  #part("d", m: 1)[One machine breaks down and never comes back. What can people still do? #rest]
+  #word[To go on although a part is broken is *fault tolerance*. But as long as a line is cut, no store can do both: answer everybody at once, and be right everywhere.]
 ]
 
 #page-end()
@@ -194,7 +193,7 @@
 
       *Eventual consistency:* every copy gets the change in the end, and nobody promises when.],
     {
-      part("b", m: 1)[Which promise has this site not made? #rest \ The line that shows it: #rest]
+      part("b", m: 1)[Which promise has this site not made? #rest \ The row that shows it: #rest]
       table-part("c", m: 2, [
         Which promise is enough, and no more than needed?
         #v(-1mm)
@@ -210,9 +209,9 @@
 
 #page-end()
 #Q(10, parts: true)[
-  #D.room.architects architects work on one plan of a hospital with #num(D.room.rooms) rooms. Each room is a row with a version number, and room #D.room.room has version #D.room.version. Two of them open it. The first makes the window wider and saves, “if it is still version #D.room.version”. Then the second saves another window, with the same words.
+  #D.room.architects architects work on one plan of a hospital with #num(D.room.rooms) rooms. Each room is a row with a version number, and room #D.room.room has version #D.room.version. Two of them open it. The first makes the window wider and saves, “if it is still version #D.room.version”. Then the second saves a different window, also “if it is still version #D.room.version”.
   #part("a", m: 2)[Which version does room #D.room.room have now? #blank(w: 12mm) What happens to the second change? #w1]
-  #part("b", m: 1)[Like that also can: whoever opens a room shuts it for everybody else, until they are done. What would the second person have met then? #rest]
+  #part("b", m: 1)[Like that also can: whoever opens a room shuts it for everybody else, until they are done. What would the second person have found then? #rest]
   #part("c", m: 1)[On this plan two people open the same room about once a month. Which of the two ways do you choose, and why? #w1]
   #word[To shut a row is a *lock*. To check at the end whether somebody was quicker is called *optimistic*. Both keep two people from spoiling each other’s work: concurrency control.]
 ]
@@ -221,7 +220,7 @@
   A firm hires out cars in 12 countries, and has a data centre in each of them. A car can be picked up in one country and given back in another. The firm has one distributed database, with the tables Car, Customer, Booking and Price.
   #part("a", m: 2)[Outline what is meant by location transparency. #lines(2, gap: 6.5mm)]
   #part("b", m: 4)[The rows of Booking lie in the country where the car is picked up. Explain *one* advantage and *one* disadvantage of this. #lines(4, gap: 6.5mm)]
-  #part("c", m: 3)[A car is picked up in France and given back in Spain, so two data centres have to change a row. Describe how a two-phase commit keeps them from telling two different stories. #lines(3, gap: 6.5mm)]
+  #part("c", m: 3)[A car is picked up in France and given back in Spain, so two data centres have to change a row. Describe how a two-phase commit keeps these two rows consistent. #lines(3, gap: 6.5mm)]
   #part("d", m: 4)[Price is copied to all 12 countries, and a copy may be some minutes old. Evaluate this decision. #lines(4, gap: 6.5mm)]
 ]
 #sec([Lobang], [exam tips])
@@ -235,9 +234,9 @@
 
 #page-end()
 #sec([Knock next door], [other points of view], note: [Knock on at least two doors.])
-#K(1)[“In October 2018 the line between our two coasts was cut for 43 seconds. A program handed the writing over to the other coast. It took 24 hours until all was well again.” \ What did each coast have when the line was back? #rest \ Why did they not simply go on with the data of one coast? That is quicker. #w1 Write a rule that keeps 43 seconds from costing a day. #w1]
-#K(3)[“My test of the swap by post runs in one room, and is quick as lightning.” Say a message takes #D.post.city~ms between cities, and #D.post.room~ms in the room (our numbers). The desk asks both cities at once. \ From the first “ready?” to the last “done”: #blank(w: 14mm) ms between cities, and #blank(w: 14mm) ms in the room. \ All this time both rows are locked. What does this test not show, and how would you change it? #w1]
-#K(9)[“An old answer now, or the right one later?” A large web shop never refuses to put something into your basket, even when its machines cannot hear each other. Afterwards it puts the baskets together. Nothing that you added gets lost. Something that you took out can come back. \ Why does a shop like this way? #rest \ Find a case for each answer, and say what would go wrong the other way round. #w2]
+#K(1)[“In October 2018 our main data centre on the east coast was cut off for 43 seconds. A program handed the writing over to the west coast. It took 24 hours until all was well again.” \ What did each coast have when the line was back? #rest \ Why did they not simply go on with the data of one coast? That is quicker. #w1 Write a rule that keeps 43 seconds from costing a day. #w1]
+#K(3)[“My test of the swap by post runs in one room, and is quick as lightning.” Say a message takes #D.post.city~ms between cities, and #D.post.room~ms in the room (our numbers). The desk asks both cities at once. \ From the first “ready?” to the last “done”: #blank(w: 14mm) ms between cities, and #blank(w: 14mm) ms in the room. \ In between, both rows are locked. What does this test not show, and how would you change it? #w1]
+#K(9)[“An old answer now, or the right one later?” A large web shop never refuses to put something into your basket, even when its machines cannot hear each other. Afterwards it puts the baskets together. Nothing that you added gets lost. Something that you took out can come back. \ Why does the shop do it this way? #rest \ Find a case for each answer, and say what would go wrong the other way round. #w2]
 
 #grid(columns: (1fr, 84mm), column-gutter: 7mm, align: (left + top, left + top),
   {

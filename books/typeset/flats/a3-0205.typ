@@ -101,7 +101,7 @@
 #sec([Same same but different], [the stairs], note: [Each landing keeps most things the same and changes a little more.])
 #land(1)
 #Q(1, parts: true)[
-  Here are four small tables of the week. The lanes of the log hold for them too.
+  Here are four small tables of the week. The lanes of the log are right for them too.
   #block(width: 100%, above: 0.8em, below: 0.7em, grid(columns: (auto, 1fr, auto, 1fr, auto), align: left + top,
     table-of(D.four.at(0)), [], table-of(D.four.at(1)), [], table-of(D.four.at(2))))
   #grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + top, left + top),
@@ -136,7 +136,7 @@
   notice([Relak one corner], turn: 0.8deg, fill: c.tint)[#set text(size: 8.8pt); The border of Animals is green leaves, green leaves and green leaves. The gecko says that it likes to be sure.])
 #v(1mm)
 #Q(3, parts: true)[
-  The series #D.gecko.series gets a new border: *#D.gecko.border*. The gecko is in a hurry. It writes the new border into row #D.gecko.row of the log, and runs off.
+  The series #D.gecko.series gets a new border: *#D.gecko.border*. The gecko is in a hurry. It writes the new border into row #D.gecko.row of the log, and runs off. The log is still the only table.
   #part("a", m: 2)[Somebody asks for the border of Animals. Which answers stand in the log, and in which rows? #ln(1)]
   #part("b", m: 1)[Which of these rules, set for the columns of the log, would have stopped the gecko? \ #pick[NOT NULL] #h(5mm) #pick[PRIMARY KEY] #h(5mm) #pick[FOREIGN KEY] #h(5mm) #pick[none of them]]
   #part("c", m: 1)[A month later nobody remembers the gecko. Can the log show which answer is right? Say why. #ln(1)]
@@ -145,7 +145,7 @@
 #Q(4, parts: true)[
   The fifth series is ready: *#D.fifth.series*, with #D.fifth.border as its border. No card of it has been swapped yet. The other helper wants to write this into the log.
   #part("a", m: 1)[How many of the #(if D.columns == 9 [nine]) cells of the new row stay empty? #blank(w: 14mm)]
-  #part("b", m: 1)[Which rule of the log turns this row down? #rest]
+  #part("b", m: 1)[Which rule of the log refuses this row? #rest]
   #part("c", m: 1)[“Then I write swap 0 and copy 0, just to fill the cells.” Why is this a bad idea? #ln(1)]
   #part("d", m: 1)[A table #box(rel("Series", "_series", "border")) takes the new fact at once. Why? #ln(1)]
   #name-it[One fact has to wait for another one: this is an *insertion anomaly*.]
@@ -228,7 +228,7 @@
   #part("a", m: 2)[Outline what is meant by a functional dependency. Use an example from this table. #lines(2, gap: 6.6mm)]
   #part("b", m: 1)[State the primary key of the table. #rest]
   #part("c", m: 2)[The table is in 1NF and not in 2NF. Explain why. #lines(2, gap: 6.6mm)]
-  #part("d", m: 2)[The laboratory Salt gets a new telephone. Explain how the table can then give two answers. #lines(2, gap: 6.6mm)]
+  #part("d", m: 2)[The telephone number of Salt changes. Explain how the table can then give two answers. #lines(2, gap: 6.6mm)]
   #part("e", m: 2)[Voyage 10 is planned with the Kingfisher, and no bottle has been filled yet. Explain why this cannot be written into the table. #lines(2, gap: 6.6mm)]
   #part("f", m: 3)[Two columns have to leave this table before it is in 3NF. Identify each of them, and the column that goes with it into a new table. Then write down what stays in Sample. #lines(3, gap: 6.6mm)]
 ]

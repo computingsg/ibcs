@@ -226,7 +226,7 @@
   },
   agak: [In “Left, left, stop!” a player with a blindfold walks to a bell. At every whistle, twelve in all, the player goes one mat forward. The court has nine lanes: lane 1 is on the player’s left, and lane 9 on the right. The player starts in lane 5. The bell hangs at the far end of lane 5.
 
-    Nobody has told the player that those feet drift to the right now and then.
+    The feet drift to the right now and then, and the player does not know it.
 
     #block(width: 100%, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 5pt, bottom: 6pt), above: 0.8em, {
       set text(size: 9.4pt)
@@ -239,7 +239,7 @@
         [(b) Before each step, a caller may call “left” or “right”. \ #h(4.6mm) How many calls does this walk need?], blank(w: 13mm),
         [(c) In which lane does the walk with the caller end?], blank(w: 13mm))
     })
-    In a real test, people with a blindfold were told to walk straight on. Many walked in circles, and were sure that they had walked straight.])
+    In a real test, people with a blindfold were told to walk straight on. Many walked in circles, and some circles were less than 20 metres wide.])
 
 #sec([Like this], [the same walk, alone and with a caller], note: [The court from above. The player walks from left to right.])
 #block(width: 100%, above: 0.6em, below: 0.6em, breakable: false, grid(columns: (auto, auto), column-gutter: 1fr, align: left + top,
@@ -288,7 +288,7 @@ At the next whistle the caller sees what the last call has done. That is *feedba
 #Q(3, parts: true)[
   The gecko has turned the caller’s chair a little. Now every lane looks *one lane too low*: lane 5 looks like lane 4. The caller does not know. The start is in lane 5, and nothing pushes.
   #part("a", m: 1)[After four whistles the player stands in lane #blank(w: 9mm), and the caller reads lane #blank(w: 9mm).]
-  #part("b", m: 1)[“There is feedback, so the walk ends at the bell.” Is that right? Explain. #ln(1)]
+  #part("b", m: 1)[“There is feedback, so the walk ends at the bell.” Is that right? Give a reason. #ln(1)]
   #part("c", m: 2)[The heater of a pool for babies is set to 32 °C. Its sensor reads 2 °C too low. When the display says 32 °C, the water is at #blank(w: 11mm) °C. How could somebody find the fault? #ln(1)]
 ]
 
@@ -307,7 +307,7 @@ At the next whistle the caller sees what the last call has done. That is *feedba
   #part("d", m: 1)[A shower reacts to the tap after five seconds. What do you do after each turn, and why? #ln(1)]
 ]
 #Q(5, parts: true)[
-  The feet drift to the right at every odd whistle. The grey line is caller A with the usual rule. Caller B is hoarse: silent until the player is *two* lanes off, then calling until the reading is 5.
+  The feet drift to the right at every odd whistle. The grey line is caller A with the usual rule. Caller B has a sore throat: silent until the player is *two* lanes off, and then calling until the reading is 5.
   #beside(court(D.whistles, walks: (faint(D.q5.plain),), under: (([A calls], said(D.q5.calls)), ([B calls], ())), from: 4, to: 7, w: 5.2mm, h: 3.1mm, name-w: 14mm, row-h: 4.6mm, tail: ([CALLS], [STARTS])), {
     part("a", m: 3)[Draw the walk with B, and fill in B’s row. Then count for both callers. \ A *start* is a call after a whistle without one.]
   }, gap: 4mm)
@@ -315,7 +315,7 @@ At the next whistle the caller sees what the last call has done. That is *feedba
 ]
 #Q(6, parts: true)[
   From now on a call may say how many lanes: one, two or three. The feet do not drift.
-  #part("a", m: 1)[Helper 1 always calls *two* lanes. From lane #D.q6.start, the next four lanes are #range(4).map(i => blank(w: 7.5mm)).join(h(1.5mm))]
+  #part("a", m: 1)[Caller C always calls *two* lanes. From lane #D.q6.start, the next four lanes are #range(4).map(i => blank(w: 7.5mm)).join(h(1.5mm))]
   #beside({
     set text(size: 9.3pt)
     ruled((27mm, 9mm, 9mm, 9mm, 9mm), ([lanes off], [1], [2], [3], [4]), ([lanes in the call], [], [], [], []), row-h: 6mm)
@@ -416,7 +416,7 @@ Break one part of the loop in secret: the eyes, the rule or the legs. Choose a l
 #grid(columns: (1fr, 78mm), column-gutter: 7mm, align: (left + top, left + top),
   {
     sec([Letterbox], [mail from other flats])
-    M("A4.3.6")[A program learns a game by playing it. After every move it gets a point or loses one. Which part of a control system do the points play? \ #blank(w: 68mm)]
+    M("A4.3.6")[A program learns a game by playing it. After every move it gets a point or loses one. In a control system, what do we call this? \ #blank(w: 68mm)]
     v(0.6mm)
     M("B1.1.4")[A flowchart asks: 6 bar or less? Then switch the motor on. If not: 8 bar or more? Then switch it off. Now it reads 7 bar, and the motor is running. What happens to the motor? #blank(w: 34mm)]
     v(0.6mm)

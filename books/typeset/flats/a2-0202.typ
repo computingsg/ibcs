@@ -117,7 +117,7 @@
     })])
 
 #sec([Like this], [one week of notes for Third Umbrella])
-On Friday the player goes to stay at an aunt’s, letterbox #D.new and no longer #D.old. The organizer changes the list at once. A slip of Monday is good on Monday, Tuesday and Wednesday.
+On Friday the player moves to an aunt’s flat, so the letterbox is now #D.new, not #D.old. The organizer changes the list at once. A slip of Monday is good on Monday, Tuesday and Wednesday.
 #grid(columns: (1fr, 62mm), column-gutter: 5mm, align: left + top,
   block(above: 0.5em, ruled((15mm, 12mm, 1fr, 32mm, 13mm), ([evening], [notes], [the helper], [the notes go to], [arrive]),
     D.week.map(e => ([#e.day], [#e.notes], if e.asks [*asks*: new slip] else [has the slip], if e.old [*#D.old*, the old one] else if e.day == "Sun" [#D.new] else [#D.old], if e.arrive == 0 [*none*] else [#e.arrive])).flatten(), row-h: 5mm, size: 9pt)),
@@ -161,7 +161,7 @@ On Friday the player goes to stay at an aunt’s, letterbox #D.new and no longer
   #block(width: 100%, above: 0.6em, below: 0.3em, ruled((1fr,) + (25mm,) * 4, ([a slip is good for], ..D.q1.keeps.map(k => [#k #if k == 1 [evening] else [evenings]])), (
     [questions to the organizer], ..cells(0), [notes in the wrong box], ..cells(1)), row-h: 6.8mm))
   #part("a", m: 2)[Fill in the table.]
-  #part("b", m: 2)[Now the player moves on #D.q1.moved.at(1), not on #D.q1.moved.at(0). With slips for #D.q1.rule evenings, #blank(w: 11mm) notes go into the wrong box. Why can nobody pick the best slip from the table of (a) alone? #ln(2)]
+  #part("b", m: 2)[Now the player moves on #D.q1.moved.at(1), not on #D.q1.moved.at(0). With slips for #D.q1.rule evenings, #blank(w: 11mm) notes go into the wrong box. Why is the table of (a) not enough to choose the best slip? #ln(2)]
 ]
 #Q(2, parts: true)[
   You type www.tide.example. Your DNS server has an empty cache, so it asks its way to the address:
@@ -170,7 +170,7 @@ On Friday the player goes to stay at an aunt’s, letterbox #D.new and no longer
   #block(width: 100%, above: 0.6em, below: 0.3em, ruled((1fr,) + (28.6mm,) * 5, ([], ..D.q2.names.map(n => box(mono(size: 7.2pt, weight: 500, n)))), ([questions], ha(D.q2.given), [], [], [], []), row-h: 6.8mm))
   #part("a", m: 2)[How many questions does your DNS server ask for each name?]
   #part("b", m: 1)[Without a cache, it would ask #blank(w: 11mm) questions for the five names.]
-  #part("c", m: 1)[Which server was asked only once in the whole row? Why is that good for the internet? #ln(2)]
+  #part("c", m: 1)[Which server was asked only once for the five names? Why is that good for the internet? #ln(2)]
 ]
 #notice([Relak one corner], turn: -0.3deg, fill: c.tint)[Heard at the table: “I know the number of Third Umbrella by heart.” “Since when?” “Since Monday.” “Today is Saturday.” “Still by heart, what.”]
 
@@ -193,7 +193,7 @@ On Friday the player goes to stay at an aunt’s, letterbox #D.new and no longer
   #part("a", m: 1)[In the order in which they come, the guests get #range(D.q5.guests).map(_ => blank(w: 9mm)).join([, ]).]
   #part("b", m: 1)[What goes wrong with the first note for number 2? #blank(w: 1fr)]
   #part("c", m: 1)[Write two lists without this problem. First gate: #blank(w: 1fr) Second gate: #blank(w: 1fr)]
-  #part("d", m: 1)[Two DHCP servers work with your two lists, and one of them stops. Can a new device still get an address, and for how long does that go well? #lines(1, gap: 6.8mm)]
+  #part("d", m: 1)[Two DHCP servers work with your two lists, and one of them stops. Can a new device still get an address? Until when? #lines(1, gap: 6.8mm)]
 ]
 #Q(6, parts: true)[
   A network is like the club, but not in everything.
@@ -232,7 +232,7 @@ On Friday the player goes to stay at an aunt’s, letterbox #D.new and no longer
   At ten o’clock, a maker of enamel pins puts a new set on sale. The site gets #D.q9.requests requests a second. One web server answers at most #D.q9.one requests a second.
   #part("a", m: 1)[At least #blank(w: 11mm) web servers are needed.]
   #part("b", m: 1)[One of them stops. Are the others enough? Show your calculation. #ln(1)]
-  #part("c", m: 2)[The servers share one name. *Plan 1:* the DNS server gives out their addresses by turns, and an answer is good for one hour. *Plan 2:* one machine in front takes every request, and hands it to a server that is free. On a quiet afternoon, one server stops. What do the visitors notice? \ With plan 1: #blank(w: 1fr) \ With plan 2: #blank(w: 1fr)]
+  #part("c", m: 2)[The servers share one name. *Plan 1:* the DNS server gives out their addresses in turn, and an answer is good for one hour. *Plan 2:* one machine in front takes every request, and hands it to a server that is free. On a quiet afternoon, one server stops. What do the visitors notice? \ With plan 1: #blank(w: 1fr) \ With plan 2: #blank(w: 1fr)]
   #part("d", m: 1)[Plan 2 has a weak spot of its own. Which one? #blank(w: 1fr)]
 ]
 

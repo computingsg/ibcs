@@ -89,7 +89,7 @@
   #v(-0.6mm)
   #pad(left: 6mm, grid(columns: (1fr, 1fr), column-gutter: 4mm, align: (left + top, left + top), item-list(0, 4), item-list(4, 7)))
   #v(-0.6mm)
-  #part("b", m: 1)[A child trips over the cable, and the battery of the laptop is flat. Which places in the laptop lose all that they hold? Letters: #ul(24mm)]
+  #part("b", m: 1)[A child trips over the cable, and the battery of the laptop is empty. Which places in the laptop lose all that they hold? Letters: #ul(24mm)]
 ]
 
 #Q(2)[
@@ -102,7 +102,7 @@
   At 10 a.m. a volunteer turns the compression off, “so that my grandmother sees it sharper”. A raw frame is about #D.raw_millions million bits, and the line from the tent carries #D.line_millions million bits a second.
   #part("a", m: 1)[The camera takes #num(D.a_minute) frames a minute. Through the line go #count-box() raw frames a minute.]
   #part("b", m: 1)[What does the grandmother see now? #dotted()]
-  #part("c", m: 1)[The compression goes on again. Some fine detail still never reaches her phone, and no app can bring it back. Why not? #dotted() #linebreak() #dotted()]
+  #part("c", m: 1)[The compression is turned on again. Some fine detail still never reaches her phone, and no app can bring it back. Why not? #dotted() #linebreak() #dotted()]
 ]
 #page-end()
 

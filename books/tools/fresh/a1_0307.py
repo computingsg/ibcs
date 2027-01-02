@@ -87,7 +87,7 @@ def troughs(spec):
     log, runs = H.garden(spec['mornings'], spec['float'], spec['start'], spec['loses'], spec['below'], spec['water'])
     other = next(t for t in spec['loses'] if t != spec['float'])
     assert spec['loses'][other] > spec['loses'][spec['float']] and 0 not in log[spec['float']]
-    return [strs(log['cows']), strs(log['goats']), runs[0], log[other].index(0) + 1, 'it is right, but it speaks for one trough only']
+    return [strs(log['cows']), strs(log['goats']), runs[0], log[other].index(0) + 1, 'it is right, but for one trough only']
 
 
 # ---------- question 5: what the machine does, and what it should do ----------

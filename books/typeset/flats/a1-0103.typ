@@ -165,7 +165,7 @@ One stamp now? Take a champion. At #D.tie wristbands the teams tie. For thousand
 #sec([Die die must know], [three facts to keep])
 #grid(columns: (1fr, 1fr, 1fr), column-gutter: 4mm,
   ..(
-    ([A CPU], [is built for low latency. A few powerful cores with large caches do varied work, full of decisions.]),
+    ([A CPU], [is built for low latency. A few powerful cores do varied work, full of decisions. Large caches keep data close to them.]),
     ([A GPU], [is built for high throughput. Many simple cores and a fast memory of its own do one step on a lot of data.]),
     ([Together,], [they divide the tasks and share the data. The CPU coordinates: it sends commands, and waits for the results.]),
   ).map(((a, b)) => block(width: 100%, height: 19.6mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.2pt); #set par(leading: 0.5em); *#a* #b]))
@@ -209,7 +209,7 @@ One stamp now? Take a champion. At #D.tie wristbands the teams tie. For thousand
   #part("b", m: 1)[Which kind of statement in a program makes some GPU cores wait like this? #blank(w: 25mm)]
 ]
 #Q(4, parts: true)[
-  Stamping is hungry work. The champions eat #D.raisins.a_second.champions raisins a second, one each. The eighty eat #D.raisins.a_second.eighty a second, also during the briefing. Fill in the empty cells.
+  Stamping makes people hungry. The champions eat #D.raisins.a_second.champions raisins a second, one each. The eighty eat #D.raisins.a_second.eighty a second, also during the briefing. Fill in the empty cells.
   #{
     let (s1, s2) = D.raisins.seconds
     with-marks(1, grid-table((26mm, 1fr, 1fr, 1fr, 1fr), (auto, 5.7mm, 5.7mm),
@@ -229,7 +229,7 @@ One stamp now? Take a champion. At #D.tie wristbands the teams tie. For thousand
   The eighty are a model of a GPU, and a model is never the whole truth. Tick one box in each row.
   #grid-table((1fr, 25mm, 22mm, 14mm), (auto,) + (5.5mm,) * 4, inset-y: 2.2pt,
     ..thead([is true of], [the eighty only], [a GPU only], [both]),
-    ..([One item alone takes as long as a full round of them.], [A worker who waits can go and help somebody else.], [Millions of items are finished every second.], [The orders come from somebody else.]).map(x => (x, tick-box, tick-box, tick-box)).flatten())
+    ..([One item alone takes as long as a full round.], [A worker who waits can go and help somebody else.], [Millions of items are finished every second.], [The orders come from somebody else.]).map(x => (x, tick-box, tick-box, tick-box)).flatten())
 ]
 
 #land(3)
@@ -265,7 +265,7 @@ One stamp now? Take a champion. At #D.tie wristbands the teams tie. For thousand
 
 #page-end()
 #sec([Knock next door], [other points of view], note: [The same two chips look different from each flat. Knock on at least one door.])
-#K(5)[Every night, a power company simulates a thousand possible tomorrows, sunny or not, to plan its electricity. On rented CPUs, a run costs \$#D.rewrite.before. On a rented GPU it would cost \$#D.rewrite.after. But a programmer must first rewrite the program: #if D.rewrite.weeks == 3 [three] weeks at \$#th(D.rewrite.a_week) a week. That is paid back after #blank(w: 13mm) runs. Do you agree to it, and why?][#ln(2)]
+#K(5)[Every night, a power company simulates a thousand versions of the next day, sunny or not, to plan its electricity. On rented CPUs, a night costs \$#D.rewrite.before. On a rented GPU it would cost \$#D.rewrite.after. But a programmer must first rewrite the program: #if D.rewrite.weeks == 3 [three] weeks at \$#th(D.rewrite.a_week) a week. That is paid back after #blank(w: 13mm) nights. Do you agree to it, and why?][#ln(2)]
 #K(9)[For years, articles said that a GPU was #D.measured.claimed.at(0) to #th(D.measured.claimed.at(1)) times as fast as a CPU. In #D.measured.year, engineers timed #D.measured.programs programs on both, and the GPU was #D.measured.average times as fast on average. The engineers worked for a maker of CPUs. Write two questions that you would ask before you believe either number.][#ln(2)]
 
 #v(3.5mm)

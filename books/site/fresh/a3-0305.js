@@ -133,17 +133,17 @@
           DB([rowsOf('Cellar', [sort === 'valley' ? 'valley' : 'farm_id', 'cheeses'], now.map(function (x) { return [sort === 'valley' ? x[0] : +x[0], x[1]]; }), { keys: false, cap: 'The screen now' })]),
           TABLE(['', 'what happens'], it.events.map(function (e, i) { return [String(i + 1), told(s, e)]; }), 'Four things, each on its own')
         ],
-        parts: [part('Can somebody who sees only the screen notice it? Type the numbers of cheeses that it shows afterwards, line by line, also when nothing changes. Begin each time again with the tables above.', it.events.map(blank), {
+        parts: [part('Can somebody who sees only the screen notice it? Type the numbers of cheeses that it shows afterwards, line by line, also when nothing changes. Start each time from the tables above.', it.events.map(blank), {
           show: [TABLE(['', 'the screen', 'because'], it.events.map(function (e, i) { return [String(i + 1), counts(e.after).join(', ') + (e.seen ? '' : ', as before'), why(e)]; }))]
         })]
       };
     }
   });
 
-  // ---------- question 2: the same number on two signs, asked anew and kept ----------
+  // ---------- question 2: the same number on two signs, asked again and kept ----------
   function clock(h, m) { return (h + Math.floor(m / 60)) + ':' + ('0' + m % 60).slice(-2); }
   kind('A3.3.5', {
-    id: 'age', q: 2, land: 1, form: 'Compare', tag: 'asked anew, or kept', keeps: 'one number, on two signs', list: range(0, 60),
+    id: 'age', q: 2, land: 1, form: 'Compare', tag: 'asked again, or kept', keeps: 'one number, on two signs', list: range(0, 60),
     make: function (r, item) {
       var h = 17 + item % 3, gap = [20, 30, 40, 60][item % 4], luck = item % 5 === 0;
       var it = until(function () {
@@ -243,7 +243,7 @@
           P('A workshop tunes harmonicas. The table Harp has one row for each of them: the note that it begins with, its state, and the days that it has been there.'),
           DB([rowsOf('Harp', ['_harp_id', 'note', 'state', 'days'], it.harps)]),
           SQL(['CREATE VIEW ' + name + ' AS', 'SELECT harp_id, note, state', 'FROM Harp', "WHERE state = '" + st + "';", '', 'CREATE VIEW PerNote AS', 'SELECT note, ' + SUMS[sum].is + ' AS ' + SUMS[sum].as, 'FROM Harp', 'GROUP BY note;'], 'Two views'),
-          P('This database changes a table through a view, where that can be done. Begin each time again with the rows above.'),
+          P('This database changes a table through a view, where that can be done. Each line starts again from the rows above.'),
           TYPED(it.four.map(said), 'Four lines, each typed on its own')
         ],
         parts: [
@@ -389,7 +389,7 @@
         parts: [
           part('Write the view ' + job.v + ' for this job.', [[K.SQL('your SQL', lines, { db: 'quilts', kind: 'view', start: ['CREATE VIEW ' + job.v + ' AS'],
             then: ['INSERT INTO Quilt VALUES (' + row.map(function (x) { return typeof x === 'string' ? "'" + x + "'" : x; }).join(', ') + ');', "UPDATE Quilt SET title = 'Carpenter wheel' WHERE quilt_id = 90;"], ask: 'SELECT * FROM ' + job.v + ';', bad: bad })]]),
-          part('The view has ' + K.many(it.now, 'row', 'rows') + ' now. How many has it after line 1, and how many after line 2? Begin each time again with the tables above.', it.two.map(blank))
+          part('The view has ' + K.many(it.now, 'row', 'rows') + ' now. How many has it after line 1, and how many after line 2? Start each time from the tables above.', it.two.map(blank))
         ]
       };
     }

@@ -472,7 +472,7 @@
               : looks(t, x.of).indexOf(v) >= 0 ? x.of + ' stands below ' + v + ', but further down. Which key comes between the two?'
               : 'Start at the root, and compare ' + x.of + ' with each node that it meets. Does it come to ' + v + '?'];
           }))]], {
-            why: (pre ? 'A pre-order walk writes the root first. ' : 'A post-order walk writes the root last. ') + 'The smaller keys are its left part and the larger ones its right part, and each part begins anew: its own root stands ' + (pre ? 'first' : 'last') + ' in it.',
+            why: (pre ? 'A pre-order walk writes the root first. ' : 'A post-order walk writes the root last. ') + 'The smaller keys are its left part and the larger ones its right part. In each part, its own root stands ' + (pre ? 'first' : 'last') + ' again.',
             show: [TREES([{ nodes: nodes(t), step: 9 }])]
           })
         ].concat(x.orders.map(function (order, i) {

@@ -37,7 +37,7 @@
     #grid(columns: (1fr, 42mm), column-gutter: 8mm, align: (left + top, right + top),
       sql-lines((("SELECT Act.stage_name, COUNT(*) AS slots",), ("FROM Slot JOIN Act ON", none), "GROUP BY", "HAVING", "ORDER BY"), gap: 6.2mm, end: true),
       table-of(D.busy + (size: 8)))]
-  #near("b", m: 1)[A helper first put “more than two” behind #sq("WHERE"). The database turns it down. Why? #linebreak() #dotted()]
+  #near("b", m: 1)[A helper first put “more than two” after #sq("WHERE"). The database turns it down. Why? #linebreak() #dotted()]
 ]
 
 #Q(2)[
@@ -113,6 +113,6 @@
       + On the site, each query also runs on a second evening, which the page does not show.
     ],
     kp([For real], [in Singapore])[More than 500 buskers have a licence, and they play at over 90 places. They book by the hour. At the busy places, a ballot decides.],
-    kp([New here], [Q4 and Q6])[Question 4: MySQL and SQLite take a #sq("JOIN", size: 8pt) without #sq("ON", size: 8pt). Some databases refuse it. \ Before question 6, let the class vote: which of the two acts had the larger crowds? Then ask how they know.]),
+    kp([New here], [Q4 to Q6])[Question 4: MySQL and SQLite take a #sq("JOIN", size: 8pt) without #sq("ON", size: 8pt). Some databases refuse it. \ Question 5(b): MySQL makes an index for each foreign key by itself. To say so is a good point. \ Before question 6, let the class vote: which of the two acts had the larger crowds? Then ask how they know.]),
   foot: block(width: 100%, above: 0pt, { set par(leading: 0.42em); text(size: 7.8pt, fill: soft-ink)[*Sources for the facts.* #P.facts.map(x => x.source).dedup().join([ #h(2pt)·#h(2pt) ])] }),
 )

@@ -60,7 +60,7 @@
 }
 #v(0.8mm)
 #grid(columns: (1fr, 1fr), column-gutter: 4mm,
-  ..([*COMMIT* makes all changes so far count for good. *ROLLBACK* goes back to the last COMMIT.],
+  ..([*COMMIT* makes all changes so far permanent. *ROLLBACK* goes back to the last COMMIT.],
      [TRUNCATE throws a table away and builds it again, empty. In our database, as in many, DDL counts at once.]
   ).map(a => block(width: 100%, height: 11.2mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.1pt); #set par(leading: 0.5em); #a]))
 #tint-note([Your turn])[#sq(D.turn, size: 8.2pt) Now #blank(w: 8mm) tables, #blank(w: 8mm) columns, #blank(w: 8mm) rows. Language: #blank(w: 12mm)]
@@ -146,7 +146,7 @@
 #K(5)[You run a firm with nine pet sitters. They share one login, and it has every right on every table. It is simple: nobody ever has to ask you. On Monday morning the table `Visit` is gone. \
   (a) Can you find out who did it? Say why. \
   (b) From now on each has a login of their own. Sitters read their visits and mark them as done, and the office adds the new ones. Which rights do sitters need on #rel("Visit", "_" + D.visit.at(0), ..D.visit.slice(1), size: 8.4pt)? #h(3mm) #D.choice.map(w => pick(sq(w, size: 8.4pt))).join(h(3.4mm)) \
-  (c) Name one thing that is slower for the sitters now, and say why you do it all the same.][#ln(3)]
+  (c) Name one thing that is slower for the sitters now, and say why you still do it.][#ln(3)]
 #v(2mm)
 #K(7)[“In 1974 two researchers showed this language,” says a grandfather. “Its words are English. It was meant for programmers, and for people who ask a database something only now and then.” \
   (a) Read aloud: #box(sq(D.read, size: 8.4pt)) What is wanted, where it stands, how to find it: which of the three is left out? \

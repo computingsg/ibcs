@@ -176,13 +176,13 @@
   The film goes home in one bag: on a portable HDD, on a portable SSD, or on one of each.
   #table-part("a", m: 2, {
     set text(size: 9.3pt)
-    ruled((1fr, 16mm, 16mm, 22mm), ([tick every case in which the film may be lost], [the HDD], [the SSD], [one of each]), (
+    ruled((1fr, 16mm, 16mm, 22mm), ([tick every case in which the film is likely to be lost], [the HDD], [the SSD], [one of each]), (
       [Everything falls off the table while the film is playing.], ..ticks(3),
       [The bag lies in the cupboard for a month with no power.], ..ticks(3),
       [The bag is left behind on a bus.], ..ticks(3),
       [Everything is plugged in when a virus scrambles every file.], ..ticks(3)), row-h: 5.4mm)
   })
-  #part("b", m: 1)[No row can lose the film if the second copy is kept #blank(w: 62mm).]
+  #part("b", m: 1)[The film is safe in all four rows if the second copy is kept #blank(w: 50mm).]
 ]
 
 #land(2)
@@ -205,7 +205,7 @@
   #part("b", m: 2)[Cheapest for one film: #blank(w: 9mm). Cheapest for ten: #blank(w: 9mm). Why does the scale change the answer? #ln(1)]
 ]
 #Q(4)[
-  The committee thinks of A for everyone, and A would do. For each person, find another letter and say what is gained. More than one letter can be right: the mark is for the gain.
+  The committee thinks of A for everyone, and A would work. For each person, find another letter and say what is gained. More than one letter can be right: the mark is for the gain.
   #block(width: 100%, above: 0.6em, below: 0.2em, breakable: false, {
     set text(size: 9.3pt)
     table(columns: (80mm, 11mm, 1fr), rows: (auto,) + (6.3mm,) * 4, align: (x, y) => (if x == 1 { center } else { left }) + horizon, inset: (x: 3.4pt, y: 2pt),
@@ -228,7 +228,7 @@
       [Reading the data leaves it where it is.], ..ticks(2),
       [When everyone goes home, or the power goes off, the data is gone.], ..ticks(2),
       [One turn takes about a hundredth of a second.], ..ticks(2),
-      [A bump while it turns can lose data.], ..ticks(2)), row-h: 5.4mm)
+      [If it is knocked over while it turns, data may be lost.], ..ticks(2)), row-h: 5.4mm)
   })
 ]
 
@@ -243,7 +243,7 @@
       [The tablet has 64 GB inside, and no shop can swap it for a bigger one.], [],
       [The laptop is silent. One screw came out, and a bigger drive went in.], []), row-h: 5.9mm)
   })
-  #part("b", m: 1)[The tablet is full of videos. Name something else that can hold them, and one catch. #ln(1)]
+  #part("b", m: 1)[The tablet is full of videos. Name something else that can hold them, and one disadvantage. #ln(1)]
 ]
 #Q(7, parts: true)[
   A taxi's windscreen camera writes #D.card.per_hour GB an hour to a card of #D.card.gb GB. When the card is full, it writes over the oldest film. Each part of this card can be written about #D.card.writes times.

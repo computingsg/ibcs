@@ -33,7 +33,7 @@
 #let pages = flat-pages[
 #opener(
   before: (("A2.1.3", [switches and routers]), ("A1.2.1", [binary numbers])),
-  story: [The site cuts up a slow school network, in lesson A2.2.4.],
+  story: [The site splits a slow school network, in lesson A2.2.4.],
   side: {
     v(0.6mm)
     notice([To the neighbours], turn: -0.7deg, fill: c.tint)[
@@ -141,9 +141,9 @@
   #part("c", m: 1)[A number and a prefix are enough to find the part. #boxes]
 ]
 #Q(8, parts: true)[
-  A big board game café gives each group of devices a subnet of its own.
+  A big board game café gives each group of devices its own subnet. (Do not count the router.)
   #part("a", m: 3)[Which is the longest prefix that still has an address for each device? \ #D.q8.groups.map(((g, n)) => [#n #g #slash(w: 11mm)]).join(h(1fr)) #h(2mm)]
-  #part("b", m: 1)[Now the café buys one more device for each group. Which groups need another prefix? \ #blank(w: 72mm)]
+  #part("b", m: 1)[Now each group gets one more device. Which groups need another prefix? \ #blank(w: 72mm)]
 ]
 
 #page-end()
@@ -156,7 +156,7 @@
   #part("d", m: 1)[Two small switches, one for the cameras and one for the office, would do the same job. Give one reason for one switch with two VLANs. #lines(2, gap: 7.4mm)]
 ]
 #Q(10, parts: true)[
-  A paint factory has #D.q10.all devices in one network. An old filling machine breaks, and sends calls to all without a stop.
+  A paint factory has #D.q10.all devices in one network. An old filling machine breaks, and sends calls to all without stopping.
   #part("a", m: 1)[How many other devices have to listen? #blank(w: 16mm)]
   #part("b", m: 1)[Later the factory has three subnets. The machine breaks again. How many other devices have to listen now? #blank(w: 16mm)]
   #block(above: 0.6em, below: 0.5em, net(D.q10.map))
@@ -169,7 +169,7 @@
 #Q(11, parts: true)[
   A conference centre has the addresses #ip(D.q11.net) for three groups: up to #D.q11.groups.at(0).at(1) devices of guests, #D.q11.groups.at(1).at(1) cameras and #D.q11.groups.at(2).at(1) office computers.
   #part("a", m: 2)[Outline what is meant by a subnet. #lines(2, gap: 7.4mm)]
-  #part("b", m: 3)[Give each group the smallest subnet that fits. Place them one after the other from the first address on, the biggest group first. State each network address with its prefix. \ guests #blank(w: 36mm) #h(1fr) cameras #blank(w: 36mm) #h(1fr) office #blank(w: 36mm)]
+  #part("b", m: 3)[Give each group the smallest subnet that fits. Place them one after the other, starting at the first address, the biggest group first. State each network address with its prefix. \ guests #blank(w: 36mm) #h(1fr) cameras #blank(w: 36mm) #h(1fr) office #blank(w: 36mm)]
   #part("c", m: 3)[Explain how the subnets protect the cameras when the phone of a guest carries a virus. #lines(4, gap: 7.4mm)]
   #part("d", m: 2)[Describe one cost or one limit of this segmentation. #lines(2, gap: 7.4mm)]
 ]
@@ -178,7 +178,7 @@
 Take two addresses from one /24, as in question 6. A friend finds the longest prefix that still puts both into one subnet.
 #jio-box(q-lines: 3, a-lines: 3)
 
-#sec([Knock next door], [other points of view], note: [Everybody cuts networks. Knock on at least two doors.])
+#sec([Knock next door], [other points of view], note: [A subnet looks different from each flat. Knock on at least two doors.])
 #K(2)[You cut #ip(D.door2.net) into subnets for #D.door2.devices.at(0), #D.door2.devices.at(1) and #D.door2.devices.at(2) devices, and begin with the smallest group: #ip(D.door2.first). \
   Where can the subnet for #D.door2.devices.at(1) devices begin at the earliest? #ip("198.51.100.")#blank(w: 12mm) \
   How many addresses stay empty before it? #blank(w: 14mm) \
@@ -191,7 +191,7 @@ Take two addresses from one /24, as in question 6. A friend finds the longest pr
   The middle size began to run out, although most of its places were empty. Why? #lines(2, gap: 7.4mm)]
 #K(8)[“A /#D.door8.at(0) is bigger than a /#D.door8.at(1), because #D.door8.at(0) is more than #D.door8.at(1).” \
   How many addresses does a /#D.door8.at(0) have? #blank(w: 14mm) #h(3mm) And a /#D.door8.at(1)? #blank(w: 14mm) \
-  What does the number behind the slash count? #blank(w: 70mm)]
+  What does the number after the slash count? #blank(w: 70mm)]
 
 #grid(columns: (1fr, 78mm), column-gutter: 7mm, align: (left + top, left + top),
   {
@@ -217,7 +217,7 @@ Take two addresses from one /24, as in question 6. A friend finds the longest pr
     sec([Letterbox], [mail from other flats])
     M("A1.2.1")[The address #ip(D.q4.address) again: write two of its numbers in hexadecimal. \ #D.letter.map(n => [#n #blank(w: 20mm)]).join(h(6mm))]
     v(0.6mm)
-    M("B2.1.2")[#mono(size: 9pt, "box = \"101101\"") \ What is #mono(size: 9pt, "box[:2]")? #blank(w: 16mm) In this flat, it is called the #blank(w: 22mm)]
+    M("B2.1.2")[#mono(size: 9pt, "box = \"101101\"") \ What is #mono(size: 9pt, "box[:2]")? #blank(w: 16mm) First bits like these are called the #blank(w: 22mm)]
     v(0.6mm)
     M("A2.2.1")[Look at the switch of question 9. How many stars do its cables make, and how many its two VLANs? \ cables: #blank(w: 15mm) #h(3mm) VLANs: #blank(w: 15mm)]
   },
@@ -248,6 +248,6 @@ Take two addresses from one /24, as in question 6. A friend finds the longest pr
       + Next lesson, 15 minutes: Landing 4.
     ]
     kp([Jio a friend], [play it, before question 1])[One thinks of a box from 0 to 63, and writes it with six bits. The other one asks for one bit at a time, from the left, and says after each answer which boxes are left. Six questions are always enough, and nobody needs luck.]
-    kp([Two speeds], [same flat])[*More time:* draw each part into a nest with a pencil before you write its numbers. \ *Flying:* the café of question 8 gets 203.0.113.0/25 for its four groups. Does everything fit, and how many addresses are left?]
+    kp([Two speeds], [same flat])[*More time:* draw each part into the small picture with a pencil before you write its numbers. \ *Flying:* the café of question 8 gets 203.0.113.0/25 for its four groups. Does everything fit, and how many addresses are left?]
     kp([Sources], [for the facts])[#text(size: 8.4pt, F.map.facts.map(x => x.source).dedup().map(tx).join([ #h(2pt)·#h(2pt) ]))]
   })

@@ -29,7 +29,7 @@
   function row(names) { return names.join(', '); }
   function and(names) { return names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1]; }
   function q(name) { return '`' + name + '`'; }
-  var COUNT = 'Count `next`, `prev`, `head` and `tail`. A new node arrives with `None` in its own.';
+  var COUNT = 'Count `next`, `prev`, `head` and `tail`. A new node arrives with `None` in its own references.';
   var NEW_TOO = 'The new node has a `next` of its own. Is it still `None` afterwards?';
   var STAYS = 'The new node arrives with `None` in its references. Which of them still hold `None` afterwards?';
   var NAMES = 'This list keeps two names of its own, `head` and `tail`. Does one of them change?';
@@ -329,7 +329,7 @@
         stem: [P(text), DRAWN(pictures)],
         parts: [
           part('Two references ' + (open ? 'of the string' : 'of the ' + (what === 'join' ? 'large wreath' : 'wreath')), [blanks]),
-          part('Compare ' + (what === 'join' ? 'the first list and all the nodes' : 'the list and its nodes') + ' before and after. Count every `next`, ' + (both ? '`prev`, ' : '') + '`head` and `tail`' + (what === 'close' ? '. A new node arrives with `None` in its own.' : ''),
+          part('Compare ' + (what === 'join' ? 'the first list and all the nodes' : 'the list and its nodes') + ' before and after. Count every `next`, ' + (both ? '`prev`, ' : '') + '`head` and `tail`' + (what === 'close' ? '. A new node arrives with `None` in its own references.' : ''),
             [[num('references that are different', count, wrongs)]], { why: 'They are ' + counted + '.' }),
           part('A walk ' + (open ? 'along the string' : 'round the ' + (what === 'join' ? 'large wreath' : 'wreath')) + ' starts at ' + q(ring[start]) + ' and follows `next` ' + hop + ' times', [[
             pick('it then holds', all.concat(['None']), lands, all.concat(['None']).map(function (o) {

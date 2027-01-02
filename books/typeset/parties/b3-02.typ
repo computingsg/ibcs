@@ -138,7 +138,7 @@
       voice([A Java fan:], [#k("insertCoin()") and #k("insertCoin(3)") are two methods with one name.]),
       voice([The technician:], [I never check the claw. It calls me when its last prize goes.]),
       voice([The next shop’s owner:], [I gave up my row. The machines from it still run.]),
-      voice([The chair’s maker:], [I never wrote how my chair takes a coin. It does so all the same.]),
+      voice([The chair’s maker:], [I never wrote how my chair takes a coin. It does so anyway.]),
       voice([The helper:], [I write one word on a form. The workshop knows what to build.]))
   }
 ]

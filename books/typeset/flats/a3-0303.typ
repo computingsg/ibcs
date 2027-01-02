@@ -55,7 +55,7 @@
     set par(leading: 0.5em)
     [*Without the last line* it says “#D.everybody rows changed”. It does not ask first. Every copy is Paati’s now, and the book cannot say who had which.
 
-    *One row more.* Paati would like a Dragon playground too. After #sq("VALUES") stands one value for each column, in their order.]
+    *One row more.* Paati would like a Dragon playground too. After #sq("VALUES") comes one value for each column, in their order.]
     sql(D.more, numbers: false)
     [*One row less.* Ah Boy wants no Ice ball any more.]
     sql(D.less, numbers: false)
@@ -98,17 +98,17 @@
   #part("d", m: 1)[A week later somebody notices. Can the book itself say what belongs in the wrong row? Why? #ln(1)]
 ]
 #Q(3, parts: true)[
-  Look first, with the same WHERE. Is the number of rows what it should be? Go on. If not, stop.
+  Look first, with the same WHERE. If the number of rows is what it should be, go on. If not, stop.
   #table-part("a", m: 3, ruled((1fr, 12mm, 36mm, 15mm, 15mm, 25mm), ([what has happened], [table], [your line WHERE], [should be], [it shows], [go on, or stop?]),
     D.looks.map(x => (x.what, x.table, sq(x.where), [#x.should], [], [])).flatten(), row-h: 5.9mm, lefts: (0, 1, 2)))
-  #part("b", m: 1)[Once it shows 1 row, as it should, and still the wrong row is changed. How can that happen? #ln(1)]
+  #part("b", m: 1)[A look shows 1 row, as it should, and still the wrong row is changed. How can that happen? #ln(1)]
 ]
 
 #page-end()
 #land(2)
 #Q(4, parts: true)[
   #beside(cols: (1fr, auto), gap: 10mm, {
-    [`print_run` says how many of a card were printed. Four cards have run short. The printer makes 40 more of each, and the other helper types this. No answer comes, so the helper sends the same change again. And again.]
+    [`print_run` says how many of a card were printed. Four cards are nearly gone. The printer makes 40 more of each, and the other helper types this. No answer comes, so the helper sends the same change again. And again.]
     sql(D.again)
   }, box(width: 72mm, table-part("a", m: 2, [Fill in the numbers. #v(-1mm) #table-of(D.runs)])))
   #part("b", m: 1)[How many rows does it meet the third time? #blank(w: 12mm)]
@@ -120,7 +120,7 @@
   #part("b", m: 1)[Can you tell in which order they were sent? Say why. #ln(1)]
 ]
 #Q(6, parts: true)[
-  Ah Boy moves to another town and gives both cards to Paati. Three statements are ready. The foreign keys are on, so a row that another row still points to cannot go.
+  Ah Boy moves to another town and gives both cards to Paati. Three statements are ready. The database checks the foreign keys, so a row that another row still points to cannot go.
   #block(above: 0.9em, below: 0.9em, grid(columns: (7mm, 1fr), row-gutter: 3mm, ..D.leave.pairs().map(((k, s)) => (strong(k), sq(s))).flatten()))
   #part("a", m: 2)[Tick each order in which all three work. #h(1fr) #D.orders.map(o => pick(o.clusters().join(" "))).join(h(7mm))]
   #part("b", m: 1)[An order that fails: #blank(w: 18mm) A row that still points to Ah Boy when R comes: #rest]
@@ -160,7 +160,7 @@ Among #num(D.halving.rows) copies, at most #D.halving.looks looks find the first
   Two tables with three indexes each, on one stormy day:
   #table-part("a", m: 2, ruled((1fr, 17mm, 16mm, 34mm, 25mm), ([the table of], [new rows], [searches], [places written, all in all], [without indexes]),
     D.day.rows.map(((w, n, s)) => (w, num(n), num(s), [], [])).flatten(), row-h: 5.9mm))
-  #part("b", m: 2)[Which of the two should ask if it needs all three indexes? Why may it still keep *one* of them? #lines(2, gap: 6.6mm)]
+  #part("b", m: 2)[For which of the two are three indexes too many? Why may it still keep *one* of them? #lines(2, gap: 6.6mm)]
 ]
 
 #page-end()
@@ -185,11 +185,11 @@ Among #num(D.halving.rows) copies, at most #D.halving.looks looks find the first
 
 #page-end()
 #sec([Knock next door], [other points of view], note: [One change, three points of view. Knock on at least two doors.])
-#K(1)[Tonight #num(D.night.rows) new place names go into the table of a map service. The table has four indexes. To write one row, or one entry of an index, takes #D.night.ms milliseconds. \ (a) How long does it take with the four indexes in place? #rest \ (b) And if you take them away first, and build them again at the end, one minute for each? #rest \ (c) Why would you not take them away at noon on a Monday? #rest]
+#K(1)[Tonight #num(D.night.rows) new place names go into the table of a map service. The table has four indexes. It takes #D.night.ms milliseconds to write one row, or one entry of an index. \ (a) How long does it take with the four indexes in place? #rest \ (b) And if you take them away first, and build them again at the end, one minute for each? #rest \ (c) Why would you not take them away at noon on a Monday? #rest]
 #v(1mm)
 #K(3)[A program changes the address of a member of a hiking club. Your test moves member 7 to 12 Lake Road, and then looks at row 7. It says 12 Lake Road, so the test passes. \ (a) Somebody leaves the WHERE out of the program. Does the test still pass? Why? #rest \ (b) Add *one* check that finds this mistake. #rest \ (c) How many members does the table of your test need at least? #blank(w: 14mm)]
 #v(1mm)
-#K(6)[Your neighbour moved from Blk 30 to Blk 33, and told the pharmacy in May. The medicine is still brought to the old door. “In our book it is right,” says the pharmacy. \ (a) Where may the old block still stand? #rest \ (b) What did the pharmacy forget in May? #rest \ (c) Two customers have the same name. What has to go with the new address? #rest]
+#K(6)[Your neighbour moved from Blk 30 to Blk 33, and told the pharmacy in May. The medicine is still brought to the old door. “In our book it is right,” says the pharmacy. \ (a) Where may the old block still be written? #rest \ (b) What did the pharmacy forget in May? #rest \ (c) Two customers share a name. What must be sent with the new address? #rest]
 
 #grid(columns: (1fr, 83mm), column-gutter: 7mm, align: (left + top, left + top),
   {
@@ -238,7 +238,7 @@ Among #num(D.halving.rows) copies, at most #D.halving.looks looks find the first
       + Next lesson, 14 minutes: question 11.
     ]
     kp([Jio a friend], [beside the rows at noon])[One made-up copy with the same values breaks all.]
-    kp([Also can], [more than one right answer])[Question 1(a): some databases count only rows that look different. 7(a): price and currency in any order. In 2(c), 3(b), 9(b), 10(c) and 11(d) the marks are for the reason.]
+    kp([Also can], [more than one right answer])[Question 1(a): some databases count only rows that look different. 7(a): price and currency in any order. In 2(c), 3(b), 9(b), 10(c) and 11(d) the marks are for the reason. MySQL makes an index for each foreign key by itself. To say so is a good point in 11(d).]
     kp([Two speeds], [same flat])[*More time:* lay a strip of paper under each row of Copy and say “met” or “not met” aloud. \ *Flying:* write a change for question 4 that may be sent ten times and still adds 40 only once.]
     kp([Sources], [for the facts])[#text(size: 8.4pt, F.map.facts.map(x => x.source).dedup().map(tx).join([ #h(2pt)·#h(2pt) ]))]
   })

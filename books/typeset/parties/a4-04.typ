@@ -88,12 +88,12 @@
 
 #Q(3)[
   #grid(columns: (1fr, 98mm), column-gutter: 6mm, align: (left + top, right + top),
-    [A helper of the firm sits at lunch and counts your grandmother’s words. In all these weeks nobody changes the program.],
+    [A helper from the firm that makes the glasses sits at lunch and counts your grandmother’s words. In all these weeks nobody changes the program.],
     table(columns: (16mm, 26mm, 28mm, 28mm), rows: (auto,) + (6.8mm,) * 3, align: (x, y) => (if x == 0 { left } else { center }) + horizon, inset: (x: 4pt, y: 2pt), stroke: grey-lines,
       ..thead([lunch], [words she says], [right on the glasses], [right in every 100]),
       ..D.lunches.map(((week, said, right)) => ([week #week], [#said], [#right], tick())).flatten()))
   #near("a", m: 2)[Fill in the last column.]
-  #near("b", m: 1)[“They get better and better,” says the firm. What has really changed? #linebreak() #dotted()]
+  #near("b", m: 1)[“The glasses get better and better,” says the firm. What has really changed? #linebreak() #dotted()]
   #near("c", m: 1)[In week #D.lunches.last().first(), Grandfather gets #tick() fewer right words from her than in week #D.lunches.first().first().]
   #near("d", m: 1)[Your grandmother, or the glasses: who should change? Give a reason. #linebreak() #dotted()]
 ]
@@ -106,7 +106,7 @@
 ]
 
 #Q(5)[
-  From 2027, pupils of public schools in one state of Australia may not use smart glasses, because somebody could be recorded without knowing it. Your school has the same rule. A new pupil is hard of hearing and asks to wear glasses like Grandfather’s in class.
+  From 2027, pupils of public schools in New South Wales, Australia, may not use smart glasses, because somebody could be recorded without knowing it. Your school has the same rule. A new pupil is hard of hearing and asks to wear glasses like Grandfather’s in class.
   #near("a", m: 2)[*Outline* one reason why the glasses may get more words wrong in class than at lunch. #linebreak() #dotted() #linebreak() #dotted()]
   #near("b", m: 6)[*Discuss* whether the school should allow them. End with a rule that you would write. #lines(7, gap: 6.4mm)]
 ]

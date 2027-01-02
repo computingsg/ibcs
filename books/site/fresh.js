@@ -4524,7 +4524,7 @@
           part('The new program with two bowls: put each number in line 1', bowls.map(row)),
           part('After the loop', [[pick('the test that tells the program "the tin is full"', ['made == ' + tin, 'batter < 20', 'made < ' + tin, 'batter >= 20'], 'made == ' + tin, [
             ['batter < 20', 'That says that the batter is too low. The tin may still have room.'], ['made < ' + tin, 'That is true while the tin still has room.'],
-            ['batter >= 20', 'When the tin fills just as the batter runs low, this is false, and the tin is full all the same.']
+            ['batter >= 20', 'When the tin fills just as the batter runs low, this is false, and the tin is still full.']
           ])]], { why: 'A loop with two reasons to stop does not say which one stopped it. The lines after the loop must ask.' })
         ]
       };
@@ -5636,7 +5636,7 @@
         pyNext = pick('the Python program', next, next[0], [[next[2], 'Python\'s file holds `' + a + '` and a line end, so the next morning goes well.'], [next[1], noOne]]);
         jvNext = pick('the Java program', next, next[0], [[next[2], 'Java\'s file holds `' + a + '` and a line end as well, so the next morning goes well.'], [next[1], noOne + ' Java reads ' + a + ' and adds 1.']]);
         why1 = 'The text of a writer waits in memory until `close`. A reader has nothing that waits, so the count is saved in both languages.';
-        why2 = 'The program works without `reader.close()`. Close a reader all the same: closing frees what the system keeps for an open file.';
+        why2 = 'The program works without `reader.close()`. Close a reader anyway: closing frees what the system keeps for an open file.';
       } else {
         screen = pick('the screen shows', shows, shows[2], [[shows[0], 'The program stops at the line that writes, because the writer is closed by then. It never reaches the line that prints.'], [shows[1], 'The program stops at the line that writes, and prints no count at all.']]);
         pyFile = num('in Python, characters in the file afterwards', 0, [[c1, 'In Python the writer is closed before it is given the text, so the text never reaches the file. The file was emptied when it was opened.'], c0 !== c1 ? [c0, 'Opening to write emptied Python\'s file at once, before the error.'] : null]);
@@ -5739,7 +5739,7 @@
       var named = lines.map(function (l) { return l ? '`' + l + '`' : 'a blank line'; }), tell;
       if (!n) tell = 'No characters, so no lines. Both loops end before their first round.';
       else if (n > 1 && !filled) tell = 'The file holds ' + n + ' lines, ' + (n === 2 ? 'both' : 'all') + ' blank.';
-      else tell = 'The file holds ' + many(n, 'line', 'lines') + ': ' + (n === 1 ? named[0] : named.slice(0, -1).join(', ') + ' and ' + named[n - 1]) + '.' + (open ? ' The last line has no line end, and it is a line all the same.' : '');
+      else tell = 'The file holds ' + many(n, 'line', 'lines') + ': ' + (n === 1 ? named[0] : named.slice(0, -1).join(', ') + ' and ' + named[n - 1]) + '.' + (open ? ' The last line has no line end, but it is still a line.' : '');
       var first = lines[0] === '' ? 'The read before the loop gives the first line, a blank one: `"\\n"` in Python and `""` in Java. That is not the sign for the end, so the test is true.'
         : 'The read before the loop still gives the first line, so the test is true.';
       var whileLoop = n ? pick('question 4, without the reading line in its loop: the loop', LOOP51, LOOP51[1], [[LOOP51[0], 'Nothing changes `line` inside the loop now, so the test gives the same answer every time: true.'], [LOOP51[2], first]])

@@ -89,10 +89,10 @@
     parbreak()
     [*Why #W.private?* #W.public × #W.private = 63, and that is 2 × #D.M and 1 more. So one undoes what the other has done. Somebody who uses the #W.public again gets #W.again.slice(0, 3).map(str).join(", ") and #W.again.at(3), and that is no word.]
   })
-#align(center, block(above: 1.1em, below: 0.4em, locks(("round-key", "square-key"), words: ("shuts it, and anybody may have it", "opens it, and only one has it"))))
+#align(center, block(above: 1.1em, below: 0.4em, locks(("round-key", "square-key"), words: ("closes it, and anybody may have it", "opens it, and only one has it"))))
 #v(-2mm)
 #block(width: 100%, above: 0.9em, below: 0.6em)[*The same in a network.* To close is to *encrypt*, and to open is to *decrypt*. The word is the *plaintext*, and what goes round is the *ciphertext*. With one key that closes and opens, it is *symmetric encryption*. With two keys that belong together, it is *asymmetric encryption*: the *public key* may hang on every board, and the *private key* never leaves its owner.]
-#block(width: 100%, above: 1em, below: 0.6em)[Our lock is a toy, because a pencil finds the #W.private from the #W.public. Real pairs of keys use other sums and very long numbers, and nobody knows a way to get from the public key to the private key in a useful time.]
+#block(width: 100%, above: 1em, below: 0.6em)[Our lock is a toy, because a pencil is enough to find the #W.private. Real pairs of keys use other sums and very long numbers, and nobody knows a way to get from the public key to the private key in a useful time.]
 #tint-note([Your turn])[Close #D.yours for Third Umbrella: #h(1mm) #cell() #cell() #h(1fr) Open it again, as Third Umbrella does: #h(1mm) #cell() #cell() #h(1fr)]
 
 #page-end()
@@ -133,7 +133,7 @@
   #part("c", m: 1)[One more player joins. How many numbers must be handed over in secret? \ Way 1: #blank(w: 20mm) #h(10mm) Way 2: #blank(w: 20mm)]
 ]
 #Q(3, parts: true)[
-  #D.q3.who has a pair too: the public #D.q3.public and the private #D.q3.private. A note shall go to Third Umbrella. So #D.q3.who closes LIFT with the #D.q3.public, and #D.q3.closed.slice(0, 3).map(str).join(", ") and #D.q3.closed.at(3) come out.
+  #D.q3.who has a pair too: the public #D.q3.public and the private #D.q3.private. A note is meant for Third Umbrella. So #D.q3.who closes LIFT with the #D.q3.public, and #D.q3.closed.slice(0, 3).map(str).join(", ") and #D.q3.closed.at(3) come out.
   #part("a", m: 1)[Third Umbrella opens the note with the #W.private. What comes out, and is it a word? \ #range(4).map(_ => cell(w: 11mm)).join(h(1.2mm)) #h(3mm) #rest]
   #part("b", m: 1)[Which number opens this note, and who knows that number? #rest]
   #part("c", m: 1)[Mend the habit: to write to somebody in secret, close the note with #rest]
@@ -147,14 +147,14 @@ Each of you takes a pair: #D.jio.map(((a, b)) => [#a and #b]).join([, ], last: [
 #Q(4, parts: true)[
   Somebody has found a closed word, #W.closed.slice(0, 3).map(str).join(", ") and #W.closed.at(3), and knows how the club closes its notes. Only the private number is missing.
   #part("a", m: 1)[They try 1, then 2, then 3, and so on. What is the last number that is worth a try? #blank(w: 16mm)]
-  #part("b", m: 2)[A key for symmetric encryption has #D.q4.bits bits, so there are 2#super[#D.q4.bits] such keys. Say a computer tries 2#super[#D.q4.speed] of them in a second. (2#super[#D.q4.rest] is about #D.q4.millions million, and a day has #D.q4.day seconds.) \ Days for all of them: #blank(w: 24mm) #h(8mm) Days for a key with one bit more: #blank(w: 24mm)]
+  #part("b", m: 2)[A key for symmetric encryption has #D.q4.bits bits, so there are 2#super[#D.q4.bits] such keys. Suppose a computer tries 2#super[#D.q4.speed] of them in a second. (2#super[#D.q4.rest] is about #D.q4.millions million, and a day has #D.q4.day seconds.) \ Days for all of them: #blank(w: 24mm) #h(8mm) Days for a key with one bit more: #blank(w: 24mm)]
   #part("c", m: 1)[“A key of #D.q4.more bits takes twice as long as a key of #D.q4.bits.” Is that so? Say why. #rest #ln(1)]
   #part("d", m: 1)[“Then let us keep secret how we close our notes.” Why is this a bad plan for a club? #rest #ln(1)]
 ]
 #Q(5, parts: true)[
   Paper Crane has a long message for Third Umbrella, #D.q5.cards cards. The two have never met. To close a card by multiplying takes #D.q5.minutes minute, and to close it by adding takes #D.q5.seconds seconds.
   #part("a", m: 1)[How long does it take to close all #D.q5.cards cards with the #W.public? #blank(w: 30mm)]
-  #part("b", m: 1)[An idea: think of a new secret number for this message. Close one more card, with this number on it, with the #W.public, and the #D.q5.cards cards by adding it. How long does it all take? #blank(w: 30mm)]
+  #part("b", m: 1)[An idea: write a new secret number on one more card. Close this card with the #W.public, and the #D.q5.cards cards by adding the new number. How long does it all take? #blank(w: 30mm)]
   #part("c", m: 1)[Put the steps of Third Umbrella in order. *A:* take the new number away from every letter of the #D.q5.cards cards. *B:* open one card with the #W.private. *C:* read the new number. #h(1fr) #range(3).map(_ => cell(w: 9mm)).join([ #h(0.4mm)then#h(0.4mm) ])]
   #part("d", m: 1)[Two keys are good here because #rest \ One key is good here because #rest]
   #part("e", m: 1)[Such a number for one talk is a *session key*. Why does every message get a new one? #rest]

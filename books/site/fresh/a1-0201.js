@@ -260,7 +260,7 @@
             num('the glider was at', it.n, [[m, 'The glider: that is the height that the program shows.'], [value4(it.s.slice(0, 2)) + value4(it.s.slice(2)), 'The glider: the byte on the left counts 256s.']]),
             num('the program shows', m, [[it.n, 'The program: for the program, which byte counts 256s?'], [value4(it.s.slice(0, 2)) + value4(it.s.slice(2)), 'The program: one of the bytes counts 256s.']])]],
             { why: 'The glider: ' + value4(it.s.slice(0, 2)) + ' \u00d7 256 + ' + value4(it.s.slice(2)) + ' = ' + nf(it.n) + '. The program: ' + value4(it.s.slice(2)) + ' \u00d7 256 + ' + value4(it.s.slice(0, 2)) + ' = ' + nf(m) + '.' }),
-          part('At one moment the program shows the right height all the same.', [[pick('the file then holds', sets.map(pair), pair(twin), sets.map(function (s) { return [pair(s), 'Let the two bytes change places. Is it still the same row of signs?']; }))]],
+          part('At one moment the program still shows the right height.', [[pick('the file then holds', sets.map(pair), pair(twin), sets.map(function (s) { return [pair(s), 'Let the two bytes change places. Is it still the same row of signs?']; }))]],
             { why: 'Both bytes are alike, so nobody can tell that they have changed places.' })
         ]
       };

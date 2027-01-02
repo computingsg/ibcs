@@ -125,7 +125,7 @@
       v(4.6mm)
       set par(leading: 0.5em, spacing: 0.75em)
       set text(size: 9.2pt)
-      [*Rule A pays with time. Rule B pays with a gap.*]
+      [*Rule A costs time. \ Rule B leaves a gap.*]
       parbreak()
       [In a network, a card is a *segment* or a packet.]
       parbreak()
@@ -151,7 +151,7 @@ A *protocol* is a set of rules that both sides keep: what to send, when, and wha
   ..(
     (1, [TCP makes sure.], [Both sides greet each other first. What is sent has numbers, and it goes again if no acknowledgement comes.]),
     (2, [UDP just sends.], [No greeting and no acknowledge\u{00AD}ment: each packet goes out once. A gap stays, unless the program itself mends it.]),
-    (3, [The others ask for something.], [HTTP asks a server for a page. HTTPS asks under a seal. DHCP asks for an IP address. TCP or UDP carries their words.]),
+    (3, [The others ask for something.], [HTTP asks a server for a page. HTTPS adds encryption. DHCP asks for an IP address. TCP or UDP carries their words.]),
   ).map(((n, a, b)) => block(width: 100%, height: 22.5mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.5pt); #set par(leading: 0.53em); #box(width: 4.5mm, height: 0pt, place(left + bottom, dy: 0.8mm, goal(n)))*#a* #b]))
 #block(width: 100%, above: 0.8em, below: 0.6em)[#set text(size: 9.2pt); #set par(leading: 0.55em)
   *TCP:* Transmission Control Protocol. #h(1mm) *UDP:* User Datagram Protocol. #h(1mm) *HTTP:* Hypertext Transfer Protocol. #h(1mm) *HTTPS:* Hypertext Transfer Protocol Secure. #h(1mm) *DHCP:* Dynamic Host Configuration Protocol.]
@@ -163,7 +163,7 @@ A *protocol* is a set of rules that both sides keep: what to send, when, and wha
     A note on two cards goes to #D.to by rule A. Card 1 arrives, but this time its *tick* gets lost.
     #part("a", m: 2)[Fill in the four boxes.]
     #part("b", m: 2)[All in all, #blank(w: 9mm) cards and #blank(w: 9mm) ticks are carried. #D.to gets card #blank(w: 9mm) twice.]
-    #part("c", m: 1)[#D.to has that card already. Why must it send a tick again all the same? #lines(3, gap: 6.6mm)]
+    #part("c", m: 1)[#D.to has that card already. Why must it send a tick again anyway? #lines(3, gap: 6.6mm)]
   ])
 ]
 #Q(2, parts: true)[
@@ -215,13 +215,13 @@ A *protocol* is a set of rules that both sides keep: what to send, when, and wha
   #part("c", m: 2)[Which rule is better for the live song, and which for a recording to keep? What decides? #lines(2, gap: 6mm)]
 ]
 #sec([Jio a friend], [set your own question])
-Play a note of four cards by rule A in secret, and lose two things. Draw the ladder first. Then give a friend the two lists, as in question 3. What got lost?
+Play a note of four cards by rule A in secret, and lose two things. Draw the arrows first, as in question 1. Then give a friend the two lists, as in question 3. What got lost?
 #jio-box(q-lines: 1, a-lines: 1)
 
 #page-end()
 #land(3)
 #Q(7, parts: true)[
-  In the club, #D.q7.player sleeps at an uncle’s in Blk #D.q7.block for a week and borrows a free number there. On a cruise ship, a phone borrows an *IP address* by *DHCP*. This ship has two DHCP servers.
+  In the club, #D.q7.player sleeps at an uncle’s in Blk #D.q7.block for a week and borrows an unused number there. On a cruise ship, a phone borrows an *IP address* by *DHCP*. This ship has two DHCP servers.
   #beside(ladder(D.q7.ladder), gap: 4mm, [
     #part("a", m: 2)[DHCP has a name for each message: #D.q7.names.join(", "). Which is which? \ 1 #blank(w: 24mm) #h(1fr) 2 #blank(w: 24mm) \ 3 #blank(w: 24mm) #h(1fr) 4 #blank(w: 24mm)]
     #part("b", m: 2)[Message 1 goes to everybody. Why? #ln(1) What does message 3 tell server 2? #ln(1)]
@@ -235,7 +235,7 @@ Play a note of four cards by rule A in secret, and lose two things. Draw the lad
   #part("c", m: 1)[Mend this: “The ACK has come, so my friend has read the message.” #ln(1)]
 ]
 #Q(9, parts: true)[
-  #beside([#caption[HTTP: an open card] #on-the-way(false) #v(0.6mm) #caption[HTTPS: a sealed card] #on-the-way(true)], gap: 5mm, [
+  #beside([#caption[HTTP: an open card] #on-the-way(false) #v(0.6mm) #caption[HTTPS: a sealed card (encrypted)] #on-the-way(true)], gap: 5mm, [
     A launderette has free Wi-Fi. While the socks go round, somebody reads a page of health.example about smelly feet, by HTTP and then by HTTPS. On the left is what passes through the box on the wall.
     #part("a", m: 2)[What can the owner of the Wi-Fi find out? Yes or no?]
     #ruled((1fr, 18mm, 20mm), ([], [by HTTP], [by HTTPS]), D.q9.seen.map(s => ([#s], [], [])).flatten(), row-h: 5.4mm, size: 9pt)
@@ -277,8 +277,8 @@ Play a note of four cards by rule A in secret, and lose two things. Draw the lad
     set text(size: 9.6pt)
     list(
       [*Describe* a protocol: say what it is for, and then its steps in order.],
-      [*Justify* a protocol with the job: say what would go wrong there with the other one.],
-      [*Explain* a reason: name what the protocol does, and then say what this saves in the case of the question.])
+      [*Justify* a protocol: say what would go wrong in this job with the other one.],
+      [*Explain* a reason: say what the protocol does, and then what follows from it in this case.])
     v(2.5mm)
     notice([Relak one corner], turn: -0.8deg, fill: c.tint)[
       #grid(columns: (1fr, 38mm), column-gutter: 3mm, align: (left + top, right + horizon),
@@ -319,6 +319,6 @@ Play a note of four cards by rule A in secret, and lose two things. Draw the lad
       + Next lesson, 20 minutes: Landing 4.
     ]
     kp([Jio a friend], [play it, before question 1])[One student is the table and one is 17-45, at the other end of the room. Two helpers carry five cards and the ticks. A clap is a minute, and the gecko may take one thing. Play rule A, then rule B. Then the gecko takes a tick and not a card.]
-    kp([Two speeds], [same flat])[*More time:* in question 3, put a line under each card that came. What is left over was lost. \ *Flying:* on Wednesday in question 3, two stories fit card 1. Draw both ladders.]
+    kp([Two speeds], [same flat])[*More time:* in question 3, put a line under each card that came. What is left over was lost. \ *Flying:* on Wednesday in question 3, two stories fit card 1. Draw both, as in question 1.]
     kp([Sources], [for the facts])[#text(size: 8.4pt, F.map.facts.map(x => x.source).dedup().map(tx).join([ #h(2pt)·#h(2pt) ]))]
   })

@@ -95,7 +95,7 @@
         [the path from Blk 12 to its table], [], [the path between the tables], [],
         [the second table], [], [the first table], []), row-h: 5.3mm)
     }, net(D.two, u: 0.82mm)))
-  #part("b", m: 1)[One evening, Blk 11 gets an answer from Blk 13, but none from Blk 15 to 18. Which of these four things can be closed? What do you ask Blk 16 to find out which it is? #ln(1)]
+  #part("b", m: 1)[One evening, Blk 11 gets an answer from Blk 13, but none from Blk 15 to 18. Which of these four things can be closed? You phone Blk 16. What do you ask to find out which it is? #ln(1)]
 ]
 #Q(4, parts: true)[
   One more path opens, from the first table to Blk 15. Blk 15 now passes notes on, too.
@@ -106,7 +106,7 @@
 #Q(5)[
   #block(width: 100%, above: 0.2em, below: 0.2em, breakable: false, {
     set text(size: 9.4pt)
-    ruled((1fr, 24mm, 24mm), ([is it true there? tick all that fit], [the club], [a network]), (
+    ruled((1fr, 24mm, 24mm), ([is it true there? tick all that fit], [the club], [a wired network]), (
       [A way that nobody uses costs nothing.], ..ticks(2),
       [With a way to each of seven others, you need seven sockets.], ..ticks(2),
       [Before a second way helps, the break in the first must be noticed.], ..ticks(2)), row-h: 5.2mm)
@@ -116,7 +116,7 @@
 #page-end()
 #land(3)
 #Q(6, parts: true)[
-  At a quiz night, eight teams mark each other’s sheets. Each team has a laptop, and sends a photo of its sheet to another team. On a free way, a photo takes 1 second.
+  At a quiz night, eight teams mark each other’s sheets. Each team has a laptop, and sends a photo of its sheet to another team. If the way is free, a photo takes 1 second, also through a switch.
   #table-part("a", m: 2, {
     set text(size: 9.3pt)
     ruled((1fr, 29mm, 27mm, 27mm), ([all photos start together: seconds \ until the last one has arrived], [A: one radio channel for all, who take turns], [B: a cable from each laptop to a switch], [C: a cable for every pair of laptops]), (
@@ -141,7 +141,7 @@
 
 #land(4)
 #Q(8, parts: true)[
-  An archive of life stories moves into a house with three floors. Each floor gets #D.archive.desks computers and one switch. The server with the recordings stands in the basement, at a fourth switch.
+  An archive of life stories moves into a house with three floors. Each floor gets #D.archive.desks computers and one switch. The server with the recordings is in the basement, on a fourth switch.
   #part("a", m: 2)[Describe the star topology of one floor. #lines(2, gap: 6.4mm)]
   #part("b", m: 4)[The four switches can form a star round the switch in the basement, or a full mesh. Compare the two for cost and for reliability. #lines(4, gap: 6.4mm)]
   #part("c", m: 1)[The switches form a full mesh. State the topology of the whole house. #blank(w: 30mm)]
@@ -154,7 +154,7 @@
   A fire burns in the opening. Who is cut off? #blank(w: 52mm) \
   “A second way helps only if #blank(w: 92mm) .”]
 #v(2mm)
-#K(5)[Your firm rents out tents. All #D.firm.computers computers hang on one switch. In five years it failed twice, for three hours each time, and an hour without the network costs \$#D.firm.hour. A second switch costs \$#D.firm.switch, and its cable to each computer \$#D.firm.cable. (All prices are made up.) \ The second way costs \$#blank(w: 18mm). The two failures cost \$#blank(w: 18mm). \ Would you buy it? Use both numbers, and name one thing that would change your mind.][#ln(2)]
+#K(5)[Your firm rents out tents. All #D.firm.computers computers are connected to one switch. In five years it failed twice, for three hours each time, and an hour without the network costs \$#D.firm.hour. A second switch costs \$#D.firm.switch, and its cable to each computer \$#D.firm.cable. (All prices are made up.) \ The second way costs \$#blank(w: 18mm). The two failures cost \$#blank(w: 18mm). \ Would you buy it? Use both numbers, and name one thing that would change your mind.][#ln(2)]
 #v(2mm)
 
 #grid(columns: (1fr, 1fr), column-gutter: 8mm, align: (left + top, left + top),
@@ -206,6 +206,6 @@
     ]
     kp([Jio a friend], [act it out, before the guess])[Eight learners stand in a ring, each with a ball of string. First everybody holds one string to you in the middle. Then everybody holds a string to everybody: count the strings before you let go. Cut one string, or step out of the middle yourself, and ask who can still pass a note on.]
     kp([Also can], [more than one right answer])[In questions 3(b), 4(b), 6 and 8 and at the doors, the marks are for the reason. In question 2, any count or comparison of the links will do. At door 5 a firm may also keep one spare switch in the cupboard.]
-    kp([Two speeds], [same flat])[*More time:* print the three plans large, and lay a coin on each thing that is closed. \ *Flying:* three tables, and every pair of tables has a path. Each block hangs on one table. What has to close before two blocks on different tables lose each other?]
+    kp([Two speeds], [same flat])[*More time:* print the three plans large, and lay a coin on each thing that is closed. \ *Flying:* three tables, and every pair of tables has a path. Each block has a path to one table. What has to close before two blocks on different tables lose each other?]
   },
   foot: kp([Sources], [for the facts])[#text(size: 8.4pt, F.map.facts.map(x => x.source).dedup().join([ #h(2pt)·#h(2pt) ]))])

@@ -63,7 +63,7 @@
         return [
           num(label + '`left`', right.left, [
             [runs(secs[name], mine, 'below').left, '`tick` does not let `left` stay below 0: read its `if`.'],
-            [runs(secs[name], mine, 'sets').left, 'A coin adds to what is left. It does not set `left` anew.'],
+            [runs(secs[name], mine, 'sets').left, 'A coin adds to what is left. It does not set `left` to a new value.'],
             [any.left, 'Read the name in front of each dot, from line 4 to ' + at(i) + '. A call changes only the ride that it names.'],
             [before.left, 'One more call is for the ' + name + ' in those lines. Read the name in front of each dot.'],
             more.length ? [runs(secs[name], mine.concat(more[0])).left, 'Stop after ' + at(i) + ': the lines below it have not run yet.'] : null,
@@ -132,7 +132,7 @@
         var atTick = calls.filter(function (c, i) { return c !== 'coin' && c > runs(secs, calls.slice(0, i)).left; })[0], where = calls.indexOf(atTick);
         return said(label + ' shows', right, [
           [two(runs(secs, calls, 'below').left, end.coins), atTick != null ? 'Line ' + (where + 2) + ' lets ' + atTick + ' seconds pass. How many are left just before it, and what does `tick` do with a `left` below 0?' : 'Read the `if` of `tick`.'],
-          [two(runs(secs, calls, 'sets').left, end.coins), 'A coin adds to what is left. It does not set `left` anew.'],
+          [two(runs(secs, calls, 'sets').left, end.coins), 'A coin adds to what is left. It does not set `left` to a new value.'],
           [two(other.left, other.coins), 'That fits the other run. Follow the lines of this one in their order.'],
           [two(end.coins * secs, end.coins), 'Each `tick` takes seconds away.'],
           [two(end.left, end.coins - 1), '`tick` does not touch `coins`. Count the calls of `insert_coin`.'],

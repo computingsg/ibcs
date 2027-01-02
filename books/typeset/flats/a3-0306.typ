@@ -94,7 +94,7 @@
   {
     sql(D.swap.lines, title: "one swap, one transaction")
     v(-1mm)
-    small[MySQL writes START TRANSACTION for line 1.]
+    small[MySQL writes START TRANSACTION for line 1. Our site does not.]
   },
   {
     set text(size: 9.4pt)
@@ -116,7 +116,7 @@
 #sec([Die die must know], [three facts])
 #grid(columns: (1.25fr, 1fr, 1.08fr), column-gutter: 4mm,
   ..(
-    ([Together, or not at all.], [What belongs together stands between #sq("BEGIN TRANSACTION", size: 8pt) and #sq("COMMIT", size: 8pt).]),
+    ([Together, or not at all.], [What belongs together stands between #sq("BEGIN TRANSACTION", size: 8pt) and #sq("COMMIT", size: 8pt). One statement alone is a transaction too.]),
     ([COMMIT is the line that counts.], [Before it, everything can be taken back. After it, it stays.]),
     ([A, C, I, D.], [All or nothing, the rules hold, nobody sees it half done, and it is never lost.]),
   ).map(((a, b)) => block(width: 100%, height: 17mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.3pt); #set par(leading: 0.52em); *#a* \ #b]))
@@ -153,7 +153,7 @@
 #land(2)
 #Q(4, parts: true)[
   The Uncle of Blk 23 gives his new gecko, copy 103, to whoever asks first. In the same minute, Auntie asks helper A, and Kakak asks helper B. A helper does two steps: *look* whether the gecko is still free and, if it is, *write* down who gets it.
-  #part("a", m: 2)[AL: helper A looks. AW: helper A writes. Nobody knows whose step comes first, so there are six possible orders. The first one stands there. Write the other five.]
+  #part("a", m: 2)[AL: helper A looks. AW: helper A writes. Nobody knows whose step comes first, so there are six possible orders. The first one is given. Write the other five.]
   #beside(cols: (auto, 1fr), gap: 5mm, grid(columns: 1, row-gutter: 1.5mm, ..range(6).map(i => order-row(i + 1, if i == 0 { D.first_order } else { (none,) * 4 }))), {
     part("b", m: 1)[Tick the orders in which the gecko is promised twice. What do they have in common? #li(1)]
     part("c", m: 1)[Now a helper who looks puts a *lock* on the row: until the COMMIT of this helper, nobody else may look at it in order to change it. Which orders are left? #li(1)]
@@ -166,7 +166,7 @@
     part("a", m: 2)[One minute after the first step, another helper needs this row. How long is the wait? \ way 1 #blank(w: 15mm) #h(1fr) way 2 #blank(w: 15mm)]
     part("b", m: 1)[In way 2 the helper looks twice. Why? #li(1)]
   })
-  #part("c", m: 1)[Twenty people ask, one after another. Locked in all: #h(1fr) way 1 #blank(w: 20mm) #h(3mm) way 2 #blank(w: 20mm)]
+  #part("c", m: 1)[Twenty people ask, one by one. Time locked in all: #h(1fr) way 1 #blank(w: 20mm) #h(3mm) way 2 #blank(w: 20mm)]
   #part("d", m: 1)[Finish the sentence: While a transaction is open, nobody #blank(w: 50mm).]
 ]
 #Q(6, parts: true)[
@@ -214,8 +214,8 @@
 #page-end()
 #land(4)
 #Q(11, parts: true)[
-  A school votes for its student council on tablets. Each student has one vote. The vote is secret, so the database notes only that somebody has voted, and counts the votes of each candidate: \
-  #D.vote.tables.map(t => box(rel(..t))).join(h(9mm))
+  A school votes for its student council on tablets. Each student has one vote. The vote is secret, so the database notes only whether somebody has voted, and counts the votes of each candidate: \
+  #D.vote.tables.map(t => box(rel(..t))).join(h(9mm)) #h(1fr) #small[#sq("has_voted") is TRUE or FALSE.]
   #part("a", m: 4)[Student 212 votes for candidate 3. Construct the transaction. #sql-lines((none,) * 6, numbers: true, gap: 6.6mm)]
   #part("b", m: 2)[After the first UPDATE the power fails. Describe what stands in the two tables when the server runs again, and what student 212 can do. #lines(2, gap: 6.6mm)]
   #part("c", m: 3)[An older program reads the number of votes, adds 1 and writes the result back. Candidate 3 has #D.vote.votes votes, and two students vote for 3 at the same moment. Explain why the table can say #(D.vote.votes + 1) afterwards. #lines(3, gap: 6.6mm)]
@@ -228,7 +228,7 @@
 
 #page-end()
 #K(3)[In an online game you give a friend your sword. That is two statements: the sword goes into your friend’s bag, and then it goes out of yours. There is no BEGIN and no COMMIT. \ The server stops after the first one. Swords now: #blank(w: 11mm) With the two the other way round: #blank(w: 11mm) \ You test it. Which number do you write down before the test, and compare with afterwards?][#li(1)]
-#K(9)[British post offices kept their books on one computer system. On 2 March 2010 it crashed while £4,000 were on the way from one till of a post office into the main one. The printer gave two receipts for £4,000. In the main till all was right, and in the other one £4,000 were missing. Over gaps in the books of this system, thousands of people had to pay, and hundreds were found guilty in court. By 15 September 2026, a law of 2024 had taken back verdicts against 620 of them. \ Which promise of ACID was broken on that day? #blank(w: 34mm) \ What could a log of every step have shown? #blank(w: 90mm) \ A number from a computer stands against the word of a person. Name a question that has to be asked first.][#li(1)]
+#K(9)[British post offices kept their books on one computer system. On 2 March 2010 it crashed while £4,000 were on the way from one till of a post office into the main one. The printer gave two receipts for £4,000. In the main till all was right, and in the other one £4,000 were missing. Because of gaps in the books of this system, thousands of people had to pay, and hundreds were found guilty in court. By 15 September 2026, a law of 2024 had taken back verdicts against 620 people in England and Wales. \ Which promise of ACID was broken on that day? #blank(w: 34mm) \ What could a log of every step have shown? #blank(w: 90mm) \ A number from a computer stands against the word of a person. Name a question that has to be asked first.][#li(1)]
 
 #grid(columns: (1fr, 78mm), column-gutter: 7mm, align: (left + top, left + top),
   {

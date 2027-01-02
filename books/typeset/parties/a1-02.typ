@@ -82,7 +82,7 @@
 ]
 
 #Q(2)[
-  A gecko creeps into the board and sits on the wire of one bar. That bar never lights again. Now a team with #D.points points sees a #D.shows. “Our #D.other is still a #D.other, so the board is fine,” says an uncle.
+  A gecko creeps into the board and sits on the wire of one bar, so that bar stays dark. Now a team with #D.points points sees a #D.shows. “Our #D.other is still a #D.other, so the board is fine,” says an uncle.
   #part("a", m: 1)[Which bar is dark? Bar #ul(10mm)]
   #part("b", m: 1)[The uncle’s #D.other proves little. In all, #count-box(w: 10mm) digits still look right: #ul(32mm)]
   #part("c", m: 2)[The gecko is out, and a helper tests the board with two bytes. In hexadecimal, #ul(11mm) finds _any_ bar that never lights, and #ul(11mm) finds _any_ bar that never goes dark.]

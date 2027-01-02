@@ -103,7 +103,7 @@
 #let pages = flat-pages[
 #opener(
   before: (("A1.1.1", [registers hold numbers, and a bus is wires side by side]),),
-  story: [The site switches bits on and off in a bit lab, in lesson A1.2.1.],
+  story: [Lesson A1.2.1 on the site has a bit lab, where you switch bits on and off.],
   side: {
     v(3.5mm)
     notice([Rules of the row], turn: -0.7deg, fill: c.tint)[
@@ -123,7 +123,7 @@
       v(1.6mm)
       grid(columns: (1fr, auto), row-gutter: 3.2mm, align: (left + bottom, right + bottom),
         [(a) Which team do these three call?], blank(w: 13mm),
-        [(b) How many helpers can show any score from 0 to 255?], blank(w: 13mm),
+        [(b) How many helpers do you need for scores from 0 to 255?], blank(w: 13mm),
         [(c) A scorer writes eight hands on the board, as short as possible. How many signs?], blank(w: 13mm))
     })])
 
@@ -225,7 +225,7 @@
   })
   #part("a", m: 2)[Fill in the table.]
   #part("b", m: 1)[Helpers needed for #D.q4.teams teams: #blank(w: 10mm) #h(3mm) For a parade of #D.q4.children children: #blank(w: 10mm)]
-  #part("c", m: 1)[One helper more makes twice as many rows. Why twice, and not just one more? #ln(1)]
+  #part("c", m: 1)[One more helper makes twice as many rows. Why twice, and not just one row more? #ln(1)]
 ]
 #Q(5, parts: true)[
   One helper has gone for a drink, so seven stand in the row. The new scorer cuts the row in fours from the *left*.
@@ -266,7 +266,7 @@
     set text(size: 9.3pt)
     let row(s) = (s, tick-box, tick-box, tick-box, tick-box)
     ruled((1fr, 16mm, 20mm, 11mm, 14mm), ([], [the court], [a computer], [both], [neither]), (
-      row([Something half-way between 0 and 1 leaves everybody in doubt.]),
+      row([People can argue whether a place is a 0 or a 1.]),
       row([One more place makes twice as many rows.]),
       row([It shows millions of new rows in a second.]),
       row([It adds with the signs A to F.])).flatten(), row-h: 5.6mm)
@@ -288,7 +288,7 @@
   An access card holds a number of four bytes. Two readers of different makes show the number of the *same* card.
   #block(width: 100%, above: 0.7em, below: 0.5em, breakable: false, grid(columns: (auto, auto), column-gutter: 1fr, reader([at the gate], ..D.q10.gate), reader([at the gym], ..D.q10.gym)))
   #part("a", m: 1)[What does the reader at the gym do differently? #ln(1)]
-  #part("b", m: 2)[In denary, nobody can see that this is one card. Why do the hexadecimal signs show it? #ln(2)]
+  #part("b", m: 2)[Why can you see in hexadecimal that this is one card, but not in denary? #ln(2)]
   #part("c", m: 1)[In binary, the number would have #blank(w: 11mm) signs. Why does the office not type it like that? #ln(1)]
 ]
 

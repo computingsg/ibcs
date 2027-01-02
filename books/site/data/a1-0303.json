@@ -300,22 +300,6 @@
        "f": [
         {
          "k": "num",
-         "l": "each short team waits less by",
-         "a": 6,
-         "u": "minutes",
-         "t": [
-          {
-           "v": 2.8,
-           "say": "That is the difference of the two averages. Take one team at a time."
-          },
-          {
-           "v": 1,
-           "say": "That is how long S needs. Who stood in front of it on the first court?"
-          }
-         ]
-        },
-        {
-         "k": "num",
          "l": "team C waits more by",
          "a": 10,
          "u": "minutes",
@@ -331,6 +315,22 @@
           {
            "v": 2.8,
            "say": "That is the difference of the two averages. Take one team at a time."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "each other team waits less by",
+         "a": 6,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 2.8,
+           "say": "That is the difference of the two averages. Take one team at a time."
+          },
+          {
+           "v": 1,
+           "say": "That is how long S needs. Who stood in front of it on the first court?"
           }
          ]
         }
@@ -1875,7 +1875,7 @@
        "f": [
         {
          "k": "num",
-         "l": "the longest of these slices that keeps the promise",
+         "l": "the longest of these slices that is short enough",
          "a": 4,
          "u": "ms",
          "t": [
@@ -1885,11 +1885,11 @@
           },
           {
            "v": 0.4,
-           "say": "That keeps the promise. Does a longer one keep it as well?"
+           "say": "That is short enough. Is a longer one short enough as well?"
           },
           {
            "v": 0.004,
-           "say": "That keeps the promise. Does a longer one keep it as well?"
+           "say": "That is short enough. Is a longer one short enough as well?"
           },
           {
            "v": 5,
@@ -2357,16 +2357,16 @@
      "m": 4,
      "mk": [
       {
-       "pt": "With the highest priority for P, and if a running process may be stopped, the page is drawn at once: P waits 0 ms, not 100."
+       "pt": "**A point in favour.** With the highest priority for P, and if a running process may be stopped, the page is drawn at once: P waits 0 ms, not 100."
       },
       {
-       "pt": "So the user sees the next page sooner than with round robin."
+       "pt": "**What the user gets from it.** The next page comes sooner than with round robin."
       },
       {
-       "pt": "But D can starve while pages are turned all the time, or while other urgent processes keep coming."
+       "pt": "**A point against.** D can starve while pages are turned all the time, or while other urgent processes keep coming. Also right: if no process may be stopped, P waits until I is done, for 150 ms."
       },
       {
-       "pt": "Ageing raises the priority of D while it waits. With ageing, priority scheduling suits this device."
+       "pt": "**A judgement that follows from your points.** For example: with ageing, which raises the priority of D while it waits, priority scheduling suits this device."
       }
      ],
      "p": "d",
@@ -2397,26 +2397,26 @@
          "t": [
           {
            "v": 12,
-           "say": "How often does the wheel still change?"
+           "say": "How often must the machine still be changed?"
           },
           {
            "v": 27,
-           "say": "That is the line as it stands. How often does the wheel change now?"
+           "say": "That is the line as it stands. How often must the machine be changed now?"
           },
           {
            "v": 18,
-           "say": "How often does the wheel still change?"
+           "say": "How often must the machine still be changed?"
           }
          ]
         }
        ]
       },
       {
-       "pt": "The first customer with a car key pays: the key is ready at minute 11, not at 7.",
+       "pt": "The first car key: it is ready at minute 11, not at 7.",
        "f": [
         {
          "k": "pick",
-         "l": "who waits longer than before",
+         "l": "ready later than before",
          "o": [
           "the first house key",
           "the last house key",
@@ -2443,7 +2443,7 @@
         },
         {
          "k": "num",
-         "l": "longer by",
+         "l": "later by",
          "a": 4,
          "u": "minutes",
          "t": [
@@ -2457,14 +2457,14 @@
           },
           {
            "v": 3,
-           "say": "That is one change of the wheel. Work out both times."
+           "say": "That is one change of the machine. Work out both times."
           }
          ]
         }
        ]
       }
      ],
-     "why": "Six keys take 12 minutes, and the wheel changes once: 12 + 3 = 15."
+     "why": "Six keys take 12 minutes, and the machine is changed once: 12 + 3 = 15."
     }
    ]
   },
@@ -2714,7 +2714,7 @@
      "m": 1,
      "mk": [
       {
-       "pt": "A timer interrupt, at the end of the time slice."
+       "pt": "A timer in the computer, when the time slice is over. This is called a timer interrupt."
       }
      ]
     }

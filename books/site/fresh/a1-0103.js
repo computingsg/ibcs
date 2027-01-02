@@ -216,7 +216,7 @@
       return {
         spec: { wristbands: n, briefing: b, raisins_a_second: [pc, pe], seconds_allowed: limit, raisins_there: food },
         stem: [
-          P('At a telematch, ' + nf(n) + ' wristbands need one stamp each, and stamping is hungry work. Four champions stamp one wristband a second each. Together they eat ' + pc + ' raisins a second.'),
+          P('At a telematch, ' + nf(n) + ' wristbands need one stamp each, and stamping makes people hungry. Four champions stamp one wristband a second each. Together they eat ' + pc + ' raisins a second.'),
           P('Eighty children are first briefed for ' + b + ' seconds. Then they do 80 wristbands in every round of 5 seconds. Together they eat ' + pe + ' raisins a second, also during the briefing.')
         ],
         parts: [

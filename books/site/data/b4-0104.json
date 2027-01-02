@@ -2177,7 +2177,8 @@
        ]
       }
      ],
-     "p": "c"
+     "p": "c",
+     "why": "The program looks at 52, 35 and 46. 35 is too short and never goes into `best`. A strip that is long enough is kept, and then only a shorter one can be better: the loop goes to the left."
     },
     {
      "say": "The call `long_enough(98)`, and what it means",
@@ -2225,7 +2226,7 @@
       }
      ],
      "p": "d",
-     "why": "The program looks at 52, 35 and 46. 35 is too short and never goes into `best`. A strip that is long enough is kept, and then only a shorter one can be better: the loop goes to the left."
+     "why": "The program looks at 52, 90 and 97. All three are too short, so nothing goes into `best`."
     }
    ],
    "tag": "the job",
@@ -3216,6 +3217,8 @@
          "a": [
           "Math.max(left,right)",
           "Math.max(right,left)",
+          "Integer.max(left,right)",
+          "Integer.max(right,left)",
           "Math.max(height(here.left),height(here.right))",
           "(left>right?left:right)",
           "(left>=right?left:right)",

@@ -61,7 +61,7 @@
 #opener(
   before: (("B2.2.3", [stacks]), ("B3.1.5", [encapsulation]), ("B3.2.3", [interfaces])),
   story: [Lesson B4.1.1 on the site has a queue of requests for a telescope.],
-  agak: [In the past, customers of provision shops (small shops for daily needs) could take goods now and pay once a month. Some shops kept count in a 555 book, a small pocket notebook. Now a program takes over.
+  agak: [In the past, customers of provision shops (small shops for daily needs) could take goods first and pay once a month. Some shops kept count in a 555 book, a small pocket notebook. Now a program takes over.
   #block(width: 100%, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 5pt, bottom: 5.4pt), {
     set text(size: 9.4pt)
     cond([YOUR GUESSES], weight: 700, size: 7.6pt, fill: c.deep, track: 0.08em); h(3mm); text(size: 8.2pt, fill: soft-ink)[Come back after the three facts.]
@@ -107,7 +107,7 @@
     let side(rows) = row-of-ticks(([the sentence], [promise], [one only]), (1fr, 12.3mm, 12.3mm), rows.map(x => (x, t, t)), h: 6mm)
     grid(columns: (76.6mm, 1fr), column-gutter: 3mm,
       side(([(a) Buying adds to the debt.], [(b) The newest entry comes last.], [(c) Only a total is stored.])),
-      side(([(d) Asking changes no debt.], [(e) A payment is a number below 0.], [(f) Paying lowers one debt only.])))
+      side(([(d) Asking changes no debt.], [(e) A payment is a number below 0.], [(f) Paying changes no other debt.])))
   })
 ]
 #Q(2, parts: true)[
@@ -194,7 +194,7 @@
   #part("a", m: 2)[Define the term abstract data type. #lines(2, gap: 6.4mm)]
   #part("b", m: 2)[State one more operation that #k("KeyCabinet") needs, and one rule that #k("lend") must keep. #lines(1, gap: 6.4mm)]
   #part("c", m: 3)[One implementation is an array with a place for each room. Another is a list of the keys that are out. Explain why the rest of the program can be written before one of them is chosen. #lines(3, gap: 6.4mm)]
-  #part("d", m: 2)[Two or three keys are out on most days. Suggest, with a reason, which one finds them faster. #lines(1, gap: 6.4mm)]
+  #part("d", m: 2)[On most days, 2 or 3 keys are out. Suggest, with a reason, which one finds them all faster. #lines(1, gap: 6.4mm)]
 ]
 
 #page-end()

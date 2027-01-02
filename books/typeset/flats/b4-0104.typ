@@ -313,7 +313,7 @@ These methods stand in the class `Tree`. It holds one reference, #k("root"), and
 #sec([Knock next door], [other points of view], note: [The same trees look different from each door. Knock on at least two doors.])
 #K(2)[
   Until now no two strips were equal. Now many strips of 50 cm come in.
-][As #k("insert") stands, does the second 50 go into the left or the right part of the first 50? #blank(w: 11mm) \ A way to keep all of them in one node: #blank(w: 76mm)]
+][With our #k("insert"), does the second 50 go into the left or the right part of the first 50? #blank(w: 11mm) \ A way to keep all of them in one node: #blank(w: 76mm)]
 #K(3)[
   Somebody has written a method that takes a key out. It passes the four tests of question 5. Find three other kinds of case. (New numbers alone do not make a new kind.)
 ][#v(-1mm)

@@ -135,7 +135,7 @@
           },
           {
            "v": 3,
-           "say": "ROM holds only what the laptop needs to start."
+           "say": "ROM is small, and you cannot load a program into it. Where does a program go when you start it?"
           },
           {
            "v": 0,
@@ -794,15 +794,15 @@
          "t": [
           {
            "v": 37.5,
-           "say": "With the overlap, a frame comes out each time the slowest step is done. Which step is that, and how long does it take?"
+           "say": "The CPU alone: a frame comes out each time the slowest step is done. Which step is that, and how long does it take?"
           },
           {
            "v": 12.5,
-           "say": "With the overlap, the next frame does not wait for the whole laptop."
+           "say": "The CPU alone: with the overlap, the next frame does not wait until all three steps are done."
           },
           {
            "v": 50,
-           "say": "That is the number of milliseconds of the slowest step. How many of them fit in 1,000 ms?"
+           "say": "The CPU alone: 50 is the number of milliseconds of the slowest step. How many such steps fit in 1,000 ms?"
           }
          ],
          "box": 1
@@ -814,19 +814,19 @@
          "t": [
           {
            "v": 60,
-           "say": "With the overlap, a frame comes out each time the slowest step is done. Which step is that, and how long does it take?"
+           "say": "With the GPU: a frame comes out each time the slowest step is done. Which step is that, and how long does it take?"
           },
           {
            "v": 66.7,
-           "say": "Compressing takes 12 + 8 ms, and that is the slowest step."
+           "say": "With the GPU: compressing takes 12 + 8 ms, and that is the slowest step."
           },
           {
            "v": 20,
-           "say": "The steps overlap here, so a frame comes out more often than one in 50 ms."
+           "say": "With the GPU: the steps overlap here, so a frame comes out more often than one in 50 ms."
           },
           {
            "v": 125,
-           "say": "The copying belongs to the same step: 12 + 8 ms."
+           "say": "With the GPU: the copying belongs to the same step, so count 12 + 8 ms."
           }
          ],
          "box": 1

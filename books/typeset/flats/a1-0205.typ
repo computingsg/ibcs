@@ -204,7 +204,7 @@
     part("c", m: 1)[While W is up, can J or F still lift S? Say why. #ln(1)])
 ]
 #Q(2, parts: true)[
-  Two helpers copy the plan of the lunch signal, and one dot lands on another line.
+  Two helpers copy the plan of the lunch signal. Their copies differ in one dot.
   #v(-0.6mm)
   #grid(columns: (95mm, 1fr), column-gutter: 9.6mm, align: left + top,
     part("a", m: 2)[Write the rule of each copy. #v(0.4mm) #grid(columns: (1fr, 1fr), column-gutter: 3mm, row-gutter: 0.4mm, logic-circuit(D.q2.at(0), u: 0.81mm), logic-circuit(D.q2.at(1), u: 0.81mm), [1: S = #blank(w: 31mm)], [2: S = #blank(w: 31mm)])],
@@ -224,7 +224,7 @@
           [X asleep, flag down], [], [the game never starts], [Y asleep, flag up], [], []), row-h: 5.7mm, others: left)
       })],
     { sleeper("X", "AND", 0); h(1mm); sleeper("Y", "NOT", 1) })
-  #part("b", m: 1)[A chip hides its sleepers. Row #bits("000") goes in, a 0 comes out. Why can one still be asleep? #ln(1)]
+  #part("b", m: 1)[In a chip, nobody sees a sleeper. Row #bits("000") gives S = 0. Why can one still be asleep? #ln(1)]
 ]
 #Q(4, parts: true)[
   #grid(columns: (1fr, 62mm), column-gutter: 9.6mm, align: (left + top, left + top), {
@@ -252,7 +252,7 @@
         set text(size: 9.4pt)
         ruled((1fr,) + (10.5mm,) * 3, ([flags, or bits], ..D.q5.sizes.map(n => [#n])), ([plan A], [#D.q5.chain], [], [], [plan B], [#D.q5.pairs], [], []), row-h: 5.4mm)
       })])
-  #part("b", m: 1)[Nobody on the court minds a few seconds. Why does the maker of a CPU choose plan B? #ln(1)]
+  #part("b", m: 1)[On the court, a few seconds do not matter. Why does the maker of a CPU choose plan B? #ln(1)]
 ]
 
 #page-end()
@@ -266,7 +266,7 @@
 ]
 #Q(7, parts: true)[
   #grid(columns: (1fr, auto), column-gutter: 8mm, align: (left + top, right + top), {
-    [The manual of an induction cooker went out with the old newspapers. Only this diagram is left. C: switched on. P: a pan is on it. T: too hot inside. H: heat. B: a beep.]
+    [The manual of an induction cooker was thrown away with the old newspapers. Only this diagram is left. C: switched on. P: a pan is on it. T: too hot inside. H: heat. B: a beep.]
     v(1mm)
     part("a", m: 1)[It heats if #blank(w: 66mm) \ #blank(w: 83mm)]
     part("b", m: 1)[It beeps if #blank(w: 66mm)]
@@ -287,7 +287,7 @@
 
 #page-end()
 #sec([Knock next door], [other points of view], note: [The same circuit looks different from each flat. Knock on at least one door.])
-#K(1)[This chip has four gates, all of them NAND. It is from the 1960s, and in 2018 you could still buy it new. An engineer needs #ex("Q = (A AND B) OR (C AND D)"), and puts a NAND in all three places.
+#K(1)[This chip has four gates, all of them NAND. It is from the 1960s, and 50 years later you could still buy it new. An engineer needs #ex("Q = (A AND B) OR (C AND D)"), and puts a NAND in all three places.
   #block(width: 100%, above: 0.5em, below: 0.3em, breakable: false, grid(columns: (auto, auto, 1fr), column-gutter: 7mm, align: horizon, chip, logic-circuit(D.door1.circuit, u: 0.86mm),
     {
       set text(size: 9.4pt)

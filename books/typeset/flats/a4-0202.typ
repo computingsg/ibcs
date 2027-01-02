@@ -87,7 +87,7 @@
 #sec([Same same but different], [the stairs], note: [Each landing keeps most things the same and changes a little more.])
 #land(1)
 #Q(1, parts: true)[
-  Here the twelve sounds are counted for two more columns. Find the best cut through each one.
+  Here the twelve sounds are counted for two more columns. Find the best cut through each one. If two cuts are equally good, write either.
   #block(above: 0.7em, below: 0.6em, grid(columns: (auto, auto), column-gutter: 8mm, counted(D.one.gap, w: 7.6mm), counted(D.one.hour, w: 7.6mm)))
   #part("a", m: 2)[The gap: “#blank(w: 14mm) or more” makes #blank(w: 14mm) mistakes.]
   #part("b", m: 2)[The hour: “#blank(w: 14mm) or more” makes #blank(w: 14mm) mistakes.]
@@ -123,8 +123,8 @@
 #page-end()
 #land(2)
 #Q(3, parts: true)[
-  A bigger box keeps #D.ask.columns numbers for each sound. Its filter scores the #D.ask.columns columns and keeps #D.ask.keeps. Then one model is built. Its wrapper adds one column in each round, as in question 2. It keeps #D.ask.keeps and stops after round #D.ask.rounds.
-  #part("a", m: 2)[How many models are built with the filter? #blank(w: 18mm) #h(3mm) And with the wrapper? #blank(w: 18mm)]
+  A bigger box keeps #D.ask.columns numbers for each sound. Its filter scores the #D.ask.columns columns and keeps #D.ask.keeps, and the box learns from these #D.ask.keeps. Its wrapper adds one column in each round, as in question 2. It keeps #D.ask.keeps and stops after round #D.ask.rounds.
+  #part("a", m: 2)[How many models are built in all? Filter: #blank(w: 18mm) #h(3mm) Wrapper: #blank(w: 18mm)]
   #part("b", m: 1)[One model takes a minute. How long does the wrapper take? #blank(w: 12mm) hours #blank(w: 12mm) minutes]
   #part("c", m: 1)[Next week you want another kind of model. Which of the two has to choose its columns again, and why? #ln(1)]
 ]
@@ -189,7 +189,7 @@
   Hungry, or something else? A babysitter wrote down four signs for twenty cries of a baby, and later whether it had been hungry. *A* the last milk was more than two hours ago · *B* it turns its head from side to side · *C* it sucks its fist · *D* it cries louder and louder. Here are the mistakes for each set of signs.
   #block(above: 0.7em, below: 0.6em, { set text(size: 9pt); table(columns: (1fr,) * D.cries.len(), align: center + horizon, inset: (x: 1pt, y: 2.6pt), stroke: (x, y) => (bottom: 0.6pt + if y == 0 { ink } else { rule-grey }, top: if y == 0 { 0.6pt + ink } else { none }), ..thead(..D.cries.map(x => x.at(0))), ..D.cries.map(x => [#x.at(1)])) })
   #part("a", m: 1)[A wrapper adds one sign in each round, as in question 2. Which signs does it keep? #rest]
-  #part("b", m: 2)[“Like that also can?” says the other babysitter, and starts with all four. In each round one sign goes: the one that is missed least, and at a tie the one that stands first. This stops when every loss would bring more mistakes. Which signs are left? Show your rounds. #ln(2)]
+  #part("b", m: 2)[“Like that also can?” says the other babysitter, and starts with all four. In each round one sign goes: the one whose loss leaves the fewest mistakes, and at a tie the one that stands first. It stops when every loss would bring more mistakes. Which signs are left? Show your rounds. #ln(2)]
   #part("c", m: 2)[Tonight somebody new looks after the baby. Which of the two sets do you give to this person, and why? Name a case in which the other set is better. #ln(2)]
 ]
 
@@ -245,7 +245,7 @@
       + Next lesson, 20 minutes: Landing 4.
     ]
     kp([Jio a friend], [before the guess])[Who in the class likes to get up early? Each pair thinks of three yes-or-no questions that do not ask for it, and puts them to ten others. Then it strikes out one question after the other. Which one could go without doing harm?]
-    kp([Also can], [more than one right answer])[Question 1(a): a cut may lie anywhere between two values. Question 10(c): either set, with a reason for it. \ *The score.* The mistakes of one cut are one way to score a column. Others are its correlation with the label, or a chi-squared test.]
+    kp([Also can], [more than one right answer])[Question 1(a): a cut may lie anywhere between two values, and two cuts are equally good. Question 10(c): either set, with a reason for it. \ *The score.* The mistakes of one cut are one way to score a column. Others are its correlation with the label, or a chi-squared test.]
     kp([Two speeds], [same flat])[*More time:* write each set of question 2 on a slip, and turn over the slips that are out. \ *Flying:* in question 10, change one number so that both ways end with the same signs.]
   },
   foot: kp([Sources], [for the facts])[#text(size: 8.4pt, F.map.facts.map(x => x.source).dedup().map(tx).join([ #h(2pt)·#h(2pt) ]))])

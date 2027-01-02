@@ -222,7 +222,7 @@ An arrow goes from a thing to the team that *has* it, and a dashed arrow from a 
       place(bottom + left, [kind of wait: #box(width: 1fr, height: 5mm, baseline: 22%, stroke: (bottom: 0.7pt + ink))])
     }))))
   #part("a", m: 2)[Draw the arrows, and name the kind of wait on each day: _contention_, _starvation_ or _deadlock_.]
-  #part("b", m: 2)[Compare Tuesday with Wednesday: how do the *other* programs get on? #ln(2)]
+  #part("b", m: 2)[Compare Tuesday with Wednesday: what happens to the *other* programs? #ln(2)]
 ]
 
 #page-end()
@@ -252,7 +252,7 @@ An arrow goes from a thing to the team that *has* it, and a dashed arrow from a 
     [#set text(size: 9.2pt); #set par(leading: 0.5em); #caption[plan B] *T* tape and scissors \ *P* paint \ #box(width: 1.9mm, align(center, text(size: 14pt, weight: 700, baseline: 0.5pt, sym.dot.c))) waits]))
   #part("a", m: 2)[Fill in plan B. Put a dot for each minute in which a team waits.]
   #part("b", m: 1)[All four banners are ready after #blank(w: 11mm) minutes in plan B, and after #blank(w: 11mm) minutes in plan A.]
-  #part("c", m: 1)[In a computer, the paint is a wait for the storage or the network. What does the processor do in that time in plan A, and what does it do in plan B? #ln(1)]
+  #part("c", m: 1)[In a computer, painting stands for a wait for the storage or the network. What does the processor do in that time in plan A, and what does it do in plan B? #ln(1)]
 ]
 #let card(n, body) = block(width: 100%, height: 34.5mm, fill: white, stroke: 0.9pt + ink, radius: 2pt, inset: (x: 5.5pt, top: 5pt, bottom: 4.5pt), {
   set text(size: 9.1pt)
@@ -359,7 +359,7 @@ An arrow goes from a thing to the team that *has* it, and a dashed arrow from a 
   A library has an all-in-one printer, with one scanner and one printing unit. Its small operating system runs several processes at once. To copy a book, a process takes the scanner first and then the printing unit, and keeps both until the last page is done. To check the colours, another process takes the printing unit first, prints a test page, and then takes the scanner to look at it.
   #part("a", m: 2)[Outline what is meant by multitasking in this device. #lines(2, gap: 6.6mm)]
   #part("b", m: 3)[Explain how these two processes can end in a deadlock. #lines(3, gap: 6.6mm)]
-  #part("c", m: 4)[*Mend 1:* every process takes the printing unit first. *Mend 2:* the operating system ends a process that has waited for five minutes, and starts it again. Evaluate the two mends. #lines(5, gap: 6.6mm)]
+  #part("c", m: 4)[*Solution 1:* every process takes the printing unit first. *Solution 2:* the operating system ends a process that has waited for five minutes, and starts it again. Evaluate the two solutions. #lines(5, gap: 6.6mm)]
 ]
 
 #sec([Jio a friend], [set your own question])
@@ -388,8 +388,8 @@ Draw four programs and four files, and hide a ring of three among the arrows. A 
     set text(size: 9.6pt)
     list(
       [Say what each process *has* and what it *waits for*.],
-      [Name the condition that a mend breaks.],
-      [“Evaluate” asks for what a mend costs as well.])
+      [Name the condition that a solution breaks.],
+      [“Evaluate” also asks what a solution costs.])
     v(2.5mm)
     notice([Relak one corner], turn: -0.8deg, fill: c.tint)[
       On the door of the store: “No tape left. To order more, please tape this form to the door.”
