@@ -5,10 +5,10 @@ Plans and sample pages for a workbook series that goes with this site. The worki
 estate, a flat in a block or a place in the playground, and a learner practises it by changing one thing at a
 time and by looking at it from other people's points of view.
 
-**What exists today:** a blueprint of all 112 units, the design of the pages, the booklets of Blk 1, of Level 1 of
-Blk 2, of the playground, of Blk 5 and of Levels 1 and 2 of Blk 6 with the problem sets of each, one typeset sample,
-and the pages on the site that mark them all. That is 59 units and 13 problem sets. Every one of these units
-has fresh questions on the site as well, and Level 4 of Blk 5 has two labs.
+**What exists today:** a blueprint of all 112 units, the design of the pages, the booklets of Blk 1, of Levels 1 to 3 of
+Blk 2, of the playground, of Blk 5 and of Blk 6 with the problem sets of each, one typeset sample, and the pages on the
+site that mark them all. That is 73 units and 16 problem sets. Every one of these units has fresh questions on the site
+as well, and Level 4 of Blk 5 has two labs.
 
 **Blk 1: Computer fundamentals (A1)**
 
@@ -40,7 +40,17 @@ has fresh questions on the site as well, and Level 4 of Blk 5 has two labs.
   the work of switches, routers and firewalls. `code/club.py` holds the players, each game is a small model beside it
   (such as `six_helpers.py`), and the numbers on the pages come from running it. `typeset/network.typ` draws the maps,
   the ladders of messages and the wrappers from data, and `site/network.js` draws them from the same data on the site.
-- [Level 5: Problems](booklets/same-same-but-different-blk-2-level-5.pdf): 5 pages. One problem set, for Level 1.
+- [Level 2: Architecture](booklets/same-same-but-different-blk-2-level-2.pdf): 28 pages. Four units: A2.2.1 topologies and
+  A2.2.3 client-server and peer-to-peer in four pages each, A2.2.2 servers (HL) and A2.2.4 network segmentation in six.
+  The game goes on: three plans for the walks between eight blocks, a helper who asks once and keeps the answer on a
+  slip, a sheet of clues that is copied by hand, and a wall of letterboxes with numbers of six bits. Each of them is a
+  model in `code/` (`three_plans.py`, `servers.py`, `hand_it_on.py` and `first_bits.py`).
+- [Level 3: Transmission](booklets/same-same-but-different-blk-2-level-3.pdf): 30 pages. Four units: A2.3.1 IP addresses, A2.3.3
+  packet switching and A2.3.4 static and dynamic routing (HL) in six pages each, A2.3.2 transmission media in four. One
+  postbox for 31 players stands for network address translation, a long letter on seven cards for packets, and the lists
+  of six tables in six estates for the tables of routers (`one_postbox.py`, `long_letter.py` and `six_tables.py`).
+- [Level 5: Problems](booklets/same-same-but-different-blk-2-level-5.pdf): 11 pages. Three problem sets, one each for Levels 1, 2
+  and 3.
 
 **The playground: Computational thinking (B1)**
 
@@ -77,8 +87,14 @@ has fresh questions on the site as well, and Level 4 of Blk 5 has two labs.
   design patterns in eight pages each, B3.2.2 polymorphism, B3.2.3 abstract classes and B3.2.4 composition and
   aggregation in six each. The pages print each class in Python, and in Java the lines that differ.
   `code/b3_02_classes.py` holds all of them in both languages, and the answers come from running them.
-- [Level 4: Problems](booklets/same-same-but-different-blk-6-level-4.pdf): 8 pages. Two problem sets, one for Level 1 and one for Level 2
-  (HL).
+- [Level 3: Abstract data types](booklets/same-same-but-different-blk-6-level-3.pdf): 50 pages, all HL. Six units: B4.1.1 what makes an
+  ADT in four pages, B4.1.2 evaluating linked lists and B4.1.5 sets in six each, B4.1.3 singly, doubly and circular
+  linked lists, B4.1.4 binary search trees and B4.1.6 hash tables in eight each. The pages print the code in Python and
+  in Java. Lists, trees, hash tables and sets are drawn from data, in the book (`typeset/lists.typ`, `trees.typ`,
+  `slots.typ` and `circles.typ`) and on the site (`site/adt.js`). `code/tree_model.py` and `code/slots_model.py` build the
+  trees and the hash tables of the pages a second time, without the printed code.
+- [Level 4: Problems](booklets/same-same-but-different-blk-6-level-4.pdf): 11 pages. Three problem sets: one for Level 1, and for HL one
+  each for Levels 2 and 3.
 
 **Sample**
 
@@ -143,7 +159,7 @@ for an SL build. Run `node books/tools/check.js` to see the table for each topic
 | `blueprint/parties/` | The plan of a problem set, the mixed review of a level: which units each question draws on, its form, its marks for SL and for HL, and the wrong ideas that come back |
 | `blueprint/settings.json` | The register of settings, so that no case from another computing.sg course is used again |
 | `code/` | The listings that the pages print, in Python and Java, the model of the doorbell in A1.3.4, and one script for each unit that runs them (`run_java.py` runs the Java beside the Python) |
-| `typeset/` | The page design (`theme.typ`), the builder that makes a unit's fixed parts from its plan (`flat.typ`), the drawing of a flowchart from a chart written as data (`flowchart.typ`, checked and walked by `code/flowchart_model.py`), the drawings of networks, of ladders of messages, of wrappers and of bits (`network.typ`), the pages that the booklets share (`front.typ`: the cover, the page of a block, the guide to the estate, the page on how it was made; `blocks.typ` has the words on the page of each block), one file for each unit that is written (`flats/`) and for each problem set (`parties/`), one file for each booklet (such as `blk-5-level-4.typ`, `blk-5-level-6.typ` and `playground.typ`), the sample (`sample.typ`), the art, and the generated data in `gen/` |
+| `typeset/` | The page design (`theme.typ`), the builder that makes a unit's fixed parts from its plan (`flat.typ`), the drawing of a flowchart from a chart written as data (`flowchart.typ`, checked and walked by `code/flowchart_model.py`), the drawings of networks, of ladders of messages, of wrappers and of bits (`network.typ`), the drawings of lists, trees, hash tables and sets (`lists.typ`, `trees.typ`, `slots.typ` and `circles.typ`), the pages that the booklets share (`front.typ`: the cover, the page of a block, the guide to the estate, the page on how it was made; `blocks.typ` has the words on the page of each block), one file for each unit that is written (`flats/`) and for each problem set (`parties/`), one file for each booklet (such as `blk-5-level-4.typ`, `blk-5-level-6.typ` and `playground.typ`), the sample (`sample.typ`), the art, and the generated data in `gen/` |
 | `tools/` | `build.sh` builds everything, `check.js` checks the blueprint, `check-pages.js` checks the made pages against the plans, `check-site.js` checks the site's marking data against the plans and its fresh questions against the printed code, `printed.py` and `fresh_answers.py` run the printed Python again for that check, `test-site.js` tests the site's pages in a browser, `add-settings.py` copies a plan's settings into the register, `make-qr.py` writes the QR codes, `get-fonts.sh` downloads the fonts, `make-web-fonts.py` cuts the fonts down for the site, `editions.py` puts back a PDF whose pages did not change and dates the others, `check-links.py` follows the links between the PDFs and the site |
 | `site/` | The pages on the site: `book.js` draws and marks a unit or a problem set, `places.js` knows where each one stands and reads what a learner types into the box, `book.css` is the look of the book on a screen, `sims.js` follows the printed code step by step, `chart.js` walks a flowchart written as data and draws it, `network.js` draws networks and messages from the data of the book, `adt.js` lists, trees, hash tables and sets, `fresh.js` and the scripts in `fresh/` make the fresh questions, `labs.js` holds the labs, `data/` has one file of marking data for each open unit and problem set, and `fonts/` has the web fonts. [site/README.md](site/README.md) describes the data |
 | `booklets/` | The built booklets: one for each level that is complete, one for the problem sets of a block, and one for the playground |

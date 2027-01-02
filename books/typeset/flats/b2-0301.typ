@@ -246,7 +246,7 @@ The machine's program keeps four numbers. Lines 1 to 3 run once, when the machin
   })
 
 #v(1fr)
-#next-door-line[Next door: gold, silver or bronze?]
+#next-door-line[Gold, silver or bronze?]
 ]
 
 #let key = keyplan(

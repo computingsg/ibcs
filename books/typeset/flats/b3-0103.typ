@@ -320,7 +320,7 @@ Write four statements for a friend to trace, as in question 1. One may set `Chai
 - Two meanings of static: a member that belongs to its class, and a data structure that keeps its size.
 
 #v(1fr)
-#next-door-line[Next door: a class of your own, from its first line.]
+#next-door-line[A class of your own, from its first line.]
 ]
 
 #let key = keyplan(

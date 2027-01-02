@@ -1,0 +1,1387 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A2.2.3",
+ "door": "A2-0203",
+ "block": "A2",
+ "floor": 2,
+ "flat": 3,
+ "title": "Client-server vs peer-to-peer",
+ "level": "SL and HL",
+ "pages": 4,
+ "at": [
+  14,
+  17
+ ],
+ "goals": [
+  "say how the time grows with the number of takers in each way",
+  "say what a mistake costs in each way",
+  "choose the way for a service, from what its data are like",
+  "say what a server still does in a peer-to-peer service"
+ ],
+ "can": [
+  "say how the time grows",
+  "say what a mistake costs",
+  "choose a way, with a reason",
+  "say what the server still does"
+ ],
+ "marks": {
+  "stairs": 28,
+  "doors": 6,
+  "letters": 3,
+  "flat": 37
+ },
+ "next": "A2.2.4",
+ "agak": [
+  {
+   "say": "Only the organizer writes",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: minutes",
+       "a": 62,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "31 copies, one after the other: 31 × 2 = 62."
+  },
+  {
+   "say": "Everybody who has a sheet writes",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: minutes",
+       "a": 10,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "The number of sheets doubles in each round: 2, 4, 8, 16, 32. Five rounds of two minutes."
+  }
+ ],
+ "turn": [
+  {
+   "say": "After 12 minutes",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "sheets in the first way",
+       "a": 7,
+       "t": [
+        {
+         "v": 6,
+         "say": "The first way: that is after 10 minutes. There is time for one more round."
+        },
+        {
+         "v": 12,
+         "say": "The first way: one copy takes two minutes."
+        },
+        {
+         "v": 13,
+         "say": "The first way: one copy takes two minutes."
+        },
+        {
+         "v": 8,
+         "say": "The first way: count the copies, and the sheet of the start."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "sheets in the second way",
+       "a": 64,
+       "t": [
+        {
+         "v": 32,
+         "say": "The second way: that is after 10 minutes. There is time for one more round."
+        },
+        {
+         "v": 33,
+         "say": "The second way: how many people write in the last round?"
+        },
+        {
+         "v": 34,
+         "say": "The second way: how many people write in the last round?"
+        },
+        {
+         "v": 48,
+         "say": "The second way: how many people write in the last round?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "In the sixth round the first way adds one sheet, and the second adds as many as there are."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Predict",
+   "marks": 3,
+   "page": 15,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Minutes until there are so many sheets",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "one writer: 16 sheets",
+         "a": 30,
+         "t": [
+          {
+           "v": 32,
+           "say": "One writer, 16 sheets: one sheet is there at the start. How many are copies?"
+          },
+          {
+           "v": 15,
+           "say": "One writer, 16 sheets: that is the number of copies. One takes two minutes."
+          },
+          {
+           "v": 16,
+           "say": "One writer, 16 sheets: one copy takes two minutes."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "one writer: 100 sheets",
+         "a": 198,
+         "t": [
+          {
+           "v": 200,
+           "say": "One writer, 100 sheets: one sheet is there at the start. How many are copies?"
+          },
+          {
+           "v": 99,
+           "say": "One writer, 100 sheets: that is the number of copies. One takes two minutes."
+          },
+          {
+           "v": 100,
+           "say": "One writer, 100 sheets: one copy takes two minutes."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "one writer: 1,000 sheets",
+         "a": 1998,
+         "t": [
+          {
+           "v": 2000,
+           "say": "One writer, 1,000 sheets: one sheet is there at the start. How many are copies?"
+          },
+          {
+           "v": 999,
+           "say": "One writer, 1,000 sheets: that is the number of copies. One takes two minutes."
+          },
+          {
+           "v": 1000,
+           "say": "One writer, 1,000 sheets: one copy takes two minutes."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "all write: 16 sheets",
+         "a": 8,
+         "t": [
+          {
+           "v": 4,
+           "say": "All write, 16 sheets: that is the number of rounds. One takes two minutes."
+          },
+          {
+           "v": 10,
+           "say": "All write, 16 sheets: look at the worked example. In which line are there 16?"
+          },
+          {
+           "v": 30,
+           "say": "All write, 16 sheets: here everybody who has a sheet writes."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "all write: 100 sheets",
+         "a": 14,
+         "t": [
+          {
+           "v": 7,
+           "say": "All write, 100 sheets: that is the number of rounds. One takes two minutes."
+          },
+          {
+           "v": 12,
+           "say": "All write, 100 sheets: after 12 minutes there are 64."
+          },
+          {
+           "v": 16,
+           "say": "All write, 100 sheets: one round fewer may be enough."
+          },
+          {
+           "v": 6,
+           "say": "All write, 100 sheets: how many sheets are there after six rounds?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "all write: 1,000 sheets",
+         "a": 20,
+         "t": [
+          {
+           "v": 10,
+           "say": "All write, 1,000 sheets: that is the number of rounds. One takes two minutes."
+          },
+          {
+           "v": 18,
+           "say": "All write, 1,000 sheets: after nine rounds there are 512."
+          },
+          {
+           "v": 22,
+           "say": "All write, 1,000 sheets: one round fewer may be enough."
+          },
+          {
+           "v": 140,
+           "say": "All write, 1,000 sheets: go on doubling from your number for 100."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "One writer: one copy less than the sheets, times 2. All write: double until there are enough, and count the rounds.",
+     "rule": "One mark for each row, with all three numbers right."
+    },
+    {
+     "say": "From 100 to 1,000 sheets",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "one writer needs, roughly",
+         "o": [
+          "6 minutes longer",
+          "as long as before",
+          "ten times as long",
+          "twice as long"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "One writer: compare your numbers for 100 and for 1,000."
+          },
+          {
+           "v": 1,
+           "say": "One writer: compare your numbers for 100 and for 1,000."
+          },
+          {
+           "v": 3,
+           "say": "One writer: compare your numbers for 100 and for 1,000."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "all together need, roughly",
+         "o": [
+          "6 minutes longer",
+          "as long as before",
+          "ten times as long",
+          "twice as long"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "All together: compare your numbers for 100 and for 1,000."
+          },
+          {
+           "v": 3,
+           "say": "All together: the sheets double in each round. Does the time?"
+          },
+          {
+           "v": 2,
+           "say": "All together: compare your numbers for 100 and for 1,000."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Ten times as many sheets are only three or four doublings, and each costs two minutes."
+    }
+   ],
+   "tag": "how many must have it",
+   "keeps": "two minutes for each copy"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 15,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Sheets that say 16",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after round 2",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Round 2: how many copies did the slip spoil?"
+          },
+          {
+           "v": 0,
+           "say": "Round 2: in this round somebody slips."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after round 3",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Round 3: the owner of the wrong sheet writes too."
+          },
+          {
+           "v": 3,
+           "say": "Round 3: how many people copy from a wrong sheet?"
+          },
+          {
+           "v": 4,
+           "say": "Round 3: how many people copy from a wrong sheet?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after round 4",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "Round 4: every wrong sheet is copied once more."
+          },
+          {
+           "v": 3,
+           "say": "Round 4: how many people copy from a wrong sheet now?"
+          },
+          {
+           "v": 6,
+           "say": "Round 4: how many people copy from a wrong sheet now?"
+          },
+          {
+           "v": 8,
+           "say": "Round 4: that is too many for one round."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "after round 5",
+         "a": 8,
+         "t": [
+          {
+           "v": 4,
+           "say": "Round 5: every wrong sheet is copied once more."
+          },
+          {
+           "v": 5,
+           "say": "Round 5: how many people copy from a wrong sheet now?"
+          },
+          {
+           "v": 16,
+           "say": "Round 5: that is too many for one round."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "network",
+       "items": [
+        {
+         "p": "rounds",
+         "rounds": 5,
+         "every": 2,
+         "labels": "after round {n}",
+         "legend": [
+          "before",
+          "new"
+         ],
+         "per": 8,
+         "wrong": [
+          [
+           2,
+           1
+          ]
+         ],
+         "cap": "A sheet with a cross says 16"
+        }
+       ]
+      }
+     ],
+     "why": "A wrong sheet is copied like any other, so their number doubles in each round."
+    },
+    {
+     "say": "How many of the other 30 must show their sheets",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Only the organizer.** The organizer copies from the first sheet each time, and that one is right. So the slip is on this one copy only.",
+       "f": [
+        {
+         "k": "num",
+         "l": "only the organizer writes: players",
+         "a": 0,
+         "t": [
+          {
+           "v": 30,
+           "say": "Only the organizer: from which sheet does the organizer copy each time?"
+          },
+          {
+           "v": 1,
+           "say": "Only the organizer: the player who found it has been counted already."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Everybody.** The wrong sheet was copied on, and nobody knows by whom. “Until the other wrong ones are found” is right too, if you say that it may need all 30.",
+       "f": [
+        {
+         "k": "num",
+         "l": "everybody writes: players",
+         "a": 30,
+         "t": [
+          {
+           "v": 7,
+           "say": "Everybody: that many others have a wrong sheet. Who are they?"
+          },
+          {
+           "v": 8,
+           "say": "Everybody: that is how many wrong sheets there are. Who has them?"
+          },
+          {
+           "v": 31,
+           "say": "Everybody: the player who found it is not one of the others."
+          },
+          {
+           "v": 32,
+           "say": "Everybody: the player who found it is not one of the others, and the first sheet is right."
+          },
+          {
+           "v": 0,
+           "say": "Everybody: did only one player get a wrong sheet?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "One giver can make a mistake that stays small. Many givers hand a mistake on."
+    }
+   ],
+   "tag": "one copy with a mistake in it",
+   "keeps": "32 sheets, five rounds",
+   "bug": true
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 15,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The organizer writes every strip",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "minutes",
+         "a": 8,
+         "t": [
+          {
+           "v": 2,
+           "say": "That is enough for one player."
+          },
+          {
+           "v": 16,
+           "say": "That is the number of strips. How long does one take?"
+          },
+          {
+           "v": 4,
+           "say": "How many strips must be written for four players?"
+          },
+          {
+           "v": 32,
+           "say": "One strip takes half a minute, not two."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "4 players × 4 strips = 16 strips of half a minute.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "One strip each, and then they swap. Type a half as .5",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "minutes in all",
+         "a": 3.5,
+         "t": [
+          {
+           "v": 1.5,
+           "say": "That is the second part. What does the organizer do before it?"
+          },
+          {
+           "v": 2,
+           "say": "That is the first part. What do the players still lack?"
+          },
+          {
+           "v": 4,
+           "say": "Each player has one strip already. How many are still missing?"
+          },
+          {
+           "v": 2.5,
+           "say": "How many strips does each player still need, and how many come in half a minute?"
+          },
+          {
+           "v": 3,
+           "say": "How many strips does each player still need, and how many come in half a minute?"
+          },
+          {
+           "v": 7,
+           "say": "That is the number of half minutes."
+          },
+          {
+           "v": 8,
+           "say": "All four players copy at the same time."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "4 strips by the organizer take 2 minutes. Each player still needs 3 strips, one in each half minute: 1½ minutes more.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Player 3 goes home",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the others miss",
+         "o": [
+          "nothing",
+          "strip 1",
+          "strip 2",
+          "strip 3",
+          "strip 4"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Only one player had each strip. Look at the picture: which one is gone with player 3?"
+          },
+          {
+           "v": 1,
+           "say": "Only one player had each strip. Look at the picture: which one is gone with player 3?"
+          },
+          {
+           "v": 2,
+           "say": "Only one player had each strip. Look at the picture: which one is gone with player 3?"
+          },
+          {
+           "v": 4,
+           "say": "Only one player had each strip. Look at the picture: which one is gone with player 3?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "who can help",
+         "o": [
+          "any of the other three",
+          "nobody",
+          "the organizer"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Who can help: has one of them ever had that strip?"
+          },
+          {
+           "v": 1,
+           "say": "Who can help: who had the whole sheet at the start?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Until every part is there twice, the first giver must stay.",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "it is handed on in parts",
+   "keeps": "two minutes for a whole sheet"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Translate",
+   "marks": 2,
+   "page": 15,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The club, and a network",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "1: a copy of a copy is as good as the first",
+         "o": [
+          "both",
+          "only the club",
+          "only a network",
+          "neither"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 1: look at question 2. Is that so in the club?"
+          },
+          {
+           "v": 1,
+           "say": "Row 1: look at question 2. Is that so in the club?"
+          },
+          {
+           "v": 3,
+           "say": "Row 1: does a file get worse when a computer copies it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "2: when somebody leaves, there is one less giver",
+         "o": [
+          "both",
+          "only the club",
+          "only a network",
+          "neither"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 2: somebody switches off a computer that gives a file to others. What changes?"
+          },
+          {
+           "v": 2,
+           "say": "Row 2: think of player 3 in the last question."
+          },
+          {
+           "v": 3,
+           "say": "Row 2: think of player 3 in the last question."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "3: whoever gives can serve only one at a time",
+         "o": [
+          "both",
+          "only the club",
+          "only a network",
+          "neither"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 3: how many people can open the same web page in the same second?"
+          },
+          {
+           "v": 2,
+           "say": "Row 3: how many copies can one pen write at a time?"
+          },
+          {
+           "v": 3,
+           "say": "Row 3: how many copies can one pen write at a time?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A hand slips, and a computer copies every bit and checks it. One pen writes one copy at a time, and a server shares its line among many.",
+     "rule": "One mark for rows 1 and 2, and one for row 3.",
+     "can": [
+      0,
+      1
+     ]
+    }
+   ],
+   "tag": "from the game to the network",
+   "keeps": "who gives to whom"
+  },
+  {
+   "q": 5,
+   "land": 3,
+   "form": "Compare",
+   "marks": 4,
+   "page": 16,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "From the maker’s server",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "over the line",
+         "a": 120,
+         "u": "GB",
+         "t": [
+          {
+           "v": 120000,
+           "say": "That is right in MB. 1 GB is 1,000 MB."
+          },
+          {
+           "v": 0.6,
+           "say": "That is for one computer. How many are there?"
+          },
+          {
+           "v": 600,
+           "say": "That is for one computer, and in MB."
+          },
+          {
+           "v": 12,
+           "say": "Check the zeros: 200 × 600."
+          },
+          {
+           "v": 960,
+           "say": "The question asks for gigabytes here, not for gigabits."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "at least",
+         "a": 32,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 1920,
+           "say": "That is seconds."
+          },
+          {
+           "v": 4,
+           "say": "The line carries megabits, and the update is in megabytes."
+          },
+          {
+           "v": 240,
+           "say": "That is seconds, and the line carries megabits."
+          },
+          {
+           "v": 0.5,
+           "say": "Divide the megabits by the speed of the line, not the speed by the megabits."
+          },
+          {
+           "v": 19.2,
+           "say": "A minute has 60 seconds, not 100."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "200 × 600 MB = 120,000 MB = 120 GB. That is 960,000 megabits. At 500 a second they take 1,920 seconds."
+    },
+    {
+     "say": "From each other",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "over the line",
+         "a": 0.6,
+         "u": "GB",
+         "t": [
+          {
+           "v": 600,
+           "say": "That is right in MB. 1 GB is 1,000 MB."
+          },
+          {
+           "v": 120,
+           "say": "How many of the computers still use the line?"
+          },
+          {
+           "v": 0,
+           "say": "Where does the first computer get it from?"
+          },
+          {
+           "v": 119.4,
+           "say": "That is what the line is spared."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The update comes over the line once."
+    },
+    {
+     "say": "Who has more to do",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The computers inside the house and the cables to them: now each computer also gives the update to others. “The network inside the house” is right too with this reason. The mark needs the place and the reason."
+      }
+     ],
+     "p": "c",
+     "why": "The bytes do not go away. They take another way."
+    }
+   ],
+   "tag": "where the copies come from",
+   "keeps": "200 computers, one update"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 16,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Without a server?",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**Sheets of music.** Every copy stays the same, so it does not matter who gives it.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "sheets of music",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Sheets of music: when could two copies of the same sheet differ?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Who has voted.** Somebody could vote here, and again at the next place before its copy has heard of it.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "who has voted",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Who has voted: somebody votes, and goes straight to the next polling place. What does its copy say?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The single track.** Two drivers could both read that the track is free.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "which train may enter",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The single track: two trains come from both ends in the same minute. What does each copy say?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Supper places.** A place that turns up some minutes later does no harm. If you say that a place may have closed: that is right too, and it costs one walk.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "supper places",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Supper places: what goes wrong if you see a new place ten minutes later?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Ask what happens when two copies differ for a minute. If that does harm, one place must decide.",
+     "rule": "One mark for each row: the tick, with a reason that fits it."
+    }
+   ],
+   "tag": "the data",
+   "keeps": "many users, and no server"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 16,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Before the call",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It does not know the address that the friend’s phone has now. The server does, because both phones are in touch with it. Also right: the server wakes the other phone and brings the two together."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Behind a firewall",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Over a server that both phones call. It passes the voice on. Also right: each phone asks that server for the voice, so its firewall lets the answer in."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "What the firm saves",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The voice does not go over its own servers, so it pays for fewer servers and for less line."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "what the server still does",
+   "keeps": "two peers that talk"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 6,
+   "page": 16,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Two points, and both sides of each",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**Reliability, one server.** If it is down, nobody gets a film."
+      },
+      {
+       "pt": "**Reliability, from laptop to laptop.** There is no single place that can fail. But a film can be had only while a laptop that has it is on."
+      },
+      {
+       "pt": "**Up to date, one server.** There is one copy to change, and everybody sees the new rule at the next look."
+      },
+      {
+       "pt": "**Up to date, from laptop to laptop.** Old films go on being handed round, and nobody knows who still has one."
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for each side of a point. “One server is safer” alone earns nothing: say what happens.",
+     "can": [
+      1,
+      2
+     ]
+    },
+    {
+     "say": "One of the two ways",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**One server**, because some rules change: everybody must teach the newest one."
+      },
+      {
+       "pt": "A second reason from the text. 25 laptops in five countries are seldom all on at the same time. Or: 25 × 3 GB = 75 GB a week is little for one server."
+      }
+     ],
+     "p": "b",
+     "rule": "From laptop to laptop can earn both marks too, with two reasons from the text. For example: the films are large, and a trainer next door may have them already. It must then say how the old films are kept out.",
+     "can": [
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 6,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 17,
+   "parts": [
+    {
+     "say": "Calls that break up",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**What goes on.** The laptop now gives parts of the program to other people’s computers."
+      },
+      {
+       "pt": "**Why the calls suffer.** That fills the way out to the internet, which the video calls need too."
+      },
+      {
+       "pt": "**What to do.** Close the program when there is a call, or switch off the giving in its settings, or set a limit for it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 17,
+   "parts": [
+    {
+     "say": "Pieces from strangers",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**What you need.** The list with the right number of each piece, from the makers of the film or their own page."
+      },
+      {
+       "pt": "**How to use it.** Work out the number of each piece that comes, and compare it with the list."
+      },
+      {
+       "pt": "**A wrong piece.** Throw it away, and take the same piece from somebody else."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "Peer-to-peer is always faster.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "With few takers, or when few peers give, one strong server is quicker. Peers pay off when there are many takers."
+    }
+   ]
+  },
+  {
+   "say": "A peer-to-peer service has no server at all.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The pieces or the voice go from peer to peer. But a server often helps the peers to find each other."
+    }
+   ]
+  },
+  {
+   "say": "Peer-to-peer is only for stolen films.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It is a way to hand something on. Updates, free films and calls use it too. What matters is what is shared."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.2.4",
+   "label": "Blk 5 #02-04 · Queues",
+   "marks": 2,
+   "page": 17,
+   "parts": [
+    {
+     "say": "Twenty players in a queue",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the last one has it after",
+         "a": 40,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 38,
+           "say": "That is when the last one’s turn begins."
+          },
+          {
+           "v": 20,
+           "say": "That is the number of players. Each copy takes 2 minutes."
+          },
+          {
+           "v": 42,
+           "say": "How many copies are written?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the average wait for a turn",
+         "a": 19,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 20,
+           "say": "The first one does not wait at all."
+          },
+          {
+           "v": 21,
+           "say": "The wait ends when the writing begins, and the first one does not wait at all."
+          },
+          {
+           "v": 380,
+           "say": "That is the wait of all 20 together."
+          },
+          {
+           "v": 40,
+           "say": "That is when all of them are done."
+          },
+          {
+           "v": 38,
+           "say": "That is the wait of the last one."
+          },
+          {
+           "v": 10,
+           "say": "Add up all 20 waits, and share them out."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The first waits 0 minutes, the second 2, and so on up to 38 for the last. The average is 19."
+    }
+   ]
+  },
+  {
+   "from": "A2.2.1",
+   "label": "#02-01 · Topologies",
+   "marks": 1,
+   "page": 17,
+   "parts": [
+    {
+     "say": "Lines between computers that talk",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "with one server",
+         "o": [
+          "a hybrid",
+          "a mesh",
+          "a star"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "One server: where do all the lines end?"
+          },
+          {
+           "v": 1,
+           "say": "One server: do two clients talk to each other?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "with many peers",
+         "o": [
+          "a hybrid",
+          "a mesh",
+          "a star"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Many peers: who talks to whom? Draw five of them."
+          },
+          {
+           "v": 2,
+           "say": "Many peers: is there one place where all the lines end?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The lines show who talks to whom. The cables may run in another way."
+    }
+   ]
+  }
+ ]
+}

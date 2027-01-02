@@ -384,7 +384,7 @@ Invent five teams and the minutes that they need. A friend looks for the order w
   })
 
 #v(1fr)
-#next-door-line[Next door: keep looking, or wait for the bell?]
+#next-door-line[Keep looking, or wait for the bell?]
 ]
 
 #let key = keyplan(

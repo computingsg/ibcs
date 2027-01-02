@@ -5,7 +5,7 @@
 `places.js` knows where each of them stands in the estate (`P.address('A1.3.4')` is `Blk 1 #03-04`), what it is called,
 and what a learner means who types a code or an address (`P.find('1-0304')` is `{ go: 'A1.3.4' }`).
 `book.css` is the look of the book on a screen. `sims.js` follows the printed sorts, searches and recursive
-functions step by step, and loads the trolley of B1.1.2 by the steps on its page, `chart.js` walks a flowchart and draws it, `uml.js` draws the class boxes of Blk 6 and reads a typed line of one, `gates.js` draws circuits, truth tables and Karnaugh maps and judges a typed expression of logic, `network.js` draws maps of networks, ladders of messages, labels inside labels, bits with a prefix, the letterboxes of a block, strips of minutes, rounds, the front of a switch and a medium with its signals, and judges a typed address of a network and the letterboxes that a learner chooses, `adt.js` draws linked lists, arrays, trees, hash tables and sets as circles, `fresh.js` makes the fresh questions, and `labs.js` holds the labs. Nothing here is
+functions step by step, and loads the trolley of B1.1.2 by the steps on its page, `chart.js` walks a flowchart and draws it, `uml.js` draws the class boxes of Blk 6 and reads a typed line of one, `gates.js` draws circuits, truth tables and Karnaugh maps and judges a typed expression of logic, `network.js` draws maps of networks, ladders of messages, labels inside labels, bits with a prefix, the letterboxes of a block, strips of minutes, rounds, the front of a switch, checks in a row and a medium with its signals, and judges a typed address of a network and the letterboxes that a learner chooses, `adt.js` draws linked lists, arrays, trees, hash tables and sets as circles, `fresh.js` makes the fresh questions, and `labs.js` holds the labs. Nothing here is
 built: the files are served as they are.
 
 A unit's page has up to three views, as tabs under its title: `?u=B2.4.2` marks the book, `?u=B2.4.2&do=fresh`
@@ -202,7 +202,9 @@ questions it has (`of`). `FRESH.make(code, id, n)` makes question `n` of a kind:
   prefix shaded. `{ p: "nest", n, high, parts }` is the letterboxes of a block in parts. `{ p: "minutes", from, to, rows }`
   is bars, or cells with a number, over one scale of time. `{ p: "rounds", rounds, labels, wrong }` is who has a copy after
   each round. `{ p: "ports", n, groups, plugs }` is the front of a switch with its groups of ports, and `{ p: "medium", kind }`
-  a strip for copper, fibre or radio. Any picture may have a `cap`.
+  a strip for copper, fibre or radio. `{ p: "checks", start, gates }` is one to three checks in a row, with what each of
+  them stops and what it holds back by mistake. It has two forms, one across the page and one upright, and `book.css` shows
+  the one that fits the screen without sliding. Any picture may have a `cap`.
   The script refuses an option that it does not know, an answer that stands beside its own blank (`ask`), things that lie
   on each other and a line that runs through words, each in one sentence. `loose: true` lets a map, a ladder or labels pass
   that somebody has looked at. The words under a picture are made from its data and tell no answer: a blank is called a
@@ -254,7 +256,7 @@ node books/tools/test-site.js B2.4 keys     # only the problem set B2.4 and the 
 node books/tools/test-site.js fresh labs    # only the fresh questions and the labs
 node books/tools/test-site.js uml           # the class boxes, objects, arrows and diagrams of several classes of uml.js, light and dark, at 900, 390, 360 and 320 px
 node books/tools/test-site.js gates         # the circuits, gates, truth tables, Karnaugh maps and human gates of gates.js, in the same way, and expressions typed into a question
-node books/tools/test-site.js network       # all pictures of network.js, in the same way, nine of them in a model answer, with addresses and letterboxes typed and tapped in a question
+node books/tools/test-site.js network       # all pictures of network.js, in the same way, ten of them in a model answer, with addresses and letterboxes typed and tapped in a question
 node books/tools/test-site.js adt           # the lists, arrays, trees, hash tables and circles of adt.js, in the same way, five of them in a model answer
 node books/tools/test-site.js phone         # every page at the width of a phone, before any marking: nothing is wider than the screen
 node books/tools/test-site.js cases         # the answers in tools/cases.json, typed one by one: each must be taken or turned down as the file says

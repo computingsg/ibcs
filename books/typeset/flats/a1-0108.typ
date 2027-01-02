@@ -267,7 +267,7 @@
   })
 
 #v(1fr)
-#next-door-line[Next door: files on other people's computers.]
+#next-door-line[Files on other people's computers.]
 ]
 
 #let key = keyplan(

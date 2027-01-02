@@ -236,7 +236,7 @@ Pail 8 holds the points won, pail 9 the points lost and pail 10 those for the ch
   })
 
 #v(1fr)
-#next-door-line[Next door: three cards at once.]
+#next-door-line[SL: go on to \#01-07.]
 ]
 
 #let key = keyplan(

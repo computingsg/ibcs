@@ -1,0 +1,3887 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B4.1.3",
+ "door": "B4-0103",
+ "block": "B4",
+ "floor": 1,
+ "flat": 3,
+ "title": "Singly, doubly and circular linked lists",
+ "level": "HL only",
+ "pages": 8,
+ "at": [
+  14,
+  21
+ ],
+ "goals": [
+  "draw the three kinds of linked list, with every reference",
+  "trace and write inserts and removals",
+  "walk through a list, search it, and know where to stop",
+  "choose the right kind for a job"
+ ],
+ "can": [
+  "draw the three kinds",
+  "insert and take out",
+  "walk, search and stop",
+  "choose the kind"
+ ],
+ "marks": {
+  "stairs": 57,
+  "doors": 9,
+  "letters": 2,
+  "flat": 68
+ },
+ "next": "B4.1.4",
+ "agak": [
+  {
+   "say": "Signs on the whole line that are new or changed that day",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 4,
+       "u": "signs",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "One new sign at Sembawang, one at Yishun and two at Canberra: the four references of the doubly linked list."
+  },
+  {
+   "say": "The same, if trains ran one way only",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 2,
+       "u": "signs",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "One at Sembawang and one at Canberra: the two references of the singly linked list."
+  },
+  {
+   "say": "On a ring line you have seen every station when",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "there is no next station",
+        "the train comes to the last station and turns round",
+        "you are back at the station where you started"
+       ],
+       "a": [
+        2
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c"
+  }
+ ],
+ "turn": [
+  {
+   "say": "The stations from NS13 to NS28, which would have moved up by one",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "stations",
+       "a": 16,
+       "t": [
+        {
+         "v": 15,
+         "say": "Does NS13 itself move up?"
+        },
+        {
+         "v": 28,
+         "say": "Which stations keep their numbers?"
+        },
+        {
+         "v": 17,
+         "say": "The station that is new is not one of those that move."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "28 take away 13 is 15, and one more, because NS13 moves too."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 5,
+   "page": 16,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Only the line that makes the node has run",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a walk prints",
+         "o": [
+          "Yew Tee, Kranji, Marsiling",
+          "Yew Tee, NS6, Kranji, Marsiling",
+          "Yew Tee, NS6",
+          "NS6"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The new node is there. Does any `next` lead to it yet?"
+          },
+          {
+           "v": 2,
+           "say": "The new node is there. Does any `next` lead to it yet?"
+          },
+          {
+           "v": 3,
+           "say": "A walk starts at `head`. Which station does `head` hold?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The new node exists, and nothing leads to it yet."
+    },
+    {
+     "say": "singly: `node.next = before.next`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it sets",
+         "o": [
+          "next of Yew Tee",
+          "next of NS6",
+          "next of Kranji",
+          "prev of Yew Tee",
+          "prev of NS6",
+          "prev of Kranji"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A line sets what stands on the left of the sign =. Which station is `node`?"
+          },
+          {
+           "v": 4,
+           "say": "Read the word after the dot."
+          },
+          {
+           "v": 2,
+           "say": "A line sets what stands on the left of the sign =. Which station is `node`?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "which then holds the node of",
+         "o": [
+          "Yew Tee",
+          "NS6",
+          "Kranji",
+          "Marsiling"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What does `before.next` hold before this line runs?"
+          },
+          {
+           "v": 0,
+           "say": "That is `before`. What does `before.next` hold?"
+          },
+          {
+           "v": 3,
+           "say": "Go one step from Yew Tee, and not two."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "singly: `before.next = node`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it sets",
+         "o": [
+          "next of Yew Tee",
+          "next of NS6",
+          "next of Kranji",
+          "prev of Yew Tee",
+          "prev of NS6",
+          "prev of Kranji"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A line sets what stands on the left of the sign =. Which station is `before`?"
+          },
+          {
+           "v": 4,
+           "say": "Read the word after the dot."
+          },
+          {
+           "v": 2,
+           "say": "A line sets what stands on the left of the sign =. Which station is `before`?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "which then holds the node of",
+         "o": [
+          "Yew Tee",
+          "NS6",
+          "Kranji",
+          "Marsiling"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "So it was before this line. Which station is `node`?"
+          },
+          {
+           "v": 0,
+           "say": "That is `before`. Which station is `node`?"
+          },
+          {
+           "v": 3,
+           "say": "Which station is `node`?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "doubly: `after.prev = node`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it sets",
+         "o": [
+          "next of Yew Tee",
+          "next of NS6",
+          "next of Kranji",
+          "prev of Yew Tee",
+          "prev of NS6",
+          "prev of Kranji"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "A line sets what stands on the left of the sign =. Which station is `after`?"
+          },
+          {
+           "v": 2,
+           "say": "Read the word after the dot."
+          },
+          {
+           "v": 3,
+           "say": "A line sets what stands on the left of the sign =. Which station is `after`?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "which then holds the node of",
+         "o": [
+          "Yew Tee",
+          "NS6",
+          "Kranji",
+          "Marsiling"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "So it was before this line. Which station is `node`?"
+          },
+          {
+           "v": 2,
+           "say": "That is `after`. Which station is `node`?"
+          },
+          {
+           "v": 3,
+           "say": "Which station is `node`?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    },
+    {
+     "say": "After the whole insert",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "singly: new nodes made",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "How many stations are new?"
+          },
+          {
+           "v": 2,
+           "say": "How many stations are new?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "doubly: new nodes made",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "How many stations are new?"
+          },
+          {
+           "v": 2,
+           "say": "The nodes are the stations. How many stations are new?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "singly: references that are different",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "The new node has a `next` of its own. Is it still `None` afterwards?"
+          },
+          {
+           "v": 4,
+           "say": "That counts a `prev` too. Does a node of this list have one?"
+          },
+          {
+           "v": 3,
+           "say": "Which references does (b) set, and which does (c) set? Is there another line that sets one?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "doubly: references that are different",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "A node of this list has `next` and `prev`. Count both."
+          },
+          {
+           "v": 3,
+           "say": "Look at the new node and at the neighbours that it has. Which of their references are different?"
+          },
+          {
+           "v": 6,
+           "say": "Look at the new node and at the neighbours that it has. Which of their references are different?"
+          },
+          {
+           "v": 5,
+           "say": "Look at the new node and at the neighbours that it has. Which of their references are different?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "e",
+     "why": "As in the worked example, where Canberra goes in."
+    }
+   ],
+   "tag": "the kind of list",
+   "keeps": "the insert, line by line"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 16,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "a singly linked list",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "can it?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "From the node of Yishun, follow `next` as far as it goes. Where does the walk end?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "references followed",
+         "o": [
+          "none",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "From the node of Yishun, follow `next` as far as it goes. Where does the walk end?"
+          },
+          {
+           "v": 2,
+           "say": "From the node of Yishun, follow `next` as far as it goes. Where does the walk end?"
+          },
+          {
+           "v": 3,
+           "say": "From the node of Yishun, follow `next` as far as it goes. Where does the walk end?"
+          },
+          {
+           "v": 4,
+           "say": "From the node of Yishun, follow `next` as far as it goes. Where does the walk end?"
+          },
+          {
+           "v": 5,
+           "say": "From the node of Yishun, follow `next` as far as it goes. Where does the walk end?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "a doubly linked list",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "can it?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which reference in the node of Yishun leads back?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "references followed",
+         "o": [
+          "none",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The program stands at Yishun, and not yet at the node before it."
+          },
+          {
+           "v": 2,
+           "say": "Which reference in the node of Yishun leads back?"
+          },
+          {
+           "v": 3,
+           "say": "Which reference in the node of Yishun leads back?"
+          },
+          {
+           "v": 4,
+           "say": "Which reference in the node of Yishun leads back?"
+          },
+          {
+           "v": 5,
+           "say": "Which reference in the node of Yishun leads back?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "a ring, singly linked",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "can it?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "In a ring, where does `next` of Khatib lead?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "references followed",
+         "o": [
+          "none",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The program stands at Yishun, and not yet at the node before it."
+          },
+          {
+           "v": 1,
+           "say": "This ring is singly linked. Which way can the walk go, and which station must it come to?"
+          },
+          {
+           "v": 2,
+           "say": "This ring is singly linked. Which way can the walk go, and which station must it come to?"
+          },
+          {
+           "v": 3,
+           "say": "This ring is singly linked. Which way can the walk go, and which station must it come to?"
+          },
+          {
+           "v": 5,
+           "say": "Do you count references, or stations? The walk starts at Yishun."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Khatib, Admiralty, Sembawang, Canberra: the walk goes on round the ring.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "With `head` as well, Yishun taken out of the doubly linked list",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`next` of",
+         "o": [
+          "Admiralty",
+          "Sembawang",
+          "Canberra",
+          "Yishun",
+          "Khatib"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "Yishun leaves. Whose `next` led to it?"
+          },
+          {
+           "v": 1,
+           "say": "Whose `next` led to Yishun?"
+          },
+          {
+           "v": 4,
+           "say": "Whose `next` led to Yishun?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "now holds the node of",
+         "o": [
+          "Admiralty",
+          "Sembawang",
+          "Canberra",
+          "Yishun",
+          "Khatib"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "So it was before. Who came after Yishun?"
+          },
+          {
+           "v": 2,
+           "say": "Who came after Yishun?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`prev` of",
+         "o": [
+          "Admiralty",
+          "Sembawang",
+          "Canberra",
+          "Yishun",
+          "Khatib"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "Yishun leaves. Whose `prev` led to it?"
+          },
+          {
+           "v": 2,
+           "say": "Whose `prev` led to Yishun?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "holds the node of",
+         "o": [
+          "Admiralty",
+          "Sembawang",
+          "Canberra",
+          "Yishun",
+          "Khatib"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "So it was before. Who came before Yishun?"
+          },
+          {
+           "v": 4,
+           "say": "Who came before Yishun?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the kind of list",
+   "keeps": "five stations, and the one that is taken out"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 16,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "A walk from `head` along `next`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "it prints",
+         "a": [
+          "S",
+          "C",
+          "Y",
+          "K"
+         ],
+         "or": [
+          [
+           "SCYK"
+          ],
+          [
+           "Sembawang",
+           "Canberra",
+           "Yishun",
+           "Khatib"
+          ]
+         ],
+         "d": "S C Y K",
+         "t": [
+          {
+           "v": [
+            "S",
+            "Y",
+            "K"
+           ],
+           "say": "Line 5 sets `next` of Sembawang. Where does it lead now?"
+          },
+          {
+           "v": [
+            "S",
+            "Y",
+            "C",
+            "K"
+           ],
+           "say": "Canberra goes in after Sembawang."
+          },
+          {
+           "v": [
+            "S",
+            "C"
+           ],
+           "say": "Follow the references one by one. Which station does `next` of Canberra hold after line 4?"
+          },
+          {
+           "v": [
+            "S",
+            "C",
+            "K"
+           ],
+           "say": "Follow the references one by one. Which station does `next` of Canberra hold after line 4?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "A walk from `tail` along `prev`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "it prints",
+         "a": [
+          "K",
+          "Y",
+          "S"
+         ],
+         "or": [
+          [
+           "KYS"
+          ],
+          [
+           "Khatib",
+           "Yishun",
+           "Sembawang"
+          ]
+         ],
+         "d": "K Y S",
+         "t": [
+          {
+           "v": [
+            "K",
+            "Y",
+            "C",
+            "S"
+           ],
+           "say": "That is what the walk should print. Which station does `prev` of Yishun hold after the lines of the gecko?"
+          },
+          {
+           "v": [
+            "S",
+            "Y",
+            "K"
+           ],
+           "say": "This walk starts at `tail`."
+          },
+          {
+           "v": [
+            "S",
+            "C",
+            "Y",
+            "K"
+           ],
+           "say": "This walk starts at `tail`, and it follows `prev`."
+          },
+          {
+           "v": [
+            "K",
+            "Y"
+           ],
+           "say": "`prev` of Yishun still holds a station. Which one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "`prev` of Yishun still holds Sembawang, so this walk passes Canberra by.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The lines that the gecko left out",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the first line",
+         "a": [
+          "else:",
+          "if after is not None:",
+          "if after!=None:",
+          "if after:",
+          "if node.next is not None:",
+          "if node.next!=None:",
+          "if node.next:",
+          "else{",
+          "else",
+          "}else{",
+          "if(after!=null){",
+          "if(after!=null)",
+          "if(null!=after){",
+          "if(node.next!=null){",
+          "if(node.next!=null)"
+         ],
+         "d": "Python: else: · Java: else {",
+         "code": true,
+         "t": [
+          {
+           "v": "after.prev=node",
+           "say": "This line is needed. But read the last two lines of the gecko: is there always a node `after`?"
+          },
+          {
+           "v": "after.prev=node;",
+           "say": "This line is needed. But read the last two lines of the gecko: is there always a node `after`?"
+          },
+          {
+           "v": "node.next.prev=node",
+           "say": "This line is needed. But read the last two lines of the gecko: is there always a node `after`?"
+          },
+          {
+           "v": "node.next.prev=node;",
+           "say": "This line is needed. But read the last two lines of the gecko: is there always a node `after`?"
+          },
+          {
+           "v": "if after is None:",
+           "say": "The gecko has that test already. What is left to do when it is false?"
+          },
+          {
+           "v": "if(after==null){",
+           "say": "The gecko has that test already. What is left to do when it is false?"
+          }
+         ],
+         "w": "wide",
+         "in": "pppppppjjjjjjjj",
+         "prog": "mend"
+        },
+        {
+         "k": "text",
+         "l": "the line after it",
+         "a": [
+          "after.prev=node",
+          "node.next.prev=node",
+          "after.prev=node;",
+          "node.next.prev=node;"
+         ],
+         "d": "Python: after.prev = node · Java: after.prev = node;",
+         "code": true,
+         "t": [
+          {
+           "v": "before.prev=node",
+           "say": "Your walk in (b) went wrong at one station. Which one?"
+          },
+          {
+           "v": "before.prev=node;",
+           "say": "Your walk in (b) went wrong at one station. Which one?"
+          },
+          {
+           "v": "after.prev=before",
+           "say": "So it is already. Which station should stand before `after` now?"
+          },
+          {
+           "v": "after.prev=before;",
+           "say": "So it is already. Which station should stand before `after` now?"
+          },
+          {
+           "v": "node.prev=before",
+           "say": "The gecko has that line already."
+          },
+          {
+           "v": "node.prev=before;",
+           "say": "The gecko has that line already."
+          },
+          {
+           "v": "node.prev=after",
+           "say": "That sets a reference of the new node. Is it the new node that is wrong?"
+          },
+          {
+           "v": "node.prev=after;",
+           "say": "That sets a reference of the new node. Is it the new node that is wrong?"
+          },
+          {
+           "v": "after.next=node",
+           "say": "Your walk in (a) was right. Which walk went wrong, and which reference does it follow?"
+          },
+          {
+           "v": "after.next=node;",
+           "say": "Your walk in (a) was right. Which walk went wrong, and which reference does it follow?"
+          }
+         ],
+         "w": "wide",
+         "in": "ppjj",
+         "prog": "mend"
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "node = Node(data)",
+        "after = before.next",
+        "node.prev = before",
+        "node.next = after",
+        "before.next = node",
+        "if after is None:",
+        "    self.tail = node",
+        "else:",
+        "    after.prev = node"
+       ],
+       "cap": "The whole body in Python",
+       "mark": [
+        8,
+        9
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "Node node = new Node(data);",
+        "Node after = before.next;",
+        "node.prev = before;",
+        "node.next = after;",
+        "before.next = node;",
+        "if (after == null) {",
+        "    tail = node;",
+        "} else {",
+        "    after.prev = node;",
+        "}"
+       ],
+       "cap": "The whole body in Java",
+       "mark": [
+        8,
+        9,
+        10
+       ]
+      }
+     ],
+     "why": "In Java the third line is the closing bracket.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "One case in which the code of the gecko is right",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a new station after the ... one",
+         "o": [
+          "first",
+          "middle",
+          "last"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That is the case of (a) and (b)."
+          },
+          {
+           "v": 1,
+           "say": "There a node comes after the new one. Can it go back to the new one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "After the last station comes nobody, so no way back is missing.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "one insert method",
+   "keeps": "the line, and Canberra",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 4,
+   "page": 17,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "At the front of a list of three",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "singly linked",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "The new node leads to the old first one. Where does a walk start? Does it come to the new node?"
+          },
+          {
+           "v": 3,
+           "say": "Does `next` of the old first node change?"
+          },
+          {
+           "v": 4,
+           "say": "A node of this list has no `prev`."
+          },
+          {
+           "v": 0,
+           "say": "Where does a walk start? Does it come to the new node?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "doubly linked",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "The old first node had `None` in one of its references. Does it still?"
+          },
+          {
+           "v": 4,
+           "say": "The new node arrives with `None` in its references. Which of them still hold `None` afterwards?"
+          },
+          {
+           "v": 5,
+           "say": "The new node arrives with `None` in its references. Which of them still hold `None` afterwards?"
+          },
+          {
+           "v": 1,
+           "say": "Look at the new node and at the neighbours that it has. Which of their references are different?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Singly: `next` of the new node, and `head`. Doubly: `prev` of the old first node as well."
+    },
+    {
+     "say": "Between two stations",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "singly linked",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "The new node has a `next` of its own. Is it still `None` afterwards?"
+          },
+          {
+           "v": 4,
+           "say": "A node of this list has no `prev`."
+          },
+          {
+           "v": 3,
+           "say": "Do `head` or the other stations change?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "doubly linked",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "A node of this list has `next` and `prev`. Count both."
+          },
+          {
+           "v": 3,
+           "say": "Look at the new node and at the neighbours that it has. Which of their references are different?"
+          },
+          {
+           "v": 5,
+           "say": "Do `head` or `tail` change?"
+          },
+          {
+           "v": 6,
+           "say": "Look at the new node and at the neighbours that it has. Which of their references are different?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "As in the worked example."
+    },
+    {
+     "say": "At the end of a list of three",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "singly linked",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "The new node arrives with `None` in its references. Which of them still hold `None` afterwards?"
+          },
+          {
+           "v": 0,
+           "say": "How does a walk come to the new node?"
+          },
+          {
+           "v": 3,
+           "say": "The new node arrives with `None` in its references. Which of them still hold `None` afterwards?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "doubly linked",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "This list keeps two names of its own, `head` and `tail`. Does one of them change?"
+          },
+          {
+           "v": 4,
+           "say": "The new node arrives with `None` in its references. Which of them still hold `None` afterwards?"
+          },
+          {
+           "v": 1,
+           "say": "Look at the new node and at the neighbours that it has. Which of their references are different?"
+          },
+          {
+           "v": 5,
+           "say": "The new node arrives with `None` in its references. Which of them still hold `None` afterwards?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Singly: `next` of the old last node. Doubly: `prev` of the new node and `tail` as well."
+    },
+    {
+     "say": "Into an empty list",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "singly linked",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Where does a walk start? Does it come to the new node?"
+          },
+          {
+           "v": 2,
+           "say": "The new node arrives with `None` in its references. Which of them still hold `None` afterwards?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "doubly linked",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "This list keeps two names of its own, `head` and `tail`. Does one of them change?"
+          },
+          {
+           "v": 0,
+           "say": "This list keeps two names of its own, `head` and `tail`. Does one of them change?"
+          },
+          {
+           "v": 4,
+           "say": "The new node arrives with `None` in its references. Which of them still hold `None` afterwards?"
+          },
+          {
+           "v": 3,
+           "say": "The new node arrives with `None` in its references. Which of them still hold `None` afterwards?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "Singly: `head`. Doubly: `tail` as well."
+    }
+   ],
+   "tag": "the place of the new node",
+   "keeps": "the insert and the counting"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 17,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The one line for place (a)",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the line",
+         "a": [
+          "before=here",
+          "before=here;"
+         ],
+         "d": "Python: before = here · Java: before = here;",
+         "code": true,
+         "t": [
+          {
+           "v": "before=before.next",
+           "say": "At the first station `before` is `None`. Has `None` a `next`?"
+          },
+          {
+           "v": "before=before.next;",
+           "say": "At the first station `before` is `None`. Has `None` a `next`?"
+          },
+          {
+           "v": "before.next=here",
+           "say": "At the first station `before` is `None`. Has `None` a `next`?"
+          },
+          {
+           "v": "before.next=here;",
+           "say": "At the first station `before` is `None`. Has `None` a `next`?"
+          },
+          {
+           "v": "here=before",
+           "say": "Which of the two names is one step behind?"
+          },
+          {
+           "v": "here=before;",
+           "say": "Which of the two names is one step behind?"
+          },
+          {
+           "v": "before=here.next",
+           "say": "The next line moves `here` on. Which node must `before` hold then?"
+          },
+          {
+           "v": "before=here.next;",
+           "say": "The next line moves `here` on. Which node must `before` hold then?"
+          },
+          {
+           "v": "here=here.next",
+           "say": "That line is there already."
+          },
+          {
+           "v": "here=here.next;",
+           "say": "That line is there already."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The lines for place (b)",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**For the first station:** a test, and `head` gets `here.next`."
+      },
+      {
+       "pt": "**For every other station:** `next` of `before` gets `here.next`. This line alone earns one mark."
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "if before is None:",
+        "    self.head = here.next",
+        "else:",
+        "    before.next = here.next"
+       ],
+       "cap": "A model answer in Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "if (before == null) {",
+        "    head = here.next;",
+        "} else {",
+        "    before.next = here.next;",
+        "}"
+       ],
+       "cap": "The same in Java"
+      },
+      {
+       "t": "p",
+       "x": "Another test for the first station is right too, such as `here is self.head`, or `here == head` in Java. `here = here.next` changes no node, and `here.data = None` leaves an empty node in the list."
+      }
+     ]
+    },
+    {
+     "say": "After `remove(\"Canberra\")`, the node `gone`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`gone.data` is",
+         "o": [
+          "\"Canberra\"",
+          "\"Yishun\"",
+          "None"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Which of your lines changes `data`?"
+          },
+          {
+           "v": 1,
+           "say": "Which of your lines changes `data`?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`gone.next` is",
+         "o": [
+          "the node of Sembawang",
+          "the node of Yishun",
+          "None"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Which of your lines changes a reference of the node that leaves? If one of them sets `here.next` to `None`, this is right for your code."
+          },
+          {
+           "v": 0,
+           "say": "That is the node before. Which way does `next` lead?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the job",
+   "keeps": "the walk through a singly linked list"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 17,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The new `next` arrows",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the arrow of HarbourFront leads to",
+         "o": [
+          "Marina Bay",
+          "Bishan",
+          "Keppel",
+          "Cantonment",
+          "Prince Edward Road",
+          "None: a walk ends there"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "So you skip the three new stations. Which of them comes first?"
+          },
+          {
+           "v": 1,
+           "say": "Draw the `next` arrows only. Which way does the walk go?"
+          },
+          {
+           "v": 3,
+           "say": "Read the order of the new stations in (a) again."
+          },
+          {
+           "v": 4,
+           "say": "Read the order of the new stations in (a) again."
+          },
+          {
+           "v": 5,
+           "say": "So it was before that day. What comes after HarbourFront now?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the arrow of Keppel leads to",
+         "o": [
+          "Marina Bay",
+          "Bishan",
+          "HarbourFront",
+          "Cantonment",
+          "Prince Edward Road",
+          "None: a walk ends there"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the order of the new stations in (a) again."
+          },
+          {
+           "v": 1,
+           "say": "Read the order of the new stations in (a) again."
+          },
+          {
+           "v": 2,
+           "say": "Draw the `next` arrows only. Which way does the walk go?"
+          },
+          {
+           "v": 4,
+           "say": "Read the order of the new stations in (a) again."
+          },
+          {
+           "v": 5,
+           "say": "Does the walk end at Keppel?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the arrow of Cantonment leads to",
+         "o": [
+          "Marina Bay",
+          "Bishan",
+          "HarbourFront",
+          "Keppel",
+          "Prince Edward Road",
+          "None: a walk ends there"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "So you skip a new station."
+          },
+          {
+           "v": 1,
+           "say": "Read the order of the new stations in (a) again."
+          },
+          {
+           "v": 2,
+           "say": "Read the order of the new stations in (a) again."
+          },
+          {
+           "v": 3,
+           "say": "Draw the `next` arrows only. Which way does the walk go?"
+          },
+          {
+           "v": 5,
+           "say": "Does the walk end at Cantonment?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the arrow of Prince Edward Road leads to",
+         "o": [
+          "Marina Bay",
+          "Bishan",
+          "HarbourFront",
+          "Keppel",
+          "Cantonment",
+          "None: a walk ends there"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Read the order of the new stations in (a) again."
+          },
+          {
+           "v": 2,
+           "say": "The gap between HarbourFront and another station was closed. Which one?"
+          },
+          {
+           "v": 3,
+           "say": "Read the order of the new stations in (a) again."
+          },
+          {
+           "v": 4,
+           "say": "Draw the `next` arrows only. Which way does the walk go?"
+          },
+          {
+           "v": 5,
+           "say": "The line is a ring since that day. Is there a station where a walk ends?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "`next` references that are different",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "references",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Those are the three new stations. Does an old station lead to a new one?"
+          },
+          {
+           "v": 5,
+           "say": "Which arrows were there before that day, and are still there?"
+          },
+          {
+           "v": 6,
+           "say": "Which arrows were there before that day, and are still there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "`next` and `prev` together",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "references",
+         "a": 8,
+         "t": [
+          {
+           "v": 4,
+           "say": "That is `next` alone."
+          },
+          {
+           "v": 7,
+           "say": "Who comes before Marina Bay now? And who came before it in the old list?"
+          },
+          {
+           "v": 6,
+           "say": "Look at the two old stations on the two sides of the gap."
+          },
+          {
+           "v": 12,
+           "say": "Which arrows were there before that day, and are still there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The four of (b), and `prev` of Keppel, Cantonment, Prince Edward Road and Marina Bay.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the ends of the list",
+   "keeps": "the stations and the counting"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 18,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The test `here is not None`, or `here != null` in Java",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "lines printed",
+         "o": [
+          "0",
+          "1",
+          "5",
+          "6",
+          "no end"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "The loop stops when `here` is `None`. At which station of a ring does that happen?"
+          },
+          {
+           "v": 3,
+           "say": "The loop stops when `here` is `None`. At which station of a ring does that happen?"
+          },
+          {
+           "v": 0,
+           "say": "Line 1 prints already."
+          },
+          {
+           "v": 1,
+           "say": "Is `here` `None` after line 2?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "No `next` in a ring is `None`."
+    },
+    {
+     "say": "The test `here is not self.tail`, or `here != tail` in Java",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "lines printed",
+         "o": [
+          "0",
+          "1",
+          "5",
+          "6",
+          "no end"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "The test is read first, and then a station is printed. Where is `here` when the test is false for the first time?"
+          },
+          {
+           "v": 1,
+           "say": "The test is read first, and then a station is printed. Where is `here` when the test is false for the first time?"
+          },
+          {
+           "v": 4,
+           "say": "Does `here` ever come to `tail`?"
+          },
+          {
+           "v": 0,
+           "say": "Line 1 prints already."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "It stops before it prints the last station, Prince Edward Road."
+    },
+    {
+     "say": "The test `here is not self.head`, or `here != head` in Java",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "lines printed",
+         "o": [
+          "0",
+          "1",
+          "5",
+          "6",
+          "no end"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Does your number count line 1?"
+          },
+          {
+           "v": 4,
+           "say": "In a ring, where does `next` of the last station lead?"
+          },
+          {
+           "v": 1,
+           "say": "After line 2, is `here` at `head`?"
+          },
+          {
+           "v": 0,
+           "say": "Line 1 prints already."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Line 1 prints Marina Bay, and the loop prints the other five."
+    },
+    {
+     "say": "Without line 1, and with `here = self.head`",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The reason:** `here` starts at `head`, so the test is false at once and the loop never runs.",
+       "f": [
+        {
+         "k": "num",
+         "l": "lines printed",
+         "a": 0,
+         "t": [
+          {
+           "v": 6,
+           "say": "`here` starts at `head`. Is the test true or false then?"
+          },
+          {
+           "v": 5,
+           "say": "`here` starts at `head`. Is the test true or false then?"
+          },
+          {
+           "v": 1,
+           "say": "Line 1 is gone. Does the loop run at all?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "the test of the loop",
+   "keeps": "the ring and the lines of the loop"
+  },
+  {
+   "q": 8,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 18,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "After `add_end(\"Bishan\")`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`next` of Bishan holds the node of",
+         "o": [
+          "Bishan",
+          "Keppel",
+          "no station: it is None"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "A line near the end sets `next` of the new node. What does `head` hold at that moment?"
+          },
+          {
+           "v": 1,
+           "say": "Keppel opens later."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "A ring of one: the walk goes from Bishan to Bishan."
+    },
+    {
+     "say": "Then `add_end(\"Keppel\")`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "references that are different",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "The list had a first station already. Does `head` change?"
+          },
+          {
+           "v": 2,
+           "say": "Which name of the list leads to the newest station?"
+          },
+          {
+           "v": 1,
+           "say": "Go through the lines that run, one by one. What does each of them set?"
+          },
+          {
+           "v": 5,
+           "say": "The list had a first station already. Which lines run?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "`next` of Bishan, `next` of Keppel and `tail`."
+    },
+    {
+     "say": "The ring with Bishan only, and Bishan taken out",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`head` holds",
+         "o": [
+          "None",
+          "Bishan",
+          "Keppel"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which stations are left in the list?"
+          },
+          {
+           "v": 2,
+           "say": "Go back to the end of (a). Was Keppel there?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`tail` holds",
+         "o": [
+          "None",
+          "Bishan",
+          "Keppel"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which stations are left in the list?"
+          },
+          {
+           "v": 2,
+           "say": "Go back to the end of (a). Was Keppel there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "It is `null` in Java. The list is empty again, as before the first station."
+    }
+   ],
+   "tag": "the size",
+   "keeps": "the ring and its method"
+  },
+  {
+   "q": 9,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 18,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The `next` arrows that the first walk follows",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the `next` arrow of Kranji leads to",
+         "o": [
+          "Marsiling",
+          "Woodlands",
+          "Admiralty",
+          "Sembawang",
+          "no arrow"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The first walk prints one station after the other. Draw what it prints, and not what the boxes suggest."
+          },
+          {
+           "v": 2,
+           "say": "The first walk prints one station after the other. Draw what it prints, and not what the boxes suggest."
+          },
+          {
+           "v": 3,
+           "say": "The first walk prints one station after the other. Draw what it prints, and not what the boxes suggest."
+          },
+          {
+           "v": 4,
+           "say": "The first walk prints one station after the other. Draw what it prints, and not what the boxes suggest."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the `next` arrow of Marsiling leads to",
+         "o": [
+          "Kranji",
+          "Woodlands",
+          "Admiralty",
+          "Sembawang",
+          "no arrow"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The first walk prints one station after the other. Draw what it prints, and not what the boxes suggest."
+          },
+          {
+           "v": 1,
+           "say": "The first walk prints one station after the other. Draw what it prints, and not what the boxes suggest."
+          },
+          {
+           "v": 3,
+           "say": "The first walk prints one station after the other. Draw what it prints, and not what the boxes suggest."
+          },
+          {
+           "v": 4,
+           "say": "The first walk prints one station after the other. Draw what it prints, and not what the boxes suggest."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the `next` arrow of Woodlands leads to",
+         "o": [
+          "Kranji",
+          "Marsiling",
+          "Admiralty",
+          "Sembawang",
+          "no arrow"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does this walk print Woodlands?"
+          },
+          {
+           "v": 1,
+           "say": "Does this walk print Woodlands?"
+          },
+          {
+           "v": 2,
+           "say": "Does this walk print Woodlands?"
+          },
+          {
+           "v": 3,
+           "say": "Does this walk print Woodlands?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the `next` arrow of Admiralty leads to",
+         "o": [
+          "Kranji",
+          "Marsiling",
+          "Woodlands",
+          "Sembawang",
+          "no arrow"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The first walk prints one station after the other. Draw what it prints, and not what the boxes suggest."
+          },
+          {
+           "v": 1,
+           "say": "The first walk prints one station after the other. Draw what it prints, and not what the boxes suggest."
+          },
+          {
+           "v": 2,
+           "say": "The first walk prints one station after the other. Draw what it prints, and not what the boxes suggest."
+          },
+          {
+           "v": 4,
+           "say": "The first walk prints one station after the other. Draw what it prints, and not what the boxes suggest."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The `prev` arrows that the second walk follows",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the `prev` arrow of Sembawang leads to",
+         "o": [
+          "Kranji",
+          "Marsiling",
+          "Woodlands",
+          "Admiralty",
+          "no arrow"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The second walk prints one station after the other, from `tail`. Draw what it prints."
+          },
+          {
+           "v": 1,
+           "say": "The second walk prints one station after the other, from `tail`. Draw what it prints."
+          },
+          {
+           "v": 2,
+           "say": "The second walk prints one station after the other, from `tail`. Draw what it prints."
+          },
+          {
+           "v": 4,
+           "say": "The second walk prints one station after the other, from `tail`. Draw what it prints."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the `prev` arrow of Admiralty leads to",
+         "o": [
+          "Kranji",
+          "Marsiling",
+          "Woodlands",
+          "Sembawang",
+          "no arrow"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The second walk prints one station after the other, from `tail`. Draw what it prints."
+          },
+          {
+           "v": 1,
+           "say": "The second walk prints one station after the other, from `tail`. Draw what it prints."
+          },
+          {
+           "v": 3,
+           "say": "The second walk prints one station after the other, from `tail`. Draw what it prints."
+          },
+          {
+           "v": 4,
+           "say": "The second walk prints one station after the other, from `tail`. Draw what it prints."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the `prev` arrow of Woodlands leads to",
+         "o": [
+          "Kranji",
+          "Marsiling",
+          "Admiralty",
+          "Sembawang",
+          "no arrow"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The second walk prints one station after the other, from `tail`. Draw what it prints."
+          },
+          {
+           "v": 2,
+           "say": "The second walk prints one station after the other, from `tail`. Draw what it prints."
+          },
+          {
+           "v": 3,
+           "say": "The second walk prints one station after the other, from `tail`. Draw what it prints."
+          },
+          {
+           "v": 4,
+           "say": "The second walk prints one station after the other, from `tail`. Draw what it prints."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the `prev` arrow of Marsiling leads to",
+         "o": [
+          "Kranji",
+          "Woodlands",
+          "Admiralty",
+          "Sembawang",
+          "no arrow"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The second walk prints one station after the other, from `tail`. Draw what it prints."
+          },
+          {
+           "v": 2,
+           "say": "The second walk prints one station after the other, from `tail`. Draw what it prints."
+          },
+          {
+           "v": 3,
+           "say": "The second walk prints one station after the other, from `tail`. Draw what it prints."
+          },
+          {
+           "v": 4,
+           "say": "The second walk prints one station after the other, from `tail`. Draw what it prints."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The reference that is wrong, and the one that no walk shows",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the wrong reference is `next` of",
+         "o": [
+          "Kranji",
+          "Marsiling",
+          "Woodlands",
+          "Admiralty",
+          "Sembawang"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Look at your arrows of (a). From which station does the first walk go to the wrong one?"
+          },
+          {
+           "v": 0,
+           "say": "The first walk goes from Kranji to the right station. Where does it go wrong?"
+          },
+          {
+           "v": 3,
+           "say": "The first walk goes from Admiralty to the right station. Where does it go wrong?"
+          },
+          {
+           "v": 4,
+           "say": "The first walk ends there, and there it should end."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "not shown: `next` of",
+         "o": [
+          "Kranji",
+          "Marsiling",
+          "Woodlands",
+          "Admiralty",
+          "Sembawang"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The first walk prints this station, so it shows where its `next` leads. Which station does it not print?"
+          },
+          {
+           "v": 1,
+           "say": "The first walk prints this station, so it shows where its `next` leads. Which station does it not print?"
+          },
+          {
+           "v": 3,
+           "say": "The first walk prints this station, so it shows where its `next` leads. Which station does it not print?"
+          },
+          {
+           "v": 4,
+           "say": "The first walk prints this station, so it shows where its `next` leads. Which station does it not print?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "`next` of Marsiling should hold Woodlands. The `next` of Woodlands may well be right, and the walks can't tell."
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "a doubly linked list of five stations"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 19,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Why a doubly linked list is the better choice here",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**With `prev` the program reaches the node before at once,** and the `next` of that node must change. In a singly linked list it would have to walk from `head` to find it, and the quick find by key would be wasted."
+      }
+     ],
+     "p": "a",
+     "why": "\"The entry knows its neighbours on both sides, so no walk is needed\" earns the mark too. \"It can go both ways\" and \"it is faster\" are not enough.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "`move_to_end(\"b\")`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the order",
+         "a": [
+          "a",
+          "c",
+          "d",
+          "e",
+          "b"
+         ],
+         "or": [
+          [
+           "acdeb"
+          ]
+         ],
+         "d": "a c d e b",
+         "t": [
+          {
+           "v": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e"
+           ],
+           "say": "Which entry moves, and to which end?"
+          },
+          {
+           "v": [
+            "b",
+            "a",
+            "c",
+            "d",
+            "e"
+           ],
+           "say": "To which end does b go?"
+          },
+          {
+           "v": [
+            "a",
+            "c",
+            "d",
+            "b",
+            "e"
+           ],
+           "say": "Is b the last one now?"
+          },
+          {
+           "v": [
+            "a",
+            "e",
+            "c",
+            "d",
+            "b"
+           ],
+           "say": "The entries do not change places with each other. One leaves its place, and goes in at the end."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "references that are different",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "This list keeps two names of its own, `head` and `tail`. Does one of them change?"
+          },
+          {
+           "v": 7,
+           "say": "Is the first entry still the first?"
+          },
+          {
+           "v": 4,
+           "say": "b leaves one place and goes in at another. Count at both places."
+          },
+          {
+           "v": 2,
+           "say": "b leaves one place and goes in at another. Count at both places."
+          },
+          {
+           "v": 3,
+           "say": "b leaves one place and goes in at another. Count at both places."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "`next` of a, `prev` of c, `next` of e, `prev` of b, `next` of b and `tail`.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The extra node in Linux",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "to the last item it follows its",
+         "o": [
+          "next",
+          "prev"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Go round the ring in the order of the items. What comes after the extra node?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "in an empty list its `next` holds",
+         "o": [
+          "the extra node",
+          "the first item",
+          "None"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "The list is a ring, also when it is empty."
+          },
+          {
+           "v": 1,
+           "say": "The list is empty. Which nodes are there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "the tool",
+   "keeps": "a doubly linked list"
+  },
+  {
+   "q": 11,
+   "land": 3,
+   "form": "Compare",
+   "marks": 4,
+   "page": 19,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "A recipe with a first and a last page: on, or back",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the kind",
+         "o": [
+          "singly linked",
+          "doubly linked",
+          "ring, singly linked",
+          "ring, doubly linked"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does the cook ever go back to the page before?"
+          },
+          {
+           "v": 2,
+           "say": "Does the first page come after the last one? Does the cook ever go back to the page before?"
+          },
+          {
+           "v": 3,
+           "say": "Does the first page come after the last one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "It goes back, and it ends."
+    },
+    {
+     "say": "Quiz teams in a circle, always to the left",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the kind",
+         "o": [
+          "singly linked",
+          "doubly linked",
+          "ring, singly linked",
+          "ring, doubly linked"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which team comes after the last one?"
+          },
+          {
+           "v": 1,
+           "say": "Which team comes after the last one? Does the microphone ever go back to the team before?"
+          },
+          {
+           "v": 3,
+           "say": "Does the microphone ever go back to the team before?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "It goes round, one way only."
+    },
+    {
+     "say": "The orders of a kitchen, in the order in which they came",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the kind",
+         "o": [
+          "singly linked",
+          "doubly linked",
+          "ring, singly linked",
+          "ring, doubly linked"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Does the kitchen ever go from an order to the one before it?"
+          },
+          {
+           "v": 2,
+           "say": "Does the first order come again after the last one?"
+          },
+          {
+           "v": 3,
+           "say": "Does the first order come again after the last one? Does the kitchen ever go from an order to the one before it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "One way, with an end: in at `tail`, out at `head`."
+    },
+    {
+     "say": "The knob of a washing machine, both ways without end",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the kind",
+         "o": [
+          "singly linked",
+          "doubly linked",
+          "ring, singly linked",
+          "ring, doubly linked"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which programme comes after the last one? Which ways does the knob turn?"
+          },
+          {
+           "v": 1,
+           "say": "Which programme comes after the last one?"
+          },
+          {
+           "v": 2,
+           "say": "Which ways does the knob turn?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "It goes round, both ways."
+    }
+   ],
+   "tag": "the job",
+   "keeps": "the four kinds of list"
+  },
+  {
+   "q": 12,
+   "land": 3,
+   "form": "Translate",
+   "marks": 3,
+   "page": 19,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The gap in line 1",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 1",
+         "a": [
+          "int",
+          "public int",
+          "Integer"
+         ],
+         "d": "int",
+         "code": true,
+         "t": [
+          {
+           "v": "void",
+           "say": "What do the two `return` lines give back?"
+          },
+          {
+           "v": "Node",
+           "say": "What do the two `return` lines give back?"
+          },
+          {
+           "v": "String",
+           "say": "What do the two `return` lines give back?"
+          },
+          {
+           "v": "boolean",
+           "say": "What do the two `return` lines give back?"
+          },
+          {
+           "v": "def",
+           "say": "That is how Python starts a method. What does Java write in front of the name?"
+          },
+          {
+           "v": "public",
+           "say": "That says who may call it. Of which type is the answer?"
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The gap in line 4",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 4",
+         "a": [
+          "here!=null",
+          "null!=here"
+         ],
+         "d": "here != null",
+         "code": true,
+         "t": [
+          {
+           "v": "here is not null",
+           "say": "That is how Python says it. Look at the walk of the worked example in Java."
+          },
+          {
+           "v": "here is not None",
+           "say": "That is how Python says it. Look at the walk of the worked example in Java."
+          },
+          {
+           "v": "here!=None",
+           "say": "Java has another word for `None`."
+          },
+          {
+           "v": "here==null",
+           "say": "With this test the loop runs when there is no node."
+          },
+          {
+           "v": "here.next!=null",
+           "say": "With this test the last watch is never looked at."
+          },
+          {
+           "v": "here",
+           "say": "In Java a test must be true or false, and a node is neither."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The gap in line 5",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 5",
+         "a": [
+          "here.data.equals(data)",
+          "data.equals(here.data)",
+          "here.data.equals(data)==true",
+          "here.data.compareTo(data)==0",
+          "Objects.equals(here.data,data)"
+         ],
+         "d": "here.data.equals(data)",
+         "code": true,
+         "t": [
+          {
+           "v": "here.data==data",
+           "say": "In Java `==` asks whether the two are one and the same object. The listing of question 5 compares the letters."
+          },
+          {
+           "v": "data==here.data",
+           "say": "In Java `==` asks whether the two are one and the same object. The listing of question 5 compares the letters."
+          },
+          {
+           "v": "here.data=data",
+           "say": "One sign = puts a value in. It does not compare."
+          },
+          {
+           "v": "here.equals(data)",
+           "say": "That compares a node with a string. Which part of the node is the label?"
+          },
+          {
+           "v": "here.data.equals(\"data\")",
+           "say": "Quotes make it the word itself. Here `data` is a name."
+          },
+          {
+           "v": "here.data.equals(here)",
+           "say": "The label of the node is compared with what the watchmaker asks for."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "`here.data == data` is the likely slip: in Java it asks whether the two are one and the same object."
+    }
+   ],
+   "tag": "the language",
+   "keeps": "the search"
+  },
+  {
+   "q": 13,
+   "land": 3,
+   "form": "Trace",
+   "marks": 3,
+   "page": 20,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "T2 goes in",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`head` holds",
+         "o": [
+          "T5",
+          "T2",
+          "None"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A new watch goes in at the end. Which one is first?"
+          },
+          {
+           "v": 2,
+           "say": "Two watches are in the list."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`tail` holds",
+         "o": [
+          "T5",
+          "T2",
+          "None"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A new watch goes in at the end. Which one is last now?"
+          },
+          {
+           "v": 2,
+           "say": "Two watches are in the list."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The first one stays first."
+    },
+    {
+     "say": "The first `take_front`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`head` holds",
+         "o": [
+          "T5",
+          "T2",
+          "None"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 3 changes `head`. Which watch is out now?"
+          },
+          {
+           "v": 2,
+           "say": "One watch is still in the list."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`tail` holds",
+         "o": [
+          "T5",
+          "T2",
+          "None"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which watch is out now?"
+          },
+          {
+           "v": 2,
+           "say": "One watch is still in the list."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "One watch is left, so it is the first and the last."
+    },
+    {
+     "say": "The second `take_front`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`head` holds",
+         "o": [
+          "T5",
+          "T2",
+          "None"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many watches are left?"
+          },
+          {
+           "v": 1,
+           "say": "How many watches are left?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`tail` holds",
+         "o": [
+          "T5",
+          "T2",
+          "None"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many watches are left?"
+          },
+          {
+           "v": 1,
+           "say": "How many watches are left? Read the line under the test."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The list is empty. The test in the method sets `tail`."
+    }
+   ],
+   "tag": "the event",
+   "keeps": "one list with `head` and `tail`"
+  },
+  {
+   "q": 14,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 10,
+   "page": 20,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "How the program would find the exhibit for \"back\"",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Walk from `head` along `next`** to the node whose `next` is the present exhibit."
+      }
+     ],
+     "p": "a",
+     "why": "\"Start again at `head` and follow `next` until the one before is reached\" earns the mark too. \"It cannot be done\" and \"remember the one before\" do not: the program holds only the two references.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The diagram with exhibit 90",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`next` of 14 holds",
+         "o": [
+          "11",
+          "17",
+          "90",
+          "None"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "So it was before. Which exhibit comes after 14 now?"
+          },
+          {
+           "v": 0,
+           "say": "Exhibit 90 stands between 14 and 17. Which way does `next` lead?"
+          },
+          {
+           "v": 3,
+           "say": "Exhibit 90 stands between 14 and 17."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`next` of 90 holds",
+         "o": [
+          "11",
+          "14",
+          "17",
+          "None"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Exhibit 90 stands between 14 and 17. Which way does `next` lead?"
+          },
+          {
+           "v": 3,
+           "say": "Exhibit 90 stands between 14 and 17."
+          },
+          {
+           "v": 0,
+           "say": "Exhibit 90 stands between 14 and 17."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the `next` arrow to cross out",
+         "o": [
+          "11 to 14",
+          "14 to 17",
+          "none"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Each box has one `next` arrow. Did you draw a second one?"
+          },
+          {
+           "v": 0,
+           "say": "Does 14 still come after 11?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`prev` of 17 holds",
+         "o": [
+          "11",
+          "14",
+          "90",
+          "None"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "So it was before. Which exhibit comes before 17 now?"
+          },
+          {
+           "v": 0,
+           "say": "Exhibit 90 stands between 14 and 17."
+          },
+          {
+           "v": 3,
+           "say": "Exhibit 90 stands between 14 and 17."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`prev` of 90 holds",
+         "o": [
+          "11",
+          "14",
+          "17",
+          "None"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Exhibit 90 stands between 14 and 17. Which way does `prev` lead?"
+          },
+          {
+           "v": 3,
+           "say": "Exhibit 90 stands between 14 and 17."
+          },
+          {
+           "v": 0,
+           "say": "Exhibit 90 stands between 14 and 17."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the `prev` arrow to cross out",
+         "o": [
+          "14 to 11",
+          "17 to 14",
+          "none"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Each box has one `prev` arrow. Did you draw a second one?"
+          },
+          {
+           "v": 0,
+           "say": "Does 11 still come before 14?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "One mark for `next` and one for `prev`. Each needs its two new arrows, and its old one crossed out.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The body of `remove(node)`",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**The first exhibit leaves:** with a test, `head` gets `node.next`."
+      },
+      {
+       "pt": "**Any other leaves:** `next` of the node before gets `node.next`."
+      },
+      {
+       "pt": "**The last exhibit leaves:** with a test, `tail` gets `node.prev`."
+      },
+      {
+       "pt": "**Any other leaves:** `prev` of the node after gets `node.prev`."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "if node.prev is None:",
+        "    self.head = node.next",
+        "else:",
+        "    node.prev.next = node.next",
+        "if node.next is None:",
+        "    self.tail = node.prev",
+        "else:",
+        "    node.next.prev = node.prev"
+       ],
+       "cap": "A model answer in Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "if (node.prev == null) {",
+        "    head = node.next;",
+        "} else {",
+        "    node.prev.next = node.next;",
+        "}",
+        "if (node.next == null) {",
+        "    tail = node.prev;",
+        "} else {",
+        "    node.next.prev = node.prev;",
+        "}"
+       ],
+       "cap": "The same in Java"
+      },
+      {
+       "t": "p",
+       "x": "`node is self.head` and `node is self.tail` are right as tests too, and so is another order that works. The two lines `node.prev.next = node.next` and `node.next.prev = node.prev` with no test earn 2 marks."
+      }
+     ],
+     "why": "The two halves are separate. With `else` or `elif` between them, the only node would leave `head` and not `tail`: 3 marks at most. No walk is needed, because the node is given.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The plan for a circular list, evaluated",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**A reason for it,** such as: \"next\" and \"back\" always lead somewhere, so the program needs no special case at the ends. Or: a visitor can start at any exhibit, and still hears them all."
+      },
+      {
+       "pt": "**A reason against it,** such as: the guide no longer shows by itself that the tour is over. Or: every walk that stops at `None` would never end, and needs a new test. Or: `remove` of (c) has to be written again."
+      },
+      {
+       "pt": "**A judgement that follows from your two reasons,** such as: not suitable, because the tour has an order with a start and an end. Or: suitable, because visitors join the tour at different places."
+      }
+     ],
+     "p": "d",
+     "why": "\"It is faster\" and \"it saves memory\" are not enough.",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Like that also can?",
+   "marks": 2,
+   "page": 21,
+   "parts": [
+    {
+     "say": "`insert_before(node, data)` as one line",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the line",
+         "a": [
+          "self.insert_after(node.prev,data)",
+          "return self.insert_after(node.prev,data)",
+          "self.insert_after(before=node.prev,data=data)",
+          "insertAfter(node.prev,data);",
+          "this.insertAfter(node.prev,data);",
+          "insertAfter(node.prev,data)",
+          "this.insertAfter(node.prev,data)"
+         ],
+         "d": "Python: self.insert_after(node.prev, data) · Java: insertAfter(node.prev, data);",
+         "code": true,
+         "t": [
+          {
+           "v": "insert_after(node.prev,data)",
+           "say": "In Python a method calls another method of its object with `self.` in front."
+          },
+          {
+           "v": "self.insert_after(node,data)",
+           "say": "So the new node stands after `node`. After which node does it have to stand?"
+          },
+          {
+           "v": "insertAfter(node,data);",
+           "say": "So the new node stands after `node`. After which node does it have to stand?"
+          },
+          {
+           "v": "insertAfter(node,data)",
+           "say": "So the new node stands after `node`. After which node does it have to stand?"
+          },
+          {
+           "v": "insert_after(node,data)",
+           "say": "So the new node stands after `node`. After which node does it have to stand?"
+          },
+          {
+           "v": "self.insert_after(node.next,data)",
+           "say": "That is the node on the other side."
+          },
+          {
+           "v": "insertAfter(node.next,data);",
+           "say": "That is the node on the other side."
+          },
+          {
+           "v": "self.insert_after(node.prev)",
+           "say": "What else does `insert_after` need?"
+          },
+          {
+           "v": "self.insert_after(before,data)",
+           "say": "Which node is `before` here? Say it with `node`."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Why:** its `prev` is `None`, so there is no node to insert after.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the node for which it fails",
+         "o": [
+          "the first node",
+          "the last node",
+          "every node"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Your line uses `prev` of the node. For which node does that hold no node?"
+          },
+          {
+           "v": 2,
+           "say": "Your line uses `prev` of the node. For which node does that hold no node?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 21,
+   "parts": [
+    {
+     "say": "Three more kinds of case for `remove`",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Case 1:** of another kind than the others, with the list, the station to take out and what a walk prints."
+      },
+      {
+       "pt": "**Case 2:** of another kind than the others, with the list, the station to take out and what a walk prints."
+      },
+      {
+       "pt": "**Case 3:** of another kind than the others, with the list, the station to take out and what a walk prints."
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the kind",
+        "a small list",
+        "take out",
+        "a walk prints"
+       ],
+       "rows": [
+        [
+         "the first station",
+         "Sembawang, Canberra, Yishun",
+         "Sembawang",
+         "Canberra, Yishun"
+        ],
+        [
+         "the last station",
+         "Sembawang, Canberra, Yishun",
+         "Yishun",
+         "Sembawang, Canberra"
+        ],
+        [
+         "the only station",
+         "Yishun",
+         "Yishun",
+         "nothing"
+        ],
+        [
+         "a station that is not in the list",
+         "Sembawang, Yishun",
+         "Bishan",
+         "Sembawang, Yishun"
+        ],
+        [
+         "an empty list",
+         "empty",
+         "Bishan",
+         "nothing"
+        ]
+       ],
+       "cap": "Five kinds of case. The stations are examples.",
+       "stack": true
+      }
+     ],
+     "why": "A second case in the middle of a longer list earns nothing. Two stations with the same name are a kind too, if you say which one goes."
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Predict",
+   "marks": 2,
+   "page": 21,
+   "parts": [
+    {
+     "say": "What `prev` costs, and what it saves",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bytes for `prev`, in all nodes together",
+         "a": 8000000,
+         "u": "bytes",
+         "t": [
+          {
+           "v": 16000000,
+           "say": "That counts `next` too."
+          },
+          {
+           "v": 1000000,
+           "say": "How many bytes does one reference take?"
+          },
+          {
+           "v": 8,
+           "say": "That is one node. How many are there?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "references followed along `prev`",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "The program holds the last node, and not yet the one before it."
+          },
+          {
+           "v": 2,
+           "say": "Which node does `prev` of the last node hold?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "references followed along `next`",
+         "a": 999998,
+         "t": [
+          {
+           "v": 999999,
+           "say": "So many steps lead to the last node. Which one is wanted?"
+          },
+          {
+           "v": 1000000,
+           "say": "Count the steps from node to node. Which node is the start, and which one is wanted?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The second walk goes from the node at place 1 to the node at place 999,999."
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Exam style",
+   "marks": 2,
+   "page": 21,
+   "parts": [
+    {
+     "say": "An answer that describes an insert",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "marks that this answer earns",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Count the references that the answer sets, one by one."
+          },
+          {
+           "v": 2,
+           "say": "The answer has two sentences. What does each of them set?"
+          },
+          {
+           "v": 1,
+           "say": "Count the references that the answer sets, one by one."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Missing:** the `prev` of the node after it, which must hold the new node."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A doubly linked list is made of two lists.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A doubly linked list is one list, and each node has two references."
+    }
+   ]
+  },
+  {
+   "say": "In a ring, the last node holds no reference.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "In a ring, `next` of the last node holds the first node."
+    }
+   ]
+  },
+  {
+   "say": "Taking a node out empties it.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Taking a node out changes its neighbours, and `head` or `tail` at an end. The node keeps its data and its own references."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.3.3",
+   "label": "Blk 5 #03-03 · Loops",
+   "marks": 1,
+   "page": 21,
+   "parts": [
+    {
+     "say": "n steps round a ring of n nodes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "each node is printed",
+         "a": 1,
+         "u": "time(s)",
+         "t": [
+          {
+           "v": 2,
+           "say": "Try a ring of three. Write down what each of the three turns prints."
+          },
+          {
+           "v": 0,
+           "say": "Try a ring of three. Write down what each of the three turns prints."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`here` ends at the ... node",
+         "o": [
+          "first",
+          "second",
+          "last"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "The last node is printed in the last turn. What does the loop do after it prints?"
+          },
+          {
+           "v": 1,
+           "say": "Try a ring of three. Where is `here` after three steps?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A ring whose number of nodes is known needs no test for the end."
+    }
+   ]
+  },
+  {
+   "from": "B3.1.4",
+   "label": "#01-04 · Classes and objects",
+   "marks": 1,
+   "page": 21,
+   "parts": [
+    {
+     "say": "A walk that runs `here = here.next` five times",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "references inside the nodes that it changes",
+         "a": 0,
+         "t": [
+          {
+           "v": 5,
+           "say": "Which name does the line set? Does that name stand inside a node?"
+          },
+          {
+           "v": 1,
+           "say": "Which name does the line set? Does that name stand inside a node?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The line changes only what the name `here` holds."
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

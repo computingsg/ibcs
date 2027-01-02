@@ -1,0 +1,2024 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A2.2.2",
+ "door": "A2-0202",
+ "block": "A2",
+ "floor": 2,
+ "flat": 2,
+ "title": "Servers: DNS, DHCP, file, mail, proxy and web",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  8,
+  13
+ ],
+ "goals": [
+  "say which server does which job, from what it is asked",
+  "follow a name to its address, with a cache and without one",
+  "weigh few questions against old answers",
+  "find the servers that failed, from what still works"
+ ],
+ "can": [
+  "say which server is asked",
+  "trace a name to its address",
+  "choose a time to live",
+  "find a server that failed"
+ ],
+ "marks": {
+  "stairs": 50,
+  "doors": 9,
+  "letters": 3,
+  "flat": 62
+ },
+ "next": "A2.2.3",
+ "agak": [
+  {
+   "say": "How often the helper asks",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 3,
+       "u": "times",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "On Monday, on Thursday and on Sunday. 3 questions in place of 20."
+  },
+  {
+   "say": "What can go wrong with a good slip",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The number on it can be old. The player has moved, and the notes go to the old letterbox."
+    }
+   ],
+   "p": "b"
+  }
+ ],
+ "turn": [
+  {
+   "say": "A slip that is good for 4 evenings",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "the helper asks again on",
+       "o": [
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+       ],
+       "a": [
+        2
+       ],
+       "t": [
+        {
+         "v": 1,
+         "say": "Count the evenings on which the slip is good: Monday is the first."
+        },
+        {
+         "v": 3,
+         "say": "Count the evenings on which the slip is good: Monday is the first."
+        },
+        {
+         "v": 0,
+         "say": "That would be a slip that is good for 2 evenings."
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "the old slip is used on",
+       "o": [
+        "only Tuesday",
+        "Tuesday and Wednesday",
+        "Tuesday to Thursday",
+        "Tuesday to Friday"
+       ],
+       "a": [
+        2
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "On which evening does the helper get a new slip?"
+        },
+        {
+         "v": 1,
+         "say": "On which evening does the helper get a new slip?"
+        },
+        {
+         "v": 3,
+         "say": "What does the helper do on Friday?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The slip is good on Monday, Tuesday, Wednesday and Thursday."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 9,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The table",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "questions, 1 evening",
+         "a": 7,
+         "t": [
+          {
+           "v": 20,
+           "say": "Questions, 1 evening: several notes of one evening need one question."
+          },
+          {
+           "v": 6,
+           "say": "Questions, 1 evening: does the helper also ask on Monday?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "questions, 2 evenings",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Questions, 2 evenings: Monday, Wednesday, and how does it go on?"
+          },
+          {
+           "v": 2,
+           "say": "Questions, 2 evenings: how many evenings does the week have?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "questions, 7 evenings",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Questions, 7 evenings: where does the slip come from?"
+          },
+          {
+           "v": 2,
+           "say": "Questions, 7 evenings: on which evening does the slip end?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "wrong box, 1 evening",
+         "a": 0,
+         "t": [
+          {
+           "v": 7,
+           "say": "Wrong box, 1 evening: how old is the slip that is used on Friday?"
+          },
+          {
+           "v": 10,
+           "say": "Wrong box, 1 evening: how old is the slip that is used on Friday?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "wrong box, 2 evenings",
+         "a": 0,
+         "t": [
+          {
+           "v": 2,
+           "say": "Wrong box, 2 evenings: on which evenings does the helper ask? Is Friday one of them?"
+          },
+          {
+           "v": 7,
+           "say": "Wrong box, 2 evenings: on which evenings does the helper ask? Is Friday one of them?"
+          },
+          {
+           "v": 5,
+           "say": "Wrong box, 2 evenings: where does the slip of Saturday come from?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "wrong box, 7 evenings",
+         "a": 10,
+         "t": [
+          {
+           "v": 7,
+           "say": "Wrong box, 7 evenings: is the slip of Monday still used on Sunday?"
+          },
+          {
+           "v": 2,
+           "say": "Wrong box, 7 evenings: on how many evenings is the old number used?"
+          },
+          {
+           "v": 3,
+           "say": "Wrong box, 7 evenings: on how many evenings is the old number used?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "evenings",
+        "1",
+        "2",
+        "3",
+        "7"
+       ],
+       "rows": [
+        [
+         "questions",
+         "7",
+         "4",
+         "3",
+         "1"
+        ],
+        [
+         "in the wrong box",
+         "0",
+         "0",
+         "7",
+         "10"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for each row."
+    },
+    {
+     "say": "The move one evening later",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "notes in the wrong box",
+         "a": 5,
+         "t": [
+          {
+           "v": 0,
+           "say": "The slip of Friday: is it still good on Saturday?"
+          },
+          {
+           "v": 8,
+           "say": "What does the helper do on Sunday?"
+          },
+          {
+           "v": 7,
+           "say": "That is the move on Friday, with slips for 3 evenings."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "It depends on the evening of the move, and nobody knows that evening before. One week proves nothing."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the time to live",
+   "keeps": "20 notes, one week, one move"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 9,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The questions for each name",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "maps.tide.example",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "maps.tide.example: which servers does your DNS server know by now?"
+          },
+          {
+           "v": 2,
+           "say": "maps.tide.example: which servers does your DNS server know by now?"
+          },
+          {
+           "v": 0,
+           "say": "maps.tide.example: has anybody asked for this very name before?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "www.kite.example",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "www.kite.example: is the server of .example new to your DNS server?"
+          },
+          {
+           "v": 1,
+           "say": "www.kite.example: does your DNS server know the server of kite.example already?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "www.tide.example again",
+         "a": 0,
+         "t": [
+          {
+           "v": 3,
+           "say": "www.tide.example: what is in the cache since the first time?"
+          },
+          {
+           "v": 1,
+           "say": "www.tide.example: what is in the cache since the first time?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "shop.kite.example",
+         "a": 1,
+         "t": [
+          {
+           "v": 3,
+           "say": "shop.kite.example: which servers did the look-up of www.kite.example bring into the cache?"
+          },
+          {
+           "v": 2,
+           "say": "shop.kite.example: which servers did the look-up of www.kite.example bring into the cache?"
+          },
+          {
+           "v": 0,
+           "say": "shop.kite.example: has anybody asked for this very name before?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "name",
+        "servers that are asked",
+        "questions"
+       ],
+       "rows": [
+        [
+         "www.tide.example",
+         "root, .example, tide.example",
+         "3"
+        ],
+        [
+         "maps.tide.example",
+         "tide.example",
+         "1"
+        ],
+        [
+         "www.kite.example",
+         ".example, kite.example",
+         "2"
+        ],
+        [
+         "www.tide.example",
+         "none",
+         "0"
+        ],
+        [
+         "shop.kite.example",
+         "kite.example",
+         "1"
+        ]
+       ],
+       "stack": true
+      }
+     ],
+     "rule": "One mark for the second and the third name, and one for the last two."
+    },
+    {
+     "say": "Without a cache",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "questions",
+         "a": 15,
+         "t": [
+          {
+           "v": 7,
+           "say": "That is with the cache."
+          },
+          {
+           "v": 5,
+           "say": "How many questions does one name take?"
+          },
+          {
+           "v": 12,
+           "say": "The name that comes twice: does your DNS server remember it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "5 names with 3 questions each."
+    },
+    {
+     "say": "Asked only once",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why that is good:** every name in the world begins with the root. The caches keep most of these questions away from it.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "asked once",
+         "o": [
+          "the root server",
+          "the server of .example",
+          "the server of tide.example"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Who told your DNS server about the server of kite.example?"
+          },
+          {
+           "v": 2,
+           "say": "Who was asked for maps.tide.example?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "what the cache holds already",
+   "keeps": "how a name is read"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Compare",
+   "marks": 3,
+   "page": 10,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "When the mail arrives",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "at",
+         "a": [
+          "07:10",
+          "07:10am",
+          "7:10",
+          "7:10am",
+          "07.10",
+          "07.10am",
+          "7.10",
+          "7.10am",
+          "0710",
+          "0710am",
+          "710",
+          "710am"
+         ],
+         "d": "07:10",
+         "t": [
+          {
+           "v": "07:00",
+           "say": "At which minutes past the hour does the mail server try?"
+          },
+          {
+           "v": "7:00",
+           "say": "At which minutes past the hour does the mail server try?"
+          },
+          {
+           "v": "21:10",
+           "say": "Is the server of the dealer on at this time?"
+          },
+          {
+           "v": "21:40",
+           "say": "Is the server of the dealer on at this time?"
+          },
+          {
+           "v": "06:40",
+           "say": "Is the server of the dealer on at this time?"
+          },
+          {
+           "v": "6:40",
+           "say": "Is the server of the dealer on at this time?"
+          },
+          {
+           "v": "07:30",
+           "say": "Count on from 21:10 in steps of 30 minutes."
+          },
+          {
+           "v": "7:30",
+           "say": "Count on from 21:10 in steps of 30 minutes."
+          },
+          {
+           "v": "07:40",
+           "say": "Is there a try before this one, with the server on?"
+          },
+          {
+           "v": "7:40",
+           "say": "Is there a try before this one, with the server on?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "21:10, 21:40, and so on to 06:40. The next try is the first one after 07:00."
+    },
+    {
+     "say": "The laptop is shut",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The mail is on the mail server of the collector already. This server tries again, and not the laptop.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "does your answer change?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Who tries again every 30 minutes, the laptop or a server?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The page",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It fails at once. Nobody keeps the request and tries again, as the mail server does with the mail. The collector has to open the page once more."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "a server that is off",
+   "keeps": "one evening, 21:10"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 10,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The walks",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "walks",
+         "a": 3,
+         "t": [
+          {
+           "v": 6,
+           "say": "What does the helper do when film times are wanted for the second time?"
+          },
+          {
+           "v": 2,
+           "say": "How many different things do the six players want to know?"
+          },
+          {
+           "v": 4,
+           "say": "How many different things do the six players want to know?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Film times, pool times and bus times, once each."
+    },
+    {
+     "say": "Who finds out what",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**At the board** they see only the helper. They do not learn which player wants to know."
+      },
+      {
+       "pt": "**The helper** knows who asked, and for what."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The picture",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "without a proxy server",
+         "a": 72,
+         "u": "MB",
+         "t": [
+          {
+           "v": 3,
+           "say": "Without: how often does the picture come over the line?"
+          },
+          {
+           "v": 24,
+           "say": "Without: how large is one picture?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "with one that keeps a copy",
+         "a": 3,
+         "u": "MB",
+         "t": [
+          {
+           "v": 72,
+           "say": "With: how often must the picture come from the internet?"
+          },
+          {
+           "v": 0,
+           "say": "With: where does the first copy come from?"
+          },
+          {
+           "v": 1,
+           "say": "With: how large is one picture?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "24 × 3 MB = 72 MB. With the copy, it comes over the line once. Pages that travel sealed (https) can be kept only if the school has set its own tablets for that."
+    }
+   ],
+   "tag": "who asks",
+   "keeps": "the same pages, the same place"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 10,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The six numbers",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "in order",
+         "a": [
+          "1",
+          "1",
+          "2",
+          "2",
+          "3",
+          "3"
+         ],
+         "d": "1 1 2 2 3 3",
+         "t": [
+          {
+           "v": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+           ],
+           "say": "Does the second helper know what the first one has given out?"
+          },
+          {
+           "v": [
+            "1",
+            "2",
+            "1",
+            "2",
+            "1",
+            "2"
+           ],
+           "say": "Which number is next on a list after 1?"
+          },
+          {
+           "v": [
+            "1",
+            "1",
+            "2",
+            "2",
+            "3",
+            "4"
+           ],
+           "say": "Which number is next on the list of the second helper?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The note for number 2",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Two guests are number 2, so it may come to the wrong one."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Two other lists",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Your two lists have no number in common: for example 1 to 20 and 21 to 40, or the odd and the even numbers."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "One of two DHCP servers stops",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It goes well until the list of the other server is used up.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "can a new device get an address?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What can the other server still do with its list?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "who gives out numbers",
+   "keeps": "a list, and guests who come",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Translate",
+   "marks": 4,
+   "page": 10,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Where it is true",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "1: one list has every name",
+         "o": [
+          "the club",
+          "a network",
+          "both"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 1, a network: look at the picture of question 2. Who knows all the names there?"
+          },
+          {
+           "v": 2,
+           "say": "Row 1, a network: look at the picture of question 2. Who knows all the names there?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "2: anybody may ask",
+         "o": [
+          "the club",
+          "a network",
+          "both"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 2, the club: what does the note on the organizer’s list say at its end?"
+          },
+          {
+           "v": 2,
+           "say": "Row 2, the club: what does the note on the organizer’s list say at its end?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "3: an answer can get old",
+         "o": [
+          "the club",
+          "a network",
+          "both"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 3, a network: what does the time to live stand for?"
+          },
+          {
+           "v": 1,
+           "say": "Row 3, the club: what happened to Third Umbrella on Friday?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "4: one can do two jobs",
+         "o": [
+          "the club",
+          "a network",
+          "both"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 4, a network: what does the line above the six jobs say about machines?"
+          },
+          {
+           "v": 1,
+           "say": "Row 4, the club: could the helper with the number tags go to the board as well?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The organizer has all the names and shows them to nobody. In DNS each server knows a part, and it answers everybody.",
+     "rule": "One mark for rows 1 and 2, and one for rows 3 and 4.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "In the words of a network",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The address was still in the **cache**."
+      },
+      {
+       "pt": "Its **time to live** had not run out, so the message went to the old IP address."
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "from the game to the network",
+   "keeps": "a name, a list, an answer"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Predict",
+   "marks": 3,
+   "page": 11,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The file at 09:15",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "sugar",
+         "a": 300,
+         "u": "g",
+         "t": [
+          {
+           "v": 280,
+           "say": "Sugar: which number stood in the copy that was saved last?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "milk",
+         "a": 220,
+         "u": "g",
+         "t": [
+          {
+           "v": 200,
+           "say": "Milk: who saved last?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The second maker saves the whole file, with the old sugar in it. Nobody gets a warning."
+    },
+    {
+     "say": "With a lock",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "sugar",
+         "a": 280,
+         "u": "g",
+         "t": [
+          {
+           "v": 300,
+           "say": "Sugar: when does the second maker get the file to change it?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "milk",
+         "a": 220,
+         "u": "g",
+         "t": [
+          {
+           "v": 200,
+           "say": "Milk: may the second maker make the change later?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The second maker has to wait, and then changes the file that has the new sugar in it."
+    },
+    {
+     "say": "The apprentice",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Who** is asking, from a login, and **what** this person may do with the file: the rights."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "two people at one file",
+   "keeps": "open, change, save"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 6,
+   "page": 11,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "DHCP server",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this server",
+         "o": [
+          "works",
+          "out of order"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What did the new laptop just get, and from whom?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "shown by report",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Who gives a laptop its IP address? Look for such a report."
+          },
+          {
+           "v": 2,
+           "say": "Who gives a laptop its IP address? Look for such a report."
+          },
+          {
+           "v": 3,
+           "say": "Who gives a laptop its IP address? Look for such a report."
+          },
+          {
+           "v": 4,
+           "say": "Who gives a laptop its IP address? Look for such a report."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "DNS server",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this server",
+         "o": [
+          "works",
+          "out of order"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which server finds the address for a name?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "shown by report",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In which report does a number work where a name does not?"
+          },
+          {
+           "v": 2,
+           "say": "In which report does a number work where a name does not?"
+          },
+          {
+           "v": 3,
+           "say": "In which report does a number work where a name does not?"
+          },
+          {
+           "v": 4,
+           "say": "In which report does a number work where a name does not?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "file server",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this server",
+         "o": [
+          "works",
+          "out of order"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Where does a recipe lie that is saved?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "shown by report",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In which report does somebody save something?"
+          },
+          {
+           "v": 1,
+           "say": "In which report does somebody save something?"
+          },
+          {
+           "v": 3,
+           "say": "In which report does somebody save something?"
+          },
+          {
+           "v": 4,
+           "say": "In which report does somebody save something?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "mail server",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this server",
+         "o": [
+          "works",
+          "out of order"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "How did the mail from the kitchen come?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "shown by report",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In which report does a mail come?"
+          },
+          {
+           "v": 1,
+           "say": "In which report does a mail come?"
+          },
+          {
+           "v": 2,
+           "say": "In which report does a mail come?"
+          },
+          {
+           "v": 3,
+           "say": "In which report does a mail come?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    },
+    {
+     "say": "proxy server",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this server",
+         "o": [
+          "works",
+          "out of order"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Did any page come in from outside?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "shown by report",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Every page from outside comes through this server. Which report tells of such a page?"
+          },
+          {
+           "v": 2,
+           "say": "Every page from outside comes through this server. Which report tells of such a page?"
+          },
+          {
+           "v": 3,
+           "say": "Every page from outside comes through this server. Which report tells of such a page?"
+          },
+          {
+           "v": 4,
+           "say": "Every page from outside comes through this server. Which report tells of such a page?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "e"
+    },
+    {
+     "say": "web server",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this server",
+         "o": [
+          "works",
+          "out of order"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which server answers a customer who opens the site of the firm?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "shown by report",
+         "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which report tells of the firm’s own site?"
+          },
+          {
+           "v": 1,
+           "say": "Which report tells of the firm’s own site?"
+          },
+          {
+           "v": 2,
+           "say": "Which report tells of the firm’s own site?"
+          },
+          {
+           "v": 4,
+           "say": "Which report tells of the firm’s own site?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "f"
+    }
+   ],
+   "tag": "backwards",
+   "keeps": "six servers, one job each"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 5,
+   "page": 11,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Web servers",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "at least",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "How many requests do 4 of them answer?"
+          },
+          {
+           "v": 4.17,
+           "say": "Can a part of a server be bought?"
+          },
+          {
+           "v": 4.2,
+           "say": "Can a part of a server be bought?"
+          },
+          {
+           "v": 6,
+           "say": "How many requests do 5 of them answer?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "500 ÷ 120 is a little more than 4.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "One of them stops",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the others answer",
+         "a": 480,
+         "u": "requests a second",
+         "t": [
+          {
+           "v": 600,
+           "say": "That is with all five."
+          },
+          {
+           "v": 360,
+           "say": "How many are left?"
+          },
+          {
+           "v": 500,
+           "say": "That is what comes in."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "is that enough?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many requests come in each second?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "4 × 120 = 480, and 500 come in.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "What the visitors notice",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Plan 1:** some visitors still get the address of the server that stopped. They see no page, for up to an hour."
+      },
+      {
+       "pt": "**Plan 2:** hardly anything. The machine in front hands their requests to the other servers."
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The weak spot of plan 2",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The machine in front itself. If it stops, nobody reaches the site."
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "how many servers share one name",
+   "keeps": "a site, and its visitors"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 12,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The DNS server: the names of the sites",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "You ask it for the address of each name.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "it could find out",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The DNS server: what do you send it before a page can open?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The proxy server: which device opens which site",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Every request passes through it.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "it could find out",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The proxy server: which way do the requests of your device take?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The DHCP server: which pages you read",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It lends an IP address, and it never sees a page.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "it could find out",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The DHCP server: after it has lent the address, what else does it get from you?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "what a server could find out",
+   "keeps": "one visit to one page"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 10,
+   "page": 12,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Addresses from a DHCP server",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "New tablets come every two days, so addresses must be given out and taken back quickly. A DHCP server does this by itself."
+      },
+      {
+       "pt": "By hand, two tablets could get the same address, and then one or both cannot work."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "From the name to the web server",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "The phone asks its DNS server for the address of the name."
+      },
+      {
+       "pt": "If the answer is not in the cache, the DNS server asks on: a root server, the server of .example, the server of supper.example."
+      },
+      {
+       "pt": "The phone gets the IP address, and sends its request to the web server there."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "A proxy server with a cache",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Many visitors open the same menus."
+      },
+      {
+       "pt": "The proxy server fetches each page once and gives its copy to the next visitor, so less data comes over the line."
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "All on one machine",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**For:** one machine is cheap, and one person can look after it for ten days."
+      },
+      {
+       "pt": "**Against:** if it fails, new devices get no address, names are not found and orders are lost, all at the same time."
+      },
+      {
+       "pt": "**A decision that fits**, for example: a second machine for DHCP and DNS, or a copy of the orders every hour."
+      }
+     ],
+     "p": "d",
+     "can": [
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Predict",
+   "marks": 3,
+   "page": 13,
+   "parts": [
+    {
+     "say": "Three tests for Sunday",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "Eleven devices join. Ten get different addresses. The eleventh gets none, and nobody gets an address that is in use."
+      },
+      {
+       "pt": "A device leaves. After one hour its address can go to another device."
+      },
+      {
+       "pt": "A device stays. It asks again in time and keeps its address."
+      }
+     ],
+     "rule": "One mark for each test with what should happen. Any other fair test counts too."
+    }
+   ]
+  },
+  {
+   "door": 4,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 13,
+   "parts": [
+    {
+     "say": "Two pages at 18:00",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "Somebody may have asked just before 12:00, and that answer is good for 24 hours.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the old page can show up until",
+         "o": [
+          "18:30 on the same day",
+          "midnight",
+          "12:00 on the next day",
+          "18:00 on the next day"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How long is an answer good?"
+          },
+          {
+           "v": 1,
+           "say": "How long is an answer good?"
+          },
+          {
+           "v": 3,
+           "say": "When was the latest moment to get the old answer?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Why two pages:** your DNS server asked before 12:00 and still keeps the old answer. The DNS server of your friend asked after 12:00."
+      },
+      {
+       "pt": "**What to change:** the time to live, to a few minutes, and that at least 24 hours before the move."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 13,
+   "parts": [
+    {
+     "say": "Two second sentences",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The words that only repeat the question:** “so the pages are faster”."
+      },
+      {
+       "pt": "**Faster:** it keeps a copy of each page, so the next device gets the page without the way to the web server."
+      },
+      {
+       "pt": "**Privacy:** the web server sees the address of the proxy server, and not the address of the user."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "Every look-up starts at the root.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A look-up starts as far on as the cache knows the way. Often no question is needed."
+    }
+   ]
+  },
+  {
+   "say": "A proxy server hides you from everybody.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The web server does not see you, but the proxy server knows who asked for what."
+    }
+   ]
+  },
+  {
+   "say": "Two DHCP servers with the same list are safer.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "They give the same address to two devices. Two lists with no address in common are safe."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.1.4",
+   "label": "Blk 1 #01-04 · Cache memory",
+   "marks": 2,
+   "page": 13,
+   "parts": [
+    {
+     "say": "A cache for names",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "hit rate",
+         "a": 75,
+         "u": "%",
+         "t": [
+          {
+           "v": 15,
+           "say": "That is how many, and not how many in a hundred."
+          },
+          {
+           "v": 25,
+           "say": "That is the miss rate."
+          },
+          {
+           "v": 0.75,
+           "say": "Write it in per cent."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "mean time",
+         "a": 12,
+         "u": "ms",
+         "t": [
+          {
+           "v": 22,
+           "say": "Are there as many misses as hits?"
+          },
+          {
+           "v": 240,
+           "say": "That is the time for all 20 names."
+          },
+          {
+           "v": 44,
+           "say": "Are there as many misses as hits?"
+          },
+          {
+           "v": 32,
+           "say": "Which names take 2 ms, the 15 or the 5?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "(15 × 2 + 5 × 42) ÷ 20 = 240 ÷ 20 = 12."
+    }
+   ]
+  },
+  {
+   "from": "A2.1.4",
+   "label": "#01-04 · Protocols",
+   "marks": 1,
+   "page": 13,
+   "parts": [
+    {
+     "say": "UDP for DNS",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "UDP needs no greeting first. If no answer comes, one simply asks again."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

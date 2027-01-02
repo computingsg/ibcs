@@ -242,7 +242,7 @@ The latest call goes into the top pocket, and the others keep their order below 
   })
 
 #v(1fr)
-#next-door-line[Next door: the CPU, one card at a time.]
+#next-door-line[The CPU, one card at a time.]
 ]
 
 #let key = keyplan(

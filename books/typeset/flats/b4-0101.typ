@@ -238,7 +238,7 @@
   })
 
 #v(1fr)
-#next-door-line[Next door: a list in which each one only knows who comes next.]
+#next-door-line[A list in which each one only knows who comes next.]
 ]
 
 #let key = keyplan(

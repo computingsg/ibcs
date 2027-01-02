@@ -1,0 +1,1507 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A2.3.2",
+ "door": "A2-0302",
+ "block": "A2",
+ "floor": 3,
+ "flat": 2,
+ "title": "Transmission media: fibre, copper and wireless",
+ "level": "SL and HL",
+ "pages": 4,
+ "at": [
+  10,
+  13
+ ],
+ "goals": [
+  "compare copper, fibre and wireless by distance, load and price",
+  "use the words bandwidth, latency, attenuation and interference",
+  "strike out what cannot do a job, and defend your choice"
+ ],
+ "can": [
+  "compare the three media",
+  "use the four words",
+  "strike out, then weigh"
+ ],
+ "marks": {
+  "stairs": 28,
+  "doors": 6,
+  "letters": 2,
+  "flat": 36
+ },
+ "next": "A2.3.3",
+ "agak": [
+  {
+   "say": "The line to the camera",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "copper",
+        "glass",
+        "radio"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "The radio ends at 50 m, so it is out. Copper brings the power along and costs less than glass."
+  },
+  {
+   "say": "Its price",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: $",
+       "a": 240,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "60 m at $4 a metre. Glass would cost $840, and the camera would still need a socket."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The cupboard stands 30 m away, beside a socket",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "the cheapest line",
+       "o": [
+        "copper",
+        "glass",
+        "radio"
+       ],
+       "a": [
+        2
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "The line: work out the price of all three. Is power still a reason, now that there is a socket?"
+        },
+        {
+         "v": 1,
+         "say": "The line: what do its two boxes cost?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "its price: $",
+       "a": 90,
+       "t": [
+        {
+         "v": 120,
+         "say": "The price: that is copper. Can another line do this job as well?"
+        },
+        {
+         "v": 720,
+         "say": "The price: that is glass. Can another line do this job as well?"
+        },
+        {
+         "v": 240,
+         "say": "The price: that was for 60 m."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "30 m are within its 50 m, and the camera gets its power from the socket. Copper would cost $120, and glass $720."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 11,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Struck out at 150 m",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the offers",
+         "o": [
+          "only copper",
+          "only radio",
+          "copper and radio",
+          "glass and radio",
+          "copper and glass"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The offers: look at the whole row. Is copper the only one that ends too early?"
+          },
+          {
+           "v": 1,
+           "say": "The offers: 60 m were fine for one of them. Are 150 m?"
+          },
+          {
+           "v": 3,
+           "say": "The offers: how far does glass get?"
+          },
+          {
+           "v": 4,
+           "say": "The offers: how far does glass get?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the row of the table",
+         "o": [
+          "carries the bits as",
+          "gets as far as",
+          "carries each second",
+          "suffers from",
+          "brings power along",
+          "price"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The row: what has changed, and which row has a number for it?"
+          },
+          {
+           "v": 2,
+           "say": "The row: it is still one camera with 8 Mbit."
+          },
+          {
+           "v": 3,
+           "say": "The row: nobody spoke of a motor or a wall."
+          },
+          {
+           "v": 4,
+           "say": "The row: no power is a weakness. What makes the job impossible?"
+          },
+          {
+           "v": 5,
+           "say": "The row: first strike out, then look at the price."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Copper ends at 100 m, and the radio at 50 m.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The offer that is left",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "dollars",
+         "a": 1200,
+         "t": [
+          {
+           "v": 600,
+           "say": "The offer has two parts: the glass, and the boxes at its ends."
+          },
+          {
+           "v": 840,
+           "say": "That was for 60 m."
+          },
+          {
+           "v": 604,
+           "say": "The $4 are for one metre."
+          },
+          {
+           "v": 90600,
+           "say": "The $600 are for both boxes, and not for a metre."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "150 × $4 = $600 for the glass, and $600 for the two boxes.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The power for the camera",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it comes",
+         "o": [
+          "through the line, out of the club’s room",
+          "from a socket or a power cable laid there",
+          "from the light that arrives through the line"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Look at the row about power. Which line is left now?"
+          },
+          {
+           "v": 2,
+           "say": "The light is enough for signals. Look at the row about power."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Glass carries light. It brings no power along.",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "the distance",
+   "keeps": "the camera and the three offers"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Predict",
+   "marks": 3,
+   "page": 11,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Twenty cameras on one radio",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Mbit a second for each",
+         "a": 6,
+         "t": [
+          {
+           "v": 120,
+           "say": "The number: 120 Mbit are for all of them together."
+          },
+          {
+           "v": 8,
+           "say": "The number: that is what a camera sends. How much is there for each?"
+          },
+          {
+           "v": 2400,
+           "say": "The number: the radio has 120 Mbit, and no more."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "what you see",
+         "o": [
+          "clear pictures, as good as with one camera",
+          "pictures that stop, jump or get coarse",
+          "no picture at all on any of the screens"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The pictures: each camera sends 8 Mbit. Does all of it get through?"
+          },
+          {
+           "v": 2,
+           "say": "The pictures: some of the bits do get through."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "120 ÷ 20 = 6, and each camera sends 8."
+    },
+    {
+     "say": "At most",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "cameras",
+         "a": 15,
+         "t": [
+          {
+           "v": 20,
+           "say": "With 20 each one gets less than the 8 that it sends."
+          },
+          {
+           "v": 14,
+           "say": "Does one more still fit?"
+          },
+          {
+           "v": 16,
+           "say": "How much do 16 cameras send together?"
+          },
+          {
+           "v": 960,
+           "say": "How often does 8 fit into 120?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "120 ÷ 8 = 15."
+    },
+    {
+     "say": "A copper line for each",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Mbit a second for each",
+         "a": 1000,
+         "t": [
+          {
+           "v": 50,
+           "say": "The number: you have shared one line among 20. How many lines are there now?"
+          },
+          {
+           "v": 8,
+           "say": "The number: that is what the camera sends. How much can its line carry?"
+          },
+          {
+           "v": 120,
+           "say": "The number: that is the radio."
+          },
+          {
+           "v": 6,
+           "say": "The number: that was the radio."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "why",
+         "o": [
+          "each line carries one camera",
+          "copper is shared better than radio",
+          "the cameras send less now"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The reason: who shares a line now?"
+          },
+          {
+           "v": 2,
+           "say": "The reason: the cameras are the same. What is new?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Nothing is shared any more, up to the switch."
+    }
+   ],
+   "tag": "how many share one line",
+   "keeps": "one camera sends 8 Mbit/s"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 11,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Since the steel door",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the line",
+         "o": [
+          "copper",
+          "glass",
+          "radio"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The line: nobody touched a cable. Which line has none?"
+          },
+          {
+           "v": 1,
+           "say": "The line: nobody touched a cable. Which line has none?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the reason",
+         "o": [
+          "steel keeps its waves back",
+          "a foreign electric signal gets mixed in",
+          "light gets lost at a sharp bend"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The reason: a door has no electricity. What does it do to the line?"
+          },
+          {
+           "v": 2,
+           "say": "The reason: what does a door of steel do to the line?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "When the big motor starts",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the line",
+         "o": [
+          "copper",
+          "glass",
+          "radio"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The line: what does a motor make that could get into a cable? Does light care about it?"
+          },
+          {
+           "v": 2,
+           "say": "The line: the motor is beside it, so it lies somewhere."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the reason",
+         "o": [
+          "steel keeps its waves back",
+          "a foreign electric signal gets mixed in",
+          "light gets lost at a sharp bend"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The reason: what is new when the motor starts?"
+          },
+          {
+           "v": 2,
+           "say": "The reason: nobody bent this one."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Since the sharp bend",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the line",
+         "o": [
+          "copper",
+          "glass",
+          "radio"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The line: the motor never harmed it. Would it harm copper?"
+          },
+          {
+           "v": 2,
+           "say": "The line: can you bend radio?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the reason",
+         "o": [
+          "steel keeps its waves back",
+          "a foreign electric signal gets mixed in",
+          "light gets lost at a sharp bend"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The reason: what did somebody do to the line?"
+          },
+          {
+           "v": 1,
+           "say": "The reason: the motor never harmed it."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "from the fault to the line",
+   "keeps": "three lines, one fault each"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 11,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "By the copper line",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "seconds",
+         "a": 512,
+         "t": [
+          {
+           "v": 64,
+           "say": "1 GB is 8 Gbit."
+          },
+          {
+           "v": 8,
+           "say": "That is one gigabyte. The pictures are 64."
+          },
+          {
+           "v": 60,
+           "say": "That is the helper."
+          },
+          {
+           "v": 512000,
+           "say": "The line carries 1 Gbit a second, and that is 1,000 Mbit."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "64 × 8 = 512 Gbit, and 1 Gbit goes through in a second."
+    },
+    {
+     "say": "By the helper",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Gbit a second",
+         "a": 8.5,
+         "lo": 8.5,
+         "hi": 8.6,
+         "about": true,
+         "t": [
+          {
+           "v": 512,
+           "say": "The number: that is for the whole minute."
+          },
+          {
+           "v": 1.07,
+           "say": "The number: 1 GB is 8 Gbit."
+          },
+          {
+           "v": 1.1,
+           "say": "The number: 1 GB is 8 Gbit."
+          },
+          {
+           "v": 9,
+           "say": "The number: give one digit after the point."
+          },
+          {
+           "v": 1,
+           "say": "The number: that is the line."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "more is carried by",
+         "o": [
+          "the line",
+          "the helper"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Who carries more: compare the two numbers for one second."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "512 ÷ 60 = 8.5. The line carries 1."
+    },
+    {
+     "say": "Somebody is opening the cupboard",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the message goes with",
+         "o": [
+          "the line",
+          "the helper"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Who: how long is the helper on the way? And how long does a thief need?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the reason",
+         "o": [
+          "attenuation",
+          "bandwidth",
+          "interference",
+          "latency"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The word: it is one short message. Does it need much room?"
+          },
+          {
+           "v": 0,
+           "say": "The word: 60 m of copper are fine. What counts when a thief is there?"
+          },
+          {
+           "v": 2,
+           "say": "The word: nobody disturbs the line. What counts when a thief is there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The helper carries more, and still the first bit comes a minute later."
+    }
+   ],
+   "tag": "who carries",
+   "keeps": "64 GB over 60 m"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Translate",
+   "marks": 4,
+   "page": 12,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The call",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the word",
+         "o": [
+          "attenuation",
+          "bandwidth",
+          "interference",
+          "latency"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The voice is clear. What is wrong with the answer?"
+          },
+          {
+           "v": 0,
+           "say": "The voice is clear. What is wrong with the answer?"
+          },
+          {
+           "v": 2,
+           "say": "The voice is clear. What is wrong with the answer?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "A bit that comes late is still a good bit."
+    },
+    {
+     "say": "The film",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the word",
+         "o": [
+          "attenuation",
+          "bandwidth",
+          "interference",
+          "latency"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "The whole film comes sooner, and not only its first bit. What has grown?"
+          },
+          {
+           "v": 0,
+           "say": "The new line is the better one. What has grown?"
+          },
+          {
+           "v": 2,
+           "say": "The new line is the better one. What has grown?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "More bits go through each second."
+    },
+    {
+     "say": "The walls",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the word",
+         "o": [
+          "attenuation",
+          "bandwidth",
+          "interference",
+          "latency"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What do the bars on a phone show?"
+          },
+          {
+           "v": 3,
+           "say": "What do the bars on a phone show?"
+          },
+          {
+           "v": 2,
+           "say": "A wall sends nothing of its own. What does it do to the signal?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The signal gets weaker with every wall. No foreign signal is mixed in."
+    },
+    {
+     "say": "The gift, and the photo",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A copy of the photo arrives. The photo itself is still where it was."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "from what people say to the word",
+   "keeps": "a line that carries bits"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 12,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Through the glass",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "ms",
+         "a": 26.5,
+         "lo": 26,
+         "hi": 27,
+         "about": true,
+         "d": "26.5",
+         "t": [
+          {
+           "v": 26500,
+           "say": "Those are microseconds. 1,000 of them are 1 ms."
+          },
+          {
+           "v": 53,
+           "say": "That is there and back. How long is the word on its way there?"
+          },
+          {
+           "v": 17.7,
+           "say": "That is the speed through space. Look at what the page says about glass."
+          },
+          {
+           "v": 2.65,
+           "say": "Divide by 1,000, not by 10,000."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "5,300 × 5 = 26,500 microseconds.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Up to the satellite, and down",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "ms",
+         "a": 239,
+         "lo": 238,
+         "hi": 240,
+         "about": true,
+         "t": [
+          {
+           "v": 119,
+           "say": "That is the way up. And down again?"
+          },
+          {
+           "v": 120,
+           "say": "That is the way up. And down again?"
+          },
+          {
+           "v": 119.3,
+           "say": "That is the way up. And down again?"
+          },
+          {
+           "v": 0.239,
+           "say": "That is in seconds."
+          },
+          {
+           "v": 0.24,
+           "say": "That is in seconds."
+          },
+          {
+           "v": 358,
+           "say": "5 microseconds are for a kilometre of glass. Here the waves go through space."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "2 × 35,786 = 71,572 km, and 300,000 km take a second. That is nine times as long as through the glass.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Who needs the satellite",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Somebody where no cable can go, or where it is broken. For example: a ship at sea, a small island without a cable, or a place after an earthquake. The mark is for the person with the reason."
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "the way",
+   "keeps": "one call, 5,300 km"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 12,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Copper in a bell tower",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Can or cannot: how far does copper get, and what does this camera lack?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the reason",
+         "o": [
+          "it gets that far, and brings the power along",
+          "copper is always the cheapest of the three",
+          "bells do not disturb a copper line"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The reason: in your turn it was not. What does this job need?"
+          },
+          {
+           "v": 2,
+           "say": "The reason: that may be so. But what does this job need?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "90 m are still less than 100, and there is no socket in the tower."
+    },
+    {
+     "say": "Copper between two halls",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Can or cannot: how far does copper get?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a better line",
+         "o": [
+          "glass fibre",
+          "two dishes that point at each other",
+          "two copper cables side by side",
+          "the radio from the table"
+         ],
+         "a": [
+          0,
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "The better line: does a second cable make the first one longer?"
+          },
+          {
+           "v": 3,
+           "say": "The better line: how far does that radio get?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "A copper cable ends at 100 m, and 900 m are far more. Most people would name glass fibre. Two dishes do it too, if nothing stands between them."
+    },
+    {
+     "say": "Glass beside welding machines",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Can or cannot: what do the machines make that could disturb a line? What does glass carry?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the reason",
+         "o": [
+          "sparks do not disturb light",
+          "glass is the cheapest line over 70 m",
+          "glass cannot be bent there"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The reason: work out both prices. Is it?"
+          },
+          {
+           "v": 2,
+           "say": "The reason: what do the machines do, and why does it not matter here?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Copper would reach 70 m as well, but the sparks would mix a foreign signal into it."
+    }
+   ],
+   "tag": "the place",
+   "keeps": "the three media"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 6,
+   "page": 12,
+   "can": [
+    0,
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The camera and the payments",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The camera, with a reason.** Twisted pair: 40 m are less than 100, and it brings the power along. Or: wireless, but only with a word on where its power comes from."
+      },
+      {
+       "pt": "**The payments, with a reason.** Wireless: the stalls move, so a cable would end in the wrong place."
+      }
+     ],
+     "p": "a",
+     "why": "The job decides, and not the line: the camera stays and needs power, the stalls move.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The films",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**What happens to the signal.** It gets weaker along the twisted pair. The word is attenuation."
+      },
+      {
+       "pt": "**Why it is not suitable here.** After about 100 m the far end cannot tell a 0 from a 1 for certain, and here it is 400 m."
+      },
+      {
+       "pt": "**A medium that is suitable.** Fibre optic."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1,
+      2
+     ]
+    },
+    {
+     "say": "A risk of wireless",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Anybody near can receive the waves, so the payments must be encrypted. Or: other radios nearby disturb it, and a payment fails. One risk is enough."
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 13,
+   "parts": [
+    {
+     "say": "One place in the wall",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**What, and where.** A switch or a repeater, after 30 to 100 m: neither piece may be longer than 100 m. The middle, 65 m, is best."
+      },
+      {
+       "pt": "**What it does.** It reads the bits while it still can, and sends them out fresh, at full strength."
+      },
+      {
+       "pt": "**What the place needs.** Power: a socket, or a switch that gets its power over the cable."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 13,
+   "parts": [
+    {
+     "say": "Twelve flats and three channels",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "flats on one channel",
+         "a": 4,
+         "t": [
+          {
+           "v": 12,
+           "say": "They need not all take the same channel."
+          },
+          {
+           "v": 3,
+           "say": "That is the number of channels."
+          },
+          {
+           "v": 36,
+           "say": "Share the flats out among the channels."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Who pays, and how.** The flats on your channel that hear you now and did not before. They wait more often, and get less."
+      },
+      {
+       "pt": "**What helps you and them.** A cable for the television or the computer, less power, or 5 GHz, which gets through fewer walls. One is enough."
+      }
+     ],
+     "why": "12 ÷ 3 = 4. Radio is shared by all who hear it."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "Glass fibre is always the best choice.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The best line is the one that does the job for the least. Over 60 m without a socket, that was copper."
+    }
+   ]
+  },
+  {
+   "say": "On a Wi-Fi of 120 Mbit a second, everybody gets 120.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "All who use the radio share the 120 Mbit. With ten at once, 12 are left for each."
+    }
+   ]
+  },
+  {
+   "say": "With more bandwidth, the first bit comes sooner.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "More bandwidth carries more bits each second. The first bit is on its way as long as before."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.1.8",
+   "label": "Blk 1 #01-08 · Compression",
+   "marks": 1,
+   "page": 13,
+   "parts": [
+    {
+     "say": "A photo over a radio link",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "8 MB: seconds",
+         "a": 4,
+         "t": [
+          {
+           "v": 0.5,
+           "say": "The first: 1 MB is 8 Mbit."
+          },
+          {
+           "v": 2,
+           "say": "The first: how many Mbit are 8 MB? And how many go through in a second?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "2 MB: seconds",
+         "a": 1,
+         "t": [
+          {
+           "v": 0.125,
+           "say": "The second: 1 MB is 8 Mbit."
+          },
+          {
+           "v": 4,
+           "say": "The second: that was the photo before it was compressed."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "64 Mbit and 16 Mbit, at 16 Mbit a second."
+    }
+   ]
+  },
+  {
+   "from": "A1.2.2",
+   "label": "Blk 1 #02-02 · Sound in binary",
+   "marks": 1,
+   "page": 13,
+   "parts": [
+    {
+     "say": "Sound without compression",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bits a second",
+         "a": 1411200,
+         "t": [
+          {
+           "v": 705600,
+           "say": "The number: that is one ear."
+          },
+          {
+           "v": 88200,
+           "say": "The number: each sample has 16 bits."
+          },
+          {
+           "v": 1411,
+           "say": "The number: that is in thousands of bits."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "it fits through 1 Mbit a second",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does it fit: 1 Mbit is 1,000,000 bits. Compare."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "44,100 × 16 × 2 = 1,411,200, and that is more than a million."
+    }
+   ]
+  }
+ ]
+}

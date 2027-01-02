@@ -295,7 +295,7 @@ Make a table of four bands for something your class can count in a minute: star 
 - “The first true test wins” earns the mark for why the order matters. Add which test would catch the value too early.
 
 #v(1fr)
-#next-door-line[Next door: love letters, one tin at a time.]
+#next-door-line[Love letters, one tin at a time.]
 ]
 
 #let key = keyplan(

@@ -569,7 +569,7 @@
           ..units.map(u => (miniplate(u.plate), [#u.teaches#if u.hl and not hl-paper [ #hl-tag]], [#u.at.fold(0, (n, i) => n + pool.at(i).pages)], [#u.at.fold(0, (n, i) => n + marks-of(maps.at(i)))])).flatten(),
           miniplate(if play { "set" } else { no }), [this problem set], [#p.pages], [#(sum("sl") + sum("hl"))])
         sec([Knock next door], if whole [the ten doors in this block] else if play [the ten doors around it] else [the ten doors on this level])
-        table(columns: (1fr,) + (if many { 5.5mm } else { 9mm },) * units.len(), align: (left + horizon,) + (center + horizon,) * units.len(), inset: (x, y) => (x: if many and x > 0 { 1pt } else { 4pt }, y: 2.1pt), stroke: lines,
+        table(columns: (1fr,) + (if many { 5.5mm } else if units.len() > 5 { 6.6mm } else { 9mm },) * units.len(), align: (left + horizon,) + (center + horizon,) * units.len(), inset: (x, y) => (x: if many and x > 0 { 1pt } else { 4pt }, y: 2.1pt), stroke: lines,
           ..thead([who lives there], ..units.map(u => [#u.head])),
           ..registers.doors.enumerate().map(((i, d)) => ([#miniplate("#" + two-digit(i + 1)) #h(2pt) #d.who],
             ..units.map(u => if u.at.any(k => maps.at(k).doors.any(x => x.door == i + 1)) { dot } else { nodot }))).flatten())
@@ -578,7 +578,7 @@
         sec([The forms], [how often each kind is asked])
         set text(size: 8.6pt)
         set par(leading: 0.45em)
-        table(columns: (1fr,) + (if many { 5.1mm } else { 8.4mm },) * units.len() + (if many { 9mm } else { 11mm },), align: (left + horizon,) + (center + horizon,) * (units.len() + 1), inset: (x, y) => (x: if many and x > 0 { 1pt } else { 4pt }, y: 2.1pt), stroke: lines,
+        table(columns: (1fr,) + (if many { 5.1mm } else if units.len() > 5 { 6.2mm } else { 8.4mm },) * units.len() + (if many { 9mm } else { 11mm },), align: (left + horizon,) + (center + horizon,) * (units.len() + 1), inset: (x, y) => (x: if many and x > 0 { 1pt } else { 4pt }, y: 2.1pt), stroke: lines,
           ..thead(if whole [on level] else if play [in unit] else [in flat], ..units.map(u => [#u.head]), [set]),
           ..registers.forms.map(fm => {
             let count(list) = list.filter(x => x.form == fm.name).len()

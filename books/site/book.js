@@ -431,7 +431,7 @@
           var raw = st.v && st.v[fk] != null ? st.v[fk] : '';
           var last = st.last && st.last[fk];
           add(row, drawField(u, f, fk, raw, fs, last));
-          if (!fs && last && last.hint) hints.push(last.hint);
+          if (!fs && last && last.hint && last.hint !== hints[hints.length - 1]) hints.push(last.hint);   // two boxes, one after the other, with the same hint: it is said once
         });
         add(wrap, row);
         if (hints.length) add(wrap, el('ul', 'hints', hints.map(function (h) { return el('li', '', rich(h)); })));
@@ -980,13 +980,14 @@
     var nextBox = el('div', 'next');
     var flatWay = function (code) { return [plate(P.plate(code), true), P.openUnit(code) ? link(unitHref(code), P.name(code)) : el('strong', '', P.name(code))]; };
     var setWay = function (code, more) { return [here.no ? plate(P.plate(code), true) : null, P.openSet(code) ? link(unitHref(code), P.setName(code) + more) : el('strong', '', P.setName(code) + more)]; };
-    if (d.sl) {   // the flats after this one are for HL only: SL takes the lift now
+    if (d.sl) {   // the next flat is for HL only. SL goes on to the next flat of the level that is for both, or takes the lift now
       nextBox.className = 'next ways';
-      add(nextBox, [el('span', 'n', along + ', or ' + up.toLowerCase()),
-        el('p', 'way', [el('span', 'hl', 'SL'), setWay(d.sl.code, ', questions ' + d.sl.from + ' to ' + d.sl.to)]), el('p', 'way', [el('span', 'hl', 'HL'), flatWay(nx)])]);
+      var lift = P.isSet(d.sl.code);
+      add(nextBox, [el('span', 'n', along + (lift ? ', or ' + up.toLowerCase() : '')),
+        el('p', 'way', [el('span', 'hl', 'SL'), lift ? setWay(d.sl.code, ', questions ' + d.sl.from + ' to ' + d.sl.to) : flatWay(d.sl.code)]), el('p', 'way', [el('span', 'hl', 'HL'), flatWay(nx)])]);
     } else if (P.isSet(nx)) add(nextBox, [el('span', 'n', up), setWay(nx, '')]);
     else add(nextBox, [el('span', 'n', along), flatWay(nx), P.unit(nx)[3] ? [' ', el('span', 'hl', 'HL')] : null]);
-    if (!(P.isSet(nx) ? P.openSet(nx) : P.openUnit(nx)) && !(d.sl && P.openSet(d.sl.code))) add(nextBox, el('p', 'way', link('./', 'All the units that are here')));   // the next one is not on the site yet
+    if (!(P.isSet(nx) ? P.openSet(nx) : P.openUnit(nx)) && !(d.sl && (P.isSet(d.sl.code) ? P.openSet(d.sl.code) : P.openUnit(d.sl.code)))) add(nextBox, el('p', 'way', link('./', 'All the units that are here')));   // the next one is not on the site yet
     add(dc, nextBox);
     if (d.bye && d.bye.length) add(dc, drawItem(unit('bye', { parts: d.bye }, simpleHead('The question at the foot of the last page. No marks.'))));
     var wipe = el('button', 'btn link', 'Clear my marks for this ' + w);
@@ -1263,7 +1264,7 @@
       var name = near ? P.levelName(then) : (there.no ? P.title(there) + ': ' : '') + there.title;
       add(dc, el('div', 'next', [el('span', 'n', near ? 'Down the lift' : there.no ? 'Next block along' : 'On to the playground'),
         first ? [plate(P.plate(first.code), true), link(unitHref(first.code), name)] : [el('strong', '', name), el('p', 'way', link('./', 'All the units that are here'))]]));
-    }
+    } else add(dc, el('div', 'next', [el('span', 'n', 'The last stop'), el('strong', '', 'Above this level there is only the roof.'), el('p', 'way', link('./', 'All the units that are here'))]));
     var wipe = el('button', 'btn link', 'Clear my marks for this problem set');
     wipe.type = 'button';
     wipe.addEventListener('click', function () {

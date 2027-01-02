@@ -1,0 +1,130 @@
+{
+ "hooks": 12,
+ "counter": 10,
+ "rail": [
+  {
+   "hook": 10,
+   "slip": 59,
+   "hour": 418,
+   "what": "trousers"
+  },
+  {
+   "hook": 11,
+   "slip": 19,
+   "hour": 411,
+   "what": "dress"
+  },
+  {
+   "hook": 12,
+   "slip": 23,
+   "hour": 315,
+   "what": "jacket"
+  },
+  {
+   "hook": 1,
+   "slip": 85,
+   "hour": 414,
+   "what": "saree"
+  },
+  {
+   "hook": 5,
+   "slip": 43,
+   "hour": 512,
+   "what": "curtain"
+  }
+ ],
+ "table": {
+  "keys": [
+   [
+    19
+   ],
+   [],
+   [],
+   [
+    23
+   ],
+   [
+    43
+   ],
+   [
+    85
+   ],
+   [],
+   [],
+   [],
+   [
+    59
+   ]
+  ],
+  "kind": "probe"
+ },
+ "tree": [
+  {
+   "key": 414,
+   "parent": null,
+   "side": null
+  },
+  {
+   "key": 315,
+   "parent": 414,
+   "side": "left"
+  },
+  {
+   "key": 411,
+   "parent": 315,
+   "side": "right"
+  },
+  {
+   "key": 512,
+   "parent": 414,
+   "side": "right"
+  },
+  {
+   "key": 418,
+   "parent": 512,
+   "side": "left"
+  }
+ ],
+ "noon": {
+  "slip": 53,
+  "hour": 416,
+  "what": "gown"
+ },
+ "gone": 59,
+ "asked": 416,
+ "week": 60,
+ "slots": 10,
+ "py": {
+  "free_hook": [
+   "here = self.counter",
+   "while here.piece is not None:",
+   "    here = here.next",
+   "return here"
+  ],
+  "collect": [
+   "piece = self.table.get(slip)",
+   "piece.hook.piece = None",
+   "self.table.remove(slip)",
+   "self.ready.remove(slip)",
+   "self.paid.remove(slip)",
+   "return piece"
+  ]
+ },
+ "jv": {
+  "free_hook": [
+   "Hook here = counter;",
+   "while (here.piece != null) {",
+   "    here = here.next;",
+   "}",
+   "return here;"
+  ],
+  "collect": [
+   "Piece piece = table.get(slip);",
+   "piece.hook.piece = null;",
+   "table.remove(slip);",
+   "ready.remove(slip);",
+   "paid.remove(slip);",
+   "return piece;"
+  ]
+ }
+}

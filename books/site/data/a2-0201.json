@@ -1,0 +1,1508 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A2.2.1",
+ "door": "A2-0201",
+ "block": "A2",
+ "floor": 2,
+ "flat": 1,
+ "title": "Topologies: star, mesh and hybrid",
+ "level": "SL and HL",
+ "pages": 4,
+ "at": [
+  4,
+  7
+ ],
+ "goals": [
+  "count the links of a star, a full mesh and a hybrid",
+  "say who is cut off when a link or the middle fails",
+  "say why messages collide on a shared way and not at a switch",
+  "choose a topology for a building, and defend it"
+ ],
+ "can": [
+  "count the links of a shape",
+  "say who is cut off",
+  "say why messages collide",
+  "choose a shape, say why"
+ ],
+ "marks": {
+  "stairs": 28,
+  "doors": 6,
+  "letters": 3,
+  "flat": 37
+ },
+ "next": "A2.2.2",
+ "agak": [
+  {
+   "say": "A path for every pair of blocks",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 28,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "Each of 8 blocks needs a path to 7 others, and every path serves two blocks: 8 × 7 ÷ 2 = 28."
+  },
+  {
+   "say": "One path or table closes",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "nobody is cut off with",
+       "o": [
+        "one table",
+        "no table",
+        "two tables"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "Without a table, a note goes round by another block. With a table, the last path of a block is its only one."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The paths that end at one place",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "at Blk 12, one table",
+       "a": 1,
+       "t": [
+        {
+         "v": 8,
+         "say": "That is how many end at the table. How many end at the circle of Blk 12?"
+        },
+        {
+         "v": 2,
+         "say": "That is how many are on the way to another block. How many end at Blk 12?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "at Blk 12, no table",
+       "a": 7,
+       "t": [
+        {
+         "v": 8,
+         "say": "Does Blk 12 need a path to itself?"
+        },
+        {
+         "v": 28,
+         "say": "Those are all the paths of this plan. How many end at Blk 12?"
+        },
+        {
+         "v": 1,
+         "say": "Look at the picture in the middle. How many lines leave its circle 12?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "at Blk 12, two tables",
+       "a": 1,
+       "t": [
+        {
+         "v": 2,
+         "say": "Does Blk 12 belong to both tables? Follow the line from its circle."
+        },
+        {
+         "v": 3,
+         "say": "That is how many are on the way to Blk 17. How many end at Blk 12?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "at each of two tables",
+       "a": 5,
+       "t": [
+        {
+         "v": 4,
+         "say": "Those come from the blocks. What else ends at a table?"
+        },
+        {
+         "v": 8,
+         "say": "How many blocks does each of the two tables have?"
+        },
+        {
+         "v": 9,
+         "say": "Those are all the paths of this plan."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "A block has one path to its table. Without a table it has one to each of the seven others. A table has four blocks, and the other table."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "One more block",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "new paths, one table",
+         "a": 1,
+         "t": [
+          {
+           "v": 9,
+           "say": "That is how many there are now. How many are new?"
+          },
+          {
+           "v": 8,
+           "say": "To whom does a block need a path, when there is a table?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "new paths, no table",
+         "a": 8,
+         "t": [
+          {
+           "v": 1,
+           "say": "No table: every block needs a path to every other. Whom does Blk 19 reach with one path?"
+          },
+          {
+           "v": 9,
+           "say": "No table: does Blk 19 need a path to itself?"
+          },
+          {
+           "v": 36,
+           "say": "No table: that is how many there are now. How many are new?"
+          },
+          {
+           "v": 7,
+           "say": "No table: how many blocks were there before Blk 19 came?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "new paths, two tables",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Two tables: to how many of them does Blk 19 belong?"
+          },
+          {
+           "v": 10,
+           "say": "Two tables: that is how many there are now. How many are new?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "20 blocks and no table",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "paths",
+         "a": 190,
+         "t": [
+          {
+           "v": 380,
+           "say": "That is the number in the question. At how many blocks does one path end?"
+          },
+          {
+           "v": 400,
+           "say": "Does a block need a path to itself? And at how many blocks does one path end?"
+          },
+          {
+           "v": 20,
+           "say": "That would be enough with a table. Here there is none."
+          },
+          {
+           "v": 19,
+           "say": "Those end at one block. How many blocks are there?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What is wrong.** Each path has two ends, so it was counted twice, once at each of them."
+      }
+     ],
+     "p": "b",
+     "why": "20 × 19 = 380 ends of paths. Two ends make a path: 380 ÷ 2 = 190."
+    }
+   ],
+   "tag": "the number of places",
+   "keeps": "the three plans"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 2,
+   "page": 5,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Three drawings, two networks",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the same topology",
+         "o": [
+          "drawings 1 and 2",
+          "drawings 1 and 3",
+          "drawings 2 and 3"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many links end at M in drawing 1, and how many in drawing 2?"
+          },
+          {
+           "v": 2,
+           "say": "How many links end at M in drawing 2, and how many in drawing 3?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What was compared.** In both, five links end at M, and one at every other stop. In drawing 2, no stop has more than two links. Who is linked to whom is right as well."
+      }
+     ],
+     "why": "Move the stops, and the links go with them. A topology does not ask where a stop is drawn."
+    }
+   ],
+   "tag": "how the network is drawn",
+   "keeps": "six stops, five links"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Whom Blk 11 still reaches",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the path from Blk 12",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "Row 1: does a note to Blk 12 still arrive?"
+          },
+          {
+           "v": 3,
+           "say": "Row 1: is the path between the tables closed?"
+          },
+          {
+           "v": 0,
+           "say": "Row 1: does a note from Blk 11 need the path of Blk 12?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the path between the tables",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Row 2: count the other blocks, without Blk 11 itself."
+          },
+          {
+           "v": 7,
+           "say": "Row 2: how does a note get from the first table to the second?"
+          },
+          {
+           "v": 0,
+           "say": "Row 2: is the first table open?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the second table",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Row 3: count the other blocks, without Blk 11 itself."
+          },
+          {
+           "v": 7,
+           "say": "Row 3: where does a note to Blk 17 stop on its way?"
+          },
+          {
+           "v": 0,
+           "say": "Row 3: is the first table open?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the first table",
+         "a": 0,
+         "t": [
+          {
+           "v": 3,
+           "say": "Row 4: by which path does a note leave Blk 11, and where does this path end?"
+          },
+          {
+           "v": 4,
+           "say": "Row 4: how does a note from Blk 11 get to the second table?"
+          },
+          {
+           "v": 7,
+           "say": "Row 4: where does the path of Blk 11 end?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for rows 1 and 2, and one for rows 3 and 4."
+    },
+    {
+     "say": "Blk 13 answers, and Blk 15 to 18 do not",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**What to ask Blk 16.** “Do you still reach Blk 15, 17 or 18?” If yes, the path between the tables is closed. If no, it is the second table.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the path from Blk 12",
+         "o": [
+          "can be closed",
+          "cannot be closed"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The path from Blk 12: does a note from Blk 11 to Blk 15 need it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the path between the tables",
+         "o": [
+          "can be closed",
+          "cannot be closed"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The path between the tables: draw the way of a note from Blk 11 to Blk 15."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the second table",
+         "o": [
+          "can be closed",
+          "cannot be closed"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The second table: draw the way of a note from Blk 11 to Blk 15."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the first table",
+         "o": [
+          "can be closed",
+          "cannot be closed"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The first table: how did the answer of Blk 13 come to Blk 11?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "which part is closed",
+   "keeps": "two tables, and who asks"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The path between the tables is closed",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "cut off",
+         "o": [
+          "nobody",
+          "Blk 11 to 14",
+          "Blk 15 to 18",
+          "Blk 16 to 18"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which paths does the first table still have?"
+          },
+          {
+           "v": 2,
+           "say": "Blk 15 has two paths now. Where does each of them end?"
+          },
+          {
+           "v": 3,
+           "say": "The second table is open. Which of its blocks passes notes on?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The notes between the two halves go by way of Blk 15.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The first table is closed",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why.** Each of the four has one path only, and it ends at the closed table. The new path ends there too.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the new path helps",
+         "o": [
+          "none of the four",
+          "Blk 11 and 12",
+          "all four"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Where does the path of Blk 11 end?"
+          },
+          {
+           "v": 2,
+           "say": "How does a note get out of Blk 12 now?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Two paths for every block",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "paths",
+         "a": 17,
+         "t": [
+          {
+           "v": 16,
+           "say": "Those are the paths of the blocks. One more stays."
+          },
+          {
+           "v": 9,
+           "say": "That is the plan before. How many paths has each block now?"
+          },
+          {
+           "v": 18,
+           "say": "How many paths are between the tables now, and how many of the blocks?"
+          },
+          {
+           "v": 8,
+           "say": "How many paths has each block now?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "cut off",
+         "o": [
+          "nobody",
+          "the four blocks of this table",
+          "all eight blocks"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Each block has two paths now. Where does the other one end?"
+          },
+          {
+           "v": 2,
+           "say": "One table is open. Which blocks have a path to it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "8 × 2 + 1 = 17.",
+     "can": [
+      0,
+      1
+     ]
+    }
+   ],
+   "tag": "one more way",
+   "keeps": "eight blocks, two tables"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Translate",
+   "marks": 2,
+   "page": 5,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The club, and a network",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "1: a way that nobody uses",
+         "o": [
+          "both",
+          "only the club",
+          "only a network",
+          "neither"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 1: who buys and lays a cable that carries nothing yet?"
+          },
+          {
+           "v": 2,
+           "say": "Row 1: nobody walks from one block to the next. What does that cost the club?"
+          },
+          {
+           "v": 3,
+           "say": "Row 1: nobody walks from one block to the next. What does that cost the club?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "2: seven ways, seven sockets",
+         "o": [
+          "both",
+          "only the club",
+          "only a network",
+          "neither"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 2: what is plugged in at a block when helpers walk to seven others?"
+          },
+          {
+           "v": 1,
+           "say": "Row 2: what is plugged in at a block when helpers walk to seven others?"
+          },
+          {
+           "v": 3,
+           "say": "Row 2: seven cables come to one computer. Where do they end?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "3: somebody must notice it",
+         "o": [
+          "both",
+          "only the club",
+          "only a network",
+          "neither"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 3: a cable breaks at night. What must a switch find out before it uses another one?"
+          },
+          {
+           "v": 2,
+           "say": "Row 3: the first table is closed. What must a helper know before walking to the other?"
+          },
+          {
+           "v": 3,
+           "say": "Row 3: the first table is closed. What must a helper know before walking to the other?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A path that nobody walks is free. A cable must be bought, laid and plugged in at both ends, even if it is only there in case another breaks.",
+     "rule": "One mark for rows 1 and 2, and one for row 3."
+    }
+   ],
+   "tag": "from the game to a network",
+   "keeps": "ways, stops and a middle"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Compare",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Seconds until the last photo has arrived",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "four pairs, plan A",
+         "a": 4,
+         "u": "s",
+         "t": [
+          {
+           "v": 1,
+           "say": "Four pairs, A: how many photos can be on the one channel at the same moment?"
+          },
+          {
+           "v": 8,
+           "say": "Four pairs, A: how many photos are sent in all?"
+          },
+          {
+           "v": 2,
+           "say": "Four pairs, A: how many photos can be on the one channel at the same moment?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "four pairs, plan B",
+         "a": 1,
+         "u": "s",
+         "t": [
+          {
+           "v": 4,
+           "say": "Four pairs, B: do two of these photos need the same cable?"
+          },
+          {
+           "v": 2,
+           "say": "Four pairs, B: a photo on a free way takes 1 second, and the switch passes it on at once."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "four pairs, plan C",
+         "a": 1,
+         "u": "s",
+         "t": [
+          {
+           "v": 4,
+           "say": "Four pairs, C: do two of these photos need the same cable?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "all to team 8, plan A",
+         "a": 7,
+         "u": "s",
+         "t": [
+          {
+           "v": 1,
+           "say": "All to team 8, A: how many photos can be on the one channel at the same moment?"
+          },
+          {
+           "v": 8,
+           "say": "All to team 8, A: does team 8 send a photo too?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "all to team 8, plan B",
+         "a": 7,
+         "u": "s",
+         "t": [
+          {
+           "v": 1,
+           "say": "All to team 8, B: how many cables does the switch have to team 8?"
+          },
+          {
+           "v": 8,
+           "say": "All to team 8, B: does team 8 send a photo too?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "all to team 8, plan C",
+         "a": 1,
+         "u": "s",
+         "t": [
+          {
+           "v": 7,
+           "say": "All to team 8, C: how many cables end at team 8?"
+          },
+          {
+           "v": 8,
+           "say": "All to team 8, C: how many cables end at team 8?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for each row."
+    },
+    {
+     "say": "Plan B, when all send to team 8",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**One cable for all seven.** All seven photos need the cable from the switch to team 8. They go over it one after the other, and the rest wait in the switch."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Where signals can collide",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why not in the other two.** In B and C a cable joins two devices only, and carries the two directions apart. Nobody else sends on it.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "a collision can happen in plan",
+         "o": [
+          "A",
+          "B",
+          "C"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "How many devices send on one cable of plan B?"
+          },
+          {
+           "v": 2,
+           "say": "How many devices send on one cable of plan C?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "who shares a way",
+   "keeps": "eight laptops, 1 s for a photo"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "From lamp 9 to the base",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "links, at the fewest",
+         "a": 5,
+         "t": [
+          {
+           "v": 9,
+           "say": "Does a radio reach only the next lamp?"
+          },
+          {
+           "v": 4,
+           "say": "Count the last link too, the one that ends at the base."
+          },
+          {
+           "v": 10,
+           "say": "Count the links, not the stops."
+          },
+          {
+           "v": 6,
+           "say": "Count the links, not the stops."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "270 m, and at most 60 m with each link. For example: 9, 7, 5, 3, 1, base.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Lamps out of order",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "lamp 4 is out",
+         "o": [
+          "reaches the base",
+          "does not reach it"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Lamp 4: how far is it from lamp 5 to lamp 3?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "lamps 4 and 6 are out",
+         "o": [
+          "reaches the base",
+          "does not reach it"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Lamps 4 and 6: which lamps does the radio of lamp 5 reach?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "lamps 4 and 5 are out",
+         "o": [
+          "reaches the base",
+          "does not reach it"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Lamps 4 and 5: how far is it from lamp 6 to the next lamp that works?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Between lamps 3 and 6 lie 90 m, and a radio reaches 70 m.",
+     "rule": "One mark for the first two columns, and one for the third.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "A cable for every lamp",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "metres of cable",
+         "a": 1350,
+         "t": [
+          {
+           "v": 270,
+           "say": "That is the cable of lamp 9. What about the other eight?"
+          },
+          {
+           "v": 1080,
+           "say": "That is without one of the nine cables."
+          },
+          {
+           "v": 2430,
+           "say": "Does lamp 1 need as much cable as lamp 9?"
+          },
+          {
+           "v": 1650,
+           "say": "The base needs no cable to itself. Add up nine cables."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "can still stop all nine",
+         "o": [
+          "the base",
+          "lamp 1",
+          "one broken cable"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which lamps send by way of lamp 1 now?"
+          },
+          {
+           "v": 2,
+           "say": "How many lamps hang on one cable now?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "30 + 60 + 90 and so on, up to 270, make 1,350. All nine cables end at the base. A power cut in the whole park is right as well.",
+     "can": [
+      0,
+      1
+     ]
+    }
+   ],
+   "tag": "which devices are out",
+   "keeps": "nine lamps and one base"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 7,
+   "page": 6,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The star of one floor",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Who is linked to whom.** Each of the 20 computers has a cable of its own to the switch of the floor."
+      },
+      {
+       "pt": "**The way of a message.** Every message between them passes this switch."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A star or a full mesh of switches",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**Cost, the cables.** The star needs 3 cables between the switches, and the full mesh 6."
+      },
+      {
+       "pt": "**Cost, the switches.** In the full mesh every switch needs three sockets for the others. In the star, a switch on a floor needs one."
+      },
+      {
+       "pt": "**Reliability, the star.** One broken cable cuts a whole floor off from the server."
+      },
+      {
+       "pt": "**Reliability, the full mesh.** This floor still reaches the basement, by way of another floor. Also right for one of these two marks: in both, the switch in the basement is a single point of failure for the server."
+      }
+     ],
+     "p": "b",
+     "why": "Each point speaks about both topologies. “The mesh is faster” earns nothing: the question asks for cost and for reliability.",
+     "can": [
+      1,
+      3
+     ]
+    },
+    {
+     "say": "The whole house",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "its topology",
+         "o": [
+          "star",
+          "full mesh",
+          "hybrid"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That is one floor. What joins the switches?"
+          },
+          {
+           "v": 1,
+           "say": "That joins the switches. Is every computer linked to every other?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Each floor is a star, and the switches form a mesh.",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 7,
+   "parts": [
+    {
+     "say": "A ring, a digger and a fire",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the digger cuts off",
+         "o": [
+          "nobody",
+          "the nearest building",
+          "everybody on the ring"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The digger: follow the ring the other way round. Does it come to this building?"
+          },
+          {
+           "v": 2,
+           "say": "The digger: the ring is cut in one place. Which way is still open?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the fire cuts off",
+         "o": [
+          "nobody",
+          "the nearest building",
+          "everybody on the ring"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The fire: how many ways into the exchange do not run through the opening?"
+          },
+          {
+           "v": 1,
+           "say": "The fire: by which way do the other buildings reach the exchange now?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**A second way helps only if** it shares no part with the first. Any way to say it is right: not the same opening, duct, building or power supply."
+      }
+     ],
+     "why": "After a cut in the street, the messages go round the other way. In the opening both ways burn together."
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 7,
+   "parts": [
+    {
+     "say": "A second switch, or two failures",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the second way, in dollars",
+         "a": 760,
+         "t": [
+          {
+           "v": 460,
+           "say": "That is the switch. What about its cables?"
+          },
+          {
+           "v": 475,
+           "say": "How many computers need a cable to it?"
+          },
+          {
+           "v": 300,
+           "say": "Those are the cables. What about the switch?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the two failures, in dollars",
+         "a": 570,
+         "t": [
+          {
+           "v": 285,
+           "say": "That is one failure."
+          },
+          {
+           "v": 190,
+           "say": "How long did each failure last?"
+          },
+          {
+           "v": 95,
+           "say": "That is one hour."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Your decision, with both numbers.** For example: on these numbers no, because $760 is more than $570."
+      },
+      {
+       "pt": "**What would change it.** For example: an hour without the network costs more than about $127, the switch fails a third time, or it fails in the month with the most weddings."
+      }
+     ],
+     "why": "460 + 20 × 15 = 760, and 2 × 3 × 95 = 570. One spare switch for $460 in the cupboard is a good answer too: then a failure lasts minutes."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "More links always make a network safer.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A second way helps only if it does not end at the same part that has failed."
+    }
+   ]
+  },
+  {
+   "say": "In a star, messages collide in the middle.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The middle is a switch. Messages wait there, one after the other, and do not collide."
+    }
+   ]
+  },
+  {
+   "say": "In a mesh, all are linked to all.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "That is a full mesh. In a partial mesh only some pairs are linked, and messages are passed on."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.4.1",
+   "label": "Blk 5 #04-01 · Big O: how algorithms scale",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "A full mesh that doubles",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "times the links, about",
+         "a": 4,
+         "lo": 4,
+         "hi": 4.1,
+         "about": true,
+         "t": [
+          {
+           "v": 2,
+           "say": "The computers double. Work out the links for 100 and for 200."
+          },
+          {
+           "v": 100,
+           "say": "Those are the new computers. Work out the links for 100 and for 200."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the links",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Twice the computers: are there only twice the links?"
+          },
+          {
+           "v": 5,
+           "say": "One more computer: are there twice the links?"
+          },
+          {
+           "v": 3,
+           "say": "Work out the links for 100 and for 200. How much do they grow?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "4,950 links become 19,900, because n × (n − 1) ÷ 2 grows with n²."
+    }
+   ]
+  },
+  {
+   "from": "B2.2.2",
+   "label": "Blk 5 #02-02 · Arrays and lists (1D and 2D)",
+   "marks": 1,
+   "page": 7,
+   "parts": [
+    {
+     "say": "A star as a 2D list",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "1s in the list",
+         "a": 16,
+         "t": [
+          {
+           "v": 8,
+           "say": "The star has 8 links. A link between 0 and 3: which two places of the list show it?"
+          },
+          {
+           "v": 9,
+           "say": "How many links has a star of nine stops, and in which places of the list does each stand?"
+          },
+          {
+           "v": 18,
+           "say": "How many links has a star of nine stops, when one of them is the middle?"
+          },
+          {
+           "v": 81,
+           "say": "Those are all the places of the list."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Eight links, and each stands in the list twice: once in the row of each of its ends."
+    }
+   ]
+  }
+ ],
+ "sl": {
+  "code": "A2.2.3"
+ }
+}

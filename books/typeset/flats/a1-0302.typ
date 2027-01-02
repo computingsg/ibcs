@@ -246,7 +246,7 @@ Four times somebody came and asked. The desk did the other six jobs by itself. A
   })
 
 #v(1fr)
-#next-door-line[Next door: one game master, five teams in a hurry.]
+#next-door-line[One game master, five teams in a hurry.]
 ]
 
 // ---------- the key plan: one page for the teacher, without answers ----------

@@ -1,0 +1,4609 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B4.1.4",
+ "door": "B4-0104",
+ "block": "B4",
+ "floor": 1,
+ "flat": 4,
+ "title": "Binary search trees",
+ "level": "HL only",
+ "pages": 8,
+ "at": [
+  22,
+  29
+ ],
+ "goals": [
+  "sketch a search tree from a list of inserts",
+  "search it, and walk it in three orders",
+  "take a node out in all three cases",
+  "say when such a tree is a good choice, and when it turns into a line"
+ ],
+ "can": [
+  "sketch a tree from inserts",
+  "search it and walk it",
+  "take a node out",
+  "know when to choose it"
+ ],
+ "marks": {
+  "stairs": 57,
+  "doors": 9,
+  "letters": 2,
+  "flat": 68
+ },
+ "next": "B4.1.5",
+ "agak": [
+  {
+   "say": "1,000 strips: the strips that one search looks at, at most, in the best tree",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 10,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "Nine rows have room for 511 nodes, and ten rows for 1,023. A search looks at no more than one node on each row."
+  },
+  {
+   "say": "The same, in the worst tree",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 1000,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "If every node has one child, a search may have to look at all of them."
+  },
+  {
+   "say": "What makes the tree good or bad",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "**The order in which the strips came in.**"
+    }
+   ],
+   "p": "c",
+   "why": "The same strips in another order make another tree: see questions 1, 8 and 9."
+  }
+ ],
+ "turn": [
+  {
+   "say": "20 comes into the tree of the worked example",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "20 goes in as a",
+       "o": [
+        "left child",
+        "right child"
+       ],
+       "a": [
+        0
+       ],
+       "t": [
+        {
+         "v": 1,
+         "say": "Compare 20 with the node above it. Is it smaller or larger?"
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "its parent is",
+       "o": [
+        "24",
+        "30",
+        "38",
+        "50",
+        "57",
+        "65",
+        "81"
+       ],
+       "a": [
+        0
+       ],
+       "t": [
+        {
+         "v": 1,
+         "say": "Start at the root, and compare 20 with each node that you meet. Do you meet 30?"
+        },
+        {
+         "v": 2,
+         "say": "On its way 20 comes past 38. To which side does it go there, and which node does it meet next?"
+        },
+        {
+         "v": 3,
+         "say": "Start at the root, and compare 20 with each node that you meet. Do you meet 50?"
+        },
+        {
+         "v": 4,
+         "say": "Start at the root, and compare 20 with each node that you meet. Do you meet 57?"
+        },
+        {
+         "v": 5,
+         "say": "Start at the root, and compare 20 with each node that you meet. Do you meet 65?"
+        },
+        {
+         "v": 6,
+         "say": "Start at the root, and compare 20 with each node that you meet. Do you meet 81?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "nodes that the program looks at",
+       "a": 2,
+       "t": [
+        {
+         "v": 3,
+         "say": "Is the new node there already while the program looks for its place?"
+        },
+        {
+         "v": 1,
+         "say": "At the root 20 goes left. Is the place on that side free?"
+        },
+        {
+         "v": 7,
+         "say": "Search goes one way down, and looks at no more than one node on each row."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The program looks at 38 and 24. 24 has no left child, so 20 goes in there."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 24,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The tree, with 65 at the top: which child each strip is, and of which node",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "50 is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare 50 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the parent of 50",
+         "o": [
+          "24",
+          "30",
+          "38",
+          "57",
+          "65",
+          "81"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "24 comes in after 50. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 1,
+           "say": "30 comes in after 50. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 2,
+           "say": "38 comes in after 50. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 3,
+           "say": "57 comes in after 50. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 5,
+           "say": "81 comes in after 50. A new node goes in below a node that is there already."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "81 is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare 81 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the parent of 81",
+         "o": [
+          "24",
+          "30",
+          "38",
+          "50",
+          "57",
+          "65"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "24 comes in after 81. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 1,
+           "say": "30 comes in after 81. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 2,
+           "say": "38 comes in after 81. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 3,
+           "say": "Start at the root, and compare 81 with each node that you meet. Do you meet 50?"
+          },
+          {
+           "v": 4,
+           "say": "57 comes in after 81. A new node goes in below a node that is there already."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "24 is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare 24 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the parent of 24",
+         "o": [
+          "30",
+          "38",
+          "50",
+          "57",
+          "65",
+          "81"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "30 comes in after 24. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 1,
+           "say": "38 comes in after 24. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 3,
+           "say": "57 comes in after 24. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 4,
+           "say": "On its way 24 comes past 65. To which side does it go there, and which node does it meet next?"
+          },
+          {
+           "v": 5,
+           "say": "Start at the root, and compare 24 with each node that you meet. Do you meet 81?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "57 is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare 57 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the parent of 57",
+         "o": [
+          "24",
+          "30",
+          "38",
+          "50",
+          "65",
+          "81"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Start at the root, and compare 57 with each node that you meet. Do you meet 24?"
+          },
+          {
+           "v": 1,
+           "say": "30 comes in after 57. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 2,
+           "say": "38 comes in after 57. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 4,
+           "say": "On its way 57 comes past 65. To which side does it go there, and which node does it meet next?"
+          },
+          {
+           "v": 5,
+           "say": "Start at the root, and compare 57 with each node that you meet. Do you meet 81?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "38 is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare 38 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the parent of 38",
+         "o": [
+          "24",
+          "30",
+          "50",
+          "57",
+          "65",
+          "81"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "30 comes in after 38. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 2,
+           "say": "On its way 38 comes past 50. To which side does it go there, and which node does it meet next?"
+          },
+          {
+           "v": 3,
+           "say": "Start at the root, and compare 38 with each node that you meet. Do you meet 57?"
+          },
+          {
+           "v": 4,
+           "say": "On its way 38 comes past 65. To which side does it go there, and which node does it meet next?"
+          },
+          {
+           "v": 5,
+           "say": "Start at the root, and compare 38 with each node that you meet. Do you meet 81?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "30 is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare 30 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the parent of 30",
+         "o": [
+          "24",
+          "38",
+          "50",
+          "57",
+          "65",
+          "81"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "On its way 30 comes past 24. To which side does it go there, and which node does it meet next?"
+          },
+          {
+           "v": 2,
+           "say": "On its way 30 comes past 50. To which side does it go there, and which node does it meet next?"
+          },
+          {
+           "v": 3,
+           "say": "Start at the root, and compare 30 with each node that you meet. Do you meet 57?"
+          },
+          {
+           "v": 4,
+           "say": "On its way 30 comes past 65. To which side does it go there, and which node does it meet next?"
+          },
+          {
+           "v": 5,
+           "say": "Start at the root, and compare 30 with each node that you meet. Do you meet 81?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "code",
+       "lang": "text",
+       "lines": [
+        "row 0                      65",
+        "row 1              50          81",
+        "row 2  24              57",
+        "row 3          38",
+        "row 4      30"
+       ],
+       "cap": "The tree, row by row"
+      }
+     ],
+     "why": "The same seven strips as in the worked example, in another order, make another tree, and one that is a row higher.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "30 comes in: the nodes that the program looks at, the first one first",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the nodes",
+         "a": [
+          "65",
+          "50",
+          "24",
+          "38"
+         ],
+         "t": [
+          {
+           "v": [
+            "65",
+            "50",
+            "24",
+            "38",
+            "30"
+           ],
+           "say": "Is the new node there already while the program looks for its place?"
+          },
+          {
+           "v": [
+            "65",
+            "50",
+            "24"
+           ],
+           "say": "At 24, 30 goes to the right. Is the place on that side free by then?"
+          },
+          {
+           "v": [
+            "38",
+            "24"
+           ],
+           "say": "That is the way in the tree of the worked example. Which strip came in first this time?"
+          },
+          {
+           "v": [
+            "38",
+            "24",
+            "50",
+            "65"
+           ],
+           "say": "The first one first: at which node does the program start?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The height of the tree",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "links on the longest way down",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "That counts nodes. Height counts the links between them."
+          },
+          {
+           "v": 3,
+           "say": "That is the height of the worked example. Count the links in your own tree."
+          },
+          {
+           "v": 2,
+           "say": "Is that the longest way down? Follow the way of part (b) to its end."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "the order of the inserts",
+   "keeps": "the seven strips and the rule"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 24,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The search for 44",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "nodes in tree A",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Count the root too."
+          },
+          {
+           "v": 2,
+           "say": "Where does 44 stand in tree A? The search stops as soon as it finds the key."
+          },
+          {
+           "v": 5,
+           "say": "Search goes one way down, and looks at no more than one node on each row."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "nodes in tree B",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "Count the root, and the node that the search finds."
+          },
+          {
+           "v": 3,
+           "say": "Follow the links from the root, and count each node on the way."
+          },
+          {
+           "v": 1,
+           "say": "The search starts at the root. Which key stands there in tree B?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The search for 70",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "nodes in tree A",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Count the root, and the node that the search finds."
+          },
+          {
+           "v": 5,
+           "say": "Search goes one way down, and looks at no more than one node on each row."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "nodes in tree B",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Count the root too."
+          },
+          {
+           "v": 5,
+           "say": "Where does 70 stand in tree B? The search stops as soon as it finds the key."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The search for 50, which is not in the tree",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "nodes in tree A",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "An empty side has no node. Count the nodes only."
+          },
+          {
+           "v": 5,
+           "say": "Search goes one way down, and looks at no more than one node on each row."
+          },
+          {
+           "v": 1,
+           "say": "50 is larger than 44. Is there a node on that side?"
+          },
+          {
+           "v": 0,
+           "say": "How does the program find out that 50 is not there?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "nodes in tree B",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "An empty side has no node. Count the nodes only."
+          },
+          {
+           "v": 4,
+           "say": "Count the root too."
+          },
+          {
+           "v": 0,
+           "say": "How does the program find out that 50 is not there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Tree B is a line, although it turns: each node has one child, so nothing is ever left out. Part (b) shows that the worse tree can win for one key."
+    }
+   ],
+   "tag": "the shape of the tree",
+   "keeps": "the five strips and the search"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 24,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The strip that cannot be found",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the strip",
+         "a": 55,
+         "t": [
+          {
+           "v": 17,
+           "say": "Search for 17, from the root down. Does the program come to it?"
+          },
+          {
+           "v": 28,
+           "say": "Search for 28, from the root down. Does the program come to it?"
+          },
+          {
+           "v": 46,
+           "say": "Search for 46, from the root down. Does the program come to it?"
+          },
+          {
+           "v": 61,
+           "say": "Search for 61, from the root down. Does the program come to it?"
+          },
+          {
+           "v": 73,
+           "say": "Search for 73, from the root down. Does the program come to it?"
+          },
+          {
+           "v": 88,
+           "say": "Search for 88, from the root down. Does the program come to it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The nodes that the search for it looks at, the first one first",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the nodes",
+         "a": [
+          "46",
+          "73",
+          "61"
+         ],
+         "t": [
+          {
+           "v": [
+            "46",
+            "28",
+            "55"
+           ],
+           "say": "That is the way by eye. Compare the strip with the root: to which side does `search` go?"
+          },
+          {
+           "v": [
+            "46",
+            "73"
+           ],
+           "say": "Is there a node on the left of the last one?"
+          },
+          {
+           "v": [
+            "46",
+            "73",
+            "61",
+            "55"
+           ],
+           "say": "The program comes to an empty side and stops. Does it ever look at the strip itself?"
+          },
+          {
+           "v": [
+            "46"
+           ],
+           "say": "The search goes on until a side is empty."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "It is taken out by hand, and comes in again with `insert`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "now it is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare the strip with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "its parent is",
+         "o": [
+          "17",
+          "28",
+          "46",
+          "61",
+          "73",
+          "88"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "That is where the gecko put it. `insert` starts at the root, as `search` does."
+          },
+          {
+           "v": 2,
+           "say": "The program comes past the root. To which side does it go there, and is the place free?"
+          },
+          {
+           "v": 4,
+           "say": "The program comes past 73. To which side does it go there, and is the place free?"
+          },
+          {
+           "v": 0,
+           "say": "The program never comes to 17. `insert` takes the same way as `search`."
+          },
+          {
+           "v": 5,
+           "say": "The program never comes to 88. `insert` takes the same way as `search`."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The other node with which the gecko should compare this strip, and why",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The reason:** every key in the left part of 46 must be smaller than 46, and 55 is not. \"55 is larger than 46 and stands on its left\" earns the mark too. The node without a reason does not.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the node",
+         "o": [
+          "17",
+          "28",
+          "46",
+          "61",
+          "73",
+          "88"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "That is its parent, and the gecko has looked at that. The rule is about every key in a part of a node."
+          },
+          {
+           "v": 0,
+           "say": "The rule is about the parts of a node. Does the strip stand below 17?"
+          },
+          {
+           "v": 3,
+           "say": "The rule is about the parts of a node. Does the strip stand below 61?"
+          },
+          {
+           "v": 4,
+           "say": "The rule is about the parts of a node. Does the strip stand below 73?"
+          },
+          {
+           "v": 5,
+           "say": "The rule is about the parts of a node. Does the strip stand below 88?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "The rule is for the whole part, and not for the parent only. A walk in order shows the fault too: it prints 17, 28, 55, 46, 61, 73, 88.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "one key",
+   "keeps": "each child fits its own parent",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 25,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The line at place 2",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the walk prints",
+         "a": [
+          "25",
+          "33",
+          "40",
+          "54",
+          "62",
+          "75"
+         ],
+         "t": [
+          {
+           "v": [
+            "40",
+            "25",
+            "62",
+            "33",
+            "54",
+            "75"
+           ],
+           "say": "That goes row by row. The method goes through the whole left part before it comes to the right part."
+          },
+          {
+           "v": [
+            "40",
+            "25",
+            "33",
+            "62",
+            "54",
+            "75"
+           ],
+           "say": "Place 2 stands between the two calls. What must be over before a key is printed there?"
+          },
+          {
+           "v": [
+            "33",
+            "25",
+            "54",
+            "75",
+            "62",
+            "40"
+           ],
+           "say": "Place 2 stands between the two calls. What must be over before a key is printed there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The line at place 1",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the walk prints",
+         "a": [
+          "40",
+          "25",
+          "33",
+          "62",
+          "54",
+          "75"
+         ],
+         "t": [
+          {
+           "v": [
+            "40",
+            "25",
+            "62",
+            "33",
+            "54",
+            "75"
+           ],
+           "say": "That goes row by row. The method goes through the whole left part before it comes to the right part."
+          },
+          {
+           "v": [
+            "25",
+            "33",
+            "40",
+            "54",
+            "62",
+            "75"
+           ],
+           "say": "Place 1 stands before both calls. Which key is printed first?"
+          },
+          {
+           "v": [
+            "33",
+            "25",
+            "54",
+            "75",
+            "62",
+            "40"
+           ],
+           "say": "Place 1 stands before both calls. Which key is printed first?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The line at place 3",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the walk prints",
+         "a": [
+          "33",
+          "25",
+          "54",
+          "75",
+          "62",
+          "40"
+         ],
+         "t": [
+          {
+           "v": [
+            "40",
+            "25",
+            "62",
+            "33",
+            "54",
+            "75"
+           ],
+           "say": "That goes row by row. The method goes through the whole left part before it comes to the right part."
+          },
+          {
+           "v": [
+            "75",
+            "54",
+            "62",
+            "33",
+            "25",
+            "40"
+           ],
+           "say": "Each walk goes to the left part first, whatever the place of the line is."
+          },
+          {
+           "v": [
+            "25",
+            "33",
+            "40",
+            "54",
+            "62",
+            "75"
+           ],
+           "say": "Place 3 stands after both calls. What must be over before a key is printed there?"
+          },
+          {
+           "v": [
+            "40",
+            "25",
+            "33",
+            "62",
+            "54",
+            "75"
+           ],
+           "say": "Place 3 stands after both calls. What must be over before a key is printed there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The three walks go the same way round the tree. Only the moment of the print line changes: between the two parts, before both, or after both."
+    }
+   ],
+   "tag": "the place of one line",
+   "keeps": "the tree and the method"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Predict",
+   "marks": 4,
+   "page": 25,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "19 goes out: the children of 27",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "left",
+         "o": [
+          "none",
+          "19",
+          "27",
+          "31",
+          "36",
+          "50",
+          "68",
+          "77",
+          "84",
+          "90"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "19 has gone out."
+          },
+          {
+           "v": 3,
+           "say": "A leaf just goes. Does any other node move?"
+          },
+          {
+           "v": 4,
+           "say": "A node keeps its side. On which side of 27 does 36 stand?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "right",
+         "o": [
+          "none",
+          "19",
+          "27",
+          "31",
+          "36",
+          "50",
+          "68",
+          "77",
+          "84",
+          "90"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Only 19 has gone out. What stood on the right of 27?"
+          },
+          {
+           "v": 3,
+           "say": "Whose child is 31 in the drawing?"
+          },
+          {
+           "v": 1,
+           "say": "19 has gone out."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "68 goes out",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "in its place now stands",
+         "o": [
+          "none",
+          "19",
+          "27",
+          "31",
+          "36",
+          "50",
+          "68",
+          "77",
+          "84",
+          "90"
+         ],
+         "a": [
+          8
+         ],
+         "t": [
+          {
+           "v": 7,
+           "say": "That would follow the rule for two children. How many children has 68?"
+          },
+          {
+           "v": 9,
+           "say": "How many children has 68, and which rule is that?"
+          },
+          {
+           "v": 0,
+           "say": "68 is not a leaf. Does its branch go out with it?"
+          },
+          {
+           "v": 6,
+           "say": "68 has gone out."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "its left child",
+         "o": [
+          "none",
+          "19",
+          "27",
+          "31",
+          "36",
+          "50",
+          "68",
+          "77",
+          "84",
+          "90"
+         ],
+         "a": [
+          7
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A node that moves up takes its branch with it."
+          },
+          {
+           "v": 2,
+           "say": "That stands on the other side of 50. Which nodes stood below 68?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "its right child",
+         "o": [
+          "none",
+          "19",
+          "27",
+          "31",
+          "36",
+          "50",
+          "68",
+          "77",
+          "84",
+          "90"
+         ],
+         "a": [
+          9
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A node that moves up takes its branch with it."
+          },
+          {
+           "v": 8,
+           "say": "Can a node be its own child?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "27 goes out",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "in its place now stands",
+         "o": [
+          "none",
+          "19",
+          "27",
+          "31",
+          "36",
+          "50",
+          "68",
+          "77",
+          "84",
+          "90"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "It is in the right part, but is it the smallest key there?"
+          },
+          {
+           "v": 1,
+           "say": "That would keep the rule of the tree as well. The worked example takes the smallest key of the right part."
+          },
+          {
+           "v": 0,
+           "say": "27 has two children. Which rule is that?"
+          },
+          {
+           "v": 2,
+           "say": "27 has gone out."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "its left child",
+         "o": [
+          "none",
+          "19",
+          "27",
+          "31",
+          "36",
+          "50",
+          "68",
+          "77",
+          "84",
+          "90"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Only one node goes out. What stood on the left of it?"
+          },
+          {
+           "v": 4,
+           "say": "Is 36 smaller than the node that stands there now?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "its right child",
+         "o": [
+          "none",
+          "19",
+          "27",
+          "31",
+          "36",
+          "50",
+          "68",
+          "77",
+          "84",
+          "90"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Only one node goes out. Which node of the right part is still there?"
+          },
+          {
+           "v": 3,
+           "say": "Can a node stand in two places?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "50 goes out",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "in its place now stands",
+         "o": [
+          "none",
+          "19",
+          "27",
+          "31",
+          "36",
+          "50",
+          "68",
+          "77",
+          "84",
+          "90"
+         ],
+         "a": [
+          6
+         ],
+         "t": [
+          {
+           "v": 7,
+           "say": "It is in the right part, but is it the smallest key there?"
+          },
+          {
+           "v": 8,
+           "say": "It is in the right part, but is it the smallest key there?"
+          },
+          {
+           "v": 9,
+           "say": "It is in the right part, but is it the smallest key there?"
+          },
+          {
+           "v": 4,
+           "say": "The rule takes the key from the right part. Is it in that part?"
+          },
+          {
+           "v": 2,
+           "say": "The rule takes the key from the right part. Is it in that part?"
+          },
+          {
+           "v": 3,
+           "say": "The rule takes the key from the right part. Is it in that part?"
+          },
+          {
+           "v": 1,
+           "say": "The rule takes the key from the right part. Is it in that part?"
+          },
+          {
+           "v": 0,
+           "say": "The tree keeps a root. 50 has two children: which rule is that?"
+          },
+          {
+           "v": 5,
+           "say": "50 has gone out."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "its left child",
+         "o": [
+          "none",
+          "19",
+          "27",
+          "31",
+          "36",
+          "50",
+          "68",
+          "77",
+          "84",
+          "90"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Only one node goes out. What stood on the left of it?"
+          },
+          {
+           "v": 4,
+           "say": "Does anything move in the left part?"
+          },
+          {
+           "v": 1,
+           "say": "Does anything move in the left part?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "its right child",
+         "o": [
+          "none",
+          "19",
+          "27",
+          "31",
+          "36",
+          "50",
+          "68",
+          "77",
+          "84",
+          "90"
+         ],
+         "a": [
+          8
+         ],
+         "t": [
+          {
+           "v": 6,
+           "say": "Can a node stand in two places?"
+          },
+          {
+           "v": 0,
+           "say": "The node that takes the place had a child of its own. Where does that child go?"
+          },
+          {
+           "v": 7,
+           "say": "The node that takes the place had a child of its own. Which one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "The largest key of the left part would keep the rule as well (19 in part (c), 36 in part (d)). This flat fixes one rule, so that everybody gets the same tree."
+    }
+   ],
+   "tag": "the children of the node that goes",
+   "keeps": "the tree of nine strips"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Trace",
+   "marks": 4,
+   "page": 25,
+   "can": [
+    0,
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The strip that is cut for 60 cm, and the rest",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the strip",
+         "a": 90,
+         "u": "cm",
+         "t": [
+          {
+           "v": 52,
+           "say": "That length is nearer, but is it enough for 60 cm?"
+          },
+          {
+           "v": 97,
+           "say": "It is long enough. Is there a shorter one that is long enough too?"
+          },
+          {
+           "v": 60,
+           "say": "Is there a strip of exactly that length in the tree?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the rest",
+         "a": 30,
+         "u": "cm",
+         "t": [
+          {
+           "v": 37,
+           "say": "That would be the rest of another strip. Which one is the shortest that is long enough?"
+          },
+          {
+           "v": 60,
+           "say": "That is the part for the job. What is left over?"
+          },
+          {
+           "v": 8,
+           "say": "That strip would be too short for the job."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The strip goes out of the tree",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "in its place now stands",
+         "a": 97,
+         "t": [
+          {
+           "v": 30,
+           "say": "The rest is a new strip, and it finds its own place in part (c). What stood below the strip that goes?"
+          },
+          {
+           "v": 0,
+           "say": "The strip is not a leaf. What stood below it?"
+          },
+          {
+           "v": 52,
+           "say": "Look below the strip that goes. How many children has it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The rest comes in",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare the rest with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "its parent is",
+         "o": [
+          "20",
+          "35",
+          "46",
+          "52",
+          "90",
+          "97"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "On its way the rest comes past 35. To which side does it go there, and is the place free?"
+          },
+          {
+           "v": 2,
+           "say": "Compare the rest with 35. Does it ever come to 46?"
+          },
+          {
+           "v": 3,
+           "say": "On its way the rest comes past 52. To which side does it go there, and is the place free?"
+          },
+          {
+           "v": 4,
+           "say": "That strip has gone out."
+          },
+          {
+           "v": 5,
+           "say": "The rest comes in at the root. Is it smaller or larger than the key there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Then a walk in order",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the walk prints",
+         "a": [
+          "20",
+          "30",
+          "35",
+          "46",
+          "52",
+          "97"
+         ],
+         "t": [
+          {
+           "v": [
+            "20",
+            "30",
+            "35",
+            "46",
+            "52"
+           ],
+           "say": "Did everything below the strip go out with it?"
+          },
+          {
+           "v": [
+            "20",
+            "30",
+            "35",
+            "46",
+            "52",
+            "90",
+            "97"
+           ],
+           "say": "One of these strips is no longer in the rack."
+          },
+          {
+           "v": [
+            "20",
+            "35",
+            "46",
+            "52",
+            "97"
+           ],
+           "say": "Something came in during part (c)."
+          },
+          {
+           "v": [
+            "20",
+            "35",
+            "46",
+            "52",
+            "90",
+            "97"
+           ],
+           "say": "That is the walk before the job."
+          },
+          {
+           "v": [
+            "52",
+            "35",
+            "20",
+            "30",
+            "46",
+            "97"
+           ],
+           "say": "That is a pre-order walk. When does a walk in order print a node?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "52 cm is nearer to 60, but too short. The rest is a new strip with a length of its own, so it goes to another place of the tree.",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the work",
+   "keeps": "the rules of the worked example"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 26,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The one line for place (a)",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "place (a)",
+         "a": [
+          "here=here.right",
+          "here=here.right;"
+         ],
+         "d": "here = here.right",
+         "code": true,
+         "t": [
+          {
+           "v": "here=here.left",
+           "say": "This strip is too short for the job. Which side holds the longer ones?"
+          },
+          {
+           "v": "here=here.left;",
+           "say": "This strip is too short for the job. Which side holds the longer ones?"
+          },
+          {
+           "v": "best=here",
+           "say": "This strip is too short. Is it any use for the job?"
+          },
+          {
+           "v": "best=here;",
+           "say": "This strip is too short. Is it any use for the job?"
+          },
+          {
+           "v": "here.right",
+           "say": "That names a node. What must be changed, so that the loop goes on from there?"
+          },
+          {
+           "v": "here.right;",
+           "say": "That names a node. What must be changed, so that the loop goes on from there?"
+          },
+          {
+           "v": "best=here.right",
+           "say": "Is the strip on that side long enough? The loop has to look at it first."
+          },
+          {
+           "v": "best=here.right;",
+           "say": "Is the strip on that side long enough? The loop has to look at it first."
+          },
+          {
+           "v": "return None",
+           "say": "One strip is too short. Are all of them?"
+          },
+          {
+           "v": "return None;",
+           "say": "One strip is too short. Are all of them?"
+          },
+          {
+           "v": "return best",
+           "say": "One strip is too short. Are all of them?"
+          },
+          {
+           "v": "return best;",
+           "say": "One strip is too short. Are all of them?"
+          }
+         ],
+         "w": "wide",
+         "in": "pj",
+         "prog": "long_enough"
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The two lines for place (b), in the right order",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the first line",
+         "a": [
+          "best=here",
+          "best=here;"
+         ],
+         "d": "best = here",
+         "code": true,
+         "t": [
+          {
+           "v": "here=here.left",
+           "say": "Then `best` would get the next node, and not this one. Which line must come first?"
+          },
+          {
+           "v": "here=here.left;",
+           "say": "Then `best` would get the next node, and not this one. Which line must come first?"
+          },
+          {
+           "v": "best=here.key",
+           "say": "The method returns a node, and this keeps a number."
+          },
+          {
+           "v": "best=here.key;",
+           "say": "The method returns a node, and this keeps a number."
+          },
+          {
+           "v": "return here",
+           "say": "There may be a shorter strip that is long enough too. What must the method keep while it looks?"
+          },
+          {
+           "v": "return here;",
+           "say": "There may be a shorter strip that is long enough too. What must the method keep while it looks?"
+          },
+          {
+           "v": "here=here.right",
+           "say": "This strip is long enough. Which side holds the shorter ones?"
+          },
+          {
+           "v": "here=here.right;",
+           "say": "This strip is long enough. Which side holds the shorter ones?"
+          },
+          {
+           "v": "best=here.left",
+           "say": "Which strip is known to be long enough at this moment?"
+          },
+          {
+           "v": "best=here.left;",
+           "say": "Which strip is known to be long enough at this moment?"
+          }
+         ],
+         "w": "wide",
+         "in": "pj",
+         "prog": "long_enough"
+        },
+        {
+         "k": "text",
+         "l": "the second line",
+         "a": [
+          "here=here.left",
+          "here=here.left;"
+         ],
+         "d": "here = here.left",
+         "code": true,
+         "t": [
+          {
+           "v": "best=here",
+           "say": "Then `best` gets the next node, and not the one that is long enough. Which line must come first?"
+          },
+          {
+           "v": "best=here;",
+           "say": "Then `best` gets the next node, and not the one that is long enough. Which line must come first?"
+          },
+          {
+           "v": "here=here.right",
+           "say": "This strip is long enough. Which side holds the shorter ones?"
+          },
+          {
+           "v": "here=here.right;",
+           "say": "This strip is long enough. Which side holds the shorter ones?"
+          },
+          {
+           "v": "here.left",
+           "say": "That names a node. What must be changed, so that the loop goes on from there?"
+          },
+          {
+           "v": "here.left;",
+           "say": "That names a node. What must be changed, so that the loop goes on from there?"
+          },
+          {
+           "v": "return best",
+           "say": "There may be a shorter strip that is long enough too. Where is it?"
+          },
+          {
+           "v": "return best;",
+           "say": "There may be a shorter strip that is long enough too. Where is it?"
+          },
+          {
+           "v": "best=here.left",
+           "say": "The strip on that side may be too short. The loop has to look at it first."
+          },
+          {
+           "v": "best=here.left;",
+           "say": "The strip on that side may be too short. The loop has to look at it first."
+          }
+         ],
+         "w": "wide",
+         "in": "pj",
+         "prog": "long_enough"
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The call `long_enough(36)`: what `best` holds after `None`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "first the node of",
+         "a": 52,
+         "t": [
+          {
+           "v": 35,
+           "say": "Is a strip of 35 cm long enough for 36 cm?"
+          },
+          {
+           "v": 46,
+           "say": "At which node does the loop start, and is that strip long enough?"
+          },
+          {
+           "v": 90,
+           "say": "Does the loop ever come to this node?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "then the node of",
+         "a": 46,
+         "t": [
+          {
+           "v": 35,
+           "say": "Is a strip of 35 cm long enough for 36 cm?"
+          },
+          {
+           "v": 20,
+           "say": "Is a strip of 20 cm long enough for 36 cm?"
+          },
+          {
+           "v": 52,
+           "say": "That is the strip at the root. Which strip is kept after it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The call `long_enough(98)`, and what it means",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**For the workshop:** no strip in the rack is long enough for the job. \"The workshop needs a new strip\" earns the mark too.",
+       "f": [
+        {
+         "k": "text",
+         "l": "it returns",
+         "a": [
+          "none",
+          "null"
+         ],
+         "d": "None (Java: null)",
+         "t": [
+          {
+           "v": "97",
+           "say": "Is a strip of 97 cm long enough? What does `best` hold at the end?"
+          },
+          {
+           "v": "best",
+           "say": "What does `best` hold at the end?"
+          },
+          {
+           "v": "0",
+           "say": "What does `best` hold before the loop? Does anything change it?"
+          },
+          {
+           "v": "nothing",
+           "say": "Nearly. Write the word of Python or of Java for it."
+          },
+          {
+           "v": "false",
+           "say": "What does `best` hold before the loop? Does anything change it?"
+          },
+          {
+           "v": "-1",
+           "say": "What does `best` hold before the loop? Does anything change it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "The program looks at 52, 35 and 46. 35 is too short and never goes into `best`. A strip that is long enough is kept, and then only a shorter one can be better: the loop goes to the left."
+    }
+   ],
+   "tag": "the job",
+   "keeps": "the loop of the search"
+  },
+  {
+   "q": 8,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 26,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The tree: its root, and for each other strip which child it is, and of which node",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the root",
+         "o": [
+          "29",
+          "37",
+          "42",
+          "55",
+          "64",
+          "81"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Pre-order means: first the node, then its two parts. Which key is printed first?"
+          },
+          {
+           "v": 1,
+           "say": "Pre-order means: first the node, then its two parts. Which key is printed first?"
+          },
+          {
+           "v": 2,
+           "say": "Pre-order means: first the node, then its two parts. Which key is printed first?"
+          },
+          {
+           "v": 4,
+           "say": "Pre-order means: first the node, then its two parts. Which key is printed first?"
+          },
+          {
+           "v": 5,
+           "say": "Pre-order means: first the node, then its two parts. Which key is printed first?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "29 is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare 29 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the parent of 29",
+         "o": [
+          "37",
+          "42",
+          "55",
+          "64",
+          "81"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A pre-order walk prints a parent before its children. Does 37 stand before 29 in the list?"
+          },
+          {
+           "v": 1,
+           "say": "A pre-order walk prints a parent before its children. Does 42 stand before 29 in the list?"
+          },
+          {
+           "v": 3,
+           "say": "A pre-order walk prints a parent before its children. Does 64 stand before 29 in the list?"
+          },
+          {
+           "v": 4,
+           "say": "A pre-order walk prints a parent before its children. Does 81 stand before 29 in the list?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "42 is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare 42 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the parent of 42",
+         "o": [
+          "29",
+          "37",
+          "55",
+          "64",
+          "81"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A pre-order walk prints a parent before its children. Does 37 stand before 42 in the list?"
+          },
+          {
+           "v": 2,
+           "say": "42 stands below 55, but further down. Which key comes between the two?"
+          },
+          {
+           "v": 3,
+           "say": "A pre-order walk prints a parent before its children. Does 64 stand before 42 in the list?"
+          },
+          {
+           "v": 4,
+           "say": "A pre-order walk prints a parent before its children. Does 81 stand before 42 in the list?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "37 is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare 37 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the parent of 37",
+         "o": [
+          "29",
+          "42",
+          "55",
+          "64",
+          "81"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "37 stands below 29, but further down. Which key comes between the two?"
+          },
+          {
+           "v": 2,
+           "say": "37 stands below 55, but further down. Which key comes between the two?"
+          },
+          {
+           "v": 3,
+           "say": "A pre-order walk prints a parent before its children. Does 64 stand before 37 in the list?"
+          },
+          {
+           "v": 4,
+           "say": "A pre-order walk prints a parent before its children. Does 81 stand before 37 in the list?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "81 is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare 81 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the parent of 81",
+         "o": [
+          "29",
+          "37",
+          "42",
+          "55",
+          "64"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Start at the root, and compare 81 with each node that you meet. Do you meet 29?"
+          },
+          {
+           "v": 1,
+           "say": "Start at the root, and compare 81 with each node that you meet. Do you meet 37?"
+          },
+          {
+           "v": 2,
+           "say": "Start at the root, and compare 81 with each node that you meet. Do you meet 42?"
+          },
+          {
+           "v": 4,
+           "say": "A pre-order walk prints a parent before its children. Does 64 stand before 81 in the list?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "64 is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare 64 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the parent of 64",
+         "o": [
+          "29",
+          "37",
+          "42",
+          "55",
+          "81"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Start at the root, and compare 64 with each node that you meet. Do you meet 29?"
+          },
+          {
+           "v": 1,
+           "say": "Start at the root, and compare 64 with each node that you meet. Do you meet 37?"
+          },
+          {
+           "v": 2,
+           "say": "Start at the root, and compare 64 with each node that you meet. Do you meet 42?"
+          },
+          {
+           "v": 3,
+           "say": "64 stands below 55, but further down. Which key comes between the two?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "code",
+       "lang": "text",
+       "lines": [
+        "row 0              55",
+        "row 1  29                  81",
+        "row 2          42      64",
+        "row 3      37"
+       ],
+       "cap": "The tree, row by row"
+      }
+     ],
+     "why": "The root and the left part earn one mark, the right part earns one.",
+     "can": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "Inserted as 55, 81, 29, 64, 42, 37: is it the same tree?",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the same tree",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Put them in one by one. The order is another one, but does any strip meet another parent?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Inserted as 55, 42, 29, 37, 81, 64: is it the same tree?",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the same tree",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Put them in one by one. Where does the second strip go in, and where does the third?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "In (b) each parent still comes in before its children, and that is all that counts. In (c) 42 comes before 29, so 29 stands below 42.",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "the rule"
+  },
+  {
+   "q": 9,
+   "land": 2,
+   "form": "Predict",
+   "marks": 4,
+   "page": 26,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The height of the tree, if the strips come in from the shortest to the longest",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "links",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "That counts nodes. Height counts the links between them."
+          },
+          {
+           "v": 3,
+           "say": "Put in the first three strips one by one. To which side does each new one go?"
+          },
+          {
+           "v": 2,
+           "say": "Put in the first three strips one by one. To which side does each new one go?"
+          },
+          {
+           "v": 1,
+           "say": "Put in the first three strips one by one. Does the third one hang on the first?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "A search for 90 in this tree",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "nodes",
+         "a": 7,
+         "t": [
+          {
+           "v": 6,
+           "say": "That counts links. A search counts the nodes that it looks at, the root included."
+          },
+          {
+           "v": 1,
+           "say": "The program starts at the root. Which strip came in first?"
+          },
+          {
+           "v": 3,
+           "say": "Put in the first three strips one by one. To which side does each new one go?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The smallest height for these seven strips, whatever their order is",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "links",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "That counts the rows. Height counts the links between them."
+          },
+          {
+           "v": 1,
+           "say": "How many nodes have room in two rows?"
+          },
+          {
+           "v": 6,
+           "say": "Could a strip from the middle of the list come in first?"
+          },
+          {
+           "v": 0,
+           "say": "That is the height of a tree of one node."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "One order of the seven strips that gives this height",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "own",
+         "l": "your order, with spaces",
+         "n": 7,
+         "sim": "rack",
+         "want": {
+          "same": true,
+          "height": 2
+         },
+         "tell": "{says}.",
+         "a": [
+          "52",
+          "35",
+          "77",
+          "20",
+          "46",
+          "64",
+          "90"
+         ],
+         "d": "one that works: 52, 35, 77, 20, 46, 64, 90"
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "From the shortest to the longest every new strip goes to the right of the last one: the tree is a line. The middle strip first, and then the middle of each half, keeps it low.",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "the order of the inserts",
+   "keeps": "the insert and the counting"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 27,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The sizes 36 to 46 go in from the smallest to the largest: the height in our `Tree`, and what Java's tree must do",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Java's tree must do this:** it moves nodes, so that the tree stays low. \"It rebalances itself\", \"it rotates nodes\" and \"it chooses a new root\" earn the mark too. \"It sorts the sizes\" and \"it is faster\" do not.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the height in our `Tree`",
+         "a": 10,
+         "t": [
+          {
+           "v": 11,
+           "say": "That counts nodes. Height counts the links between them."
+          },
+          {
+           "v": 3,
+           "say": "That would be a low tree. To which side does each new size go in our `Tree`?"
+          },
+          {
+           "v": 9,
+           "say": "Count the sizes first: 36 and 46 are both among them."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The set holds 37, 39, 40, 43 and 46: what the three calls return",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "`first()`",
+         "a": [
+          "37"
+         ],
+         "d": "37",
+         "t": [
+          {
+           "v": "36",
+           "say": "That was there in the morning. Is it in the set now?"
+          },
+          {
+           "v": "46",
+           "say": "That is the largest item."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`ceiling(41)`",
+         "a": [
+          "43"
+         ],
+         "d": "43",
+         "t": [
+          {
+           "v": "40",
+           "say": "May the answer be smaller than 41? Read what `ceiling(x)` gives."
+          },
+          {
+           "v": "41",
+           "say": "Is 41 in the set?"
+          },
+          {
+           "v": "46",
+           "say": "Is there a smaller item that is 41 or larger?"
+          },
+          {
+           "v": "42",
+           "say": "Is 42 in the set?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "`ceiling(47)`",
+         "a": [
+          "null",
+          "none",
+          "nothing"
+         ],
+         "d": "null",
+         "t": [
+          {
+           "v": "46",
+           "say": "Is 46 equal to 47, or larger?"
+          },
+          {
+           "v": "47",
+           "say": "Is 47 in the set?"
+          },
+          {
+           "v": "0",
+           "say": "What does the question say about the case that there is no such item?"
+          },
+          {
+           "v": "error",
+           "say": "What does the question say about the case that there is no such item?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The new number goes into a sorted list of 100,000 numbers",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "numbers that move along",
+         "a": 100000,
+         "t": [
+          {
+           "v": 17,
+           "say": "That is about the number of looks to find the place. What happens to the numbers behind the place?"
+          },
+          {
+           "v": 1,
+           "say": "The new number needs the first place. Who stands there now, and who stands behind?"
+          },
+          {
+           "v": 0,
+           "say": "The new number needs a place in the list. Is there a gap?"
+          },
+          {
+           "v": 50000,
+           "say": "Where does a number go in that is smaller than all of them?"
+          },
+          {
+           "v": 99999,
+           "say": "Does the first number of the list keep its place?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The module finds the place in about 17 looks, but a list has no gap: every number behind the place moves along by one.",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the tool",
+   "keeps": "a tree of keys in order"
+  },
+  {
+   "q": 11,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 27,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Knives, sharpened in the order in which people hand them in",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "tick",
+         "o": [
+          "queue",
+          "sorted array",
+          "search tree",
+          "none"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which knife is sharpened next? Start at the left, and ask of each tool whether it can hand back that one."
+          },
+          {
+           "v": 2,
+           "say": "Which knife is sharpened next? Start at the left, and ask of each tool whether it can hand back that one."
+          },
+          {
+           "v": 3,
+           "say": "Which knife is sharpened next? Start at the left, and ask of each tool whether it can hand back that one."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The order of arrival is the order of the work."
+    },
+    {
+     "say": "Kayaks, each out for as long as people like: which is due next?",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "tick",
+         "o": [
+          "queue",
+          "sorted array",
+          "search tree",
+          "none"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does the kayak that went out first always come back first?"
+          },
+          {
+           "v": 1,
+           "say": "Items come and go all day. What must the others do each time, if there is no gap in the row?"
+          },
+          {
+           "v": 3,
+           "say": "Is there a way to the smallest key that does not look at all the nodes?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Keys come and go all day, so in a sorted array the others would have to move along. The smallest key is the one that is due next."
+    },
+    {
+     "say": "Perfumes, kept by number: which of them smell of orange?",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "tick",
+         "o": [
+          "queue",
+          "sorted array",
+          "search tree",
+          "none"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A queue hands back the item that came in first. Does that help to find a smell?"
+          },
+          {
+           "v": 1,
+           "say": "The items are in the order of their numbers. Does a number say anything about the smell?"
+          },
+          {
+           "v": 2,
+           "say": "The keys are the numbers. Does a number say anything about the smell?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The tree and the array are in order of the number, and the smell is not the key."
+    },
+    {
+     "say": "A spelling checker with 80,000 words that never change",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "tick",
+         "o": [
+          "queue",
+          "sorted array",
+          "search tree",
+          "none"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many words would the program have to look at to find one?"
+          },
+          {
+           "v": 2,
+           "say": "It does the job. Is it the first from the left that does?"
+          },
+          {
+           "v": 3,
+           "say": "The words never change, so they can stand in order. Which search makes use of that?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "Nothing ever comes in, and binary search needs 17 looks at most. A search tree would do it too, but it is not the first from the left."
+    }
+   ],
+   "tag": "the job",
+   "keeps": "the three ways to keep items"
+  },
+  {
+   "q": 12,
+   "land": 3,
+   "form": "Translate",
+   "marks": 3,
+   "page": 27,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The first gap, in line 1",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "gap (a)",
+         "a": [
+          "Node here",
+          "final Node here"
+         ],
+         "d": "Node here",
+         "code": true,
+         "t": [
+          {
+           "v": "here",
+           "say": "Java wants the type of a parameter in front of its name."
+          },
+          {
+           "v": "Node",
+           "say": "The type is there. The other lines use a name for it: which one?"
+          },
+          {
+           "v": "Tree here",
+           "say": "The method starts at one node. To which class does it belong?"
+          },
+          {
+           "v": "int here",
+           "say": "Can an `int` have a `left` and a `right`?"
+          },
+          {
+           "v": "self,here",
+           "say": "Java has no `self`. Its parameters have a type."
+          },
+          {
+           "v": "here:Node",
+           "say": "In Java the type stands in front of the name."
+          },
+          {
+           "v": "Node root",
+           "say": "The other lines use another name. Which one?"
+          },
+          {
+           "v": "Node node",
+           "say": "The other lines use another name. Which one?"
+          },
+          {
+           "v": "here Node",
+           "say": "In Java the type stands in front of the name."
+          },
+          {
+           "v": "Node key",
+           "say": "The other lines use another name. Which one?"
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The second gap, in line 7",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "gap (b)",
+         "a": [
+          "Math.max(left,right)",
+          "Math.max(right,left)",
+          "Math.max(height(here.left),height(here.right))",
+          "(left>right?left:right)",
+          "(left>=right?left:right)",
+          "(right>left?right:left)",
+          "(right>=left?right:left)",
+          "(left<right?right:left)",
+          "(left<=right?right:left)",
+          "(right<left?left:right)",
+          "(right<=left?left:right)"
+         ],
+         "d": "Math.max(left, right)",
+         "code": true,
+         "t": [
+          {
+           "v": "max(left,right)",
+           "say": "In Java this method belongs to a class. Which one?"
+          },
+          {
+           "v": "Math.max(left,right);",
+           "say": "The semicolon stands behind the gap already."
+          },
+          {
+           "v": "left>right?left:right",
+           "say": "Java would work out `1 + left` first. What keeps your part together?"
+          },
+          {
+           "v": "left+right",
+           "say": "Height is the longest way down. Do both sides count for it?"
+          },
+          {
+           "v": "left",
+           "say": "And if the other side is higher?"
+          },
+          {
+           "v": "right",
+           "say": "And if the other side is higher?"
+          },
+          {
+           "v": "Math.min(left,right)",
+           "say": "Height is the longest way down. Which of the two numbers is that?"
+          },
+          {
+           "v": "max(left,right);",
+           "say": "In Java this method belongs to a class. Which one? The semicolon stands behind the gap already."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "A tree of one node",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the method returns",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "What do the two empty sides return? Put these numbers into the last line."
+          },
+          {
+           "v": -1,
+           "say": "That is what an empty side returns. What does the last line make of two of them?"
+          },
+          {
+           "v": 2,
+           "say": "Put the two numbers of the empty sides into the last line."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "with `return 0` in line 3",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Only one number is added in the last line, and not one for each side."
+          },
+          {
+           "v": 0,
+           "say": "Each empty side returns 0 now. What does the last line make of two of them?"
+          },
+          {
+           "v": -1,
+           "say": "Each empty side returns 0 now. What does the last line make of two of them?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Java wants the type of a parameter, and its `max` stands in the class `Math`. Height counts links, and a tree of one node has none: `1 + max(-1, -1)` is 0."
+    }
+   ],
+   "tag": "the language",
+   "keeps": "a method that calls itself twice"
+  },
+  {
+   "q": 13,
+   "land": 3,
+   "form": "Trace",
+   "marks": 3,
+   "page": 28,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "All calls of `walk`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "calls",
+         "a": 9,
+         "t": [
+          {
+           "v": 4,
+           "say": "That counts one call for each node. What does `walk` do at the empty sides of a node?"
+          },
+          {
+           "v": 8,
+           "say": "Count the first call too, the one for the root."
+          },
+          {
+           "v": 5,
+           "say": "Is that the number of the calls for the empty sides alone?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The first number that is printed",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the number",
+         "a": 23,
+         "t": [
+          {
+           "v": 41,
+           "say": "The print line stands between the two calls. What must be over before the root is printed?"
+          },
+          {
+           "v": 35,
+           "say": "Is this the smallest number in the tree?"
+          },
+          {
+           "v": 58,
+           "say": "Is this the smallest number in the tree?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "calls that have started by then",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Before a node is printed, `walk` is called for its left side, even if that side is empty."
+          },
+          {
+           "v": 1,
+           "say": "The first call is for the root. Which calls come after it, before anything is printed?"
+          },
+          {
+           "v": 4,
+           "say": "Which calls come after the print line? They have not started yet."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The calls that are unfinished while 35 is printed",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "their nodes",
+         "a": [
+          "41",
+          "23",
+          "35"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "35"
+           ],
+           "say": "This call was made by another call, which has to wait for it."
+          },
+          {
+           "v": [
+            "41",
+            "23"
+           ],
+           "say": "Which call prints 35? Has that one ended?"
+          },
+          {
+           "v": [
+            "23",
+            "35"
+           ],
+           "say": "Who made the first of these calls?"
+          },
+          {
+           "v": [
+            "41",
+            "35"
+           ],
+           "say": "Who made the call for 35?"
+          },
+          {
+           "v": [
+            "41",
+            "23",
+            "35",
+            "58"
+           ],
+           "say": "One of these calls has not started yet."
+          },
+          {
+           "v": [
+            "41",
+            "23",
+            "58"
+           ],
+           "say": "One of these calls has not started yet, and one is missing."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Four calls for the nodes and five for the empty sides. Before 23 is printed, the calls for 41, for 23 and for the empty left side of 23 have started. 35 is printed by its own call, which has not ended."
+    }
+   ],
+   "tag": "what you follow",
+   "keeps": "the walk in order"
+  },
+  {
+   "q": 14,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 10,
+   "page": 28,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The tree: its root, and for each other report which child it is, and of which node",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the root",
+         "o": [
+          "3",
+          "7",
+          "11",
+          "18",
+          "22",
+          "24",
+          "26"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which report comes into the empty tree?"
+          },
+          {
+           "v": 1,
+           "say": "Which report comes into the empty tree?"
+          },
+          {
+           "v": 2,
+           "say": "Which report comes into the empty tree?"
+          },
+          {
+           "v": 4,
+           "say": "Which report comes into the empty tree?"
+          },
+          {
+           "v": 5,
+           "say": "Which report comes into the empty tree?"
+          },
+          {
+           "v": 6,
+           "say": "Which report comes into the empty tree?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "7 is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare 7 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the parent of 7",
+         "o": [
+          "3",
+          "11",
+          "18",
+          "22",
+          "24",
+          "26"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "3 comes in after 7. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 1,
+           "say": "11 comes in after 7. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 3,
+           "say": "22 comes in after 7. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 4,
+           "say": "24 comes in after 7. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 5,
+           "say": "26 comes in after 7. A new node goes in below a node that is there already."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "3 is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare 3 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the parent of 3",
+         "o": [
+          "7",
+          "11",
+          "18",
+          "22",
+          "24",
+          "26"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Start at the root, and compare 3 with each node that you meet. Do you meet 11?"
+          },
+          {
+           "v": 2,
+           "say": "On its way 3 comes past 18. To which side does it go there, and which node does it meet next?"
+          },
+          {
+           "v": 3,
+           "say": "Start at the root, and compare 3 with each node that you meet. Do you meet 22?"
+          },
+          {
+           "v": 4,
+           "say": "24 comes in after 3. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 5,
+           "say": "Start at the root, and compare 3 with each node that you meet. Do you meet 26?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "11 is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare 11 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the parent of 11",
+         "o": [
+          "3",
+          "7",
+          "18",
+          "22",
+          "24",
+          "26"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "3 comes in after 11. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 2,
+           "say": "On its way 11 comes past 18. To which side does it go there, and which node does it meet next?"
+          },
+          {
+           "v": 3,
+           "say": "22 comes in after 11. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 4,
+           "say": "24 comes in after 11. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 5,
+           "say": "Start at the root, and compare 11 with each node that you meet. Do you meet 26?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "26 is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare 26 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the parent of 26",
+         "o": [
+          "3",
+          "7",
+          "11",
+          "18",
+          "22",
+          "24"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "3 comes in after 26. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 1,
+           "say": "Start at the root, and compare 26 with each node that you meet. Do you meet 7?"
+          },
+          {
+           "v": 2,
+           "say": "11 comes in after 26. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 4,
+           "say": "22 comes in after 26. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 5,
+           "say": "24 comes in after 26. A new node goes in below a node that is there already."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "22 is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare 22 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the parent of 22",
+         "o": [
+          "3",
+          "7",
+          "11",
+          "18",
+          "24",
+          "26"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "3 comes in after 22. A new node goes in below a node that is there already."
+          },
+          {
+           "v": 1,
+           "say": "Start at the root, and compare 22 with each node that you meet. Do you meet 7?"
+          },
+          {
+           "v": 2,
+           "say": "Start at the root, and compare 22 with each node that you meet. Do you meet 11?"
+          },
+          {
+           "v": 3,
+           "say": "On its way 22 comes past 18. To which side does it go there, and which node does it meet next?"
+          },
+          {
+           "v": 4,
+           "say": "24 comes in after 22. A new node goes in below a node that is there already."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "24 is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare 24 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the parent of 24",
+         "o": [
+          "3",
+          "7",
+          "11",
+          "18",
+          "22",
+          "26"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Start at the root, and compare 24 with each node that you meet. Do you meet 3?"
+          },
+          {
+           "v": 1,
+           "say": "Start at the root, and compare 24 with each node that you meet. Do you meet 7?"
+          },
+          {
+           "v": 2,
+           "say": "Start at the root, and compare 24 with each node that you meet. Do you meet 11?"
+          },
+          {
+           "v": 3,
+           "say": "On its way 24 comes past 18. To which side does it go there, and which node does it meet next?"
+          },
+          {
+           "v": 5,
+           "say": "On its way 24 comes past 26. To which side does it go there, and which node does it meet next?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "code",
+       "lang": "text",
+       "lines": [
+        "row 0              18",
+        "row 1      7                   26",
+        "row 2  3       11      22",
+        "row 3                      24"
+       ],
+       "cap": "The tree, row by row"
+      }
+     ],
+     "why": "The root and its left subtree earn one mark, its right subtree earns one.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The tree after the report at 18 km is cleared",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the new root",
+         "o": [
+          "3",
+          "7",
+          "11",
+          "22",
+          "24",
+          "26"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 5,
+           "say": "It is in the right part, but is it the smallest key there?"
+          },
+          {
+           "v": 4,
+           "say": "It is in the right part, but is it the smallest key there?"
+          },
+          {
+           "v": 2,
+           "say": "The key that takes the place comes from the right subtree."
+          },
+          {
+           "v": 1,
+           "say": "The key that takes the place comes from the right subtree."
+          },
+          {
+           "v": 0,
+           "say": "The key that takes the place comes from the right subtree."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "7 is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare 7 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the parent of 7",
+         "o": [
+          "3",
+          "11",
+          "22",
+          "24",
+          "26"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Before, 7 hung on the root. Does it hang on another node now?"
+          },
+          {
+           "v": 1,
+           "say": "Before, 7 hung on the root. Does it hang on another node now?"
+          },
+          {
+           "v": 3,
+           "say": "Before, 7 hung on the root. Does it hang on another node now?"
+          },
+          {
+           "v": 4,
+           "say": "Before, 7 hung on the root. Does it hang on another node now?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "3 is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare 3 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the parent of 3",
+         "o": [
+          "7",
+          "11",
+          "22",
+          "24",
+          "26"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Does anything move inside the left subtree?"
+          },
+          {
+           "v": 2,
+           "say": "Does anything move inside the left subtree?"
+          },
+          {
+           "v": 3,
+           "say": "Does anything move inside the left subtree?"
+          },
+          {
+           "v": 4,
+           "say": "Does anything move inside the left subtree?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "11 is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare 11 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the parent of 11",
+         "o": [
+          "3",
+          "7",
+          "22",
+          "24",
+          "26"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does anything move inside the left subtree?"
+          },
+          {
+           "v": 2,
+           "say": "Does anything move inside the left subtree?"
+          },
+          {
+           "v": 3,
+           "say": "Does anything move inside the left subtree?"
+          },
+          {
+           "v": 4,
+           "say": "Does anything move inside the left subtree?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "26 is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare 26 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the parent of 26",
+         "o": [
+          "3",
+          "7",
+          "11",
+          "22",
+          "24"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Before, 26 hung on the root. Does it hang on another node now?"
+          },
+          {
+           "v": 1,
+           "say": "Before, 26 hung on the root. Does it hang on another node now?"
+          },
+          {
+           "v": 2,
+           "say": "Before, 26 hung on the root. Does it hang on another node now?"
+          },
+          {
+           "v": 4,
+           "say": "Before, 26 hung on the root. Does it hang on another node now?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "24 is a",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare 24 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the parent of 24",
+         "o": [
+          "3",
+          "7",
+          "11",
+          "22",
+          "26"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Its parent has left this place, and 24 moves up. What stands above the place?"
+          },
+          {
+           "v": 1,
+           "say": "Its parent has left this place, and 24 moves up. What stands above the place?"
+          },
+          {
+           "v": 2,
+           "say": "Its parent has left this place, and 24 moves up. What stands above the place?"
+          },
+          {
+           "v": 3,
+           "say": "Its parent has left this place, and 24 moves up. What stands above the place?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "code",
+       "lang": "text",
+       "lines": [
+        "row 0              22",
+        "row 1      7               26",
+        "row 2  3       11      24"
+       ],
+       "cap": "The new tree, row by row"
+      }
+     ],
+     "why": "22 takes the place of 18, and its only child 24 moves up to the left of 26. On paper, a wrong tree in part (a) that is still a search tree can earn this mark: part (b) is then marked from that tree.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The body of `print_ahead(here, km)`",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "It does nothing for `None` (Java: `null`)."
+      },
+      {
+       "pt": "It goes into the left subtree, and only if the key is larger than `km`."
+      },
+      {
+       "pt": "It prints the key, only if the key is larger than `km`, and between the two calls."
+      },
+      {
+       "pt": "It always goes into the right subtree."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "if here is not None:",
+        "    if here.key > km:",
+        "        self.print_ahead(here.left, km)",
+        "        print(here.key)",
+        "    self.print_ahead(here.right, km)"
+       ],
+       "cap": "A model answer in Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "if (here != null) {",
+        "    if (here.key > km) {",
+        "        printAhead(here.left, km);",
+        "        System.out.println(here.key);",
+        "    }",
+        "    printAhead(here.right, km);",
+        "}"
+       ],
+       "cap": "The same in Java"
+      }
+     ],
+     "why": "The header written again, calls without `self.`, `if here is None: return` and two tests in place of one lose no mark. With `>=` the report at the place of the driver is printed as well, so the third mark is lost. With `else` in front of the second call some reports ahead are lost, and so is the fourth mark. A walk of the whole tree with a test for the print line only loses the second mark.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "A sorted array in place of the tree: a reason for the plan, one against it and your judgement",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**A reason for it.** Binary search halves the array each time, whatever the order of the reports was, but the tree can turn into a line. Or: The next report ahead is the next item of the array, so the list for the screen is read from there. Or: An array needs no references to children."
+      },
+      {
+       "pt": "**A reason against it.** A report that comes in or is cleared makes the items after it move along. Or: An array has a fixed size in many languages, so the team has to know the largest number of reports."
+      },
+      {
+       "pt": "**A judgement that follows from them.** Suitable: moving at most 40 items takes hardly any time. Or: Not needed: with 40 reports even a line is short."
+      }
+     ],
+     "p": "d",
+     "why": "Either judgement earns the mark, if its reason uses the numbers or the work of this program. \"Arrays are faster\" and \"trees are better\" earn nothing.",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Like that also can?",
+   "marks": 2,
+   "page": 29,
+   "parts": [
+    {
+     "say": "The second strip of 50 cm, and a way to keep all strips of 50 cm in one node",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the second 50 goes into the",
+         "o": [
+          "left part",
+          "right part"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read the test in `insert`. Is 50 smaller than 50?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The node also holds how many strips of this length there are, and `insert` adds 1 to it.** A list of the strips in the node earns the mark too. \"Ignore the second one\" does not, because then a strip is lost."
+      }
+     ],
+     "why": "50 is not smaller than 50, so `insert` goes right. With equal keys in nodes of their own, the rule for the right part has to say \"not smaller\"."
+    }
+   ]
+  },
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 29,
+   "parts": [
+    {
+     "say": "Three more cases, each of another kind, with the three things",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**A key that is not in the tree.**"
+      },
+      {
+       "pt": "**The only node.**"
+      },
+      {
+       "pt": "**An empty tree.**"
+      },
+      {
+       "pt": "**The root with one child, on the left.**"
+      },
+      {
+       "pt": "**A node with one child, on the left.**"
+      },
+      {
+       "pt": "**Two children, where the key that takes the place stands further down and has a child.**"
+      },
+      {
+       "pt": "**A leaf that is a right child.**"
+      },
+      {
+       "pt": "**A tree with two equal keys,** if you wrote which one goes out."
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "kind",
+        "came in",
+        "take out",
+        "the walk prints"
+       ],
+       "rows": [
+        [
+         "a key that is not in the tree",
+         "50, 30, 70",
+         "40",
+         "30, 50, 70"
+        ],
+        [
+         "the only node",
+         "50",
+         "50",
+         "nothing"
+        ],
+        [
+         "an empty tree",
+         "none",
+         "50",
+         "nothing"
+        ],
+        [
+         "the root with one child, on the left",
+         "50, 30",
+         "50",
+         "30"
+        ],
+        [
+         "a node with one child, on the left",
+         "50, 30, 20",
+         "30",
+         "20, 50"
+        ],
+        [
+         "two children, where the key that takes the place stands further down and has a child",
+         "50, 30, 80, 60, 70",
+         "50",
+         "30, 60, 70, 80"
+        ]
+       ],
+       "cap": "One example of each kind",
+       "stack": true
+      }
+     ],
+     "why": "Question 5 has these kinds already: a leaf on the left; a node with one child, on the right; a node with two children, where the key that takes the place stands further down and has no child; the root with two children, where its own right child takes the place and has a child. A case of question 5 with other numbers earns nothing.",
+     "rule": "One mark for each case of another kind, up to 3, if its three things are right."
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 29,
+   "parts": [
+    {
+     "say": "Why the smaller of two keys is printed first, in two cases",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The smaller one is in the left part of the larger one:** the walk prints the whole left part of a node before it prints the node."
+      },
+      {
+       "pt": "**One is in the left part of a node, and one in its right part:** the walk prints the whole left part of that node, then the node, and only then its right part."
+      }
+     ],
+     "why": "The third case is that the larger one is in the right part of the smaller one. Any two nodes of a tree are in one of the three cases. \"Because the tree is sorted\" earns nothing."
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Exam style",
+   "marks": 2,
+   "page": 29,
+   "parts": [
+    {
+     "say": "The marks that the answer earns, and what is wrong and missing in it",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "marks",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Read its first sentence again. Where does an insert start?"
+          },
+          {
+           "v": 4,
+           "say": "Take the four things one by one. Does the answer say all of them?"
+          },
+          {
+           "v": 1,
+           "say": "Take the four things one by one. What does the second sentence earn, and what the third?"
+          },
+          {
+           "v": 0,
+           "say": "Take the four things one by one. What does the second sentence earn, and what the third?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Wrong:** it starts at the middle key, and not at the root. **Missing:** the new node is put in."
+      }
+     ],
+     "why": "The answer has left and right, and doing it again. The root is the key that came in first, and seldom the middle one."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The same keys always make the same tree.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The same keys make different trees if they come in in another order."
+    }
+   ]
+  },
+  {
+   "say": "Our `Tree` stays low by itself.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Our `Tree` is low or not because of the order of the inserts. (Some trees, like Java's, mend themselves.)"
+    }
+   ]
+  },
+  {
+   "say": "If a node goes out, all the nodes below it go too.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "If a node goes out, all the nodes below it stay in the tree."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.4.2",
+   "label": "Blk 5 #04-02 · Linear and binary search",
+   "marks": 1,
+   "page": 29,
+   "parts": [
+    {
+     "say": "1,000,000 keys: the nodes that a search looks at, at most",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "in the lowest tree",
+         "a": 20,
+         "t": [
+          {
+           "v": 19,
+           "say": "How many nodes have room in 19 rows? Each row has room for twice as many as the one above it."
+          },
+          {
+           "v": 500000,
+           "say": "A search does not look at half of the nodes. What does it leave out at each step?"
+          },
+          {
+           "v": 1000,
+           "say": "What does a binary search leave out at each step?"
+          },
+          {
+           "v": 10,
+           "say": "That is enough for about 1,000 keys."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "if no node has a left child",
+         "a": 1000000,
+         "t": [
+          {
+           "v": 500000,
+           "say": "\"At most\" asks for the worst case. Where does the last key stand?"
+          },
+          {
+           "v": 20,
+           "say": "What does this tree look like? Draw it with three keys."
+          },
+          {
+           "v": 999999,
+           "say": "Count the nodes, the root included."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Nineteen rows have room for 524,287 nodes, and twenty rows for 1,048,575."
+    }
+   ]
+  },
+  {
+   "from": "B2.4.5",
+   "label": "Blk 5 #04-05 · Tracing recursive algorithms",
+   "marks": 1,
+   "page": 29,
+   "parts": [
+    {
+     "say": "5,000 keys went in from the smallest to the largest: does the walk print all of them?",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The reason:** the tree is a line, so the call of each node waits for the walk of its right part, and about 5,000 calls would be unfinished.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "it prints all",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What does this tree look like? Which calls are unfinished when the walk comes to its end?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Our run printed the first 996 keys and stopped with a `RecursionError`. A low tree with 5,000 keys never has more than 14 unfinished calls."
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

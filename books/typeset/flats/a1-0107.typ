@@ -303,7 +303,7 @@
   })
 
 #v(1fr)
-#next-door-line[Next door: make the film smaller first.]
+#next-door-line[Make the film smaller first.]
 ]
 
 #let key = keyplan(

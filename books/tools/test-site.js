@@ -801,16 +801,17 @@ function logicSame(it, g, where) {
 
 // ---------- maps of networks, ladders, labels, bits and letterboxes (site/network.js) ----------
 // what each picture shows: its words and where they stand in mm, how many marks of each kind, and how it sits in its frame
-// (with a second word in a list, the same for the pictures of another script: ['#q4', '.a1'])
+// (with a second word in a list, the same for the pictures of another script: ['#q4', '.a1']). Of two forms of one picture the
+// page shows one: that one is looked at, and "forms" says how many there are and how many are seen
 const NETWORK_SHOWN = where => [...document.querySelectorAll([].concat(where)[0] + ' ' + ([].concat(where)[1] || '.n1'))].map(fig => {
-  const frame = fig.querySelector('.fcpic'), svg = frame.querySelector('svg'), slide = fig.querySelector('.fcslide'), box = svg.viewBox.baseVal, all = svg.getBoundingClientRect(), px = all.width / box.width;
+  const frame = fig.querySelector('.fcpic'), forms = [...frame.querySelectorAll('svg')], seen = forms.filter(s => s.getClientRects().length), svg = seen[0] || forms[0], slide = fig.querySelector('.fcslide'), box = svg.viewBox.baseVal, all = svg.getBoundingClientRect(), px = all.width / box.width;
   const mm = e => { const b = e.getBoundingClientRect(); return [(b.left - all.left) / px, (b.top - all.top) / px, (b.right - all.left) / px, (b.bottom - all.top) / px]; };
   const marks = [...svg.querySelectorAll('text, rect, circle, path, line')].filter(e => !e.closest('defs')), texts = marks.filter(e => e.tagName === 'text'), count = {};
   marks.forEach(e => e.getAttribute('class').split(' ').forEach((c, i, l) => { const k = i ? l[0] + '.' + c : c; count[k] = (count[k] || 0) + 1; }));
   // the room of a word: its width, and the height of its capitals. Words along an arrow are turned, and the script itself keeps them clear
   const rooms = texts.filter(t => !t.hasAttribute('transform')).map(t => { const b = mm(t), size = +t.getAttribute('font-size'), y = +t.getAttribute('y') - box.y; return [t.textContent, b[0], y - 0.69 * size, b[2], y]; }), met = [];
   rooms.forEach((a, i) => rooms.slice(i + 1).forEach(b => { if (a[1] + 0.15 < b[3] && b[1] + 0.15 < a[3] && a[2] + 0.1 < b[4] && b[2] + 0.1 < a[4]) met.push(a[0] + ' on ' + b[0]); }));
-  return { texts: texts.map(t => t.textContent), count, met, out: marks.filter(e => { const b = mm(e); return b[0] < -0.3 || b[1] < -0.3 || b[2] > box.width + 0.3 || b[3] > box.height + 0.3; }).map(e => e.getAttribute('class') + ' ' + e.textContent), table: false,
+  return { tall: svg.classList.contains('tall'), forms: [forms.length, seen.length], texts: texts.map(t => t.textContent), count, met, out: marks.filter(e => { const b = mm(e); return b[0] < -0.3 || b[1] < -0.3 || b[2] > box.width + 0.3 || b[3] > box.height + 0.3; }).map(e => e.getAttribute('class') + ' ' + e.textContent), table: false,
     least: Math.min(99, ...texts.map(t => parseFloat(t.getAttribute('font-size')) * px)), size: [box.width, box.height], frame: frame.clientWidth, needs: frame.scrollWidth, slides: fig.classList.contains('slides'), says: getComputedStyle(slide).display !== 'none', tab: frame.tabIndex,
     role: svg.getAttribute('role'), name: svg.getAttribute('aria-label') || '', words: [...fig.querySelectorAll('.fcwords li')].map(l => l.textContent) };
 });
@@ -820,7 +821,8 @@ function networkSame(it, g, where) {
   const n = c => g.count[c] || 0, is = (c, want, what) => { if (n(c) !== want) no(what + ', ' + n(c) + ' in place of ' + want); }, list = v => v == null || v === false ? [] : Array.isArray(v) ? v : [v], asks = (o, w) => list(o.ask).includes(w);
   const sum = (a, f) => a.reduce((t, x) => t + f(x), 0), left = g.texts.slice(), take = (x, what) => { const i = left.indexOf(String(x)); if (i < 0) no(what + ' "' + x + '" is missing'); left.splice(i, 1); };
   if (JSON.stringify(g.words) !== JSON.stringify(NETWORK.inWords(it))) no('the words under the picture are not those of its data');
-  if ((it.p === 'medium' ? [42, 13] : NETWORK.size(it)).some((v, i) => Math.abs(v + 0.8 - g.size[i]) > 0.06)) no('its size');   // a medium is drawn on one field, and made larger or smaller as a whole
+  if (JSON.stringify(g.forms) !== (it.p === 'checks' ? '[2,1]' : '[1,1]')) no('the forms of the picture, and those that are seen (' + g.forms + ')');
+  if ((it.p === 'medium' ? [42, 13] : g.tall ? NETWORK.upright(it) : NETWORK.size(it)).some((v, i) => Math.abs(v + 0.8 - g.size[i]) > 0.06)) no('its size');   // a medium is drawn on one field, and made larger or smaller as a whole
   if (g.met.length) no('words lie on each other (' + g.met.join(', ') + ')');
   if (it.p === 'net') {
     const nodes = Object.values(it.nodes), links = (it.links || []).filter(l => !l.hide), zones = it.zones || [];
@@ -878,13 +880,25 @@ function networkSame(it, g, where) {
     names.forEach(x => { if (!left.includes(x)) no('the name of the group "' + x + '" is missing'); }); names.forEach(x => { while (left.includes(x)) left.splice(left.indexOf(x), 1); });   // over two pieces of a group the name stands twice
     is('n-case', cases.length, 'the cases'); is('n-port', sum(cases, c => c.n), 'the ports'); is('n-port.on', all('plugs'), 'the ports in use'); is('n-ask', all('ask'), 'the boxes to fill in'); is('n-ring', all('mark'), 'the letters in circles'); is('n-trunk', it.joined ? 1 : 0, 'the cable between them');
     if ((n('n-shade') > 0) !== cases.some(c => (c.groups || []).length > 1)) no('the grounds of the groups');
+  } else if (it.p === 'checks') {
+    const open = list(it.ask), three = v => v.toLocaleString('en-US'), name = (x, d) => it[x] || d, last = it.gates.length;
+    let now = it.start;
+    const field = k => { if (!open.includes(k)) now.forEach(v => take(three(v), 'the number in a field')); };
+    name('names', ['false', 'honest']).concat(name('ends', ['comes in', 'gets through'])).forEach(x => take(x, 'the word'));
+    field('start');
+    it.gates.forEach((c, i) => {
+      take(c.name, 'the name of a check'); if (c.say) take(c.say, 'the words of a check');
+      if (!open.includes(c.name)) c.stops.forEach((v, k) => take(three(v) + ' ' + name('out', ['stopped', 'held back'])[k], 'the words on an arrow'));
+      now = c.left || (c.stops ? now.map((v, k) => v - c.stops[k]) : now); field(i + 1 === last ? 'end' : 'left ' + (i + 1));
+    });
+    is('n-lane', 2 * (last + 1), 'the fields'); is('n-lane.plain', last + 1, 'the plain fields'); is('n-gate', last, 'the checks'); is('n-stem', 2 * last, 'the arrows'); is('n-head', 2 * last, 'the arrowheads'); is('n-ask', 2 * open.length, 'the boxes to fill in');
   } else {
     const edge = v => (it.parts || []).some(q => v === q[0] || v === q[0] + q[1] - 1), all = [...Array(it.n).keys()].map(i => i + (it.first || 0)), how = it.numbers || 'all';
     is('n-cell', it.n, 'the letterboxes'); is('n-cell.on', list(it.mark).length, 'the filled ones'); is('n-part.edge', (it.parts || []).length, 'the thick edges');
     const want = it.small ? [] : all.filter(v => !list(it.ask).includes(v) && (list(it.mark).includes(v) || how === 'all' || (Array.isArray(how) ? how.includes(v) : how === 'ends' && edge(v)))).map(String);
     if (JSON.stringify(g.texts) !== JSON.stringify(want)) no('the numbers');
   }
-  if (['net', 'ladder', 'minutes', 'rounds', 'medium', 'ports'].includes(it.p) && left.length) no('words that are not in the data: ' + left.join(', '));
+  if (['net', 'ladder', 'minutes', 'rounds', 'medium', 'ports', 'checks'].includes(it.p) && left.length) no('words that are not in the data: ' + left.join(', '));
 }
 // every picture of a network that a marked item shows in its model answers, against the data
 async function networksMarked(page, items, name) {
@@ -1059,8 +1073,8 @@ async function narrow(page, name) {
     if (pages.join() !== want.join()) throw new Error(code + ': the questions stand on ' + pages.join(', ') + ', and the booklet has them on ' + want.join(', '));
   }
   // the foot of the page: where to go next, with its address. After a unit comes the next one of its level, and after the last
-  // one the problem set of the level. After a problem set comes the next level, block or playground. After the last unit that SL
-  // learns there are two ways, one for SL and one for HL
+  // one the problem set of the level. After a problem set comes the next level, block or playground. Where the next unit is for HL
+  // only there are two ways: SL goes on to the next unit for both or, after the last one, to the SL questions of the problem set
   async function waysOn(page, data, code) {
     const links = await page.locator('#confirm .next a').evaluateAll(list => list.map(a => a.getAttribute('href')));
     const sections = Object.keys(INDEX.floors), then = sections[sections.indexOf(sectionOf(code)) + 1];
@@ -1077,7 +1091,7 @@ async function narrow(page, name) {
     if (!isSet(code)) shown.forEach(c => { if (!names.includes(titleOf(c))) throw new Error(code + ': the ways on do not name "' + titleOf(c) + '": ' + names); });
     if (!data.sl) return;
     const ways = (await page.locator('#confirm .next .way').allInnerTexts()).map(tidy);
-    if (ways.length !== 2 || !/^SL /.test(ways[0]) || !ways[0].endsWith('questions ' + data.sl.from + ' to ' + data.sl.to) || !/^HL /.test(ways[1])) throw new Error(code + ': the two ways on say ' + JSON.stringify(ways));
+    if (ways.length !== 2 || !/^SL /.test(ways[0]) || !ways[0].endsWith(isSet(data.sl.code) ? 'questions ' + data.sl.from + ' to ' + data.sl.to : titleOf(data.sl.code)) || !/^HL /.test(ways[1])) throw new Error(code + ': the two ways on say ' + JSON.stringify(ways));
   }
   // "goals": one blank of each question is right only at the second check. The page's words for each goal are compared with
   // a count made here from the data, and so are the parts that it names
@@ -1637,7 +1651,7 @@ async function narrow(page, name) {
         if (await folds.count() && !(await folds.first().evaluate(d => d.open))) await folds.first().locator('summary').click();
         await page.locator('.code2 .lang', { hasText: name }).locator('visible=true').first().click();
       };
-      const isJava = t => /^(static |public |int |String |boolean |double |BufferedReader |FileWriter |Scanner )/.test(t) || /[;{]\s*$/.test(t);   // a method, a class or a statement of Java, never a first line of Python
+      const isJava = t => /^(static |public |void |int |String |boolean |double |BufferedReader |FileWriter |Scanner )/.test(t) || /[;{]\s*$/.test(t);   // a method, a class or a statement of Java, never a first line of Python
       const python = await starts();
       if (python.some(isJava)) throw new Error(code + ' fresh: a listing starts in Java: ' + python.join('|'));
       await press('Java');
@@ -2106,7 +2120,7 @@ async function narrow(page, name) {
   // every sample of the kit, and every picture of this kind that the pages of Blk 2 print
   function networkSamples() {
     const all = Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, 'books', 'tools', 'network-samples.json'), 'utf8')).samples), dir = path.join(ROOT, 'books', 'typeset', 'gen'), printed = [];
-    const kinds = [['nodes', 'net'], ['who', 'ladder'], ['layers', 'wrap'], ['rows', 'bits'], ['rows', 'minutes'], ['parts', 'nest'], ['rounds', 'rounds'], ['groups', 'ports'], ['kind', 'medium']];
+    const kinds = [['nodes', 'net'], ['who', 'ladder'], ['layers', 'wrap'], ['rows', 'bits'], ['rows', 'minutes'], ['parts', 'nest'], ['rounds', 'rounds'], ['groups', 'ports'], ['kind', 'medium'], ['gates', 'checks']];
     const walk = x => {
       if (Array.isArray(x)) { x.forEach(walk); return; }
       if (!x || typeof x !== 'object') return;
@@ -2124,7 +2138,7 @@ async function narrow(page, name) {
     const lum = c => { const v = c.match(/[\d.]+/g).map(Number).slice(0, 3).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
     const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }, out = [];
     document.querySelectorAll('.n1 .fcpic').forEach(f => {
-      const svg = f.querySelector('svg'), card = getComputedStyle(f).backgroundColor, marks = [...svg.querySelectorAll('text, rect, circle, path, line')].filter(e => !e.closest('defs')), p = svg.createSVGPoint();
+      const svg = [...f.querySelectorAll('svg')].find(s => s.getClientRects().length), card = getComputedStyle(f).backgroundColor, marks = [...svg.querySelectorAll('text, rect, circle, path, line')].filter(e => !e.closest('defs')), p = svg.createSVGPoint();
       // a word against the last thing that was painted under its middle
       marks.forEach((t, i) => {
         if (t.tagName !== 'text') return;
@@ -2132,7 +2146,7 @@ async function narrow(page, name) {
         const q = t.transform.baseVal.length ? p.matrixTransform(t.transform.baseVal[0].matrix) : p, under = marks.slice(0, i).filter(e => e.tagName !== 'text' && e.tagName !== 'line' && /^rgb/.test(getComputedStyle(e).fill) && e.isPointInFill(q)).pop();
         out.push([ratio(getComputedStyle(t).fill, under ? getComputedStyle(under).fill : card), t.getAttribute('class') + ' ' + t.textContent]);
       });
-      svg.querySelectorAll('.n-wire, .n-pipe.mid, .n-arrow, .n-stem, .n-ask, .n-rule, .n-cross:not(.back):not(.rim), .n-brace, .n-round, .n-part, .n-cell, .n-edge, .n-ring, .n-dot, .n-zone, .n-bar, .n-place, .n-axis, .n-copy, .n-case, .n-port, .n-trunk, .n-signal, .n-strand:not(.back):not(.core), .n-mast, .n-bricks').forEach(l => out.push([ratio(getComputedStyle(l).stroke, card), l.getAttribute('class')]));
+      svg.querySelectorAll('.n-wire, .n-pipe.mid, .n-arrow, .n-stem, .n-ask, .n-rule, .n-cross:not(.back):not(.rim), .n-brace, .n-round, .n-part, .n-cell, .n-edge, .n-ring, .n-dot, .n-zone, .n-bar, .n-place, .n-axis, .n-copy, .n-case, .n-port, .n-trunk, .n-lane, .n-gate, .n-signal, .n-strand:not(.back):not(.core), .n-mast, .n-bricks').forEach(l => out.push([ratio(getComputedStyle(l).stroke, card), l.getAttribute('class')]));
     });
     return out.sort((a, b) => a[0] - b[0])[0];
   };
@@ -2174,7 +2188,7 @@ async function narrow(page, name) {
     if (!count.slides) throw new Error('network: no picture of the kit slides, so the sliding was not tried');
     // a picture of each kind in the model answer of a question, in place of the first question of a unit
     const first = INDEX.open[0], file = 'site/data/' + first.door.toLowerCase() + '.json', data = JSON.parse(fs.readFileSync(path.join(ROOT, 'books', file), 'utf8')), q = data.stairs[0], id = 'q' + q.q;
-    const items = ['net', 'ladder', 'wrap', 'bits', 'nest', 'minutes', 'medium', 'rounds', 'ports'].map(p => blocks.map(b => b.items[0]).find(it => it.p === p));
+    const items = ['net', 'ladder', 'wrap', 'bits', 'nest', 'minutes', 'medium', 'rounds', 'ports', 'checks'].map(p => blocks.map(b => b.items[0]).find(it => it.p === p));
     q.parts = [{ say: 'The number of cards', m: 1, p: 'a', mk: [{ f: [{ k: 'num', l: 'cards', a: 6 }] }], show: [{ t: 'network', items }], why: 'Card 3 goes twice.' }];
     const page = await browser.newPage();
     page.on('pageerror', e => errors.push('network: pageerror: ' + e.message));

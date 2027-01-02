@@ -1,0 +1,2927 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A2.3.3",
+ "door": "A2-0303",
+ "block": "A2",
+ "floor": 3,
+ "flat": 3,
+ "title": "Packet switching",
+ "level": "SL and HL",
+ "pages": 6,
+ "at": [
+  14,
+  19
+ ],
+ "goals": [
+  "follow the packets of one message over several ways",
+  "say what a header carries, and what goes wrong without each item",
+  "say what a network gains by cutting messages, and what it costs",
+  "say what a router does with a packet, and what it leaves to the receiver"
+ ],
+ "can": [
+  "follow packets on several ways",
+  "say what a header carries",
+  "say what cutting gains and costs",
+  "say who does what"
+ ],
+ "marks": {
+  "stairs": 57,
+  "doors": 6,
+  "letters": 3,
+  "flat": 66
+ },
+ "next": "A2.3.4",
+ "agak": [
+  {
+   "say": "The card that leaves first",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "must it arrive first?",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "Card 2 leaves one minute later and takes a shorter way, so it is there first."
+  },
+  {
+   "say": "The whole letter",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "it is there at minute",
+       "a": 12,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "Card 7 comes last. It leaves at minute 7 and takes 5 minutes."
+  },
+  {
+   "say": "At minute 10, without a gap",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "they can read",
+       "a": 2,
+       "u": "cards",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "Cards 1 and 2. Card 3 is still on its way round the field, so cards 4, 5 and 6 have to wait."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Card 3 takes the underpass",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "card 3 arrives at minute",
+       "a": 8,
+       "t": [
+        {
+         "v": 5,
+         "say": "Card 3: that is how long the way takes. When does the card leave?"
+        },
+        {
+         "v": 11,
+         "say": "Card 3: that is the way round the field."
+        },
+        {
+         "v": 6,
+         "say": "Card 3: that is its time over the footbridge."
+        },
+        {
+         "v": 7,
+         "say": "Card 3: at which minute does it leave?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "the letter is whole at minute",
+       "a": 12,
+       "t": [
+        {
+         "v": 11,
+         "say": "The letter: is card 3 the last one now?"
+        },
+        {
+         "v": 8,
+         "say": "The letter: does every card have to be there?"
+        },
+        {
+         "v": 10,
+         "say": "The letter: when does card 7 arrive?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Card 3 leaves at minute 3, and 3 + 5 = 8. The letter still waits for its last card, and that is card 7."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 15,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The minute at which each card arrives",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "card 1",
+         "a": 9,
+         "t": [
+          {
+           "v": 8,
+           "say": "Card 1: that is how long the way takes. When does the card leave?"
+          },
+          {
+           "v": 1,
+           "say": "Card 1: that is when it leaves."
+          },
+          {
+           "v": 4,
+           "say": "Card 1: which way does the strip name for this card?"
+          },
+          {
+           "v": 6,
+           "say": "Card 1: which way does the strip name for this card?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "card 2",
+         "a": 5,
+         "t": [
+          {
+           "v": 3,
+           "say": "Card 2: that is how long the way takes. When does the card leave?"
+          },
+          {
+           "v": 2,
+           "say": "Card 2: that is when it leaves."
+          },
+          {
+           "v": 4,
+           "say": "Card 2: at which minute does this card leave? Count on from there."
+          },
+          {
+           "v": 7,
+           "say": "Card 2: which way does the strip name for this card?"
+          },
+          {
+           "v": 10,
+           "say": "Card 2: which way does the strip name for this card?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "card 3",
+         "a": 8,
+         "t": [
+          {
+           "v": 5,
+           "say": "Card 3: that is how long the way takes. When does the card leave?"
+          },
+          {
+           "v": 3,
+           "say": "Card 3: that is when it leaves."
+          },
+          {
+           "v": 7,
+           "say": "Card 3: at which minute does this card leave? Count on from there."
+          },
+          {
+           "v": 6,
+           "say": "Card 3: which way does the strip name for this card?"
+          },
+          {
+           "v": 11,
+           "say": "Card 3: which way does the strip name for this card?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "card 4",
+         "a": 7,
+         "t": [
+          {
+           "v": 3,
+           "say": "Card 4: that is how long the way takes. When does the card leave?"
+          },
+          {
+           "v": 4,
+           "say": "Card 4: that is when it leaves."
+          },
+          {
+           "v": 6,
+           "say": "Card 4: at which minute does this card leave? Count on from there."
+          },
+          {
+           "v": 9,
+           "say": "Card 4: which way does the strip name for this card?"
+          },
+          {
+           "v": 12,
+           "say": "Card 4: which way does the strip name for this card?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "card 5",
+         "a": 13,
+         "t": [
+          {
+           "v": 8,
+           "say": "Card 5: that is how long the way takes. When does the card leave?"
+          },
+          {
+           "v": 5,
+           "say": "Card 5: that is when it leaves."
+          },
+          {
+           "v": 12,
+           "say": "Card 5: at which minute does this card leave? Count on from there."
+          },
+          {
+           "v": 10,
+           "say": "Card 5: which way does the strip name for this card?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "card 6",
+         "a": 11,
+         "t": [
+          {
+           "v": 5,
+           "say": "Card 6: that is how long the way takes. When does the card leave?"
+          },
+          {
+           "v": 6,
+           "say": "Card 6: that is when it leaves."
+          },
+          {
+           "v": 10,
+           "say": "Card 6: at which minute does this card leave? Count on from there."
+          },
+          {
+           "v": 9,
+           "say": "Card 6: which way does the strip name for this card?"
+          },
+          {
+           "v": 14,
+           "say": "Card 6: which way does the strip name for this card?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "network",
+       "items": [
+        {
+         "p": "minutes",
+         "from": 1,
+         "to": 14,
+         "head": 27,
+         "u": 7.6,
+         "row": 6.2,
+         "rows": [
+          {
+           "name": "card 1",
+           "bars": [
+            {
+             "from": 1,
+             "to": 9,
+             "say": "round the field"
+            }
+           ]
+          },
+          {
+           "name": "card 2",
+           "bars": [
+            {
+             "from": 2,
+             "to": 5,
+             "say": "footbridge"
+            }
+           ]
+          },
+          {
+           "name": "card 3",
+           "bars": [
+            {
+             "from": 3,
+             "to": 8,
+             "say": "underpass"
+            }
+           ]
+          },
+          {
+           "name": "card 4",
+           "bars": [
+            {
+             "from": 4,
+             "to": 7,
+             "say": "footbridge"
+            }
+           ]
+          },
+          {
+           "name": "card 5",
+           "bars": [
+            {
+             "from": 5,
+             "to": 13,
+             "say": "round the field"
+            }
+           ]
+          },
+          {
+           "name": "card 6",
+           "bars": [
+            {
+             "from": 6,
+             "to": 11,
+             "say": "underpass"
+            }
+           ]
+          }
+         ],
+         "cap": "The six cards"
+        }
+       ]
+      }
+     ],
+     "why": "Card n leaves at minute n. Add the minutes of its way.",
+     "rule": "One mark for cards 1 to 3, and one for cards 4 to 6."
+    },
+    {
+     "say": "The order in which they arrive",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the cards",
+         "a": [
+          "2",
+          "4",
+          "3",
+          "1",
+          "6",
+          "5"
+         ],
+         "t": [
+          {
+           "v": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+           ],
+           "say": "That is the order in which they leave."
+          },
+          {
+           "v": [
+            "9",
+            "5",
+            "8",
+            "7",
+            "13",
+            "11"
+           ],
+           "say": "Those are minutes. Which card comes at the first of them?"
+          },
+          {
+           "v": [
+            "4",
+            "1",
+            "3",
+            "2",
+            "6",
+            "5"
+           ],
+           "say": "That is the place of each card. Begin with the card that comes first."
+          },
+          {
+           "v": [
+            "5",
+            "6",
+            "1",
+            "3",
+            "4",
+            "2"
+           ],
+           "say": "Begin with the card that comes first."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Cards 1 to 4 without a gap",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "at minute",
+         "a": 9,
+         "t": [
+          {
+           "v": 5,
+           "say": "Are all four of them there by then?"
+          },
+          {
+           "v": 7,
+           "say": "Are all four of them there by then?"
+          },
+          {
+           "v": 8,
+           "say": "Are all four of them there by then?"
+          },
+          {
+           "v": 11,
+           "say": "Do cards 5 and 6 matter here?"
+          },
+          {
+           "v": 13,
+           "say": "Do cards 5 and 6 matter here?"
+          },
+          {
+           "v": 4,
+           "say": "That is when card 4 leaves."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the way of each part",
+   "keeps": "one card leaves each minute"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 5,
+   "page": 15,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Every table waits for the whole letter",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "table 3 is done after minute",
+         "a": 12,
+         "t": [
+          {
+           "v": 4,
+           "say": "That is when table 1 is done."
+          },
+          {
+           "v": 8,
+           "say": "That is when table 2 is done."
+          },
+          {
+           "v": 5,
+           "say": "Does a table hand on a card here before it has the whole letter?"
+          },
+          {
+           "v": 6,
+           "say": "Does a table hand on a card here before it has the whole letter?"
+          },
+          {
+           "v": 7,
+           "say": "Does a table hand on a card here before it has the whole letter?"
+          },
+          {
+           "v": 16,
+           "say": "How many tables are there?"
+          },
+          {
+           "v": 3,
+           "say": "How many minutes does one table need for the letter?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Each table needs 4 minutes, and the next one begins when it is done."
+    },
+    {
+     "say": "Card by card, minutes 1 to 10. Type a dot or a 0 for an empty box.",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "table 2",
+         "a": [
+          ".",
+          "1",
+          "2",
+          "3",
+          "4",
+          ".",
+          ".",
+          ".",
+          ".",
+          "."
+         ],
+         "or": [
+          [
+           "0",
+           "1",
+           "2",
+           "3",
+           "4",
+           "0",
+           "0",
+           "0",
+           "0",
+           "0"
+          ],
+          [
+           "-",
+           "1",
+           "2",
+           "3",
+           "4",
+           "-",
+           "-",
+           "-",
+           "-",
+           "-"
+          ],
+          [
+           "•",
+           "1",
+           "2",
+           "3",
+           "4",
+           "•",
+           "•",
+           "•",
+           "•",
+           "•"
+          ],
+          [
+           ".",
+           "1",
+           "2",
+           "3",
+           "4"
+          ],
+          [
+           "0",
+           "1",
+           "2",
+           "3",
+           "4"
+          ],
+          [
+           "-",
+           "1",
+           "2",
+           "3",
+           "4"
+          ],
+          [
+           "•",
+           "1",
+           "2",
+           "3",
+           "4"
+          ]
+         ],
+         "d": ". 1 2 3 4 . . . . .",
+         "t": [
+          {
+           "v": [
+            "1",
+            "2",
+            "3",
+            "4",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            "."
+           ],
+           "say": "Table 2: when is card 1 in the book of table 1?"
+          },
+          {
+           "v": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "Table 2: when is card 1 in the book of table 1?"
+          },
+          {
+           "v": [
+            "1",
+            "2",
+            "3",
+            "4"
+           ],
+           "say": "Table 2: when is card 1 in the book of table 1?"
+          },
+          {
+           "v": [
+            ".",
+            ".",
+            ".",
+            ".",
+            "1",
+            "2",
+            "3",
+            "4",
+            ".",
+            "."
+           ],
+           "say": "Table 2: does it wait for the whole letter here?"
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "0",
+            "0"
+           ],
+           "say": "Table 2: does it wait for the whole letter here?"
+          },
+          {
+           "v": [
+            ".",
+            ".",
+            ".",
+            ".",
+            "1",
+            "2",
+            "3",
+            "4"
+           ],
+           "say": "Table 2: does it wait for the whole letter here?"
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+           ],
+           "say": "Table 2: does it wait for the whole letter here?"
+          },
+          {
+           "v": [
+            ".",
+            ".",
+            "1",
+            "2",
+            "3",
+            "4",
+            ".",
+            ".",
+            ".",
+            "."
+           ],
+           "say": "Table 2: when can it begin with card 1?"
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "0",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "Table 2: when can it begin with card 1?"
+          },
+          {
+           "v": [
+            ".",
+            ".",
+            "1",
+            "2",
+            "3",
+            "4"
+           ],
+           "say": "Table 2: when can it begin with card 1?"
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+           ],
+           "say": "Table 2: when can it begin with card 1?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "table 3",
+         "a": [
+          ".",
+          ".",
+          "1",
+          "2",
+          "3",
+          "4",
+          ".",
+          ".",
+          ".",
+          "."
+         ],
+         "or": [
+          [
+           "0",
+           "0",
+           "1",
+           "2",
+           "3",
+           "4",
+           "0",
+           "0",
+           "0",
+           "0"
+          ],
+          [
+           "-",
+           "-",
+           "1",
+           "2",
+           "3",
+           "4",
+           "-",
+           "-",
+           "-",
+           "-"
+          ],
+          [
+           "•",
+           "•",
+           "1",
+           "2",
+           "3",
+           "4",
+           "•",
+           "•",
+           "•",
+           "•"
+          ],
+          [
+           ".",
+           ".",
+           "1",
+           "2",
+           "3",
+           "4"
+          ],
+          [
+           "0",
+           "0",
+           "1",
+           "2",
+           "3",
+           "4"
+          ],
+          [
+           "-",
+           "-",
+           "1",
+           "2",
+           "3",
+           "4"
+          ],
+          [
+           "•",
+           "•",
+           "1",
+           "2",
+           "3",
+           "4"
+          ]
+         ],
+         "d": ". . 1 2 3 4 . . . .",
+         "t": [
+          {
+           "v": [
+            "1",
+            "2",
+            "3",
+            "4",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            "."
+           ],
+           "say": "Table 3: can it copy a card that table 2 does not have yet?"
+          },
+          {
+           "v": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "Table 3: can it copy a card that table 2 does not have yet?"
+          },
+          {
+           "v": [
+            "1",
+            "2",
+            "3",
+            "4"
+           ],
+           "say": "Table 3: can it copy a card that table 2 does not have yet?"
+          },
+          {
+           "v": [
+            ".",
+            "1",
+            "2",
+            "3",
+            "4",
+            ".",
+            ".",
+            ".",
+            ".",
+            "."
+           ],
+           "say": "Table 3: when is card 1 in the book of table 2?"
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "Table 3: when is card 1 in the book of table 2?"
+          },
+          {
+           "v": [
+            ".",
+            "1",
+            "2",
+            "3",
+            "4"
+           ],
+           "say": "Table 3: when is card 1 in the book of table 2?"
+          },
+          {
+           "v": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+           ],
+           "say": "Table 3: when is card 1 in the book of table 2?"
+          },
+          {
+           "v": [
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            "1",
+            "2",
+            "3",
+            "4",
+            "."
+           ],
+           "say": "Table 3: does it wait for the whole letter here?"
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "0"
+           ],
+           "say": "Table 3: does it wait for the whole letter here?"
+          },
+          {
+           "v": [
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            "1",
+            "2",
+            "3",
+            "4"
+           ],
+           "say": "Table 3: does it wait for the whole letter here?"
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+           ],
+           "say": "Table 3: does it wait for the whole letter here?"
+          },
+          {
+           "v": [
+            ".",
+            ".",
+            ".",
+            "1",
+            "2",
+            "3",
+            "4",
+            ".",
+            ".",
+            "."
+           ],
+           "say": "Table 3: when can it begin with card 1?"
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "0",
+            "0",
+            "0"
+           ],
+           "say": "Table 3: when can it begin with card 1?"
+          },
+          {
+           "v": [
+            ".",
+            ".",
+            ".",
+            "1",
+            "2",
+            "3",
+            "4"
+           ],
+           "say": "Table 3: when can it begin with card 1?"
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+           ],
+           "say": "Table 3: when can it begin with card 1?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "network",
+       "items": [
+        {
+         "p": "minutes",
+         "from": 1,
+         "to": 10,
+         "rows": [
+          {
+           "name": "table 1",
+           "cells": [
+            1,
+            2,
+            3,
+            4
+           ]
+          },
+          {
+           "name": "table 2",
+           "cells": [
+            null,
+            1,
+            2,
+            3,
+            4
+           ]
+          },
+          {
+           "name": "table 3",
+           "cells": [
+            null,
+            null,
+            1,
+            2,
+            3,
+            4
+           ]
+          }
+         ],
+         "cap": "Card by card"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "20 cards and five tables",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "as a whole letter, minutes",
+         "a": 100,
+         "t": [
+          {
+           "v": 25,
+           "say": "As a whole letter: do all tables work at the same time?"
+          },
+          {
+           "v": 20,
+           "say": "As a whole letter: that is one table."
+          },
+          {
+           "v": 60,
+           "say": "As a whole letter: how many tables are there now?"
+          },
+          {
+           "v": 80,
+           "say": "As a whole letter: does the last table copy nothing?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "card by card, minutes",
+         "a": 24,
+         "t": [
+          {
+           "v": 25,
+           "say": "Card by card: in which minute does table 5 begin with card 1?"
+          },
+          {
+           "v": 20,
+           "say": "Card by card: that is when table 1 is done."
+          },
+          {
+           "v": 22,
+           "say": "Card by card: how many tables are there now?"
+          },
+          {
+           "v": 100,
+           "say": "Card by card: that is the whole letter."
+          },
+          {
+           "v": 23,
+           "say": "Card by card: in which minute does table 5 begin with card 1?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "As a whole letter: 5 × 20. Card by card: table 5 begins in minute 5 and then does a card each minute, so it is done after 4 + 20."
+    }
+   ],
+   "tag": "as a whole, or part by part",
+   "keeps": "one minute a card at each table"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 15,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The way of card 3",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "card 3 went",
+         "o": [
+          "over the footbridge",
+          "through the underpass",
+          "round the field"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Card 3: when did it leave, and when did it come?"
+          },
+          {
+           "v": 1,
+           "say": "Card 3: when did it leave, and when did it come?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "It left at minute 3 and came at minute 11: 8 minutes."
+    },
+    {
+     "say": "The way of card 5",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "card 5 went",
+         "o": [
+          "over the footbridge",
+          "through the underpass",
+          "round the field"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Card 5: when did it leave, and when did it come?"
+          },
+          {
+           "v": 2,
+           "say": "Card 5: when did it leave, and when did it come?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "It left at minute 5 and came at minute 8: 3 minutes."
+    },
+    {
+     "say": "The gap in the list",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**How they know:** the numbers jump from 5 to 7.",
+       "f": [
+        {
+         "k": "num",
+         "l": "the card that they have not got",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "Is this card on the list?"
+          },
+          {
+           "v": 8,
+           "say": "How many cards has this letter?"
+          },
+          {
+           "v": 9,
+           "say": "That is a minute. Which number is missing in the row of the cards?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "When it will not come any more",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "after minute",
+         "a": 14,
+         "t": [
+          {
+           "v": 8,
+           "say": "That is how long the longest way takes. When did the card leave?"
+          },
+          {
+           "v": 11,
+           "say": "That fits the underpass. Which way takes longest?"
+          },
+          {
+           "v": 9,
+           "say": "That fits the footbridge. Which way takes longest?"
+          },
+          {
+           "v": 12,
+           "say": "Could the card still be on its way?"
+          },
+          {
+           "v": 13,
+           "say": "At which minute did this card leave?"
+          },
+          {
+           "v": 15,
+           "say": "At which minute did this card leave?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "It left at minute 6, and the longest way takes 8 minutes."
+    }
+   ],
+   "tag": "backwards",
+   "keeps": "one card leaves each minute"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 16,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "One card of each number",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "different letters",
+         "a": 8,
+         "t": [
+          {
+           "v": 6,
+           "say": "That is how many cards there are. How many choices do they have for each number?"
+          },
+          {
+           "v": 2,
+           "say": "Must all three cards come from the same writer?"
+          },
+          {
+           "v": 3,
+           "say": "How many choices do they have for each number?"
+          },
+          {
+           "v": 9,
+           "say": "How many cards have the number 1?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "There are two choices for each number: 2 × 2 × 2."
+    },
+    {
+     "say": "Letters that nobody has written",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "of these",
+         "a": 6,
+         "t": [
+          {
+           "v": 8,
+           "say": "How many letters were really written?"
+          },
+          {
+           "v": 7,
+           "say": "How many letters were really written?"
+          },
+          {
+           "v": 2,
+           "say": "That is how many were really written."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "What is missing on the label",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Who sent the card, such as “from 17-45”."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Two letters from the same flat",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Which letter the card belongs to: a number or a name for each letter.",
+       "why": "A network has the same: the source address says who sent a packet, and port numbers keep two talks of one computer apart."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "the label",
+   "keeps": "three cards to a letter",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Predict",
+   "marks": 4,
+   "page": 16,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The note waits behind the letter",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the note leaves at minute",
+         "a": 8,
+         "t": [
+          {
+           "v": 7,
+           "say": "That is when the last card of the letter leaves."
+          },
+          {
+           "v": 1,
+           "say": "Which of the two goes first?"
+          },
+          {
+           "v": 2,
+           "say": "Does the note take its turn here already?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "They take turns",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the note leaves at minute",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "The note: which of the two begins?"
+          },
+          {
+           "v": 8,
+           "say": "The note: that is when nobody takes turns."
+          },
+          {
+           "v": 4,
+           "say": "The note: how many cards go before it now?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the last card of the letter at minute",
+         "a": 8,
+         "t": [
+          {
+           "v": 7,
+           "say": "The last card: does the note take a minute of its own?"
+          },
+          {
+           "v": 13,
+           "say": "The last card: how many cards has the note?"
+          },
+          {
+           "v": 14,
+           "say": "The last card: how many cards has the note?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "What taking turns changes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the note leaves earlier, minutes",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "The note: compare its two minutes."
+          },
+          {
+           "v": 8,
+           "say": "The note: compare its two minutes."
+          },
+          {
+           "v": 5,
+           "say": "The note: compare its two minutes."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the last card leaves later, minutes",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "The last card: compare its two minutes."
+          },
+          {
+           "v": 7,
+           "say": "The last card: compare its two minutes."
+          },
+          {
+           "v": 2,
+           "say": "The last card: compare its two minutes."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "what else wants to go",
+   "keeps": "one card leaves each minute"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 5,
+   "page": 16,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The row for 40 words",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "cards",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "Cards: how many times 40 words are in the letter?"
+          },
+          {
+           "v": 4,
+           "say": "Cards: that is the row for 60 words."
+          },
+          {
+           "v": 7,
+           "say": "Cards: count them without the one that is written again."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "carried, with labels",
+         "a": 300,
+         "t": [
+          {
+           "v": 240,
+           "say": "With labels: that is the letter alone."
+          },
+          {
+           "v": 250,
+           "say": "With labels: does only one card have a label?"
+          },
+          {
+           "v": 350,
+           "say": "With labels: here the lost card does not count yet."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "again",
+         "a": 50,
+         "t": [
+          {
+           "v": 40,
+           "say": "Again: does the new card have no label?"
+          },
+          {
+           "v": 10,
+           "say": "Again: is only the label written again?"
+          },
+          {
+           "v": 30,
+           "say": "Again: how many words are on one of these cards?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "in all",
+         "a": 350,
+         "t": [
+          {
+           "v": 300,
+           "say": "In all: the lost card is written again."
+          },
+          {
+           "v": 340,
+           "say": "In all: does the new card have no label?"
+          },
+          {
+           "v": 290,
+           "say": "In all: add the two numbers of this row."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The row for 240 words",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "cards",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Cards: count them without the one that is written again."
+          },
+          {
+           "v": 240,
+           "say": "Cards: that is the number of words."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "carried, with labels",
+         "a": 250,
+         "t": [
+          {
+           "v": 240,
+           "say": "With labels: does this card have no label?"
+          },
+          {
+           "v": 500,
+           "say": "With labels: here the lost card does not count yet."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "again",
+         "a": 250,
+         "t": [
+          {
+           "v": 240,
+           "say": "Again: does the new card have no label?"
+          },
+          {
+           "v": 0,
+           "say": "Again: one card gets lost. Which one can it be?"
+          },
+          {
+           "v": 10,
+           "say": "Again: is only the label written again?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "in all",
+         "a": 500,
+         "t": [
+          {
+           "v": 250,
+           "say": "In all: what happens after the card got lost?"
+          },
+          {
+           "v": 490,
+           "say": "In all: does the new card have no label?"
+          },
+          {
+           "v": 480,
+           "say": "In all: where are the labels?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "letter words on a card",
+        "cards",
+        "carried, with labels",
+        "again, for the lost card",
+        "carried in all"
+       ],
+       "rows": [
+        [
+         "20",
+         "12",
+         "360",
+         "30",
+         "390"
+        ],
+        [
+         "40",
+         "6",
+         "300",
+         "50",
+         "350"
+        ],
+        [
+         "60",
+         "4",
+         "280",
+         "70",
+         "350"
+        ],
+        [
+         "120",
+         "2",
+         "260",
+         "130",
+         "390"
+        ],
+        [
+         "240",
+         "1",
+         "250",
+         "250",
+         "500"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The fewest words in all",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the two sizes",
+         "a": [
+          "40",
+          "60"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "60",
+            "120"
+           ],
+           "say": "Compare the last column once more."
+          },
+          {
+           "v": [
+            "20",
+            "40"
+           ],
+           "say": "Compare the last column once more."
+          },
+          {
+           "v": [
+            "20",
+            "120"
+           ],
+           "say": "Compare the last column once more."
+          },
+          {
+           "v": [
+            "120",
+            "240"
+           ],
+           "say": "That is the fourth column. Here the lost card counts too."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Very small cards",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "There are so many labels. With 20 words on a card there are 12 labels, and they take as much room as 120 words."
+      }
+     ],
+     "p": "d"
+    },
+    {
+     "say": "One large card",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "If it gets lost, everything has to go again."
+      }
+     ],
+     "p": "e"
+    }
+   ],
+   "tag": "the size of a part",
+   "keeps": "240 words, one card gets lost"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Translate",
+   "marks": 5,
+   "page": 17,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Where do you want to go?",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is in the",
+         "o": [
+          "sequence number",
+          "source address",
+          "checksum",
+          "payload",
+          "destination address"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which of the five name a place?"
+          },
+          {
+           "v": 1,
+           "say": "Is that where the packet goes, or where it comes from?"
+          },
+          {
+           "v": 2,
+           "say": "Which of the five name a place?"
+          },
+          {
+           "v": 3,
+           "say": "Which of the five name a place?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "To whom do I send my answer?",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is in the",
+         "o": [
+          "sequence number",
+          "source address",
+          "checksum",
+          "payload",
+          "destination address"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which of the five name a place?"
+          },
+          {
+           "v": 2,
+           "say": "Which of the five name a place?"
+          },
+          {
+           "v": 3,
+           "say": "Which of the five name a place?"
+          },
+          {
+           "v": 4,
+           "say": "Whose address is that?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The third piece or the fourth?",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is in the",
+         "o": [
+          "sequence number",
+          "source address",
+          "checksum",
+          "payload",
+          "destination address"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Do two pieces of one message differ in this?"
+          },
+          {
+           "v": 2,
+           "say": "Could two pieces have the same checksum?"
+          },
+          {
+           "v": 3,
+           "say": "Do the words themselves say which piece they are?"
+          },
+          {
+           "v": 4,
+           "say": "Do two pieces of one message differ in this?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Did anything change on the way?",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is in the",
+         "o": [
+          "sequence number",
+          "source address",
+          "checksum",
+          "payload",
+          "destination address"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That shows a piece that is missing. Does it show a piece that has changed?"
+          },
+          {
+           "v": 1,
+           "say": "Would the address look different if the words had changed?"
+          },
+          {
+           "v": 3,
+           "say": "What can the receiver compare the payload with?"
+          },
+          {
+           "v": 4,
+           "say": "Would the address look different if the words had changed?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "A router whose memory is full",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It throws the packet away (drops it). Nobody brings it back. The sender finds out because no acknowledgement comes, if the protocol has them."
+      }
+     ],
+     "p": "e",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "from the question to the field",
+   "keeps": "a header and a payload"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 5,
+   "page": 17,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "20 ms of voice",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bytes",
+         "a": 160,
+         "t": [
+          {
+           "v": 1280,
+           "say": "Those are bits."
+          },
+          {
+           "v": 8000,
+           "say": "That is a whole second."
+          },
+          {
+           "v": 200,
+           "say": "Here the headers do not count yet."
+          },
+          {
+           "v": 64,
+           "say": "How many bits come in 1 ms?"
+          },
+          {
+           "v": 1280000,
+           "say": "How many milliseconds make a second?"
+          },
+          {
+           "v": 160000,
+           "say": "How many milliseconds make a second?"
+          },
+          {
+           "v": 3200,
+           "say": "How many parts of 20 ms make a second?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "64,000 bits are 8,000 bytes a second, so 8 bytes in each millisecond."
+    },
+    {
+     "say": "The headers, with 20 ms in a packet",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "per cent",
+         "a": 20,
+         "t": [
+          {
+           "v": 25,
+           "say": "That compares the headers with the voice. How large is the whole packet?"
+          },
+          {
+           "v": 80,
+           "say": "That is the voice."
+          },
+          {
+           "v": 40,
+           "say": "Those are bytes."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "40 of 200 bytes."
+    },
+    {
+     "say": "The headers, with 100 ms in a packet",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "about, per cent",
+         "a": 5,
+         "lo": 4.7,
+         "hi": 5,
+         "about": true,
+         "t": [
+          {
+           "v": 4,
+           "say": "How large is the whole packet now? It is not five times as large."
+          },
+          {
+           "v": 20,
+           "say": "With more voice in the packet, what happens to this share?"
+          },
+          {
+           "v": 1,
+           "say": "How many bytes of voice are in this packet?"
+          },
+          {
+           "v": 95,
+           "say": "That is the voice."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "40 of 840 bytes are 4.8 per cent."
+    },
+    {
+     "say": "Why calls take 20 ms",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The wait:** with 100 ms in a packet, the first word waits 100 ms before it even leaves. A talk needs short waits."
+      },
+      {
+       "pt": "**A loss:** one lost packet tears a hole of 100 ms into the voice, in place of 20 ms."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "the size of a packet",
+   "keeps": "40 bytes of header"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Compare",
+   "marks": 4,
+   "page": 17,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "A link that is kept for one boat",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "idle seconds in each minute",
+         "a": 54,
+         "t": [
+          {
+           "v": 6,
+           "say": "Is that when the link works, or when it rests?"
+          },
+          {
+           "v": 60,
+           "say": "Does the boat never send?"
+          },
+          {
+           "v": 10,
+           "say": "Count the seconds in which nothing is sent."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "A link that packets share",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "boats",
+         "a": 10,
+         "t": [
+          {
+           "v": 9,
+           "say": "Does the first boat not count?"
+          },
+          {
+           "v": 6,
+           "say": "That is the seconds that one boat needs."
+          },
+          {
+           "v": 54,
+           "say": "Does each boat need only one second?"
+          },
+          {
+           "v": 60,
+           "say": "Does each boat need only one second?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "60 : 6 = 10."
+    },
+    {
+     "say": "Two boats at once",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Both take longer, up to twice as long, because their packets take turns. Nobody is turned away."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "A line of its own",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Any job to which a short wait does harm, with this reason. Examples: an operation that a surgeon steers from far away, or the alarm of a fire station."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "the line",
+   "keeps": "one link of 1 Mbit/s"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 17,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Different ways",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is so",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Is one way kept for the whole photo?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The order of the packets",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Mended:** the receiver puts them in order, by the sequence numbers.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is so",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does a router wait until the other packets are there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The choice of a switch",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is so",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which addresses does a switch keep in its table?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "What a router looks at",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Mended:** it reads only the header, with the destination address. The photo is in the payload.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is so",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In which part of the packet does the router find the place to go to?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "who does it",
+   "keeps": "one photo in many packets"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 13,
+   "page": 18,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The packets of one second",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "packets",
+         "a": 10,
+         "t": [
+          {
+           "v": 100,
+           "say": "Count the zeros once more."
+          },
+          {
+           "v": 1,
+           "say": "Count the zeros once more."
+          },
+          {
+           "v": 0.1,
+           "say": "That is the part of a second that one packet holds."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "12,000 : 1,200 = 10.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Three items of the header",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Destination address:** each router finds the next part of the way by it."
+      },
+      {
+       "pt": "**Source address:** the hospital knows where its answers go."
+      },
+      {
+       "pt": "**Sequence number:** it shows the order, and a gap."
+      },
+      {
+       "pt": "**Checksum:** it shows that something has changed on the way."
+      },
+      {
+       "pt": "**Time to live:** the packet does not go round for ever."
+      },
+      {
+       "pt": "**Port numbers:** they name the program that gets the data."
+      }
+     ],
+     "p": "b",
+     "rule": "Three items count. Each needs its name and its purpose.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The whole trace, in order",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "It sorts the packets by their sequence numbers."
+      },
+      {
+       "pt": "A gap in the numbers shows that one packet is missing."
+      },
+      {
+       "pt": "No acknowledgement comes for that packet, so the ambulance sends it again."
+      },
+      {
+       "pt": "The computer keeps the later packets until the gap is filled, and then it shows them in order."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Shared lines",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**No way is fixed.** If a mast or a line fails, the next packets go another way."
+      },
+      {
+       "pt": "So the trace goes on, and only what got lost is sent again."
+      },
+      {
+       "pt": "**The line is shared.** Others use it in the gaps."
+      },
+      {
+       "pt": "So no line has to stand ready for the ambulance alone, and that costs less."
+      }
+     ],
+     "p": "d",
+     "rule": "One advantage counts: one mark for naming it, and one for what it means for the ambulance.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Ten seconds in a packet",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**For it:** there are fewer headers, one in place of 100."
+      },
+      {
+       "pt": "**Against it:** the doctor sees each beat up to ten seconds late."
+      },
+      {
+       "pt": "**Against it:** one lost packet costs ten seconds of the trace, in place of a tenth of a second."
+      },
+      {
+       "pt": "**Against it:** 120,000 bytes do not fit into one packet. A packet of IP has at most 65,535."
+      }
+     ],
+     "p": "e",
+     "rule": "Three points count. Look at both sides, and end with your verdict: for a heart trace the price is too high.",
+     "can": [
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 18,
+   "parts": [
+    {
+     "say": "The card that holds the sum",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the number on the lost card",
+         "a": 9,
+         "t": [
+          {
+           "v": 41,
+           "say": "That is the sum of the three that came."
+          },
+          {
+           "v": 50,
+           "say": "That is the sum of all four."
+          },
+          {
+           "v": 91,
+           "say": "Do you add here, or take away?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**It fails** when two cards get lost, or more. One sum cannot tell you two numbers."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 2,
+   "page": 19,
+   "parts": [
+    {
+     "say": "Two letters that could break it",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**3, 1, 2:** does it sort at all?"
+      },
+      {
+       "pt": "**1, 2, 4:** does it say that a card is missing?"
+      },
+      {
+       "pt": "**1, 2, 2, 3:** what does it do with a card that came twice?"
+      },
+      {
+       "pt": "**1 to 10, in another order:** does 10 come after 9? A program that sorts the numbers as words puts 10 before 2."
+      },
+      {
+       "pt": "**1:** does it work with a letter of one card?"
+      }
+     ],
+     "rule": "Two sets count. Each needs its cards in their order, and what it could find."
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 19,
+   "parts": [
+    {
+     "say": "What an order can prove",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**1, 2, 4, 3, 5:** not all of them took the same way. Packet 4 overtook packet 3."
+      },
+      {
+       "pt": "**1, 2, 3, 4, 5:** no, it does not. Two ways that take equally long give the same order."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "What leaves first arrives first.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A later card can arrive first, when its way is shorter."
+    }
+   ]
+  },
+  {
+   "say": "The smaller the packets, the better.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Very small packets fill the line with headers. The best size lies in between."
+    }
+   ]
+  },
+  {
+   "say": "Routers put the packets back in order.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Routers pass each packet on. The receiver puts them in order."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.4.3",
+   "label": "Blk 5 #04-03 · Bubble sort",
+   "marks": 1,
+   "page": 19,
+   "parts": [
+    {
+     "say": "The cards of the worked example, sorted",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "swaps",
+         "a": 5,
+         "t": [
+          {
+           "v": 3,
+           "say": "Count for each card how many larger ones come before it."
+          },
+          {
+           "v": 4,
+           "say": "Count for each card how many larger ones come before it."
+          },
+          {
+           "v": 6,
+           "say": "Count for each card how many larger ones come before it."
+          },
+          {
+           "v": 7,
+           "say": "That is the number of cards."
+          },
+          {
+           "v": 21,
+           "say": "That is the most that seven cards can need."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Card 1 goes past card 2, card 5 past card 6, and card 3 past cards 4, 6 and 5."
+    }
+   ]
+  },
+  {
+   "from": "B2.2.2",
+   "label": "Blk 5 #02-02 · Lists",
+   "marks": 1,
+   "page": 19,
+   "parts": [
+    {
+     "say": "The place of card 3",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "index",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "With which index does a list begin?"
+          },
+          {
+           "v": 4,
+           "say": "With which index does a list begin?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A2.1.4",
+   "label": "#01-04 · Protocols",
+   "marks": 1,
+   "page": 19,
+   "parts": [
+    {
+     "say": "A lost packet in a live call",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "is it sent again?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "When would the second copy arrive, and what would you hear by then?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the protocol",
+         "o": [
+          "TCP",
+          "UDP"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which of the two sends a lost packet again?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sl": {
+  "code": "A2.3",
+  "from": 1,
+  "to": 5
+ }
+}

@@ -253,7 +253,7 @@
 - Draw with care. A flat back is AND, a curved back is OR, and a second curve makes it XOR.
 
 #v(1fr)
-#next-door-line[Next door: rules with more inputs.]
+#next-door-line[Rules with more inputs.]
 ]
 
 #let key = keyplan(

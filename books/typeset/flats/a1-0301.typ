@@ -286,7 +286,7 @@
   })
 
 #v(1fr)
-#next-door-line[Next door: one page of the desk’s log.]
+#next-door-line[One page of the desk’s log.]
 ]
 
 #let key = keyplan(

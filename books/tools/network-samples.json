@@ -41,7 +41,12 @@
 "switch12": {"p": "ports", "n": 12, "groups": [{"name": "tills", "ports": [1, 2, 3]}, {"name": "stock room", "ports": [4, 5, 6, 7, 8, 9, 10, 11, 12]}], "plugs": {"1": "screen", "2": "screen", "5": "laptop", "6": "printer", "11": "camera"}},
 "switch20": {"p": "ports", "n": 20, "groups": [{"name": "VLAN 10", "ports": [1, 2, 3, 4]}, {"name": "VLAN 20", "ports": [5, 6, 7, 8, 9, 10, 11, 12]}, {"name": "VLAN 30", "ports": [13, 14, 15]}, {"name": "guests", "ports": [16, 17, 18, 19]}], "ask": [20]},
 "switch8": {"p": "ports", "n": 8, "groups": [{"name": "library", "ports": [1, 2, 8]}, {"name": "", "ports": [3, 4]}], "ask": [6, 7], "plugs": {"2": "laptop", "6": "phone", "7": "tablet"}, "mark": {"2": "a", "6": "b"}},
-"trunk": {"p": "ports", "n": 5, "groups": [{"name": "hall", "ports": [1, 2, 3]}, {"name": "lab", "ports": [4, 5]}], "plugs": {"1": "sensor"}, "joined": {"n": 6, "groups": [{"name": "lab", "ports": [1, 2]}, {"name": "hall", "ports": [3, 4, 5, 6]}], "plugs": {"2": "server"}, "say": "trunk", "gap": 20}}
+"trunk": {"p": "ports", "n": 5, "groups": [{"name": "hall", "ports": [1, 2, 3]}, {"name": "lab", "ports": [4, 5]}], "plugs": {"1": "sensor"}, "joined": {"n": 6, "groups": [{"name": "lab", "ports": [1, 2]}, {"name": "hall", "ports": [3, 4, 5, 6]}], "plugs": {"2": "server"}, "say": "trunk", "gap": 20}},
+"checks": {"p": "checks", "start": [60, 900], "gates": [{"name": "check 1", "say": "does the coin weigh enough?", "stops": [48, 9]}, {"name": "check 2", "say": "look at both sides", "stops": [9, 27]}]},
+"checksask": {"p": "checks", "start": [60, 900], "gates": [{"name": "check 1", "say": "does the coin weigh enough?", "stops": [48, 9]}, {"name": "check 2", "say": "look at both sides"}], "ask": ["check 2", "left 1", "end"]},
+"checks3": {"p": "checks", "start": [60, 1900], "gates": [{"name": "check 1", "stops": [48, 19]}, {"name": "check 2", "stops": [9, 57]}, {"name": "check 1 again", "stops": [0, 0]}]},
+"checksleft": {"p": "checks", "w": 114, "start": [60, 900], "gates": [{"name": "check 1", "left": [12, 891]}, {"name": "check 2", "stops": [9, 27]}], "ask": "check 1"},
+"check": {"p": "checks", "w": 90, "start": [null, null], "gates": [{"name": "the scale", "say": "does it weigh enough?", "stops": [48, 9], "left": [12, 891]}], "ask": "start", "names": ["fake", "good"], "out": ["taken out", "sent back"], "ends": ["in", "goes on"]}
 },
 "faults": {
 "words on an arrow": {"p": "ladder", "who": ["A", {"name": "", "ask": true}], "row": 5.4, "gap": 54, "steps": [{"from": 0, "to": 1, "say": "Can you hear me?", "kind": "sealed"}, {"from": 1, "to": 0, "say": "Yes. Can you hear me?", "kind": "sealed"}, {"from": 0, "to": 1, "hide": true}, {"wait": 1, "at": 1, "to": 2.6, "say": "40 ms"}]},
@@ -58,6 +63,10 @@
 "two bars on each other": {"p": "minutes", "from": 1, "to": 12, "rows": [{"name": "note 1", "bars": [{"from": 1, "to": 6}, {"from": 5, "to": 9}]}]},
 "times that meet": {"p": "minutes", "from": 0, "to": 30, "u": 2, "scale": [[0, "8.00"], [1, "8.01"], [30, "8.30"]], "rows": [{"name": "note 1", "bars": [{"from": 0, "to": 9}]}]},
 "a number too wide for its cell": {"p": "minutes", "from": 1, "to": 6, "u": 4, "rows": [{"name": "note 1", "cells": [1, 2, 10000]}]},
-"a name without room": {"p": "minutes", "from": 1, "to": 12, "head": 12, "rows": [{"name": "the second ship", "bars": []}]}
+"a name without room": {"p": "minutes", "from": 1, "to": 12, "head": 12, "rows": [{"name": "the second ship", "bars": []}]},
+"a check that stops too many": {"p": "checks", "start": [5, 50], "gates": [{"name": "check 1", "stops": [6, 1]}, {"name": "check 2", "stops": [0, 60]}]},
+"checks without room": {"p": "checks", "w": 100, "start": [60, 900], "gates": [{"name": "check 1", "say": "does the coin weigh enough?", "stops": [48, 9]}, {"name": "check 2", "stops": [9, 27]}]},
+"four checks": {"p": "checks", "start": [60, 900], "gates": [{"name": "check 1", "stops": [1, 1]}, {"name": "check 2", "stops": [1, 1]}, {"name": "check 3", "stops": [1, 1]}, {"name": "check 4", "stops": [1, 1]}]},
+"a check with its answer": {"p": "checks", "start": [60, 900], "gates": [{"name": "check 1", "stops": [48, 9]}], "ask": "check 1"}
 }
 }

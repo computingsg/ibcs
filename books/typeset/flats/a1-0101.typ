@@ -186,7 +186,7 @@ The cards count the eggs of an egg and spoon race. Pail 12 holds the eggs that a
   })
 
 #v(1fr)
-#next-door-line[Next door: many hands, one small job.]
+#next-door-line[Many hands, one small job.]
 ]
 
 #let key = keyplan(

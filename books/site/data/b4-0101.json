@@ -1,0 +1,1677 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B4.1.1",
+ "door": "B4-0101",
+ "block": "B4",
+ "floor": 1,
+ "flat": 1,
+ "title": "What makes an ADT?",
+ "level": "HL only",
+ "pages": 4,
+ "at": [
+  4,
+  7
+ ],
+ "goals": [
+  "say what an abstract data type (ADT) is: operations and their rules",
+  "tell the promise of an ADT from an implementation of it",
+  "swap one implementation for another, and test the promise",
+  "specify an ADT for a new job, and say how it helps a program"
+ ],
+ "can": [
+  "say what an ADT is",
+  "tell promise from implementation",
+  "swap classes, and test",
+  "specify a new ADT"
+ ],
+ "marks": {
+  "stairs": 37,
+  "doors": 6,
+  "letters": 2,
+  "flat": 45
+ },
+ "next": "B4.1.2",
+ "agak": [
+  {
+   "say": "Debts are stored in a new way. Must the whole program change?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "No. Only line 1 names the class: the worked example prints 7 with either."
+  },
+  {
+   "say": "Somebody who owes $4 pays $10. What then?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "the book takes 4 of it",
+        "the book refuses it",
+        "the debt goes below 0"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "This promise refuses it, and the debt stays 4 (rule C). Another shop could keep the other 6 for next time. An ADT has to say which."
+  },
+  {
+   "say": "Which could be an ADT: the notebook, or its promise?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "the notebook",
+        "its promise"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "The promise (fact 1). The notebook is one way to keep it."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The two implementations, and line 6, after the change in line 3",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "`TotalBook` holds for the driver",
+       "a": 6,
+       "t": [
+        {
+         "v": 5,
+         "say": "That is the number before the change. Read the new line 3."
+        },
+        {
+         "v": 11,
+         "say": "The new line stands in place of the old one. It is not one more purchase."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "entries in `EntryBook`",
+       "a": 4,
+       "t": [
+        {
+         "v": 5,
+         "say": "The new line stands in place of the old one, so no entry is added."
+        },
+        {
+         "v": 3,
+         "say": "A payment is an entry as well. Count the calls of `buy` and `pay`."
+        },
+        {
+         "v": 2,
+         "say": "That is how many customers there are. `EntryBook` keeps one entry for each purchase and payment."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "line 6 prints",
+       "a": 7,
+       "t": [
+        {
+         "v": 8,
+         "say": "The change is in the line of the driver. Whose debt does line 6 ask for?"
+        },
+        {
+         "v": 6,
+         "say": "Line 6 asks for the tailor."
+        },
+        {
+         "v": 13,
+         "say": "Line 6 asks for one customer."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Lines 2, 4 and 5 are about the tailor: 12 less 8, and 3 more. The driver has a debt of their own."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "What each of the six sentences is about",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "(a) Buying adds to the debt.",
+         "o": [
+          "the promise",
+          "one implementation only"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Read rule A. Does a class that keeps it have a choice here?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "(b) The newest entry comes last.",
+         "o": [
+          "the promise",
+          "one implementation only"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Look for this word on the card. Do both classes keep entries?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "(c) Only a total is stored.",
+         "o": [
+          "the promise",
+          "one implementation only"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Look at what each class holds after line 6. Is this true of both?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "(d) Asking changes no debt.",
+         "o": [
+          "the promise",
+          "one implementation only"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What does the card say about `owes`?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "(e) A payment is a number below 0.",
+         "o": [
+          "the promise",
+          "one implementation only"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The worked example shows a number below 0. In which class?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "(f) Paying lowers one debt only.",
+         "o": [
+          "the promise",
+          "one implementation only"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Read rule A. Whose payments does it take off?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A sentence about the promise can be found in the card or in its rules. A sentence about one implementation speaks of stored data.",
+     "rule": "One mark for each pair here, with both right: (a) and (b), (c) and (d), (e) and (f). On paper, any two that are right earn one mark."
+    }
+   ],
+   "tag": "what a sentence is about",
+   "keeps": "the credit book"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The three rows, each with all its cells right",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "pay 10: gives back",
+         "a": [
+          "false",
+          "f",
+          "refused",
+          "itisrefused",
+          "no"
+         ],
+         "d": "false",
+         "t": [
+          {
+           "v": "true",
+           "say": "How much does the driver owe at that moment? Then read rule C."
+          },
+          {
+           "v": "nothing",
+           "say": "Read the third column of the card: what can `pay` give back?"
+          },
+          {
+           "v": "-1",
+           "say": "Read the third column of the card: what can `pay` give back?"
+          },
+          {
+           "v": "9",
+           "say": "Read the third column of the card: what can `pay` give back?"
+          },
+          {
+           "v": "10",
+           "say": "Read the third column of the card: what can `pay` give back?"
+          },
+          {
+           "v": "1",
+           "say": "Read the third column of the card: what can `pay` give back?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "the driver's number",
+         "a": 9,
+         "t": [
+          {
+           "v": -1,
+           "say": "Rule C says what happens to the book when a payment is refused."
+          },
+          {
+           "v": 19,
+           "say": "This is a payment, not a purchase. And is it taken?"
+          },
+          {
+           "v": 0,
+           "say": "Rule C says what happens to the book when a payment is refused."
+          },
+          {
+           "v": 5,
+           "say": "Start from the first row: the driver has bought goods for 4 more."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "entries",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "Rule C says what happens to the book when a payment is refused."
+          },
+          {
+           "v": 4,
+           "say": "Start from the first row: it holds 5 entries."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "pay 6: gives back",
+         "a": [
+          "true",
+          "t",
+          "taken",
+          "itistaken",
+          "yes"
+         ],
+         "d": "true",
+         "t": [
+          {
+           "v": "false",
+           "say": "How much does the driver owe at that moment? Then read rule C."
+          },
+          {
+           "v": "nothing",
+           "say": "Read the third column of the card: what can `pay` give back?"
+          },
+          {
+           "v": "3",
+           "say": "Read the third column of the card: what can `pay` give back?"
+          },
+          {
+           "v": "6",
+           "say": "Read the third column of the card: what can `pay` give back?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "the driver's number",
+         "a": 3,
+         "t": [
+          {
+           "v": 9,
+           "say": "Compare this payment with the debt, then read rule A."
+          },
+          {
+           "v": -7,
+           "say": "The payment in the row above was refused. Start from the debt that is left standing."
+          },
+          {
+           "v": 15,
+           "say": "A payment is taken off the debt."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "entries",
+         "a": 6,
+         "t": [
+          {
+           "v": 5,
+           "say": "What does `EntryBook` keep for a payment that is taken?"
+          },
+          {
+           "v": 7,
+           "say": "Look at the row above: did that payment change the book?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the nurse's debt: gives back",
+         "a": [
+          "0",
+          "$0",
+          "0dollars",
+          "zero"
+         ],
+         "d": "0",
+         "t": [
+          {
+           "v": "3",
+           "say": "That is the number of the driver. This call asks for somebody else."
+          },
+          {
+           "v": "nothing",
+           "say": "The nurse never bought anything. Which rule is about that?"
+          },
+          {
+           "v": "false",
+           "say": "The nurse never bought anything. Which rule is about that?"
+          },
+          {
+           "v": "anerror",
+           "say": "The nurse never bought anything. Which rule is about that?"
+          },
+          {
+           "v": "error",
+           "say": "The nurse never bought anything. Which rule is about that?"
+          },
+          {
+           "v": "none",
+           "say": "The nurse never bought anything. Which rule is about that?"
+          },
+          {
+           "v": "null",
+           "say": "The nurse never bought anything. Which rule is about that?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "num",
+         "l": "the driver's number",
+         "a": 3,
+         "t": [
+          {
+           "v": 0,
+           "say": "The call asks for the nurse. This column is about the driver."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "entries",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "The card calls `owes` a question: the book stays as it is."
+          },
+          {
+           "v": 5,
+           "say": "Start from the row above."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the call",
+        "gives back",
+        "the driver's number in `TotalBook`",
+        "entries in `EntryBook`"
+       ],
+       "rows": [
+        [
+         "`book.buy(\"driver\", 4)`",
+         "nothing",
+         "9",
+         "5"
+        ],
+        [
+         "`book.pay(\"driver\", 10)`",
+         "false",
+         "9",
+         "5"
+        ],
+        [
+         "`book.pay(\"driver\", 6)`",
+         "true",
+         "3",
+         "6"
+        ],
+        [
+         "`book.owes(\"nurse\")`",
+         "0",
+         "3",
+         "6"
+        ]
+       ],
+       "stack": true
+      }
+     ],
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Why one column for \"gives back\" is enough",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Both classes keep the same promise**, so the same call gives back the same answer in both."
+      }
+     ],
+     "p": "b",
+     "why": "The rules fix what a call gives back, whichever implementation is used. \"They are the same class\" is not right: what they store differs.",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "the implementation",
+   "keeps": "the calls and the promise"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 5,
+   "page": 5,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "What `pay` gives back in the three tests",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the promise, pay 3",
+         "o": [
+          "true",
+          "false"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Read rule C with this payment and a debt of 7."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the promise, pay 7",
+         "o": [
+          "true",
+          "false"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Read rule C with this payment and a debt of 7."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the promise, pay 9",
+         "o": [
+          "true",
+          "false"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Read rule C with this payment and a debt of 7."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`GeckoBook`, pay 3",
+         "o": [
+          "true",
+          "false"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Put this payment and a debt of 7 into line 2 of the listing."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`GeckoBook`, pay 7",
+         "o": [
+          "true",
+          "false"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Put this payment and a debt of 7 into line 2 of the listing."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`GeckoBook`, pay 9",
+         "o": [
+          "true",
+          "false"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Put this payment and a debt of 7 into line 2 of the listing."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "according to",
+        "pay 3",
+        "pay 7",
+        "pay 9"
+       ],
+       "rows": [
+        [
+         "the promise",
+         "true",
+         "true",
+         "false"
+        ],
+        [
+         "`GeckoBook`",
+         "true",
+         "false",
+         "false"
+        ]
+       ]
+      }
+     ],
+     "why": "The promise takes a payment up to the debt. The sign `>=` refuses a payment that is equal to the debt as well.",
+     "rule": "One mark for each row, with its three answers right."
+    },
+    {
+     "say": "What `owes(\"tailor\")` gives after the test with 7",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "in `TotalBook`",
+         "a": 0,
+         "t": [
+          {
+           "v": 7,
+           "say": "Look at your row for the promise: what happens to a payment of 7?"
+          },
+          {
+           "v": 14,
+           "say": "A payment is taken off the debt."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "in `GeckoBook`",
+         "a": 7,
+         "t": [
+          {
+           "v": 0,
+           "say": "Look at your row for `GeckoBook`: what happens to a payment of 7?"
+          },
+          {
+           "v": 14,
+           "say": "A payment is not a purchase."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The call was made in both. In `GeckoBook` it was refused, so the debt is still there."
+    },
+    {
+     "say": "What Java checked, and what it did not",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**It checked** that the class has the three methods with the right headings: names, parameters and return types."
+      },
+      {
+       "pt": "**It did not check** that the methods keep the rules. Here rule C is broken."
+      }
+     ],
+     "p": "c",
+     "why": "\"It checked the syntax\" alone is not enough. That is checked in every class, and says nothing about `CreditBook`."
+    }
+   ],
+   "tag": "one sign in `pay`",
+   "keeps": "the operations and their names",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The class that holds what `history` needs, and what the other one has not kept",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the class",
+         "o": [
+          "TotalBook",
+          "EntryBook"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The tailor asks for each purchase and payment. Look at what each class holds after line 6."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The separate purchases and payments.** `TotalBook` keeps only what they come to."
+      }
+     ],
+     "p": "a",
+     "why": "\"It has no method for it\" is not the reason. A method can be written. What is missing is the data."
+    },
+    {
+     "say": "What the change is a change to",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this is a change to",
+         "o": [
+          "one implementation only",
+          "the ADT",
+          "every program that uses it"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Where are the operations listed: in a class, or on the card?"
+          },
+          {
+           "v": 2,
+           "say": "Where are the operations listed: in the programs, or on the card?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The promise grows by one operation, so every class that keeps it must now offer it."
+    },
+    {
+     "say": "The screen that uses only `owes`",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**It uses only `owes`**, and `owes` and its rules are as they were. \"It never calls `history`\" says the same.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "must its program change?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which operations does the screen use? Has any of them changed?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "one more operation",
+   "keeps": "the first three operations"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Predict",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The entries that one `owes` looks at",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "entries",
+         "a": 400,
+         "t": [
+          {
+           "v": 8,
+           "say": "Those are the entries that are added up. How does the loop find them?"
+          },
+          {
+           "v": 392,
+           "say": "Those are the entries of the others. Does the loop skip the ones of the tailor?"
+          },
+          {
+           "v": 50,
+           "say": "That is how many customers there are."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The entries looked at for 50 customers",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "entries",
+         "a": 20000,
+         "t": [
+          {
+           "v": 400,
+           "say": "That is one `owes`. The shop asks for every customer."
+          },
+          {
+           "v": 450,
+           "say": "Each customer is a new walk through the list."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "50 times 400. Each call goes through the whole list again."
+    },
+    {
+     "say": "What the promise fixes, and what it leaves open",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**It fixes the answers**: what each operation gives back."
+      },
+      {
+       "pt": "**It leaves open** how the data is stored, and how much work or time a call takes."
+      }
+     ],
+     "p": "c",
+     "why": "\"It fixes the one number\" is not right. That is how `TotalBook` stores the debt."
+    }
+   ],
+   "tag": "the number of entries",
+   "keeps": "the promise and both classes"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Translate",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The four gaps",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`take` is refused when",
+         "o": [
+          "the rack is empty",
+          "the rack is full",
+          "nobody is in the water",
+          "the kickboard is wet"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "With a full rack, can a swimmer take one?"
+          },
+          {
+           "v": 2,
+           "say": "Which words of the notice are about this?"
+          },
+          {
+           "v": 3,
+           "say": "Which words of the notice are about this?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`give` is refused when",
+         "o": [
+          "the rack is empty",
+          "the rack is full",
+          "nobody is in the water",
+          "the kickboard is wet"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "With an empty rack, is there room for one more?"
+          },
+          {
+           "v": 2,
+           "say": "Which words of the notice are about this?"
+          },
+          {
+           "v": 3,
+           "say": "Which words of the notice are about this?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`give` gives back",
+         "o": [
+          "nothing",
+          "true or false",
+          "a whole number",
+          "a kickboard"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "It can be refused. How does the program get to know?"
+          },
+          {
+           "v": 3,
+           "say": "The swimmer hands the kickboard in. What does the program need to hear?"
+          },
+          {
+           "v": 2,
+           "say": "Which operation is the one that counts?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`count` gives back",
+         "o": [
+          "nothing",
+          "true or false",
+          "a whole number",
+          "a kickboard"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "It is a question. A question needs an answer."
+          },
+          {
+           "v": 1,
+           "say": "What does its name ask for?"
+          },
+          {
+           "v": 3,
+           "say": "It changes nothing, so no kickboard leaves the rack."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Room for 20: the rack is full when 20 are in it, and the next one is refused. So `count` gives a number from 0 to 20.",
+     "rule": "One mark for the two rules, and one for what the two operations give back."
+    },
+    {
+     "say": "The heading of `take`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the heading",
+         "a": [
+          "def take(self):",
+          "boolean take();",
+          "boolean take()",
+          "def take(self)->bool:",
+          "public boolean take()",
+          "public boolean take();",
+          "boolean take(){",
+          "public boolean take(){",
+          "abstract boolean take();",
+          "public abstract boolean take();"
+         ],
+         "d": "Python: def take(self): · Java: boolean take()",
+         "code": true,
+         "t": [
+          {
+           "v": "def take():",
+           "say": "In Python the heading of a method has one word in its brackets, even when it takes nothing else."
+          },
+          {
+           "v": "def take()",
+           "say": "In Python the heading of a method has one word in its brackets, even when it takes nothing else."
+          },
+          {
+           "v": "def take(self)",
+           "say": "Nearly. How does a heading end in Python?"
+          },
+          {
+           "v": "void take()",
+           "say": "The table says what `take` gives back. Can this heading report that?"
+          },
+          {
+           "v": "void take();",
+           "say": "The table says what `take` gives back. Can this heading report that?"
+          },
+          {
+           "v": "public void take()",
+           "say": "The table says what `take` gives back. Can this heading report that?"
+          },
+          {
+           "v": "public void take();",
+           "say": "The table says what `take` gives back. Can this heading report that?"
+          },
+          {
+           "v": "public void take(){",
+           "say": "The table says what `take` gives back. Can this heading report that?"
+          },
+          {
+           "v": "take()",
+           "say": "That is how a program calls it. A heading says more."
+          },
+          {
+           "v": "take(self):",
+           "say": "With which word does a method begin in Python?"
+          },
+          {
+           "v": "int take()",
+           "say": "The table says what `take` gives back. Can this heading report that?"
+          },
+          {
+           "v": "int take();",
+           "say": "The table says what `take` gives back. Can this heading report that?"
+          },
+          {
+           "v": "public int take()",
+           "say": "The table says what `take` gives back. Can this heading report that?"
+          },
+          {
+           "v": "public int take(){",
+           "say": "The table says what `take` gives back. Can this heading report that?"
+          },
+          {
+           "v": "bool take()",
+           "say": "Java writes this type in full."
+          },
+          {
+           "v": "bool take();",
+           "say": "Java writes this type in full."
+          },
+          {
+           "v": "Boolean take()",
+           "say": "Nearly. The simple type begins with a small letter."
+          },
+          {
+           "v": "Boolean take();",
+           "say": "Nearly. The simple type begins with a small letter."
+          },
+          {
+           "v": "public take()",
+           "say": "A heading in Java names what the method gives back."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The least that an implementation must store",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the least",
+         "o": [
+          "one whole number",
+          "true or false",
+          "20 true or false values",
+          "a list of who has which kickboard"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "With that alone, how does `count` find its answer?"
+          },
+          {
+           "v": 2,
+           "say": "These would do. Is there something shorter that still answers all three operations?"
+          },
+          {
+           "v": 3,
+           "say": "The notice says \"Take any one\". Does any operation ask who has one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "How many kickboards are in the rack. The number of free places would do as well. The 20 never changes, so it need not be stored with it."
+    }
+   ],
+   "tag": "the form",
+   "keeps": "operations, each with a rule"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The four descriptions, each with its reason",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**It says how data is stored**, and names no operation. \"It is an implementation\" says the same.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "(a) 20 boxes in a row",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which operation does the description name?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**There are no rules**, so nobody knows what the two promise.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "(b) `take` and `give`",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What does `take` do when nothing is there? Does the description say?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Operations with their rules**, and nothing on how the data is stored. This is a stack, which can stand on an array or a list.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "(c) `push` and `pop`",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Look for operations first, then for rules. Which of the two is missing?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Operations and rules are enough.** An ADT needs no code.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "(d) a score, not yet coded",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Read fact 1 again. Does it ask for code?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Two questions settle each case. Are there operations? Are there rules for them?"
+    }
+   ],
+   "tag": "the borderline case",
+   "keeps": "the question: an ADT or not"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 9,
+   "page": 6,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The term abstract data type",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A kind of data described by its operations** and their rules, or behaviour."
+      },
+      {
+       "pt": "**Without saying how it is stored** or implemented."
+      }
+     ],
+     "p": "a",
+     "why": "\"A class that is abstract\" is another thing: an abstract class. An example, such as a stack, is not a definition.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "One more operation, and one rule for `lend`",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**An operation that the two given ones cannot do**, such as `who_has(room)`, `is_out(room)` or `keys_out()`."
+      },
+      {
+       "pt": "**A key that is out is refused** until it is back. \"The room must be one of the 30\" and \"after `lend`, the key is out to that member\" are rules too."
+      }
+     ],
+     "p": "b",
+     "why": "\"Sort the list\" is an action on one implementation, and not an operation of the ADT.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Why the rest of the program can be written first",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The rest of the program uses `KeyCabinet` only through its operations**, such as `lend` and `take_back`."
+      },
+      {
+       "pt": "**The ADT has already fixed** what these operations take, give back and do."
+      },
+      {
+       "pt": "**Both implementations keep the same rules**, so either can be put in later, and the calls stay as they are."
+      }
+     ],
+     "p": "c",
+     "why": "\"It saves time\" and \"it is easier to maintain\" fit any program. The same point in three forms earns one mark.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Which one finds the keys that are out faster",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "which one",
+         "o": [
+          "the array",
+          "the list"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "An index helps with one room. How many places must be looked at to find all the keys that are out?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**It holds only the two or three keys that are out.** In the array all 30 places must be looked at."
+      }
+     ],
+     "p": "d",
+     "can": [
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "Two ways in which it helps to be told less",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**There is less to learn, or to keep in mind, before using the type.**"
+      },
+      {
+       "pt": "**The program goes on working when the implementation is changed.**"
+      },
+      {
+       "pt": "**The programmer cannot come to depend on a detail, or spoil the data by mistake.**"
+      },
+      {
+       "pt": "**Two people can write the two parts at the same time.**"
+      }
+     ],
+     "why": "\"It runs faster\" is not one of them. The promise says nothing about speed.",
+     "rule": "Any two of these ways earn the two marks."
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Compare",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "A light switch and an ADT",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**How they are alike.** There is one agreed way to use it, and what is behind it can be changed without the user learning anew."
+      },
+      {
+       "pt": "**Where the likeness stops.** A light switch keeps no data that a program asks for, and it gives back no answers."
+      }
+     ],
+     "why": "The lamp is like the implementation, and not like the ADT. It is the part that was changed."
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "What 1,000 calls that agree can prove",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A call that was not among the 1,000** may still give a wrong answer. \"`TotalBook` itself could be wrong\" is a good reason too.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "does this prove it?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many different calls are there? Were they all made?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Two of the three tests of question 3**, with 3 and with 9, give the right answer with `GeckoBook`. Only the payment of exactly 7 shows the fault."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "Nobody needs to know how the implementation works.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The programmer who uses an ADT need not know how the implementation works. The one who writes the class must."
+    }
+   ]
+  },
+  {
+   "say": "A class may leave out a hard operation.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Every class that keeps the promise offers every operation."
+    }
+   ]
+  },
+  {
+   "say": "A program may read the stored data to save time.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A program uses the operations only. If it reads the stored data, it can break when the implementation is changed."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B3.1.5",
+   "label": "#01-05 · Encapsulation",
+   "marks": 1,
+   "page": 7,
+   "parts": [
+    {
+     "say": "A rule that a write from outside could break",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Any rule, with how it is broken.** Rule A: a total is set to 0 with no payment. Rule B: a number is given to a customer who never bought anything. Rule C: a total is raised, and a payment that is too large is then taken."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A3.3.2",
+   "label": "Blk 3 #03-02 · Queries",
+   "marks": 1,
+   "page": 7,
+   "parts": [
+    {
+     "say": "What an SQL query leaves out",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**How the rows are stored**, or how the database finds them."
+      }
+     ],
+     "why": "\"The table\" is not left out: a query names it."
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

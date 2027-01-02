@@ -188,7 +188,7 @@
   })
 
 #v(1fr)
-#next-door-line[Next door: where should the club’s bot think?]
+#next-door-line[Where should the club’s bot think?]
 ]
 
 #let key = keyplan(

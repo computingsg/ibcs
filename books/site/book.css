@@ -176,6 +176,7 @@ html.on-flat #home { display: none; }
 .fld input.wide { width: 17rem; }
 .fld input.line { width: 26rem; }   /* a line of a class box: one width for every line, whatever its length */
 .fld input.logic { width: 20rem; }   /* an expression of logic: one width for every one, with room for three terms. Two boxes still stand side by side */
+@media (max-width: 30rem) { .fld:has(input.line) { margin-right: 0; } .fld input.line { font-size: 1rem; padding-left: 0.35rem; padding-right: 0.35rem; } }   /* a full IPv6 address has 39 signs, and a phone of 390 px shows them all. Not under 16 px: a phone zooms in on a smaller box */
 .fld select { padding-right: 1.6rem; }
 .fld .un { margin-left: 0.5rem; color: var(--ink); font-size: 0.98rem; }
 .fld input:disabled, .fld select:disabled { opacity: 1; background: var(--pale); border-color: var(--rule); color: var(--ink); -webkit-text-fill-color: var(--ink); }
@@ -211,13 +212,14 @@ html.on-flat #home { display: none; }
 .btn.link:hover { color: var(--ink); background: none; }
 .status { font-weight: 700; margin: 0 0.6rem 0.4rem 0; }
 .status.good { color: var(--good); }
-.status.notyet { color: var(--notyet); }
+.status.notyet { color: var(--notyet); flex-basis: 100%; margin-right: 0; }   /* a line of its own, so that the two buttons under it stay side by side */
 .result { margin-left: auto; font-weight: 700; white-space: nowrap; margin-bottom: 0.4rem; }
 .result + .btn.link, .result + .btn.another { margin-left: 0.8rem; }
 .btn.another + .btn.link { margin-left: 0.8rem; }
 .qhead .hl { margin-right: 0.5rem; }
 .qhead .note { margin-left: 0.3rem; }
 .result small { font-weight: 400; color: var(--soft); font-size: 0.86rem; margin-left: 0.4rem; }
+@media (max-width: 30rem) { .result { margin-right: 0.8rem; } .result + .btn.link, .result + .btn.another { margin-left: 0; } }   /* on a phone the link often goes to the next line: it starts at the edge there */
 
 /* pieces of a model answer */
 .shows { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 1.2rem; margin: 0.3rem 0 0.4rem; }
@@ -529,6 +531,12 @@ table.gt tr.on td { background: var(--tint); }
 .n-port.on { fill: var(--ink); }
 .n-trunk { stroke: var(--ink); stroke-width: 0.776; }
 .n-bars { fill: var(--deep); fill-opacity: 0.55; }
+/* checks in a row: drawn twice, across the page and upright, and the screen shows the one that fits it without sliding */
+.n-lane { stroke: var(--ink); stroke-width: 0.318; }
+.n-lane.plain { fill: var(--card); }
+.n-gate { fill: var(--deep); stroke: var(--ink); stroke-width: 0.318; }
+svg.gk.tall { display: none; }
+@media (max-width: 40rem) { svg.gk.tall { display: block; } svg.gk.flat { display: none; } }
 /* three ways to carry bits: two wires of a pair differ in light and dark, and the waves behind a wall are thin */
 .n-jacket { fill: var(--main); }
 .n-dot.ring { fill: var(--card); stroke-width: 0.318; }

@@ -1,0 +1,2256 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A2.3.1",
+ "door": "A2-0301",
+ "block": "A2",
+ "floor": 3,
+ "flat": 1,
+ "title": "IP addresses: v4, v6, public, private, static, dynamic, NAT",
+ "level": "SL and HL",
+ "pages": 6,
+ "at": [
+  4,
+  9
+ ],
+ "goals": [
+  "tell a private IP address from a public one, and say from where each can be reached",
+  "describe what NAT changes on the way out and on the way back",
+  "decide which device needs an address that stays",
+  "write an IPv6 address the short way, and say why the internet needs it"
+ ],
+ "can": [
+  "tell private from public",
+  "say what NAT changes",
+  "choose static or dynamic",
+  "write IPv6 the short way"
+ ],
+ "marks": {
+  "stairs": 59,
+  "doors": 6,
+  "letters": 3,
+  "flat": 68
+ },
+ "next": "A2.3.2",
+ "agak": [
+  {
+   "say": "The sender on the envelope",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "12-08",
+        "Postbox 198",
+        "Postbox 203"
+       ],
+       "a": [
+        2
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "In the post only the postbox of a club counts. Another club may have a 12-08 of its own."
+  },
+  {
+   "say": "The senders that the post sees",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 1,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "Every letter of the club leaves with the same sender."
+  },
+  {
+   "say": "For whom the answer is",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Your notebook tells you. You look for the line that fits."
+    }
+   ],
+   "p": "c"
+  }
+ ],
+ "turn": [
+  {
+   "say": "A letter of 15-23 to Postbox 192",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "text",
+       "l": "step 1: from",
+       "a": [
+        "192.168.15.23"
+       ],
+       "v4": true,
+       "t": [
+        {
+         "v": "192.168.12.8",
+         "say": "Step 1, from: that is the player of the worked example. Who writes now?"
+        },
+        {
+         "v": "203.0.113.14",
+         "say": "Step 1, from: has the letter been at your table yet?"
+        },
+        {
+         "v": "192.168.23.15",
+         "say": "Step 1, from: which of the two numbers is the block?"
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "l": "step 1: to",
+       "a": [
+        "192.0.2.33"
+       ],
+       "v4": true,
+       "t": [
+        {
+         "v": "198.51.100.7",
+         "say": "Step 1, to: that is the club of the worked example."
+        },
+        {
+         "v": "203.0.113.14",
+         "say": "Step 1, to: that is your own postbox. To whom does 15-23 write?"
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "l": "step 2: from",
+       "a": [
+        "203.0.113.14"
+       ],
+       "v4": true,
+       "t": [
+        {
+         "v": "192.168.15.23",
+         "say": "Step 2, from: what do you cross out at your table?"
+        },
+        {
+         "v": "192.168.12.8",
+         "say": "Step 2, from: what do you cross out at your table?"
+        },
+        {
+         "v": "192.0.2.33",
+         "say": "Step 2, from: that is where the letter goes."
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "l": "step 2: to",
+       "a": [
+        "192.0.2.33"
+       ],
+       "v4": true,
+       "t": [
+        {
+         "v": "198.51.100.7",
+         "say": "Step 2, to: that is the club of the worked example."
+        },
+        {
+         "v": "203.0.113.14",
+         "say": "Step 2, to: does the letter come back to you?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Your table changes the sender. It does not change for whom the letter is."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The senders out in the post",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "envelope 1",
+         "o": [
+          "12-08",
+          "15-23",
+          "Postbox 192",
+          "Postbox 198",
+          "Postbox 203"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Envelope 1: what happens to this number at your table?"
+          },
+          {
+           "v": 1,
+           "say": "Envelope 1: what happens to this number at your table?"
+          },
+          {
+           "v": 2,
+           "say": "Envelope 1: is that the sender, or the club that gets the letter?"
+          },
+          {
+           "v": 3,
+           "say": "Envelope 1: is that the sender, or the club that gets the letter?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "envelope 2",
+         "o": [
+          "12-08",
+          "15-23",
+          "Postbox 192",
+          "Postbox 198",
+          "Postbox 203"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Envelope 2: what happens to this number at your table?"
+          },
+          {
+           "v": 1,
+           "say": "Envelope 2: what happens to this number at your table?"
+          },
+          {
+           "v": 2,
+           "say": "Envelope 2: is that the sender, or the club that gets the letter?"
+          },
+          {
+           "v": 3,
+           "say": "Envelope 2: is that the sender, or the club that gets the letter?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The two lines of the notebook",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line 1: player",
+         "o": [
+          "12-08",
+          "15-23"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Line 1: who wrote letter 1?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 1: wrote to",
+         "o": [
+          "Postbox 192",
+          "Postbox 198",
+          "Postbox 203"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 1: to which club did this player write?"
+          },
+          {
+           "v": 2,
+           "say": "Line 1: that is your own postbox. Where did the letter go?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 2: player",
+         "o": [
+          "12-08",
+          "15-23"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 2: who wrote letter 2?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 2: wrote to",
+         "o": [
+          "Postbox 192",
+          "Postbox 198",
+          "Postbox 203"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Line 2: to which club did this player write?"
+          },
+          {
+           "v": 2,
+           "say": "Line 2: that is your own postbox. Where did the letter go?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The answer that comes first",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the number on it",
+         "o": [
+          "12-08",
+          "15-23",
+          "Postbox 192",
+          "Postbox 198"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "From which club does this answer come? Look for the line with this club."
+          },
+          {
+           "v": 2,
+           "say": "That is the sender of the answer. Who in your club wrote there?"
+          },
+          {
+           "v": 3,
+           "say": "Has this club answered yet?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The order of the answers does not matter. The line counts."
+    },
+    {
+     "say": "“One person wrote both.”",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Both envelopes say Postbox 203, and that is the whole club. Any of its players can have written them.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "can the envelopes show that",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many players write with this sender?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "who sends",
+   "keeps": "one postbox, one notebook"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Letter A",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Letter A comes from Postbox 192, and the line with this club says 15-23.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "letter A is for",
+         "o": [
+          "12-08",
+          "14-11",
+          "15-23"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which line stands in the notebook this week?"
+          },
+          {
+           "v": 1,
+           "say": "Does the envelope of letter A say anything about clues?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Letter B",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Nobody of your club has written to Postbox 198, so no line of the notebook fits."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The line for the clues",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Letters that say clues go to 14-11, whoever sends them."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The week in Blk 18",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The line still says 14-11, so the clues go to a letterbox where the organizer is not."
+      }
+     ],
+     "p": "d",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "who sends first",
+   "keeps": "one postbox, one notebook"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Predict",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Two answers from one club",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "So you cannot tell for whom the answer is.",
+       "f": [
+        {
+         "k": "num",
+         "l": "lines that fit",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Who else wrote to Postbox 198?"
+          },
+          {
+           "v": 0,
+           "say": "Which lines name Postbox 198?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "With a slip number",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "slip 2 is for",
+         "o": [
+          "12-08",
+          "15-23"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which slip did this player get?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "With a port number",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the router sends it on to",
+         "a": [
+          "192.168.15.23"
+         ],
+         "v4": true,
+         "t": [
+          {
+           "v": "192.168.12.8",
+           "say": "Which port number has this device?"
+          },
+          {
+           "v": "203.0.113.14",
+           "say": "That is where the packet has come to. Which device is behind it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The same page at the same moment",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The router keeps a line for each of them, and each line has a port number of its own.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "do the answers get mixed up",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What tells the two lines of a router apart?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "one destination for both",
+   "keeps": "one postbox, one notebook"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The answer to 12-08",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "who gets it",
+         "o": [
+          "your own 12-08",
+          "their own 12-08",
+          "nobody"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The other club reads from 12-08, and no postbox. Where will it look for 12-08?"
+          },
+          {
+           "v": 2,
+           "say": "Every club numbers its players by block and letterbox. What may the other club have?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The answer that does not come",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The answer would go to a private address. It counts only inside one network, and very many networks use the same one. So the internet has no way to it."
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The rule, mended",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Before a letter goes out, cross out the sender, write Postbox 203 and keep a line in the notebook."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The sentence, mended",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Two clubs may use the same number. Only inside one club must each number exist once."
+      }
+     ],
+     "p": "d",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "one rule is left out",
+   "keeps": "a letter out, an answer back",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 5,
+   "page": 6,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The printer, the short way",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the short way",
+         "a": [
+          "2001:db8:0:1::30"
+         ],
+         "v6": "short",
+         "t": [
+          {
+           "v": "2001:db8:1::30",
+           "say": "The fourth group is 1. What stands in the third one?"
+          },
+          {
+           "v": "2001:db8:0:1::3",
+           "say": "Which zeros of a group may go: those at its front, or those at its end?"
+          },
+          {
+           "v": "2001:db8:0:1:30::",
+           "say": "In which group does the 30 stand?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The camera, the short way",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the short way",
+         "a": [
+          "2001:db8:6::a0:0:40"
+         ],
+         "v6": "short",
+         "t": [
+          {
+           "v": "2001:db8:6::a:0:40",
+           "say": "Which zeros of a group may go: those at its front, or those at its end?"
+          },
+          {
+           "v": "2001:db8:6::a0:40",
+           "say": "How many groups stand between a0 and 40?"
+          },
+          {
+           "v": "2001:db8:6::a0:0:4",
+           "say": "Which zeros of a group may go: those at its front, or those at its end?"
+          },
+          {
+           "v": "2001:db8:6::a:0:4",
+           "say": "Which zeros of a group may go: those at its front, or those at its end?"
+          },
+          {
+           "v": "2001:db8:6:0:a0::40",
+           "say": "Which run of zeros is the longest?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "17-45, in full",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "in full",
+         "a": [
+          "2001:0db8:0000:0000:0000:0000:0017:0045"
+         ],
+         "v6": "full",
+         "t": [
+          {
+           "v": "2001:0db8:0000:0000:0000:0000:1700:4500",
+           "say": "Did the short way leave out zeros at the front of a group, or at its end?"
+          },
+          {
+           "v": "2001:0db8:0000:0000:0000:0000:0011:002d",
+           "say": "Here the block and the letterbox are written digit by digit. Nothing is worked out."
+          },
+          {
+           "v": "2001:0db8:0000:0000:0000:0017:0000:0045",
+           "say": "On which side of 17 and 45 do the zeros stand?"
+          },
+          {
+           "v": "2001:0db8:0017:0045:0000:0000:0000:0000",
+           "say": "On which side of 17 and 45 do the zeros stand?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The text with :: twice",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "groups that are missing",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "How many groups can you read there, and how many has an address?"
+          },
+          {
+           "v": 3,
+           "say": "How many groups can you read there, and how many has an address?"
+          },
+          {
+           "v": 8,
+           "say": "That is how many an address has. How many can you read there?"
+          },
+          {
+           "v": 6,
+           "say": "How many :: stand there? Count groups, not signs."
+          },
+          {
+           "v": 2,
+           "say": "That is how often :: stands there. How many groups are missing in all?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "your two ways, four numbers from left to right",
+         "a": [
+          "1",
+          "3",
+          "2",
+          "2"
+         ],
+         "or": [
+          [
+           "1",
+           "3",
+           "3",
+           "1"
+          ],
+          [
+           "2",
+           "2",
+           "1",
+           "3"
+          ],
+          [
+           "2",
+           "2",
+           "3",
+           "1"
+          ],
+          [
+           "3",
+           "1",
+           "1",
+           "3"
+          ],
+          [
+           "3",
+           "1",
+           "2",
+           "2"
+          ]
+         ],
+         "d": "two of these three: 1 and 3, 2 and 2, 3 and 1",
+         "t": [
+          {
+           "v": [
+            "1",
+            "3",
+            "1",
+            "3"
+           ],
+           "say": "Your two ways are the same. What else can the first :: have?"
+          },
+          {
+           "v": [
+            "2",
+            "2",
+            "2",
+            "2"
+           ],
+           "say": "Your two ways are the same. What else can the first :: have?"
+          },
+          {
+           "v": [
+            "3",
+            "1",
+            "3",
+            "1"
+           ],
+           "say": "Your two ways are the same. What else can the first :: have?"
+          },
+          {
+           "v": [
+            "0",
+            "4",
+            "1",
+            "3"
+           ],
+           "say": "A :: stands for one group at least. Which numbers are left?"
+          },
+          {
+           "v": [
+            "0",
+            "4",
+            "2",
+            "2"
+           ],
+           "say": "A :: stands for one group at least. Which numbers are left?"
+          },
+          {
+           "v": [
+            "0",
+            "4",
+            "3",
+            "1"
+           ],
+           "say": "A :: stands for one group at least. Which numbers are left?"
+          },
+          {
+           "v": [
+            "0",
+            "4",
+            "0",
+            "4"
+           ],
+           "say": "A :: stands for one group at least. Which numbers are left?"
+          },
+          {
+           "v": [
+            "0",
+            "4",
+            "4",
+            "0"
+           ],
+           "say": "A :: stands for one group at least. Which numbers are left?"
+          },
+          {
+           "v": [
+            "4",
+            "0",
+            "1",
+            "3"
+           ],
+           "say": "A :: stands for one group at least. Which numbers are left?"
+          },
+          {
+           "v": [
+            "4",
+            "0",
+            "2",
+            "2"
+           ],
+           "say": "A :: stands for one group at least. Which numbers are left?"
+          },
+          {
+           "v": [
+            "4",
+            "0",
+            "3",
+            "1"
+           ],
+           "say": "A :: stands for one group at least. Which numbers are left?"
+          },
+          {
+           "v": [
+            "4",
+            "0",
+            "0",
+            "4"
+           ],
+           "say": "A :: stands for one group at least. Which numbers are left?"
+          },
+          {
+           "v": [
+            "4",
+            "0",
+            "4",
+            "0"
+           ],
+           "say": "A :: stands for one group at least. Which numbers are left?"
+          },
+          {
+           "v": [
+            "1",
+            "3",
+            "0",
+            "4"
+           ],
+           "say": "A :: stands for one group at least. Which numbers are left?"
+          },
+          {
+           "v": [
+            "2",
+            "2",
+            "0",
+            "4"
+           ],
+           "say": "A :: stands for one group at least. Which numbers are left?"
+          },
+          {
+           "v": [
+            "3",
+            "1",
+            "0",
+            "4"
+           ],
+           "say": "A :: stands for one group at least. Which numbers are left?"
+          },
+          {
+           "v": [
+            "1",
+            "3",
+            "4",
+            "0"
+           ],
+           "say": "A :: stands for one group at least. Which numbers are left?"
+          },
+          {
+           "v": [
+            "2",
+            "2",
+            "4",
+            "0"
+           ],
+           "say": "A :: stands for one group at least. Which numbers are left?"
+          },
+          {
+           "v": [
+            "3",
+            "1",
+            "4",
+            "0"
+           ],
+           "say": "A :: stands for one group at least. Which numbers are left?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    },
+    {
+     "say": "Why :: stands only once",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "With two of them, nobody knows how many groups of zeros stand at which one. One text would then mean more than one address."
+      }
+     ],
+     "p": "e"
+    }
+   ],
+   "tag": "the writing",
+   "keeps": "one address of 128 bits"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 5,
+   "page": 6,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The rude note",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "who can have written it",
+         "a": [
+          "15-23",
+          "17-09"
+         ],
+         "or": [
+          [
+           "17-09",
+           "15-23"
+          ],
+          [
+           "15-23",
+           "or",
+           "17-09"
+          ],
+          [
+           "15-23",
+           "and",
+           "17-09"
+          ],
+          [
+           "17-09",
+           "or",
+           "15-23"
+          ],
+          [
+           "17-09",
+           "and",
+           "15-23"
+          ]
+         ],
+         "d": "15-23 or 17-09",
+         "t": [
+          {
+           "v": [
+            "15-23"
+           ],
+           "say": "Did anybody else write at that minute?"
+          },
+          {
+           "v": [
+            "17-09"
+           ],
+           "say": "Did anybody else write at that minute?"
+          },
+          {
+           "v": [
+            "12-08"
+           ],
+           "say": "At what time was the note written? Look at the letter."
+          },
+          {
+           "v": [
+            "11-38"
+           ],
+           "say": "At what time was the note written? Look at the letter."
+          },
+          {
+           "v": [
+            "12-08",
+            "15-23",
+            "17-09"
+           ],
+           "say": "At what time was the note written? Look at the letter."
+          },
+          {
+           "v": [
+            "15-23",
+            "17-09",
+            "11-38"
+           ],
+           "say": "At what time was the note written? Look at the letter."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "What else the envelope shows",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "look at",
+         "o": [
+          "the number of the postbox",
+          "the number of the slip",
+          "the time on the stamp"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "For whom of your players does this stand there?"
+          },
+          {
+           "v": 2,
+           "say": "How many rows of your notebook have this time?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The players who are shut out",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "players",
+         "a": 30,
+         "t": [
+          {
+           "v": 31,
+           "say": "Did all of them do nothing?"
+          },
+          {
+           "v": 29,
+           "say": "How many players wrote the rude note?"
+          },
+          {
+           "v": 1,
+           "say": "For how many players does your postbox stand on the envelope?"
+          },
+          {
+           "v": 2,
+           "say": "For how many players does your postbox stand on the envelope?"
+          },
+          {
+           "v": 3,
+           "say": "For how many players does your postbox stand on the envelope?"
+          },
+          {
+           "v": 4,
+           "say": "For how many players does your postbox stand on the envelope?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The ban",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Today:** the other four people of the home."
+      },
+      {
+       "pt": "**Next week:** another home, to which the provider has lent the address."
+      }
+     ],
+     "p": "d",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "backwards",
+   "keeps": "the notebook of the table"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Compare",
+   "marks": 5,
+   "page": 7,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The label printer",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "its address",
+         "o": [
+          "static",
+          "dynamic"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The label printer: where would the labels go if its address were another one tomorrow?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The phone in the waiting room",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "its address",
+         "o": [
+          "static",
+          "dynamic"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The phone: does any other device ever look for it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The server for the pictures",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "its address",
+         "o": [
+          "static",
+          "dynamic"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The server: what must the foot scanner know to send a picture?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The rule",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A device needs an address that stays if other devices call it first, and have its address written down."
+      }
+     ],
+     "p": "d"
+    },
+    {
+     "say": "A static address for every device",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Somebody would have to enter each address by hand. Or: addresses would be kept for phones that never come back. One of the two is enough."
+      }
+     ],
+     "p": "e"
+    }
+   ],
+   "tag": "the device",
+   "keeps": "one network, one router"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Translate",
+   "marks": 4,
+   "page": 7,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Two addresses",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Postbox 203 is",
+         "o": [
+          "a port number",
+          "a private IP address",
+          "a public IP address"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Postbox 203: how many clubs in the whole post have it?"
+          },
+          {
+           "v": 0,
+           "say": "Postbox 203: that was the slip number. What stands for the whole club?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "12-08 is",
+         "o": [
+          "a port number",
+          "a private IP address",
+          "a public IP address"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "12-08: in how many clubs may this number exist?"
+          },
+          {
+           "v": 0,
+           "say": "12-08: that was the slip number. What is the number of a player?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "What the table does",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The router puts its public IP address in place of the private source address."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Where a router is not like you",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It gives the packet to no device and throws it away. It compares numbers, and does not read what is inside."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "from the game to the network",
+   "keeps": "out, and back again"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 5,
+   "page": 7,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Visitor 1",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "visitor 1",
+         "o": [
+          "gets it",
+          "does not"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Visitor 1: in which network is this phone?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Visitor 2",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "visitor 2",
+         "o": [
+          "gets it",
+          "does not"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Visitor 2: through which network does this phone ask? Look for 10.0.6.40 among the private addresses."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "At home",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "at home, by VPN",
+         "o": [
+          "gets it",
+          "does not"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "At home: in which network is a device that has joined by VPN?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "It does not matter who stands near. It matters in which network a device is."
+    },
+    {
+     "say": "Two ways for both visitors",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Put the page on a public address, and print that address on the signs."
+      },
+      {
+       "pt": "Write on the signs: join the Wi-Fi of the museum first."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "where the device is",
+   "keeps": "one sign, one address"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 6,
+   "page": 8,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The sites that stay shut",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the lamp cannot open",
+         "o": [
+          "old.example",
+          "new.example",
+          "both.example"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The lamp: which version does it speak, and which one does this site speak?"
+          },
+          {
+           "v": 2,
+           "say": "The lamp: one version in common is enough."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the thermostat cannot open",
+         "o": [
+          "old.example",
+          "new.example",
+          "both.example"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The thermostat: which version does it speak, and which one does this site speak?"
+          },
+          {
+           "v": 2,
+           "say": "The thermostat: one version in common is enough."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The server of the shop",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it should speak",
+         "o": [
+          "version 4 only",
+          "version 6 only",
+          "both versions"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Who in this question could not shop there?"
+          },
+          {
+           "v": 1,
+           "say": "Who in this question could not shop there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Extra bits",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "extra bits",
+         "a": 4,
+         "t": [
+          {
+           "v": 3,
+           "say": "Three times double: is that at least 10?"
+          },
+          {
+           "v": 5,
+           "say": "That is enough. Would fewer do?"
+          },
+          {
+           "v": 10,
+           "say": "One bit does not add one address. What does it do to the number of addresses?"
+          },
+          {
+           "v": 1,
+           "say": "How many times as many addresses does one bit give?"
+          },
+          {
+           "v": 2,
+           "say": "Two times double: is that at least 10?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "2 × 2 × 2 = 8 is too few, and 2 × 2 × 2 × 2 = 16 is enough.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Few more bits, or 96",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The work is the same, and with 96 bits nobody has to do it again soon."
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "So many devices with version 4",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Many devices share one public address. The router does it by NAT."
+      }
+     ],
+     "p": "e",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the version",
+   "keeps": "a device asks a server"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 13,
+   "page": 8,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Public and private",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "A public address counts on the whole internet and exists there once."
+      },
+      {
+       "pt": "A private address counts only inside its own network, and other networks use the same one."
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for each side. Both must speak about the same point.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Static for the camera, dynamic for the phones",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**The camera:** the devices of the members call it first, through a fixed line in the router."
+      },
+      {
+       "pt": "A new address would lead this line, and so the members, nowhere."
+      },
+      {
+       "pt": "**The phones** of visitors come and go, so an address can be lent again to the next one."
+      },
+      {
+       "pt": "Nobody has to enter an address on each phone by hand."
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Out, and back again",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**Out:** the router puts the public address of the club in place of 192.168.30.21 as the source address."
+      },
+      {
+       "pt": "It keeps a line: this phone, this server, and a port number."
+      },
+      {
+       "pt": "**Back:** it finds the line by the port number."
+      },
+      {
+       "pt": "It puts 192.168.30.21 in place of the public address as the destination address."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "IPv6 as well",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "128 bits are enough for every device to have a public address of its own."
+      },
+      {
+       "pt": "So members can reach the camera without a fixed line in the router, and no address has to be shared."
+      },
+      {
+       "pt": "Many networks and sites still speak only version 4. A device with version 6 alone cannot talk to them directly."
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 4,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 9,
+   "parts": [
+    {
+     "say": "The same address two floors up",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Each of the two addresses counts only in its own home network.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "do the two get in each other’s way",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In how many networks are the two phones?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "In the Wi-Fi of your friend",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Your phone is lent a new address, which is free in that network."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Compare",
+   "marks": 2,
+   "page": 9,
+   "parts": [
+    {
+     "say": "One more digit",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "times as many numbers",
+         "a": 10,
+         "t": [
+          {
+           "v": 2,
+           "say": "That is what one more bit does. How many digits are there?"
+          },
+          {
+           "v": 8,
+           "say": "How many digits can stand in the new place?"
+          },
+          {
+           "v": 9,
+           "say": "Is 0 a digit too?"
+          },
+          {
+           "v": 1,
+           "say": "How many digits can stand in the new place?"
+          },
+          {
+           "v": 6,
+           "say": "How many digits can stand in the new place?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "On one day",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "One country and a few firms could change everything on the same day. The internet belongs to nobody: each network changes when it likes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Translate",
+   "marks": 2,
+   "page": 9,
+   "parts": [
+    {
+     "say": "Like the number of a flat",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It is like the number of a flat without the block and the street."
+      }
+     ]
+    },
+    {
+     "say": "What a website sees",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the website sees",
+         "o": [
+          "192.168.1.7",
+          "the public address of the router",
+          "the name of the classmate"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What does the router at home do to the source address?"
+          },
+          {
+           "v": 2,
+           "say": "What stands on a packet: names, or addresses?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "An IP address tells you who sat at the device.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "An IP address names a connection at one time. It does not name a person."
+    }
+   ]
+  },
+  {
+   "say": "A static address is better than a dynamic one.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A device that others look for needs a static address. For devices that come and go, a dynamic address is better."
+    }
+   ]
+  },
+  {
+   "say": "Since IPv6 came, IPv4 is no longer used.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Both versions are in use, side by side."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.2.1",
+   "label": "Blk 1 #02-01 · Binary and hexadecimal",
+   "marks": 1,
+   "page": 9,
+   "parts": [
+    {
+     "say": "45 with 8 bits",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "45",
+         "a": [
+          "00101101"
+         ],
+         "d": "0010 1101",
+         "t": [
+          {
+           "v": "101101",
+           "say": "How many bits are asked for?"
+          },
+          {
+           "v": "10110100",
+           "say": "Which bit is worth 1: the one at the left end, or the one at the right end?"
+          },
+          {
+           "v": "01000101",
+           "say": "That is each digit for itself. Which powers of 2 add up to 45?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "45 = 32 + 8 + 4 + 1."
+    }
+   ]
+  },
+  {
+   "from": "B2.1.2",
+   "label": "Blk 5 #01-02 · Strings",
+   "marks": 1,
+   "page": 9,
+   "parts": [
+    {
+     "say": "The block out of the text",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "from",
+         "a": 8,
+         "t": [
+          {
+           "v": 9,
+           "say": "From: with which number does an index begin?"
+          },
+          {
+           "v": 7,
+           "say": "From: that is the dot."
+          },
+          {
+           "v": 0,
+           "say": "From: that is the start of the whole address."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "to",
+         "a": 10,
+         "t": [
+          {
+           "v": 9,
+           "say": "To: is the last index of a slice taken with it?"
+          },
+          {
+           "v": 11,
+           "say": "To: how many signs does the block have?"
+          },
+          {
+           "v": 2,
+           "say": "To: this is an index, and not a length."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Python and Java take the same two numbers: a[8:10] and a.substring(8, 10)."
+    }
+   ]
+  },
+  {
+   "from": "A2.2.4",
+   "label": "#02-04 · Network segmentation",
+   "marks": 1,
+   "page": 9,
+   "parts": [
+    {
+     "say": "The first 28 bits",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "45 is 0010 1101 and 50 is 0011 0010. The first 24 bits are the same, and of the last 8 bits only the first three. So the 28th bit differs.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "are they the same",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Write 45 and 50 with 8 bits. How many of these bits belong to the first 28?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

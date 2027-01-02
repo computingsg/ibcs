@@ -193,7 +193,7 @@
   })
 
 #v(1fr)
-#next-door-line[Who knows whose number?]
+#next-door-line[SL: go on to \#02-03.]
 ]
 
 #let key = keyplan(

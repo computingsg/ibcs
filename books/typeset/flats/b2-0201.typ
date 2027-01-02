@@ -250,7 +250,7 @@ On a Sunday morning a dove comes, a shama comes, the shama goes home, and a whit
   })
 
 #v(1fr)
-#next-door-line[Next door: a board game, kept in lists.]
+#next-door-line[A board game, kept in lists.]
 ]
 
 #let key = keyplan(

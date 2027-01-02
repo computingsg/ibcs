@@ -435,11 +435,11 @@
 #let dir-title(name, more) = [#text(weight: 600, size: 10.6pt, name)#if more != none [ #h(3pt) #text(size: 9pt, fill: soft-ink, more)]]
 
 // a corridor: one door for each number, with something of that flat or that set beside it.
-// doors: (number, hl) for each. More than six doors leave no room between them: they are narrower and stand open, and the
+// doors: (number, hl) for each. More than five doors leave no room between them: they are narrower and stand open, and the
 // thing of each flat is in its doorway
 #let doors-along(topic, doors, props) = {
   let c = blocks.at(topic)
-  let many = doors.len() > 6
+  let many = doors.len() > 5
   let dw = if many { 16.6mm } else { 19mm }
   let dh = 40mm
   let pitch = (178mm - 4mm) / doors.len()

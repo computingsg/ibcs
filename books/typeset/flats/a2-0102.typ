@@ -303,7 +303,7 @@ Light needs 1 ms for 200 km of glass fibre, so 16,000 km take 80 ms there and 80
   })
 
 #v(1fr)
-#next-door-line[Next door: one note and six helpers.]
+#next-door-line[One note and six helpers.]
 ]
 
 #let key = keyplan(

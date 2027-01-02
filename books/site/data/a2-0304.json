@@ -1,0 +1,2918 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A2.3.4",
+ "door": "A2-0304",
+ "block": "A2",
+ "floor": 3,
+ "flat": 4,
+ "title": "Static and dynamic routing",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  20,
+  25
+ ],
+ "goals": [
+  "read a routing table, and follow a packet from list to list",
+  "say what a cut does, with static and with dynamic routing",
+  "weigh the two by size, change, load and control",
+  "choose one of them for each part of a network"
+ ],
+ "can": [
+  "read a routing table",
+  "say what a cut line does",
+  "weigh static and dynamic",
+  "choose one for a place"
+ ],
+ "marks": {
+  "stairs": 57,
+  "doors": 6,
+  "letters": 3,
+  "flat": 66
+ },
+ "next": "A2.3",
+ "agak": [
+  {
+   "say": "A letter for the Bridge",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "Mural",
+        "Pond",
+        "Bridge",
+        "Fern",
+        "Kite"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "By the Mural it takes 3 + 2 = 5 minutes. The straight way takes 7."
+  },
+  {
+   "say": "The lines that have to change",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 2,
+       "u": "lines",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "The line for the Bridge and the line for the Kite. Both kinds of letters went from the Mural to the Bridge."
+  },
+  {
+   "say": "Nobody tells you",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "Clock",
+        "Mural",
+        "Pond",
+        "Bridge",
+        "Fern",
+        "Kite"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "Your list still says Mural. There the letter lies, because the way from there is closed."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The way from the Clock to the Pond is closed. Two lines of your list are new, an upper one and a lower one",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "the upper line: for the",
+       "o": [
+        "Mural",
+        "Pond",
+        "Bridge",
+        "Fern",
+        "Kite"
+       ],
+       "a": [
+        3
+       ],
+       "t": [
+        {
+         "v": 2,
+         "say": "The upper line: does a letter for the Bridge go by the Pond on a normal evening?"
+        },
+        {
+         "v": 4,
+         "say": "The upper line: does a letter for the Kite go by the Pond on a normal evening?"
+        },
+        {
+         "v": 0,
+         "say": "The upper line: does a letter for the Mural go by the Pond on a normal evening?"
+        },
+        {
+         "v": 1,
+         "say": "The upper line: which of your two lines stands higher in the list?"
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "the upper line: give it to",
+       "o": [
+        "Mural",
+        "Pond",
+        "Bridge",
+        "Fern",
+        "Kite"
+       ],
+       "a": [
+        0
+       ],
+       "t": [
+        {
+         "v": 1,
+         "say": "The upper line: that way is closed."
+        },
+        {
+         "v": 2,
+         "say": "The upper line: add up the minutes by the Mural as well."
+        },
+        {
+         "v": 3,
+         "say": "The upper line: is the Fern next to your table?"
+        },
+        {
+         "v": 4,
+         "say": "The upper line: is the Kite next to your table?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "the upper line: minutes",
+       "a": 7,
+       "t": [
+        {
+         "v": 6,
+         "say": "The upper line: that was by the way that is closed."
+        },
+        {
+         "v": 9,
+         "say": "The upper line: that is straight to the Bridge first. Is there a quicker way to the Bridge?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "the lower line: for the",
+       "o": [
+        "Mural",
+        "Pond",
+        "Bridge",
+        "Fern",
+        "Kite"
+       ],
+       "a": [
+        1
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "The lower line: does a letter for the Mural go by the Pond on a normal evening?"
+        },
+        {
+         "v": 2,
+         "say": "The lower line: does a letter for the Bridge go by the Pond on a normal evening?"
+        },
+        {
+         "v": 4,
+         "say": "The lower line: does a letter for the Kite go by the Pond on a normal evening?"
+        },
+        {
+         "v": 3,
+         "say": "The lower line: which of your two lines stands lower in the list?"
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "the lower line: give it to",
+       "o": [
+        "Mural",
+        "Pond",
+        "Bridge",
+        "Fern",
+        "Kite"
+       ],
+       "a": [
+        0
+       ],
+       "t": [
+        {
+         "v": 1,
+         "say": "The lower line: that way is closed."
+        },
+        {
+         "v": 2,
+         "say": "The lower line: add up the minutes by the Mural as well."
+        },
+        {
+         "v": 3,
+         "say": "The lower line: is the Fern next to your table?"
+        },
+        {
+         "v": 4,
+         "say": "The lower line: is the Kite next to your table?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "the lower line: minutes",
+       "a": 12,
+       "t": [
+        {
+         "v": 1,
+         "say": "The lower line: that way is closed."
+        },
+        {
+         "v": 14,
+         "say": "The lower line: that is straight to the Bridge first. Is there a quicker way to the Bridge?"
+        },
+        {
+         "v": 5,
+         "say": "The lower line: that is only the last piece of the way."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "For the Fern: 3 + 2 + 2 = 7. For the Pond: 3 + 2 + 2 + 5 = 12."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 21,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Three lines of the Kite",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "for the Clock: give it to",
+         "o": [
+          "Clock",
+          "Mural",
+          "Pond",
+          "Bridge",
+          "Fern"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "For the Clock: add up the minutes of both ways."
+          },
+          {
+           "v": 0,
+           "say": "For the Clock: is the Clock next to the Kite?"
+          },
+          {
+           "v": 1,
+           "say": "For the Clock: is the Mural next to the Kite?"
+          },
+          {
+           "v": 2,
+           "say": "For the Clock: is the Pond next to the Kite?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "for the Clock: minutes",
+         "a": 7,
+         "t": [
+          {
+           "v": 9,
+           "say": "For the Clock: that is straight from the Bridge to the Clock. Is there a quicker way from there?"
+          },
+          {
+           "v": 8,
+           "say": "For the Clock: that is by the Fern and the Pond. Is there a quicker way?"
+          },
+          {
+           "v": 5,
+           "say": "For the Clock: does that count the first piece of the way?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "for the Mural: give it to",
+         "o": [
+          "Clock",
+          "Mural",
+          "Pond",
+          "Bridge",
+          "Fern"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "For the Mural: add up the minutes of both ways."
+          },
+          {
+           "v": 0,
+           "say": "For the Mural: is the Clock next to the Kite?"
+          },
+          {
+           "v": 1,
+           "say": "For the Mural: is the Mural next to the Kite?"
+          },
+          {
+           "v": 2,
+           "say": "For the Mural: is the Pond next to the Kite?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "for the Mural: minutes",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "For the Mural: does that count both pieces of the way?"
+          },
+          {
+           "v": 11,
+           "say": "For the Mural: is there a quicker way?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "for the Pond: give it to",
+         "o": [
+          "Clock",
+          "Mural",
+          "Pond",
+          "Bridge",
+          "Fern"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "For the Pond: add up the minutes of both ways."
+          },
+          {
+           "v": 0,
+           "say": "For the Pond: is the Clock next to the Kite?"
+          },
+          {
+           "v": 1,
+           "say": "For the Pond: is the Mural next to the Kite?"
+          },
+          {
+           "v": 2,
+           "say": "For the Pond: is the Pond next to the Kite?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "for the Pond: minutes",
+         "a": 7,
+         "t": [
+          {
+           "v": 8,
+           "say": "For the Pond: is there a quicker way?"
+          },
+          {
+           "v": 5,
+           "say": "For the Pond: does that count both pieces of the way?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "for",
+        "give it to",
+        "minutes"
+       ],
+       "rows": [
+        [
+         "Bridge",
+         "Bridge",
+         "2"
+        ],
+        [
+         "Fern",
+         "Fern",
+         "2"
+        ],
+        [
+         "Clock",
+         "Bridge",
+         "7"
+        ],
+        [
+         "Mural",
+         "Bridge",
+         "4"
+        ],
+        [
+         "Pond",
+         "Fern",
+         "7"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "From the Kite to the Pond",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the tables in their order",
+         "a": [
+          "Kite",
+          "Fern",
+          "Pond"
+         ],
+         "or": [
+          [
+           "Fern",
+           "Pond"
+          ]
+         ],
+         "d": "Kite, Fern, Pond",
+         "t": [
+          {
+           "v": [
+            "Kite",
+            "Bridge",
+            "Mural",
+            "Clock",
+            "Pond"
+           ],
+           "say": "What does your line for the Pond say?"
+          },
+          {
+           "v": [
+            "Kite",
+            "Bridge",
+            "Fern",
+            "Pond"
+           ],
+           "say": "Is the Fern not next to the Kite?"
+          },
+          {
+           "v": [
+            "Kite",
+            "Bridge",
+            "Clock",
+            "Pond"
+           ],
+           "say": "What does your line for the Pond say?"
+          },
+          {
+           "v": [
+            "Pond",
+            "Fern",
+            "Kite"
+           ],
+           "say": "Where does the letter start?"
+          },
+          {
+           "v": [
+            "Kite",
+            "Pond"
+           ],
+           "say": "Is the Pond next to the Kite?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "whose list it is",
+   "keeps": "the map and its minutes"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 21,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The way with the fewest steps",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the tables in their order",
+         "a": [
+          "Clock",
+          "Bridge",
+          "Kite"
+         ],
+         "or": [
+          [
+           "Bridge",
+           "Kite"
+          ]
+         ],
+         "d": "Clock, Bridge, Kite",
+         "t": [
+          {
+           "v": [
+            "Clock",
+            "Mural",
+            "Bridge",
+            "Kite"
+           ],
+           "say": "The tables: is there a way with fewer steps?"
+          },
+          {
+           "v": [
+            "Clock",
+            "Pond",
+            "Fern",
+            "Kite"
+           ],
+           "say": "The tables: is there a way with fewer steps?"
+          },
+          {
+           "v": [
+            "Clock",
+            "Kite"
+           ],
+           "say": "The tables: are these two next to each other?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "minutes",
+         "a": 9,
+         "t": [
+          {
+           "v": 7,
+           "say": "The minutes: is that not the way in your list?"
+          },
+          {
+           "v": 2,
+           "say": "The minutes: that is the number of steps."
+          },
+          {
+           "v": 8,
+           "say": "The minutes: how many steps does that way have?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "7 + 2 = 9."
+    },
+    {
+     "say": "The way in your own list",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "steps",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "The steps: count the pieces of the way, and not the tables."
+          },
+          {
+           "v": 2,
+           "say": "The steps: which way does your list take to the Kite?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "minutes saved",
+         "a": 2,
+         "t": [
+          {
+           "v": 7,
+           "say": "The minutes: that is the whole way. How many are saved?"
+          },
+          {
+           "v": 9,
+           "say": "The minutes: that is the whole of the other way. How many are saved?"
+          },
+          {
+           "v": 1,
+           "say": "The minutes: work out both ways again."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "3 + 2 + 2 = 7 minutes, and 9 − 7 = 2."
+    },
+    {
+     "say": "Your list by steps",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the lines that change: for the",
+         "a": [
+          "Bridge",
+          "Kite"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "Bridge"
+           ],
+           "say": "The lines: is that the only one?"
+          },
+          {
+           "v": [
+            "Kite"
+           ],
+           "say": "The lines: is that the only one?"
+          },
+          {
+           "v": [
+            "Bridge",
+            "Fern",
+            "Kite"
+           ],
+           "say": "The lines: for one of these, two ways have as few steps. What does the rule say then?"
+          },
+          {
+           "v": [
+            "Bridge",
+            "Fern"
+           ],
+           "say": "The lines: count the steps by the Pond as well."
+          },
+          {
+           "v": [
+            "Fern",
+            "Kite"
+           ],
+           "say": "The lines: for one of these, two ways have as few steps. What does the rule say then?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "you now give it to the",
+         "o": [
+          "Mural",
+          "Pond",
+          "Bridge",
+          "Fern",
+          "Kite"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Whom: that is what the list by minutes says."
+          },
+          {
+           "v": 1,
+           "say": "Whom: how many steps does that way have?"
+          },
+          {
+           "v": 3,
+           "say": "Whom: is the Fern next to your table?"
+          },
+          {
+           "v": 4,
+           "say": "Whom: is the Kite next to your table?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "For the Fern, the way by the Pond and the way by the Bridge both have 2 steps, so that line stays as it is."
+    },
+    {
+     "say": "When steps are good enough",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "When all ways between two tables take about the same time. Then few steps also mean few minutes."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "what counts",
+   "keeps": "the map, and your list"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 21,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Monday",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the two ends of the closed way",
+         "a": [
+          "Pond",
+          "Fern"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "Clock",
+            "Pond"
+           ],
+           "say": "Then a second line would be new as well. Which one?"
+          },
+          {
+           "v": [
+            "Mural",
+            "Bridge"
+           ],
+           "say": "Does a letter for the Fern go that way on a normal evening?"
+          },
+          {
+           "v": [
+            "Bridge",
+            "Fern"
+           ],
+           "say": "Does a letter for the Fern go that way on a normal evening?"
+          },
+          {
+           "v": [
+            "Mural",
+            "Fern"
+           ],
+           "say": "Is there a way between these two?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "On a normal evening a letter for the Fern goes by the Pond. The line for the Pond itself is still good, so the way is closed behind it."
+    },
+    {
+     "say": "Tuesday",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the two ends of the closed way",
+         "a": [
+          "Bridge",
+          "Kite"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "Mural",
+            "Bridge"
+           ],
+           "say": "Then a second line would be new as well. Which one?"
+          },
+          {
+           "v": [
+            "Fern",
+            "Kite"
+           ],
+           "say": "Does a letter for the Kite go that way on a normal evening?"
+          },
+          {
+           "v": [
+            "Clock",
+            "Mural"
+           ],
+           "say": "Then more lines would be new as well."
+          },
+          {
+           "v": [
+            "Pond",
+            "Kite"
+           ],
+           "say": "Is there a way between these two?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The line for the Bridge is still good, so the way is closed behind the Bridge."
+    },
+    {
+     "say": "Wednesday",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The way from the Clock to the Bridge."
+      },
+      {
+       "pt": "The way from the Bridge to the Fern."
+      },
+      {
+       "pt": "The way from the Fern to the Kite."
+      }
+     ],
+     "p": "c",
+     "why": "On a normal evening, no letter from the Clock uses one of these three ways.",
+     "rule": "Any two of these three earn the two marks."
+    }
+   ],
+   "tag": "backwards",
+   "keeps": "your list, one way closed"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 22,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The next four tables",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the tables in their order",
+         "a": [
+          "Clock",
+          "Mural",
+          "Clock",
+          "Mural"
+         ],
+         "d": "Clock, Mural, Clock, Mural",
+         "t": [
+          {
+           "v": [
+            "Mural",
+            "Clock",
+            "Mural",
+            "Clock"
+           ],
+           "say": "The Mural has it already. To whom does its list send it?"
+          },
+          {
+           "v": [
+            "Clock",
+            "Bridge",
+            "Clock",
+            "Bridge"
+           ],
+           "say": "What does your own list say for the Bridge?"
+          },
+          {
+           "v": [
+            "Clock",
+            "Pond",
+            "Fern",
+            "Bridge"
+           ],
+           "say": "What does your own list say for the Bridge?"
+          },
+          {
+           "v": [
+            "Clock",
+            "Bridge"
+           ],
+           "say": "What does your own list say for the Bridge?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Two lists that make sense",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The Mural knows that the way is closed, and the Clock does not. So each of them sends the letter to the other one."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The sixth stroke",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is made at the",
+         "o": [
+          "Clock",
+          "Mural",
+          "Pond",
+          "Bridge",
+          "Fern",
+          "Kite"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which table makes the first stroke, and which one the second?"
+          },
+          {
+           "v": 3,
+           "say": "Does the letter ever come there?"
+          },
+          {
+           "v": 2,
+           "say": "Does the letter ever come there?"
+          },
+          {
+           "v": 4,
+           "say": "Does the letter ever come there?"
+          },
+          {
+           "v": 5,
+           "say": "Does the letter ever come there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The strokes 1, 3 and 5 are made at the Mural, and 2, 4 and 6 at the Clock."
+    },
+    {
+     "say": "Without the time to live",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A packet that is caught in a loop would go round for ever, and take the room of other packets on the lines."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "who knows of the change",
+   "keeps": "the way Mural to Bridge: closed",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Predict",
+   "marks": 5,
+   "page": 22,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The four bars",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the Clock knows of it at 7 and",
+         "a": 10,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 0,
+           "say": "The Clock: does it stand at the closed way?"
+          },
+          {
+           "v": 20,
+           "say": "The Clock: who stands beside it, and since when do they know?"
+          },
+          {
+           "v": 30,
+           "say": "The Clock: who stands beside it, and since when do they know?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the Fern knows of it at 7 and",
+         "a": 10,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 0,
+           "say": "The Fern: does it stand at the closed way?"
+          },
+          {
+           "v": 20,
+           "say": "The Fern: who stands beside it, and since when do they know?"
+          },
+          {
+           "v": 30,
+           "say": "The Fern: who stands beside it, and since when do they know?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the Kite knows of it at 7 and",
+         "a": 10,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 0,
+           "say": "The Kite: does it stand at the closed way?"
+          },
+          {
+           "v": 20,
+           "say": "The Kite: who stands beside it, and since when do they know?"
+          },
+          {
+           "v": 30,
+           "say": "The Kite: who stands beside it, and since when do they know?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the Pond knows of it at 7 and",
+         "a": 20,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 0,
+           "say": "The Pond: does it stand at the closed way?"
+          },
+          {
+           "v": 10,
+           "say": "The Pond: who stands beside it, and did they know of it at 7.00?"
+          },
+          {
+           "v": 30,
+           "say": "The Pond: who stands beside it, and since when do they know?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "network",
+       "items": [
+        {
+         "p": "minutes",
+         "from": 0,
+         "to": 30,
+         "unit": "time",
+         "u": 1.9,
+         "head": 13,
+         "row": 5.8,
+         "scale": [
+          [
+           0,
+           "7.00"
+          ],
+          [
+           10,
+           "7.10"
+          ],
+          [
+           20,
+           "7.20"
+          ],
+          [
+           30,
+           "7.30"
+          ]
+         ],
+         "rows": [
+          {
+           "name": "Mural",
+           "bars": [
+            {
+             "from": 0,
+             "to": 30,
+             "say": "knows of the change"
+            }
+           ]
+          },
+          {
+           "name": "Bridge",
+           "bars": [
+            {
+             "from": 0,
+             "to": 30,
+             "say": "knows of the change"
+            }
+           ]
+          },
+          {
+           "name": "Clock",
+           "bars": [
+            {
+             "from": 10,
+             "to": 30,
+             "say": "knows"
+            }
+           ]
+          },
+          {
+           "name": "Pond",
+           "bars": [
+            {
+             "from": 20,
+             "to": 30,
+             "say": "knows"
+            }
+           ]
+          },
+          {
+           "name": "Fern",
+           "bars": [
+            {
+             "from": 10,
+             "to": 30,
+             "say": "knows"
+            }
+           ]
+          },
+          {
+           "name": "Kite",
+           "bars": [
+            {
+             "from": 10,
+             "to": 30,
+             "say": "knows"
+            }
+           ]
+          }
+         ],
+         "cap": "Who knows of it, and since when"
+        }
+       ]
+      }
+     ],
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The convergence",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "minutes",
+         "a": 20,
+         "t": [
+          {
+           "v": 10,
+           "say": "Which table is the last to hear of it?"
+          },
+          {
+           "v": 30,
+           "say": "Which table is the last to hear of it, and when?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "An hour without a change",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "messages",
+         "a": 96,
+         "t": [
+          {
+           "v": 48,
+           "say": "How many messages go along one way in a round?"
+          },
+          {
+           "v": 16,
+           "say": "That is one round. How many rounds are there in an hour?"
+          },
+          {
+           "v": 8,
+           "say": "How many messages go along one way in a round, and how many rounds are there?"
+          },
+          {
+           "v": 160,
+           "say": "How many minutes lie between two rounds?"
+          },
+          {
+           "v": 112,
+           "say": "How many rounds are there in an hour?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "8 ways × 2 directions × 6 rounds = 96.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "News every minute",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The lists fit together again after 2 minutes. But 960 messages go round in an hour, and not 96, also when nothing has changed."
+      }
+     ],
+     "p": "d",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "how fast news travels",
+   "keeps": "the way Mural to Bridge: closed"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 22,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Five lines in three",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the two tables that keep a line of their own",
+         "a": [
+          "Fern",
+          "Kite"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "Clock",
+            "Mural"
+           ],
+           "say": "Two tables: then how many lines are needed for the rest?"
+          },
+          {
+           "v": [
+            "Clock",
+            "Bridge"
+           ],
+           "say": "Two tables: then how many lines are needed for the rest?"
+          },
+          {
+           "v": [
+            "Mural",
+            "Bridge"
+           ],
+           "say": "Two tables: then how many lines are needed for the rest?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "for these two: give it to",
+         "o": [
+          "Clock",
+          "Mural",
+          "Bridge",
+          "Fern",
+          "Kite"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "These two: is the Kite next to the Pond?"
+          },
+          {
+           "v": 0,
+           "say": "These two: what does the long list say for them?"
+          },
+          {
+           "v": 1,
+           "say": "These two: is the Mural next to the Pond?"
+          },
+          {
+           "v": 2,
+           "say": "These two: is the Bridge next to the Pond?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "for all others: give it to",
+         "o": [
+          "Clock",
+          "Mural",
+          "Bridge",
+          "Fern",
+          "Kite"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "All others: what does the long list say for the three that are left?"
+          },
+          {
+           "v": 1,
+           "say": "All others: is the Mural next to the Pond?"
+          },
+          {
+           "v": 2,
+           "say": "All others: is the Bridge next to the Pond?"
+          },
+          {
+           "v": 4,
+           "say": "All others: is the Kite next to the Pond?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "for",
+        "give it to"
+       ],
+       "rows": [
+        [
+         "Fern",
+         "Fern"
+        ],
+        [
+         "Kite",
+         "Fern"
+        ],
+        [
+         "all others",
+         "Clock"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "A letter for the Moon",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "by the long list, it",
+         "o": [
+          "goes on to the Clock",
+          "goes on to the Fern",
+          "does not go on"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The long list: which of its five lines fits?"
+          },
+          {
+           "v": 1,
+           "say": "The long list: which of its five lines fits?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "by the short list, it",
+         "o": [
+          "goes on to the Clock",
+          "goes on to the Fern",
+          "does not go on"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The short list: which of its three lines fits?"
+          },
+          {
+           "v": 2,
+           "say": "The short list: is there really no line that fits?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "With a default route, a mistake in the address is not noticed at the first table."
+    },
+    {
+     "say": "The list of the Gate",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines at least",
+         "a": 1,
+         "t": [
+          {
+           "v": 6,
+           "say": "How many ways lead out of the Gate?"
+          },
+          {
+           "v": 5,
+           "say": "How many ways lead out of the Gate?"
+          },
+          {
+           "v": 2,
+           "say": "How many ways lead out of the Gate?"
+          },
+          {
+           "v": 0,
+           "say": "How does the Gate then know where a letter goes?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "give it to",
+         "o": [
+          "Clock",
+          "Mural",
+          "Pond",
+          "Bridge",
+          "Fern",
+          "Kite"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which table is next to the Gate?"
+          },
+          {
+           "v": 1,
+           "say": "Which table is next to the Gate?"
+          },
+          {
+           "v": 3,
+           "say": "Which table is next to the Gate?"
+          },
+          {
+           "v": 4,
+           "say": "Which table is next to the Gate?"
+          },
+          {
+           "v": 5,
+           "say": "Which table is next to the Gate?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "how long the list is",
+   "keeps": "the map, and the next hops"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Translate",
+   "marks": 5,
+   "page": 23,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The line for the Kite",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "For the network at the Kite, the next hop is the router at the Mural."
+      },
+      {
+       "pt": "The cost of the whole way is 7."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Six lists that nobody may change",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "in a network",
+         "a": [
+          "staticrouting",
+          "staticroutes",
+          "staticroutingtables",
+          "staticroutingtable",
+          "staticroute",
+          "static"
+         ],
+         "d": "static routing",
+         "t": [
+          {
+           "v": "dynamicrouting",
+           "say": "Who changes the lists after a cut?"
+          },
+          {
+           "v": "staticipaddress",
+           "say": "The lists say where letters go. Is that an address?"
+          },
+          {
+           "v": "defaultroute",
+           "say": "Is that one line of a list, or the whole kind?"
+          },
+          {
+           "v": "routing",
+           "say": "Which of the two kinds?"
+          },
+          {
+           "v": "convergence",
+           "say": "Do these lists ever change?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "A number for the whole month",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "in a network",
+         "a": [
+          "staticipaddress",
+          "astaticipaddress",
+          "staticaddress",
+          "staticip",
+          "fixedipaddress",
+          "afixedipaddress",
+          "fixedaddress",
+          "fixedip",
+          "permanentipaddress"
+         ],
+         "d": "a static IP address",
+         "t": [
+          {
+           "v": "staticrouting",
+           "say": "Does the sentence speak of a way, or of a number that somebody has?"
+          },
+          {
+           "v": "dynamicipaddress",
+           "say": "Does this number change?"
+          },
+          {
+           "v": "ipaddress",
+           "say": "What kind of IP address? One word is missing."
+          },
+          {
+           "v": "macaddress",
+           "say": "Is 12-08 the badge of the player, or the number?"
+          },
+          {
+           "v": "static",
+           "say": "A static what?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "A short line with a high cost",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The line is slow or dear, or it is kept as a spare. A high cost keeps the packets away from it as long as there is another way."
+      }
+     ],
+     "p": "d",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "from the game to the network",
+   "keeps": "the lists, and the next hops"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 6,
+   "page": 23,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "How many addresses",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the site",
+         "a": 256,
+         "t": [
+          {
+           "v": 254,
+           "say": "The site: count every address, also those that no device may have."
+          },
+          {
+           "v": 255,
+           "say": "The site: does the first one count as well?"
+          },
+          {
+           "v": 24,
+           "say": "The site: that many bits are fixed. How many are free?"
+          },
+          {
+           "v": 8,
+           "say": "The site: that many bits are free. How many addresses do they make?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the provider",
+         "a": 128,
+         "t": [
+          {
+           "v": 126,
+           "say": "The provider: count every address, also those that no device may have."
+          },
+          {
+           "v": 127,
+           "say": "The provider: does the first one count as well?"
+          },
+          {
+           "v": 25,
+           "say": "The provider: that many bits are fixed. How many are free?"
+          },
+          {
+           "v": 7,
+           "say": "The provider: that many bits are free. How many addresses do they make?"
+          },
+          {
+           "v": 512,
+           "say": "The provider: one more bit is fixed. Are there more addresses then, or fewer?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "8 bits are free in the first range, and 7 in the second.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A packet for 198.51.100.7",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it goes to",
+         "o": [
+          "the site",
+          "the provider",
+          "both of them",
+          "nobody"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does the other line fit as well? Which one counts then?"
+          },
+          {
+           "v": 2,
+           "say": "How many next hops does a router choose for a packet?"
+          },
+          {
+           "v": 3,
+           "say": "Is there a line that fits?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Both lines fit the address, and 25 fixed bits say it more exactly than 24."
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A packet for 198.51.100.200",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The address is not in the part of the provider, which ends at 198.51.100.127. Only the line of the site fits.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "it goes to",
+         "o": [
+          "the site",
+          "the provider",
+          "both of them",
+          "nobody"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which addresses lie in the range of the provider?"
+          },
+          {
+           "v": 2,
+           "say": "How many next hops does a router choose for a packet?"
+          },
+          {
+           "v": 3,
+           "say": "Is there a line that fits?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "What the site can announce",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Two smaller parts with more fixed bits, which together cover the part of the provider: 198.51.100.0/26 and 198.51.100.64/26.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "it announces",
+         "o": [
+          "its whole range once more",
+          "the same part as the provider",
+          "smaller parts than the provider",
+          "a larger range than its own"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That is what it announces already. Did it help?"
+          },
+          {
+           "v": 1,
+           "say": "Then two lines are equally exact. Do all packets come home?"
+          },
+          {
+           "v": 3,
+           "say": "Is that more exact than the line of the provider, or less?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Believed in other countries",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Routers take over what a neighbour tells them, and pass it on. Nobody checked whether the addresses belonged to the provider."
+      }
+     ],
+     "p": "e",
+     "why": "It lasted 2 hours and 14 minutes, from 18:47 to 21:01 UTC.",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "two lines fit",
+   "keeps": "a table, and the next hop"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 23,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The kind, together with the reason",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**The sheep farm.** There is one way only, so there is nothing to choose, and nothing to work out again.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the sheep farm",
+         "o": [
+          "static",
+          "dynamic"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The sheep farm: how many ways are there to choose from?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The provider.** Nobody can change 900 tables by hand every week, and fast enough after a cut.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the provider",
+         "o": [
+          "static",
+          "dynamic"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The provider: who changes 900 tables every week?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The payment network.** A person decides the way, and no news from outside can change it.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the payment network",
+         "o": [
+          "static",
+          "dynamic"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The payment network: may a router choose another way by itself here?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The pumping stations.** In a ring there is a second way. When a line breaks, the routers find it by themselves, also at night.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the pumping stations",
+         "o": [
+          "static",
+          "dynamic"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The pumping stations: what has to happen when a line breaks at night?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    }
+   ],
+   "tag": "the network",
+   "keeps": "the choice, static or dynamic"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 24,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The table of a branch",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "for",
+         "o": [
+          "the main building",
+          "all others",
+          "the seven other branches",
+          "the two providers"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "For: then what happens to packets for other places?"
+          },
+          {
+           "v": 2,
+           "say": "For: then what happens to packets for other places?"
+          },
+          {
+           "v": 3,
+           "say": "For: then what happens to packets for other places?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "next hop",
+         "o": [
+          "the main building",
+          "one of the providers",
+          "the nearest branch"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The next hop: where does the only line of a branch lead?"
+          },
+          {
+           "v": 2,
+           "say": "The next hop: where does the only line of a branch lead?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The kind for a branch",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "There is only one way out of a branch, so there is no other one that a router could find.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the table of a branch",
+         "o": [
+          "static",
+          "dynamic"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "How many ways lead out of a branch?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The kind beside two providers",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "When the line to one provider fails, the packets go to the other one without a person.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "between the main building and the providers",
+         "o": [
+          "static",
+          "dynamic"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What happens to the packets when the line to one provider fails at night?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "A spare cable",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The line in the table still sends everything to the main building. The tables of the two branches need a second line that counts only when the first one is gone, or the two branches use dynamic routing."
+      }
+     ],
+     "p": "d",
+     "can": [
+      1,
+      3
+     ]
+    }
+   ],
+   "tag": "the place in the network",
+   "keeps": "the choice, static or dynamic"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 13,
+   "page": 24,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "A router and its table",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "It looks for the line that fits the destination address of the packet."
+      },
+      {
+       "pt": "It sends the packet to the next hop that this line names."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Two lines of Station A",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "control room: next hop",
+         "o": [
+          "Station B",
+          "Station C",
+          "Station D",
+          "Control room"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Control room: add up the costs of both ways."
+          },
+          {
+           "v": 2,
+           "say": "Control room: is Station D next to Station A?"
+          },
+          {
+           "v": 3,
+           "say": "Control room: is it next to Station A?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "control room: cost",
+         "a": 6,
+         "t": [
+          {
+           "v": 7,
+           "say": "Control room: is there a cheaper way?"
+          },
+          {
+           "v": 10,
+           "say": "Control room: is there a cheaper way?"
+          },
+          {
+           "v": 4,
+           "say": "Control room: does that count both lines?"
+          },
+          {
+           "v": 2,
+           "say": "Control room: does that count both lines?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Station D: next hop",
+         "o": [
+          "Station B",
+          "Station C",
+          "Station D",
+          "Control room"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Station D: add up the costs of both ways."
+          },
+          {
+           "v": 2,
+           "say": "Station D: is it next to Station A?"
+          },
+          {
+           "v": 3,
+           "say": "Station D: is the control room next to Station A?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Station D: cost",
+         "a": 5,
+         "t": [
+          {
+           "v": 8,
+           "say": "Station D: is there a cheaper way?"
+          },
+          {
+           "v": 4,
+           "say": "Station D: does that count both lines?"
+          },
+          {
+           "v": 1,
+           "say": "Station D: does that count both lines?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The line is cut",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "with dynamic routing, the new next hop",
+         "o": [
+          "Station B",
+          "Station C",
+          "Station D",
+          "Control room"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The next hop: does Station B still have a way to the control room?"
+          },
+          {
+           "v": 2,
+           "say": "The next hop: is Station D next to Station A?"
+          },
+          {
+           "v": 3,
+           "say": "The next hop: is the control room next to Station A?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "with dynamic routing, the new cost",
+         "a": 7,
+         "t": [
+          {
+           "v": 10,
+           "say": "The cost: is there a cheaper way from Station C?"
+          },
+          {
+           "v": 6,
+           "say": "The cost: that was before the cut."
+          },
+          {
+           "v": 5,
+           "say": "The cost: does that go all the way?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Static: Station A still sends its packets to Station B, because its table has not changed."
+      },
+      {
+       "pt": "Station B has no line to the control room any more, so the packets are lost until a person changes the tables."
+      },
+      {
+       "pt": "Dynamic: the routers notice the cut and tell each other about it."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "network",
+       "items": [
+        {
+         "p": "net",
+         "nodes": {
+          "A": {
+           "at": [
+            8,
+            24
+           ],
+           "kind": "router",
+           "name": "Station A",
+           "side": "left"
+          },
+          "B": {
+           "at": [
+            48,
+            8
+           ],
+           "kind": "router",
+           "name": "Station B",
+           "side": "above"
+          },
+          "C": {
+           "at": [
+            36,
+            42
+           ],
+           "kind": "router",
+           "name": "Station C"
+          },
+          "D": {
+           "at": [
+            72,
+            42
+           ],
+           "kind": "router",
+           "name": "Station D"
+          },
+          "H": {
+           "at": [
+            96,
+            22
+           ],
+           "kind": "router",
+           "name": "Control room",
+           "side": "above"
+          }
+         },
+         "links": [
+          {
+           "a": "A",
+           "b": "B",
+           "say": "2"
+          },
+          {
+           "a": "B",
+           "b": "H",
+           "say": "4",
+           "cut": 0.24
+          },
+          {
+           "a": "A",
+           "b": "C",
+           "say": "4",
+           "on": true
+          },
+          {
+           "a": "C",
+           "b": "H",
+           "say": "6"
+          },
+          {
+           "a": "C",
+           "b": "D",
+           "say": "1",
+           "on": true
+          },
+          {
+           "a": "D",
+           "b": "H",
+           "say": "2",
+           "on": true
+          }
+         ],
+         "cap": "The new way of a packet"
+        }
+       ]
+      }
+     ],
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Compare and contrast",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "The same: with both, every router sends a packet on to the next hop by its routing table."
+      },
+      {
+       "pt": "Work for people: with static routing a person writes every table and changes it after every change of the network. With dynamic routing there is work mainly at the start."
+      },
+      {
+       "pt": "Load: static routing costs the routers nothing. With dynamic routing they send messages all the time, and work out their tables."
+      }
+     ],
+     "p": "d",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Your recommendation",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Dynamic routing, because there are two ways from every station."
+      },
+      {
+       "pt": "After a cut the routers take the other way at once, also at night, and a fire cannot wait for a person who changes the tables."
+      }
+     ],
+     "p": "e",
+     "why": "Static routing can earn both marks too: five routers are few, no news from outside can change a table, and somebody has to be there day and night.",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 25,
+   "parts": [
+    {
+     "say": "Cables in the Red Sea",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Without a person.** They told each other that the lines were gone, and sent the packets by other ways, which were longer or fuller."
+      },
+      {
+       "pt": "**What no router can do.** A router cannot mend the glass. A ship has to lift the cable and join it again, which takes days or weeks."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 25,
+   "parts": [
+    {
+     "say": "A key for $40 a month",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "ways",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "The ways: does the one with the gate count as well?"
+          },
+          {
+           "v": 4,
+           "say": "The ways: does each of them go from one group of three tables to the other?"
+          },
+          {
+           "v": 8,
+           "say": "The ways: those are all ways on the map."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "closed on that evening",
+         "o": [
+          "Mural to Bridge",
+          "Pond to Fern",
+          "Mural to Bridge and Pond to Fern",
+          "Clock to Mural and Clock to Pond"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That evening: can a letter not go round by the Pond?"
+          },
+          {
+           "v": 1,
+           "say": "That evening: can a letter not go round by the Mural?"
+          },
+          {
+           "v": 3,
+           "say": "That evening: does a letter from the Mural still get across?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A spare way costs money every month, and it pays on one bad evening."
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 25,
+   "parts": [
+    {
+     "say": "Two terms, each with words of its own",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The table.** A routing table says for each destination to which next hop a packet goes."
+      },
+      {
+       "pt": "**The protocol.** A routing protocol is a set of rules by which routers tell each other about networks and lines, so that they can work out their tables."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The first router decides the whole way of a packet.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Every router decides only about the next hop, and looks into its own table for that."
+    }
+   ]
+  },
+  {
+   "say": "The best way is the one with the fewest routers.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The best way is the one with the lowest cost. It may pass more routers than another one."
+    }
+   ]
+  },
+  {
+   "say": "With dynamic routing, nothing ever gets lost.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "After a change it takes time until the tables fit together again, and until then packets can be lost."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.4.1",
+   "label": "Blk 5 #04-01 · Big O",
+   "marks": 1,
+   "page": 25,
+   "parts": [
+    {
+     "say": "Ten times as many tables",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "lines",
+         "a": 3540,
+         "t": [
+          {
+           "v": 3600,
+           "say": "The lines: does a table need a line for itself?"
+          },
+          {
+           "v": 300,
+           "say": "The lines: how many lines does each of the 60 lists have?"
+          },
+          {
+           "v": 59,
+           "say": "The lines: that is one list."
+          },
+          {
+           "v": 1800,
+           "say": "The lines: how many lines does each list have?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "in Big O",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Big O: ten times as many tables. How many times as many lines?"
+          },
+          {
+           "v": 1,
+           "say": "Big O: ten times as many tables. How many times as many lines?"
+          },
+          {
+           "v": 0,
+           "say": "Big O: do the lines stay as many?"
+          },
+          {
+           "v": 3,
+           "say": "Big O: n lists, and how many lines in each?"
+          },
+          {
+           "v": 5,
+           "say": "Big O: does one more table double the lines?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "60 lists with 59 lines each make 3,540. In general there are n(n − 1) lines."
+    }
+   ]
+  },
+  {
+   "from": "A2.1.5",
+   "label": "#01-05 · The TCP/IP model",
+   "marks": 1,
+   "page": 25,
+   "parts": [
+    {
+     "say": "How far a router reads",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the layer",
+         "o": [
+          "the application layer",
+          "the transport layer",
+          "the internet layer",
+          "the network interface layer"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does a router read the message?"
+          },
+          {
+           "v": 1,
+           "say": "Does a router need the ports?"
+          },
+          {
+           "v": 3,
+           "say": "Which address does that layer read, and for how much of the way does it count?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A2.3.1",
+   "label": "#03-01 · IP addresses",
+   "marks": 1,
+   "page": 25,
+   "parts": [
+    {
+     "say": "An address without a line",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The address is private. Many networks use it at the same time, each inside its own walls, so a line for it could not say to which of them a packet should go."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

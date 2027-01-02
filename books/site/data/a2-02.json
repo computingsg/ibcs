@@ -1,0 +1,890 @@
+{
+ "v": 1,
+ "kind": "party",
+ "code": "A2.2",
+ "door": "A2-02",
+ "block": "A2",
+ "floor": 2,
+ "title": "The port at night",
+ "pages": 2,
+ "at": [
+  4,
+  5
+ ],
+ "time": {
+  "sl": "40 minutes",
+  "hl": "50 minutes"
+ },
+ "marks": {
+  "sl": 26,
+  "hl": 8
+ },
+ "boxes": {
+  "sl": 140,
+  "all": 340
+ },
+ "flats": [
+  "A2.2.1",
+  "A2.2.2",
+  "A2.2.3",
+  "A2.2.4"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "form": "Predict",
+   "marks": 4,
+   "page": 4,
+   "from": [
+    "A2.2.1"
+   ],
+   "parts": [
+    {
+     "say": "The cranes that the control room cannot reach",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the cable from A to C, as in the picture",
+         "a": 6,
+         "u": "cranes",
+         "t": [
+          {
+           "v": 12,
+           "say": "Cranes 7 to 12 are on switch B. Do they need this cable?"
+          },
+          {
+           "v": 0,
+           "say": "Follow the way from crane 3 to the control room. Is there another way?"
+          },
+          {
+           "v": 1,
+           "say": "How many cranes are on switch A?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "the cable from A to C, with the new cable",
+         "a": 0,
+         "u": "cranes",
+         "t": [
+          {
+           "v": 6,
+           "say": "Follow the new cable from switch A. Where can a message go from there?"
+          },
+          {
+           "v": 12,
+           "say": "One cable is broken. Which ways are left?"
+          },
+          {
+           "v": 3,
+           "say": "Is there still a way from switch A to the control room?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A2.2.1"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "switch B, as in the picture",
+         "a": 6,
+         "u": "cranes",
+         "t": [
+          {
+           "v": 12,
+           "say": "Cranes 1 to 6 are on switch A. Do they need switch B?"
+          },
+          {
+           "v": 0,
+           "say": "Where does the cable of crane 9 end?"
+          },
+          {
+           "v": 1,
+           "say": "How many cranes are on switch B?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "switch B, with the new cable",
+         "a": 6,
+         "u": "cranes",
+         "t": [
+          {
+           "v": 0,
+           "say": "The new cable joins two switches. Where does the cable of crane 9 end?"
+          },
+          {
+           "v": 12,
+           "say": "Cranes 1 to 6 are on switch A. Is their way to the control room still there?"
+          },
+          {
+           "v": 3,
+           "say": "Which cranes have a cable to switch B, and to nothing else?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A2.2.1"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "switch C, as in the picture",
+         "a": 12,
+         "u": "cranes",
+         "t": [
+          {
+           "v": 6,
+           "say": "Which cranes reach the control room without switch C?"
+          },
+          {
+           "v": 0,
+           "say": "Where is the control room joined to the network?"
+          },
+          {
+           "v": 1,
+           "say": "Which cranes reach the control room without switch C?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "switch C, with the new cable",
+         "a": 12,
+         "u": "cranes",
+         "t": [
+          {
+           "v": 0,
+           "say": "The new cable joins A and B. Does it lead to the control room?"
+          },
+          {
+           "v": 6,
+           "say": "Which cranes reach the control room without switch C?"
+          },
+          {
+           "v": 1,
+           "say": "Which cranes reach the control room without switch C?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A2.2.1"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "With the new cable, cranes 1 to 6 reach switch C through switch B."
+    },
+    {
+     "say": "What the new cable is good for",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**It helps when a cable between two switches breaks**, because then there is a second way. **It does not help when a switch breaks:** each crane is joined to one switch only.",
+       "src": [
+        "A2.2.1"
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ]
+  },
+  {
+   "q": 2,
+   "form": "Compare",
+   "marks": 6,
+   "page": 4,
+   "from": [
+    "A2.2.1",
+    "A2.2.3"
+   ],
+   "parts": [
+    {
+     "say": "The minutes until every vehicle has the map",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "only the server sends",
+         "a": 30,
+         "u": "min",
+         "t": [
+          {
+           "v": 60,
+           "say": "One copy takes half a minute."
+          },
+          {
+           "v": 120,
+           "say": "One copy takes half a minute, and not two minutes."
+          },
+          {
+           "v": 3,
+           "say": "How many copies does the server send, and how long does each one take?"
+          },
+          {
+           "v": 6,
+           "say": "Here, nobody hands a map on. How many copies does the server send?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A2.2.3"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "everybody sends",
+         "a": 3,
+         "u": "min",
+         "t": [
+          {
+           "v": 6,
+           "say": "You have counted the steps. How long is one step?"
+          },
+          {
+           "v": 30,
+           "say": "Here, more and more vehicles send at the same time."
+          },
+          {
+           "v": 15,
+           "say": "After the first step there are two that can send. How many are there after the next one?"
+          },
+          {
+           "v": 2.5,
+           "say": "After five steps, 31 vehicles have the map."
+          },
+          {
+           "v": 3.5,
+           "say": "After how many steps is the number of vehicles 60 or more? The server is the first giver."
+          },
+          {
+           "v": 60,
+           "say": "In each step, all who have the map send a copy."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A2.2.3"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "60 × ½ = 30. The second way: 1, 3, 7, 15, 31 and then all 60 vehicles have it. That is 6 steps of half a minute."
+    },
+    {
+     "say": "The same way, on one radio channel",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "minutes",
+         "a": 30,
+         "u": "min",
+         "t": [
+          {
+           "v": 3,
+           "say": "How many copies can be on their way at the same time now?"
+          },
+          {
+           "v": 60,
+           "say": "One copy takes half a minute."
+          },
+          {
+           "v": 6,
+           "say": "How many copies can be on their way at the same time now?"
+          },
+          {
+           "v": 0.5,
+           "say": "Each copy is for one vehicle."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A2.2.1",
+        "A2.2.3"
+       ]
+      },
+      {
+       "pt": "**60 copies have to be sent in both ways**, and now they go one after the other. Many givers save time only if their copies can travel at the same moment.",
+       "src": [
+        "A2.2.1",
+        "A2.2.3"
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Two maps in one yard",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Vehicle 40 drives into the lane that is closed.** This is right too: the two meet, and each thinks that it may go.",
+       "src": [
+        "A2.2.3"
+       ]
+      },
+      {
+       "pt": "**A line with a time from which all vehicles use the new map.** One that works: “Map 8, for everybody from 02:30 on.” The time must be late enough for all 60 to have it.",
+       "src": [
+        "A2.2.3"
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ]
+  },
+  {
+   "q": 3,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 4,
+   "from": [
+    "A2.2.1",
+    "A2.2.4"
+   ],
+   "parts": [
+    {
+     "say": "Why no new switch is needed",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Cameras 1, 2 and 3 reach the recorder through the same switch**, so the switch works.",
+       "src": [
+        "A2.2.1"
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The cause, with a proof",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Camera 4 is in another subnet than the recorder**, and there is no router between the two.",
+       "src": [
+        "A2.2.4"
+       ]
+      },
+      {
+       "pt": "**The proof:** a /27 part has 32 addresses, so the parts are .0 to .31 and .32 to .63. Camera 4 (.30) is in the first one, and the recorder (.35) in the second.",
+       "src": [
+        "A2.2.4"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The numbers 30 and 35 are close, but a part ends between them."
+    },
+    {
+     "say": "The smallest address that works",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "203.0.113.",
+         "a": 33,
+         "t": [
+          {
+           "v": 32,
+           "say": "The part begins here. What is the first address of a subnet used for?"
+          },
+          {
+           "v": 31,
+           "say": "Is this number in the same part as the recorder?"
+          },
+          {
+           "v": 36,
+           "say": "This one works. Is there a smaller one?"
+          },
+          {
+           "v": 34,
+           "say": "This one works. Is there a smaller one?"
+          },
+          {
+           "v": 41,
+           "say": "This one works. Is there a smaller one?"
+          },
+          {
+           "v": 1,
+           "say": "In which part is the recorder, and where does that part begin?"
+          },
+          {
+           "v": 29,
+           "say": "Is this number in the same part as the recorder?"
+          },
+          {
+           "v": 35,
+           "say": "The recorder has this address already."
+          },
+          {
+           "v": 63,
+           "say": "You are looking for the smallest one. And what is the last address of a subnet used for?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A2.2.4"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The part begins at .32, but that is the address of the subnet itself, and no device gets it."
+    }
+   ]
+  },
+  {
+   "q": 4,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 5,
+   "from": [
+    "A2.2.1",
+    "A2.2.4"
+   ],
+   "parts": [
+    {
+     "say": "The same swap, on a switch without groups",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**It would change nothing.** In a star, every port leads to the same middle, and the switch finds out which device is at which port.",
+       "src": [
+        "A2.2.1"
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What the swap does here",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Crane 9 is now in the group Canteen.** It gets no more messages from the control room, and no calls to all the cranes.",
+       "src": [
+        "A2.2.4"
+       ]
+      },
+      {
+       "pt": "**The screen is now in the group Cranes.** It hears every call to all the cranes, and it gets no menu.",
+       "src": [
+        "A2.2.4"
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "A repair that works",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Swap the two plugs again. Or set port 10 to Cranes and port 3 to Canteen.** The switch goes by the setting of a port, and it cannot read a sticker.",
+       "src": [
+        "A2.2.4"
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ]
+  },
+  {
+   "q": 5,
+   "form": "Exam style",
+   "marks": 8,
+   "page": 5,
+   "from": [
+    "A2.2.1",
+    "A2.2.4"
+   ],
+   "parts": [
+    {
+     "say": "Room for more devices",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "more devices",
+         "a": 2,
+         "t": [
+          {
+           "v": 4,
+           "say": "Which two addresses of a subnet does no device get?"
+          },
+          {
+           "v": 3,
+           "say": "Which addresses of a subnet does no device get?"
+          },
+          {
+           "v": 14,
+           "say": "How many of these are taken already?"
+          },
+          {
+           "v": 16,
+           "say": "Which addresses does no device get, and how many are taken already?"
+          },
+          {
+           "v": 18,
+           "say": "How many bits does /28 leave for the devices?"
+          },
+          {
+           "v": 20,
+           "say": "How many bits does /28 leave for the devices?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A2.2.4"
+       ]
+      },
+      {
+       "pt": "**The working: the part has room for 14 devices.** /28 leaves 4 bits, so there are 2⁴ = 16 addresses. The first is the address of the subnet, and the last is for calls to all. 14 − 12 = 2.",
+       "src": [
+        "A2.2.4"
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "One network for everybody",
+     "m": 6,
+     "mk": [
+      {
+       "pt": "**A point for the plan.** There are fewer switches and cables to buy, and less to set up and look after.",
+       "src": [
+        "A2.2.1"
+       ]
+      },
+      {
+       "pt": "**Another point for it.** It is simple: every device reaches every other one without a router. Or: no addresses are lost at the ends of many small subnets.",
+       "src": [
+        "A2.2.4"
+       ]
+      },
+      {
+       "pt": "**A point against it.** The guests’ films share the lines with the pictures of the cranes, and a call to all goes to everybody. The pictures come late, and the operators see too little.",
+       "src": [
+        "A2.2.1",
+        "A2.2.4"
+       ]
+      },
+      {
+       "pt": "**Another point against it.** A guest’s phone with a virus reaches the cranes. They move by themselves, so people can get hurt.",
+       "src": [
+        "A2.2.4"
+       ]
+      },
+      {
+       "pt": "**A third point against it.** One fault stops the guests, the office and the cranes at the same time. Or: when the addresses run out, a new crane gets none.",
+       "src": [
+        "A2.2.1"
+       ]
+      },
+      {
+       "pt": "**A judgement that follows from your points.** One that works: share the switches, but not the network. With a VLAN and a subnet for each group, the port saves almost as much, and the cranes stay apart.",
+       "src": [
+        "A2.2.1",
+        "A2.2.4"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "“It is cheaper” or “it is not safe” alone earns nothing: say why, and what it means for this port."
+    }
+   ]
+  },
+  {
+   "q": 6,
+   "form": "Trace",
+   "marks": 4,
+   "page": 5,
+   "from": [
+    "A2.2.2"
+   ],
+   "parts": [
+    {
+     "say": "The questions that come in, and those that go out",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "from the vehicles",
+         "a": 180,
+         "t": [
+          {
+           "v": 60,
+           "say": "How many names does each vehicle ask for?"
+          },
+          {
+           "v": 3,
+           "say": "That is one vehicle. How many vehicles ask?"
+          },
+          {
+           "v": 540,
+           "say": "Count what the vehicles ask the server, and not what the server asks."
+          },
+          {
+           "v": 20,
+           "say": "Each vehicle asks for every name."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A2.2.2"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "to other servers",
+         "a": 6,
+         "t": [
+          {
+           "v": 9,
+           "say": "After the first name, a part of the way is in the cache already."
+          },
+          {
+           "v": 3,
+           "say": "Write down each server that is asked for the first name. Then go on with the second name."
+          },
+          {
+           "v": 540,
+           "say": "The cache keeps every answer. Which questions are asked once only?"
+          },
+          {
+           "v": 180,
+           "say": "The cache keeps every answer. Which questions are asked once only?"
+          },
+          {
+           "v": 5,
+           "say": "Write down each server that is asked, name by name."
+          },
+          {
+           "v": 7,
+           "say": "Write down each server that is asked, name by name. Which answers are in the cache already?"
+          },
+          {
+           "v": 4,
+           "say": "The names end in the same way, but not in the same zone."
+          },
+          {
+           "v": 2,
+           "say": "Who knows the address of each name? And who knows where that server is?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A2.2.2"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "60 × 3 = 180. Outside, the first name takes three questions (the root, .example, heron.example), the second one two (.example, gull.example) and the third one (gull.example). Then all the answers are in the cache."
+    },
+    {
+     "say": "The vehicles that get no answer",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "vehicles",
+         "a": 12,
+         "t": [
+          {
+           "v": 60,
+           "say": "Most vehicles still have their answers. Which ones ask in these two minutes?"
+          },
+          {
+           "v": 36,
+           "say": "Count the vehicles, and not the questions."
+          },
+          {
+           "v": 2,
+           "say": "One vehicle asks every ten seconds."
+          },
+          {
+           "v": 13,
+           "say": "How many times do ten seconds fit into two minutes?"
+          },
+          {
+           "v": 120,
+           "say": "That is the number of seconds."
+          },
+          {
+           "v": 6,
+           "say": "How many seconds are two minutes?"
+          },
+          {
+           "v": 0,
+           "say": "Every ten seconds, the answers of one vehicle are ten minutes old."
+          },
+          {
+           "v": 20,
+           "say": "How many seconds are two minutes?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A2.2.2"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Two minutes are 120 seconds, and 120 ÷ 10 = 12. The other 48 vehicles still have their answers."
+    },
+    {
+     "say": "Answers that are kept for a day",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Good:** hardly any vehicle notices when the server is off, and the server has less to do. **Bad:** when a name gets a new address, some vehicles use the old one for up to a day.",
+       "src": [
+        "A2.2.2"
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 7,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 5,
+   "from": [
+    "A2.2.1",
+    "A2.2.2"
+   ],
+   "parts": [
+    {
+     "say": "The machines that can stop a part of the work",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "machines",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Before the move there was one. Which jobs stop now when the new machine breaks?"
+          },
+          {
+           "v": 0,
+           "say": "How many machines can do the DNS job after the move?"
+          },
+          {
+           "v": 4,
+           "say": "Count the machines, and not the jobs."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A2.2.1",
+        "A2.2.2"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Each job still runs on one machine only. Before the move there was one machine like that, and now there are two."
+    },
+    {
+     "say": "A better job for the second machine",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The same jobs once more**, so that it can go on when the first machine breaks. This is called redundancy.",
+       "src": [
+        "A2.2.1",
+        "A2.2.2"
+       ]
+      },
+      {
+       "pt": "**DNS and DHCP first.** Without names, nobody finds the files or the web page. Without an address, no device gets into the network.",
+       "src": [
+        "A2.2.2"
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "What must be different",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The addresses that they lend.** No address may be on both lists, or else two devices get the same one.",
+       "src": [
+        "A2.2.2"
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "hl": true
+  }
+ ]
+}

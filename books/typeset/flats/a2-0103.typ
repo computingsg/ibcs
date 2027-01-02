@@ -252,7 +252,7 @@ Write three lines for the helpers’ books, as in question 6. A friend names the
   })
 
 #v(1fr)
-#next-door-line[Next door: did the card arrive?]
+#next-door-line[Did the card arrive?]
 ]
 
 #let key = keyplan(

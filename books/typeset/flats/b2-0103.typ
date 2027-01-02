@@ -304,7 +304,7 @@ Turn the dial of question 3: write a file of four lines, with one line that the 
 - In an answer, say what the handler does for the user, not only that it handles the error.
 
 #v(1fr)
-#next-door-line[Next door: no error, and a wrong answer.]
+#next-door-line[No error, and a wrong answer.]
 ]
 
 #let key = keyplan(

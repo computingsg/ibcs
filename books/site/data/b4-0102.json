@@ -1,0 +1,3026 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B4.1.2",
+ "door": "B4-0102",
+ "block": "B4",
+ "floor": 1,
+ "flat": 2,
+ "title": "Evaluating linked lists",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  8,
+  13
+ ],
+ "goals": [
+  "count what a change costs, in a linked list and in an array",
+  "say why it takes steps to find an item in a linked list",
+  "predict how many bytes each of the two needs",
+  "choose one of them for a real job, and defend the choice"
+ ],
+ "can": [
+  "count the cost of a change",
+  "say why finding is slow",
+  "predict the bytes",
+  "choose, and defend it"
+ ],
+ "marks": {
+  "stairs": 49,
+  "doors": 6,
+  "letters": 2,
+  "flat": 57
+ },
+ "next": "B4.1.3",
+ "agak": [
+  {
+   "say": "Somebody in the middle goes home: less trouble in",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "way 1",
+        "way 2"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "In way 2 nobody moves, and one memory changes. Somebody must first be found, though."
+  },
+  {
+   "say": "Who is seventh in the queue: you know sooner in",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "way 1",
+        "way 2"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "In way 1 it is the person on chair 7. In way 2 you ask along from the first one."
+  },
+  {
+   "say": "A program keeps 1,000 small numbers: fewer bytes in",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "way 1",
+        "way 2"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "In way 2 every number needs a reference beside it."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The cap, at place 2, goes home",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "way 1: people who move",
+       "a": 3,
+       "t": [
+        {
+         "v": 4,
+         "say": "The one who leaves does not go on waiting, so that person has not changed chairs."
+        },
+        {
+         "v": 2,
+         "say": "That is the number of the worked example. Who sits behind place 2 here?"
+        },
+        {
+         "v": 1,
+         "say": "Everybody behind place 2 moves up. Who sits there?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "way 2: people who are asked",
+       "a": 1,
+       "t": [
+        {
+         "v": 2,
+         "say": "Is the one who leaves asked, or named in an answer? Look at the girl with the ball in the worked example."
+        },
+        {
+         "v": 0,
+         "say": "The barber points to place 1 only. Is the cap there?"
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "the person with a new memory",
+       "o": [
+        "bag",
+        "cap",
+        "ball",
+        "fan",
+        "flute"
+       ],
+       "a": [
+        0
+       ],
+       "t": [
+        {
+         "v": 1,
+         "say": "The cap has gone home. Who used to remember him?"
+        },
+        {
+         "v": 2,
+         "say": "Nothing changes for the ball: she still remembers the fan. Who used to remember the cap?"
+        },
+        {
+         "v": 3,
+         "say": "Who used to remember the cap?"
+        },
+        {
+         "v": 4,
+         "say": "Who used to remember the cap?"
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "now remembers",
+       "o": [
+        "bag",
+        "cap",
+        "ball",
+        "fan",
+        "flute"
+       ],
+       "a": [
+        2
+       ],
+       "t": [
+        {
+         "v": 1,
+         "say": "The cap has gone home. Who came after him?"
+        },
+        {
+         "v": 0,
+         "say": "Nobody remembers himself. Who came after the cap?"
+        },
+        {
+         "v": 3,
+         "say": "That leaves somebody out. Who came after the cap?"
+        },
+        {
+         "v": 4,
+         "say": "That leaves somebody out. Who came after the cap?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The ball, the fan and the flute move. The bag is asked, and its answer is the cap."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 9,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The bag leaves for his haircut",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "in this order: barber, bag, cap, ball, fan, flute, stick",
+         "a": [
+          "cap",
+          "x",
+          "ball",
+          "fan",
+          "nobody",
+          "x",
+          "x"
+         ],
+         "or": [
+          [
+           "cap",
+           "x",
+           "ball",
+           "fan",
+           "none",
+           "x",
+           "x"
+          ],
+          [
+           "cap",
+           "x",
+           "ball",
+           "fan",
+           "null",
+           "x",
+           "x"
+          ],
+          [
+           "cap",
+           "-",
+           "ball",
+           "fan",
+           "nobody",
+           "-",
+           "-"
+          ],
+          [
+           "cap",
+           "-",
+           "ball",
+           "fan",
+           "none",
+           "-",
+           "-"
+          ],
+          [
+           "cap",
+           "-",
+           "ball",
+           "fan",
+           "null",
+           "-",
+           "-"
+          ]
+         ],
+         "d": "cap x ball fan nobody x x",
+         "t": [
+          {
+           "v": [
+            "bag",
+            "cap",
+            "ball",
+            "fan",
+            "nobody",
+            "x",
+            "x"
+           ],
+           "say": "Nothing has changed in your row. Who has left, and who pointed to him?"
+          },
+          {
+           "v": [
+            "bag",
+            "x",
+            "ball",
+            "fan",
+            "nobody",
+            "x",
+            "x"
+           ],
+           "say": "The bag has left. Whom does the barber call next?"
+          },
+          {
+           "v": [
+            "cap",
+            "cap",
+            "ball",
+            "fan",
+            "nobody",
+            "x",
+            "x"
+           ],
+           "say": "Somebody in your row is no longer in the queue. What does the page ask you to write there?"
+          },
+          {
+           "v": [
+            "cap",
+            "nobody",
+            "ball",
+            "fan",
+            "nobody",
+            "x",
+            "x"
+           ],
+           "say": "Somebody in your row is no longer in the queue. What does the page ask you to write there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The flute joins at the end",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "in this order: barber, bag, cap, ball, fan, flute, stick",
+         "a": [
+          "cap",
+          "x",
+          "ball",
+          "fan",
+          "flute",
+          "nobody",
+          "x"
+         ],
+         "or": [
+          [
+           "cap",
+           "x",
+           "ball",
+           "fan",
+           "flute",
+           "none",
+           "x"
+          ],
+          [
+           "cap",
+           "x",
+           "ball",
+           "fan",
+           "flute",
+           "null",
+           "x"
+          ],
+          [
+           "cap",
+           "-",
+           "ball",
+           "fan",
+           "flute",
+           "nobody",
+           "-"
+          ],
+          [
+           "cap",
+           "-",
+           "ball",
+           "fan",
+           "flute",
+           "none",
+           "-"
+          ],
+          [
+           "cap",
+           "-",
+           "ball",
+           "fan",
+           "flute",
+           "null",
+           "-"
+          ]
+         ],
+         "d": "cap x ball fan flute nobody x",
+         "t": [
+          {
+           "v": [
+            "cap",
+            "x",
+            "ball",
+            "fan",
+            "flute",
+            "x",
+            "x"
+           ],
+           "say": "The flute waits in the queue now, so x does not fit. What does the last one remember?"
+          },
+          {
+           "v": [
+            "cap",
+            "x",
+            "ball",
+            "fan",
+            "flute",
+            "flute",
+            "x"
+           ],
+           "say": "Does anybody come after the last one?"
+          },
+          {
+           "v": [
+            "cap",
+            "x",
+            "ball",
+            "fan",
+            "flute",
+            "cap",
+            "x"
+           ],
+           "say": "Does anybody come after the last one?"
+          },
+          {
+           "v": [
+            "cap",
+            "x",
+            "ball",
+            "fan",
+            "nobody",
+            "nobody",
+            "x"
+           ],
+           "say": "Nobody in your row leads to the flute. Who stands just before the newcomer?"
+          },
+          {
+           "v": [
+            "flute",
+            "x",
+            "ball",
+            "fan",
+            "nobody",
+            "cap",
+            "x"
+           ],
+           "say": "That lets the flute in at the front. Where does the flute join?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The ball goes home",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "in this order: barber, bag, cap, ball, fan, flute, stick",
+         "a": [
+          "cap",
+          "x",
+          "fan",
+          "x",
+          "flute",
+          "nobody",
+          "x"
+         ],
+         "or": [
+          [
+           "cap",
+           "x",
+           "fan",
+           "x",
+           "flute",
+           "none",
+           "x"
+          ],
+          [
+           "cap",
+           "x",
+           "fan",
+           "x",
+           "flute",
+           "null",
+           "x"
+          ],
+          [
+           "cap",
+           "-",
+           "fan",
+           "-",
+           "flute",
+           "nobody",
+           "-"
+          ],
+          [
+           "cap",
+           "-",
+           "fan",
+           "-",
+           "flute",
+           "none",
+           "-"
+          ],
+          [
+           "cap",
+           "-",
+           "fan",
+           "-",
+           "flute",
+           "null",
+           "-"
+          ]
+         ],
+         "d": "cap x fan x flute nobody x",
+         "t": [
+          {
+           "v": [
+            "cap",
+            "x",
+            "ball",
+            "x",
+            "flute",
+            "nobody",
+            "x"
+           ],
+           "say": "The ball has left. Who pointed to her, and whom does that person need now?"
+          },
+          {
+           "v": [
+            "cap",
+            "x",
+            "fan",
+            "fan",
+            "flute",
+            "nobody",
+            "x"
+           ],
+           "say": "Somebody in your row is no longer in the queue. What does the page ask you to write there?"
+          },
+          {
+           "v": [
+            "cap",
+            "x",
+            "flute",
+            "x",
+            "flute",
+            "nobody",
+            "x"
+           ],
+           "say": "That leaves somebody out. Who came after the ball?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The stick joins at place 2",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "in this order: barber, bag, cap, ball, fan, flute, stick",
+         "a": [
+          "cap",
+          "x",
+          "stick",
+          "x",
+          "flute",
+          "nobody",
+          "fan"
+         ],
+         "or": [
+          [
+           "cap",
+           "x",
+           "stick",
+           "x",
+           "flute",
+           "none",
+           "fan"
+          ],
+          [
+           "cap",
+           "x",
+           "stick",
+           "x",
+           "flute",
+           "null",
+           "fan"
+          ],
+          [
+           "cap",
+           "-",
+           "stick",
+           "-",
+           "flute",
+           "nobody",
+           "fan"
+          ],
+          [
+           "cap",
+           "-",
+           "stick",
+           "-",
+           "flute",
+           "none",
+           "fan"
+          ],
+          [
+           "cap",
+           "-",
+           "stick",
+           "-",
+           "flute",
+           "null",
+           "fan"
+          ]
+         ],
+         "d": "cap x stick x flute nobody fan",
+         "t": [
+          {
+           "v": [
+            "cap",
+            "x",
+            "stick",
+            "x",
+            "flute",
+            "nobody",
+            "cap"
+           ],
+           "say": "Each one remembers who comes next, and not who came before. Who stands behind the stick?"
+          },
+          {
+           "v": [
+            "stick",
+            "x",
+            "fan",
+            "x",
+            "flute",
+            "nobody",
+            "cap"
+           ],
+           "say": "That puts the stick at place 1. Count the places from the barber."
+          },
+          {
+           "v": [
+            "cap",
+            "x",
+            "fan",
+            "x",
+            "stick",
+            "nobody",
+            "flute"
+           ],
+           "say": "That puts the stick at place 3. Count the places from the barber."
+          },
+          {
+           "v": [
+            "cap",
+            "x",
+            "stick",
+            "x",
+            "flute",
+            "nobody",
+            "nobody"
+           ],
+           "say": "A walk through your row ends at the stick. Who still waits?"
+          },
+          {
+           "v": [
+            "cap",
+            "x",
+            "fan",
+            "x",
+            "flute",
+            "nobody",
+            "fan"
+           ],
+           "say": "The stick knows who comes next. Who leads to the stick?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "Row (a): the barber now remembers the cap. Row (b): the fan remembers the flute, and the flute nobody. Row (c): the cap remembers the fan. Row (d): the cap remembers the stick, and the stick the fan."
+    }
+   ],
+   "tag": "the event",
+   "keeps": "one queue, kept in way 2"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 9,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The bag leaves for his haircut",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "way 1: moved",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "The one who leaves does not go on waiting, so that person has not changed chairs."
+          },
+          {
+           "v": 0,
+           "say": "The first chair is empty now. Who changes chairs in way 1?"
+          },
+          {
+           "v": 1,
+           "say": "Everybody behind the bag moves up. Who sits there?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "way 2: asked",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "The barber points to the first one. Does anybody have to be asked to find the bag?"
+          },
+          {
+           "v": 4,
+           "say": "How far is the bag from the barber?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "way 2: changed",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Who pointed to the bag? Look at your row in question 1."
+          },
+          {
+           "v": 2,
+           "say": "Compare your row of question 1 with the row before it. The memory of somebody who has left does not count."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The flute joins at the end",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "way 1: moved",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "The newcomer has no old chair to change. Who else gets another chair?"
+          },
+          {
+           "v": 4,
+           "say": "The newcomer takes the next chair. Does anybody have to make room?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "way 2: asked",
+         "a": 3,
+         "t": [
+          {
+           "v": 0,
+           "say": "In way 2 the barber knows who is first. Who knows who is last? Read the line under the table of counts."
+          },
+          {
+           "v": 4,
+           "say": "The bag has left. Who waits at this moment?"
+          },
+          {
+           "v": 2,
+           "say": "You ask until the answer is \"nobody\". Does the second person say that?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "way 2: changed",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "The flute arrives with \"nobody\" in memory. Is that different afterwards?"
+          },
+          {
+           "v": 0,
+           "say": "Compare your row of question 1 with the row before it."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The ball goes home",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "way 1: moved",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "The one who leaves does not go on waiting, so that person has not changed chairs."
+          },
+          {
+           "v": 1,
+           "say": "Everybody behind the ball moves up. Who sits there now?"
+          },
+          {
+           "v": 0,
+           "say": "Is the ball the last one in the queue?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "way 2: asked",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "The bag has left. Who stands before the ball now?"
+          },
+          {
+           "v": 0,
+           "say": "The barber points to the first one only. Is that the ball?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "way 2: changed",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "The ball has left, so her memory does not count."
+          },
+          {
+           "v": 0,
+           "say": "Who pointed to the ball?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The stick joins at place 2",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "way 1: moved",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "The newcomer has no old chair to change. Who else gets another chair?"
+          },
+          {
+           "v": 0,
+           "say": "In way 1 the newcomer needs the chair at place 2. Is it free?"
+          },
+          {
+           "v": 1,
+           "say": "Is there only one person from place 2 on?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "way 2: asked",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "The barber points to place 1 only. Who knows the one at place 2?"
+          },
+          {
+           "v": 2,
+           "say": "You ask until the answer is the one now at place 2. Who gives that answer?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "way 2: changed",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "The stick arrives with \"nobody\" in memory. Is that still so afterwards?"
+          },
+          {
+           "v": 3,
+           "say": "Compare your row of question 1 with the row before it."
+          },
+          {
+           "v": 0,
+           "say": "Compare your row of question 1 with the row before it."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "Row (b): the cap, the ball and the fan are asked, and the fan says \"nobody\". Only the fan has a new memory, because the flute arrives remembering nobody. Row (d): the cap is asked. The fan and the flute make room. The cap and the stick have new memories."
+    }
+   ],
+   "tag": "the way the queue is kept",
+   "keeps": "the four events"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 10,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The two arrows after these two lines",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the arrow of the cap leads to",
+         "o": [
+          "bag",
+          "cap",
+          "ball",
+          "fan",
+          "flute",
+          "stick",
+          "nobody"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "Line 1 gives the cap a new `next`. Who is `guest`?"
+          },
+          {
+           "v": 6,
+           "say": "Line 1 gives the cap a new `next`. Who is `guest`?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the arrow of the stick leads to",
+         "o": [
+          "bag",
+          "cap",
+          "ball",
+          "fan",
+          "flute",
+          "stick",
+          "nobody"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "That is what the shop wants. But line 2 reads `before.next` after line 1 has changed it."
+          },
+          {
+           "v": 1,
+           "say": "Line 2 reads `before.next`. What did line 1 put there?"
+          },
+          {
+           "v": 6,
+           "say": "Line 2 gives the stick a `next`. What did line 1 put into `before.next`?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "After line 1 the next of the cap is the stick. Line 2 then copies the next of the cap, which is the stick, into the stick."
+    },
+    {
+     "say": "A walk from the head",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "after bag and cap it prints",
+         "o": [
+          "stick, and no more",
+          "stick, again and again",
+          "stick, then fan and flute",
+          "fan, then flute"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "From the stick, follow its arrow. Where does it lead?"
+          },
+          {
+           "v": 2,
+           "say": "From the stick, follow its arrow in your picture. Does it lead to the fan?"
+          },
+          {
+           "v": 3,
+           "say": "Follow the arrow of the cap in your picture first."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "it ends",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A walk ends when `next` leads to nobody. Does that ever happen here?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The people who wait and cannot be reached",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "their names",
+         "a": [
+          "fan",
+          "flute"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "fan"
+           ],
+           "say": "Somebody else is lost as well. Who came after the fan?"
+          },
+          {
+           "v": [
+            "flute"
+           ],
+           "say": "Nobody reaches the flute. Does anybody reach the one before?"
+          },
+          {
+           "v": [
+            "fan",
+            "and",
+            "flute"
+           ],
+           "say": "Type the names only, with a space between them."
+          },
+          {
+           "v": [
+            "stick"
+           ],
+           "say": "The walk does reach the stick."
+          },
+          {
+           "v": [
+            "stick",
+            "fan",
+            "flute"
+           ],
+           "say": "The walk does reach the stick."
+          },
+          {
+           "v": [
+            "fan",
+            "flute",
+            "nobody"
+           ],
+           "say": "Nobody is not a person. Type the names only, with a space between them."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The two lines, mended",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "line 1",
+         "a": [
+          "guest.next=before.next",
+          "guest.next=before.next;"
+         ],
+         "d": "guest.next = before.next",
+         "code": true,
+         "t": [
+          {
+           "v": "before.next=guest",
+           "say": "After this line, who still remembers the people behind the cap?"
+          },
+          {
+           "v": "before.next=guest;",
+           "say": "After this line, who still remembers the people behind the cap?"
+          },
+          {
+           "v": "guest.next=before",
+           "say": "Who stands behind the stick: the cap, or the one who came after the cap?"
+          }
+         ],
+         "in": "pj",
+         "prog": "mend"
+        },
+        {
+         "k": "text",
+         "l": "line 2",
+         "a": [
+          "before.next=guest",
+          "before.next=guest;"
+         ],
+         "d": "before.next = guest",
+         "code": true,
+         "t": [
+          {
+           "v": "guest.next=before.next",
+           "say": "The gecko left this line in second place, and two people were lost."
+          },
+          {
+           "v": "guest.next=before.next;",
+           "say": "The gecko left this line in second place, and two people were lost."
+          },
+          {
+           "v": "before=guest",
+           "say": "That changes a name, and no memory of a person."
+          }
+         ],
+         "in": "pj",
+         "prog": "mend"
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "The stick first learns who comes after the cap. Only then does the cap forget that person."
+    }
+   ],
+   "tag": "two lines of code",
+   "keeps": "the queue and the newcomer",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 4,
+   "page": 10,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The one at place 2 of 10 goes home",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "way 1: moved",
+         "a": 8,
+         "t": [
+          {
+           "v": 9,
+           "say": "The one who leaves does not go on waiting, so that person has not changed chairs."
+          },
+          {
+           "v": 1,
+           "say": "Those before the empty chair stay where they are. Who has to move?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "way 2: asked",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Is the one who leaves asked, or named in an answer? Look at the girl with the ball in the worked example."
+          },
+          {
+           "v": 8,
+           "say": "Ask along from the first one. Who stands before the one who leaves?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The one at place 5 of 10 goes home",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "way 1: moved",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "The one who leaves does not go on waiting, so that person has not changed chairs."
+          },
+          {
+           "v": 4,
+           "say": "Those before the empty chair stay where they are. Who has to move?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "way 2: asked",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "Is the one who leaves asked, or named in an answer? Look at the girl with the ball in the worked example."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The one at place 9 of 10 goes home",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "way 1: moved",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "The one who leaves does not go on waiting, so that person has not changed chairs."
+          },
+          {
+           "v": 8,
+           "say": "Those before the empty chair stay where they are. Who has to move?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "way 2: asked",
+         "a": 8,
+         "t": [
+          {
+           "v": 9,
+           "say": "Is the one who leaves asked, or named in an answer? Look at the girl with the ball in the worked example."
+          },
+          {
+           "v": 1,
+           "say": "Ask along from the first one. Who stands before the one who leaves?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Near the front way 2 has little to do, and near the end way 1 has. So \"a linked list is faster\" says nothing until you say where."
+    },
+    {
+     "say": "n people wait, and the one at place k goes home",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "moved",
+         "a": [
+          "n-k",
+          "(n-k)",
+          "-k+n"
+         ],
+         "d": "n − k",
+         "t": [
+          {
+           "v": "n-k+1",
+           "say": "Try your formula with row (a). Does it give the number of that row?"
+          },
+          {
+           "v": "n-k-1",
+           "say": "Try your formula with row (a). Does it give the number of that row?"
+          },
+          {
+           "v": "n-1",
+           "say": "Try your formula with row (a). Does it give the number of that row?"
+          },
+          {
+           "v": "k-1",
+           "say": "That counts the people before the one who leaves."
+          },
+          {
+           "v": "n",
+           "say": "Try your formula with row (a). Does it give the number of that row?"
+          },
+          {
+           "v": "k",
+           "say": "Try your formula with row (a). Does it give the number of that row?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "asked",
+         "a": [
+          "k-1",
+          "(k-1)",
+          "-1+k"
+         ],
+         "d": "k − 1",
+         "t": [
+          {
+           "v": "k",
+           "say": "Try your formula with row (a). Does it give the number of that row?"
+          },
+          {
+           "v": "k+1",
+           "say": "Try your formula with row (a). Does it give the number of that row?"
+          },
+          {
+           "v": "n-k",
+           "say": "That counts the people behind the one who leaves."
+          },
+          {
+           "v": "k-2",
+           "say": "Try your formula with row (a). Does it give the number of that row?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "the place",
+   "keeps": "ten people, and one leaves"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 10,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "A newcomer joins at the end",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "asked, without the new memory",
+         "a": 10,
+         "t": [
+          {
+           "v": 9,
+           "say": "You ask until the answer is \"nobody\". Who gives that answer?"
+          },
+          {
+           "v": 11,
+           "say": "The newcomer is not asked. Who waits already?"
+          },
+          {
+           "v": 0,
+           "say": "In this column the barber knows only who is first."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "asked, with the new memory",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "The barber says who is last. Does anybody in the queue have to be asked?"
+          },
+          {
+           "v": 10,
+           "say": "What does the barber remember now, as well as the first one?"
+          },
+          {
+           "v": 9,
+           "say": "What does the barber remember now, as well as the first one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "You want to know who is at place 6",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "asked, without the new memory",
+         "a": 5,
+         "t": [
+          {
+           "v": 6,
+           "say": "Is the one at place 6 asked, or named in an answer?"
+          },
+          {
+           "v": 4,
+           "say": "Who names the one at place 6?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "asked, with the new memory",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "Can the last one say who comes before? Look at what each person remembers."
+          },
+          {
+           "v": 0,
+           "say": "The barber knows the first one and the last one. Is the one at place 6 one of them?"
+          },
+          {
+           "v": 6,
+           "say": "Is the one at place 6 asked, or named in an answer?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The one at place 10 goes home",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "asked, without the new memory",
+         "a": 9,
+         "t": [
+          {
+           "v": 8,
+           "say": "In the worked example the asking stops when the answer is the one who leaves. Who gives that answer here?"
+          },
+          {
+           "v": 10,
+           "say": "Is the one who leaves asked, or named in an answer?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "asked, with the new memory",
+         "a": 9,
+         "t": [
+          {
+           "v": 0,
+           "say": "The last one is known at once. But whose memory has to change, and how is that person found?"
+          },
+          {
+           "v": 1,
+           "say": "The last one is known at once. But whose memory has to change, and how is that person found?"
+          },
+          {
+           "v": 8,
+           "say": "In the worked example the asking stops when the answer is the one who leaves. Who gives that answer here?"
+          },
+          {
+           "v": 10,
+           "say": "Is the one who leaves asked, or named in an answer?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Your two numbers in row (c), explained",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The reason:** the one at place 9 has to remember nobody from now on, and only asking along from the first one finds that person. The last one does not know who comes before."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "one more reference",
+   "keeps": "ten people and the counting"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 10,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The places of looks 2, 3 and 4",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "three places",
+         "a": [
+          "12",
+          "14",
+          "15"
+         ],
+         "t": [
+          {
+           "v": [
+            "11",
+            "13",
+            "14"
+           ],
+           "say": "Those are numbers of steps. At which places does the program look?"
+          },
+          {
+           "v": [
+            "12",
+            "13",
+            "14"
+           ],
+           "say": "After place 12, which places are left? Take the middle one of them."
+          },
+          {
+           "v": [
+            "11",
+            "13",
+            "15"
+           ],
+           "say": "After place 8, the places 9 to 15 are left. Which one is in the middle?"
+          },
+          {
+           "v": [
+            "12",
+            "14"
+           ],
+           "say": "There are four looks, and the first is given."
+          },
+          {
+           "v": [
+            "8",
+            "12",
+            "14",
+            "15"
+           ],
+           "say": "Leave out look 1: it is given."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The steps to get to them",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "three numbers of steps",
+         "a": [
+          "11",
+          "13",
+          "14"
+         ],
+         "t": [
+          {
+           "v": [
+            "12",
+            "14",
+            "15"
+           ],
+           "say": "Compare with look 1: place 8, and 7 steps."
+          },
+          {
+           "v": [
+            "4",
+            "2",
+            "1"
+           ],
+           "say": "Each look starts at the head again, and not at the place of the look before."
+          },
+          {
+           "v": [
+            "7",
+            "11",
+            "13",
+            "14"
+           ],
+           "say": "Leave out look 1: it is given."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "All the steps, and those of one plain walk",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "steps in all four looks",
+         "a": 45,
+         "t": [
+          {
+           "v": 38,
+           "say": "Count the steps of look 1 as well."
+          },
+          {
+           "v": 49,
+           "say": "That is the sum of the places. Add up the steps."
+          },
+          {
+           "v": 4,
+           "say": "That is the number of looks. How many steps do they take?"
+          },
+          {
+           "v": 14,
+           "say": "Every look takes steps of its own. Add them all up."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "steps of one plain walk to place 15",
+         "a": 14,
+         "t": [
+          {
+           "v": 15,
+           "say": "Compare with look 1: place 8, and 7 steps."
+          },
+          {
+           "v": 45,
+           "say": "A plain walk goes along the list once."
+          },
+          {
+           "v": 16,
+           "say": "Compare with look 1: place 8, and 7 steps."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "What a binary search saves in a linked list, and what it does not save",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**It saves** looks: 4 in place of up to 15. **It does not save** the steps to the place of each look, because a linked list has no jump to the middle."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "the way of searching",
+   "keeps": "a linked list in order"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 11,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "One item takes 4 bytes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the array",
+         "a": 4000,
+         "u": "bytes",
+         "t": [
+          {
+           "v": 12000,
+           "say": "Does a place of an array hold a reference? Read the text above the table."
+          },
+          {
+           "v": 4,
+           "say": "That is one place. How many are there?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the linked list",
+         "a": 12000,
+         "u": "bytes",
+         "t": [
+          {
+           "v": 4000,
+           "say": "A node holds its item and one more thing. Count both."
+          },
+          {
+           "v": 8000,
+           "say": "Those are the references alone. What else does a node hold?"
+          },
+          {
+           "v": 12,
+           "say": "That is one node. How many are there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "One item takes 400 bytes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the array",
+         "a": 400000,
+         "u": "bytes",
+         "t": [
+          {
+           "v": 408000,
+           "say": "Does a place of an array hold a reference? Read the text above the table."
+          },
+          {
+           "v": 400,
+           "say": "That is one place. How many are there?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the linked list",
+         "a": 408000,
+         "u": "bytes",
+         "t": [
+          {
+           "v": 400000,
+           "say": "A node holds its item and one more thing. Count both."
+          },
+          {
+           "v": 8000,
+           "say": "Those are the references alone. What else does a node hold?"
+          },
+          {
+           "v": 408,
+           "say": "That is one node. How many are there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "An array with 2,000 places, and 1,000 of them empty",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the array",
+         "a": 800000,
+         "u": "bytes",
+         "t": [
+          {
+           "v": 400000,
+           "say": "The text above the table says what an empty place takes."
+          },
+          {
+           "v": 408000,
+           "say": "That is the other way of keeping the items."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "fewer bytes",
+         "o": [
+          "array",
+          "linked list"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Compare your number with the linked list of row (b)."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "With small items the references weigh more than the items. With big items they hardly count, and empty places do."
+    }
+   ],
+   "tag": "the size of an item",
+   "keeps": "1,000 items"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Translate",
+   "marks": 5,
+   "page": 11,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The arrows of the photo that starts at block 5, as a row of blocks",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the blocks, from the first to the last",
+         "a": [
+          "5",
+          "3",
+          "9",
+          "11",
+          "6"
+         ],
+         "t": [
+          {
+           "v": [
+            "3",
+            "9",
+            "11",
+            "6"
+           ],
+           "say": "With which block does the photo start?"
+          },
+          {
+           "v": [
+            "5",
+            "3",
+            "9",
+            "11"
+           ],
+           "say": "What does the entry of your last block say?"
+          },
+          {
+           "v": [
+            "2",
+            "7",
+            "4"
+           ],
+           "say": "Those blocks belong to another photo. Start at block 5."
+          },
+          {
+           "v": [
+            "5",
+            "6",
+            "7",
+            "8"
+           ],
+           "say": "The next block is not always the one beside this one. What does the entry of block 5 say?"
+          },
+          {
+           "v": [
+            "5",
+            "3",
+            "9",
+            "11",
+            "6",
+            "5"
+           ],
+           "say": "What does the entry of block 6 say?"
+          },
+          {
+           "v": [
+            "5",
+            "3",
+            "9"
+           ],
+           "say": "What does the entry of block 9 say?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Entries read to find its fourth block",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "entries",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Does the camera need the entry of the fourth block itself?"
+          },
+          {
+           "v": 1,
+           "say": "Is there a jump to the fourth block?"
+          },
+          {
+           "v": 11,
+           "say": "That is the number of the block. How many entries lead to it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Entries read to find the 401st block of 801",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "entries",
+         "a": 400,
+         "t": [
+          {
+           "v": 401,
+           "say": "How was it with the fourth block in (b)?"
+          },
+          {
+           "v": 1,
+           "say": "Is there a jump to the 401st block?"
+          },
+          {
+           "v": 801,
+           "say": "The camera stops when it knows the block that it looks for."
+          },
+          {
+           "v": 800,
+           "say": "The camera stops when it knows the block that it looks for."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "What the 3 in the entry of block 5 says",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The 3 says** that after block 5 comes block 3. It says nothing about the place of block 5 in the photo."
+      }
+     ],
+     "p": "d"
+    },
+    {
+     "say": "A photo whose blocks lie side by side, from block 20 on",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "its 401st block",
+         "a": 420,
+         "t": [
+          {
+           "v": 421,
+           "say": "Block 20 is the first one. Which block is the second?"
+          },
+          {
+           "v": 401,
+           "say": "The photo does not start at block 1."
+          },
+          {
+           "v": 400,
+           "say": "The photo does not start at block 0."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "entries that the camera reads",
+         "a": 0,
+         "t": [
+          {
+           "v": 400,
+           "say": "The blocks lie side by side, in order. Does the camera need the table to find the next one?"
+          },
+          {
+           "v": 1,
+           "say": "The camera knows the first block, and that the others lie beside it. Does it need the table?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "e",
+     "why": "When the blocks lie side by side, the camera can work out the place, as with an array."
+    }
+   ],
+   "tag": "the form",
+   "keeps": "each one names the next"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Compare",
+   "marks": 5,
+   "page": 11,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "A quiz picks a question by its number, again and again",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the better one",
+         "o": [
+          "array",
+          "linked"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What does the quiz do with its list, again and again? Find that in the table."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the row that decides",
+         "o": [
+          "X",
+          "Y",
+          "Z"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Does the quiz put questions in, or take them out?"
+          },
+          {
+           "v": 2,
+           "say": "Does the quiz put questions in?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The quiz jumps to an index each time.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "New notices go in at the front, and all are read in order",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the better one",
+         "o": [
+          "array",
+          "linked"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What do the other notices do in an array each time a new one goes in?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the row that decides",
+         "o": [
+          "X",
+          "Y",
+          "Z"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Reading all in order needs no index. Where does each new notice go?"
+          },
+          {
+           "v": 2,
+           "say": "Do the new notices go in at the end?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Nothing else moves at the front, and reading in order needs no jump.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "A binary search looks for one name",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the better one",
+         "o": [
+          "array",
+          "linked"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The names stand in order. But where does each look of a binary search go?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the row that decides",
+         "o": [
+          "X",
+          "Y",
+          "Z"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Does a search put names in, or take them out?"
+          },
+          {
+           "v": 2,
+           "say": "Does a search put names in?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Every look is a jump to a middle.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "A watch keeps 50 heartbeats",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the better one",
+         "o": [
+          "array",
+          "linked"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "One heartbeat goes out each time. What do the others do then in an array?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the row that decides",
+         "o": [
+          "X",
+          "Y",
+          "Z"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does the watch ask for a heartbeat by its index?"
+          },
+          {
+           "v": 2,
+           "say": "Look along that row. Is there any difference between the two?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "The one that goes out at the front would make the others move in an array. At the end both are fast, so row Z does not decide.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "From the last node to the item at index 900",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "steps",
+         "a": 99,
+         "t": [
+          {
+           "v": 100,
+           "say": "The last node has the index 999. Count the steps, and not the items."
+          },
+          {
+           "v": 900,
+           "say": "That is the walk from the head. From which end does it start here?"
+          },
+          {
+           "v": 901,
+           "say": "That is the walk from the head. From which end does it start here?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "e",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the job",
+   "keeps": "the speeds in the manuals"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 12,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Your choice, with a reason that uses a fact from the story",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The reason.** For an array: on the evening of the show viewers jump to any minute. The lines are in order, so a binary search in the array finds the line with few looks. For a linked list: all day lines go in and out just behind a line that is already reached. Nothing has to be found, and no other line moves."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What your choice will do badly here",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The cost.** For an array: each line put in or taken out moves all the lines behind it, up to 900. For a linked list: each jump of a viewer is a walk along the references, up to 900 steps."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "One change to the story that would turn your choice round",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The change.** A change that turns the facts round: viewers only watch from start to end (then the linked list), or the lines are finished before the program gets them (then the array)."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "what matters most",
+   "keeps": "an array or a linked list"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 9,
+   "page": 12,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "What `head` holds, and what the reference in the last node holds",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`head` holds",
+         "o": [
+          "the number of the first bicycle",
+          "a reference to the first node",
+          "a reference to the last node",
+          "the number of bicycles that wait"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The number stands inside the node. What does `head` need, so that the program can reach the whole node?"
+          },
+          {
+           "v": 2,
+           "say": "With which bicycle does a walk begin?"
+          },
+          {
+           "v": 3,
+           "say": "Nobody counts here. What does the program need to begin a walk?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the reference in the last node holds",
+         "o": [
+          "a reference to itself",
+          "a reference to the first node",
+          "null (None in Python)",
+          "the number 0"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Then a walk would stay at the last bicycle for ever. What tells it to stop?"
+          },
+          {
+           "v": 1,
+           "say": "Then a walk would begin again and never stop. What tells it to stop?"
+          },
+          {
+           "v": 3,
+           "say": "Nearly: 0 is a number. How do Python and Java write a reference to no node?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "`head` holds a reference to the first node, the node of B47. The reference in the last node holds null (`None` in Python): no node comes after it.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The list after B88 has joined as the second",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the arrow of B47 now leads to",
+         "o": [
+          "B47",
+          "B88",
+          "B12",
+          "B30",
+          "end"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Then B12 is still the second. Who must come after B47 now?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the arrow of B88 leads to",
+         "o": [
+          "B47",
+          "B88",
+          "B12",
+          "B30",
+          "end"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "An arrow leads to the next one, and not to the one before."
+          },
+          {
+           "v": 3,
+           "say": "That leaves a bicycle out. Which one was the second before?"
+          },
+          {
+           "v": 4,
+           "say": "Then the bicycles behind B88 are lost."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "`head` still leads to B47, and no other arrow changes.",
+     "rule": "On paper the old arrow from B47 to B12 is crossed out too. Without that, 1 mark at most.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Bicycles that have to be moved in the array",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bicycles",
+         "a": 39,
+         "t": [
+          {
+           "v": 40,
+           "say": "The bicycle at place 1 stays where it is."
+          },
+          {
+           "v": 38,
+           "say": "Places 2 to 40: how many bicycles stand there?"
+          },
+          {
+           "v": 48,
+           "say": "Empty places hold no bicycles to move."
+          },
+          {
+           "v": 49,
+           "say": "Empty places hold no bicycles to move."
+          },
+          {
+           "v": 1,
+           "say": "Place 2 is taken. What has to happen to the bicycles from there on?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A linked list, rather than an array, for this program: evaluated",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**A point for the linked list, about the van.** Such as: a bicycle that is repaired leaves at the front: only `head` changes, and in an array up to 39 bicycles move up. Or: a rider's bicycle joins near the front: few steps to find the place, two references change, and no other bicycle moves."
+      },
+      {
+       "pt": "**A point against it, about the van.** Such as: to find the bicycle at place 20 the program follows 19 references, and an array jumps to it. Or: a bicycle that joins at the end needs a walk along the whole list, unless the program also keeps a reference to the last node."
+      },
+      {
+       "pt": "**One more point of either kind.** Such as: the screen shows the queue from first to last, which one walk along the references does. Or: with 40 bicycles at most, moving up to 39 numbers takes a computer very little time, so the gain is small."
+      },
+      {
+       "pt": "**A judgement that follows from your points.** Such as: a linked list is suitable, because bicycles leave at the front and join near it all day, and place 20 is asked for only now and then. Or: an array will do, because at most 40 numbers ever move."
+      }
+     ],
+     "p": "d",
+     "rule": "One mark for each point that is linked to the van, and one for the judgement. With one side only, 3 marks at most.",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Predict",
+   "marks": 2,
+   "page": 13,
+   "parts": [
+    {
+     "say": "How often RAM is read for 4,000 numbers",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "from an array",
+         "a": 250,
+         "u": "times",
+         "t": [
+          {
+           "v": 4000,
+           "say": "How many numbers come into the cache with each read?"
+          },
+          {
+           "v": 16,
+           "say": "That is how many numbers come with one read. How many reads does it take?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "from a linked list with its nodes far apart",
+         "a": 4000,
+         "u": "times",
+         "t": [
+          {
+           "v": 250,
+           "say": "What comes along with a node that lies far from the others?"
+          },
+          {
+           "v": 64000,
+           "say": "Each read brings one useful number at least. How many numbers are there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "4,000 divided by 16 is 250. A node that lies far from the others brings none of them along."
+    }
+   ]
+  },
+  {
+   "door": 4,
+   "form": "Compare",
+   "marks": 2,
+   "page": 13,
+   "parts": [
+    {
+     "say": "The people before the girl at place 5, in each way",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "way 1: she reads",
+         "o": [
+          "who comes after her",
+          "the number of her chair",
+          "the number of chairs",
+          "how many people were asked"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That is what way 2 tells her. What stands on everything that people sit on in way 1?"
+          },
+          {
+           "v": 2,
+           "say": "Some chairs are behind her. What tells her own place?"
+          },
+          {
+           "v": 3,
+           "say": "Nobody is asked in way 1."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "way 2: she knows only",
+         "o": [
+          "who is first",
+          "who comes before her",
+          "who comes after her",
+          "the number of her place"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That is what the barber knows. What does each person remember?"
+          },
+          {
+           "v": 1,
+           "say": "The memories point the other way."
+          },
+          {
+           "v": 3,
+           "say": "No place has a number in way 2. What does each person remember?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "people who are asked",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "Is the girl asked, or named in an answer?"
+          },
+          {
+           "v": 3,
+           "say": "Who gives the answer \"the girl\"?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 13,
+   "parts": [
+    {
+     "say": "A queue that nobody can see: one who gains, one who may lose",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**One who gains, and why.** Such as: somebody who finds it hard to stand can sit down, and a parent can look after a child: no place is lost by walking away."
+      },
+      {
+       "pt": "**One who may lose, and why.** Such as: a newcomer who does not know the custom looks for the end of a line that is not there. Or somebody whose neighbour went home without a word: nobody can say where the two stood."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "An insert into a linked list is always fast.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "An insert into a linked list is fast once the place is found, such as at the head. Elsewhere the walk takes steps."
+    }
+   ]
+  },
+  {
+   "say": "Place 5 of a linked list can be reached at once.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Place 5 is reached after following four references from the first node."
+    }
+   ]
+  },
+  {
+   "say": "The next node always lies beside this one in RAM.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The next node can lie anywhere in RAM. The reference says where."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.1.4",
+   "label": "Blk 1 #01-04 · Primary memory",
+   "marks": 1,
+   "page": 13,
+   "parts": [
+    {
+     "say": "The power goes off: which of the two is still there, and why",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why:** RAM loses its contents without power, and the card does not.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "still there",
+         "o": [
+          "the nodes in RAM",
+          "the table on the card"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What happens to RAM when the power goes off?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.2.1",
+   "label": "Blk 5 #02-01 · Static or dynamic",
+   "marks": 1,
+   "page": 13,
+   "parts": [
+    {
+     "say": "An array with 10 places is full, and one more item comes",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the program makes",
+         "o": [
+          "a bigger array",
+          "an eleventh place at the end of the old array",
+          "room, by throwing out the oldest item"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "An array keeps the size that it was made with."
+          },
+          {
+           "v": 2,
+           "say": "No item may be lost."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "old items that it copies",
+         "a": 10,
+         "t": [
+          {
+           "v": 11,
+           "say": "Is the new item one of the old ones?"
+          },
+          {
+           "v": 0,
+           "say": "How do the old items get into it?"
+          },
+          {
+           "v": 1,
+           "say": "How many items did the full array hold?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "old items that a linked list copies",
+         "a": 0,
+         "t": [
+          {
+           "v": 10,
+           "say": "What happens to the other nodes when a new one joins a linked list?"
+          },
+          {
+           "v": 1,
+           "say": "A reference changes. Is an item copied?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

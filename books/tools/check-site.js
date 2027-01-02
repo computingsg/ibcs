@@ -527,12 +527,15 @@ for (const o of index.open) {
   const last = !flats.some(x => x.block === f.block && x.floor === f.floor && x.flat === f.flat + 1);
   const nextWant = last ? f.block + '.' + f.floor : f.block + '.' + f.floor + '.' + (f.flat + 1);   // the next unit of the level, or the problem set of the level after its last one
   if (d.next !== nextWant) fail(at + ': the next one is ' + d.next + ', not ' + nextWant);
-  // the last unit for SL and HL, with a unit for HL only after it: an SL learner goes on with the SL questions of the problem
-  // set, if the site has its page. A unit may be open while the problem set of its level is not
+  // a unit for SL and HL, with a unit for HL only after it: an SL learner goes on to the next unit of the level that is for both.
+  // After the last one of these come the SL questions of the problem set, if the site has its page. A unit may be open while the
+  // problem set of its level is not
   const after = flats.find(x => x.code === nextWant), reviewPlan = 'blueprint/parties/' + f.block.toLowerCase() + '-' + String(f.floor).padStart(2, '0') + '.json';
-  const fork = !f.hl && after && after.hl && (index.parties || []).some(p => p.code === f.block + '.' + f.floor);
-  if (!!d.sl !== !!fork) fail(at + ': sl is ' + JSON.stringify(d.sl) + ', and the next unit is ' + (fork ? '' : 'not ') + 'the first for HL only');
-  if (fork) {
+  const both = flats.filter(x => x.block === f.block && x.floor === f.floor && x.flat > f.flat && !x.hl).sort((a, b) => a.flat - b.flat)[0];
+  const fork = !f.hl && after && after.hl && (both || (index.parties || []).some(p => p.code === f.block + '.' + f.floor));
+  if (!!d.sl !== !!fork) fail(at + ': sl is ' + JSON.stringify(d.sl) + ', and the next unit is ' + (fork ? '' : 'not ') + 'for HL only');
+  if (fork && both) { if (!same(d.sl, { code: both.code })) fail(at + ': sl is ' + JSON.stringify(d.sl) + ', and the next unit for both is ' + both.code); }
+  else if (fork) {
     const review = read(reviewPlan), qs = review.questions.filter(q => q.sl).map(q => q.q);
     if (!same(d.sl, { code: review.code, from: qs[0], to: qs[qs.length - 1] })) fail(at + ': sl is ' + JSON.stringify(d.sl) + ', and the SL questions of the problem set are ' + qs.join(', '));
   }
@@ -1058,7 +1061,8 @@ const CHART = require(path.join(books, 'site', 'chart.js'));
     minutes: x => typeof x.from === 'number' && typeof x.to === 'number' && Array.isArray(x.rows) && x.rows.length && x.rows.every(r => r && (Array.isArray(r.bars) || Array.isArray(r.cells))),
     medium: x => ['copper', 'fibre', 'radio'].includes(x.kind) && Object.keys(x).every(k => ['p', 'kind', 'w'].includes(k)),
     rounds: x => Number.isInteger(x.rounds) && Object.keys(x).some(k => ['start', 'labels', 'first', 'every', 'one-by-one', 'wrong', 'most', 'legend', 'per'].includes(k)),
-    ports: x => Number.isInteger(x.n) && Array.isArray(x.groups) && x.groups.length && x.groups.every(g => g && Array.isArray(g.ports))
+    ports: x => Number.isInteger(x.n) && Array.isArray(x.groups) && x.groups.length && x.groups.every(g => g && Array.isArray(g.ports)),
+    checks: x => Array.isArray(x.gates) && x.gates.length && x.gates.every(g => g && typeof g === 'object' && 'name' in g)
   };
   let drawn = 0;
   const walk = (x, at) => {
@@ -1073,9 +1077,10 @@ const CHART = require(path.join(books, 'site', 'chart.js'));
   };
   fs.readdirSync(path.join(books, 'typeset', 'gen')).filter(f => /^a2-.*\.json$/.test(f)).forEach(f => walk(read('typeset/gen/' + f), f.replace('.json', '')));
   // data that is not sound is refused
-  const two = { A: { at: [0, 0], in: 'A' }, B: { at: [20, 0], in: 'B' } }, map = more => Object.assign({ p: 'net', nodes: two, links: [{ a: 'A', b: 'B' }] }, more), steps = more => Object.assign({ p: 'ladder', who: ['A', 'B'], steps: [{ from: 0, to: 1, say: 'one' }] }, more);
+  const two = { A: { at: [0, 0], in: 'A' }, B: { at: [20, 0], in: 'B' } }, map = more => Object.assign({ p: 'net', nodes: two, links: [{ a: 'A', b: 'B' }] }, more), steps = more => Object.assign({ p: 'ladder', who: ['A', 'B'], steps: [{ from: 0, to: 1, say: 'one' }] }, more), gates = (first, more) => Object.assign({ p: 'checks', start: [5, 50], gates: [Object.assign({ name: 'one' }, first), { name: 'two', stops: [1, 0] }] }, more);
   const sound = [map({}), steps({}), { p: 'wrap', layers: [{ name: 'IP' }, { name: 'data' }] }, { p: 'bits', n: 6, prefix: 2, rows: [{ value: 45 }] }, { p: 'nest', n: 16, high: 4, parts: [[0, 4], [4, 12]] },
-    { p: 'minutes', from: 1, to: 6, rows: [{ name: 'one', bars: [{ from: 1, to: 4 }, { ask: true }] }] }, { p: 'medium', kind: 'radio' }, { p: 'rounds', rounds: 3, start: 2, ask: 3, wrong: [[2, 1]] }, { p: 'ports', n: 4, groups: [{ name: 'one', ports: [1, 2] }], plugs: { 3: 'camera' }, ask: [3] }];
+    { p: 'minutes', from: 1, to: 6, rows: [{ name: 'one', bars: [{ from: 1, to: 4 }, { ask: true }] }] }, { p: 'medium', kind: 'radio' }, { p: 'rounds', rounds: 3, start: 2, ask: 3, wrong: [[2, 1]] }, { p: 'ports', n: 4, groups: [{ name: 'one', ports: [1, 2] }], plugs: { 3: 'camera' }, ask: [3] },
+    gates({ stops: [3, 2] }, { ask: ['left 1', 'end'] }), gates({ left: [2, 48] }, { ask: 'one' })];
   sound.forEach((it, i) => networkPicture('a picture of a network, sound ' + (i + 1), it));
   [[{ p: 'lamp' }, 'a kind that is not known'], [map({ answer: 3 }), 'an option that is not known'], [map({ nodes: Object.assign({}, two, { C: { at: [40, 0], kind: 'hub' } }) }), 'a shape that is not there'], [map({ links: [{ a: 'A', b: 'C' }] }), 'a line to a node that is not there'],
     [map({ nodes: { A: two.A, B: { at: [20, 0], kind: 'router', name: 'router', ask: 'name' } } }), 'a blank with its answer beside it'], [map({ links: [{ a: 'A', b: 'B', say: '4', ask: true }] }), 'a box on a line with its answer beside it'], [map({ zones: [{ name: 'at home', around: ['C'] }] }), 'a frame round a node that is not there'],
@@ -1086,7 +1091,9 @@ const CHART = require(path.join(books, 'site', 'chart.js'));
     [{ p: 'minutes', from: 1, to: 6, rows: [{ bars: [{ from: 1, to: 4, ask: true }] }] }, 'an empty place with its answer'], [{ p: 'minutes', from: 1, to: 6, rows: [{ bars: [{ from: 1, to: 9 }] }] }, 'a bar that leaves the scale'], [{ p: 'minutes', from: 1, to: 6, rows: [{ bars: [], cells: [] }] }, 'a row with bars and cells'],
     [{ p: 'medium', kind: 'string' }, 'a medium that is not known'], [{ p: 'rounds', rounds: 3, wrong: [[2, 3]] }, 'a cross on a sheet that is not there'], [{ p: 'rounds', rounds: 9 }, 'a picture of 512 sheets'], [{ p: 'rounds', rounds: 3, ask: [4] }, 'a line in a round that is not there'],
     [{ p: 'ports', n: 6, groups: [{ name: 'one', ports: [1, 2] }], ask: [2] }, 'a port with its group under an empty box'], [{ p: 'ports', n: 6, groups: [{ name: 'a very long name', ports: [1] }] }, 'a name that is wider than its ports'], [{ p: 'ports', n: 16, plugs: { 3: 'camera' } }, 'a device under two rows of ports'],
-    [{ p: 'ports', n: 6, mark: { 7: 'a' } }, 'a letter at a port that is not there']].forEach(([it, what]) => {
+    [{ p: 'ports', n: 6, mark: { 7: 'a' } }, 'a letter at a port that is not there'], [gates({ stops: [3, 2] }, { ask: 'one' }), 'a check with its answer'], [gates({ left: [2, 48] }, { ask: ['one', 'left 1'] }), 'a field behind a check with its answer'], [gates({ stops: [3, 2] }, { start: [5, 50], ask: 'start' }), 'an empty start with its answer'],
+    [gates({}, { ask: 'one' }), 'a field behind a check without number and box'], [gates({ left: [2, 48] }), 'a check without number and box'], [gates({ stops: [3, 2], left: [2, 47] }), 'numbers at a check that do not fit together'], [gates({ stops: [3, 2] }, { ask: 'left 2' }), 'a box behind the last check by a wrong name'], [gates({ stops: [6, 2] }), 'a check that stops more than there are'],
+    [gates({ name: 'two', stops: [3, 2] }), 'two checks of one name'], [gates({ stops: [3, 2] }, { names: ['the false ones', 'honest'] }), 'a word that runs into its band'], [gates({ stops: [3, 2] }, { w: 100 }), 'checks that stand too close']].forEach(([it, what]) => {
     let refused = false;
     try { NETWORK.check({ t: 'network', items: [it] }); } catch (e) { refused = true; }
     if (!refused) fail('site/network.js takes ' + what + ' for a picture that it can draw');
@@ -1261,6 +1268,7 @@ function flowcharts(where, b) {
 // the width that site/book.js gives a text box: room for the longest answer that is expected, right or wrong
 function boxWidth(f) {
   if (f.w) return f.w;
+  if (f.v4 || f.v6) return f.v4 ? 'v4' : 'v6';   // the page gives every address one width
   const most = Math.max(...f.a.concat(f.d ? [f.d] : [], (f.t || []).map(x => String(x.v))).map(a => a.length));
   return most > 16 ? 'wide' : most > 9 ? 'long' : 'standard';
 }

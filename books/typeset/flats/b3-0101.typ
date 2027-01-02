@@ -225,7 +225,7 @@
   })
 
 #v(1fr)
-#next-door-line[Next door: the weighing machine, drawn as a class box.]
+#next-door-line[The weighing machine, drawn as a class box.]
 ]
 
 #let key = keyplan(

@@ -24,6 +24,8 @@ dates = read('booklets/editions.json')['editions']
 places = read('blueprint/places.json')
 titles = {f['code']: f['title'] for f in read('blueprint/flats.json')['flats']}
 plans = {p['code']: p for p in map(read, sorted('blueprint/parties/' + f.name for f in (books / 'blueprint/parties').glob('*.json')))}
+# a problem set may be written before its level is out: it is printed when units of its level are on the site
+plans = {code: p for code, p in plans.items() if any(u['code'].rsplit('.', 1)[0] == code for u in index['open'])}
 html = (books / 'index.html').read_text(encoding='utf-8')
 faults = []
 

@@ -307,7 +307,7 @@ Write the call and the three things. Your friend names a thing that cannot answe
 - Papers say *subclass* and *superclass*. Overriding is the dynamic kind, at run time. Overloading is the static kind, at compile time.
 
 #v(1fr)
-#next-door-line[Next door: the plain `Machine` of question 1 said “nothing”, and nobody stopped it. Should a machine of no kind exist at all?]
+#next-door-line[The plain `Machine` of question 1 said “nothing”, and nobody stopped it. Should a machine of no kind exist at all?]
 ]
 
 #let key = keyplan(

@@ -1,0 +1,2961 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "B4.1.5",
+ "door": "B4-0105",
+ "block": "B4",
+ "floor": 1,
+ "flat": 5,
+ "title": "Sets",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  30,
+  35
+ ],
+ "goals": [
+  "work out a union, an intersection and a difference, the right way round",
+  "test whether one set is a subset of another",
+  "build these operations from small steps in code",
+  "say what a set throws away, and when it is the wrong choice"
+ ],
+ "can": [
+  "pick the right operation",
+  "test a subset",
+  "write it as a loop",
+  "know what a set loses"
+ ],
+ "marks": {
+  "stairs": 49,
+  "doors": 6,
+  "letters": 2,
+  "flat": 57
+ },
+ "next": "B4.1.6",
+ "agak": [
+  {
+   "say": "Different photos in all, at most",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 800,
+       "u": "photos",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "That is when no photo is in both places."
+  },
+  {
+   "say": "Different photos in all, at least",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 500,
+       "u": "photos",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "That is when every photo on the phone is in the back-up too."
+  },
+  {
+   "say": "When the phone may be emptied",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "**If** every photo on the phone is in the back-up as well. In other words, if the phone is a subset of the back-up."
+    }
+   ],
+   "p": "c"
+  }
+ ],
+ "turn": [
+  {
+   "say": "The other way round: backup − phone",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "seq",
+       "l": "the photos",
+       "a": [
+        "70",
+        "84"
+       ],
+       "set": true,
+       "d": "70, 84",
+       "t": [
+        {
+         "v": [
+          "12",
+          "31",
+          "58"
+         ],
+         "say": "That is phone − backup. Start from the back-up this time."
+        },
+        {
+         "v": [
+          "25",
+          "47",
+          "63"
+         ],
+         "say": "Those are in both. Which ones has the back-up alone?"
+        },
+        {
+         "v": [
+          "25",
+          "47",
+          "63",
+          "70",
+          "84"
+         ],
+         "say": "Some of these are on the phone as well."
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "these photos are",
+       "o": [
+        "on the phone",
+        "in the back-up"
+       ],
+       "a": [
+        1
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "The set before the minus sign comes first. Which one is it here?"
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "and not",
+       "o": [
+        "on the phone",
+        "in the back-up"
+       ],
+       "a": [
+        0
+       ],
+       "t": [
+        {
+         "v": 1,
+         "say": "The set after the minus sign is taken away. Which one is it here?"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Compare",
+   "marks": 5,
+   "page": 31,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "phone ∩ backup",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "phone A",
+         "a": [
+          "36",
+          "52"
+         ],
+         "set": true,
+         "d": "36, 52",
+         "t": [
+          {
+           "v": [
+            "14",
+            "22",
+            "29",
+            "36",
+            "52",
+            "65",
+            "71",
+            "80"
+           ],
+           "say": "That is every photo that is there at all. Which ones are in both places?"
+          },
+          {
+           "v": [
+            "36",
+            "52",
+            "71"
+           ],
+           "say": "One of these is not on phone A."
+          },
+          {
+           "v": [
+            "22",
+            "65",
+            "80"
+           ],
+           "say": "Those have no copy. Which ones are in both places?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "phone B",
+         "a": [
+          "36",
+          "52",
+          "71"
+         ],
+         "set": true,
+         "d": "36, 52, 71",
+         "t": [
+          {
+           "v": [
+            "14",
+            "22",
+            "29",
+            "36",
+            "52",
+            "71",
+            "80"
+           ],
+           "say": "That is every photo that is there at all. Which ones are in both places?"
+          },
+          {
+           "v": [
+            "36",
+            "52"
+           ],
+           "say": "That was phone A. Look at the photo that is different."
+          },
+          {
+           "v": [
+            "22",
+            "80"
+           ],
+           "say": "Those have no copy. Which ones are in both places?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "phone − backup",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "phone A",
+         "a": [
+          "22",
+          "65",
+          "80"
+         ],
+         "set": true,
+         "d": "22, 65, 80",
+         "t": [
+          {
+           "v": [
+            "14",
+            "29",
+            "71"
+           ],
+           "say": "That is the other way round. Say the row in words first."
+          },
+          {
+           "v": [
+            "36",
+            "52"
+           ],
+           "say": "Those are in both places."
+          },
+          {
+           "v": [
+            "22",
+            "80"
+           ],
+           "say": "That is the row of phone B. Which photo has phone A in its place?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "phone B",
+         "a": [
+          "22",
+          "80"
+         ],
+         "set": true,
+         "d": "22, 80",
+         "t": [
+          {
+           "v": [
+            "14",
+            "29"
+           ],
+           "say": "That is the other way round. Say the row in words first."
+          },
+          {
+           "v": [
+            "36",
+            "52",
+            "71"
+           ],
+           "say": "Those are in both places."
+          },
+          {
+           "v": [
+            "22",
+            "65",
+            "80"
+           ],
+           "say": "That is the row of phone A. Look at the photo that is different."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "backup − phone",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "phone A",
+         "a": [
+          "14",
+          "29",
+          "71"
+         ],
+         "set": true,
+         "d": "14, 29, 71",
+         "t": [
+          {
+           "v": [
+            "22",
+            "65",
+            "80"
+           ],
+           "say": "That is the other way round. Say the row in words first."
+          },
+          {
+           "v": [
+            "36",
+            "52"
+           ],
+           "say": "Those are in both places."
+          },
+          {
+           "v": [
+            "14",
+            "29"
+           ],
+           "say": "One more photo of the back-up is not on phone A."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "phone B",
+         "a": [
+          "14",
+          "29"
+         ],
+         "set": true,
+         "d": "14, 29",
+         "t": [
+          {
+           "v": [
+            "22",
+            "80"
+           ],
+           "say": "That is the other way round. Say the row in words first."
+          },
+          {
+           "v": [
+            "36",
+            "52",
+            "71"
+           ],
+           "say": "Those are in both places."
+          },
+          {
+           "v": [
+            "14",
+            "29",
+            "71"
+           ],
+           "say": "One of these is on phone B."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "phone ∪ backup",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "phone A",
+         "a": [
+          "14",
+          "22",
+          "29",
+          "36",
+          "52",
+          "65",
+          "71",
+          "80"
+         ],
+         "set": true,
+         "d": "14, 22, 29, 36, 52, 65, 71, 80",
+         "t": [
+          {
+           "v": [
+            "22",
+            "36",
+            "52",
+            "65",
+            "80",
+            "14",
+            "29",
+            "36",
+            "52",
+            "71"
+           ],
+           "say": "A set holds each item once. Which ones did you write twice?"
+          },
+          {
+           "v": [
+            "14",
+            "22",
+            "29",
+            "65",
+            "71",
+            "80"
+           ],
+           "say": "The photos in both places belong to the union as well."
+          },
+          {
+           "v": [
+            "22",
+            "36",
+            "52",
+            "65",
+            "80"
+           ],
+           "say": "That is the phone alone. What does the back-up add?"
+          },
+          {
+           "v": [
+            "36",
+            "52"
+           ],
+           "say": "That is the intersection."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "phone B",
+         "a": [
+          "14",
+          "22",
+          "29",
+          "36",
+          "52",
+          "71",
+          "80"
+         ],
+         "set": true,
+         "d": "14, 22, 29, 36, 52, 71, 80",
+         "t": [
+          {
+           "v": [
+            "22",
+            "36",
+            "52",
+            "71",
+            "80",
+            "14",
+            "29",
+            "36",
+            "52",
+            "71"
+           ],
+           "say": "A set holds each item once. Which ones did you write twice?"
+          },
+          {
+           "v": [
+            "14",
+            "22",
+            "29",
+            "80"
+           ],
+           "say": "The photos in both places belong to the union as well."
+          },
+          {
+           "v": [
+            "22",
+            "36",
+            "52",
+            "71",
+            "80"
+           ],
+           "say": "That is the phone alone. What does the back-up add?"
+          },
+          {
+           "v": [
+            "36",
+            "52",
+            "71"
+           ],
+           "say": "That is the intersection."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "One photo changes all four rows. For phone A it is an item that the back-up does not have. For phone B it is an item that both have."
+    },
+    {
+     "say": "Phone C: phone − backup and backup − phone are the same set",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "phone C holds",
+         "a": [
+          "14",
+          "29",
+          "36",
+          "52",
+          "71"
+         ],
+         "set": true,
+         "d": "14, 29, 36, 52, 71",
+         "t": [
+          {
+           "v": [
+            "none"
+           ],
+           "say": "Then phone − backup is empty. What is backup − phone?"
+          },
+          {
+           "v": [
+            "36",
+            "52"
+           ],
+           "say": "What is backup − phone now? Is phone − backup the same?"
+          },
+          {
+           "v": [
+            "22",
+            "36",
+            "52",
+            "65",
+            "80"
+           ],
+           "say": "That is phone A. Are its rows (b) and (c) the same?"
+          },
+          {
+           "v": [
+            "22",
+            "36",
+            "52",
+            "71",
+            "80"
+           ],
+           "say": "That is phone B. Are its rows (b) and (c) the same?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "e",
+     "why": "An item of phone − backup is never in the back-up, and an item of backup − phone always is. So the two can only be the same set if both are empty."
+    }
+   ],
+   "tag": "one item",
+   "keeps": "the back-up, and four photos"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 32,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "What the app prints, and what it does",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "photos deleted, as it says",
+         "a": 8,
+         "t": [
+          {
+           "v": 10,
+           "say": "Two photos are in both sets. How often does a union hold them?"
+          },
+          {
+           "v": 6,
+           "say": "That is the phone alone. What does the first line put into the set?"
+          },
+          {
+           "v": 2,
+           "say": "That is what the app should print. What does the line of the gecko do?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "photos that really go from the phone",
+         "a": 6,
+         "t": [
+          {
+           "v": 8,
+           "say": "Can the phone lose a photo that it does not have?"
+          },
+          {
+           "v": 10,
+           "say": "How many photos are on the phone?"
+          },
+          {
+           "v": 2,
+           "say": "That is what should go. What does the line of the gecko do?"
+          },
+          {
+           "v": 4,
+           "say": "Those are lost for good. Some others go as well."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The union also holds 83 and 90, which are not on the phone."
+    },
+    {
+     "say": "The photos that are lost for good",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the photos",
+         "a": [
+          "21",
+          "46",
+          "68",
+          "75"
+         ],
+         "set": true,
+         "d": "21, 46, 68, 75",
+         "t": [
+          {
+           "v": [
+            "21",
+            "34",
+            "46",
+            "59",
+            "68",
+            "75"
+           ],
+           "say": "Two of these have a copy."
+          },
+          {
+           "v": [
+            "34",
+            "59"
+           ],
+           "say": "Those two have a copy in the back-up."
+          },
+          {
+           "v": [
+            "83",
+            "90"
+           ],
+           "say": "Those are in the back-up, and they were never on the phone."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The right line in place of the line of the gecko",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the line, in Python or Java",
+         "a": [
+          "may_go=phone&backup",
+          "may_go=backup&phone",
+          "may_go=intersection(phone,backup)",
+          "may_go=intersection(backup,phone)",
+          "may_go=phone.intersection(backup)",
+          "may_go=backup.intersection(phone)",
+          "mayGo.retainAll(backup);"
+         ],
+         "d": "may_go = phone & backup",
+         "code": true,
+         "t": [
+          {
+           "v": "may_go=phone-backup",
+           "say": "That line finds the photos that have no copy. Those must stay."
+          },
+          {
+           "v": "mayGo.removeAll(backup);",
+           "say": "That line finds the photos that have no copy. Those must stay."
+          },
+          {
+           "v": "may_go=phone|backup",
+           "say": "That is the line of the gecko."
+          },
+          {
+           "v": "mayGo.addAll(backup);",
+           "say": "That is the line of the gecko."
+          },
+          {
+           "v": "may_go=backup-phone",
+           "say": "Those photos are not on the phone at all."
+          },
+          {
+           "v": "mayGo.retainAll(backup)",
+           "say": "Nearly. How does a line of Java end?"
+          },
+          {
+           "v": "phone&backup",
+           "say": "Nearly. Which name keeps the result?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "In Java: `mayGo.retainAll(backup);`"
+    },
+    {
+     "say": "With the right line",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "photos are deleted",
+         "a": 2,
+         "t": [
+          {
+           "v": 8,
+           "say": "That is with the line of the gecko."
+          },
+          {
+           "v": 4,
+           "say": "Those have no copy, so they stay."
+          },
+          {
+           "v": 6,
+           "say": "Then the phone would be empty."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "the phone keeps",
+         "a": [
+          "21",
+          "46",
+          "68",
+          "75"
+         ],
+         "set": true,
+         "d": "21, 46, 68, 75",
+         "t": [
+          {
+           "v": [
+            "34",
+            "59"
+           ],
+           "say": "Those are the two that may go."
+          },
+          {
+           "v": [
+            "21",
+            "34",
+            "46",
+            "59",
+            "68",
+            "75"
+           ],
+           "say": "Some of these have a copy, and they go."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "The photos that the phone keeps are the ones that the line of the gecko loses."
+    }
+   ],
+   "tag": "one line of the program",
+   "keeps": "two sets and the job of the app",
+   "bug": true
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Predict",
+   "marks": 4,
+   "page": 32,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "What is printed first",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the number",
+         "a": 3,
+         "t": [
+          {
+           "v": 6,
+           "say": "Six photos are sent. How many of them are different?"
+          },
+          {
+           "v": 2,
+           "say": "Photo 64 is still there when this line runs."
+          },
+          {
+           "v": 4,
+           "say": "Write down the set after each photo."
+          },
+          {
+           "v": 5,
+           "say": "Write down the set after each photo."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What is printed then",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the value",
+         "o": [
+          "True",
+          "False"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Photo 64 came in three times. How often does the set hold it, and what does one `remove` do?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "In Java: `false`."
+    },
+    {
+     "say": "What is printed last",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the photos, as they are printed",
+         "a": [
+          "27",
+          "38",
+          "92"
+         ],
+         "t": [
+          {
+           "v": [
+            "27",
+            "92",
+            "38"
+           ],
+           "say": "The program prints the set in a certain way. Read its last line."
+          },
+          {
+           "v": [
+            "92",
+            "27",
+            "38"
+           ],
+           "say": "The program prints the set in a certain way. Read its last line."
+          },
+          {
+           "v": [
+            "27",
+            "38",
+            "92",
+            "92"
+           ],
+           "say": "Photo 92 was there before."
+          },
+          {
+           "v": [
+            "27",
+            "38",
+            "64",
+            "92"
+           ],
+           "say": "Photo 64 has been deleted."
+          },
+          {
+           "v": [
+            "38",
+            "92"
+           ],
+           "say": "Is anything left from the first six photos?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Before photo 64 is deleted: how often it came in",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why:** a set holds each item once and keeps no count. Photo 64 is in it once, after one time or after three.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "can `phone` tell",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What changes in the set when 64 comes in again?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "The list `sent` can still tell: 64 came three times."
+    }
+   ],
+   "tag": "the items come in one by one",
+   "keeps": "one set: add, and look up"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 32,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The missing line of `difference`",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the line, in Python or Java",
+         "a": [
+          "if item not in second:",
+          "if not item in second:",
+          "if not(item in second):",
+          "if(item not in second):",
+          "if(!second.contains(item)){",
+          "if(!second.contains(item))"
+         ],
+         "d": "if item not in second:",
+         "code": true,
+         "t": [
+          {
+           "v": "if item in second:",
+           "say": "That is the line of `intersection`. Which items have to come through now?"
+          },
+          {
+           "v": "if(second.contains(item)){",
+           "say": "That is the line of `intersection`. Which items have to come through now?"
+          },
+          {
+           "v": "if item not in first:",
+           "say": "The walk goes through the first set. Is this ever true?"
+          },
+          {
+           "v": "if(!first.contains(item)){",
+           "say": "The walk goes through the first set. Is this ever true?"
+          },
+          {
+           "v": "if item not in second",
+           "say": "Nearly. How does a line with `if` end in Python?"
+          },
+          {
+           "v": "if second not in item:",
+           "say": "Is the set an item of the item? Change their places."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "In Java: `if (!second.contains(item)) {`"
+    },
+    {
+     "say": "The lines of `union`",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The items of the first set:** a loop goes through `first` and adds each item to `result`."
+      },
+      {
+       "pt": "**The items of the second set:** a second loop, after the first one, does the same with `second`."
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "for item in first:",
+        "    result.add(item)",
+        "for item in second:",
+        "    result.add(item)"
+       ],
+       "cap": "Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "for (int item : first) {",
+        "    result.add(item); }",
+        "for (int item : second) {",
+        "    result.add(item); }"
+       ],
+       "cap": "Java"
+      }
+     ],
+     "why": "No test is needed, because a set takes an item only once."
+    }
+   ],
+   "tag": "the question that the method answers",
+   "keeps": "the walk and the result"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Trace",
+   "marks": 5,
+   "page": 33,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "On the phone: 41, 76, 53, 88",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "look-ups",
+         "a": 2,
+         "t": [
+          {
+           "v": 4,
+           "say": "What does the method do when a photo is not there?"
+          },
+          {
+           "v": 1,
+           "say": "Photo 41 is in the back-up. Does the walk end there?"
+          },
+          {
+           "v": 3,
+           "say": "At which photo does the method return?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the call returns",
+         "o": [
+          "True",
+          "False"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Is every photo of the phone in the back-up?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "On the phone: 97, 41, 53",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "look-ups",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "A photo that is there does not end the walk."
+          },
+          {
+           "v": 4,
+           "say": "How many photos are on the phone?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the call returns",
+         "o": [
+          "True",
+          "False"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which photo of the phone is missing from the back-up?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "On the phone: 53, 88, 97, 41",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "look-ups",
+         "a": 4,
+         "t": [
+          {
+           "v": 1,
+           "say": "A photo that is there does not end the walk."
+          },
+          {
+           "v": 0,
+           "say": "Each photo of the phone is looked up until one is missing."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the call returns",
+         "o": [
+          "True",
+          "False"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Does a subset have to be smaller? Which photo is missing?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "On the phone: no photos at all",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "look-ups",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Is there a photo to look up?"
+          },
+          {
+           "v": 4,
+           "say": "The walk goes through the phone, and not through the back-up."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the call returns",
+         "o": [
+          "True",
+          "False"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The loop has nothing to walk through. Which line comes after it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    },
+    {
+     "say": "Why the value in row (d) is right",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why:** there is no photo on the phone that is missing from the back-up. So no photo can be lost."
+      }
+     ],
+     "p": "e"
+    }
+   ],
+   "tag": "the first set",
+   "keeps": "the back-up and the method"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 33,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The six photos in the circles",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "photo 19",
+         "o": [
+          "only on the phone",
+          "in both",
+          "only in the back-up"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Then it would stand in phone ∩ backup."
+          },
+          {
+           "v": 2,
+           "say": "Look for it in the first two sets that are given."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "photo 30",
+         "o": [
+          "only on the phone",
+          "in both",
+          "only in the back-up"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Then it would stand in phone − backup."
+          },
+          {
+           "v": 1,
+           "say": "Then it would stand in phone ∩ backup."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "photo 45",
+         "o": [
+          "only on the phone",
+          "in both",
+          "only in the back-up"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Then it would stand in phone − backup."
+          },
+          {
+           "v": 2,
+           "say": "Look for it in the first two sets that are given."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "photo 61",
+         "o": [
+          "only on the phone",
+          "in both",
+          "only in the back-up"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Then it would stand in phone − backup."
+          },
+          {
+           "v": 2,
+           "say": "Look for it in the first two sets that are given."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "photo 74",
+         "o": [
+          "only on the phone",
+          "in both",
+          "only in the back-up"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Then it would stand in phone − backup."
+          },
+          {
+           "v": 1,
+           "say": "Then it would stand in phone ∩ backup."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "photo 82",
+         "o": [
+          "only on the phone",
+          "in both",
+          "only in the back-up"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Then it would stand in phone ∩ backup."
+          },
+          {
+           "v": 2,
+           "say": "Look for it in the first two sets that are given."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The two sets",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "phone",
+         "a": [
+          "19",
+          "45",
+          "61",
+          "82"
+         ],
+         "set": true,
+         "d": "19, 45, 61, 82",
+         "t": [
+          {
+           "v": [
+            "19",
+            "82"
+           ],
+           "say": "Those are on the phone alone. Which photos are on it as well?"
+          },
+          {
+           "v": [
+            "19",
+            "30",
+            "45",
+            "61",
+            "74",
+            "82"
+           ],
+           "say": "That is the union."
+          },
+          {
+           "v": [
+            "30",
+            "45",
+            "61",
+            "74"
+           ],
+           "say": "That is the other circle."
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "backup",
+         "a": [
+          "30",
+          "45",
+          "61",
+          "74"
+         ],
+         "set": true,
+         "d": "30, 45, 61, 74",
+         "t": [
+          {
+           "v": [
+            "30",
+            "74"
+           ],
+           "say": "Those are in the back-up alone. Which photos are in it as well?"
+          },
+          {
+           "v": [
+            "19",
+            "30",
+            "45",
+            "61",
+            "74",
+            "82"
+           ],
+           "say": "That is the union."
+          },
+          {
+           "v": [
+            "19",
+            "45",
+            "61",
+            "82"
+           ],
+           "say": "That is the other circle."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Only the intersection and the union are known: the photos whose place nobody can tell",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the photos",
+         "a": [
+          "19",
+          "30",
+          "74",
+          "82"
+         ],
+         "set": true,
+         "d": "19, 30, 74, 82",
+         "t": [
+          {
+           "v": [
+            "19",
+            "30",
+            "45",
+            "61",
+            "74",
+            "82"
+           ],
+           "say": "For two of these the intersection tells the place."
+          },
+          {
+           "v": [
+            "30",
+            "74"
+           ],
+           "say": "You do not know phone − backup now. Which photos could be in either place?"
+          },
+          {
+           "v": [
+            "19",
+            "82"
+           ],
+           "say": "You do not know phone − backup now. Which photos could be in either place?"
+          },
+          {
+           "v": [
+            "45",
+            "61"
+           ],
+           "say": "The intersection tells where these two are."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Each of them is in one of the two places, and nobody can say in which."
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "two sets in two circles"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 33,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Two groups as sets of markers",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "A−",
+         "a": [
+          "A"
+         ],
+         "set": true,
+         "d": "A",
+         "t": [
+          {
+           "v": [
+            "A",
+            "-"
+           ],
+           "say": "The sign says that a marker is missing. It is no marker itself."
+          },
+          {
+           "v": [
+            "A-"
+           ],
+           "say": "Write the markers that the cells carry, and not the name of the group."
+          },
+          {
+           "v": [
+            "A",
+            "D"
+           ],
+           "say": "The sign after the letters says whether one more marker is there. Which one?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "B+",
+         "a": [
+          "B",
+          "D"
+         ],
+         "set": true,
+         "d": "B, D",
+         "t": [
+          {
+           "v": [
+            "B",
+            "+"
+           ],
+           "say": "The sign after the letters says whether one more marker is there. Which one?"
+          },
+          {
+           "v": [
+            "B"
+           ],
+           "say": "The sign after the letters says whether one more marker is there. Which one?"
+          },
+          {
+           "v": [
+            "B+"
+           ],
+           "say": "Write the markers that the cells carry, and not the name of the group."
+          },
+          {
+           "v": [
+            "A",
+            "B",
+            "D"
+           ],
+           "say": "The letters in the name are the ones that are there."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "When the cells suit the patient",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "at the left of ⊆",
+         "o": [
+          "donor",
+          "patient"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "May the patient have a marker that the cells do not carry? Which set has to fit into the other?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "at the right of ⊆",
+         "o": [
+          "donor",
+          "patient"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Nothing may be new to the patient. So where must every marker of the cells be?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The groups whose cells suit a patient with A+",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the groups",
+         "a": [
+          "A+",
+          "A-",
+          "O+",
+          "O-"
+         ],
+         "set": true,
+         "d": "A+, A−, O+, O−",
+         "t": [
+          {
+           "v": [
+            "A+"
+           ],
+           "say": "May a donor carry fewer markers than the patient?"
+          },
+          {
+           "v": [
+            "A+",
+            "O-"
+           ],
+           "say": "Test all eight groups with part (b)."
+          },
+          {
+           "v": [
+            "A+",
+            "AB+"
+           ],
+           "say": "That is the wrong way round: who can take cells from this patient?"
+          },
+          {
+           "v": [
+            "A+",
+            "A-"
+           ],
+           "say": "May a donor carry no letter at all?"
+          },
+          {
+           "v": [
+            "O+",
+            "O-"
+           ],
+           "say": "Test all eight groups with part (b)."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The group whose cells suit everybody, and why",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why:** its set of markers is empty, and the empty set is a subset of every set.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the group",
+         "o": [
+          "A+",
+          "A−",
+          "B+",
+          "B−",
+          "AB+",
+          "AB−",
+          "O+",
+          "O−"
+         ],
+         "a": [
+          7
+         ],
+         "t": [
+          {
+           "v": 6,
+           "say": "Is there a patient for whom D is new?"
+          },
+          {
+           "v": 4,
+           "say": "That patient can take cells from everybody. Turn it round."
+          },
+          {
+           "v": 1,
+           "say": "Is there a patient for whom A is new?"
+          },
+          {
+           "v": 5,
+           "say": "Is there a patient for whom A or B is new?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "The rule is the one for red cells, and it holds in most cases. A hospital tests the blood of the patient and of the donor before it gives any."
+    }
+   ],
+   "tag": "the items",
+   "keeps": "is one set a subset?"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 33,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The cats on both lists",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the cats",
+         "a": [
+          "ginger",
+          "white"
+         ],
+         "set": true,
+         "d": "ginger, white",
+         "t": [
+          {
+           "v": [
+            "black",
+            "ginger",
+            "grey",
+            "striped",
+            "white"
+           ],
+           "say": "Those are on one list at least. Which ones are on both?"
+          },
+          {
+           "v": [
+            "ginger",
+            "grey",
+            "white"
+           ],
+           "say": "One of these did not come in the morning."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "in signs",
+         "o": [
+          "morning ∪ evening",
+          "morning ∩ evening",
+          "morning − evening",
+          "evening − morning"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That gives every cat that is on a list at all."
+          },
+          {
+           "v": 2,
+           "say": "That gives the cats that came in the morning only."
+          },
+          {
+           "v": 3,
+           "say": "That gives the cats that came in the evening only."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The cats on neither list",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the cats",
+         "a": [
+          "brown",
+          "spotted"
+         ],
+         "set": true,
+         "d": "brown, spotted",
+         "t": [
+          {
+           "v": [
+            "black",
+            "brown",
+            "grey",
+            "spotted",
+            "striped"
+           ],
+           "say": "Those are missing from one list at least. Which ones are missing from both?"
+          },
+          {
+           "v": [
+            "black",
+            "grey",
+            "striped"
+           ],
+           "say": "Each of these is on one list."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Part (b) in signs",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "block −",
+         "o": [
+          "morning ∪ evening",
+          "morning ∩ evening",
+          "morning − evening",
+          "evening − morning"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "That takes away only the cats that are on both lists."
+          },
+          {
+           "v": 2,
+           "say": "Which cats have to be taken away: those on one list, or those on any list?"
+          },
+          {
+           "v": 3,
+           "say": "Which cats have to be taken away: those on one list, or those on any list?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The missing sign: (block − morning) ... (block − evening)",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the sign",
+         "o": [
+          "∪ (union)",
+          "∩ (intersection)",
+          "− (difference)",
+          "⊆ (subset)"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Then a cat that is missing from one list only would be in it. Work out both brackets."
+          },
+          {
+           "v": 2,
+           "say": "Work out both brackets first. Which cats stand in both?"
+          },
+          {
+           "v": 3,
+           "say": "That sign asks a question with yes or no as its answer. Here a set is needed."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "The cat is missing from the first list and from the second. Not (first or second) is the same as (not first) and (not second)."
+    }
+   ],
+   "tag": "the way to the same set",
+   "keeps": "the three sets"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Translate",
+   "marks": 4,
+   "page": 34,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "What the two lines of Python print",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "first",
+         "a": 2,
+         "t": [
+          {
+           "v": 5,
+           "say": "That is the second number. Which languages do both speak?"
+          },
+          {
+           "v": 4,
+           "say": "That is `early` alone."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "then",
+         "a": 5,
+         "t": [
+          {
+           "v": 7,
+           "say": "Two languages are in both sets. How often does a union hold them?"
+          },
+          {
+           "v": 3,
+           "say": "In Python, does the first line change `early`?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What the Java prints",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "first",
+         "a": 2,
+         "t": [
+          {
+           "v": 4,
+           "say": "The first line of Java changes `early`."
+          },
+          {
+           "v": 3,
+           "say": "That is `late`. What is left in `early`?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "then",
+         "a": 3,
+         "t": [
+          {
+           "v": 5,
+           "say": "The first line of Java has changed `early`. What is in it when line 3 runs?"
+          },
+          {
+           "v": 7,
+           "say": "The first line of Java has changed `early`. What is in it when line 3 runs?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "`early` after the four lines of Java",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the languages",
+         "a": [
+          "English",
+          "Malay",
+          "Mandarin"
+         ],
+         "set": true,
+         "d": "English, Malay, Mandarin",
+         "t": [
+          {
+           "v": [
+            "English",
+            "Malay",
+            "Mandarin",
+            "Punjabi",
+            "Tamil"
+           ],
+           "say": "The first line took two languages out."
+          },
+          {
+           "v": [
+            "English",
+            "Malay"
+           ],
+           "say": "That is after the first line. What does line 3 put in?"
+          },
+          {
+           "v": [
+            "English",
+            "Malay",
+            "Punjabi",
+            "Tamil"
+           ],
+           "say": "That is before the first line."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The first line took Punjabi and Tamil out of `early`, and the third put Mandarin in. Now both sets hold the same items."
+    },
+    {
+     "say": "Two lines of Java that leave `early` as it is",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Both lines:** the first makes a copy of one set, and the second calls `retainAll` on the copy, with the other set."
+      }
+     ],
+     "p": "d",
+     "show": [
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "Set<String> both = new HashSet<>(early);",
+        "both.retainAll(late);"
+       ],
+       "cap": "Java"
+      }
+     ],
+     "why": "The line `Set<String> both = early;` makes no copy. It gives the same set a second name."
+    }
+   ],
+   "tag": "the language",
+   "keeps": "two sets and two operations"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 34,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The places of a marina that are taken. Is place 17 free?",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the one right box",
+         "o": [
+          "a set is enough",
+          "loses the order",
+          "loses how often"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Does the question ask what comes before or after?"
+          },
+          {
+           "v": 2,
+           "say": "Can a place be taken twice?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The question is only whether 17 is in it."
+    },
+    {
+     "say": "The courses of a long dinner. What is served after the fish?",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the one right box",
+         "o": [
+          "a set is enough",
+          "loses the order",
+          "loses how often"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which word of the question needs more than \"it is in the set\"?"
+          },
+          {
+           "v": 2,
+           "say": "Does the question ask for a number of times?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "\"After\" asks for the order."
+    },
+    {
+     "say": "The weights of 30 pumpkins, in whole kg. What is the average?",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the one right box",
+         "o": [
+          "a set is enough",
+          "loses the order",
+          "loses how often"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What happens when two pumpkins weigh the same?"
+          },
+          {
+           "v": 1,
+           "say": "Does an average change when the order does?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "Pumpkins of the same weight would count once, and the average would be wrong."
+    },
+    {
+     "say": "The plants that are poisonous. Is the oleander one of them?",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the one right box",
+         "o": [
+          "a set is enough",
+          "loses the order",
+          "loses how often"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Does the question ask what comes before or after?"
+          },
+          {
+           "v": 2,
+           "say": "Does the question ask for a number of times?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "The question is only whether the oleander is in it."
+    }
+   ],
+   "tag": "the job",
+   "keeps": "a set, and nothing else is kept"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 9,
+   "page": 34,
+   "can": [
+    0,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Checked in, and not on board",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the passengers",
+         "a": [
+          "107",
+          "118",
+          "120"
+         ],
+         "set": true,
+         "d": "107, 118, 120",
+         "t": [
+          {
+           "v": [
+            "107",
+            "120"
+           ],
+           "say": "Those two have a bag. Has somebody else checked in, and is not on board?"
+          },
+          {
+           "v": [
+            "none"
+           ],
+           "say": "You have started from the passengers on board. Start from those who have checked in."
+          },
+          {
+           "v": [
+            "101",
+            "104",
+            "112",
+            "115"
+           ],
+           "say": "Those are on board."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The bags that have to be taken off",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the operation",
+         "o": [
+          "has_bag − boarded",
+          "boarded − has_bag",
+          "has_bag ∩ boarded",
+          "checked_in − has_bag"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "That gives passengers on board who have no bag."
+          },
+          {
+           "v": 2,
+           "say": "Those bags fly with their owners."
+          },
+          {
+           "v": 3,
+           "say": "That gives passengers without a bag."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the owners of the bags",
+         "a": [
+          "107",
+          "120"
+         ],
+         "set": true,
+         "d": "107, 120",
+         "t": [
+          {
+           "v": [
+            "107",
+            "118",
+            "120"
+           ],
+           "say": "One of these has no bag in the hold."
+          },
+          {
+           "v": [
+            "104",
+            "115"
+           ],
+           "say": "Those owners are on board."
+          },
+          {
+           "v": [
+            "101",
+            "112"
+           ],
+           "say": "Those passengers have no bag in the hold."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Other operations give the same set, such as (checked_in − boarded) ∩ has_bag. They earn the mark too.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The body of `leave_without`",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The loop:** it walks through the passengers who have checked in."
+      },
+      {
+       "pt": "**The tests:** an item is kept only if it is not in `boarded` and not in `has_bag`."
+      },
+      {
+       "pt": "**The set:** a new, empty set takes the items, and it is returned after the loop."
+      }
+     ],
+     "p": "c",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "result = set()",
+        "for item in checked_in:",
+        "    if item not in boarded:",
+        "        if item not in has_bag:",
+        "            result.add(item)",
+        "return result"
+       ],
+       "cap": "Python"
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "Set<Integer> result = new HashSet<>();",
+        "for (int item : checkedIn) {",
+        "    if (!boarded.contains(item)",
+        "            && !hasBag.contains(item)) {",
+        "        result.add(item);",
+        "    }",
+        "}",
+        "return result;"
+       ],
+       "cap": "Java"
+      }
+     ],
+     "why": "With the numbers of the question it returns {118}.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "A list of the passengers on board in place of a set: evaluated",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**A reason for the plan.** Such as: a list keeps the order, so the crew can see who came on board last. Or: a list shows if somebody was counted twice."
+      },
+      {
+       "pt": "**A reason against it.** Such as: \"Is this passenger on board?\" has to walk through the list each time, past up to 400 items. A set needs about one look-up. Or: a passenger who is scanned twice stands in the list twice, and a count of the list is then wrong."
+      },
+      {
+       "pt": "**A judgement that follows from your reasons.** Such as: keep the set, because the question at the gate is who is on board, and not in which order. Or: use both, a list for the order and the set for the tests."
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 4,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 35,
+   "parts": [
+    {
+     "say": "Two facts about the back-up",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**One fact.** Such as: the photos that will be deleted are in the back-up."
+      },
+      {
+       "pt": "**Another fact.** Such as: the copies stay in the back-up when the photos go from the phone. Or: how to get a photo back from the back-up, or how long the back-up keeps it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 35,
+   "parts": [
+    {
+     "say": "Photo 33 came in twice, and the set holds 1 item",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why it is right:** a set holds each item once: adding 33 again changes nothing."
+      }
+     ],
+     "p": "1"
+    },
+    {
+     "say": "The first line in Python",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the line",
+         "a": [
+          "album=set()",
+          "album=set([])"
+         ],
+         "d": "album = set()",
+         "code": true,
+         "t": [
+          {
+           "v": "album={}",
+           "say": "That is the line that leads to the error."
+          },
+          {
+           "v": "album=[]",
+           "say": "That makes a list. It has no `add` either."
+          },
+          {
+           "v": "album=()",
+           "say": "That makes a tuple. It has no `add` either."
+          },
+          {
+           "v": "set()",
+           "say": "Nearly. The set needs its name."
+          },
+          {
+           "v": "album=new HashSet<>();",
+           "say": "That is Java. The complaint is about Python."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "2",
+     "why": "In Python {} is an empty dictionary, and that type has no `add`."
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 35,
+   "parts": [
+    {
+     "say": "The number of items in the union",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the numbers of items",
+         "o": [
+          "first + second − both",
+          "first + second",
+          "first + second + both",
+          "first − second"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Try it with two sets that share an item. What is counted twice?"
+          },
+          {
+           "v": 2,
+           "say": "Try it with two sets that share an item. How often is that item counted?"
+          },
+          {
+           "v": 3,
+           "say": "Try it with two sets that share nothing."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "1"
+    },
+    {
+     "say": "Why this is right",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Why:** the items in both were counted twice, once in each set, so they are taken away once."
+      }
+     ],
+     "p": "2"
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "phone − backup is always the same as backup − phone.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "phone − backup is the same as backup − phone only if the two sets hold the same items."
+    }
+   ]
+  },
+  {
+   "say": "A set remembers which item came in first.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A set remembers which items came in, and not in which order."
+    }
+   ]
+  },
+  {
+   "say": "If two sets share nothing, their intersection is an error.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "If two sets share nothing, their intersection is the empty set."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.4.1",
+   "label": "Blk 5 #04-01 · Big O",
+   "marks": 1,
+   "page": 35,
+   "parts": [
+    {
+     "say": "Two lists of n photos: the time to find those in both",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a loop inside a loop, in the worst case",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "For each of n photos the inner loop runs up to n times."
+          },
+          {
+           "v": 5,
+           "say": "Multiply the runs of the two loops."
+          },
+          {
+           "v": 0,
+           "say": "Does the work grow with n?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "n look-ups, each in the same time",
+         "o": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)",
+          "O(2ⁿ)"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "That is one look-up. How many are there?"
+          },
+          {
+           "v": 4,
+           "say": "Here a look-up does not walk through the other photos."
+          },
+          {
+           "v": 1,
+           "say": "How many look-ups are there?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A1.2.3",
+   "label": "Blk 1 #02-03 · Logic gates",
+   "marks": 1,
+   "page": 35,
+   "parts": [
+    {
+     "say": "The operations in words",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "union: in the first ... in the second",
+         "o": [
+          "AND",
+          "OR",
+          "AND NOT"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Then an item would have to be in both."
+          },
+          {
+           "v": 2,
+           "say": "That leaves out the second set."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "intersection: in the first ... in the second",
+         "o": [
+          "AND",
+          "OR",
+          "AND NOT"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Then an item in one set only would be in it."
+          },
+          {
+           "v": 2,
+           "say": "Then an item in both would be left out."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "first − second: in the first ... in the second",
+         "o": [
+          "AND",
+          "OR",
+          "AND NOT"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Then an item in both would stay."
+          },
+          {
+           "v": 1,
+           "say": "Then the items of the second set would be in it."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

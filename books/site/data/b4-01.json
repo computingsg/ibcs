@@ -1,0 +1,1884 @@
+{
+ "v": 1,
+ "kind": "party",
+ "code": "B4.1",
+ "door": "B4-01",
+ "block": "B4",
+ "floor": 1,
+ "title": "No slip, no shirt",
+ "pages": 2,
+ "at": [
+  6,
+  7
+ ],
+ "time": {
+  "sl": "0 minutes",
+  "hl": "40 minutes"
+ },
+ "marks": {
+  "sl": 0,
+  "hl": 26
+ },
+ "boxes": {
+  "sl": 0,
+  "all": 198
+ },
+ "flats": [
+  "B4.1.1",
+  "B4.1.2",
+  "B4.1.3",
+  "B4.1.4",
+  "B4.1.5",
+  "B4.1.6"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "form": "Translate",
+   "marks": 3,
+   "page": 6,
+   "from": [
+    "B4.1.3",
+    "B4.1.4",
+    "B4.1.5",
+    "B4.1.6"
+   ],
+   "parts": [
+    {
+     "say": "The number of the line for each question",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "“Who has paid, but cannot have the clothes yet?”",
+         "a": 4,
+         "t": [
+          {
+           "v": 2,
+           "say": "In which set must these slips stand, and in which not? Start with the first."
+          },
+          {
+           "v": 7,
+           "say": "These are ready as well. Can they have the clothes?"
+          },
+          {
+           "v": 6,
+           "say": "That line gives yes or no. What does the owner want here?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "“One family, four slips. Is everything ready?”",
+         "a": 6,
+         "t": [
+          {
+           "v": 2,
+           "say": "That line gives slips. Here the owner wants a yes or a no."
+          },
+          {
+           "v": 4,
+           "say": "That line gives slips. Here the owner wants a yes or a no."
+          },
+          {
+           "v": 7,
+           "say": "That line gives slips. Here the owner wants a yes or a no."
+          },
+          {
+           "v": 3,
+           "say": "How many slips does the family have?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "“What can I hand over without asking for money?”",
+         "a": 7,
+         "t": [
+          {
+           "v": 2,
+           "say": "Has anybody paid for these?"
+          },
+          {
+           "v": 4,
+           "say": "Are these ready?"
+          },
+          {
+           "v": 6,
+           "say": "That line gives yes or no. What does the owner want here?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B4.1.5"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "“Slip 43, please. Which piece is it?”",
+         "a": 3,
+         "t": [
+          {
+           "v": 8,
+           "say": "Is 414 a slip or an hour?"
+          },
+          {
+           "v": 5,
+           "say": "This line takes an hour. What does the customer show?"
+          },
+          {
+           "v": 1,
+           "say": "That gives a hook. Which structure finds a piece by its slip?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "“Thursday, 2 p.m., is done. What is due next?”",
+         "a": 5,
+         "t": [
+          {
+           "v": 8,
+           "say": "The table finds pieces by their slips. Is 414 a slip or an hour?"
+          },
+          {
+           "v": 3,
+           "say": "Which structure keeps the hours in order?"
+          },
+          {
+           "v": 1,
+           "say": "The next hook may hold any piece. Which structure keeps the hours in order?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B4.1.6",
+        "B4.1.4"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "“One step of the motor. Which hook comes?”",
+         "a": 1,
+         "t": [
+          {
+           "v": 5,
+           "say": "The motor knows nothing of the hours. What does each hook know?"
+          },
+          {
+           "v": 3,
+           "say": "The motor knows nothing of the slips. What does each hook know?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B4.1.3"
+       ]
+      }
+     ],
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the owner asks",
+        "line",
+        "the program"
+       ],
+       "rows": [
+        [
+         "“Slip 43, please. Which piece is it?”",
+         "3",
+         "`table.get(43)`"
+        ],
+        [
+         "“Who has paid, but cannot have the clothes yet?”",
+         "4",
+         "`paid − ready`"
+        ],
+        [
+         "“One step of the motor. Which hook comes?”",
+         "1",
+         "`counter.next`"
+        ],
+        [
+         "“One family, four slips. Is everything ready?”",
+         "6",
+         "`family ⊆ ready`"
+        ],
+        [
+         "“What can I hand over without asking for money?”",
+         "7",
+         "`ready ∩ paid`"
+        ],
+        [
+         "“Thursday, 2 p.m., is done. What is due next?”",
+         "5",
+         "`hours.after(414)`"
+        ]
+       ],
+       "stack": true
+      }
+     ],
+     "why": "Two lines are left over. Line 2 gives what is ready and not paid for yet, which is the other way round. Line 8 looks for slip 414, and there is none: 414 is an hour.",
+     "rule": "One mark for the three lines with sets, one for the table and the tree, and one for the ring."
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 2,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 6,
+   "from": [
+    "B4.1.4",
+    "B4.1.6"
+   ],
+   "parts": [
+    {
+     "say": "The order in which the slips came in",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the first three",
+         "a": [
+          "85",
+          "23",
+          "43"
+         ],
+         "t": [
+          {
+           "v": [
+            "59",
+            "19",
+            "23"
+           ],
+           "say": "The rail has turned since. What do the table and the tree say?"
+          },
+          {
+           "v": [
+            "23",
+            "19",
+            "85"
+           ],
+           "say": "From left to right the tree gives the hours in order. Which of them came first?"
+          },
+          {
+           "v": [
+            "19",
+            "23",
+            "43"
+           ],
+           "say": "19 does not stand in its home slot. Who was there before it?"
+          },
+          {
+           "v": [
+            "85",
+            "43",
+            "23"
+           ],
+           "say": "43 does not stand in its home slot. Who was there before it?"
+          },
+          {
+           "v": [
+            "85",
+            "43",
+            "59"
+           ],
+           "say": "43 does not stand in its home slot. Who was there before it?"
+          },
+          {
+           "v": [
+            "85",
+            "23",
+            "19"
+           ],
+           "say": "19 does not stand in its home slot. Who was there before it?"
+          },
+          {
+           "v": [
+            "23",
+            "85",
+            "43"
+           ],
+           "say": "Which hour stands at the root? What does that say about its piece?"
+          },
+          {
+           "v": [
+            "23",
+            "43",
+            "85"
+           ],
+           "say": "Which hour stands at the root? What does that say about its piece?"
+          },
+          {
+           "v": [
+            "85",
+            "59",
+            "43"
+           ],
+           "say": "59 is due at 418, which hangs below 512. Which of the two came first?"
+          },
+          {
+           "v": [
+            "85",
+            "59",
+            "23"
+           ],
+           "say": "59 is due at 418, which hangs below 512. Which of the two came first?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B4.1.4",
+        "B4.1.6"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the last two",
+         "a": [
+          "59",
+          "19"
+         ],
+         "t": [
+          {
+           "v": [
+            "19",
+            "59"
+           ],
+           "say": "19 does not stand in its home slot. Who was there before it?"
+          },
+          {
+           "v": [
+            "85",
+            "43"
+           ],
+           "say": "The rail has turned since. What do the table and the tree say?"
+          },
+          {
+           "v": [
+            "59",
+            "43"
+           ],
+           "say": "From left to right the tree gives the hours in order. Which of them came first?"
+          },
+          {
+           "v": [
+            "43",
+            "59"
+           ],
+           "say": "19 does not stand in its home slot. Who was there before it?"
+          },
+          {
+           "v": [
+            "43",
+            "19"
+           ],
+           "say": "59 is due at 418, which hangs below 512. Which of the two came first?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B4.1.4",
+        "B4.1.6"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The tree: a parent comes in before its child, so 85 came first, 23 before 19, and 43 before 59. The table: 43 and 19 stand one slot after their home slots, so 23 was there before 43, and 59 before 19. Only one order fits all of this.",
+     "rule": "One mark for the first three slips, and one for the last two."
+    },
+    {
+     "say": "Another order, with the same tree but another table",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the five slips",
+         "a": [
+          "85",
+          "43",
+          "23",
+          "59",
+          "19"
+         ],
+         "or": [
+          [
+           "85",
+           "23",
+           "19",
+           "43",
+           "59"
+          ],
+          [
+           "85",
+           "23",
+           "43",
+           "19",
+           "59"
+          ],
+          [
+           "85",
+           "43",
+           "59",
+           "23",
+           "19"
+          ],
+          [
+           "85",
+           "43",
+           "23",
+           "19",
+           "59"
+          ]
+         ],
+         "d": "one that works: 85 43 23 59 19",
+         "t": [
+          {
+           "v": [
+            "85",
+            "23",
+            "43",
+            "59",
+            "19"
+           ],
+           "say": "That is the order of part (a). It gives the table of the page."
+          },
+          {
+           "v": [
+            "59",
+            "19",
+            "23",
+            "85",
+            "43"
+           ],
+           "say": "Which hour stands at the root? What does that say about its piece?"
+          },
+          {
+           "v": [
+            "19",
+            "23",
+            "43",
+            "85",
+            "59"
+           ],
+           "say": "Which hour stands at the root? What does that say about its piece?"
+          },
+          {
+           "v": [
+            "23",
+            "19",
+            "85",
+            "59",
+            "43"
+           ],
+           "say": "Which hour stands at the root? What does that say about its piece?"
+          },
+          {
+           "v": [
+            "19",
+            "59",
+            "43",
+            "23",
+            "85"
+           ],
+           "say": "Which hour stands at the root? What does that say about its piece?"
+          },
+          {
+           "v": [
+            "23",
+            "43",
+            "85",
+            "59",
+            "19"
+           ],
+           "say": "Which hour stands at the root? What does that say about its piece?"
+          },
+          {
+           "v": [
+            "85",
+            "23",
+            "59",
+            "43",
+            "19"
+           ],
+           "say": "With this order 418 comes in before 512. Which of them would stand higher?"
+          },
+          {
+           "v": [
+            "85",
+            "19",
+            "23",
+            "43",
+            "59"
+           ],
+           "say": "With this order 411 comes in before 315. Which of them would stand higher?"
+          },
+          {
+           "v": [
+            "85",
+            "43",
+            "59",
+            "19",
+            "23"
+           ],
+           "say": "With this order 411 comes in before 315. Which of them would stand higher?"
+          },
+          {
+           "v": [
+            "85",
+            "59",
+            "43",
+            "23",
+            "19"
+           ],
+           "say": "With this order 418 comes in before 512. Which of them would stand higher?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B4.1.4",
+        "B4.1.6"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The tree stays the same as long as 85 comes first, 23 before 19, and 43 before 59. Five orders do this besides the one of part (a): 85 23 19 43 59, or 85 23 43 19 59, or 85 43 59 23 19, or 85 43 23 59 19, or 85 43 23 19 59."
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 3,
+   "form": "Trace",
+   "marks": 4,
+   "page": 6,
+   "from": [
+    "B4.1.2",
+    "B4.1.3",
+    "B4.1.4",
+    "B4.1.6"
+   ],
+   "parts": [
+    {
+     "say": "The table",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "53 is compared with the slips",
+         "a": [
+          "23",
+          "43",
+          "85"
+         ],
+         "t": [
+          {
+           "v": [
+            "23",
+            "43"
+           ],
+           "say": "Slot 5 comes next. Is it empty?"
+          },
+          {
+           "v": [
+            "23"
+           ],
+           "say": "Slot 4 comes next. Is it empty?"
+          },
+          {
+           "v": [
+            "23",
+            "43",
+            "85",
+            "53"
+           ],
+           "say": "The gown is not in the table yet."
+          },
+          {
+           "v": [
+            "23",
+            "43",
+            "85",
+            "59"
+           ],
+           "say": "Does the search go on after an empty slot?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "it goes into slot",
+         "a": 6,
+         "t": [
+          {
+           "v": 3,
+           "say": "That is its home slot. Is it empty?"
+          },
+          {
+           "v": 4,
+           "say": "Is that slot empty?"
+          },
+          {
+           "v": 5,
+           "say": "Another home slot, but is it empty?"
+          },
+          {
+           "v": 7,
+           "say": "Is there an empty slot before that one?"
+          },
+          {
+           "v": 0,
+           "say": "Is that slot empty?"
+          },
+          {
+           "v": 1,
+           "say": "Is there an empty slot before that one?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B4.1.6"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "adt",
+       "items": [
+        {
+         "p": "slots",
+         "keys": [
+          [
+           19
+          ],
+          [],
+          [],
+          [
+           23
+          ],
+          [
+           43
+          ],
+          [
+           85
+          ],
+          [
+           53
+          ],
+          [],
+          [],
+          [
+           59
+          ]
+         ],
+         "kind": "probe",
+         "new": [
+          53
+         ],
+         "cap": "The table with the gown"
+        }
+       ]
+      }
+     ],
+     "why": "The home slot of 53 is 3. Slots 3 and 4 hold slips with the same home slot, and slot 5 holds 85, which has another one. It is in the way all the same."
+    },
+    {
+     "say": "The tree",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "416 is compared with the hours",
+         "a": [
+          "414",
+          "512",
+          "418"
+         ],
+         "t": [
+          {
+           "v": [
+            "414",
+            "512"
+           ],
+           "say": "Is the place on the left of 512 free?"
+          },
+          {
+           "v": [
+            "414",
+            "512",
+            "418",
+            "416"
+           ],
+           "say": "The gown is not in the tree yet."
+          },
+          {
+           "v": [
+            "414",
+            "315",
+            "411"
+           ],
+           "say": "At the root: is 416 smaller or larger than 414?"
+          },
+          {
+           "v": [
+            "414"
+           ],
+           "say": "Is the place on that side free?"
+          },
+          {
+           "v": [
+            "315",
+            "411",
+            "414",
+            "418"
+           ],
+           "say": "The search starts at the root and goes down. It does not read the hours from left to right."
+          },
+          {
+           "v": [
+            "414",
+            "315",
+            "512",
+            "411",
+            "418"
+           ],
+           "say": "The search goes one way down. It does not read the tree row by row."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "it becomes the",
+         "o": [
+          "left child",
+          "right child"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare 416 with the node above it. Is it smaller or larger?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "of",
+         "o": [
+          "315",
+          "411",
+          "414",
+          "418",
+          "512"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "On its way 416 comes past 414. Is the place on that side free?"
+          },
+          {
+           "v": 4,
+           "say": "On its way 416 comes past 512. Is the place on that side free?"
+          },
+          {
+           "v": 0,
+           "say": "At the root: is 416 smaller or larger than 414?"
+          },
+          {
+           "v": 1,
+           "say": "At the root: is 416 smaller or larger than 414?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B4.1.4"
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "adt",
+       "items": [
+        {
+         "p": "tree",
+         "nodes": [
+          {
+           "key": 414,
+           "parent": null,
+           "side": null
+          },
+          {
+           "key": 315,
+           "parent": 414,
+           "side": "left"
+          },
+          {
+           "key": 411,
+           "parent": 315,
+           "side": "right"
+          },
+          {
+           "key": 512,
+           "parent": 414,
+           "side": "right"
+          },
+          {
+           "key": 418,
+           "parent": 512,
+           "side": "left"
+          },
+          {
+           "key": 416,
+           "parent": 418,
+           "side": "left"
+          }
+         ],
+         "new": [
+          416
+         ],
+         "way": [
+          414,
+          512,
+          418
+         ],
+         "cap": "The way of 416"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The rail",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the free hook",
+         "a": 2,
+         "t": [
+          {
+           "v": 13,
+           "say": "There is no hook 13. Which hook comes after 12?"
+          },
+          {
+           "v": 9,
+           "say": "The rail turns one way only. Follow the arrows from the hook at the counter."
+          },
+          {
+           "v": 1,
+           "say": "Look again: a piece hangs there."
+          },
+          {
+           "v": 3,
+           "say": "Is there a free hook before that one?"
+          },
+          {
+           "v": 4,
+           "say": "Is there a free hook before that one?"
+          },
+          {
+           "v": 6,
+           "say": "Is there a free hook before that one?"
+          },
+          {
+           "v": 7,
+           "say": "Is there a free hook before that one?"
+          },
+          {
+           "v": 8,
+           "say": "Is there a free hook before that one?"
+          },
+          {
+           "v": 11,
+           "say": "A piece hangs there."
+          },
+          {
+           "v": 12,
+           "say": "A piece hangs there."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "steps of the motor",
+         "a": 4,
+         "t": [
+          {
+           "v": 5,
+           "say": "Hook 10 is at the counter before the first step. Which hook does step 1 bring?"
+          },
+          {
+           "v": 3,
+           "say": "Which hook is at the counter after three steps? Is it free?"
+          },
+          {
+           "v": 1,
+           "say": "Where does the search start?"
+          },
+          {
+           "v": 2,
+           "say": "Which hook is at the counter after two steps? Is it free?"
+          },
+          {
+           "v": 11,
+           "say": "The rail turns one way only. Follow the arrows from the hook at the counter."
+          },
+          {
+           "v": 8,
+           "say": "The rail turns one way only. Follow the arrows from the hook at the counter."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B4.1.3"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The steps bring hooks 11, 12, 1 and 2. After hook 12 the ring goes on with hook 1."
+    },
+    {
+     "say": "The references `next` that change, and why",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**No hook comes into the ring, and none leaves it.** Only the `piece` of one hook changes.",
+       "f": [
+        {
+         "k": "num",
+         "l": "references `next` that change",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Does any hook get another neighbour?"
+          },
+          {
+           "v": 2,
+           "say": "Two change when a new node goes in between two others. Is there a new node here?"
+          },
+          {
+           "v": 4,
+           "say": "The motor moves `counter`. Does any hook get another neighbour?"
+          },
+          {
+           "v": 12,
+           "say": "All hooks move, but does any of them get another neighbour?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B4.1.2"
+       ]
+      }
+     ],
+     "p": "d",
+     "rule": "The mark is for the number together with the reason."
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 4,
+   "form": "Sabo",
+   "marks": 6,
+   "page": 7,
+   "from": [
+    "B4.1.1",
+    "B4.1.4",
+    "B4.1.6"
+   ],
+   "parts": [
+    {
+     "say": "What the two calls should give, and what they give",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "`where(59)`: promise",
+         "o": [
+          "None (Java: null)",
+          "hook 10",
+          "an error, and no answer"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Is that piece still in the shop?"
+          },
+          {
+           "v": 2,
+           "say": "The first sentence of the promise says what comes for a piece that is not there."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "`where(59)`: program",
+         "o": [
+          "None (Java: null)",
+          "hook 10",
+          "an error, and no answer"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "`where` asks the table. What does line 3 do there?"
+          },
+          {
+           "v": 2,
+           "say": "`where` asks the table. What does `get` give for a slip that is not there?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B4.1.1",
+        "B4.1.6"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "`next_due(416)`: promise",
+         "a": 43,
+         "t": [
+          {
+           "v": 59,
+           "say": "Is that piece still in the shop?"
+          },
+          {
+           "v": 53,
+           "say": "The gown is due at 416 itself. The promise says: after this hour."
+          },
+          {
+           "v": 512,
+           "say": "That is an hour. The call gives a slip."
+          },
+          {
+           "v": 418,
+           "say": "That is an hour. The call gives a slip."
+          },
+          {
+           "v": 85,
+           "say": "That piece is due at 414. Is that after 416?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "`next_due(416)`: program",
+         "a": 59,
+         "t": [
+          {
+           "v": 43,
+           "say": "Which structure does `next_due` ask? Does any of the six lines change it?"
+          },
+          {
+           "v": 53,
+           "say": "The gown is due at 416 itself. The promise says: after this hour."
+          },
+          {
+           "v": 512,
+           "say": "That is an hour. The call gives a slip."
+          },
+          {
+           "v": 418,
+           "say": "That is an hour. The call gives a slip."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B4.1.1",
+        "B4.1.4"
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "call",
+        "promise",
+        "program"
+       ],
+       "rows": [
+        [
+         "`where(59)`",
+         "None",
+         "None"
+        ],
+        [
+         "`next_due(416)`",
+         "43",
+         "59"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for each row."
+    },
+    {
+     "say": "The line that is missing",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the line",
+         "a": [
+          "self.hours.remove(piece.hour)",
+          "hours.remove(piece.hour);",
+          "this.hours.remove(piece.hour);"
+         ],
+         "d": "Python: self.hours.remove(piece.hour) · Java: hours.remove(piece.hour);",
+         "code": true,
+         "t": [
+          {
+           "v": "hours.remove(piece.hour)",
+           "say": "Nearly. Look at lines 3 to 5 in your language. How do they start, and how do they end?"
+          },
+          {
+           "v": "self.hours.remove(piece.hour);",
+           "say": "That is half Python and half Java."
+          },
+          {
+           "v": "self.hours.remove(slip)",
+           "say": "How does the tree find its way down, by slips or by hours?"
+          },
+          {
+           "v": "hours.remove(slip);",
+           "say": "How does the tree find its way down, by slips or by hours?"
+          },
+          {
+           "v": "self.hours.remove(hour)",
+           "say": "`collect` is given only a slip. Who knows the hour?"
+          },
+          {
+           "v": "hours.remove(hour);",
+           "say": "`collect` is given only a slip. Who knows the hour?"
+          },
+          {
+           "v": "self.hours.remove(self.hour)",
+           "say": "`self` is the shop. Who knows the hour?"
+          },
+          {
+           "v": "self.hours.remove(piece)",
+           "say": "How does the tree find its way down, by slips or by hours?"
+          },
+          {
+           "v": "hours.remove(piece);",
+           "say": "How does the tree find its way down, by slips or by hours?"
+          },
+          {
+           "v": "self.hours.remove(piece.slip)",
+           "say": "How does the tree find its way down, by slips or by hours?"
+          },
+          {
+           "v": "hours.remove(piece.slip);",
+           "say": "How does the tree find its way down, by slips or by hours?"
+          },
+          {
+           "v": "piece.hook=None",
+           "say": "The customer has the piece now. Which structure of the shop still knows something of it?"
+          },
+          {
+           "v": "piece.hook=null;",
+           "say": "The customer has the piece now. Which structure of the shop still knows something of it?"
+          },
+          {
+           "v": "piece=None",
+           "say": "The customer has the piece now. Which structure of the shop still knows something of it?"
+          },
+          {
+           "v": "piece=null;",
+           "say": "The customer has the piece now. Which structure of the shop still knows something of it?"
+          },
+          {
+           "v": "self.step()",
+           "say": "The rail may stand where it is. Which call gave a wrong answer in part (a)?"
+          },
+          {
+           "v": "self.counter=self.counter.next",
+           "say": "The rail may stand where it is. Which call gave a wrong answer in part (a)?"
+          }
+         ],
+         "w": "wide"
+        }
+       ],
+       "src": [
+        "B4.1.4"
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "piece = self.table.get(slip)",
+        "piece.hook.piece = None",
+        "self.table.remove(slip)",
+        "self.ready.remove(slip)",
+        "self.paid.remove(slip)",
+        "self.hours.remove(piece.hour)",
+        "return piece"
+       ],
+       "cap": "In Python",
+       "mark": [
+        6
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "Piece piece = table.get(slip);",
+        "piece.hook.piece = null;",
+        "table.remove(slip);",
+        "ready.remove(slip);",
+        "paid.remove(slip);",
+        "hours.remove(piece.hour);",
+        "return piece;"
+       ],
+       "cap": "In Java",
+       "mark": [
+        6
+       ]
+      }
+     ],
+     "why": "The line may stand anywhere after line 1, which finds the piece, and before the last line."
+    },
+    {
+     "say": "Why the test of `where` does not find the fault",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**`where` asks only the table, and there the entry is gone.** The old hour is still in the tree, and this test never asks the tree.",
+       "src": [
+        "B4.1.6",
+        "B4.1.4"
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The helper’s way: the promise, and what gets worse",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Yes, all answers are right again.** The promise says what each call gives. It does not say how the answer is found, or how fast.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "does `Shop` keep its promise now?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Read the three sentences of the promise. Is any of them wrong now?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B4.1.1"
+       ]
+      },
+      {
+       "pt": "**The hours of pieces that have left stay in the tree.** It grows with every `collect`. So `next_due` has more of them to pass and gets slower, and they fill memory.",
+       "src": [
+        "B4.1.4"
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "In a test with 60 pieces, 49 were collected. The gecko’s tree still held 60 hours at the end. With the missing line put back, the tree held 11."
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 5,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 7,
+   "from": [
+    "B4.1.3",
+    "B4.1.6"
+   ],
+   "parts": [
+    {
+     "say": "What `free_hook` does when every hook is taken",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**It goes round the ring and never stops.** No hook is free, so the test of the loop stays true, and a ring has no end.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "it",
+         "o": [
+          "gives back None",
+          "never comes back",
+          "gives back the hook at the counter",
+          "stops with an error"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which line of the body could give back `None`?"
+          },
+          {
+           "v": 2,
+           "say": "The last line runs only after the loop. When does the loop end?"
+          },
+          {
+           "v": 3,
+           "say": "An error comes when `here` is nothing. Does that happen in a ring?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B4.1.3"
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Two lines that stop the search after one round",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the first line",
+         "a": [
+          "if here is self.counter:",
+          "if self.counter is here:",
+          "if here==self.counter:",
+          "if self.counter==here:",
+          "if here.next is self.counter:",
+          "if self.counter is here.next:",
+          "if here.next==self.counter:",
+          "if self.counter==here.next:",
+          "if here.number==self.counter.number:",
+          "if here.next.number==self.counter.number:",
+          "if(here==counter){",
+          "if(here==counter)",
+          "if(counter==here){",
+          "if(counter==here)",
+          "if(here==this.counter){",
+          "if(here==this.counter)",
+          "if(this.counter==here){",
+          "if(this.counter==here)",
+          "if(here.next==counter){",
+          "if(here.next==counter)",
+          "if(counter==here.next){",
+          "if(counter==here.next)",
+          "if(here.next==this.counter){",
+          "if(here.next==this.counter)",
+          "if(this.counter==here.next){",
+          "if(this.counter==here.next)",
+          "if(here.equals(counter)){",
+          "if(here.equals(counter))",
+          "if(here.next.equals(counter)){",
+          "if(here.next.equals(counter))",
+          "if(here.number==counter.number){",
+          "if(here.number==counter.number)",
+          "if(here.next.number==counter.number){",
+          "if(here.next.number==counter.number)"
+         ],
+         "d": "if here is self.counter:",
+         "code": true,
+         "t": [
+          {
+           "v": "if here is None:",
+           "say": "In a ring, does any `next` lead to nothing?"
+          },
+          {
+           "v": "if here==None:",
+           "say": "In a ring, does any `next` lead to nothing?"
+          },
+          {
+           "v": "if(here==null){",
+           "say": "In a ring, does any `next` lead to nothing?"
+          },
+          {
+           "v": "if(here==null)",
+           "say": "In a ring, does any `next` lead to nothing?"
+          },
+          {
+           "v": "if here.next is None:",
+           "say": "In a ring, does any `next` lead to nothing?"
+          },
+          {
+           "v": "if(here.next==null){",
+           "say": "In a ring, does any `next` lead to nothing?"
+          },
+          {
+           "v": "if here.piece is None:",
+           "say": "The loop asks that already. What tells you that the round is complete?"
+          },
+          {
+           "v": "if(here.piece==null){",
+           "say": "The loop asks that already. What tells you that the round is complete?"
+          },
+          {
+           "v": "if here.piece is not None:",
+           "say": "The loop asks that already. What tells you that the round is complete?"
+          },
+          {
+           "v": "if(here.piece!=null){",
+           "say": "The loop asks that already. What tells you that the round is complete?"
+          },
+          {
+           "v": "if here is counter:",
+           "say": "In Python, `counter` belongs to the object. How does line 1 write it?"
+          },
+          {
+           "v": "if here==counter:",
+           "say": "In Python, `counter` belongs to the object. How does line 1 write it?"
+          },
+          {
+           "v": "if here is self.counter",
+           "say": "The line needs its colon."
+          },
+          {
+           "v": "if here.next is self.counter",
+           "say": "The line needs its colon."
+          },
+          {
+           "v": "if here is not self.counter:",
+           "say": "When is the round complete: when you are at the counter again, or when you are not?"
+          },
+          {
+           "v": "if(here!=counter){",
+           "say": "When is the round complete: when you are at the counter again, or when you are not?"
+          },
+          {
+           "v": "while here is not self.counter:",
+           "say": "That starts another loop. Which word asks once?"
+          },
+          {
+           "v": "while(here!=counter){",
+           "say": "That starts another loop. Which word asks once?"
+          },
+          {
+           "v": "if here.number==12:",
+           "say": "The search may start at any hook. What tells you that the round is complete?"
+          },
+          {
+           "v": "if(here.number==12){",
+           "say": "The search may start at any hook. What tells you that the round is complete?"
+          },
+          {
+           "v": "if here.number==1:",
+           "say": "The search may start at any hook. What tells you that the round is complete?"
+          },
+          {
+           "v": "if(here.number==1){",
+           "say": "The search may start at any hook. What tells you that the round is complete?"
+          },
+          {
+           "v": "return None",
+           "say": "That is the second line. When should it run?"
+          },
+          {
+           "v": "return null;",
+           "say": "That is the second line. When should it run?"
+          }
+         ],
+         "w": "wide",
+         "in": "ppppppppppjjjjjjjjjjjjjjjjjjjjjjjj",
+         "prog": "stop"
+        },
+        {
+         "k": "text",
+         "l": "the second line",
+         "a": [
+          "return None",
+          "return",
+          "return null;",
+          "return null;}"
+         ],
+         "d": "return None",
+         "code": true,
+         "t": [
+          {
+           "v": "return null",
+           "say": "Python has another word for nothing, and Java needs a semicolon."
+          },
+          {
+           "v": "return None;",
+           "say": "That is half Python and half Java."
+          },
+          {
+           "v": "return here",
+           "say": "Is that hook free?"
+          },
+          {
+           "v": "return here;",
+           "say": "Is that hook free?"
+          },
+          {
+           "v": "break",
+           "say": "Then the last line of the body runs. What would it return?"
+          },
+          {
+           "v": "break;",
+           "say": "Then the last line of the body runs. What would it return?"
+          },
+          {
+           "v": "return False",
+           "say": "The question names what it should return."
+          },
+          {
+           "v": "return false;",
+           "say": "The question names what it should return."
+          },
+          {
+           "v": "return self.counter",
+           "say": "Is that hook free?"
+          },
+          {
+           "v": "return counter;",
+           "say": "Is that hook free?"
+          },
+          {
+           "v": "if here is self.counter:",
+           "say": "That is the first line."
+          }
+         ],
+         "w": "wide",
+         "in": "ppjj",
+         "prog": "stop"
+        }
+       ],
+       "src": [
+        "B4.1.3"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "your test, and its place",
+         "o": [
+          "a test of here, after line 2",
+          "a test of here, after line 3",
+          "a test of here.next, after line 2",
+          "a test of here.next, after line 3",
+          "another place"
+         ],
+         "a": [
+          1,
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "In the first round of the loop, where is `here` when your test runs?"
+          },
+          {
+           "v": 3,
+           "say": "One hook is never looked at then. Which one?"
+          },
+          {
+           "v": 4,
+           "say": "The test must run once in each round of the loop."
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B4.1.3"
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "here = self.counter",
+        "while here.piece is not None:",
+        "    here = here.next",
+        "    if here is self.counter:",
+        "        return None",
+        "return here"
+       ],
+       "cap": "One way: first the step, then the test",
+       "mark": [
+        4,
+        5
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "lines": [
+        "here = self.counter",
+        "while here.piece is not None:",
+        "    if here.next is self.counter:",
+        "        return None",
+        "    here = here.next",
+        "return here"
+       ],
+       "cap": "Another way: the test before the step",
+       "mark": [
+        3,
+        4
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "java",
+       "lines": [
+        "Hook here = counter;",
+        "while (here.piece != null) {",
+        "    here = here.next;",
+        "    if (here == counter) {",
+        "        return null;",
+        "    }",
+        "}",
+        "return here;"
+       ],
+       "cap": "The first way in Java",
+       "mark": [
+        4,
+        5,
+        6
+       ]
+      }
+     ],
+     "why": "Ask about `here` only after the step. At the start `here` is the hook at the counter, so an earlier test would give up at once, even when other hooks are free.",
+     "rule": "One mark for the two lines, and one for a place that fits them."
+    },
+    {
+     "say": "The structure that must never be full",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**In time, before it is full, it gets more slots, and every entry goes in again.** When it is full, a search for a slip that is not there goes round for ever too.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the structure",
+         "o": [
+          "the tree of hours",
+          "the set of ready slips",
+          "the table",
+          "the set of paid slips"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Is there a number of nodes that it cannot pass?"
+          },
+          {
+           "v": 1,
+           "say": "Which structure has a fixed number of places on the first page?"
+          },
+          {
+           "v": 3,
+           "say": "Which structure has a fixed number of places on the first page?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "B4.1.6"
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 6,
+   "form": "Exam style",
+   "marks": 6,
+   "page": 7,
+   "from": [
+    "B4.1.2",
+    "B4.1.4",
+    "B4.1.6"
+   ],
+   "parts": [
+    {
+     "say": "Why `next_due` needs more time with a hash table",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The hash function scatters the hours.** The slot of an hour says nothing about the hour that comes next.",
+       "src": [
+        "B4.1.6"
+       ]
+      },
+      {
+       "pt": "**So the program has to look at every slot, or try one hour after the other.** In the tree it goes one way down.",
+       "src": [
+        "B4.1.6",
+        "B4.1.4"
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The nodes that a search for the last hour looks at",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "nodes",
+         "a": 60,
+         "t": [
+          {
+           "v": 6,
+           "say": "The best tree with 60 nodes needs that many. In which order do the hours come in here?"
+          },
+          {
+           "v": 5,
+           "say": "In which order do the hours come in here? Draw the first four nodes."
+          },
+          {
+           "v": 59,
+           "say": "That counts the links between them."
+          },
+          {
+           "v": 30,
+           "say": "Draw the first four nodes. Where does each new one hang?"
+          },
+          {
+           "v": 1,
+           "say": "The last hour came in last. Does it stand at the root?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "B4.1.4"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Each new hour is the largest so far, so it hangs on the right of the one before. The tree is a line."
+    },
+    {
+     "say": "The plan with a linked list, evaluated",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**A point for the list.** Each new hour is the largest, so it goes in behind `tail` without a walk. Or: the piece that is due first stands at `head`.",
+       "src": [
+        "B4.1.2"
+       ]
+      },
+      {
+       "pt": "**A point against it.** A piece that is collected out of turn stands in the middle, and a walk must find it and the node before it. Or: if customers may choose their hour again, each insert needs a walk.",
+       "src": [
+        "B4.1.2"
+       ]
+      },
+      {
+       "pt": "**A judgement that says when the plan is good.** For example: it is good as long as the hours come in order, because the tree is a line then too, and no faster. If customers choose their hour, the tree is better.",
+       "src": [
+        "B4.1.2",
+        "B4.1.4"
+       ]
+      }
+     ],
+     "p": "c",
+     "rule": "The third mark is for a judgement that follows from your points. “The list is better” alone earns nothing."
+    }
+   ],
+   "hl": true
+  }
+ ]
+}

@@ -271,7 +271,7 @@ The teams are the same in both jobs. A flag does not wait for any other flag, so
 #v(2.5mm)
 #tint-note([In real life])[Engineers simulate floods on GPUs. In one test, a map of #th(D.test.squares) squares took #D.test.cpu_minutes minutes on #D.test.cores CPU cores, and #D.test.gpu_minutes minutes on a GPU in the same computer.]
 #v(1fr)
-#next-door-line[When is one champion the better choice?]
+#next-door-line[SL: go on to \#01-04.]
 ]
 
 #let key = keyplan(

@@ -13,6 +13,8 @@
      { p: "medium", kind: "copper" }                                     a strip for a way to carry bits: copper, fibre, radio
      { p: "rounds", rounds: 5, labels, wrong, ask, legend }              who has a copy after each round
      { p: "ports", n: 12, groups: [...], plugs, mark, ask, joined }      the front of a switch, and which ports belong together
+     { p: "checks", start: [100, 1000], gates: [...], ask, names, out }  checks in a row, and what gets past them. On a narrow
+                                                                         screen it stands upright: two drawings, and site/book.css shows one
    What stands in them is said option by option at the head of typeset/network.typ, and nothing else may stand in them:
    a blank is an "ask" and never its answer. A picture in which things lie on each other, or a line runs through words,
    is refused, as it is in print.
@@ -402,7 +404,47 @@
     return { cases: cases, gap: gap, names: names, over: over, w: sum(cases.map(function (c) { return c.w; })) + gap, h: over + most(cases.map(function (c) { return c.tall + c.under; })) };
   }
 
+  // ---------- 10. checks in a row, and what gets past them ----------
+  // two bands run through the gates: what shall be stopped, and what shall pass. k is 0 for the first and 1 for the second
+  function checksPlan(d) {
+    var n = d.gates.length, C = { n: n, w: or(d.w, 150), head: 15, gate: 2.6, band: 8.6, asks: list(d.ask), names: or(d.names, ['false', 'honest']), out: or(d.out, ['stopped', 'held back']), ends: or(d.ends, ['comes in', 'gets through']) };
+    var up = d.gates.some(function (g) { return or(g.say, '') !== ''; }) ? 0 : 3.8, now = or(d.start, [null, null]);   // without words under the names of the gates everything moves up
+    C.step = (C.w - C.head - n * C.gate) / (n + 1);
+    C.h = 47 - up; C.a = 17 - up; C.b = 27.4 - up;
+    C.x = function (i) { return C.head + i * (C.step + C.gate); };
+    C.place = function (i) { return i === 0 ? 'start' : i === n ? 'end' : 'left ' + i; };    // what ask calls the field behind gate number i
+    C.rest = [now].concat(d.gates.map(function (g) {                                          // what is in each field, null where the picture does not say it
+      now = g.left || [0, 1].map(function (k) { return g.stops && now[k] != null ? now[k] - g.stops[k] : null; });
+      return now;
+    }));
+    C.beside = function (g, k) { return thousands(g.stops[k]) + ' ' + C.out[k]; };
+    return C;
+  }
+  // The same for a narrow screen, from top to bottom: two columns, the gates as bars across them with their words on them,
+  // and the arrows leave sideways under their words. The page prints only the wide form, so these measures stand here alone
+  function uprightPlan(d) {
+    var C = checksPlan(d), T = { col: 15, side: 17.6, gap: 1.8, top: 8.4, last: 8.6, high: 12, fields: [], bars: [] }, y = T.top;
+    C.rest.forEach(function (r) { r.forEach(function (v) { if (v != null) T.col = Math.max(T.col, wide(thousands(v), 10) + 4); }); });
+    d.gates.forEach(function (g) { if (g.stops) [0, 1].forEach(function (k) { T.side = Math.max(T.side, wide(C.beside(g, k), 8.6) + 0.5); }); });
+    d.gates.forEach(function (g) { var deep = or(g.say, '') === '' ? 5.6 : 9.4; T.fields.push(y); T.bars.push([y + T.high, deep]); y += T.high + deep; });
+    T.fields.push(y);
+    T.w = 2 * (T.side + T.col) + T.gap; T.h = y + T.last + 4.4;
+    return T;
+  }
+
   function repr(v) { return typeof v === 'string' ? JSON.stringify(v) : String(v); }
+  function checksFlaws(d) {                           // as checks-flaws() of the printed half, in the same order
+    var C = checksPlan(d), bad = [], n = C.n;
+    if (n < 1 || n > 3) return ['a picture of checks has one to three gates, not ' + n];
+    if (C.step < 31) bad.push('the picture of checks needs ' + Math.ceil(C.head + n * C.gate + 31 * (n + 1)) + ' mm for ' + n + ' gates, or its words meet');
+    d.gates.forEach(function (g, i) {
+      if (g.stops && [0, 1].some(function (k) { return C.rest[i][k] != null && g.stops[k] > C.rest[i][k]; })) bad.push(g.name + ' stops more than there are');
+      if (g.stops && has(C.asks, g.name)) bad.push('what ' + g.name + ' stops is asked for and given');
+      [g.name, or(g.say, '')].forEach(function (t) { if (wide(t, 8.4) > Math.min(C.step + C.gate, 46)) bad.push('the words ' + t + ' do not fit over their gate'); });
+      [0, 1].forEach(function (k) { if (g.stops && wide(C.beside(g, k), 8.6) + (i === 0 && k === 0 ? wide(C.ends[0], 7.8) + 1 : 0) > C.step - 4.8) bad.push('the words beside the arrow of ' + g.name + ' have no room'); });
+    });
+    return bad;
+  }
   function minutesFlaws(d) {                          // as minutes-flaws() of the printed half, in the same order
     var M = minutesPlan(d), bad = [], lowest;
     function mm(v) { return one(v) + ' mm'; }
@@ -436,8 +478,9 @@
     if (or(it.style, 'nest') === 'nest') return [or(it.w, 84), one(nestOf(it)[0][3])];
     return [or(it.wide, 150), one(it.style === 'bar' ? 9.6 + below(it) : 10.6 * it.layers.length - 1 + below(it))];
   };
-  var PLANS = { ladder: plan, bits: bitsPlan, nest: nestPlan, minutes: minutesPlan, medium: mediumPlan, rounds: roundsPlan, ports: portsPlan };
-  var FLAWS = { net: netFlaws, ladder: ladderFlaws, wrap: wrapFlaws, minutes: minutesFlaws };
+  var PLANS = { ladder: plan, bits: bitsPlan, nest: nestPlan, minutes: minutesPlan, medium: mediumPlan, rounds: roundsPlan, ports: portsPlan, checks: checksPlan };
+  var FLAWS = { net: netFlaws, ladder: ladderFlaws, wrap: wrapFlaws, minutes: minutesFlaws, checks: checksFlaws };
+  N.upright = function (it) { var T = it.p === 'checks' ? uprightPlan(it) : null; return T && [one(T.w), one(T.h)]; };   // the size of the form for a narrow screen, where a picture has one
   N.flaws = function (it) { return FLAWS[it.p] ? FLAWS[it.p](it) : []; };
 
   // ---------- data that is not sound is refused, with a sentence that says what is wrong ----------
@@ -446,7 +489,8 @@
     bits: ['p', 'cap', 'n', 'prefix', 'rows', 'weights', 'names', 'cell'], nest: ['p', 'cap', 'n', 'high', 'first', 'parts', 'mark', 'ask', 'numbers', 'cell', 'small'],
     minutes: ['p', 'cap', 'from', 'to', 'rows', 'rule', 'every', 'unit', 'scale', 'u', 'head', 'row', 'loose'], strip: ['name', 'bars', 'cells'], medium: ['p', 'cap', 'kind', 'w'],
     rounds: ['p', 'cap', 'start', 'rounds', 'most', 'labels', 'first', 'every', 'one-by-one', 'wrong', 'ask', 'kind', 'per', 'legend'],
-    ports: ['p', 'cap', 'n', 'groups', 'plugs', 'mark', 'ask', 'joined'], joined: ['n', 'groups', 'plugs', 'mark', 'ask', 'say', 'gap'], group: ['name', 'ports'], bar: ['from', 'to', 'say', 'on', 'lost', 'ask'],
+    ports: ['p', 'cap', 'n', 'groups', 'plugs', 'mark', 'ask', 'joined'], joined: ['n', 'groups', 'plugs', 'mark', 'ask', 'say', 'gap'], group: ['name', 'ports'],
+    checks: ['p', 'cap', 'start', 'gates', 'names', 'out', 'ends', 'ask', 'w', 'loose'], gate: ['name', 'say', 'stops', 'left'], bar: ['from', 'to', 'say', 'on', 'lost', 'ask'],
     node: ['at', 'kind', 'name', 'sub', 'side', 'in', 'mark', 'ask', 'off', 'on', 'size'], link: ['a', 'b', 'kind', 'say', 't', 'ask', 'mark', 'on', 'cut', 'hide', 'arrow', 'bend', 'via'], zone: ['around', 'name', 'kind', 'side', 'pad', 'box'],
     who: ['name', 'kind', 'in', 'ask'], message: ['from', 'to', 'say', 'kind', 'at', 'takes', 'lost', 't', 'ask', 'wide', 'mark', 'hide'], wait: ['wait', 'at', 'to', 'say', 'ask', 'wide', 'side'], note: ['note', 'at', 'say', 'ask', 'wide', 'side'], band: ['band', 'to', 'say'],
     layer: ['name', 'say', 'bytes', 'tail', 'ask', 'wide'], row: ['value', 'bits', 'name', 'ask', 'number', 'ask-number', 'pen']
@@ -548,6 +592,27 @@
       need(names.length <= GROUNDS, 'there are four grounds, so four groups at most');
       if (it.joined) need(it.joined.gap == null || amount(it.joined.gap), 'gap is in millimetres');
       if (it.joined && it.joined.say) need(wide(it.joined.say, 8) + 2 <= or(it.joined.gap, 18), 'the words on the cable are wider than the gap between the two switches');
+    },
+    checks: function (it) {
+      var asked = list(it.ask), C, known;
+      function two(v, good) { return Array.isArray(v) && v.length === 2 && v.every(good); }
+      function count(v) { return whole(v, 0, 999999); }
+      need(Array.isArray(it.gates) && it.gates.length, 'checks without a gate'); need(it.w == null || amount(it.w), 'the width of the checks');
+      ['names', 'out', 'ends'].forEach(function (k) { need(it[k] == null || two(it[k], function (t) { return typeof t === 'string' && t; }), k + ' takes two words'); });
+      list(it.names).forEach(function (t) { need(wide(t, 8.6) <= 14, 'the word "' + t + '" has no room before its band'); });
+      it.gates.forEach(function (g, i) {
+        only(g, 'gate', 'gate ' + (i + 1)); need(typeof g.name === 'string' && g.name, 'gate ' + (i + 1) + ' has no name'); need(!it.gates.slice(0, i).some(function (o) { return o.name === g.name; }), 'two gates are called "' + g.name + '"');
+        need(g.stops == null || two(g.stops, count), g.name + ': stops takes two whole numbers'); need(g.left == null || two(g.left, count), g.name + ': left takes two whole numbers');
+      });
+      C = checksPlan(it); known = C.rest.map(function (r) { return r.every(function (v) { return v != null; }); });
+      oneOf(asked.filter(function (x) { return !it.gates.some(function (g) { return g.name === x; }) && !C.rest.some(function (r, i) { return C.place(i) === x; }); })[0], [], 'the place to ask for,');
+      need(has(asked, 'start') ? !list(it.start).some(function (v) { return v != null; }) : two(it.start, count), 'start takes two whole numbers, or ask for them and give none');
+      it.gates.forEach(function (g, i) {                 // nothing stands beside its blank, nothing is missing, and the sums are right
+        need(has(asked, g.name) !== !!g.stops, 'what ' + g.name + ' stops is ' + (g.stops ? 'asked for and given' : 'neither given nor asked for'));
+        need(!g.left || !has(asked, C.place(i + 1)), 'what is left after ' + g.name + ' is asked for and given');
+        need(has(asked, C.place(i + 1)) || known[i + 1], 'what is left after ' + g.name + ' is neither given nor asked for');
+        need(!g.left || !g.stops || !known[i] || [0, 1].every(function (k) { return C.rest[i][k] - g.stops[k] === g.left[k]; }), 'the numbers before and after ' + g.name + ' do not fit together');
+      });
     }
   };
   N.check = function (b) {
@@ -729,6 +794,16 @@
       });
       if (it.joined) out.push('A cable joins the two switches' + (it.joined.say ? ', with ' + quote(it.joined.say) + ' on it' : '') + '.');
       return out;
+    },
+    checks: function (it) {
+      var C = checksPlan(it), out = [];
+      function pair(v, open, a, b) { return open ? 'two empty boxes, for ' + a + ' and ' + b : thousands(v[0]) + ' ' + a + ' and ' + thousands(v[1]) + ' ' + b; }
+      function field(i) { return pair(C.rest[i], has(C.asks, C.place(i)), C.names[0], C.names[1]) + '.'; }
+      out.push('Two bands run through ' + (C.n === 1 ? 'one gate' : ['two', 'three'][C.n - 2] + ' gates') + '. The hatched band is ' + quote(C.names[0]) + ', the plain one ' + quote(C.names[1]) + '.', capital(C.ends[0]) + ': ' + field(0));
+      it.gates.forEach(function (g, i) {
+        out.push(capital(g.name) + (g.say ? ' (' + g.say + ')' : '') + ': ' + pair(g.stops, has(C.asks, g.name), C.names[0] + ' ' + C.out[0], C.names[1] + ' ' + C.out[1]) + '.', (i + 1 === C.n ? capital(C.ends[1]) : 'After ' + g.name) + ': ' + field(i + 1));
+      });
+      return out;
     }
   };
   N.inWords = function (it) { return WORDS[it.p](it); };
@@ -739,6 +814,7 @@
     if (it.p === 'wrap') return or(it.style, 'nest') === 'nest' ? 'A message with labels round it' : it.style === 'bar' ? 'A message and its labels as a bar' : 'A message that gets its labels one by one';
     if (it.p === 'bits') return it.n + ' bits' + (it.prefix ? ', the first ' + it.prefix + ' of them shaded' : '');
     if (it.p === 'medium') return capital(MEDIA[it.kind][0]);
+    if (it.p === 'checks') return 'What is stopped and what gets through at ' + andList(it.gates.map(function (g) { return g.name; }));
     if (it.p === 'rounds') return 'How many copies there are at the start and after each of ' + or(it.rounds, 5) + ' rounds';
     if (it.p === 'ports') return it.joined ? 'The fronts of two switches, with a cable between them' : 'The front of a switch with ' + it.n + ' ports';
     if (it.p === 'minutes') return 'A strip of ' + or(it.unit, 'minute') + 's: ' + andList(it.rows.map(function (r, i) { return r.name || 'row ' + (i + 1); }));
@@ -755,8 +831,8 @@
     [].concat(kids == null ? [] : kids).forEach(function (k) { if (k != null) e.appendChild(typeof k === 'string' ? root.document.createTextNode(k) : k); });
     return e;
   }
-  function pen(it, field) {                           // an empty picture with a narrow edge for the lines that run along it, and the marks that every drawing is made of. field: a drawing with measures of its own
-    var real = N.size(it), size = (field || real).map(function (v) { return v + 2 * EDGE; }), by = field ? real[0] / field[0] : 1, svg = root.document.createElementNS(NS, 'svg'), small = 99, P;
+  function pen(it, field, form) {                     // an empty picture with a narrow edge for the lines that run along it, and the marks that every drawing is made of. field: a drawing with measures of its own. form: the size of the upright form
+    var real = form || N.size(it), size = (field || real).map(function (v) { return v + 2 * EDGE; }), by = field ? real[0] / field[0] : 1, svg = root.document.createElementNS(NS, 'svg'), small = 99, P;
     function put(tag, cls, attrs, text, into) {
       var e = root.document.createElementNS(NS, tag);
       if (cls) e.setAttribute('class', cls);
@@ -1067,11 +1143,59 @@
         }
       });
       return P.done();
+    },
+    checks: function (it) {                           // both forms, the wide one first. site/book.css shows the one that fits the screen
+      var C = checksPlan(it), T = uprightPlan(it);
+      function form(size, name) { var P = pen(it, null, size); P.svg.setAttribute('class', 'gk ' + name); P.hatch = P.ground(1); return P; }
+      function lane(P, x, y, w, hh, i, k) {           // one field of a band, with its number on a clear ground or with an empty box
+        var v = C.rest[i][k], room;
+        if (k) P.rect('n-lane plain', x, y, w, hh); else P.put('rect', 'n-lane', { x: x, y: y, width: w, height: hh, fill: P.hatch });
+        x += w / 2; y += hh / 2;
+        if (has(C.asks, C.place(i))) P.box(x, y, 13, 5.8);
+        else if (v != null) { room = wide(thousands(v), 10) + 2.4; P.rect('n-fw', x - room / 2, y - 2.5, room, 5, 0.8); P.text('n-name', x, y, 10, thousands(v)); }
+      }
+      function flat() {
+        var P = form(null, 'flat'), i, k;
+        for (k = 0; k < 2; k += 1) {
+          P.text('n-name', 0, [C.a, C.b][k] + C.band / 2, 8.6, C.names[k], 'start');
+          for (i = 0; i <= C.n; i += 1) lane(P, C.x(i), [C.a, C.b][k], C.step, C.band, i, k);
+        }
+        P.text('n-note', C.x(0), C.a - 2.6, 7.8, C.ends[0], 'start'); P.text('n-note', C.x(C.n) + C.step / 2, C.a - 2.6, 7.8, C.ends[1]);
+        it.gates.forEach(function (g, i) {
+          var x = C.x(i) + C.step, mid = x + C.gate / 2, at = x - 3.2, foot = C.b + C.band;
+          P.rect('n-gate', x, C.a - 1.4, C.gate, foot - C.a + 2.8);
+          P.text('n-name', mid, 2, 8.6, g.name); if (g.say) P.text('n-note', mid, 5.7, 7.8, g.say);
+          P.line('n-stem', at, C.a, at, C.a - 4.6); P.head('', at, C.a - 6.4, 0, -1, 2.2);      // what it takes out leaves just in front of it: up, and down
+          P.line('n-stem', at, foot, at, foot + 4.6); P.head('', at, foot + 6.4, 0, 1, 2.2);
+          [C.a - 4.4, foot + 4.4].forEach(function (y, k) { if (has(C.asks, g.name)) P.box(at - 8.9, y, 13, 5.8); else P.text('n-name', at - 1.6, y, 8.6, C.beside(g, k), 'end'); });
+        });
+        return P.done();
+      }
+      function upright() {
+        var P = form([T.w, T.h], 'tall'), left = [T.side, T.side + T.col + T.gap], mid = T.w / 2;
+        P.text('n-note', mid, 1.9, 7.8, C.ends[0]); P.text('n-note', mid, T.h - 1.9, 7.8, C.ends[1]);
+        left.forEach(function (x, k) {
+          P.text('n-name', x + T.col / 2, 5.9, 8.6, C.names[k]);
+          T.fields.forEach(function (y, i) { lane(P, x, y, T.col, i === C.n ? T.last : T.high, i, k); });
+        });
+        it.gates.forEach(function (g, i) {
+          var bar = T.bars[i], y = bar[0] - 2.6;
+          P.rect('n-gate', 0, bar[0], T.w, bar[1], 0.8);
+          P.text('n-let thin light', mid, bar[0] + 2.8, 8.6, g.name); if (g.say) P.text('n-let thin light', mid, bar[0] + 6.6, 7.8, g.say);
+          [[left[0], -1], [left[1] + T.col, 1]].forEach(function (q, k) {                       // the words lie on their arrow
+            var x = q[0] + q[1] * T.side / 2;
+            P.line('n-stem', q[0], y, q[0] + q[1] * (T.side - 2), y); P.head('', q[0] + q[1] * T.side, y, q[1], 0, 2.2);
+            if (has(C.asks, g.name)) P.box(x, y - 4.2, 13, 5.8); else P.text('n-name', x, y - 2.7, 8.6, C.beside(g, k));
+          });
+        });
+        return P.done();
+      }
+      return [flat(), upright()];
     }
   };
   // One picture with its heading, its frame and its words. watch(frame) is the page's own: it lets a frame that is too narrow slide.
   N.picture = function (it, watch) {
-    var fig = h('figure', 'fc1 n1'), frame = h('div', 'fcpic', DRAW[it.p](it)), name = it.cap || { net: 'The map', ladder: 'The messages', wrap: 'The labels', bits: 'The bits', nest: 'The letterboxes', minutes: 'The strip', medium: 'The picture', rounds: 'The rounds', ports: 'The switch' }[it.p];
+    var fig = h('figure', 'fc1 n1'), frame = h('div', 'fcpic', DRAW[it.p](it)), name = it.cap || { net: 'The map', ladder: 'The messages', wrap: 'The labels', bits: 'The bits', nest: 'The letterboxes', minutes: 'The strip', medium: 'The picture', rounds: 'The rounds', ports: 'The switch', checks: 'The checks' }[it.p];
     if (it.cap) fig.appendChild(h('figcaption', 'fctag', it.cap));
     frame.setAttribute('role', 'group');
     frame.setAttribute('aria-label', name + ', as a picture');
